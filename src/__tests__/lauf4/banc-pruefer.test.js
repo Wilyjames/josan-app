@@ -123,11 +123,23 @@ describe("LAUF 4 · exécuteurs · la porte juste", () => {
 //  ② Les portes fautives : chaque exécuteur sait dire NON
 // ------------------------------------------------------------
 describe("LAUF 4 · exécuteurs · les portes fautives", () => {
-  it("① GOOD ACTOR : une porte qui refuse celui qui a le droit", async () => {
+  it("① GOOD ACTOR : une porte qui refuse celui qui a le droit, SUR son droit", async () => {
     const { z, k } = await essai("good", "laxRepository.immerRefus", "GOOD ACTOR");
     expect(k.verdict).toBe("FAIL");
     expect(k.motif).toMatch(/refusé au bon acteur \(lohn\)/);
     expect(z.verdict).toBe("FAIL");
+  });
+
+  it("①b GOOD ACTOR : un refus de CHAMP ne juge pas le rôle, et il le dit", async () => {
+    // 13.10.2026, mesuré : 498 échecs GOOD ACTOR sur 498 portaient sur un
+    // refus, et la quasi-totalité disait « Titel ist Pflicht », « Belegung
+    // nicht gefunden », « Büro-Monat ist geschlossen ». Aucun ne parle du
+    // rôle : les compter accusait la matrice de l'app d'un défaut d'entrée.
+    // L'exécuteur se déclare sans objet et NOMME le refus, pour qu'on remonte
+    // à la bonne cause ; le refus lui-même reste jugé par l'issue du geste.
+    const { k } = await essai("good", "laxRepository.refusChamp", "GOOD ACTOR");
+    expect(k.verdict).toBe("NICHT_SPIELBAR");
+    expect(k.motif).toMatch(/ne parle pas de droits : Titel ist Pflicht/);
   });
 
   it("② WRONG ACTOR : une porte sans garde laisse écrire un profil sans droit", async () => {

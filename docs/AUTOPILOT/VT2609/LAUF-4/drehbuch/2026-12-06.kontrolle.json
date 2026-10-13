@@ -57,7 +57,8 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation (cascade interne à erstellen, aucun bouton dédié)"
     },
     {
      "profil": "master",
@@ -153,7 +154,11 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : le dépôt numéroté et versionné d'une pièce déjà assemblée (PDF déposé, registre state:dokumentationen mis à jour) (dokumentationRepository.archivieren), passage du geste"
+   "text": "Marek Wolf : le dépôt numéroté et versionné d'une pièce déjà assemblée (PDF déposé, registre state:dokumentationen mis à jour) (dokumentationRepository.archivieren), passage du geste",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à erstellen, aucun bouton dédié) »"
+   }
   },
   {
    "id": "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.archivieren#kontrolle",
@@ -201,7 +206,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation (cascade interne à erstellen, aucun bouton dédié)"
     }
    ],
    "kontrollen": [
@@ -233,6 +239,10 @@
     "spielbar": true
    },
    "text": "mitarbeiter (sans le droit) tente dokumentationRepository.archivieren : refus, l'action est absente de son écran",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à erstellen, aucun bouton dédié) »"
+   },
    "nach": [
     "2026-12-06|einsatzleiter|passage|dokumentationRepository.archivieren#kontrolle"
    ]
@@ -284,12 +294,14 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation (cascade interne à erstellen, aucun bouton dédié)"
     },
     {
      "profil": "gf",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation (cascade interne à erstellen, aucun bouton dédié)"
     }
    ],
    "kontrollen": [
@@ -322,6 +334,10 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit dokumentationRepository.archivieren depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à erstellen, aucun bouton dédié) »"
+   },
    "nach": [
     "2026-12-06|einsatzleiter|passage|dokumentationRepository.archivieren#kontrolle"
    ]
@@ -369,7 +385,8 @@
     {
      "profil": "material",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     },
     {
      "profil": "master",
@@ -475,7 +492,11 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Tim Reuter : une archive ZIP d'une pièce déjà numérotée PLUS les pièces jointes (Belege) nommées, avec son inventaire PDF (dokumentationRepository.archivMitBelegen), passage du geste"
+   "text": "Tim Reuter : une archive ZIP d'une pièce déjà numérotée PLUS les pièces jointes (Belege) nommées, avec son inventaire PDF (dokumentationRepository.archivMitBelegen), passage du geste",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivMitBelegen : ansicht « dokumentation », chemin « Dokumentation »"
+   }
   },
   {
    "id": "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.archivMitBelegen#kontrolle",
@@ -516,7 +537,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     }
    ],
    "kontrollen": [
@@ -548,6 +570,10 @@
     "spielbar": true
    },
    "text": "mitarbeiter (sans le droit) tente dokumentationRepository.archivMitBelegen : refus, l'action est absente de son écran",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivMitBelegen : ansicht « dokumentation », chemin « Dokumentation »"
+   },
    "nach": [
     "2026-12-06|material|passage|dokumentationRepository.archivMitBelegen#kontrolle"
    ]
@@ -589,7 +615,8 @@
     {
      "profil": "material",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     }
    ],
    "kontrollen": [
@@ -617,6 +644,10 @@
     "spielbar": true
    },
    "text": "STALE VERSION/CAS (S3) de dokumentationRepository.archivMitBelegen : S3 : archivMitBelegen ne tient aucune version, elle ne persiste RIEN de versionné (ni state:dokumentationen, ni un autre magasin), seule la ligne de Verlauf de la porte reste ; il n'existe pas de porte qui « écrit vraiment » à sa place",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivMitBelegen : ansicht « dokumentation », chemin « Dokumentation »"
+   },
    "nach": [
     "2026-12-06|material|passage|dokumentationRepository.archivMitBelegen#kontrolle"
    ]
@@ -647,7 +678,8 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     },
     {
      "profil": "master",
@@ -741,7 +773,11 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : la pièce assemblée, numérotée et archivée d'une Abteilung pour une période (ici le Bautagebuch de l'Einsatzleitung, variante « für den Auftraggeber ») (dokumentationRepository.erstellen), passage du geste"
+   "text": "Marek Wolf : la pièce assemblée, numérotée et archivée d'une Abteilung pour une période (ici le Bautagebuch de l'Einsatzleitung, variante « für den Auftraggeber ») (dokumentationRepository.erstellen), passage du geste",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.erstellen : ansicht « dokumentation », chemin « Dokumentation »"
+   }
   },
   {
    "id": "2026-12-06|lohn|falscher-akteur|dokumentationRepository.erstellen#kontrolle",
@@ -771,7 +807,8 @@
     {
      "profil": "lohn",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     }
    ],
    "kontrollen": [
@@ -802,6 +839,10 @@
     "spielbar": true
    },
    "text": "Sabine Krug (sans le droit) tente dokumentationRepository.erstellen : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.erstellen : ansicht « dokumentation », chemin « Dokumentation »"
+   },
    "nach": [
     "2026-12-06|einsatzleiter|passage|dokumentationRepository.erstellen#kontrolle"
    ]
@@ -832,7 +873,8 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     }
    ],
    "kontrollen": [
@@ -861,6 +903,10 @@
     "spielbar": true
    },
    "text": "STALE VERSION/CAS (S3) de dokumentationRepository.erstellen : S3 : erstellen ne tient pas sa propre version ; une collision entre deux onglets est résolue À L'INTÉRIEUR d'archivieren (sSeriell sur state:dokumentationen), qu'erstellen appelle en cascade, le second appel reçoit la même pièce numérotée, jamais un refus brut",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.erstellen : ansicht « dokumentation », chemin « Dokumentation »"
+   },
    "nach": [
     "2026-12-06|einsatzleiter|passage|dokumentationRepository.erstellen#kontrolle"
    ]
@@ -894,7 +940,8 @@
     {
      "profil": "master",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation (cascade interne à abschlussRepository.schliessen, aucun bouton dédié)"
     },
     {
      "profil": "master",
@@ -1000,7 +1047,11 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Wilfrid Nya : l'archivage du mois pour TOUTES les Abteilungen (chaque livre produit et archivé pour lui-même), nommant celles qui échouent (dokumentationRepository.monatArchivieren), passage du geste"
+   "text": "Wilfrid Nya : l'archivage du mois pour TOUTES les Abteilungen (chaque livre produit et archivé pour lui-même), nommant celles qui échouent (dokumentationRepository.monatArchivieren), passage du geste",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.monatArchivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à abschlussRepository.schliessen, aucun bouton dédié) »"
+   }
   },
   {
    "id": "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.monatArchivieren#kontrolle",
@@ -1027,7 +1078,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation (cascade interne à abschlussRepository.schliessen, aucun bouton dédié)"
     }
    ],
    "kontrollen": [
@@ -1059,6 +1111,10 @@
     "spielbar": true
    },
    "text": "mitarbeiter (sans le droit) tente dokumentationRepository.monatArchivieren : refus, l'action est absente de son écran",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.monatArchivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à abschlussRepository.schliessen, aucun bouton dédié) »"
+   },
    "nach": [
     "2026-12-06|master|passage|dokumentationRepository.monatArchivieren#kontrolle"
    ]
@@ -1086,7 +1142,8 @@
     {
      "profil": "master",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation (cascade interne à abschlussRepository.schliessen, aucun bouton dédié)"
     }
    ],
    "kontrollen": [
@@ -1115,6 +1172,10 @@
     "spielbar": true
    },
    "text": "STALE VERSION/CAS (S3) de dokumentationRepository.monatArchivieren : S3 : monatArchivieren ne tient pas sa propre version, elle appelle archivieren EN CASCADE pour chaque Abteilung, qui seule porte la collision réelle sur state:dokumentationen (sSeriell, repository.js:1078)",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.monatArchivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à abschlussRepository.schliessen, aucun bouton dédié) »"
+   },
    "nach": [
     "2026-12-06|master|passage|dokumentationRepository.monatArchivieren#kontrolle"
    ]
@@ -1159,7 +1220,8 @@
     {
      "profil": "teamleiter",
      "schirm": "postfach",
-     "anker": "postfach"
+     "anker": "postfach",
+     "ort": "Baustellen-Postfach"
     },
     {
      "profil": "teamleiter",
@@ -1265,7 +1327,11 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz : une archive ZIP du Baustellen-Postfach (ou Fahrzeug-Postfach) : tous les documents du dossier en une pièce, avec son inventaire PDF (dokumentationRepository.postfachArchiv), passage du geste"
+   "text": "Marco Lenz : une archive ZIP du Baustellen-Postfach (ou Fahrzeug-Postfach) : tous les documents du dossier en une pièce, avec son inventaire PDF (dokumentationRepository.postfachArchiv), passage du geste",
+   "rezept": {
+    "schirm": "postfach",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.postfachArchiv : ansicht « postfach », chemin « Baustellen-Postfach »"
+   }
   },
   {
    "id": "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.postfachArchiv#kontrolle",
@@ -1303,7 +1369,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "postfach",
-     "anker": "postfach"
+     "anker": "postfach",
+     "ort": "Baustellen-Postfach"
     }
    ],
    "kontrollen": [
@@ -1335,6 +1402,10 @@
     "spielbar": true
    },
    "text": "mitarbeiter (sans le droit) tente dokumentationRepository.postfachArchiv : refus, l'action est absente de son écran",
+   "rezept": {
+    "schirm": "postfach",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.postfachArchiv : ansicht « postfach », chemin « Baustellen-Postfach »"
+   },
    "nach": [
     "2026-12-06|teamleiter|passage|dokumentationRepository.postfachArchiv#kontrolle"
    ]
@@ -1373,7 +1444,8 @@
     {
      "profil": "teamleiter",
      "schirm": "postfach",
-     "anker": "postfach"
+     "anker": "postfach",
+     "ort": "Baustellen-Postfach"
     }
    ],
    "kontrollen": [
@@ -1401,6 +1473,10 @@
     "spielbar": true
    },
    "text": "STALE VERSION/CAS (S3) de dokumentationRepository.postfachArchiv : S3 : postfachArchiv ne tient aucune version, elle ne persiste rien de versionné, seule sa ligne de Verlauf reste ; il n'existe pas de porte qui « écrit vraiment » à sa place",
+   "rezept": {
+    "schirm": "postfach",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.postfachArchiv : ansicht « postfach », chemin « Baustellen-Postfach »"
+   },
    "nach": [
     "2026-12-06|teamleiter|passage|dokumentationRepository.postfachArchiv#kontrolle"
    ]
@@ -1448,7 +1524,8 @@
     {
      "profil": "gf",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     },
     {
      "profil": "gf",
@@ -1544,7 +1621,11 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau : les seuils des Auffälligkeiten (state:dokumentation_regeln), réglables et remplaçables par la même porte (dokumentationRepository.regelnSpeichern), passage du geste"
+   "text": "Bettina Rau : les seuils des Auffälligkeiten (state:dokumentation_regeln), réglables et remplaçables par la même porte (dokumentationRepository.regelnSpeichern), passage du geste",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.regelnSpeichern : ansicht « dokumentation », chemin « Dokumentation »"
+   }
   },
   {
    "id": "2026-12-06|teamleiter|falscher-akteur|dokumentationRepository.regelnSpeichern#kontrolle",
@@ -1581,7 +1662,8 @@
     {
      "profil": "teamleiter",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     }
    ],
    "kontrollen": [
@@ -1612,6 +1694,10 @@
     "spielbar": true
    },
    "text": "Marco Lenz (sans le droit) tente dokumentationRepository.regelnSpeichern : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.regelnSpeichern : ansicht « dokumentation », chemin « Dokumentation »"
+   },
    "nach": [
     "2026-12-06|gf|passage|dokumentationRepository.regelnSpeichern#kontrolle"
    ]
@@ -1657,12 +1743,14 @@
     {
      "profil": "gf",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     },
     {
      "profil": "gf",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     }
    ],
    "kontrollen": [
@@ -1697,6 +1785,10 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit dokumentationRepository.regelnSpeichern depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.regelnSpeichern : ansicht « dokumentation », chemin « Dokumentation »"
+   },
    "nach": [
     "2026-12-06|gf|passage|dokumentationRepository.regelnSpeichern#kontrolle"
    ]
@@ -1748,7 +1840,8 @@
     {
      "profil": "kraftstoff",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     },
     {
      "profil": "master",
@@ -1846,7 +1939,11 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Hakan Öz : l'envoi d'une pièce déjà produite à un destinataire (Geschäftsführung, Teamleiter ou Administrator), avec son dépôt de fichier, sa cloche et sa trace (dokumentationRepository.senden), passage du geste"
+   "text": "Hakan Öz : l'envoi d'une pièce déjà produite à un destinataire (Geschäftsführung, Teamleiter ou Administrator), avec son dépôt de fichier, sa cloche et sa trace (dokumentationRepository.senden), passage du geste",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.senden : ansicht « dokumentation », chemin « Dokumentation »"
+   }
   },
   {
    "id": "2026-12-06|unterkunft|falscher-akteur|dokumentationRepository.senden#kontrolle",
@@ -1887,7 +1984,8 @@
     {
      "profil": "unterkunft",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     }
    ],
    "kontrollen": [
@@ -1918,6 +2016,10 @@
     "spielbar": true
    },
    "text": "Rita Falk (sans le droit) tente dokumentationRepository.senden : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.senden : ansicht « dokumentation », chemin « Dokumentation »"
+   },
    "nach": [
     "2026-12-06|kraftstoff|passage|dokumentationRepository.senden#kontrolle"
    ]
@@ -1959,7 +2061,8 @@
     {
      "profil": "kraftstoff",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     }
    ],
    "kontrollen": [
@@ -1988,6 +2091,10 @@
     "spielbar": true
    },
    "text": "STALE VERSION/CAS (S3) de dokumentationRepository.senden : S3 : senden ne tient pas sa propre version pour le dépôt du fichier, la collision du registre est portée par archivieren qu'elle appelle en cascade pour numéroter la pièce envoyée",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.senden : ansicht « dokumentation », chemin « Dokumentation »"
+   },
    "nach": [
     "2026-12-06|kraftstoff|passage|dokumentationRepository.senden#kontrolle"
    ]
@@ -2036,7 +2143,8 @@
     {
      "profil": "teamleiter",
      "schirm": "abweichungen",
-     "anker": "nk.geste.schliessen"
+     "anker": "nk.geste.schliessen",
+     "ort": "Abweichungen & Maßnahmen"
     },
     {
      "profil": "teamleiter",
@@ -2153,7 +2261,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz : la clôture du dossier, refusée tant que l'efficacité n'est pas vérifiée ET confirmée (nichtkonformitaetenRepository.schliessen), passage du geste"
+   "text": "Marco Lenz : la clôture du dossier, refusée tant que l'efficacité n'est pas vérifiée ET confirmée (nichtkonformitaetenRepository.schliessen), passage du geste",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.schliessen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.schliessen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   }
   },
   {
    "id": "2026-12-06|statistiker|falscher-akteur|nichtkonformitaetenRepository.schliessen#kontrolle",
@@ -2191,7 +2306,8 @@
     {
      "profil": "statistiker",
      "schirm": "abweichungen",
-     "anker": "nk.geste.schliessen"
+     "anker": "nk.geste.schliessen",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -2223,10 +2339,11 @@
    },
    "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.schliessen : refus, l'action est visible et refusée",
    "rezept": {
-    "anker": [
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
      "nk.geste.schliessen"
     ],
-    "schirm": "abweichungen"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.schliessen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
@@ -2273,12 +2390,14 @@
     {
      "profil": "teamleiter",
      "schirm": "abweichungen",
-     "anker": "nk.geste.schliessen"
+     "anker": "nk.geste.schliessen",
+     "ort": "Abweichungen & Maßnahmen"
     },
     {
      "profil": "gf",
      "schirm": "abweichungen",
-     "anker": "nk.geste.schliessen"
+     "anker": "nk.geste.schliessen",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -2314,10 +2433,11 @@
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.schliessen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
-    "anker": [
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
      "nk.geste.schliessen"
     ],
-    "schirm": "abweichungen"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.schliessen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
@@ -2369,7 +2489,8 @@
     {
      "profil": "qm",
      "schirm": "abweichungen",
-     "anker": "nk.geste.wirksamkeit"
+     "anker": "nk.geste.wirksamkeit",
+     "ort": "Abweichungen & Maßnahmen"
     },
     {
      "profil": "qm",
@@ -2481,7 +2602,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement : la vérification d'efficacité, datée et avec sa preuve, elle peut aussi dire que la mesure n'a PAS été efficace (nichtkonformitaetenRepository.wirksamkeitPruefen), passage du geste"
+   "text": "Qualitätsmanagement : la vérification d'efficacité, datée et avec sa preuve, elle peut aussi dire que la mesure n'a PAS été efficace (nichtkonformitaetenRepository.wirksamkeitPruefen), passage du geste",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.wirksamkeit"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.wirksamkeit » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   }
   },
   {
    "id": "2026-12-06|statistiker|falscher-akteur|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
@@ -2521,7 +2649,8 @@
     {
      "profil": "statistiker",
      "schirm": "abweichungen",
-     "anker": "nk.geste.wirksamkeit"
+     "anker": "nk.geste.wirksamkeit",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -2552,6 +2681,13 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.wirksamkeitPruefen : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.wirksamkeit"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.wirksamkeit » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle"
    ]
@@ -2597,12 +2733,14 @@
     {
      "profil": "qm",
      "schirm": "abweichungen",
-     "anker": "nk.geste.wirksamkeit"
+     "anker": "nk.geste.wirksamkeit",
+     "ort": "Abweichungen & Maßnahmen"
     },
     {
      "profil": "gf",
      "schirm": "abweichungen",
-     "anker": "nk.geste.wirksamkeit"
+     "anker": "nk.geste.wirksamkeit",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -2635,6 +2773,13 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.wirksamkeitPruefen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.wirksamkeit"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.wirksamkeit » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle"
    ]
@@ -2681,7 +2826,8 @@
     {
      "profil": "qm",
      "schirm": "plan",
-     "anker": "kontrolle.freigeben"
+     "anker": "kontrolle.freigeben",
+     "ort": "Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben"
     },
     {
      "profil": "qm",
@@ -2786,7 +2932,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement : la libération QM de la version 2.0 du modèle Interne Baustellenkontrolle (state:qm_freigaben) : version, jour, personne, profil (qmFreigabeRepository.freigabeErteilen), passage du geste"
+   "text": "Qualitätsmanagement : la libération QM de la version 2.0 du modèle Interne Baustellenkontrolle (state:qm_freigaben) : version, jour, personne, profil (qmFreigabeRepository.freigabeErteilen), passage du geste",
+   "rezept": {
+    "schirm": "plan",
+    "anker": [
+     "kontrolle.freigeben"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
+   }
   },
   {
    "id": "2026-12-06|statistiker|falscher-akteur|qmFreigabeRepository.freigabeErteilen#kontrolle",
@@ -2822,7 +2975,8 @@
     {
      "profil": "statistiker",
      "schirm": "plan",
-     "anker": "kontrolle.freigeben"
+     "anker": "kontrolle.freigeben",
+     "ort": "Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben"
     }
    ],
    "kontrollen": [
@@ -2854,10 +3008,11 @@
    },
    "text": "Jonas Reuter (sans le droit) tente qmFreigabeRepository.freigabeErteilen : refus, l'action est visible et refusée",
    "rezept": {
+    "schirm": "plan",
     "anker": [
      "kontrolle.freigeben"
     ],
-    "schirm": "plan"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle"
@@ -2901,12 +3056,14 @@
     {
      "profil": "qm",
      "schirm": "plan",
-     "anker": "kontrolle.freigeben"
+     "anker": "kontrolle.freigeben",
+     "ort": "Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben"
     },
     {
      "profil": "gf",
      "schirm": "plan",
-     "anker": "kontrolle.freigeben"
+     "anker": "kontrolle.freigeben",
+     "ort": "Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben"
     }
    ],
    "kontrollen": [
@@ -2939,6 +3096,13 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit qmFreigabeRepository.freigabeErteilen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "plan",
+    "anker": [
+     "kontrolle.freigeben"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
+   },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle"
    ]
@@ -2983,7 +3147,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Dokumentation (erstellen & senden) » à Marek Wolf pendant que son écran est ouvert"
+   "text": "Le Master retire le droit « Dokumentation (erstellen & senden) » à Marek Wolf pendant que son écran est ouvert",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   }
   },
   {
    "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.archivieren#kontrolle",
@@ -3031,7 +3202,8 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation (cascade interne à erstellen, aucun bouton dédié)"
     }
    ],
    "kontrollen": [
@@ -3062,6 +3234,10 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.archivieren : refus",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à erstellen, aucun bouton dédié) »"
+   },
    "nach": [
     "2026-12-06|master|rechte-entzug|dokumentation|einsatzleiter#kontrolle"
    ]
@@ -3105,7 +3281,8 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     }
    ],
    "kontrollen": [
@@ -3136,6 +3313,10 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.archivMitBelegen : refus",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivMitBelegen : ansicht « dokumentation », chemin « Dokumentation »"
+   },
    "nach": [
     "2026-12-06|master|rechte-entzug|dokumentation|einsatzleiter#kontrolle"
    ]
@@ -3168,7 +3349,8 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     }
    ],
    "kontrollen": [
@@ -3199,6 +3381,10 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.erstellen : refus",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.erstellen : ansicht « dokumentation », chemin « Dokumentation »"
+   },
    "nach": [
     "2026-12-06|master|rechte-entzug|dokumentation|einsatzleiter#kontrolle"
    ]
@@ -3228,7 +3414,8 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation (cascade interne à abschlussRepository.schliessen, aucun bouton dédié)"
     }
    ],
    "kontrollen": [
@@ -3259,6 +3446,10 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.monatArchivieren : refus",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.monatArchivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à abschlussRepository.schliessen, aucun bouton dédié) »"
+   },
    "nach": [
     "2026-12-06|master|rechte-entzug|dokumentation|einsatzleiter#kontrolle"
    ]
@@ -3299,7 +3490,8 @@
     {
      "profil": "einsatzleiter",
      "schirm": "postfach",
-     "anker": "postfach"
+     "anker": "postfach",
+     "ort": "Baustellen-Postfach"
     }
    ],
    "kontrollen": [
@@ -3330,6 +3522,10 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.postfachArchiv : refus",
+   "rezept": {
+    "schirm": "postfach",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.postfachArchiv : ansicht « postfach », chemin « Baustellen-Postfach »"
+   },
    "nach": [
     "2026-12-06|master|rechte-entzug|dokumentation|einsatzleiter#kontrolle"
    ]
@@ -3369,7 +3565,8 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     }
    ],
    "kontrollen": [
@@ -3400,6 +3597,10 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.regelnSpeichern : refus",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.regelnSpeichern : ansicht « dokumentation », chemin « Dokumentation »"
+   },
    "nach": [
     "2026-12-06|master|rechte-entzug|dokumentation|einsatzleiter#kontrolle"
    ]
@@ -3443,7 +3644,8 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     }
    ],
    "kontrollen": [
@@ -3474,6 +3676,10 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente dokumentationRepository.senden : refus",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.senden : ansicht « dokumentation », chemin « Dokumentation »"
+   },
    "nach": [
     "2026-12-06|master|rechte-entzug|dokumentation|einsatzleiter#kontrolle"
    ]
@@ -3519,6 +3725,13 @@
     "spielbar": true
    },
    "text": "Le Master rend le droit « Dokumentation (erstellen & senden) » à Marek Wolf",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.archivieren#kontrolle",
     "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.archivMitBelegen#kontrolle",
@@ -3569,7 +3782,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Nichtkonformitäten bewerten & Maßnahmen (QM-Register) » à Qualitätsmanagement pendant que son écran est ouvert"
+   "text": "Le Master retire le droit « Nichtkonformitäten bewerten & Maßnahmen (QM-Register) » à Qualitätsmanagement pendant que son écran est ouvert",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   }
   },
   {
    "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.bewerten#kontrolle",
@@ -3609,7 +3829,8 @@
     {
      "profil": "qm",
      "schirm": "abweichungen",
-     "anker": "nk.geste.bewerten"
+     "anker": "nk.geste.bewerten",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -3641,10 +3862,11 @@
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.bewerten : refus",
    "rezept": {
-    "anker": [
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
      "nk.geste.bewerten"
     ],
-    "schirm": "abweichungen"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.bewerten » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
@@ -3688,7 +3910,8 @@
     {
      "profil": "qm",
      "schirm": "abweichungen",
-     "anker": "nk.geste.erklaerung"
+     "anker": "nk.geste.erklaerung",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -3719,6 +3942,13 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.erklaerungAnfordern : refus",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.erklaerung"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.erklaerung » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
    ]
@@ -3760,7 +3990,8 @@
     {
      "profil": "qm",
      "schirm": "abweichungen",
-     "anker": "nk.geste.erklaerung-zurueck"
+     "anker": "nk.geste.erklaerung-zurueck",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -3791,6 +4022,13 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.erklaerungZurueckziehen : refus",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.erklaerung-zurueck"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.erklaerung-zurueck » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
    ]
@@ -3832,7 +4070,8 @@
     {
      "profil": "qm",
      "schirm": "abweichungen",
-     "anker": "nk.geste.korrektur"
+     "anker": "nk.geste.korrektur",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -3863,6 +4102,13 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.korrekturMelden : refus",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.korrektur"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.korrektur » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
    ]
@@ -3907,7 +4153,8 @@
     {
      "profil": "qm",
      "schirm": "abweichungen",
-     "anker": "nk.geste.massnahme"
+     "anker": "nk.geste.massnahme",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -3938,6 +4185,13 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.massnahmeHinzufuegen : refus",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.massnahme"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeHinzufuegen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.massnahme » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
    ]
@@ -3979,7 +4233,8 @@
     {
      "profil": "qm",
      "schirm": "abweichungen",
-     "anker": "nk.geste.zuruecknehmen"
+     "anker": "nk.geste.zuruecknehmen",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -4010,6 +4265,13 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.massnahmeZurueckziehen : refus",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.zuruecknehmen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.zuruecknehmen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
    ]
@@ -4050,7 +4312,8 @@
     {
      "profil": "qm",
      "schirm": "abweichungen",
-     "anker": "nk.geste.sofort"
+     "anker": "nk.geste.sofort",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -4081,6 +4344,13 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.sofortmassnahme : refus",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.sofort"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.sofort » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
    ]
@@ -4128,7 +4398,8 @@
     {
      "profil": "qm",
      "schirm": "abweichungen",
-     "anker": "nk.geste.ursache"
+     "anker": "nk.geste.ursache",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -4159,6 +4430,13 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.ursacheFesthalten : refus",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.ursache"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.ursache » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
    ]
@@ -4201,7 +4479,8 @@
     {
      "profil": "qm",
      "schirm": "abweichungen",
-     "anker": "nk.geste.wirksamkeit"
+     "anker": "nk.geste.wirksamkeit",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -4232,6 +4511,13 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.wirksamkeitPruefen : refus",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.wirksamkeit"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.wirksamkeit » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
    ]
@@ -4277,6 +4563,13 @@
     "spielbar": true
    },
    "text": "Le Master rend le droit « Nichtkonformitäten bewerten & Maßnahmen (QM-Register) » à Qualitätsmanagement",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.bewerten#kontrolle",
     "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle",
@@ -4329,7 +4622,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « QM-Freigabe der Vorlagen » à Qualitätsmanagement pendant que son écran est ouvert"
+   "text": "Le Master retire le droit « QM-Freigabe der Vorlagen » à Qualitätsmanagement pendant que son écran est ouvert",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   }
   },
   {
    "id": "2026-12-06|qm|recht-entzogen|qmFreigabeRepository.freigabeErteilen#kontrolle",
@@ -4365,7 +4665,8 @@
     {
      "profil": "qm",
      "schirm": "plan",
-     "anker": "kontrolle.freigeben"
+     "anker": "kontrolle.freigeben",
+     "ort": "Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben"
     }
    ],
    "kontrollen": [
@@ -4397,10 +4698,11 @@
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente qmFreigabeRepository.freigabeErteilen : refus",
    "rezept": {
+    "schirm": "plan",
     "anker": [
      "kontrolle.freigeben"
     ],
-    "schirm": "plan"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|qm_freigabe|qm#kontrolle"
@@ -4440,7 +4742,8 @@
     {
      "profil": "qm",
      "schirm": "plan",
-     "anker": "kontrolle.freigabe-zurueckziehen"
+     "anker": "kontrolle.freigabe-zurueckziehen",
+     "ort": "Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen"
     }
    ],
    "kontrollen": [
@@ -4472,10 +4775,11 @@
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente qmFreigabeRepository.freigabeZurueckziehen : refus",
    "rezept": {
+    "schirm": "plan",
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "schirm": "plan"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|qm_freigabe|qm#kontrolle"
@@ -4522,6 +4826,13 @@
     "spielbar": true
    },
    "text": "Le Master rend le droit « QM-Freigabe der Vorlagen » à Qualitätsmanagement",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-06|qm|recht-entzogen|qmFreigabeRepository.freigabeErteilen#kontrolle",
     "2026-12-06|qm|recht-entzogen|qmFreigabeRepository.freigabeZurueckziehen#kontrolle"
@@ -4571,7 +4882,8 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation (cascade interne à erstellen, aucun bouton dédié)"
     }
    ],
    "kontrollen": [
@@ -4599,6 +4911,10 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de dokumentationRepository.archivieren : M2 : archivieren une pièce dont la période est novembre, rejoué après la clôture du 03.12, dépose encore le fichier et numérote encore, aucune date ni montant n'est gelé",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à erstellen, aucun bouton dédié) »"
+   },
    "nach": [
     "2026-12-06|einsatzleiter|passage|dokumentationRepository.archivieren#kontrolle"
    ]
@@ -4640,7 +4956,8 @@
     {
      "profil": "material",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     }
    ],
    "kontrollen": [
@@ -4668,6 +4985,10 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de dokumentationRepository.archivMitBelegen : M2 : archivMitBelegen sur une pièce de novembre, rejoué après la clôture du 03.12, construit encore le ZIP, aucune date ni montant propre au mois n'est relu ici",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivMitBelegen : ansicht « dokumentation », chemin « Dokumentation »"
+   },
    "nach": [
     "2026-12-06|material|passage|dokumentationRepository.archivMitBelegen#kontrolle"
    ]
@@ -4697,7 +5018,8 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     }
    ],
    "kontrollen": [
@@ -4725,6 +5047,10 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de dokumentationRepository.erstellen : M2 : erstellen sur une période de novembre, rejoué après la clôture du 03.12 (eingabe datée du 04.12), écrit et archive encore, aucun champ de la pièce ne porte un montant que le mois gèlerait",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.erstellen : ansicht « dokumentation », chemin « Dokumentation »"
+   },
    "nach": [
     "2026-12-06|einsatzleiter|passage|dokumentationRepository.erstellen#kontrolle"
    ]
@@ -4752,7 +5078,8 @@
     {
      "profil": "master",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation (cascade interne à abschlussRepository.schliessen, aucun bouton dédié)"
     }
    ],
    "kontrollen": [
@@ -4780,6 +5107,10 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de dokumentationRepository.monatArchivieren : M2 : monatArchivieren appelée pour novembre après sa clôture du 03.12 (c'est précisément son cas d'usage : le mois qu'elle archive EST clos), elle écrit et archive sans regarder l'état de la clôture",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.monatArchivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à abschlussRepository.schliessen, aucun bouton dédié) »"
+   },
    "nach": [
     "2026-12-06|master|passage|dokumentationRepository.monatArchivieren#kontrolle"
    ]
@@ -4818,7 +5149,8 @@
     {
      "profil": "teamleiter",
      "schirm": "postfach",
-     "anker": "postfach"
+     "anker": "postfach",
+     "ort": "Baustellen-Postfach"
     }
    ],
    "kontrollen": [
@@ -4846,6 +5178,10 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de dokumentationRepository.postfachArchiv : M2 : postfachArchiv sur un dossier dont les pièces datent de novembre, rejoué après la clôture du 03.12, construit encore le ZIP",
+   "rezept": {
+    "schirm": "postfach",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.postfachArchiv : ansicht « postfach », chemin « Baustellen-Postfach »"
+   },
    "nach": [
     "2026-12-06|teamleiter|passage|dokumentationRepository.postfachArchiv#kontrolle"
    ]
@@ -4883,7 +5219,8 @@
     {
      "profil": "gf",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     }
    ],
    "kontrollen": [
@@ -4911,6 +5248,10 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de dokumentationRepository.regelnSpeichern : M2 : regelnSpeichern ne porte ni date ni mois ; rejouée après la clôture de novembre du 03.12 elle écrit tout aussi bien",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.regelnSpeichern : ansicht « dokumentation », chemin « Dokumentation »"
+   },
    "nach": [
     "2026-12-06|gf|passage|dokumentationRepository.regelnSpeichern#kontrolle"
    ]
@@ -4952,7 +5293,8 @@
     {
      "profil": "kraftstoff",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     }
    ],
    "kontrollen": [
@@ -4980,6 +5322,10 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de dokumentationRepository.senden : M2 : senden une pièce du mois de novembre, rejoué après la clôture du 03.12, part encore, aucune date ni montant propre au mois n'est relu ici",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.senden : ansicht « dokumentation », chemin « Dokumentation »"
+   },
    "nach": [
     "2026-12-06|kraftstoff|passage|dokumentationRepository.senden#kontrolle"
    ]
@@ -5018,7 +5364,8 @@
     {
      "profil": "teamleiter",
      "schirm": "abweichungen",
-     "anker": "nk.geste.schliessen"
+     "anker": "nk.geste.schliessen",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -5046,6 +5393,13 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de nichtkonformitaetenRepository.schliessen : M2 : schliessen sur un dossier dont le fait date de novembre, rejoué après la clôture du 03.12, écrit encore",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.schliessen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.schliessen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
    ]
@@ -5086,7 +5440,8 @@
     {
      "profil": "qm",
      "schirm": "abweichungen",
-     "anker": "nk.geste.wirksamkeit"
+     "anker": "nk.geste.wirksamkeit",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -5114,6 +5469,13 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de nichtkonformitaetenRepository.wirksamkeitPruefen : M2 : wirksamkeitPruefen sur un dossier dont le fait date de novembre, rejoué après la clôture du 03.12, écrit encore",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.wirksamkeit"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.wirksamkeit » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle"
    ]
@@ -5150,7 +5512,8 @@
     {
      "profil": "qm",
      "schirm": "plan",
-     "anker": "kontrolle.freigeben"
+     "anker": "kontrolle.freigeben",
+     "ort": "Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben"
     }
    ],
    "kontrollen": [
@@ -5178,6 +5541,13 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de qmFreigabeRepository.freigabeErteilen : M2 : le 07.12, après la clôture de novembre du 03.12 (rouverte puis refermée le 06.12), libérer le modèle passe encore : la porte écrit une version libérée, ni mois ni montant ; la libération est relue",
+   "rezept": {
+    "schirm": "plan",
+    "anker": [
+     "kontrolle.freigeben"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
+   },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle"
    ]
@@ -5214,7 +5584,8 @@
     {
      "profil": "qm",
      "schirm": "plan",
-     "anker": "kontrolle.freigabe-zurueckziehen"
+     "anker": "kontrolle.freigabe-zurueckziehen",
+     "ort": "Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen"
     }
    ],
    "kontrollen": [
@@ -5241,7 +5612,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "CLOSED MONTH (M2) de qmFreigabeRepository.freigabeZurueckziehen : M2 : le 07.12, après la clôture de novembre du 03.12, retirer la libération passe encore : la porte ne consulte aucun verrou de mois et n'écrit ni mois ni montant ; la libération est relue absente"
+   "text": "CLOSED MONTH (M2) de qmFreigabeRepository.freigabeZurueckziehen : M2 : le 07.12, après la clôture de novembre du 03.12, retirer la libération passe encore : la porte ne consulte aucun verrou de mois et n'écrit ni mois ni montant ; la libération est relue absente",
+   "rezept": {
+    "schirm": "plan",
+    "anker": [
+     "kontrolle.freigabe-zurueckziehen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+   }
   },
   {
    "id": "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
@@ -5287,7 +5665,8 @@
     {
      "profil": "teamleiter",
      "schirm": "abweichungen",
-     "anker": "nk.geste.wiedereroeffnen"
+     "anker": "nk.geste.wiedereroeffnen",
+     "ort": "Abweichungen & Maßnahmen"
     },
     {
      "profil": "teamleiter",
@@ -5405,6 +5784,13 @@
     "spielbar": true
    },
    "text": "Marco Lenz : la réouverture motivée d'un dossier fermé, une clôture n'est pas une porte à sens unique (nichtkonformitaetenRepository.wiedereroeffnen), passage du geste",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.wiedereroeffnen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.wiedereroeffnen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
    ]
@@ -5443,7 +5829,8 @@
     {
      "profil": "qm",
      "schirm": "plan",
-     "anker": "kontrolle.freigabe-zurueckziehen"
+     "anker": "kontrolle.freigabe-zurueckziehen",
+     "ort": "Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen"
     }
    ],
    "kontrollen": [
@@ -5473,10 +5860,11 @@
    },
    "text": "Qualitätsmanagement tente qmFreigabeRepository.freigabeZurueckziehen sans motif : refus (retire la libération QM d'un modèle, avec son motif : l'entrée disparaît de state:qm_freigaben)",
    "rezept": {
+    "schirm": "plan",
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "schirm": "plan"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    }
   },
   {
@@ -5521,7 +5909,8 @@
     {
      "profil": "qm",
      "schirm": "plan",
-     "anker": "kontrolle.freigabe-zurueckziehen"
+     "anker": "kontrolle.freigabe-zurueckziehen",
+     "ort": "Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen"
     },
     {
      "profil": "qm",
@@ -5637,6 +6026,13 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement : retire la libération QM d'un modèle, avec son motif : l'entrée disparaît de state:qm_freigaben (qmFreigabeRepository.freigabeZurueckziehen), passage du geste",
+   "rezept": {
+    "schirm": "plan",
+    "anker": [
+     "kontrolle.freigabe-zurueckziehen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+   },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle",
     "2026-12-06|qm|ohne-grund|qmFreigabeRepository.freigabeZurueckziehen#kontrolle"
@@ -5676,7 +6072,8 @@
     {
      "profil": "statistiker",
      "schirm": "plan",
-     "anker": "kontrolle.freigabe-zurueckziehen"
+     "anker": "kontrolle.freigabe-zurueckziehen",
+     "ort": "Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen"
     }
    ],
    "kontrollen": [
@@ -5708,10 +6105,11 @@
    },
    "text": "Jonas Reuter (sans le droit) tente qmFreigabeRepository.freigabeZurueckziehen : refus, l'action est visible et refusée",
    "rezept": {
+    "schirm": "plan",
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "schirm": "plan"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeZurueckziehen#kontrolle"
@@ -5755,12 +6153,14 @@
     {
      "profil": "qm",
      "schirm": "plan",
-     "anker": "kontrolle.freigabe-zurueckziehen"
+     "anker": "kontrolle.freigabe-zurueckziehen",
+     "ort": "Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen"
     },
     {
      "profil": "gf",
      "schirm": "plan",
-     "anker": "kontrolle.freigabe-zurueckziehen"
+     "anker": "kontrolle.freigabe-zurueckziehen",
+     "ort": "Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen"
     }
    ],
    "kontrollen": [
@@ -5793,6 +6193,13 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit qmFreigabeRepository.freigabeZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "plan",
+    "anker": [
+     "kontrolle.freigabe-zurueckziehen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+   },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeZurueckziehen#kontrolle"
    ]
@@ -5841,7 +6248,8 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation (cascade interne à erstellen, aucun bouton dédié)"
     }
    ],
    "kontrollen": [
@@ -5869,6 +6277,10 @@
     "spielbar": true
    },
    "text": "RÜCKWEG (R2) de dokumentationRepository.archivieren : R2 : archivieren ARCHIVE un contenu, elle ne remplace pas une valeur réglable ; rejouer archivieren avec un dok identique relit l'empreinte et rend la même pièce (neu:false), elle ne « repose » aucune ancienne valeur",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.archivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à erstellen, aucun bouton dédié) »"
+   },
    "nach": [
     "2026-12-06|einsatzleiter|passage|dokumentationRepository.archivieren#kontrolle"
    ]
@@ -5899,7 +6311,8 @@
     {
      "profil": "einsatzleiter",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     }
    ],
    "kontrollen": [
@@ -5927,6 +6340,10 @@
     "spielbar": true
    },
    "text": "RÜCKWEG (R2) de dokumentationRepository.erstellen : R2 : erstellen archive un contenu plutôt que de remplacer une valeur réglable ; rejouer erstellen ne « repose » donc rien d'ancien, elle relit l'empreinte déjà numérotée",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.erstellen : ansicht « dokumentation », chemin « Dokumentation »"
+   },
    "nach": [
     "2026-12-06|einsatzleiter|passage|dokumentationRepository.erstellen#kontrolle"
    ]
@@ -5964,7 +6381,8 @@
     {
      "profil": "gf",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     }
    ],
    "kontrollen": [
@@ -5992,6 +6410,10 @@
     "spielbar": true
    },
    "text": "RÜCKWEG (R2) de dokumentationRepository.regelnSpeichern : R2 : poser un seuil (lnTage:10), le reposer à sa valeur d'avant PAR LA MÊME PORTE (regelnSpeichern avec lnTage:7, le standard), puis relire (regelnLesen), l'eingabe du retour est l'ancienne valeur",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.regelnSpeichern : ansicht « dokumentation », chemin « Dokumentation »"
+   },
    "nach": [
     "2026-12-06|gf|passage|dokumentationRepository.regelnSpeichern#kontrolle"
    ]
@@ -6033,7 +6455,8 @@
     {
      "profil": "kraftstoff",
      "schirm": "dokumentation",
-     "anker": "dokumentation"
+     "anker": "dokumentation",
+     "ort": "Dokumentation"
     }
    ],
    "kontrollen": [
@@ -6061,6 +6484,10 @@
     "spielbar": true
    },
    "text": "RÜCKWEG (R2) de dokumentationRepository.senden : R2 : senden envoie une pièce, elle ne remplace pas une valeur réglable ; rejouer senden avec le même clientRequestId ne « repose » rien, elle relit juste l'envoi déjà fait",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.senden : ansicht « dokumentation », chemin « Dokumentation »"
+   },
    "nach": [
     "2026-12-06|kraftstoff|passage|dokumentationRepository.senden#kontrolle"
    ]
@@ -6101,7 +6528,8 @@
     {
      "profil": "teamleiter",
      "schirm": "abweichungen",
-     "anker": "nk.geste.schliessen"
+     "anker": "nk.geste.schliessen",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -6132,10 +6560,11 @@
    },
    "text": "RÜCKWEG (R2) de nichtkonformitaetenRepository.schliessen : R2 ne colle pas : une fois fermé, schliessen refuse tout second appel (schon_geschlossen), le seul vrai retour est wiedereroeffnen, une porte SÉPARÉE",
    "rezept": {
-    "anker": [
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
      "nk.geste.schliessen"
     ],
-    "schirm": "abweichungen"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.schliessen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
@@ -6177,7 +6606,8 @@
     {
      "profil": "qm",
      "schirm": "abweichungen",
-     "anker": "nk.geste.wirksamkeit"
+     "anker": "nk.geste.wirksamkeit",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -6205,6 +6635,13 @@
     "spielbar": true
    },
    "text": "RÜCKWEG (R2) de nichtkonformitaetenRepository.wirksamkeitPruefen : R2 : poser wirksam=true, le reposer à un autre état (wirksam=false) PAR LA MÊME PORTE, puis relire wirksamkeit, rien n'empêche cette porte de se contredire elle-même",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.wirksamkeit"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.wirksamkeit » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle"
    ]

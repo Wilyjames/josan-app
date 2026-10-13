@@ -42,7 +42,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.anlegen"
+     "anker": "auditmappe.anlegen",
+     "ort": "Qualität › Audit-Mappe › Neue Mappe anlegen"
     },
     {
      "profil": "qm",
@@ -144,6 +145,13 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement : une Audit-Mappe (titre, id AM-<jour>-<rang>, version 1, première ligne de versionen « angelegt ») (auditMappeRepository.anlegen), passage du geste",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.anlegen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:306 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.anlegen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Neue Mappe anlegen »"
+   },
    "funktion": [
     "U|audit-mappe|amp-r2"
    ]
@@ -179,7 +187,8 @@
     {
      "profil": "statistiker",
      "schirm": "auditmappe",
-     "anker": "auditmappe.anlegen"
+     "anker": "auditmappe.anlegen",
+     "ort": "Qualität › Audit-Mappe › Neue Mappe anlegen"
     }
    ],
    "kontrollen": [
@@ -210,15 +219,16 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente auditMappeRepository.anlegen : refus, l'action est absente de son écran",
-   "funktion": [
-    "U|audit-mappe|amp-r2"
-   ],
    "rezept": {
+    "schirm": "auditmappe",
     "anker": [
      "auditmappe.anlegen"
     ],
-    "schirm": "auditmappe"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:306 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.anlegen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Neue Mappe anlegen »"
    },
+   "funktion": [
+    "U|audit-mappe|amp-r2"
+   ],
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle"
    ]
@@ -258,12 +268,14 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.anlegen"
+     "anker": "auditmappe.anlegen",
+     "ort": "Qualität › Audit-Mappe › Neue Mappe anlegen"
     },
     {
      "profil": "gf",
      "schirm": "auditmappe",
-     "anker": "auditmappe.anlegen"
+     "anker": "auditmappe.anlegen",
+     "ort": "Qualität › Audit-Mappe › Neue Mappe anlegen"
     }
    ],
    "kontrollen": [
@@ -296,6 +308,13 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit auditMappeRepository.anlegen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.anlegen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:306 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.anlegen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Neue Mappe anlegen »"
+   },
    "funktion": [
     "U|audit-mappe|amp-r2"
    ],
@@ -329,7 +348,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.glied.setzen"
+     "anker": "auditmappe.glied.setzen",
+     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
     }
    ],
    "kontrollen": [
@@ -356,7 +376,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "MISSING REASON (G0) de auditMappeRepository.befundSetzen : G0 : le constat ne demande aucun motif (hinweis est facultatif) et l'écran n'a aucun champ obligatoire : le geste passe sans"
+   "text": "MISSING REASON (G0) de auditMappeRepository.befundSetzen : G0 : le constat ne demande aucun motif (hinweis est facultatif) et l'écran n'a aucun champ obligatoire : le geste passe sans",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.glied.setzen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+   }
   },
   {
    "id": "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle",
@@ -394,7 +421,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.glied.setzen"
+     "anker": "auditmappe.glied.setzen",
+     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
     },
     {
      "profil": "qm",
@@ -485,6 +513,13 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement : un constat à la main sur un maillon de la chaîne de preuve d'un chantier du périmètre (hand[aNummer][glied] : stand, hinweis, auteur, heure) ; nicht_gemessen retire le constat (auditMappeRepository.befundSetzen), passage du geste",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.glied.setzen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+   },
    "nach": [
     "2026-12-09|qm|ohne-g0|auditMappeRepository.befundSetzen#kontrolle"
    ]
@@ -517,7 +552,8 @@
     {
      "profil": "statistiker",
      "schirm": "auditmappe",
-     "anker": "auditmappe.glied.setzen"
+     "anker": "auditmappe.glied.setzen",
+     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
     }
    ],
    "kontrollen": [
@@ -549,10 +585,11 @@
    },
    "text": "Jonas Reuter (sans le droit) tente auditMappeRepository.befundSetzen : refus, l'action est absente de son écran",
    "rezept": {
+    "schirm": "auditmappe",
     "anker": [
      "auditmappe.glied.setzen"
     ],
-    "schirm": "auditmappe"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
@@ -600,12 +637,14 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.glied.setzen"
+     "anker": "auditmappe.glied.setzen",
+     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
     },
     {
      "profil": "gf",
      "schirm": "auditmappe",
-     "anker": "auditmappe.glied.setzen"
+     "anker": "auditmappe.glied.setzen",
+     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
     }
    ],
    "kontrollen": [
@@ -641,10 +680,11 @@
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit auditMappeRepository.befundSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
+    "schirm": "auditmappe",
     "anker": [
      "auditmappe.glied.setzen"
     ],
-    "schirm": "auditmappe"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
@@ -696,7 +736,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.gleis.speichern"
+     "anker": "auditmappe.gleis.speichern",
+     "ort": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern"
     },
     {
      "profil": "qm",
@@ -797,7 +838,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement : la Gleissicherung d'un chantier de la Mappe : forme du Sicherungsplan requise et au dossier, hommes en fonction de sécurité avec Fortbildung et preuve (gleis[aNummer]) (auditMappeRepository.gleisSetzen), passage du geste"
+   "text": "Qualitätsmanagement : la Gleissicherung d'un chantier de la Mappe : forme du Sicherungsplan requise et au dossier, hommes en fonction de sécurité avec Fortbildung et preuve (gleis[aNummer]) (auditMappeRepository.gleisSetzen), passage du geste",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.gleis.speichern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
+   }
   },
   {
    "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.gleisSetzen#kontrolle",
@@ -837,7 +885,8 @@
     {
      "profil": "statistiker",
      "schirm": "auditmappe",
-     "anker": "auditmappe.gleis.speichern"
+     "anker": "auditmappe.gleis.speichern",
+     "ort": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern"
     }
    ],
    "kontrollen": [
@@ -869,10 +918,11 @@
    },
    "text": "Jonas Reuter (sans le droit) tente auditMappeRepository.gleisSetzen : refus, l'action est absente de son écran",
    "rezept": {
+    "schirm": "auditmappe",
     "anker": [
      "auditmappe.gleis.speichern"
     ],
-    "schirm": "auditmappe"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
@@ -922,12 +972,14 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.gleis.speichern"
+     "anker": "auditmappe.gleis.speichern",
+     "ort": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern"
     },
     {
      "profil": "gf",
      "schirm": "auditmappe",
-     "anker": "auditmappe.gleis.speichern"
+     "anker": "auditmappe.gleis.speichern",
+     "ort": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern"
     }
    ],
    "kontrollen": [
@@ -963,10 +1015,11 @@
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit auditMappeRepository.gleisSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
+    "schirm": "auditmappe",
     "anker": [
      "auditmappe.gleis.speichern"
     ],
-    "schirm": "auditmappe"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
@@ -1036,7 +1089,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.ziehen"
+     "anker": "auditmappe.ziehen",
+     "ort": "Qualität › Audit-Mappe › Umfang › Stichprobe ziehen"
     },
     {
      "profil": "qm",
@@ -1138,6 +1192,13 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement : le périmètre d'une Mappe : le tirage des chantiers (échantillon rejouable par sa graine) et la demande (période, client, taille) ; l'écran lit les chantiers du monde et les passe (auditMappeRepository.umfangSetzen), passage du geste",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.ziehen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:384 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.umfangSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Umfang › Stichprobe ziehen »"
+   },
    "funktion": [
     "U|audit-mappe|amp-r2"
    ]
@@ -1198,7 +1259,8 @@
     {
      "profil": "statistiker",
      "schirm": "auditmappe",
-     "anker": "auditmappe.ziehen"
+     "anker": "auditmappe.ziehen",
+     "ort": "Qualität › Audit-Mappe › Umfang › Stichprobe ziehen"
     }
    ],
    "kontrollen": [
@@ -1229,15 +1291,16 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente auditMappeRepository.umfangSetzen : refus, l'action est absente de son écran",
-   "funktion": [
-    "U|audit-mappe|amp-r2"
-   ],
    "rezept": {
+    "schirm": "auditmappe",
     "anker": [
      "auditmappe.ziehen"
     ],
-    "schirm": "auditmappe"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:384 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.umfangSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Umfang › Stichprobe ziehen »"
    },
+   "funktion": [
+    "U|audit-mappe|amp-r2"
+   ],
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle"
    ]
@@ -1295,12 +1358,14 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.ziehen"
+     "anker": "auditmappe.ziehen",
+     "ort": "Qualität › Audit-Mappe › Umfang › Stichprobe ziehen"
     },
     {
      "profil": "gf",
      "schirm": "auditmappe",
-     "anker": "auditmappe.ziehen"
+     "anker": "auditmappe.ziehen",
+     "ort": "Qualität › Audit-Mappe › Umfang › Stichprobe ziehen"
     }
    ],
    "kontrollen": [
@@ -1335,15 +1400,16 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit auditMappeRepository.umfangSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "funktion": [
-    "U|audit-mappe|amp-r2"
-   ],
    "rezept": {
+    "schirm": "auditmappe",
     "anker": [
      "auditmappe.ziehen"
     ],
-    "schirm": "auditmappe"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:384 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.umfangSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Umfang › Stichprobe ziehen »"
    },
+   "funktion": [
+    "U|audit-mappe|amp-r2"
+   ],
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle"
    ]
@@ -1388,7 +1454,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Audit-Mappe vorbereiten » à Qualitätsmanagement pendant que son écran est ouvert"
+   "text": "Le Master retire le droit « Audit-Mappe vorbereiten » à Qualitätsmanagement pendant que son écran est ouvert",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   }
   },
   {
    "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.anlegen#kontrolle",
@@ -1421,7 +1494,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.anlegen"
+     "anker": "auditmappe.anlegen",
+     "ort": "Qualität › Audit-Mappe › Neue Mappe anlegen"
     }
    ],
    "kontrollen": [
@@ -1452,15 +1526,16 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente auditMappeRepository.anlegen : refus",
-   "funktion": [
-    "U|audit-mappe|amp-r2"
-   ],
    "rezept": {
+    "schirm": "auditmappe",
     "anker": [
      "auditmappe.anlegen"
     ],
-    "schirm": "auditmappe"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:306 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.anlegen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Neue Mappe anlegen »"
    },
+   "funktion": [
+    "U|audit-mappe|amp-r2"
+   ],
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
    ]
@@ -1493,7 +1568,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.glied.setzen"
+     "anker": "auditmappe.glied.setzen",
+     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
     }
    ],
    "kontrollen": [
@@ -1525,10 +1601,11 @@
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente auditMappeRepository.befundSetzen : refus",
    "rezept": {
+    "schirm": "auditmappe",
     "anker": [
      "auditmappe.glied.setzen"
     ],
-    "schirm": "auditmappe"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
@@ -1572,7 +1649,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.gleis.speichern"
+     "anker": "auditmappe.gleis.speichern",
+     "ort": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern"
     }
    ],
    "kontrollen": [
@@ -1604,10 +1682,11 @@
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente auditMappeRepository.gleisSetzen : refus",
    "rezept": {
+    "schirm": "auditmappe",
     "anker": [
      "auditmappe.gleis.speichern"
     ],
-    "schirm": "auditmappe"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
@@ -1669,7 +1748,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.ziehen"
+     "anker": "auditmappe.ziehen",
+     "ort": "Qualität › Audit-Mappe › Umfang › Stichprobe ziehen"
     }
    ],
    "kontrollen": [
@@ -1700,15 +1780,16 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente auditMappeRepository.umfangSetzen : refus",
-   "funktion": [
-    "U|audit-mappe|amp-r2"
-   ],
    "rezept": {
+    "schirm": "auditmappe",
     "anker": [
      "auditmappe.ziehen"
     ],
-    "schirm": "auditmappe"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:384 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.umfangSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Umfang › Stichprobe ziehen »"
    },
+   "funktion": [
+    "U|audit-mappe|amp-r2"
+   ],
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
    ]
@@ -1737,7 +1818,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.wiederherstellen"
+     "anker": "auditmappe.wiederherstellen",
+     "ort": "Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen"
     }
    ],
    "kontrollen": [
@@ -1769,10 +1851,11 @@
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente auditMappeRepository.wiederherstellen : refus",
    "rezept": {
+    "schirm": "auditmappe",
     "anker": [
      "auditmappe.wiederherstellen"
     ],
-    "schirm": "auditmappe"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:319 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.wiederherstellen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
@@ -1803,7 +1886,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.zurueckziehen"
+     "anker": "auditmappe.zurueckziehen",
+     "ort": "Qualität › Audit-Mappe › Mappe zurückziehen (avec motif)"
     }
    ],
    "kontrollen": [
@@ -1835,10 +1919,11 @@
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente auditMappeRepository.zurueckziehen : refus",
    "rezept": {
+    "schirm": "auditmappe",
     "anker": [
      "auditmappe.zurueckziehen"
     ],
-    "schirm": "auditmappe"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.zurueckziehen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückziehen (avec motif) »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
@@ -1885,6 +1970,13 @@
     "spielbar": true
    },
    "text": "Le Master rend le droit « Audit-Mappe vorbereiten » à Qualitätsmanagement",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-09|qm|recht-entzogen|auditMappeRepository.anlegen#kontrolle",
     "2026-12-09|qm|recht-entzogen|auditMappeRepository.befundSetzen#kontrolle",
@@ -1915,7 +2007,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.anlegen"
+     "anker": "auditmappe.anlegen",
+     "ort": "Qualität › Audit-Mappe › Neue Mappe anlegen"
     }
    ],
    "kontrollen": [
@@ -1943,6 +2036,13 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de auditMappeRepository.anlegen : M2 : le 09.12, novembre étant clos depuis le 03.12, une nouvelle Mappe s'ouvre encore ; la porte n'écrit ni date de paie ni mois",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.anlegen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:306 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.anlegen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Neue Mappe anlegen »"
+   },
    "funktion": [
     "U|audit-mappe|amp-r2"
    ],
@@ -1976,7 +2076,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.glied.setzen"
+     "anker": "auditmappe.glied.setzen",
+     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
     }
    ],
    "kontrollen": [
@@ -2004,6 +2105,13 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de auditMappeRepository.befundSetzen : M2 : le 09.12, après la clôture de novembre, un constat à la main passe encore ; la porte n'écrit ni date de paie ni mois (l'heure du constat est l'heure du geste)",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.glied.setzen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+   },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
    ]
@@ -2044,7 +2152,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.gleis.speichern"
+     "anker": "auditmappe.gleis.speichern",
+     "ort": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern"
     }
    ],
    "kontrollen": [
@@ -2072,6 +2181,13 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de auditMappeRepository.gleisSetzen : M2 : le 09.12, après la clôture de novembre, la fiche Gleissicherung s'enregistre encore ; la porte n'écrit ni date de paie ni mois",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.gleis.speichern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
+   },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
    ]
@@ -2130,7 +2246,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.ziehen"
+     "anker": "auditmappe.ziehen",
+     "ort": "Qualität › Audit-Mappe › Umfang › Stichprobe ziehen"
     }
    ],
    "kontrollen": [
@@ -2158,6 +2275,13 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de auditMappeRepository.umfangSetzen : M2 : le 09.12, après la clôture de novembre, le tirage du périmètre passe encore ; la porte n'écrit ni date de paie ni mois (la période choisie est un filtre de chantiers, pas une écriture datée)",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.ziehen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:384 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.umfangSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Umfang › Stichprobe ziehen »"
+   },
    "funktion": [
     "U|audit-mappe|amp-r2"
    ],
@@ -2188,7 +2312,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.zurueckziehen"
+     "anker": "auditmappe.zurueckziehen",
+     "ort": "Qualität › Audit-Mappe › Mappe zurückziehen (avec motif)"
     }
    ],
    "kontrollen": [
@@ -2215,7 +2340,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "CLOSED MONTH (M2) de auditMappeRepository.zurueckziehen : M2 : le 09.12, après la clôture de novembre, une Mappe ouverte se retire encore ; la porte n'écrit ni date de paie ni mois"
+   "text": "CLOSED MONTH (M2) de auditMappeRepository.zurueckziehen : M2 : le 09.12, après la clôture de novembre, une Mappe ouverte se retire encore ; la porte n'écrit ni date de paie ni mois",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.zurueckziehen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.zurueckziehen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückziehen (avec motif) »"
+   }
   },
   {
    "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.wiederherstellen#kontrolle",
@@ -2239,7 +2371,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.wiederherstellen"
+     "anker": "auditmappe.wiederherstellen",
+     "ort": "Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen"
     }
    ],
    "kontrollen": [
@@ -2266,7 +2399,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "CLOSED MONTH (M2) de auditMappeRepository.wiederherstellen : M2 : le 09.12, après la clôture de novembre, une Mappe retirée se rétablit encore ; la porte n'écrit ni date de paie ni mois"
+   "text": "CLOSED MONTH (M2) de auditMappeRepository.wiederherstellen : M2 : le 09.12, après la clôture de novembre, une Mappe retirée se rétablit encore ; la porte n'écrit ni date de paie ni mois",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.wiederherstellen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:319 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.wiederherstellen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen »"
+   }
   },
   {
    "id": "2026-12-09|qm|ohne-grund|auditMappeRepository.zurueckziehen#kontrolle",
@@ -2293,7 +2433,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.zurueckziehen"
+     "anker": "auditmappe.zurueckziehen",
+     "ort": "Qualität › Audit-Mappe › Mappe zurückziehen (avec motif)"
     }
    ],
    "kontrollen": [
@@ -2323,10 +2464,11 @@
    },
    "text": "Qualitätsmanagement tente auditMappeRepository.zurueckziehen sans motif : refus (le retrait d'une Audit-Mappe ouverte avec son motif (zurueckgezogen : am, von, grund) ; la Mappe reste lisible, garde ses versions et n'accepte plus d'écriture)",
    "rezept": {
+    "schirm": "auditmappe",
     "anker": [
      "auditmappe.zurueckziehen"
     ],
-    "schirm": "auditmappe"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.zurueckziehen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückziehen (avec motif) »"
    }
   },
   {
@@ -2362,7 +2504,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.zurueckziehen"
+     "anker": "auditmappe.zurueckziehen",
+     "ort": "Qualität › Audit-Mappe › Mappe zurückziehen (avec motif)"
     },
     {
      "profil": "qm",
@@ -2474,6 +2617,13 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement : le retrait d'une Audit-Mappe ouverte avec son motif (zurueckgezogen : am, von, grund) ; la Mappe reste lisible, garde ses versions et n'accepte plus d'écriture (auditMappeRepository.zurueckziehen), passage du geste",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.zurueckziehen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.zurueckziehen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückziehen (avec motif) »"
+   },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle",
     "2026-12-09|qm|ohne-grund|auditMappeRepository.zurueckziehen#kontrolle"
@@ -2504,7 +2654,8 @@
     {
      "profil": "statistiker",
      "schirm": "auditmappe",
-     "anker": "auditmappe.zurueckziehen"
+     "anker": "auditmappe.zurueckziehen",
+     "ort": "Qualität › Audit-Mappe › Mappe zurückziehen (avec motif)"
     }
    ],
    "kontrollen": [
@@ -2536,10 +2687,11 @@
    },
    "text": "Jonas Reuter (sans le droit) tente auditMappeRepository.zurueckziehen : refus, l'action est absente de son écran",
    "rezept": {
+    "schirm": "auditmappe",
     "anker": [
      "auditmappe.zurueckziehen"
     ],
-    "schirm": "auditmappe"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.zurueckziehen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückziehen (avec motif) »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.zurueckziehen#kontrolle"
@@ -2584,12 +2736,14 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.zurueckziehen"
+     "anker": "auditmappe.zurueckziehen",
+     "ort": "Qualität › Audit-Mappe › Mappe zurückziehen (avec motif)"
     },
     {
      "profil": "gf",
      "schirm": "auditmappe",
-     "anker": "auditmappe.zurueckziehen"
+     "anker": "auditmappe.zurueckziehen",
+     "ort": "Qualität › Audit-Mappe › Mappe zurückziehen (avec motif)"
     }
    ],
    "kontrollen": [
@@ -2625,10 +2779,11 @@
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit auditMappeRepository.zurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
+    "schirm": "auditmappe",
     "anker": [
      "auditmappe.zurueckziehen"
     ],
-    "schirm": "auditmappe"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.zurueckziehen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückziehen (avec motif) »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.zurueckziehen#kontrolle"
@@ -2666,7 +2821,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.wiederherstellen"
+     "anker": "auditmappe.wiederherstellen",
+     "ort": "Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen"
     },
     {
      "profil": "qm",
@@ -2778,7 +2934,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement : une Audit-Mappe retirée, rétablie (zurueckgezogen remis à null) ; le motif du retrait reste au Verlauf (auditMappeRepository.wiederherstellen), passage du geste"
+   "text": "Qualitätsmanagement : une Audit-Mappe retirée, rétablie (zurueckgezogen remis à null) ; le motif du retrait reste au Verlauf (auditMappeRepository.wiederherstellen), passage du geste",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.wiederherstellen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:319 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.wiederherstellen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen »"
+   }
   },
   {
    "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.wiederherstellen#kontrolle",
@@ -2804,7 +2967,8 @@
     {
      "profil": "statistiker",
      "schirm": "auditmappe",
-     "anker": "auditmappe.wiederherstellen"
+     "anker": "auditmappe.wiederherstellen",
+     "ort": "Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen"
     }
    ],
    "kontrollen": [
@@ -2836,10 +3000,11 @@
    },
    "text": "Jonas Reuter (sans le droit) tente auditMappeRepository.wiederherstellen : refus, l'action est absente de son écran",
    "rezept": {
+    "schirm": "auditmappe",
     "anker": [
      "auditmappe.wiederherstellen"
     ],
-    "schirm": "auditmappe"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:319 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.wiederherstellen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.wiederherstellen#kontrolle"
@@ -2883,12 +3048,14 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.wiederherstellen"
+     "anker": "auditmappe.wiederherstellen",
+     "ort": "Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen"
     },
     {
      "profil": "gf",
      "schirm": "auditmappe",
-     "anker": "auditmappe.wiederherstellen"
+     "anker": "auditmappe.wiederherstellen",
+     "ort": "Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen"
     }
    ],
    "kontrollen": [
@@ -2924,10 +3091,11 @@
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit auditMappeRepository.wiederherstellen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
+    "schirm": "auditmappe",
     "anker": [
      "auditmappe.wiederherstellen"
     ],
-    "schirm": "auditmappe"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:319 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.wiederherstellen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.wiederherstellen#kontrolle"
@@ -2959,7 +3127,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.glied.setzen"
+     "anker": "auditmappe.glied.setzen",
+     "ort": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)"
     }
    ],
    "kontrollen": [
@@ -2987,6 +3156,13 @@
     "spielbar": true
    },
    "text": "RÜCKWEG (R2) de auditMappeRepository.befundSetzen : R2 : poser le constat (psa fehlt), reposer l'ancienne valeur par la même porte (stand nicht_gemessen retire le constat), relire : la chaîne montre de nouveau « nicht gemessen » pour ce maillon",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.glied.setzen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+   },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
    ]
@@ -3019,7 +3195,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.gleis.speichern"
+     "anker": "auditmappe.gleis.speichern",
+     "ort": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern"
     }
    ],
    "kontrollen": [
@@ -3047,6 +3224,13 @@
     "spielbar": true
    },
    "text": "RÜCKWEG (R2) de auditMappeRepository.gleisSetzen : R2 : poser la fiche (V12 attendu, V11 au dossier), reposer l'ancienne valeur par la même porte (fiche vide : aucune forme, aucun poste), relire : le chantier ne montre plus de Gleissicherung renseignée",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.gleis.speichern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
+   },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
    ]
@@ -3102,7 +3286,8 @@
     {
      "profil": "qm",
      "schirm": "auditmappe",
-     "anker": "auditmappe.ziehen"
+     "anker": "auditmappe.ziehen",
+     "ort": "Qualität › Audit-Mappe › Umfang › Stichprobe ziehen"
     }
    ],
    "kontrollen": [
@@ -3130,6 +3315,13 @@
     "spielbar": true
    },
    "text": "RÜCKWEG (R2) de auditMappeRepository.umfangSetzen : R2 : poser le périmètre (échantillon de 2 chantiers), reposer l'ancienne valeur par la même porte (les trois chantiers, sans tirage), relire : l'écran montre de nouveau les trois chantiers",
+   "rezept": {
+    "schirm": "auditmappe",
+    "anker": [
+     "auditmappe.ziehen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:384 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.umfangSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Umfang › Stichprobe ziehen »"
+   },
    "funktion": [
     "U|audit-mappe|amp-r2"
    ],

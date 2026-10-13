@@ -20,7 +20,7 @@ import http from "node:http";
 import { Buffer } from "node:buffer";
 import {
   eintrittAusIndex, headersParsen, headersFuer, hostErlaubt, pfadAufloesen, manifestBauen, manifestPruefen, servieren, einfrieren,
-  paketHolen, verweiseFinden, MANIFEST, serviertePruefen,
+  paketHolen, verweiseFinden, MANIFEST, serviertePruefen, baumHash,
 } from "../../../scripts/v10/lauf4/ecran/kopie.mjs";
 
 const INDEX = '<!doctype html><html><head><script type="module" crossorigin src="/assets/index-B5qs7fIN.js"></script><link rel="stylesheet" href="/assets/index-Ab.css"></head><body><div id="root"></div></body></html>';
@@ -169,8 +169,23 @@ describe("LAUF 4 · K9 · la copie figée", () => {
 
     const bon = await serviertePruefen({ basis, manifest, holen: holen(corps) });
     expect(bon.ok).toBe(true);
+    // LA BARRE HAUTE DU VÉRIFICATEUR : le NOM du morceau d'entrée, relevé sur
+    // ce qui est SERVI. Un autre build le dit avant tout contenu, et le refus
+    // nomme les deux noms plutôt que de laisser croire à un serveur cassé.
+    const avecIndex = (nom, body) => async (u) => (u.endsWith("/index.html")
+      ? { status: 200, headers: {}, body: Buffer.from(`<script type="module" src="/assets/${nom}"></script>`) }
+      : { status: 200, headers: {}, body });
+    const meme = await serviertePruefen({ basis, manifest, holen: avecIndex("index-abc.js", corps) });
+    expect(meme.ok).toBe(true);
+    const autre = await serviertePruefen({ basis, manifest, holen: avecIndex("index-ZZZ.js", corps) });
+    expect(autre.ok).toBe(false);
+    expect(autre.serviert).toBe("index-ZZZ.js");
+    expect(autre.grund).toMatch(/UN AUTRE BUILD EST SERVI.*index-ZZZ\.js.*index-abc\.js/s);
+    expect(autre.grund).toMatch(/le nom porte l'empreinte du contenu/i);
     expect(bon.erhalten).toBe(sha);
-    expect(gefragt).toEqual([`${basis}/assets/index-abc.js`]);     // le MORCEAU D'ENTRÉE, pas l'index
+    // les DEUX barres : l'index pour le NOM du morceau d'entrée (l'identité du
+    // build), puis le morceau lui-même pour son CONTENU (aucun octet d'écart)
+    expect(gefragt).toEqual([`${basis}/index.html`, `${basis}/assets/index-abc.js`]);
 
     // un autre arbre répond : on refuse, et on dit les deux empreintes
     const faux = await serviertePruefen({ basis, manifest, holen: holen(Buffer.from("un autre arbre")) });
@@ -186,5 +201,26 @@ describe("LAUF 4 · K9 · la copie figée", () => {
     // un manifeste qui ne nomme pas son entrée, ou sans son sha : on le DIT
     expect((await serviertePruefen({ basis, manifest: {} })).grund).toMatch(/ne nomme pas son morceau d'entrée/);
     expect((await serviertePruefen({ basis, manifest: { eintritt: "x.js" } })).grund).toMatch(/ne porte pas le sha256/);
+  });
+
+  it("⑧ la copie figée dit DE QUEL ARBRE elle sort, et n'invente pas un hash", () => {
+    // Demandé par la coordination le 13.10 : la séance de la porte 3 avait
+    // tourné sur un arbre d'un cran en arrière du socle. Sans conséquence
+    // cette fois, mais l'écart grandit train après train, et une séance qui ne
+    // nomme pas l'arbre servi ne se vérifie pas. Le manifeste portait la
+    // source et l'heure du gel, pas le commit.
+    const h = baumHash(() => "abc123\n");
+    expect(h).toMatchObject({ commit: "abc123" });
+    expect(typeof h.schmutzig).toBe("boolean");
+    // un arbre sale au moment du gel est DIT, parce que la copie ne vaut alors
+    // pas exactement ce commit
+    const sale = baumHash((cmd) => (cmd[0] === "rev-parse" ? "def456\n" : " M src/x.js\n"));
+    expect(sale).toEqual({ commit: "def456", schmutzig: true });
+    // HORS D'UN DÉPÔT, on rend null : « inconnu » est une information, un hash
+    // inventé n'en est pas une
+    expect(baumHash(() => { throw new Error("not a git repository"); })).toBe(null);
+    // et sur l'arbre d'ici, le vrai commit sort
+    const vrai = baumHash();
+    expect(vrai === null || /^[0-9a-f]{40}$/.test(vrai.commit)).toBe(true);
   });
 });

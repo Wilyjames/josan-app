@@ -10522,7 +10522,18 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               const bstAufAb=!!clean(pd.abgerechnet);
               const bstTitel=bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):"";
               return(<tr key={pi}>
-                <td><select className="k2-in cell" value={funktionAnzeige(pd.funktion,pd.zweitfunktion)} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>
+                <td>{/* 13.10.2026 · K16 (renfort conversion) — LA PRISE DU CHOIX DE FONCTION.
+                      Mesuré : les gestes du Drehbuch qui posent une Schicht étaient écartés
+                      de l'écran parce que ce choix ne portait AUCUNE prise (ni data-anker, ni
+                      data-testid, ni id), et que les deux colonnes de noms voisines réutilisent
+                      la même ancre sur chaque ligne, chaque jour et chaque Kasten de la semaine.
+                      Même règle qu'au statut de trajet : l'ancre est STABLE (un nom de colonne,
+                      jamais un indice ni un mot traduit), et ce qui DISTINGUE la cellule vit à
+                      côté, en attributs de donnée : le jour, l'homme de la ligne et le chantier
+                      du jour. Le joueur vise les quatre ensemble dans un seul sélecteur. */}
+                  <select className="k2-in cell" data-anker="k2-funktion" data-tag={dd}
+                  data-ma={effektiveZelle(pd).maId||""} data-baustelle={clean(b.titles&&b.titles[d])||""}
+                  value={funktionAnzeige(pd.funktion,pd.zweitfunktion)} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>
                   <option value="">{tt("— Funktion —")}</option>{[...new Set([pd.funktion,...FUNKTIONEN])].filter(Boolean).map(f=><option key={f}>{f}</option>)}
                   {/* 17.09.2026 — DOPPELFUNKTIONEN (Wilfrid : « choisir la seconde en bas
                       ne me plaît pas, ça sort SA/BE ») : les paires réglées dans les
@@ -10558,7 +10569,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     propositions des deux cellules de noms. La ligne peut
                     porter une paire (« 150 SA / 100 SI ») : `namenEintraege`
                     la déplie, et les deux moitiés valent. */}
-                <td><NamensWahl anker="k2-gemeldet" wert={pd.gemeldet||""} eintraege={maEintraegeFuer(pd.funktion)} tt={tt}
+                <td><NamensWahl anker="k2-gemeldet" kennung={{"data-tag":dd,"data-ma":effektiveZelle(pd).maId||"","data-baustelle":clean(b.titles&&b.titles[d])||""}} wert={pd.gemeldet||""} eintraege={maEintraegeFuer(pd.funktion)} tt={tt}
                   className={"k2-in cell"+(bstFarbe&&!bstAufAb?" bst-nm-"+bstFarbe:"")}
                   title={bstAufAb?"":bstTitel}
                   platzhalter={tt("Name …")} disabled={nurLesen}
@@ -10568,7 +10579,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   zeileChips={(en)=>(<>{auslChip(en.name)}{ruheChip(en.name,week.tag,d)}{noteChip(en.name,{gemeldet:en.name,maId:en.maId})}</>)}
                   chips={<>{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}</>}/>{!nurLesen&&<button type="button" className="k2-mini danger k2-zeile-weg" data-anker="kasten.person-loeschen"
                   title={tt("Diese Personenzeile löschen")} onClick={()=>delPersonenZeile(bi,pi)}>🗑</button>}</td>
-                <td><NamensWahl anker="k2-abgerechnet" wert={pd.abgerechnet||""} eintraege={maEintraegeFuer(pd.funktion)} tt={tt}
+                <td><NamensWahl anker="k2-abgerechnet" kennung={{"data-tag":dd,"data-ma":effektiveZelle(pd).maId||"","data-baustelle":clean(b.titles&&b.titles[d])||""}} wert={pd.abgerechnet||""} eintraege={maEintraegeFuer(pd.funktion)} tt={tt}
                   className={"k2-in cell"+(bstFarbe&&bstAufAb?" bst-nm-"+bstFarbe:"")}
                   title={bstAufAb?bstTitel:""} platzhalter={tt("wie gemeldet")} disabled={nurLesen}
                   pruefe={(wert)=>zellePruefen(bi,pi,d,"abgerechnet",wert)}
@@ -20587,8 +20598,25 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                 {(()=>{const t=(e.ap||"").replace(/[^0-9+]/g,"");return t.length>=8?<a className="linkbtn" href={"tel:"+t}>{tt("📞 Ansprechpartner")}</a>:null;})()}
                 {isToday&&(()=>{const a=anwesen[e.id];
                   return(<span className="anw-btns">
+                    {/* 13.10.2026 · K16 (renfort conversion) — L'ANCRE DU STATUT DE TRAJET.
+                        Mesuré : 78 gestes du Drehbuch du LAUF 4 (anwesenheit.fahrtStatusMelden)
+                        étaient écartés de l'écran au motif « écrite par un setter d'état brut
+                        sans data-anker : aucun pas ne peut s'y poser sans en inventer un ».
+                        Le bouton existait, il n'avait pas de prise.
+                        LE STATUT ENTRE DANS L'ANCRE, la Schicht reste un attribut : « unterwegs »,
+                        « vorort » et « feierabend » sont une énumération du code, jamais traduite
+                        et jamais un chiffre (c'est ce que la règle des ancres stables demande,
+                        comme « ma-tab- »+id et « menue-eintrag- »+id). L'identité de la Schicht,
+                        elle, EST une donnée : elle ne va pas dans l'ancre, elle va dans
+                        `data-schicht`, et le joueur vise les deux ensemble, dans un seul
+                        sélecteur d'attributs, ce que `selektorVon` accepte déjà. (L'ancre
+                        n'est pas CITÉE ici : une citation en commentaire se fait prendre pour
+                        la pose elle-même, et un banc la compte deux fois.) Sans cet attribut, l'ancre
+                        serait la MÊME sur chaque Schicht du jour et le premier clic viserait
+                        une autre que celle du geste. */}
                     {[["unterwegs","🚗"],["vorort","🟢"],["feierabend","🏁"]].map(([s,ic])=>(
                       <button key={s} className={"anw"+(a&&a.st===s?" on":"")} {...gesperrt}
+                        data-anker={"ma-anwesenheit-"+s} data-schicht={e.id}
                         onClick={()=>{if(nurLesen)return sperrHinweis();
                           // 24.09 : par la file, et par ENTREE (voir `mutiereAnwesen`).
                           mutiereAnwesen(e.id,{st:s,ts:new Date().toISOString(),name}).catch(()=>{});}}>{ic} {s==="vorort"?tt("vor Ort"):tt(s)}</button>))}

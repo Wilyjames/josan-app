@@ -43,6 +43,7 @@
 // ============================================================
 import { createServer } from "node:http";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, cpSync, renameSync, rmSync } from "node:fs";
 import { join, dirname, resolve, sep, relative, extname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -132,6 +133,24 @@ export async function serviertePruefen({ basis, manifest, holen = holenMitFetch 
   if (!eintritt) return { ok: false, grund: "le manifeste de la copie ne nomme pas son morceau d'entrée : rien à confronter" };
   const erwartet = (manifest.dateien || {})[`assets/${eintritt}`] || (manifest.dateien || {})[eintritt] || null;
   if (!erwartet) return { ok: false, grund: `le manifeste ne porte pas le sha256 de son morceau d'entrée (${eintritt})`, eintritt };
+  // LA BARRE HAUTE DU VÉRIFICATEUR : le NOM du morceau d'entrée, relevé sur
+  // CE QUI EST SERVI (son `index.html`) et comparé au manifeste. Le nom porte
+  // l'empreinte du contenu, donc il prouve QUEL build répond. On le relève
+  // avant le contenu, pour que le refus dise « un autre build » au lieu d'un
+  // 404 qui laisserait croire à un serveur cassé.
+  try {
+    const i = await holen(new URL("/index.html", basis).toString());
+    if (i.status === 200) {
+      const serviert = eintrittAusIndex(i.body.toString("utf8"));
+      if (serviert && serviert !== eintritt) {
+        return {
+          ok: false, eintritt, erwartet, serviert,
+          grund: `UN AUTRE BUILD EST SERVI : son index.html nomme « ${serviert} » comme morceau d'entrée, le manifeste attend « ${eintritt} ».`
+            + " Le nom porte l'empreinte du contenu : ce n'est pas la copie figée",
+        };
+      }
+    }
+  } catch { /* l'index ne se lit pas : le sha256 ci-dessous le dira */ }
   const url = new URL(`/assets/${eintritt}`, basis).toString();
   let antwort;
   try { antwort = await holen(url); } catch (e) { return { ok: false, grund: `le morceau d'entrée ne se charge pas (${url}) : ${e.message}`, eintritt, erwartet }; }
@@ -348,6 +367,23 @@ export async function holenMitFetch(url) {
   return { status: r.status, headers, body: Buffer.from(await r.arrayBuffer()) };
 }
 
+/**
+ * Le commit de l'arbre d'où sort une copie, ou null hors d'un dépôt. On ne
+ * fabrique pas un faux : « inconnu » est une information, un hash inventé non.
+ */
+export function baumHash(lauf = null) {
+  // Le `trim` est ICI et pas dans le lanceur : sinon un lanceur injecté (un
+  // banc) rendrait un hash avec son saut de ligne, et la comparaison mentirait.
+  const roh = lauf || ((cmd) => execFileSync("git", cmd, { cwd: RACINE, encoding: "utf8" }));
+  const f = (cmd) => String(roh(cmd)).trim();
+  try {
+    const kopf = f(["rev-parse", "HEAD"]);
+    let schmutzig = false;
+    try { schmutzig = f(["status", "--porcelain"]).length > 0; } catch { schmutzig = false; }
+    return { commit: kopf, schmutzig };
+  } catch { return null; }
+}
+
 export function einfrieren({ von, nach, erwartet = null, log = console.log }) {
   if (!existsSync(join(von, "index.html"))) throw new Error(`« ${von} » n'a pas d'index.html : ce n'est pas un dist`);
   const index = readFileSync(join(von, "index.html"), "utf8");
@@ -367,7 +403,14 @@ export function einfrieren({ von, nach, erwartet = null, log = console.log }) {
   mkdirSync(wurzel, { recursive: true });
   const tmp = `${ziel}.tmp-${process.pid}`;
   cpSync(von, tmp, { recursive: true });
-  const manifest = manifestBauen(tmp, { quelle: resolve(von), gefroren: new Date().toISOString(), erwartet: erwartet || null });
+  // LE HASH DE L'ARBRE JOUÉ, à côté du marqueur. Demandé par la coordination le
+  // 13.10 : la séance de la porte 3 avait tourné sur un arbre d'un cran en
+  // arrière du socle, sans conséquence cette fois, mais l'écart grandit train
+  // après train. Le manifeste portait la source et l'heure, pas le commit :
+  // une copie figée ne disait donc pas DE QUEL ARBRE elle sortait.
+  const manifest = manifestBauen(tmp, {
+    quelle: resolve(von), gefroren: new Date().toISOString(), erwartet: erwartet || null, baum: baumHash(),
+  });
   writeFileSync(join(tmp, MANIFEST), JSON.stringify(manifest, null, 2) + "\n");
   renameSync(tmp, ziel);
   log(`Copie figée : ${ziel} (entrée ${eintritt}, ${manifest.anzahl} fichiers)`);

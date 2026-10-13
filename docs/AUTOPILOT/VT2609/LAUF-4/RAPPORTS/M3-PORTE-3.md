@@ -254,3 +254,86 @@ alors que la Lage monte `BilanzWoche`.
 coordination place mes preuves d'écran après les cinq lectures de la fenêtre
 Plugin. Les 45 portes des 42 écrans construisent toutes leur adresse, éprouvées
 à sec.
+
+---
+
+## 11. L'arbre servi : confirmé bon, et le test de marqueurs corrigé
+
+**Mon chaîne de service ne passe par aucun `preview_start`, aucun Vite, aucun
+`launch.json`.** Le piège mesuré par la fenêtre Plugin (commit `f1b4dc6e2`)
+ne peut donc pas s'y appliquer. Deux serveurs, deux provenances, toutes deux
+vérifiées.
+
+### Le port 4609 — la copie figée, et c'est elle qui a tout servi
+
+`scripts/v10/lauf4/ecran/kopie.mjs` (K9) sert
+`C:\Users\wilfr\JosanV10\lauf4-dist-B5qs7fIN`, relisant chaque empreinte
+avant de servir. `COPIE-FIGEE.json` en donne la provenance :
+
+| | |
+|---|---|
+| paquet | `index-B5qs7fIN.js` |
+| source | `AppData\Local\Temp\josan-537\dist`, build du 11.10 déployé vers 19 h 06 **sur les deux mondes** |
+| méthode | sha256 de chaque fichier, **et le même chemin lu en GET sur les deux mondes, comparé octet pour octet** |
+| assets | 250 fichiers, 20 520 722 octets |
+| écarts | **aucun** |
+
+Ce n'est donc ni mon arbre ni celui de Wilfrid : c'est le paquet que les deux
+mondes servent, prouvé tel. Provenance plus forte qu'un test d'arbre.
+
+### Le port 4610 — le build frais, ancré à son commit
+
+`juge-les-muets.mjs` exige son `--commit` et l'écrit dans chaque verdict
+(« un build sans son commit ne prouve rien »). La vague 5 porte `227736c00` =
+`Merge remote-tracking branch 'origin/v2-socle' into claude/lauf4-m3-phase-d-d97f3c`.
+Ancêtre de **ma** tête ; **pas** ancêtre de la tête de Wilfrid (`4fb68befc`).
+Ce build ne pouvait pas venir de son arbre.
+
+### Le test des quatre marqueurs ne discrimine PAS un bundle construit
+
+Je l'ai joué comme demandé, et avec un témoin — mon propre `dist`, bâti d'une
+source qui porte les quatre :
+
+| paquet | `kastenFortsetzen` | `WOCHENPLAN_DICHTE_KEY` | `uebersetzungenLaden` | `zeilenOrdnen` |
+|---|---|---|---|---|
+| copie figée `index-B5qs7fIN` | 0 | 0 | 1 | 0 |
+| **mon** `dist` `index-uctmxLFG` | 0 | 0 | 1 | 0 |
+| `dist` de Wilfrid `index-BIlUxuse` | 0 | 0 | 1 | 0 |
+
+**Les trois lisent pareil.** Le minificateur mâche ces noms : une fenêtre qui
+applique les quatre à un `dist` et lit zéro concluerait « arbre principal »
+alors que le build de son propre arbre lit zéro aussi. Le test reste juste là où
+la fenêtre Plugin l'a employé — sur la **source**, et sur un serveur Vite qui
+sert des modules non minifiés. Sur la source il est net : 2, 3, 3, 2 chez moi
+(App.jsx de 1 628 911 octets) contre **0, 0, 0, 0** chez Wilfrid (1 477 670).
+
+### Les marqueurs qui datent un bundle : des littéraux
+
+Un littéral survit à la minification. J'ai extrait les clefs `josan:…` que ma
+source porte et que celle de Wilfrid n'a pas — **onze** — et j'en ai gardé sept :
+
+| paquet | marqueurs portés |
+|---|---|
+| **copie figée `index-B5qs7fIN`** (ce que j'ai servi) | **6 / 7** |
+| **mon** `dist` | **7 / 7** |
+| `dist` de Wilfrid | **0 / 7** |
+
+Les sept : `josan:wochenplan:dichte`, `josan:assistent:dauerauftraege`,
+`josan:plan-satz`, `josan:smart:aufschuebe`, `josan:tutorial:integriert`,
+`josan:notify-abgewiesen`, `josan:navigation`. Le seul que la copie figée n'a
+pas (`josan:tutorial:integriert`) date d'après le build du 11.10 : la copie est
+plus jeune que ma tête, et très loin de l'arbre principal.
+
+### Le second piège : déjà couvert
+
+Je n'emploie jamais `?dev=dispo`. Et `seite.ankommen` traite déjà le choix de
+profil : si `.pw-h1` est là sans la maison, il **exige qu'une seule tuile** soit
+offerte — sinon il refuse en nommant leur nombre — clique, puis attend la
+maison. Un choix de profil ne peut donc pas se lire chez moi comme un écran à
+zéro ancre.
+
+### Et il n'y a aucune preuve à rejouer
+
+Mon compte est **0 ouverture prouvée**, pas 33. Les 42 sont **déclarées**, lues
+au registre de l'app ; aucune n'est encore mesurée à l'écran. Il n'y a donc
+rien à rejouer — ce qui reste à faire est la première passe.

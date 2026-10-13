@@ -3847,6 +3847,1313 @@
       "erwartet": "refusé, et le motif nomme le mois : c'est le verrou du mois sur la Freigabe (`lohn/repository.js` monatZu)."
     }
   },
+  "tagesJalon": {
+    "_": "Les dix-neuf compteurs du monde à CHACUN des vingt et un jours, chacun mesuré sur un monde neuf rejoué jusqu'à ce jour-là. Même définition que les jalons (weltZaehlerMessen). Ce que l'écran doit montrer le jour où le Drehbuch le lit, et non seulement en fin de fenêtre.",
+    "von": "2026-11-26",
+    "bis": "2026-12-16",
+    "tage": {
+      "2026-11-26": {
+        "schichten": 16,
+        "schichtenDurchgefuehrt": 16,
+        "abwesenheiten": {
+          "krank": 0,
+          "urlaub": 0
+        },
+        "schulungen": 0,
+        "bueroTage": 4,
+        "kraftstoffAnfragen": 7,
+        "kraftstoffFreigegeben": 2250,
+        "kraftstoffBelege": 0,
+        "lohnabzuege": {
+          "anzahl": 0,
+          "summe": 0
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 7,
+          "verluste": 0,
+          "rueckgaben": 0
+        },
+        "kfzKosten": 0,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000
+      },
+      "2026-11-27": {
+        "schichten": 30,
+        "schichtenDurchgefuehrt": 30,
+        "abwesenheiten": {
+          "krank": 1,
+          "urlaub": 0
+        },
+        "schulungen": 0,
+        "bueroTage": 15,
+        "kraftstoffAnfragen": 11,
+        "kraftstoffFreigegeben": 3525,
+        "kraftstoffBelege": 2200,
+        "lohnabzuege": {
+          "anzahl": 0,
+          "summe": 0
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 11,
+          "verluste": 0,
+          "rueckgaben": 0
+        },
+        "kfzKosten": 0,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000
+      },
+      "2026-11-28": {
+        "schichten": 44,
+        "schichtenDurchgefuehrt": 44,
+        "abwesenheiten": {
+          "krank": 1,
+          "urlaub": 0
+        },
+        "schulungen": 0,
+        "bueroTage": 15,
+        "kraftstoffAnfragen": 14,
+        "kraftstoffFreigegeben": 4560,
+        "kraftstoffBelege": 3300,
+        "lohnabzuege": {
+          "anzahl": 0,
+          "summe": 0
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 16,
+          "verluste": 0,
+          "rueckgaben": 0
+        },
+        "kfzKosten": 0,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000
+      },
+      "2026-11-29": {
+        "schichten": 59,
+        "schichtenDurchgefuehrt": 59,
+        "abwesenheiten": {
+          "krank": 1,
+          "urlaub": 0
+        },
+        "schulungen": 0,
+        "bueroTage": 15,
+        "kraftstoffAnfragen": 14,
+        "kraftstoffFreigegeben": 4560,
+        "kraftstoffBelege": 4300,
+        "lohnabzuege": {
+          "anzahl": 1,
+          "summe": 50
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 18,
+          "verluste": 0,
+          "rueckgaben": 0
+        },
+        "kfzKosten": 0,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000
+      },
+      "2026-11-30": {
+        "schichten": 72,
+        "schichtenDurchgefuehrt": 72,
+        "abwesenheiten": {
+          "krank": 2,
+          "urlaub": 1
+        },
+        "schulungen": 0,
+        "bueroTage": 15,
+        "kraftstoffAnfragen": 17,
+        "kraftstoffFreigegeben": 5340,
+        "kraftstoffBelege": 4300,
+        "lohnabzuege": {
+          "anzahl": 4,
+          "summe": 225
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 21,
+          "verluste": 0,
+          "rueckgaben": 0
+        },
+        "kfzKosten": 8,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000
+      },
+      "2026-12-01": {
+        "schichten": 80,
+        "schichtenDurchgefuehrt": 80,
+        "abwesenheiten": {
+          "krank": 7,
+          "urlaub": 1
+        },
+        "schulungen": 3,
+        "bueroTage": 15,
+        "kraftstoffAnfragen": 20,
+        "kraftstoffFreigegeben": 6390,
+        "kraftstoffBelege": 5050,
+        "lohnabzuege": {
+          "anzahl": 5,
+          "summe": 260
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 22,
+          "verluste": 0,
+          "rueckgaben": 0
+        },
+        "kfzKosten": 20,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000
+      },
+      "2026-12-02": {
+        "schichten": 85,
+        "schichtenDurchgefuehrt": 85,
+        "abwesenheiten": {
+          "krank": 11,
+          "urlaub": 1
+        },
+        "schulungen": 9,
+        "bueroTage": 15,
+        "kraftstoffAnfragen": 21,
+        "kraftstoffFreigegeben": 6390,
+        "kraftstoffBelege": 6100,
+        "lohnabzuege": {
+          "anzahl": 5,
+          "summe": 260
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 22,
+          "verluste": 0,
+          "rueckgaben": 0
+        },
+        "kfzKosten": 20,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000
+      },
+      "2026-12-03": {
+        "schichten": 99,
+        "schichtenDurchgefuehrt": 99,
+        "abwesenheiten": {
+          "krank": 11,
+          "urlaub": 1
+        },
+        "schulungen": 10,
+        "bueroTage": 27,
+        "kraftstoffAnfragen": 25,
+        "kraftstoffFreigegeben": 7090,
+        "kraftstoffBelege": 6100,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 2
+        },
+        "kfzKosten": 20,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000
+      },
+      "2026-12-04": {
+        "schichten": 105,
+        "schichtenDurchgefuehrt": 105,
+        "abwesenheiten": {
+          "krank": 14,
+          "urlaub": 1
+        },
+        "schulungen": 15,
+        "bueroTage": 28,
+        "kraftstoffAnfragen": 27,
+        "kraftstoffFreigegeben": 7690,
+        "kraftstoffBelege": 6800,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 2
+        },
+        "kfzKosten": 21,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000
+      },
+      "2026-12-05": {
+        "schichten": 120,
+        "schichtenDurchgefuehrt": 120,
+        "abwesenheiten": {
+          "krank": 14,
+          "urlaub": 1
+        },
+        "schulungen": 15,
+        "bueroTage": 28,
+        "kraftstoffAnfragen": 29,
+        "kraftstoffFreigegeben": 8190,
+        "kraftstoffBelege": 7400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 2
+        },
+        "kfzKosten": 21,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000
+      },
+      "2026-12-06": {
+        "schichten": 135,
+        "schichtenDurchgefuehrt": 135,
+        "abwesenheiten": {
+          "krank": 14,
+          "urlaub": 1
+        },
+        "schulungen": 15,
+        "bueroTage": 28,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 7900,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 2
+        },
+        "kfzKosten": 21,
+        "rechnungen": 5,
+        "rechnungenSumme": 147000
+      },
+      "2026-12-07": {
+        "schichten": 137,
+        "schichtenDurchgefuehrt": 137,
+        "abwesenheiten": {
+          "krank": 15,
+          "urlaub": 12
+        },
+        "schulungen": 15,
+        "bueroTage": 29,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 3
+        },
+        "kfzKosten": 22,
+        "rechnungen": 6,
+        "rechnungenSumme": 168000
+      },
+      "2026-12-08": {
+        "schichten": 148,
+        "schichtenDurchgefuehrt": 148,
+        "abwesenheiten": {
+          "krank": 15,
+          "urlaub": 15
+        },
+        "schulungen": 15,
+        "bueroTage": 30,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 0,
+          "abgezogen": 0
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 5
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300
+      },
+      "2026-12-09": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 15,
+          "urlaub": 15
+        },
+        "schulungen": 15,
+        "bueroTage": 30,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300
+      },
+      "2026-12-10": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 15,
+          "urlaub": 15
+        },
+        "schulungen": 15,
+        "bueroTage": 31,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300
+      },
+      "2026-12-11": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 15,
+          "urlaub": 15
+        },
+        "schulungen": 15,
+        "bueroTage": 33,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300
+      },
+      "2026-12-12": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 15,
+          "urlaub": 15
+        },
+        "schulungen": 15,
+        "bueroTage": 33,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300
+      },
+      "2026-12-13": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 15,
+          "urlaub": 15
+        },
+        "schulungen": 15,
+        "bueroTage": 33,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300
+      },
+      "2026-12-14": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 15,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300
+      },
+      "2026-12-15": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300
+      },
+      "2026-12-16": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300
+      }
+    },
+    "zaehler": [
+      "schichten",
+      "schichtenDurchgefuehrt",
+      "abwesenheiten.krank",
+      "abwesenheiten.urlaub",
+      "schulungen",
+      "bueroTage",
+      "kraftstoffAnfragen",
+      "kraftstoffFreigegeben",
+      "kraftstoffBelege",
+      "lohnabzuege.anzahl",
+      "lohnabzuege.summe",
+      "vorschuesse.beantragt",
+      "vorschuesse.abgezogen",
+      "material.ausgaben",
+      "material.verluste",
+      "material.rueckgaben",
+      "kfzKosten",
+      "rechnungen",
+      "rechnungenSumme"
+    ],
+    "ruecklaeufig": [],
+    "ersterTag": {
+      "schichten": "2026-11-26",
+      "schichtenDurchgefuehrt": "2026-11-26",
+      "abwesenheiten.krank": "2026-11-27",
+      "abwesenheiten.urlaub": "2026-11-30",
+      "schulungen": "2026-12-01",
+      "bueroTage": "2026-11-26",
+      "kraftstoffAnfragen": "2026-11-26",
+      "kraftstoffFreigegeben": "2026-11-26",
+      "kraftstoffBelege": "2026-11-27",
+      "lohnabzuege.anzahl": "2026-11-29",
+      "lohnabzuege.summe": "2026-11-29",
+      "vorschuesse.beantragt": "2026-12-09",
+      "vorschuesse.abgezogen": "2026-12-09",
+      "material.ausgaben": "2026-11-26",
+      "material.verluste": "2026-12-03",
+      "material.rueckgaben": "2026-12-03",
+      "kfzKosten": "2026-11-30",
+      "rechnungen": "2026-11-26",
+      "rechnungenSumme": "2026-11-26"
+    },
+    "summe": {
+      "schichten": 162,
+      "schichtenDurchgefuehrt": 162,
+      "abwesenheiten.krank": 17,
+      "abwesenheiten.urlaub": 21,
+      "schulungen": 19,
+      "bueroTage": 34,
+      "kraftstoffAnfragen": 31,
+      "kraftstoffFreigegeben": 8690,
+      "kraftstoffBelege": 8400,
+      "lohnabzuege.anzahl": 6,
+      "lohnabzuege.summe": 290,
+      "vorschuesse.beantragt": 5,
+      "vorschuesse.abgezogen": 5,
+      "material.ausgaben": 24,
+      "material.verluste": 2,
+      "material.rueckgaben": 8,
+      "kfzKosten": 23,
+      "rechnungen": 8,
+      "rechnungenSumme": 189300
+    }
+  },
+  "tagesZaehler": {
+    "_": "Ce que les deux compteurs doivent montrer CHAQUE jour de la fenêtre : le compte du jour, le cumul depuis le premier jour, les heures, et les hommes concernés. Lecture pure des deux dépôts, répartis par leur date ; aucun identifiant tiré n'y entre.",
+    "von": "2026-11-26",
+    "bis": "2026-12-16",
+    "tage": {
+      "2026-11-26": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 0,
+          "stunden": 0,
+          "stundenKumuliert": 0,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 4,
+          "kumuliert": 4,
+          "stunden": 16,
+          "stundenKumuliert": 16,
+          "maIds": [
+            "m01",
+            "m03",
+            "m05",
+            "m10"
+          ],
+          "geprueft": 4
+        }
+      },
+      "2026-11-27": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 0,
+          "stunden": 0,
+          "stundenKumuliert": 0,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 11,
+          "kumuliert": 15,
+          "stunden": 44,
+          "stundenKumuliert": 60,
+          "maIds": [
+            "m02",
+            "m04",
+            "m06",
+            "m07",
+            "m08",
+            "m09",
+            "m11",
+            "m12",
+            "m13",
+            "m14",
+            "m15"
+          ],
+          "geprueft": 11
+        }
+      },
+      "2026-11-28": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 0,
+          "stunden": 0,
+          "stundenKumuliert": 0,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 60,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-11-29": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 0,
+          "stunden": 0,
+          "stundenKumuliert": 0,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 60,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-11-30": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 0,
+          "stunden": 0,
+          "stundenKumuliert": 0,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 60,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-01": {
+        "schulungen": {
+          "neu": 3,
+          "kumuliert": 3,
+          "stunden": 24,
+          "stundenKumuliert": 24,
+          "maIds": [
+            "m02",
+            "m03",
+            "m12"
+          ],
+          "themen": [
+            "Sicherheitsunterweisung (UP)"
+          ]
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 60,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-02": {
+        "schulungen": {
+          "neu": 6,
+          "kumuliert": 9,
+          "stunden": 48,
+          "stundenKumuliert": 72,
+          "maIds": [
+            "m01",
+            "m06",
+            "m11",
+            "m13",
+            "m14",
+            "m15"
+          ],
+          "themen": [
+            "Sicherheitsunterweisung (UP)"
+          ]
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 60,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-03": {
+        "schulungen": {
+          "neu": 1,
+          "kumuliert": 10,
+          "stunden": 8,
+          "stundenKumuliert": 80,
+          "maIds": [
+            "m09"
+          ],
+          "themen": [
+            "Sicherheitsunterweisung (UP)"
+          ]
+        },
+        "buero": {
+          "neu": 12,
+          "kumuliert": 27,
+          "stunden": 48,
+          "stundenKumuliert": 108,
+          "maIds": [
+            "m01",
+            "m02",
+            "m04",
+            "m05",
+            "m06",
+            "m07",
+            "m08",
+            "m10",
+            "m11",
+            "m12",
+            "m13",
+            "m15"
+          ],
+          "geprueft": 12
+        }
+      },
+      "2026-12-04": {
+        "schulungen": {
+          "neu": 5,
+          "kumuliert": 15,
+          "stunden": 40,
+          "stundenKumuliert": 120,
+          "maIds": [
+            "m04",
+            "m05",
+            "m07",
+            "m08",
+            "m10"
+          ],
+          "themen": [
+            "Sicherheitsunterweisung (UP)"
+          ]
+        },
+        "buero": {
+          "neu": 1,
+          "kumuliert": 28,
+          "stunden": 4,
+          "stundenKumuliert": 112,
+          "maIds": [
+            "m09"
+          ],
+          "geprueft": 1
+        }
+      },
+      "2026-12-05": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 28,
+          "stunden": 0,
+          "stundenKumuliert": 112,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-06": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 28,
+          "stunden": 0,
+          "stundenKumuliert": 112,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-07": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 1,
+          "kumuliert": 29,
+          "stunden": 4,
+          "stundenKumuliert": 116,
+          "maIds": [
+            "m03"
+          ],
+          "geprueft": 1
+        }
+      },
+      "2026-12-08": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 1,
+          "kumuliert": 30,
+          "stunden": 4,
+          "stundenKumuliert": 120,
+          "maIds": [
+            "m14"
+          ],
+          "geprueft": 1
+        }
+      },
+      "2026-12-09": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 30,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-10": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 1,
+          "kumuliert": 31,
+          "stunden": 4,
+          "stundenKumuliert": 124,
+          "maIds": [
+            "m14"
+          ],
+          "geprueft": 1
+        }
+      },
+      "2026-12-11": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 2,
+          "kumuliert": 33,
+          "stunden": 8,
+          "stundenKumuliert": 132,
+          "maIds": [
+            "m03",
+            "m11"
+          ],
+          "geprueft": 2
+        }
+      },
+      "2026-12-12": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 33,
+          "stunden": 0,
+          "stundenKumuliert": 132,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-13": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 33,
+          "stunden": 0,
+          "stundenKumuliert": 132,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-14": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 1,
+          "kumuliert": 34,
+          "stunden": 4,
+          "stundenKumuliert": 136,
+          "maIds": [
+            "m09"
+          ],
+          "geprueft": 1
+        }
+      },
+      "2026-12-15": {
+        "schulungen": {
+          "neu": 4,
+          "kumuliert": 19,
+          "stunden": 32,
+          "stundenKumuliert": 152,
+          "maIds": [
+            "m04",
+            "m06",
+            "m09",
+            "m10"
+          ],
+          "themen": [
+            "Baustelleneinweisung VT2609-B08 Ludwigshafen (UP)"
+          ]
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 34,
+          "stunden": 0,
+          "stundenKumuliert": 136,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-16": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 19,
+          "stunden": 0,
+          "stundenKumuliert": 152,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 34,
+          "stunden": 0,
+          "stundenKumuliert": 136,
+          "maIds": [],
+          "geprueft": 0
+        }
+      }
+    },
+    "summe": {
+      "tage": 21,
+      "schulungen": 19,
+      "schulungenImDepot": 19,
+      "schulungStunden": 152,
+      "bueroTage": 34,
+      "bueroTageImDepot": 34,
+      "bueroStunden": 136,
+      "ausserhalbDerPeriode": {
+        "schulungen": 0,
+        "buero": 0
+      }
+    },
+    "jeMitarbeiter": {
+      "m01": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m02": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m03": {
+        "schulungen": 1,
+        "bueroTage": 3,
+        "bueroStunden": 12
+      },
+      "m04": {
+        "schulungen": 2,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m05": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m06": {
+        "schulungen": 2,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m07": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m08": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m09": {
+        "schulungen": 2,
+        "bueroTage": 3,
+        "bueroStunden": 12
+      },
+      "m10": {
+        "schulungen": 2,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m11": {
+        "schulungen": 1,
+        "bueroTage": 3,
+        "bueroStunden": 12
+      },
+      "m12": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m13": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m14": {
+        "schulungen": 1,
+        "bueroTage": 3,
+        "bueroStunden": 12
+      },
+      "m15": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      }
+    }
+  },
+  "woche2027": {
+    "_": "La semaine de 2027 du nouvel Auftrag : son contenu lu dans la planification, et la preuve que pas un euro de 2026 n'en vient. Le zéro tient par l'ÉTAT des Schichten (planifiées, pas constatées), par le MOIS (janvier 2027 n'est pas un mois de paie du lauf) et par l'ANNÉE (l'ancre de la Rentabilität est le dernier jour du lauf). Lecture pure.",
+    "auftrag": {
+      "key": "B08",
+      "name": "VT2609-B08 Ludwigshafen",
+      "anr": "A9001008",
+      "budget": 14500,
+      "leistungszeitraum": {
+        "von": "2027-01-04",
+        "bis": "2027-01-08"
+      },
+      "team": [
+        "m04",
+        "m06",
+        "m09",
+        "m10"
+      ]
+    },
+    "inhalt": {
+      "woche": "04.01-10.01.27",
+      "existiert": true,
+      "kaesten": 4,
+      "schichten": 20,
+      "jeMannUndFunktion": {
+        "m04|250 BAE": 5,
+        "m06|250 BAE": 5,
+        "m09|250 BAE": 5,
+        "m10|200 ARB": 5
+      },
+      "maenner": [
+        "m04",
+        "m06",
+        "m09",
+        "m10"
+      ],
+      "zeiten": [
+        "06:00-18:00"
+      ],
+      "nettoMinuten": 13200,
+      "bestaetigt": 0,
+      "durchgefuehrt": 0,
+      "baustellen": [
+        "VT2609-B08 Ludwigshafen"
+      ]
+    },
+    "nullEuro": {
+      "ausDemZustand": {
+        "monat": "2027-01",
+        "zeilen": 0,
+        "brutto": 0,
+        "regel": "une ligne de paie naît d'un Einsatz CONSTATÉ : ces vingt Schichten ne sont ni confirmées ni constatées"
+      },
+      "ausDemMonat": {
+        "monateDesLaufs": [
+          "2026-11",
+          "2026-12"
+        ],
+        "januarImLauf": false
+      },
+      "ausDemJahr": {
+        "einsaetzeInDerMaterie": 20,
+        "zeilenDerRentabilitaet": 7,
+        "baustellenDerRentabilitaet": [
+          "VT2609-B01 Frankfurt",
+          "VT2609-B02 Mannheim",
+          "VT2609-B03 Karlsruhe",
+          "VT2609-B04 Saarbrücken",
+          "VT2609-B05 Darmstadt",
+          "VT2609-B06 Nürnberg",
+          "VT2609-B07 Kaiserslautern"
+        ],
+        "neueBaustelleHatZeile": false
+      }
+    }
+  },
   "verriegelungFamilie": {
     "_": "Chaque porte qui écrit de l'argent, jouée DEUX fois : le même geste daté dans le mois CLOS (novembre, clos depuis le 03.12) où la garde doit mordre, puis dans le mois OUVERT (décembre) où elle doit laisser passer. Chaque essai rend les clés du dépôt qui ont bougé : « accepté » sans écriture ne prouve pas que la porte a été vue, et ne compte donc pas pour un trou.",
     "geschlossen": {

@@ -24,7 +24,7 @@
 import { describe, it, expect } from "vitest";
 import {
   planBerechnen, ausgangsCode, normKey, liensNormalisieren, profileNormalisieren, planText,
-  kettenAusKonzept, kettenBauen, fensterTage, spielbar, KONTEN, FAMILIEN,
+  kettenAusKonzept, kettenBauen, fensterTage, spielbar, KONTEN, FAMILIEN, ausschluesseAusPorte6,
 } from "../../../scripts/v10/lauf4/deckung-plan.mjs";
 import { ankerAus, appKomponenten } from "../../../scripts/v10/lauf4/app-struktur-4.mjs";
 import { pruefeGeste } from "../../../scripts/v10/lauf4/geste-schema.mjs";
@@ -184,6 +184,34 @@ describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
     // une porte exclue (signée) ne laisse pas son module trou pour toujours
     const p3 = rechne([geste()], { ausschluesse: [{ id: "tor:bestaetigungRepository.liste", motif: "essai", signiert: { von: "Wilfrid", am: "2026-10-12" } }] });
     expect(trou(p3, "modul:bestaetigung")).toBeUndefined();
+  });
+
+  it("ausschluesseAusPorte6 · convertit le registre réel (signature unique, `element` pas `id`) sans y toucher", () => {
+    const registre = {
+      summe: { elemente: 2 },
+      unterschrift_wilfrid: { am: "2026-10-12", wortlaut: "le reste tu decides selon ton vorschlag" },
+      elemente: [
+        { element: "ansicht:navigation", gesten: ["x"], motif: "le presse-papiers est un geste du navigateur" },
+        { element: "tor:x.y", gesten: ["y"], motif: "m" },
+      ],
+    };
+    const { lignes, ecarts } = ausschluesseAusPorte6(registre);
+    expect(ecarts).toEqual([]);
+    expect(lignes).toEqual([
+      { id: "ansicht:navigation", motif: "le presse-papiers est un geste du navigateur", signiert: { von: "Wilfrid", am: "2026-10-12" } },
+      { id: "tor:x.y", motif: "m", signiert: { von: "Wilfrid", am: "2026-10-12" } },
+    ]);
+    // la signature n'est JAMAIS inventée : absente ou mal formée, aucune ligne n'est signée, et c'est un écart nommé, pas une correction.
+    const sansSignature = ausschluesseAusPorte6({ summe: { elemente: 1 }, elemente: [{ element: "a:b", motif: "m" }] });
+    expect(sansSignature.lignes).toEqual([{ id: "a:b", motif: "m", signiert: {} }]);
+    expect(sansSignature.ecarts[0]).toMatch(/unterschrift_wilfrid\.am/);
+    // un compte annoncé qui ne colle pas au registre réel est un écart, jamais réparé en silence.
+    const compteFaux = ausschluesseAusPorte6({ summe: { elemente: 226 }, unterschrift_wilfrid: { am: "2026-10-12" }, elemente: [{ element: "a:b", motif: "m" }] });
+    expect(compteFaux.ecarts[0]).toMatch(/226.*\b1\b/);
+    expect(compteFaux.lignes).toHaveLength(1); // l'écart se signale, il ne change pas ce qui est appliqué
+    // absent ou mal formé (tableau au lieu de l'objet attendu) : rien à appliquer, rien à inventer.
+    expect(ausschluesseAusPorte6(null)).toEqual({ lignes: [], ecarts: [] });
+    expect(ausschluesseAusPorte6([])).toEqual({ lignes: [], ecarts: [] });
   });
 
   it("R3 · une lecture couvre l'onglet, la vue, l'écran et le composant par leur ancre, jamais une fonction", () => {

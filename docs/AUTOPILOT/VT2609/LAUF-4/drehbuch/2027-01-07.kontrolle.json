@@ -6,7 +6,7 @@
   {
    "id": "2027-01-07|master|passage-ecran-final|backup.dashboardsZuruecksetzen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:48",
+   "uhr": "2027-01-07T23:47",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -35,7 +35,8 @@
     {
      "profil": "master",
      "schirm": "diagnose",
-     "anker": "master-dashboards-zuruecksetzen"
+     "anker": "master-dashboards-zuruecksetzen",
+     "ort": "Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen"
     },
     {
      "profil": "master",
@@ -63,6 +64,13 @@
     "spielbar": true
    },
    "text": "Wilfrid Nya : la remise à zéro de TOUS les tableaux opérationnels de la maison : chaque clé de STATE_KEYS repart à sa forme vide, sauf quatre gardées (state:dispoprofiles, state:lohnkonfig, state:personalakte, state:qualis) et quatre vidées en partie (material garde inventar et qrEinzelKategorien, fuhrpark garde fahrzeuge, einstellungen et versicherungen, verwaltung garde dokumentTypen, maFunktionen, psaArtikel, maDokumente et le droit à congé, finanzen garde margeZiel, matpreise, kostenmodell et reglinks). La planification, les Stammdaten, les profils Dispo et les réglages UI ne sont pas touchés. Une photo du magasin ET des tables est posée avant. (backup.dashboardsZuruecksetzen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-27, monde jetable)",
+   "rezept": {
+    "schirm": "diagnose",
+    "ankerVorschlag": [
+     "master-dashboards-zuruecksetzen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.dashboardsZuruecksetzen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen » ; ancre non trouvée dans le code : « master-dashboards-zuruecksetzen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|master|master-dashboards-zuruecksetzen"
    ],
@@ -73,7 +81,7 @@
   {
    "id": "2027-01-07|master|passage-ecran-final|backup.adminProtokolleLoeschen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:49",
+   "uhr": "2027-01-07T23:48",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -102,7 +110,8 @@
     {
      "profil": "master",
      "schirm": "diagnose",
-     "anker": "master-protokolle-leeren"
+     "anker": "master-protokolle-leeren",
+     "ort": "Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren"
     },
     {
      "profil": "master",
@@ -130,6 +139,13 @@
     "spielbar": true
    },
    "text": "Wilfrid Nya : l'effacement définitif des journaux : state:eventlog, state:eventlog_archiv, TOUTES les tranches de jour de l'archive (clause 480) avec leur compteur remis à zéro, et l'audit du matériel (state:material.audit). Ce qui SURVIT, et c'est décidé : l'audit des remises à zéro (state:admin_reset_audit, Q48 du 02.09), auquel ce geste ajoute sa propre entrée, et une ligne de Verlauf qui devient la PREMIÈRE du journal neuf. Les Stammdaten, les réglages et la planification ne sont pas touchés. (backup.adminProtokolleLoeschen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-27, monde jetable)",
+   "rezept": {
+    "schirm": "diagnose",
+    "ankerVorschlag": [
+     "master-protokolle-leeren"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.adminProtokolleLoeschen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren » ; ancre non trouvée dans le code : « master-protokolle-leeren » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|master|master-protokolle-leeren"
    ],
@@ -140,7 +156,7 @@
   {
    "id": "2027-01-07|master|passage-ecran-final|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:50",
+   "uhr": "2027-01-07T23:49",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -169,7 +185,8 @@
     {
      "profil": "master",
      "schirm": "diagnose",
-     "anker": "master-baustellen-waisen"
+     "anker": "master-baustellen-waisen",
+     "ort": "Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen"
     },
     {
      "profil": "master",
@@ -197,6 +214,13 @@
     "spielbar": true
    },
    "text": "Wilfrid Nya : Calcule la liste des noms de Baustelle qui apparaissent dans AU MOINS UN des magasins KV listés par QUELLEN_FUER_WAISEN (= BACKUP_KEYS moins les magasins de trace : Verlauf, son archive, le journal de cascade, l'audit des suppressions, les chroniques, Wortlaut 310/334) MAIS n'ont plus aucun Einsatz dans les semaines `weeks` passées en argument (`aktiveBaustellenNamen(weeks)`). Pour CHAQUE nom ainsi trouvé « orphelin », prend un backup complet (réversible, AUTO_RESET_BACKUP_KEY), puis appelle baustelleSidecarsLoeschen qui PURGE ce nom dans la quasi-totalité des magasins métier de l'app en une seule cascade best-effort par branche : state:material, state:ln, state:rechnungzuordnung, state:baustellenfotos, state:dateien_status, state:elkontrolle, state:hinweise, state:tankbelegzuordnung, state:conf2, state:conf, state:durchfuehrung, state:chatindex, state:lnklaerung, state:ist, state:anwesen, state:psaq, state:wa, state:erinner, state:warueck, state:fuelreq, state:sonstige_antraege, state:koordination, state:fahrgemeinschaft, state:eventlog, state:planungsfaelle, state:dispomsgs, state:msgs, state:antraege, state:showroom, state:lohn, state:finanzen, state:verwaltung, state:statistik, state:fuhrpark, app:stammdaten, state:notation, state:notifv2, state:notifstatus, PLUS les Kästen des semaines `weeks` qui référencent ce nom (retirés du plan et réécrits par planungRepository.writeWeek) et les fichiers/documents attachés archivés., DANGER NOMMÉ PAR LE FICHIER LUI-MÊME (commentaire l.1711-1735, S-150, défaut n°122) : « actif » se définit UNIQUEMENT par rapport aux semaines passées en `weeks` par l'appelant. L'incident mesuré en production : avec seulement 2 semaines chargées à l'écran, 215 VRAIS chantiers (Frankfurt Hbf, Mainz, Saarbrücken, Koblenz, Würzburg…) ont été classés « orphelins » et auraient été purgés, un seul des 215 noms étant un artefact de test. Le correctif posé (verwaisteBaustellenFinden, lecture seule, pour que l'écran montre la liste et son compte AVANT de demander le mot LÖSCHEN) rend l'ampleur VISIBLE à l'humain ; il ne change PAS la définition d'« actif », qui dépend toujours entièrement de ce que l'appelant passe comme `weeks`. (baustelleCascade.verwaisteBaustellendatenBereinigen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-27, monde jetable)",
+   "rezept": {
+    "schirm": "diagnose",
+    "ankerVorschlag": [
+     "master-baustellen-waisen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche baustelleCascade.verwaisteBaustellendatenBereinigen : ansicht « diagnose », chemin « Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen » ; ancre non trouvée dans le code : « master-baustellen-waisen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|master|master-baustellen-waisen"
    ],
@@ -207,7 +231,7 @@
   {
    "id": "2027-01-07|gf|passage-ecran-final|materialRepository.bewegungenLeeren#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:51",
+   "uhr": "2027-01-07T23:50",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -244,7 +268,8 @@
     {
      "profil": "gf",
      "schirm": "matverfolgung",
-     "anker": "material-journal-supprimer-ligne"
+     "anker": "material-journal-supprimer-ligne",
+     "ort": "QR-Verfolgung › Journal › Administrator-Werkzeuge › Material-Dashboard zurücksetzen"
     },
     {
      "profil": "gf",
@@ -272,6 +297,13 @@
     "spielbar": true
    },
    "text": "Bettina Rau : tout le tableau de bord Material remis à zéro : toutes les Bewegungen, toutes les Rückgaben et les décisions de Vorschläge (l'inventaire reste) (materialRepository.bewegungenLeeren), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-26, monde jetable)",
+   "rezept": {
+    "schirm": "matverfolgung",
+    "ankerVorschlag": [
+     "material-journal-supprimer-ligne"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungenLeeren : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › Administrator-Werkzeuge › Material-Dashboard zurücksetzen » ; ancre non trouvée dans le code : « material-journal-supprimer-ligne » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|material|material-journal-supprimer-ligne",
     "BE|gf|chefin-material-admin"
@@ -283,7 +315,7 @@
   {
    "id": "2027-01-07|gf|passage-ecran-final|notationRepository.regelnZuruecksetzen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:52",
+   "uhr": "2027-01-07T23:51",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -315,7 +347,8 @@
     {
      "profil": "gf",
      "schirm": "notation",
-     "anker": "notation"
+     "anker": "notation",
+     "ort": "Notation & Stellungnahme › ⚙ Bewertungsregeln › Auf Standard zurücksetzen"
     },
     {
      "profil": "gf",
@@ -343,6 +376,10 @@
     "spielbar": true
    },
    "text": "Bettina Rau : le barème de notation, remis au standard (regeln repasse à null) (notationRepository.regelnZuruecksetzen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-28, monde jetable)",
+   "rezept": {
+    "schirm": "notation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.regelnZuruecksetzen : ansicht « notation », chemin « Notation & Stellungnahme › ⚙ Bewertungsregeln › Auf Standard zurücksetzen »"
+   },
    "nach": [
     "2026-11-28|gf|passage|notationRepository.regelnZuruecksetzen#kontrolle"
    ]
@@ -350,7 +387,7 @@
   {
    "id": "2027-01-07|verwaltung|passage-ecran-final|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:53",
+   "uhr": "2027-01-07T23:52",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -414,7 +451,7 @@
   {
    "id": "2027-01-07|verwaltung|passage-ecran-final|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:54",
+   "uhr": "2027-01-07T23:53",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -474,7 +511,7 @@
   {
    "id": "2027-01-07|verwaltung|passage-ecran-final|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:55",
+   "uhr": "2027-01-07T23:54",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -498,8 +535,9 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Stammdaten › « × » — un départ (Austritt), cascade vers le Fuhrpark",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
+     "schirm": "Stammdaten",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
+     "ort": "Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark"
     },
     {
      "profil": "master",
@@ -527,6 +565,13 @@
     "spielbar": true
    },
    "text": "Petra Sommer : la cascade de l'Austritt vers le Fuhrpark : les périodes ouvertes du partant sont closes (motif « Mitarbeiter entfernt »), ses véhicules libérés (fuhrparkRepository.mitarbeiterEntfernt), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-26, monde jetable)",
+   "rezept": {
+    "schirm": "Stammdaten",
+    "ankerVorschlag": [
+     "verwaltung-stamm-mitarbeiter-entfernen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark » ; ancre non trouvée dans le code : « verwaltung-stamm-mitarbeiter-entfernen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
    ],
@@ -537,7 +582,7 @@
   {
    "id": "2027-01-07|verwaltung|passage-ecran-final|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:56",
+   "uhr": "2027-01-07T23:55",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -595,6 +640,12 @@
     "spielbar": true
    },
    "text": "Petra Sommer : les Ausgaben encore sorties au nom du partant, marquées austrittOffen (le stock ne bouge pas), une ligne de Verlauf par position et une cloche à la Materialverwaltung (materialRepository.mitarbeiterEntfernt), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-26, monde jetable)",
+   "rezept": {
+    "ankerVorschlag": [
+     "material-mitarbeiter-entfernt"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material » ; ancre non trouvée dans le code : « material-mitarbeiter-entfernt » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"
    ],
@@ -605,7 +656,7 @@
   {
    "id": "2027-01-07|verwaltung|passage-ecran-final|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:57",
+   "uhr": "2027-01-07T23:56",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -634,8 +685,9 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Stammdaten › × (un départ), cascade sans écran propre",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
+     "schirm": "Stammdaten",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
+     "ort": "Stammdaten › × (un départ), cascade sans écran propre"
     },
     {
      "profil": "master",
@@ -663,6 +715,13 @@
     "spielbar": true
    },
    "text": "Petra Sommer : toute Belegung ouverte (sans bis) d'un homme retiré est fermée à la date du départ, motif « Mitarbeiter entfernt » ; le lit est libéré (unterkunftRepository.mitarbeiterEntfernt), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-28, monde jetable)",
+   "rezept": {
+    "schirm": "Stammdaten",
+    "ankerVorschlag": [
+     "verwaltung-stamm-mitarbeiter-entfernen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre » ; ancre non trouvée dans le code : « verwaltung-stamm-mitarbeiter-entfernen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen",
     "BE|verwaltung|verwaltung-unterkunft-vertrag"
@@ -674,7 +733,7 @@
   {
    "id": "2027-01-07|verwaltung|passage-ecran-final|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:58",
+   "uhr": "2027-01-07T23:57",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -701,7 +760,8 @@
     {
      "profil": "verwaltung",
      "schirm": "stamm",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
+     "ort": "Stammdaten › × (Austritt)"
     },
     {
      "profil": "master",
@@ -729,11 +789,109 @@
     "spielbar": true
    },
    "text": "Petra Sommer : la cascade de départ (Austritt) d'un Mitarbeiter : ses documents archivés, ses Nachweise, Freigaben et Anträge fermés, véhicule, lit et matériel rendus par les portes voisines (verwaltungRepository.mitarbeiterEntfernt), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-12-07, monde jetable)",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "verwaltung-stamm-mitarbeiter-entfernen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) » ; ancre non trouvée dans le code : « verwaltung-stamm-mitarbeiter-entfernen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
    ],
    "nach": [
     "2026-12-07|verwaltung|passage|verwaltungRepository.mitarbeiterEntfernt#kontrolle"
+   ]
+  },
+  {
+   "id": "2027-01-07|einsatzleiter|passage-ecran-final|dateienRepository.baustelleArchivieren#kontrolle",
+   "tag": "2027-01-07",
+   "uhr": "2027-01-07T23:58",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.baustelleArchivieren (src/modules/dateien/repository.js:288)",
+   "tor": "dateienRepository.baustelleArchivieren",
+   "eingabe": {
+    "stuecke": [
+     {
+      "id": "foto:foto-{fileId de la photo du Kasten}",
+      "dateiId": "{fileId de la photo du Kasten}",
+      "name": "Absperrung_montiert.jpg",
+      "kategorie": "foto",
+      "bezug": "VT2609-B03 Karlsruhe",
+      "datum": "2026-11-27T08:30:00.000Z",
+      "wer": "Marek Wolf",
+      "herkunft": {
+       "view": "postfach",
+       "key": "23.11-29.11.26|2"
+      },
+      "quellKey": "23.11-29.11.26|2",
+      "entfalleneBaustelle": "VT2609-B03 Karlsruhe"
+     }
+    ],
+    "wer": "Marek Wolf",
+    "grund": "LAUF 4, essai : Baustelle entière supprimée, pièces archivées",
+    "drole": "einsatzleiter",
+    "am": "2026-11-28T16:00:00.000Z"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Wochenplan",
+     "anker": "objekt",
+     "ort": "Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer)"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "dokument_archiviert"
+    },
+    {
+     "profil": "einsatzleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "aucun avis de ce geste"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:dateienRepository.baustelleArchivieren"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "déjà joué au banc le 2026-11-28 (monde jetable) ; voir 2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf : les pièces d'une Baustelle supprimée : une entrée dans state:dateien_archiv (pièce entière, origine, motif) et le statut archiviert dans state:dateien_status (dateienRepository.baustelleArchivieren), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-28, monde jetable)",
+   "rezept": {
+    "schirm": "Wochenplan",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.baustelleArchivieren : ansicht « aucune », chemin « Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer) »"
+   },
+   "funktion": [
+    "BE|einsatzleiter|einsatzleiter-plan-baustelle-supprimer"
+   ],
+   "nach": [
+    "2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle"
    ]
   },
   {
@@ -771,7 +929,8 @@
     {
      "profil": "master",
      "schirm": "diagnose",
-     "anker": "master-backup-mois-reouvert"
+     "anker": "master-backup-mois-reouvert",
+     "ort": "Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen"
     },
     {
      "profil": "master",
@@ -805,6 +964,13 @@
     "spielbar": true
    },
    "text": "Wilfrid Nya : le retour de TOUTE l'application à l'instant d'une photo : chaque clé de la photo REMPLACE celle du magasin (une restauration ne fusionne pas), les semaines absentes de la photo sont retirées de plan:index, les blobs nés après elle partent avec leurs index, et les tranches du journal archivé que la photo ne nomme pas sont vidées (clause 480). Un instantané du présent est posé AVANT, pour que la restauration elle-même s'annule. (backup.backupWiederherstellen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-27, monde jetable)",
+   "rezept": {
+    "schirm": "diagnose",
+    "ankerVorschlag": [
+     "master-backup-mois-reouvert"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche backup.backupWiederherstellen : ansicht « diagnose », chemin « Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen » ; ancre non trouvée dans le code : « master-backup-mois-reouvert » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|master|master-backup-mois-reouvert"
    ],

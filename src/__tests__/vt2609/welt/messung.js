@@ -6,7 +6,7 @@
 //  les répartitions d'Unterkunft par Baustelle.
 // ============================================================
 import { sGet, MEM } from "../../../lib/storage.js";
-import { allEinsaetze } from "../../../lib/woche.js";
+import { allEinsaetze, weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, weekTagFor } from "../../../lib/dates.js";
 import { normFin, buildGeld } from "../../../lib/geld.js";
 import { planungRepository } from "../../../data/repositories/planung.js";
@@ -316,13 +316,27 @@ export async function jalonMessen(W, bis) {
     marge: s.marge, margeGenau: s.erloes ? E2((s.gewinn / s.erloes) * 100) : null, defizitaer: s.defizitaer, erloesFehlt: s.erloesFehlt };
 
   // La forme du monde ce jour-là, LUE dans les clefs que les portes ont écrites.
+  o.welt = await weltZaehlerMessen(W, bis);
+  return o;
+}
+
+/** 13.10.2026 · LAUF 4 — LES DIX-NEUF COMPTEURS DU MONDE, EN UNE SEULE DÉFINITION. Ils étaient
+ *  écrits dans `jalonMessen` et n'existaient donc qu'aux quatre jalons. La table quotidienne les
+ *  demande aussi ; les recopier aurait créé deux autorités sur les mêmes nombres, et c'est
+ *  exactement ce qui fait mentir un oracle le jour où l'une des deux bouge. Une définition, deux
+ *  appelants.
+ *
+ *  NOTE DE MÉTHODE : seuls les deux premiers compteurs filtrent par `bis`. Les dix-sept autres
+ *  comptent le dépôt ENTIER, et c'est juste parce que le monde reçu a été rejoué jusqu'à `bis` et
+ *  pas plus loin. Ils ne sont donc valables que sur un monde construit pour ce jour-là. */
+export async function weltZaehlerMessen(W, bis) {
   const fr = await sGet("state:fuelreq", {});
   const mat = await sGet("state:material", {});
   const bew = mat.bewegungen || [];
   const lohnabzuege = (fr.lohnabzuege || []).filter((l) => l.status === "bestaetigt");
   const vorschuesse = (W.sonstige || []).filter((a) => a.typ === "vorschuss");
   const nachTyp = (typ) => (W.antraege || []).filter((a) => a.typ === typ).length;
-  o.welt = {
+  return {
     schichten: W.einsaetze.filter((e) => isoLokal(e.date) <= bis).length,
     schichtenDurchgefuehrt: W.einsaetze.filter((e) => isoLokal(e.date) <= bis && e.durchgefuehrt).length,
     abwesenheiten: { krank: nachTyp("krank"), urlaub: nachTyp("urlaub") },
@@ -339,7 +353,6 @@ export async function jalonMessen(W, bis) {
     rechnungen: (W.fin.rechnungen || []).length,
     rechnungenSumme: E2((W.fin.rechnungen || []).reduce((t, r) => t + (+r.betrag || 0), 0)),
   };
-  return o;
 }
 
 // ============================================================
@@ -497,6 +510,151 @@ function wochenBeginn(woche) {
  *  complète, pas porte par porte (il a déjà choisi de ne rien resserrer avant le test).
  *
  *  Le monde ÉCRIT : l'appelant lui donne un monde jetable et le rebâtit après. */
+/** 13.10.2026 · LAUF 4 — LE JALON QUOTIDIEN COMPLET : les dix-neuf compteurs du monde, à chacun
+ *  des vingt et un jours (ordre de la coordination du 13.10, étage 1 étendu). L'oracle ne les
+ *  mesurait qu'à QUATRE dates, et l'étage précédent a prouvé sur deux compteurs qu'un total juste
+ *  au dernier jour peut être faux au milieu. Or chaque jour du Drehbuch lit un écran.
+ *
+ *  UN MONDE NEUF PAR JOUR, et c'est le seul moyen honnête. Dix-sept des dix-neuf compteurs lisent
+ *  le dépôt ENTIER : ils ne valent que sur un monde rejoué jusqu'à ce jour-là et pas plus loin.
+ *  Rejouer le calendrier par paliers sur un même monde aurait doublé les gestes non idempotents
+ *  (un mouvement de matériel, une facture) et le faux aurait été silencieux. Vingt et un mondes
+ *  coûtent une quarantaine de secondes, mesurées : c'est le prix d'une mesure qui ne mente pas.
+ *
+ *  Les compteurs eux-mêmes viennent de `weltZaehlerMessen`, la MÊME définition que les jalons
+ *  emploient : deux copies des mêmes nombres finiraient par diverger le jour où l'une bouge. */
+export async function tagesJalonMessen() {
+  const [a1, m1, j1] = DATENSATZ.periode.von.split("-").map(Number);
+  const tage = [];
+  for (let d = new Date(a1, m1 - 1, j1); isoLokal(d) <= DATENSATZ.periode.bis; d.setDate(d.getDate() + 1))
+    tage.push(isoLokal(d));
+  const out = { _: "Les dix-neuf compteurs du monde à CHACUN des vingt et un jours, chacun mesuré sur un monde neuf rejoué jusqu'à ce jour-là. Même définition que les jalons (weltZaehlerMessen). Ce que l'écran doit montrer le jour où le Drehbuch le lit, et non seulement en fin de fenêtre.",
+    von: DATENSATZ.periode.von, bis: DATENSATZ.periode.bis, tage: {} };
+  for (const iso of tage) out.tage[iso] = await weltZaehlerMessen(await mondeJusqua(iso), iso);
+
+  // L'invariant, le même que l'étage précédent : aucun compteur ne décroît d'un jour au suivant,
+  // et le dernier jour porte ce que le jalon du dernier jour porte. Un compteur qui décroîtrait
+  // dirait qu'un geste a été défait sans que le monde le sache, et c'est un rouge, pas un détail.
+  const plat = (x, p = "") => Object.entries(x).flatMap(([k, v]) =>
+    (v && typeof v === "object" && !Array.isArray(v)) ? plat(v, `${p}${k}.`) : [[`${p}${k}`, v]]);
+  const schluessel = plat(out.tage[tage[0]]).map(([k]) => k);
+  out.zaehler = schluessel;
+  out.ruecklaeufig = [];
+  for (let i = 1; i < tage.length; i++) {
+    const vor = Object.fromEntries(plat(out.tage[tage[i - 1]]));
+    const nach = Object.fromEntries(plat(out.tage[tage[i]]));
+    for (const k of schluessel)
+      if (Number(nach[k]) < Number(vor[k]))
+        out.ruecklaeufig.push({ zaehler: k, tag: tage[i], vorher: vor[k], nachher: nach[k] });
+  }
+  // Et le jour où chaque compteur bouge pour la première fois : c'est ce que la phase F cherche
+  // quand elle demande « à partir de quand l'écran doit-il montrer quelque chose ici ».
+  out.ersterTag = {};
+  for (const k of schluessel) {
+    const t = tage.find((iso) => Number(Object.fromEntries(plat(out.tage[iso]))[k]) > 0);
+    out.ersterTag[k] = t || null;
+  }
+  out.summe = Object.fromEntries(plat(out.tage[tage[tage.length - 1]]));
+  return out;
+}
+
+/** 13.10.2026 · LAUF 4 — LES COMPTEURS JOUR PAR JOUR DES SCHULUNGEN ET DES BÜROTAGE (étage 1 de
+ *  l'ordre du 13.10). L'oracle portait leurs TOTAUX au dernier jour (19 et 34) et ne disait pas ce
+ *  que l'écran doit montrer AU JOUR où chacun tombe. Un compteur juste en fin de fenêtre peut être
+ *  faux au milieu, et c'est au milieu que la phase F regarde : chaque jour du Drehbuch lit un écran.
+ *
+ *  Rien n'est joué : les deux dépôts sont lus et répartis par leur DATE. Aucun identifiant n'entre
+ *  dans la mesure — le Bürotag porte un uuid tiré, et un oracle ne porte pas un nombre qui n'est
+ *  pas un fait. Ce qui entre : le compte du jour, le cumul, les heures, et QUI est concerné. */
+export function tagesZaehlerMessen(W) {
+  const [a1, m1, j1] = DATENSATZ.periode.von.split("-").map(Number);
+  const tage = [];
+  for (let d = new Date(a1, m1 - 1, j1); isoLokal(d) <= DATENSATZ.periode.bis; d.setDate(d.getDate() + 1))
+    tage.push(isoLokal(d));
+  const amTag = (liste, iso) => liste.filter((x) => String(x.datum || "").slice(0, 10) === iso);
+  const out = { _: "Ce que les deux compteurs doivent montrer CHAQUE jour de la fenêtre : le compte du jour, le cumul depuis le premier jour, les heures, et les hommes concernés. Lecture pure des deux dépôts, répartis par leur date ; aucun identifiant tiré n'y entre.",
+    von: DATENSATZ.periode.von, bis: DATENSATZ.periode.bis, tage: {} };
+  const sch = W.schulungen || [], bur = W.buero || [];
+  let kSch = 0, kBur = 0, kBurStd = 0, kSchStd = 0;
+  for (const iso of tage) {
+    const s2 = amTag(sch, iso), b2 = amTag(bur, iso);
+    const sStd = s2.reduce((n, x) => n + (+x.stundenProTag || 0), 0);
+    const bStd = b2.reduce((n, x) => n + (+x.stunden || 0), 0);
+    kSch += s2.length; kBur += b2.length; kBurStd = E2(kBurStd + bStd); kSchStd = E2(kSchStd + sStd);
+    out.tage[iso] = {
+      schulungen: { neu: s2.length, kumuliert: kSch, stunden: E2(sStd), stundenKumuliert: kSchStd,
+        maIds: s2.map((x) => x.mitarbeiterId).sort(),
+        themen: [...new Set(s2.map((x) => x.thema))].sort() },
+      buero: { neu: b2.length, kumuliert: kBur, stunden: E2(bStd), stundenKumuliert: kBurStd,
+        maIds: b2.map((x) => x.maId).sort(),
+        geprueft: b2.filter((x) => x.geprueft).length },
+    };
+  }
+  // Les totaux, et la preuve que la répartition ne perd rien : la somme des jours égale le dépôt.
+  out.summe = { tage: tage.length,
+    schulungen: kSch, schulungenImDepot: sch.length, schulungStunden: kSchStd,
+    bueroTage: kBur, bueroTageImDepot: bur.length, bueroStunden: kBurStd,
+    ausserhalbDerPeriode: { schulungen: sch.length - kSch, buero: bur.length - kBur } };
+  out.jeMitarbeiter = Object.fromEntries(DATENSATZ.mitarbeiter.map((m) => [m.id, {
+    schulungen: sch.filter((x) => x.mitarbeiterId === m.id).length,
+    bueroTage: bur.filter((x) => x.maId === m.id).length,
+    bueroStunden: E2(bur.filter((x) => x.maId === m.id).reduce((n, x) => n + (+x.stunden || 0), 0)) }]));
+  return out;
+}
+
+/** 13.10.2026 · LAUF 4 — LA SEMAINE DE 2027, CE QU'ELLE CONTIENT ET LA PREUVE DE SON ZÉRO EURO
+ *  (étage 2 de l'ordre du 13.10). C'est la garde de la décision que Wilfrid a confirmée : le
+ *  nouvel Auftrag se PLANIFIE dans la fenêtre et se TRAVAILLE en 2027. L'oracle disait que le plan
+ *  existe ; il ne disait pas ce qu'il contient, ni pourquoi pas un euro de 2026 ne bouge.
+ *
+ *  Le zéro tient par TROIS causes indépendantes, et c'est ce qui le rend solide : la troisième ne
+ *  dépend même pas de la date. Si l'une tombe, les autres parlent encore, et la mesure dit laquelle.
+ *  Lecture pure : rien n'est joué, rien n'est écrit. */
+export async function woche2027Messen(W) {
+  const a = DATENSATZ.woche3.auftrag;
+  const tag = weekTagFor(new Date(...a.leistungszeitraum.von.split("-").map((x, i) => (i === 1 ? +x - 1 : +x))));
+  const w = await planungRepository.readWeek(tag);
+  const eins = w ? weekEinsaetze(w) : [];
+  const idVonName = new Map(W.sd.mitarbeiter.map((m) => [m.name, m.id]));
+  const je = {};
+  for (const e of eins) {
+    const k = `${idVonName.get(e.name) || e.name}|${e.funktion}`;
+    je[k] = (je[k] || 0) + 1;
+  }
+  // ① LE PLAN : ce que la semaine contient, lu par la fonction de l'écran (`weekEinsaetze`).
+  const inhalt = { woche: tag, existiert: !!w, kaesten: ((w || {}).blocks || []).length,
+    schichten: eins.length, jeMannUndFunktion: je,
+    maenner: [...new Set(eins.map((e) => idVonName.get(e.name) || e.name))].sort(),
+    zeiten: [...new Set(eins.map((e) => `${e.von}-${e.bis}`))],
+    nettoMinuten: eins.reduce((n, e) => n + (+e.net || 0), 0),
+    bestaetigt: eins.filter((e) => e.gm && e.gm !== e.name).length,
+    durchgefuehrt: eins.filter((e) => e.durchgefuehrt).length,
+    baustellen: [...new Set(eins.map((e) => e.baustelle))] };
+
+  // ② LE ZÉRO, par trois causes que l'on peut perdre séparément.
+  const janvier = await lohnMonat(W, `${a.leistungszeitraum.von.slice(0, 4)}-01`);
+  const nullEuro = {
+    // a) L'ÉTAT : ces Schichten sont PLANIFIÉES, pas constatées. Demandé au moteur de paie pour
+    //    janvier 2027 lui-même, il ne rend aucune ligne : le zéro ne vient donc pas de la date.
+    ausDemZustand: { monat: `${a.leistungszeitraum.von.slice(0, 4)}-01`,
+      zeilen: (janvier.rows || []).length, brutto: E2((janvier.summe || {}).brutto),
+      regel: "une ligne de paie naît d'un Einsatz CONSTATÉ : ces vingt Schichten ne sont ni confirmées ni constatées" },
+    // b) LE MOIS : le lauf n'a que deux mois de paie, et janvier 2027 n'en est pas.
+    ausDemMonat: { monateDesLaufs: MONATE,
+      januarImLauf: MONATE.includes(`${a.leistungszeitraum.von.slice(0, 4)}-01`) },
+    // c) L'ANNÉE : les vingt Einsätze SONT dans la matière de la Statistik, et la Rentabilität ne
+    //    les voit pas : son ancre est le dernier jour du lauf, donc l'année 2026.
+    ausDemJahr: { einsaetzeInDerMaterie: (W.geld.all || []).filter((e) => String(e.date || "").includes("2027")).length,
+      zeilenDerRentabilitaet: ((W.rent || {}).zeilen || []).length,
+      baustellenDerRentabilitaet: ((W.rent || {}).zeilen || []).map((z) => z.baustelle).sort(),
+      neueBaustelleHatZeile: ((W.rent || {}).zeilen || []).some((z) => z.baustelle === a.name) },
+  };
+  return { _: "La semaine de 2027 du nouvel Auftrag : son contenu lu dans la planification, et la preuve que pas un euro de 2026 n'en vient. Le zéro tient par l'ÉTAT des Schichten (planifiées, pas constatées), par le MOIS (janvier 2027 n'est pas un mois de paie du lauf) et par l'ANNÉE (l'ancre de la Rentabilität est le dernier jour du lauf). Lecture pure.",
+    auftrag: { key: a.key, name: a.name, anr: a.anr, budget: a.projekt.budget,
+      leistungszeitraum: a.leistungszeitraum, team: a.team },
+    inhalt, nullEuro };
+}
+
 export async function verriegelungFamilieMessen(W) {
   // Les semaines sont celles QUE LE MONDE PORTE (`planungRepository.listWeeks` en rend quatre) :
   // une semaine inventée ferait refuser la sonde avant la porte, et ce refus ne prouverait rien.

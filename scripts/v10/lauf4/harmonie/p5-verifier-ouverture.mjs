@@ -55,6 +55,18 @@ const TAG = arg("--tag", "2026-11-26");
 // l'heure reste réglable à part pour que rien ne soit confondu.
 const UHR = arg("--uhr", TAG);
 const SEULEMENT = (arg("--seulement", "") || "").split(",").filter(Boolean);
+// Comment le serveur a été lancé : la note DOIT le porter. Jamais
+// `preview_start` par NOM, qui lit le launch.json du checkout principal.
+const SERVEUR = arg("--serveur", "kopie.mjs servieren sur la copie figee du J0 (lauf4-dist-B5qs7fIN), empreintes relues avant de servir ; aucun preview_start, aucun Vite");
+const QUAND_MEME = arg("--quand-meme", null);
+// L ENTREE ATTENDUE prouve l IDENTITE du paquet servi, la ou les marqueurs ne
+// disent que la lignee : deux branches nees du meme socle portent les memes
+// litteraux. Une fenetre qui sert son PROPRE build frais la nomme (le nom du
+// morceau d entree porte l empreinte de son contenu) et le serveur ne peut plus
+// lui glisser un autre paquet.
+const ATTENDU_ENTREE = arg("--attendu-entree", null);
+const MALGRE_LE_MONTAGE = arg("--malgre-le-montage", null);
+const REFERENCE = arg("--reference", "C:/Users/wilfr/josan-app");
 const ECRIRE = process.argv.includes("--ecrire");
 const FICHIER = join(W, "docs/AUTOPILOT/VT2609/LAUF-4/P5-A-OUVRIR.json");
 const ETATS = "C:/Users/wilfr/JosanV10/lauf4-state";
@@ -85,11 +97,118 @@ let aVerifier = (d.schirme || []).filter((s) => s.ouverture && s.ouverture.hote)
 if (SEULEMENT.length) aVerifier = aVerifier.filter((s) => SEULEMENT.includes(s.id));
 console.log(`### PROUVER L OUVERTURE · ${aVerifier.length} P5 · profil ${PROFIL} · semaine du ${TAG} · horloge au ${UHR} · ${BASE}\n`);
 
+// ------------------------------------------------------------
+//  AVANT TOUTE MESURE : DATER LE PAQUET QUE CE SERVEUR SERT.
+//
+//  Le vérificateur d'avant-fonte classe NON VÉRIFIABLE toute preuve dont la
+//  note ne porte pas comment le serveur a été lancé ET le marqueur relevé
+//  AVANT la mesure, avec son compte. Ce n'est pas une formalité : le piège du
+//  13.10 a servi l'app de l'arbre principal (4fb68befc, 2 082 commits de
+//  retard) à une fenêtre qui croyait mesurer la sienne. Une mesure sur un
+//  paquet non daté ne prouve rien, donc on refuse de la faire.
+//
+//  `--serveur` dit comment le serveur a été lancé, et la note le porte. Aucun
+//  `preview_start` par NOM : il lit le launch.json du checkout principal.
+// ------------------------------------------------------------
+const { datierLeServi } = await import("./paquet-servi.mjs");
+const paquet = await datierLeServi(BASE, { reference: REFERENCE, attenduEntree: ATTENDU_ENTREE });
+console.log(`-- le paquet servi, relevé AVANT de mesurer --`);
+if (paquet.grund) { console.error("  ✗ " + paquet.grund); process.exit(1); }
+console.log(`   entree ${paquet.entree} · ${paquet.fichiers.length} fichiers lus, ${Math.round(paquet.octets / 1024)} Ko`);
+console.log(`   marqueurs vus ${paquet.vus.length}/${paquet.marqueurs.length}${paquet.vus.length ? " : " + paquet.vus.join(", ") : ""}`);
+console.log(`   ${paquet.verdict}`);
+console.log(`   serveur : ${SERVEUR}\n`);
+if (!paquet.ok && !QUAND_MEME) {
+  console.error("REFUS : le paquet servi ne porte aucun marqueur de cet arbre. Une preuve faite ici serait classee NON VERIFIABLE.");
+  console.error("Lance le serveur sur TON arbre (kopie.mjs servieren --kopie <copie figee>, ou Vite par URL dans ton arbre — jamais preview_start par NOM),");
+  console.error("ou passe --quand-meme \"<motif>\" si tu mesures sciemment un autre paquet, et le motif voyagera avec la preuve.");
+  process.exit(1);
+}
+
 /** Les ancres propres du panneau presentes dans la page, en un aller-retour. */
 const siennes = (page, liste) => page.evaluate((l) => {
   const toutes = new Set([...document.querySelectorAll("[data-anker]")].map((e) => e.getAttribute("data-anker")));
   return l.filter((a) => toutes.has(a));
 }, liste);
+
+/**
+ * LES NOMS QUI DISENT UN ACTE. Une porte s'ouvre, elle n'exécute pas. Un nom de
+ * cette famille est refusé au clic, et le refus porte son motif.
+ */
+const EXECUTION = /(^|[.\-])(ja|nein|ausfuehren|senden|speichern|anlegen|loeschen|bestaetigen|abrechnen|melden|freigeben|buchen|absenden|starten|uebertragen|zuordnen|erfassen|abschliessen)($|[.\-])/i;
+
+/**
+ * UN VOILE MODAL MANGE LES CLICS. `.modal-bg` couvre la page et intercepte
+ * tout : le menu devient inatteignable tant qu'il est ouvert. Une ancre lue
+ * « absente » sous un voile n'est pas absente, elle est couverte — et c'est ce
+ * qui a tué la première passe de la fenêtre des lectures.
+ */
+const voileOuvert = (page) => page.evaluate(() => {
+  const v = [...document.querySelectorAll(".modal-bg, .phc-voile")].filter((e) => e.getClientRects().length > 0);
+  if (!v.length) return { ouvert: false, quoi: null };
+  const e = v[0];
+  return { ouvert: true, quoi: `${e.className || e.tagName} · ${v.length} voile(s)`, aUnX: !!e.querySelector(".m-x") || !!document.querySelector(".modal .m-x") };
+});
+
+/**
+ * Le refermer par SON « × » — `setAnsicht(null)` côté app, un pur fermer qui
+ * n'écrit rien (DatencenterView.jsx:740) — et jamais en cliquant le fond : sur
+ * certains modals le fond ferme, sur d'autres il ne fait rien, et un geste qui
+ * marche parfois n'est pas un geste. Échap en second recours, et on VÉRIFIE
+ * que le voile est parti au lieu de le supposer.
+ */
+const fermerLeVoile = async (page) => {
+  let v = await voileOuvert(page);
+  if (!v.ouvert) return { ferme: true, comment: "aucun voile" };
+  const x = page.locator(".modal .m-x, .modal-bg .m-x").first();
+  if (await x.count().catch(() => 0)) {
+    await x.click({ timeout: 3000 }).catch(() => {});
+    await page.waitForTimeout(700);
+    v = await voileOuvert(page);
+    if (!v.ouvert) return { ferme: true, comment: "par son « × » (un pur fermer, il n ecrit rien)" };
+  }
+  await page.keyboard.press("Escape").catch(() => {});
+  await page.waitForTimeout(700);
+  v = await voileOuvert(page);
+  if (!v.ouvert) return { ferme: true, comment: "par Echap" };
+  // ON NE LE REFERME PAS DE FORCE, ET CE N'EST PAS GRAVE.
+  //
+  // SIX voiles n'ont NI croix NI Échap — recensés mécaniquement sur les 2 160
+  // ancres du dépôt, tous dans la coquille et au même code à la virgule :
+  // `plan.import-vorschau`, `plan.schicht-detail`, `kette.fenster`,
+  // `wochenplan.soll-bogen`, `wochenplan.schichten-bogen`,
+  // `wochenplan.duplizieren-bogen`. Pour eux l'ancre à CONSTATER et la poignée
+  // de SORTIE seraient le MÊME élément, donc le clic sur le fond refermerait ce
+  // qu'on vient de constater. Un « × » qu'on n'a pas ne se remplace pas par un
+  // fond qu'on s'est interdit.
+  //
+  // Et il n'y a rien à forcer : on quitte l'écran par `seite.navigieren`, qui
+  // appelle le `go` de l'app DANS la page (`page.evaluate`, seite.mjs:646) et
+  // non par un clic. Un voile n'intercepte que les CLICS : il ne peut pas
+  // empêcher ce départ. Le voile est donc relevé, nommé, et laissé tel quel.
+  return { ferme: false, laisse_tel_quel: true, comment: `voile LAISSE OUVERT a dessein (${v.quoi}) : ni croix « × » ni Echap, et son fond serait l ancre meme qu on vient de constater. On quitte par l adresse (le go de l app, pas un clic), qu un voile n intercepte pas.` };
+};
+
+/**
+ * LES ÉCRANS QUI ÉCRIVENT SANS AUCUN CLIC. Une garde par liste de verbes ne les
+ * rattrape pas : il n'y a pas de bouton du tout, l'écriture part d'un
+ * `useEffect` au montage. Relevé de la fenêtre de la porte 3 :
+ * `KontrolleVorbereiten` appelle `Promise.resolve(onVorbereiten({…}, {…,
+ * nachfuehrung: true}))` au montage. La seule garde qui tienne est
+ * `vorbereitung.refus` : ouvrir la Kontrolle SANS jour visé rend le refus
+ * `kein_tag` et l'effet sort.
+ *
+ * Tant que cette condition de sûreté n'a pas été PROUVÉE à l'écran, le
+ * vérificateur s'abstient et le DIT. Une abstention mesurée vaut mieux qu'une
+ * écriture faite en voulant « juste regarder ».
+ */
+const ECRIT_AU_MONTAGE = {
+  "kontrolle-vorbereiten": {
+    preuve: "KontrolleVorbereiten : un useEffect appelle onVorbereiten(...) au montage, sans clic",
+    surete: "ouvrir la Kontrolle SANS jour vise (vorbereitung.refus = kein_tag, l effet sort). Donc JAMAIS depuis une Schicht, qui passe un tag, sur une AKTE portant deja un Kontrollbogen.",
+    etat: "condition de surete NON encore prouvee a l ecran",
+  },
+};
 
 /** De quoi dire si l hote a rendu quelque chose, ou s il est vide. */
 const etatDeLHote = (page) => page.evaluate(() => ({
@@ -125,6 +244,16 @@ try {
   if (!pose.ok) throw new Error("la maison ne se pose pas : " + pose.grund);
 
   for (const s of aVerifier) {
+    // Un ecran qui ecrit AU MONTAGE ne s ouvre pas « pour voir ».
+    const montage = ECRIT_AU_MONTAGE[s.id];
+    if (montage && !MALGRE_LE_MONTAGE) {
+      s.ouverture.mesuree_a_l_ecran = false;
+      s.ouverture.cause_si_echec = `ABSTENTION : cet ecran ECRIT AU MONTAGE, sans aucun clic (${montage.preuve}). Condition de surete : ${montage.surete} — ${montage.etat}. Le vérificateur ne l ouvre pas tant qu elle n est pas prouvee ; passe --malgre-le-montage "<motif>" pour le faire sciemment, et le motif voyagera avec la preuve.`;
+      s.ouverture.ecrit_au_montage = montage;
+      compte.abstention_ecriture_au_montage = (compte.abstention_ecriture_au_montage || 0) + 1;
+      console.log(`  ⊘ ${s.id.padEnd(28)} ABSTENTION : ecrit au montage, sans clic — condition de surete non prouvee`);
+      continue;
+    }
     const essais = s.ouverture.portes && s.ouverture.portes.length
       ? s.ouverture.portes
       : [{ sicht: s.ouverture.hote, anker: s.ouverture.anker_alle || [s.ouverture.anker], weg: s.ouverture.chemin }];
@@ -140,9 +269,15 @@ try {
         journal.push({ porte: i + 1, hote, echec: `l hote n est pas au menu de ${PROFIL}` });
         continue;
       }
+      // AVANT D'ARRIVER : refermer ce qu'un essai précédent a pu laisser
+      // ouvert. Un voile survit à une tentative de navigation — il intercepte
+      // jusqu'au clic du menu — et le relevé « avant » se ferait alors sous
+      // lui, donc faux dès la première mesure.
+      const voileAvant = await fermerLeVoile(page);
       await seite.navigieren(page, adr.pfad).catch(() => {});
       await page.waitForTimeout(2200);
       await page.evaluate(() => { for (const x of document.querySelectorAll("details:not([open])")) x.open = true; });
+      const voileALArrivee = await voileOuvert(page);
       const avant = await etatDeLHote(page);
       const avantSiennes = propres.length ? await siennes(page, propres) : [];
 
@@ -168,12 +303,63 @@ try {
       // LA CHAÎNE : les ancres de la porte, dans l ordre, chacune si elle est la.
       const pas = [];
       for (const a of porte.anker || []) {
+        // UN BOUTON D'EXÉCUTION N'EST PAS UNE PORTE. Le cliquer écrirait dans
+        // le monde, et la preuve deviendrait un ACTE. Relevé de la fenêtre des
+        // lectures : sur `assistent.befehl` l'ordre sort COMPLET, donc
+        // `assistent.befehl.ja` est né et ACTIF, à portée de clic. Aucune de
+        // mes 52 ancres de porte ne porte un tel nom aujourd'hui — la garde
+        // existe pour que cela reste vrai demain, et parce qu'un garde doit
+        // être écrit comme s'il était le processus.
+        if (EXECUTION.test(a)) {
+          pas.push({ anker: a, fait: false, pourquoi: "REFUS : ce nom est celui d un bouton d EXECUTION, pas d une porte. Le cliquer ecrirait dans le monde." });
+          continue;
+        }
+        const voile = await voileOuvert(page);
         const loc = page.locator(seite.ankerSelektor(a));
         const n = await loc.count().catch(() => 0);
-        if (!n) { pas.push({ anker: a, fait: false, pourquoi: "absente de l hote" }); continue; }
+        if (!n) {
+          // TROIS ÉTATS QU'IL NE FAUT PAS MÉLANGER, et je m'étais trompé sur le
+          // premier. `count()` compte la PRÉSENCE DANS LE DOM, pas la
+          // visibilité : un voile ne peut donc JAMAIS faire lire « absente »
+          // une ancre présente — il n'intercepte que les CLICS. Mon message
+          // précédent le laissait croire, et c'était faux.
+          //   ABSENTE_DU_DOM   hors du DOM alors que la source la veut : defaut
+          //   COUVERTE         dans le DOM, clics interceptes par un voile
+          //   PAS_ENCORE_NEE   condition de montage non remplie — et ce n est
+          //                    PAS un defaut : c est la moitie utile de la
+          //                    preuve, puisqu elle montre que l ancre nait du
+          //                    geste au lieu de dormir dans la page.
+          pas.push({ anker: a, fait: false, etat: "ABSENTE_DU_DOM", pourquoi: "absente DU DOM sur cet hote. Un voile n y est pour rien : le compte porte sur la presence dans le DOM, pas sur la visibilite. Soit la source ne la monte pas ici, soit sa condition de montage n est pas remplie — « pas encore nee » n est pas un defaut." });
+          continue;
+        }
+        // CE QU'EST L'ANCRE DÉCIDE S'ON LA CLIQUE. `plan.import-vorschau` est
+        // porté par le `div.modal-bg` lui-même (App.jsx:3185), et son onClick
+        // FERME quand on touche le fond : cliquer là refermerait le panneau
+        // qu'on veut ouvrir. Une ancre qui n'est pas un contrôle est le
+        // panneau, pas le geste — sa seule présence vaut constat.
+        const quoi = await loc.first().evaluate((e) => ({
+          balise: e.tagName.toLowerCase(),
+          role: e.getAttribute("role") || null,
+          classes: e.className || "",
+          controle: !!e.closest("button,a,[role=button],summary,input,select,label") || ["button", "a", "summary", "input", "select"].includes(e.tagName.toLowerCase()),
+          voile: /\bmodal-bg\b/.test(e.className || ""),
+        })).catch(() => null);
+        if (quoi && !quoi.controle) {
+          pas.push({ anker: a, fait: false, quoi, pourquoi: quoi.voile
+            ? `NON CLIQUEE a dessein : l ancre est portee par le FOND du modal (.modal-bg), dont le onClick FERME le panneau quand on touche le fond. Sa presence dit que le panneau est la ; la cliquer le refermerait.`
+            : `NON CLIQUEE a dessein : <${quoi.balise}> n est pas un controle (ni bouton, ni lien, ni champ). C est le panneau, pas le geste — sa presence vaut constat.` });
+          continue;
+        }
         const ok = await loc.first().click({ timeout: 4000 }).then(() => true).catch(() => false);
         await page.waitForTimeout(1200);
-        pas.push({ anker: a, fait: ok, pourquoi: ok ? "cliquee" : "presente mais le clic n a pas pris" });
+        const voileApres = ok ? { ouvert: false } : await voileOuvert(page);
+        // C'EST ICI QUE LE VOILE COMPTE, et nulle part ailleurs : il bloque le
+        // CLIC. La première passe de la fenêtre des lectures est morte sur un
+        // clic bloqué, pas sur un compte nul.
+        pas.push({ anker: a, fait: ok, quoi, etat: ok ? "CLIQUEE" : voileApres.ouvert ? "COUVERTE" : "PRESENTE_CLIC_SANS_EFFET",
+          pourquoi: ok ? "cliquee"
+            : voileApres.ouvert ? `COUVERTE : elle est bien dans le DOM, mais un voile modal est ouvert (${voileApres.quoi}) et il intercepte les clics. La cause est le voile, pas l ancre.`
+            : "presente dans le DOM, mais le clic n a pas pris (ni voile ouvert : autre cause)" });
       }
       const apres = await etatDeLHote(page);
       const apresSiennes = propres.length ? await siennes(page, propres) : [];
@@ -197,7 +383,12 @@ try {
         porte: i + 1, hote, chemin: porte.weg || null, pas,
         hote_rendu: { elements: avant.elements, ancres: avant.ancres, texte: avant.texte, lignes_du_plan: avant.lignesDuPlan, wird_geladen: avant.wirdGeladen },
         ancres_propres_avant: avantSiennes, ancres_propres_apres: apresSiennes, nouvelles,
+        // Les ancres propres ABSENTES avant le geste sont « PAS ENCORE NEES »,
+        // et c est l etat ATTENDU : c est justement leur naissance au geste qui
+        // prouve l ouverture. Une absence attendue n est pas un defaut.
+        pas_encore_nees: propres.filter((a) => !avantSiennes.includes(a)),
         adresse: aNavigue ? `${avant.chemin} → ${apres.chemin}` : avant.chemin,
+        voile: { avant_d_arriver: voileAvant, a_l_arrivee: voileALArrivee.ouvert ? voileALArrivee.quoi : null },
         critere: propres.length ? "une ancre PROPRE du panneau (nommee par le registre) apparait" : "AUCUNE ancre propre au registre : critere faible, le DOM grandit",
         forme,
         verdict: forme === "OUVERT_PAR_NAVIGATION" ? `OUVERT par NAVIGATION : ${avant.chemin} → ${apres.chemin}, et l arrivee porte ${nouvelles.join(", ")}`
@@ -227,6 +418,8 @@ try {
     compte[cle] = (compte[cle] || 0) + 1;
     console.log(`  ${gagne != null ? "✔" : "✗"} ${s.id.padEnd(28)} ${gagne != null ? String(dernier.forme).padEnd(22) + " porte " + gagne + " : " + (dernier.nouvelles.length ? dernier.nouvelles : dernier.ancres_propres_avant).join(", ") : String(s.ouverture.cause_si_echec).slice(0, 84)}`);
 
+    // On referme AVANT de repartir : une navigation ne traverse pas un voile.
+    s.ouverture.voile_a_la_sortie = await fermerLeVoile(page);
     await seite.navigieren(page, "/").catch(() => {});
     await page.waitForTimeout(800);
   }
@@ -234,6 +427,21 @@ try {
   if (nav) await nav.close();
   console.log("\nBILAN : " + JSON.stringify(compte));
   const mes = (d.schirme || []).filter((s) => s.ouverture && s.ouverture.mesuree_a_l_ecran).length;
-  d.porte_3 = { ...(d.porte_3 || {}), mesurees_a_l_ecran: mes, verifie_le: new Date().toISOString().slice(0, 10), verifie_sur: BASE, profil_du_verificateur: PROFIL, semaine_du_verificateur: TAG, horloge_du_verificateur: UHR };
+  // LA PREUVE PORTE SA PROVENANCE, sinon elle est NON VERIFIABLE : comment le
+  // serveur a ete lance, et le marqueur releve AVANT la mesure avec son compte.
+  d.porte_3 = {
+    ...(d.porte_3 || {}), mesurees_a_l_ecran: mes, verifie_le: new Date().toISOString().slice(0, 10), verifie_sur: BASE,
+    profil_du_verificateur: PROFIL, semaine_du_verificateur: TAG, horloge_du_verificateur: UHR,
+    paquet_servi: paquet ? {
+      serveur_lance_comment: SERVEUR,
+      entree: paquet.entree, entree_servie: paquet.entree_servie, entree_attendue: ATTENDU_ENTREE,
+      identite: paquet.identite, identite_ok: paquet.identite_ok,
+      arbre_de_reference: paquet.reference,
+      marqueurs_releves_avant_la_mesure: { vus: paquet.vus, sur: paquet.marqueurs.length, manquants: paquet.manquants, utilisables: paquet.marqueurs_utilisables },
+      fichiers_lus: paquet.fichiers.length, octets_lus: paquet.octets,
+      verdict: paquet.verdict, releve_le: paquet.releve_le,
+      mesure_quand_meme: QUAND_MEME || null,
+    } : null,
+  };
   if (ECRIRE) { writeFileSync(FICHIER, JSON.stringify(d, null, 1) + "\n", "utf8"); console.log("P5-A-OUVRIR.json reecrit · ouvertures PROUVEES : " + mes); }
 }

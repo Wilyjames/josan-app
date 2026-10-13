@@ -28,7 +28,7 @@ import { sSet } from "../../../lib/storage.js";
 import { lohnRepository } from "../../../modules/lohn/repository.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2,
-  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen } from "./messung.js";
+  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen, tagesZaehlerMessen, tagesJalonMessen } from "./messung.js";
 
 const MODUS = process.env.ORAKEL_ABLEITEN || "";
 const ORAKEL_PFAD = fileURLToPath(new URL("./orakel.json", import.meta.url));
@@ -544,6 +544,90 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(wg["2027-01-06"].monate[MONATE[MONATE.length - 1]]).toBe(true);
     expect(wg["2027-01-07"].ergebnis, "le verrou du mois refuse la reprise de la Freigabe").toBe("refusé");
     expect(wg["2027-01-07"].motif).toMatch(/geschlossen/);
+
+    // 13.10.2026 · LAUF 4 — LE JALON QUOTIDIEN COMPLET : les dix-neuf compteurs du monde à chacun
+    // des vingt et un jours, un monde neuf par jour. L'oracle ne les mesurait qu'à quatre dates, et
+    // l'étage des Schulungen a prouvé sur deux compteurs qu'un total juste au dernier jour peut
+    // être faux au milieu. Chaque jour du Drehbuch lit un écran : il lui faut son jour, pas la fin.
+    o.tagesJalon = await tagesJalonMessen();
+    const tj = o.tagesJalon;
+    expect(Object.keys(tj.tage).length, "les vingt et un jours").toBe(21);
+    expect(tj.zaehler.length, "les dix-neuf compteurs du bloc welt").toBe(19);
+    // ① Aucun compteur ne décroît : un recul dirait qu'un geste a été défait sans que le monde le
+    //    sache, et ce serait un rouge, pas un détail.
+    expect(tj.ruecklaeufig, "aucun compteur ne décroît d'un jour au suivant").toEqual([]);
+    // ② LA GARDE QUI VAUT TOUT : chacun des quatre jalons déjà dérivés doit se retrouver à
+    //    l'identique dans la table quotidienne. Les deux mesures passent par la même définition
+    //    (`weltZaehlerMessen`) mais sur des mondes construits séparément : si un seul nombre
+    //    diffère, c'est que la construction du monde n'est pas reproductible, et plus rien de cet
+    //    oracle ne vaut. C'est le contrôle le plus sévère que je puisse poser sur mon propre outil.
+    for (const j of JALONS) expect(tj.tage[j], `le jalon du ${j} se retrouve dans la table quotidienne`)
+      .toEqual(o.jalons[j].welt);
+    // ③ Le premier jour où chaque compteur bouge : ce que la phase F cherche quand elle demande à
+    //    partir de quand l'écran doit montrer quelque chose. Trois valent d'être nommés ici.
+    expect(tj.ersterTag["vorschuesse.beantragt"], "les avances ne bougent qu'au 09.12").toBe("2026-12-09");
+    expect(tj.ersterTag["material.verluste"], "les pertes de matériel qu'au 03.12").toBe("2026-12-03");
+    expect(tj.ersterTag["abwesenheiten.urlaub"], "et le premier Urlaub au 30.11").toBe("2026-11-30");
+    expect(Object.values(tj.ersterTag).every(Boolean), "chaque compteur bouge au moins une fois dans la fenêtre").toBe(true);
+    // Et `summe` est bien le dernier jour APLATI : comparé au jalon du dernier jour, aplati pareil.
+    const aplatir = (x, p = "") => Object.entries(x).flatMap(([k, v]) =>
+      (v && typeof v === "object" && !Array.isArray(v)) ? aplatir(v, `${p}${k}.`) : [[`${p}${k}`, v]]);
+    expect(tj.summe, "le résumé de la table est le jalon du dernier jour, aplati")
+      .toEqual(Object.fromEntries(aplatir(o.jalons[DATENSATZ.periode.bis].welt)));
+
+    // 13.10.2026 · LAUF 4 — LES COMPTEURS JOUR PAR JOUR (étage 1). L'oracle portait les totaux du
+    // dernier jour, 19 Schulungen et 34 Bürotage, et ne disait pas ce que l'écran doit montrer AU
+    // JOUR où chacun tombe. Un compteur juste en fin de fenêtre peut être faux au milieu, et c'est
+    // au milieu que la phase F regarde : chaque jour du Drehbuch lit un écran.
+    o.tagesZaehler = tagesZaehlerMessen(W);
+    const tz = o.tagesZaehler;
+    expect(tz.summe.tage, "les vingt et un jours de la fenêtre").toBe(21);
+    // L'invariant qui vaut la mesure : répartir par date ne doit RIEN perdre ni rien inventer.
+    expect(tz.summe.schulungen, "la somme des jours égale le dépôt des Schulungen").toBe(tz.summe.schulungenImDepot);
+    expect(tz.summe.bueroTage, "la somme des jours égale le dépôt des Bürotage").toBe(tz.summe.bueroTageImDepot);
+    expect(tz.summe.ausserhalbDerPeriode, "et rien ne tombe hors de la fenêtre").toEqual({ schulungen: 0, buero: 0 });
+    // Les deux totaux que l'oracle portait déjà, lus là où ils sont écrits : le jalon du dernier
+    // jour les porte tous les deux (`o.welt` ne compte que les Bürotage).
+    const jBis = o.jalons[DATENSATZ.periode.bis].welt;
+    expect([tz.summe.schulungen, tz.summe.bueroTage], "la répartition par jour retombe sur le jalon du 16.12")
+      .toEqual([jBis.schulungen, jBis.bueroTage]);
+    expect(tz.summe.bueroTage, "et sur le compteur de la section welt").toBe(o.welt.bueroTage);
+    expect([tz.summe.schulungStunden, tz.summe.bueroStunden], "et leurs heures, mesurées").toEqual([152, 136]);
+    // Le cumul ne décroît jamais, et le dernier jour porte le total : sans cela un jalon mentirait.
+    let vorSch = 0, vorBur = 0;
+    for (const [iso, x] of Object.entries(tz.tage)) {
+      expect(x.schulungen.kumuliert >= vorSch, `${iso} : le cumul des Schulungen ne décroît pas`).toBe(true);
+      expect(x.buero.kumuliert >= vorBur, `${iso} : le cumul des Bürotage ne décroît pas`).toBe(true);
+      vorSch = x.schulungen.kumuliert; vorBur = x.buero.kumuliert;
+    }
+    expect([vorSch, vorBur], "le dernier jour porte les totaux").toEqual([tz.summe.schulungen, tz.summe.bueroTage]);
+    // Ce que le milieu de la fenêtre doit montrer, et que le total du dernier jour ne dit pas : au
+    // 30.11 aucune Schulung n'a encore eu lieu, alors que la fenêtre en comptera dix-neuf.
+    expect(tz.tage["2026-11-30"].schulungen.kumuliert, "au 30.11 l'écran doit montrer zéro Schulung").toBe(0);
+    expect(tz.tage["2026-11-30"].buero.kumuliert, "et quinze Bürotage").toBe(15);
+
+    // 13.10.2026 · LAUF 4 — LA SEMAINE DE 2027 ET SON ZÉRO EURO (étage 2). Garde de la décision
+    // que Wilfrid a confirmée : le nouvel Auftrag se planifie dans la fenêtre, se travaille en 2027.
+    o.woche2027 = await woche2027Messen(W);
+    const w27 = o.woche2027;
+    expect(w27.inhalt.existiert, "la semaine du nouvel Auftrag est écrite dans la planification").toBe(true);
+    expect(w27.inhalt.woche, "et c'est la semaine du Leistungszeitraum").toBe("04.01-10.01.27");
+    expect(w27.inhalt.schichten, "vingt Schichten, comme l'erwartet de K7 l'annonce").toBe(20);
+    expect(w27.inhalt.kaesten, "un Kasten par homme").toBe(4);
+    expect(w27.inhalt.maenner, "les quatre hommes que le sol nomme, et eux seuls")
+      .toEqual([...DATENSATZ.woche3.auftrag.team].sort());
+    expect(w27.inhalt.zeiten, "une seule plage, de six heures à dix-huit heures").toEqual(["06:00-18:00"]);
+    expect(w27.inhalt.nettoMinuten, "vingt fois onze heures nettes : 13 200 minutes planifiées").toBe(13200);
+    expect(w27.inhalt.baustellen, "et rien que le nouveau chantier").toEqual([DATENSATZ.woche3.auftrag.name]);
+    expect(w27.inhalt.durchgefuehrt, "aucune n'est constatée : la semaine est PLANIFIÉE").toBe(0);
+    // Le zéro euro, par ses trois causes indépendantes.
+    expect(w27.nullEuro.ausDemZustand.zeilen, "① l'état : le moteur de paie ne rend aucune ligne pour janvier 2027").toBe(0);
+    expect(w27.nullEuro.ausDemZustand.brutto, "① et donc aucun euro, même en lui demandant 2027").toBe(0);
+    expect(w27.nullEuro.ausDemMonat.januarImLauf, "② le mois : janvier 2027 n'est pas un mois de paie du lauf").toBe(false);
+    expect(w27.nullEuro.ausDemJahr.einsaetzeInDerMaterie,
+      "③ l'année : les vingt Einsätze SONT dans la matière de la Statistik").toBe(20);
+    expect(w27.nullEuro.ausDemJahr.zeilenDerRentabilitaet, "③ et la Rentabilität garde ses sept lignes").toBe(7);
+    expect(w27.nullEuro.ausDemJahr.neueBaustelleHatZeile, "③ le nouveau chantier n'y a aucune ligne").toBe(false);
 
     // 13.10.2026 · LAUF 4 — LA FAMILLE ENTIÈRE DU VERROU DU MOIS, sur les portes qui écrivent de
     // l'argent (ordre de la coordination du 13.10). Monde JETABLE : chaque porte est appelée avec

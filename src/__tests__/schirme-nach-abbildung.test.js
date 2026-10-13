@@ -56,9 +56,30 @@ const quelle = (rel) => {
  *  `data-anker` (les sections `Sec` d'App.jsx et du module ln, 30.09.2026).
  *  Les trois écritures POSENT la même chose ; n'en reconnaître qu'une ferait
  *  lire une ancre bien posée comme une ancre absente. */
+// ============================================================
+//  13.10.2026 (LAUF 4, relevé du lot K12) — TROIS ATTRIBUTS POSENT UNE ANCRE,
+//  ET N'EN RECONNAÎTRE QU'UN FABRIQUE DES « SANS ANCRE » FAUX.
+//
+//  Mesuré sur `koordinationRepository.berichtStatusSetzen` : son bouton porte
+//  son ancre en `data-testid={"bericht-setz-" + s}` (BerichtEingang.jsx). Ce
+//  contrôle savait DÉJÀ lire une ancre construite — c'est tout l'objet de
+//  `gabaritDa` — mais il ne lisait que `data-anker` et `id`. Ce n'était donc
+//  pas la paramétrisation qui bloquait, c'était le NOM DE L'ATTRIBUT, et la
+//  distinction compte : sans elle on aurait corrigé la lecture des gabarits,
+//  qui n'était pas en cause.
+//
+//  Comptés le 13.10 sur `src/**/*.jsx` : 51 `data-testid` construits dans 14
+//  fichiers et 188 littéraux, contre 172 `data-anker` construits déjà lus. Une
+//  ancre que l'app pose elle-même et que l'outil ignore n'est pas une ancre
+//  absente : c'est un trou de l'outil, et il se grave en chiffre de couverture.
+//
+//  `data-geste` entre par la même porte, sur décision de la coordination prise
+//  pour les dix portes à un seul bouton du dossier.
+// ============================================================
+const ANKER_ATTRIBUTE = ["data-anker", "data-testid", "data-geste", "id", "anker"];
+
 const literalDa = (src, anker) =>
-  src.includes(`data-anker="${anker}"`) || src.includes(`id="${anker}"`)
-  || src.includes(`anker="${anker}"`);
+  ANKER_ATTRIBUTE.some((attr) => src.includes(`${attr}="${anker}"`));
 
 /** 02.10.2026 · UNE ANCRE POSÉE PAR UNE CONSTANTE EST PRÉSENTE, quand le JSX
  *  écrit `data-anker={NOM}`, que NOM est importé d'un fichier du dépôt, et que
@@ -68,7 +89,7 @@ const literalDa = (src, anker) =>
  *  absence. On ne devine rien : la constante est relue chez son producteur, et
  *  une valeur différente reste une absence. */
 const parKonstante = (src, wirt, anker) => {
-  for (const m of src.matchAll(/data-anker=\{([A-Za-z_$][\w$]*)\}/g)) {
+  for (const m of src.matchAll(/(?:data-anker|data-testid|data-geste|id|anker)=\{([A-Za-z_$][\w$]*)\}/g)) {
     const name = m[1];
     const imp = new RegExp("import\\s*\\{[^}]*\\b" + name + "\\b[^}]*\\}\\s*from\\s*[\"']([^\"']+)[\"']").exec(src);
     if (!imp) continue;
@@ -94,8 +115,8 @@ const parKonstante = (src, wirt, anker) => {
  *  id construit se lisait comme une ancre absente, alors qu'il est posé. Les
  *  deux moitiés de la même règle jugent maintenant les mêmes écritures. */
 const gabaritDa = (src, praefix) =>
-  src.includes("data-anker={`" + praefix) || src.includes(`data-anker={"${praefix}"`)
-  || src.includes("id={`" + praefix) || src.includes(`id={"${praefix}"`);
+  ANKER_ATTRIBUTE.some((attr) =>
+    src.includes(attr + "={`" + praefix) || src.includes(`${attr}={"${praefix}"`));
 
 describe("REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · la forme", () => {
   it("le fichier existe, et il porte au moins un écran", () => {
@@ -211,10 +232,28 @@ describe("REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · les ancres EXISTENT", 
         //  écrivant le même fichier des deux côtés — donc il se voit dans le
         //  registre, il ne se devine pas.
         // ============================================================
+        // ============================================================
+        //  13.10.2026 (LAUF 4, lot K12) — UN ÉCRAN PEUT ÊTRE UNE FAMILLE DE
+        //  PIÈCES, ET SES HÔTES LES MONTENT UNE À UNE.
+        //
+        //  Mesuré sur `BerichtEingang.jsx` : le fichier n'exporte AUCUN
+        //  composant de son nom, mais quatre pièces nommées
+        //  (`BerichtFilterLeiste`, `BerichtGelesenZeile`,
+        //  `BerichtStatusAktionen`, `BerichtAnlagen`) que la chefin et le
+        //  Teamleiter montent séparément. Chercher « <BerichtEingang » y
+        //  rougissait pour une raison qui n'est pas un défaut : l'écran EST
+        //  monté, par ses pièces.
+        //
+        //  Ce n'est pas une dispense, et cela ne se devine pas : la pièce doit
+        //  être EXPORTÉE par le fichier de l'écran lui-même, et MONTÉE dans
+        //  l'hôte. Une porte déclarée et non câblée rougit toujours.
+        // ============================================================
         if (t.wirt === s.datei) continue;
         const src = quelle(t.wirt);
-        if (!src.includes(`<${bauteil}`))
-          fehlt.push(`${s.id} · ${t.wirt} ne monte pas <${bauteil}>`);
+        const stuecke = [...quelle(s.datei).matchAll(/export\s+(?:default\s+)?function\s+([A-Z][\w$]*)/g)].map((m) => m[1]);
+        const montiert = [bauteil, ...stuecke].some((n) => src.includes(`<${n}`));
+        if (!montiert)
+          fehlt.push(`${s.id} · ${t.wirt} ne monte ni <${bauteil}> ni une pièce exportée par ${s.datei}`);
       }
     }
     expect(fehlt,
