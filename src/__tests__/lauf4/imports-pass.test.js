@@ -1,0 +1,72 @@
+// ============================================================
+//  LAUF 4 · LA GARDE D'IMPORTS POUR LA PORTE DU PUSH (M7, 13.10.2026).
+//
+//  LE CAS RÉEL QUI LA MOTIVE (socle ab3ce97d6) :
+//    import { kollisionMotif, KOLLISION_GABARIT } from ".../kontrollen.mjs"
+//  — deux noms qui n'existaient dans AUCUNE version du fichier. Le
+//  générateur avait été remis à une tête antérieure par une réparation du
+//  socle ; le banc qui l'importait avait survécu, intact et cassé. LE RAYON
+//  D'UN REVERT N'EST PAS LE FICHIER QU'IL TOUCHE : il faut chercher QUI
+//  IMPORTE du fichier reverté, et personne ne le faisait à la main.
+//
+//  CE BANC IMPORTE LE VRAI RÉSOLVEUR (scripts/v10/lauf4/imports-pass.mjs),
+//  qui importe lui-même RÉELLEMENT chaque module désigné pour voir s'il
+//  porte le nom demandé — jamais une liste d'`export` recomptée à côté.
+//
+//  L'EXIGENCE POSÉE PAR LA COORDINATION, et c'est elle qui donne sa valeur
+//  au banc : UN CONTRÔLE D'IMPORT QUI NE MORD PAS SUR UN IMPORT CASSÉ
+//  EXPRÈS NE VAUT RIEN. Les deux premiers essais rejouent donc un CAS CONNU
+//  VRAI (le texte RÉEL d'ab3ce97d6, pas une recette qui l'imite) et un CAS
+//  CONNU FAUX, avant que le balayage réel ne soit cru.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { execFileSync } from "node:child_process";
+import { join } from "node:path";
+import { balayer, importsCasses, RACINE } from "../../../scripts/v10/lauf4/imports-pass.mjs";
+
+const FICHIER_K7 = join(RACINE, "src", "__tests__", "lauf4", "kontrollen-motif.test.js");
+
+describe("LAUF 4 · la garde d'imports pour la porte du push", () => {
+  it("CAS CONNU VRAI : le texte réel d'ab3ce97d6 mord sur les deux noms absents, et seulement eux", async () => {
+    const texte = execFileSync("git", ["show", "ab3ce97d6:src/__tests__/lauf4/kontrollen-motif.test.js"],
+      { cwd: RACINE, encoding: "utf8" });
+    const casses = await importsCasses(FICHIER_K7, { texte });
+    expect(casses.map((c) => c.name).sort(), "le cas connu vrai doit mordre").toEqual(["KOLLISION_GABARIT", "kollisionMotif"]);
+    expect(casses.every((c) => /kontrollen\.mjs$/.test(c.quelle)), "les deux viennent de kontrollen.mjs").toBe(true);
+    // et le nom RÉEL du même import (erzeugeKontrollen) ne mord pas : la
+    // garde discrimine, elle ne jette pas tout le fichier.
+    expect(casses.some((c) => c.name === "erzeugeKontrollen")).toBe(false);
+  });
+
+  // Les deux textes ci-dessous sont ASSEMBLÉS, jamais écrits comme une
+  // ligne "import {...} from ..." littérale dans CE fichier : sinon le
+  // balayage réel, plus bas, se mordrait lui-même la queue en lisant son
+  // propre texte de banc comme une importation à vérifier.
+  const ligneImport = (noms, quelle) => `import { ${noms} } ${"from"} "${quelle}";\n`;
+
+  it("CAS CONNU FAUX : un import qui résout vraiment ne mord pas, sur le même fichier et la même cible", async () => {
+    const texte = ligneImport("erzeugeKontrollen, FAKTEN", "../../../scripts/v10/lauf4/kontrollen.mjs");
+    const casses = await importsCasses(FICHIER_K7, { texte });
+    expect(casses).toEqual([]);
+  });
+
+  it("témoin additionnel : un nom inventé, jamais écrit nulle part, mord aussi", async () => {
+    const texte = ligneImport("nomQuiNexistePas", "../../../scripts/v10/lauf4/geste-schema.mjs");
+    const casses = await importsCasses(FICHIER_K7, { texte });
+    expect(casses.map((c) => c.name)).toEqual(["nomQuiNexistePas"]);
+  });
+
+  it("le balayage réel de scripts/v10/lauf4 et src/__tests__/lauf4 ne porte aucun import nommé cassé aujourd'hui", async () => {
+    const tout = await balayer();
+    // Sous vitest (Vite derrière), un .jsx atteint même loin dans la chaîne
+    // se charge sans faute : zéro ligne hors de portée est donc attendu ICI
+    // — si une en apparaît, c'est que ce banc a perdu la couverture que le
+    // CLI nu, lui, n'a jamais eue, et il faut le dire plutôt que la filtrer
+    // en silence.
+    const horsDePortee = tout.filter((c) => c.indetermine);
+    expect(horsDePortee.map((c) => `${c.fichier} :: "${c.name}" <- ${c.quelle}`),
+      "sous vitest, aucun import ne devrait rester hors de portée").toEqual([]);
+    const lignes = tout.filter((c) => !c.indetermine).map((c) => `${c.fichier} :: "${c.name}" <- ${c.quelle} (${c.raison})`);
+    expect(lignes, "voir la liste ci-dessus si ce banc rougit : chaque ligne nomme le fichier, le nom et la cause").toEqual([]);
+  }, 120000);
+});
