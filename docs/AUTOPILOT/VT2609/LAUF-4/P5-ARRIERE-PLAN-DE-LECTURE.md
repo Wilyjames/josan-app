@@ -445,9 +445,19 @@ seul le hash dit LEQUEL. Le champ `socle_reference` d'une preuve DATE la mesure
 et ne prétend pas la rejouer : il ne se met pas à jour au train suivant, et une
 demande d'actualisation se refuse.
 
-Une ancre de recette se vérifie contre les ancres LITTÉRALES du code,
-`data-anker=` et `data-testid=` dans src/, hors src/diagnose, jamais contre le
+Une ancre de recette se vérifie contre les ancres du code et jamais contre le
 vocabulaire de la fiche de couverture ni contre le `ankerVorschlag` du geste.
+**MAIS LE CODE PORTE LES ANCRES SOUS DEUX FORMES, et un relevé qui n'en voit
+qu'une fabrique des fausses accusations.** Mesuré sur 3f2d84297, hors bancs :
+**2 040** ancres littérales `data-anker="X"` ou `data-testid="X"`, et **2 067**
+ancres passées en PROP, `anker="X"`, à un composant qui la rend ensuite en
+`data-anker` chez lui. Un `<NamensWahl anker="k2-gemeldet">` met donc bien cette
+ancre dans le DOM, et un grep sur la seule forme littérale ne la trouve pas.
+Conséquence mesurée sur mon propre relevé : SIX des 216 ancres que j'avais
+signalées existent en réalité sous la forme prop, toutes dans la famille des
+« introuvables partout », qui passe de 84 à 78. Chercher une seule forme fait
+« corriger » des ancres qui fonctionnent, ce qui est pire que de ne rien
+corriger.
 Mesuré sur 439002bca : le code porte 2 040 ancres littérales, les deux fiches
 en portent 2 045, et 132 ancres citées par 241 gestes n'existent que dans la
 fiche, dont 208 gestes qui l'avouent dans leur propre `rezept.quelle`. Les deux
