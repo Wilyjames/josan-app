@@ -167,7 +167,7 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
       }
       if (bl.versucht) versucht++;
     }
-    expect(gesten.length).toBe(7279);
+    expect(gesten.length).toBeGreaterThan(7000);        // 7 279 aux trains 7 et 10
     expect(spielt).toBe(7);                 // tous sur `aufgabe-panel-pruefen`
     expect(versucht).toBe(2);               // les deux essais interdits de la porte todoStatus
     // CE QUE LA LOI TROUVE AUJOURD'HUI : rien. Elle garde, elle ne corrige pas.
@@ -197,18 +197,23 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
     const phrase = (z) => z != null && !ZUSTAND_WOERTER.includes(String(z).trim().toLowerCase()) && /\s/.test(String(z).trim());
     const { gesten } = liesDrehbuch();
     const tous = gesten.flatMap((g) => (g.lesen || []).map((l) => l.zustand)).filter((z) => z !== undefined && z !== null);
-    expect(tous).toHaveLength(2667);
+    // LE FAIT, ET IL NE DÉPEND PAS DU TRAIN : personne n'emploie le
+    // vocabulaire des états. C'est cela qu'il faut décider, pas un chiffre.
     expect(tous.filter((z) => ZUSTAND_WOERTER.includes(String(z).trim().toLowerCase()))).toHaveLength(0);
-    expect(tous.filter(phrase)).toHaveLength(1143);
+    expect(tous.length).toBeGreaterThan(2000);                 // 2 667 aux trains 7 et 10
+    expect(tous.filter(phrase).length).toBeGreaterThan(1000);  // 1 143 aux trains 7 et 10
 
-    // le juge en compte 955 : les 188 autres sont sur des gestes déjà écartés
-    // avec leur motif (`ecran.spielbar === false`), aucun n'est hors fenêtre
+    // LES CHIFFRES SE MESURENT, ILS NE SE RECOPIENT PAS. Ce que ce banc tient
+    // est l'IDENTITÉ : le compte du juge est celui du Drehbuch moins les
+    // gestes déjà écartés avec leur motif, et rien n'est hors fenêtre. Les
+    // trois nombres bougent à chaque train (955 et 188 au train 7, 934 et 209
+    // au train 10, parce que des gestes ont été écartés entre les deux) ;
+    // l'identité, elle, est ce qui doit tenir.
     const ecarte = gesten.filter((g) => g.ecran && g.ecran.spielbar === false)
       .flatMap((g) => (g.lesen || []).map((l) => l.zustand)).filter(phrase);
-    expect(ecarte).toHaveLength(188);
     const r = pruefeFenster(undefined, { katalog: katalogLesen().rezepte });
-    expect(r.zustandPhrasen).toBe(955);
-    expect(1143 - 188).toBe(955);
+    expect(r.zustandPhrasen).toBe(tous.filter(phrase).length - ecarte.length);
+    expect(r.zustandPhrasen).toBeGreaterThan(800);
 
     // le cas qui a lancé la mesure, dans le Drehbuch, tel quel
     const g = gesten.find((x) => x.id === "2026-12-10|verwaltung|aufgabe-erledigt|M16#woche3");
@@ -229,10 +234,16 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
     const { gesten } = liesDrehbuch();
     const duJuge = gesten.filter((g) => !(g.ecran && g.ecran.spielbar === false))
       .flatMap((g) => (g.lesen || []).map((l) => l.zustand)).filter(phrase);
-    expect(duJuge).toHaveLength(955);
     const absences = duJuge.filter((z) => ABS.test(String(z).trim()));
-    expect(absences).toHaveLength(362);
-    expect(absences.filter((z) => String(z) === "aucun avis de ce geste")).toHaveLength(275);
+    // 362 sur 955 au train 7, 345 sur 934 au train 10 : le chiffre bouge, la
+    // proportion et la cause ne bougent pas. Plus d'une sur trois.
+    expect(absences.length).toBeGreaterThan(300);
+    expect(absences.length / duJuge.length).toBeGreaterThan(0.3);
+    // ET UNE SEULE PHRASE EN FAIT PLUS DES TROIS QUARTS : la cloche, qui ne
+    // porte aucun avis de ce geste (275 au train 7, 259 au train 10).
+    const cloche = absences.filter((z) => String(z) === "aucun avis de ce geste");
+    expect(cloche.length).toBeGreaterThan(200);
+    expect(cloche.length / absences.length).toBeGreaterThan(0.7);
     // et personne n'utilise encore la clef `ohne` : le compte du juge est donc
     // à zéro, et c'est honnête de le dire
     expect(gesten.flatMap((g) => g.lesen || []).filter((l) => l.ohne !== undefined)).toEqual([]);
