@@ -40,7 +40,7 @@ import { kalenderSpielen } from "../../../../src/__tests__/vt2609/welt/kalender.
 import { liesDrehbuch, pruefeGeste, FENSTER, KONTROLLEN } from "../geste-schema.mjs";
 import { akteurAus, alsSitzung } from "./akteure.mjs";
 import { torAufloesen } from "./tore.mjs";
-import { motifPasst } from "./ergebnis.mjs";
+import { motifVergleich } from "./ergebnis.mjs";
 import { argumenteBauen } from "./aufrufer.mjs";
 import { zustandNehmen, zustandSetzen } from "./sandkasten.mjs";
 import { PRUEFER, VOR, NACH, rufen } from "./pruefer.mjs";
@@ -279,8 +279,17 @@ export async function gesteSpielen(geste, { tag } = {}) {
   const rest = { aufruf, ergebnis, kontrollen, lesen, werte };
   if (ergebnis && ergebnis.erhalten !== soll)
     return fertig("FAIL", `l'oracle attend « ${soll} », le banc obtient « ${ergebnis.erhalten} »${ergebnis.motif ? ` : ${ergebnis.motif}` : ""}`, rest);
-  if (ergebnis && soll === "refus" && !motifPasst(geste.erwartet.motif, ergebnis.motif))
-    return fertig("FAIL", `refus attendu pour « ${geste.erwartet.motif} », obtenu « ${ergebnis.motif} »`, rest);
+  if (ergebnis && soll === "refus") {
+    // 13.10.2026 — CE QUI A AGI SUR LE VERDICT SE LIT DANS LE VERDICT. Une
+    // ligne qui passe du rouge au vert parce que la typographie a été
+    // normalisée, et non parce qu'un lot a corrigé quelque chose, doit SE
+    // VOIR : sinon on croira qu'un lot l'a fermée. Même idée que le bloc
+    // `herkunft` du comparateur.
+    const v = motifVergleich(geste.erwartet.motif, ergebnis.motif);
+    if (v.normalisiert.length) rest.motifNormalisiert = v.normalisiert;
+    if (!v.passt)
+      return fertig("FAIL", `refus attendu pour « ${geste.erwartet.motif} », obtenu « ${ergebnis.motif} »`, rest);
+  }
   const kFehler = kontrollen.filter((x) => x.verdict === "FAIL");
   if (kFehler.length) return fertig("FAIL", `contrôle(s) en échec : ${kFehler.map((x) => `${x.kontrolle} (${x.motif})`).join(" ; ")}`, rest);
   const ohneLeser = [...lesen.filter((x) => x.fehlt === "leser"), ...werte.filter((w) => !w.quelle && !w.ok && !w.fuerEcran)];
