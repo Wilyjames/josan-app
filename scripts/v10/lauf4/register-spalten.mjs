@@ -115,7 +115,7 @@ export const PASS = "PASS";
 export const FAIL = "FAIL";
 export const OFFEN = "nicht gespielt";
 // BLOCKED est déclaré plus bas, avec la mesure qui l'a fait poser.
-export const STAENDE = Object.freeze([PASS, FAIL, "BLOCKED", OFFEN]);
+export const STAENDE = Object.freeze([PASS, FAIL, "BLOCKED", "ohne Objekt", OFFEN]);
 /** Une suite d'une fonction qui ne fait que lire : rien ne lui est demandé. */
 export const OHNE = "ohne Objekt";
 export const FOLGE_STAENDE = Object.freeze([PASS, FAIL, OFFEN, OHNE]);
@@ -385,6 +385,16 @@ function verdiktFuer(z, k) {
   return { v: z.stand, roh: z.roh, grund: z.grund };
 }
 
+/**
+ * La ligne NOMME-t-elle ce contrôle, avec son propre verdict ? C'est la
+ * frontière entre une MESURE et un verdict emprunté : nommé vaut mesuré.
+ */
+function nenntKontrolle(z, k) {
+  const kn = z.kontrollen;
+  if (Array.isArray(kn)) return kn.some((x) => x && typeof x === "object" && String(x.kontrolle) === k && "verdict" in x);
+  return !!(kn && typeof kn === "object" && k in kn);
+}
+
 const kontrollNamen = (kn) => (Array.isArray(kn)
   ? kn.map((k) => (k && typeof k === "object" && k.kontrolle !== undefined ? String(k.kontrolle) : String(k)))
   : (kn && typeof kn === "object" ? Object.keys(kn) : []));
@@ -425,7 +435,30 @@ export function kontrollZiele(z, toreIndex) {
       fremd.push({ name: String(porte), istName, woher });
       return;
     }
-    if (!t.schreibend) for (const k of KONTROLLEN) setze(porte, k, verdiktFuer(z, k));
+    if (!t.schreibend) {
+      // 13.10.2026 (Wortlaut 541) — UNE PORTE DE LECTURE N'A RIEN À PROUVER,
+      // ET SON VERDICT NE S'EMPRUNTE PAS.
+      //
+      // Ce chemin posait le verdict GLOBAL du geste sur les ONZE cases de la
+      // porte. Mesuré ce jour, et trouvé par la fenêtre de coordination sur
+      // `chatRepository.dispoSenden` : 187 cellules de portes de lecture
+      // portaient ainsi un verdict emprunté, dont 73 FAIL, soit 8,5 % des
+      // rouges du banc. Onze rouges nés d'un seul geste échoué, sur onze
+      // contrôles que personne n'a joués et dont ma propre colonne CODE dit
+      // qu'ils sont « ohne » : rien ne leur est demandé.
+      //
+      // Une case que personne n'a mesurée le DIT, elle ne porte pas le verdict
+      // du voisin. La preuve reste citée — le geste qui a touché la porte est
+      // là, avec son statut et son motif — et l'échec du geste, lui, se compte
+      // là où il appartient : au geste, dans la Seitenabdeckung.
+      for (const k of KONTROLLEN) {
+        const v = verdiktFuer(z, k);
+        // NOMMÉ VAUT MESURÉ : quand la preuve porte le verdict de CE contrôle,
+        // il reste tel quel, même sur une lecture (banc R3 de la relecture).
+        // Ce n'est que le verdict EMPRUNTÉ à la ligne qui devient « ohne ».
+        setze(porte, k, nenntKontrolle(z, k) ? v : { ...v, v: OHNE });
+      }
+    }
     return t;
   };
   if (z.tor) {
@@ -515,6 +548,10 @@ export function zelle(treffer) {
   if (gruen) return { stand: PASS, beweis: beweisVon(gruen.z), n: treffer.length };
   const blockiert = sortiert.find((t) => t.verdikt === BLOCKED);
   if (blockiert) return beleg(blockiert, BLOCKED);
+  // Une porte de lecture touchée : rien ne lui est demandé, et la preuve du
+  // geste qui l'a touchée reste citée.
+  const ohne = sortiert.find((t) => t.verdikt === OHNE);
+  if (ohne) return beleg(ohne, OHNE);
   return { stand: OFFEN };
 }
 
@@ -619,11 +656,12 @@ export function ausserRegisterSumme(liste) {
   };
 }
 
-const leererZaehler = () => ({ pass: 0, fail: 0, blockiert: 0, nichtGespielt: 0 });
+const leererZaehler = () => ({ pass: 0, fail: 0, blockiert: 0, ohneObjekt: 0, nichtGespielt: 0 });
 const zaehle = (s, c) => {
   if (c.stand === PASS) s.pass++;
   else if (c.stand === FAIL) s.fail++;
   else if (c.stand === BLOCKED) s.blockiert++;
+  else if (c.stand === OHNE) s.ohneObjekt++;
   else s.nichtGespielt++;
 };
 
@@ -793,7 +831,7 @@ export const SPALTEN_GATE = Object.freeze({
   ecran: "Le joueur de l'écran du LAUF 4 (Playwright, staging) : " + BEWEIS_ORDNER + "/BEWEIS-<jour>.jsonl, jamais les tours de septembre ni du bloc BE.",
   staende: STAENDE,
   fenster: { von: FENSTER.von, bis: FENSTER.bis },
-  regel: "PASS : au moins un passage a joué le contrôle et la dernière ligne de chacun (geste, recette, joueur) dit PASS ; FAIL : une dernière ligne dit que l'app a mal répondu ; BLOCKED : la question n'a jamais été posée à l'app (geste non jouable au banc, monde non semé, ou banc qui a levé), avec le motif que la recette a écrit ; nicht gespielt : aucun passage. Un vrai FAIL ne se cache pas derrière un bloqué, un PASS l'emporte sur un bloqué, et un BLOCKED sans motif reste rouge. Chaque PASS cite son geste, son fichier et sa ligne.",
+  regel: "PASS : au moins un passage a joué le contrôle et la dernière ligne de chacun (geste, recette, joueur) dit PASS ; FAIL : une dernière ligne dit que l'app a mal répondu ; BLOCKED : la question n'a jamais été posée à l'app (geste non jouable au banc, monde non semé, ou banc qui a levé), avec le motif que la recette a écrit ; ohne Objekt : la porte est une LECTURE, rien ne lui est demandé, et le geste qui l'a touchée est cité ; nicht gespielt : aucun passage. Un vrai FAIL ne se cache pas derrière un bloqué, un PASS l'emporte sur un bloqué, et un BLOCKED sans motif reste rouge. Chaque PASS cite son geste, son fichier et sa ligne.",
   ausserRegister: "Les lignes de preuve qui nomment une porte absente du registre : comptées et NOMMÉES ici, par nom, avec ce qu'elles portaient. Celles qui portaient une réponse de l'app (PASS ou FAIL) sont une mesure qui ne se pose nulle part : la signature de TORE-AUSSER-REGISTER.json excuse le NOM, jamais la perte de la mesure.",
 });
 

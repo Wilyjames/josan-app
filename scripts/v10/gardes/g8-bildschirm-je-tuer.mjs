@@ -77,7 +77,25 @@ const LESE_NAMEN = [
 ];
 // La marque d'une vraie écriture : elle retourne le verdict d'un nom de
 // lecture quand le corps, lui, pose quelque chose sur le disque.
-const SCHREIB_MARKEN = /\bsSet\s*\(|\bsRemove\s*\(|\bsDel\s*\(|\bsSeriell\s*\(|\.setItem\s*\(|\blogEreignis\s*\(|\bsaveFile\s*\(/;
+// 13.10.2026 (Wortlaut 541, sur la demande de la coordination) — L'ÉCRIVAIN
+// REÇU EN PARAMÈTRE EST UNE MARQUE D'ÉCRITURE.
+//
+// POURQUOI LE BALAYAGE AVAIT MANQUÉ LA PORTE DU BLOB DE LA PAIE. La liste du
+// 12.10 écartait `lohnsaetze.stammdatenSchreiben` avec ce motif, juste à la
+// lettre : « écrit par le paramètre schreiben(sdNeu) [...] jamais nommé dans
+// son propre corps ». Les portes de `src/lib` se jugent STRICTEMENT (la preuve
+// se demande, point ③ de `schreibt`), et aucune des sept marques ne décrivait
+// un écrivain INJECTÉ. La porte était donc réelle, lue à la main, et invisible
+// au crible : l'ajouter sans cela aurait dit « Nur Lesen » sur la porte qui
+// dépose les salaires, un mensonge pire qu'une absence.
+//
+// Or `await schreiben(LOHNSAETZE_KEY, neu)` (src/lib/lohnsaetze.js:489) dépose
+// autant que `sSet(`. Le nom n'est pas une présomption, c'est le verbe même :
+// une fonction qui APPELLE quelque chose nommé `schreiben` écrit. La leçon du
+// 04.09 (une présomption large accusait six fonctions qui ne touchent rien)
+// tient toujours : on n'élargit pas la présomption, on ajoute UNE marque,
+// nommée, et on mesure le registre entier avant et après.
+const SCHREIB_MARKEN = /\bsSet\s*\(|\bsRemove\s*\(|\bsDel\s*\(|\bsSeriell\s*\(|\.setItem\s*\(|\blogEreignis\s*\(|\bsaveFile\s*\(|\bschreiben\s*\(/;
 // Les verbes qui FERMENT. Une porte qui les porte ne se tolère jamais au
 // motif « outil » ou « migration » (règle de Wilfrid, 04.09 : rien de
 // terminal ne se range dans un tiroir).
@@ -347,8 +365,36 @@ export const DOMAENE_ECARTEES = [
   { nom: "stammdaten.neuerMitarbeiterMitSpur", motif: "ne pose qu'une ligne de Verlauf annexe (App.jsx:18057-18060) ; l'écrivain réel de l'ajout est le même mitarbeiterSchreiben, App.jsx:18001, appelé App.jsx:18051" },
   { nom: "stammdaten.rechtUmschalten", motif: "n'est pas la porte : rappelle rechteSetzen (App.jsx:17964) sans aucune garde propre ; la vraie porte serait rechteSetzen, mais voir le point suivant" },
   { nom: "stammdaten.rechteStandard (rechte.schreibrechtSetzen / schreibrechtZuruecksetzen signés à K5)", motif: "rechteSetzen (App.jsx:17964) et rechteStandard (App.jsx:17976) écrivent réellement (setStammdaten) et tracent réellement (rechteSpur, App.jsx:17902, logEreignis), lu à la main — mais setStammdaten n'est pas une marque d'écriture reconnue et rechteSpur, une constante imbriquée dans le même composant, n'est pas inlinée par la résolution du corps : rejouées par balayen(), les deux sortent schreibend:false. Ajoutées, elles diraient « Nur Lesen » sur deux portes qui changent qui a le droit d'écrire" },
-  { nom: "lohnsaetze.stammdatenSchreiben", motif: "écrit par le paramètre schreiben(sdNeu) (souvent sSet ou spiegelSchreiben à l'appel, jamais nommé dans son propre corps, src/lib/lohnsaetze.js:460) : même mesure, schreibend:false rejouée par balayen()" },
   { nom: "verwaltung/repository.dokumentRegelSetzen", motif: "alias de verwaltung.dokumentRegelSetzen (même fonction, même ligne : src/modules/verwaltung/repository.js:3304)" },
+  // 13.10.2026 (K12, sur la demande de la coordination) — LA PORTE DU BLOB DE
+  // LA PAIE : l'obstacle du 12.10 est LEVÉ, il en reste UN AUTRE, qui n'est
+  // pas de ce fichier.
+  //
+  // Le motif du 12.10 était juste : « écrit par le paramètre schreiben(sdNeu)
+  // [...] jamais nommé dans son propre corps », donc le crible l'aurait dite
+  // « Nur Lesen » et ses onze contrôles seraient tombés en « ohne » d'un coup.
+  // Les deux marques d'écriture connaissent maintenant l'écrivain injecté
+  // (`SCHREIB_MARKEN` ici, `IDIOM.schreibMarke` dans gate-sweep.mjs), et
+  // MESURÉ avec l'entrée posée puis retirée : 672 portes -> 673, une seule
+  // bascule (celle-là), ZÉRO changement sur les 7 392 contrôles des autres, et
+  // ses onze contrôles sortent VRAIS, cinq verts, deux rouges (STALE
+  // VERSION/CAS S2 et AUDIT P1) et quatre « ohne » motivés. Le rejeu de K2 y
+  // pose alors 3 FAIL qui tombent aujourd'hui hors du registre, dont un geste
+  // « steuerklasse-veraltet » qui dit la même chose que le rouge S2 du code.
+  //
+  // CE QUI MANQUE N'EST PLUS ICI : le générateur des essais de K4
+  // (scripts/v10/lauf4/kontrollen.mjs:287) s'ARRÊTE ENTIER si une seule porte
+  // n'a pas sa fiche dans sa table FAKTEN, et une fiche demande un jour du
+  // Drehbuch avec sa citation, un écran, une ancre, des codes de fonction et
+  // des motifs de refus avec leur ligne. Je ne les invente pas. Les faits que
+  // j'ai LUS pour la fiche : garde de rôle `darfDokumentRegel(drole)` et
+  // `darfLohnsaetze(drole)` (lohnsaetze.js:461 et :478), écriture
+  // `await schreiben(LOHNSAETZE_KEY, neu)` (:489), aucune trace
+  // `logEreignis` dans le corps (d'où AUDIT P1), aucune relecture de version
+  // avant dépôt (d'où STALE VERSION/CAS S2), et la liste des droits partagée
+  // avec la porte du régime dans src/lib/roles.js:1763, qui l'appelle déjà
+  // « LA PORTE DU BLOB ». À K4 : la fiche, et la porte entre d'une ligne.
+  { nom: "lohnsaetze.stammdatenSchreiben", motif: "porte RÉELLE et désormais balayable (les deux marques connaissent l'écrivain injecté depuis le 13.10) ; retenue le temps que la table FAKTEN de K4 porte sa fiche, son générateur s'arrêtant entier sur une porte sans fiche (kontrollen.mjs:287). Faits lus pour la fiche dans le commentaire ci-dessus" },
 ];
 
 /** Les groupes curés, lus et rendus dans la forme de `repositoriesVon` —
