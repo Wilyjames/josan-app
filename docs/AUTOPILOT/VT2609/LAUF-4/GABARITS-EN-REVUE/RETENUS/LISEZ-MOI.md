@@ -22,6 +22,8 @@ finale ou écartée, avec ce motif au registre — et non un trou à combler.
 | `tor-dateienRepository-baustelleArchivieren.json` | S2 (W26) | supprime une Baustelle partout, toutes les semaines |
 | `tor-dokumentationRepository-monatArchivieren.json` | S2 (W27) | clique « Monat schließen » : CLÔTURE un mois |
 | `tor-wirtschaftRegelnRepository-zuruecksetzen.json` | S2 (W35) | écrase les QUATRE seuils de rentabilité de toute la maison par le standard ; l’app dit elle-même que l’écrasement est définitif et que l’ancien état n’est plus que dans le Verlauf |
+| `tor-global-globalDemoAktivieren.json` | S2 (W37) | **le plus destructeur de la liste** : vide TOUT le monde de démo (conversations, fichiers, photos, Stammdaten, chaque semaine du plan) puis le recopie du monde réel — or la fenêtre entière se mesure dans ce monde |
+| `tor-global-globalDemoDeaktivieren.json` | S2 (W37) | n’efface rien, mais fait SORTIR l’app du monde de démo : tout geste joué après lui viserait les données réelles (interdit absolu de la campagne) |
 
 À régler avant d'être joué : `monatArchivieren` clôt le mois **de l'écran**, pas `eingabe.monat` (le
 Lohn-Monat ne se déplace que par flèches, LohnBereich). Les portes `*.mitarbeiterEntfernt` (Austritt
