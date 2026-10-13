@@ -1,0 +1,14 @@
+{
+  "familie": "tor-lnManagementRepository-boxNeuZuordnen",
+  "schirm": "ln",
+  "braucht": ["vonBaustelle", "zielBoxKey"],
+  "toren": ["lnManagementRepository.boxNeuZuordnen"],
+  "schritte": [
+    { "klick": "button:has-text(\"Ohne LN (Zeitraum)\")", "nav": true },
+    { "klick": "details.ln-done > summary", "nav": true },
+    { "klick": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.vonBaustelle}\")) button.linkbtn:has-text(\"Anderer Baustelle zuordnen\")", "nav": true },
+    { "waehle": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.vonBaustelle}\")) .ln-panel .inp", "wert": "$eingabe.zielBoxKey" },
+    { "klick": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.vonBaustelle}\")) .ln-panel button.btn-mini:has-text(\"Verschieben\")" }
+  ],
+  "anmerkung": "LnManagementView.jsx:1167-1171 : <details class=\"ln-done\"> « Bereits zugeordnete Boxen anzeigen » (boxen déjà zaehlt && !needsLn), scopée par `week` comme boxArbeit. Carte scopée par titre seul (box.title) — une box déjà zugeordnet par Baustelle dans la semaine. Bouton « Anderer Baustelle zuordnen » (:1003) ouvre .ln-panel (boxZuordZiel, :1038-1059) : JosanWahl RÉELLE (option value={z.key}=zielBoxKey, pas un remplacement, :1045-1048) → waehle wert $eingabe.zielBoxKey directement → bouton « Verschieben » (:1055) → boxZuordnenSenden (:468-474) → mgmt.boxNeuZuordnen. PAS de sélecteur de semaine posé : les 3 gestes #kontrolle ok (vonBoxKey/zielBoxKey) tombent tous dans 23.11-29.11.26 (vérifié par lecture directe du drehbuch) — eingabe ne porte qu'un `monat` (\"2026-11\"), jamais la semaine en clair, et vonBoxKey/zielBoxKey ne sont que des clefs composites non découpables par le DSL. Catalogue vérifié sans doublon."
+}

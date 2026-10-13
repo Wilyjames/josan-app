@@ -18,16 +18,29 @@
 //  LE CATALOGUE DES GABARITS EST CHARGÉ ICI, et ce n'est pas un détail de
 //  confort. Fait mesuré le 13.10.2026 : le même juge, sur le même disque, rend
 //  3 476 jouables / 2 416 fautifs AVEC le catalogue et 3 183 / 2 709 SANS.
-//  Écart : 293 gestes. Un outil aveugle au catalogue aurait donc deux défauts,
-//  pas un : ses chiffres ne se comparent pas à ceux du TABLEAU, et un
-//  instantané pris avant un paquet de gabarits ne verrait AUCUN gain de ce
-//  paquet. D'où la règle de cette maison, écrite dans le code et pas seulement
-//  dans un commentaire : l'entrée charge le catalogue comme le juge le charge
-//  (`katalogLesen` puis `pruefeFenster(dir, { katalog })`), l'instantané PORTE
-//  le régime sous lequel il a été pris, et toute sortie DIT ce régime — « sans
-//  catalogue » quand il manque. Comparer deux instantanés de régimes
-//  différents est refusé par le bilan : sinon la bascule du régime se lirait
-//  comme un gain de 293.
+//  Écart mesuré sur la tête du train 45 : 267 gestes. Un outil aveugle au
+//  catalogue aurait donc deux défauts, pas un : ses chiffres ne se comparent
+//  pas à ceux du TABLEAU, et un instantané pris avant un paquet de gabarits ne
+//  verrait AUCUN gain de ce paquet. D'où la règle, écrite dans le code et pas
+//  seulement dans un commentaire : l'entrée charge le catalogue comme le juge
+//  le charge (`katalogLesen` puis `pruefeFenster(dir, { katalog })`),
+//  l'instantané PORTE le régime sous lequel il a été pris, et toute sortie DIT
+//  ce régime — « sans catalogue » quand il manque.
+//
+//  LE MODE SE COMPARE, LE CONTENU SE MESURE, et la distinction a été payée.
+//  Première écriture de cette garde : elle refusait de comparer deux
+//  instantanés dès que la LISTE DES FAMILLES différait. Or un paquet de
+//  gabarits ne fait QUE changer cette liste — le témoin exigé par la
+//  coordination (le paquet 19 de CET, cinq gabarits de W33, 26 gestes gagnés)
+//  aurait donc été REFUSÉ par l'outil censé le mesurer. Correction :
+//    · le MODE (chargé / aveugle / inconnu) doit être le MÊME, sinon le bilan
+//      refuse : la bascule du mode déplace des centaines de gestes à elle
+//      seule, et se lirait comme un gain du travail ;
+//    · le CONTENU (quelles familles) peut changer : c'est le travail d'un
+//      paquet de gabarits. Le bilan le mesure et NOMME les familles entrées,
+//      parce que c'est là que se tranche la question « ce gain est-il celui du
+//      code ou celui du catalogue ? » — familles identiques, le gain est au
+//      code ; familles entrées, le gain est partagé et l'outil le dit.
 //
 //  L'OUTIL NE JUGE PAS DEUX ARBRES LUI-MÊME, et c'est volontaire : le juge lit
 //  les fichiers du disque, donc comparer deux têtes demanderait de les
@@ -58,11 +71,24 @@ export function katalogWort(k) {
   return `avec catalogue : ${k.familien.length} famille(s)`;
 }
 
-/** La signature du régime : deux instantanés ne se comparent que si elle est la même. */
-export function katalogSignatur(k) {
+/**
+ * LE MODE, et lui seul, décide si deux instantanés se comparent : « mit »
+ * (catalogue chargé), « ohne » (aveugle), « unbekannt » (instantané d'avant
+ * cette garde). Le CONTENU du catalogue n'entre pas ici : il se mesure.
+ */
+export function katalogModus(k) {
   if (!k) return "unbekannt";
-  if (!k.geladen) return "ohne";
-  return `mit:${k.familien.join(",")}`;
+  return k.geladen ? "mit" : "ohne";
+}
+
+/** Les familles entrées et sorties entre deux instantanés : le travail d'un paquet de gabarits. */
+export function familienDelta(avant, apres) {
+  const a = new Set((avant && avant.familien) || []);
+  const b = new Set((apres && apres.familien) || []);
+  return {
+    neu: [...b].filter((f) => !a.has(f)).sort(),
+    weg: [...a].filter((f) => !b.has(f)).sort(),
+  };
 }
 
 /**
@@ -118,13 +144,19 @@ export function vergleichen(avant, apres) {
   // RECLASSÉ, et le dire est tout l'objet de cet outil.
   const gagneAuCompte = (apres.summe.spielbar || 0) - (avant.summe.spielbar || 0);
   const partis = partage.verlassenDasKonto.length;
-  // DEUX RÉGIMES DE CATALOGUE NE SE COMPARENT PAS : la bascule déplace 293
-  // gestes à elle seule, ce qui se lirait comme un gain du paquet de travail.
-  const gleich = katalogSignatur(avant.katalog) === katalogSignatur(apres.katalog);
+  // DEUX MODES NE SE COMPARENT PAS : la bascule déplace des centaines de gestes
+  // à elle seule, ce qui se lirait comme un gain du paquet de travail. Deux
+  // CONTENUS, si : c'est exactement ce qu'un paquet de gabarits fait bouger.
+  const modus = katalogModus(avant.katalog);
+  const gleich = modus === katalogModus(apres.katalog) && modus !== "unbekannt";
+  const delta = familienDelta(avant.katalog, apres.katalog);
   partage.katalog = {
     vergleichbar: gleich,
+    modus: gleich ? modus : null,
     vorher: katalogWort(avant.katalog),
     nachher: katalogWort(apres.katalog),
+    familienNeu: delta.neu,
+    familienWeg: delta.weg,
   };
   partage.bilanz = {
     verlassen: partis,
@@ -136,6 +168,12 @@ export function vergleichen(avant, apres) {
     nurTrockenMehr: (apres.summe.nurTrocken || 0) - (avant.summe.nurTrocken || 0),
     uebersprungenMehr: (apres.summe.uebersprungen || 0) - (avant.summe.uebersprungen || 0),
     katalogVergleichbar: gleich,
+    // À QUI LE GAIN APPARTIENT : familles inchangées, au code ; familles
+    // entrées, le catalogue y est pour quelque chose, et le dire est le métier
+    // de cet outil (sans quoi un levier de code et un paquet de gabarits se
+    // confondraient dans la même soustraction).
+    katalogFamilienMehr: delta.neu.length - delta.weg.length,
+    gewinnVomCode: gleich && !delta.neu.length && !delta.weg.length,
   };
   return partage;
 }
@@ -162,9 +200,18 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     const b = p.bilanz;
     process.stdout.write(`RÉGIME · avant : ${p.katalog.vorher} · après : ${p.katalog.nachher}\n`);
     if (!p.katalog.vergleichbar) {
-      process.stdout.write("REFUS DU BILAN : les deux instantanés n'ont pas été pris sous le même catalogue de gabarits. "
-        + "La bascule du régime déplace à elle seule des centaines de gestes ; elle se lirait comme un gain du paquet de travail. "
-        + "Reprenez les DEUX instantanés sous le même régime.\n");
+      process.stdout.write("REFUS DU BILAN : les deux instantanés n'ont pas le même MODE de catalogue (chargé, aveugle, ou inconnu). "
+        + "La bascule du mode déplace à elle seule des centaines de gestes ; elle se lirait comme un gain du paquet de travail. "
+        + "Reprenez les DEUX instantanés sous le même mode.\n");
+    }
+    if (p.katalog.familienNeu.length || p.katalog.familienWeg.length) {
+      process.stdout.write(`CATALOGUE · ${p.katalog.familienNeu.length} famille(s) entrée(s)`
+        + `${p.katalog.familienNeu.length ? ` — ${p.katalog.familienNeu.join(", ")}` : ""}`
+        + `${p.katalog.familienWeg.length ? ` · ${p.katalog.familienWeg.length} sortie(s) — ${p.katalog.familienWeg.join(", ")}` : ""}\n`);
+      process.stdout.write("  donc ce gain N'EST PAS celui du code seul : un paquet de gabarits a bougé en même temps. "
+        + "Pour mesurer un levier de code seul, prenez les deux instantanés sous le MÊME catalogue.\n");
+    } else if (p.katalog.vergleichbar) {
+      process.stdout.write("CATALOGUE · familles inchangées : ce qui bouge ci-dessous appartient au CODE.\n");
     }
     process.stdout.write(`PARTAGE · ${b.verlassen} geste(s) ont quitté le compte des fautifs ; le total des jouables a bougé de ${b.spielbarMehr >= 0 ? "+" : ""}${b.spielbarMehr}.\n`);
     const chiffre = (x) => (x === null ? "non mesurable (régimes différents)" : x);

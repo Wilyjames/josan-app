@@ -1,0 +1,13 @@
+{
+  "familie": "tor-lnManagementRepository-entkoppeln",
+  "schirm": "ln",
+  "braucht": ["baustelle", "rec", "grund"],
+  "toren": ["lnManagementRepository.entkoppeln"],
+  "schritte": [
+    { "klick": "button:has-text(\"Nach Tag\")", "nav": true },
+    { "klick": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.baustelle}\")):has(.ln-card-z:has-text(\"${eingabe.rec.fname}\")) button.linkbtn:has-text(\"entkoppeln\")", "nav": true },
+    { "fuelle": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.baustelle}\")):has(.ln-card-z:has-text(\"${eingabe.rec.fname}\")) .ln-panel input.inp", "wert": "$eingabe.grund" },
+    { "klick": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.baustelle}\")):has(.ln-card-z:has-text(\"${eingabe.rec.fname}\")) .ln-panel button.btn-mini:has-text(\"Entkoppeln\")" }
+  ],
+  "anmerkung": "Même carte/scope. Bouton « ⛓ Baustelle entfallen — entkoppeln » (:610-612, visible seulement si lnStatus akzeptiert ET rec.st===\"geprueft\") ouvre .ln-panel (entkZiel, :638-653) : input.inp Grund (Pflicht, pas de textarea) → bouton « Entkoppeln » (:645-651, disabled tant que vide) → mgmt.entkoppeln({...}). Mêmes 3 gestes #kontrolle tous dans la semaine 23.11-29.11.26 (vérifié), même absence de champ-semaine lisible que neuZuordnen. Catalogue vérifié sans doublon."
+}
