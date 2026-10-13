@@ -68,7 +68,7 @@ import {
   hilfsObjekte, hilfsFunktionen, korpusVon, signaturVon, kontrollenVon,
 } from "../../scripts/v10/gardes/gate-sweep.mjs";
 import {
-  beweiseLaden, spaltenFuerTore, gruenMitBeweis, SPALTEN_GATE, SEITEN, STAENDE, OFFEN, PASS, FAIL, BLOCKED,
+  beweiseLaden, spaltenFuerTore, gruenMitBeweis, SPALTEN_GATE, SEITEN, STAENDE, OFFEN, PASS, FAIL, BLOCKED, herkunftVon,
   LAUF4_DIR, BEWEIS_ORDNER, DATEI_MUSTER,
 } from "../../scripts/v10/lauf4/register-spalten.mjs";
 
@@ -277,6 +277,10 @@ describe("GATE SWEEP · la mémoire du fichier committé", () => {
       // une mesure qui ne se pose nulle part ne doit pas pour autant
       // disparaitre. L'ecran du Master la montre.
       ausserRegister: SPALTEN.summeAusserRegister,
+      // 13.10.2026 — d'ou vient ce qu'on lit : le lecteur, SON empreinte, la
+      // fenetre lue et ce qui a ete lu. Relire sur la tete du moment ne suffit
+      // pas si le producteur relisait plus vieux.
+      herkunft: herkunftVon(BEWEISE),
       tore: SPALTEN.tore,
     };
     // L'horodatage ne change que si le CONTENU change : sinon chaque course

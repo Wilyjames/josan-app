@@ -188,6 +188,13 @@ export function standVon(roh, grund) {
  * JOUÉ : si le Drehbuch change ensuite, la ligne est nommée, jamais reportée
  * en vert sur un geste qu'elle n'a pas joué.
  */
+/** L'empreinte d'un texte, en huit chiffres hexadécimaux (même technique). */
+export function textEmpreinte(text) {
+  let h = 0x811c9dc5;
+  for (const ch of Buffer.from(String(text || ""), "utf8")) { h ^= ch; h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, "0");
+}
+
 export function gesteEmpreinte(g) {
   const kn = g && g.kontrollen;
   const kontrollen = Array.isArray(kn) ? [...kn].map(String).sort() : (kn && typeof kn === "object" ? Object.keys(kn).sort() : []);
@@ -744,6 +751,41 @@ export function spaltenFuerFunktionen(zeilen, tore, beweise) {
 }
 
 /** Ce que le registre dit de ses colonnes, en clair, pour l'écran et le lecteur du fichier. */
+/**
+ * 13.10.2026 — D'OÙ VIENT CE QU'ON LIT, ET SUR QUOI IL A ÉTÉ PRODUIT.
+ *
+ * La chaîne a deux liens et les deux se datent : relire sur la tête du moment
+ * ne suffit pas, il faut savoir que ce qu'on relit a été PRODUIT par elle, et
+ * que son producteur ne relisait pas plus vieux encore. Deux fenêtres ont payé
+ * cette leçon cette nuit (un fichier de jour régénéré du mauvais côté, un
+ * artefact rendu « au socle » d'alors). Les deux registres portent donc ce
+ * bloc : le lecteur, SON EMPREINTE, la fenêtre lue, et ce qui a été lu.
+ *
+ * L'empreinte est celle de la SOURCE du lecteur : si le lecteur change de
+ * règle (le quatrième état, par exemple), un registre produit par l'ancien se
+ * reconnaît sans rien deviner.
+ */
+export function herkunftVon(beweise, { dir = LAUF4_DIR } = {}) {
+  let quelle = "";
+  try { quelle = readFileSync(fileURLToPath(import.meta.url), "utf8"); } catch { quelle = ""; }
+  const gelesen = {};
+  for (const s of SEITEN) {
+    const seite = beweise[s] || { dateien: [], alle: [], letzte: [] };
+    let bytes = 0;
+    for (const d of seite.dateien || []) {
+      try { bytes += statSync(join(dir, d)).size; } catch { /* un fichier disparu se lit comme zéro, et le compte des fichiers le dit */ }
+    }
+    gelesen[s] = { dateien: (seite.dateien || []).length, zeilen: (seite.alle || []).length, bytes };
+  }
+  return {
+    leser: "scripts/v10/lauf4/register-spalten.mjs",
+    leserEmpreinte: textEmpreinte(quelle),
+    regeln: "quatre états (PASS, FAIL, BLOCKED, nicht gespielt) depuis le 13.10.2026",
+    fenster: { von: FENSTER.von, bis: FENSTER.bis },
+    gelesen,
+  };
+}
+
 export const SPALTEN_GATE = Object.freeze({
   wortlaut: "541",
   code: "Lecture du code d'aujourd'hui (le balayage textuel) : les champs stand, zeile, beleg et grund de chaque contrôle, inchangés.",
