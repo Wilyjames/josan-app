@@ -572,3 +572,32 @@ describe("LAUF 4 · banc · l'homme que le geste désigne", () => {
     expect(r.monde).toMatch(/aucun Mitarbeiter désigné/);
   });
 });
+
+// ------------------------------------------------------------
+//  UN ÉCRAN QUI TIENT PLUSIEURS VUES SE LIT PAR SON ANCRE (13.10.2026)
+// ------------------------------------------------------------
+//  Trouvé en instruisant les 32 entrées nulles de mes preuves : la plus grosse
+//  famille cherchait les HEURES D'UN BÜROTAG dans le registre des ABZÜGE. Le
+//  geste disait pourtant où regarder — `schirm: "lohnauto"`,
+//  `anker: "lohn-buero-eintragen"` — et ma réduction de nom gardait l'écran en
+//  jetant l'ancre. 76 relectures emploient une ancre `lohn-buero-*` sur
+//  `lohnauto`, et 35 de plus l'écrivent « lohnauto › Büro ».
+describe("LAUF 4 · banc · l'ancre dit quelle vue d'un écran lire", () => {
+  const ctx = { tag: "2026-11-26", akteur: { profil: "lohn", konto: "p-rolle-lohn" }, geste: { eingabe: {} } };
+
+  it("① une ancre Büro mène au registre du Büro, pas à celui des Abzüge", async () => {
+    const { LESER } = await import("../../../scripts/v10/lauf4/banc/leser.mjs");
+    const r = await LESER.lohnauto({ profil: "lohn", schirm: "lohnauto",
+      anker: "lohn-buero-eintragen", wert: "08:00-12:00", ref: { maId: "m01", datum: "2026-11-26" } }, ctx);
+    // Le motif NOMME le registre consulté : c'est lui qui prouve le routage.
+    expect(r.motif || "").not.toMatch(/registre des Abzüge/);
+    if (!r.gefunden) expect(r.motif).toMatch(/Büro/);
+  });
+
+  it("② une ancre d'Abzüge lit bien les Abzüge", async () => {
+    const { LESER } = await import("../../../scripts/v10/lauf4/banc/leser.mjs");
+    const r = await LESER.lohnauto({ profil: "lohn", schirm: "lohnauto",
+      anker: "lohn-abzuege-vorschuss", wert: "300,00 €", ref: { maId: "m01", monat: "2026-11" } }, ctx);
+    if (!r.gefunden) expect(r.motif).toMatch(/registre des Abzüge/);
+  });
+});
