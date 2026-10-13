@@ -34,7 +34,7 @@ import { ct } from "../../../modules/statistik/logic.js";
 import { weltBauen, DATENSATZ, KALENDER, PHASEN, ABSCHNITTE, phaseBis, AKTEURE, baustelleName, maVon } from "./welt.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2, jalonMessen, woche3Messen,
-  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen, tagesZaehlerMessen, tagesJalonMessen, beschriebeneGestenMessen } from "./messung.js";
+  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen, tagesZaehlerMessen, tagesJalonMessen, beschriebeneGestenMessen, winterJalonMessen } from "./messung.js";
 
 const ORAKEL = JSON.parse(readFileSync(new URL("./orakel.json", import.meta.url), "utf8"));
 const Z = ORAKEL.ziel;
@@ -549,6 +549,16 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
     expect(w.tage["2026-12-24"].feiertagGesetzlich).toBe(false);
     for (const t of Object.values(w.tage)) expect(t.feiertagImSol).toBe(false);
   });
+
+  it("les sept jours d'hiver ne bougent rien qu'un compteur, et pas un euro", async () => {
+    // 13.10.2026 · LAUF 4 — lecture seule, huit mondes. Dérivé d'avance pour K13 et K11.
+    const w = await winterJalonMessen();
+    expect(w).toEqual(ORAKEL.winterJalon);
+    expect(w.unveraendert.length, "les quatre jours de décembre sont identiques au 16.12").toBe(4);
+    expect(w.geldUnberuehrt, "et aucun euro ne bouge sur les sept").toBe(true);
+    for (const iso of w.veraendert)
+      expect(w.bewegt[iso].map((d) => d.zaehler), `${iso} : seules les Schichten planifiées de 2027 entrent`).toEqual(["schichten"]);
+  }, 900000);
 
   it("les quatre gestes décrits du sol rendent ce que l'oracle dit, et ne bougent aucun euro", async () => {
     // 13.10.2026 · LAUF 4 — ce cas ÉCRIT (Abnahmen, relecture, Austritt) : le monde est rebâti après.

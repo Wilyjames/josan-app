@@ -3847,6 +3847,334 @@
       "erwartet": "refusé, et le motif nomme le mois : c'est le verrou du mois sur la Freigabe (`lohn/repository.js` monatZu)."
     }
   },
+  "winterJalon": {
+    "_": "Les dix-neuf compteurs du monde à chacun des sept jours d'hiver, plus le dernier jour du lauf comme référence. Dérivé d'avance pour K13 et K11 : le calendrier ne joue rien après le 16.12, mais les Schichten PLANIFIÉES de 2027 entrent dans le compte à mesure que leurs dates passent, sans qu'un euro bouge.",
+    "bezugstag": "2026-12-16",
+    "tage": {
+      "2026-12-16": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300
+      },
+      "2026-12-24": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300
+      },
+      "2026-12-25": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300
+      },
+      "2026-12-26": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300
+      },
+      "2026-12-31": {
+        "schichten": 162,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300
+      },
+      "2027-01-04": {
+        "schichten": 166,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300
+      },
+      "2027-01-06": {
+        "schichten": 174,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300
+      },
+      "2027-01-07": {
+        "schichten": 178,
+        "schichtenDurchgefuehrt": 162,
+        "abwesenheiten": {
+          "krank": 17,
+          "urlaub": 21
+        },
+        "schulungen": 19,
+        "bueroTage": 34,
+        "kraftstoffAnfragen": 31,
+        "kraftstoffFreigegeben": 8690,
+        "kraftstoffBelege": 8400,
+        "lohnabzuege": {
+          "anzahl": 6,
+          "summe": 290
+        },
+        "vorschuesse": {
+          "beantragt": 5,
+          "abgezogen": 5
+        },
+        "material": {
+          "ausgaben": 24,
+          "verluste": 2,
+          "rueckgaben": 8
+        },
+        "kfzKosten": 23,
+        "rechnungen": 8,
+        "rechnungenSumme": 189300
+      }
+    },
+    "bewegt": {
+      "2026-12-24": [],
+      "2026-12-25": [],
+      "2026-12-26": [],
+      "2026-12-31": [],
+      "2027-01-04": [
+        {
+          "zaehler": "schichten",
+          "amLetztenTag": 162,
+          "anDiesemTag": 166
+        }
+      ],
+      "2027-01-06": [
+        {
+          "zaehler": "schichten",
+          "amLetztenTag": 162,
+          "anDiesemTag": 174
+        }
+      ],
+      "2027-01-07": [
+        {
+          "zaehler": "schichten",
+          "amLetztenTag": 162,
+          "anDiesemTag": 178
+        }
+      ]
+    },
+    "zaehler": [
+      "schichten",
+      "schichtenDurchgefuehrt",
+      "abwesenheiten.krank",
+      "abwesenheiten.urlaub",
+      "schulungen",
+      "bueroTage",
+      "kraftstoffAnfragen",
+      "kraftstoffFreigegeben",
+      "kraftstoffBelege",
+      "lohnabzuege.anzahl",
+      "lohnabzuege.summe",
+      "vorschuesse.beantragt",
+      "vorschuesse.abgezogen",
+      "material.ausgaben",
+      "material.verluste",
+      "material.rueckgaben",
+      "kfzKosten",
+      "rechnungen",
+      "rechnungenSumme"
+    ],
+    "unveraendert": [
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-31"
+    ],
+    "veraendert": [
+      "2027-01-04",
+      "2027-01-06",
+      "2027-01-07"
+    ],
+    "geldUnberuehrt": true,
+    "geplantGegenDurchgefuehrt": {
+      "2026-12-24": {
+        "schichten": 162,
+        "durchgefuehrt": 162
+      },
+      "2026-12-25": {
+        "schichten": 162,
+        "durchgefuehrt": 162
+      },
+      "2026-12-26": {
+        "schichten": 162,
+        "durchgefuehrt": 162
+      },
+      "2026-12-31": {
+        "schichten": 162,
+        "durchgefuehrt": 162
+      },
+      "2027-01-04": {
+        "schichten": 166,
+        "durchgefuehrt": 162
+      },
+      "2027-01-06": {
+        "schichten": 174,
+        "durchgefuehrt": 162
+      },
+      "2027-01-07": {
+        "schichten": 178,
+        "durchgefuehrt": 162
+      }
+    }
+  },
   "beschriebeneGesten": {
     "_": "Les quatre gestes que le sol décrit sans les jouer (spielt: false), joués ici par les portes qu'il nomme, sur un monde jetable, avec l'argent relu avant et après. « aucun euro » n'est plus une affirmation : c'est une mesure.",
     "vorher": {
