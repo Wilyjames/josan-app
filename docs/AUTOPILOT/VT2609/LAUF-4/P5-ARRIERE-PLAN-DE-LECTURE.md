@@ -395,6 +395,22 @@ dans le semis et se note en commentaire de la recette, « mesuré : 1 geliefert
 ce jour » ; s'il y en a plusieurs, le sélecteur porte le discriminant dès
 l'écriture, montant ou chantier.
 
+UN ROUGE CONTESTÉ SE JUGE DANS UN ARBRE DE TRAVAIL SÉPARÉ, sans aucun fichier
+propre à celui qui juge. C'est la seule forme qui distingue « le socle est
+rouge » de « mon arbre est rouge », et les deux demandent deux réparations
+différentes, l'une chez le propriétaire du code, l'autre chez le propriétaire de
+la branche. Trois rouges du socle ont été établis ainsi, joués sur `cfb3b3788`
+dans un arbre neuf : ce ne sont donc ni des rouges d'interférence d'arbre ni des
+rouges de branche en cours, ils sont dans le socle servi à tout le monde.
+
+UN MOTIF DE NOM DE BRANCHE EST UNE LISTE DE CE QU'ON A PENSÉ. Une table de
+fusion qui ne balaie que `lauf4-*` ne voit pas une livraison posée sur une
+branche nommée autrement, et deux poses ont failli être perdues pour cela : un
+paquet de gabarits vivant sur `claude/active-cet-environment-…` et une branche
+de socle nommée `lot10-socle`. Une table de fusion balaie TOUTES les branches,
+même si c'est plus lent. Même famille que le relevé dont les filtres excluaient
+le SQL : un motif ne dit jamais ce qu'il a écarté.
+
 Un relevé se fait contre un SHA ÉPINGLÉ, nommé en tête du relevé. Le dépôt est
 partagé entre tous les worktrees : `origin/v2-socle` bouge dès qu'une autre
 fenêtre fetche, sans qu'on ait rien fait, et deux lignes d'une même table
