@@ -106,7 +106,7 @@
       "datei": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
       "art": "defaut",
       "jsonl": true,
-      "elemente": 112
+      "elemente": 114
     },
     {
       "id": "docs/AUTOPILOT/VT-LNS/BEFUNDE.jsonl",
@@ -28121,6 +28121,63 @@
         "explication": "Le coeur (la semaine du jour non reconnue) est corrige par 8a812b0ef ; la mesure de K14 requalifie le reste en paires LATENTES (aucun ecrivain de l app ne pose un lundi en date seule aujourd hui), Cockpit 6173 en tete. L annexe des treize paires est la carte du correctif d apres-test.",
         "gravite": "moyenne : latent aujourd hui (aucun ecrivain de l app ne pose un lundi en date seule), mord des qu un outil, un import a la main ou un magasin ecrit hors chemin pose un jour sans heure — et c est deja arrive aux instruments.",
         "lire_a_l_ecran": "Cockpit HEUTE IM EINSATZ : sur un lundi en date seule, la colonne designee est celle de la VEILLE toute la semaine (App.jsx:6173) ; au portail Mitarbeiter, la semaine chargee peut etre la precedente, sans un mot."
+      }
+    },
+    {
+      "id": "DEF:VT2609#113",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 113",
+      "titel": "LE PAPIERKORB BUERO ETAIT EFFACE POUR DE BON PAR N IMPORTE LAQUELLE DE QUATRE ECRITURES SUIVANTES.",
+      "entscheidung": "element",
+      "rattache": "tor:bueroRepository.pruefungAufheben",
+      "tag": "2026-11-26",
+      "profil": "lohn",
+      "pruefen": "Au banc : src/modules/lohn/__tests__/n-buero-papierkorb-efface-par-ecriture-suivante.test.js — jeter une ligne, en saisir/valider une AUTRE, restaurer la jetée. Avant le correctif : « Eintrag nicht gefunden » (la ligne jetée avait disparu de state:buero à l'écriture intermédiaire). Après : elle revient.",
+      "code": [
+        "src/modules/lohn/buero.js:238",
+        "src/modules/lohn/buero.js:384",
+        "src/modules/lohn/buero.js:420",
+        "src/modules/lohn/buero.js:485"
+      ],
+      "symbole": [
+        {
+          "datei": "src/modules/lohn/buero.js",
+          "symbol": "pruefungAufheben"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-13",
+        "verdict": "corrige",
+        "explication": "M7 (13.10.2026) : eintragen/pruefen/monatPruefen/pruefungAufheben relisaient _roh.liste() (exclut geloescht) puis réécrivaient state:buero en entier — une pièce jetée disparaissait pour de bon à l'écriture suivante. Corrigé en _roh.alle(), avec !x.geloescht posé explicitement où le correctif en a besoin. Preuve rouge/parent puis vert/correctif par échange littéral du fichier source et rejeu, diff vérifié nul avant le dernier passage."
+      }
+    },
+    {
+      "id": "DEF:VT2609#114",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 114",
+      "titel": "LA PROPAGATION D UNE RECHNUNG CONFIRMEE AUX CHANTIERS FRERES ETAIT INERTE DEPUIS L ECRITURE DE LA PORTE.",
+      "entscheidung": "element",
+      "rattache": "funktion:BE|lnb|lnb-rechnung-abgleich",
+      "tag": "2026-11-26",
+      "profil": "lnb",
+      "pruefen": "Au banc : src/modules/ln/__tests__/n-rechnung-propagation-aux-chantiers-freres.test.js — rejoue baustellenDerWoche et boxenGleicherBaustelle (les deux vraies fonctions pures dont reAufGleicheBaustellen dépend) avec les expressions avant/après recopiées mot pour mot et ANCREES au texte réel de hooks.js par une assertion dédiée (reAufGleicheBaustellen vit dans une fermeture non exportée, donc pas d'import ni de swap-fichier direct). Avant : l'A-Nummer extraite tombe à '' PARCE QUE e.anr n'existe pas (le champ réel est e.anrs, au pluriel) ET que e.tage est une liste d'indices numériques sans propriété .anr — pas parce qu'une liste serait vide pour une autre cause. boxenGleicherBaustelle([...], {titel, anr:''}) rend [] par sa propre garde (anr vide). Après : l'A-Nummer réelle est extraite, le frère est trouvé sur l'autre semaine.",
+      "code": [
+        "src/modules/ln/hooks.js:970",
+        "src/modules/ln/rechnung.js",
+        "src/modules/ln/management.js:1007"
+      ],
+      "symbole": [
+        {
+          "datei": "src/modules/ln/hooks.js",
+          "symbol": "reAufGleicheBaustellen"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-13",
+        "verdict": "corrige",
+        "explication": "M7 (13.10.2026), défaut mesuré par K6B champ par champ : reAufGleicheBaustellen lisait e.anr (inexistant) avec un repli sur e.tage (des indices numériques, jamais d'objets) — clean(undefined) rendait toujours '', la propagation RE aux chantiers frères n'a jamais eu lieu depuis l'écriture de la porte, pour aucun des deux appelants (rechnungBestaetigen, rechnungManuellZuordnen). Corrigé en une ligne : lecture directe de (e.anrs||[])[0]."
       }
     }
   ],

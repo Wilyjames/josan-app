@@ -24,22 +24,22 @@
   },
   "gespielt": 194,
   "summe": {
-    "FEHLER": 22,
-    "PASS": 64,
+    "FEHLER": 6,
+    "PASS": 62,
     "MONDE": 38,
-    "FAIL": 66,
-    "NICHT_SPIELBAR": 4
+    "FAIL": 65,
+    "NICHT_SPIELBAR": 23
   },
   "dauer": {
-    "aufbau_ms": 54,
-    "gesten_ms": 21085,
-    "gesamt_ms": 21138
+    "aufbau_ms": 52,
+    "gesten_ms": 20800,
+    "gesamt_ms": 20852
   },
   "klassen": {
-    "FEHLER": 22,
+    "FEHLER": 6,
     "MONDE": 38,
-    "FAIL": 66,
-    "NICHT_SPIELBAR": 4
+    "FAIL": 65,
+    "NICHT_SPIELBAR": 23
   },
   "ecarts": [
     {
@@ -122,79 +122,79 @@
     {
       "id": "2026-12-02|mitarbeiter|anwesenheit-unterwegs|M03-B01-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-02|mitarbeiter|anwesenheit-unterwegs|M04-B07-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-02|mitarbeiter|anwesenheit-unterwegs|M05-B01-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-02|mitarbeiter|anwesenheit-unterwegs|M07-B07-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-02|mitarbeiter|anwesenheit-unterwegs|M10-B03-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-02|mitarbeiter|anwesenheit-feierabend|M09-B02-2200#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-02|mitarbeiter|anwesenheit-vorort|M03-B01-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-02|mitarbeiter|anwesenheit-vorort|M04-B07-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-02|mitarbeiter|anwesenheit-vorort|M05-B01-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-02|mitarbeiter|anwesenheit-vorort|M07-B07-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-02|mitarbeiter|anwesenheit-vorort|M10-B03-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-02|mitarbeiter|material-nicht-erhalten|B07-signal-M04#stoerung",
@@ -327,7 +327,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « nicht planbar » ; 1 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff)"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « nicht planbar » ; 6 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-02|verwaltung|schulung-speichern|M06#v3",
@@ -369,7 +369,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan ; 1 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff)"
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan ; 6 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-02|mitarbeiter|chat-bearbeiten-spaet|M03-B01#v3",
@@ -649,42 +649,42 @@
       "tor": "bueroRepository.monatPruefen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : lohnauto (4 ligne(s) au registre des Abzüge, aucune ne porte « geprüft » (états vus : kraftstoff))"
+      "zitat": "relecture en échec : lohnauto (9 ligne(s) au registre des Abzüge, aucune ne porte « geprüft » (états vus : kraftstoff, vorschuss-genehmigt))"
     },
     {
       "id": "2026-12-02|mitarbeiter|anwesenheit-feierabend|M03-B01-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-02|mitarbeiter|anwesenheit-feierabend|M04-B07-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-02|mitarbeiter|anwesenheit-feierabend|M05-B01-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-02|mitarbeiter|anwesenheit-feierabend|M07-B07-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-02|mitarbeiter|startpunkt-aendern|M12#v3",
       "tor": "stammdaten.mitarbeiterKontaktAendern",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "« stammdaten.mitarbeiterKontaktAendern » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran"
+      "zitat": "« stammdaten.mitarbeiterKontaktAendern » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle",
@@ -712,7 +712,7 @@
       "tor": "stammdaten.mitarbeiterKontaktAendern",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "« stammdaten.mitarbeiterKontaktAendern » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran"
+      "zitat": "« stammdaten.mitarbeiterKontaktAendern » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-02|gf|veraltet|kettenRepository.schrittAusfuehren#kontrolle",
@@ -801,9 +801,9 @@
     {
       "id": "2026-12-02|mitarbeiter|anwesenheit-feierabend|M10-B03-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-02|gf|veraltet|nichtkonformitaetenRepository.erfassen#kontrolle",
@@ -918,11 +918,25 @@
       "zitat": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. · nichts_zu_wiederholen)"
     },
     {
+      "id": "2026-12-02|einsatzleiter|ohne-grund|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
+      "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : antragId = <id de l'Antrag posé par abwesenheitEintragen>"
+    },
+    {
+      "id": "2026-12-02|statistiker|falscher-akteur|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
+      "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : antragId = <id de l'Antrag posé par abwesenheitEintragen>"
+    },
+    {
       "id": "2026-12-02|gf|veraltet|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
       "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Diesen Abwesenheits-Eintrag des Büros gibt es nicht)"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : antragId = <même id>"
     },
     {
       "id": "2026-12-02|einsatzleiter|ohne-r2|kettenRepository.schrittAusfuehren#kontrolle",
@@ -985,11 +999,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 66,
+    "A": 65,
     "B": 0,
     "C": 0,
-    "I": 22,
+    "I": 6,
     "M": 38,
-    "OFFEN": 80
+    "OFFEN": 97
   }
 }

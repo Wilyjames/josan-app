@@ -1,4 +1,4 @@
-S2 · W25 · fini (mis à jour après le message de CET du 13.10 : fusion de la base, interpolation K9, braucht hors des refus)
+S2 · W25 · fini (reprise après la relecture de CET du 13.10 : erwartungBestaetigen resserré sur Baustelle)
 
 Aucun défaut de l'app croisé dans le périmètre lu de ce lot.
 
@@ -9,7 +9,7 @@ ancres.mjs : toutes les ancres se retrouvent dans src/.
 pruefen.mjs --rezepte : aucune ligne « gabarit refusé », aucune faute restante pour la porte écrite.
 
 1 gabarit écrit (12 portes au registre, _registre.txt) :
-- lnPostfachRepository.erwartungBestaetigen — écran ln › onglet Postfach › vue Deckung, filtre de date (von=bis=$eingabe.datum) pour resserrer à la bonne attente, bouton "Erwartung bestätigen". braucht=["datum","grund"] (grund rétabli depuis le correctif K9 a964b4128).
+- lnPostfachRepository.erwartungBestaetigen — écran ln › onglet Postfach › vue Deckung, filtre de date (von=bis=$eingabe.datum) PLUS sélection de la ligne par Baustelle rendue (.lnp-erwartung:has-text("${eingabe.baustelleKey}")), sur demande de CET. braucht=["datum","baustelleKey","grund"].
 
 11 portes non écrites, avec cause (détail dans _registre.txt) :
 - dossierRepository.abgleichen, anlegen — (v) aucun appelant écran (seulement le hook et des données de démo).
@@ -19,4 +19,4 @@ pruefen.mjs --rezepte : aucune ligne « gabarit refusé », aucune faute restant
 - lnPostfachRepository.kwSchliessen — (i) la semaine visée se dérive du filtre de DATE "von" (kwDerAnsicht), jamais directement de eingabe.kw (une chaîne ISO-semaine) : aucune date littérale n'en dérive sans arithmétique — l'interpolation K9 fait de la substitution, pas de l'arithmétique, donc reste bloqué.
 
 Doute principal :
-- erwartungBestaetigen : le filtre de date n'a pas de levier pour la Baustelle sur l'écran ln non-embarqué — si deux Baustellen attendent à la même date exacte, le premier élément visible n'est pas garanti être le bon.
+- erwartungBestaetigen : collision improbable si deux Baustellen portaient le même nom à la même date exacte.

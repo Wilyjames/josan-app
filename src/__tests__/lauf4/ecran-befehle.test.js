@@ -211,6 +211,11 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
     // l'identité, elle, est ce qui doit tenir.
     const ecarte = gesten.filter((g) => g.ecran && g.ecran.spielbar === false)
       .flatMap((g) => (g.lesen || []).map((l) => l.zustand)).filter(phrase);
+    // RÉSOLU EN FAVEUR DE L'IDENTITÉ (fusion du train 11). Le socle portait
+    // ici deux littéraux recalibrés à la main (209 et 934) et une ligne
+    // `expect(1143 - 188).toBe(955)` qui ne lit AUCUNE donnée : elle est vraie
+    // quoi qu'il arrive au Drehbuch, donc elle ne garde rien. L'identité
+    // ci-dessous lit les deux côtés et n'a jamais à être recalibrée.
     const r = pruefeFenster(undefined, { katalog: katalogLesen().rezepte });
     expect(r.zustandPhrasen).toBe(tous.filter(phrase).length - ecarte.length);
     expect(r.zustandPhrasen).toBeGreaterThan(800);

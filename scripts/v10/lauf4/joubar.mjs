@@ -214,16 +214,30 @@ export function kopfLesen(wurzel = RACINE) {
   return { kopf: git("HEAD"), sockel: git("origin/v2-socle") };
 }
 
+/**
+ * La phrase exigée par la coordination (décision de vocabulaire du 12.10,
+ * relayée par une session sœur) : JOUABLE (au banc ET à l'écran, ce
+ * tableau) n'est pas JOUÉ (K13, le banc seul) ; la phrase porte toujours
+ * le mot, le dénominateur et le hash du socle mesuré, pour qu'un lecteur
+ * ne confonde jamais les deux chiffres ni ne mesure contre une tête morte.
+ */
+export function ligneEtat(synthese, hash) {
+  const pct = String(synthese.prozent).replace(".", ",");
+  return `${synthese.spielbar} des ${synthese.gesamt} gestes jouables, ${pct} %, socle ${hash || "?"}`;
+}
+
 /** Le tableau entier, prêt à écrire : la mesure, la tête et l'heure. */
 export function joubarTabelle(dir = DREHBUCH_DIR, { jetzt = () => new Date().toISOString(), wurzel = RACINE } = {}) {
   const r = joubarBerechnen(dir);
+  const { kopf, sockel } = kopfLesen(wurzel);
   return {
     titel: "LAUF 4 · phase F · le tableau des jouables (juge de K9, jeu d'écran, sans navigateur)",
     befehl: "node scripts/v10/lauf4/joubar.mjs",
     fenster: { von: FENSTER.von, bis: FENSTER.bis, wintertage: WINTERTAGE.length },
     hinweis: "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
     gemessenAm: jetzt(),
-    ...kopfLesen(wurzel),
+    kopf, sockel,
+    ligneEtat: ligneEtat(r.synthese, sockel || kopf),
     synthese: r.synthese,
     rezepte: r.rezepte,
     tage: r.tage,
@@ -242,6 +256,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     const q = Object.entries(x.quellen).map(([k, e]) => `${k} ${e.spielbar}/${e.gesamt}`).join(", ");
     console.log(`${x.tag} : ${x.spielbar}/${x.gesamt} jouable(s)${x.nurTrocken ? `, ${x.nurTrocken} à blanc` : ""}${x.ausgeschlossen ? `, ${x.ausgeschlossen} écarté(s)` : ""}${x.schema ? `, ${x.schema} faute(s) de schéma` : ""}${x.ordnung ? `, ${x.ordnung} faute(s) d'ordre` : ""}${q ? ` (${q})` : " (aucun fichier)"}`);
   }
-  console.log(`LAUF 4 · joubar : ${t.synthese.text} ; tête ${String(t.sockel || t.kopf || "?").slice(0, 9)} ; écrit ${ZIEL_REL}`);
+  console.log(`LAUF 4 · joubar : ${t.ligneEtat} (${t.synthese.text}) ; écrit ${ZIEL_REL}`);
   console.log(`  trois plus gros obstacles : ${t.synthese.topObstacles.map((o) => `${o.cause} (${o.jours}j, ${o.fautifs} fautifs)`).join(" ; ")}`);
 }

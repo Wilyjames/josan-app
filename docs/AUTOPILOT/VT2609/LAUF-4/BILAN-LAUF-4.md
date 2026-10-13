@@ -1,6 +1,6 @@
 # LAUF 4 : bilan des trois semaines, du 26.11 au 16.12.2026, et 7 jours d'hiver (24.12.2026, 25.12.2026, 26.12.2026, 31.12.2026, 04.01.2027, 06.01.2027, 07.01.2027)
 
-Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-13 00:04 (UTC). Forme : `BILAN-VORLAGE.md`. Chaque jour a son bilan, `BILAN-<jour>.md`, qui porte la journée entière de chaque profil. Un geste sans preuve n'est jamais vert ; un inconnu se dit inconnu.
+Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-13 00:08 (UTC). Forme : `BILAN-VORLAGE.md`. Chaque jour a son bilan, `BILAN-<jour>.md`, qui porte la journée entière de chaque profil. Un geste sans preuve n'est jamais vert ; un inconnu se dit inconnu.
 
 ## 1. Ce que Wilfrid doit savoir
 
