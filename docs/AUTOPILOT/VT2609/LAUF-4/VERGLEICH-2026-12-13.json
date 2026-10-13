@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-13",
-  "erzeugt": "2026-12-13T22:59:00.000Z",
+  "erzeugt": "2026-10-13T04:31:47.657Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-13.jsonl",
@@ -69,11 +69,11 @@
       "id": "2026-12-13|master|backup-woche|KW50#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » ((index || []) is not iterable)",
+      "motif": "« cloche Geschäftsführung » : oracle \"Vollbackup erstellt\", banc null",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : (index || []) is not iterable"
+        "ergebnis": "ok",
+        "motif": "relecture en échec : gfcockpit (5 ligne(s) au cockpit de la GF, aucune ne porte « Vollbackup erstellt » (états vus : neu, offen)) ; cloche Geschäftsführung (5 ligne(s) au cockpit de la GF, aucune ne porte « Vollbackup erstellt » (états vus : neu, offen))"
       },
       "ecran": null,
       "orakel": {
@@ -131,11 +131,11 @@
       "id": "2026-12-13|gf|lage-kompass|KW01-2027#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 76 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : ungelesen, gelesen) ; 76 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : ungelesen, gelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 87 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : ungelesen, gelesen) ; 87 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : ungelesen, gelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "76 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : ungelesen, gelesen) ; 76 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : ungelesen, gelesen)"
+        "motif": "87 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : ungelesen, gelesen) ; 87 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : ungelesen, gelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -169,11 +169,11 @@
       "id": "2026-12-13|gf|bilanz-woche|KW50#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 76 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : ungelesen, gelesen) ; 76 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : ungelesen, gelesen) ; 76 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : ungelesen, gelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 87 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : ungelesen, gelesen) ; 87 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : ungelesen, gelesen) ; 87 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : ungelesen, gelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "76 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : ungelesen, gelesen) ; 76 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : ungelesen, gelesen) ; 76 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : ungelesen, gelesen)"
+        "motif": "87 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : ungelesen, gelesen) ; 87 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : ungelesen, gelesen) ; 87 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : ungelesen, gelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -207,11 +207,11 @@
       "id": "2026-12-13|gf|digest|KW01-2027#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 16 ligne(s) au cockpit de la GF, aucune ne porte « Schicht nicht bestätigt · 4 » (états vus : neu, offen) ; 16 ligne(s) au cockpit de la GF, aucune ne porte « identique à la Lage » (états vus : neu, offen) ; 16 ligne(s) au cockpit de la GF, aucune ne porte « Vollbackup erstellt » (états vus : neu, offen)",
+      "motif": "le monde ne porte pas l'objet du geste : 5 ligne(s) au cockpit de la GF, aucune ne porte « Schicht nicht bestätigt · 4 » (états vus : neu, offen) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « identique à la Lage » (états vus : neu, offen) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « Vollbackup erstellt » (états vus : neu, offen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "16 ligne(s) au cockpit de la GF, aucune ne porte « Schicht nicht bestätigt · 4 » (états vus : neu, offen) ; 16 ligne(s) au cockpit de la GF, aucune ne porte « identique à la Lage » (états vus : neu, offen) ; 16 ligne(s) au cockpit de la GF, aucune ne porte « Vollbackup erstellt » (états vus : neu, offen)"
+        "motif": "5 ligne(s) au cockpit de la GF, aucune ne porte « Schicht nicht bestätigt · 4 » (états vus : neu, offen) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « identique à la Lage » (états vus : neu, offen) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « Vollbackup erstellt » (états vus : neu, offen)"
       },
       "ecran": null,
       "orakel": {
@@ -261,11 +261,11 @@
       "id": "2026-12-13|mitarbeiter|plan-lesen|KW01-2027-M04#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Oliver Grant le 2026-12-13 au plan ; aucune Schicht de Oliver Grant le 2026-12-13 au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Oliver Grant le 2026-12-13 au plan ; aucune Schicht de Oliver Grant le 2026-12-13 au plan"
       },
       "ecran": null,
       "orakel": {
@@ -306,10 +306,10 @@
       "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M04#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Oliver Grant à confirmer dans la semaine 07.12-13.12.26 (1 au plan)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Oliver Grant à confirmer dans la semaine 07.12-13.12.26 (1 au plan)"
       },
       "ecran": null,
       "orakel": {
@@ -412,11 +412,11 @@
       "id": "2026-12-13|gf|assistent-tageslage|2026-12-14#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « aucun Kasten de chantier le Mo 14.12 ; le Kasten VT2609-B08 Ludwigshafen porte la semaine du 04.01 »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « aucun Kasten de chantier le Mo 14.12 ; le Kasten VT2609-B08 Ludwigshafen porte la semaine du 04.01 »"
       },
       "ecran": null,
       "orakel": {
@@ -474,11 +474,11 @@
       "id": "2026-12-13|mitarbeiter|plan-lesen|KW01-2027-M09#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Mehmet Yıldız le 2026-12-13 au plan ; aucune Schicht de Mehmet Yıldız le 2026-12-13 au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Mehmet Yıldız le 2026-12-13 au plan ; aucune Schicht de Mehmet Yıldız le 2026-12-13 au plan"
       },
       "ecran": null,
       "orakel": {
@@ -519,10 +519,10 @@
       "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M09#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Mehmet Yıldız à confirmer dans la semaine 07.12-13.12.26 (2 au plan)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Mehmet Yıldız à confirmer dans la semaine 07.12-13.12.26 (2 au plan)"
       },
       "ecran": null,
       "orakel": {
@@ -693,11 +693,11 @@
       "id": "2026-12-13|mitarbeiter|plan-lesen|KW01-2027-M06#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Andrei Popescu le 2026-12-13 au plan ; aucune Schicht de Andrei Popescu le 2026-12-13 au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Andrei Popescu le 2026-12-13 au plan ; aucune Schicht de Andrei Popescu le 2026-12-13 au plan"
       },
       "ecran": null,
       "orakel": {
@@ -738,10 +738,10 @@
       "id": "2026-12-13|mitarbeiter|schicht-bestaetigen|B08-2027-01-04-M06#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Andrei Popescu le 2026-12-13 (06:00-18:00) au plan",
       "banc": {
         "verdict": "MONDE",
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Andrei Popescu le 2026-12-13 (06:00-18:00) au plan"
       },
       "ecran": null,
       "orakel": {
@@ -789,10 +789,10 @@
       "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M06#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Andrei Popescu à confirmer dans la semaine 07.12-13.12.26 (2 au plan)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Andrei Popescu à confirmer dans la semaine 07.12-13.12.26 (2 au plan)"
       },
       "ecran": null,
       "orakel": {
@@ -904,11 +904,11 @@
       "id": "2026-12-13|mitarbeiter|plan-lesen|KW01-2027-M10#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Tobias Reim le 2026-12-13 au plan ; aucune Schicht de Tobias Reim le 2026-12-13 au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Tobias Reim le 2026-12-13 au plan ; aucune Schicht de Tobias Reim le 2026-12-13 au plan"
       },
       "ecran": null,
       "orakel": {
@@ -1476,11 +1476,11 @@
       "id": "2026-12-13|einsatzleiter|plan-checkliste-lesen|KW01-2027-B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Kasten B08, trois lignes » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « cinq positions » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « information de la Fahrgemeinschaft » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « deux lignes offen, une geplant · nicht bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « une ligne par article planifié avec son Eigentum »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Kasten B08, trois lignes » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « cinq positions » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « information de la Fahrgemeinschaft » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « deux lignes offen, une geplant · nicht bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « une ligne par article planifié avec son Eigentum »"
       },
       "ecran": null,
       "orakel": {
@@ -1521,11 +1521,11 @@
       "id": "2026-12-13|einsatzleiter|fuhrpark-lesen|KA-VT2603#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au journal des événements du parc, aucune ne porte « Panne KA-VT 2603 ouverte » (états vus : offen) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrt B08 du 04.01 inchangée »",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au journal des événements du parc, aucune ne porte « Panne KA-VT 2603 ouverte » ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrt B08 du 04.01 inchangée »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "7 ligne(s) au journal des événements du parc, aucune ne porte « Panne KA-VT 2603 ouverte » (états vus : offen) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrt B08 du 04.01 inchangée »"
+        "motif": "0 ligne(s) au journal des événements du parc, aucune ne porte « Panne KA-VT 2603 ouverte » ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrt B08 du 04.01 inchangée »"
       },
       "ecran": null,
       "orakel": {
@@ -1566,11 +1566,11 @@
       "id": "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma:chat (3 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (la semaine 07.12-13.12.26 n'existe pas au plan) ; unbest (la semaine 07.12-13.12.26 n'existe pas au plan) ; verlauf (475 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma:chat (14 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (459 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma:chat (3 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (la semaine 07.12-13.12.26 n'existe pas au plan) ; unbest (la semaine 07.12-13.12.26 n'existe pas au plan) ; verlauf (475 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt))"
+        "motif": "relecture en échec : ma:chat (14 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (459 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen))"
       },
       "ecran": null,
       "orakel": {
@@ -1679,11 +1679,11 @@
       "id": "2026-12-13|verwaltung|akte-lesen|M16#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au centre des documents, aucune ne porte « Nadia Schäfer · 3 Dokumente » ; 15 ligne(s) au registre des formations, aucune ne porte « keine Unterweisung » (états vus : geplant)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au centre des documents, aucune ne porte « Nadia Schäfer · 3 Dokumente » ; 0 ligne(s) au registre des formations, aucune ne porte « keine Unterweisung »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au centre des documents, aucune ne porte « Nadia Schäfer · 3 Dokumente » ; 15 ligne(s) au registre des formations, aucune ne porte « keine Unterweisung » (états vus : geplant)"
+        "motif": "0 ligne(s) au centre des documents, aucune ne porte « Nadia Schäfer · 3 Dokumente » ; 0 ligne(s) au registre des formations, aucune ne porte « keine Unterweisung »"
       },
       "ecran": null,
       "orakel": {
@@ -1727,11 +1727,11 @@
       "id": "2026-12-13|verwaltung|glocke-lesen|aufgabe-M16#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 9 ligne(s) au boîte « zu erledigen », aucune ne porte « Sicherheitsunterweisung M16 » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 5 ligne(s) au boîte « zu erledigen », aucune ne porte « Sicherheitsunterweisung M16 » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "9 ligne(s) au boîte « zu erledigen », aucune ne porte « Sicherheitsunterweisung M16 » (états vus : offen, erledigt)"
+        "motif": "5 ligne(s) au boîte « zu erledigen », aucune ne porte « Sicherheitsunterweisung M16 » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -1809,11 +1809,11 @@
       "id": "2026-12-13|einsatzleiter|wochenplan-lesen|B08-0401#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « B08 · 3 Personen »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « B08 · 3 Personen »"
       },
       "ecran": null,
       "orakel": {
@@ -1833,11 +1833,11 @@
       "id": "2026-12-13|teamleiter|glocke-lesen|plan-B08#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Nadia Schäfer · rien à confirmer »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Nadia Schäfer · rien à confirmer »"
       },
       "ecran": null,
       "orakel": {
@@ -1857,11 +1857,11 @@
       "id": "2026-12-13|mitarbeiter|chat-antwort-lesen|B08-anfahrt-M10#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma:chat (3 ligne(s) au fils de chat, aucune ne porte « 0 non lu » (états vus : gesendet)) ; ma:chat (3 ligne(s) au fils de chat, aucune ne porte « cloche du fil soldée » (états vus : gesendet)) ; msgs (3 ligne(s) au fils de chat, aucune ne porte « fil Tobias Reim répondu » (états vus : gesendet))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma:chat (14 ligne(s) au fils de chat, aucune ne porte « 0 non lu » (états vus : gesendet)) ; ma:chat (14 ligne(s) au fils de chat, aucune ne porte « cloche du fil soldée » (états vus : gesendet)) ; msgs (14 ligne(s) au fils de chat, aucune ne porte « fil Tobias Reim répondu » (états vus : gesendet))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma:chat (3 ligne(s) au fils de chat, aucune ne porte « 0 non lu » (états vus : gesendet)) ; ma:chat (3 ligne(s) au fils de chat, aucune ne porte « cloche du fil soldée » (états vus : gesendet)) ; msgs (3 ligne(s) au fils de chat, aucune ne porte « fil Tobias Reim répondu » (états vus : gesendet))"
+        "motif": "relecture en échec : ma:chat (14 ligne(s) au fils de chat, aucune ne porte « 0 non lu » (états vus : gesendet)) ; ma:chat (14 ligne(s) au fils de chat, aucune ne porte « cloche du fil soldée » (états vus : gesendet)) ; msgs (14 ligne(s) au fils de chat, aucune ne porte « fil Tobias Reim répondu » (états vus : gesendet))"
       },
       "ecran": null,
       "orakel": {
@@ -1895,10 +1895,10 @@
       "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M10#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Tobias Reim à confirmer dans la semaine 07.12-13.12.26 (2 au plan)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Tobias Reim à confirmer dans la semaine 07.12-13.12.26 (2 au plan)"
       },
       "ecran": null,
       "orakel": {
@@ -1960,11 +1960,11 @@
       "id": "2026-12-13|einsatzleiter|unbest-lesen|KW01-2027-B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « 0 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « 15 cellules bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Tobias Reim: bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Tobias Reim: bestätigt »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « 0 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « 15 cellules bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Tobias Reim: bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Tobias Reim: bestätigt »"
       },
       "ecran": null,
       "orakel": {
@@ -2130,11 +2130,11 @@
       "id": "2026-12-13|qm|kontrolle-refus|B08#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : plan › kontrolle-vorbereiten (la semaine 07.12-13.12.26 n'existe pas au plan) ; plan › kontrolle-vorbereiten (la semaine 07.12-13.12.26 n'existe pas au plan)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : plan › kontrolle-vorbereiten (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « sans droit d'écriture ») ; plan › kontrolle-vorbereiten (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Version 1 »)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : plan › kontrolle-vorbereiten (la semaine 07.12-13.12.26 n'existe pas au plan) ; plan › kontrolle-vorbereiten (la semaine 07.12-13.12.26 n'existe pas au plan)"
+        "motif": "relecture en échec : plan › kontrolle-vorbereiten (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « sans droit d'écriture ») ; plan › kontrolle-vorbereiten (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Version 1 »)"
       },
       "ecran": null,
       "orakel": {
@@ -2175,11 +2175,11 @@
       "id": "2026-12-13|master|verlauf-sonntag|2026-12-13#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 476 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 476 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)",
+      "motif": "le monde ne porte pas l'objet du geste : 460 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen) ; 460 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "476 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 476 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)"
+        "motif": "460 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen) ; 460 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen)"
       },
       "ecran": null,
       "orakel": {

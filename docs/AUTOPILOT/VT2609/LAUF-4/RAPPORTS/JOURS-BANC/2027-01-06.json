@@ -18,16 +18,16 @@
   "gespielt": 3,
   "summe": {
     "FAIL": 2,
-    "FEHLER": 1
+    "MONDE": 1
   },
   "dauer": {
-    "aufbau_ms": 134,
-    "gesten_ms": 7303,
-    "gesamt_ms": 7437
+    "aufbau_ms": 193,
+    "gesten_ms": 10369,
+    "gesamt_ms": 10562
   },
   "klassen": {
     "FAIL": 2,
-    "FEHLER": 1
+    "MONDE": 1
   },
   "ecarts": [
     {
@@ -35,21 +35,21 @@
       "tor": "lohnRepository.freigeben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : lohnauto (7 ligne(s) au registre des Abzüge, aucune ne porte « M01 décembre : freigegeben » (états vus : kraftstoff, vorschuss-genehmigt)) ; ma/stunden (0 ligne(s) au heures du Mitarbeiter, aucune ne porte « décembre de M01 libéré »)"
+      "zitat": "relecture en échec : lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « M01 décembre : freigegeben ») ; ma/stunden (0 ligne(s) au heures du Mitarbeiter, aucune ne porte « décembre de M01 libéré »)"
     },
     {
       "id": "2027-01-06|lohn|dezember-abschluss|2026-12#regression",
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-07rx23a : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-16kh6w9 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-29b9hhd : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-1xrj104 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-4fudhqu : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-5aum75a : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
     },
     {
       "id": "2027-01-06|lohn|datev-dezember|export#regression",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable"
+      "zitat": "0 ligne(s) au registre des Abzüge, aucune ne porte « DATEV de décembre égal au Lohn-Monat » ; 0 ligne(s) au Lohn-Monat 2027-01, aucune ne porte « le même fichier, les mêmes sommes »"
     }
   ],
   "injouables": {
@@ -61,8 +61,8 @@
     "A": 2,
     "B": 0,
     "C": 0,
-    "I": 1,
-    "M": 0,
+    "I": 0,
+    "M": 1,
     "OFFEN": 0
   }
 }
