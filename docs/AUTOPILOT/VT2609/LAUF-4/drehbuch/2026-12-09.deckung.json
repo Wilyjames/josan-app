@@ -143,7 +143,7 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/projekte",
    "tor": "aktenRepository.setzen",
-   "torOrt": "src/modules/projekte/repository.js:116",
+   "torOrt": "src/modules/projekte/repository.js:117",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -322,7 +322,7 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/antr/verweigert",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwort",
-   "torOrt": "src/modules/antraege/repository.js:1631",
+   "torOrt": "src/lib/torwache.js:78",
    "eingabe": {
     "basis": {
      "art": "rest",

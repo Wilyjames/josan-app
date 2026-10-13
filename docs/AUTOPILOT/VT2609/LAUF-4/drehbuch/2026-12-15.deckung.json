@@ -220,7 +220,7 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/verlauf",
    "tor": "verlaufRepository.richtigstellen",
-   "torOrt": "src/modules/verlauf/repository.js:140",
+   "torOrt": "src/modules/verlauf/repository.js:151",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -1056,7 +1056,7 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/projekte",
    "tor": "aktenRepository.setzen",
-   "torOrt": "src/modules/projekte/repository.js:116",
+   "torOrt": "src/modules/projekte/repository.js:117",
    "eingabe": {
     "basis": {
      "art": "rest",
