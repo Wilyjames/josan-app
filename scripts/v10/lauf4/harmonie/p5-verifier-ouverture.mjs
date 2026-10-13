@@ -65,6 +65,7 @@ const QUAND_MEME = arg("--quand-meme", null);
 // morceau d entree porte l empreinte de son contenu) et le serveur ne peut plus
 // lui glisser un autre paquet.
 const ATTENDU_ENTREE = arg("--attendu-entree", null);
+const MALGRE_LE_MONTAGE = arg("--malgre-le-montage", null);
 const REFERENCE = arg("--reference", "C:/Users/wilfr/josan-app");
 const ECRIRE = process.argv.includes("--ecrire");
 const FICHIER = join(W, "docs/AUTOPILOT/VT2609/LAUF-4/P5-A-OUVRIR.json");
@@ -169,7 +170,44 @@ const fermerLeVoile = async (page) => {
   await page.keyboard.press("Escape").catch(() => {});
   await page.waitForTimeout(700);
   v = await voileOuvert(page);
-  return { ferme: !v.ouvert, comment: v.ouvert ? `IL RESTE OUVERT (${v.quoi}) : les pas suivants seraient mesures sous un voile, donc faux` : "par Echap" };
+  if (!v.ouvert) return { ferme: true, comment: "par Echap" };
+  // ON NE LE REFERME PAS DE FORCE, ET CE N'EST PAS GRAVE.
+  //
+  // SIX voiles n'ont NI croix NI Échap — recensés mécaniquement sur les 2 160
+  // ancres du dépôt, tous dans la coquille et au même code à la virgule :
+  // `plan.import-vorschau`, `plan.schicht-detail`, `kette.fenster`,
+  // `wochenplan.soll-bogen`, `wochenplan.schichten-bogen`,
+  // `wochenplan.duplizieren-bogen`. Pour eux l'ancre à CONSTATER et la poignée
+  // de SORTIE seraient le MÊME élément, donc le clic sur le fond refermerait ce
+  // qu'on vient de constater. Un « × » qu'on n'a pas ne se remplace pas par un
+  // fond qu'on s'est interdit.
+  //
+  // Et il n'y a rien à forcer : on quitte l'écran par `seite.navigieren`, qui
+  // appelle le `go` de l'app DANS la page (`page.evaluate`, seite.mjs:646) et
+  // non par un clic. Un voile n'intercepte que les CLICS : il ne peut pas
+  // empêcher ce départ. Le voile est donc relevé, nommé, et laissé tel quel.
+  return { ferme: false, laisse_tel_quel: true, comment: `voile LAISSE OUVERT a dessein (${v.quoi}) : ni croix « × » ni Echap, et son fond serait l ancre meme qu on vient de constater. On quitte par l adresse (le go de l app, pas un clic), qu un voile n intercepte pas.` };
+};
+
+/**
+ * LES ÉCRANS QUI ÉCRIVENT SANS AUCUN CLIC. Une garde par liste de verbes ne les
+ * rattrape pas : il n'y a pas de bouton du tout, l'écriture part d'un
+ * `useEffect` au montage. Relevé de la fenêtre de la porte 3 :
+ * `KontrolleVorbereiten` appelle `Promise.resolve(onVorbereiten({…}, {…,
+ * nachfuehrung: true}))` au montage. La seule garde qui tienne est
+ * `vorbereitung.refus` : ouvrir la Kontrolle SANS jour visé rend le refus
+ * `kein_tag` et l'effet sort.
+ *
+ * Tant que cette condition de sûreté n'a pas été PROUVÉE à l'écran, le
+ * vérificateur s'abstient et le DIT. Une abstention mesurée vaut mieux qu'une
+ * écriture faite en voulant « juste regarder ».
+ */
+const ECRIT_AU_MONTAGE = {
+  "kontrolle-vorbereiten": {
+    preuve: "KontrolleVorbereiten : un useEffect appelle onVorbereiten(...) au montage, sans clic",
+    surete: "ouvrir la Kontrolle SANS jour vise (vorbereitung.refus = kein_tag, l effet sort). Donc JAMAIS depuis une Schicht, qui passe un tag, sur une AKTE portant deja un Kontrollbogen.",
+    etat: "condition de surete NON encore prouvee a l ecran",
+  },
 };
 
 /** De quoi dire si l hote a rendu quelque chose, ou s il est vide. */
@@ -206,6 +244,16 @@ try {
   if (!pose.ok) throw new Error("la maison ne se pose pas : " + pose.grund);
 
   for (const s of aVerifier) {
+    // Un ecran qui ecrit AU MONTAGE ne s ouvre pas « pour voir ».
+    const montage = ECRIT_AU_MONTAGE[s.id];
+    if (montage && !MALGRE_LE_MONTAGE) {
+      s.ouverture.mesuree_a_l_ecran = false;
+      s.ouverture.cause_si_echec = `ABSTENTION : cet ecran ECRIT AU MONTAGE, sans aucun clic (${montage.preuve}). Condition de surete : ${montage.surete} — ${montage.etat}. Le vérificateur ne l ouvre pas tant qu elle n est pas prouvee ; passe --malgre-le-montage "<motif>" pour le faire sciemment, et le motif voyagera avec la preuve.`;
+      s.ouverture.ecrit_au_montage = montage;
+      compte.abstention_ecriture_au_montage = (compte.abstention_ecriture_au_montage || 0) + 1;
+      console.log(`  ⊘ ${s.id.padEnd(28)} ABSTENTION : ecrit au montage, sans clic — condition de surete non prouvee`);
+      continue;
+    }
     const essais = s.ouverture.portes && s.ouverture.portes.length
       ? s.ouverture.portes
       : [{ sicht: s.ouverture.hote, anker: s.ouverture.anker_alle || [s.ouverture.anker], weg: s.ouverture.chemin }];
@@ -270,11 +318,18 @@ try {
         const loc = page.locator(seite.ankerSelektor(a));
         const n = await loc.count().catch(() => 0);
         if (!n) {
-          // LA CAUSE SE DISTINGUE : un voile modal (`.modal-bg`) intercepte
-          // TOUS les clics et rend le menu inatteignable. Lire cela comme une
-          // ancre absente serait un faux — c'est ce qui a tué la première
-          // passe de la fenêtre des lectures.
-          pas.push({ anker: a, fait: false, pourquoi: voile.ouvert ? `absente, MAIS un voile modal est ouvert (${voile.quoi}) : il mange les clics, et le menu est inatteignable. La cause est le voile, pas l ancre.` : "absente de l hote" });
+          // TROIS ÉTATS QU'IL NE FAUT PAS MÉLANGER, et je m'étais trompé sur le
+          // premier. `count()` compte la PRÉSENCE DANS LE DOM, pas la
+          // visibilité : un voile ne peut donc JAMAIS faire lire « absente »
+          // une ancre présente — il n'intercepte que les CLICS. Mon message
+          // précédent le laissait croire, et c'était faux.
+          //   ABSENTE_DU_DOM   hors du DOM alors que la source la veut : defaut
+          //   COUVERTE         dans le DOM, clics interceptes par un voile
+          //   PAS_ENCORE_NEE   condition de montage non remplie — et ce n est
+          //                    PAS un defaut : c est la moitie utile de la
+          //                    preuve, puisqu elle montre que l ancre nait du
+          //                    geste au lieu de dormir dans la page.
+          pas.push({ anker: a, fait: false, etat: "ABSENTE_DU_DOM", pourquoi: "absente DU DOM sur cet hote. Un voile n y est pour rien : le compte porte sur la presence dans le DOM, pas sur la visibilite. Soit la source ne la monte pas ici, soit sa condition de montage n est pas remplie — « pas encore nee » n est pas un defaut." });
           continue;
         }
         // CE QU'EST L'ANCRE DÉCIDE S'ON LA CLIQUE. `plan.import-vorschau` est
@@ -298,9 +353,13 @@ try {
         const ok = await loc.first().click({ timeout: 4000 }).then(() => true).catch(() => false);
         await page.waitForTimeout(1200);
         const voileApres = ok ? { ouvert: false } : await voileOuvert(page);
-        pas.push({ anker: a, fait: ok, quoi, pourquoi: ok ? "cliquee"
-          : voileApres.ouvert ? `le clic n a pas pris, et un voile modal est ouvert (${voileApres.quoi}) : il intercepte les clics`
-          : "presente mais le clic n a pas pris" });
+        // C'EST ICI QUE LE VOILE COMPTE, et nulle part ailleurs : il bloque le
+        // CLIC. La première passe de la fenêtre des lectures est morte sur un
+        // clic bloqué, pas sur un compte nul.
+        pas.push({ anker: a, fait: ok, quoi, etat: ok ? "CLIQUEE" : voileApres.ouvert ? "COUVERTE" : "PRESENTE_CLIC_SANS_EFFET",
+          pourquoi: ok ? "cliquee"
+            : voileApres.ouvert ? `COUVERTE : elle est bien dans le DOM, mais un voile modal est ouvert (${voileApres.quoi}) et il intercepte les clics. La cause est le voile, pas l ancre.`
+            : "presente dans le DOM, mais le clic n a pas pris (ni voile ouvert : autre cause)" });
       }
       const apres = await etatDeLHote(page);
       const apresSiennes = propres.length ? await siennes(page, propres) : [];
@@ -324,6 +383,10 @@ try {
         porte: i + 1, hote, chemin: porte.weg || null, pas,
         hote_rendu: { elements: avant.elements, ancres: avant.ancres, texte: avant.texte, lignes_du_plan: avant.lignesDuPlan, wird_geladen: avant.wirdGeladen },
         ancres_propres_avant: avantSiennes, ancres_propres_apres: apresSiennes, nouvelles,
+        // Les ancres propres ABSENTES avant le geste sont « PAS ENCORE NEES »,
+        // et c est l etat ATTENDU : c est justement leur naissance au geste qui
+        // prouve l ouverture. Une absence attendue n est pas un defaut.
+        pas_encore_nees: propres.filter((a) => !avantSiennes.includes(a)),
         adresse: aNavigue ? `${avant.chemin} → ${apres.chemin}` : avant.chemin,
         voile: { avant_d_arriver: voileAvant, a_l_arrivee: voileALArrivee.ouvert ? voileALArrivee.quoi : null },
         critere: propres.length ? "une ancre PROPRE du panneau (nommee par le registre) apparait" : "AUCUNE ancre propre au registre : critere faible, le DOM grandit",
