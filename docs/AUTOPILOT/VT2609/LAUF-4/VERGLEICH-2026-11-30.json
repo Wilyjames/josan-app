@@ -17,14 +17,14 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 300,
+    "A": 251,
     "B": 0,
     "C": 0,
-    "I": 64,
+    "I": 15,
     "M": 63,
-    "OFFEN": 301
+    "OFFEN": 399
   },
-  "offen": 427,
+  "offen": 329,
   "ohneGeste": [],
   "gesten": [
     {
@@ -550,18 +550,19 @@
     },
     {
       "id": "2026-11-30|mitarbeiter|fg-problem-melden|B04#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/dispoNachricht.js, src/modules/dispoNachricht/repository.js, src/data/repositories/dispoNachricht.js, src/data/dispoNachricht.js, src/lib/dispoNachricht/index.js) : dispoNachricht.senden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « dispoNachricht.senden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/dispoNachricht.js, src/modules/dispoNachricht/repository.js, src/data/repositories/dispoNachricht.js, src/data/dispoNachricht.js, src/lib/dispoNachricht/index.js) : dispoNachricht.senden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« dispoNachricht.senden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|schicht-bestaetigen|M08-B03-0600#v3",
@@ -726,12 +727,12 @@
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M01-B01-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -745,16 +746,17 @@
             "soll": "unterwegs"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M02-B05-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -768,16 +770,17 @@
             "soll": "unterwegs"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M03-B01-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -791,16 +794,17 @@
             "soll": "unterwegs"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M04-B07-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -814,16 +818,17 @@
             "soll": "unterwegs"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M05-B01-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -837,7 +842,8 @@
             "soll": "unterwegs"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|abwesenheit-krank|M06#v3",
@@ -869,12 +875,12 @@
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M07-B07-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -888,16 +894,17 @@
             "soll": "unterwegs"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M08-B03-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -911,16 +918,17 @@
             "soll": "unterwegs"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M09-B04-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -934,16 +942,17 @@
             "soll": "unterwegs"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M10-B02-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -957,16 +966,17 @@
             "soll": "unterwegs"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M11-B03-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -980,16 +990,17 @@
             "soll": "unterwegs"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M12-B04-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1003,16 +1014,17 @@
             "soll": "unterwegs"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M13-B04-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1026,16 +1038,17 @@
             "soll": "unterwegs"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M14-B06-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1049,7 +1062,8 @@
             "soll": "unterwegs"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|abwesenheit-urlaub|M15#v3",
@@ -1081,12 +1095,12 @@
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M01-B01-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1100,16 +1114,17 @@
             "soll": "vor Ort"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M02-B05-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1123,16 +1138,17 @@
             "soll": "vor Ort"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M03-B01-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1146,16 +1162,17 @@
             "soll": "vor Ort"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M04-B07-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1169,16 +1186,17 @@
             "soll": "vor Ort"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M05-B01-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1192,16 +1210,17 @@
             "soll": "vor Ort"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M07-B07-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1215,16 +1234,17 @@
             "soll": "vor Ort"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M08-B03-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1238,16 +1258,17 @@
             "soll": "vor Ort"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M09-B04-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1261,16 +1282,17 @@
             "soll": "vor Ort"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M10-B02-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1284,16 +1306,17 @@
             "soll": "vor Ort"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M11-B03-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1307,16 +1330,17 @@
             "soll": "vor Ort"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M12-B04-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1330,16 +1354,17 @@
             "soll": "vor Ort"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M13-B04-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1353,16 +1378,17 @@
             "soll": "vor Ort"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M14-B06-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1376,7 +1402,8 @@
             "soll": "vor Ort"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|kraftstoff-anfrage|nr3#v3",
@@ -1786,10 +1813,10 @@
       "id": "2026-11-30|mitarbeiter|au-nachreichen|M10#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : « antrag.auNachreichen » est définie dans un composant de l'app (src/modules/abwesenheit/components/AbwesenheitenView.jsx), pas dans le magasin : ce geste se joue à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : « antrag.auNachreichen » est nommée dans un composant de l'app (src/modules/abwesenheit/components/AbwesenheitenView.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "« antrag.auNachreichen » est définie dans un composant de l'app (src/modules/abwesenheit/components/AbwesenheitenView.jsx), pas dans le magasin : ce geste se joue à l'écran"
+        "motif": "« antrag.auNachreichen » est nommée dans un composant de l'app (src/modules/abwesenheit/components/AbwesenheitenView.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -2015,11 +2042,11 @@
       "id": "2026-11-30|material|aushang|rueckgabe#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg) ; IDEMPOTENCE (le geste rejoué change le monde : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 ·  → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 · ) ; IDEMPOTENCE (le geste rejoué change le monde : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 ·  → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 · )",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg) ; IDEMPOTENCE (le geste rejoué change le monde : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg)"
+        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 ·  → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 · ) ; IDEMPOTENCE (le geste rejoué change le monde : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 ·  → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 · )"
       },
       "ecran": null,
       "orakel": {
@@ -2279,13 +2306,13 @@
     },
     {
       "id": "2026-11-30|gf|vorschuss-entscheiden|M12#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : lohnauto (1 ligne(s) au registre des Abzüge, aucune ne porte « 150,00 € » (montants vus : 50,00 €))",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Vorschuss M12 » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "relecture en échec : lohnauto (1 ligne(s) au registre des Abzüge, aucune ne porte « 150,00 € » (montants vus : 50,00 €))"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -2299,7 +2326,11 @@
             "soll": "genehmigt"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Vorschuss M12"
+      ]
     },
     {
       "id": "2026-11-30|kraftstoff|belege-erinnern|3-tage#v3",
@@ -2463,11 +2494,11 @@
       "id": "2026-11-30|fuhrpark|vorschau-lesen|M13-fuehrerschein#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 9 ligne(s) au cloche, aucune ne porte « Führerschein eines eingeplanten Fahrers ist nicht gültig » (états vus : ungelesen, gelesen) ; 81 ligne(s) au cloche, aucune ne porte « Vorschau » (états vus : ungelesen, gelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 9 ligne(s) au cloche, aucune ne porte « Führerschein eines eingeplanten Fahrers ist nicht gültig » (états vus : ungelesen, gelesen) ; 80 ligne(s) au cloche, aucune ne porte « Vorschau » (états vus : ungelesen, gelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "9 ligne(s) au cloche, aucune ne porte « Führerschein eines eingeplanten Fahrers ist nicht gültig » (états vus : ungelesen, gelesen) ; 81 ligne(s) au cloche, aucune ne porte « Vorschau » (états vus : ungelesen, gelesen)"
+        "motif": "9 ligne(s) au cloche, aucune ne porte « Führerschein eines eingeplanten Fahrers ist nicht gültig » (états vus : ungelesen, gelesen) ; 80 ligne(s) au cloche, aucune ne porte « Vorschau » (états vus : ungelesen, gelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -3616,18 +3647,19 @@
     },
     {
       "id": "2026-11-30|material|funktion|material-message-equipe-jour#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/dispoNachricht.js, src/modules/dispoNachricht/repository.js, src/data/repositories/dispoNachricht.js, src/data/dispoNachricht.js, src/lib/dispoNachricht/index.js) : dispoNachricht.senden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « dispoNachricht.senden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/dispoNachricht.js, src/modules/dispoNachricht/repository.js, src/data/repositories/dispoNachricht.js, src/data/dispoNachricht.js, src/lib/dispoNachricht/index.js) : dispoNachricht.senden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« dispoNachricht.senden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|fuhrpark|funktion|fuhrpark-verbrauch-einstellungen#v3",
@@ -3942,18 +3974,19 @@
     },
     {
       "id": "2026-11-30|lohn|funktion|lohn-stundenloehne#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/lohnKonfiguration.js, src/modules/lohnKonfiguration/repository.js, src/data/repositories/lohnKonfiguration.js, src/data/lohnKonfiguration.js, src/lib/lohnKonfiguration/index.js) : lohnKonfiguration.satzSetzen",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « lohnKonfiguration.satzSetzen » est nommée dans un composant de l'app (src/modules/lohn/components/LohnBereich.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/lohnKonfiguration.js, src/modules/lohnKonfiguration/repository.js, src/data/repositories/lohnKonfiguration.js, src/data/lohnKonfiguration.js, src/lib/lohnKonfiguration/index.js) : lohnKonfiguration.satzSetzen"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« lohnKonfiguration.satzSetzen » est nommée dans un composant de l'app (src/modules/lohn/components/LohnBereich.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|verwaltung|funktion|pfl-r3#v3",
@@ -4113,18 +4146,19 @@
     },
     {
       "id": "2026-11-30|lohn|funktion|lohn-zuschlag-saetze#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/lohnKonfiguration.js, src/modules/lohnKonfiguration/repository.js, src/data/repositories/lohnKonfiguration.js, src/data/lohnKonfiguration.js, src/lib/lohnKonfiguration/index.js) : lohnKonfiguration.zuschlagSetzen",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « lohnKonfiguration.zuschlagSetzen » est nommée dans un composant de l'app (src/modules/lohn/components/LohnBereich.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/lohnKonfiguration.js, src/modules/lohnKonfiguration/repository.js, src/data/repositories/lohnKonfiguration.js, src/data/lohnKonfiguration.js, src/lib/lohnKonfiguration/index.js) : lohnKonfiguration.zuschlagSetzen"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« lohnKonfiguration.zuschlagSetzen » est nommée dans un composant de l'app (src/modules/lohn/components/LohnBereich.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|verwaltung|funktion|verwaltung-unterkunft-vertrag#v3",
@@ -4275,18 +4309,19 @@
     },
     {
       "id": "2026-11-30|lohn|funktion|lohn-pausenregeln#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/lohnKonfiguration.js, src/modules/lohnKonfiguration/repository.js, src/data/repositories/lohnKonfiguration.js, src/data/lohnKonfiguration.js, src/lib/lohnKonfiguration/index.js) : lohnKonfiguration.pauseSetzen",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « lohnKonfiguration.pauseSetzen » est nommée dans un composant de l'app (src/modules/lohn/components/LohnBereich.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/lohnKonfiguration.js, src/modules/lohnKonfiguration/repository.js, src/data/repositories/lohnKonfiguration.js, src/data/lohnKonfiguration.js, src/lib/lohnKonfiguration/index.js) : lohnKonfiguration.pauseSetzen"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« lohnKonfiguration.pauseSetzen » est nommée dans un composant de l'app (src/modules/lohn/components/LohnBereich.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|material|funktion|material-artikel-supprimer#v3",
@@ -4372,18 +4407,19 @@
     },
     {
       "id": "2026-11-30|lohn|funktion|lohn-absenzen-lohn#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/lohnKonfiguration.js, src/modules/lohnKonfiguration/repository.js, src/data/repositories/lohnKonfiguration.js, src/data/lohnKonfiguration.js, src/lib/lohnKonfiguration/index.js) : lohnKonfiguration.absenzRegelSetzen",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « lohnKonfiguration.absenzRegelSetzen » est nommée dans un composant de l'app (src/modules/lohn/components/LohnBereich.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/lohnKonfiguration.js, src/modules/lohnKonfiguration/repository.js, src/data/repositories/lohnKonfiguration.js, src/data/lohnKonfiguration.js, src/lib/lohnKonfiguration/index.js) : lohnKonfiguration.absenzRegelSetzen"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« lohnKonfiguration.absenzRegelSetzen » est nommée dans un composant de l'app (src/modules/lohn/components/LohnBereich.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|material|funktion|material-nachbestell-radar#v3",
@@ -4632,18 +4668,19 @@
     },
     {
       "id": "2026-11-30|lohn|funktion|lohn-nachweis-azk#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/lohnKonfiguration.js, src/modules/lohnKonfiguration/repository.js, src/data/repositories/lohnKonfiguration.js, src/data/lohnKonfiguration.js, src/lib/lohnKonfiguration/index.js) : lohnKonfiguration.nachweisSatzSetzen",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « lohnKonfiguration.nachweisSatzSetzen » est nommée dans un composant de l'app (src/modules/lohn/components/NachweisTab.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/lohnKonfiguration.js, src/modules/lohnKonfiguration/repository.js, src/data/repositories/lohnKonfiguration.js, src/data/lohnKonfiguration.js, src/lib/lohnKonfiguration/index.js) : lohnKonfiguration.nachweisSatzSetzen"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« lohnKonfiguration.nachweisSatzSetzen » est nommée dans un composant de l'app (src/modules/lohn/components/NachweisTab.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|material|funktion|material-sammel-rueckgabe#v3",
@@ -4975,12 +5012,12 @@
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M02-B05-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -4994,16 +5031,17 @@
             "soll": "Feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M08-B03-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -5017,7 +5055,8 @@
             "soll": "Feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|gf|bilanz-lesen|smart#v3",
@@ -5285,12 +5324,12 @@
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M07-B07-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -5304,16 +5343,17 @@
             "soll": "Feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M09-B04-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -5327,16 +5367,17 @@
             "soll": "Feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M12-B04-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -5350,7 +5391,8 @@
             "soll": "Feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|einsatzleiter|durchfuehrung-feststellen|M07-B07-0600#v3",
@@ -5425,12 +5467,12 @@
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M01-B01-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -5444,16 +5486,17 @@
             "soll": "Feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M03-B01-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -5467,16 +5510,17 @@
             "soll": "Feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M05-B01-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -5490,16 +5534,17 @@
             "soll": "Feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M11-B03-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -5513,16 +5558,17 @@
             "soll": "Feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M13-B04-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -5536,7 +5582,8 @@
             "soll": "Feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|gf|veraltet|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
@@ -5652,11 +5699,11 @@
       "id": "2026-11-30|master|passage|dokumentkatalogRepository.katalogBeobachten#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (492 ligne(s) au journal, aucune ne porte « dokumentkatalog_beobachtet » (états vus : zugriff_verweigert, nachweis_erzeugt, tankbeleg_direkt_angelegt, fuehrerschein_gesetzt, fahrt_angelegt, lohnabzug_vorgeschlagen)) ; glocke (283 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (467 ligne(s) au journal, aucune ne porte « dokumentkatalog_beobachtet » (états vus : zugriff_verweigert, nachweis_erzeugt, tankbeleg_direkt_angelegt, fuehrerschein_gesetzt, fahrt_angelegt, lohnabzug_vorgeschlagen)) ; glocke (282 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (492 ligne(s) au journal, aucune ne porte « dokumentkatalog_beobachtet » (états vus : zugriff_verweigert, nachweis_erzeugt, tankbeleg_direkt_angelegt, fuehrerschein_gesetzt, fahrt_angelegt, lohnabzug_vorgeschlagen)) ; glocke (283 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (467 ligne(s) au journal, aucune ne porte « dokumentkatalog_beobachtet » (états vus : zugriff_verweigert, nachweis_erzeugt, tankbeleg_direkt_angelegt, fuehrerschein_gesetzt, fahrt_angelegt, lohnabzug_vorgeschlagen)) ; glocke (282 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -6189,13 +6236,12 @@
     },
     {
       "id": "2026-11-30|kraftstoff|passage|kraftstoffRepository.tankbelegDirektAnlegen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : dateiId = {dateiId}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : dateiId = {dateiId}"
       },
       "ecran": null,
       "orakel": {
@@ -6216,33 +6262,33 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|statistiker|falscher-akteur|kraftstoffRepository.tankbelegDirektAnlegen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : WRONG ACTOR (accepté sous « teamleiter », qui n'a pas le droit « kraftstoff »)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : dateiId = {dateiId}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : WRONG ACTOR (accepté sous « teamleiter », qui n'a pas le droit « kraftstoff »)"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : dateiId = {dateiId}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|gf|veraltet|kraftstoffRepository.tankbelegDirektAnlegen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : dateiId = {dateiId2}",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "ok",
-        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : dateiId = {dateiId2}"
       },
       "ecran": null,
       "orakel": {
@@ -6264,21 +6310,17 @@
           }
         ]
       },
-      "fehlt": "ecran",
-      "fuerEcran": [
-        "collision du magasin",
-        "état final"
-      ]
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|kraftstoff|passage|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (40 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : glocke (40 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -6351,11 +6393,11 @@
       "id": "2026-11-30|lohn|passage|lohnRepository.konfigSetzen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (456 ligne(s) au journal, aucune ne porte « lohn_konfig_geaendert » (états vus : verbrauch_schwelle_gespeichert, zugriff_verweigert, tankbeleg_direkt_angelegt, verbrauch_einstellungen_gespeichert, nachweis_erzeugt, fuehrerschein_gesetzt)) ; glocke (25 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (478 ligne(s) au journal, aucune ne porte « lohn_konfig_geaendert » (états vus : verbrauch_schwelle_gespeichert, zugriff_verweigert, verbrauch_einstellungen_gespeichert, nachweis_erzeugt, tankbeleg_direkt_angelegt, fuehrerschein_gesetzt)) ; glocke (25 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (456 ligne(s) au journal, aucune ne porte « lohn_konfig_geaendert » (états vus : verbrauch_schwelle_gespeichert, zugriff_verweigert, tankbeleg_direkt_angelegt, verbrauch_einstellungen_gespeichert, nachweis_erzeugt, fuehrerschein_gesetzt)) ; glocke (25 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (478 ligne(s) au journal, aucune ne porte « lohn_konfig_geaendert » (états vus : verbrauch_schwelle_gespeichert, zugriff_verweigert, verbrauch_einstellungen_gespeichert, nachweis_erzeugt, tankbeleg_direkt_angelegt, fuehrerschein_gesetzt)) ; glocke (25 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -6738,12 +6780,12 @@
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M10-B02-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -6757,7 +6799,8 @@
             "soll": "Feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|gf|veraltet|materialRepository.inventarFeld#kontrolle",
@@ -7321,13 +7364,12 @@
     },
     {
       "id": "2026-11-30|statistiker|passage|befundRepository.aufgabeVerknuepfen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Befund nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
@@ -7348,34 +7390,33 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|qm|falscher-akteur|befundRepository.aufgabeVerknuepfen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|gf|veraltet|befundRepository.aufgabeVerknuepfen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Befund nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id d'un second Befund de la même Baustelle}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id d'un second Befund de la même Baustelle}"
       },
       "ecran": null,
       "orakel": {
@@ -7396,33 +7437,33 @@
             "soll": "les deux Befunde portent chacun leur Aufgabe et passent à in_arbeit ; la seconde mutation, rejouée sur l'état frais, relit la liste avant de réécrire"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|statistiker|ohne-g0|befundRepository.befundAbschliessen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Abschluss eines Befundes braucht einen Grund — er bleibt im Verlauf.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Abschluss eines Befundes braucht einen Grund — er bleibt im Verlauf.)"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|statistiker|passage|befundRepository.befundAbschliessen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Befund nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
@@ -7443,34 +7484,33 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|qm|falscher-akteur|befundRepository.befundAbschliessen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|gf|veraltet|befundRepository.befundAbschliessen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Befund nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id d'un second Befund de la même Baustelle}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id d'un second Befund de la même Baustelle}"
       },
       "ecran": null,
       "orakel": {
@@ -7491,7 +7531,8 @@
             "soll": "les deux Befunde sont abgeschlossen, chacun avec sa mesure avant et après ; la seconde mutation, rejouée sur l'état frais, relit la liste avant de réécrire"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle",
@@ -8007,12 +8048,12 @@
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M04-B07-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -8026,17 +8067,17 @@
             "soll": "Feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|unterkunft|passage|unterkunftVertragRepository.aendern#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Vertrag nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>"
       },
       "ecran": null,
       "orakel": {
@@ -8057,34 +8098,33 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|statistiker|falscher-akteur|unterkunftVertragRepository.aendern#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|gf|veraltet|unterkunftVertragRepository.aendern#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Vertrag nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>"
       },
       "ecran": null,
       "orakel": {
@@ -8105,7 +8145,8 @@
             "soll": "la seconde relit le contrat frais (betrag 720 déjà posé) et y ajoute nebenkosten 30 : les deux champs sont là, rien de perdu"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle",
@@ -8188,29 +8229,28 @@
     },
     {
       "id": "2026-11-30|unterkunft|ohne-g0|unterkunftVertragRepository.beenden#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Vertrag nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|unterkunft|passage|unterkunftVertragRepository.beenden#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Vertrag nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>"
       },
       "ecran": null,
       "orakel": {
@@ -8231,34 +8271,33 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|qm|falscher-akteur|unterkunftVertragRepository.beenden#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|gf|veraltet|unterkunftVertragRepository.beenden#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Vertrag nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>"
       },
       "ecran": null,
       "orakel": {
@@ -8279,7 +8318,8 @@
             "soll": "le contrat est Beendet ; la seconde, rejouée sur l'état frais, réécrit bis au 2026-12-01 et beendetVorherBis avec le bis du premier clic : dernier écrit gagne, les deux lignes restent au Verlauf"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.erfassen#kontrolle",
@@ -8535,13 +8575,12 @@
     },
     {
       "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.planErzeugen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Vertrag nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : vertragId = <id du contrat de vt2609-uk-03>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : vertragId = <id du contrat de vt2609-uk-03>"
       },
       "ecran": null,
       "orakel": {
@@ -8562,34 +8601,33 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|qm|falscher-akteur|unterkunftZahlungRepository.planErzeugen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : vertragId = <id du contrat de vt2609-uk-03>",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : vertragId = <id du contrat de vt2609-uk-03>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|gf|veraltet|unterkunftZahlungRepository.planErzeugen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Vertrag nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : vertragId = <id du contrat de vt2609-uk-03>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : vertragId = <id du contrat de vt2609-uk-03>"
       },
       "ecran": null,
       "orakel": {
@@ -8610,7 +8648,8 @@
             "soll": "une seule échéance par mois : la seconde, rejouée sur l'état frais, retrouve les échéances du premier et n'écrit rien"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|gf|passage|verwaltungRepository.urlaubVerbuchen#kontrolle",
@@ -8814,12 +8853,12 @@
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M14-B06-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -8833,7 +8872,8 @@
             "soll": "Feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.checkinBuchen#kontrolle",
@@ -9864,51 +9904,51 @@
     },
     {
       "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.aufgabeTrennen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben », obtenu « Befund nicht gefunden. »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben », obtenu « Befund nicht gefunden. »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.aufgabeVerknuepfen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben », obtenu « Befund nicht gefunden. »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben », obtenu « Befund nicht gefunden. »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.befundAbschliessen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben », obtenu « Befund nicht gefunden. »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben », obtenu « Befund nicht gefunden. »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.befundAnlegen#kontrolle",
@@ -9928,35 +9968,35 @@
     },
     {
       "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.befundWiedereroeffnen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben », obtenu « Befund nicht gefunden. »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben », obtenu « Befund nicht gefunden. »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.befundZuruecknehmen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben », obtenu « Befund nicht gefunden. »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben », obtenu « Befund nicht gefunden. »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|statistiker|recht-entzogen|lohnkostenRepository.hinterlegen#kontrolle",
@@ -10583,51 +10623,51 @@
     },
     {
       "id": "2026-11-30|lohn|recht-entzogen|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohnabzüge“ nicht schreiben », obtenu « Lohnabzug nicht gefunden »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohnabzüge“ nicht schreiben », obtenu « Lohnabzug nicht gefunden »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|lohn|recht-entzogen|kraftstoffRepository.lohnabzugBestaetigen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohnabzüge“ nicht schreiben », obtenu « Lohnabzug nicht gefunden »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohnabzüge“ nicht schreiben », obtenu « Lohnabzug nicht gefunden »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|lohn|recht-entzogen|kraftstoffRepository.lohnabzugStornieren#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohnabzüge“ nicht schreiben », obtenu « Lohnabzug nicht gefunden »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohnabzüge“ nicht schreiben », obtenu « Lohnabzug nicht gefunden »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|master|rechte-rueckgabe|lohn_abzuege|lohn#kontrolle",
@@ -11679,46 +11719,44 @@
     },
     {
       "id": "2026-11-30|lohn|ohne-g5|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Lohnabzug nicht gefunden)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Lohnabzug nicht gefunden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|qm|falscher-akteur|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|gf|veraltet|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Lohnabzug bereits bearbeitet », obtenu « Lohnabzug nicht gefunden »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Lohnabzug bereits bearbeitet », obtenu « Lohnabzug nicht gefunden »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}"
       },
       "ecran": null,
       "orakel": {
@@ -11739,51 +11777,49 @@
             "soll": "la retenue est abgelehnt une seule fois, avec l'abgelehntGrund du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut abgelehnt"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|lohn|ohne-grund|kraftstoffRepository.lohnabzugStornieren#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : MISSING REASON"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|qm|falscher-akteur|kraftstoffRepository.lohnabzugStornieren#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|gf|veraltet|kraftstoffRepository.lohnabzugStornieren#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Nur ein bestätigter Lohnabzug wird storniert (Status {status}) », obtenu « Lohnabzug nicht gefunden »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Nur ein bestätigter Lohnabzug wird storniert (Status {status}) », obtenu « Lohnabzug nicht gefunden »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}"
       },
       "ecran": null,
       "orakel": {
@@ -11804,34 +11840,33 @@
             "soll": "la retenue est reprise par une seule contre-écriture ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut storniert"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|kraftstoff|ohne-grund|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : MISSING REASON"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|kraftstoff|passage|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
       },
       "ecran": null,
       "orakel": {
@@ -11852,33 +11887,33 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|statistiker|falscher-akteur|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : WRONG ACTOR (accepté sous « teamleiter », qui n'a pas le droit « kraftstoff »)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : WRONG ACTOR (accepté sous « teamleiter », qui n'a pas le droit « kraftstoff »)"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|gf|veraltet|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "ok",
-        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
       },
       "ecran": null,
       "orakel": {
@@ -11900,11 +11935,7 @@
           }
         ]
       },
-      "fehlt": "ecran",
-      "fuerEcran": [
-        "collision du magasin",
-        "état final"
-      ]
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|lnb|ohne-grund|lnManagementRepository.dateiLoeschen#kontrolle",
@@ -12042,11 +12073,11 @@
       "id": "2026-11-30|mitarbeiter|funktion|fuhrpark-anfrage-ma#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 499 → 500 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 499 → 500 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 502 → 503 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 502 → 503 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 499 → 500 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 499 → 500 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 502 → 503 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 502 → 503 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell)"
       },
       "ecran": null,
       "orakel": {
@@ -12118,11 +12149,11 @@
       "id": "2026-11-30|material|passage|materialRepository.inventarLoeschen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (453 ligne(s) au journal, aucune ne porte « artikel_geloescht » (états vus : zugriff_verweigert, fahrzeug_anfrage_gestellt, datei_geloescht, tankbeleg_geloescht, zuordnung_periode_geloescht, eintrag_richtiggestellt)) ; glocke (15 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (467 ligne(s) au journal, aucune ne porte « artikel_geloescht » (états vus : zugriff_verweigert, fahrzeug_anfrage_gestellt, datei_geloescht, zuordnung_periode_geloescht, eintrag_richtiggestellt, vorschlag_entschieden)) ; glocke (15 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (453 ligne(s) au journal, aucune ne porte « artikel_geloescht » (états vus : zugriff_verweigert, fahrzeug_anfrage_gestellt, datei_geloescht, tankbeleg_geloescht, zuordnung_periode_geloescht, eintrag_richtiggestellt)) ; glocke (15 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (467 ligne(s) au journal, aucune ne porte « artikel_geloescht » (états vus : zugriff_verweigert, fahrzeug_anfrage_gestellt, datei_geloescht, zuordnung_periode_geloescht, eintrag_richtiggestellt, vorschlag_entschieden)) ; glocke (15 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -12215,18 +12246,17 @@
       "id": "2026-11-30|statistiker|ohne-grund|befundRepository.aufgabeTrennen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : MISSING REASON"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r1#v3",
@@ -12247,13 +12277,12 @@
     },
     {
       "id": "2026-11-30|statistiker|passage|befundRepository.aufgabeTrennen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Befund nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
@@ -12274,24 +12303,24 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|qm|falscher-akteur|befundRepository.aufgabeTrennen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r2#v3",
@@ -12312,13 +12341,12 @@
     },
     {
       "id": "2026-11-30|gf|veraltet|befundRepository.aufgabeTrennen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Befund nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id d'un second Befund de la même Baustelle}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id d'un second Befund de la même Baustelle}"
       },
       "ecran": null,
       "orakel": {
@@ -12339,23 +12367,24 @@
             "soll": "les deux Befunde sont détachés de leur Aufgabe avec leur motif ; la seconde mutation, rejouée sur l'état frais, relit la liste avant de réécrire"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|statistiker|ohne-g0|befundRepository.befundWiedereroeffnen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Wiedereröffnen eines Befundes braucht einen Grund — er bleibt im Verlauf.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Wiedereröffnen eines Befundes braucht einen Grund — er bleibt im Verlauf.)"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r3#v3",
@@ -12376,13 +12405,12 @@
     },
     {
       "id": "2026-11-30|statistiker|passage|befundRepository.befundWiedereroeffnen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Befund nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
@@ -12403,24 +12431,24 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|qm|falscher-akteur|befundRepository.befundWiedereroeffnen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r5#v3",
@@ -12441,13 +12469,12 @@
     },
     {
       "id": "2026-11-30|gf|veraltet|befundRepository.befundWiedereroeffnen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Befund nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id d'un second Befund de la même Baustelle}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id d'un second Befund de la même Baustelle}"
       },
       "ecran": null,
       "orakel": {
@@ -12468,24 +12495,24 @@
             "soll": "les deux Befunde sont rouverts avec leur motif ; la seconde mutation, rejouée sur l'état frais, relit la liste avant de réécrire"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|statistiker|ohne-grund|befundRepository.befundZuruecknehmen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : MISSING REASON"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r6#v3",
@@ -12506,13 +12533,12 @@
     },
     {
       "id": "2026-11-30|statistiker|passage|befundRepository.befundZuruecknehmen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Befund nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
@@ -12533,24 +12559,24 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|qm|falscher-akteur|befundRepository.befundZuruecknehmen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r7#v3",
@@ -12571,13 +12597,12 @@
     },
     {
       "id": "2026-11-30|gf|veraltet|befundRepository.befundZuruecknehmen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Befund nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id d'un second Befund de la même Baustelle}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id d'un second Befund de la même Baustelle}"
       },
       "ecran": null,
       "orakel": {
@@ -12598,7 +12623,8 @@
             "soll": "les deux Befunde sont zurückgenommen avec leur motif ; la seconde mutation, rejouée sur l'état frais, relit la liste avant de réécrire"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|statistiker|ohne-grund|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
@@ -12731,18 +12757,17 @@
       "id": "2026-11-30|unterkunft|ohne-grund|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la décision tenue par entscheidungFesthalten>",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : MISSING REASON"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la décision tenue par entscheidungFesthalten>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|funktion|mitarbeiter-material-uebergabe#v3",
@@ -12759,13 +12784,12 @@
     },
     {
       "id": "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Entscheidung nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la décision tenue par entscheidungFesthalten>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Entscheidung nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la décision tenue par entscheidungFesthalten>"
       },
       "ecran": null,
       "orakel": {
@@ -12786,49 +12810,49 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|qm|falscher-akteur|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la décision tenue par entscheidungFesthalten>",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la décision tenue par entscheidungFesthalten>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|funktion|mitarbeiter-psa#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/psa.js, src/modules/psa/repository.js, src/data/repositories/psa.js, src/data/psa.js, src/lib/psa/index.js, src/lib/psa.js) : psa.melden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « psa.melden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/psa.js, src/modules/psa/repository.js, src/data/repositories/psa.js, src/data/psa.js, src/lib/psa/index.js, src/lib/psa.js) : psa.melden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« psa.melden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|gf|veraltet|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Diese Entscheidung wurde bereits zurückgenommen. », obtenu « Entscheidung nicht gefunden. »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la décision tenue par entscheidungFesthalten>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Diese Entscheidung wurde bereits zurückgenommen. », obtenu « Entscheidung nicht gefunden. »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la décision tenue par entscheidungFesthalten>"
       },
       "ecran": null,
       "orakel": {
@@ -12849,48 +12873,49 @@
             "soll": "la décision est reprise une seule fois avec le motif du premier onglet ; la seconde, rejouée sur l'état frais, la voit déjà reprise et se fait refuser"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|unterkunft|ohne-g0|unterkunftVertragRepository.wiederOeffnen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Grund der Wiedereröffnung ist Pflicht — ein Vertrag entscheidet über die Miete. », obtenu « Vertrag nicht gefunden. »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03 clos par beenden>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Grund der Wiedereröffnung ist Pflicht — ein Vertrag entscheidet über die Miete. », obtenu « Vertrag nicht gefunden. »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03 clos par beenden>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|funktion|mitarbeiter-notfall#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/dispoNachricht.js, src/modules/dispoNachricht/repository.js, src/data/repositories/dispoNachricht.js, src/data/dispoNachricht.js, src/lib/dispoNachricht/index.js) : dispoNachricht.senden",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « dispoNachricht.senden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/dispoNachricht.js, src/modules/dispoNachricht/repository.js, src/data/repositories/dispoNachricht.js, src/data/dispoNachricht.js, src/lib/dispoNachricht/index.js) : dispoNachricht.senden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« dispoNachricht.senden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|unterkunft|passage|unterkunftVertragRepository.wiederOeffnen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Vertrag nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03 clos par beenden>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03 clos par beenden>"
       },
       "ecran": null,
       "orakel": {
@@ -12911,24 +12936,24 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|qm|falscher-akteur|unterkunftVertragRepository.wiederOeffnen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03 clos par beenden>",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03 clos par beenden>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|funktion|mitarbeiter-wecker#v3",
@@ -12949,13 +12974,12 @@
     },
     {
       "id": "2026-11-30|gf|veraltet|unterkunftVertragRepository.wiederOeffnen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Vertrag nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03 clos par beenden>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03 clos par beenden>"
       },
       "ecran": null,
       "orakel": {
@@ -12976,7 +13000,8 @@
             "soll": "le contrat est rouvert une seule fois ; la seconde, rejouée sur l'état frais, le voit déjà Aktiv et le rend sans rien écrire"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|unterkunft|ohne-g0|unterkunftZahlungRepository.korrigieren#kontrolle",
@@ -13144,11 +13169,11 @@
       "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.loeschen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (462 ligne(s) au journal, aucune ne porte « zahlung_geloescht » (états vus : zugriff_verweigert, kosten_zuordnungen_zurueckgesetzt, fahrzeug_anfrage_gestellt, datei_geloescht, tankbeleg_geloescht, zuordnung_periode_geloescht)) ; glocke (13 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (471 ligne(s) au journal, aucune ne porte « zahlung_geloescht » (états vus : zugriff_verweigert, kosten_zuordnungen_zurueckgesetzt, fahrzeug_anfrage_gestellt, datei_geloescht, zuordnung_periode_geloescht, eintrag_richtiggestellt)) ; glocke (13 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (462 ligne(s) au journal, aucune ne porte « zahlung_geloescht » (états vus : zugriff_verweigert, kosten_zuordnungen_zurueckgesetzt, fahrzeug_anfrage_gestellt, datei_geloescht, tankbeleg_geloescht, zuordnung_periode_geloescht)) ; glocke (13 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (471 ligne(s) au journal, aucune ne porte « zahlung_geloescht » (états vus : zugriff_verweigert, kosten_zuordnungen_zurueckgesetzt, fahrzeug_anfrage_gestellt, datei_geloescht, zuordnung_periode_geloescht, eintrag_richtiggestellt)) ; glocke (13 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -13292,18 +13317,19 @@
     },
     {
       "id": "2026-11-30|teamleiter|ohne-s3|verlaufRepository.richtigstellen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : Invalid regular expression: /export\\s+(?:async\\s+)?(?:function|const)\\s+js)\\b/: Unmatched ')'",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « logEreignis (src/lib/verlauf.js) » n'est pas un nom de porte : un nom de porte est fait d'identifiants (<repository>.<méthode>), et celui-ci porte autre chose",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "Invalid regular expression: /export\\s+(?:async\\s+)?(?:function|const)\\s+js)\\b/: Unmatched ')'"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« logEreignis (src/lib/verlauf.js) » n'est pas un nom de porte : un nom de porte est fait d'identifiants (<repository>.<méthode>), et celui-ci porte autre chose"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|funktion|hoch474-gfcockpit#v3",
@@ -13541,19 +13567,19 @@
     },
     {
       "id": "2026-11-30|kraftstoff|ohne-g0|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht)"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|funktion|hoch474-fzfuehrerschein#v3",
@@ -13574,13 +13600,12 @@
     },
     {
       "id": "2026-11-30|kraftstoff|passage|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Tankbeleg nicht gefunden)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Tankbeleg nicht gefunden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
       },
       "ecran": null,
       "orakel": {
@@ -13601,24 +13626,24 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|qm|falscher-akteur|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|mitarbeiter|funktion|hoch474-fzadac#v3",
@@ -13639,13 +13664,12 @@
     },
     {
       "id": "2026-11-30|gf|veraltet|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Dieser Tankbeleg liegt nicht im Papierkorb », obtenu « Tankbeleg nicht gefunden »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Dieser Tankbeleg liegt nicht im Papierkorb », obtenu « Tankbeleg nicht gefunden »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
       },
       "ecran": null,
       "orakel": {
@@ -13666,7 +13690,8 @@
             "soll": "la pièce est revenue une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit geloescht à false"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|qm|falscher-akteur|lnManagementRepository.dateiWiederherstellen#kontrolle",
@@ -14070,35 +14095,35 @@
     },
     {
       "id": "2026-11-30|statistiker|ohne-r2|befundRepository.aufgabeVerknuepfen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Befund nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|statistiker|ohne-r2|befundRepository.befundAbschliessen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Befund nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|statistiker|ohne-r2|statistikRepository.zuordnungSetzen#kontrolle",
@@ -14151,51 +14176,51 @@
     },
     {
       "id": "2026-11-30|unterkunft|ohne-r2|unterkunftVertragRepository.aendern#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Vertrag nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|unterkunft|ohne-r2|unterkunftVertragRepository.anlegen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Vertrag nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat posé>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat posé>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|unterkunft|ohne-r2|unterkunftVertragRepository.beenden#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Vertrag nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat Beendet>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat Beendet>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|unterkunft|ohne-r2|unterkunftZahlungRepository.erfassen#kontrolle",
@@ -14248,19 +14273,19 @@
     },
     {
       "id": "2026-11-30|kraftstoff|ohne-r0|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : RÜCKWEG (kraftstoffRepository.tankbelegDirektLoeschen ne remet pas l'état d'avant : state:fuelreq.belege : [{\"baustellen\":[],\"belegBetrag\":250,\"betragGesendet\":300,\"dateiId\":\"banc-2026-11 → [{\"baustellen\":[],\"belegBetrag\":250,\"betragGesendet\":300,\"dateiId\":\"banc-2026-11)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (kraftstoffRepository.tankbelegDirektLoeschen ne remet pas l'état d'avant : state:fuelreq.belege : [{\"baustellen\":[],\"belegBetrag\":250,\"betragGesendet\":300,\"dateiId\":\"banc-2026-11 → [{\"baustellen\":[],\"belegBetrag\":250,\"betragGesendet\":300,\"dateiId\":\"banc-2026-11)"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|gf|ohne-r0|verwaltungRepository.urlaubStornieren#kontrolle",
@@ -14283,18 +14308,17 @@
       "id": "2026-11-30|kraftstoff|ohne-r0|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "ok",
-        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-30|material|rueckweg|materialRepository.rueckgabeEntscheiden#kontrolle",

@@ -1,10 +1,13 @@
 {
   "familie": "tor-planungRepository-praesenzSetzen",
   "schirm": "plan",
-  "braucht": [],
+  "braucht": ["kasten"],
   "toren": ["planungRepository.praesenzSetzen"],
   "schritte": [
-    { "warte": "wochenplan.raster" }
+    { "warte": "wochenplan.raster" },
+    { "fuelle": ".fsearch input", "wert": "$eingabe.kasten" },
+    { "klick": "wochenplan.zeile" },
+    { "warte": "k2-detail" }
   ],
-  "anmerkung": "src/legacy/App.jsx:6984-7007 : l'effet du Wochenplan appelle planungRepository.praesenzSetzen(weekTag, offenerKasten) immédiatement au montage (schlag(), pas d'attente du premier battement de 30s), weekTag venant du seul fait d'être sur l'écran plan. offenerKasten vaut le titre du Kasten OUVERT ou '' si aucun n'est ouvert : il serait tentant de l'ouvrir via App.jsx:6742 (data-anker=\"wochenplan.zeile\") filtré par App.jsx:11663-11665 (.fsearch input, $eingabe.kasten) pour viser le BON Kasten (règle 4), MAIS la variante « ohne-r2 » du 26.11 est un ok dont eingabe.kasten vaut '' (aucun Kasten ouvert) : un braucht:[\"kasten\"] la ferait régresser en « exige des valeurs » (interdit, règle 5 bis). Le pas qui ouvrirait le Kasten est donc omis : le simple chargement de l'écran plan (attente de la grille, data-anker=\"wochenplan.raster\", App.jsx:6730) suffit à appeler la porte pour TOUTES les variantes, au prix de ne pas toujours viser le même Kasten que le geste nomme — ce que le juge ne mesure pas, et qu'aucune valeur de eingabe ne permet de choisir sans régresser une variante."
+  "anmerkung": "src/legacy/App.jsx:6984-7007 : l'effet du Wochenplan appelle planungRepository.praesenzSetzen(weekTag, offenerKasten) au montage, offenerKasten venant du titre du Kasten OUVERT. App.jsx:11663-11665 (.fsearch input) filtre la grille par nom de Baustelle ; App.jsx:6742 (data-anker=\"wochenplan.zeile\") ouvre le Kasten visé par $eingabe.kasten ; App.jsx:11832 (id=\"k2-detail\") confirme l'ouverture. MISE À JOUR (CET, K9 a964b4128) : braucht=[\"kasten\"] est redevenu sûr — la variante ok « ohne-r2 » (kasten='') n'est plus comptée manquante (seuls undefined/null le sont désormais, scripts/v10/lauf4/ecran/rezepte.mjs:93), et son '' remplit simplement le champ de recherche sans filtrer (toute la grille reste visible, premier Kasten cliqué)."
 }

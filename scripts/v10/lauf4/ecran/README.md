@@ -156,7 +156,7 @@ Le schéma est celui de `geste-schema.mjs`. Pour l'écran, quatre champs compten
 |---|---|
 | `rezept.schirm` | L'écran de départ : une vue de la coque (`plan`, `loehne`, `datencenter`…, la semaine du jour s'ajoute pour les écrans qui en portent une), un onglet du Mitarbeiter (`ma/plan`, aussi écrit `ma-tab:plan`, `ma-tab-plan` ou `ma-plan`), un chemin (`/plan/kw48-2026/kasten-3`), ou `{ "view": "plan", "objekt": { "art": "kasten", "bi": 3 } }`. La forme de la maison est acceptée telle que les gestes convertis l'écrivent : `durchfuehrung › Zeiterfassung`, `defizit (Wirtschaft)`, `antr (KOMMUNIKATION › Anträge)`. **Un onglet nu est un onglet pour qui n'a que des onglets** : pour un lecteur `mitarbeiter`, `heute`, `plan`, `antr`, `material`, `chat`, `stunden` et `profil` sont ses onglets (804 lectures mesurées) ; pour un profil de bureau, les mêmes mots restent des vues (751 écrans mesurés). C'est le profil qui lit qui tranche, jamais le mot seul. Seule la vue porte l'adresse ; le volet et la précision sont gardés et nommés (ils s'ouvrent par un pas, `klick` sur leur ancre), et un échec les cite au lieu de dire « ancre absente » |
 | `rezept.schritte` | Les pas, en données (table ci-dessous) ; `eingabe.schritte` est lu aussi |
-| `lesen[].schirm`, `lesen[].anker`, `lesen[].wert`, `lesen[].zustand`, `lesen[].konto` | Chaque lecteur, relu sous son compte : le sien s'il le nomme, celui de l'acteur pour le même profil, sinon le compte du profil de bureau. Un lecteur Mitarbeiter qui ne nomme pas son compte prend l'homme que le GESTE nomme (`eingabe.maId`, `mitarbeiterId`, `maIds` à un seul élément, ou le suffixe de l'id du geste, « …|M03 ») : jamais un homme au hasard, et la preuve porte toujours le compte qui a lu (`gelesen[].konto`). `wert` : un nombre (lu à l'allemande, à 0,005 près), un texte (égalité), ou `{ "enthaelt": "…" }`. `zustand` : `disabled`, `selected`, `checked`, `pressed`, `expanded`, `sichtbar`, ou un mot lu dans `data-status`, `data-zustand`, une classe, `aria-label` ou `title` |
+| `lesen[].schirm`, `lesen[].anker`, `lesen[].wert`, `lesen[].zustand`, `lesen[].ohne`, `lesen[].zeuge`, `lesen[].konto` | Chaque lecteur, relu sous son compte : le sien s'il le nomme, celui de l'acteur pour le même profil, sinon le compte du profil de bureau. Un lecteur Mitarbeiter qui ne nomme pas son compte prend l'homme que le GESTE nomme (`eingabe.maId`, `mitarbeiterId`, `maIds` à un seul élément, ou le suffixe de l'id du geste, « …|M03 ») : jamais un homme au hasard, et la preuve porte toujours le compte qui a lu (`gelesen[].konto`). `wert` : un nombre (lu à l'allemande, à 0,005 près), un texte (égalité), ou `{ "enthaelt": "…" }`. `zustand` : `disabled`, `selected`, `checked`, `pressed`, `expanded`, `sichtbar`, ou un mot lu dans `data-status`, `data-zustand`, une classe, `aria-label` ou `title`. `ohne` : l'ABSENCE, voir plus bas, et il exclut `wert` et `zustand` sur le même lecteur |
 | `eingabe.basis` | Pour le mauvais acteur : `{ "art": "rest", "tabelle": "app_state", "methode": "PATCH", "filter": { "key": "eq.state:lohn" }, "body": { … } }` ou `{ "art": "rpc", "rpc": "…", "args": { … } }` |
 | `eingabe.kamera` | `{ "qr": "<texte du QR>" }` ou `{ "folien": [{ "text": "…", "sekunden": 6 }] }` |
 | `ecran` | `{ "spielbar": false, "motif": "…" }` : le geste est `SKIP` avec son motif (le push, par exemple, reste sur un vrai Chrome) |
@@ -201,6 +201,47 @@ Mesuré par M3 le 13.10 : `plan.import-vorschau` **est** le `div.modal-bg` (`App
 `klicken` regarde donc **ce qu'est** une ancre avant de la cliquer : un fond de modal est refusé, art `panneau`, avec le motif « sa présence vaut constat, on ne la clique pas ». Un vrai bouton se clique comme avant.
 
 **Et un verbe qui agit n'ouvre rien.** Le registre donne les ancres d'un volet, et l'une d'elles peut être un bouton d'exécution : `voletOeffnen` refuse de cliquer une ancre dont le dernier segment est l'un des dix-huit verbes que M3 refuse au clic (`AKT_VERBEN` : `ja`, `nein`, `ausfuehren`, `senden`, `speichern`, `anlegen`, `loeschen`, `bestaetigen`, `abrechnen`, `melden`, `freigeben`, `buchen`, `absenden`, `starten`, `uebertragen`, `zuordnen`, `erfassen`, `abschliessen`). La liste est **déclarée, jamais devinée**, et le refus est dit. On ne paie pas une ouverture avec un acte dans les données.
+
+### La liste noire par comportement, à côté de celle par verbe
+
+La liste par verbe laisse passer `aufgabe-panel-pruefen`, et c'est mesuré : `istAktAnker("aufgabe-panel-starten")` rend vrai parce que `starten` est dans les dix-huit, `istAktAnker("aufgabe-panel-pruefen")` rend faux parce que `pruefen` n'y est pas, et ne devrait pas y être (« prüfen » veut dire constater dans la moitié de la maison). Les deux boutons écrivent pourtant au premier clic.
+
+Ce qui décide n'est donc pas le mot, c'est le **comportement**, et l'app le déclare elle-même. Les six commandes du panneau des Aufgaben portent un champ `braucht` qui dit ce que la commande demande **avant** d'agir (`src/modules/todo/aufgabe.js:390-397`), et l'écran en tire tout (`AufgabePanel.jsx:248-260`) : `const offenbar = !!b.braucht;` puis `if (offenbar) { setOffen(…); return; } onBefehl(b, "");`. Avec `braucht` nul, le premier clic appelle la porte. Pas de champ, pas de « Bestätigen », rien à annuler. Avec `braucht` non nul, le clic n'ouvre qu'un champ. Rien à l'écran ne distingue les deux : même rangée, même classe, même libellé court.
+
+Deux lois en sortent, et `befehle.mjs` les tient :
+
+1. **la loi négative** : une ancre de commande sans question ne se clique jamais pour ouvrir un volet ni pour prouver qu'elle existe, au même rang qu'un verbe qui agit. `voletOeffnen` la refuse en nommant le motif ;
+2. **la loi positive** : une recette qui **joue** une telle commande doit déclarer son écriture, c'est-à-dire nommer sa porte. Un geste qui clique `aufgabe-panel-pruefen` avec `tor` nul se dit lecture et écrit : le juge le refuse. Et un clic marqué `nav` sur une telle ancre est refusé **toujours**, parce que le jeu à blanc joue les clics de navigation : ce serait une écriture pendant une répétition qui ne doit rien toucher. `schreibt()` le tient aussi du côté de l'exécuteur, pour que la base soit protégée même si un geste passe.
+
+**Et la liste se calcule, elle ne s'apprend pas.** `befehle.mjs` lit la table que l'app exporte, pas une copie : une septième commande à `braucht` nul serait dans la liste noire le jour de son commit. `mechanismusMessen` relit les deux lignes de l'écran qui fondent la loi, et `tabellenMessen` relève dans `src/` toute table de la même forme `{ anker, braucht }` : aujourd'hui une seule, les six commandes du panneau. Le jour où l'app en déclare une seconde, un banc rougit et la nomme.
+
+Mesuré sur le Drehbuch du 13.10, sur 7 279 gestes : **7** jouent une commande sans question (tous `aufgabe-panel-pruefen`), **tous** nomment leur porte, **aucun** ne triche avec `nav`, et **2** essais interdits la visent. Ces deux-là sont légitimes, c'est tout le sujet de l'essai, et le BEWEIS les **déclare** : si l'app laisse passer, l'écriture part au premier clic, sans dialogue à annuler. La loi ne corrige donc rien aujourd'hui ; elle garde.
+
+### Un état écrit en phrase ne se tranche pas sans écran
+
+Trouvé en mesurant la loi ci-dessus. Les trois lecteurs de `aufgabe-panel-pruefen` attendent l'état « erledigt, zu prüfen ». Hors du vocabulaire déclaré (`ZUSTAND_WOERTER`, quatorze mots), `zustandPasst` retombe sur son dernier barreau : il faut que la valeur attendue soit **contenue** dans le `status`, une classe, le libellé ou le `title` de l'élément. Un mot y arrive (« geprüft » est dans la pastille) ; une phrase presque jamais, et ce bouton-là porte « Prüfen » pour libellé, `btn-ghost` pour classe, et un `title` vide quand il n'est pas grisé.
+
+Sur les 2 667 `zustand` déclarés : **aucun** du vocabulaire, **1 524** d'un seul mot, **1 143** de plusieurs, dont 188 sur des gestes déjà écartés avec leur motif. Le juge en compte donc **955** et ne les déclare ni verts ni rouges : savoir si la phrase se trouve quelque part dans la page se mesure à l'écran, et réécrire 955 lecteurs n'est pas la décision de ce lot. Le compte est reproductible (`node scripts/v10/lauf4/ecran/pruefen.mjs --still`), c'est tout ce qu'il peut offrir d'ici.
+
+### Une absence se lit, et elle a besoin d'un témoin
+
+Mesuré le 13.10, en comptant les états écrits en phrase : sur les 955, **362 ne demandaient pas un état du tout, elles demandaient une absence**, dont **275 fois la même** (« aucun avis de ce geste », sur la cloche), 16 sur `schale-glocke`, 7 sur `verlauf-zeile`. Et `lesenPruefen` exige au contraire qu'un élément **colle** : ces 362 lectures ne pouvaient pas passer, quoi qu'on fasse du vocabulaire des états. Ce n'était pas une question de mots, c'était **une capacité qui manquait à cet exécuteur**, et c'était donc ma faute, pas celle des lots qui écrivent les gestes.
+
+Trois formes, sur un lecteur de `lesen` :
+
+| Le lecteur | Ce qu'il demande |
+|---|---|
+| `{ "anker": "verlauf-zeile", "ohne": true, "zeuge": "verlauf.liste" }` | L'ancre ne montre **aucun** élément visible |
+| `{ "anker": "glocke", "ohne": "Vollbackup erstellt" }` | L'ancre est là, et aucun des siens ne porte ce texte (égalité) |
+| `{ "anker": "glocke", "ohne": { "enthaelt": "M10" } }` | L'ancre est là, et aucun des siens ne contient ce texte |
+
+**Et le piège est tout le sujet : une absence est vraie sur une page vide.** Elle est vraie sur une page qui n'a pas chargé, sur un écran où l'on n'est jamais arrivé, sur une session expirée. Un vert ne vaut donc rien sans un **témoin** que le sol est là. Pour les deux formes avec un texte, le témoin est l'ancre elle-même : si elle est absente, la lecture est rendue **non concluante** (`ok: null`), jamais verte, et la phrase le dit. Pour `ohne: true`, le témoin est nommé par le lecteur (`zeuge`) ; sans lui, c'est l'arrivée à l'écran qui en tient lieu, et la lecture **le dit** aussi, pour qu'on ne lise pas un vert plus fort qu'il n'est. Le juge compte d'ailleurs les lectures d'absence et celles qui n'ont pas de témoin nommé.
+
+Non concluant n'est pas neutre partout : **à blanc** c'est neutre (il n'y avait rien à prouver, et une lecture d'absence sans témoin n'a pas d'ancre à offrir, donc elle ne rougit pas), **au jeu réel** c'est rouge (on nous a demandé de prouver une absence, et le sol n'était pas là). `voletOeffnen` suit la même règle : il ne sonde jamais l'ancre d'un lecteur d'absence, qui est justement censée manquer, il sonde son témoin, sans quoi une absence réussie se serait lue « le volet ne s'est pas ouvert ».
+
+Deux lectures qui se contredisent sont refusées par le juge : `ohne` avec `wert` ou `zustand` sur le même lecteur dit « rien de cela » et « ceci » à la fois. Le refus propose d'écrire deux lecteurs. Bancs : `ecran-befehle` ⑪, ⑫ et ⑬.
+
+**Personne ne s'en sert encore** : les 362 sont écrits en `zustand`, et les réécrire est la décision des lots qui portent ces fichiers, pas la mienne. La clef est là, benchée, et le compte du juge est à zéro jusqu'au premier qui l'emploie.
 
 ### Une preuve d'ancre n'écrit jamais dans le monde
 

@@ -1,0 +1,12 @@
+{
+  "familie": "tor-zeitbefundRepository-melden",
+  "schirm": "ma/heute",
+  "braucht": ["person", "status"],
+  "toren": ["zeitbefundRepository.melden"],
+  "schritte": [
+    { "warte": "ma-sakra-zeit" },
+    { "waehle": "ze-filter-person", "wert": "$eingabe.person.name" },
+    { "waehle": "ze-praesenz-wahl", "wert": "$eingabe.status" }
+  ],
+  "anmerkung": "src/legacy/App.jsx:20479-20484 : <Zeiterfassung week={week} sicht=\"sakra\" heute={sakraHeute.tag} eigenesTeam={sakraHeute.baustelle} drole=\"mitarbeiter\" .../> dans <div data-anker=\"ma-sakra-zeit\"> — rendu HORS de tout bloc tab===\"...\" (lignes 19756+), donc visible sur n'importe quel onglet Mitarbeiter, pas seulement un onglet précis ; schirm=\"ma/heute\" choisi comme onglet par défaut. src/modules/zeitbefund/components/Zeiterfassung.jsx:787-790 (JosanWahl data-anker=\"ze-filter-person\", <option value={p}>{p}</option> — la valeur EST le nom affiché) ; ligne 1079-1081 (JosanWahl data-anker=\"ze-praesenz-wahl\"). Lignes 293-304 : praesenzSetzen(z,status,grund) appelle zeitbefundRepository.melden(...) SEULEMENT si sicht===\"sakra\" (sinon .qualifizieren, une AUTRE porte) — ce montage est le SEUL sicht=\"sakra\" du dépôt (grep -n \"sicht=\\\"sakra\\\"\" src/legacy/App.jsx), donc pas d'ambiguïté. Ligne 1085 : sicht===\"sakra\" contourne la garde « abwesend sans motif ouvre le champ », cohérent avec grund=\"\" dans l'exemple du dossier — aucun pas ne lit $eingabe.grund. DOUTE : je n'ai pas vérifié au navigateur que la carte ma-sakra-zeit affiche la MÊME barre de filtres (ze-filter-person) que l'écran Zeiterfassung complet — aucun rendu conditionnel sur `sicht` ne masque cette barre dans le code lu (seules les lignes 296, 600, 1085, 1092 testent sicht), donc je la crois présente, mais sans l'avoir vue rendue."
+}

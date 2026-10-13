@@ -1,0 +1,60 @@
+{
+  "lnPostfachRepository.kwOeffnen": {
+    "etat": "non",
+    "cause": "i",
+    "note": "Même obstacle que lnPostfachRepository.kwSchliessen (lot W25) : src/modules/ln/components/LnPostfach.jsx:430-432, kwOeffnen() lit kw=kwDerAnsicht() (dérivé du filtre de DATE 'von', via kwVonIso), jamais eingabe.kw directement. eingabe.kw est une chaîne ISO-semaine (« 2026-KW48 ») : aucune date littérale n'en dérive sans arithmétique (règle 4). Bouton ln-postfach.kw-oeffnen (ligne 1073-1079) clair une fois la semaine choisie."
+  },
+  "dateienRepository.fotoVerschieben": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "src/modules/dateien/components/BaustellenPostfach.jsx:886 (fotoVerschieben(kasten.key, zielKey, f.id, …)). eingabe.vonKey/nachKey sont des clefs composites internes « <week.tag>|<bi> » (ex. « 23.11-29.11.26|0 », App.jsx:11845) — ni la Wochenplan (.fsearch filtre par NOM de Baustelle, pas par cette clef) ni le Baustellen-Postfach autonome (vue « postfach », App.jsx:5900, sans baustelleKey : sélection interne non explorée ici) n'offrent de levier pour résoudre cette clef opaque en un sélecteur ou un texte de filtre sans deviner le nom de la Baustelle."
+  },
+  "dateienRepository.baustelleArchivieren": {
+    "etat": "destructeur",
+    "note": "PORTE DESTRUCTRICE — gabarit écrit dans destructeur/tor-dateienRepository-baustelleArchivieren.json (hors catalogue normal de vérification), voir en tête de _fini.txt. Cascade de suppression complète d'une Baustelle (src/lib/baustelleCascade.js:1437), irréversible, à l'échelle de toute l'application. braucht=[\"stuecke\"] (CET, K9 a964b4128 : plus de régression des 5 variantes refus #deckung)."
+  },
+  "dateienRepository.statusSetzen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "src/modules/datencenter/components/DatencenterView.jsx (écran datencenter, recherche data-anker=\"datencenter.suche\" ligne 460-462). eingabe.dateiId est un id opaque (« foto:{fileId} ») sans texte lisible correspondant dans eingabe (le nom de fichier, la Baustelle ou la date ne sont pas donnés au premier niveau) pour remplir ce champ de recherche sans deviner."
+  },
+  "dateienRepository.fotoLoeschen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "Même obstacle que fotoVerschieben : BaustellenPostfach.jsx:811, baustelleKey composite opaque, fotoId opaque, aucun levier de filtre/texte depuis eingabe."
+  },
+  "dateienRepository.statusEntfernen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "Même obstacle que statusSetzen. DatencenterView.jsx:308 (statusEntfernen([d.id,d.dateiId]…)) : dateiIds opaques, pas de texte filtrable."
+  },
+  "dateienRepository.fotoWiederherstellen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "Même obstacle que fotoVerschieben/fotoLoeschen : BaustellenPostfach.jsx:846, photo visée dans le Papierkorb par fotoId opaque, baustelleKey composite opaque."
+  },
+  "dateienRepository.fotoHinzufuegen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "BaustellenPostfach.jsx:381. eingabe.baustelleKey est la clef composite opaque « <week.tag>|<bi> » ; eingabe.foto.fileId suppose un fichier déjà téléversé (aucun pas d'upload dans schritte.mjs, SCHRITT_ARTEN) — double obstacle."
+  },
+  "lohnRepository.freigabeZuruecknehmen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "src/modules/lohn/components/LohnBereich.jsx:688-696 (bouton data-anker=\"lohn-freigabe-zurueck\" ligne 1204, par ligne de Mitarbeiter du mois) ; confirmation frage() avec un champ Grund libre (pas un mot fixe). eingabe.mitarbeiterId est un id interne (« m01 ») — pas le nom affiché à l'écran ; aucune valeur de eingabe ne permet de viser la bonne ligne sans deviner le nom (le champ de recherche visible, ligne 2317-2318, appartient à une autre section de l'écran)."
+  },
+  "lohnRepository.konfigSetzen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "src/modules/lohn/components/LohnBereich.jsx:1929-1930 : case à cocher SANS data-anker (checked={!!konfig.ausfallBezahltZuschlaege}), un clic INVERSE l'état — rule 4 : à n'écrire que si l'état de départ est garanti, ce que je ne peux pas garantir ici (eingabe.patch ne donne que l'état VOULU après, pas l'état avant)."
+  },
+  "lohnRepository.konditionenSetzen": {
+    "etat": "deja-au-catalogue",
+    "note": "ALERTE DE CET (message cross-session du 13.10, lu après rédaction) : scripts/v10/lauf4/ecran/rezepte/rz-lohn-kondition-setzen.json déclare déjà cette porte (toren inclut lohnRepository.konditionenSetzen), avec une recette quasi identique à celle que j'avais écrite (même écran loehne, mêmes ancres kondition.*). J'avais initialement écrit tor-lohnRepository-konditionenSetzen.json dans ce lot SANS vérifier le catalogue d'abord (règle de la section « Les portes qui ont DÉJÀ un gabarit au catalogue » du brief, ajoutée/rappelée le 13.10) — fichier supprimé avant de pousser, pour ne pas annuler le gabarit déjà posé (deux gabarits sur la même porte s'annulent). Vérifié : `grep -l '\"lohnRepository.konditionenSetzen\"' scripts/v10/lauf4/ecran/rezepte/*.json` → rz-lohn-kondition-setzen.json. N'écris rien pour elle."
+  },
+  "lohnRepository.vmaRegelSetzen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "src/modules/lohn/components/LohnBereich.jsx:2089-2118 (section VERPFLEGUNGSMEHRAUFWAND) : aucun champ (JosanWahl modus, input satz/schwelle, DatumFeld gueltigAb) ne porte de data-anker/data-testid — seulement la classe générique .inp, partagée par des dizaines d'autres champs de ce très grand écran ; aucun sélecteur fiable sans deviner une structure non garantie."
+  }
+}

@@ -11,26 +11,26 @@
   },
   "dossierRepository.aufschieben": {
     "etat": "non",
-    "cause": "iv",
-    "note": "Même famille que dossierRepository.wiederOeffnen/weitergeben (lot W24) : le geste UI est clair (DossierSchirm.jsx:208, [data-anker=\"dossier.geste\"][data-geste=\"aufschieben\"], champ date .ds-bestaetigung input[type=date] + textarea Grund, puis dossier.ja), mais aucun chemin ne permet de viser le DOSSIER précis par $eingabe.id : ni DossierListe.jsx (lignes data-dossier={z.id}, non interpolable en sélecteur composé, règle 4) ni la bande Josan (josan-dossier) n'offrent de filtre. Ses 6 variantes ne portent pas de piège RÜCKWEG (toutes nomment dossierRepository.aufschieben dans leur id).",
+    "cause": "ii",
+    "note": "Même famille que dossierRepository.wiederOeffnen/weitergeben (lot W24) : le geste UI est clair (DossierSchirm.jsx:208, [data-anker=\"dossier.geste\"][data-geste=\"aufschieben\"], champ date .ds-bestaetigung input[type=date] + textarea Grund, puis dossier.ja). VÉRIFIÉ DANS LE DREHBUCH RÉEL : eingabe.id vaut littéralement « <id du dossier du fait beleg_fehlt:VT2609-B04> » — une valeur de remplacement (règle 4), pas un id réel : ${eingabe.id} ne résoudrait jamais vers le data-dossier={z.id} de DossierListe.jsx ni vers un id réel de la bande Josan (josan-dossier). Cause (ii), pas un défaut d'ancre. Ses 6 variantes ne portent pas de piège RÜCKWEG (toutes nomment dossierRepository.aufschieben dans leur id).",
     "recette": "{\"klick\":\"[data-anker=\\\"dossier.geste\\\"][data-geste=\\\"aufschieben\\\"]\"},{\"fuelle\":\".ds-bestaetigung input[type=date]\",\"wert\":\"$eingabe.bis\"},{\"fuelle\":\".ds-bestaetigung textarea\",\"wert\":\"$eingabe.grund\"},{\"klick\":\"dossier.ja\"}."
   },
   "dossierRepository.entscheiden": {
     "etat": "non",
-    "cause": "iv",
-    "note": "Même obstacle. DossierSchirm.jsx:208 [data-geste=\"entscheiden\"], textarea (Wortlaut der Entscheidung) + case à cocher 'erledigen' (.ds-haken input), puis dossier.ja. Aucun piège RÜCKWEG dans ses 6 variantes.",
+    "cause": "ii",
+    "note": "Même obstacle (eingabe.id = valeur de remplacement, vérifié dans le Drehbuch réel, voir aufschieben). DossierSchirm.jsx:208 [data-geste=\"entscheiden\"], textarea (Wortlaut der Entscheidung) + case à cocher 'erledigen' (.ds-haken input), puis dossier.ja. Aucun piège RÜCKWEG dans ses 6 variantes.",
     "recette": "{\"klick\":\"[data-anker=\\\"dossier.geste\\\"][data-geste=\\\"entscheiden\\\"]\"},{\"fuelle\":\".ds-bestaetigung textarea\",\"wert\":\"$eingabe.text\"},{\"klick\":\"dossier.ja\"}."
   },
   "dossierRepository.ketteVermerken": {
     "etat": "non",
-    "cause": "iv",
-    "note": "Même obstacle. DossierSchirm.jsx:208 [data-geste=\"kette\"] (« Kette öffnen » — args={} dans Gesten.ja(), aucun champ), puis dossier.ja. Aucun piège RÜCKWEG dans ses 6 variantes.",
+    "cause": "ii",
+    "note": "Même obstacle (eingabe.id = valeur de remplacement, vérifié dans le Drehbuch réel, voir aufschieben). DossierSchirm.jsx:208 [data-geste=\"kette\"] (« Kette öffnen » — args={} dans Gesten.ja(), aucun champ), puis dossier.ja. Aucun piège RÜCKWEG dans ses 6 variantes.",
     "recette": "{\"klick\":\"[data-anker=\\\"dossier.geste\\\"][data-geste=\\\"kette\\\"]\"},{\"klick\":\"dossier.ja\"}."
   },
   "dossierRepository.loesungBestaetigen": {
     "etat": "non",
-    "cause": "iv",
-    "note": "Même obstacle. DossierSchirm.jsx:208 [data-geste=\"loesung\"], textarea Bemerkung optionnelle, puis dossier.ja. Aucun piège RÜCKWEG dans ses 6 variantes.",
+    "cause": "ii",
+    "note": "Même obstacle (eingabe.id = valeur de remplacement, vérifié dans le Drehbuch réel, voir aufschieben). DossierSchirm.jsx:208 [data-geste=\"loesung\"], textarea Bemerkung optionnelle, puis dossier.ja. Aucun piège RÜCKWEG dans ses 6 variantes.",
     "recette": "{\"klick\":\"[data-anker=\\\"dossier.geste\\\"][data-geste=\\\"loesung\\\"]\"},{\"klick\":\"dossier.ja\"}."
   },
   "lnPostfachRepository.prioritaetSetzen": {
@@ -53,7 +53,7 @@
   },
   "lnPostfachRepository.erwartungBestaetigen": {
     "etat": "ecrit",
-    "note": "braucht ne porte que 'datum' (pas 'grund', pour ne pas régresser la variante refus ohne-g0 dont grund=''). Le filtre von=bis=$eingabe.datum resserre à une égalité de date ; aucun filtre baustelle disponible sur l'écran ln non-embarqué — doute si deux Baustellen attendent à la même date exacte."
+    "note": "RESSERRÉ sur demande de CET (relecture du 13.10) : braucht=[\"datum\",\"baustelleKey\",\"grund\"] ; la ligne visée se cible maintenant par .lnp-erwartung:has-text(\"${eingabe.baustelleKey}\") en plus du filtre de date (LnPostfach.jsx:1014, e.baustelle||e.baustelleKey est bien rendu tel quel, pas un id de remplacement). Doute restant : collision improbable si deux Baustellen portaient le même nom à la même date."
   },
   "lnPostfachRepository.kwSchliessen": {
     "etat": "non",

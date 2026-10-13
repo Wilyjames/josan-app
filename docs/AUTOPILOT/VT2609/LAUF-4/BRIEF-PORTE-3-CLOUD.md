@@ -433,3 +433,58 @@ node scripts/v10/lauf4/harmonie/paquet-servi.mjs --selbsttest
 S'il n'annonce pas **onze cas** et qu'il ne les joue pas tous, l'outil n'est pas
 celui de ce brief : la version complète est sur `claude/lauf4-m3-phase-d-d97f3c`
 à `641174e1a`.
+
+---
+
+## 13. Hors de ce poste : trois options, et une limite qui ne se comble pas
+
+Trois chemins de la machine de Wilfrid étaient codés en dur et empêchaient la
+passe de démarrer ailleurs. Deux sont devenus des options ; la troisième est une
+limite, et elle doit être **pesée et écrite**, pas comblée.
+
+| option | pourquoi | défaut |
+|---|---|---|
+| `--navigateur <chemin>` | `channel: "chrome"` cherche le Chrome du **poste** ; dans un conteneur il n'y est pas | essaie `--navigateur`, puis le canal, puis le **Chromium groupé** de Playwright — et **jamais** un téléchargement |
+| `--etats <dossier>` | les `storageState` vivent où la mesure se fait | le dossier local du poste ; **ils ne voyagent pas** (voir plus bas) |
+| `--reference <arbre>` | l'arbre auquel comparer les littéraux | **aucun** : un défaut muet faisait croire à une fenêtre que son **sol** était mauvais alors que c'était l'option |
+
+**Un navigateur ne se télécharge pas.** Celui qu'on téléchargerait au vol n'est
+ni celui du poste ni celui du conteneur, et personne ne saurait lequel a mesuré.
+Le Chromium groupé (`/opt/pw-browsers/chromium` au cloud) est **déjà là** : c'est
+le repli, pas un pis-aller. La voie prise est **dite** au démarrage.
+
+**Et on n'a pas besoin qu'on nous prête un arbre de référence** — trouvaille de
+la fenêtre des lectures, et elle est élégante : **l'histoire du dépôt en contient
+un**.
+
+```bash
+git worktree add <dossier> 4fb68befc
+```
+
+C'est le checkout principal **du piège lui-même**, et c'est le bon : c'est celui
+dont on veut prouver qu'on ne le mesure **pas**. Il porte 9 littéraux `josan:`
+contre 14 à la tête, donc **cinq marqueurs discriminants**. Sans référence,
+l'ensemble des marqueurs est **vide** : rien à soustraire, rien à chercher, et le
+test « passerait » par absence de référence. Le refus de la garde nomme
+désormais cette commande.
+
+### Les états de session ne voyagent pas, et c'est une limite assumée
+
+Un `storageState` porte des **jetons d'authentification**. Ce sont les
+identifiants de Wilfrid, **pas une ressource de test** : une fenêtre à qui on en
+prêterait un agirait sous son identité, sur une base réelle, hors de sa propre
+autorisation. **Le dossier du cloud a refusé qu'on lui en prête, et ce refus
+était juste.** Ce brief ne prévoit donc **aucun transport d'état**, et
+`--etats` ne nomme qu'un dossier **local à la machine qui mesure**.
+
+La route de remplacement est le **mode harnais**, et c'est une décision de la
+coordination : `?dev=dispo` puis la tuile du profil pour les deux profils de
+bureau, `?dev=ma&mid=<id>` pour le salarié.
+
+**Mais l'écart entre les deux routes doit être écrit, pas oublié** : une vraie
+session de salarié et un commutateur de développement ne montrent pas la même
+chose — le portail d'un salarié qui existe, avec ses données, contre une vue
+forcée. Le §6 préfère la vraie session pour cette raison. Si la passe se fait au
+harnais, chaque ligne des six écrans du portail doit porter **par quelle route** 
+elle a été mesurée. Une preuve obtenue au harnais reste une preuve ; elle ne dit
+simplement pas tout à fait la même chose, et le lecteur a le droit de le savoir.

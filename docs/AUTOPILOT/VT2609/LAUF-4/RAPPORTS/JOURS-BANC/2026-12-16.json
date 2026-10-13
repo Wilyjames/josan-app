@@ -1,36 +1,32 @@
 {
   "tag": "2026-12-16",
-  "kopf": "2fc36a669",
+  "kopf": "72fb3858a",
   "gemessenAm": "2026-12-16T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-15.json",
   "banc": {
-    "gesamt": 132,
-    "spielbar": 131,
+    "gesamt": 133,
+    "spielbar": 132,
     "ausgeschlossen": 1,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 115,
+    "spielbar": 129,
     "ausgeschlossen": 4,
-    "fehlerhaft": 13,
-    "ursachen": {
-      "essai interdit sans ancre": 13,
-      "basis fautif": 13,
-      "WRONG ACTOR sans basis": 13
-    }
+    "fehlerhaft": 0,
+    "ursachen": {}
   },
-  "gespielt": 131,
+  "gespielt": 132,
   "summe": {
     "MONDE": 54,
     "NICHT_SPIELBAR": 3,
     "FAIL": 21,
     "FEHLER": 22,
-    "PASS": 31
+    "PASS": 32
   },
   "dauer": {
-    "aufbau_ms": 349,
-    "gesten_ms": 48978,
-    "gesamt_ms": 49328
+    "aufbau_ms": 437,
+    "gesten_ms": 56799,
+    "gesamt_ms": 57236
   },
   "klassen": {
     "MONDE": 54,
@@ -51,7 +47,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "504 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : ungelesen, gelesen) ; 72 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : ungelesen, gelesen)"
+      "zitat": "509 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : ungelesen, gelesen) ; 77 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-16|mitarbeiter|chat-lohn|M01#woche3",
@@ -79,7 +75,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 1 Beleg à prüfen » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 41,30 € » ; 120 ligne(s) au données de base, aucune ne porte « aucune retenue carburant proposée pour M10 » (états vus : vollzeit_168, stamm, teilzeit_100)"
+      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 1 Beleg à prüfen » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 41,30 € » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « aucune retenue carburant proposée pour M10 » (états vus : vollzeit_168, stamm, teilzeit_100)"
     },
     {
       "id": "2026-12-16|gf|cockpit|gleiche-fakten#woche3",
@@ -114,7 +110,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "1 ligne(s) au registre des Zuordnungen, aucune ne porte « 300,00 € → B03 » (états vus : abgelehnt)"
+      "zitat": "1 ligne(s) au registre des Zuordnungen, aucune ne porte « 300,00 € → B03 » (aucun montant sur ces lignes)"
     },
     {
       "id": "2026-12-16|mitarbeiter|tutorial|M16#woche3",
@@ -135,7 +131,7 @@
       "tor": "stammdaten.rechtUmschalten",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "« stammdaten.rechtUmschalten » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran"
+      "zitat": "« stammdaten.rechtUmschalten » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-16|k10-einsatzleiter-refus-verlauf#deckung",
@@ -177,7 +173,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "456 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : zugriff_verweigert, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, eingestiegen, fahrt_angelegt)"
+      "zitat": "470 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : zugriff_verweigert, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, eingestiegen, fahrt_angelegt)"
     },
     {
       "id": "2026-12-16|verwaltung|radare|dokumente#woche3",
@@ -191,14 +187,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (états vus : offen) ; 1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (états vus : offen) ; 1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (états vus : offen) ; 1 ligne(s) au registre des projets, aucune ne porte « conditions de l'acceptation lisibles » (états vus : offen) ; 1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (états vus : offen)"
+      "zitat": "1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 1 ligne(s) au registre des projets, aucune ne porte « conditions de l'acceptation lisibles » (états vus : offen) ; 1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes)"
     },
     {
       "id": "2026-12-16|master|schreibrecht-standard|kosten#stoerung",
       "tor": "stammdaten.rechteStandard",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "« stammdaten.rechteStandard » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran"
+      "zitat": "« stammdaten.rechteStandard » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-16|statistiker|glocke-erhalten|kosten#stoerung",
@@ -219,7 +215,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "456 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : zugriff_verweigert, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, eingestiegen, fahrt_angelegt)"
+      "zitat": "470 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : zugriff_verweigert, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, eingestiegen, fahrt_angelegt)"
     },
     {
       "id": "2026-12-16|qm|nk-register|B03-matin#woche3",
@@ -450,7 +446,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "3 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : genehmigt, beantragt) ; la semaine 14.12-20.12.26 n'existe pas au plan"
+      "zitat": "la semaine 14.12-20.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-16|mitarbeiter|aushang-gelesen|M07#woche3",
@@ -464,7 +460,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "10 ligne(s) au profil de Camille Perrin, aucune ne porte « 45,60 € » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « heures de décembre en cours »"
+      "zitat": "10 ligne(s) au profil de Camille Perrin, aucune ne porte « 45,60 € » (aucun montant sur ces lignes) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « heures de décembre en cours »"
     },
     {
       "id": "2026-12-16|mitarbeiter|stundenzettel-lesen|M14#woche3",
@@ -499,7 +495,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 487 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 16 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)"
+      "zitat": "0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 451 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 16 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)"
     },
     {
       "id": "2026-12-16|verwaltung|vorschuss-abziehen-refus|M09#woche3",
@@ -562,7 +558,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "490 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 490 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 490 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet)"
+      "zitat": "454 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 454 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 454 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet)"
     },
     {
       "id": "2026-12-16|statistiker|unterkunft-dezember|B03-B08#woche3",
@@ -618,7 +614,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "15 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+      "zitat": "16 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
     },
     {
       "id": "2026-12-16|einsatzleiter|zu-erledigen|abend#woche3",
@@ -632,7 +628,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "74 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+      "zitat": "79 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
     },
     {
       "id": "2026-12-16|teamleiter|zu-erledigen|abend#woche3",
@@ -653,7 +649,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "64 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+      "zitat": "63 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
     },
     {
       "id": "2026-12-16|unterkunft|zu-erledigen|abend#woche3",
@@ -667,7 +663,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "53 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+      "zitat": "55 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
     },
     {
       "id": "2026-12-16|statistiker|zu-erledigen|abend#woche3",
@@ -709,7 +705,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "508 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+      "zitat": "513 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
     },
     {
       "id": "2026-12-16|mitarbeiter|abend|M08#woche3",
@@ -730,7 +726,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "2 ligne(s) au écran des Anträge, aucune ne porte « 41,30 € » (états vus : genehmigt, beantragt) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « 9,00 h »"
+      "zitat": "2 ligne(s) au écran des Anträge, aucune ne porte « 41,30 € » (aucun montant sur ces lignes) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « 9,00 h »"
     },
     {
       "id": "2026-12-16|mitarbeiter|abend|M11#woche3",
@@ -757,6 +753,6 @@
     "C": 0,
     "I": 22,
     "M": 54,
-    "OFFEN": 35
+    "OFFEN": 36
   }
 }

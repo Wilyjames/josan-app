@@ -232,7 +232,17 @@ const GLOBAL_DEMO_PREFIX="demo:";
 // Or « quand on va enlever le mode démo, toutes les données des tests ne
 // doivent pas être considérées » (Wortlaut 68). Même nature que `file:`,
 // même isolement.
-const inDemoWelt=(key)=>GLOBAL_DEMO&&/^(state:|plan:|app:stammdaten$|chat:|file:|foto:|backup:)/.test(key)
+// 13.10.2026 (M7, fenêtre des 42) : `geo:`/`route:` MANQUAIENT — le même
+// trou que `foto:`. lib/geo.js écrit ces clés par sGet/sSet comme tout
+// module, sans jamais consulter GLOBAL_DEMO : une estimation de trajet
+// calculée EN DÉMO GLOBALE (Kraftstoff-Anfrage → distanceKm) écrivait
+// directement le magasin RÉEL. Ni commentaire ni banc ne disait ce partage
+// voulu ; aucune autre famille `geo:`/`route:` ne vit ailleurs dans l'app
+// (seul producteur : cacheSchluessel, geo.js). Un cache n'a pas besoin
+// d'être recopié à l'activation de la démo (il se remplit de nouveau au
+// premier calcul manqué) : l'isolement par préfixe suffit, pas de liste
+// supplémentaire à tenir dans modules/demo/global.js.
+const inDemoWelt=(key)=>GLOBAL_DEMO&&/^(state:|plan:|app:stammdaten$|chat:|file:|foto:|backup:|geo:|route:)/.test(key)
   &&!key.startsWith(GLOBAL_DEMO_PREFIX);
 const echteKey=(key)=>inDemoWelt(key)?GLOBAL_DEMO_PREFIX+key:key;
 

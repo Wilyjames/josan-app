@@ -1,35 +1,31 @@
 {
   "tag": "2026-12-11",
-  "kopf": "2fc36a669",
+  "kopf": "72fb3858a",
   "gemessenAm": "2026-12-11T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-10.json",
   "banc": {
-    "gesamt": 127,
-    "spielbar": 127,
+    "gesamt": 129,
+    "spielbar": 129,
     "ausgeschlossen": 0,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 109,
+    "spielbar": 125,
     "ausgeschlossen": 4,
-    "fehlerhaft": 14,
-    "ursachen": {
-      "essai interdit sans ancre": 14,
-      "basis fautif": 14,
-      "WRONG ACTOR sans basis": 14
-    }
+    "fehlerhaft": 0,
+    "ursachen": {}
   },
-  "gespielt": 127,
+  "gespielt": 129,
   "summe": {
     "MONDE": 44,
     "FAIL": 40,
-    "PASS": 34,
+    "PASS": 36,
     "FEHLER": 9
   },
   "dauer": {
-    "aufbau_ms": 422,
-    "gesten_ms": 66850,
-    "gesamt_ms": 67272
+    "aufbau_ms": 456,
+    "gesten_ms": 77702,
+    "gesamt_ms": 78158
   },
   "klassen": {
     "MONDE": 44,
@@ -56,7 +52,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "15 ligne(s) au cockpit de la GF, aucune ne porte « Vorschuss M09 250 € offen » (états vus : neu, offen) ; 45 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : genehmigt, beantragt)"
+      "zitat": "15 ligne(s) au cockpit de la GF, aucune ne porte « Vorschuss M09 250 € offen » (aucun montant sur ces lignes)"
     },
     {
       "id": "2026-12-11|lnb|postfach-morgen|B03#woche3",
@@ -70,7 +66,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0 offene Belege » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « Dezember 65,00 € Lohnabzug » ; 2 ligne(s) au registre des Abzüge, aucune ne porte « Kraftstoff Dezember 65,00 € » (états vus : kraftstoff)"
+      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0 offene Belege » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « Dezember 65,00 € Lohnabzug » (aucun montant sur ces lignes) ; 7 ligne(s) au registre des Abzüge, aucune ne porte « Kraftstoff Dezember 65,00 € » (montants vus : 30,00 €, 35,00 €, 300,00 €, 400,00 €, 200,00 €, 250,00 €)"
     },
     {
       "id": "2026-12-11|lnb|lnw-vorbereiten|B03-dezember#woche3",
@@ -140,7 +136,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "2 ligne(s) au registre des Abzüge, aucune ne porte « M09 250,00 € fällig 2026-12-15 » (états vus : kraftstoff) ; 2 ligne(s) au registre des Abzüge, aucune ne porte « Vorschuss genehmigt » (états vus : kraftstoff)"
+      "zitat": "7 ligne(s) au registre des Abzüge, aucune ne porte « M09 250,00 € fällig 2026-12-15 » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-11|einsatzleiter|woche-vorschlagen|KW01-2027-B08#woche3",
@@ -154,7 +150,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "3 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : genehmigt, beantragt) ; 3 ligne(s) au écran des Anträge, aucune ne porte « Vorschuss-Antrag genehmigt » (états vus : genehmigt, beantragt)"
+      "zitat": "3 ligne(s) au écran des Anträge, aucune ne porte « Vorschuss-Antrag genehmigt » (états vus : genehmigt, beantragt)"
     },
     {
       "id": "2026-12-11|einsatzleiter|woche-planen|KW01-2027-B08#woche3",
@@ -560,7 +556,7 @@
       "tor": "koordinationRepository.berichtSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 844 → 847 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":null,\"client → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":null,\"client) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 844 → 847 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":null,\"client → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":null,\"client)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 857 → 860 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":null,\"client → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":null,\"client) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 857 → 860 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":null,\"client → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":null,\"client)"
     },
     {
       "id": "2026-12-11|unterkunft|zahlung|U03-2026-12#woche3",
@@ -616,7 +612,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "71 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : ungelesen, gelesen) ; 71 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : ungelesen, gelesen) ; 53 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : ungelesen, gelesen)"
+      "zitat": "76 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : ungelesen, gelesen) ; 76 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : ungelesen, gelesen) ; 53 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-11|statistiker|rentab-lesen|B03#woche3",
@@ -630,7 +626,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "1 ligne(s) au registre des projets, aucune ne porte « Budget 14 500 € » (états vus : offen)"
+      "zitat": "1 ligne(s) au registre des projets, aucune ne porte « Budget 14 500 € » (aucun montant sur ces lignes)"
     },
     {
       "id": "2026-12-11|projektmanager|plan-refus|B08-M16#woche3",
@@ -651,7 +647,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "469 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt) ; 469 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt) ; 469 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt)"
+      "zitat": "483 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt) ; 483 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt) ; 483 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt)"
     },
     {
       "id": "2026-12-11|mitarbeiter|vorschuss-lesen|abzug-dezember-M14#woche3",
@@ -700,6 +696,6 @@
     "C": 0,
     "I": 9,
     "M": 44,
-    "OFFEN": 34
+    "OFFEN": 36
   }
 }
