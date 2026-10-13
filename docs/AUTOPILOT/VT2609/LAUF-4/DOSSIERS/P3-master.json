@@ -1,10 +1,10 @@
 {
  "porte_3": {
-  "hash_joue": "ae71918fa",
+  "hash_joue": "beee16b74",
   "profil": "master",
   "paquet_servi": {
    "serveur_lance_comment": "Vite par URL dans mon arbre : node node_modules/vite/bin/vite.js --port 5199 --strictPort ; jamais preview_start par nom",
-   "hash_joue": "ae71918fa",
+   "hash_joue": "beee16b74",
    "marqueurs_releves_avant_la_mesure": {
     "vus": [
      "josan:wochenplan:dichte",
@@ -28,6 +28,59 @@
   }
  },
  "schirme": [
+  {
+   "id": "erfahrung-karte",
+   "ouverture": {
+    "hote": "ln",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "erfahrung.wirt",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "constat": "PAS_ENCORE_NEE"
+       }
+      ],
+      "forme": null,
+      "nouvelles": [],
+      "ancres_propres_avant": [],
+      "ancres_propres_apres": []
+     }
+    ],
+    "note": "mesure SOUS MASTER (decision coordination, train 15) : la regle « LN seul » garde son exception de profil ecrite, einsatzleiter n ayant pas ln a son menu. ATTENTION : le registre porte encore hote=ln sans mention de profil.",
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/ln/kw42-2026?dev=dispo",
+     "voiles": 0,
+     "ancres": 184,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "erfahrung.karte": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/ln/kw42-2026?dev=dispo",
+     "voiles": 0,
+     "ancres": 184,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "erfahrung.karte": 0
+    },
+    "nouvelles": [],
+    "cause_si_echec": "PORTE_PAS_NEE : aucun maillon de la chaine n etait jouable a l arrivee",
+    "voiles_sortie": {
+     "restants": 0
+    },
+    "porte_qui_ouvre": 1
+   }
+  },
   {
    "id": "buero-kalender",
    "ouverture": {
@@ -210,7 +263,7 @@
     "hote": "fuel",
     "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
     "mesuree_a_l_ecran": true,
-    "forme": "OUVERT_PAR_LE_PAS",
+    "forme": "OUVERT_PAR_NAVIGATION",
     "preuve": [
      {
       "porte": 1,
@@ -222,7 +275,7 @@
         "fait": true
        }
       ],
-      "forme": "OUVERT_PAR_LE_PAS",
+      "forme": "OUVERT_PAR_NAVIGATION",
       "nouvelles": [
        "kraftstoff.verbrauch"
       ],
@@ -258,6 +311,17 @@
     "voiles_sortie": {
      "restants": 0
     },
+    "nature_des_gestes": [
+     {
+      "geste": "kraftstoff.reiter-verbrauch",
+      "balise": "button",
+      "role": "tab",
+      "dataView": false,
+      "href": false,
+      "dansCoque": false,
+      "acte_de_navigation": true
+     }
+    ],
     "porte_qui_ouvre": 1
    }
   },
@@ -370,6 +434,18 @@
     "voiles_sortie": {
      "restants": 0
     },
+    "nature_des_gestes": [
+     {
+      "geste": "unterkunft.seg-haeuser",
+      "balise": "button",
+      "role": null,
+      "dataView": false,
+      "href": false,
+      "dansCoque": false,
+      "acte_de_navigation": false
+     }
+    ],
+    "note_forme": "forme mesuree SUR L ELEMENT (role, data-view, lien, coque) et non sur le NOM de l ancre, comme la doctrine le demande. Mon crible par le nom comptait .seg- et .reiter comme des onglets : mesure faite, ils ne portent pas role=tab.",
     "porte_qui_ouvre": 1
    }
   },
@@ -525,6 +601,17 @@
     "voiles_sortie": {
      "restants": 0
     },
+    "nature_des_gestes": [
+     {
+      "geste": "datencenter.suche.volltext",
+      "balise": "button",
+      "role": null,
+      "dataView": false,
+      "href": false,
+      "dansCoque": false,
+      "acte_de_navigation": false
+     }
+    ],
     "porte_qui_ouvre": 1
    }
   },
@@ -580,9 +667,21 @@
     "nouvelles": [
      "datencenter.situationen"
     ],
+    "adresse_changee": true,
     "voiles_sortie": {
      "restants": 0
     },
+    "nature_des_gestes": [
+     {
+      "geste": "datencenter.blick.situationen",
+      "balise": "button",
+      "role": "tab",
+      "dataView": false,
+      "href": false,
+      "dansCoque": false,
+      "acte_de_navigation": true
+     }
+    ],
     "porte_qui_ouvre": 1
    }
   },
@@ -638,9 +737,21 @@
     "nouvelles": [
      "datencenter.dossiers"
     ],
+    "adresse_changee": true,
     "voiles_sortie": {
      "restants": 0
     },
+    "nature_des_gestes": [
+     {
+      "geste": "datencenter.blick.dossiers",
+      "balise": "button",
+      "role": "tab",
+      "dataView": false,
+      "href": false,
+      "dansCoque": false,
+      "acte_de_navigation": true
+     }
+    ],
     "porte_qui_ouvre": 1
    }
   },
@@ -650,7 +761,7 @@
     "hote": "datencenter",
     "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
     "mesuree_a_l_ecran": true,
-    "forme": "OUVERT_PAR_NAVIGATION",
+    "forme": "OUVERT_PAR_LE_PAS",
     "preuve": [
      {
       "porte": 1,
@@ -662,7 +773,7 @@
         "fait": true
        }
       ],
-      "forme": "OUVERT_PAR_NAVIGATION",
+      "forme": "OUVERT_PAR_LE_PAS",
       "nouvelles": [
        "datencenter.fiche"
       ],
@@ -696,9 +807,21 @@
     "nouvelles": [
      "datencenter.fiche"
     ],
+    "adresse_changee": true,
     "voiles_sortie": {
      "restants": 0
     },
+    "nature_des_gestes": [
+     {
+      "geste": "datencenter.fiche.oeffnen",
+      "balise": "button",
+      "role": null,
+      "dataView": false,
+      "href": false,
+      "dansCoque": false,
+      "acte_de_navigation": false
+     }
+    ],
     "porte_qui_ouvre": 1
    }
   },
