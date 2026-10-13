@@ -1157,3 +1157,59 @@ Observation à vérifier par qui tient les comptes, donnée comme hypothèse et 
 plan rend **`deckung` 822** comme l'une de ses six catégories de gestes. Le « 822 » qui circulait
 comme un nombre de **tests** pourrait être ce compte de **gestes** — mon recompte de tests sur le
 périmètre `src/__tests__/lauf4` est 890 essais sur cette tête, et 853 sur `1f287c523`.
+
+## 31. La carte des instruments et de leurs numérateurs
+
+Deux chiffres justes qui portent le même nom sont pires qu'un chiffre faux, parce que personne
+ne les corrige. Voici donc, instrument par instrument, ce que chacun compte — et la distinction
+qui fait la valeur de cette carte : **ce que j'ai mesuré moi-même**, ce que j'ai seulement **lu**,
+et ce que je **n'ai pas joué**.
+
+### A. Ce que j'ai mesuré
+
+| | `npx vitest run` | `scripts/v10/lauf4/deckung-plan.mjs` |
+| --- | --- | --- |
+| **Compte exactement** | des **essais de test** (`it`/`test`), fichier par fichier | des **gestes** du Drehbuch, et séparément des **éléments** à couvrir |
+| **Dénominateur** | les essais collectés : **31 597** sur `b0dacaaae` | **deux**, à ne jamais mélanger : **7 279 gestes lus** et **11 151 éléments à couvrir** |
+| **Numérateur (tête nommée)** | 31 575 verts, 13 rouges, 9 sautés sur `b0dacaaae` | gestes **JOUABLES 5 590 / 7 279** ; éléments **JOUABLES 7 510 / 11 151**, **JOUÉS au banc 8 201 / 11 151**, trous **3 416** |
+| **Ne compte pas** | la couverture, les gestes, les écrans, les gabarits | les tests, et les gabarits posés par une fenêtre |
+| **Écrit-il ?** | **OUI** — réécrit des instantanés versionnés : `src/diagnose/seiten-abdeckung.json`, `gate-sweep.json`, `flex-zeilen.json`, `docs/.../WORTLAUT-ABDECKUNG.md`, `WELT-DUMP.json`, `k3-datencenter-messung.json` | **OUI, même sans `--rapport`** : réécrit `docs/.../DECKUNG-PLAN-LAUF-4.json`, contrairement à sa documentation (l. 106) |
+| **Code de sortie fiable ?** | **Oui** : 0 tout vert, 1 au moindre rouge | **NON tel qu'on le croit** : **1 = « plan ouvert »**, pas un échec (l. 812). `--rapport` ne change que le code, pas l'écriture |
+| **Piège mesuré** | ses propres écritures changent le verdict de `gate-sweep` et `kontrollen` au passage suivant : d'où l'arbre vérifié à 0 modif avant chaque mesure (§16, §18) | qui le joue doit restaurer l'arbre derrière lui |
+
+**Mon recompte par périmètre** n'est pas un troisième instrument : c'est le rapport JSON de
+vitest (`--reporter=json`) agrégé par chemin. Sur `src/__tests__/lauf4` : 634 essais
+(`c595e71c0`), 728 (`77c7f4acf`), 853 (`1f287c523`), 890 (`cfb3b3788` et `b0dacaaae`).
+
+### B. Ce que j'ai lu sans le jouer
+
+- `docs/AUTOPILOT/VT2609/LAUF-4/TABLEAU/CET.md` — relevé d'une fenêtre, pas un exécutable. Sa
+  ligne du 13.10 annonce **2 732 gestes jouables** après son paquet 4 (2 688 avant le paquet 1),
+  et 304 portes relevées sur 516. Ce numérateur compte les gestes rendus jouables **par les
+  gabarits de cette fenêtre** : ce n'est ni le JOUABLE du plan, ni un compte de tests.
+- `docs/AUTOPILOT/VT2609/LAUF-4/TABLEAU/K11.md` — relevé d'une autre fenêtre : **7 278 gestes**
+  au plan rejoué, à une unité du dénominateur que j'ai mesuré (7 279).
+
+### C. Ce que je n'ai pas joué, et que je ne chiffre donc pas
+
+- `scripts/v10/lauf4/joubar.mjs` — nommé par son propre banc comme le remède de `joubar` ④
+  (« relancer »), régénère `JOUBAR-TABELLE.json`. Non joué : je ne pose pas.
+- `scripts/v10/lauf4/liens.mjs` — nommé de même par `liens` à la §16. Non joué.
+- **Le thermomètre publié « 3 360 sur 7 279 »** : je ne l'ai pas mesuré, et **aucun de mes deux
+  instruments ne rend 3 360**. Ce n'est ni le JOUABLE des gestes (5 590), ni le JOUABLE des
+  éléments (7 510), ni les JOUÉS au banc (8 201), ni les trous (3 416). Je l'ai cherché dans ma
+  sortie du plan et dans les tableaux du socle : absent. **Qui publie ce chiffre doit nommer son
+  instrument** — c'est exactement ce que la carte ne peut pas faire à sa place.
+
+### D. Les trois numérateurs qui portent le même nom
+
+| Numérateur | Dénominateur | Instrument | Ce qu'il veut dire |
+| --- | --- | --- | --- |
+| **5 590** | 7 279 gestes | `deckung-plan.mjs`, mesuré par moi sur `b0dacaaae` | gestes **JOUABLES** : au banc ET à l'écran |
+| **2 732** | — (sa fenêtre) | `TABLEAU/CET.md`, lu | gestes rendus jouables **par les gabarits de CET** |
+| **3 360** | 7 279 | **inconnu de moi** | **indéterminé : aucun de mes instruments ne le rend** |
+
+La consigne de nommer l'instrument dans la phrase du thermomètre, comme on nomme un hash, est
+donc applicable pour les deux premières lignes et **nécessaire pour la troisième** : tant que son
+instrument n'est pas nommé, ce chiffre n'est pas vérifiable, et un chiffre non vérifiable dans un
+rapport de Vollunternehmenstest vaut moins qu'une case vide.
