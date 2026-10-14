@@ -29,33 +29,49 @@ l'avais pas appliquée.
 | `lnManagementRepository.tankbelegAufheben` | `ln.ln-management.tankbeleg-aufheben` | `data-ln-management-key={b.belegId}` | :1634 (la carte) |
 | — (appui) | `ln.ln-management.tankbeleg-karte` | `data-ln-management-key={b.belegId}` | :1632 |
 
-## ③ BLOQUÉ-5 — trois ancres ne tiennent pas dans la fenêtre d'une digue
+## ③ BLOQUÉ-5 — TRANCHÉ PAR LA COORDINATION, ET LEVÉ
 
 Le bloc `g.belege.map((b) => (` porte TROIS portes que CET demande :
 `tankbelegAufheben`, `tankbelegZuordnungFreigeben`, `tankbelegZuordnungVerwerfen`.
 
-`src/modules/ln/__tests__/tankbeleg-vorschlag-freigeben-verwerfen.test.js:184-188` lit ce
-bloc sur une **fenêtre fixe de 1 700 caractères** et exige d'y trouver les trois appels.
-Mesuré :
+`src/modules/ln/__tests__/tankbeleg-vorschlag-freigeben-verwerfen.test.js:184-188` lisait
+ce bloc sur une **fenêtre fixe de 1 700 caractères**. Mesuré :
 
 | état | position de `mgmt.tankbelegAufheben(b)` | verdict |
 |---|---|---|
 | socle nu | ~i+1 597 | dans la fenêtre |
-| avec les 3 ancres + identité sur chaque bouton | **i+1 792** | hors |
-| avec les 3 ancres + identité posée UNE FOIS sur la rangée (K16 à la lettre) | **i+1 757** | hors |
+| avec les 3 ancres + identité sur chaque bouton | i+1 792 | hors |
+| avec les 3 ancres + identité UNE FOIS sur la rangée (K16 à la lettre) | i+1 757 | hors |
 
-**La digue dit vrai** — « les trois portes restent visibles côte à côte, aucune n'a été
-retirée » : je n'ai rien retiré. C'est sa FENÊTRE qui est trop étroite pour trois ancres,
-et le plus court des trois noms proposés fait déjà 45 caractères.
+Le banc rougissait alors qu'**aucune porte n'avait été retirée** : la mesure mordait le
+code, pas l'inverse.
 
-Je ne relève pas la digue d'un autre lot et je ne raccourcis pas un nom que K16 fixe :
-**j'ai reposé ces trois boutons dans leur état d'origine** et je porte la question.
-**Question exacte à la coordination** : la fenêtre de ce banc passe-t-elle de 1 700 à
-~2 000 (décision du lot ln), ou le schéma de K16 admet-il une forme courte dans un bloc
-dense (décision de K16/CET) ? Les sept autres ancres du fichier sont posées et vertes.
+**Décision de la coordination (14.10) : ni ~2 000, ni forme courte.** « Un nombre plus
+grand serait le même défaut un cran plus loin ; un nom raccourci casserait le schéma de
+K16 pour satisfaire une heuristique. » La fenêtre devient **STRUCTURELLE** : la tranche
+suit les PARENTHÈSES du bloc, de l'ouverture de `g.belege.map((b) => (` jusqu'à celle qui
+le ferme. Le propriétaire du lot `ln` n'étant pas joignable, la coordination m'a autorisée
+à ce changement de banc **et à lui seul**.
+
+**L'invariant ne change pas d'un mot** — les trois portes restent exigées côte à côte.
+
+Les trois conditions posées, tenues :
+
+1. **Commentaire daté** dans le banc, qui dit pourquoi (les ancres du groupe IV, le 14.10,
+   avec les trois chiffres mesurés).
+2. **Preuve que le banc MORD encore** : le bouton `aufheben` retiré dans une copie de
+   travail → **EXIT 1**, `AssertionError: expected … to contain 'mgmt.tankbelegAufheben(b)'` ;
+   bouton remis, **EXIT 0**, 16 essais.
+3. **Les trois ancres de K16 posées** : `ln.ln-management.tankbeleg-aufheben` (:1686),
+   `-zuordnung-freigeben` (:1683), `-zuordnung-verwerfen` (:1685), avec l'identité posée
+   **une seule fois** sur la rangée (`data-ln-management-key={b.belegId}`, :1667).
+
+Le bloc structurel mesure aujourd'hui 1 681 caractères sans les ancres ; il grandit avec
+elles, et c'est précisément ce que la fenêtre comptée interdisait.
 
 ## Preuves
 
+- `npx vitest run src/modules/ln/` → **EXIT 0**, 62 fichiers, 985 essais (les trois ancres POSÉES).
 - `npx vitest run src/modules/ln/ src/modules/lohn/` → **EXIT 0**, 222 fichiers, 2 724 essais.
   (Avec les trois ancres du bloc : 2 rouges — `tankbeleg-vorschlag-freigeben-verwerfen` et
   `agenten-bauE-frage-ln`. Le second est corrigé pour de bon : la digue de bauE exige

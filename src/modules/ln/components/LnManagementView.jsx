@@ -1664,7 +1664,7 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
                 <span className="wchip green">{g.belege.length} {tt("Tankbelege")}</span>
               </div>
               {g.belege.map((b) => (
-                <div key={b.belegId} className="drow">
+                <div key={b.belegId} className="drow" data-ln-management-key={b.belegId}>
                   <span className="b w150">⛽ {b.maName}</span>
                   <span>{eur(b.belegBetrag)}</span>
                   <span className="grow fns">{b.note ? "📝 „" + b.note + "“" : b.fahrt || ""}</span>
@@ -1680,10 +1680,10 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
                   <button className="linkbtn" onClick={() => start(b)}>✎ {tt("ändern")}</button>
                   <button className="linkbtn" onClick={() => oeffnen(b)}>⬇ {tt("öffnen")}</button>
                   {b.vorschlagOffen && darfFreigeben &&
-                    <button className="linkbtn" onClick={() => mgmt.tankbelegZuordnungFreigeben(b)}>✓ {tt("freigeben")}</button>}
+                    <button className="linkbtn" onClick={() => mgmt.tankbelegZuordnungFreigeben(b)} data-anker="ln.ln-management.tankbeleg-zuordnung-freigeben">✓ {tt("freigeben")}</button>}
                   {b.vorschlagOffen && darfFreigeben &&
-                    <button className="linkbtn del" onClick={() => mgmt.tankbelegZuordnungVerwerfen(b)}>✕ {tt("verwerfen")}</button>}
-                  <button className="linkbtn del" onClick={() => mgmt.tankbelegAufheben(b)}>✕ {tt("aufheben")}</button>
+                    <button className="linkbtn del" onClick={() => mgmt.tankbelegZuordnungVerwerfen(b)} data-anker="ln.ln-management.tankbeleg-zuordnung-verwerfen">✕ {tt("verwerfen")}</button>}
+                  <button className="linkbtn del" onClick={() => mgmt.tankbelegAufheben(b)} data-anker="ln.ln-management.tankbeleg-aufheben">✕ {tt("aufheben")}</button>
                 </div>))}
               {g.belege.map((b) => <div key={b.belegId + "-p"}>{PickPanel(b)}</div>)}
             </div>))}
