@@ -1528,3 +1528,81 @@ describe("LAUF 4 · banc · le sondage de droit d'un geste muet", () => {
     expect(perdus).toEqual([]);
   }, 120000);
 });
+
+// ------------------------------------------------------------
+//  LES FICHIERS D'UN CHANTIER : LA RÈGLE FAIT LA FAMILLE (14.10.2026)
+// ------------------------------------------------------------
+//  Famille 6/14 du relevé M7 : 2 portes, 18 lignes.
+//  `baustelleArchivieren(stuecke, {wer,grund,drole,am})` et
+//  `statusEntfernen(dateiIds, {wer,grund,drole})` portent EXACTEMENT la règle
+//  du registre de documents — le premier argument sous son propre nom, puis
+//  un objet d'options que la signature nomme. Même fabrique, donc, et c'est
+//  la preuve de ma propre règle : c'est la RÈGLE qui fait la famille, pas le
+//  module — ces deux portes vivent à trois modules de `registerRepository`.
+//
+//  ET `drole` N'EST PAS UN ORNEMENT ICI. `baustelleArchivieren` est HORS
+//  GARDE par décision de la maison (dateien/repository.js:662 : la cascade de
+//  fermeture d'un chantier). Son seul verrou est `darfDateien(drole)`, lu
+//  dans le SECOND argument. Un banc qui passe `drole: ""` n'éprouve aucun
+//  droit sur elle ; il le passe désormais, depuis la session, comme l'écran.
+describe("LAUF 4 · banc · les fichiers d'un chantier", () => {
+  const ctx = (drole = "verwaltung", name = "Petra Sommer") => ({ tag: "2026-11-29",
+    geste: { id: "essai-dateien", uhr: "2026-11-29T14:00" },
+    akteur: { profil: drole, konto: `p-rolle-${drole}`, name, drole, maId: null } });
+
+  it("⓪ les deux portes sont exposées, et l'une est HORS GARDE par décision", async () => {
+    const { parameterNamen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { dateienRepository } = await import("../../modules/dateien/repository.js");
+    for (const n of ["baustelleArchivieren", "statusEntfernen"]) {
+      expect(typeof dateienRepository[n], n).toBe("function");
+      expect(parameterNamen(dateienRepository[n]), n).toBeNull();
+    }
+    // Le fait qui donne son sens à `drole`, lu dans la source et vérifié ici :
+    // la cascade est hors garde, donc aucun refus de domaine ne viendra d'elle.
+    const src = readFileSync("src/modules/dateien/repository.js", "utf8");
+    expect(src).toMatch(/ohneWache:\s*\["statusSetzen",\s*"baustelleArchivieren"\]/);
+  });
+
+  it("① le premier argument sous SON nom, les options que la signature nomme", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const stuecke = [{ id: "foto:foto-1", dateiId: "foto-1", name: "Absperrung.jpg",
+      kategorie: "foto", bezug: "VT2609-B03 Karlsruhe" }];
+    const r = await argumenteBauen("dateienRepository.baustelleArchivieren",
+      { stuecke, wer: "Marek Wolf", grund: "chantier fermé", drole: "verwaltung",
+        am: "2026-11-28T18:00:00.000Z", basis: { art: "rest" } }, ctx());
+    expect(r.modus).toBe("adaptateur");
+    expect(r.args).toHaveLength(2);
+    expect(r.args[0]).toEqual(stuecke);
+    expect(r.args[1]).toEqual({ wer: "Marek Wolf", grund: "chantier fermé",
+      drole: "verwaltung", am: "2026-11-28T18:00:00.000Z" });
+    expect(r.args[1].basis).toBeUndefined();
+  });
+
+  it("② `wer` et `drole` viennent de la SESSION quand le geste se tait", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("dateienRepository.statusEntfernen",
+      { dateiIds: ["foto:f1", "f1"], grund: "" }, ctx("verwaltung", "Petra Sommer"));
+    expect(r.args[0]).toEqual(["foto:f1", "f1"]);
+    expect(r.args[1].wer).toBe("Petra Sommer");
+    expect(r.args[1].drole).toBe("verwaltung");
+    // `am` n'est PAS dans la signature de `statusEntfernen` : il n'y entre pas.
+    expect(r.args[1].am).toBeUndefined();
+  });
+
+  it("③ la même fabrique sert le registre de documents sans changer d'un mot", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // Témoin : la généralisation de la fabrique n'a pas déplacé `von`.
+    const r = await argumenteBauen("dokumentregisterRepository.ablegen",
+      { fiche: { wurzel: "dr:q:re:RE-1" } }, ctx("master", "Wilfrid Nya"));
+    expect(r.args[1].von).toBe("Wilfrid Nya");
+    expect(r.args[1].drole).toBeUndefined();
+  });
+
+  it("④ un geste sans son premier argument est INJOUABLE et le NOMME", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("dateienRepository.baustelleArchivieren",
+      { wer: "Marek Wolf", grund: "chantier fermé" }, ctx());
+    expect(r.unspielbar).toMatch(/stuecke/);
+    expect(r.unspielbar).toMatch(/^Dateien :/);
+  });
+});
