@@ -29,6 +29,97 @@ Branche : `l4c-didem`, partie de `origin/v2-socle` = `4f70dd84c` (train 74),
 
 ---
 
+## RECYCLE — ET LA PASSATION, ÉCRITE POUR LA FENÊTRE SUIVANTE
+
+**RECYCLE D-IDEM `4ee8c6b68`** — cette fenêtre a dépassé la borne :
+`context_usage.used_tokens` = **416 892**, soit 1,4 fois les 300 000 du §4
+point 1. Elle pousse, écrit sa passation et s'arrête ; elle n'ouvre PAS la
+campagne de mesure des 39 avis, qui est précisément le travail qu'une fenêtre
+neuve fait pour moins cher.
+
+### ⚠ LE PIÈGE À NE PAS SE TENDRE : NE PAS REPARTIR DU SOCLE NEUF
+COORD écrit « SOCLE NEUF : `origin/v2-socle` = `352cd8aa4`, train 78. Pars de
+là. » **Mesuré à l'instant : `git merge-base --is-ancestor HEAD origin/v2-socle`
+répond NON — le travail de D-IDEM n'est PAS dans le train 78.** Repartir du
+socle neuf au sens littéral jetterait les 13 portes, leurs 13 bancs et les
+10 écrans émetteurs. La fenêtre suivante fait donc l'inverse :
+
+```
+git checkout l4c-didem && git merge origin/v2-socle   # on AMÈNE le socle à soi
+```
+
+et jamais `checkout -B l4c-didem origin/v2-socle`. Si `src/` entre en conflit :
+`merge --abort` et le dire, c'est une exclusion motivée, pas un arbitrage.
+
+### LE VOLUME RÉEL, MESURÉ AVANT DE TRAVAILLER (ce que COORD demande d'abord)
+Parse par équilibrage d'accolades sur tout `src/` hors `__tests__`, chaque appel
+`melde({…})` / `.sende({…})`, `id:` cherché **au premier niveau** de l'objet (un
+`id:` imbriqué, dans `ref:` par exemple, n'est pas la clef d'identité de l'avis) :
+
+| | |
+|---|---|
+| appels d'avis trouvés | **208** |
+| **sans `id` au premier niveau** | **50** |
+| fichiers concernés | **17** |
+
+Têtes : `kraftstoff/repository.js` 8, `legacy/App.jsx` 6,
+`statistik/befunde.js` 6, `unterkunft/repository.js` 5,
+`fahrgemeinschaft/repository.js` 4, `statistik/repository.js` 4.
+
+> **JE MESURE 50, D1 EN ANNONCE 39, ET C'EST LA PREMIÈRE CHOSE À TRANCHER —
+> AVANT TOUTE MESURE DE PORTE.** L'écart est une question de DÉFINITION, pas de
+> code : mon compte inclut `lib/` (`backup.js` 2, `assistent/geste.js` 1) et des
+> fichiers qui ne sont peut-être pas des portes d'app du tout
+> (`statistik/befunde.js` 6 — des constats, `legacy/App.jsx` 6 — de l'écran).
+> Construire le sous-ensemble sur deux définitions différentes le bâtirait sur
+> du sable. **Étape 0 : reprendre la liste de D1 nommément et dire, site par
+> site, lesquels des 50 elle retient et pourquoi.**
+
+### LA MÉTHODE QUE COORD A POSÉE, À SUIVRE TELLE QUELLE
+1. **Parcourir les sites et mesurer si la porte PEUT REJOUER** — pas déduire :
+   deux appels dans un banc, et trois issues, trois classes : le second
+   **passe**, **refuse**, ou **lève**. Témoin de D1 :
+   `kraftstoffRepository.belegPruefen` lève « nicht prüfbar » au second appel,
+   donc son avis ne peut pas doubler même sans `id`.
+2. **Le sous-ensemble qui compte est l'INTERSECTION** : porte qui peut rejouer
+   ET qui envoie sans `id` stable. Seul endroit où le doublon d'avis existe.
+3. **Mesurer le doublon avant de proposer quoi que ce soit** : deux appels, puis
+   compter les lignes d'avis. Pas de doublon = entrée fausse, COORD la raye.
+4. **Interdit, et c'est la règle de COORD** : donner un `id` aux 39 en aveugle
+   toucherait quatre lots pour un confort. Refusé.
+
+### LES DEUX PIÈGES DE D1, RECOPIÉS POUR NE PAS LES REPAYER
+- le destinataire de `notificationsRepository.list` est un **DESCRIPTEUR**,
+  `{ art: "ma", id }`, **jamais** la chaîne `"ma:<id>"`. La chaîne déjà composée
+  rend le seed de démo et zéro avis réel : un banc qui croit mesurer un silence
+  mesure sa propre erreur.
+- **toujours un témoin contraire**, le cas qui doit être VERT. Un rouge sur un
+  témoin qui devait être vert dit que **c'est la mesure qui est fausse, pas le
+  code**. C'est ce qui a sauvé D1 d'un faux défaut — et c'est aussi ce qui m'a
+  évité d'inventer un défaut sur ⑫ (`anschlaege.loeschen` est idempotente au
+  même id : clause ② de son banc).
+
+### LA SECONDE DEMANDE, SI LA PREMIÈRE AVANCE VITE
+L'idempotence des **portes de MASSE**, au sens précis que D1 a établi : un geste
+de masse ne porte pas de motif de refus par ligne, il **SAUTE** — sa ligne
+nommée dans `uebersprungen`, et `anzahl: 0`. À vérifier : rejoués, ils sautent
+de nouveau **sans rien écrire**. L'un qui écrit au second tour est un vrai
+défaut, et COORD veut son nom.
+
+### CE QUI RESTE OUVERT DE L'ÉTAPE PRÉCÉDENTE, À NE PAS PERDRE
+L'émetteur ④ (`UnbestaetigtBoard.jsx:293`) : une seule question, posée plus bas
+dans cette page — *la validation doit-elle reprendre l'id rendu par `erfassen`
+plutôt que celui de l'objet local ?* Sa porte est verte et a son banc.
+
+**ADRESSE inchangée** : `session_019VhQA8s5CXuwfRr4c2eGQN`. Et comme la fenêtre
+ne peut pas écrire à la coordinatrice (`SendMessage` refusé : « this cloud
+session cannot message other sessions yet »), **ce push est le seul message** —
+les deux chiffres que COORD veut toujours sont donc ici : **208 gestes d'avis
+relevés, 50 sans `id`, 0 défaut établi** (aucune porte n'a encore été rejouée :
+c'est la campagne que la fenêtre neuve ouvre).
+
+---
+
 ## LA LIGNE D'ÉTAT
 
 **13/13 VERTES 4ee8c6b68** — les treize portes sont corrigées, chacune avec son
