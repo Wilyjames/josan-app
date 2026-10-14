@@ -824,3 +824,26 @@ contresigne : 11, 7 et 5 sont bons et sont dans `ANKER-APP-A-POSER.md`.
 | quand | état | quoi |
 |---|---|---|
 | 15.10.2026 02:40 | **RENDU `l4c-cet`** | **Je me corrige contre une absolution de la coordination** : mon « 5 des 69 en rangée » est FAUX (69/69 en rangée, 0 en prose) et 3 des 4 comptes des lots (11/7/5) SE REPRODUISENT dans `ANKER-APP-A-POSER.md` colonne 2 (`:242`, `:240`, `:237`) ; seul le 28 d'`App.jsx` reste au nom d'ANC2, par découpe. Correction portée au même endroit que l'erreur. Dérive `App.jsx` de D1 (+23 lignes) : **aucun** de mes 7 gabarits posés ne cite `App.jsx` dans un `schritte` — rien à re-résoudre. Instruments vivants : `prise-par-nom.mjs`, `role-voit-ecran.mjs`, **`bouton-gris.mjs`** (les 47 se reclasseront ENSEMBLE ou pas du tout). `l4c-cets1/2/3` : **0 branche**, point (b) sans matière. |
+
+### LES TROIS PRODUCTRICES SONT RELANCÉES, AVEC UN BRIEF MESURÉ ET NON UN RAPPEL
+
+Les paquets de la `:186` dataient du train 75 : ils ont été mesurés **avant** que l'instrument aveugle soit
+remplacé, **avant** l'idiome `clef par rangée + ancre fixe par geste`, et **avant** mes 7 poses. Je ne les
+renvoie pas tels quels — je les rafraîchis dans **`GABARITS-EN-REVUE/BRIEFS-S1-S2-S3.md`** :
+
+| fenêtre | session | portes imprimées par `prise-par-nom.mjs` | encore à travailler | déjà réglées par moi |
+|---|---|---|---|---|
+| CET-S1 | `session_016UwQQT9MQson4rVbeeJHG5` | 26 | **24** | 2 (posées) |
+| CET-S2 | `session_01RdzcZGXoaYMyGViCpbXrGz` | 9 | **5** | 4 (3 tombées à la lecture, 1 retenue K4) |
+| CET-S3 | `session_019vBeL9ohGmroVapkeDrsp9` | 5 | **3** | 2 (posées) |
+
+Chaque rangée du brief porte la **prise que l'instrument voit** (fichier, nom d'attribut, compte, et
+l'expression dont il tire sa valeur) et **l'état chez moi** : posée / tombée à la lecture avec son motif /
+retenue pour K4 / à relire fichier ouvert. Les six règles de la `:243` restent entières, et les deux
+interdits sont rappelés en tête du brief : **jamais `scripts/v10/lauf4/ecran/rezepte/`** (je pose seule,
+deux gabarits sur une même porte s'annulent, `rezepte.mjs:123`), **jamais la production ni `v2-socle`**.
+
+**POURQUOI JE NE PRODUIS PAS À LEUR PLACE** : la règle 4 dit que le rendu normal est un MOTIF, et sur les 40
+portes imprimées, **28 portent déjà le verdict « la prise existe mais aucune clef en faute ne la vise »** —
+l'obstacle y change de propriétaire (app → K4) et le rendu attendu est un motif nommé, pas un gabarit forcé.
+C'est du travail de lecture, pas de pose, et il y en a pour trois fenêtres.
