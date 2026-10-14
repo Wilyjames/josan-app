@@ -13,7 +13,9 @@ Branche : `l4c-didem`, partie de `origin/v2-socle` = `4f70dd84c` (train 74),
 
 ## LA LIGNE D'ÉTAT
 
-**BANCS ROUGES POSÉS <tête> 11/13** — ① à ⑪ posés, rouges.
+**BANCS ROUGES POSÉS <tête> 13/13** — les treize bancs sont posés et ROUGES.
+D-IDEM attend la décision de forme de Wilfrid pour corriger. Rien n'est posé
+dans l'app : pas une ligne.
 
 ---
 
@@ -61,8 +63,8 @@ ce que ces bancs contredisent.
 | ⑨ | `fuhrparkRepository.ereignisSpeichern` | `src/modules/fuhrpark/repository.js:592` | **2 événements, 900 € au lieu de 450 €** 💰 | `didem-09-fahrzeugereignis-450-devient-900` ROUGE |
 | ⑩ | `lnManagementRepository.lnHochladen` | `src/modules/ln/managementRepository.js:742` | 2 lignes `ln_hochgeladen`, et un `ersetzt` né de rien | `didem-10-lnhochladen-deux-depots` ROUGE |
 | ⑪ | `notationRepository.bewertungHinzufuegen` | `src/modules/notation/repository.js:239` | 2 écritures, **−6 points au lieu de −3** | `didem-11-bewertung-moins3-devient-moins6` ROUGE |
-| ⑫ | `anschlaegeRepository.loeschen` | `src/modules/anschlaege/repository.js:258` | **2 annonces retirées au lieu d'une**, 2 lignes `geloescht` | — |
-| ⑬ | `bueroRepository.eintragen` | `src/modules/lohn/buero.js:227` | 2 lignes, **8 h payables au lieu de 4 h** | — |
+| ⑫ | `anschlaegeRepository.loeschen` | `src/modules/anschlaege/repository.js:258` | **2 annonces retirées au lieu d'une**, 2 lignes `geloescht` | `didem-12-anschlag-deux-annonces-retirees` ROUGE |
+| ⑬ | `bueroRepository.eintragen` | `src/modules/lohn/buero.js:227` | 2 lignes, **8 h payables au lieu de 4 h** | `didem-13-buerotag-4h-devient-8h` ROUGE |
 
 **Quatre portes portent de l'argent** : ①, ⑤, ⑦, ⑨.
 
@@ -92,3 +94,42 @@ treizième (`bueroRepository.eintragen`) n'a aucune garde du tout : elle frappe
 ## CE QUE CES BANCS NE MESURENT PAS
 L'écran (aucune valeur relue par geste), le chemin des tables (le banc tourne
 en MEM), et la production — rien n'y est posé, jamais depuis le cloud.
+
+---
+
+## LES TREIZE BANCS, ET COMMENT ON LES JOUE
+
+Tous dans `src/__tests__/lauf4/`, préfixe `didem-`, plus leur socle commun
+`_didem-banc.js` (qui n'est pas un banc). Ils ne touchent aucun fichier d'un
+autre lot ; `src/legacy/App.jsx` n'est pas pris (aucun jeton demandé).
+
+```
+npx vitest run src/__tests__/lauf4/didem-
+```
+
+**Code de sortie nu attendu AUJOURD'HUI : 1.** 13 fichiers, 30 clauses rouges
+sur 73 — une par chiffre doublé, plus la trace doublée au Verlauf. Les
+43 clauses vertes sont les témoins : le registre qui déclare la porte verte, et
+le chemin GARDÉ de chaque porte (celui qui porte un `id`), qui prouve que la
+règle de la maison est juste et que c'est son ARMEMENT qui manque au chemin de
+la création.
+
+### CHAQUE BANC PORTE LES MÊMES QUATRE CLAUSES
+1. **le registre** déclare la porte verte sur `DOUBLE CLICK` et `IDEMPOTENCE`
+   (lu par `torZeile`, jamais récité) ;
+2. **le témoin contraire** : le chemin gardé tient — avec l'`id`, rien ne
+   double. Deux exceptions, dites sans les arrondir : ⑫, où le témoin est le
+   rejeu au même id (idempotent, mesuré) ; ⑬, où il n'y a AUCUN chemin gardé à
+   montrer, et la clause mesure cette absence ;
+3. **le comportement VOULU**, mesuré contre ce qui est : le chiffre doublé est
+   dans le message du rouge — `600 €`, `8 heures`, `−6 points`, `Bestand 20`,
+   `2 annonces retirées` ;
+4. **la trace** : le Verlauf porte le doublon, là où plusieurs de ces portes
+   promettent dans leur propre commentaire « ni écriture, ni ligne de Verlauf ».
+
+### QUAND LA DÉCISION ARRIVERA
+La forme retenue s'applique aux 12 + 1 portes, puis chaque banc passe au vert
+sans qu'une seule clause soit réécrite — c'est à cela qu'ils ont été taillés.
+Si la forme retenue est (a), `bueroRepository.eintragen` (l.208) devra PRENDRE
+la clef dans sa signature : c'est la seule des treize qui n'a aujourd'hui aucun
+chemin par lequel un appelant puisse se nommer.
