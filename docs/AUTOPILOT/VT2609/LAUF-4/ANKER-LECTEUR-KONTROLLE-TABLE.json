@@ -12,7 +12,8 @@
   "ancre-a-poser": "l'écran existe, rend la valeur lue, et aucune ancre ne la couvre. `poser` nomme le fichier et le composant. C'est la liste qu'une fenêtre d'ancres d'app prend.",
   "ohne-schirm": "le Drehbuch declare lui-meme que le geste n'a pas d'ecran : il se joue AU BANC SEUL et ne doit porter aucun `lesen[].anker`. Ni a poser, ni resolu — compte a part. Decision de la coordination du 14.10.2026 ; le retrait des citations est une ecriture du generateur du Drehbuch, confiee a K4. La proposition se PROUVE : pour chaque ecran du lecteur, ou il ne resout aucune racine, ou son libelle dit lui-meme qu'il n'y en a pas."
  },
- "tete": "12066134d82101200b17f5282660754a4fbd6f9d",
+ "tete": "30855b13d0b6e522d37318dc4053d2beb844e2fe",
+ "tetePortee": "v2-socle, train 70, redate le 14.10.2026. LA BRANCHE NE TOUCHE NI `src/` (hors bancs) NI LE DREHBUCH — `git diff origin/v2-socle...HEAD -- src/ drehbuch/` ne rend qu'un banc —, donc la tete de la MESURE est celle du socle, pas celle de la branche. Verdict rejoue a cette tete : 264 noms, 3 263 citations, 183 a poser / 78 resolus / 3 sans ecran, 0 faute, 3 derives nommees (`objekt`, `einsatzleiter-fg-fahrer-fehlt`, `master-mois-reouvrir`).",
  "decisions": {
   "antr": {
    "proposition": "ancre-a-poser",
@@ -3289,7 +3290,7 @@
   "sans_ecran": "3 noms / 280 citations, « sans ecran par dessein » (decision de la coordination). ATTENTION POUR LE RETRAIT : `objekt` n'est pas uniformement sans ecran — 228 de ses 265 citations le sont, 37 tombent sur un ecran REEL (Unterkunft 14, Wochenplan 8, Leistungsnachweise 8, Antraege 7). LE RETRAIT DOIT SE FAIRE PAR CITATION, PAS PAR NOM.",
   "a_lire": "0 noms / 0 citation — le lot est a 100 % de decide."
  },
- "erzeugtAm": "2026-10-14T20:02:41.494Z",
+ "erzeugtAm": "2026-10-14T20:37:13.985Z",
  "gesten": 7283,
  "releve": 2503,
  "noms": 264,
