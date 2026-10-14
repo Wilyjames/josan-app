@@ -583,7 +583,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                 <th>{tt("Datum")}</th><th>{tt("Von")}</th><th>{tt("Stand")}</th><th />
               </tr></thead><tbody>
                 {zeilen.map((d) => (
-                  <tr key={d.id}>
+                  <tr key={d.id} data-anker={"datencenter.dokument." + d.id}>
                     <td data-l={tt("Kategorie")}><span className="wchip">{katMeta(d.kategorie).ic} {tt(katMeta(d.kategorie).label)}</span></td>
                     <td className="b" data-l={tt("Dokument")}>{d.name}
                       {" "}
@@ -597,7 +597,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                     <td data-l={tt("Datum")}>{datumLabel(d.datum)}</td>
                     <td data-l={tt("Von")}>{d.wer || "—"}</td>
                     <td className="no-print" data-l={tt("Stand")}>
-                      <JosanWahl className="inp sm" value={d.bearbStatus || "neu"}
+                      <JosanWahl className="inp sm" data-anker={"datencenter.stand." + d.id} value={d.bearbStatus || "neu"}
                         onChange={(e) => standSetzen(d, e.target.value)}>
                         {BEARB_STATUS.map((st) =>
                           <option key={st} value={st}>{bearbMeta(st).ic + " " + tt(bearbMeta(st).label)}</option>)}

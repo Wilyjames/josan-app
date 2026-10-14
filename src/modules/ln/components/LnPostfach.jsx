@@ -558,7 +558,7 @@ export default function LnPostfach({
               ? <span className="fns">{tt("Vom Manager gesetzt")}: {a.prioritaet.grund}{a.prioritaet.von ? ` · ${a.prioritaet.von}` : ""}</span>
               : a.prioritaet.gruende.map((g) => <span key={a.id + g.code} className="wchip slate">{tt(g.text)}</span>)}
             <span className="fns">{tt(KEINE_FRIST)}</span>
-            <button type="button" className="btn-ghost" data-anker="ln-postfach.prio"
+            <button type="button" className="btn-ghost" data-anker="ln-postfach.prio" data-id={a.id}
               disabled={!rechte.prioritaet.darf || laeuft}
               title={rechte.prioritaet.darf ? tt("Die Priorität mit Grund ändern") : rechtGrund("prioritaet")}
               onClick={() => { setPrioFuer(prioFuer === a.id ? "" : a.id); setPrioGrund(""); }}>
@@ -1009,7 +1009,7 @@ export default function LnPostfach({
                   const sperre = (geste) => (!rechte[geste].darf ? rechtGrund(geste)
                     : ohneGrund ? tt("Ohne genannten Grund wird keine Erwartung bestätigt oder zurückgenommen.") : "");
                   return (
-                    <div className="lnp-erwartung" key={e.sid} data-anker="ln-postfach.erwartung">
+                    <div className="lnp-erwartung" key={e.sid} data-anker="ln-postfach.erwartung" data-id={e.sid}>
                       <span className="mono">{e.datum}</span>
                       <span className="fns">{clean(e.baustelle) || e.baustelleKey || tt("Ohne Baustelle")}</span>
                       <span className="wchip slate">{e.einheit}</span>
@@ -1038,12 +1038,12 @@ export default function LnPostfach({
                           title={sperre("erwartung") || tt("Die Bestätigung mit Grund zurücknehmen; sie bleibt im Verlauf lesbar.")}
                           onClick={() => zuruecknehmen(e)}>{tt("Bestätigung zurücknehmen")}</button>)}
                       {e.bestaetigt && !e.ausnahme && e.stand !== ERWARTUNG_STAND.GEDECKT && (
-                        <button type="button" className="btn-ghost" data-anker="ln-postfach.ausnahme-setzen"
+                        <button type="button" className="btn-ghost" data-anker="ln-postfach.ausnahme-setzen" data-id={e.sid}
                           disabled={laeuft || !!sperre("erwartung")}
                           title={sperre("erwartung") || tt("Eine Ausnahme mit Grund nennen — die Woche schließt dann mit dieser Ausnahme.")}
                           onClick={() => ausnahmeSetzen(e)}>{tt("Ausnahme nennen")}</button>)}
                       {e.ausnahme && (
-                        <button type="button" className="btn-ghost" data-anker="ln-postfach.ausnahme-zuruecknehmen"
+                        <button type="button" className="btn-ghost" data-anker="ln-postfach.ausnahme-zuruecknehmen" data-id={e.sid}
                           disabled={laeuft || !!sperre("erwartung")}
                           title={sperre("erwartung") || tt("Die Ausnahme mit Grund zurücknehmen; sie bleibt im Verlauf lesbar.")}
                           onClick={() => ausnahmeZuruecknehmen(e)}>{tt("Ausnahme zurücknehmen")}</button>)}

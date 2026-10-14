@@ -522,12 +522,12 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
           <span className="wchip blue" style={{ alignSelf: "center" }}>🎯 {kasten ? kasten.title : ""}</span>
           <label className="lbl grow">
             {tt("Notiz (erklärend)")}
-            <input className="inp w-text" value={note} onChange={(e) => setNote(e.target.value)}
+            <input className="inp w-text" data-anker="bau-postfach.foto-notiz" value={note} onChange={(e) => setNote(e.target.value)}
               placeholder={tt("z. B. Zustand bei Ankunft, Absperrung…")} disabled={busy} />
           </label>
-          <input ref={fotoFile} type="file" accept="image/*" style={{ display: "none" }}
+          <input ref={fotoFile} type="file" accept="image/*" data-anker="bau-postfach.foto-datei" style={{ display: "none" }}
             onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; addFoto(f); }} />
-          <button className="btn-dark sm" disabled={busy} onClick={() => fotoFile.current && fotoFile.current.click()}>
+          <button className="btn-dark sm" data-anker="bau-postfach.foto-hochladen" disabled={busy} onClick={() => fotoFile.current && fotoFile.current.click()}>
             {busy ? tt("lädt…") : "📷 " + tt("Foto hochladen")}
           </button>
           <span className="fns" style={{ flexBasis: "100%" }}>
@@ -1313,7 +1313,7 @@ export default function BaustellenPostfach(props) {
           {kFotos.length
             ? <div className="kf-lt-akt pf-fotos">
                 {kFotos.map((f) => (
-                  <div key={f.id}>
+                  <div key={f.id} data-anker={"bau-postfach.foto." + f.id}>
                     <FotoThumb fileId={f.fileId} name={f.name} note={f.note} onOpen={setVorschau} />
                     {f.von && <div className="fns pf-foto-n">👤 {f.von}</div>}
                     {/* 05.09.2026 · S56 — la pièce mal classée change de boîte
@@ -1323,7 +1323,7 @@ export default function BaustellenPostfach(props) {
                     {f.herkunftKasten && <div className="fns pf-foto-n" data-umzug={f.id}>
                       ↪ {tt("verschoben")}{f.verschobenVon ? " · " + f.verschobenVon : ""}</div>}
                     {canFoto && kannSchreiben &&
-                      <button className="linkbtn del pf-foto-akt"
+                      <button className="linkbtn del pf-foto-akt" data-anker={"bau-postfach.foto-entfernen." + f.id}
                         title={tt("Foto entfernen")} onClick={() => delFoto(f)}>🗑 {tt("entfernen")}</button>}
                     {canFoto && kannSchreiben && !!umzugZiele.length &&
                       <button className="linkbtn pf-foto-akt"
