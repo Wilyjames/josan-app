@@ -659,7 +659,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             // avec les remplaçants, au lieu de le laisser dans la liste à faire.
             const ersatz = r.st === "validiert" && !ja
               ? relanceStufe({ abgelehnt: true, ersatzKandidaten: ersatzFuer({ name: r.name }) }) : null;
-            return (<div key={r.id} className={"ub-hist-i " + r.st}>
+            return (<div key={r.id} className={"ub-hist-i " + r.st} data-anker="bestaetigung.entschieden" data-id={r.id}>
               {r.st === "validiert"
                 ? <span className={"bst-pill " + (ja ? "gruen" : "rot")}>{ja ? "✓ " + tt("bestätigt") : "✕ " + tt("abgelehnt")}</span>
                 : <span>{ja ? tt("bestätigt") : tt("abgelehnt")}</span>}
@@ -670,7 +670,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
               {(r.uebersprungen || []).length > 0 && ` · ${(r.uebersprungen).length} ${tt("übersprungen")}`}
               {ersatz && <> <span className="kf-chip rot">{tt(ersatz.text)}</span>
                 {ersatz.aktion && <span className="fns"> {tt(ersatz.aktion)}</span>}</>}
-              {darf && zuruecknehmbar(r) && <>{" "}<button className="btn-ghost sm no-print" disabled={busy}
+              {darf && zuruecknehmbar(r) && <>{" "}<button className="btn-ghost sm no-print" data-anker="bestaetigung.rueck-zuruecknehmen" data-id={r.id} disabled={busy}
                 onClick={() => nimmZurueck(r)}>↩ {tt("Rückgängig")}</button></>}
             </div>);
           })}
@@ -687,7 +687,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
         const einsatz = r.umfang === "schicht"
           ? weekEinsaetze(week).find((e) => gleicherName(e.name, r.name) && sKey(e) === r.schichtKey)
           : null;
-        return (<div key={r.id} className="ub-rk">
+        return (<div key={r.id} className="ub-rk" data-anker="bestaetigung.rueckmeldung" data-id={r.id}>
           <div className="ub-rk-main">
             <div><b>{r.name}</b> · {r.umfang === "woche" ? tt("Ganze Woche") : (einsatz ? schichtLabel(einsatz) : r.schichtKey)}
               <span className={"bst-pill " + (r.antwort === "bestaetigt" ? "gruen" : "rot")} style={{ marginLeft: 8 }}>
@@ -698,8 +698,8 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             <div className="ub-meta">📩 {tt(QUELLE_WORT[r.quelle] || QUELLE_WORT.whatsapp)} · {tt("empfangen")} {vorZeit(r.empfangen_am)} · {tt("erfasst von")} {r.erfasst_von || "—"} ({new Date(r.erfasst_am).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })})</div>
           </div>
           {darf && <div className="ub-btns no-print">
-            <button className="bst-ok" disabled={busy} onClick={() => validiere(r)}>✓ {tt("Validieren & übernehmen")}</button>
-            <button className="bst-nein" disabled={busy} onClick={() => verwerfe(r)}>✕ {tt("Verwerfen")}</button>
+            <button className="bst-ok" data-anker="bestaetigung.rueck-validieren" data-id={r.id} disabled={busy} onClick={() => validiere(r)}>✓ {tt("Validieren & übernehmen")}</button>
+            <button className="bst-nein" data-anker="bestaetigung.rueck-verwerfen" data-id={r.id} disabled={busy} onClick={() => verwerfe(r)}>✕ {tt("Verwerfen")}</button>
           </div>}
         </div>);
       })}</div> : <div className="hint">{tt("Keine offenen Rückmeldungen.")}</div>}
@@ -711,10 +711,10 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       <div className="sec-h"><span className="sec-n">⚠</span>
         <span className="sec-t">{tt("PLANUNGS-FÄLLE")} ({ub.offeneFaelle.length})</span></div>
       <div className="sec-b">
-      {ub.offeneFaelle.length ? ub.offeneFaelle.map((f) => (<div key={f.id} className="ub-fall">
+      {ub.offeneFaelle.length ? ub.offeneFaelle.map((f) => (<div key={f.id} className="ub-fall" data-anker="bestaetigung.fall" data-id={f.id}>
         <div className="ub-fall-t"><b>{f.name}</b> · {new Date(f.created_at).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
         <div className="ub-fall-b">{f.beschreibung}</div>
-        {darf && <button className="btn-ghost sm no-print" disabled={busy}
+        {darf && <button className="btn-ghost sm no-print" data-anker="bestaetigung.fall-erledigt" data-id={f.id} disabled={busy}
           onClick={async () => { await rueckRepository.fallErledigt(f.id, wer); toast(tt("Fall als entschieden markiert")); ub.refresh(); }}>
           ✓ {tt("Als entschieden markieren")}</button>}
       </div>)) : <div className="hint">{tt("Keine offenen Planungs-Fälle.")}{erledigteFaelle > 0 && ` (${erledigteFaelle} ${tt("entschieden")})`}</div>}
