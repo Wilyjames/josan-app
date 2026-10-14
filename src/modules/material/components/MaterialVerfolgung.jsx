@@ -1332,7 +1332,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             (« 2/4 » + la phrase), comme la ligne de journal le
                             fait déjà après coup. */}
                         {uebergabeNochUnterwegs(b, bewegungen) &&
-                          <button className="linkbtn no-print" title={wohinStrittig(b)
+                          <button className="linkbtn no-print" data-anker="material.material.fehlschlag-verbuchen" title={wohinStrittig(b)
                             || tt("Ausgabe als fehlgeschlagen melden — das Material kehrt ins Lager zurück, die Buchung bleibt sichtbar und markiert")}
                             onClick={async()=>{
                               // Relu À LA SECONDE DU CLIC, pas au rendu : entre
@@ -1396,7 +1396,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             écriture comptable), donc le même rôle.
                             ============================================================ */}
                         {(admin || darfStorno) && b.typ === "ausgabe" && b.fehlgeschlagen && !b.storniert &&
-                          <button className="linkbtn no-print" title={tt("Der Fehlschlag war ein Irrtum — die Übergabe gilt wieder als unterwegs")}
+                          <button className="linkbtn no-print" data-anker="material.material.fehlschlag-aufheben" title={tt("Der Fehlschlag war ein Irrtum — die Übergabe gilt wieder als unterwegs")}
                             onClick={async()=>{
                               // n°314 / n°148 : la boîte NOMME l'objet qu'elle
                               // engage — même autorité que les deux boîtes
