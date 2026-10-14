@@ -2850,7 +2850,7 @@
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
    "torOrt": "src/modules/kraftstoff/repository.js:2582",
    "eingabe": {
-    "verlustId": "{verlustId}",
+    "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : perte reconnue sur la mauvaise transaction",
     "bearbeiter": "Hakan Öz",
     "rolle": "kraftstoff",
@@ -11847,7 +11847,7 @@
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
    "torOrt": "src/modules/kraftstoff/repository.js:2582",
    "eingabe": {
-    "verlustId": "{verlustId}",
+    "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : reprise d'une perte de novembre après la clôture",
     "bearbeiter": "Hakan Öz",
     "rolle": "kraftstoff",
