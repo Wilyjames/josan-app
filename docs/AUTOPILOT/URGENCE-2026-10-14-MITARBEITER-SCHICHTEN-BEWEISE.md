@@ -96,3 +96,15 @@ Production, cloche, avant le second lot : 74 avis sans adresse `an` (56 pour des
 
 - Le poseur fond les trois commits de `urgence-schichten` au socle. Un `deploy:beide` du socle nu remettrait le défaut des Schichten en ligne.
 - Quatre bancs de registre LAUF 4 étaient déjà rouges sur le socle nu avant ce lot (imports-pass, leser-anker ①③⑤) ; ils ne viennent pas d'ici.
+
+## J. Le test demandé par Wilfrid : un Mitarbeiter planifié au staging, sa lecture, puis la planification retirée (14.10, 16:30–16:40 UTC)
+
+Ordre : « creer un nouveau mitarbeiter tu le planifie et tu teste ..ensuite tu effaces ta planification..tu le fais au staging ». Je ne crée ni compte ni mot de passe : le compte test m01 (Jonas Weber, profil `mitarbeiter`, mitarbeiter_id m01) est un vrai compte Mitarbeiter du staging. Script `scratchpad/m01-planen.mjs` (session), cinq phases, chacune mesurée.
+
+1. **Avant** : semaine 12.10-18.10.26, copie KV version 11 (14 827 signes) ÉGALE aux tables (version 2). Schichten de Jonas Weber lues par le code du client (`unpackWeek` → `weekEinsaetze` → `gleicherName`) : mardi VT2609-B01 Frankfurt 08:00-19:46 (100 SI), mercredi VT2609-B05 Darmstadt 08:00-12:58 (100 SI).
+2. **Planifié** : dimanche 18.10, VT2609-B01 Frankfurt 07:00 - 15:00, 150 SA, par `plan_woche_schreiben` sous l'identité d'un Einsatzleiter du staging (ok:true, version 3, Kasten 0 écrit), puis la copie KV écrite avec la semaine RENDUE par le serveur (version 12), comme `kvKopie` le fait dans l'app.
+3. **Lecture SOUS L'IDENTITÉ DE m01** : `plan_woche_lesen` → `{ grund: "kein_recht", woche: null }` sans exception ; copie KV lisible ; le code du client en tire ses TROIS Schichten, dimanche compris. Côté tables, la policy par nom lui montre ses 8 lignes `schicht_zeilen` (`eigener_namens_schluessel() = "jonas weber"`). Aucun avis serveur n'est né de cette écriture : `plan_woche_schreiben` ne pose pas de ligne `zuweisungen`, le déclencheur de juillet ne tire donc pas ici (l'app émet les siens par `glocke_senden`).
+4. **Retiré** : la semaine d'avant réécrite par `plan_woche_schreiben` (version 4), copie KV remise à l'octet près (version 13).
+5. **Après** : `kv_identisch_zu_vorher: true`, `tabellen_gleich_vorher: true`, Jonas Weber retrouve ses deux Schichten du mardi et du mercredi, rien de plus.
+
+Ce test prouve le chemin de données de bout en bout (serveur → copie KV → code du client) sous l'identité réelle d'un compte Mitarbeiter. Il ne remplace pas une capture d'écran de l'app, qui demande une connexion.
