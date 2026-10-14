@@ -6,7 +6,7 @@
   {
    "id": "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreSchliessen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:00",
+   "uhr": "2026-12-08T18:04",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -70,12 +70,15 @@
    },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
+   ],
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
    ]
   },
   {
    "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:01",
+   "uhr": "2026-12-08T18:04",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -220,13 +223,14 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreSchliessen#kontrolle"
+    "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreSchliessen#kontrolle",
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
    ]
   },
   {
    "id": "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreSchliessen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:02",
+   "uhr": "2026-12-08T18:04",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -301,13 +305,14 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle"
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
    ]
   },
   {
    "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreSchliessen#kontrolle",
    "tag": "2026-12-08",
-   "uhr": "2026-12-08T18:03",
+   "uhr": "2026-12-08T18:04",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -400,7 +405,8 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle"
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
    ]
   },
   {
@@ -1196,7 +1202,8 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle"
+    "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle",
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
    ]
   },
   {
@@ -1369,7 +1376,8 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle"
+    "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle",
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
    ]
   },
   {
@@ -3551,7 +3559,8 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle"
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
    ]
   },
   {
@@ -3757,6 +3766,9 @@
    },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
+   ],
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
    ]
   },
   {
@@ -3893,6 +3905,9 @@
    },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
+   ],
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
    ]
   },
   {
@@ -4055,7 +4070,8 @@
    ],
    "nach": [
     "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
-    "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreWiederoeffnen#kontrolle"
+    "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreWiederoeffnen#kontrolle",
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
    ]
   },
   {
@@ -4136,7 +4152,8 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle"
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle",
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
    ]
   },
   {
@@ -4235,7 +4252,8 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle"
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle",
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
    ]
   },
   {
@@ -4768,7 +4786,8 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle"
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle",
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
    ]
   },
   {
