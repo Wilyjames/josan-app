@@ -77,7 +77,7 @@ function Ruecknahme({ n, onKorrigieren }) {
   if (!offen) {
     return (
       <div className="nc-rueck" onClick={stop}>
-        <button className="nc-akt nc-rueck-b"
+        <button className="nc-akt nc-rueck-b" data-anker="glocke.entscheidung-aendern" data-id={n.id}
           onClick={(e) => { stop(e); setOffen(true); }}>↩ {tt("Entscheidung ändern")}</button>
       </div>
     );
@@ -85,7 +85,7 @@ function Ruecknahme({ n, onKorrigieren }) {
   const leer = !grund.trim();
   return (
     <div className="nc-rueck" onClick={stop}>
-      <input className="inp nc-rueck-g" placeholder={tt("Grund (Pflicht)")}
+      <input className="inp nc-rueck-g" data-anker="glocke.korrektur-grund" data-id={n.id} placeholder={tt("Grund (Pflicht)")}
         value={grund} onChange={(e) => setGrund(e.target.value)} />
       {n.gelesen_am && (
         <button className="nc-akt nc-rueck-b" disabled={leer}
@@ -120,7 +120,7 @@ function Ruecknahme({ n, onKorrigieren }) {
           la mauvaise ligne (audit l.300). Le champ ci-dessus sert alors de
           NOUVEAU motif, et la porte demande en plus pourquoi il change. */}
       {n.ablehnung_grund && (
-        <button className="nc-akt nc-rueck-b nc-grund-korr" disabled={leer}
+        <button className="nc-akt nc-rueck-b nc-grund-korr" data-anker="glocke.ablehnung-grund-korrigieren" data-id={n.id} disabled={leer}
           title={leer ? tt("Grund ist Pflicht") : ""}
           onClick={(e) => { stop(e); onKorrigieren(n, "ablehnungGrund", grund); setOffen(false); setGrund(""); }}>
           ✎ {tt("Grund der Ablehnung korrigieren")}</button>
@@ -253,7 +253,7 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
                 onChange={(e) => setGrund(e.target.value)} />
             )}
             {aktionen.map((a) => (
-              <button key={a.key}
+              <button key={a.key} data-anker={"glocke.aktion-" + a.kind} data-id={n.id} data-wert={a.stunden}
                 className={"nc-akt nc-akt-" + a.kind + (a.prim ? " prim" : "")}
                 onClick={(e) => { e.stopPropagation(); onAktion(n, a, { grund }); }}>
                 {AKT_ICON[a.kind] || ""}{tt(a.label)}
@@ -265,7 +265,7 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
                 3 h ou rien. Une échéance qu'on repousse de trois heures dix
                 fois de suite est un réveil, pas un report. */}
             {aktionen.filter((a) => a.kind === "snooze").map((a) => (
-              <button key={a.key + ":24"} className="nc-akt nc-akt-snooze nc-snooze-24"
+              <button key={a.key + ":24"} className="nc-akt nc-akt-snooze nc-snooze-24" data-anker="glocke.aktion-snooze-24" data-id={n.id} data-wert={24}
                 title={tt("Auf morgen verschieben")}
                 onClick={(e) => { e.stopPropagation(); onAktion(n, { ...a, stunden: 24 }, { grund }); }}>
                 {tt("⏰ 24 h")}

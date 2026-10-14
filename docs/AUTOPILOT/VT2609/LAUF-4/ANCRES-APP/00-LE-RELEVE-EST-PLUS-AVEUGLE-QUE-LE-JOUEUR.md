@@ -31,7 +31,18 @@ L'écart n'est pas théorique. Ce que le relevé ne voit pas :
 | **`data-geste` littéral** | **9** | **oui** | **non** |
 | **`data-geste={…}` interpolé** | **1** | **oui** | **non** |
 
-**62 attributs, sur 17 fichiers, sont jouables et invisibles au relevé.** Or la cause
+| **`ankerName="…"` (prop de `GeduldigesFeld`)** | **34** | **oui** | **non** |
+
+La dernière ligne est une CINQUIÈME écriture, trouvée le 14.10 en redatant
+`distanzRepository.adresseGeaendert` : `GeduldigesFeld` rend
+`"data-anker": ankerName || undefined` (`src/components/GeduldigesFeld.jsx:114`), donc
+`ankerName="kasten-adresse"` (src/legacy/App.jsx:9884) EST un `data-anker` du DOM.
+`code-anker.mjs` ne l'attrape par aucune de ses trois voies : sa regex de prop est
+`\banker=\{?"…"\}?` — dans `ankerName=`, le caractère après `anker` est `N`, pas `=` ;
+et sa preuve locale exige `data-anker={ anker…}` littéralement, là où le composant écrit
+`"data-anker": ankerName`. Vérifié : `kasten-adresse` est **ABSENT** du relevé.
+
+**96 attributs, sur une vingtaine de fichiers, sont jouables et invisibles au relevé.** Or la cause
 (iv) du registre — « l'objet n'a ni ancre ni id à l'écran : c'est à l'app » — est
 établie sur ce relevé. Chaque fois qu'elle tombe sur l'un de ces 62, elle est FAUSSE.
 
@@ -49,9 +60,12 @@ Verdict :
 | `dateienRepository.statusEntfernen` | **FAUX (iv)** | `data-testid={"stand-weg-" + d.id}` :667 |
 | `projekteRepository.katalogSetzen` | **FAUX (iv)** | `data-anker={"projekte.preiskatalog." + katalogKunde.trim() + "." + c}` ProjekteBereich.jsx:627 — clé par **exactement** `eingabe.kunde` et `eingabe.code` |
 | `entscheidungRepository.statusSetzen` | **partiellement faux** | la carte porte `data-anker={"entscheidung." + e.id}` WirtschaftCockpit.jsx:718, là où le registre écrit « carte sans ancre ni id (:718) ». Ses BOUTONS manquaient : posés. |
+| `distanzRepository.adresseGeaendert` | **FAUX (iv)** | `ankerName="kasten-adresse"` src/legacy/App.jsx:9884, rendu en `data-anker` par `GeduldigesFeld.jsx:114` |
+| `lehrenRepository.lehreSchreiben` | **FAUX (iv)** | formulaire entier ancré : `erfahrung.festhalten`, `-text`, `-geltung`, `-aktion`, `-quelle`, `-speichern` (ErfahrungAbschnitt.jsx:243-277) |
+| `fahrgemeinschaftRepository.fahrerAusgefallen` / `fahrerZurueck` | **cause (v), pas (iv)** | aucun appelant d'écran : cascades pures de `durchfuehrung/repository.js:99-108`, aucun `.jsx` ne les appelle. L'écran déclencheur est déjà ancré (`df.durchgefuehrt`, `df.nicht-durchgefuehrt`, `df.zuruecknehmen`, `df.zeile`). Il n'y a pas d'élément à ancrer : il n'y a pas de geste |
 | `rechte.schreibrechtSetzen` (hors groupe) | **FAUX (iv)**, déjà su | `data-anker={"schreibrecht."+b+"."+r}` src/legacy/App.jsx:19157 (K14) — la note du registre cite App.jsx:18935, décalée de ~220 lignes |
 
-**Cinq portes pleinement fausses, 31 fautes**, plus une partiellement. Aucune ancre n'a
+**Huit portes pleinement fausses**, plus une partiellement — et deux de plus qui relèvent de la cause (v) et non de (iv). Aucune ancre n'a
 été posée sur elles : dupliquer l'attribut aurait dit faussement qu'elles manquaient.
 
 ## Le second motif, qui n'est pas de l'aveuglement
@@ -74,7 +88,7 @@ qui ne bouge pas**. Aucune citation ne se périme. C'est ce qui a été fait pou
 Le relevé pourrait lire les trois écritures qui lui manquent. **Je ne touche pas
 `code-anker.mjs`** : c'est un instrument de mesure, et l'élargir changerait le compte de
 toutes les portes d'un coup — une décision de mesure, pas une ancre. Elle revient à K7
-(propriétaire du module) et à la coordination. Les 62 attributs sont listés ci-dessus
+(propriétaire du module) et à la coordination. Les 96 attributs sont comptés ci-dessus
 pour que la décision se prenne sur un chiffre.
 
 Tant qu'elle n'est pas prise, **une porte classée (iv) doit être redatée sur le code du
