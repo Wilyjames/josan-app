@@ -1,0 +1,188 @@
+{
+ "tor": "zeitbefundRepository.korrigieren",
+ "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.korrigieren (src/modules/zeitbefund/repository.js:522)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "sid": 6,
+  "tag": 6,
+  "person": 6,
+  "ort": 6,
+  "kategorie": 6,
+  "text": 6,
+  "akteur": 6,
+  "rolle": 6,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lohn: durchfuehrung",
+  "master: verlauf",
+  "lohn: glocke",
+  "qm: durchfuehrung",
+  "gf: durchfuehrung",
+  "einsatzleiter: durchfuehrung"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|lohn|passage|zeitbefundRepository.korrigieren#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "sid": null,
+   "tag": "2026-11-26",
+   "person": {
+    "name": "Jonas Weber",
+    "maId": "m01"
+   },
+   "ort": {
+    "weekTag": "23.11-29.11.26",
+    "bi": 0,
+    "d": "26.11",
+    "pi": 0
+   },
+   "kategorie": "zeit_falsch",
+   "text": "Uhrzeit war falsch erfasst, nach Rücksprache mit dem Team korrigiert",
+   "akteur": "Sabine Krug",
+   "rolle": "lohn",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:zeitbefunde"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : une correction (catégorie + texte) ajoutée à korrekturen, append-only, elle ne réécrit jamais la Meldung, elle la documente (zeitbefundRepository.korrigieren), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|lohn|passage|zeitbefundRepository.korrigieren#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "kategorie",
+    "text",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ze-korrektur"
+   ]
+  },
+  {
+   "id": "2026-11-27|lohn|ohne-g0|zeitbefundRepository.korrigieren#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "kategorie",
+    "text",
+    "akteur",
+    "rolle"
+   ],
+   "rezeptAnker": [
+    "ze-korrektur"
+   ]
+  },
+  {
+   "id": "2026-11-27|qm|falscher-akteur|zeitbefundRepository.korrigieren#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "kategorie",
+    "text",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ze-korrektur"
+   ]
+  },
+  {
+   "id": "2026-11-27|gf|veraltet|zeitbefundRepository.korrigieren#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "kategorie",
+    "text",
+    "akteur",
+    "rolle",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "ze-korrektur"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|monat-zu|zeitbefundRepository.korrigieren#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "kategorie",
+    "text",
+    "akteur",
+    "rolle"
+   ],
+   "rezeptAnker": [
+    "ze-korrektur"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.korrigieren#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "kategorie",
+    "text",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ze-korrektur"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

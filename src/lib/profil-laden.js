@@ -18,6 +18,63 @@
 //  est une règle que personne ne relit.
 // ------------------------------------------------------------
 
+// ------------------------------------------------------------
+//  14.10.2026 · n°487 — LE COMPTE REMIS À L'APP NE PORTAIT PAS SON PROPRE
+//  IDENTIFIANT.
+//
+//  MESURÉ. `AuthGate` lit le profil par
+//  `.select("role,drole,mitarbeiter_id,email,aktiv").eq("id", session.user.id)` :
+//  `id` n'est PAS demandé. L'objet rendu partait tel quel dans
+//  `<App account={profile}>`, donc `account.id` valait `undefined` partout —
+//  et `App.jsx` l.4474 en tire `kontoId:(props.account&&props.account.id)||null`,
+//  donc `null`, TOUJOURS. Or `passtZuWho` exige l'inverse pour la cinquième
+//  forme (Q21, 03.09) : `if (istKontoZiel(n.an)) return !!who.kontoId && …`.
+//  Les avis `konto:<uuid>` — « Dein Recht wurde geändert », « Dein Zugang
+//  wurde deaktiviert/gelöscht » — n'atteignaient personne. C'est le défaut
+//  que le Wortlaut 477 (08.10) annonce avoir fermé : il avait câblé le NOM.
+//
+//  L'AUTORITÉ EST LA SESSION, PAS LA LIGNE. On ne demande pas une colonne de
+//  plus : `profiles.id` est déclaré `references auth.users (id)`
+//  (APPLY-ALL-v2.sql §4) et la ligne a été CHOISIE par
+//  `.eq("id", session.user.id)` — les deux sont le même uuid par
+//  construction. Prendre celui de la session ne dépend d'aucun droit de
+//  lecture de colonne, et vaut AUSSI pour les deux autres portes du compte,
+//  qui ne passent par aucun select : l'appareil qui se souvient (S57) et le
+//  harnais de développement.
+//
+//  UNE SEULE PORTE POUR CETTE VALEUR. Tout ce qui devient un `account` passe
+//  par `kontoAusProfil` — sinon la quatrième porte qu'on ouvrira demain
+//  repartira sans identifiant, et la cloche se taira de nouveau sans un mot.
+//
+//  ⚠ DEUX `kontoId` DANS L'APP, DEUX IDENTITÉS, UN SEUL NOM — et aucune des
+//  deux ne remplace l'autre :
+//   · LA CLOCHE (`App.jsx#glockeWer` → `passtZuWho`) : `profiles.id`, l'uuid
+//     du compte. C'est lui que vise `konto:<id>` (Q21) et lui seul ; le
+//     routage serveur le confirme — `glocke_empfaenger` fait
+//     `p.id::text = substr(p_an, 7)` (migration w532_glocke_tabellen).
+//     C'est CETTE identité que `kontoAusProfil` pose.
+//   · LES ÉCRANS TODO (`<AufgabeSchirm>`, `<TodoEcke>`) : le COURRIEL en
+//     minuscules (`emLow(account.email)`). Il fait foi LÀ-BAS, parce que
+//     c'est la valeur déjà écrite dans `todo.besitzerId` (`aufgabe.js#
+//     aufgabenFiltern`) et dans l'`akteur` de chaque Bericht. Lui substituer
+//     l'uuid orphelinerait toutes les tâches et tous les rapports signés.
+//  Le nom commun est la faute ; la renommer touche AufgabeSchirm,
+//  AufgabePanel, TodoEcke, BerichtBox et leurs bancs — c'est un lot à soi.
+//  Elle est écrite ici, chez l'autorité de l'identité de compte, et NON dans
+//  `App.jsx` : y ajouter des lignes décale ~2 000 ancres `datei:zeile` du
+//  registre LAUF-4, et une marque ne doit pas coûter plus que ce qu'elle dit.
+// ------------------------------------------------------------
+
+/** Le profil lu, devenu le COMPTE que l'app reçoit : il porte son identifiant.
+ *  Sans compte connu on n'estampille rien — jamais un « à peu près » : une
+ *  adresse inventée vaudrait pire qu'une adresse absente.
+ *  @returns {object|null} le profil tel quel s'il n'y a rien à poser */
+export function kontoAusProfil(benutzerId, profil) {
+  const uid = String(benutzerId == null ? "" : benutzerId).trim();
+  if (!profil || typeof profil !== "object" || !uid) return profil;
+  return { ...profil, id: uid };
+}
+
 /** Trois faits, trois issues — ÉCHEC n'est jamais ABSENCE.
  *  @returns {{zustand:"fehler"|"kein_profil"|"ok", profil:object|null}} */
 export function profilLadeErgebnis({ error = null, data = null } = {}) {
@@ -129,6 +186,55 @@ export function maStartZiel({ role = "", mitarbeiterId = null, email = "", mitar
   if (kleinTrim(role) !== "mitarbeiter") return { ziel: "rolle_unbekannt", name: null };
   // `null` = pas encore chargé. Une liste VIDE, elle, est une réponse.
   if (!Array.isArray(mitarbeiter)) return { ziel: "warten", name: null };
+  const akte = eigeneAkte({ mitarbeiterId, email, mitarbeiter });
+  if (akte) return { ziel: "ma", name: akte.name };
+  return { ziel: "keine_akte", name: null };
+}
+
+// ------------------------------------------------------------
+//  13.10.2026 · LA DOUBLE CASQUETTE — UN COMPTE DISPOSITION QUI EST AUSSI UN
+//  SALARIÉ.
+//
+//  LE FAIT, rapporté par Wilfrid le 13.10 (Dimitri, Nya, Arthur) : une personne
+//  qui travaille à la Disposition ET sur les chantiers n'a qu'UN compte (Auth
+//  refuse deux comptes sur un même e-mail, admin-accounts l.287), et ce compte
+//  n'avait qu'UN monde. `role=disposition` : la coquille dispo, où sa propre
+//  fiche ne se regarde qu'en vue EMPRUNTÉE (`viewAs`, lecture seule — « n'écrit
+//  rien ») : ni Schicht à confirmer, ni premier login, ni Verfügbarkeit.
+//  `role=mitarbeiter` : sa vue salarié, et son profil dispo ignoré. Aucun des
+//  deux ne se corrigeait sans un second compte que le serveur refuse.
+//
+//  LA RÈGLE, lisible sans DOM : un compte Disposition RELIÉ à une fiche —
+//  par `mitarbeiter_id`, sinon par e-mail, la correspondance de `maStartZiel`
+//  et de l'écran Konten (`accOf`), UNE copie (`eigeneAkte`) — reçoit une
+//  entrée de plus sur l'écran « Profil wählen » et sous « Profil wechseln » :
+//  SA vue salarié, en écriture, comme s'il s'était connecté en Mitarbeiter.
+//  Rien ne change côté serveur : les droits restent ceux du compte, et ceux
+//  d'un profil Disposition couvrent ce que la vue salarié écrit (le refus
+//  `mitarbeiter.write` du chemin des fiches est absorbé depuis le 13.10,
+//  lohnsaetze.js `fichenZuerst`).
+//
+//  CE QUI N'EST PAS OUVERT : le compte `mitarbeiter` qui porterait des
+//  `droles`. Ses droits serveur (RLS) sont ceux d'un salarié ; une coquille
+//  dispo dont chaque écriture serait refusée serait un mensonge de plus.
+//
+//  ET UN REPLI DE MOINS : un compte Disposition sans profil reconnu
+//  (`[KEIN_PROFIL]`, 0 vue) mais relié à une fiche n'atterrit plus dans la
+//  coquille vide — il entre dans sa vue salarié. Il y a au moins un monde
+//  qui est le sien.
+// ------------------------------------------------------------
+/** La clé de l'entrée « ma vue salarié » sur l'écran de choix et dans le
+ *  choix mémorisé de l'onglet. PAS un profil de la matrice (`istProfil`
+ *  reste faux, `ansichtenVon` rend []) : un monde, pas un métier. */
+export const EIGENE_AKTE = "eigene_akte";
+
+/** La fiche rattachée à un compte — par `mitarbeiter_id`, sinon par e-mail
+ *  (casse et espaces indifférentes). `null` tant que les fiches ne sont pas
+ *  chargées, ou qu'aucune ne répond. Aucune identité n'est inventée : une
+ *  fiche sans nom n'est pas une fiche.
+ *  @returns {{id:string, name:string}|null} */
+export function eigeneAkte({ mitarbeiterId = null, email = "", mitarbeiter = null } = {}) {
+  if (!Array.isArray(mitarbeiter)) return null;
   const id = String(mitarbeiterId == null ? "" : mitarbeiterId).trim();
   const em = kleinTrim(email);
   const treffer =
@@ -136,8 +242,30 @@ export function maStartZiel({ role = "", mitarbeiterId = null, email = "", mitar
     (em && mitarbeiter.find((x) => x && kleinTrim(x.email) === em)) ||
     null;
   const name = treffer && String(treffer.name || "").trim();
-  if (name) return { ziel: "ma", name };
-  return { ziel: "keine_akte", name: null };
+  return name ? { id: String(treffer.id), name } : null;
+}
+
+/** Où ENTRE un compte Disposition, à partir des seuls faits établis.
+ *  `droleList` = `droleListe(account)` (jamais vide : `[keinProfil]` sans
+ *  profil connu) ; `akte` = `eigeneAkte(...)` ; `gemerkt` = le choix mémorisé
+ *  de l'onglet ; `kontoDrole` = `account.drole`.
+ *
+ *  Pour un compte SANS fiche, c'est mot pour mot l'ancienne règle du routeur
+ *  (03.09.2026, « les deux replis master s'en vont ») :
+ *    · choix mémorisé valable → ce profil ;
+ *    · plusieurs profils → l'écran de choix ;
+ *    · sinon `account.drole` s'il est dans la liste, sinon le premier, sinon
+ *      `keinProfil` (0 vue).
+ *  Avec une fiche, elle compte comme un monde de plus.
+ *  @returns {{ziel:"wahl"}|{ziel:"dispo",drole:string}|{ziel:"ma",name:string}} */
+export function profilEinstieg({ droleList = [], akte = null, gemerkt = null, kontoDrole = null, keinProfil = "kein_profil" } = {}) {
+  const liste = (Array.isArray(droleList) ? droleList : []).filter((d) => d && d !== keinProfil);
+  if (gemerkt === EIGENE_AKTE && akte) return { ziel: "ma", name: akte.name };
+  if (gemerkt && liste.includes(gemerkt)) return { ziel: "dispo", drole: gemerkt };
+  if (liste.length + (akte ? 1 : 0) > 1) return { ziel: "wahl" };
+  if (akte && !liste.length) return { ziel: "ma", name: akte.name };
+  const start = liste.includes(kontoDrole) ? kontoDrole : (liste[0] || keinProfil);
+  return { ziel: "dispo", drole: start };
 }
 
 /** Ce que l'écran doit montrer, à partir du SEUL fait établi.
@@ -213,7 +341,11 @@ export function gemerktesProfil(roh, benutzerId) {
   if (String(roh.uid == null ? "" : roh.uid).trim() !== uid) return null;
   const p = roh.profil;
   if (!p || typeof p !== "object" || !kleinTrim(p.role)) return null;
-  return p;
+  //  n°487 — l'identifiant du compte EST déjà dans l'appareil (`roh.uid`, posé
+  //  par `merkbaresProfil`) ; il n'était simplement jamais rendu au profil.
+  //  On le repose À LA RELECTURE, et non au rangement : les appareils qui ont
+  //  mémorisé leur profil AVANT ce correctif repartent réparés, sans migration.
+  return kontoAusProfil(uid, p);
 }
 
 /** ① Combien de temps « j'attends » reste vrai.

@@ -16,7 +16,10 @@
 //    ④ le fichier écrit est le relevé du jour, comparé par structure
 //       (isDeepStrictEqual, pas une égalité de texte, comme liens.test
 //       pour son registre) : un tableau en retard sur le Drehbuch ou sur
-//       le code se voit ici, pas dans la main de la coordination.
+//       le code se voit ici, pas dans la main de la coordination ;
+//    ⑤ les obstacles complets (toutes les causes, pas que le top-3) et le
+//       relevé nommé des gestes à blanc, groupés par famille de porte et
+//       par vue : la carte qui décide des prochains lots sans deviner.
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
@@ -102,6 +105,7 @@ describe("LAUF 4 · F2 · le tableau des jouables", () => {
     expect(ursacheVon("écran de départ : « antr » est une SECTION du menu, pas un écran (3 vue(s) dedans : antraege, urlaub)")).toBe("section au lieu d'une vue");
     expect(ursacheVon("lecteur 2 : lecteur mitarbeiter sans konto : le geste doit nommer le compte de l'homme qui lit")).toBe("lecteur sans konto");
     expect(ursacheVon("aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée. L'exécuteur générique ne devine pas un geste. À écrire : poser rezept.familie sur le geste, ou ses pas dans rezept.schritte. Et il ne nomme pas une seule ancre : même à blanc, il ne se traverse pas.")).toBe("aucune recette");
+    expect(ursacheVon("pas 1 : wert cite $eingabe.patch.margeGruen, que le geste ne porte pas")).toBe("valeur de gabarit absente du geste");
     expect(ursacheVon("une phrase que le juge n'a jamais dite")).toBe("autre");
   });
 
@@ -123,5 +127,27 @@ describe("LAUF 4 · F2 · le tableau des jouables", () => {
     expect(tabelle.ligneEtat).toContain(`${tabelle.synthese.spielbar} des ${tabelle.synthese.gesamt} gestes jouables`);
     expect(tabelle.ligneEtat).toContain(hash);
     expect(tabelle.ligneEtat).not.toContain("joué,");
+  });
+
+  it("⑧ les obstacles complets couvrent toutes les causes, et topObstacles en est la tête", () => {
+    const s = erste.synthese;
+    expect(Object.keys(s.ursachen).length).toBe(s.obstaclesComplets.length);
+    for (const o of s.obstaclesComplets) {
+      expect(s.ursachen[o.cause]).toBe(o.fautifs);
+      expect(o.jours).toBe(erste.tage.filter((t) => t.ursachen[o.cause] > 0).length);
+    }
+    for (let i = 1; i < s.obstaclesComplets.length; i++) expect(s.obstaclesComplets[i - 1].fautifs).toBeGreaterThanOrEqual(s.obstaclesComplets[i].fautifs);
+    expect(s.topObstacles).toEqual(s.obstaclesComplets.slice(0, 3));
+  });
+
+  it("⑨ les gestes à blanc se regroupent par famille et par vue sans en perdre ni en dupliquer un", () => {
+    const s = erste.synthese;
+    const sommeOccurrences = (grp) => Object.values(grp).reduce((n, e) => n + e.occurrences, 0);
+    expect(sommeOccurrences(s.aBlancParFamille)).toBe(s.nurTrocken);
+    expect(sommeOccurrences(s.aBlancParVue)).toBe(s.nurTrocken);
+    for (const [famille, e] of Object.entries(s.aBlancParFamille)) {
+      if (famille === "sans porte") continue;
+      for (const tor of e.portes) expect(tor.startsWith(`${famille}.`)).toBe(true);
+    }
   });
 });

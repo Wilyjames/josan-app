@@ -1,0 +1,326 @@
+{
+ "tor": "abschlussRepository.oeffnen",
+ "herkunft": "src/diagnose/gate-sweep.json#abschlussRepository.oeffnen (src/modules/abschluss/repository.js:302)",
+ "gestenSansRecette": 15,
+ "eingabeKeysFrequence": {
+  "basis": 11,
+  "monat": 6,
+  "grund": 6,
+  "akteur": 6,
+  "rolle": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "verwaltung: monat",
+  "statistiker: monat",
+  "teamleiter: monat",
+  "qm: monat",
+  "fahrgemeinschaft: monat",
+  "lohn: lohnmonat",
+  "master: lohnmonat",
+  "master: verlauf",
+  "gf: glocke",
+  "lohn: glocke",
+  "statistiker: lohnmonat",
+  "gf: lohnmonat"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-03|master|passage|abschlussRepository.oeffnen#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "monat": "2026-10",
+   "grund": "LAUF 4, essai : réouverture d'octobre, refermé le soir même",
+   "akteur": "Wilfrid Nya",
+   "rolle": "master"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : le Monatsabschluss d'un mois clos (octobre, clos au J0) (abschlussRepository.oeffnen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-27|k10-verwaltung-refus-abschluss#deckung",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "chefin-monat-oeffnen"
+   ]
+  },
+  {
+   "id": "2026-11-28|k10-statistiker-refus-abschluss#deckung",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "chefin-monat-oeffnen"
+   ]
+  },
+  {
+   "id": "2026-11-28|k10-teamleiter-refus-abschluss#deckung",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "chefin-monat-oeffnen"
+   ]
+  },
+  {
+   "id": "2026-11-30|k10-qm-refus-abschluss#deckung",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "chefin-monat-oeffnen"
+   ]
+  },
+  {
+   "id": "2026-12-03|k10-fahrgemeinschaft-refus-abschluss#deckung",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "chefin-monat-oeffnen"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|recht-entzogen|abschlussRepository.oeffnen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "grund",
+    "akteur",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-03|master|ohne-g0|abschlussRepository.oeffnen#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "grund",
+    "akteur",
+    "rolle"
+   ]
+  },
+  {
+   "id": "2026-12-03|master|passage|abschlussRepository.oeffnen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "monat",
+    "grund",
+    "akteur",
+    "rolle"
+   ]
+  },
+  {
+   "id": "2026-12-03|statistiker|falscher-akteur|abschlussRepository.oeffnen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "grund",
+    "akteur",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-03|gf|veraltet|abschlussRepository.oeffnen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "grund",
+    "akteur",
+    "rolle",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m0|abschlussRepository.oeffnen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "monat",
+    "grund",
+    "akteur",
+    "rolle"
+   ]
+  },
+  {
+   "id": "2026-12-05|k10-projektmanager-refus-abschluss#deckung",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "chefin-monat-oeffnen"
+   ]
+  },
+  {
+   "id": "2026-12-09|k10-unterkunft-refus-abschluss#deckung",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "chefin-monat-oeffnen"
+   ]
+  },
+  {
+   "id": "2026-12-13|k10-lnb-refus-abschluss#deckung",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "chefin-monat-oeffnen"
+   ]
+  },
+  {
+   "id": "2026-12-15|k10-einsatzleiter-refus-abschluss#deckung",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "chefin-monat-oeffnen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|master|funktion|master-mois-reouvrir#v3",
+   "rezept": {
+    "familie": "be/master-4.mjs",
+    "anker": [
+     "master-mois-reouvrir"
+    ]
+   },
+   "eingabe": {
+    "monat": "2026-11",
+    "grund": "VT2609 · Lohn-Monat › Monat wieder öffnen (réouverture d'un mois clos)",
+    "akteur": "p-rolle-master",
+    "rolle": "master"
+   }
+  },
+  {
+   "id": "2026-11-29|lohn|funktion|lohn-abschluss-oeffnen#v3",
+   "rezept": {
+    "familie": "be/lohn-4.mjs",
+    "anker": [
+     "lohn-abschluss-oeffnen"
+    ]
+   },
+   "eingabe": {
+    "monat": "2026-11",
+    "grund": "VT2609 · Monatsabschluss › rouvrir le mois (motif, point de restauration)",
+    "akteur": "p-rolle-lohn",
+    "rolle": "lohn"
+   }
+  },
+  {
+   "id": "2026-11-30|gf|funktion|chefin-monat-oeffnen#v3",
+   "rezept": {
+    "familie": "be/gf-3.mjs",
+    "anker": [
+     "chefin-monat-oeffnen"
+    ]
+   },
+   "eingabe": {
+    "monat": "2026-11",
+    "grund": "VT2609 · Monat & Statistik › Monat wieder öffnen",
+    "akteur": "p-rolle-chefin",
+    "rolle": "chefin"
+   }
+  },
+  {
+   "id": "2026-12-06|master|t8-9-monat-oeffnen|2026-11#v3",
+   "rezept": {
+    "anker": [
+     "verlauf.liste",
+     "tr.lm-det"
+    ],
+    "schirm": "lohnauto",
+    "schritte": [
+     {
+      "klick": ".lohn-bar .seg2 button:nth-of-type(1)",
+      "nav": true
+     },
+     {
+      "klick": "section.sec .linkbtn",
+      "nav": true
+     },
+     {
+      "fuelle": "label.lbl textarea.inp.ta",
+      "wert": "$eingabe.grund"
+     },
+     {
+      "klick": ".kf-beleg-row .btn-ghost.sm"
+     }
+    ],
+    "notiz": "MonatsAbschluss.jsx ne porte aucune ancre (ANKER-RESOLUTION-LAUF3.json) : les pas lisent les classes de la maison ; la vue « monat » rend le même panneau en nurZustand, la porte ne s'ouvre que depuis le Lohn-Monat (LohnBereich.jsx:1113)."
+   },
+   "eingabe": {
+    "monat": "2026-11",
+    "grund": "Korrektur nach Monatsabschluss (Büro M01)"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "gf",
+   "funktion": "Monat & Statistik › Monat wieder öffnen",
+   "input": "« Monat wieder öffnen » → frage({titel:\"Monat wieder öffnen\", …}) avec motif. AVANT d'écrire : un point de restauration est posé ( monatOeffnenSicher…",
+   "anker": "chefin-monat-oeffnen",
+   "szenario": "BE|gf|chefin-monat-oeffnen"
+  },
+  {
+   "profil": "lohn",
+   "funktion": "Monatsabschluss › rouvrir le mois (motif, point de restauration)",
+   "input": "Lien « Monat wieder öffnen » sous le mois clos (MonatsAbschluss.jsx:348-350) → champ motif → frage() avec le motif déjà saisi affiché, avertissant qu…",
+   "anker": "lohn-abschluss-oeffnen",
+   "szenario": "BE|lohn|lohn-abschluss-oeffnen"
+  },
+  {
+   "profil": "master",
+   "funktion": "Lohn-Monat › Monat wieder öffnen (réouverture d'un mois clos)",
+   "input": "Écran Lohn-Monat → bouton « Monat wieder öffnen » → question détaillant « Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang ste…",
+   "anker": "master-mois-reouvrir",
+   "szenario": "BE|master|master-mois-reouvrir · H2|master|master-mois-reouvrir"
+  }
+ ]
+}

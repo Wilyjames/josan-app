@@ -1,0 +1,73 @@
+{
+  "familie": "rz-lohn-vorschuss-abziehen",
+  "schirm": "lohnauto",
+  "toren": null,
+  "anmerkung": "PAS DE GABARIT DE FAMILLE GÉNÉRIQUE POSSIBLE — constat vérifié, pas une impasse d'investigation : LohnabzuegeTab.jsx:460-462 rend a.name et a.betrag par ligne de la table des Vorschüsse (section « Abzüge » de l'écran lohnauto), mais les 5 gestes du 09.12 (docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-09.v3.json, familie=\"rz-lohn-vorschuss-abziehen\") ne portent dans leur eingabe que maId (un id, « m01 ») et betrag — jamais le nom affiché à l'écran. Résoudre maId→nom est une table de correspondance, pas une lecture de chemin : aucune des deux formes du DSL ($eingabe.x / ${eingabe.x}, schritte.mjs:216-224) n'appelle de fonction ni ne fait de lookup, seulement une traversée de propriétés de eingabe lui-même. C'est pourquoi le drehbuch porte DÉJÀ cinq schritte EMBARQUÉS, un par geste, avec le nom écrit en clair (rezept.schritte, qui prime toujours sur un gabarit de famille du catalogue, schritte.mjs:47-52 schritteVon) — il ne peut structurellement pas y avoir UN SEUL gabarit de famille qui couvre les cinq.\n\nCE QUI MANQUAIT RÉELLEMENT, VÉRIFIÉ CONTRE LA SOURCE ACTUELLE : les cinq schritte embarqués s'arrêtent après le clic sur le bouton de la ligne (button.btn-prim.sm, « ✂ am 15. abgezogen », LohnabzuegeTab.jsx:511-513) — ce clic ouvre SEULEMENT la question du domaine (frage() SANS champ, booléen, confirmé lignes 339-351 : aucun `eingabe` passé à frage()), jamais une écriture directe. Le pas de confirmation (bestaetige) est absent des cinq recettes embarquées : telles quelles, les cinq resteraient sur la boîte ouverte sans jamais appeler sonstigeAntraegeRepository.vorschussAbziehen. Correction proposée ci-dessous par geste, à poser directement dans le drehbuch (CET) puisque rezept.schritte y prime toujours sur un gabarit de famille.\n\nAMÉLIORATION DE ROBUSTESSE (pas un correctif de faute, une marge supplémentaire) : les cinq recettes embarquées scopent la ligne par le seul nom (tr:has-text(\"<nom>\")) ; le banc historique (scripts/v10/schirm/proben/rz-lohn-vorschuss-abziehen.schirm.mjs, commentaire lignes 79-84, « LE FAUX VERT QUE J AI FABRIQUÉ MOI-MÊME ») avait mesuré que le même homme peut porter PLUSIEURS lignes de Vorschuss à des montants différents selon la campagne (LAUF 2/LAUF 3, même nom, même app). Le nom seul resterait donc ambigu si une telle doublure existe au moment du jeu — ajouter le betrag (lisible dans eingabe ET affiché en clair sur la ligne, td.r.tnum.b) à la scopante ne coûte rien et retire cette ambiguïté sans toucher au fond de la recette déjà posée.",
+  "gestes": [
+    {
+      "id": "2026-12-09|lohn|vorschuss-abziehen|M01#v3",
+      "eingabe": { "maId": "m01", "betrag": 300, "monat": "2026-12", "numero": "n°115" },
+      "schritte_actuels_incomplets": [
+        { "klick": ".lohn-bar .seg2 button:nth-of-type(5)", "nav": true },
+        { "klick": "tr:has-text(\"Jonas Weber\") button.btn-prim.sm" }
+      ],
+      "schritte_corriges": [
+        { "klick": ".lohn-bar .seg2 button:has-text(\"Abzüge\")", "nav": true },
+        { "klick": "tr:has-text(\"Jonas Weber\"):has-text(\"300,00\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")" },
+        { "bestaetige": true }
+      ]
+    },
+    {
+      "id": "2026-12-09|lohn|vorschuss-abziehen|M04#v3",
+      "eingabe": { "maId": "m04", "betrag": 200, "monat": "2026-12", "numero": "n°115" },
+      "schritte_actuels_incomplets": [
+        { "klick": ".lohn-bar .seg2 button:nth-of-type(5)", "nav": true },
+        { "klick": "tr:has-text(\"Oliver Grant\") button.btn-prim.sm" }
+      ],
+      "schritte_corriges": [
+        { "klick": ".lohn-bar .seg2 button:has-text(\"Abzüge\")", "nav": true },
+        { "klick": "tr:has-text(\"Oliver Grant\"):has-text(\"200,00\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")" },
+        { "bestaetige": true }
+      ]
+    },
+    {
+      "id": "2026-12-09|lohn|vorschuss-abziehen|M07#v3",
+      "eingabe": { "maId": "m07", "betrag": 250, "monat": "2026-12", "numero": "n°115" },
+      "schritte_actuels_incomplets": [
+        { "klick": ".lohn-bar .seg2 button:nth-of-type(5)", "nav": true },
+        { "klick": "tr:has-text(\"Kamil Nowak\") button.btn-prim.sm" }
+      ],
+      "schritte_corriges": [
+        { "klick": ".lohn-bar .seg2 button:has-text(\"Abzüge\")", "nav": true },
+        { "klick": "tr:has-text(\"Kamil Nowak\"):has-text(\"250,00\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")" },
+        { "bestaetige": true }
+      ]
+    },
+    {
+      "id": "2026-12-09|lohn|vorschuss-abziehen|M12#v3",
+      "eingabe": { "maId": "m12", "betrag": 150, "monat": "2026-12", "numero": "n°115" },
+      "schritte_actuels_incomplets": [
+        { "klick": ".lohn-bar .seg2 button:nth-of-type(5)", "nav": true },
+        { "klick": "tr:has-text(\"Ioana Dumitru\") button.btn-prim.sm" }
+      ],
+      "schritte_corriges": [
+        { "klick": ".lohn-bar .seg2 button:has-text(\"Abzüge\")", "nav": true },
+        { "klick": "tr:has-text(\"Ioana Dumitru\"):has-text(\"150,00\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")" },
+        { "bestaetige": true }
+      ]
+    },
+    {
+      "id": "2026-12-09|lohn|vorschuss-abziehen|M14#v3",
+      "eingabe": { "maId": "m14", "betrag": 400, "monat": "2026-12", "numero": "n°115" },
+      "schritte_actuels_incomplets": [
+        { "klick": ".lohn-bar .seg2 button:nth-of-type(5)", "nav": true },
+        { "klick": "tr:has-text(\"Stefan Huber\") button.btn-prim.sm" }
+      ],
+      "schritte_corriges": [
+        { "klick": ".lohn-bar .seg2 button:has-text(\"Abzüge\")", "nav": true },
+        { "klick": "tr:has-text(\"Stefan Huber\"):has-text(\"400,00\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")" },
+        { "bestaetige": true }
+      ]
+    }
+  ]
+}

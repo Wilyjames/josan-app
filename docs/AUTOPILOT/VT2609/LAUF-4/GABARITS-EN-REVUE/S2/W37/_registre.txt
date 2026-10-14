@@ -1,0 +1,29 @@
+{
+  "global.globalDemoAktivieren": { "etat": "ecrit" },
+  "global.globalDemoDeaktivieren": { "etat": "ecrit" },
+  "qmFreigabeRepository.freigabeErteilen": { "etat": "ecrit" },
+  "qmFreigabeRepository.freigabeZurueckziehen": { "etat": "ecrit" },
+  "baremRepository.wechseln": { "etat": "ecrit" },
+  "fgVorschlagRepository.speichern": { "etat": "ecrit" },
+  "bilanzRepository.wochenbildVormerken": { "etat": "ecrit" },
+  "abschlussRepository.schliessen": {
+    "etat": "deja_au_catalogue",
+    "note": "Déjà posée par une autre session/paquet (scripts/v10/lauf4/ecran/rezepte/rz-abschluss-schliessen.json) avant que ce lot ne commence — repérée au contrôle de doublon, non retouchée."
+  },
+  "abschlussRepository.oeffnen": {
+    "etat": "non", "cause": "i",
+    "note": "Appelant réel trouvé (MonatsAbschluss.jsx:218-236, bouton « Monat wieder öffnen » + textarea + frage() de confirmation sans champ). Mais le mois visé (eingabe.monat=\"2026-10\") se choisit, aux DEUX écrans porteurs (LohnBereich.jsx, App.jsx#LohnMonatView), par un pager ‹/› pas-à-pas — aucun sélecteur direct par texte/valeur. Atteindre un mois arbitraire depuis le mois par défaut exigerait de savoir COMBIEN de clics faire dans quelle direction, un calcul que le DSL ne porte pas."
+  },
+  "kontrolleRepository.setzen": {
+    "etat": "non", "cause": "i",
+    "note": "RISQUE DE FAUX VERT EXPLICITE, même famille que durchfuehrungRepository.sakraMeldung (W34) : PraesenzKontrolle.jsx:627-631, TROIS boutons réels (✓ Situation bestätigen / 🔒 Kontrolle abschließen / ↩ wieder öffnen) selon le status visé, mais contrairement à durchfuehrungRepository.setzen (W33) AUCUN filet de sécurité — bestätigen/abschließen sont tous deux rendus simultanément tant que le statut n'est pas déjà « abgeschlossen », donc cliquer le mauvais bouton écrit RÉELLEMENT le mauvais statut plutôt que d'échouer. 5/7 gestes #kontrolle visent « bestaetigt » (majoritaire, bouton sans boîte), mais jouer ce même gabarit sur les 2 visant offen/abgeschlossen écrirait silencieusement la mauvaise valeur — décliné par la même prudence que sakraMeldung."
+  },
+  "fgVorschlagRepository.entfernen": {
+    "etat": "non", "cause": "i",
+    "note": "Appelant réel trouvé (repository.js:768/792, cascade de fahrgemeinschaftBestaetigen/Ablehnen, ancres réelles fg.vorschlag-bestaetigen/fg.bestaetigen sur la carte FgVorschlaege.jsx:325-346). Mais eingabe.id=\"fgv:2026-11-26:vt2609-b02-mannheim:m09\" est un id déterministe construit à partir d'un SLUG MINUSCULE de la Baustelle (\"vt2609-b02-mannheim\") — aucun champ séparé et lisible (ni la vraie casse « VT2609-B02 Mannheim », ni le nom du Mitarbeiter m09) dans eingabe pour cibler la bonne carte sans reconstruire une chaîne, ce que le DSL ne sait pas faire."
+  },
+  "lohnExportRepository.hinterlegen": {
+    "etat": "non", "cause": "vi",
+    "note": "Aucun appelant .jsx trouvé en première passe ; eingabe.eintrag.pruefsumme = « {somme FNV du CSV}-{longueur} », une valeur CALCULÉE à partir du contenu d'un fichier déposé (datei=\"DATEV_Lohn_monat_2026-10.csv\") — même famille que lnRepository.einreichen/lnAnfrageRepository.erledigen (pas DSL `lade` jamais utilisé dans ce catalogue) en plus d'un champ dérivé du fichier que le DSL ne peut pas calculer. Décliné par la même prudence."
+  }
+}

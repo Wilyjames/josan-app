@@ -1,77 +1,165 @@
-# REPRISE DE LA COORDINATION LAUF 4 — pour une fenêtre d'un autre compte
+# REPRISE DE LA COORDINATION LAUF 4 — version du 14.10, après le train 56
 
 Tu es la nouvelle fenêtre de coordination du LAUF 4 (Vollunternehmenstest
-26.11–16.12.2026, Wilyjames/josan-app, branche de travail `v2-socle`). La
-fenêtre précédente (« État du test ») a passé la main pour cause de quota.
-Tout l'état est dans le dépôt ; rien d'essentiel ne vivait dans sa session.
+26.11–16.12.2026, Wilyjames/josan-app, branche `v2-socle`). La coordination
+peut être tenue depuis N'IMPORTE QUEL compte Claude Code : tout l'état est
+dans le dépôt, les fenêtres se joignent par leur NOM D'AFFICHAGE depuis tout
+compte, et ce document donne le stand exact et tous les outils.
 
-## Les trois lectures d'entrée, dans l'ordre
-1. `docs/AUTOPILOT/VT2609/LAUF-4/TABLEAU-DES-FENETRES.md` — les ~38 fenêtres,
-   leur étape, la carte des propriétaires, les signaux tenus.
-2. `docs/AUTOPILOT/VT2609/LAUF-4/P5-ARRIERE-PLAN-DE-LECTURE.md` — la doctrine
-   (≈1 300 lignes) : chaque loi porte le faux qui l'a payée. NE PAS la relire
-   en entier d'abord ; s'y référer, les briefs la CITENT au lieu de la recopier.
-3. `docs/AUTOPILOT/VT2609/LAUF-4/ENTSCHEIDUNGEN-PORTE-5.md` et
-   `RAPPORTS/F1.md` — les décisions signées et l'état de la porte 6 (registre
-   vivant à 207, le « 226 » est retiré du langage).
+## LE STAND (au moment de cette écriture — REDATE TOUT à ton premier fetch)
+- Tête : voir `origin/v2-socle` (56 trains posés ; dernier connu ici :
+  train 56, `3ec678094`). Thermomètre joubar, en TRIPLET : 3 828/7 281 =
+  52,6 %, socle 5fbbb8f74, `node scripts/v10/lauf4/joubar.mjs` — rejoue
+  l'instrument pour le chiffre frais. Il a monté de 50,1 % à 52,6 % en deux
+  trains (+178 gestes), et la cause est la même les deux fois : des
+  GABARITS (paquet 26 de R2 au train 55, trois de K6A au train 56). Un
+  train sans gabarits ne bouge pas le thermomètre, et ce n'est pas un échec.
+  Banc du train (ecran-schirmnamen, kontrollen, liens, ecran-befehle, et
+  woche3 depuis K7) : EXIT 0, 50 essais verts. Les DEUX portes : 0 et 0.
+- CE QUE LE TOUR A APPRIS, et qui vaut pour toi : ne juge JAMAIS les
+  candidats sur un préfixe de branche. Au train 54 j'ai filtré sur
+  `lauf4-*` et sur mon lot ; cinq lots livrés sont restés au sol, dont les
+  gabarits de K6A, et le travail de la fenêtre de coordination précédente
+  (paquet 26) dormait depuis que sa session avait touché la limite de
+  dépense. Lis TOUTES les branches en avance sur le socle, triées par date,
+  et juge chacune sur CE QU'ELLE PORTE.
+- EN PRODUCTION : le correctif d'urgence du 13.10 est SERVI (Cloudflare
+  `f8526c91`, paquet `index-BjmGaFXZ.js`, les deux mondes, posé par
+  `npm run deploy:beide` sur l'ordre de Wilfrid). Il porte :
+  (A) `fichenZuerst` n'emporte plus la saisie sur un refus de droit — TOUS
+  les comptes Mitarbeiter et TOUS les Einsatzleiter étaient bloqués (premier
+  login, fiches, Schichten) depuis que `read_from.verwaltung` est passé à
+  `tables` en prod ; la cause était le code du 10.10 (`607d8f538`, Wortlaut
+  532 domaine 3), livré au lot 9 le 12.10 et ARMÉ par la bascule, pas un
+  conflit de comptes ;
+  (B) la double casquette Disposition+Mitarbeiter (Dimitri, Nya, Arthur) :
+  un compte dispo relié à une fiche entre dans SA vue salarié, en écriture,
+  par « Profil wählen » et « Profil wechseln ». La vue empruntée de
+  l'Administrator reste en lecture seule (n°303, intact).
+  VÉRIFIÉ À L'ÉCRAN par Wilfrid le 13.10 au soir : Artem passe son premier
+  login ; Arthur voit sa tuile et elle marche. Le staging porte le MÊME
+  paquet (`deploy:beide` — le garde refuse la divergence des deux mondes).
+- RELEVÉ OUVERT, pour Wilfrid seul : `liens.mjs` nu sort 1 sur un compteur
+  CUIT (`portesEcriture !== 502`, liens.mjs l.6268) alors que le code en
+  porte 513 — et le socle 1b082ede4 en portait DÉJÀ 513. L'écart est
+  antérieur au train 54 et aucune fonte de ce train ne l'a bougé
+  (513 → 513). Ce n'est PAS une des deux portes. Le recompte indépendant
+  qui le recalerait est un geste à part : il se décide, il ne se glisse pas
+  dans un train.
+- LA CHAÎNE SIGNÉE (l'ordre est une loi, chaque inversion périme la suite) :
+  ① K4 : son RENDU DÉCLARÉ — diff de propriétaire de kontrollen.mjs en
+    PREMIÈRE pièce (le socle porte une 4e version du fichier ; la question
+    « le travail de K7 est-il dedans » se répond par CE diff), puis la matrice
+    FAKTEN complétée (3 chemins indépendants y mènent), le générateur, SA
+    SORTIE régénérée, la validation de FORME des citations (ferme le
+    gate-sweep), le re-tag des HUIT destructrices du 07.01 (dont
+    baustelleArchivieren et monatArchivieren), datum+baustelleKey
+    d'erwartungZuruecknehmen. SA BRANCHE EST HORS TRAINS jusqu'à ce rendu.
+  ② K2 : TROIS correctifs d'instruments AVANT son rejeu — le court-circuit
+    des 705 (vergleich.mjs:255 rend OFFEN avant de consulter la colonne
+    écran), l'horloge du testeur (pruefer.mjs restaure l'horloge APRÈS
+    l'appel : setSystemTime AVANT le rufen — tous les CLOSED MONTH se
+    rejugent à sa pose), l'entrée AUFRUFER de dispoSenden. Consigne du sens
+    du chiffre : si les 234 CLOSED MONTH tombent à 30, l'app ne s'est pas
+    améliorée, SON BANC A CESSÉ DE MENTIR.
+  ③ K2 : le rejeu du banc 28 jours, COURSE UNIQUE (au train 54, sa tête
+    déclarait « rejeu UNIQUE EN COURS sur 1b082ede4 » : une course en cours
+    n'est pas une livraison, sa branche est restée hors du train)
+    (aucun coureur concurrent
+    — un log vide ne prouve pas une course morte ; arbre à 0 modif ;
+    herkunft complet). À sa livraison : M4 se recommissionne sur les 859
+    FAIL (devenus 840 au langage des deux générations).
+  ④ Le juge, et alors seulement des verdicts.
+- L'ÉCRAN : 22/42 écrans prouvés (zéro divergent) ; le rejeu des restants
+  attend les corrections de chaînes déjà au socle ; LE CHEMIN CRITIQUE est le
+  PREMIER BEWEIS D'ÉCRAN d'un jour entier à blanc, chez « Contrôle Playwright
+  dans le cloud » — BLOQUÉE sur les deux variables de staging de son
+  environnement cloud, QUE SEUL WILFRID POSE. M3 est le juge daté de ces
+  preuves (p5-juger-les-mesures, il annonce richter+tête en en-tête).
+  PASS écran = 0 est l'état NORMAL de la préparation : la colonne se remplit
+  PAR LE JEU (l'exécuteur de K9 écrit la preuve par geste, valeur relue).
+- ZÉRO VERROU FRANCHI dans toute la campagne (le banc témoin de M7 a
+  innocenté les deux dernières portes ; la cause était l'horloge du testeur).
+  ZÉRO garde absente sur les 407 refus instruits. Aucun BEFUND d'app ouvert :
+  tous corrigés (Büro, geo, RE, Koordination) ou dissous à l'instruction.
 
-## Le poste
-- TU ES LE SEUL POSEUR sur v2-socle. Les lots livrent des SOURCES sur leurs
-  branches ; les artefacts naissent à la pose ; la chaîne tourne UNE fois par
-  train chez toi, dans l'arbre d'intégration `C:\Users\wilfr\AppData\Local\Temp\josan-int`.
-- LE TRAIN : fetch → merge des branches LIVRÉES (déclarées, ou propres à la
-  table de l'adjointe) → recette des conflits : fichiers FABRIQUÉS et
-  `scripts/v10/lauf4/kontrollen.mjs` = côté socle (`checkout --ours`) ; un
-  conflit de CODE hors liste = la branche est EXCLUE du train (le code se
-  résout chez son propriétaire) → chaîne complète :
-  `kontrollen.mjs ; liens.mjs ; liens.mjs --plan ; --tabellen ; --ancres ;
-  profil-tage.mjs ; joubar.mjs ; ecran/leseplan.mjs` → les DEUX PORTES :
-  `liens.mjs --plan --controle` (lu EN CLAIR, jamais via tube) et l'invariant
-  refus-motif-vide (un refus à motif vide = défaut) → vitest sur
-  ecran-schirmnamen, kontrollen, liens, ecran-befehle, VERDICT AU CODE DE
-  SORTIE NU (jamais à travers un grep) → commit, push `HEAD:v2-socle`.
-- LES COMPTEURS des bancs partagés se recalibrent À LA POSE, par recompte
-  indépendant, jamais dans une branche de lot.
-- LE THERMOMÈTRE est le JOUBAR (jouable = banc ET écran) ; il se publie en
-  TRIPLET : nombre + tête mesurée + instrument. JOUÉ ≠ JOUABLE.
-- Les affirmations portent leur tête comme les hashes (« était X à <tête> »).
-- La question d'office devant tout chiffre : « qui juge ce champ, à quelle
-  tête » — on interroge un instrument en l'EXÉCUTANT, pas en le lisant.
+## LE TRAIN (ta mécanique, toutes les ~10 min)
+Arbre d'intégration : `C:\Users\wilfr\AppData\Local\Temp\josan-int` (réutilise-le).
+1. `git fetch origin` puis liste des branches fraîches (`for-each-ref` trié).
+2. Merge des branches LIVRÉES (déclarées, ou propres aux tables de l'adjointe
+   de fusion). RECETTE DES CONFLITS : fichiers FABRIQUÉS (LIENS-*,
+   JOUBAR-TABELLE, PROFIL-TAGE, LESEPLAN-P5, PORTES-TABLES, ANCRES-PAR-VUE,
+   gate-sweep.json, ecran-schirmnamen.test.js, *.kontrolle.json) ET
+   scripts/v10/lauf4/kontrollen.mjs = côté socle (`checkout --ours`) ; un
+   conflit de CODE hors liste = `git merge --abort`, BRANCHE EXCLUE, le code
+   se résout chez son propriétaire (3 gestes : zéro marqueur, node --check,
+   lint no-undef avec témoin connu faux joué d'abord).
+3. LA CHAÎNE, une fois : kontrollen.mjs ; liens.mjs ; liens.mjs --plan ;
+   --tabellen ; --ancres ; profil-tage.mjs ; joubar.mjs ; ecran/leseplan.mjs.
+4. LES DEUX PORTES avant tout push :
+   `node scripts/v10/lauf4/liens.mjs --plan --controle` (lu EN CLAIR — jamais
+   via tube ; code 1 = relancer/fusionner, 2 = relevé corrigé depuis la pose) ;
+   `node scripts/v10/lauf4/refus-motif-leer.mjs` (un refus à motif vide =
+   défaut — il lit la SORTIE, le banc producteur de M7 tient le générateur).
+5. vitest sur ecran-schirmnamen, kontrollen, liens, ecran-befehle — VERDICT
+   AU CODE DE SORTIE NU (`> log 2>&1; $?`), jamais à travers un grep.
+6. Commit, push `HEAD:v2-socle`. Les COMPTEURS des bancs partagés se
+   recalibrent À LA POSE, au recompte indépendant, jamais en branche de lot ;
+   après toute fonte touchant src/, recale les citations avec
+   `node scripts/v10/lauf4/recale-un-passage.mjs <racine> <fichier-rel>
+   <base-git>` — UN SEUL passage par (fichier, base), jamais deux.
 
-## Les canaux
-- Les fenêtres se joignent par SendMessage avec leur NOM D'AFFICHAGE (les
-  sessions cloud ne répondent que par le MCP distant ou leur page
-  `TABLEAU/<lot>.md` sur leur branche). L'adjointe de fusion est la fenêtre
-  « Corriger PLAN_TAG, désormais dans la fenêtre » (tables de fusion, doctrine,
-  avant-fonte avec l'Assistant). L'adjointe de dispatch (« LAUF 4 · Adjointe 2 »)
-  appartenait au compte précédent : si elle est muette, recommissionne-en une
-  (Opus 5 — clause 548 : Sonnet 5/Opus 5, jamais 5.5) avec le TABLEAU comme brief.
-- Relance le tour : `/loop [apres chaque 10 minutes resynchronise toi avec tous
-  les agents et donne leur la prochaine etape]`.
+## LES LOIS QUI GOUVERNENT (la doctrine complète : P5-ARRIERE-PLAN-DE-LECTURE.md)
+Le thermomètre est le JOUBAR, publié en TRIPLET (nombre + tête + instrument) ;
+JOUÉ ≠ JOUABLE ; chaque chiffre nomme son PÉRIMÈTRE dans sa ligne ; une entrée
+n'est pas une valeur ; un commit dans l'histoire n'est pas un contenu dans le
+fichier ; on interroge un instrument en l'EXÉCUTANT ; la question d'office :
+« qui juge ce champ, À QUELLE TÊTE » ; les affirmations portent leur tête
+comme les hashes ; REDATER avant de corriger ; celui qui agit lit la tête,
+celui qui dépêche nomme ce qu'il veut ; une ligne d'état n'est pas une preuve
+de vie (un push ou un message en est une) ; un revert casse ceux qui importent
+du fichier reverté ; « posé à moitié » : savoir lequel des deux a bougé ;
+une famille close se réouvre si sa règle n'est pas dans une garde ; ce qui
+est UNIVERSEL tourne toujours, ce qui est LIVRÉ saute où il n'est pas livré.
 
-## L'état de la chaîne signée (au moment de la passation)
-① + ② chez K4 : rendu déclaré attendu (diff de propriétaire du générateur en
-PREMIÈRE pièce, patch K7 intégré, validation de forme des citations en
-troisième) — sa branche porte un add/add sur `kontrollen-motif.test.js` :
-verdict rendu = prendre le côté K4 entier (cinq cas, imports directs résolus).
-→ ③ rejeu du banc 28 jours par K2, COURSE UNIQUE (aucun coureur concurrent,
-arbre propre, herkunft complet) → ④ le juge, et alors M4 se recommissionne sur
-les 859 FAIL du banc. ②bis (normalisation typographique au banc) : FAIT.
-Le rejeu des ~20 écrans restants de la porte 3 part dès la pose du commit
-registre de M3 (fait aussi — vérifier au joubar). K8 arbitre le désaccord
-227/80 contre 143/3 sur les `was`.
+## LES FENÊTRES (le tableau complet : TABLEAU-DES-FENETRES.md, ~3 000 lignes)
+Jointes par NOM D'AFFICHAGE depuis tout compte (les cloud ne répondent que
+par le MCP distant ou leur page TABLEAU/<lot>.md sur leur branche). Les deux
+adjointes : « Corriger PLAN_TAG, désormais dans la fenêtre » (fusion, tables,
+doctrine, avant-fonte) et « LAUF 4 · Adjointe 2 : aucune fenêtre sans
+travail » (dispatch, balaye les PUSH avant de répondre — compte précédent :
+si muette, recommissionne avec le tableau comme brief, Opus 5). Gardien des
+invariants : M7 (tour à chaque train). Juge d'écran : M3. Guichet de
+production : « Einsatzleiter manual shift confirmation » (déploie seul, sur
+l'ordre de Wilfrid). UNE SESSION CLOUD NE SE TRANSFÈRE PAS entre comptes :
+vivante, elle continue et tu la pilotes par son nom ; morte, tu la RECRÉES
+depuis le compte qui a du quota avec ce brief d'une ligne : « Reprends le lot
+<X> du LAUF 4 : lis docs/AUTOPILOT/VT2609/LAUF-4/TABLEAU-DES-FENETRES.md (ta
+section) et ta page TABLEAU/<X>.md sur la branche lauf4-<X>, continue de là,
+livre tes SOURCES sur ta branche, ta ligne d'état à chaque push, signaux aux
+deux adjointes » + clause 548 (Sonnet 5/Opus 5, jamais 5.5) + le hash lu chez
+origin à l'instant de la création. Relance ton tour : /loop [apres chaque 10
+minutes resynchronise toi avec tous les agents et donne leur la prochaine etape].
 
-## Ce qui reste à la main de Wilfrid
-- Les six fenêtres Sonnet (S1, S3–S7) : confirmations dans chaque fenêtre ;
-  archivage = « jamais confirmées par l'utilisateur ».
-- K6C : « en attente d'un humain ».
-- Le déploiement du correctif Büro : ordonné, le guichet (« Einsatzleiter
-  manual shift confirmation ») doit rendre hash + banc témoin + vérification.
-- La décision groupée « écrans et portes à construire » (K16V la tient).
+## À LA MAIN DE WILFRID (et de personne d'autre)
+① Les DEUX VARIABLES DE STAGING de l'environnement cloud de Playwright
+  (chemin critique écran). ② LOT 2 : CLOS le 14.10, par la mesure et non
+  par un rapport — `66caa31e9` (KoordinationWaechter, la garde sur
+  isLoading qui effaçait des escalades) et `39f43e249` (le cache de
+  géocodage geo:/route: isolé de la démo globale) sont ancêtres du socle ET
+  du paquet servi (`index-BjmGaFXZ.js`, Cloudflare f8526c91). Rien à
+  relancer au guichet ; ne redemande pas ce rapport.
+③ Les SIX fenêtres Sonnet de CET (S1, S3–S7 : confirmation dans chacune ;
+  archivage = « jamais confirmées par l'utilisateur ») et K6C (« en attente
+  d'un humain »). ④ La décision groupée « écrans et portes à construire »
+  (K16V la tient). ⑤ Toute pose sur la liste signée de la porte 6 (207
+  vivants — le « 226 » est retiré du langage).
 
-## Les interdits qui ne bougent pas
+## LES INTERDITS (inchangés)
 Jamais le mot de passe de campagne en clair (geheimnisLesen seul) ; staging
-seulement, jamais la production (déploiements = guichet sur ordre de Wilfrid) ;
-ne pas toucher `C:\Users\wilfr\josan-app` (l'arbre de Wilfrid) ; un refus de
-permission ne se contourne jamais par une autre fenêtre ; un compte jamais
-dans deux navigateurs ; données défaites par le Rückweg de l'app seulement.
+seulement ; production = le guichet sur l'ordre de Wilfrid, un refus de
+classifieur se remonte et ne se contourne JAMAIS (ni par une autre fenêtre) ;
+ne pas toucher `C:\Users\wilfr\josan-app` (l'arbre de Wilfrid) ; un compte
+jamais dans deux navigateurs ; données défaites par le Rückweg de l'app ;
+les lots livrent des SOURCES, les artefacts naissent à la pose, la chaîne
+tourne UNE fois par train chez le poseur — et il n'y a qu'UN poseur : toi.

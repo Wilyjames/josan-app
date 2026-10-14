@@ -1,0 +1,133 @@
+{
+ "tor": "dokumentregisterRepository.ablegen",
+ "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterRepository.ablegen (src/modules/datencenter/registerRepository.js:221)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "fiche": 5,
+  "von": 5,
+  "jetzt": 5,
+  "grund": 4,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: Datencenter (porte sans bouton : aucun écran ne l'appelle, seul le semis passe par ablegenViele)",
+  "master: verlauf",
+  "master: glocke",
+  "statistiker: Datencenter (porte sans bouton : aucun écran ne l'appelle, seul le semis passe par ablegenViele)",
+  "gf: Datencenter (porte sans bouton : aucun écran ne l'appelle, seul le semis passe par ablegenViele)",
+  "lnb: Datencenter (porte sans bouton : aucun écran ne l'appelle, seul le semis passe par ablegenViele)"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|master|passage|dokumentregisterRepository.ablegen#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "fiche": {
+    "wurzel": "dr:q:re:RE-VT2609-9001",
+    "kategorie": "rechnung",
+    "name": "RE-VT2609-9001",
+    "herkunft": {
+     "modul": "re",
+     "quelleIds": [
+      "RE-VT2609-9001"
+     ],
+     "view": "ln"
+    },
+    "versionen": [],
+    "zustand": {
+     "bearbeitung": "neu"
+    }
+   },
+   "von": "Wilfrid Nya",
+   "jetzt": "2026-11-28T09:00:00.000Z",
+   "grund": "",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:dokumentregister"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : une fiche du registre des documents dans state:dokumentregister, déposée ou complétée par sa wurzel (dokumentregisterRepository.ablegen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|master|passage|dokumentregisterRepository.ablegen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "fiche",
+    "von",
+    "jetzt",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|statistiker|falscher-akteur|dokumentregisterRepository.ablegen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "fiche",
+    "von",
+    "jetzt",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|dokumentregisterRepository.ablegen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "fiche",
+    "von",
+    "jetzt",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|dokumentregisterRepository.ablegen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "fiche",
+    "von",
+    "jetzt",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|dokumentregisterRepository.ablegen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "fiche",
+    "von",
+    "jetzt",
+    "grund"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

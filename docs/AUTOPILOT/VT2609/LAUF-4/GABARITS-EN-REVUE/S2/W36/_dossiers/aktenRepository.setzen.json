@@ -1,0 +1,206 @@
+{
+ "tor": "aktenRepository.setzen",
+ "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.setzen (src/modules/projekte/repository.js:116)",
+ "gestenSansRecette": 13,
+ "eingabeKeysFrequence": {
+  "register": 7,
+  "optionen": 7,
+  "_zweitesOnglet": 1,
+  "basis": 6
+ },
+ "schirmHints": [
+  "projektmanager: aucun écran : aucun appelant dans l'app hors tests (le registre s'ouvre par konsolidieren)",
+  "master: verlauf",
+  "projektmanager: glocke",
+  "qm: aucun écran : aucun appelant dans l'app hors tests (le registre s'ouvre par konsolidieren)",
+  "gf: aucun écran : aucun appelant dans l'app hors tests (le registre s'ouvre par konsolidieren)",
+  "lnb: ln",
+  "verwaltung: lage",
+  "qm: projekte",
+  "fahrgemeinschaft: lage",
+  "einsatzleiter: lage",
+  "unterkunft: lage",
+  "lnb: lage"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|projektmanager|passage|aktenRepository.setzen#kontrolle",
+  "akteur": {
+   "profil": "projektmanager",
+   "konto": "p-rolle-projektmanager"
+  },
+  "eingabe": {
+   "register": {
+    "eintraege": [
+     {
+      "nummer": "AKTE-2026-0001",
+      "schluessel": [
+       "a:a9001001",
+       "n:vt2609-b01 frankfurt"
+      ],
+      "baustelle": "VT2609-B01 Frankfurt",
+      "kunde": "DB InfraGO · RB Mitte",
+      "angelegtAm": "2026-11-28T10:00:00.000Z",
+      "geaendertAm": "2026-11-28T10:00:00.000Z",
+      "ausgegangen": false
+     }
+    ],
+    "zaehler": {
+     "akte|2026": 1
+    }
+   },
+   "optionen": {
+    "drole": "projektmanager",
+    "akteur": "Ruben Alt",
+    "grund": "LAUF 4, essai : registre réécrit"
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Ruben Alt : le registre des AKTE écrit en entier : les entrées dans state:akten, les compteurs « akte|… » au carnet des documentations (le plus haut l'emporte) (aktenRepository.setzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|projektmanager|passage|aktenRepository.setzen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "register",
+    "optionen"
+   ]
+  },
+  {
+   "id": "2026-11-28|qm|falscher-akteur|aktenRepository.setzen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "register",
+    "optionen"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|aktenRepository.setzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "register",
+    "optionen",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|projektmanager|recht-entzogen|aktenRepository.setzen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "register",
+    "optionen"
+   ]
+  },
+  {
+   "id": "2026-11-28|lnb|ohne-r2|aktenRepository.konsolidieren#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "register",
+    "optionen"
+   ]
+  },
+  {
+   "id": "2026-11-28|projektmanager|ohne-r2|aktenRepository.setzen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "register",
+    "optionen"
+   ]
+  },
+  {
+   "id": "2026-12-01|k10-verwaltung-refus-projekte#deckung",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-03|k10-qm-refus-projekte#deckung",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "projekte"
+   ]
+  },
+  {
+   "id": "2026-12-04|projektmanager|ohne-m2|aktenRepository.setzen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "register",
+    "optionen"
+   ]
+  },
+  {
+   "id": "2026-12-09|k10-fahrgemeinschaft-refus-projekte#deckung",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-11|k10-einsatzleiter-refus-projekte#deckung",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-15|k10-unterkunft-refus-projekte#deckung",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-16|k10-lnb-refus-projekte#deckung",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

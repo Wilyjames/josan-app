@@ -1,0 +1,11 @@
+{
+  "familie": "tor-woerterbuchRepository-ablehnen",
+  "schirm": "assistent",
+  "braucht": ["id", "grund"],
+  "toren": ["woerterbuchRepository.ablehnen"],
+  "schritte": [
+    { "fuelle": "[data-anker=\"woerterbuch-vorschlag\"][data-id=\"${eingabe.id}\"] [data-anker=\"woerterbuch-grund\"]", "wert": "$eingabe.grund" },
+    { "klick": "[data-anker=\"woerterbuch-vorschlag\"][data-id=\"${eingabe.id}\"] [data-anker=\"woerterbuch-ablehnen\"]" }
+  ],
+  "anmerkung": "Même écran/carte que woerterbuchRepository.annehmen : input réel [data-anker=\"woerterbuch-grund\"] (bouton Ablehnen desactivé tant qu'il est vide) → onAblehnen(e.id, grund) → smartWb.ablehnen({id, rolle, wer, grund}). Catalogue vérifié sans doublon."
+}

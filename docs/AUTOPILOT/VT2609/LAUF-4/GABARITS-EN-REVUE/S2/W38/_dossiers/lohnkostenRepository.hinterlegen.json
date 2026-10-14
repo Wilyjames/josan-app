@@ -1,0 +1,137 @@
+{
+ "tor": "lohnkostenRepository.hinterlegen",
+ "herkunft": "src/diagnose/gate-sweep.json#lohnkostenRepository.hinterlegen (src/modules/statistik/lohnkosten.js:121)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "periodeKey": 6,
+  "agregat": 6,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: rentab",
+  "master: verlauf",
+  "master: glocke",
+  "projektmanager: rentab",
+  "gf: rentab",
+  "statistiker: rentab"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|master|passage|lohnkostenRepository.hinterlegen#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "periodeKey": "2026-11",
+   "agregat": {
+    "VT2609-B01 Frankfurt": 1480000,
+    "VT2609-B02 Mannheim": 1360000
+   },
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:lohnkosten"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : l'agrégat des coûts salariaux par chantier d'une période en centimes (state:lohnkosten), déposé à l'ouverture de la rentabilité par qui a les taux (lohnkostenRepository.hinterlegen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|master|passage|lohnkostenRepository.hinterlegen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "periodeKey",
+    "agregat",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|projektmanager|falscher-akteur|lohnkostenRepository.hinterlegen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "periodeKey",
+    "agregat",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|lohnkostenRepository.hinterlegen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "periodeKey",
+    "agregat",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|ohne-r2|lohnkostenRepository.hinterlegen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "periodeKey",
+    "agregat"
+   ]
+  },
+  {
+   "id": "2026-11-30|statistiker|recht-entzogen|lohnkostenRepository.hinterlegen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "periodeKey",
+    "agregat",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|lohnkostenRepository.hinterlegen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "periodeKey",
+    "agregat"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-12-06|master|statistik-lohnkosten|2026-11#v3",
+   "rezept": {
+    "anker": [
+     "statistik.wirtschaft",
+     "chefin-rentab-defizit"
+    ],
+    "schirm": "statkosten",
+    "schritte": [
+     {
+      "warte": ".sec"
+     }
+    ],
+    "notiz": "La porte s'appelle d'elle-même quand l'écran Statistik calcule avec les taux en main (StatistikBereich.jsx:323, useEffect) : ouvrir l'écran et attendre la pose EST le geste ; aucun bouton n'existe."
+   },
+   "eingabe": {
+    "monat": "2026-11"
+   }
+  }
+ ],
+ "registre": []
+}

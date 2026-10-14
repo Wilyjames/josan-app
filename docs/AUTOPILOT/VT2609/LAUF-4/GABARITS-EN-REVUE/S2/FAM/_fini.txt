@@ -1,0 +1,33 @@
+S2 · FAM · fini — DERNIER LOT DE LA SÉQUENCE W33-W38, R1, R2, FAM
+
+Nature différente des lots précédents, comme annoncé par LOTS.md (« pas de toren ») : pas une porte
+du catalogue LAUF4 mais une familie nommée par 5 gestes du drehbuch (09.12.2026, profil lohn,
+M01/M04/M07/M12/M14 — 1300 € de retenues de Vorschuss au total), chacun portant DÉJÀ ses propres
+rezept.schritte embarqués directement dans le drehbuch (docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/
+2026-12-09.v3.json), et non un gabarit de catalogue à poser sous scripts/v10/lauf4/ecran/rezepte/.
+
+CONSTAT STRUCTUREL (pas une impasse d'investigation) : un gabarit de famille UNIQUE, générique, est
+structurellement IMPOSSIBLE pour cette porte. eingabe ne porte que maId (« m01 »), jamais le nom
+affiché sur la ligne (LohnabzuegeTab.jsx:461, a.name) — résoudre maId→nom est une table de
+correspondance, que ni $eingabe.chemin ni ${eingabe.chemin} ne peuvent faire (vérifié contre
+schritte.mjs:216-224 : les deux formes ne lisent qu'un chemin de propriétés de eingabe lui-même,
+aucune ne peut appeler une fonction). C'est très exactement pourquoi le drehbuch porte cinq schritte
+SÉPARÉS, un par geste, le nom écrit en clair dans chacun plutôt qu'un seul gabarit de famille — et
+rezept.schritte prime toujours sur un gabarit de catalogue (schritte.mjs:47-52), donc même un gabarit
+de famille qui existerait ne changerait rien pour ces cinq gestes précis.
+
+CE QUI A ÉTÉ VÉRIFIÉ ET CORRIGÉ : les cinq schritte déjà embarqués s'arrêtent après le clic sur
+« ✂ am 15. abgezogen » (button.btn-prim.sm) — ce clic n'écrit RIEN, il ouvre seulement la question du
+domaine (frage() SANS champ, confirmé LohnabzuegeTab.jsx:339-351, un booléen pur) ; le pas de
+confirmation (bestaetige) manque aux cinq. Sans lui, les cinq resteraient sur la boîte ouverte et
+n'appelleraient jamais sonstigeAntraegeRepository.vorschussAbziehen. Les cinq recettes corrigées
+(ajout de bestaetige, et du betrag dans la scopante de la ligne — amélioration de robustesse mesurée
+nécessaire par le banc historique, qui avait lui-même fabriqué et corrigé un faux vert sur cette même
+porte le 11.09 : un même homme peut porter plusieurs lignes de Vorschuss à des montants différents
+selon la campagne) sont posées dans rz-lohn-vorschuss-abziehen.json, prêtes à être appliquées au
+drehbuch par CET.
+
+Aucun gabarit de catalogue à écrire pour ce lot ; aucune régression possible puisqu'aucun fichier de
+scripts/v10/lauf4/ecran/rezepte/ n'est touché par ce travail.
+
+Ceci clôt FAM, dernier lot de la séquence confiée à S2 (W33 à W38, puis R1, R2, FAM).

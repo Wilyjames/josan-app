@@ -1,0 +1,348 @@
+{
+ "tor": "lohnExportRepository.hinterlegen",
+ "herkunft": "src/diagnose/gate-sweep.json#lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:344)",
+ "gestenSansRecette": 15,
+ "eingabeKeysFrequence": {
+  "basis": 12,
+  "eintrag": 6,
+  "akteur": 6,
+  "drole": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: lohnauto",
+  "lohn: lohnmonat",
+  "master: verlauf",
+  "lohn: glocke",
+  "statistiker: lohnmonat",
+  "gf: lohnmonat",
+  "lnb: lage",
+  "verwaltung: lage",
+  "teamleiter: lage",
+  "statistiker: lage",
+  "qm: lohnauto",
+  "fahrgemeinschaft: lage"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|lohn|passage|lohnExportRepository.hinterlegen#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "eintrag": {
+    "monat": "2026-10",
+    "typ": "DATEV",
+    "art": "datev",
+    "modul": "Lohn-Monat",
+    "kanal": "baustelle",
+    "datei": "DATEV_Lohn_monat_2026-10.csv",
+    "mitarbeiter": "",
+    "personen": 15,
+    "ohneFreigabe": 0,
+    "herkunft": "Lohn-Export",
+    "pruefsumme": "{somme FNV du CSV}-{longueur}",
+    "summeQuelle": "inhalt"
+   },
+   "akteur": "Sabine Krug",
+   "drole": "lohn",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:lohnexporte"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : une pièce du dépôt des fichiers de paie sortis (state:lohnexporte) ; la pièce de même clé (mois, type, homme, canal) passe archiviert avec ersetztDurch (lohnExportRepository.hinterlegen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|k10-einsatzleiter-refus-lohn-export#deckung",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "chefin-lohn-export"
+   ]
+  },
+  {
+   "id": "2026-11-26|lohn|passage|lohnExportRepository.hinterlegen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "eintrag",
+    "akteur",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lohn-export-datev"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|lohnExportRepository.hinterlegen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "eintrag",
+    "akteur",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lohn-export-datev"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|lohnExportRepository.hinterlegen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "eintrag",
+    "akteur",
+    "drole",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "lohn-export-datev"
+   ]
+  },
+  {
+   "id": "2026-11-26|lohn|recht-entzogen|lohnExportRepository.hinterlegen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "eintrag",
+    "akteur",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lohn-export-datev"
+   ]
+  },
+  {
+   "id": "2026-11-26|lohn|ohne-r2|lohnExportRepository.hinterlegen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "eintrag",
+    "akteur",
+    "drole"
+   ],
+   "rezeptAnker": [
+    "lohn-export-datev"
+   ]
+  },
+  {
+   "id": "2026-11-28|k10-lnb-refus-lohn-export#deckung",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "chefin-lohn-export"
+   ]
+  },
+  {
+   "id": "2026-12-01|k10-verwaltung-refus-lohn-export#deckung",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "chefin-lohn-export"
+   ]
+  },
+  {
+   "id": "2026-12-01|k10-teamleiter-refus-lohn-export#deckung",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "chefin-lohn-export"
+   ]
+  },
+  {
+   "id": "2026-12-04|lohn|ohne-m2|lohnExportRepository.hinterlegen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "eintrag",
+    "akteur",
+    "drole"
+   ],
+   "rezeptAnker": [
+    "lohn-export-datev"
+   ]
+  },
+  {
+   "id": "2026-12-05|k10-statistiker-refus-lohn-export#deckung",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "chefin-lohn-export"
+   ]
+  },
+  {
+   "id": "2026-12-06|k10-qm-refus-lohn-export#deckung",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "chefin-lohn-export"
+   ]
+  },
+  {
+   "id": "2026-12-10|k10-fahrgemeinschaft-refus-lohn-export#deckung",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "chefin-lohn-export"
+   ]
+  },
+  {
+   "id": "2026-12-11|k10-projektmanager-refus-lohn-export#deckung",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "chefin-lohn-export"
+   ]
+  },
+  {
+   "id": "2026-12-15|k10-unterkunft-refus-lohn-export#deckung",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "chefin-lohn-export"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|lohn|funktion|lohn-export-pdf#v3",
+   "rezept": {
+    "familie": "be/lohn-1.mjs",
+    "anker": [
+     "lohn-export-pdf"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "monat": "2026-11",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "text": "VT2609 · Lohn-Monat › Export PDF (Premium)"
+   }
+  },
+  {
+   "id": "2026-11-26|lohn|funktion|lohn-export-excel#v3",
+   "rezept": {
+    "familie": "be/lohn-1.mjs",
+    "anker": [
+     "lohn-export-excel"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "monat": "2026-11",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "text": "VT2609 · Lohn-Monat › Export Excel (Premium)"
+   }
+  },
+  {
+   "id": "2026-11-26|lohn|funktion|lohn-export-csv#v3",
+   "rezept": {
+    "familie": "be/lohn-1.mjs",
+    "anker": [
+     "lohn-export-csv"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "monat": "2026-11",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "text": "VT2609 · Lohn-Monat › Export CSV"
+   }
+  },
+  {
+   "id": "2026-11-26|lohn|funktion|lohn-export-datev#v3",
+   "rezept": {
+    "familie": "be/lohn-1.mjs",
+    "anker": [
+     "lohn-export-datev"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "monat": "2026-11",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "text": "VT2609 · Lohn-Monat › Export DATEV"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "gf",
+   "funktion": "Lohn-Monat › Export (CSV / DATEV / PDF / Excel)",
+   "input": "Écran Lohn-Monat ( lohnmonat ) → quatre boutons d'export. Chaque export vérifie darfLohn(\"lohn_export\", drole, schreibRechte) avant de générer le fic…",
+   "anker": "chefin-lohn-export",
+   "szenario": "BE|gf|chefin-lohn-export"
+  },
+  {
+   "profil": "lohn",
+   "funktion": "Lohn-Monat › Export PDF (Premium)",
+   "input": "Bouton PDF de la barre du Lohn-Monat (LohnBereich.jsx:553). pdf() construit le document (kpiBlock + tabelleBlock, gabarit neuesDokument ) à partir de…",
+   "anker": "lohn-export-pdf",
+   "szenario": "BE|lohn|lohn-export-pdf"
+  },
+  {
+   "profil": "lohn",
+   "funktion": "Lohn-Monat › Export Excel (Premium)",
+   "input": "Bouton Excel (LohnBereich.jsx:554). excel() appelle erzeugePremiumExcel avec le même jeu de colonnes que le PDF, format explicite par colonne (text/i…",
+   "anker": "lohn-export-excel",
+   "szenario": "BE|lohn|lohn-export-excel"
+  },
+  {
+   "profil": "lohn",
+   "funktion": "Lohn-Monat › Export CSV",
+   "input": "Bouton CSV (LohnBereich.jsx:555). csv() nomme le fichier via lohnDateiname(\"Lohn\",\"monat\",mk) , produit le texte par csvMonat(resA, sd, abschlussSatz…",
+   "anker": "lohn-export-csv",
+   "szenario": "BE|lohn|lohn-export-csv"
+  }
+ ]
+}

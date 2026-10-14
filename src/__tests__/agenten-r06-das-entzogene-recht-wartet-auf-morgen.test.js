@@ -152,6 +152,10 @@ import { rechtEntzogenNotif } from "../modules/notifications/ereignisse.js";
 import { istKontoZiel, passtZuWho } from "../modules/notifications/logic.js";
 
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+// 13.10.2026 — la regle d'entree de la porte Disposition a change d'ADRESSE, pas
+// d'un mot : lib/profil-laden.js (`profilEinstieg`), lisible sans DOM, depuis la
+// double casquette (Dimitri, Nya, Arthur). Ce banc la lit la ou elle vit.
+const LIB = readFileSync(new URL("../lib/profil-laden.js", import.meta.url), "utf8");
 // 03.09.2026 — le portail d'entrée : c'est LUI qui relit les droits, et sa
 // relecture est le seul chemin par lequel un retrait pourrait devenir vivant.
 const GATE = readFileSync(new URL("../AuthGate.jsx", import.meta.url), "utf8");
@@ -215,16 +219,19 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     // le repli reste borné à cette liste : à la prochaine ouverture, le
     // droit retiré est bel et bien retiré — ce que la phrase du panneau
     // promet, et qu'elle tient.
-    expect(APP).toContain("if(rem&&droleList.includes(rem))start=rem;");
+    expect(LIB).toContain('if (gemerkt && liste.includes(gemerkt)) return { ziel: "dispo", drole: gemerkt };');
+    expect(APP).toContain("gemerkt:rem,kontoDrole:account.drole,keinProfil:KEIN_PROFIL});");
     // 03.09.2026 — WILFRID TRANCHE (renvoi (a)) : le repli n'est plus
     // `"master"` mais KEIN_PROFIL. Le banc epinglait l'ETAT D'AVANT ; il
     // epingle desormais la decision. La regle qu'il protege est INCHANGEE —
     // le repli reste borne a la liste du compte, donc un droit retire ne
     // ressuscite pas — mais le fond du filet est passe du trousseau le plus
     // LARGE (60 vues, `diagnose` comprise) au plus ETROIT (0 vue).
-    expect(APP).toContain("if(!droleList.includes(start))start=droleList[0]||KEIN_PROFIL;");
+    expect(LIB).toContain("const start = liste.includes(kontoDrole) ? kontoDrole : (liste[0] || keinProfil);");
     expect(APP).not.toContain('start=droleList[0]||"master";');
-    expect(APP).toContain("if(droleList.length>1&&!(rem&&droleList.includes(rem))){");
+    expect(LIB).not.toContain('|| "master"');
+    expect(LIB).toContain("if (liste.length + (akte ? 1 : 0) > 1) return { ziel: \"wahl\" };");
+    expect(APP).toContain('if(ein.ziel==="wahl"){setScreen("profilwahl");routedRef.current=true;return;}');
     // Et la déconnexion efface le choix mémorisé — sinon il sauterait le
     // sélecteur au re-login avec un profil devenu faux.
     expect(GATE).toContain('if (k && k.indexOf("josan_drole") === 0) sessionStorage.removeItem(k);');
@@ -417,7 +424,8 @@ describe("R06 · A12 — l'effet d'un retrait de droit", () => {
     // Les TROIS replis « master » de la porte d'entree sont partis.
     expect(APP).not.toContain('let start=account.drole||droleList[0]||"master";');
     expect(APP).not.toContain('drole={session?.drole||"master"}');
-    expect(APP).toContain("let start=account.drole||droleList[0]||KEIN_PROFIL;");
+    expect(LIB).toContain("const start = liste.includes(kontoDrole) ? kontoDrole : (liste[0] || keinProfil);");
+    expect(APP).toContain('setSession({role:"dispo",drole:ein.drole});');
     expect(APP).toContain("drole={session?.drole||KEIN_PROFIL}");
     // Et le compte sans profil connu LE LIT, au lieu d'un menu vide muet.
     expect(APP).toContain("{drole===KEIN_PROFIL&&");

@@ -147,3 +147,60 @@ describe("532 domaine 3 · la lecture : le bloc fait foi, la ligne en retard est
     expect(faux.aufrufe.filter((x) => x.art === "from" && x.tabelle === "mitarbeiter")).toEqual([]);
   });
 });
+
+// ============================================================
+//  13.10.2026 — LE REFUS DE DROIT, DU CÔTÉ DE L'ÉCRITURE.
+//
+//  Mesuré en PRODUCTION le 13.10 à 19:45, sur le compte d'un salarié : huit
+//  fois « stammdaten_fichen_lesen: Keine Berechtigung — Mitarbeiter-Stammdaten ».
+//  `mitarbeiter.write` est à quatre rôles ; ni l'Einsatzleiter ni le salarié
+//  ne l'ont, et tous deux écrivent `app:stammdaten` (premier login,
+//  Startpunkt, Telefon, PSA, Verfügbarkeit ; la fiche minimale du planning).
+//  La lecture portait la règle « refusé une fois, on ne redemande pas »,
+//  l'écriture ne l'avait pas : elle JETAIT, et le geste était perdu.
+//
+//  Ces quatre essais sont ROUGES sur la tête d'avant le correctif.
+// ============================================================
+describe("532 domaine 3 · un profil sans mitarbeiter.write écrit quand même son bloc", () => {
+  const SANS_DROIT = { code: "42501", message: "Keine Berechtigung — Mitarbeiter-Stammdaten" };
+  /** Le geste d'un salarié sur sa propre fiche : son téléphone. */
+  const SEIN_GESTE = () => ({ ...BLOB(), mitarbeiter: [{ ...ANNA }, { ...BERND, tel: "0171 2" }] });
+
+  it("le refus déjà connu : le geste passe, le bloc est écrit, la fonction n'est pas redemandée", async () => {
+    faux.lesenFehler = SANS_DROIT;
+    await stammdatenLesen();                       // la lecture essuie le refus
+    faux.aufrufe = [];
+    await expect(stammdatenSchreiben(SEIN_GESTE(), { schreiben: schreiber, drole: "mitarbeiter" }))
+      .resolves.not.toBe(false);
+    expect(MEM[STAMMDATEN_KEY].mitarbeiter[1].tel, "sa saisie tient").toBe("0171 2");
+    expect(faux.aufrufe.filter((x) => x.art === "lesen"), "on ne redemande pas").toHaveLength(0);
+    expect(rpcs(), "rien n'est tenté sur les lignes").toHaveLength(0);
+  });
+
+  it("le refus tombe sur l'écriture elle-même : absorbé une fois, le bloc part quand même", async () => {
+    await stammdatenLesen();
+    fichenRechtVergessen();                        // le droit n'a pas encore été essuyé
+    faux.lesenFehler = SANS_DROIT;
+    faux.aufrufe = [];
+    await expect(stammdatenSchreiben(SEIN_GESTE(), { schreiben: schreiber, drole: "mitarbeiter" }))
+      .resolves.not.toBe(false);
+    expect(MEM[STAMMDATEN_KEY].mitarbeiter[1].tel).toBe("0171 2");
+    expect(faux.aufrufe.filter((x) => x.art === "lesen"), "une seule fois").toHaveLength(1);
+  });
+
+  it("le refus tombe sur la pose des lignes : même règle, la saisie n'est pas perdue", async () => {
+    await stammdatenLesen();
+    faux.fehler = SANS_DROIT;                      // `stammdaten_fiche_schreiben` refuse
+    await expect(stammdatenSchreiben(SEIN_GESTE(), { schreiben: schreiber, drole: "mitarbeiter" }))
+      .resolves.not.toBe(false);
+    expect(MEM[STAMMDATEN_KEY].mitarbeiter[1].tel).toBe("0171 2");
+  });
+
+  it("GARDE-FOU ⑧ : une panne qui n'est PAS un refus de droit jette encore, et sans déposer le bloc", async () => {
+    await stammdatenLesen();
+    faux.fehler = { code: "08006", message: "Netz weg" };
+    await expect(stammdatenSchreiben(SEIN_GESTE(), { schreiben: schreiber, drole: "mitarbeiter" }))
+      .rejects.toThrow(/Netz weg/);
+    expect(MEM[STAMMDATEN_KEY].mitarbeiter[1].tel, "la file garde la saisie").toBe("0171 1");
+  });
+});

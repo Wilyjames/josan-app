@@ -53,6 +53,7 @@ import { readFileSync } from "node:fs";
 import { droleListe, DISPO_ALLOW, istAdmin, startAnsicht } from "../lib/roles.js";
 
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+const LIB = readFileSync(new URL("../lib/profil-laden.js", import.meta.url), "utf8");
 
 describe("ROLLEN · garde-fou du banc — la porte est bien celle-là", () => {
   it("les deux lignes mesurées existent encore telles quelles dans App.jsx", () => {
@@ -65,11 +66,19 @@ describe("ROLLEN · garde-fou du banc — la porte est bien celle-là", () => {
     // KEIN_PROFIL (0 vue) au lieu de "master" (le trousseau le plus large,
     // `diagnose` comprise). Les lignes d'avant sont citees en negatif : elles
     // ne doivent pas revenir par megarde.
-    expect(APP).toContain("let start=account.drole||droleList[0]||KEIN_PROFIL;");
-    expect(APP).toContain("if(!droleList.includes(start))start=droleList[0]||KEIN_PROFIL;");
+    // 13.10.2026 — LA RÈGLE A CHANGÉ D'ADRESSE, PAS D'UN MOT. La double
+    // casquette (Dimitri, Nya, Arthur : Disposition UND Mitarbeiter) a fait
+    // descendre le calcul de `start` dans lib/profil-laden.js
+    // (`profilEinstieg`), lisible sans DOM ; App.jsx ne pose plus que son
+    // résultat. Les deux lignes sont citées à leur nouvelle adresse, et les
+    // lignes d'avant restent citées en négatif — dans les DEUX fichiers.
+    expect(LIB).toContain("const start = liste.includes(kontoDrole) ? kontoDrole : (liste[0] || keinProfil);");
+    expect(LIB).toContain('return { ziel: "dispo", drole: start };');
+    expect(APP).toContain("const ein=profilEinstieg({droleList,akte:eigeneFiche,gemerkt:rem,kontoDrole:account.drole,keinProfil:KEIN_PROFIL});");
+    expect(APP).toContain('setSession({role:"dispo",drole:ein.drole});');
     expect(APP).not.toContain('let start=account.drole||droleList[0]||"master";');
     expect(APP).not.toContain('if(!droleList.includes(start))start=droleList[0]||"master";');
-    expect(APP).toContain('setSession({role:"dispo",drole:start});');
+    expect(LIB).not.toContain('|| "master"');
   });
 
   it("SAIN — un compte à un seul profil connu garde exactement ce profil", () => {

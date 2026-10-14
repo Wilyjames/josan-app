@@ -1,0 +1,257 @@
+{
+ "tor": "materialRepository.nichtErhaltenMelden",
+ "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenMelden (src/modules/material/repository.js:2279)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "weekTag": 5,
+  "block": 5,
+  "tag": 5,
+  "baustelle": 5,
+  "artikel": 5,
+  "artikelId": 5,
+  "menge": 5,
+  "person": 5,
+  "eigentum": 5,
+  "firma": 5,
+  "wer": 5,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "mitarbeiter: ma:heute",
+  "master: verlauf",
+  "material: glocke",
+  "statistiker: ma:heute",
+  "material: ma:heute"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|mitarbeiter|passage|materialRepository.nichtErhaltenMelden#kontrolle",
+  "akteur": {
+   "profil": "mitarbeiter",
+   "konto": "p-vt2609-m03"
+  },
+  "eingabe": {
+   "weekTag": "23.11-29.11.26",
+   "block": 0,
+   "tag": 3,
+   "baustelle": "VT2609-B01 Frankfurt",
+   "artikel": "VT2609 Absperrmaterial",
+   "artikelId": "vt2609-art-absperr",
+   "menge": 3,
+   "person": "Camille Perrin",
+   "eigentum": "josan",
+   "firma": null,
+   "wer": "Camille Perrin",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:material"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "mitarbeiter : un signalement « Material nicht erhalten » dans state:material.nichtErhalten (un tiroir propre : aucun mouvement de stock), une tâche pour la Materialverwaltung (materialRepository.nichtErhaltenMelden), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|mitarbeiter|passage|materialRepository.nichtErhaltenMelden#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "weekTag",
+    "block",
+    "tag",
+    "baustelle",
+    "artikel",
+    "artikelId",
+    "menge",
+    "person",
+    "eigentum",
+    "firma",
+    "wer",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "sakra-mappe-material-nicht-erhalten"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.nichtErhaltenMelden#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "weekTag",
+    "block",
+    "tag",
+    "baustelle",
+    "artikel",
+    "artikelId",
+    "menge",
+    "person",
+    "eigentum",
+    "firma",
+    "wer",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "sakra-mappe-material-nicht-erhalten"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|veraltet|materialRepository.nichtErhaltenMelden#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "weekTag",
+    "block",
+    "tag",
+    "baustelle",
+    "artikel",
+    "artikelId",
+    "menge",
+    "person",
+    "eigentum",
+    "firma",
+    "wer",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "sakra-mappe-material-nicht-erhalten"
+   ]
+  },
+  {
+   "id": "2026-11-30|material|recht-entzogen|materialRepository.nichtErhaltenMelden#kontrolle",
+   "profil": "material",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "weekTag",
+    "block",
+    "tag",
+    "baustelle",
+    "artikel",
+    "artikelId",
+    "menge",
+    "person",
+    "eigentum",
+    "firma",
+    "wer",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "sakra-mappe-material-nicht-erhalten"
+   ]
+  },
+  {
+   "id": "2026-12-04|mitarbeiter|ohne-m2|materialRepository.nichtErhaltenMelden#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "weekTag",
+    "block",
+    "tag",
+    "baustelle",
+    "artikel",
+    "artikelId",
+    "menge",
+    "person",
+    "eigentum",
+    "firma",
+    "wer",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "sakra-mappe-material-nicht-erhalten"
+   ]
+  },
+  {
+   "id": "2026-12-14|k10-mitarbeiter-refus-heute-materialrepository-nichterhaltenmelden#deckung",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "material-nicht-angekommen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-12-02|mitarbeiter|material-nicht-erhalten|B07-signal-M04#stoerung",
+   "rezept": {
+    "familie": "material-nicht-erhalten",
+    "schirm": "ma:heute",
+    "schritte": [
+     {
+      "klick": "material-nicht-angekommen"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|material|material-nicht-angekommen de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste ; aucune fiche sous le profil mitarbeiter, celle du profil material est prise",
+    "ankerVorschlag": [
+     "material-nicht-angekommen"
+    ]
+   },
+   "eingabe": {
+    "mitarbeiter": "M04 Oliver Grant",
+    "baustelle": "VT2609-B07 Kaiserslautern",
+    "datum": "2026-12-02",
+    "artikel": "VT2609 Signalmittel",
+    "menge": 2,
+    "eigentum": "Josan",
+    "geste": "Sakra-Mappe › Material › nicht erhalten"
+   }
+  },
+  {
+   "id": "2026-12-02|mitarbeiter|material-nicht-erhalten-wiederholt|B07-signal-M04#stoerung",
+   "rezept": {
+    "familie": "material-nicht-erhalten-wiederholt",
+    "schirm": "ma:material",
+    "schritte": [
+     {
+      "klick": "sakra-mappe-material-oeffnen",
+      "nav": true
+     },
+     {
+      "klick": "sakra-mappe-material-nicht-erhalten"
+     }
+    ],
+    "quelle": "les ancres de la Sakra-Mappe du Mitarbeiter ; l onglet material la porte"
+   },
+   "eingabe": {
+    "mitarbeiter": "M04 Oliver Grant",
+    "baustelle": "VT2609-B07 Kaiserslautern",
+    "datum": "2026-12-02",
+    "artikel": "VT2609 Signalmittel",
+    "menge": 2,
+    "eigentum": "Josan",
+    "geste": "second tap sur le même bouton"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "material",
+   "funktion": "QR-Verfolgung › Journal — « ⚠ Nicht angekommen » (Fehlschlag) & la veille automatique des 14 jours",
+   "input": "Journal → « ⚠ Nicht angekommen » sur une Ausgabe en dépôt sans réponse → relit uebergabeUnterwegsMenge À LA SECONDE DU CLIC (pas au rendu) → frage({e…",
+   "anker": "material-nicht-angekommen",
+   "szenario": "BE|material|material-nicht-angekommen"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "familie": "rz-abschluss-oeffnen",
+  "schirm": "lohnmonat",
+  "braucht": ["grund"],
+  "toren": ["abschlussRepository.oeffnen"],
+  "schritte": [
+    { "warte": "lohn-abschluss-schliessen" },
+    { "klick": "button:has-text(\"Monat wieder öffnen\")" },
+    { "fuelle": ".kf-beleg-row textarea.ta", "wert": "$eingabe.grund" },
+    { "klick": ".kf-beleg-row button:has-text(\"Öffnen\")" }
+  ],
+  "anmerkung": "src/modules/abschluss/components/MonatsAbschluss.jsx:419-433 : bouton « Monat wieder öffnen » (ligne 420-421, sans data-anker, ciblé par son texte — ancre FAKTEN « master-mois-reouvrir » confirmée fausse : ce n'est pas une ancre du code) ouvre un formulaire (textarea `grund`, ligne 429-430) puis le bouton « Öffnen » (ligne 432-433, disabled tant que grund est vide). Même écran et même ancre d'attente que rz-abschluss-schliessen (même composant, panneau Lohn-Monat)."
+}

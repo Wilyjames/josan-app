@@ -61,14 +61,29 @@ import { DROLE_ORDER } from "./roles.js";
  *  maison. Figée pour qu'un appelant ne puisse pas l'allonger en place. */
 export const HARNISCH_PROFILE = Object.freeze(["master", ...DROLE_ORDER]);
 
+/** 14.10.2026 · n°487 — L'IDENTIFIANT DU COMPTE DE RECETTE.
+ *
+ *  Le harnais ne passe par aucune session : il n'a donc pas d'`auth.users.id`
+ *  à reprendre. Sans un identifiant à lui, `glockeWer.kontoId` restait `null`
+ *  sous `?dev=dispo`, et la démo TAISAIT justement les avis `konto:<id>`
+ *  (Q21) qu'on veut pouvoir montrer — une démo muette fait passer un geste
+ *  manquant pour un geste absent du produit.
+ *
+ *  Il est écrit en toutes lettres plutôt qu'en faux uuid : personne ne doit
+ *  pouvoir le confondre avec un compte réel s'il apparaît dans une trace.
+ *  `?kid=` permet d'en jouer deux à la suite (deux destinataires distincts).
+ */
+export const HARNISCH_KONTO_ID = "dev-konto-dispo";
+
 /** Le harnais de recette (`?dev=`, `?demo=`) fabrique un compte SANS session.
  *  Il n'existe donc qu'en développement local. En production, la seule porte
  *  est AuthGate.
  *
  *  @param {string} suche       la chaîne de recherche (`location.search`)
  *  @param {boolean} istEntwicklung  `import.meta.env.DEV`
- *  @returns {{role:string, drole?:string, email?:string, mitarbeiter_id?:string,
- *             __devDemo:true}|null} le compte fabriqué, ou null — aucune porte.
+ *  @returns {{role:string, id?:string, drole?:string, email?:string,
+ *             mitarbeiter_id?:string, __devDemo:true}|null} le compte
+ *           fabriqué, ou null — aucune porte.
  */
 export function harnischKonto(suche, istEntwicklung) {
   if (!istEntwicklung) return null;
@@ -76,8 +91,12 @@ export function harnischKonto(suche, istEntwicklung) {
   try { p = new URLSearchParams(suche || ""); } catch { return null; }
   const wahl = p.get("dev") || p.get("demo");
   if (wahl === "dispo")
-    return { role: "disposition", drole: "master", droles: HARNISCH_PROFILE,
-      email: "master@josan.local", __devDemo: true };
+    // 13.10.2026 — la double casquette (Dimitri, Nya, Arthur) : `mid` relie
+    // aussi le compte de recette Disposition à une fiche, pour jouer la tuile
+    // « ma fiche » de « Profil wählen » sans compte réel. Absent = comme avant.
+    return { role: "disposition", id: p.get("kid") || HARNISCH_KONTO_ID,
+      drole: "master", droles: HARNISCH_PROFILE,
+      email: "master@josan.local", mitarbeiter_id: p.get("mid") || null, __devDemo: true };
   if (wahl === "ma")
     return { role: "mitarbeiter", mitarbeiter_id: p.get("mid") || "", __devDemo: true };
   return null;
