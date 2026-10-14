@@ -8020,7 +8020,7 @@
    "vocabulaire": "nom-du-code"
   }
  },
- "erzeugtAm": "2026-10-14T23:25:14.726Z",
+ "erzeugtAm": "2026-10-14T23:56:23.167Z",
  "gesten": 7283,
  "releve": 2503,
  "noms": 602,
@@ -129628,52 +129628,8 @@
    },
    "ecrans": [
     {
-     "schirm": "buero-kalender",
-     "n": 1,
-     "ohneOrt": 0,
-     "art": "p5",
-     "id": "buero-kalender",
-     "wurzeln": [
-      "src/modules/lohn/components/BueroKalender.jsx"
-     ],
-     "fichiers": [
-      "src/modules/lohn/components/BueroKalender.jsx",
-      "src/modules/gemeinsam/JosanWahl.jsx"
-     ],
-     "ancres": [
-      ".blatt@src/modules/gemeinsam/JosanWahl.jsx:212[ausdruck]",
-      "bk-aktionen@src/modules/lohn/components/BueroKalender.jsx:402",
-      "bk-art-@src/modules/lohn/components/BueroKalender.jsx:282[ausdruck]",
-      "bk-fehler@src/modules/lohn/components/BueroKalender.jsx:309",
-      "bk-fehlt-@src/modules/lohn/components/BueroKalender.jsx:311[ausdruck]",
-      "bk-gitter@src/modules/lohn/components/BueroKalender.jsx:326",
-      "bk-halb@src/modules/lohn/components/BueroKalender.jsx:288",
-      "bk-hinweis-abwesenheit@src/modules/lohn/components/BueroKalender.jsx:400",
-      "bk-hinweis@src/modules/lohn/components/BueroKalender.jsx:403",
-      "bk-kopf@src/modules/lohn/components/BueroKalender.jsx:257",
-      "bk-leer-antraege@src/modules/lohn/components/BueroKalender.jsx:304",
-      "bk-leer-eintraege@src/modules/lohn/components/BueroKalender.jsx:307",
-      "bk-leer-mitarbeiter@src/modules/lohn/components/BueroKalender.jsx:301",
-      "bk-legende@src/modules/lohn/components/BueroKalender.jsx:375",
-      "bk-lg-@src/modules/lohn/components/BueroKalender.jsx:377[ausdruck]",
-      "bk-mitarbeiter@src/modules/lohn/components/BueroKalender.jsx:268",
-      "bk-summe-abwesend@src/modules/lohn/components/BueroKalender.jsx:387",
-      "bk-summe-erfasst@src/modules/lohn/components/BueroKalender.jsx:386",
-      "bk-summe-stunden@src/modules/lohn/components/BueroKalender.jsx:388",
-      "bk-summe-vertrag@src/modules/lohn/components/BueroKalender.jsx:385",
-      "bk-summe@src/modules/lohn/components/BueroKalender.jsx:384",
-      "bk-tag-@src/modules/lohn/components/BueroKalender.jsx:352[ausdruck]",
-      "bk-uebernehmen@src/modules/lohn/components/BueroKalender.jsx:406",
-      "bk-verworfen@src/modules/lohn/components/BueroKalender.jsx:313",
-      "bk-werkzeug@src/modules/lohn/components/BueroKalender.jsx:278",
-      "bk-wochentage@src/modules/lohn/components/BueroKalender.jsx:318",
-      "bk-zuruecknehmen@src/modules/lohn/components/BueroKalender.jsx:294",
-      "bk@src/modules/lohn/components/BueroKalender.jsx:256"
-     ]
-    },
-    {
      "schirm": "lohnauto › buero-kalender",
-     "n": 1,
+     "n": 2,
      "ohneOrt": 0,
      "art": "sicht",
      "id": "lohnauto",
@@ -129779,7 +129735,7 @@
      "tag": "2026-11-26",
      "lot": "v3",
      "profil": "lohn",
-     "schirm": "buero-kalender"
+     "schirm": "lohnauto › buero-kalender"
     },
     {
      "geste": "2026-11-28|lohn|funktion|U-BK-01#v3",
@@ -130129,52 +130085,8 @@
    },
    "ecrans": [
     {
-     "schirm": "buero-kalender",
-     "n": 1,
-     "ohneOrt": 0,
-     "art": "p5",
-     "id": "buero-kalender",
-     "wurzeln": [
-      "src/modules/lohn/components/BueroKalender.jsx"
-     ],
-     "fichiers": [
-      "src/modules/lohn/components/BueroKalender.jsx",
-      "src/modules/gemeinsam/JosanWahl.jsx"
-     ],
-     "ancres": [
-      ".blatt@src/modules/gemeinsam/JosanWahl.jsx:212[ausdruck]",
-      "bk-aktionen@src/modules/lohn/components/BueroKalender.jsx:402",
-      "bk-art-@src/modules/lohn/components/BueroKalender.jsx:282[ausdruck]",
-      "bk-fehler@src/modules/lohn/components/BueroKalender.jsx:309",
-      "bk-fehlt-@src/modules/lohn/components/BueroKalender.jsx:311[ausdruck]",
-      "bk-gitter@src/modules/lohn/components/BueroKalender.jsx:326",
-      "bk-halb@src/modules/lohn/components/BueroKalender.jsx:288",
-      "bk-hinweis-abwesenheit@src/modules/lohn/components/BueroKalender.jsx:400",
-      "bk-hinweis@src/modules/lohn/components/BueroKalender.jsx:403",
-      "bk-kopf@src/modules/lohn/components/BueroKalender.jsx:257",
-      "bk-leer-antraege@src/modules/lohn/components/BueroKalender.jsx:304",
-      "bk-leer-eintraege@src/modules/lohn/components/BueroKalender.jsx:307",
-      "bk-leer-mitarbeiter@src/modules/lohn/components/BueroKalender.jsx:301",
-      "bk-legende@src/modules/lohn/components/BueroKalender.jsx:375",
-      "bk-lg-@src/modules/lohn/components/BueroKalender.jsx:377[ausdruck]",
-      "bk-mitarbeiter@src/modules/lohn/components/BueroKalender.jsx:268",
-      "bk-summe-abwesend@src/modules/lohn/components/BueroKalender.jsx:387",
-      "bk-summe-erfasst@src/modules/lohn/components/BueroKalender.jsx:386",
-      "bk-summe-stunden@src/modules/lohn/components/BueroKalender.jsx:388",
-      "bk-summe-vertrag@src/modules/lohn/components/BueroKalender.jsx:385",
-      "bk-summe@src/modules/lohn/components/BueroKalender.jsx:384",
-      "bk-tag-@src/modules/lohn/components/BueroKalender.jsx:352[ausdruck]",
-      "bk-uebernehmen@src/modules/lohn/components/BueroKalender.jsx:406",
-      "bk-verworfen@src/modules/lohn/components/BueroKalender.jsx:313",
-      "bk-werkzeug@src/modules/lohn/components/BueroKalender.jsx:278",
-      "bk-wochentage@src/modules/lohn/components/BueroKalender.jsx:318",
-      "bk-zuruecknehmen@src/modules/lohn/components/BueroKalender.jsx:294",
-      "bk@src/modules/lohn/components/BueroKalender.jsx:256"
-     ]
-    },
-    {
      "schirm": "lohnauto › buero-kalender",
-     "n": 1,
+     "n": 2,
      "ohneOrt": 0,
      "art": "sicht",
      "id": "lohnauto",
@@ -130280,7 +130192,7 @@
      "tag": "2026-11-26",
      "lot": "v3",
      "profil": "lohn",
-     "schirm": "buero-kalender"
+     "schirm": "lohnauto › buero-kalender"
     },
     {
      "geste": "2026-11-28|lohn|funktion|U-BK-05#v3",
