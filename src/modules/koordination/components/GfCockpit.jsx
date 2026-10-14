@@ -870,7 +870,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
                 et cliquable ». La TUILE ENTIÈRE ouvre la lecture (souris et
                 clavier, `klickbar`), le bouton reste pour dire où cliquer. */}
             {[...letzte.entries()].map(([rolle, b]) => (
-              <div key={rolle} className="kf-item klickbar" {...klickbar(() => lesen(b))}>
+              <div key={rolle} className="kf-item klickbar" {...klickbar(() => lesen(b))} data-anker="chefin-bericht-lesen" data-id={rolle}>
                 <div className="kf-item-h"><b className="kf-item-t">{rolleLabel(rolle)}</b>
                   <span className="grow" /><BerichtChips b={b} /></div>
                 <div className="kf-item-g">{b.titel}</div>

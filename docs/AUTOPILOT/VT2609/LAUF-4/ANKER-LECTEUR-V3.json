@@ -1449,13 +1449,8 @@
    }
   },
   "einsatzleiter-unbest-board-lecture": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'APP NOMME DEJA CETTE ANCRE, ET NE LA POSE NULLE PART. Deux registres de navigation la portent en clair — `ENTSCHEIDUNG_ANKER` (src/lib/entscheidungen.js:876-888), la cible ou une escalade envoie, et `REF_TABELLEN` (src/modules/todo/aufgabe.js:102-120), la piece que cite une tache — mais AUCUN composant ne rend ce nom : il n'est dans aucun des trois releves, ni derriere une table rendue comme `D4_ANKER` ou `BEFEHLE`. Les deux registres disent eux-memes qu'ils n'inventent rien (« les lignes sans ancre n'en recoivent pas une fabriquee — elles valent null »), donc le nom est une DECISION DEJA PRISE par l'app, pas une proposition du lot. Consequence hors de mon lot, a signaler : l'escalade ouvre bien la vue mais ne trouve pas l'ancre, et retombe sur l'ecran entier. Pour la fenetre d'ancres d'app, il n'y a donc rien a choisir : poser CE nom-la. Nomme deux fois : `schicht_unbestaetigt` dans ENTSCHEIDUNG_ANKER (entscheidungen.js:877) et la source `zuweisungen` de REF_TABELLEN (aufgabe.js:117, ziel « unbest »). Et l'ecran cible le confirme : `UnbestaetigtBoard.jsx` ne porte ZERO `data-anker` et ZERO `data-testid` — verifie par comptage. Les 17 citations lisent les lignes de ce tableau.",
-   "poser": {
-    "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "komponente": "UnbestaetigtBoard",
-    "quoi": "la ligne d'une personne non confirmee, son etat, et le compte « n offen »"
-   },
+   "proposition": "resolu",
+   "motif": "L'APP NOMME DEJA CETTE ANCRE, ET NE LA POSE NULLE PART. Deux registres de navigation la portent en clair — `ENTSCHEIDUNG_ANKER` (src/lib/entscheidungen.js:876-888), la cible ou une escalade envoie, et `REF_TABELLEN` (src/modules/todo/aufgabe.js:102-120), la piece que cite une tache — mais AUCUN composant ne rend ce nom : il n'est dans aucun des trois releves, ni derriere une table rendue comme `D4_ANKER` ou `BEFEHLE`. Les deux registres disent eux-memes qu'ils n'inventent rien (« les lignes sans ancre n'en recoivent pas une fabriquee — elles valent null »), donc le nom est une DECISION DEJA PRISE par l'app, pas une proposition du lot. Consequence hors de mon lot, a signaler : l'escalade ouvre bien la vue mais ne trouve pas l'ancre, et retombe sur l'ecran entier. Pour la fenetre d'ancres d'app, il n'y a donc rien a choisir : poser CE nom-la. Nomme deux fois : `schicht_unbestaetigt` dans ENTSCHEIDUNG_ANKER (entscheidungen.js:877) et la source `zuweisungen` de REF_TABELLEN (aufgabe.js:117, ziel « unbest »). Et l'ecran cible le confirme : `UnbestaetigtBoard.jsx` ne porte ZERO `data-anker` et ZERO `data-testid` — verifie par comptage. Les 17 citations lisent les lignes de ce tableau.\n\nPOSÉE LE 14.10, ET LA DÉCISION PASSE DE « À POSER » À « RÉSOLU ». La fenêtre « Ancres d'app » a posé ce nom (commit `ee5c40a3c`, paquet « noms fixes », sur la liste de cette table et la réserve 2 de la coordination). Le nom n'a pas été CHOISI : c'est celui que les deux registres de l'app écrivaient déjà, et il est posé sur l'élément que l'escalade doit MONTRER. Le motif ci-dessus reste vrai au mot près — il dit pourquoi cette ancre devait exister ; ce qui a changé, c'est qu'elle existe. La preuve n'est pas recopiée : `leser-anker.mjs --pruefen` la rejoue sur l'arbre, et elle sort 1 si elle bouge.",
    "nomDejaFixeParLApp": {
     "nom": "einsatzleiter-unbest-board-lecture",
     "registres": [
@@ -1465,6 +1460,14 @@
     "ziel": "unbest"
    },
    "vocabulaire": "fiche",
+   "anker": [
+    "einsatzleiter-unbest-board-lecture"
+   ],
+   "poseePar": {
+    "fenetre": "lauf4-ancres-app",
+    "commit": "ee5c40a3c",
+    "paquet": "noms fixes"
+   },
    "repris": {
     "de": "ANKER-LECTEUR-K7.json",
     "verifie": "les ecrans de ce nom dans v3 se resolvent vers EXACTEMENT les memes cibles que dans woche3/stoerung ; la decision se transporte sans relecture"
@@ -1701,13 +1704,8 @@
    }
   },
   "mitarbeiter-kraftstoff-beleg": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'APP NOMME DEJA CETTE ANCRE, ET NE LA POSE NULLE PART. Deux registres de navigation la portent en clair — `ENTSCHEIDUNG_ANKER` (src/lib/entscheidungen.js:876-888), la cible ou une escalade envoie, et `REF_TABELLEN` (src/modules/todo/aufgabe.js:102-120), la piece que cite une tache — mais AUCUN composant ne rend ce nom : il n'est dans aucun des trois releves, ni derriere une table rendue comme `D4_ANKER` ou `BEFEHLE`. Les deux registres disent eux-memes qu'ils n'inventent rien (« les lignes sans ancre n'en recoivent pas une fabriquee — elles valent null »), donc le nom est une DECISION DEJA PRISE par l'app, pas une proposition du lot. Consequence hors de mon lot, a signaler : l'escalade ouvre bien la vue mais ne trouve pas l'ancre, et retombe sur l'ecran entier. Pour la fenetre d'ancres d'app, il n'y a donc rien a choisir : poser CE nom-la. Nomme deux fois : `beleg_fehlt` (entscheidungen.js:881) et la source `kraftstoff_anfragen` de REF_TABELLEN (aufgabe.js:116). Cote salarie la demande est bien ancree (`ma-antrag-kraftstoff`, App.jsx:21387) mais le BELEG ne l'est pas : toutes les ancres kraftstoff.beleg* (`beleg` :243, `beleg-erinnern` :317, `beleg-pruefung` :81, `beleg-uebernehmen` :165) vivent dans `LeitstandBelege.jsx`, l'ecran du gestionnaire. Le « Tankbeleg fehlt » et les « 41,30 € » que le salarie lit sont sur sa propre carte, sans surface.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MaAntraege / bloc Kraftstoff",
-    "quoi": "la ligne du Tankbeleg du salarie : etat (fehlt / eingereicht / geprueft) et montant"
-   },
+   "proposition": "resolu",
+   "motif": "L'APP NOMME DEJA CETTE ANCRE, ET NE LA POSE NULLE PART. Deux registres de navigation la portent en clair — `ENTSCHEIDUNG_ANKER` (src/lib/entscheidungen.js:876-888), la cible ou une escalade envoie, et `REF_TABELLEN` (src/modules/todo/aufgabe.js:102-120), la piece que cite une tache — mais AUCUN composant ne rend ce nom : il n'est dans aucun des trois releves, ni derriere une table rendue comme `D4_ANKER` ou `BEFEHLE`. Les deux registres disent eux-memes qu'ils n'inventent rien (« les lignes sans ancre n'en recoivent pas une fabriquee — elles valent null »), donc le nom est une DECISION DEJA PRISE par l'app, pas une proposition du lot. Consequence hors de mon lot, a signaler : l'escalade ouvre bien la vue mais ne trouve pas l'ancre, et retombe sur l'ecran entier. Pour la fenetre d'ancres d'app, il n'y a donc rien a choisir : poser CE nom-la. Nomme deux fois : `beleg_fehlt` (entscheidungen.js:881) et la source `kraftstoff_anfragen` de REF_TABELLEN (aufgabe.js:116). Cote salarie la demande est bien ancree (`ma-antrag-kraftstoff`, App.jsx:21387) mais le BELEG ne l'est pas : toutes les ancres kraftstoff.beleg* (`beleg` :243, `beleg-erinnern` :317, `beleg-pruefung` :81, `beleg-uebernehmen` :165) vivent dans `LeitstandBelege.jsx`, l'ecran du gestionnaire. Le « Tankbeleg fehlt » et les « 41,30 € » que le salarie lit sont sur sa propre carte, sans surface.\n\nCORRIGE LE 14.10, meme faute et meme main : j'avais nomme `src/legacy/App.jsx`, qui n'en porte que l'ENTREE (`ma-antrag-kraftstoff`, :21387), trois composants plus haut. La carte qui rend l'etat du Beleg est `MeineAnfragen.jsx:376` (`belegFehlt(a)` sur chaque Anfrage). La encore mon dossier de preuves portait MeineAnfragen.jsx dans l'arbre de `ma:antr` : l'outil suivait bien l'arbre, c'est moi qui me suis arrete a l'entree.\n\nPOSÉE LE 14.10, ET LA DÉCISION PASSE DE « À POSER » À « RÉSOLU ». La fenêtre « Ancres d'app » a posé ce nom (commit `ee5c40a3c`, paquet « noms fixes », sur la liste de cette table et la réserve 2 de la coordination). Le nom n'a pas été CHOISI : c'est celui que les deux registres de l'app écrivaient déjà, et il est posé sur l'élément que l'escalade doit MONTRER. Le motif ci-dessus reste vrai au mot près — il dit pourquoi cette ancre devait exister ; ce qui a changé, c'est qu'elle existe. La preuve n'est pas recopiée : `leser-anker.mjs --pruefen` la rejoue sur l'arbre, et elle sort 1 si elle bouge.",
    "nomDejaFixeParLApp": {
     "nom": "mitarbeiter-kraftstoff-beleg",
     "registres": [
@@ -1717,6 +1715,14 @@
     "ziel": "fuel"
    },
    "vocabulaire": "fiche",
+   "anker": [
+    "mitarbeiter-kraftstoff-beleg"
+   ],
+   "poseePar": {
+    "fenetre": "lauf4-ancres-app",
+    "commit": "ee5c40a3c",
+    "paquet": "noms fixes"
+   },
    "repris": {
     "de": "ANKER-LECTEUR-K7.json",
     "verifie": "les ecrans de ce nom dans v3 se resolvent vers EXACTEMENT les memes cibles que dans woche3/stoerung ; la decision se transporte sans relecture"
@@ -1797,13 +1803,8 @@
    }
   },
   "lnb-rechnung-abgleich": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'APP NOMME DEJA CETTE ANCRE, ET NE LA POSE NULLE PART. Deux registres de navigation la portent en clair — `ENTSCHEIDUNG_ANKER` (src/lib/entscheidungen.js:876-888), la cible ou une escalade envoie, et `REF_TABELLEN` (src/modules/todo/aufgabe.js:102-120), la piece que cite une tache — mais AUCUN composant ne rend ce nom : il n'est dans aucun des trois releves, ni derriere une table rendue comme `D4_ANKER` ou `BEFEHLE`. Les deux registres disent eux-memes qu'ils n'inventent rien (« les lignes sans ancre n'en recoivent pas une fabriquee — elles valent null »), donc le nom est une DECISION DEJA PRISE par l'app, pas une proposition du lot. Consequence hors de mon lot, a signaler : l'escalade ouvre bien la vue mais ne trouve pas l'ancre, et retombe sur l'ecran entier. Pour la fenetre d'ancres d'app, il n'y a donc rien a choisir : poser CE nom-la. Nomme par la source `rechnungen` de REF_TABELLEN (aufgabe.js:114, ziel « ln »). L'ecran ln est tres ancre (93 ancres ln*) et la ligne du Postfach existe (`ln-postfach.zeile`, LnPostfach.jsx:494) avec son geste `ln-postfach.zuordnen` (:602) — mais le RAPPROCHEMENT d'une Rechnung que ce lecteur lit (« RE-VT2609-9003-N1 · 2 600,00 € », « zugeordnet, manuell ») n'a pas la surface que l'app nomme.",
-   "poser": {
-    "datei": "src/modules/ln/components/LnPostfach.jsx",
-    "komponente": "LnPostfach",
-    "quoi": "la ligne de rapprochement d'une Rechnung : numero, montant, etat de la Zuordnung"
-   },
+   "proposition": "resolu",
+   "motif": "L'APP NOMME DEJA CETTE ANCRE, ET NE LA POSE NULLE PART. Deux registres de navigation la portent en clair — `ENTSCHEIDUNG_ANKER` (src/lib/entscheidungen.js:876-888), la cible ou une escalade envoie, et `REF_TABELLEN` (src/modules/todo/aufgabe.js:102-120), la piece que cite une tache — mais AUCUN composant ne rend ce nom : il n'est dans aucun des trois releves, ni derriere une table rendue comme `D4_ANKER` ou `BEFEHLE`. Les deux registres disent eux-memes qu'ils n'inventent rien (« les lignes sans ancre n'en recoivent pas une fabriquee — elles valent null »), donc le nom est une DECISION DEJA PRISE par l'app, pas une proposition du lot. Consequence hors de mon lot, a signaler : l'escalade ouvre bien la vue mais ne trouve pas l'ancre, et retombe sur l'ecran entier. Pour la fenetre d'ancres d'app, il n'y a donc rien a choisir : poser CE nom-la. Nomme par la source `rechnungen` de REF_TABELLEN (aufgabe.js:114, ziel « ln »). L'ecran ln est tres ancre (93 ancres ln*) et la ligne du Postfach existe (`ln-postfach.zeile`, LnPostfach.jsx:494) avec son geste `ln-postfach.zuordnen` (:602) — mais le RAPPROCHEMENT d'une Rechnung que ce lecteur lit (« RE-VT2609-9003-N1 · 2 600,00 € », « zugeordnet, manuell ») n'a pas la surface que l'app nomme.\n\nCORRIGE LE 14.10, sur mesure de la fenetre des ancres, et la faute etait de MA MAIN et non de l'outil : j'avais nomme `LnPostfach.jsx` parce que c'est la racine de l'ecran, alors que le rapprochement d'une Rechnung est rendu par `RechnungAbgleich.jsx` (:167, « Controle de Zuordnung - TROIS modes distincts »). Le « rechnung » de LnPostfach est un CALCUL importe (`postfachRechnen`, postfachLage.js, :89), pas l'ecran. Mon propre dossier de preuves portait pourtant RechnungAbgleich.jsx dans l'arbre de rendu de l'ecran `ln` : l'instrument l'avait vu, j'ai choisi la racine. C'est exactement l'erreur contre laquelle j'avais mis en garde (l'entree au lieu du rendu), commise par moi.\n\nPOSÉE LE 14.10, ET LA DÉCISION PASSE DE « À POSER » À « RÉSOLU ». La fenêtre « Ancres d'app » a posé ce nom (commit `ee5c40a3c`, paquet « noms fixes », sur la liste de cette table et la réserve 2 de la coordination). Le nom n'a pas été CHOISI : c'est celui que les deux registres de l'app écrivaient déjà, et il est posé sur l'élément que l'escalade doit MONTRER. Le motif ci-dessus reste vrai au mot près — il dit pourquoi cette ancre devait exister ; ce qui a changé, c'est qu'elle existe. La preuve n'est pas recopiée : `leser-anker.mjs --pruefen` la rejoue sur l'arbre, et elle sort 1 si elle bouge.",
    "nomDejaFixeParLApp": {
     "nom": "lnb-rechnung-abgleich",
     "registres": [
@@ -1812,6 +1813,14 @@
     "ziel": "ln"
    },
    "vocabulaire": "fiche",
+   "anker": [
+    "lnb-rechnung-abgleich"
+   ],
+   "poseePar": {
+    "fenetre": "lauf4-ancres-app",
+    "commit": "ee5c40a3c",
+    "paquet": "noms fixes"
+   },
    "repris": {
     "de": "ANKER-LECTEUR-K7.json",
     "verifie": "les ecrans de ce nom dans v3 se resolvent vers EXACTEMENT les memes cibles que dans woche3/stoerung ; la decision se transporte sans relecture"
@@ -1913,13 +1922,8 @@
    }
   },
   "verwaltung-unterkunft-vertrag": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'APP NOMME DEJA CETTE ANCRE, ET NE LA POSE NULLE PART. Deux registres de navigation la portent en clair — `ENTSCHEIDUNG_ANKER` (src/lib/entscheidungen.js:876-888), la cible ou une escalade envoie, et `REF_TABELLEN` (src/modules/todo/aufgabe.js:102-120), la piece que cite une tache — mais AUCUN composant ne rend ce nom : il n'est dans aucun des trois releves, ni derriere une table rendue comme `D4_ANKER` ou `BEFEHLE`. Les deux registres disent eux-memes qu'ils n'inventent rien (« les lignes sans ancre n'en recoivent pas une fabriquee — elles valent null »), donc le nom est une DECISION DEJA PRISE par l'app, pas une proposition du lot. Consequence hors de mon lot, a signaler : l'escalade ouvre bien la vue mais ne trouve pas l'ancre, et retombe sur l'ecran entier. Pour la fenetre d'ancres d'app, il n'y a donc rien a choisir : poser CE nom-la. Nomme deux fois : `unterkunft_fehlt` (entscheidungen.js:887) et la source `unterkunft` de REF_TABELLEN (aufgabe.js:109). Le module unterkunft est pourtant l'un des mieux ancres de la maison (110 ancres) : l'onglet est `unterkunft.seg-vertraege` (UnterkunftBereich.jsx:301) et la carte de paiement `unterkunft.haeuser.karte.zahlung`. Ce qui manque est la LIGNE de contrat payee que ce lecteur lit (« VT2609-U01 Mannheim · 2026-12 · bezahlt 800,00 € »).",
-   "poser": {
-    "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
-    "komponente": "onglet vertraege",
-    "quoi": "la ligne d'un contrat : logement, mois, montant paye"
-   },
+   "proposition": "resolu",
+   "motif": "L'APP NOMME DEJA CETTE ANCRE, ET NE LA POSE NULLE PART. Deux registres de navigation la portent en clair — `ENTSCHEIDUNG_ANKER` (src/lib/entscheidungen.js:876-888), la cible ou une escalade envoie, et `REF_TABELLEN` (src/modules/todo/aufgabe.js:102-120), la piece que cite une tache — mais AUCUN composant ne rend ce nom : il n'est dans aucun des trois releves, ni derriere une table rendue comme `D4_ANKER` ou `BEFEHLE`. Les deux registres disent eux-memes qu'ils n'inventent rien (« les lignes sans ancre n'en recoivent pas une fabriquee — elles valent null »), donc le nom est une DECISION DEJA PRISE par l'app, pas une proposition du lot. Consequence hors de mon lot, a signaler : l'escalade ouvre bien la vue mais ne trouve pas l'ancre, et retombe sur l'ecran entier. Pour la fenetre d'ancres d'app, il n'y a donc rien a choisir : poser CE nom-la. Nomme deux fois : `unterkunft_fehlt` (entscheidungen.js:887) et la source `unterkunft` de REF_TABELLEN (aufgabe.js:109). Le module unterkunft est pourtant l'un des mieux ancres de la maison (110 ancres) : l'onglet est `unterkunft.seg-vertraege` (UnterkunftBereich.jsx:301) et la carte de paiement `unterkunft.haeuser.karte.zahlung`. Ce qui manque est la LIGNE de contrat payee que ce lecteur lit (« VT2609-U01 Mannheim · 2026-12 · bezahlt 800,00 € »).\n\nPOSÉE LE 14.10, ET LA DÉCISION PASSE DE « À POSER » À « RÉSOLU ». La fenêtre « Ancres d'app » a posé ce nom (commit `ee5c40a3c`, paquet « noms fixes », sur la liste de cette table et la réserve 2 de la coordination). Le nom n'a pas été CHOISI : c'est celui que les deux registres de l'app écrivaient déjà, et il est posé sur l'élément que l'escalade doit MONTRER. Le motif ci-dessus reste vrai au mot près — il dit pourquoi cette ancre devait exister ; ce qui a changé, c'est qu'elle existe. La preuve n'est pas recopiée : `leser-anker.mjs --pruefen` la rejoue sur l'arbre, et elle sort 1 si elle bouge.",
    "nomDejaFixeParLApp": {
     "nom": "verwaltung-unterkunft-vertrag",
     "registres": [
@@ -1929,6 +1933,14 @@
     "ziel": "unterkunft"
    },
    "vocabulaire": "fiche",
+   "anker": [
+    "verwaltung-unterkunft-vertrag"
+   ],
+   "poseePar": {
+    "fenetre": "lauf4-ancres-app",
+    "commit": "ee5c40a3c",
+    "paquet": "noms fixes"
+   },
    "repris": {
     "de": "ANKER-LECTEUR-K7.json",
     "verifie": "les ecrans de ce nom dans v3 se resolvent vers EXACTEMENT les memes cibles que dans woche3/stoerung ; la decision se transporte sans relecture"
@@ -2344,14 +2356,8 @@
    }
   },
   "teamleiter-aufgabe-statut": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'APP NOMME DEJA CETTE ANCRE, ET NE LA POSE NULLE PART. Deux registres de navigation la portent en clair — `ENTSCHEIDUNG_ANKER` (src/lib/entscheidungen.js:876-888), la cible ou une escalade envoie, et `REF_TABELLEN` (src/modules/todo/aufgabe.js:102-120), la piece que cite une tache — mais AUCUN composant ne rend ce nom : il n'est dans aucun des trois releves, ni derriere une table rendue comme `D4_ANKER` ou `BEFEHLE`. Les deux registres disent eux-memes qu'ils n'inventent rien (« les lignes sans ancre n'en recoivent pas une fabriquee — elles valent null »), donc le nom est une DECISION DEJA PRISE par l'app, pas une proposition du lot. Consequence hors de mon lot, a signaler : l'escalade ouvre bien la vue mais ne trouve pas l'ancre, et retombe sur l'ecran entier. Pour la fenetre d'ancres d'app, il n'y a donc rien a choisir : poser CE nom-la. Nomme par `aufgabe_blockiert` (entscheidungen.js:884). Attention : l'ecran `todos` porte bien `aufgabe-panel-status` (AufgabePanel.jsx:76), mais ce n'est PAS le meme nom et ce lecteur lit aussi sur `todosall`, ou le panneau de taches n'est pas en portee du tout (TeamleiterBereich rend `AlleAufgaben`, :880, dont les seules ancres sont les quatre de `D4_ANKER`). Le nom fixe par l'app vaut pour les deux ecrans.",
-   "poser": {
-    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-    "komponente": "AlleAufgaben",
-    "von": 880,
-    "quoi": "la ligne d'une tache et sa puce d'etat, dans la vue todosall"
-   },
+   "proposition": "resolu",
+   "motif": "L'APP NOMME DEJA CETTE ANCRE, ET NE LA POSE NULLE PART. Deux registres de navigation la portent en clair — `ENTSCHEIDUNG_ANKER` (src/lib/entscheidungen.js:876-888), la cible ou une escalade envoie, et `REF_TABELLEN` (src/modules/todo/aufgabe.js:102-120), la piece que cite une tache — mais AUCUN composant ne rend ce nom : il n'est dans aucun des trois releves, ni derriere une table rendue comme `D4_ANKER` ou `BEFEHLE`. Les deux registres disent eux-memes qu'ils n'inventent rien (« les lignes sans ancre n'en recoivent pas une fabriquee — elles valent null »), donc le nom est une DECISION DEJA PRISE par l'app, pas une proposition du lot. Consequence hors de mon lot, a signaler : l'escalade ouvre bien la vue mais ne trouve pas l'ancre, et retombe sur l'ecran entier. Pour la fenetre d'ancres d'app, il n'y a donc rien a choisir : poser CE nom-la. Nomme par `aufgabe_blockiert` (entscheidungen.js:884). Attention : l'ecran `todos` porte bien `aufgabe-panel-status` (AufgabePanel.jsx:76), mais ce n'est PAS le meme nom et ce lecteur lit aussi sur `todosall`, ou le panneau de taches n'est pas en portee du tout (TeamleiterBereich rend `AlleAufgaben`, :880, dont les seules ancres sont les quatre de `D4_ANKER`). Le nom fixe par l'app vaut pour les deux ecrans.\n\nPOSÉE LE 14.10, ET LA DÉCISION PASSE DE « À POSER » À « RÉSOLU ». La fenêtre « Ancres d'app » a posé ce nom (commit `ee5c40a3c`, paquet « noms fixes », sur la liste de cette table et la réserve 2 de la coordination). Le nom n'a pas été CHOISI : c'est celui que les deux registres de l'app écrivaient déjà, et il est posé sur l'élément que l'escalade doit MONTRER. Le motif ci-dessus reste vrai au mot près — il dit pourquoi cette ancre devait exister ; ce qui a changé, c'est qu'elle existe. La preuve n'est pas recopiée : `leser-anker.mjs --pruefen` la rejoue sur l'arbre, et elle sort 1 si elle bouge.",
    "nomDejaFixeParLApp": {
     "nom": "teamleiter-aufgabe-statut",
     "registres": [
@@ -2360,6 +2366,14 @@
     "ziel": "todos"
    },
    "vocabulaire": "fiche",
+   "anker": [
+    "teamleiter-aufgabe-statut"
+   ],
+   "poseePar": {
+    "fenetre": "lauf4-ancres-app",
+    "commit": "ee5c40a3c",
+    "paquet": "noms fixes"
+   },
    "repris": {
     "de": "ANKER-LECTEUR-K7.json",
     "verifie": "les ecrans de ce nom dans v3 se resolvent vers EXACTEMENT les memes cibles que dans woche3/stoerung ; la decision se transporte sans relecture"
@@ -2476,13 +2490,8 @@
    }
   },
   "verwaltung-dokument-pruefen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'APP NOMME DEJA CETTE ANCRE, ET NE LA POSE NULLE PART. Deux registres de navigation la portent en clair — `ENTSCHEIDUNG_ANKER` (src/lib/entscheidungen.js:876-888), la cible ou une escalade envoie, et `REF_TABELLEN` (src/modules/todo/aufgabe.js:102-120), la piece que cite une tache — mais AUCUN composant ne rend ce nom : il n'est dans aucun des trois releves, ni derriere une table rendue comme `D4_ANKER` ou `BEFEHLE`. Les deux registres disent eux-memes qu'ils n'inventent rien (« les lignes sans ancre n'en recoivent pas une fabriquee — elles valent null »), donc le nom est une DECISION DEJA PRISE par l'app, pas une proposition du lot. Consequence hors de mon lot, a signaler : l'escalade ouvre bien la vue mais ne trouve pas l'ancre, et retombe sur l'ecran entier. Pour la fenetre d'ancres d'app, il n'y a donc rien a choisir : poser CE nom-la. Nomme deux fois dans REF_TABELLEN : sources `dokumente` (aufgabe.js:105) et `ma_dokumente` (:115). L'ecran dokumente ancre bien l'ETAT d'un document (`verwaltung.dokument.status`, VerwaltungBereich.jsx:1255) et son geste (`verwaltung.dokument-geprueft`), mais pas la revue elle-meme sous le nom que l'app cite.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-    "komponente": "onglet dokumente",
-    "quoi": "le bloc de verification d'un document, sous le nom que REF_TABELLEN cite"
-   },
+   "proposition": "resolu",
+   "motif": "L'APP NOMME DEJA CETTE ANCRE, ET NE LA POSE NULLE PART. Deux registres de navigation la portent en clair — `ENTSCHEIDUNG_ANKER` (src/lib/entscheidungen.js:876-888), la cible ou une escalade envoie, et `REF_TABELLEN` (src/modules/todo/aufgabe.js:102-120), la piece que cite une tache — mais AUCUN composant ne rend ce nom : il n'est dans aucun des trois releves, ni derriere une table rendue comme `D4_ANKER` ou `BEFEHLE`. Les deux registres disent eux-memes qu'ils n'inventent rien (« les lignes sans ancre n'en recoivent pas une fabriquee — elles valent null »), donc le nom est une DECISION DEJA PRISE par l'app, pas une proposition du lot. Consequence hors de mon lot, a signaler : l'escalade ouvre bien la vue mais ne trouve pas l'ancre, et retombe sur l'ecran entier. Pour la fenetre d'ancres d'app, il n'y a donc rien a choisir : poser CE nom-la. Nomme deux fois dans REF_TABELLEN : sources `dokumente` (aufgabe.js:105) et `ma_dokumente` (:115). L'ecran dokumente ancre bien l'ETAT d'un document (`verwaltung.dokument.status`, VerwaltungBereich.jsx:1255) et son geste (`verwaltung.dokument-geprueft`), mais pas la revue elle-meme sous le nom que l'app cite.\n\nPOSÉE LE 14.10, ET LA DÉCISION PASSE DE « À POSER » À « RÉSOLU ». La fenêtre « Ancres d'app » a posé ce nom (commit `ee5c40a3c`, paquet « noms fixes », sur la liste de cette table et la réserve 2 de la coordination). Le nom n'a pas été CHOISI : c'est celui que les deux registres de l'app écrivaient déjà, et il est posé sur l'élément que l'escalade doit MONTRER. Le motif ci-dessus reste vrai au mot près — il dit pourquoi cette ancre devait exister ; ce qui a changé, c'est qu'elle existe. La preuve n'est pas recopiée : `leser-anker.mjs --pruefen` la rejoue sur l'arbre, et elle sort 1 si elle bouge.",
    "nomDejaFixeParLApp": {
     "nom": "verwaltung-dokument-pruefen",
     "registres": [
@@ -2492,6 +2501,14 @@
     "ziel": "dokumente"
    },
    "vocabulaire": "fiche",
+   "anker": [
+    "verwaltung-dokument-pruefen"
+   ],
+   "poseePar": {
+    "fenetre": "lauf4-ancres-app",
+    "commit": "ee5c40a3c",
+    "paquet": "noms fixes"
+   },
    "repris": {
     "de": "ANKER-LECTEUR-K7.json",
     "verifie": "les ecrans de ce nom dans v3 se resolvent vers EXACTEMENT les memes cibles que dans woche3/stoerung ; la decision se transporte sans relecture"

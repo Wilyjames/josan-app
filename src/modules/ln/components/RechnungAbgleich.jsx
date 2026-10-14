@@ -164,7 +164,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
     </option>);
 
   return (
-    <div className="ln-mgmt">
+    <div className="ln-mgmt" data-anker="lnb-rechnung-abgleich">
       {/* ---------- Contrôle de Zuordnung — TROIS modes distincts (Wortlaut
           §133 + §139) — TOUT EN HAUT ----
           (1) la Rechnung est TOUJOURS reprise de l'Ausgangstabelle (§90) ;

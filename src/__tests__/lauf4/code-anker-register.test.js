@@ -134,3 +134,44 @@ describe("LAUF 4 · le relevé lit les quatre écritures du joueur", () => {
     expect(ankerPruefen("akte.schirm").quelle).toMatch(/AkteAnsicht\.jsx:\d+$/);
   });
 });
+
+// ============================================================
+//  SIXIÈME ÉCRITURE : UN PROP QUE LE COMPOSANT RENDU TRANSFORME EN ANCRE
+//  (14.10.2026, mesure de la fenêtre des ancres, recomptée ici).
+//
+//  `<GeduldigesFeld ankerName="kasten-adresse" …>` : le composant rend
+//  `"data-anker": ankerName || undefined` (GeduldigesFeld.jsx:114). 34 usages.
+//  Ma regex de prop est `\banker=` — dans `ankerName=` le caractère suivant est
+//  « N », donc elle ne mord pas, et ces 34 ancres sont jouables et invisibles.
+//
+//  LA RÈGLE QUI LES ADMET EST CELLE DU PUSH 18, ÉTENDUE D'UN SEUL CRAN, et elle
+//  ne devine toujours rien : un prop ne compte que si LE COMPOSANT AUQUEL IL EST
+//  PASSÉ le rend en `data-anker`. Au push 18 la preuve était dans le même
+//  fichier ; ici elle est dans le fichier du composant, retrouvé par son nom de
+//  balise. Ce que cela n'admet toujours PAS : `REF_TABELLEN` et les autres
+//  tables gelées, qui ne sont pas des props de composant — la frontière du
+//  push 18 tient.
+// ============================================================
+describe("LAUF 4 · un prop rendu en ancre par le composant qui le reçoit", () => {
+  it("⑩ `ankerName` passé à GeduldigesFeld est une ancre", () => {
+    const r = ankerPruefen("kasten-adresse");
+    expect(r.vorschlag, "« kasten-adresse » est posé par App.jsx:9884 et rendu par GeduldigesFeld.jsx:114").toBeUndefined();
+    expect(r.wie).toBe("prop");
+    expect(r.quelle).toMatch(/^src\/legacy\/App\.jsx:\d+$/);
+  });
+
+  it("⑪ la frontière tient : un prop qu'aucun composant ne rend n'entre pas", () => {
+    // `titel`, `label`, `name` sont passés partout et ne sont jamais rendus en
+    // data-anker : aucun d'eux ne doit faire entrer sa valeur au relevé.
+    const C = codeAnker();
+    for (const faux of ["Prüfen", "Zuweisen", "Speichern"]) expect(C.has(faux), faux).toBe(false);
+  });
+
+  it("⑫ les cinq façons précédentes sont intactes", () => {
+    expect(ankerPruefen("akte.schirm").wie).toBeUndefined();          // attribut littéral
+    expect(ankerPruefen("tutorial.kapitel-hier").wie).toBe("ausdruck");
+    expect(ankerPruefen("nk.geste.schliessen").wie).toBe("prop");     // prop, preuve dans le même fichier
+    expect(ankerPruefen("durchgefuehrt").wie).toBe("geste");
+    expect(ankerPruefen("foto-verschieben-").vorschlag).toBeUndefined(); // data-testid interpolé
+  });
+});

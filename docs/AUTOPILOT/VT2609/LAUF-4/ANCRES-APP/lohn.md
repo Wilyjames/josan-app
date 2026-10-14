@@ -1,5 +1,10 @@
 # Paquet « lohn » — la ligne d'un homme, les réglages, la VMA, le storno d'un Vorschuss
 
+> **CORRIGÉ le 14.10** — les recettes de cette page qui s'arrêtent au clic sont
+> incomplètes : plusieurs boutons ouvrent une boîte `frage` et n'appellent la porte
+> qu'après. Les recettes à jour, porte par porte, et la règle des boîtes :
+> **`01-CORRECTIF-LES-RECETTES-VONT-JUSQU-A-L-ECRITURE.md`**.
+
 Fenêtre « Ancres d'app » (LAUF 4), branche `lauf4-ancres-app`, base `v2-socle` 93e776a0f.
 Posé le 14.10.2026. Fichiers : `src/modules/lohn/components/LohnBereich.jsx`,
 `src/modules/lohn/components/LohnabzuegeTab.jsx`.

@@ -65,6 +65,19 @@ const RE_GESTE = /data-geste="([^"]+)"/g;
 const RE_GESTE_AUSDRUCK = /data-geste=\{([^}]*)\}/g;
 const RE_PROP = /\banker=\{?"([^"]+)"\}?/g;
 const RE_RENDERT_PROP = /data-anker=\{\s*anker\b/;
+// 14.10.2026 — SIXIÈME FAÇON : un prop que le composant RENDU transforme en
+//  ancre. `<GeduldigesFeld ankerName="kasten-adresse" …>` et, dans le composant,
+//  `"data-anker": ankerName || undefined` (GeduldigesFeld.jsx:114) : 34 usages,
+//  tous jouables, tous invisibles ici — `\banker=` ne mord pas sur `ankerName=`,
+//  où le caractère suivant est « N ».
+//  LA RÈGLE EST CELLE DU PUSH 18, ÉTENDUE D'UN SEUL CRAN, et elle ne devine
+//  rien : un prop ne compte que si LE COMPOSANT AUQUEL IL EST PASSÉ le rend. Au
+//  push 18 la preuve était dans le même fichier ; ici elle est dans le fichier
+//  du composant, retrouvé par le nom de la balise qui porte le prop. Ce que cela
+//  n'admet toujours pas : les tables gelées (`REF_TABELLEN`, `D4_ANKER`…), qui
+//  ne sont pas des props de composant — la frontière du push 18 tient.
+const RE_RENDERT_IRGENDEIN_PROP = /(?:data-anker=\{\s*|"data-anker":\s*)([A-Za-z_$][\w$]*)/g;
+const RE_PROP_ALLGEMEIN = /\b([A-Za-z_$][\w$]*)=\{?"([^"]+)"\}?/g;
 const UEBERSPRINGEN = new Set(["node_modules", "__tests__", "__snapshots__"]);
 
 let RELEVE = null;
@@ -92,6 +105,31 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
     treffer.set(name, ort);
     herkunft.set(name, wie);
   };
+  // ① QUI REND QUOI. Un premier passage relève, pour chaque nom de prop, les
+  //    COMPOSANTS qui le transforment en `data-anker`. C'est la preuve que le
+  //    second passage exigera avant d'accepter un prop.
+  const rendertProp = new Map();            // nom de prop -> Set de noms de composant
+  const sammle = (d) => {
+    for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const p = join(d, e.name);
+      if (e.isDirectory()) { if (!UEBERSPRINGEN.has(e.name)) sammle(p); continue; }
+      if (!/\.(jsx?|tsx?)$/.test(e.name)) continue;
+      const text = readFileSync(p, "utf8");
+      RE_RENDERT_IRGENDEIN_PROP.lastIndex = 0;
+      let m;
+      const namen = new Set([e.name.replace(/\.(jsx?|tsx?)$/, "")]);
+      for (const d2 of text.matchAll(/^(?:export\s+)?(?:default\s+)?function\s+([A-Z][A-Za-z0-9_]*)/gm)) namen.add(d2[1]);
+      while ((m = RE_RENDERT_IRGENDEIN_PROP.exec(text))) {
+        const prop = m[1];
+        if (prop === "anker") continue;                 // déjà couvert par la preuve locale du push 18
+        if (!/^anker/i.test(prop)) continue;            // on ne lit que des props qui se NOMMENT ancre
+        if (!rendertProp.has(prop)) rendertProp.set(prop, new Set());
+        for (const n of namen) rendertProp.get(prop).add(n);
+      }
+    }
+  };
+  if (existsSync(wurzel)) sammle(wurzel);
+
   const gehe = (d) => {
     for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       const p = join(d, e.name);
@@ -100,7 +138,7 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
       const text = readFileSync(p, "utf8");
       const zeilen = text.split("\n");
       // ③ n'est lu que si CE fichier prouve le passage par prop.
-      const rendertProp = RE_RENDERT_PROP.test(text);
+      const rendertPropLokal = RE_RENDERT_PROP.test(text);
       // toujours des slashes, jamais le séparateur de l'OS qui régénère (`join`
       // hérite celui de la machine ; un train régénéré sous Windows écrivait des
       // antislash que le même banc, relu sous Linux, refusait de retrouver).
@@ -121,7 +159,23 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
         let ga;
         while ((ga = RE_GESTE_AUSDRUCK.exec(zeilen[i])))
           for (const lit of ga[1].matchAll(/"([^"]+)"/g)) setze(lit[1], ort, "geste");
-        if (!rendertProp) continue;
+        // ② un prop nommé « anker… » que le composant de CETTE balise rend.
+        if (rendertProp.size) {
+          RE_PROP_ALLGEMEIN.lastIndex = 0;
+          let g2;
+          while ((g2 = RE_PROP_ALLGEMEIN.exec(zeilen[i]))) {
+            const komponenten = rendertProp.get(g2[1]);
+            if (!komponenten) continue;
+            // la balise qui porte le prop : le `<Majuscule` le plus proche en
+            // amont, dans cette ligne ou les trois précédentes (une balise JSX
+            // tient rarement sur plus).
+            const vorher = zeilen.slice(Math.max(0, i - 3), i + 1).join("\n").slice(0, -(zeilen[i].length - g2.index));
+            const tags = [...vorher.matchAll(/<([A-Z][A-Za-z0-9_]*)/g)];
+            const tag = tags.length ? tags[tags.length - 1][1] : null;
+            if (tag && komponenten.has(tag)) setze(g2[2], ort, "prop");
+          }
+        }
+        if (!rendertPropLokal) continue;
         RE_PROP.lastIndex = 0;
         let q;
         while ((q = RE_PROP.exec(zeilen[i]))) setze(q[1], ort, "prop");
