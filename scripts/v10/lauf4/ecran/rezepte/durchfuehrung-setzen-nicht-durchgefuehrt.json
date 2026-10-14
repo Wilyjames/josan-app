@@ -1,0 +1,33 @@
+{
+  "familie": "durchfuehrung-setzen-nicht-durchgefuehrt",
+  "schirm": "durchfuehrung",
+  "braucht": [
+    "tag",
+    "name",
+    "datumLabel",
+    "baustelle",
+    "grundId",
+    "notiz"
+  ],
+  "schritte": [
+    {
+      "waehle": ".wp .jw-knopf",
+      "text": "${eingabe.tag}"
+    },
+    {
+      "klick": "[data-anker=\"df.zeile\"]:has-text(\"${eingabe.name}\"):has-text(\"${eingabe.datumLabel}\"):has-text(\"${eingabe.baustelle}\") [data-anker=\"df.nicht-durchgefuehrt\"]"
+    },
+    {
+      "waehle": "[data-anker=\"df.zeile\"]:has-text(\"${eingabe.name}\"):has-text(\"${eingabe.datumLabel}\"):has-text(\"${eingabe.baustelle}\") .kf-lt-form:has(.jw-knopf) .jw-knopf",
+      "wert": "$eingabe.grundId"
+    },
+    {
+      "fuelle": "[data-anker=\"df.zeile\"]:has-text(\"${eingabe.name}\"):has-text(\"${eingabe.datumLabel}\"):has-text(\"${eingabe.baustelle}\") .kf-lt-form:has(.jw-knopf) textarea",
+      "wert": "$eingabe.notiz"
+    },
+    {
+      "klick": "[data-anker=\"df.zeile\"]:has-text(\"${eingabe.name}\"):has-text(\"${eingabe.datumLabel}\"):has-text(\"${eingabe.baustelle}\") .kf-lt-form:has(.jw-knopf) .kf-lt-akt button.bst-ok"
+    }
+  ],
+  "anmerkung": "PRÉ-POSÉ LE 14.10 POUR LE RENDU DE K4, ET INERTE JUSQUE-LÀ. C'est le gabarit que S2 avait rendu au lot W33 et que j'avais RENVOYÉ : il ne couvre qu'une des trois actions de durchfuehrungRepository.setzen, et posé sur la PORTE il aurait cliqué le mauvais bouton pour les deux autres (mesuré : 7 gestes gagnés dont 3 à tort, dont un faux refus). K4 a rendu la famille par variante sur sa branche lauf4-k4-reprise (0f234a4bf, rapport 23, familie par eingabe.status) : les gestes se partagent désormais entre durchfuehrung-setzen-nicht-durchgefuehrt (6), durchfuehrung-setzen-durchgefuehrt (2) et durchfuehrung-setzen-zuruecknehmen (4). Ce gabarit porte donc la PREMIÈRE famille et N'A PLUS DE `toren` : au socle d'aujourd'hui aucun geste ne la nomme, il ne s'applique à rien et ne peut rien casser (mesuré : 0 geste changé) ; le jour où le rendu de K4 est au socle, il prend ses 6 gestes et EUX SEULS (mesuré sur sa branche : +4 jouables, 0 devenu fautif). Ancres relues une par une dans src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx : « df.zeile » l.504, « df.nicht-durchgefuehrt » l.538, le formulaire d'Ausfall l.566-589 (JosanWahl des motifs l.569-572, textarea l.573-575, bouton .bst-ok l.582-586), le sélecteur de semaine .wp .jw-knopf (src/styles.js:19256, JosanWahl.jsx:232). DURCISSEMENT QUE J'AJOUTE AUX PAS DE S2, et c'est pourquoi je ne les reprends pas tels quels : ses trois derniers pas visaient « .kf-lt-form » SANS PORTÉE, or la MÊME ligne porte DEUX .kf-lt-form — celui de l'Ausfall (l.566) et celui de la CORRECTION d'un mois clos (l.551), dont le bouton .bst-ok appelle setze(z, \"durchgefuehrt\") (l.558), soit l'action INVERSE. Les deux états (ausfallFuer l.502, korrFuer l.550) sont indépendants et peuvent être levés ensemble sur la même ligne ; le premier élément visible aurait alors été le mauvais. Les trois pas sont donc portés par la ligne du geste ET par « :has(.jw-knopf) », que seul le formulaire d'Ausfall satisfait. MON DOUTE, NOMMÉ PLUTÔT QUE TU : sur la branche de K4 ce gabarit gagne 4 gestes, dont TROIS attendent un refus. Deux sont des refus VRAIS de la porte (qm|falscher-akteur et einsatzleiter|recht-entzogen portent grundId=\"krank\", le bouton est donc actif, le clic atteint la porte et sa garde refuse avec « Keine Berechtigung … Bereich Durchführung »). LE TROISIÈME EST PLUS FAIBLE QUE CE QU'IL DEMANDE : teamleiter|ohne-g0 porte grundId=\"\" et attend le motif « Grund ist Pflicht », or le bouton est disabled={df.busy || !grundId} (l.582) — le refus serait obtenu parce que le bouton reste ÉTEINT, et non parce que la porte prononce son refus. C'est l'app qui refuse le motif manquant, donc le FAIT que le geste affirme est vrai, mais la PREUVE est celle de l'écran et non celle de la porte. Je le pose quand même, parce que c'est exactement le cas que la maison a tranché dans fehlendeWerte (../rezepte.mjs : « une chaîne vide n'est pas une absence : un contrôle MISSING REASON porte exprès grund: \"\" pour prouver que l'app refuse sans motif »), et je l'écris ici pour qu'un rouge ou un vert sur ce geste se lise contre la bonne preuve."
+}

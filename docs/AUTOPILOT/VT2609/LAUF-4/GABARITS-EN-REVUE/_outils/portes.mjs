@@ -70,7 +70,7 @@ for (const tor of [...portesFenetre].sort()) {
   const ecrite = declarees.has(tor);
   etat.set(tor, { tor, ecrite, familles: declarees.get(tor) || [], dessein: dessein.has(tor),
     fautes: fautes.get(tor) || 0, autresFautes: autres.get(tor) || 0,
-    cause: causeDe.get(tor) || null, groupe: ecrite || dessein.has(tor) ? null : groupeDe(causeDe.get(tor) || "vi") });
+    cause: causeDe.get(tor) || null, groupe: ecrite || dessein.has(tor) || !causeDe.has(tor) ? null : groupeDe(causeDe.get(tor)) });
 }
 const liste = [...etat.values()];
 const ecrites = liste.filter((x) => x.ecrite);
