@@ -73,6 +73,13 @@ Branche : `l4c-anc1` (la seule où ANC1 écrit). Base : `origin/v2-socle` **4f70
 | 15.10.2026 | **FUSION DE LA FENÊTRE 1, qui me cède la branche — et je corrige ce que j'ai écrit à COORD.** La fenêtre 1 (`session_014rTc6kVtxVTy6WBC8uSoj9`) a posé les **13 `anker=`** aux appels, après que **WILFRID lui a attribué** les trois fichiers. J'avais refusé ces trois fichiers faute d'attribution : c'était juste **à ce moment-là**, et ce n'était donc pas une prise unilatérale de sa part. Fusionnée sans conflit de code (conflit sur ma seule page d'état, résolu en gardant les DEUX séries, **aucune ligne jetée**). Arbre fusionné : `verwaltung` + `kraftstoff` + `verlauf` + `koordination` + `todo` + `n467` → **EXIT 0, 2 817 essais** ; `npm run build` **EXIT 0**. |
 | 15.10.2026 | **TROU D'INSTRUMENT MESURÉ, PROPRIÉTAIRE K7 — et c'est UNE LIGNE.** Les 13 `anker=` sont posés et l'app les rend, mais **le relevé ne les voit pas** : `codeAnker()` les donne **ABSENTS** (vérifié un par un, 5 échantillons sur 13), alors que **mes 6 poses de `VerlaufView` y sont toutes** avec leur `fichier:ligne` et `herkunft=attribut`. Cause trouvée dans `scripts/v10/lauf4/code-anker.mjs` : la « sixième façon » du 14.10 suit bien un prop d'un fichier à l'autre, par le nom du composant — **mais elle saute explicitement le prop nommé `anker`** (`if (prop === "anker") continue;`, « déjà couvert par la preuve locale du push 18 »). Or cette preuve locale (voie ③) exige `data-anker={anker}` **dans LE MÊME FICHIER** que le `anker="…"` : c'est précisément ce qu'un composant PARTAGÉ ne peut pas satisfaire, puisque le prop est passé dans le parent et rendu dans l'enfant. **PREUVE PAR L'EXPÉRIENCE, pas par la lecture** : le même montage avec un prop nommé `ankerX` rend `verwaltung-psa-artikel` **RELEVÉ** à `VerwaltungBereich.jsx:2737`, `herkunft=prop` ; renommé `anker`, **ABSENT**. Expérience reverté, arbre propre. |
 
+| 15.10.2026 | **RENDU `BaustellenPostfach.jsx` + `MaterialVerfolgung.jsx` — 15 ancres, 15+/15−, aucune ligne décalée.** `BaustellenPostfach` : `postfach` sur la racine réelle (l.1045), `kraftstoff-postfach-hochladen` (l.513), `kraftstoff-postfach-entfernen` (l.1274). `MaterialVerfolgung` : les **11** noms de K7, plus `…-ablehnen-grund` sur le champ de motif obligatoire que K7 nomme avec le geste. **Vérifié un par un au relevé : 15/15 RELEVÉES** avec leur `fichier:ligne`. Bancs : `material` + `dateien` + `datencenter` + `ln` + `phasec` + `notifications` + `n467` → **EXIT 0, 3 421 essais** ; `npm run build` **EXIT 0**. |
+| 15.10.2026 | **UNE DIGUE M'A PRIS, ET ELLE AVAIT RAISON — la lecture ③, sur le fichier que la doctrine nomme.** Ma pose sur la rangée du journal avait glissé `data-anker` **entre** `key={b.id}` et `className={[…]}` ; `agenten-material-verlauf-storniert-sichtbar.test.jsx:36` exige ces deux-là **d'un seul tenant**. C'est exactement la lecture ③ de la doctrine du 14.10 (« deux attributs voisins → **en fin de balise** »), et elle citait déjà ce banc. Attribut déplacé en fin de balise, après `data-material-key` : **banc vert, ancre toujours relevée** (l.1210), rien retiré au banc. La leçon se retient : la doctrine nommait le fichier, je ne l'ai pas rouvert avant de poser. |
+| 15.10.2026 | **COMPTEUR DU ROUND — 648 citations portées.** `--lots kontrolle` : **263 → 252** noms au tas, **3 244 → 2 626 citations** (618). `--lots v3` : **601 → 589** noms, 3 467 → 3 438 (29). Lot K7 : 89 → 88 noms (1). Les trois `--pruefen` sont à **EXIT 1**, avec **1 + 11 + 12 fautes** qui nomment **exactement mes ancres posées**, une par nom et par lot citant : c'est la re-signature que COORD a déjà commandée à K7, pas un défaut de pose. |
+| 15.10.2026 | **JE ME CORRIGE : `hoch474-*` ne sont pas des ancres, et ma recommandation de 69 entrées de registre était À JETER.** CET l'a dit, je l'ai vérifié moi-même : **3** occurrences dans `src/` hors `diagnose` et hors bancs, **les trois en commentaire**, et les trois les appellent « **recette** » (`styles.js:20667`, `:21011`, `MaChatSchichten.jsx:216`) ; **77** sous la clef `"id"` dans `src/diagnose/*.json` ; **zéro attribut DOM**. Ce sont des **ids de recette d'écran**. Donc : ma mesure « 0 des 69 ne résout » était juste, mais ma CONCLUSION était fausse — il n'y a pas de passerelle manquante, il n'y a rien à résoudre. **Et l'instruction de K7 est bonne** : ce qu'il faut poser est le nom de la VUE (`data-anker="postfach"`, `="verlauf"`), ce que j'ai fait. Ce qui reste vrai et utile : les 69 `hoch474-*` sont comptés dans les « 378 noms à poser » de l'extraction, et ils ne sont pas des noms à poser — le compte réel est plus petit. **Corrigé auprès de COORD, K7, ANC2 et ANC3**, à qui j'avais écrit la mauvaise raison. |
+| 15.10.2026 | **JETON `App.jsx` REÇU ET RENDU AUSSITÔT, SANS L'OUVRIR.** COORD me l'a passé pour `BaustellenPostfach` (:12079, :5955). Mesuré avant de l'ouvrir : **je n'en ai pas besoin.** Des 5 noms de ce fichier, 3 sont posés dans son propre fichier, `hoch474-postfach` est un id de recette servi par `postfach`, et `objekt` (265 cit.) est la dérive de K7 du §2, pas à moi. **`git diff --numstat origin/v2-socle -- src/legacy/App.jsx` : vide — jamais touché par cette branche.** Le jeton est libre pour un autre lot. |
+| 15.10.2026 | **`AufgabeSchirm.jsx` : RIEN À POSER, et c'est une mesure, pas un refus.** Son unique nom (`hoch474-todos`) est un id de recette. Et sa racine n'est pas un élément du DOM : `AufgabeSchirm` rend `<AufgabePanel …>` (l.30), un COMPOSANT — l'ancre de nom de vue devrait aller sur la racine de `AufgabePanel.jsx`, qui n'est ni dans mon paquet ni dans les 53 fichiers de K7 (il porte déjà 31 `data-anker`). **L'un des 7 « partagés » du §① n'a donc rien à poser chez lui.** Je ne touche pas `AufgabePanel.jsx` et je le dis. |
+
 ## DIVERGENCE mesurée : la décision ② lève UNE porte sur deux, et la seconde vit ailleurs
 
 La décision ② dit : « les deux portes de Bericht (`berichtAnlageEntfernen`,
@@ -322,3 +329,38 @@ et un gabarit de CET écrit contre eux serait jugé contre un nom que le relevé
 Écrit directement à K7, comme COORD me l'a dit. **Ce n'est pas un rouge de banc** — aucun
 banc ne rougit — c'est une cécité de compteur, et c'est pire qu'un rouge : elle est
 silencieuse.
+
+## Les 7 partagés du §① — état final de mon paquet
+
+| partagé | ce que j'y ai posé | reste |
+|---|---|---|
+| `RueckwegKnopf.jsx` | moitié composant (prop `anker` + `datenId` rendus à côté de `testId`) | les 8 `anker=` d'appel sont posés (fenêtre 1, `VerwaltungBereich.jsx`) ; **invisibles au relevé** tant que K7 n'a pas retiré l'exclusion `prop === "anker"` |
+| `RevisionKnopf.jsx` | moitié composant | idem, 5 noms, `LeitstandBelege` + `LeitstandRueckzahlungen` |
+| `VerlaufView.jsx` | **6 ancres**, 537 citations | — |
+| `BaustellenPostfach.jsx` | **3 ancres** (`postfach`, `…-hochladen`, `…-entfernen`) | `objekt` (265 cit.) est la dérive de K7 du §2 ; `hoch474-postfach` est un id de recette |
+| `MaterialVerfolgung.jsx` | **12 ancres** (les 11 de K7 + le champ de motif) | — |
+| `MonatsAbschluss.jsx` | **rien : déjà posé par ANC2** (`be5cc1850`) | chez ANC2 : `master-mois-reouvrir` (12 cit.) et `chefin-monat-oeffnen` (2 cit.) à vérifier |
+| `AufgabeSchirm.jsx` | **rien à poser** : son seul nom est un id de recette, et sa racine est un composant (`<AufgabePanel>`) | la racine de `AufgabePanel.jsx`, hors paquet |
+
+**Citations portées par mes poses, en tout** : 533 (`VerlaufView`) + 618 − 533 = 85
+(`BaustellenPostfach` + `MaterialVerfolgung`, côté `kontrolle`) + 29 (`v3`) + 1 (K7) + les
+24 de `einsatzleiter-todos-ziele-bericht` au paquet (c) + les 5 gestes de
+`berichtAnlageNachreichen` au paquet (a). **Mesuré à l'outil, pas estimé.**
+
+## Les citations périmées que j'ai redatées, et le compte
+
+L'avertissement de CET (« 53 % périmées en un jour », « toute porte (iv) doit être redatée
+avant qu'on y touche ») vaut aussi pour l'extraction de K7. Sur **mes seuls fichiers** :
+
+| nom | citation de K7 | ce que la ligne porte vraiment | réel |
+|---|---|---|---|
+| `hoch474-verlauf` | VerlaufView « 155+ » | le helper `gedeckteSchichtenText` | **l.408** (la racine) |
+| `postfach` / `hoch474-postfach` | BaustellenPostfach « 95+ » et « 1-1481 » | le helper `Sec` | **l.1045** (`const body = (`) |
+| `kraftstoff-postfach-hochladen` | BaustellenPostfach « 509+ » | l'`<input>` « Notiz (erklärend) » | **l.513** (le bouton) |
+| `material-qr-scannen` | « le champ qui le suit (l.769) » | un bouton d'onglet | le bouton l.767 seul |
+| `teamleiter-verlauf-richtigstellen` | « l.643 » | le TEXTE du bouton | l.641 (la balise) — **juste** |
+
+**Quatre citations périmées sur les 21 que j'ai ouvertes** — et aucune n'aurait rougi un
+banc : posée à l'aveugle, chacune aurait mis une ancre dans un helper ou sur un onglet, et
+la recette aurait cherché un élément qui ne porte pas le geste. **C'est le genre de faute
+qui ne se voit qu'à l'écran, en phase F.**
