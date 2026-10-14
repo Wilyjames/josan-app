@@ -33,14 +33,22 @@
         {
           "profil": "lohn",
           "schirm": "loehne",
-          "anker": "kondition.stand",
-          "wert": "M08 44,40 € ab 01.12.2026"
+          "anker": "kondition.version",
+          "wert": "44,40 € ab 01.12.2026",
+          "ankerQuelle": "src/modules/lohn/components/KonditionenGueltigAb.jsx:299",
+          "ref": {
+            "maId": "m08"
+          }
         },
         {
           "profil": "lohn",
           "schirm": "loehne",
           "anker": "kondition.version",
-          "wert": "M03 48,00 € ab 01.12.2026"
+          "wert": "48,00 € ab 01.12.2026",
+          "ankerQuelle": "src/modules/lohn/components/KonditionenGueltigAb.jsx:299",
+          "ref": {
+            "maId": "m03"
+          }
         },
         {
           "profil": "gf",
@@ -71,7 +79,8 @@
           "assistent"
         ]
       },
-      "text": "La Lohnbuchhaltung lit le barème daté : les deux versions du 01.12 sont celles du jour"
+      "text": "La Lohnbuchhaltung lit le barème daté : les deux versions du 01.12 sont celles du jour",
+      "offen": "Le taux de novembre de M03 et M08 (45,60 €) est le chiffre du STAGING et du complement du LAUF 3, pas celui du monde que le banc batit : src/__tests__/vt2609/welt/datensatz.json#stagingGrundloehne.je.m03 et .m08 donnent { staging: 45,6 ; sol: 51,6 }, et src/__tests__/vt2609/welt/welt.js:106 pose loehne[id] = { std: m.grundlohn }, donc le SOL. Le sol porte en outre woche3.satzDatiert avec spielt: false : AUCUNE condition datee n'existe au banc avant les gestes du 01.12, et sa variante REBASEE (woche3.satzDatiert.konditionen) donne m03 51,60 puis 54,00 € et m08 51,60 puis 50,40 € au 01.12, soit la meme hausse (+2,40) et la meme baisse (-1,20) a partir du Grundlohn du sol. L'oracle tient les deux lectures : orakel.json#varianteGrundlohnStagingMitErgaenzung nomme explicitement « M03 45,60 puis 48,00 € ; M08 45,60 puis 44,40 € au 01.12 », et orakel.json#varianteSatzDatiert tient la rebasee. Ces gestes sont donc ecrits dans la variante B+ et se lisent faux sur le sol. Quelle variante le LAUF 4 joue est une decision de la coordination, parce qu'elle touche quatre lots : 13 gestes distincts citent un taux de staging (woche3 5, stoerung 4, v3 3, kontrolle 1). Rien n'est rebase ici sans cette decision."
     },
     {
       "id": "2026-12-01|lohn|kondition-doppelklick|M08#stoerung",
@@ -115,7 +124,11 @@
           "profil": "lohn",
           "schirm": "loehne",
           "anker": "kondition.version",
-          "wert": "44,40 € ab 01.12.2026"
+          "wert": "44,40 € ab 01.12.2026",
+          "ankerQuelle": "src/modules/lohn/components/KonditionenGueltigAb.jsx:299",
+          "ref": {
+            "maId": "m08"
+          }
         },
         {
           "profil": "gf",
@@ -232,7 +245,8 @@
         "anker": [
           "kondition.serie"
         ]
-      }
+      },
+      "offen": "Le taux de novembre de M03 et M08 (45,60 €) est le chiffre du STAGING et du complement du LAUF 3, pas celui du monde que le banc batit : src/__tests__/vt2609/welt/datensatz.json#stagingGrundloehne.je.m03 et .m08 donnent { staging: 45,6 ; sol: 51,6 }, et src/__tests__/vt2609/welt/welt.js:106 pose loehne[id] = { std: m.grundlohn }, donc le SOL. Le sol porte en outre woche3.satzDatiert avec spielt: false : AUCUNE condition datee n'existe au banc avant les gestes du 01.12, et sa variante REBASEE (woche3.satzDatiert.konditionen) donne m03 51,60 puis 54,00 € et m08 51,60 puis 50,40 € au 01.12, soit la meme hausse (+2,40) et la meme baisse (-1,20) a partir du Grundlohn du sol. L'oracle tient les deux lectures : orakel.json#varianteGrundlohnStagingMitErgaenzung nomme explicitement « M03 45,60 puis 48,00 € ; M08 45,60 puis 44,40 € au 01.12 », et orakel.json#varianteSatzDatiert tient la rebasee. Ces gestes sont donc ecrits dans la variante B+ et se lisent faux sur le sol. Quelle variante le LAUF 4 joue est une decision de la coordination, parce qu'elle touche quatre lots : 13 gestes distincts citent un taux de staging (woche3 5, stoerung 4, v3 3, kontrolle 1). Rien n'est rebase ici sans cette decision."
     },
     {
       "id": "2026-12-01|statistiker|kondition-november-falscher-akteur|M08#stoerung",
@@ -272,8 +286,12 @@
         {
           "profil": "lohn",
           "schirm": "loehne",
-          "anker": "kondition.stand",
-          "wert": "M08 45,60 € bis 30.11.2026"
+          "anker": "kondition.version",
+          "wert": "45,60 € bis 30.11.2026",
+          "ankerQuelle": "src/modules/lohn/components/KonditionenGueltigAb.jsx:299",
+          "ref": {
+            "maId": "m08"
+          }
         }
       ],
       "kontrollen": [
@@ -310,7 +328,8 @@
           "kondition.speichern"
         ],
         "ankerQuelle": "KonditionenGueltigAb.jsx:271"
-      }
+      },
+      "offen": "Le taux de novembre de M03 et M08 (45,60 €) est le chiffre du STAGING et du complement du LAUF 3, pas celui du monde que le banc batit : src/__tests__/vt2609/welt/datensatz.json#stagingGrundloehne.je.m03 et .m08 donnent { staging: 45,6 ; sol: 51,6 }, et src/__tests__/vt2609/welt/welt.js:106 pose loehne[id] = { std: m.grundlohn }, donc le SOL. Le sol porte en outre woche3.satzDatiert avec spielt: false : AUCUNE condition datee n'existe au banc avant les gestes du 01.12, et sa variante REBASEE (woche3.satzDatiert.konditionen) donne m03 51,60 puis 54,00 € et m08 51,60 puis 50,40 € au 01.12, soit la meme hausse (+2,40) et la meme baisse (-1,20) a partir du Grundlohn du sol. L'oracle tient les deux lectures : orakel.json#varianteGrundlohnStagingMitErgaenzung nomme explicitement « M03 45,60 puis 48,00 € ; M08 45,60 puis 44,40 € au 01.12 », et orakel.json#varianteSatzDatiert tient la rebasee. Ces gestes sont donc ecrits dans la variante B+ et se lisent faux sur le sol. Quelle variante le LAUF 4 joue est une decision de la coordination, parce qu'elle touche quatre lots : 13 gestes distincts citent un taux de staging (woche3 5, stoerung 4, v3 3, kontrolle 1). Rien n'est rebase ici sans cette decision."
     },
     {
       "id": "2026-12-01|statistiker|rentabilitaet-lesen|B03-B01#stoerung",
@@ -571,7 +590,8 @@
           "assistent"
         ]
       },
-      "text": "Novembre garde l'ancien taux, décembre prend le nouveau : la coupe tombe au bon jour"
+      "text": "Novembre garde l'ancien taux, décembre prend le nouveau : la coupe tombe au bon jour",
+      "offen": "Le taux de novembre de M03 et M08 (45,60 €) est le chiffre du STAGING et du complement du LAUF 3, pas celui du monde que le banc batit : src/__tests__/vt2609/welt/datensatz.json#stagingGrundloehne.je.m03 et .m08 donnent { staging: 45,6 ; sol: 51,6 }, et src/__tests__/vt2609/welt/welt.js:106 pose loehne[id] = { std: m.grundlohn }, donc le SOL. Le sol porte en outre woche3.satzDatiert avec spielt: false : AUCUNE condition datee n'existe au banc avant les gestes du 01.12, et sa variante REBASEE (woche3.satzDatiert.konditionen) donne m03 51,60 puis 54,00 € et m08 51,60 puis 50,40 € au 01.12, soit la meme hausse (+2,40) et la meme baisse (-1,20) a partir du Grundlohn du sol. L'oracle tient les deux lectures : orakel.json#varianteGrundlohnStagingMitErgaenzung nomme explicitement « M03 45,60 puis 48,00 € ; M08 45,60 puis 44,40 € au 01.12 », et orakel.json#varianteSatzDatiert tient la rebasee. Ces gestes sont donc ecrits dans la variante B+ et se lisent faux sur le sol. Quelle variante le LAUF 4 joue est une decision de la coordination, parce qu'elle touche quatre lots : 13 gestes distincts citent un taux de staging (woche3 5, stoerung 4, v3 3, kontrolle 1). Rien n'est rebase ici sans cette decision."
     }
   ]
 }

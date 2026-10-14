@@ -23,6 +23,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { liesDrehbuch, DREHBUCH_DIR, PROFILE, RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { torOrtPruefen, signierteNamen } from "../../../scripts/v10/lauf4/torort.mjs";
+import { codeAnker, ankerHerkunft, ankerPruefen } from "../../../scripts/v10/lauf4/code-anker.mjs";
 
 const WOCHE3_TAGE = ["2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16"];
 const WERKTAGE_WOCHE3 = ["2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16"];
@@ -306,5 +307,58 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
     const zitate = GESTEN.filter((g) => g.erwartet && typeof g.erwartet.motif === "string" && g.erwartet.motif.includes("—"));
     expect(zitate.length).toBeGreaterThan(0);
     for (const g of zitate) expect(g.erwartet.motifQuelle, g.id).toMatch(/\.js:\d+/);
+  });
+
+  it("⑭ une ancre posée en prop est une ancre : le relevé lit les trois façons, et refuse la quatrième sans preuve", () => {
+    // 13.10.2026 — POURQUOI CE BANC EXISTE. Mon relevé ne lisait que l'attribut
+    // littéral `data-anker="…"`. La maison en rend deux autres, et ce sont de
+    // vraies ancres du DOM : un littéral DANS l'expression, et le prop `anker`
+    // passé à un composant qui le rend. Une ancre que la regex ne voit pas était
+    // déclarée « vocabulaire des fiches », et la doctrine du module l'aurait
+    // poussée sous `rezept.ankerVorschlag` : une VRAIE ancre dégradée en
+    // proposition, un geste jouable déclaré injouable. Ce banc fixe les trois
+    // façons ET la frontière, parce que la frontière est ce qui rend la
+    // troisième sûre.
+    const H = ankerHerkunft();
+    const par = {};
+    for (const w of H.values()) par[w] = (par[w] || 0) + 1;
+    expect(Object.keys(par).sort()).toEqual(["attribut", "ausdruck", "prop"]);
+    for (const w of ["attribut", "ausdruck", "prop"]) expect(par[w], w).toBeGreaterThan(0);
+    expect(codeAnker().size).toBe(H.size);
+
+    // ① l'attribut littéral : la façon par défaut, qui ne nomme pas sa façon
+    const a = ankerPruefen("kondition.version");
+    expect(a.anker).toEqual(["kondition.version"]);
+    expect(a.quelle).toMatch(/KonditionenGueltigAb\.jsx:\d+$/);
+    expect(a.wie).toBeUndefined();
+
+    // ② le littéral DANS l'expression (TutorialStart.jsx : un ternaire)
+    const b = ankerPruefen("tutorial.kapitel");
+    expect(b.anker).toEqual(["tutorial.kapitel"]);
+    expect(b.wie).toBe("ausdruck");
+
+    // ③ le prop rendu DANS LE MÊME FICHIER : `<Geste anker="nk.geste.schliessen">`
+    //    et `data-anker={anker}` douze lignes plus haut (NkRegister.jsx:115)
+    const c = ankerPruefen("nk.geste.schliessen");
+    expect(c.anker).toEqual(["nk.geste.schliessen"]);
+    expect(c.wie).toBe("prop");
+    expect(c.quelle).toMatch(/NkRegister\.jsx:\d+$/);
+
+    // LA FRONTIÈRE, et c'est elle qui rend ③ sûr : une table gelée dans un AUTRE
+    // fichier que son rendu n'est pas lue. `aufgabe-panel-pruefen` est une vraie
+    // ancre (BEFEHLE, src/modules/todo/aufgabe.js, rendue par
+    // `data-anker={b.anker}` dans AufgabePanel.jsx) et le relevé ne la voit pas :
+    // suivre les imports admettrait du même coup `REF_TABELLEN`, du même
+    // fichier, dont les `anker` nomment les FICHES et non le DOM. Le motif dit
+    // donc l'ignorance au lieu de la combler, et ce banc l'exige.
+    const d = ankerPruefen("aufgabe-panel-pruefen");
+    expect(d.anker).toBeUndefined();
+    expect(d.grund).toContain("table gelée dans un autre fichier");
+    // le motif OFFRE les deux possibilités au lieu d'en CONCLURE une : il disait
+    // « c'est le vocabulaire des fiches », une conclusion que le relevé ne porte pas.
+    expect(d.grund).toMatch(/soit c'est le vocabulaire des fiches, soit/);
+    expect(d.grund).toContain("ce que ce relevé ne lit pas");
+    // et une ancre franchement inventée reste refusée
+    expect(ankerPruefen("ancre-qui-n-existe-nulle-part").anker).toBeUndefined();
   });
 });
