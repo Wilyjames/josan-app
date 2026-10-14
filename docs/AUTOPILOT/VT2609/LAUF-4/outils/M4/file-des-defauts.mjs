@@ -73,6 +73,26 @@ export function defautDe(c, o) {
   // Les contrôles joués sur un geste que la porte a REFUSÉ : rien n'a été
   // écrit, donc le contrôle juge le vide. Deux exceptions nommées, qui ne
   // sont pas du vide et se rangent ailleurs.
+  // GOOD ACTOR POSE L'INVERSE DE WRONG ACTOR, et les deux règles ci-dessous le
+  // lui doivent. Le registre nomme un BON ACTEUR, et il doit être ACCEPTÉ : le
+  // contrôle échoue donc, par construction, sur un geste REFUSÉ. « Un contrôle
+  // en échec sur un refus juge le vide » vaut pour ceux qui cherchent CE QUI A
+  // ÉTÉ ÉCRIT (AUDIT, NOTIFICATION, CLOSED MONTH, IDEMPOTENCE) ; GOOD ACTOR
+  // regarde SI LE GESTE A ÉTÉ ACCEPTÉ — le refus n'est pas l'absence de sa
+  // mesure, c'est SA mesure. Le ranger en D-CONTROLE-SUR-REFUS l'enterrait.
+  // (Instruit le 14.10.2026 sur demande de la coordination, fenêtre …Nt2EGb.)
+  if (c.typ === 'KONTROLLE' && c.fam === 'GOOD ACTOR' && c.verdict === 'FAIL')
+    return (/ohne Rolle/.test(m) || !/Keine Berechtigung: Rolle/.test(m))
+      ? 'D-GOOD-ACTOR-SANS-ROLE' : 'D-REGISTRE-BON-ACTEUR';
+
+  // STALE VERSION/CAS : 189 causes, ZÉRO FAIL. La famille entière est hors
+  // d'atteinte du banc, et c'est la SOURCE qui le dit : le refus de collision
+  // vit derrière `if(!DEMO && istTeamModus() && …)` (src/lib/storage.js:679, la
+  // ligne que le contrôle cite est la 691) et le bac à sable pose
+  // `setDemo(true)` (banc/sandkasten.mjs:69). Ce n'est pas un défaut : c'est un
+  // TROU DE COUVERTURE, et le confondre avec « injouable » le ferait disparaître.
+  if (c.typ === 'KONTROLLE' && c.fam === 'STALE VERSION/CAS') return 'D-STALE-VERSION-HORS-BANC';
+
   if (c.typ === 'KONTROLLE' && c.verdict !== 'FAIL') return 'D-CONTROLE-INJOUABLE';
   if (c.typ === 'KONTROLLE' && !c.accepte) {
     const mes = c.mesure || {};
@@ -198,6 +218,9 @@ export const DEFAUTS = {
   'D-DREHBUCH-RECHT-ENTZOGEN': { classe: 'DB', chez: 'écrivain des jours kontrolle', quoi: 'le geste |recht-entzogen| attend le refus d un droit que seul son propre contrôle retire : erwartet.ergebnis doit être « ok »' },
   'D-MOTIF-DE-REFUS':     { classe: 'DB', chez: 'écrivain du jour',          quoi: 'la porte a refusé, mais pas pour le motif que le geste nomme (porte non exposée : le motif de l app est à relire contre le geste)' },
   'D-CONTROLE-SUR-REFUS': { classe: 'C',  chez: 'K2 · pruefer.mjs',          quoi: 'un contrôle rendu FAIL sur un geste que la porte a REFUSÉ : rien n a été écrit, il juge le vide. La clause existe déjà pour GOOD ACTOR (l.259) et manque aux autres' },
+  'D-GOOD-ACTOR-SANS-ROLE': { classe: 'C', chez: 'K2 · objet-exposition.mjs', quoi: 'la porte juge le role de son ARGUMENT (darfSchreiben(d, clean(rolle))) et l appel n en portait pas : clean(undefined) rend "" et le refus NOMME le profil qui vient de jouer. Quatre portes de projekte l ecrivent : « (ohne Rolle) »' },
+  'D-REGISTRE-BON-ACTEUR': { classe: 'C', chez: 'K4 · le registre',          quoi: 'le registre a deduit le BON ACTEUR du module ou vit la porte, pas du domaine que sa garde juge (carte `je` appliquee) : la matrice confirme le refus. Deux cas portent en plus une question de fond, pour Wilfrid' },
+  'D-STALE-VERSION-HORS-BANC': { classe: 'TROU', chez: 'K9 a l ecran · K2 · K12 au Gate Sweep', quoi: 'la garde de collision vit derriere if(!DEMO && istTeamModus()) (storage.js:679) et le banc pose setDemo(true) (sandkasten.mjs:69) : elle ne peut JAMAIS etre atteinte. 189 controles, 0 mesure. Trou de couverture, jamais vert ni rouge' },
   'D-AUDIT-FUSION':       { classe: 'C',  chez: 'K4 · le registre',          quoi: 'writeWeekZusammengefuehrt ne trace que la FUSION, pas la pose : le registre devrait dire INJOUABLE, il dit « gruen »' },
   'D-MONDE-SANS-LA-LIGNE':{ classe: 'M',  chez: 'K3 · K2',                   quoi: 'la ligne que la lecture cherche n est pas dans le monde (0 ligne, semaine absente, Schicht absente)' },
   'D-AUDIT-LIBELLE':      { classe: 'C',  chez: 'K2 · pruefer.mjs',          quoi: 'le contrôle compare un libellé de compte à un nom de personne : c est le même homme' },

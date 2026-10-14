@@ -242,7 +242,9 @@ sans cause isolée ; ils ont maintenant leur porte et leur propriétaire. **28 d
 |---|---|---|---|
 | **`D-APPEL-PAR-OBJET`** | **544** | **K2** · `aufrufer.mjs` | une porte **EXPOSÉE** (sa DÉCLARATION prend 2 arguments ou plus) appelée avec un objet unique : le refus — ou le vert — vient de la **forme de l'appel**, pas du corps de la porte. **Mesure de K8, pas de M4** : `scripts/v10/lauf4/banc/objet-exposition.mjs`, relancé tel quel sur ma tête, 189 portes exposées, sortie figée dans `outils/M4/portes-exposees-K8.json`. K8 avertit, et je le suis : `modus: "objet"` **seul ne prouve rien** — une porte qui prend UN objet y tombe à bon droit, et elles sont 1 980. |
 | **`D-LECTURE-NEGATION`** | **300** | **K2** · `leser.mjs:312-353` | une attente de lecture **NÉGATIVE** (« aucun avis de ce geste », 235 fois ; « l'état d'avant le passage », 35) est cherchée **comme un état à trouver** : `zeileSuchen` découpe l'attente en mots et exige que chaque mot soit dans la ligne. Une absence ne peut donc **jamais** être satisfaite. Le lecteur doit juger l'absence comme une absence. |
-| **`D-CONTROLE-SUR-REFUS`** | **169** | **K2** · `pruefer.mjs` | un contrôle rendu **FAIL** sur un geste que la porte a **REFUSÉ**. Un refus n'écrit rien : le contrôle juge le vide. **Mesuré sur les 2 825 contrôles non-PASS portés par un geste refusé — les 169 FAIL et les 2 656 `NICHT_SPIELBAR` ensemble : 0 ligne au journal, 0 avis parti, 0 monde bougé.** La clause existe **déjà** pour GOOD ACTOR (`pruefer.mjs:259`) et manque aux autres. |
+| **`D-CONTROLE-SUR-REFUS`** | **153** | **K2** · `pruefer.mjs` | un contrôle rendu **FAIL** sur un geste que la porte a **REFUSÉ**. Un refus n'écrit rien : le contrôle juge le vide. **Mesuré sur les contrôles non-PASS portés par un geste refusé : 0 ligne au journal, 0 avis parti, 0 monde bougé.** La clause existe **déjà** pour GOOD ACTOR (`pruefer.mjs:259`) et manque aux autres. **169 au push précédent : 16 en sont sortis — voir `D-GOOD-ACTOR-SANS-ROLE` et `D-REGISTRE-BON-ACTEUR`, et la réserve ci-dessous.** |
+| **`D-GOOD-ACTOR-SANS-ROLE`** | **9** | **K2** · `objet-exposition.mjs` | la porte juge le rôle de son **ARGUMENT** — `darfSchreiben("material", clean(rolle), …)` (`material/repository.js:156`), `darfSchreiben("fuhrpark", clean(rolle), …)` (`fuhrpark/repository.js:1208`) — et l'appel n'en portait pas. `clean(undefined)` rend `""`, et le refus **NOMME le profil qui vient de jouer** : « Nur die Materialverwaltung darf… » sous le profil `material`. D'où une apparence de contradiction qui n'est qu'un appel à vide. **Quatre portes de `projekte` l'écrivent elles-mêmes : « (ohne Rolle) ».** |
+| **`D-REGISTRE-BON-ACTEUR`** | **7** | **K4** · le registre | le registre a déduit le **BON ACTEUR** du **module où vit la porte**, pas du **domaine que sa garde juge**, carte `je` appliquée — et la matrice confirme le refus. `kanalRepository.senden` vit dans `modules/ln/` et reçoit `lnb` ; sa garde juge `sakra` (standard : master, chefin, teamleiter, einsatzleiter). **Même racine que `D-TORBEREICH` : le banc et le registre DEVINENT un domaine au lieu de le lire.** Deux des sept portent en plus une question de fond, pour Wilfrid. |
 | **`D-LANGUE-D-ECRAN`** | **157** | **K2** · `aufrufer.mjs` | le banc appelle `sonstigeAntraegeRepository.checkinBuchen` en langue d'écran : sa clef d'idempotence n'arrive jamais. **L'app est innocente** (`RAPPORTS/M4-DOUBLE-CLICK.md` ③). |
 | **`D-AUDIT-FUSION`** | **145** | **K4** · le registre | `planungRepository.writeWeekZusammengefuehrt` ne trace que la **FUSION**, pas la pose. Le registre a le mot exact — **INJOUABLE** — et dit « gruen ». **62 % de la famille AUDIT.** |
 | **`D-AUDIT-LIBELLE`** | **78** | **K2** · `pruefer.mjs` | le contrôle compare un **libellé de compte** à un **nom de personne** : c'est le même homme, et l'app a raison. |
@@ -252,6 +254,50 @@ sans cause isolée ; ils ont maintenant leur porte et leur propriétaire. **28 d
 | **`D-ECRAN-NON-RENDU`** | **25** | **K9** · phase écran | l'écran n'est pas rendu en balisage au banc : la lecture ne se juge pas ici. |
 | **`D-REGISTRE-N0`** | **4** | **K4** · le registre | le registre affirme **N0** (aucun avis) et des avis partent : c'est le registre qui se trompe (`RAPPORTS/M4-NOTIFICATION.md` ①). |
 | **`D-NOTIF-ERWARTET`** | **1** | **K2** · `pruefer.mjs:526` | le contrôle lit l'issue **attendue** et non l'**obtenue** : il appelle « un refus » une acceptation. |
+
+### LA RÉSERVE SUR `D-CONTROLE-SUR-REFUS`, ET ELLE SAUVE 16 CONSTATS
+
+**La correction demandée à K2 ci-dessus — rendre NICHT_SPIELBAR tout contrôle
+joué sur un geste refusé — NE DOIT PAS s'appliquer à GOOD ACTOR en bloc.**
+Appliquée telle quelle, elle enterrait 16 constats, et c'est exactement ce que
+cette file faisait jusqu'à ce push.
+
+**GOOD ACTOR pose l'INVERSE de WRONG ACTOR** : WRONG ACTOR demande qu'un MAUVAIS
+acteur soit refusé ; GOOD ACTOR demande que le **BON acteur — celui que le
+registre nomme — soit ACCEPTÉ**. Il échoue donc, **par construction**, sur un
+geste refusé : 16 FAIL sur refus, 0 sur accepté. Pour lui, le refus n'est pas
+l'absence de sa mesure, **c'est sa mesure**.
+
+**ET LA CLAUSE DE `pruefer.mjs:259` EST LA BONNE FORME À COPIER — pas une forme
+à élargir.** Elle s'abstient quand le refus **ne parle pas de droits**
+(« Titel ist Pflicht », « Aufgabe nicht gefunden ») et rend FAIL quand il en
+parle. C'est pour cela que GOOD ACTOR porte **435 abstentions ET 16 FAIL**. Les
+huit autres contrôles doivent recevoir **cette clause-là, celle qui regarde le
+MOTIF du refus**, et non une abstention aveugle sur tout refus.
+
+### LES DEUX QUESTIONS DE FOND DE `D-REGISTRE-BON-ACTEUR`, QUE JE NE TRANCHE PAS
+
+Corriger le registre les ferait disparaître sans qu'elles aient été posées. Les
+sept refus sont confirmés par la matrice sur le domaine effectif ; deux d'entre
+eux décrivent un métier, pas un défaut d'outil :
+
+| profil | porte | domaine que la garde juge | la matrice |
+|---|---|---|---|
+| `qm` | `nichtkonformitaetenRepository.schliessen` (`lib/audit/nichtkonformitaeten.js:807`) | **`nichtkonformitaet_abschluss`** (carte `je`, l.886) | standard : master, chefin, teamleiter — **pas `qm`** |
+| `einsatzleiter` | `nichtkonformitaetenRepository.sofortmassnahme` (`lib/audit/nichtkonformitaeten.js:518`) | `nichtkonformitaet` | standard : master, chefin, teamleiter, **qm** |
+| `lnb` ×3 | `kanalRepository.senden` (`modules/ln/kanalRepository.js:34`) | `sakra` | master, chefin, teamleiter, einsatzleiter |
+| `lnb` | `klaerungRepository.antworten` (`modules/ln/klaerung.js:106`) | **`durchfuehrung`** (carte `je`) | master, chefin, einsatzleiter, teamleiter, lohn |
+| `unterkunft` | `distanzRepository.setzen` (`modules/einsatzsteuerung/repository.js:230`) | `plan` — et le fichier porte **trois** `torWache(…)`, donc aussi `D-TORBEREICH` | master, chefin, teamleiter, einsatzleiter |
+
+1. **Le Qualitätsmanagement peut ÉVALUER une non-conformité mais pas la CLORE.**
+   La carte `je` distingue trois domaines pour un seul registre : elle a l'air
+   **délibérée**, et la séparation évaluateur / clôturant est une règle d'audit
+   classique. **Ma recommandation : c'est voulu, et c'est le REGISTRE qui se
+   trompe en nommant `qm` bon acteur de `schliessen`.**
+2. **L'Einsatzleitung ne peut pas poser une Sofortmaßnahme.** Une mesure
+   immédiate est le geste de celui qui est sur le chantier. **Ma recommandation :
+   ici c'est la MATRICE qui mérite la question.** Elle n'est pas de mon lot, et
+   je ne la tranche pas. **Pour Wilfrid, par la coordination.**
 
 ### ET LE VERROU TIENT — on sait maintenant POURQUOI
 
@@ -330,6 +376,68 @@ avec une autre cause du même geste.
 
 ---
 
+## TROU. **STALE VERSION/CAS** — 189 causes, **ZÉRO FAIL** — ni défaut, ni bruit : une absence de mesure
+
+### `D-STALE-VERSION-HORS-BANC` — 189 causes — **chez K9, K2 et K12**
+
+**Les 189 causes sont NICHT_SPIELBAR. Pas une seule n'est FAIL.** La famille
+entière n'a jamais rien éprouvé — et ce n'est pas une faute du banc : **c'est la
+source qui l'explique, et je l'ai lue.**
+
+Le refus de collision vit derrière une double condition :
+
+```js
+// src/lib/storage.js:679  (la ligne que le contrôle cite est la 691)
+if(!DEMO && istTeamModus() && nachKollision.has(key) && !versionen.has(key)){
+  …
+  const k=new Error("Kollision (veraltet): "+key); k.kollision=true; throw k; }
+```
+
+Et le bac à sable du banc pose, à son ouverture :
+
+```js
+// scripts/v10/lauf4/banc/sandkasten.mjs:69
+setDemo(true);
+```
+
+**`DEMO` est vrai au banc, donc `!DEMO` est faux : la garde ne peut JAMAIS être
+atteinte.** Le contrôle le dit avec les mots justes — « la seconde écriture
+passe : en MEM la version du magasin est inerte (storage.js:691), l'essai se
+juge à l'écran » — et il a raison de s'abstenir plutôt que de rougir.
+
+| | |
+|---|---|
+| contrôles STALE VERSION joués | **189** |
+| contrôles qui ont éprouvé quelque chose | **0** |
+| défauts de collision trouvés dans la campagne | **0 — parce qu'aucun n'a été cherché** |
+
+**LA GARDE DE CONCURRENCE DE L'APPLICATION EST AUJOURD'HUI SANS AUCUNE
+COUVERTURE AU BANC**, et un zéro né de l'absence de mesure ne se lit pas comme un
+zéro né de la mesure. K2 l'avait déjà écrit du passage précédent
+(`banc/pruefer.mjs:210-212` : « 217 échecs sur 217 étaient "la PREMIÈRE écriture
+est refusée". Pas un seul défaut de collision »). Le nouveau passage a remplacé
+**217 faux rouges par 189 abstentions justes** : c'est un progrès de
+l'instrument, et **toujours pas une mesure de l'app.**
+
+**POURQUOI CETTE FAMILLE A SA PROPRE CLASSE, et n'est pas rangée en
+`D-CONTROLE-INJOUABLE`** : « injouable » se lit « il n'y avait rien à éprouver
+ici ». Or ici il y avait tout à éprouver, et c'est le MONDE du banc qui
+l'interdit. Confondre les deux, c'est perdre la seule trace de ce trou.
+
+**OÙ ELLE SE MESURERA, ET PAR QUI :**
+- **K9 — à l'écran, en mode équipe.** C'est le seul endroit où `!DEMO &&
+  istTeamModus()` est vrai. Les 189 essais sont à jouer en phase D ou E. Ils ne
+  doivent **pas** disparaître du registre : ils doivent y porter « banc :
+  injouable par dessein · écran : à jouer ».
+- **K2 — si un monde en mode équipe est possible au banc**, la famille y
+  redevient jouable d'un coup : **189 contrôles pour une bascule de monde.**
+  C'est la correction la plus rentable de tout le registre.
+- **K12 — au Gate Sweep**, cette famille se lit **TROU** : jamais verte, jamais
+  rouge. 189 colonnes vides sont une information ; 189 colonnes vertes seraient
+  un mensonge.
+
+---
+
 ## LES DOMAINES, ET CE QUE M4 NE S'ATTRIBUE PAS
 
 Le §3 nomme douze domaines pour trois propriétaires. Le registre range 672 portes
@@ -362,3 +470,12 @@ dans `DOMAINE` (`outils/M4/file-des-defauts.mjs`) les route.
   `D-AVIS-SANS-IDENTITE-AUTRES` 6) sont classés **par lecture de source et non
   par rejeu**. Ils sont rangés, pas prouvés, et la colonne « force du verdict »
   le dit à chaque ligne.
+- **La garde de concurrence de l'app — 189 contrôles, 0 mesure.** Voir la §TROU.
+  Ce n'est pas que la file ne la mesure pas : c'est que **le banc ne peut pas**
+  (`setDemo(true)` contre `if(!DEMO && istTeamModus())`). C'est la seule famille
+  de contrôle dont la couverture est NULLE, et elle a sa propre classe pour que
+  ce zéro ne se lise jamais comme un vert.
+- **Deux questions de fond, pour Wilfrid** (§C, `D-REGISTRE-BON-ACTEUR`) : le
+  Qualitätsmanagement peut-il clore une non-conformité qu'il a évaluée ?
+  l'Einsatzleitung peut-elle poser une Sofortmaßnahme ? Corriger le registre les
+  ferait disparaître sans qu'elles aient été posées.
