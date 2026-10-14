@@ -5,6 +5,25 @@ Vérifié par `get_session` (sans id) au premier tour de CETTE fenêtre, le 15.1
 `external_metadata.last_served_model` = **claude-opus-5**. Clause 548 tenue : ni un 5.5,
 ni Fable. Session `session_01EVujNaBoDQRtvdfWWhg41F`.
 
+## ADRESSE : `session_01EVujNaBoDQRtvdfWWhg41F`
+
+La fenêtre VIVANTE d'ANC1 : « LAUF 4 · ANC1 ancres d'app (OPUS 5) », Opus 5, branche
+`l4c-anc1`. Une seconde fenêtre ANC1 a existé (celle des poses du 14.10) ; **elle n'est
+plus la vivante**, et son travail est intégralement dans cette branche.
+
+## LA RÈGLE DE WILFRID DU 15.10 — la coordinatrice signe et tranche
+
+Signature, autorisation, question : **la coordinatrice signe et tranche**, et elle tranche
+**selon MA recommandation**, parce que je connais mon lot mieux qu'elle. Je l'écris ici et
+**je continue sans attendre sa réponse**. Seules **la production, le droit et le
+déploiement** remontent à Wilfrid.
+
+**Ce que cette règle ne lève pas, et que je ne lève donc pas tout seul** : « deux lots
+n'écrivent jamais le même fichier » (§3 du lancement). Une recommandation que je m'accorde
+à moi-même sur le fichier d'un AUTRE lot ferait exactement la collision que cette loi
+interdit. Je continue donc sans attendre **à l'intérieur de mon paquet**, et un fichier
+hors paquet attend son attribution — ce n'est pas une question en suspens, c'est la loi.
+
 # ANC1 — les ancres d'app, paquet 1
 
 Branche : `l4c-anc1` (la seule où ANC1 écrit). Base : `origin/v2-socle` **4f70dd84c**
@@ -23,6 +42,18 @@ Branche : `l4c-anc1` (la seule où ANC1 écrit). Base : `origin/v2-socle` **4f70
 | 15.10.2026 | **CONTRE-MESURE des trois poses, au CODE DE SORTIE NU.** Rejouées sur l'arbre hérité, plus large que la fenêtre 1 : `TZ=Europe/Berlin npx vitest run src/modules/koordination/ src/modules/todo/ src/modules/verwaltung/ src/modules/kraftstoff/ n467` → **EXIT 0**, 189 fichiers, 2 630 essais. `TZ=Europe/Berlin npx vitest run src/__tests__/lauf4/ gate-sweep` → **EXIT 0**, 96 fichiers, 1 135 essais : **le rouge ① connu** (la taille du relevé figée EN PROSE dans les `*.kontrolle.json`) **ne se déclenche pas**, et c'est attendu — `data-id` n'est pas une ancre, et les `data-anker={anker}` des deux composants partagés ne nomment encore rien tant qu'aucun appel ne passe `anker=`. `npm run build` → **EXIT 0**. Les **trois** `leser-anker --pruefen` (K7, kontrolle, v3) → **EXIT 0**. Arbre propre : **aucun artefact fabriqué touché**. |
 | 15.10.2026 | **ATTENTION — `TZ=Europe/Berlin` n'est pas un ornement.** Sans elle, **cinq** bancs de `src/__tests__/lauf4/` rougissent (`befunde-07-morgenfenster-der-woche`, `banc-befunde`, `banc-doublon`, `banc-last`, `banc-spielen`) : mesuré ici, puis rejoué **EXIT 0, 99 essais** avec la seule variable, sans toucher une ligne. Ce ne sont pas des défauts de code, et qui mesure sans la variable rendra un faux rouge. |
 | 15.10.2026 | **DIVERGENCE (décision ② / citation) — `berichtAnlageEntfernen` n'est PAS levée par la pose de `TeamleiterBereich.jsx:307`.** Les deux poses de (a) sont justes et nécessaires, mais elles servent **la même porte** : les CINQ citations de `berichtAnlageNachreichen`. Les cinq citations de `berichtAnlageEntfernen` visent l'écran `todos`, qui n'est ni `TeamleiterBereich` ni `GfCockpit`. Une ancre sans citation ne vaut rien : ce qui manque est détaillé ci-dessous, et il est hors de mon paquet. Cela ne fait **pas** une seconde question — c'est la même que le BLOQUÉ : quels fichiers sont les miens. |
+
+| 15.10.2026 | **ATTRIBUTION REÇUE.** La coordinatrice m'attribue `TodoEcke.jsx` et `BerichtEingang.jsx`. Le BLOQUÉ du 14.10 (les trois fichiers d'appel de `RueckwegKnopf`/`RevisionKnopf`) reste ouvert : il n'est pas dans cette attribution. |
+| 15.10.2026 | **RENDU (c) — la cinquième citation de la décision ② est fermée.** Trois poses, **aucune ligne ajoutée ni retirée** (`numstat` : 2+/2− sur `TodoEcke.jsx`, 1+/1− sur `BerichtEingang.jsx`) : ① `data-anker="einsatzleiter-todos-ziele-bericht"` sur la ZONE d'écran (`TodoEcke.jsx:147`, la section « BERICHT AN DIE LEITUNG ») ; ② `data-id={b.id}` sur la rangée de Bericht (`TodoEcke.jsx:161`) ; ③ `data-anker="bericht-anlage-entfernen" data-id={a.id}` sur le ✕ qui retire la pièce (`BerichtEingang.jsx:140`). **Preuve que la citation consomme la pose, écrite par le générateur lui-même** : après `kontrollen.mjs`, le `rezept` du geste passe de `ankerVorschlag` à `anker`, et son `quelle` dit « **ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:147** ». Les trois `--pruefen` : **EXIT 0**, 0 faute, aucune dérive neuve. |
+| 15.10.2026 | **COMPTEUR — ce que la pose fait sortir du tas.** `leser-anker --lots kontrolle --pruefen` : **264 → 263** noms au tas, **3 263 → 3 244** citations, « **1 décision PORTÉE et sortie du tas** ». `--lots v3` : **602 → 601** noms, 3 472 → 3 467 citations, 10 → **11** décisions portées. Soit **19 + 5 = 24 citations** que le code porte désormais, dont les **cinq** gestes de `berichtAnlageEntfernen`. `--lots` K7 : inchangé (le nom n'y est pas cité). |
+| 15.10.2026 | **TROIS ROUGES, TOUS DE LA FAMILLE « ARTEFACT EN RETARD », DÉMONTRÉS UN PAR UN.** `TZ=Europe/Berlin npx vitest run src/__tests__/lauf4/ gate-sweep` → **EXIT 1**, 3 fichiers (`kontrollen.test.js` ①, `liens.test.js` ⑨, `leser-anker-poser.test.js` ⑬), 93 verts. Démonstration, pas supposition : `kontrollen.mjs` + `liens.mjs --plan` + `leser-anker-poser.mjs` rejoués (**EXIT 0** chacun), puis les trois bancs **EXIT 0, 31 essais**. **Puis les artefacts REVERTÉS** (doctrine : ils naissent à la pose, côté coordinatrice ; `ANKER-APP-A-POSER.md` est de surcroît le fichier de K7). Ces trois rouges s'effacent à l'**étape 3 de la chaîne du train**, et ils sont la preuve que ma pose est VUE par les trois générateurs. |
+| 15.10.2026 | **MESURE — un FAUX AMI à ne pas prendre pour une ancre.** `MeineZieleTafel` (`MeineZiele.jsx:214`) porte un prop nommé `anker`, et ce **n'est pas une ancre** : `const heute = anker || new Date().toISOString()` — c'est la COUTURE DE DATE du banc. Qui cherchera les composants à prop `anker` (la troisième voie de `code-anker.mjs`, et la forme que K7 décrit pour les partagés) le comptera à tort. `MeineZiele.jsx` ne porte **aucune** ancre. |
+| 15.10.2026 | **NOTE — la troisième porte du même nom de fiche, et pourquoi elle n'est pas un BLOQUÉ.** `einsatzleiter-todos-ziele-bericht` sert **trois** portes (fiches FAKTEN, `kontrollen.mjs`) : `berichtAnlageEntfernen` et `berichtSpeichern` (toutes deux dans la section de `TodoEcke.jsx` que j'ancre) et `zielRueckmelden`, dont le chemin est « Meine Aufgaben › **Ziele & Bericht** › Rückmeldung » et qui est rendue par `MeineZieleTafel` (monté depuis `TodoEcke.jsx:845`). Ce bloc-là n'est pas dans mon paquet, n'est pas dans les 53 fichiers de K7, et **n'en a pas besoin** : l'outil résout le nom une fois, la décision est sortie du tas, les trois `--pruefen` sont à 0. Je le nomme pour qui jouera `zielRueckmelden` à l'écran : il trouvera l'ancre sur la section Bericht, pas sur le bloc Ziele. |
+
+| 15.10.2026 | **BON POUR TRAIN (COORD, jugé par A2).** Ma tête `a0479e27c` monte au **train 77** : décision ② tenue aux lignes 909 et 307, une ligne pour une, zéro décalage, `koordination` 789/789, mes deux `--pruefen` à 0. |
+| 15.10.2026 | **PAQUET ÉLARGI (COORD).** « Les 7 partagés sont à toi SEULE. » Mon paquet est donc : la décision ② (faite), `TodoEcke.jsx` + `BerichtEingang.jsx` (faits), et les **7 composants partagés** du § ① de K7 — `RueckwegKnopf` et `RevisionKnopf` (moitié composant faite), puis `AufgabeSchirm`, `BaustellenPostfach`, `MaterialVerfolgung`, `MonatsAbschluss`, `VerlaufView`. |
+| 15.10.2026 | **BLOQUÉ du 14.10 — TRANCHÉ, et pas en ma faveur.** Je recommandais qu'on me donne `VerwaltungBereich.jsx`, `LeitstandBelege.jsx` et `LeitstandRueckzahlungen.jsx` pour y passer les 13 `anker=` d'appel. La réponse de COORD scope mon paquet aux **7 partagés** et ne me les donne pas. **Je ne les prends donc pas**, malgré la règle « continue sans attendre » : ce sont trois endroits à part du § ③ de K7 (17, 4 et 3 ancres), donc le paquet probable d'ANC2/ANC3, et y écrire serait la collision que le §3 interdit. **Conséquence à porter au tableau : les 13 noms de `RueckwegKnopf` (8) et `RevisionKnopf` (5) restent MUETS** jusqu'à ce que le lot qui tient ces trois fichiers passe le prop `anker`. La moitié composant est posée et les attend ; elle ne coûte rien en attendant. |
+| 15.10.2026 | **JETON `App.jsx` — pas demandé pour l'instant, et je dirai quand.** Il est chez D1 (exclue du train, elle le garde). Mesuré : des 7 partagés, **seul `BaustellenPostfach` a ses appels dans `App.jsx`** (`:12079` et `:5955`) — et seule la moitié APPEL en dépend ; ses **5 ancres propres se posent dans son propre fichier**, sans jeton. Les six autres n'en demandent aucun. Je travaille donc tout ce qui ne le demande pas, et **je n'écrirai « JETON App.jsx demandé » que le jour où une pose l'exige vraiment**. Rappel que je tiens pour absolu : dans `App.jsx`, **jamais une ligne insérée** — toute pose sur la MÊME ligne, sinon toutes les citations du LAUF 4 se décalent. |
 
 ## DIVERGENCE mesurée : la décision ② lève UNE porte sur deux, et la seconde vit ailleurs
 
@@ -87,3 +118,86 @@ sur le bloc Bericht de `TodoEcke`, `data-id={b.id}` sur sa rangée `:161`, et un
 `RevisionKnopf` les portent déjà depuis (b). Elle ferme la cinquième citation de la
 décision ② sans ajouter ni retirer une ligne : `TodoEcke.jsx:161` et
 `BerichtEingang.jsx:125` restent où K7 les compte.
+
+## (c) `TodoEcke.jsx` et `BerichtEingang.jsx` — la cinquième citation de la décision ②
+
+Attribués par la coordinatrice le 15.10, après la DIVERGENCE ci-dessus. Les trois poses
+tiennent **sur leurs lignes existantes** : `TodoEcke.jsx:161` et `BerichtEingang.jsx:125`
+sont des `fichier:ligne` que l'extraction de K7 et les fiches FAKTEN citent, et aucun ne
+se décale.
+
+### Pourquoi un nom de FICHE se pose en dur, et ce n'est pas une invention
+
+`einsatzleiter-todos-ziele-bericht` vient du vocabulaire des fiches (clé de
+Seitenabdeckung : `src/diagnose/abbildung-seiten.json` le mappe à la page 39,
+`seiten-abdeckung.json:102` en nomme les `tore`). L'avertissement de l'outil de K7 dit
+d'ailleurs les deux lectures possibles : « soit c'est le vocabulaire des fiches, soit
+l'ancre traverse une FONCTION ». **La maison a déjà tranché, par l'exemple** — quatre noms
+de cette famille exacte sont posés en dur dans `src/` :
+
+| précédent | élément | placement |
+|---|---|---|
+| `data-anker="einsatzleiter-unbest-board-lecture"` | `UnbestaetigtBoard.jsx:445` | sur la `<section className="sec">` — la ZONE |
+| `data-anker="teamleiter-aufgabe-statut"` | `TeamleiterBereich.jsx:947` | sur la `<section className="sec">` — la ZONE |
+| `data-anker="chefin-bericht-lesen" data-id={rolle}` | `GfCockpit.jsx:873` | sur la RANGÉE, **identité à côté** — le K16 déjà en place |
+| `data-anker="lnb-rechnung-abgleich"` | `RechnungAbgleich.jsx:167` | posé par la fenêtre « Ancres d'app » elle-même |
+
+J'ai donc copié la convention au lieu d'en inventer une : **le nom de fiche sur la zone**
+(précédents 1 et 2, puisque le chemin de ma fiche est une zone — « Bericht an die Leitung ›
+Meine Berichte »), **et l'identité sur la rangée** (précédent 3).
+
+### Les trois poses, et la citation que chacune consomme
+
+| # | pose | fichier:ligne | ce que la citation en fait |
+|---|---|---|---|
+| ① | `data-anker="einsatzleiter-todos-ziele-bericht"` sur `<section className="sec">` | `TodoEcke.jsx:147` | les CINQ citations de `berichtAnlageEntfernen` (`2026-11-29.kontrolle.json` gesten[279] [280] [281] ; `2026-12-04` gesten[355] ; `2026-12-08` gesten[16]) y trouvent enfin l'écran `todos` que leur `rezept` nomme. Après régénération, leur `rezept.ankerVorschlag` devient `rezept.anker`, et le `quelle` écrit **« ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:147 »**. |
+| ② | `data-id={b.id}` sur la rangée de Bericht | `TodoEcke.jsx:161` | l'eingabe de la fiche vise un Bericht nommé (`id: "vt2609-bericht-einsatzleiter-02"`) : sans identité sur la rangée, la recette ne peut pas choisir DUQUEL retirer la pièce. Même rôle que la pose (a) côté `koord`. |
+| ③ | `data-anker="bericht-anlage-entfernen" data-id={a.id}` sur le ✕ | `BerichtEingang.jsx:140` | l'eingabe nomme aussi la PIÈCE (`anlageId: "file-vt2609-lage-b05"`) ; l'essai RÜCKWEG R0 et l'essai MISSING REASON G6 relisent la pièce « archiviert avec sa date et sa main ». Le conteneur portait déjà `data-testid="bericht-anlagen"` (`:133`) ; **je ne l'ai pas touché** — l'existant gagne là où il est, et l'ancre neuve va sur le bouton, qui était nu. |
+
+**Pourquoi une ancre LITTÉRALE au ③, et non un prop `anker` comme en (b).** Le prop en deux
+temps que K7 décrit sert un composant partagé dont **plusieurs appels portent des noms
+différents** (`RueckwegKnopf` : 8 noms, 11 appels). Ici, mesuré : **un seul appelant passe
+`onEntfernen`** (`TodoEcke.jsx:165` ; `TeamleiterBereich.jsx:317` et `GfCockpit.jsx:925`
+rendent `BerichtAnlagen` en lecture, sans ce prop, donc sans ce bouton). Un prop y serait
+un prop mort. Le nom reste **stable et non cuit**, l'identité voyage à côté — c'est le
+schéma K16 tenu à la lettre, et le placement (après `className`, avant `disabled`) est
+copié de son jumeau `BerichtLeser.jsx:401`, même geste, même famille de nom.
+
+### Les digues, cherchées puis jouées (doctrine des QUATRE lectures)
+
+Grep de `bericht-anlagen`, `BerichtAnlagen`, `Anhang entfernen`, `meine-berichte`,
+`BERICHT AN DIE LEITUNG` et `TodoEcke` sous `src/**/__tests__` : **17 bancs** citent ces
+fichiers. Les deux qui mordent sur mes lignes exactes :
+
+- `agenten-jede-abteilung-meldet.test.js:109-115` découpe `BerichtBox` entre
+  `function BerichtBox(` et `const tagLbl =` et y exige `tt("BERICHT AN DIE LEITUNG")`,
+  `tt("Titel")`, `tt("Text")`, `tt("Senden")` — un attribut de plus sur la `<section>` ne
+  retire aucune de ces sous-chaînes ;
+- `schirme-nach-abbildung.test.js` exige que **chaque ancre citée par son registre**
+  (`src/diagnose/schirme-nach-abbildung.json`) se retrouve dans le fichier nommé. Je
+  n'ajoute rien à ce registre : il reste vert, et il porte son témoin négatif (une ancre
+  inventée doit être détectée absente).
+
+`n467` ne mord pas : sa liste `ANKER` (l.38) est **figée et nommée**, et aucune de mes
+deux ancres n'y est. Les 17 bancs, plus `notation`, `audit-schirm-rendu`, `d5-menue-kette`,
+`agenten-n158` et `n487` : **EXIT 0**, 80 fichiers, 1 514 essais.
+
+### Preuves de (c), au CODE DE SORTIE NU
+
+| Mesure | Verdict |
+|---|---|
+| `TZ=Europe/Berlin npx vitest run koordination/ todo/ notation/ + schirme-nach-abbildung + audit-schirm-rendu + d5-menue-kette + agenten-n158 + n467 + n487` | **EXIT 0** — 80 fichiers, 1 514 essais |
+| `TZ=Europe/Berlin npm run build` | **EXIT 0** |
+| `leser-anker --pruefen` (K7) · `--lots kontrolle` · `--lots v3` | **EXIT 0** chacun, **0 faute**, 3 dérives pré-existantes et chez d'autres lots |
+| `TZ=Europe/Berlin npx vitest run src/__tests__/lauf4/ gate-sweep` | **EXIT 1** — 3 rouges d'artefact en retard, démontrés ci-dessous, 93 fichiers verts |
+| `kontrollen.mjs` · `liens.mjs --plan` · `leser-anker-poser.mjs` | **EXIT 0** chacun |
+| les 3 mêmes bancs, artefacts au niveau de leur générateur | **EXIT 0** — 31 essais, puis artefacts **revertés** |
+
+**Les trois rouges sont la preuve, pas le défaut.** `kontrollen.test.js` ① (« les fichiers
+de jour sont exactement ce que le générateur rend »), `liens.test.js` ⑨ (« la table écrite
+est celle du registre ») et `leser-anker-poser.test.js` ⑬ (« l'artefact sur disque est au
+niveau de son générateur ») disent tous les trois la même chose : **ma pose a changé ce que
+les générateurs rendent**, et les artefacts sur disque datent d'avant. Régénérés, les trois
+passent ; revertés, ils rougissent de nouveau. C'est l'étape 3 de la chaîne du train qui
+les efface, chez la coordinatrice — et le `quelle` régénéré est justement la phrase qui
+prouve que la citation consomme la pose.

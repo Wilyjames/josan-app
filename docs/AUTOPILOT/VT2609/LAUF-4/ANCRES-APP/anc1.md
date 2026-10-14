@@ -113,3 +113,22 @@ Les 13 noms ci-dessus ne prendront leur valeur qu'à l'appel :
 `RevisionKnopf`) et `LeitstandRueckzahlungen.jsx` (1 appel). Ces trois fichiers sont des
 **endroits à part** dans l'extraction de K7 (§ ③ : 17, 4 et 3 ancres), donc peut-être du
 paquet d'ANC2 ou d'ANC3. Je ne les touche pas sans attribution.
+
+## (c) `TodoEcke.jsx` + `BerichtEingang.jsx` — attribués le 15.10, posés le 15.10
+
+Le détail, les précédents de nommage, les digues et les preuves sont dans
+`TABLEAU/ANC1.md` (section « (c) »). En bref, trois poses sur leurs lignes existantes :
+
+| pose | fichier:ligne | forme |
+|---|---|---|
+| le nom de fiche sur la ZONE d'écran | `TodoEcke.jsx:147` | `data-anker="einsatzleiter-todos-ziele-bericht"` sur la `<section className="sec">` « BERICHT AN DIE LEITUNG » |
+| l'identité de la rangée de Bericht | `TodoEcke.jsx:161` | `data-id={b.id}` |
+| l'ancre du ✕ qui retire la pièce | `BerichtEingang.jsx:140` | `data-anker="bericht-anlage-entfernen" data-id={a.id}` |
+
+Ce que la pose ferme : les **cinq** citations de `koordinationRepository.berichtAnlageEntfernen`
+— la porte que la décision ② visait et que les deux poses de (a) ne pouvaient pas lever,
+parce que leurs citations nomment l'écran `koord` et celles-ci l'écran `todos`.
+
+Ce que la pose gagne, au compteur de l'outil : **264 → 263** noms au tas côté `kontrolle`
+(19 citations) et **602 → 601** côté `v3` (5 citations), « 1 décision PORTÉE et sortie du
+tas » de chaque côté. **24 citations** que le code porte désormais.
