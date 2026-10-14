@@ -639,7 +639,22 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
       .toEqual(o.jalons[j].welt);
     // ③ Le premier jour où chaque compteur bouge : ce que la phase F cherche quand elle demande à
     //    partir de quand l'écran doit montrer quelque chose. Trois valent d'être nommés ici.
-    expect(tj.ersterTag["vorschuesse.beantragt"], "les avances ne bougent qu'au 09.12").toBe("2026-12-09");
+    // 14.10.2026 · LAUF 4 (K3) — CETTE ASSERTION CANONISAIT UN DÉFAUT, et c'est elle qui
+    // l'a gardé en vie. Elle disait « les avances ne bougent qu'au 09.12 », qui est la date
+    // de la RETENUE : je l'avais écrite en lisant ma propre sortie au lieu de la lire au sol,
+    // où les cinq demandes sont posées du 26.11 au 30.11 (`generieren.mjs#VORSCHUESSE`). La
+    // cause était dans `kalender.js`, où une seule garde (`bis(abz.abgezogenAm)`) retenait les
+    // DEUX actes, de sorte qu'un monde rejoué jusqu'au 27.11 ne portait aucune demande.
+    // L'attendu se LIT désormais au sol et n'est plus écrit en dur : une assertion dérivée ne
+    // peut plus canoniser ce qu'elle devait surveiller, et elle suit le sol s'il change.
+    const vorschussZeilen = DATENSATZ.mitarbeiter
+      .flatMap((m) => (m.abzuege || []).filter((x) => x.art === "vorschuss"));
+    const frueheste = (feld) => vorschussZeilen.map((x) => x[feld]).sort()[0];
+    expect(vorschussZeilen.length, "le sol porte cinq avances").toBe(5);
+    expect(tj.ersterTag["vorschuesse.beantragt"], "la première demande d'avance, lue au sol")
+      .toBe(frueheste("beantragtAm"));
+    expect(tj.ersterTag["vorschuesse.abgezogen"], "et la première retenue, lue au sol")
+      .toBe(frueheste("abgezogenAm"));
     expect(tj.ersterTag["material.verluste"], "les pertes de matériel qu'au 03.12").toBe("2026-12-03");
     expect(tj.ersterTag["abwesenheiten.urlaub"], "et le premier Urlaub au 30.11").toBe("2026-11-30");
     // 13.10.2026 au soir — QUATRE COMPTEURS NE BOUGENT JAMAIS, et c'est un fait du monde, pas un

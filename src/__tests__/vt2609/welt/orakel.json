@@ -1,6 +1,6 @@
 {
   "_": "VT2609 · L'ORACLE du cahier V10 complet sur 14 jours — DÉRIVÉ, jamais posé. Chaque nombre a été LU dans les moteurs après weltBauen() + kalenderSpielen() par les lecteurs de messung.js ; le sol (datensatz.json, généré) a été ajusté jusqu'à ce que les MOTEURS rendent les cibles du cahier. `ziel` porte les cibles littérales ; `ziel` et les sections dérivées doivent dire le même euro.",
-  "erzeugt": "2026-10-13",
+  "erzeugt": "2026-10-14",
   "lauf": "VT2609",
   "runId": "VT2609-V10-360-14T",
   "periode": {
@@ -1737,7 +1737,7 @@
           "summe": 225
         },
         "vorschuesse": {
-          "beantragt": 0,
+          "beantragt": 5,
           "abgezogen": 0
         },
         "material": {
@@ -2118,7 +2118,7 @@
           "summe": 290
         },
         "vorschuesse": {
-          "beantragt": 0,
+          "beantragt": 5,
           "abgezogen": 0
         },
         "material": {
@@ -4475,7 +4475,7 @@
           "summe": 0
         },
         "vorschuesse": {
-          "beantragt": 0,
+          "beantragt": 2,
           "abgezogen": 0
         },
         "material": {
@@ -4512,7 +4512,7 @@
           "summe": 0
         },
         "vorschuesse": {
-          "beantragt": 0,
+          "beantragt": 4,
           "abgezogen": 0
         },
         "material": {
@@ -4549,7 +4549,7 @@
           "summe": 0
         },
         "vorschuesse": {
-          "beantragt": 0,
+          "beantragt": 4,
           "abgezogen": 0
         },
         "material": {
@@ -4586,7 +4586,7 @@
           "summe": 50
         },
         "vorschuesse": {
-          "beantragt": 0,
+          "beantragt": 4,
           "abgezogen": 0
         },
         "material": {
@@ -4623,7 +4623,7 @@
           "summe": 225
         },
         "vorschuesse": {
-          "beantragt": 0,
+          "beantragt": 5,
           "abgezogen": 0
         },
         "material": {
@@ -4660,7 +4660,7 @@
           "summe": 260
         },
         "vorschuesse": {
-          "beantragt": 0,
+          "beantragt": 5,
           "abgezogen": 0
         },
         "material": {
@@ -4697,7 +4697,7 @@
           "summe": 260
         },
         "vorschuesse": {
-          "beantragt": 0,
+          "beantragt": 5,
           "abgezogen": 0
         },
         "material": {
@@ -4734,7 +4734,7 @@
           "summe": 290
         },
         "vorschuesse": {
-          "beantragt": 0,
+          "beantragt": 5,
           "abgezogen": 0
         },
         "material": {
@@ -4771,7 +4771,7 @@
           "summe": 290
         },
         "vorschuesse": {
-          "beantragt": 0,
+          "beantragt": 5,
           "abgezogen": 0
         },
         "material": {
@@ -4808,7 +4808,7 @@
           "summe": 290
         },
         "vorschuesse": {
-          "beantragt": 0,
+          "beantragt": 5,
           "abgezogen": 0
         },
         "material": {
@@ -4845,7 +4845,7 @@
           "summe": 290
         },
         "vorschuesse": {
-          "beantragt": 0,
+          "beantragt": 5,
           "abgezogen": 0
         },
         "material": {
@@ -4882,7 +4882,7 @@
           "summe": 290
         },
         "vorschuesse": {
-          "beantragt": 0,
+          "beantragt": 5,
           "abgezogen": 0
         },
         "material": {
@@ -4919,7 +4919,7 @@
           "summe": 290
         },
         "vorschuesse": {
-          "beantragt": 0,
+          "beantragt": 5,
           "abgezogen": 0
         },
         "material": {
@@ -5274,7 +5274,7 @@
       "kraftstoffBelege": "2026-11-27",
       "lohnabzuege.anzahl": "2026-11-29",
       "lohnabzuege.summe": "2026-11-29",
-      "vorschuesse.beantragt": "2026-12-09",
+      "vorschuesse.beantragt": "2026-11-26",
       "vorschuesse.abgezogen": "2026-12-09",
       "material.ausgaben": "2026-11-26",
       "material.verluste": "2026-12-03",

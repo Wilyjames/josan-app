@@ -358,9 +358,26 @@ export async function kalenderSpielen(bisDatum = DATENSATZ.periode.bis) {
   }
 
   // — LES VORSCHÜSSE (n°115 : demandés après le 15, retenus le mois suivant).
+  //
+  //  14.10.2026 · LAUF 4 (K3) — UNE GARDE PAR ACTE, ET NON UNE SEULE POUR DEUX.
+  //  Ce bloc portait `if (!bis(abz.abgezogenAm)) continue` : la RETENUE gardait
+  //  aussi la DEMANDE, donc un monde rejoué jusqu'au 27.11 ne contenait aucune
+  //  demande d'avance, alors que le sol en pose trois à cette date (m01 et m14
+  //  le 26.11, m04 et m07 le 27.11, m12 le 30.11 — toutes retenues le 09.12).
+  //  Mesuré dans l'oracle : `tagesJalon.tage.*.vorschuesse.beantragt` valait 0
+  //  du 26.11 au 08.12 puis 5, et `ersterTag` le disait déjà, 2026-12-09 pour
+  //  un acte du 26.11. Treize soirs annonçaient donc zéro demande là où l'écran
+  //  en montre deux, quatre puis cinq, et aucun de ces soirs ne pouvait se
+  //  fermer. L'invariant des jalons ne l'a pas vu : il interdit à un compteur de
+  //  DÉCROÎTRE, pas d'arriver en retard.
+  //
+  //  Les trois gardes de la cascade du Kraftstoff ci-dessus (`belegTag`,
+  //  `pruefTag`, `folgeTag`) montrent le motif juste : chaque acte est gardé par
+  //  SA date. Le dernier jour de la fenêtre est inchangé — au 16.12 les deux
+  //  compteurs valent 5 et 5 comme avant, et pas un euro de la paie ne bouge.
   for (const m of DATENSATZ.mitarbeiter) {
     for (const abz of (m.abzuege || []).filter((x) => x.art === "vorschuss")) {
-      if (!bis(abz.abgezogenAm)) continue;
+      if (!bis(abz.beantragtAm)) continue;
       vi.setSystemTime(D(abz.beantragtAm));
       const antrag = await alsAkteur(AKTEURE.ma[m.id], () => antraegeRepository.antragStellen({
         id: `vt2609-vorschuss-${m.id}-${abz.monat}`, typ: "vorschuss", name: m.name,
@@ -369,6 +386,9 @@ export async function kalenderSpielen(bisDatum = DATENSATZ.periode.bis) {
       await alsAkteur(AKTEURE.gf, () => antraegeRepository.antragBearbeiten({
         id: antrag.id, status: "genehmigt", bearbeitetVon: AKTEURE.gf.name, darfEntscheiden: true,
       }));
+      // `abzugIds.vorschuss` ne porte que les avances RETENUES : son nom le dit,
+      // et une demande approuvée sans retenue n'y entre pas.
+      if (!bis(abz.abgezogenAm)) continue;
       vi.setSystemTime(D(abz.abgezogenAm));
       await alsAkteur(AKTEURE.lohn, () => antraegeRepository.vorschussAbziehen({
         id: antrag.id, abgezogenVon: AKTEURE.lohn.name, monat: abz.monat, betrag: abz.betrag, rolle: "lohn",
