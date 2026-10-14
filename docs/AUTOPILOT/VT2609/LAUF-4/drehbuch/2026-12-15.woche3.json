@@ -406,7 +406,8 @@
      "profil": "gf",
      "schirm": "gfcockpit",
      "anker": "chefin-digest",
-     "zustand": "gleiche Zahl unbestätigter Schichten"
+     "zustand": "gleiche Zahl unbestätigter Schichten",
+     "ankerQuelle": "src/modules/koordination/sichten.js:71 (rendu src/modules/koordination/components/GfCockpit.jsx:494)"
     }
    ],
    "kontrollen": [],
@@ -748,8 +749,9 @@
     {
      "profil": "material",
      "schirm": "material",
-     "anker": "material-rueckgabe-radar",
-     "wert": "0 überfällig"
+     "anker": "mat.rueckgabe-radar",
+     "wert": "0 überfällig",
+     "ankerQuelle": "src/legacy/App.jsx:15789"
     },
     {
      "profil": "master",
@@ -821,7 +823,8 @@
      "profil": "teamleiter",
      "schirm": "koord",
      "anker": "teamleiter-koord-cockpit",
-     "zustand": "gleiche Zähler"
+     "zustand": "gleiche Zähler",
+     "ankerQuelle": "src/modules/koordination/sichten.js:70 (rendu src/modules/koordination/components/TeamleiterBereich.jsx:443)"
     }
    ],
    "kontrollen": [],
@@ -971,14 +974,16 @@
     {
      "profil": "teamleiter",
      "schirm": "verlauf",
-     "anker": "teamleiter-verlauf-lire",
-     "zustand": "gleiche Einträge"
+     "anker": "verlauf.koerper",
+     "zustand": "gleiche Einträge",
+     "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
     },
     {
      "profil": "verwaltung",
      "schirm": "stamm",
-     "anker": "verwaltung-eigener-verlauf",
-     "zustand": "Austritt 14.12 von der Verwaltung"
+     "anker": "verlauf.koerper",
+     "zustand": "Austritt 14.12 von der Verwaltung",
+     "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
     }
    ],
    "kontrollen": [],
@@ -1044,8 +1049,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fzfahrten",
-     "anker": "kraftstoff-fuhrpark-lecture",
-     "wert": "gleich, nur lesen"
+     "anker": "fp.fahrzeug",
+     "wert": "gleich, nur lesen",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
     },
     {
      "profil": "einsatzleiter",
@@ -1109,7 +1115,8 @@
      "profil": "gf",
      "schirm": "gfcockpit",
      "anker": "chefin-digest",
-     "zustand": "Heute zuerst"
+     "zustand": "Heute zuerst",
+     "ankerQuelle": "src/modules/koordination/sichten.js:71 (rendu src/modules/koordination/components/GfCockpit.jsx:494)"
     },
     {
      "profil": "gf",
@@ -1121,7 +1128,8 @@
      "profil": "teamleiter",
      "schirm": "koord",
      "anker": "teamleiter-koord-cockpit",
-     "zustand": "gleiche Zähler"
+     "zustand": "gleiche Zähler",
+     "ankerQuelle": "src/modules/koordination/sichten.js:70 (rendu src/modules/koordination/components/TeamleiterBereich.jsx:443)"
     }
    ],
    "kontrollen": [],
@@ -1346,19 +1354,22 @@
      "profil": "teamleiter",
      "schirm": "koord",
      "anker": "teamleiter-koord-cockpit",
-     "zustand": "Aufgaben sichtbar"
+     "zustand": "Aufgaben sichtbar",
+     "ankerQuelle": "src/modules/koordination/sichten.js:70 (rendu src/modules/koordination/components/TeamleiterBereich.jsx:443)"
     },
     {
      "profil": "teamleiter",
      "schirm": "todosall",
      "anker": "teamleiter-ueberwachung-zugewiesen",
-     "zustand": "Stand je Abteilung"
+     "zustand": "Stand je Abteilung",
+     "ankerQuelle": "src/modules/koordination/sichten.js:74 (rendu src/modules/koordination/components/TeamleiterBereich.jsx:1583)"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben",
-     "zustand": "Aufgabe offen"
+     "anker": "aufgabe-panel-zeile",
+     "zustand": "Aufgabe offen",
+     "ankerQuelle": "src/modules/todo/components/AufgabePanel.jsx:91"
     }
    ],
    "kontrollen": [],
@@ -1675,8 +1686,9 @@
     {
      "profil": "gf",
      "schirm": "lohnauto",
-     "anker": "chefin-lohn-freigeben",
-     "zustand": "noch nicht freigegeben"
+     "anker": "lohn-freigeben",
+     "zustand": "noch nicht freigegeben",
+     "ankerQuelle": "src/modules/lohn/components/LohnBereich.jsx:1197"
     }
    ],
    "kontrollen": [],
@@ -1798,8 +1810,9 @@
     {
      "profil": "lohn",
      "schirm": "lohn",
-     "anker": "lohn-stundenloehne",
-     "wert": "M03 48,00 € gültig ab 01.12"
+     "anker": "kondition.version",
+     "wert": "M03 48,00 € gültig ab 01.12",
+     "ankerQuelle": "src/modules/lohn/components/KonditionenGueltigAb.jsx:299"
     }
    ],
    "kontrollen": [
@@ -2013,8 +2026,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fzpostfach",
-     "anker": "kraftstoff-fuhrpark-lecture",
-     "zustand": "nur lesen"
+     "anker": "fp.fahrzeug",
+     "zustand": "nur lesen",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
     },
     {
      "profil": "statistiker",
@@ -2106,8 +2120,9 @@
     {
      "profil": "verwaltung",
      "schirm": "dokumente",
-     "anker": "verwaltung-dokument-endgueltig",
-     "zustand": "archiviert, nicht gelöscht"
+     "anker": "verwaltung.dokument.status",
+     "zustand": "archiviert, nicht gelöscht",
+     "ankerQuelle": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1255"
     },
     {
      "profil": "verwaltung",
@@ -2442,8 +2457,9 @@
     {
      "profil": "lnb",
      "schirm": "ln",
-     "anker": "lnb-rechnung-manuel-zeitraum-anr",
-     "wert": "RE-VT2609-9003-N1 → B03"
+     "anker": "ln-postfach.zuordnen-form",
+     "wert": "RE-VT2609-9003-N1 → B03",
+     "ankerQuelle": "src/modules/ln/components/LnPostfach.jsx:655"
     },
     {
      "profil": "statistiker",
@@ -2783,8 +2799,9 @@
     {
      "profil": "gf",
      "schirm": "defizit",
-     "anker": "statistiker-defizit",
-     "zustand": "keine Maßnahme"
+     "anker": "wirtschaft.urteil",
+     "zustand": "keine Maßnahme",
+     "ankerQuelle": "src/modules/statistik/components/Wirtschaft.jsx:329"
     }
    ],
    "kontrollen": [],
@@ -3462,9 +3479,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:heute",
-     "anker": "sm-r1",
+     "anker": "sakra-mappe",
      "zustand": "Nachricht in der Sakra-Mappe",
-     "konto": "p-vt2609-m09"
+     "konto": "p-vt2609-m09",
+     "ankerQuelle": "src/components/SakraMappe.jsx:217"
     },
     {
      "profil": "teamleiter",
@@ -3632,8 +3650,9 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-abzuege-vorschuss",
-     "zustand": "zum 15. abzuziehen"
+     "anker": "vorschuss-summe-abgezogen",
+     "zustand": "zum 15. abzuziehen",
+     "ankerQuelle": "src/modules/lohn/components/LohnabzuegeTab.jsx:440"
     }
    ],
    "kontrollen": [],
@@ -4051,8 +4070,9 @@
     {
      "profil": "gf",
      "schirm": "lohnauto",
-     "anker": "chefin-lohn-freigeben",
-     "zustand": "Klärung erledigt"
+     "anker": "lohn-freigeben",
+     "zustand": "Klärung erledigt",
+     "ankerQuelle": "src/modules/lohn/components/LohnBereich.jsx:1197"
     }
    ],
    "kontrollen": [
@@ -4124,8 +4144,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fzkosten",
-     "anker": "kraftstoff-fuhrpark-lecture",
-     "wert": "180,00 € B08"
+     "anker": "fp.fahrzeug",
+     "wert": "180,00 € B08",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
     },
     {
      "profil": "fuhrpark",
@@ -4197,8 +4218,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fzkosten",
-     "anker": "kraftstoff-fuhrpark-lecture",
-     "zustand": "Refus, nur lesen"
+     "anker": "fp.fahrzeug",
+     "zustand": "Refus, nur lesen",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
     },
     {
      "profil": "fuhrpark",
@@ -4710,8 +4732,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben",
-     "zustand": "erledigt"
+     "anker": "aufgabe-panel-zeile",
+     "zustand": "erledigt",
+     "ankerQuelle": "src/modules/todo/components/AufgabePanel.jsx:91"
     },
     {
      "profil": "teamleiter",
@@ -4985,8 +5008,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "einsatzleiter-todos-meine-aufgaben",
-     "zustand": "geprüft"
+     "anker": "aufgabe-panel-zeile",
+     "zustand": "geprüft",
+     "ankerQuelle": "src/modules/todo/components/AufgabePanel.jsx:91"
     },
     {
      "profil": "gf",
@@ -5079,8 +5103,9 @@
     {
      "profil": "master",
      "schirm": "diagnose",
-     "anker": "master-auto-pruefungen",
-     "zustand": "grün"
+     "anker": "dg.pruefungen",
+     "zustand": "grün",
+     "ankerQuelle": "src/modules/diagnose/components/DiagnoseView.jsx:227"
     }
    ],
    "kontrollen": [],

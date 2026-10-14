@@ -1,13 +1,15 @@
 {
   "herkunft": {
-    "kopf": "638ef90962e25ae96f3a3dbf58f15b2296555a2a",
-    "kopfKurz": "638ef9096",
-    "sauber": false,
-    "richter": "vergleich.mjs:cf13efe17645",
-    "geschrieben": "2026-10-13T04:38:27.723Z"
+    "kopf": "d105fba550d28f2475a3fcb8b85f630c49d6bb8a",
+    "kopfKurz": "d105fba55",
+    "quellenSauber": true,
+    "quellenUnrein": [],
+    "arbeitsbaumSauber": false,
+    "richter": "vergleich.mjs:9f1a88784055",
+    "geschrieben": "2026-12-11T22:59:00.000Z"
   },
   "tag": "2026-12-11",
-  "erzeugt": "2026-10-13T04:38:27.652Z",
+  "erzeugt": "2026-12-11T22:59:00.000Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-11.jsonl",
@@ -24,14 +26,14 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 42,
+    "A": 40,
     "B": 0,
     "C": 0,
     "I": 2,
     "M": 49,
-    "OFFEN": 36
+    "OFFEN": 38
   },
-  "offen": 93,
+  "offen": 91,
   "ohneGeste": [],
   "gesten": [
     {
@@ -1959,19 +1961,20 @@
     },
     {
       "id": "2026-12-11|k10-material-refus-datencenter-datencenterrepository-dokumentsetzen#deckung",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Retirer/restaurer/renommer une pièce (couche document) (boutons ✎ et 🗑, src/modules/datencenter/components/DatencenterView.jsx:655-657) : le façade datencenterRepository est enveloppé par torWache(\"dateien\") (src/modules/datencenter/repository.js:364-368), donc Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81). entfernen/wiederherstellen/bearbeitenSpeichern n'ont pas de catch (src/modules/datencenter/components/DatencenterView.jsx:236-247, 345-350) : le refus ne produit aucun message. tore.json classe cette porte « lecture sans garde », ce que src/modules/datencenter/repository.js:364 dément. Lu, non exécuté. », obtenu « Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Retirer/restaurer/renommer une pièce (couche document) (boutons ✎ et 🗑, src/modules/datencenter/components/DatencenterView.jsx:655-657) : le façade datencenterRepository est enveloppé par torWache(\"dateien\") (src/modules/datencenter/repository.js:364-368), donc Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81). entfernen/wiederherstellen/bearbeitenSpeichern n'ont pas de catch (src/modules/datencenter/components/DatencenterView.jsx:236-247, 345-350) : le refus ne produit aucun message. tore.json classe cette porte « lecture sans garde », ce que src/modules/datencenter/repository.js:364 dément. Lu, non exécuté. », obtenu « Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-11|einsatzleiter|material-planen|B08#woche3",
@@ -2794,11 +2797,11 @@
       "id": "2026-12-11|einsatzleiter|bericht|B03-abschluss#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1171 → 1174 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2 → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1171 → 1174 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2 → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1172 → 1175 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2 → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1172 → 1175 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2 → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1171 → 1174 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2 → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1171 → 1174 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2 → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1172 → 1175 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2 → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1172 → 1175 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2 → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2)"
       },
       "ecran": null,
       "orakel": {
@@ -2987,19 +2990,20 @@
     },
     {
       "id": "2026-12-11|k10-einsatzleiter-refus-projekte#deckung",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-11|unterkunft|uebersicht|abend#woche3",
@@ -3224,11 +3228,11 @@
       "id": "2026-12-11|master|verlauf-tag|2026-12-11#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 465 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt) ; 465 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt) ; 465 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt)",
+      "motif": "le monde ne porte pas l'objet du geste : 469 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt) ; 469 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt) ; 469 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "465 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt) ; 465 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt) ; 465 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt)"
+        "motif": "469 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt) ; 469 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt) ; 469 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt)"
       },
       "ecran": null,
       "orakel": {

@@ -298,15 +298,17 @@
     {
      "profil": "kraftstoff",
      "schirm": "fuel",
-     "anker": "kraftstoff-bericht",
-     "wert": "Dezember 65,00 € Lohnabzug"
+     "anker": "kraftstoff.saldo",
+     "wert": "Dezember 65,00 € Lohnabzug",
+     "ankerQuelle": "src/modules/kraftstoff/components/LeitstandBelege.jsx:503"
     },
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-abzuege-vorschuss",
+     "anker": "vorschuss-summe-abgezogen",
      "wert": "Kraftstoff Dezember 65,00 €",
-     "zustand": "bestätigt"
+     "zustand": "bestätigt",
+     "ankerQuelle": "src/modules/lohn/components/LohnabzuegeTab.jsx:440"
     }
    ],
    "deckt": [
@@ -932,8 +934,9 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-abzuege-vorschuss",
-     "wert": "250,00 € · fällig 2026-12-15"
+     "anker": "vorschuss-summe-abgezogen",
+     "wert": "250,00 € · fällig 2026-12-15",
+     "ankerQuelle": "src/modules/lohn/components/LohnabzuegeTab.jsx:440"
     },
     {
      "profil": "teamleiter",
@@ -1148,9 +1151,10 @@
     {
      "profil": "lohn",
      "schirm": "lohnauto",
-     "anker": "lohn-abzuege-vorschuss",
+     "anker": "vorschuss-summe-abgezogen",
      "wert": "M09 250,00 € fällig 2026-12-15",
-     "zustand": "offen"
+     "zustand": "offen",
+     "ankerQuelle": "src/modules/lohn/components/LohnabzuegeTab.jsx:440"
     },
     {
      "profil": "lohn",
@@ -1507,13 +1511,15 @@
      "profil": "teamleiter",
      "schirm": "koord",
      "anker": "teamleiter-koord-cockpit",
-     "wert": "4 Aufgaben M16"
+     "wert": "4 Aufgaben M16",
+     "ankerQuelle": "src/modules/koordination/sichten.js:70 (rendu src/modules/koordination/components/TeamleiterBereich.jsx:443)"
     },
     {
      "profil": "teamleiter",
      "schirm": "ueberwachung",
      "anker": "teamleiter-ueberwachung-zugewiesen",
-     "wert": "Verwaltung in Arbeit"
+     "wert": "Verwaltung in Arbeit",
+     "ankerQuelle": "src/modules/koordination/sichten.js:74 (rendu src/modules/koordination/components/TeamleiterBereich.jsx:1583)"
     }
    ],
    "deckt": [
@@ -3363,8 +3369,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fzzuord",
-     "anker": "kraftstoff-fuhrpark-lecture",
-     "wert": "MA-VT 2602 M09 04.01 bis 08.01.2027"
+     "anker": "fp.fahrzeug",
+     "wert": "MA-VT 2602 M09 04.01 bis 08.01.2027",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -3678,8 +3685,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fzkosten",
-     "anker": "kraftstoff-fuhrpark-lecture",
-     "wert": "aucune ligne nouvelle"
+     "anker": "fp.fahrzeug",
+     "wert": "aucune ligne nouvelle",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
     }
    ],
    "deckt": [
@@ -3846,8 +3854,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "fzwartung",
-     "anker": "fuhrpark-tuev-radar",
-     "wert": "SB-VT 2604 gesperrt"
+     "anker": "fp.tuev-faellig",
+     "wert": "SB-VT 2604 gesperrt",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1444"
     }
    ],
    "deckt": [
@@ -4235,14 +4244,16 @@
     {
      "profil": "material",
      "schirm": "material",
-     "anker": "material-rueckgabe-radar",
-     "wert": "B03 0 offen"
+     "anker": "mat.rueckgabe-radar",
+     "wert": "B03 0 offen",
+     "ankerQuelle": "src/legacy/App.jsx:15789"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "matverfolgung",
-     "anker": "material-rueckgabe-radar",
-     "wert": "B03 soldé"
+     "anker": "mat.rueckgabe-radar",
+     "wert": "B03 soldé",
+     "ankerQuelle": "src/legacy/App.jsx:15789"
     }
    ],
    "deckt": [
@@ -5098,8 +5109,9 @@
     {
      "profil": "statistiker",
      "schirm": "defizit",
-     "anker": "statistiker-defizit",
-     "wert": "B04 Ergebnis −1 943,72 €"
+     "anker": "wirtschaft.urteil",
+     "wert": "B04 Ergebnis −1 943,72 €",
+     "ankerQuelle": "src/modules/statistik/components/Wirtschaft.jsx:329"
     }
    ],
    "deckt": [
@@ -5164,8 +5176,9 @@
     {
      "profil": "statistiker",
      "schirm": "defizit",
-     "anker": "statistiker-defizit",
-     "wert": "B04 −1 943,72 €"
+     "anker": "wirtschaft.urteil",
+     "wert": "B04 −1 943,72 €",
+     "ankerQuelle": "src/modules/statistik/components/Wirtschaft.jsx:329"
     },
     {
      "profil": "teamleiter",
@@ -6512,8 +6525,9 @@
     {
      "profil": "teamleiter",
      "schirm": "verlauf",
-     "anker": "teamleiter-verlauf-lire",
-     "wert": "11.12.2026"
+     "anker": "verlauf.koerper",
+     "wert": "11.12.2026",
+     "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
     },
     {
      "profil": "qm",

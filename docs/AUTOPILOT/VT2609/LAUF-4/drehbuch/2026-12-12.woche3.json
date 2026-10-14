@@ -43,8 +43,9 @@
     {
      "profil": "master",
      "schirm": "diagnose",
-     "anker": "master-auto-pruefungen",
-     "zustand": "onze contrôles exécutés sur les données chargées"
+     "anker": "dg.pruefungen",
+     "zustand": "onze contrôles exécutés sur les données chargées",
+     "ankerQuelle": "src/modules/diagnose/components/DiagnoseView.jsx:227"
     },
     {
      "profil": "master",
@@ -56,13 +57,15 @@
      "profil": "teamleiter",
      "schirm": "koord",
      "anker": "teamleiter-koord-cockpit",
-     "wert": "Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10)"
+     "wert": "Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10)",
+     "ankerQuelle": "src/modules/koordination/sichten.js:70 (rendu src/modules/koordination/components/TeamleiterBereich.jsx:443)"
     },
     {
      "profil": "gf",
      "schirm": "gfcockpit",
      "anker": "chefin-digest",
-     "wert": "Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10)"
+     "wert": "Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10)",
+     "ankerQuelle": "src/modules/koordination/sichten.js:71 (rendu src/modules/koordination/components/GfCockpit.jsx:494)"
     }
    ],
    "kontrollen": [],
@@ -126,8 +129,9 @@
     {
      "profil": "master",
      "schirm": "diagnose",
-     "anker": "master-backup-herunterladen",
-     "wert": "12.12.2026 07:45"
+     "anker": "dg-sicherung",
+     "wert": "12.12.2026 07:45",
+     "ankerQuelle": "src/modules/diagnose/components/DiagnoseView.jsx:1319"
     },
     {
      "profil": "gf",
@@ -138,8 +142,9 @@
     {
      "profil": "teamleiter",
      "schirm": "verlauf",
-     "anker": "teamleiter-verlauf-lire",
-     "zustand": "ligne backup_erstellt du 12.12 à 07:45"
+     "anker": "verlauf.koerper",
+     "zustand": "ligne backup_erstellt du 12.12 à 07:45",
+     "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
     }
    ],
    "kontrollen": [
@@ -218,7 +223,8 @@
      "profil": "gf",
      "schirm": "gfcockpit",
      "anker": "chefin-digest",
-     "wert": "Bestätigungen offen : B08 KW01 2027"
+     "wert": "Bestätigungen offen : B08 KW01 2027",
+     "ankerQuelle": "src/modules/koordination/sichten.js:71 (rendu src/modules/koordination/components/GfCockpit.jsx:494)"
     },
     {
      "profil": "gf",
@@ -493,14 +499,16 @@
     {
      "profil": "einsatzleiter",
      "schirm": "fzwartung",
-     "anker": "fuhrpark-tuev-radar",
-     "wert": "KA-VT 2603 bald · SB-VT 2604 abgelaufen"
+     "anker": "fp.tuev-faellig",
+     "wert": "KA-VT 2603 bald · SB-VT 2604 abgelaufen",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1444"
     },
     {
      "profil": "kraftstoff",
      "schirm": "fzwartung",
-     "anker": "kraftstoff-fuhrpark-lecture",
-     "wert": "SB-VT 2604 abgelaufen"
+     "anker": "fp.fahrzeug",
+     "wert": "SB-VT 2604 abgelaufen",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
     }
    ],
    "kontrollen": [],
@@ -977,14 +985,16 @@
     {
      "profil": "kraftstoff",
      "schirm": "fzereignis",
-     "anker": "kraftstoff-fuhrpark-lecture",
-     "zustand": "Panne KA-VT 2603 gemeldet, lecture seule"
+     "anker": "fp.fahrzeug",
+     "zustand": "Panne KA-VT 2603 gemeldet, lecture seule",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
     },
     {
      "profil": "gf",
      "schirm": "gfcockpit",
      "anker": "chefin-digest",
-     "wert": "Tankbelege fehlen : 0"
+     "wert": "Tankbelege fehlen : 0",
+     "ankerQuelle": "src/modules/koordination/sichten.js:71 (rendu src/modules/koordination/components/GfCockpit.jsx:494)"
     }
    ],
    "kontrollen": [],
@@ -2083,8 +2093,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "unterkunft › unterkunft-uebersicht",
-     "anker": "uu-r1",
-     "wert": "0/32 · 3 250,00 €"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "wert": "0/32 · 3 250,00 €",
+     "ankerQuelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:549"
     },
     {
      "profil": "gf",
@@ -2171,8 +2182,9 @@
     {
      "profil": "unterkunft",
      "schirm": "unterkunft › unterkunft-haeuser",
-     "anker": "uh-r1",
-     "wert": "Vertrag 2026-11-01 → 2026-12-31 · 700,00 €/Monat"
+     "anker": "unterkunft.haeuser.karte",
+     "wert": "Vertrag 2026-11-01 → 2026-12-31 · 700,00 €/Monat",
+     "ankerQuelle": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:382"
     },
     {
      "profil": "einsatzleiter",
@@ -2291,8 +2303,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "fzzuord",
-     "anker": "einsatzleiter-plan-fuhrpark-lecture",
-     "wert": "KA-VT 2603 ohne Fahrer"
+     "anker": "fp.fahrzeug",
+     "wert": "KA-VT 2603 ohne Fahrer",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
     }
    ],
    "kontrollen": [],
@@ -3072,8 +3085,9 @@
     {
      "profil": "teamleiter",
      "schirm": "verlauf",
-     "anker": "teamleiter-verlauf-lire",
-     "zustand": "même journal"
+     "anker": "verlauf.koerper",
+     "zustand": "même journal",
+     "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
     }
    ],
    "kontrollen": [],

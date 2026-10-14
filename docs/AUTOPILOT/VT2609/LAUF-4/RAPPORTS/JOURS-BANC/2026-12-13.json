@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-13",
-  "kopf": "72fb3858a",
+  "kopf": null,
   "gemessenAm": "2026-12-13T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-12.json",
   "banc": {
@@ -17,20 +17,20 @@
   },
   "gespielt": 74,
   "summe": {
-    "MONDE": 26,
+    "MONDE": 25,
     "FAIL": 11,
     "PASS": 36,
-    "NICHT_SPIELBAR": 1
+    "NICHT_SPIELBAR": 2
   },
   "dauer": {
-    "aufbau_ms": 693,
-    "gesten_ms": 44613,
-    "gesamt_ms": 45306
+    "aufbau_ms": 626,
+    "gesten_ms": 45637,
+    "gesamt_ms": 46262
   },
   "klassen": {
-    "MONDE": 26,
+    "MONDE": 25,
     "FAIL": 11,
-    "NICHT_SPIELBAR": 1
+    "NICHT_SPIELBAR": 2
   },
   "ecarts": [
     {
@@ -171,7 +171,7 @@
       "tor": "chatRepository.dispoSenden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : keinRecht"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : (empfaenger || []).map is not a function"
     },
     {
       "id": "2026-12-13|einsatzleiter|plan-checkliste-lesen|KW01-2027-B08#woche3",
@@ -192,7 +192,7 @@
       "tor": "rueckRepository.erinnern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:chat (14 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (459 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen))"
+      "zitat": "relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (464 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt))"
     },
     {
       "id": "2026-12-13|einsatzleiter|planen-vor-unterweisung|B08-0401-M16#stoerung",
@@ -213,7 +213,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « Nadia Schäfer · 3 Dokumente » ; 0 ligne(s) au registre des formations, aucune ne porte « keine Unterweisung »"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « Nadia Schäfer · 3 Dokumente » ; 1 ligne(s) au registre des formations, aucune ne porte « keine Unterweisung » (états vus : geplant)"
     },
     {
       "id": "2026-12-13|teamleiter|aufgabe-unterweisung|M16#stoerung",
@@ -253,16 +253,16 @@
     {
       "id": "2026-12-13|mitarbeiter|chat-antwort-lesen|B08-anfahrt-M10#woche3",
       "tor": "chatRepository.alsGelesen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "relecture en échec : ma:chat (14 ligne(s) au fils de chat, aucune ne porte « 0 non lu » (états vus : gesendet)) ; ma:chat (14 ligne(s) au fils de chat, aucune ne porte « cloche du fil soldée » (états vus : gesendet)) ; msgs (14 ligne(s) au fils de chat, aucune ne porte « fil Tobias Reim répondu » (états vus : gesendet))"
+      "zitat": "Chat : « Einsatzleitung » ne nomme ni un chantier ni deux hommes"
     },
     {
       "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M10#woche3",
       "tor": "bestaetigungRepository.wocheBestaetigen",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Schicht de Tobias Reim à confirmer dans la semaine 07.12-13.12.26 (2 au plan)"
+      "zitat": "relecture en échec : unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; plan (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; plan (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; plan › baustellen-checkliste (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; bestaetigungen (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; ma:antr (1 ligne(s) au écran des Anträge, aucune ne porte « la Schicht du Mo 04.01 se choisit sans refus (T3, demande prévue le 14.12 à 06:10) » (états vus : beantragt)) ; gfcockpit (5 ligne(s) au cockpit de la GF, aucune ne porte « le fait « Schicht nicht bestätigt » de la semaine 04.01-10.01.27 a disparu » (états vus : neu, offen))"
     },
     {
       "id": "2026-12-13|einsatzleiter|unbest-lesen|KW01-2027-B08#woche3",
@@ -297,7 +297,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "460 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen) ; 460 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen)"
+      "zitat": "466 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 466 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)"
     }
   ],
   "injouables": {
@@ -310,7 +310,7 @@
     "B": 0,
     "C": 0,
     "I": 0,
-    "M": 26,
-    "OFFEN": 37
+    "M": 25,
+    "OFFEN": 38
   }
 }

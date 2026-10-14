@@ -485,8 +485,9 @@
         {
           "profil": "teamleiter",
           "schirm": "verlauf",
-          "anker": "teamleiter-verlauf-lire",
-          "wert": "kfz_kosten_geaendert"
+          "anker": "verlauf.koerper",
+          "wert": "kfz_kosten_geaendert",
+          "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
         },
         {
           "profil": "master",

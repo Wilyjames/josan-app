@@ -99,10 +99,59 @@ export const tabelleVergessen = () => { TABELLE = null; };
  * ou { fehlt } quand le nom n'est pas exact, avec DANS LE REFUS ce qu'il faut
  * écrire à la place.
  */
+// 14.10.2026 (K7) — TROIS GRAPHIES DE PLUS, ET UNE PROSE QUI EST UNE RÉPONSE.
+//  Mesure : sur les lots de K7, 113 noms d'écran sur 113 se résolvent. Sur `v3`,
+//  29 noms portant 1 322 citations — 36 % du lot — ne se résolvaient pas, parce
+//  qu'il écrit l'onglet du Mitarbeiter `ma-tab:plan` là où `woche3` écrit
+//  `ma:plan`, et `deckung` `ma/antr` — LA FORME QUE LE REFUS CI-DESSOUS
+//  RECOMMANDE LUI-MÊME. Une fonction qui conseille une écriture doit savoir la
+//  relire. Le préfixe est EXPLICITE, donc il tranche avant l'échelle : `plan`,
+//  `antr` et `material` sont à la fois des vues et des onglets, et sans lui
+//  l'id de vue gagnait toujours — le lecteur arrivait au Wochenplan de la
+//  Disposition quand il lisait l'onglet du salarié.
+const RE_MA_PREFIX = /^ma(?:-tab)?[:/]\s*/i;
+//  La forme courte `ma-stunden` n'est admise que si la queue EST un onglet :
+//  sinon `ma-dokument` (un écran P5) deviendrait l'onglet « dokument ».
+const RE_MA_KURZ = /^ma-([a-zA-Z0-9]+)$/;
+//  Une glose entre parenthèses derrière un nom valide (`lohnauto (lecture)`,
+//  `antr (KOMMUNIKATION › Anträge)`). Elle s'enlève AVANT le « › », sinon un
+//  « › » vivant dans la parenthèse coupe le nom en deux.
+const RE_GLOSE = /\s*\([^()]*\)\s*$/;
+//  Un lot qui ÉCRIT qu'il n'y a pas d'écran répond, il ne se trompe pas : 249
+//  citations de `kontrolle` disent « aucun écran : la porte n'a pas d'appelant
+//  dans l'app ». Le refus le NOMME (`grund: "kein-schirm"`) au lieu de le
+//  confondre avec « unbekannt » ; il reste un refus, donc aucun appelant ne
+//  change de comportement, mais le juge peut enfin distinguer les deux.
+const RE_KEIN_SCHIRM = /aucun(?:e)?\s+(?:écran|ecran|bouton)|sans\s+(?:écran|ecran|bouton)|kein(?:e)?\s+schirm/i;
+
 export function kopfAufloesen(kopf, { profil = null, tabelle = null } = {}) {
   const t = tabelle || namenTabelle();
-  const roh = String(kopf == null ? "" : kopf).trim();
+  let roh = String(kopf == null ? "" : kopf).trim();
   if (!roh) return { grund: "leer", fehlt: "écran non nommé" };
+
+  // ① Un préfixe d'onglet du Mitarbeiter, sous ses quatre graphies. Il vaut pour
+  //    TOUT profil : c'est la forme adressable que le refus « ma-tab-fremd »
+  //    recommande justement à qui n'est pas mitarbeiter.
+  const pre = RE_MA_PREFIX.exec(roh);
+  let maQueue = pre ? roh.slice(pre[0].length) : null;
+  if (maQueue === null) {
+    const kurz = RE_MA_KURZ.exec(roh);
+    if (kurz && t.maTabs.has(falten(kurz[1]))) maQueue = kurz[1];
+  }
+  if (maQueue !== null) {
+    const q = falten(maQueue.replace(RE_GLOSE, "").split("\u203a")[0].trim());
+    if (t.maTabs.has(q)) return { art: "ma-tab", id: t.maTabs.get(q), quelle: "onglet du Mitarbeiter, nommé par son préfixe" };
+    roh = maQueue.trim();
+  }
+
+  // ② Une glose entre parenthèses : on l'enlève et on réessaie, sans jamais
+  //    perdre le nom d'origine pour le motif du refus.
+  const ohneGlose = roh.replace(RE_GLOSE, "").trim();
+  if (ohneGlose && ohneGlose !== roh) {
+    const r = kopfAufloesen(ohneGlose, { profil, tabelle: t });
+    if (r.art) return r;
+  }
+
   const f = falten(roh);
 
   // 1. l'id d'une vue, tel quel : le barreau qui ne change rien à ce qui marche
@@ -140,6 +189,13 @@ export function kopfAufloesen(kopf, { profil = null, tabelle = null } = {}) {
   const gruppe = t.gruppen.get(f);
   if (gruppe) {
     return { grund: "sektion", fehlt: `« ${roh} » est une SECTION du menu, pas un écran (${gruppe.length} vue(s) dedans : ${gruppe.slice(0, 5).join(", ")}${gruppe.length > 5 ? "…" : ""}) : nommer la vue` };
+  }
+  // ③ LE LOT A DIT QU'IL N'Y A PAS D'ÉCRAN. On ne le compte pas comme une faute
+  //    de nommage : on le nomme. Testé en DERNIER, après avoir tout essayé, pour
+  //    que « Datencenter (porte de retour sans bouton : aucun écran ne l'appelle) »
+  //    reste l'écran Datencenter — il en NOMME un, et c'est celui-là qu'on garde.
+  if (RE_KEIN_SCHIRM.test(roh)) {
+    return { grund: "kein-schirm", fehlt: `le lot déclare lui-même qu'aucun écran ne mène à cette porte : « ${roh} ». Ce n'est pas un nom d'écran mal écrit, c'est une réponse ; le geste se mesure au banc, pas à l'écran` };
   }
   return { grund: "unbekannt", fehlt: `« ${roh} » n'est ni un id de vue, ni un titre de vue, ni un onglet du Mitarbeiter, ni un écran P5 (l'inventaire porte ${t.sichten.size} vues et ${t.p5.size} écrans P5)` };
 }

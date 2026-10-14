@@ -1,0 +1,23 @@
+{
+  "familie": "tor-projekteRepository-katalogSetzen",
+  "schirm": "projekte",
+  "braucht": [
+    "kunde",
+    "code",
+    "preis"
+  ],
+  "toren": [
+    "projekteRepository.katalogSetzen"
+  ],
+  "schritte": [
+    {
+      "fuelle": ".kf-item:has(.kf-item-t:has-text(\"Preiskatalog je Kunde\")) input.inp.w-kurz",
+      "wert": "$eingabe.kunde"
+    },
+    {
+      "fuelle": "[data-anker=\"projekte.preiskatalog.${eingabe.kunde}.${eingabe.code}\"] input.inp.cell",
+      "wert": "$eingabe.preis"
+    }
+  ],
+  "anmerkung": "MA NOTE CLASSAIT CETTE PORTE (iv), « l'objet n'a ni ancre ni id à l'écran » : C'EST FAUX, et ce n'est pas moi qui l'ai trouvé — la fenêtre « Ancres d'app » l'a mesuré le 14.10 (ANCRES-APP/00-LE-RELEVE-EST-PLUS-AVEUGLE-QUE-LE-JOUEUR.md) et j'ai vérifié sa preuve dans la source avant d'écrire. La cellule PORTE son ancre, composée : src/modules/projekte/components/ProjekteBereich.jsx:627, data-anker={\"projekte.preiskatalog.\" + katalogKunde.trim() + \".\" + c} sur le <td>, et elle se vise par interpolation depuis le geste — eingabe.kunde (« AVG Karlsruhe ») et eingabe.code (« 250 ») sont des valeurs RÉELLES, pas des remplacements. Le relevé de la maison (scripts/v10/lauf4/code-anker.mjs) ne voyait que le PRÉFIXE littéral de cette écriture, d'où mon « sans ancre ». Les deux pas, relus un par un : ① le champ du client (l.607-608, <input className=\"inp w-kurz\" list=\"pj-kunden\" placeholder « Kunde wählen/tippen … »), SANS ancre, visé par sa carte (.kf-item dont le titre .kf-item-t porte « Preiskatalog je Kunde ») ; le tableau n'est rendu QUE si katalogKunde est posé (l.610), donc ce pas n'est pas un confort, il est la condition du second. ② la cellule du code, dont l'input est à l'intérieur du <td> ancré (l.627) — d'où « [data-anker=…] input.inp.cell » et non l'ancre nue, qui désigne le <td> et ne se remplit pas. POURQUOI UN « fuelle » SUFFIT, SANS BOUTON : l'écriture part au BLUR (l.629-630, onBlur -> projekteRepository.katalogSetzen(katalogKunde.trim(), c, e.target.value, akteur)), et le pas « fuelle » du DSL blure lui-même après avoir rempli (scripts/v10/lauf4/ecran/seite.mjs, fuellen : « await el.blur(); // les onBlur de l'app écrivent »). DOUTE NOMMÉ : l'input porte disabled={!darfSchreiben} (l.628). Les variantes qui attendent un refus de DROIT (qm|falscher-akteur, projektmanager|recht-entzogen) verraient donc un champ ÉTEINT, et « fuelle » rendrait « champ désactivé » : leur refus serait prouvé par l'écran et non par la garde de la porte. Je l'écris pour qu'un vert sur elles se lise contre la bonne preuve."
+}

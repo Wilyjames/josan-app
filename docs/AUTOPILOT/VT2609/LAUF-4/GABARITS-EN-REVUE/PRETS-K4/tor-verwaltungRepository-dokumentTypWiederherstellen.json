@@ -1,0 +1,28 @@
+{
+  "familie": "tor-verwaltungRepository-dokumentTypWiederherstellen",
+  "schirm": "dokumente",
+  "braucht": [
+    "name",
+    "grund"
+  ],
+  "toren": [
+    "verwaltungRepository.dokumentTypWiederherstellen"
+  ],
+  "schritte": [
+    {
+      "klick": "details.vw-archiv > summary:has-text(\"Papierkorb\")",
+      "nav": true
+    },
+    {
+      "klick": "tr:has-text(\"${eingabe.name}\") button[data-testid^=\"dokumenttyp-zurueck-\"]"
+    },
+    {
+      "fuelle": ".frage-box .frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Les deux corbeilles sont dans un `<details>` REPLIÉ par défaut (`details.vw-archiv`) : le premier pas l'ouvre, et sans lui la ligne n'est pas visible et le clic échouerait. Ancres relues dans `src/modules/verwaltung/components/VerwaltungBereich.jsx` : la corbeille des types est `korb = vw.dokumentTypenPapierkorb` (:833), GLOBALE — elle n'est filtrée par aucun Mitarbeiter, et c'est pourquoi cette porte n'a besoin d'aucune sélection préalable. La rangée est `<tr key={t.id}>` (:834) dont la première cellule rend `📄 {t.name}` (:835) — `${eingabe.name}` (« LAUF 4 Essai-Typ A ») s'y interpole. Le bouton porte `testId={\"dokumenttyp-zurueck-\" + t.id}` (:840), rendu en `data-testid` par `RueckwegKnopf` (RueckwegKnopf.jsx:60-62) : je le vise par son PRÉFIXE (`^=`) et non par l'id complet, précisément parce que l'id de l'eingabe est un remplacement — la rangée fait le ciblage, le préfixe ne fait que distinguer les DEUX boutons de la rangée (« ↩ Wiederherstellen » et « 🗑 Endgültig löschen », :848). Sa boîte est `mehrzeilig` (RueckwegKnopf.jsx:52), donc le champ est le `textarea` de `.frage-voll`. GABARIT PRÉPARÉ, PAS ENCORE POSÉ : la clef dont il dépend est sur `lauf4-k4-reprise` (paquets 1 et 2 du groupe II, `3a9e8b4a5` et `e6dcf7217`) et PAS au socle `271759dd9`. Il entre au catalogue au train qui suit la pose de ces paquets, après le test d'ancêtre, et pas avant — même discipline que `PRETS-ANCRES/`. POURQUOI `braucht` N'A PAS D'`id`, alors que l'eingabe en porte un : l'id RESTE une valeur de remplacement en prose, et c'est VOULU — `RueckwegKnopf` prend l'id SUR LA LIGNE (`onGrund={(g) => vw.<porte>({ id: <objet>.id, … })}`), jamais depuis l'eingabe. Le gabarit n'a donc qu'à trouver la bonne LIGNE par la valeur que l'écran REND, et l'id suit tout seul. C'est exactement le montage de `tor-lnPostfachRepository-erwartungBestaetigen`, et c'est la note de K4 avec son paquet. Le champ de motif est `.frage-voll` (src/components/Bestaetigen.jsx:111 en `textarea` quand la boîte est `mehrzeilig`, :115 en `input` sinon) : le sélecteur vise la CLASSE, qui est commune aux deux formes."
+}

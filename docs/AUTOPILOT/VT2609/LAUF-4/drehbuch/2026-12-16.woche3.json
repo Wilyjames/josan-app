@@ -44,8 +44,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "plan",
-     "anker": "einsatzleiter-plan-semaine-naviguer",
-     "zustand": "semaine 14.12-20.12.26, B08 complète le 16.12"
+     "anker": "wochenplan.navigation",
+     "zustand": "semaine 14.12-20.12.26, B08 complète le 16.12",
+     "ankerQuelle": "src/legacy/App.jsx:6756"
     },
     {
      "profil": "teamleiter",
@@ -384,14 +385,16 @@
     {
      "profil": "einsatzleiter",
      "schirm": "fzliste",
-     "anker": "einsatzleiter-plan-fuhrpark-lecture",
-     "zustand": "KA-VT 2603 disponible pour B08"
+     "anker": "fp.fahrzeug",
+     "zustand": "KA-VT 2603 disponible pour B08",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
     },
     {
      "profil": "kraftstoff",
      "schirm": "fzliste",
-     "anker": "kraftstoff-fuhrpark-lecture",
-     "zustand": "lecture seule"
+     "anker": "fp.fahrzeug",
+     "zustand": "lecture seule",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
     }
    ],
    "kontrollen": [],
@@ -696,8 +699,9 @@
     {
      "profil": "material",
      "schirm": "material",
-     "anker": "material-lage-bestandslage",
-     "zustand": "8 pièces unterwegs sur B08"
+     "anker": "mlv",
+     "zustand": "8 pièces unterwegs sur B08",
+     "ankerQuelle": "src/modules/material/components/MaterialLageVerbrauch.jsx:231"
     },
     {
      "profil": "material",
@@ -708,8 +712,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "matverfolgung",
-     "anker": "material-rueckgabe-radar",
-     "zustand": "retour de B08 attendu le 18.12"
+     "anker": "mat.rueckgabe-radar",
+     "zustand": "retour de B08 attendu le 18.12",
+     "ankerQuelle": "src/legacy/App.jsx:15789"
     },
     {
      "profil": "mitarbeiter",
@@ -780,8 +785,9 @@
     {
      "profil": "lohn",
      "schirm": "lohnmonat",
-     "anker": "lohn-pruefassistent",
-     "zustand": "trois points, chacun avec son geste"
+     "anker": "lohn-pruef-ursachen",
+     "zustand": "trois points, chacun avec son geste",
+     "ankerQuelle": "src/modules/lohn/components/PruefassistentPanel.jsx:191"
     },
     {
      "profil": "lohn",
@@ -1011,7 +1017,8 @@
      "profil": "teamleiter",
      "schirm": "ueberwachung",
      "anker": "teamleiter-ueberwachung-zugewiesen",
-     "zustand": "avancée lisible par Abteilung"
+     "zustand": "avancée lisible par Abteilung",
+     "ankerQuelle": "src/modules/koordination/sichten.js:74 (rendu src/modules/koordination/components/TeamleiterBereich.jsx:1583)"
     },
     {
      "profil": "teamleiter",
@@ -1333,9 +1340,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:heute › ma-abweichung",
-     "anker": "ma-abw-r4",
+     "anker": "ma.abweichung.meine",
      "zustand": "M16 voit son écart, et lui seul",
-     "konto": "p-vt2609-m16"
+     "konto": "p-vt2609-m16",
+     "ankerQuelle": "src/modules/audit/components/MaAbweichungMelden.jsx:211"
     }
    ],
    "kontrollen": [],
@@ -1514,8 +1522,9 @@
     {
      "profil": "gf",
      "schirm": "lohnmonat",
-     "anker": "chefin-lohn-export",
-     "zustand": "même pièce"
+     "anker": "lohn-export-datev",
+     "zustand": "même pièce",
+     "ankerQuelle": "src/modules/lohn/components/LohnBereich.jsx:963"
     },
     {
      "profil": "master",
@@ -2022,9 +2031,10 @@
     {
      "profil": "lohn",
      "schirm": "lohn",
-     "anker": "lohn-abzuege-vorschuss",
+     "anker": "vorschuss-summe-abgezogen",
      "wert": "300,00 €",
-     "zustand": "2026-12"
+     "zustand": "2026-12",
+     "ankerQuelle": "src/modules/lohn/components/LohnabzuegeTab.jsx:440"
     }
    ],
    "kontrollen": [],
@@ -2357,7 +2367,8 @@
      "profil": "teamleiter",
      "schirm": "ueberwachung",
      "anker": "teamleiter-ueberwachung-zugewiesen",
-     "zustand": "Verwaltung : fait, à prüfen"
+     "zustand": "Verwaltung : fait, à prüfen",
+     "ankerQuelle": "src/modules/koordination/sichten.js:74 (rendu src/modules/koordination/components/TeamleiterBereich.jsx:1583)"
     },
     {
      "profil": "gf",
@@ -2568,8 +2579,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fzpostfach",
-     "anker": "kraftstoff-fuhrpark-lecture",
-     "zustand": "lecture seule"
+     "anker": "fp.fahrzeug",
+     "zustand": "lecture seule",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
     },
     {
      "profil": "gf",
@@ -2672,8 +2684,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fzpostfach",
-     "anker": "kraftstoff-fuhrpark-lecture",
-     "zustand": "lecture seule"
+     "anker": "fp.fahrzeug",
+     "zustand": "lecture seule",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
     },
     {
      "profil": "fuhrpark",
@@ -2768,16 +2781,18 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:heute › ma-abweichung",
-     "anker": "ma-abw-r4",
+     "anker": "ma.abweichung.meine",
      "zustand": "M16 voit la Maßnahme de son écart",
-     "konto": "p-vt2609-m16"
+     "konto": "p-vt2609-m16",
+     "ankerQuelle": "src/modules/audit/components/MaAbweichungMelden.jsx:211"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:heute › ma-abweichung",
-     "anker": "ma-abw-r4",
+     "anker": "ma.abweichung.meine",
      "zustand": "M16 voit la Maßnahme de son écart",
-     "konto": "p-vt2609-m11"
+     "konto": "p-vt2609-m11",
+     "ankerQuelle": "src/modules/audit/components/MaAbweichungMelden.jsx:211"
     }
    ],
    "kontrollen": [
@@ -2959,8 +2974,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "fahrgemeinschaft",
-     "anker": "einsatzleiter-fg-vorschlag-valider",
-     "zustand": "proposition à valider s'il y en a une"
+     "anker": "fg.vorschlag",
+     "zustand": "proposition à valider s'il y en a une",
+     "ankerQuelle": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:242"
     },
     {
      "profil": "statistiker",
@@ -3074,23 +3090,26 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-cloche",
+     "anker": "schale-glocke",
      "zustand": "M04, M06 et M10 : cloche Material",
-     "konto": "p-vt2609-m08"
+     "konto": "p-vt2609-m08",
+     "ankerQuelle": "src/modules/notifications/components/NotificationBell.jsx:227"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-cloche",
+     "anker": "schale-glocke",
      "zustand": "M04, M06 et M10 : cloche Material",
-     "konto": "p-vt2609-m11"
+     "konto": "p-vt2609-m11",
+     "ankerQuelle": "src/modules/notifications/components/NotificationBell.jsx:227"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-cloche",
+     "anker": "schale-glocke",
      "zustand": "M04, M06 et M10 : cloche Material",
-     "konto": "p-vt2609-m10"
+     "konto": "p-vt2609-m10",
+     "ankerQuelle": "src/modules/notifications/components/NotificationBell.jsx:227"
     },
     {
      "profil": "einsatzleiter",
@@ -3297,8 +3316,9 @@
     {
      "profil": "verwaltung",
      "schirm": "stamm",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-     "zustand": "Austritt 14.12"
+     "anker": "stammdaten.mitarbeiter",
+     "zustand": "Austritt 14.12",
+     "ankerQuelle": "src/legacy/App.jsx:19162"
     },
     {
      "profil": "verwaltung",
@@ -3895,8 +3915,9 @@
     {
      "profil": "lnb",
      "schirm": "ln › zeiterfassung",
-     "anker": "U-ZE-13",
-     "wert": "5,5 h"
+     "anker": "ze-schirm",
+     "wert": "5,5 h",
+     "ankerQuelle": "src/modules/zeitbefund/components/Zeiterfassung.jsx:687"
     }
    ],
    "kontrollen": [],
@@ -3966,7 +3987,8 @@
      "profil": "teamleiter",
      "schirm": "ueberwachung",
      "anker": "teamleiter-ueberwachung-zugewiesen",
-     "zustand": "arrivée de M16 : la tâche Verwaltung est close"
+     "zustand": "arrivée de M16 : la tâche Verwaltung est close",
+     "ankerQuelle": "src/modules/koordination/sichten.js:74 (rendu src/modules/koordination/components/TeamleiterBereich.jsx:1583)"
     }
    ],
    "kontrollen": [
@@ -4130,9 +4152,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-cloche",
+     "anker": "schale-glocke",
      "zustand": "cloche « Vorschuss vom Lohn abgezogen »",
-     "konto": "p-vt2609-m09"
+     "konto": "p-vt2609-m09",
+     "ankerQuelle": "src/modules/notifications/components/NotificationBell.jsx:227"
     }
    ],
    "kontrollen": [],
@@ -4422,9 +4445,10 @@
     {
      "profil": "kraftstoff",
      "schirm": "fuel",
-     "anker": "kraftstoff-bericht",
+     "anker": "kraftstoff.saldo",
      "wert": "41,30 €",
-     "zustand": "B08"
+     "zustand": "B08",
+     "ankerQuelle": "src/modules/kraftstoff/components/LeitstandBelege.jsx:503"
     },
     {
      "profil": "gf",
@@ -4651,8 +4675,9 @@
     {
      "profil": "lohn",
      "schirm": "lohn",
-     "anker": "lohn-abzuege-vorschuss",
-     "zustand": "une seule coupe de 250,00 €, celle de 10:30"
+     "anker": "vorschuss-summe-abgezogen",
+     "zustand": "une seule coupe de 250,00 €, celle de 10:30",
+     "ankerQuelle": "src/modules/lohn/components/LohnabzuegeTab.jsx:440"
     },
     {
      "profil": "mitarbeiter",
@@ -4742,8 +4767,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fzkosten",
-     "anker": "kraftstoff-fuhrpark-lecture",
-     "wert": "180 €"
+     "anker": "fp.fahrzeug",
+     "wert": "180 €",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
     }
    ],
    "kontrollen": [],
@@ -4992,9 +5018,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil › sakra-mappe",
-     "anker": "sm-r4",
+     "anker": "sakra-mappe",
      "zustand": "message du LN-Management lu par M09",
-     "konto": "p-vt2609-m11"
+     "konto": "p-vt2609-m11",
+     "ankerQuelle": "src/components/SakraMappe.jsx:217"
     },
     {
      "profil": "teamleiter",
@@ -5097,8 +5124,9 @@
     {
      "profil": "master",
      "schirm": "datencenter",
-     "anker": "dcd-r1",
-     "zustand": "dossier B03 complet"
+     "anker": "datencenter.dossiers.deckung",
+     "zustand": "dossier B03 complet",
+     "ankerQuelle": "src/modules/datencenter/components/DatencenterDossiers.jsx:65"
     }
    ],
    "kontrollen": [],
@@ -5167,8 +5195,9 @@
     {
      "profil": "master",
      "schirm": "diagnose",
-     "anker": "master-auto-pruefungen",
-     "zustand": "auto-contrôles lus, rien relancé"
+     "anker": "dg.pruefungen",
+     "zustand": "auto-contrôles lus, rien relancé",
+     "ankerQuelle": "src/modules/diagnose/components/DiagnoseView.jsx:227"
     }
    ],
    "kontrollen": [],
@@ -5302,8 +5331,9 @@
     {
      "profil": "teamleiter",
      "schirm": "verlauf",
-     "anker": "teamleiter-verlauf-lire",
-     "zustand": "même journal"
+     "anker": "verlauf.koerper",
+     "zustand": "même journal",
+     "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
     }
    ],
    "kontrollen": [],
@@ -6701,9 +6731,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-cloche",
+     "anker": "schale-glocke",
      "zustand": "aucune cloche Material : rien n'est sorti à son nom",
-     "konto": "p-vt2609-m08"
+     "konto": "p-vt2609-m08",
+     "ankerQuelle": "src/modules/notifications/components/NotificationBell.jsx:227"
     }
    ],
    "kontrollen": [],
@@ -6766,9 +6797,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-cloche",
+     "anker": "schale-glocke",
      "zustand": "vide de ce qui était dû",
-     "konto": "p-vt2609-m16"
+     "konto": "p-vt2609-m16",
+     "ankerQuelle": "src/modules/notifications/components/NotificationBell.jsx:227"
     }
    ],
    "kontrollen": [],

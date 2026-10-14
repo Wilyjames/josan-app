@@ -309,7 +309,7 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
     for (const g of zitate) expect(g.erwartet.motifQuelle, g.id).toMatch(/\.js:\d+/);
   });
 
-  it("⑭ une ancre posée en prop est une ancre : le relevé lit les trois façons, et refuse la quatrième sans preuve", () => {
+  it("⑭ une ancre posée en prop est une ancre : le relevé lit les QUATRE façons, et refuse la suivante sans preuve", () => {
     // 13.10.2026 — POURQUOI CE BANC EXISTE. Mon relevé ne lisait que l'attribut
     // littéral `data-anker="…"`. La maison en rend deux autres, et ce sont de
     // vraies ancres du DOM : un littéral DANS l'expression, et le prop `anker`
@@ -319,11 +319,22 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
     // proposition, un geste jouable déclaré injouable. Ce banc fixe les trois
     // façons ET la frontière, parce que la frontière est ce qui rend la
     // troisième sûre.
+    //
+    // 14.10.2026 — QUATRE, ET C'EST LE JOUEUR QUI L'A DIT. La fenêtre « Ancres
+    // d'app » a mesuré que le joueur et le juge cherchent sous QUATRE écritures
+    // (ecran/seite.mjs:5 et :52) quand ce relevé en lisait trois, ET PAS LES
+    // MÊMES : il voyait `data-anker={…}` mais pas `data-testid={…}` (52 dans
+    // src/), et ignorait `data-geste` (9 + 1) — 62 attributs jouables et
+    // invisibles sur 17 fichiers. Même sens dangereux qu'au 13.10, à l'envers :
+    // un objet que le joueur SAIT atteindre, déclaré sans ancre, fait poser une
+    // SECONDE ancre à côté de celle qui marchait. Le banc fixe donc quatre
+    // façons, et la frontière reste la même : ce qui n'a pas de preuve locale
+    // n'entre pas.
     const H = ankerHerkunft();
     const par = {};
     for (const w of H.values()) par[w] = (par[w] || 0) + 1;
-    expect(Object.keys(par).sort()).toEqual(["attribut", "ausdruck", "prop"]);
-    for (const w of ["attribut", "ausdruck", "prop"]) expect(par[w], w).toBeGreaterThan(0);
+    expect(Object.keys(par).sort()).toEqual(["attribut", "ausdruck", "geste", "prop"]);
+    for (const w of ["attribut", "ausdruck", "geste", "prop"]) expect(par[w], w).toBeGreaterThan(0);
     expect(codeAnker().size).toBe(H.size);
 
     // ① l'attribut littéral : la façon par défaut, qui ne nomme pas sa façon
@@ -336,6 +347,12 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
     const b = ankerPruefen("tutorial.kapitel");
     expect(b.anker).toEqual(["tutorial.kapitel"]);
     expect(b.wie).toBe("ausdruck");
+
+    // ④ `data-geste`, que l'APP POSE et que le joueur résout depuis le 13.10
+    //    (décision de la coordination, trouvaille de K16V)
+    const geste = ankerPruefen("durchgefuehrt");
+    expect(geste.vorschlag, "`data-geste` est une ancre que le joueur sait atteindre").toBeUndefined();
+    expect(geste.wie).toBe("geste");
 
     // ③ le prop rendu DANS LE MÊME FICHIER : `<Geste anker="nk.geste.schliessen">`
     //    et `data-anker={anker}` douze lignes plus haut (NkRegister.jsx:115)

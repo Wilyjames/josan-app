@@ -122,8 +122,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "durchfuehrung",
-     "anker": "einsatzleiter-praesenz-kontrolle",
-     "wert": "Tobias Reim · Check-in 07:40"
+     "anker": "df.zeile",
+     "wert": "Tobias Reim · Check-in 07:40",
+     "ankerQuelle": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:504"
     }
    ],
    "kontrollen": [],
@@ -397,8 +398,9 @@
     {
      "profil": "teamleiter",
      "schirm": "durchfuehrung",
-     "anker": "teamleiter-praesenz-kontrolle",
-     "wert": "Tobias Reim · 05:52"
+     "anker": "df.zeile",
+     "wert": "Tobias Reim · 05:52",
+     "ankerQuelle": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:504"
     }
    ],
    "kontrollen": [
@@ -582,8 +584,9 @@
     {
      "profil": "teamleiter",
      "schirm": "durchfuehrung",
-     "anker": "teamleiter-praesenz-kontrolle",
-     "wert": "05:52"
+     "anker": "df.zeile",
+     "wert": "05:52",
+     "ankerQuelle": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:504"
     }
    ],
    "kontrollen": [],

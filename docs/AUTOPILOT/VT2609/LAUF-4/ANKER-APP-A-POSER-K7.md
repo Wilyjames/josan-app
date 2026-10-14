@@ -18,9 +18,9 @@ Drehbuch, ni dans `kontrollen.mjs`.
 
 | | noms | citations |
 |---|---|---|
-| résolus vers une ancre réelle | 68 | 216 |
+| résolus vers une ancre réelle | 14 | 64 |
 | **ancres d’app à poser** | **91** | **426** |
-| total du tas | 159 | 642 |
+| total du tas | 105 | 490 |
 
 Les 91 poses se répartissent sur **29 fichiers**.
 

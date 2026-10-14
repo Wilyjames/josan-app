@@ -1,0 +1,24 @@
+{
+  "familie": "tor-anschlaegeRepository-loeschen",
+  "schirm": "msgs",
+  "braucht": [
+    "titel",
+    "grund"
+  ],
+  "toren": [
+    "anschlaegeRepository.loeschen"
+  ],
+  "schritte": [
+    {
+      "klick": ".an-item:has(.an-item-titel:has-text(\"${eingabe.titel}\")) button.edp-del"
+    },
+    {
+      "fuelle": ".frage-box .frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "MON REGISTRE DISAIT « eingabe.id = <id de l'Aushang rendu par erstellen> — valeur de remplacement », et c'était vrai : l'obstacle est tombé parce que K4 a posé `titel` (paquet 1, `3a9e8b4a5`), et le titre est RENDU à l'écran. Ancres relues une par une dans `src/modules/anschlaege/components/SchwarzesBrett.jsx` : l'annonce est un `div.an-item` (:315) dont le titre est `<span className=\"an-item-titel\">📌 {a.titel}</span>` (:317) — `${eingabe.titel}` s'y interpole et vaut la chaîne rendue telle quelle ; le bouton de retrait est `<button className=\"edp-del\" title=\"Löschen\">×</button>` (:323), sans ancre, d'où la classe. Il appelle `loeschen(a)` (:156-172), qui ouvre une `frage()` avec `eingabe: { label: \"Grund (Pflicht)\", pflicht: true }` — SANS `mehrzeilig`, donc le champ est l'`input.inp.frage-voll` (Bestaetigen.jsx:115) et non un textarea ; la porte n'est appelée qu'après (`an.loeschen(a.id, r.text)`, :171). DOUTE NOMMÉ : si deux annonces portaient le même titre à la même heure, le premier élément visible primerait ; la fenêtre VT2609 n'en a qu'une. GABARIT PRÉPARÉ, PAS ENCORE POSÉ : la clef dont il dépend est sur `lauf4-k4-reprise` (paquets 1 et 2 du groupe II, `3a9e8b4a5` et `e6dcf7217`) et PAS au socle `271759dd9`. Il entre au catalogue au train qui suit la pose de ces paquets, après le test d'ancêtre, et pas avant — même discipline que `PRETS-ANCRES/`. POURQUOI `braucht` N'A PAS D'`id`, alors que l'eingabe en porte un : l'id RESTE une valeur de remplacement en prose, et c'est VOULU — `RueckwegKnopf` prend l'id SUR LA LIGNE (`onGrund={(g) => vw.<porte>({ id: <objet>.id, … })}`), jamais depuis l'eingabe. Le gabarit n'a donc qu'à trouver la bonne LIGNE par la valeur que l'écran REND, et l'id suit tout seul. C'est exactement le montage de `tor-lnPostfachRepository-erwartungBestaetigen`, et c'est la note de K4 avec son paquet. Le champ de motif est `.frage-voll` (src/components/Bestaetigen.jsx:111 en `textarea` quand la boîte est `mehrzeilig`, :115 en `input` sinon) : le sélecteur vise la CLASSE, qui est commune aux deux formes."
+}
