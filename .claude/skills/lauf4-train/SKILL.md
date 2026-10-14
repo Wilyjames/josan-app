@@ -25,9 +25,22 @@ longs documents à chaque train.
      `*.kontrolle.json`, `ecran-schirmnamen.test.js`) ou sur
      `scripts/v10/lauf4/kontrollen.mjs` : `git checkout --ours`, la chaîne le refabrique.
    - Conflit de CODE : `git merge --abort`, branche EXCLUE, avec son motif.
-3. Si `src/` a bougé :
-   `node scripts/v10/lauf4/recale-un-passage.mjs <racine> <fichier-rel> <base>`, UN
-   passage par (fichier, base). Puis compare à la main `INVARIANTEN-LAUF-4.json`.
+3. Si `src/` a bougé — LE RECALAGE, DEUX INSTRUMENTS, DEUX CIBLES. Les fichiers
+   touchés se LISENT, ils ne se devinent pas :
+   `git diff --name-only origin/v2-socle...HEAD -- src/`.
+   - `node scripts/v10/lauf4/recale-un-passage.mjs <racine> <fichier-rel> <base>`,
+     UN passage par (fichier, base) — il recale les citations de `kontrollen.mjs`,
+     et de lui seul.
+   - `node scripts/v10/lauf4/recale-invarianten.mjs --stand "<tête> (train <n>)"; echo $?`
+     — il recale les ancres d'`INVARIANTEN-LAUF-4.json`, que la chaîne ne
+     refabrique PAS : le moteur des invariants a pour première promesse de
+     n'écrire rien. Il ne touche qu'aux pointeurs (`zeile`), jamais aux ancres,
+     et ne réécrit pas la mise en forme du registre. **Il REFUSE au lieu de
+     deviner** : une ancre disparue ou lue à plusieurs endroits sort 1 et se
+     nomme. Un refus est un ROUGE QUI A UN PROPRIÉTAIRE — le lot qui a bougé la
+     ligne, parce que le code ne promet plus ce que l'ancre promettait. Ne
+     l'écrase pas : nomme-le dans le message et rends la branche à son lot.
+     `--controle` fait la même lecture sans rien écrire.
 4. LA CHAÎNE, une fois, chaque commande `> log 2>&1; echo $?` :
    - `node scripts/v10/lauf4/kontrollen.mjs`
    - `liens.mjs`, `liens.mjs --plan`, `--tabellen`, `--ancres`
@@ -37,11 +50,18 @@ longs documents à chaque train.
 
    Un 1 de `liens.mjs` (sentinelle 502/513) ou de `leseplan` est un rouge qui a un
    propriétaire (LANCEMENT §2). Nomme-le dans le message.
+
+   CE QUE LA CHAÎNE REFABRIQUE, ET QU'AUCUN LOT NE DOIT DONC POSER : les
+   `*.kontrolle.json` (`kontrollen.mjs`), la table des liens (`liens.mjs --plan`)
+   et l'extraction des ancres d'app (`leser-anker-poser.mjs`). Une branche de lot
+   qui corrige une source les laisse ROUGES par construction, et c'est normal :
+   ils se ferment ICI, à l'étape 4, avec le recalage de l'étape 3. Ne demande pas
+   à un lot de reposer un artefact fabriqué — il livre des sources.
 5. LES DEUX PORTES, lues EN CLAIR, jamais à travers un tube :
    - `node scripts/v10/lauf4/liens.mjs --plan --controle; echo $?`
    - `node scripts/v10/lauf4/refus-motif-leer.mjs; echo $?`
 6. LE BANC, au code de sortie nu :
-   - `npx vitest run src/__tests__/lauf4/{ecran-schirmnamen,kontrollen,kontrollen-motif,liens,ecran-befehle,invarianten-register,code-anker-register,leser-anker,leser-anker-tragen,leser-anker-uebertragen,leser-anker-poser}.test.js src/__tests__/gate-sweep.test.js <bancs des lots> > log 2>&1; echo $?`
+   - `npx vitest run src/__tests__/lauf4/{ecran-schirmnamen,kontrollen,kontrollen-motif,liens,ecran-befehle,invarianten-register,recale-invarianten,code-anker-register,leser-anker,leser-anker-tragen,leser-anker-uebertragen,leser-anker-poser}.test.js src/__tests__/gate-sweep.test.js <bancs des lots> > log 2>&1; echo $?`
    - puis seulement `grep -E "Test Files|Tests " log`.
 7. `npm run build` si `src/` a bougé.
 8. SEULEMENT si les deux portes ET le banc sont à 0 : `git add -A docs`, commit, puis
