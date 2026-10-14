@@ -2083,14 +2083,60 @@ export const UNTERKUNFT_VERTRAG_EMPFAENGER = ["unterkunft", "verwaltung"];
 // est posé pour trois se retire pour trois, y compris par cascade.
 export const UNTERKUNFT_BELEGUNG_EMPFAENGER = ["unterkunft", "verwaltung", "einsatzleiter"];
 
+/** 14.10.2026, lot D3 (BEFUNDE-M4-K4-POSE ligne 5, banc
+ *  `d3-01-unterkunft-problem-ohne-identitaet`) — L'IDENTITÉ D'UN PROBLÈME
+ *  SIGNALÉ.
+ *
+ *  Un problème, c'est UNE maison, UN jour, UN texte. Deux clics sur le même
+ *  bouton annoncent le même fait : la cloche doit se REMPLACER, pas s'empiler
+ *  (règle 19, armée par l'id dans `sende`). Deux problèmes DIFFÉRENTS le même
+ *  jour, en revanche, sont deux faits : une clef réduite à (maison, jour)
+ *  aurait remplacé le premier par le second et PERDU le premier — on aurait
+ *  troqué un défaut de cloche contre une perte de données. Le texte entre
+ *  donc dans l'identité, par une signature courte et stable plutôt qu'en
+ *  clair : un id est une clef de magasin, pas un journal.
+ *
+ *  Le destinataire en fait partie AUSSI : la déduplication de `sende` est
+ *  GLOBALE sur l'id (`notifications/repository.js:278-282`), et trois avis
+ *  qui partageraient le leur n'en laisseraient qu'UN. C'est l'idiome exact de
+ *  `meldeBelegungOhneKonto` vingt lignes plus haut. */
+const problemSignatur = (text) => {
+  let h = 5381;
+  for (let i = 0; i < text.length; i += 1) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+};
+const unterkunftProblemGlockeId = (drole, unterkunftId, tag, text) =>
+  `uk-problem:${drole}:${unterkunftId}:${tag}:${problemSignatur(text)}`;
+
 export async function unterkunftProblemMelden({ unterkunftId, text }, akteur) {
   if (!clean(text)) throw new Error("Beschreibung ist Pflicht.");
+  // ============================================================
+  //  14.10.2026, lot D3 — UN PROBLÈME SANS MAISON PASSAIT.
+  //
+  //  L'appelante (`src/legacy/App.jsx:19642`) passe
+  //  `unterkunftId: uh ? uh.unterkunft.id : null` : un Mitarbeiter SANS
+  //  logement attribué pouvait signaler, et la porte acceptait — `ref: null`,
+  //  `haus: null`, et TROIS profils recevaient un avertissement qui ne disait
+  //  pas de quelle maison il parlait. Un id inconnu passait de même : la
+  //  recherche rendait `undefined` et la porte continuait.
+  //
+  //  La porte exigeait déjà le texte ; elle exige maintenant le logement, du
+  //  même refus nommé, et le refus de l'id inconnu est celui que le fichier
+  //  prononce partout ailleurs (l.132, 257, 505). Une cloche qui ne nomme pas
+  //  sa maison n'est pas actionnable (§39) : les trois destinataires sont
+  //  justement ceux qui peuvent AGIR, et ils ne peuvent agir que sur une
+  //  maison nommée.
+  // ============================================================
+  if (!clean(unterkunftId)) throw new Error("Unterkunft ist Pflicht.");
   const u = (await _roh.liste()).find((x) => x.id === unterkunftId);
+  if (!u) throw new Error("Unterkunft nicht gefunden.");
+  const tag = heuteIso();
   await logEreignis({ domaene: "unterkunft", aktion: "problem_gemeldet", akteur,
-    ref: unterkunftId || null, details: { text: clean(text), haus: u ? u.name : null } });
+    ref: unterkunftId, details: { text: clean(text), haus: u.name } });
   for (const drole of UNTERKUNFT_PROBLEM_EMPFAENGER)
-    await melde({ an: "dispo:" + drole, typ: "unterkunft_problem", prioritaet: "warnung",
-      titel: `Unterkunft-Problem${u ? ": " + u.name : ""}`,
+    await melde({ id: unterkunftProblemGlockeId(drole, unterkunftId, tag, clean(text)),
+      an: "dispo:" + drole, typ: "unterkunft_problem", prioritaet: "warnung",
+      titel: `Unterkunft-Problem: ${u.name}`,
       text: clean(text), ziel: { view: "unterkunft" } });
   return true;
 }
