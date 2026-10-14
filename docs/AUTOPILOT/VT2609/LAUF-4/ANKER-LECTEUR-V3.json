@@ -6620,6 +6620,250 @@
    },
    "vocabulaire": "recette-d-ecran-p5",
    "poserFuerSchirm": "wochenplan-woche"
+  },
+  "U-BK-02": {
+   "proposition": "resolu",
+   "anker": [
+    "bk-gitter"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Ce qui se pose SANS clic ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 1 ancre(s) que le relevé porte — `bk-gitter`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `bk-gitter` (src/modules/lohn/components/BueroKalender.jsx:326). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "U-ZE-01": {
+   "proposition": "resolu",
+   "anker": [
+    "ze-gruppe"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « La grille, plan a cote du reel ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 5 ancre(s) que le relevé porte — `ze-gruppe`, `ze-kasten`, `ze-zeile`, `ze-chip-abweichung`…. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `ze-gruppe` (src/modules/zeitbefund/components/Zeiterfassung.jsx:838). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "heute-r1": {
+   "proposition": "resolu",
+   "anker": [
+    "assistent.befehl"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Un ordre permanent dû se prépare et attend son oui ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 6 ancre(s) que le relevé porte — `assistent.befehl`, `assistent.befehl.vorschau`, `assistent.befehl.ja`, `assistent.dauer.neu`…. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `assistent.befehl` (src/modules/assistent/components/AuftragKarte.jsx:52). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "U-BK-01": {
+   "proposition": "resolu",
+   "anker": [
+    "buero-kalender-karte"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Le volet et la grille du mois ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 6 ancre(s) que le relevé porte — `buero-kalender-karte`, `bk-gitter`, `bk-summe-vertrag`, `bk-summe-stunden`…. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `buero-kalender-karte` (src/modules/lohn/components/BueroTab.jsx:549). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "U-BK-03": {
+   "proposition": "resolu",
+   "anker": [
+    "bk-summe-abwesend"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Le clic pose une ABSENCE ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 3 ancre(s) que le relevé porte — `bk-summe-abwesend`, `bk-summe-vertrag`, `bk-halb`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `bk-summe-abwesend` (src/modules/lohn/components/BueroKalender.jsx:387). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "U-BK-04": {
+   "proposition": "resolu",
+   "anker": [
+    "bk-zuruecknehmen"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « La reprise du mois, et sa seconde passe ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 2 ancre(s) que le relevé porte — `bk-zuruecknehmen`, `bk-uebernehmen`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `bk-zuruecknehmen` (src/modules/lohn/components/BueroKalender.jsx:294). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "U-BK-05": {
+   "proposition": "resolu",
+   "anker": [
+    "bk-uebernehmen"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Mois clos, droit retire, telephone ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 1 ancre(s) que le relevé porte — `bk-uebernehmen`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `bk-uebernehmen` (src/modules/lohn/components/BueroKalender.jsx:406). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "amp-r1": {
+   "proposition": "resolu",
+   "anker": [
+    "auditmappe.laedt"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Un monde non lu n'est pas une Mappe vide ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 4 ancre(s) que le relevé porte — `auditmappe.laedt`, `auditmappe.ungelesen`, `auditmappe.kette`, `auditmappe.schirm`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `auditmappe.laedt` (src/modules/audit/components/AuditMappe.jsx:274). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "amp-r2": {
+   "proposition": "resolu",
+   "anker": [
+    "auditmappe.version"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « La Mappe choisie montre sa version et sa chaîne ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 5 ancre(s) que le relevé porte — `auditmappe.version`, `auditmappe.kette`, `auditmappe.glied`, `auditmappe.schirm`…. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `auditmappe.version` (src/modules/audit/components/AuditMappe.jsx:296). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "dcb-r1": {
+   "proposition": "resolu",
+   "anker": [
+    "datencenter.blick.dossiers"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Les trois regards s'ouvrent, et le chemin les porte ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 3 ancre(s) que le relevé porte — `datencenter.blick.dossiers`, `datencenter.blick.situationen`, `datencenter.blick.dokumente`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `datencenter.blick.dossiers` (src/modules/datencenter/components/DatencenterView.jsx:405). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "dcb-r2": {
+   "proposition": "resolu",
+   "anker": [
+    "datencenter.suche.stand"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « La recherche comprend les mots de la maison et dit ce qu'elle n'a pas lu ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 4 ancre(s) que le relevé porte — `datencenter.suche.stand`, `datencenter.suche.gruende`, `datencenter.suche.text-lesen`, `datencenter.suche.volltext`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `datencenter.suche.stand` (src/modules/datencenter/components/DatencenterView.jsx:484). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "dcnp-r1": {
+   "proposition": "resolu",
+   "anker": [
+    "datencenter.nachweis-paket.stand"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Le paquet porte sa couverture, et « vollständig » ne s'allume que sans lacune ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 9 ancre(s) que le relevé porte — `datencenter.nachweis-paket.stand`, `datencenter.nachweis-paket.deckung`, `datencenter.nachweis-paket.offen`, `datencenter.nachweis-paket.aussage`…. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `datencenter.nachweis-paket.stand` (src/modules/datencenter/components/DatencenterNachweisPaket.jsx:87). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "dcnp-r2": {
+   "proposition": "resolu",
+   "anker": [
+    "datencenter.nachweis-paket"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Sans choix, le bouton refuse en le disant ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 2 ancre(s) que le relevé porte — `datencenter.nachweis-paket`, `datencenter.nachweis-paket.vorbereiten`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `datencenter.nachweis-paket` (src/modules/datencenter/components/DatencenterNachweisPaket.jsx:62). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "ko-r1": {
+   "proposition": "resolu",
+   "anker": [
+    "stammdaten.kombinationen.code"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Le code s'aligne à droite, et une collision se lit dans sa pastille ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 3 ancre(s) que le relevé porte — `stammdaten.kombinationen.code`, `stammdaten.kombinationen.verdikt`, `stammdaten.kombinationen`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `stammdaten.kombinationen.code` (src/legacy/App.jsx:19035). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "ma-r1": {
+   "proposition": "resolu",
+   "anker": [
+    "wochenplan.material.box"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Menge, Einheit et Box s'alignent à droite ; hors ATWS la Box reste VIDE ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 2 ancre(s) que le relevé porte — `wochenplan.material.box`, `wochenplan.material`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `wochenplan.material.box` (src/legacy/App.jsx:10937). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "U-ZE-06": {
+   "proposition": "resolu",
+   "anker": [
+    "ze-abschluss"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « La cloture refuse en NOMMANT ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 3 ancre(s) que le relevé porte — `ze-abschluss`, `lm-volet-zeit`, `df-volet-zeit`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `ze-abschluss` (src/modules/zeitbefund/components/Zeiterfassung.jsx:704). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "U-ZE-07": {
+   "proposition": "resolu",
+   "anker": [
+    "ze-detail"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Clavier ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 1 ancre(s) que le relevé porte — `ze-detail`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `ze-detail` (src/modules/zeitbefund/components/Zeiterfassung.jsx:1171). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "U-ZE-08": {
+   "proposition": "resolu",
+   "anker": [
+    "ze-leer-sicht"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Vue sakra — son equipe, son jour ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 2 ancre(s) que le relevé porte — `ze-leer-sicht`, `ma-sakra-zeit`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `ze-leer-sicht` (src/modules/zeitbefund/components/Zeiterfassung.jsx:815). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "U-ZE-09": {
+   "proposition": "resolu",
+   "anker": [
+    "ze-leer-ungemessen"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Les trois vides ne se confondent pas ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 3 ancre(s) que le relevé porte — `ze-leer-ungemessen`, `ze-leer-filter`, `ze-leer-sicht`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `ze-leer-ungemessen` (src/modules/zeitbefund/components/Zeiterfassung.jsx:820). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "U-ZE-10": {
+   "proposition": "resolu",
+   "anker": [
+    "ze-historie"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « La case et son passe ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 1 ancre(s) que le relevé porte — `ze-historie`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `ze-historie` (src/modules/zeitbefund/components/Zeiterfassung.jsx:1143). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "U-ZE-11": {
+   "proposition": "resolu",
+   "anker": [
+    "ze-abwesenheit"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Telephone, 375 px ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 2 ancre(s) que le relevé porte — `ze-abwesenheit`, `ze-ruecknahme`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `ze-abwesenheit` (src/modules/zeitbefund/components/Zeiterfassung.jsx:926). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "U-ZE-12": {
+   "proposition": "resolu",
+   "anker": [
+    "ze-export-nachweis"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Les deux sorties ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 2 ancre(s) que le relevé porte — `ze-export-nachweis`, `ze-export-lnw`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `ze-export-nachweis` (src/modules/zeitbefund/components/Zeiterfassung.jsx:694). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "uw-r1": {
+   "proposition": "resolu",
+   "anker": [
+    "ln-unterwegs-lesestand"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Avec réseau, la Mappe du jour est gardée sur l'appareil et le dit ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 2 ancre(s) que le relevé porte — `ln-unterwegs-lesestand`, `ln-unterwegs-kopie`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `ln-unterwegs-lesestand` (src/components/UnterwegsLeiste.jsx:207). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "uw-r2": {
+   "proposition": "resolu",
+   "anker": [
+    "ln-unterwegs-gelesen-am"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Sans réseau, la Mappe vient de l'appareil avec sa date ; sans copie, « nicht gelesen » avec la cause ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 3 ancre(s) que le relevé porte — `ln-unterwegs-gelesen-am`, `ln-unterwegs-nicht-gelesen`, `sakra-mappe-dokumente-leer`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `ln-unterwegs-gelesen-am` (src/components/UnterwegsLeiste.jsx:213). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "uw-r3": {
+   "proposition": "resolu",
+   "anker": [
+    "ma-dokument-unterwegs-geste"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Signer sans réseau : « lokal erfasst, nicht bestätigt », l'heure du geste, rien de « gespeichert » ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 3 ancre(s) que le relevé porte — `ma-dokument-unterwegs-geste`, `ln-unterwegs-geste`, `dokument.unterschrift-speichern`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `ma-dokument-unterwegs-geste` (src/components/MaDokument.jsx:476). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "uw-r4": {
+   "proposition": "resolu",
+   "anker": [
+    "ln-unterwegs-geste"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Le réseau revient : la signature part par la porte et se confirme ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 3 ancre(s) que le relevé porte — `ln-unterwegs-geste`, `ln-unterwegs-bestaetigt`, `ln-unterwegs-uebertragen`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `ln-unterwegs-geste` (src/components/UnterwegsLeiste.jsx:249). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "uw-r5": {
+   "proposition": "resolu",
+   "anker": [
+    "ln-unterwegs-status"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Un conflit est nommé, jamais écrasé : le document a changé pendant l'absence de réseau ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 2 ancre(s) que le relevé porte — `ln-unterwegs-status`, `ln-unterwegs-reexamen`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `ln-unterwegs-status` (src/components/UnterwegsLeiste.jsx:250). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "uw-r6": {
+   "proposition": "resolu",
+   "anker": [
+    "ln-unterwegs-papierkorb"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE ABBILDUNG — une figure de `src/diagnose/schirme-nach-abbildung.json`, qui decrit un ECRAN par son titre, les gestes qui y menent et CE QU'ON DOIT Y LIRE. Ici : « Écarter demande un motif, et le geste revient du panier ». Le lecteur l'a ecrit dans sa colonne `anker` ; une figure nomme une SCENE, pas un element du DOM. ET LA FIGURE DIT ELLE-MEME CE QU'IL FAUT LIRE : ses lignes `lesen` nomment 4 ancre(s) que le relevé porte — `ln-unterwegs-papierkorb`, `ln-unterwegs-verwerfen`, `ln-unterwegs-verwerfen-bestaetigen`, `ln-unterwegs-wiederherstellen`. On ne devine donc rien : on prend la premiere que la figure nomme et que l'app rend, `ln-unterwegs-papierkorb` (src/components/UnterwegsLeiste.jsx:292). MESURE SUR CETTE FAMILLE : 28 noms du lot sont des ids d'Abbildung, et les 28 se resolvent ainsi — la figure et le code se repondent a chaque fois.",
+   "vocabulaire": "id-d-abbildung"
+  },
+  "mitarbeiter-anwesenheit": {
+   "proposition": "resolu",
+   "anker": [
+    "ma-anwesenheit-unterwegs"
+   ],
+   "motif": "333 CITATIONS, ET L'APP LES PORTE DEJA — c'est le nom le plus cite de tout le Drehbuch, et il ne demandait aucune pose. `src/legacy/App.jsx:20849` rend `data-anker={\"ma-anwesenheit-\"+s} data-schicht={e.id}` dans une boucle sur UNE LISTE LITTERALE de trois etats : `[[\"unterwegs\",\"🚗\"],[\"vorort\",\"🟢\"],[\"feierabend\",\"🏁\"]]` (l.20847). L'app rend donc TROIS ancres — `ma-anwesenheit-unterwegs`, `ma-anwesenheit-vorort`, `ma-anwesenheit-feierabend` — et le lecteur lit EXACTEMENT ces trois etats : ses `zustand` sont « unterwegs », « vor Ort » et « Feierabend ». LA PREUVE EST LA VARIABLE, LUE : `s` parcourt la liste litterale deux lignes plus haut, et ses trois valeurs sont ecrites en toutes lettres. ET LE COMMENTAIRE DU FICHIER DIT LE RESTE (l.20840-20846) : la Schicht « EST une donnee : elle ne va pas dans l'ancre, elle va dans `data-schicht`, et le joueur vise les deux ensemble, dans un seul selecteur d'attributs, ce que `selektorVon` accepte deja ». Sans quoi « l'ancre serait la MEME sur chaque Schicht du jour et le premier clic viserait une autre que celle du geste ». La maison avait deja resolu le probleme du faux couvert sur ce bouton-la, et elle l'a ecrit.",
+   "preuveGebaut": {
+    "ort": "src/legacy/App.jsx:20849",
+    "praefix": "ma-anwesenheit-"
+   },
+   "vocabulaire": "ancre-construite"
+  },
+  "statistiker-pilotage": {
+   "proposition": "resolu",
+   "anker": [
+    "attribut [data-baustelle]"
+   ],
+   "motif": "88 CITATIONS, ET LA PRISE EXISTE — sous la notation d'attribut que le registre signe du LAUF 3 et que `sonderZiel` verifie (`attribut [data-x]`). La fiche dit « Wirtschafts-Cockpit › ouvrir une ligne du Baustellen-Pilotage » ; les lignes du Pilotage portent `data-baustelle`, ET L'APP ELLE-MEME LES VISE AINSI : `document.querySelectorAll(\"tr[data-baustelle]\")` (WirtschaftCockpit.jsx:312), pour faire defiler la ligne au centre et lui poser un halo. Le commentaire qui l'accompagne (l.304-306) raconte pourquoi : « ▸ Öffnen ne marche pas » — il marchait, mais il ouvrait la ligne hors de l'ecran, « et une ouverture qui n'est pas vue n'est pas une ouverture ». Le joueur vise donc la ligne exactement comme l'app la vise, par son attribut. `sonderZiel` rejoue cette cible et la trouve.",
+   "vocabulaire": "nom-du-code"
   }
  }
 }
