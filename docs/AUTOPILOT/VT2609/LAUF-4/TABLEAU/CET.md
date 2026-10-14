@@ -583,3 +583,56 @@ dont je viens de prouver qu'il est aveugle de deux lignes.
 | Date | État | Quoi |
 |---|---|---|
 | 15.10.2026 00:45 | **PAQUETS PRÊTS `l4c-cet`** | Les trois paquets de ce partage tiennent et sont ceux à briefer. **Correction mesurée : 5 portes de `chat` LEVÉES + 1 candidate, là où le partage lisait 0 levée** — ancres relues une par une au socle (`ma-chat.nachricht-zurueckziehen.<id>`, `postfach.fil-archivieren.<konvId>`…), clefs vérifiées sur **chacun des 35 gestes EN FAUTE** et non sur leur union, zéro valeur de remplacement. Le motif « (iv) : 0 gagnée sur 116 lignes » n'est plus établi : l'instrument qui l'a dit relisait `slice(L-2, L+1)` et l'ancre était deux lignes plus bas. **La question bloquante du partage commande 12 de ces 35 gestes aussi** (variantes `falscher-akteur`/`recht-entzogen` jouées par un rôle qui ne monte pas l'écran) : même faux vert que `konfigSetzen`, sur six portes de plus, **recommandation NON**, et les 23 gestes `ok` se servent sans attendre. Branche de l'autre fenêtre FONDUE, rien d'écrasé. `npm ci` **code nu 0** · juge au socle **3 941 jouables, catalogue 0 faute** · `src/` **0 fichier modifié** · catalogue **0 gabarit posé** : ce push n'attribue que du travail. |
+
+### L'INSTRUMENT AVEUGLE EST RÉPARÉ, ET IL REND 29 PORTES À RELIRE + 35 MOTIFS QUI CHANGENT DE PROPRIÉTAIRE
+
+J'avais nommé le défaut sans le réparer, et un défaut nommé qui reste en place est la moitié du travail. Le
+registre est à moi : `_outils/prise-par-nom.mjs` remplace `manque-comble.mjs`, et le balayage entier est livré
+dans `GABARITS-EN-REVUE/BALAYAGE-PRISES-PAR-NOM.md`.
+
+**Il cherche la prise par le NOM de l'attribut, jamais par le numéro de ligne**, et il ne retient que les
+attributs dont la valeur est une EXPRESSION (`data-anker={"x." + id}`, `data-id={d.id}`) : une ancre constante
+est la même sur chaque rangée et ne désigne personne. **Deux garde-fous que j'ai dû poser après m'être trompée :**
+① au premier jet il rendait **98 portes sur 117** — le bruit de voisinage, un gros fichier portant toujours une
+ancre quelque part (c'est ce qui avait déjà rendu nul le premier `ancre-existe.mjs` : « 26 prises » pour
+`distanzRepository.setzen`, qui étaient les ancres de sections voisines d'`App.jsx`). Resserré par le NOM de la
+porte : **64**. ② Une citation sans dossier n'est acceptée que si elle ne désigne qu'un fichier — `hooks.js`,
+`repository.js` et `logic.js` existent dans dix modules : **9 écartées pour ambiguïté**, au lieu d'être appariées
+au hasard.
+
+| Mesure, socle `4f70dd84c` | Portes |
+|---|---|
+| à combler dont le registre DÉCLARE un manque de prise | 117 |
+| dont un fichier cité porte une prise PAR ÉLÉMENT se rapportant à la porte | 64 |
+| **dont une clef commune à TOUS les gestes EN FAUTE vise cette prise** → à relire en priorité | **29** |
+| **dont la prise existe mais qu'aucune clef en faute ne vise** → l'obstacle CHANGE DE PROPRIÉTAIRE (app → K4) | **35** |
+
+**LE CROISEMENT EST LE SEUL QUI VAUT, et il tranche dans les deux sens.** Une prise n'ouvre une porte que si le
+geste sait la viser. La famille `bueroRepository` (5 portes, 31 gestes en faute) le montre : l'ancre que je
+réclamais **est posée, et au meilleur endroit** — pas sur la rangée (`BueroTab.jsx:603`, le `<tr>` est bien nu,
+mon relevé est juste) mais **sur chaque bouton d'action** (`:638`,
+`data-anker="lohn.buero.pruefung-aufheben" data-buero-key={e.id}`, forme K16). Et pourtant aucune des cinq n'est
+libre : leur `eingabe.id` est une chaîne de remplacement dans **chacun** des 31 gestes. **Il n'y a rien à
+interpoler : ces cinq portes ne sont plus à demander à l'app, elles sont à demander à K4.**
+
+**CE QUI CHANGE POUR ANC1 AVANT QU'ELLE POSE QUOI QUE CE SOIT.** La décision ② du lancement lui dit de
+**commencer** par `data-id={b.id}` sur les rangées de Berichte (`TeamleiterBereich.jsx:307`,
+`GfCockpit.jsx:909`), « sur la même ligne, sans décaler de ligne ». **C'est déjà posé au socle, sous un autre
+nom** : `TeamleiterBereich.jsx:307` et `:345` portent `data-koordination-key={b.id}`, et `GfCockpit.jsx:934` la
+porte sur le 🗑 — même fonction, déjà en forme K16. Un `data-id` de plus ajouterait un second attribut sur la
+même ligne sans rien lever. Et les deux portes visées portent un `id` **réel** dans chacun de leurs gestes en
+faute (`berichtAnlageEntfernen` : 5 gestes, `id, anlageId, akteur, rolle` · `berichtAnlageNachreichen` :
+3 gestes, `id, anlage, akteur, rolle`) : **ce qui reste à établir n'est pas la rangée du rapport, c'est celle de
+la PIÈCE JOINTE** (`anlageId`). Je le dis ici parce que c'est le premier travail d'ANC1 et qu'il est en partie
+fait.
+
+**CE QUE JE NE PRÉTENDS PAS, ET LE `✱` N'EST PAS UN VERDICT.** Il dit qu'un attribut porte un nom de clef que le
+geste porte aussi — pas que c'est le MÊME objet. 42 portes sur 133 sont citées sous plusieurs fichiers et jusqu'à
+CINQ portes sont rabattues sur une même ligne : les 29 se relisent **fichier ouvert**, une par une. Sur les
+quatre portes dont l'ancre est apparue le 14.10, **une seule** était écrivable. Je n'ai relu à la main que
+`chat` (5 levées + 1 candidate), la famille `bueroRepository` et les deux portes de Bericht ; les 21 autres
+prioritaires sont nommées et attendent leur lecture.
+
+| Date | État | Quoi |
+|---|---|---|
+| 15.10.2026 01:10 | **RENDU `l4c-cet`** | Instrument réparé et livré : `_outils/prise-par-nom.mjs` + `GABARITS-EN-REVUE/BALAYAGE-PRISES-PAR-NOM.md`. **117 portes déclarent un manque de prise · 64 en portent une · 29 à relire en priorité · 35 dont l'obstacle passe de l'app à K4.** Le `0 gagnée sur 116 lignes` qui motivait 135 portes du groupe IV n'est plus établi. Relu à la main : `chat` (**5 levées + 1 candidate**), `bueroRepository` (5 portes : ancre posée sur le BOUTON, `id` de remplacement → **à K4, plus à l'app**), les deux portes de Bericht (**le premier travail d'ANC1 est déjà posé au socle sous le nom `data-koordination-key`**). Deux garde-fous publiés avec l'outil parce que je m'étais trompée d'abord : 98 → 64 par resserrage sur le nom de la porte, 9 citations écartées pour ambiguïté. Juge au socle **3 941 jouables, catalogue 0 faute** · `src/` **0 fichier modifié** · catalogue **0 gabarit posé**. En attente : les branches `l4c-cets1/2/3` n'existent pas encore — rien à relire pour (b). |
