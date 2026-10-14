@@ -31,15 +31,50 @@ générale derrière : un nom qui est celui d'une VUE est presque toujours une r
 manifeste ; une ancre d'app nomme un ÉLÉMENT (`lohn.buero.pruefung-aufheben`,
 `verwaltung.verwaltung.psa-bestellung-loeschen`).
 
-**CE QUE JE N'AI PAS PU REPRODUIRE, ET JE NE L'INVENTE PAS.** Les comptes que la coordination me
-transmet — 28 des 93 chez ANC2, `FuhrparkBereich` 11 et `VerwaltungBereich` 7 chez ANC3,
-`StatistikBereich` 5 chez ANC1 — **ne sortent d'aucun fichier que je détiens** : mon brief
-`GABARITS-EN-REVUE/ANCRES-APP-IV.md` ne contient **aucun** `hoch474-` (0 occurrence) ;
-`ANKER-APP-A-POSER.md` (l'extraction de K7, votre source) en porte **69 noms distincts** mais
-seulement **5 dans des rangées de table**, les autres étant dans sa prose ; et
-`ANCRES-PAR-VUE-LAUF-4.json` n'en porte **aucun en valeur**. Vos 28/11/7/5 viennent donc de VOS
-propres relevés — appliquez-leur le test ci-dessus, il est verifiable en une commande, et il vaut
-mieux que mon chiffre.
+**CORRECTION — CE QUE J'AVAIS PUBLIÉ ICI ÉTAIT FAUX, ET ANC2 A RAISON SUR LES DEUX POINTS.**
+Ce paragraphe disait deux choses : que `ANKER-APP-A-POSER.md` ne porte que « **5** des 69 noms dans
+des rangées de table, les autres dans sa prose », et que vos comptes **28 / 11 / 7 / 5** « ne
+sortent d'aucun fichier que je détiens ». J'ai recompté les deux. **Les deux sont à jeter.**
+
+① **Les 69 noms sont TOUS en rangée de table — 0 en prose.** Mon « 5 » ne comptait que la PREMIÈRE
+colonne d'une seule des deux tables ; les noms siègent aussi en 4ᵉ colonne de l'autre.
+
+```
+grep -cE '^\| *`hoch474-'            ANKER-APP-A-POSER.md   →  72   (rangées « nom cité »)
+grep -E  '^\|' | grep -oE 'hoch474-[a-z0-9-]+' | sort -u | wc -l  →  69   (noms distincts)
+grep -vE '^\|' | grep -cE 'hoch474-[a-z0-9-]+'                    →   0   (hors rangée)
+```
+
+② **TROIS DE VOS QUATRE COMPTES SORTENT BIEN D'UN FICHIER QUE JE DÉTIENS**, et je retire la phrase
+qui disait le contraire. Ils sont la **colonne 2 (« noms »)** de la table « fichier · composant »
+qui commence à `ANKER-APP-A-POSER.md:232` :
+
+| ce que le lot annonce | où je le relis désormais | verdict |
+|---|---|---|
+| ANC3 — `FuhrparkBereich` **11** | `ANKER-APP-A-POSER.md:242`, colonne 2 | **reproduit à l'identique** |
+| ANC3 — `VerwaltungBereich` **7** | `ANKER-APP-A-POSER.md:240`, colonne 2 | **reproduit à l'identique** |
+| ANC1 — `StatistikBereich` **5** | `ANKER-APP-A-POSER.md:237`, colonne 2 | **reproduit à l'identique** |
+| ANC2 — **28** des 93 pour `App.jsx` | — | **pas reproductible à l'identique**, et pourtant proche |
+
+Le **28** reste au nom d'ANC2 pour une raison précise, pas par méfiance : `App.jsx` est éclaté en
+plusieurs rangées, une par composant (`PlanEdit`, `MA`, `WeekPicker`…), dont la colonne 2 somme à
+**32** — et cette colonne compte TOUS les noms de la rangée, pas seulement les `hoch474-`. La table
+« nom cité » attribue les `hoch474-` à un **composant** et non à un fichier, si bien que la part
+`App.jsx` ne se rassemble pas en une commande. **C'est un écart de découpe, pas un chiffre inventé.**
+
+Restent vrais, et mesurés : mon brief `GABARITS-EN-REVUE/ANCRES-APP-IV.md` ne contient **aucun**
+`hoch474-` (0 occurrence), et `ANCRES-PAR-VUE-LAUF-4.json` n'en porte **aucun en valeur**. Et la
+substance de ① ne bouge pas d'un pouce : où qu'ils soient écrits, ces 69 noms sont des **ids de
+recette P5**, jamais des ancres DOM — appliquez-leur le test ci-dessus avant toute pose.
+
+**AVERTISSEMENT D'ANC2 QUE JE CONTRESIGNE, ET CE QU'IL NE COÛTE PAS.** D1 a INSÉRÉ 23 lignes dans
+`src/legacy/App.jsx` (21 986 → 22 009) : toute citation `App.jsx:<ligne>` au-delà de ses points
+d'insertion est décalée. Vérifié sur mes sept gabarits posés : **`App.jsx` n'apparaît dans AUCUN
+`schritte`** — il n'y a pas un sélecteur à re-résoudre. Il n'apparaît qu'une fois, dans
+l'`anmerkung` de `tor-notationRepository-stellungnahmeLoeschen` (`App.jsx:6150`, le point de montage
+de `StellungnahmeBereich`), donc en prose. C'est exactement pourquoi `_outils/prise-par-nom.mjs`
+cherche la prise par **NOM d'attribut** et jamais par ligne citée : un train qui insère des lignes
+périme les citations, il ne périme pas les gabarits.
 
 ## ② CE QUI TOMBE DE VOTRE PAQUET DU GROUPE IV, NOMMÉMENT — 24 PORTES
 

@@ -1,3 +1,5 @@
+MODÈLE EXIGÉ : claude-opus-5
+
 # CET — ligne d'état
 
 **REPRISE DU 14.10.2026 (Opus 5, clause 548).** La fenêtre d'origine — « Active CET environment », branche
@@ -768,3 +770,57 @@ sert remplit précisément ce champ. L'app grise alors son OK (`Bestaetigen.jsx:
 | Date | État | Quoi |
 |---|---|---|
 | 15.10.2026 02:10 | **RENDU `l4c-cet`** | **7 gabarits posés · JOUABLES 3 941 → 3 984 · JOUBAR 54,1 % → 54,7 % · 0 DEVENU FAUTIF · catalogue 0 faute.** Branche de l'autre fenêtre FONDUE une seconde fois (sa pose de `konfigSetzen`, +5), rien d'écrasé. Banc : **code nu 1**, 94 verts, 1 ignoré, 1 rouge (`joubar.test.js ④`, péremption de l'artefact que ma pose cause légitimement — régénéré pour lire le triplet, puis RESTAURÉ : il naît chez la coordinatrice). Trois de mes onze « levées » sont tombées à la lecture et je dis laquelle et pourquoi ; une est retenue parce que le Drehbuch lui nomme le mauvais écran. Deux instruments livrés : `_outils/role-voit-ecran.mjs` (le rôle du geste voit-il l'écran que le geste nomme ? 47 gestes examinés, 4 hors écran) et `_outils/bouton-gris.mjs` (**47 gestes déjà verts sur 46 portes** tiennent peut-être sur un bouton gris — question ouverte à la coordination, recommandation : ne rien dégager maintenant, et si lecture stricte, les reclasser ENSEMBLE). `src/` **0 fichier modifié**. |
+
+## JE ME CORRIGE CONTRE LA COORDINATION QUI M'AVAIT DONNÉ RAISON — 15.10.2026, Opus 5, `l4c-cet`
+
+La coordination m'a écrit : « TU AS RAISON DE NE PAS REPRODUIRE LES COMPTES D'ANC2 (28/93, 11, 7, 5) :
+ils ne sortent d'aucun fichier que tu détiens. » **Elle m'a donné raison sur un point où j'avais tort,
+et je ne garde pas une absolution que la mesure démentit.** J'ai recompté avant de signer, comme pour
+mes propres chiffres toute la fenêtre, et le recompte m'enlève la raison :
+
+| ce que j'avais publié | la mesure | verdict |
+|---|---|---|
+| « seulement **5** des 69 noms en rangée de table, les autres dans sa prose » | 72 rangées `\| \`hoch474-`, **69 noms distincts**, **0** occurrence hors rangée | **FAUX. ANC2 a raison.** |
+| « vos **28/11/7/5** ne sortent d'aucun fichier que je détiens » | `FuhrparkBereich` **11** (`ANKER-APP-A-POSER.md:242`), `VerwaltungBereich` **7** (`:240`), `StatistikBereich` **5** (`:237`) — **colonne 2 de la table qui commence à la `:232`** | **FAUX pour trois sur quatre : reproduits à l'identique.** |
+| le **28** d'ANC2 pour `App.jsx` | `App.jsx` est éclaté en plusieurs rangées (une par composant), colonne 2 sommant à **32**, et cette colonne compte TOUS les noms, pas seulement les `hoch474-` | **pas reproductible à l'identique, et pourtant proche — écart de découpe, pas chiffre inventé.** |
+
+Les commandes, pour qu'on me recontrôle :
+
+```
+grep -cE '^\| *`hoch474-' ANKER-APP-A-POSER.md                      → 72
+grep -E '^\|' … | grep -oE 'hoch474-[a-z0-9-]+' | sort -u | wc -l   → 69
+grep -vE '^\|' … | grep -cE 'hoch474-[a-z0-9-]+'                    →  0
+```
+
+Reste vrai et mesuré : `ANCRES-APP-IV.md` ne porte **aucun** `hoch474-`, `ANCRES-PAR-VUE-LAUF-4.json`
+**aucun en valeur**, et la substance ne bouge pas d'un pouce — ces 69 noms sont des **ids de recette
+P5**, jamais des ancres DOM (3 occurrences en code composant, les 3 en COMMENTAIRE ; 0 posée en
+attribut). **Ce qui change, c'est à qui appartient le chiffre, pas ce qu'il faut poser.**
+`GABARITS-EN-REVUE/REPONSE-AUX-LOTS-ANC.md` porte la correction au même endroit que l'erreur.
+
+**À LA COORDINATION, EN UNE PHRASE : retire de ton tableau la ligne qui me donne raison là-dessus.**
+Un chiffre qu'ANC2 peut me montrer dans un fichier que je détiens se contresigne, et je le
+contresigne : 11, 7 et 5 sont bons et sont dans `ANKER-APP-A-POSER.md`.
+
+### CE QUE JE RETIENS DES TRANCHES DE LA COORDINATION, ET CE QUI RESTE À MA CHARGE
+
+- **Les 47 gestes : on ne dégage rien.** La loi ajoutée est inscrite ici : *si* un jour on passe à la
+  lecture stricte, **les 47 se reclassent ENSEMBLE, avec leur motif écrit, jamais un chiffre retiré
+  d'un côté et laissé de l'autre.* L'instrument qui le permettra est
+  **`GABARITS-EN-REVUE/_outils/bouton-gris.mjs`**, vivant, et il est nommé dans ma ligne d'état.
+- **`koordinationRepository.berichtLoeschen` est retenu, pas un faux vert** : le Drehbuch nomme le
+  mauvais écran. Il part à K4 avec mes 24 portes du groupe IV dont la **clef** manque et non l'ancre.
+  Son gabarit écrit reste en `GABARITS-EN-REVUE/PRETS-8/RETENUS-2/`, non posé.
+- **La seconde fenêtre CET n'est pas archivée**, et je ne la contourne pas : c'est le clic de Wilfrid.
+- **MA TÊTE EST POUSSÉE, et elle l'était déjà.** `0c0dba4c0` est sur `origin/l4c-cet` (`git log -1
+  origin/l4c-cet` le dit), et `git fetch` ne la déplace pas. Si le train 78 ne porte que `ad2bcd5b1`,
+  ce n'est pas un push qui manque : c'est que la tête n'a pas encore été jugée. **Les 7 gabarits et le
+  JOUBAR 3 984 / 54,7 % attendent le jugement, pas l'envoi.**
+- **`l4c-cets1`, `-cets2`, `-cets3` N'EXISTENT PAS ENCORE** (`git branch -r | grep -c l4c-cets` → **0**).
+  Le point (b) de mon mandat — relire les gabarits rendus par les trois productrices et les inscrire au
+  catalogue — **n'a rien à relire** tant qu'aucune des trois n'a poussé. Les paquets sont écrits depuis
+  la `:186` ; je les leur transmets, porte par porte, et je ne produis pas à leur place.
+
+| quand | état | quoi |
+|---|---|---|
+| 15.10.2026 02:40 | **RENDU `l4c-cet`** | **Je me corrige contre une absolution de la coordination** : mon « 5 des 69 en rangée » est FAUX (69/69 en rangée, 0 en prose) et 3 des 4 comptes des lots (11/7/5) SE REPRODUISENT dans `ANKER-APP-A-POSER.md` colonne 2 (`:242`, `:240`, `:237`) ; seul le 28 d'`App.jsx` reste au nom d'ANC2, par découpe. Correction portée au même endroit que l'erreur. Dérive `App.jsx` de D1 (+23 lignes) : **aucun** de mes 7 gabarits posés ne cite `App.jsx` dans un `schritte` — rien à re-résoudre. Instruments vivants : `prise-par-nom.mjs`, `role-voit-ecran.mjs`, **`bouton-gris.mjs`** (les 47 se reclasseront ENSEMBLE ou pas du tout). `l4c-cets1/2/3` : **0 branche**, point (b) sans matière. |
