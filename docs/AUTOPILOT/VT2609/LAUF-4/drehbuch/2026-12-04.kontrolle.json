@@ -18715,6 +18715,9 @@
     "patch": {
      "ausfallBezahltZuschlaege": true
     },
+    "vorher": {
+     "ausfallBezahltZuschlaege": false
+    },
     "akteur": "Sabine Krug"
    },
    "erwartet": {
@@ -20866,7 +20869,7 @@
    "tor": "projekteRepository.aendern",
    "torOrt": "src/modules/projekte/repository.js:225",
    "eingabe": {
-    "id": "<id du projet VT2609-B03 Karlsruhe>",
+    "id": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "patch": {
      "budget": {
       "gesamt": 36000
@@ -20927,6 +20930,9 @@
    },
    "funktion": [
     "BE|projektmanager|pm-projekt-bearbeiten"
+   ],
+   "nach": [
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
    ]
   },
   {
@@ -21088,7 +21094,7 @@
    "tor": "projekteRepository.nachtragErfassen",
    "torOrt": "src/modules/projekte/repository.js:440",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "ref": null,
     "typ": "frei",
     "betreff": "Stunden über Soll + zusätzliches Fahrzeug",
@@ -21153,6 +21159,9 @@
    "funktion": [
     "BE|projektmanager|pm-nachtrag-candidat",
     "BE|teamleiter|teamleiter-nachtrag-einreichen"
+   ],
+   "nach": [
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
    ]
   },
   {
@@ -21168,7 +21177,7 @@
    "tor": "projekteRepository.nachtragStatus",
    "torOrt": "src/modules/projekte/repository.js:485",
    "eingabe": {
-    "id": "<id du Nachtrag N-001 de VT2609-B03>",
+    "id": "<id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
     "status": "eingereicht",
     "akteur": "Ruben Alt",
     "notiz": "LAUF 4, essai : zur Freigabe an die GF",
@@ -21233,6 +21242,9 @@
     "BE|projektmanager|pm-nachtrag-abrechnen",
     "BE|gf|chefin-nachtrag",
     "BE|teamleiter|teamleiter-nachtrag-einreichen"
+   ],
+   "nach": [
+    "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle"
    ]
   },
   {
@@ -21248,7 +21260,7 @@
    "tor": "projekteRepository.varianteAnnehmen",
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "felder": {
      "bedingungen": [
@@ -21317,6 +21329,7 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle",
     "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
@@ -21333,7 +21346,7 @@
    "tor": "projekteRepository.varianteSpeichern",
    "torOrt": "src/modules/projekte/repository.js:315",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "felder": {
      "option": "plan",
      "grund": "LAUF 4, essai : Auftrag Karlsruhe, plan tel qu'il est",
@@ -21422,6 +21435,9 @@
    },
    "funktion": [
     "U|machbarkeit|mb-r3"
+   ],
+   "nach": [
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
    ]
   },
   {
@@ -29190,7 +29206,7 @@
    "tor": "projekteRepository.varianteVerwerfen",
    "torOrt": "src/modules/projekte/repository.js:386",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "LAUF 4, essai : Option nicht mehr nötig",
     "akteur": "Ruben Alt",
@@ -29253,6 +29269,7 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle",
     "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },

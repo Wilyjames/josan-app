@@ -4,6 +4,77 @@
  "_note": "Engendré par scripts/v10/lauf4/kontrollen.mjs (lot K4) depuis src/diagnose/gate-sweep.json, src/lib/roles.js et la table FAKTEN. Ne pas éditer à la main : relancer le générateur.",
  "gesten": [
   {
+   "id": "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T18:00",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/kontrollen.mjs (geste producteur du projet des Nachträge)",
+   "tor": "projekteRepository.anlegen",
+   "torOrt": null,
+   "eingabe": {
+    "felder": {
+     "titel": "VT2609-B03 LAUF 4 Nachträge",
+     "kunde": "DB InfraGO · RB Mitte",
+     "pnr": "VT2609-B03",
+     "sap": "",
+     "shareId": "",
+     "anrs": [],
+     "von": "2026-11-26",
+     "bis": "2026-12-16",
+     "budget": 48000,
+     "preise": {},
+     "sollStunden": {},
+     "sollMaterial": [],
+     "sollPersonal": [],
+     "anforderungen": []
+    },
+    "akteur": "Ruben Alt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "le projet des Nachträge est au registre",
+      "wert": "VT2609-B03 LAUF 4 Nachträge"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "projekte",
+     "anker": "pm-projekt-anlegen",
+     "wert": "VT2609-B03 LAUF 4 Nachträge"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "funktion:BE|projektmanager|pm-projekt-anlegen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Ruben Alt ouvre le projet « VT2609-B03 LAUF 4 Nachträge » (VT2609-B03) : l'objet que les Nachträge et les variantes exercent ensuite",
+   "rezept": {
+    "schirm": "projekte",
+    "ankerVorschlag": [
+     "pm-projekt-anlegen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.anlegen : ansicht « projekte », chemin « Projekte › ➕ Neues Projekt » ; ancre non trouvée dans le code : « pm-projekt-anlegen » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+   },
+   "funktion": [
+    "BE|projektmanager|pm-projekt-anlegen"
+   ]
+  },
+  {
    "id": "2026-11-26|projektmanager|ohne-g0|anschlaegeRepository.aendern#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T18:02",
@@ -24939,7 +25010,7 @@
    "tor": "projekteRepository.nachtragErfassen",
    "torOrt": "src/modules/projekte/repository.js:440",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "ref": null,
     "typ": "frei",
     "betreff": "Zusatzfahrzeug",
@@ -24996,6 +25067,9 @@
    "funktion": [
     "BE|projektmanager|pm-nachtrag-candidat",
     "BE|teamleiter|teamleiter-nachtrag-einreichen"
+   ],
+   "nach": [
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
    ]
   },
   {
@@ -25011,7 +25085,7 @@
    "tor": "projekteRepository.nachtragErfassen",
    "torOrt": "src/modules/projekte/repository.js:440",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "ref": null,
     "typ": "frei",
     "betreff": "Stunden über Soll + zusätzliches Fahrzeug",
@@ -25146,7 +25220,8 @@
     "BE|teamleiter|teamleiter-nachtrag-einreichen"
    ],
    "nach": [
-    "2026-11-26|projektmanager|ohne-g0|projekteRepository.nachtragErfassen#kontrolle"
+    "2026-11-26|projektmanager|ohne-g0|projekteRepository.nachtragErfassen#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
    ]
   },
   {
@@ -25162,7 +25237,7 @@
    "tor": "projekteRepository.nachtragErfassen",
    "torOrt": "src/modules/projekte/repository.js:440",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "ref": null,
     "typ": "frei",
     "betreff": "Stunden über Soll + zusätzliches Fahrzeug",
@@ -25234,7 +25309,8 @@
     "BE|teamleiter|teamleiter-nachtrag-einreichen"
    ],
    "nach": [
-    "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle"
+    "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
    ]
   },
   {
@@ -25250,7 +25326,7 @@
    "tor": "projekteRepository.nachtragErfassen",
    "torOrt": "src/modules/projekte/repository.js:440",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "ref": null,
     "typ": "frei",
     "betreff": "Zusätzliche Nachtschicht",
@@ -25336,7 +25412,8 @@
     "BE|teamleiter|teamleiter-nachtrag-einreichen"
    ],
    "nach": [
-    "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle"
+    "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
    ]
   },
   {
@@ -25352,7 +25429,7 @@
    "tor": "projekteRepository.nachtragStatus",
    "torOrt": "src/modules/projekte/repository.js:485",
    "eingabe": {
-    "id": "<id du Nachtrag N-001 de VT2609-B03>",
+    "id": "<id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
     "status": "eingereicht",
     "akteur": "Ruben Alt",
     "notiz": "",
@@ -25409,6 +25486,9 @@
     "BE|projektmanager|pm-nachtrag-abrechnen",
     "BE|gf|chefin-nachtrag",
     "BE|teamleiter|teamleiter-nachtrag-einreichen"
+   ],
+   "nach": [
+    "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle"
    ]
   },
   {
@@ -25424,7 +25504,7 @@
    "tor": "projekteRepository.nachtragStatus",
    "torOrt": "src/modules/projekte/repository.js:485",
    "eingabe": {
-    "id": "<id du Nachtrag N-001 de VT2609-B03>",
+    "id": "<id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
     "status": "eingereicht",
     "akteur": "Ruben Alt",
     "notiz": "LAUF 4, essai : zur Freigabe an die GF",
@@ -25568,7 +25648,8 @@
     "BE|teamleiter|teamleiter-nachtrag-einreichen"
    ],
    "nach": [
-    "2026-11-26|projektmanager|ohne-g0|projekteRepository.nachtragStatus#kontrolle"
+    "2026-11-26|projektmanager|ohne-g0|projekteRepository.nachtragStatus#kontrolle",
+    "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle"
    ]
   },
   {
@@ -25584,7 +25665,7 @@
    "tor": "projekteRepository.nachtragStatus",
    "torOrt": "src/modules/projekte/repository.js:485",
    "eingabe": {
-    "id": "<id du Nachtrag N-001 de VT2609-B03>",
+    "id": "<id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
     "status": "eingereicht",
     "akteur": "Qualitätsmanagement",
     "notiz": "LAUF 4, essai : zur Freigabe an die GF",
@@ -25656,7 +25737,8 @@
     "BE|teamleiter|teamleiter-nachtrag-einreichen"
    ],
    "nach": [
-    "2026-11-26|projektmanager|passage|projekteRepository.nachtragStatus#kontrolle"
+    "2026-11-26|projektmanager|passage|projekteRepository.nachtragStatus#kontrolle",
+    "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle"
    ]
   },
   {
@@ -25672,7 +25754,7 @@
    "tor": "projekteRepository.nachtragStatus",
    "torOrt": "src/modules/projekte/repository.js:485",
    "eingabe": {
-    "id": "<id du Nachtrag N-001 de VT2609-B03>",
+    "id": "<id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
     "status": "erfasst",
     "akteur": "Marco Lenz",
     "notiz": "second onglet, lecture périmée (l'avenant y est encore en Prüfung)",
@@ -25762,7 +25844,8 @@
     "BE|teamleiter|teamleiter-nachtrag-einreichen"
    ],
    "nach": [
-    "2026-11-26|projektmanager|passage|projekteRepository.nachtragStatus#kontrolle"
+    "2026-11-26|projektmanager|passage|projekteRepository.nachtragStatus#kontrolle",
+    "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle"
    ]
   },
   {
@@ -61264,7 +61347,7 @@
    "tor": "projekteRepository.nachtragStatus",
    "torOrt": "src/modules/projekte/repository.js:485",
    "eingabe": {
-    "id": "<id du Nachtrag N-001 de VT2609-B03>",
+    "id": "<id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
     "status": "pruefung",
     "akteur": "Ruben Alt",
     "notiz": "retour en Prüfung",
@@ -61323,7 +61406,8 @@
     "BE|teamleiter|teamleiter-nachtrag-einreichen"
    ],
    "nach": [
-    "2026-11-26|projektmanager|passage|projekteRepository.nachtragStatus#kontrolle"
+    "2026-11-26|projektmanager|passage|projekteRepository.nachtragStatus#kontrolle",
+    "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle"
    ]
   },
   {
@@ -63454,7 +63538,7 @@
    "tor": "projekteRepository.nachtragStatus",
    "torOrt": "src/modules/projekte/repository.js:440",
    "eingabe": {
-    "id": "<id du Nachtrag N-001 de VT2609-B03>",
+    "id": "<id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
     "status": "storniert",
     "akteur": "Ruben Alt",
     "notiz": "LAUF 4, essai : Nachtrag storniert"

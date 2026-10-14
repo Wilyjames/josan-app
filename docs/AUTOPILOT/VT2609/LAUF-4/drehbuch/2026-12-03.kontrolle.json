@@ -5078,6 +5078,9 @@
     "patch": {
      "ausfallBezahltZuschlaege": true
     },
+    "vorher": {
+     "ausfallBezahltZuschlaege": false
+    },
     "akteur": "Sabine Krug",
     "basis": {
      "art": "rest",

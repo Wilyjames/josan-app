@@ -6982,7 +6982,7 @@
    "tor": "projekteRepository.aendern",
    "torOrt": "src/modules/projekte/repository.js:225",
    "eingabe": {
-    "id": "<id du projet VT2609-B03 Karlsruhe>",
+    "id": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "patch": {
      "budget": {
       "gesamt": 36000
@@ -7122,6 +7122,9 @@
    },
    "funktion": [
     "BE|projektmanager|pm-projekt-bearbeiten"
+   ],
+   "nach": [
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
    ]
   },
   {
@@ -7137,7 +7140,7 @@
    "tor": "projekteRepository.aendern",
    "torOrt": "src/modules/projekte/repository.js:225",
    "eingabe": {
-    "id": "<id du projet VT2609-B03 Karlsruhe>",
+    "id": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "patch": {
      "budget": {
       "gesamt": 36000
@@ -7205,7 +7208,8 @@
     "BE|projektmanager|pm-projekt-bearbeiten"
    ],
    "nach": [
-    "2026-11-27|projektmanager|passage|projekteRepository.aendern#kontrolle"
+    "2026-11-27|projektmanager|passage|projekteRepository.aendern#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
    ]
   },
   {
@@ -7221,7 +7225,7 @@
    "tor": "projekteRepository.aendern",
    "torOrt": "src/modules/projekte/repository.js:225",
    "eingabe": {
-    "id": "<id du projet VT2609-B03 Karlsruhe>",
+    "id": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "patch": {
      "sollPersonal": "2 Gleisbauer, 1 Bauleiter"
     },
@@ -7301,7 +7305,8 @@
     "BE|projektmanager|pm-projekt-bearbeiten"
    ],
    "nach": [
-    "2026-11-27|projektmanager|passage|projekteRepository.aendern#kontrolle"
+    "2026-11-27|projektmanager|passage|projekteRepository.aendern#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
    ]
   },
   {
@@ -21524,7 +21529,7 @@
    "tor": "projekteRepository.aendern",
    "torOrt": "src/modules/projekte/repository.js:225",
    "eingabe": {
-    "id": "<id du projet VT2609-B03 Karlsruhe>",
+    "id": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "patch": {
      "budget": {
       "gesamt": "<budget lu avant le geste>"
@@ -21579,7 +21584,8 @@
     "BE|projektmanager|pm-projekt-bearbeiten"
    ],
    "nach": [
-    "2026-11-27|projektmanager|passage|projekteRepository.aendern#kontrolle"
+    "2026-11-27|projektmanager|passage|projekteRepository.aendern#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
    ]
   },
   {

@@ -3416,6 +3416,9 @@
     "patch": {
      "ausfallBezahltZuschlaege": true
     },
+    "vorher": {
+     "ausfallBezahltZuschlaege": false
+    },
     "akteur": "Sabine Krug"
    },
    "erwartet": {
@@ -3560,6 +3563,9 @@
     "patch": {
      "ausfallBezahltZuschlaege": true
     },
+    "vorher": {
+     "ausfallBezahltZuschlaege": false
+    },
     "akteur": "Qualitätsmanagement",
     "basis": {
      "art": "rest",
@@ -3641,6 +3647,9 @@
    "eingabe": {
     "patch": {
      "rundung": "cent"
+    },
+    "vorher": {
+     "rundung": "none"
     },
     "akteur": "Bettina Rau",
     "_zweitesOnglet": {
@@ -34072,6 +34081,9 @@
    "eingabe": {
     "patch": {
      "ausfallBezahltZuschlaege": false
+    },
+    "vorher": {
+     "ausfallBezahltZuschlaege": true
     },
     "akteur": "Sabine Krug"
    },
