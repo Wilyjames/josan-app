@@ -42,6 +42,22 @@
 //      depot ne peut s'authentifier sous `p-rolle-mitarbeiter`. Ce n'est
 //      pas « temps insuffisant », c'est un mecanisme ABSENT, nomme ici.
 //
+//  13.10.2026 — LA GÉOGRAPHIE A UNE TROISIÈME PORTE. Wilfrid rapporte la
+//  double casquette (Dimitri, Nya, Arthur : Disposition UND Mitarbeiter, un
+//  seul compte parce qu'Auth refuse deux comptes sur un e-mail). Ce que ⑥
+//  nommait « mécanisme ABSENT » existe désormais, et SEULEMENT sous cette
+//  forme : un compte `role=disposition` RELIÉ à une fiche (`mitarbeiter_id`,
+//  sinon e-mail — `eigeneAkte`, lib/profil-laden.js) reçoit sur « Profil
+//  wählen » une tuile de plus, SA fiche (`EIGENE_AKTE` — un monde, pas un
+//  métier : `istProfil` reste faux), qui pose une session RÉELLE
+//  `{role:"ma",name}` — jamais `viewAs`. ① et ② restent vrais mot pour mot
+//  (`droleListe` ne rend que des profils Dispo ; `chooseDrole` ne fabrique
+//  jamais de session Mitarbeiter) : la porte neuve a son propre geste,
+//  `chooseEigeneAkte`, et sa propre règle d'entrée, `profilEinstieg`.
+//  `maStartZiel` (⑥) n'a pas bougé : pour un compte `mitarbeiter`, la porte
+//  d'écriture reste le compte. Banc de la porte neuve :
+//  agenten-szenario-doppelrolle-dispo-und-mitarbeiter.test.js.
+//
 //  Enfin ⑦ : les cinq lignes de `2026-09-05/37.fix.json` sont RELUES dans
 //  le source d'aujourd'hui. Le ROUGE de KONF2 ne porte aucune valeur lue
 //  differente d'un attendu — il porte une porte manquee.
@@ -111,8 +127,13 @@ describe("KONF2 · S37 ① — « Mitarbeiter » n'est pas un profil : la tuile 
       .toEqual(["master", "teamleiter"]);
   });
 
-  it("l'ecran « Profil wahlen » ne rend QUE `droleList` — il ne peut donc pas porter de tuile Mitarbeiter", () => {
-    expect(APP).toMatch(/<ProfilWahl account=\{account\} droleList=\{droleList\}/);
+  it("l'ecran « Profil wahlen » rend `droleList` — et, depuis le 13.10, la fiche du compte, qui n'est pas un profil", () => {
+    // 13.10.2026 : la tuile Mitarbeiter que le mesureur croyait avoir cliquee
+    // n'existait pas ; elle existe desormais, mais elle ne vient PAS de
+    // `droleList` (toujours des profils Dispo, KEIN_PROFIL ecarte) — elle
+    // vient de la fiche reliee au compte, par sa propre porte.
+    expect(APP).toMatch(/<ProfilWahl account=\{account\} droleList=\{droleList\.filter\(d=>d!==KEIN_PROFIL\)\}/);
+    expect(APP).toContain("eigeneAkte={eigeneFiche} onPickAkte={chooseEigeneAkte}");
     expect(APP).toMatch(/const droleList=useMemo\(\(\)=>droleListe\(account\),\[account\]\);/);
   });
 });
@@ -125,10 +146,20 @@ describe("KONF2 · S37 ② — la porte des profils ne fabrique jamais de sessio
   it("les DEUX seuls montages du portail MA, et ce qui les separe", () => {
     // La vue empruntee : elle porte `viewAs`.
     expect(APP).toMatch(/screen==="dispo"&&viewAsMa&&data&&<MA \{\.\.\.shared\} name=\{viewAsMa\} viewAs/);
-    // La vraie session Mitarbeiter : PAS de `viewAs`.
-    const propre = APP.match(/screen==="ma"&&data&&<MA \{\.\.\.shared\} name=\{session\.name\}[\s\S]{0,160}?\/>\}/);
+    // La vraie session Mitarbeiter : PAS de `viewAs`. 13.10.2026 : le montage
+    // porte une prop de plus (`onProfilwahl`, le retour de la double
+    // casquette vers « Profil wählen ») — la fenetre de lecture s'elargit,
+    // le fait garde ne change pas.
+    const propre = APP.match(/screen==="ma"&&data&&<MA \{\.\.\.shared\} name=\{session\.name\}[\s\S]{0,360}?\/>\}/);
     expect(propre, "le montage `screen===\"ma\"` du portail").toBeTruthy();
     expect(propre[0]).not.toMatch(/\bviewAs\b/);
+  });
+
+  it("13.10.2026 — la troisieme porte pose une session REELLE, jamais la vue empruntee", () => {
+    expect(APP).toContain('const chooseEigeneAkte=()=>{if(!eigeneFiche)return;');
+    expect(APP).toContain('setViewAsMa(null);setSession({role:"ma",name:eigeneFiche.name});setScreen("ma");');
+    // et `chooseDrole`, lui, ne la fabrique toujours pas.
+    expect(APP).toContain("const chooseDrole=(d)=>{if(!droleList.includes(d))return;");
   });
 });
 

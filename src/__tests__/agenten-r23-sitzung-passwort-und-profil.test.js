@@ -34,6 +34,9 @@ import { droleListe, DISPO_ALLOW, KEIN_PROFIL } from "../lib/roles.js";
 const RACINE = process.cwd();
 const GATE = fs.readFileSync(path.join(RACINE, "src", "AuthGate.jsx"), "utf8");
 const APP = fs.readFileSync(path.join(RACINE, "src", "legacy", "App.jsx"), "utf8");
+// 13.10.2026 — la regle d'entree de la porte Disposition a change d'ADRESSE, pas d'un mot :
+// lib/profil-laden.js (`profilEinstieg`), depuis la double casquette (Dimitri, Nya, Arthur).
+const LIB = fs.readFileSync(path.join(RACINE, "src", "lib", "profil-laden.js"), "utf8");
 // 03.09.2026, R23 · batterie jouee en machine — LA REGLE DES MOTIFS DE REFUS
 // A DEMENAGE, elle n'a pas disparu. `anmeldeFehlerText` vivait dans le corps
 // du composant : elle ne lisait aucun etat de React et etait pourtant
@@ -325,10 +328,18 @@ describe("R23 · A5 — le bord d'un profil inconnu à l'entrée de l'app", () =
     // KEIN_PROFIL (0 vue) au lieu de "master" (le trousseau le plus large,
     // `diagnose` comprise). Les lignes d'avant sont citees en negatif : elles
     // ne doivent pas revenir par megarde.
-    expect(APP).toMatch(/let start=account\.drole\|\|droleList\[0\]\|\|KEIN_PROFIL;/);
-    expect(APP).toMatch(/if\(!droleList\.includes\(start\)\)start=droleList\[0\]\|\|KEIN_PROFIL;/);
+    // 13.10.2026 — LA RÈGLE A CHANGÉ D'ADRESSE, PAS D'UN MOT. La double casquette
+    // (Dimitri, Nya, Arthur : Disposition UND Mitarbeiter) a fait descendre le
+    // calcul de `start` dans lib/profil-laden.js (`profilEinstieg`), lisible sans
+    // DOM ; App.jsx ne pose plus que son résultat. Le fond du filet est toujours
+    // KEIN_PROFIL, jamais « master » — cité ici à sa nouvelle adresse, et en
+    // négatif dans les DEUX fichiers.
+    expect(LIB).toMatch(/const start = liste\.includes\(kontoDrole\) \? kontoDrole : \(liste\[0\] \|\| keinProfil\);/);
+    expect(LIB).toMatch(/return \{ ziel: "dispo", drole: start \};/);
+    expect(APP).toMatch(/const ein=profilEinstieg\(\{droleList,akte:eigeneFiche,gemerkt:rem,kontoDrole:account\.drole,keinProfil:KEIN_PROFIL\}\);/);
+    expect(APP).toMatch(/setSession\(\{role:"dispo",drole:ein\.drole\}\)/);
     expect(APP).not.toMatch(/droleList\[0\]\|\|"master"/);
-    expect(APP).toMatch(/setSession\(\{role:"dispo",drole:start\}\)/);
+    expect(LIB).not.toMatch(/\|\| "master"/);
   });
 
   it("④ RÉPARÉ (02.09, les 245) — une valeur de drole inconnue n'ouvre plus de session master", () => {

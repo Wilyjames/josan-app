@@ -31,33 +31,82 @@ import { join } from "node:path";
 import { RACINE } from "./geste-schema.mjs";
 
 const RE = /data-(?:anker|testid)="([^"]+)"/g;
+// 13.10.2026 — TROIS FAÇONS DE POSER UNE ANCRE, ET LE RELEVÉ N'EN VOYAIT QU'UNE.
+//  Ce module ne lisait que l'attribut littéral. Mesure du 13.10 : la maison
+//  en rend DEUX AUTRES, et les deux sont de vraies ancres du DOM.
+//    ② un littéral DANS l'expression : `data-anker={extra ? "tutorial.kapitel-hier"
+//       : "tutorial.kapitel"}` (TutorialStart.jsx) ;
+//    ③ l'attribut `anker="…"` passé en prop à un composant qui le rend :
+//       `<Geste anker="nk.geste.schliessen" …>` et, douze lignes plus haut,
+//       `data-anker={anker}` (src/modules/audit/components/NkRegister.jsx:115).
+//  Une ancre rendue par ③ n'est PAS absente de l'app : elle est absente de la
+//  regex. Le relevé la déclarait « vocabulaire des fiches », et la doctrine du
+//  haut de ce fichier l'aurait poussée sous `rezept.ankerVorschlag` : une VRAIE
+//  ancre dégradée en proposition, et un geste jouable déclaré injouable.
+//  Mesure du gain sur les 7 281 gestes : 18 noms et 160 citations regagnés,
+//  dont les douze gestes du registre NK (`nk.geste.*`), cités par trois lots.
+//  LA PREUVE EST EXIGÉE, et c'est ce qui rend ③ sûr : un `anker="…"` ne compte
+//  que si LE MÊME FICHIER rend `data-anker={anker…}`. Mesuré : sur les 867 noms
+//  du Drehbuch hors relevé littéral, 17 passent cette preuve et ZÉRO tombe dans
+//  le cas sans preuve. On ne devine donc rien ; on lit le rendu.
+const RE_AUSDRUCK = /data-anker=\{([^}]*)\}/g;
+const RE_PROP = /\banker=\{?"([^"]+)"\}?/g;
+const RE_RENDERT_PROP = /data-anker=\{\s*anker\b/;
 const UEBERSPRINGEN = new Set(["node_modules", "__tests__", "__snapshots__"]);
 
 let RELEVE = null;
+let HERKUNFT = null;
+
+/** Comment chaque ancre du relevé est posée : « attribut », « ausdruck » ou « prop ». */
+export function ankerHerkunft() {
+  if (!HERKUNFT) codeAnker();
+  return HERKUNFT;
+}
 
 /** Map ancre -> « fichier:ligne » de sa première occurrence dans src. */
 export function codeAnker(wurzel = join(RACINE, "src")) {
   if (RELEVE && wurzel === join(RACINE, "src")) return RELEVE;
   const treffer = new Map();
+  const herkunft = new Map();
+  // L'attribut littéral gagne sur l'expression, qui gagne sur le prop : le plus
+  // sûr des trois nomme la provenance quand une ancre se pose de deux façons.
+  const RANG = { attribut: 0, ausdruck: 1, prop: 2 };
+  const setze = (name, ort, wie) => {
+    if (treffer.has(name) && RANG[herkunft.get(name)] <= RANG[wie]) return;
+    treffer.set(name, ort);
+    herkunft.set(name, wie);
+  };
   const gehe = (d) => {
     for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       const p = join(d, e.name);
       if (e.isDirectory()) { if (!UEBERSPRINGEN.has(e.name)) gehe(p); continue; }
       if (!/\.(jsx?|tsx?)$/.test(e.name)) continue;
-      const zeilen = readFileSync(p, "utf8").split("\n");
+      const text = readFileSync(p, "utf8");
+      const zeilen = text.split("\n");
+      // ③ n'est lu que si CE fichier prouve le passage par prop.
+      const rendertProp = RE_RENDERT_PROP.test(text);
       // toujours des slashes, jamais le séparateur de l'OS qui régénère (`join`
       // hérite celui de la machine ; un train régénéré sous Windows écrivait des
       // antislash que le même banc, relu sous Linux, refusait de retrouver).
       const kurz = (p.startsWith(RACINE) ? p.slice(RACINE.length + 1) : p).split("\\").join("/");
       for (let i = 0; i < zeilen.length; i++) {
+        const ort = `${kurz}:${i + 1}`;
         RE.lastIndex = 0;
         let m;
-        while ((m = RE.exec(zeilen[i]))) if (!treffer.has(m[1])) treffer.set(m[1], `${kurz}:${i + 1}`);
+        while ((m = RE.exec(zeilen[i]))) setze(m[1], ort, "attribut");
+        RE_AUSDRUCK.lastIndex = 0;
+        let a;
+        while ((a = RE_AUSDRUCK.exec(zeilen[i])))
+          for (const lit of a[1].matchAll(/"([^"]+)"/g)) setze(lit[1], ort, "ausdruck");
+        if (!rendertProp) continue;
+        RE_PROP.lastIndex = 0;
+        let q;
+        while ((q = RE_PROP.exec(zeilen[i]))) setze(q[1], ort, "prop");
       }
     }
   };
   if (existsSync(wurzel)) gehe(wurzel);
-  if (wurzel === join(RACINE, "src")) RELEVE = treffer;
+  if (wurzel === join(RACINE, "src")) { RELEVE = treffer; HERKUNFT = herkunft; }
   return treffer;
 }
 
@@ -80,12 +129,29 @@ export function ankerPruefen(name, { code = null, register = null } = {}) {
   const n = typeof name === "string" ? name.trim() : "";
   if (!n) return { vorschlag: [], grund: "aucun nom d'ancre" };
   const C = code || codeAnker();
-  if (C.has(n)) return { anker: [n], quelle: C.get(n) };
+  if (C.has(n)) {
+    // La façon de poser l'ancre se DIT, parce qu'elle décide ce qu'un lecteur
+    // doit chercher : un attribut littéral se grep, une ancre passée en prop ne
+    // se trouve qu'au rendu.
+    const wie = (code ? null : ankerHerkunft().get(n)) || null;
+    return { anker: [n], quelle: C.get(n), ...(wie && wie !== "attribut" ? { wie } : {}) };
+  }
   const R = register || ankerRegister();
   const gelenkt = (R[n] || []).filter((x) => C.has(x));
   if (gelenkt.length) return { anker: gelenkt, quelle: C.get(gelenkt[0]), aus: n };
+  // CE QU'IL NE SAIT PAS, IL NE LE DÉCLARE PAS. L'ancien motif concluait « c'est
+  // le vocabulaire des fiches » : une conclusion que le relevé ne porte pas.
+  // Mesure du 13.10 : une QUATRIÈME façon de poser une ancre existe, une table
+  // gelée dans un AUTRE fichier que le rendu (`BEFEHLE`, src/modules/todo/
+  // aufgabe.js:391-396, rendue par `data-anker={b.anker}` dans src/modules/todo/
+  // components/AufgabePanel.jsx:255) : `aufgabe-panel-pruefen` est une vraie
+  // ancre que ce relevé ne voit pas. Elle n'est pas lue ici À DESSEIN : suivre
+  // les imports admettrait du même coup `REF_TABELLEN` (le même fichier,
+  // :102-120), dont les `anker` nomment les FICHES et non le DOM — onze faux
+  // positifs pour une vraie ancre. La preuve locale est donc la frontière, et
+  // le motif dit l'ignorance au lieu de la combler.
   return {
     vorschlag: [n],
-    grund: `« ${n} » n'est pas une ancre du code (${C.size} ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches`,
+    grund: `« ${n} » n'est dans aucun des trois relevés du code (${C.size} ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas`,
   };
 }

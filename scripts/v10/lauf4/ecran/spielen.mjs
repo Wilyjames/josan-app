@@ -338,6 +338,7 @@ export class Spieler {
     try { anker = aktionsAnker(g, this.katalog, rezeptFuerGeste); }
     catch (err) { return { ok: false, ursache: "rezept", grund: `ancre d'action non résolue : ${err.message}` }; }
     if (!anker) return { ok: false, ursache: "rezept", grund: "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)" };
+    this.letzterAnker = anker;
     const aktion = await aktionLesen(e.page, anker, { timeoutMs: Math.min(this.timeoutMs, 8000) });
     let ui;
     if (!aktion.da || !aktion.sichtbar || aktion.deaktiviert || this.trocken) {
@@ -356,10 +357,10 @@ export class Spieler {
       // À blanc, l'essai n'est pas joué : on dit ce que l'écran offre et la requête qui partirait.
       // Une ancre d'action absente n'est pas une faute à blanc : c'est le refus attendu.
       const v = { status: "ANKER_OK", klasse: null, grund: `interface : ${ui.art} (${ui.motif})${noetig ? ` ; base : ${basis.art} (${basis.motif})` : ""}` };
-      return { ok: true, verdikt: v, verbot: { ui, basis: basis || null } };
+      return { ok: true, verdikt: v, anker, verbot: { ui, basis: basis || null } };
     }
     const v = verbotVerdikt(ui, basis, { basisNoetig: noetig });
-    return { ok: v.status === "PASS", verdikt: v, verbot: { ui, basis: basis || null } };
+    return { ok: v.status === "PASS", verdikt: v, anker, verbot: { ui, basis: basis || null } };
   }
 
   /** Les lecteurs de `lesen`, chacun sous son profil. */
@@ -462,7 +463,12 @@ export class Spieler {
     this.aktuell = g.id;
     this.imGange = g;                   // la garde réseau note ses refus sous ce geste
     this.uhr = g.uhr;
-    const fertig = (r) => ({ dauer_s: Math.round((Date.now() - t0) / 100) / 10, modus: this.trocken ? "trocken" : "spiel", maschine: this.maschine, ...r });
+    // CE QUI A AGI SUR LE VERDICT DOIT ÊTRE LISIBLE DANS LE VERDICT : d'où
+    // viennent les pas joués, et par quel chemin la porte a été atteinte
+    // (`aufrufVon`, beweis.mjs). Posé au fil du geste et non reconstruit
+    // après, pour qu'un geste arrêté en route dise quand même où il en était.
+    const wie = { quelle: null, gespielt: false, anker: null };
+    const fertig = (r) => ({ dauer_s: Math.round((Date.now() - t0) / 100) / 10, modus: this.trocken ? "trocken" : "spiel", maschine: this.maschine, ...wie, ...r });
     if (g.ecran && g.ecran.spielbar === false) return fertig({ statut: "SKIP", grund: `non jouable à l'écran : ${g.ecran.motif}` });
     const konto = kontoPruefen(g.akteur.konto);
     if (!this.kontenErlaubt(konto)) return fertig({ statut: "SKIP", grund: "compte joué par l'autre machine (--konten)" });
@@ -478,6 +484,7 @@ export class Spieler {
       return fertig({ statut: "BLOCKED", ursache: "rezept", klasse: "I", grund: `${gefunden.quelle} exige des valeurs que le geste ne porte pas : ${gefunden.fehlt.join(", ")}` });
     }
     const abgeleitet = this.trocken && !gefunden ? trockenSchritte(g) : null;
+    wie.quelle = gefunden ? gefunden.quelle : (abgeleitet ? "ancres seules, à blanc" : null);
     // Un chemin cité qui ne se lit pas dans `eingabe` est un REFUS NOMMÉ, pas
     // une exception au milieu du geste : `schritteAufloesen` lève, et c'est
     // ici qu'on le transforme en cause `rezept` (classe I).
@@ -503,6 +510,7 @@ export class Spieler {
       if (g.erwartet && g.erwartet.ergebnis === "refus") {
         const v = await this.verbotSpielen(e, g);
         verbot = v.verbot || null;
+        if (v.anker) wie.anker = v.anker;
         if (v.verdikt) {
           assertions.push({ ok: v.ok, phrase: `essai interdit : ${v.verdikt.grund}` });
           if (!v.ok) aktionsFehler = { ursache: v.verdikt.klasse === "I" ? "rezept" : "wert", klasse: v.verdikt.klasse, grund: v.verdikt.grund, statut: v.verdikt.status };
@@ -519,6 +527,7 @@ export class Spieler {
           else {
             await toastsHolen(e.page);
             const spiel = (g.kontrollen || []).includes("DOUBLE CLICK") && !this.trocken ? mitDoppelklick(schritte) : schritte;
+            wie.gespielt = true;                 // des pas ont été joués dans l'app
             const r = await this.schritteSpielen(e, g, spiel);
             lu = { schritte: r.log, rezept: abgeleitet ? "ancres seules : les pas restent à écrire" : (gefunden && gefunden.quelle) };
             aktionsGelesen = r.gelesen;

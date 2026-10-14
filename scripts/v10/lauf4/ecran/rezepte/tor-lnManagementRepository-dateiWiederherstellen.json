@@ -1,0 +1,11 @@
+{
+  "familie": "tor-lnManagementRepository-dateiWiederherstellen",
+  "schirm": "ln",
+  "braucht": ["rec"],
+  "toren": ["lnManagementRepository.dateiWiederherstellen"],
+  "schritte": [
+    { "klick": "button:has-text(\"Dateien\")", "nav": true },
+    { "klick": ".drow:has-text(\"${eingabe.rec.dateiPapierkorb.fname}\") button.linkbtn:has-text(\"Wiederherstellen\")" }
+  ],
+  "anmerkung": "LnManagementView.jsx:1338, seg=dateien (« Dateien ») → section PAPIERKORB (:1376-1390), mgmt.liste.filter(e=>e.rec&&e.rec.dateiPapierkorb) : liste PLATE, indépendante de la semaine affichée (confirmé par la variante veraltet du 30.11 qui vise un fichier de la semaine 23.11-29.11, donc PAS la semaine affichée ce jour-là, et reste pourtant jouable sans navigation de semaine). Ligne .drow scopée par le nom de fichier du Papierkorb (e.rec.dateiPapierkorb.fname, seul affiché avec le motif/l'auteur) → bouton « Wiederherstellen » (:1385-1388) → mgmt.dateiWiederherstellen(e), direct sans dialogue. Catalogue vérifié sans doublon."
+}

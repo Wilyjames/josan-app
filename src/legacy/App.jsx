@@ -6,6 +6,7 @@
 import { tagGeplant, markeSetzen, markenVon } from "../lib/tagMarken.js";
 import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js";
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
+import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS } from "../lib/aenderungUebertragen.js";
 import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js";
 // Wortlaut 455, lot E : l'ordre des lignes, l'identité d'une semaine à l'autre, Ctrl+D.
 import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuerKopie, vorwocheVon, zeilenIdsVergeben } from "../lib/wochenplanZeilen.js";
@@ -312,7 +313,7 @@ import { tagesSpanne } from "../lib/spanne.js";
 // disait « Noch keine Rollen-Zugänge. » : le statut HTTP est le fait, il vit là.
 import { adminAntwortFehler } from "../lib/kontenFehler.js";
 // S26 (04.09.2026) : « Lädt … » n'est plus le repli d'une fiche introuvable.
-import { maStartZiel } from "../lib/profil-laden.js";
+import { maStartZiel, eigeneAkte, profilEinstieg, EIGENE_AKTE } from "../lib/profil-laden.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFuer, safeFuer } from "../lib/psa.js";
 import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel, DOPPELFUNKTIONEN_STANDARD, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor,
   // F1 et update 15 (28.09.2026, clauses 219/220) — l'identité d'une Schicht et
@@ -1229,14 +1230,37 @@ export default function App({account,onSignOut}={}){
   // Revenir à la page de choix (depuis Mein Konto) — efface le choix mémorisé.
   const zurProfilwahl=()=>{try{sessionStorage.removeItem(droleKey);}catch{}
     setViewAsMa(null);setSession(null);setScreen("profilwahl");};
+  // 13.10.2026 — LA DOUBLE CASQUETTE (la règle : lib/profil-laden.js,
+  // `eigeneAkte` / `profilEinstieg`). La fiche que ce compte Disposition porte
+  // AUSSI, par `mitarbeiter_id` sinon par e-mail — Dimitri, Nya, Arthur.
+  // `null` tant que les fiches ne sont pas là, ou qu'aucune ne répond.
+  const eigeneFiche=useMemo(()=>account&&account.role==="disposition"
+    ?eigeneAkte({mitarbeiterId:account.mitarbeiter_id,email:account.email,
+      mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null})
+    :null,[account,data]);
+  // Choisit SA fiche → entre dans sa vue salarié, EN ÉCRITURE (pas la vue
+  // empruntée `viewAsMa`, qui n'écrit rien), et le mémorise pour l'onglet.
+  const chooseEigeneAkte=()=>{if(!eigeneFiche)return;
+    try{sessionStorage.setItem(droleKey,EIGENE_AKTE);}catch{}
+    setViewAsMa(null);setSession({role:"ma",name:eigeneFiche.name});setScreen("ma");};
   useEffect(()=>{
     if(routedRef.current||!account)return; // router UNE seule fois (sinon écrase les bascules démo)
     if(account.role==="disposition"){
     let rem=null;try{rem=sessionStorage.getItem(droleKey);}catch{}
-      // Plusieurs profils + aucun choix mémorisé → page de choix du profil.
-      if(droleList.length>1&&!(rem&&droleList.includes(rem))){
-        setScreen("profilwahl");routedRef.current=true;return;
-      }
+      // 13.10.2026 — LA DOUBLE CASQUETTE. Un compte Disposition qui porte
+      // aussi une fiche a DEUX mondes. La règle d'entrée vit dans
+      // lib/profil-laden.js (`profilEinstieg`), lisible sans DOM, et garde
+      // mot pour mot l'ancienne règle pour un compte sans fiche. Comme le
+      // routeur Mitarbeiter juste en dessous, on attend les fiches avant de
+      // trancher : sans elles on ne sait pas si ce compte est aussi un
+      // salarié — et la coquille dispo ne se dessine de toute façon pas sans
+      // `data` (l.~3261). L'effet repasse quand `data` arrive.
+      if(!data)return;
+      const ein=profilEinstieg({droleList,akte:eigeneFiche,gemerkt:rem,kontoDrole:account.drole,keinProfil:KEIN_PROFIL});
+      // Plusieurs mondes + aucun choix mémorisé → page de choix du profil.
+      if(ein.ziel==="wahl"){setScreen("profilwahl");routedRef.current=true;return;}
+      // Sa propre fiche (choix mémorisé, ou seul monde qui soit le sien).
+      if(ein.ziel==="ma"){setViewAsMa(null);setSession({role:"ma",name:ein.name});setScreen("ma");routedRef.current=true;return;}
       // 03.09.2026 — WILFRID TRANCHE (renvoi (a) de la vague 3) : LES DEUX
       // REPLIS « master » S'EN VONT. `droleListe` ne rend JAMAIS une liste
       // vide — elle rend `[KEIN_PROFIL]` quand le compte ne porte aucun
@@ -1248,10 +1272,8 @@ export default function App({account,onSignOut}={}){
       // d'entrée gardait la vieille règle. Mesure : `startAnsicht(KEIN_PROFIL)`
       // rend "konto", `ansichtenVon(KEIN_PROFIL)` rend [] — 0 vue, contre les
       // 60 du Master.
-      let start=account.drole||droleList[0]||KEIN_PROFIL;
-      if(rem&&droleList.includes(rem))start=rem;
-      if(!droleList.includes(start))start=droleList[0]||KEIN_PROFIL;
-      setSession({role:"dispo",drole:start});
+      //  (Le calcul de `start` est celui de `profilEinstieg`, ligne pour ligne.)
+      setSession({role:"dispo",drole:ein.drole});
       setScreen("dispo");routedRef.current=true;
     }else if(account.role==="mitarbeiter"){
       // 05.09.2026 · S26 — MÊME RÈGLE QUE L'ÉCRAN DE REPLI (`maOhneAkte`,
@@ -3252,14 +3274,15 @@ export default function App({account,onSignOut}={}){
         if(!m||pin!==(m.pin||"0000"))return false;setSession({role:"ma",name});setScreen("ma");return true;}}/>}
     {screen==="dispo"&&viewAsMa&&data&&<MA {...shared} name={viewAsMa} viewAs
       onHome={()=>setViewAsMa(null)}/>}
-    {screen==="profilwahl"&&<ProfilWahl account={account} droleList={droleList} onPick={chooseDrole}
+    {screen==="profilwahl"&&<ProfilWahl account={account} droleList={droleList.filter(d=>d!==KEIN_PROFIL)} onPick={chooseDrole}
+      eigeneAkte={eigeneFiche} onPickAkte={chooseEigeneAkte}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
     {/* 03.09.2026 — WILFRID TRANCHE (renvoi (a), même famille que l.~470) :
         le TROISIÈME repli « master » de la porte d'entrée. Sans session, cet
         écran servait le trousseau de l'Administrator ; il sert désormais
         KEIN_PROFIL — 0 vue, l'écran « Mein Konto » et KEIN_PROFIL_TEXT. */}
     {screen==="dispo"&&!viewAsMa&&data&&<Dispo {...shared} drole={session?.drole||KEIN_PROFIL} account={account}
-      droleList={droleList} onProfilwahl={droleList.length>1?zurProfilwahl:null}
+      droleList={droleList} onProfilwahl={(droleList.length>1||eigeneFiche)?zurProfilwahl:null} eigeneAkte={eigeneFiche}
       dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} dpEintragRef={dpEintragRef}
       dispoMsgs={dispoMsgs} setDispoMsgs={setDispoMsgs} showroom={showroom} setShowroom={setShowroom}
       updateWeek={updateWeek} addWeek={addWeek} copyWeek={copyWeek}
@@ -3267,7 +3290,8 @@ export default function App({account,onSignOut}={}){
       onViewAsMa={setViewAsMa}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
     {screen==="ma"&&data&&<MA {...shared} name={session.name}
-      onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
+      onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}
+      onProfilwahl={(account&&account.role==="disposition"&&eigeneFiche)?zurProfilwahl:null}/>}
     <input ref={fileRef} type="file" accept=".xlsx" style={{display:"none"}}
       onChange={(e)=>{if(e.target.files[0])loadFile(e.target.files[0]);e.target.value="";}}/>
     {/* 06.09.2026 · S98 — UN REPÈRE, PAS UNE DEVINETTE. Les sondes lisaient
@@ -3508,7 +3532,7 @@ function pwGruppiere(liste) {
   return out;
 }
 
-function ProfilWahl({droleList,onPick,onHome}){
+function ProfilWahl({droleList,onPick,onHome,eigeneAkte:akte=null,onPickAkte=null}){
   const gruppen=pwGruppiere(droleList||[]);
   let n=0;
   return(<div className="pw-root"><style>{css}</style>
@@ -3537,6 +3561,21 @@ function ProfilWahl({droleList,onPick,onHome}){
                 </button>))}
             </div>
           </section>))}
+        {/* 13.10.2026 — LA DOUBLE CASQUETTE : la fiche que ce compte porte
+            aussi. Pas un métier de la matrice : un monde, le sien, en écriture
+            (lib/profil-laden.js, `EIGENE_AKTE`). */}
+        {akte&&<section className="pw-fam" data-anker="pw-eigene-akte">
+            <div className="pw-fam-h"><span>{tt("Mitarbeiter")}</span></div>
+            <div className="pw-grid">
+              <button className="pw-tile" data-anker="pw-eigene-akte-tile" style={{animationDelay:((n++)*42)+"ms"}} onClick={()=>onPickAkte&&onPickAkte()}>
+                <span className="pw-ic">👷</span>
+                <span className="pw-txt">
+                  <span className="pw-role">{akte.name}</span>
+                  <span className="pw-desc">{tt("Schichten bestätigen · Verfügbarkeit · Anträge — als Mitarbeiter")}</span>
+                </span>
+              </button>
+            </div>
+          </section>}
       </div>
       <button className="pw-out" onClick={onHome}>{I.logout}<span>{tt("Abmelden")}</span></button>
     </div>
@@ -6097,7 +6136,7 @@ function Dispo(props){
         {view==="konto"&&<KontoView account={props.account} drole={drole} data={data} toast={props.toast} demoOn={props.demoOn}
           ui={props.ui} setUiStandard={props.setUiStandard}
           dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}
-          droleList={props.droleList} onProfilwahl={props.onProfilwahl}/>}
+          droleList={props.droleList} onProfilwahl={props.onProfilwahl} eigeneAkte={props.eigeneAkte||null}/>}
         {view==="showroom"&&<ShowroomView account={props.account} drole={drole} toast={props.toast} demoOn={props.demoOn}
           dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}
           dispoMsgs={props.dispoMsgs} setDispoMsgs={props.setDispoMsgs}
@@ -6900,6 +6939,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // « Noch keine Woche vorhanden ».
   const [dupBogen,setDupBogen]=useState(null);   // {bi,von,ziele:[d],teile:{infos,team,material},modi:{d:modus}}
   const [dupZurueck,setDupZurueck]=useState(null); // {bi,vorher,nachher,bis}
+  // 14.10.2026 · Übertragen : la feuille, et ce que le planificateur a touché
+  // dans CE Kasten pendant la session (`${weekTag}|${bi}|${tag}` → postes).
+  const [uebBogen,setUebBogen]=useState(null);   // {bi,von,posten:[...],zuletzt:[...],ziele:[d],modus}
+  const uebGeaendert=useRef(new Map());
   // Wortlaut 404 : « un clic sur un Kasten n'ouvre que le Kasten du jour
   // cliqué ». Le jour ouvert ; `null` montre la semaine entière du Kasten.
   const [kastenTag,setKastenTag]=useState(null);
@@ -8079,6 +8122,67 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const n=new Date(m.getFullYear(),m.getMonth(),m.getDate()+7);const iso=isoDay(n);
     const wi2=(data.weeks||[]).findIndex(w=>w&&w.monday&&isoDay(revDate(w.monday))===iso);
     return wi2<0?{fehlt:true,montag:n}:{wi2,woche:data.weeks[wi2],montag:n};}catch{return null;}};
+  // ============================================================
+  //  14.10.2026 · ÜBERTRAGEN — « le changement sur un baustelle ( d un jour)
+  //  doit etre possible d etre übertragen sur les autres jours » ; « on doit
+  //  aussi pouvoir choisir quel changement übertragen...ca doit etre le plus
+  //  confortable possible ». La règle vit dans lib/aenderungUebertragen.js :
+  //  poste par poste, vers n'importe quel autre jour PLANIFIÉ du Kasten.
+  //  Ici : ce qui a été touché (pour cocher d'avance « zuletzt geändert »), la
+  //  porte du plan, la porte des personnes sur le jour CIBLE, un message par
+  //  personne, le Verlauf, et les dix secondes de la duplication pour annuler.
+  // ============================================================
+  const uebMerken=(bi,d,posten)=>{if(!week||!posten)return;const k=`${week.tag}|${bi}|${d}`;
+    const s=uebGeaendert.current.get(k)||new Set();s.add(posten);uebGeaendert.current.set(k,s);};
+  /** Les postes du jour `von` que le planificateur vient de toucher et qui
+   *  peuvent partir. Le matériel est noté par son NOM : un index glisse quand
+   *  une ligne s'efface. */
+  const uebZuletzt=(b,bi,von)=>{if(!b||!week)return[];const s=uebGeaendert.current.get(`${week.tag}|${bi}|${von}`);if(!s||!s.size)return[];
+    const u=uebertragbares(b,von);
+    return [...u.infos,...u.team,...u.material].map(x=>x.posten).filter(p=>{
+      if(s.has(p))return true;
+      if(!p.startsWith("material:"))return false;
+      const m=(b.mat||[])[+p.split(":")[1]];return !!m&&s.has("matname:"+clean(m.name).toLowerCase());});};
+  const uebOeffnen=(bi,von)=>{if(nurLesen)return;const b=week.blocks[bi];if(!b)return;
+    const zuletzt=uebZuletzt(b,bi,von).filter(p=>kannMaterial||!p.startsWith("material:"));
+    const ziele=uebZielTage(b,von,"alle").filter(d=>!monatUrteil(d));
+    setUebBogen({bi,von,posten:zuletzt,zuletzt,ziele,modus:UEB_MODUS.UEBERSCHREIBEN});};
+  const uebAusfuehren=(bogen)=>{if(nurLesen||!bogen)return;
+    const {bi,von,modus}=bogen;if(!week.blocks[bi])return;
+    const posten=bogen.posten.filter(p=>kannMaterial||!p.startsWith("material:"));
+    const ziele=bogen.ziele.filter(d=>d!==von&&!monatUrteil(d));
+    if(!posten.length||!ziele.length){setUebBogen(null);return;}
+    // Tout se calcule DANS l'écriture, sur le Kasten tel que la porte du plan
+    // le tient (même chemin que la duplication du même Kasten) : l'annulation
+    // compare ensuite la forme stockée à la forme stockée. Mesuré au navigateur
+    // le 14.10 : calculé sur la forme affichée, « Rückgängig » se refusait.
+    let vorher=null,nachher=null;const raus=[];const ids=new Map();const geschrieben=[];const rep={infos:0,personen:0,material:0};
+    mut(w=>{let b=w.blocks[bi];if(!b)return;vorher=JSON.parse(JSON.stringify(b));
+      raus.length=0;ids.clear();geschrieben.length=0;rep.infos=0;rep.personen=0;rep.material=0;
+      for(const d of ziele){const r=aenderungUebertragen(b,von,d,{posten,modus});if(r.refus)continue;b=r.block;
+        const n=r.bericht.infos+r.bericht.personen.length+r.bericht.material;if(!n)continue;
+        geschrieben.push(d);rep.infos+=r.bericht.infos;rep.personen+=r.bericht.personen.length;rep.material+=r.bericht.material;
+        for(const pi of r.bericht.personen){const pd=b.pers[pi]&&b.pers[pi].perDay[d];if(!pd)continue;
+          for(const x of kopieDurchDieTuer(pd,(nm)=>tuerFuerName(nm,dayDate(week.monday,d),clean(pd.funktion),clean(pd.zweitfunktion))))
+            raus.push({name:x.name,tag:d,gruende:x.gruende});
+          const eff=effektivePerson(pd,data.stammdaten);
+          if(eff.maId){if(!ids.has(eff.maId))ids.set(eff.maId,[]);ids.get(eff.maId).push(d);}}}
+      if(!geschrieben.length)return;
+      w.blocks[bi]=b;nachher=JSON.parse(JSON.stringify(b));});
+    setUebBogen(null);
+    if(!geschrieben.length||!vorher||!nachher){toast(tt("Nichts übertragen: die gewählten Tage haben das schon."),"warn");return;}
+    const baustelle=clean((vorher.titles||[])[von])||clean((vorher.titles||[]).find(Boolean))||"—";
+    ids.forEach((tage,id)=>{const key=`${week.tag}:${bi}:ueb:${id}:${tage.join(",")}`;
+      if(zuweisNotifiziert.current.has(key))return;zuweisNotifiziert.current.add(key);
+      melde({...schichtZuweisungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:tage[0]}),
+        text:`${baustelle} · ${tage.map(t=>tt(DAYS_S[t])).join(", ")} — ${tt("bitte bestätigen.")}`});});
+    logEreignis({domaene:"plan",aktion:"aenderung_uebertragen",ref:week.tag,vorher:null,nachher:baustelle,
+      details:{woche:week.tag,block:bi,von,nach:geschrieben,posten,modus,infos:rep.infos,personen:rep.personen,material:rep.material,
+        abgewiesen:raus.map(a=>({name:a.name,tag:a.tag,gruende:a.gruende}))}}).catch(()=>{});
+    const refus=[...new Map(raus.map(a=>[a.name+"|"+a.tag,a])).values()].map(a=>{const gr=sperrText(a.gruende,tt,dateLabel);
+      return "⛔ "+a.name+" ("+tt(DAYS_S[a.tag])+") "+tt("kann nicht eingeplant werden")+(gr?" — "+gr:"");}).join(" · ");
+    toast(`⇄ ${tt("Übertragen")}: ${tt(DAYS_S[von])} → ${geschrieben.map(d=>tt(DAYS_S[d])).join(", ")}${refus?" · "+refus:""}`,refus?"warn":"ok");
+    setDupZurueck({eintraege:[{wi,bi,vorher,nachher}],bis:Date.now()+10000,was:"ueb"});};
   const dupOeffnen=(bi,von)=>{if(nurLesen)return;const b=week.blocks[bi];if(!b)return;
     const ziele=von===6?[]:zielTage(von,"folgetag");
     setDupBogen({bi,von,ziele,teile:{infos:true,team:true,material:true},
@@ -8164,7 +8268,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       updateWeek(e.wi,w=>{if(e.neu&&!e.vorher){if(w.blocks.length-1===e.bi)w.blocks.pop();else w.blocks[e.bi]=emptyBlock();}
         else w.blocks[e.bi]=JSON.parse(JSON.stringify(e.vorher));});
       logEreignis({domaene:"plan",aktion:"tag_duplizieren_zurueck",ref:(data.weeks[e.wi]||{}).tag,details:{block:e.bi}}).catch(()=>{});}
-    setDupZurueck(null);toast(tt("Duplizierung zurückgenommen"),"ok");};
+    setDupZurueck(null);toast(u.was==="ueb"?tt("Übertragung zurückgenommen"):tt("Duplizierung zurückgenommen"),"ok");};
   // Wortlaut 400 : « ＋ Früh », « ＋ Nacht », « Rund um die Uhr » ouvrent la
   // MÊME feuille, avec la Schicht demandée déjà cochée ; rien ne s'écrit avant OK.
   const spurenOeffnen=(bi,vorwahl)=>{if(nurLesen)return;const b=week.blocks[bi];if(!b)return;
@@ -8195,6 +8299,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       vorher:sollText(b0.soll)||null,nachher:sollText(soll)||null,details:{woche:week.tag,block:bogen.bi,zeile:zl||null}}).catch(()=>{});
     setSollBogen(null);toast(soll?`${tt("Sollbesetzung")}: ${sollText(soll)}`:tt("Sollbesetzung entfernt"),"ok");};
   const setMarke=(bi,d,name,wert)=>{if(nurLesen||monatSperrt(d))return;
+    if(wert)uebMerken(bi,d,"marke:"+name);
     mut(w=>{const D=w.blocks[bi]&&w.blocks[bi].days[d];if(D)markeSetzen(D,name,wert?true:null);});};
   const addForDay=(d)=>{if(monatSperrt(d))return;if(nurLesen)return;const idx=week.blocks.length;mut(w=>{const nb=emptyBlock();
     // Wortlaut 374 (07.10.2026) : « l heure doit venir non remplie..c est tjrs
@@ -9119,6 +9224,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // mention « ⧉ von … » s'efface au premier changement.
     mut(w=>{const D=w.blocks[bi].days[d];D[f]=v;markeSetzen(D,"kopiertVon",null);});
     if(nurLesen)return;
+    if(["uhrzeit","kunde","anr","pnr","shareId","sap","tp","ap"].includes(f))uebMerken(bi,d,"info:"+f);
     // 2) LE MOTIF — demandé APRÈS l'écriture, et c'est délibéré. La boîte de la
     // maison est asynchrone : la demander avant rendrait l'enregistrement du
     // statut dépendant d'une réponse, et c'est exactement le bug du 06.08
@@ -9576,6 +9682,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // le Verlauf de la COLONNE, et lui seul — l'émission de la cloche a
       // quitté ce bloc, parce qu'elle y lisait la mauvaise personne.
       entferntNotifiziert.current.delete(`${week.tag}:${bi}:${d}:${pi}:${e.zugewiesen}`);}
+    uebMerken(bi,d,"person:"+pi);
     (f==="auto"?mutAuto:mut)(w=>{Object.assign(w.blocks[bi].pers[pi].perDay[d],e.patch);
       // Wortlaut 374 (§5.7) : la case dupliquée est adaptée dès qu'une personne change.
       if(f!=="auto"&&w.blocks[bi].days[d])markeSetzen(w.blocks[bi].days[d],"kopiertVon",null);});};
@@ -9646,6 +9753,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // sonner « Material gemeldet » pour une écriture qui n'aura pas lieu.
     if(matSperrt(matTagVon(bi,mi)))return;
     if(kannMaterial&&f==="name"&&clean(v)){const m=week.blocks[bi]&&week.blocks[bi].mat[mi];meldeMaterial(bi,m?(+(m.tag??0)):0);}
+    {const m=week.blocks[bi]&&week.blocks[bi].mat[mi];const nm=f==="name"?v:(m&&m.name);
+      if(kannMaterial&&m&&clean(nm))uebMerken(bi,+(m.tag??0),"matname:"+clean(nm).toLowerCase());}
     mutMat(w=>{const b=w.blocks[bi];const m=b.mat[mi];m[f]=v;
       if(f==="name"){const a=(planMat.inventar||[]).find(x=>clean(x.name).toLowerCase()===clean(v).toLowerCase());m.artikelId=a?a.id:"";}
       // ============================================================
@@ -9843,6 +9952,15 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             {!nurLesen&&<button type="button" className="k2-tag-dup" data-anker="kasten.tag-duplizieren"
               title={tt("Tag duplizieren")} aria-label={tt("Tag duplizieren")+" · "+tt(DAYS[d])}
               onClick={()=>dupOeffnen(bi,d)}>⧉ {tt("Tag duplizieren")}</button>}
+            {/* 14.10.2026 : porter les changements de CE jour sur d'autres jours de la
+                Baustelle, poste par poste. Le chiffre dit combien de changements
+                tout frais attendent d'être portés. */}
+            {!nurLesen&&(()=>{const andere=uebZielTage(b,d,"alle").length;const n=uebZuletzt(b,bi,d).length;
+              return<button type="button" className={"k2-tag-dup k2-tag-ueb"+(n?" frisch":"")} data-anker="kasten.tag-uebertragen"
+                disabled={!andere}
+                title={andere?tt("Änderungen dieses Tages auf andere Tage der Baustelle übertragen"):tt("Keine anderen geplanten Tage in diesem Kasten.")}
+                aria-label={tt("Übertragen")+" · "+tt(DAYS[d])}
+                onClick={()=>uebOeffnen(bi,d)}>⇄ {tt("Übertragen")}{n?<span className="k2-ueb-n">{n}</span>:null}</button>;})()}
             {/* n°160 : une rectification du Verlauf qui vise CE jour se voit
                 ICI, là où la valeur démentie continue de s'afficher. */}
             <RichtigstellungMarke bezug={{weekTag:week.tag,bi,tag:d}}/>
@@ -11760,8 +11878,84 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             <button type="button" className="btn-ghost" onClick={()=>setSpurBogen(null)}>{tt("Abbrechen")}</button>
           </div></div></div>);})()}
     {dupZurueck&&<div className="wm-dup-zurueck no-print" role="status" data-anker="wochenplan.duplizieren-zurueck">
-      <span>⧉ {tt("Tag dupliziert.")}</span>
+      <span>{dupZurueck.was==="ueb"?"⇄ "+tt("Änderung übertragen."):"⧉ "+tt("Tag dupliziert.")}</span>
       <button type="button" className="btn-ghost" onClick={dupRueckgaengig}>{tt("Rückgängig")}</button></div>}
+    {uebBogen&&week.blocks[uebBogen.bi]&&(()=>{const bg=uebBogen;const b=week.blocks[bg.bi];
+      const titel=clean((b.titles||[])[bg.von])||clean((b.titles||[]).find(Boolean))||tt("Baustelle");
+      const u=uebertragbares(b,bg.von);
+      const gruppen=[["infos","Infos der Baustelle",u.infos],["team","Team",u.team],["material","Material",u.material]];
+      const alle=[...u.infos,...u.team,...u.material].map(x=>x.posten).filter(p=>kannMaterial||!p.startsWith("material:"));
+      const gewaehlt=new Set(bg.posten);
+      const setPosten=(ps)=>setUebBogen(x=>({...x,posten:[...new Set(ps)]}));
+      const setZiele=(zs)=>setUebBogen(x=>({...x,ziele:[...new Set(zs)].filter(d=>!monatUrteil(d)).sort((p,q)=>p-q)}));
+      // Pour chaque poste : sur combien des jours choisis il diffère encore.
+      const abweichend=(p)=>bg.ziele.filter(d=>zielStand(b,bg.von,d,p)!=="gleich").length;
+      const unterschiede=alle.filter(p=>abweichend(p)>0);
+      const planbar=uebZielTage(b,bg.von,"alle");
+      const n=bg.posten.length,m=bg.ziele.length;
+      return(<div className="modal-bg" data-anker="kasten.uebertragen-bogen" onClick={e=>e.target===e.currentTarget&&setUebBogen(null)}>
+        <div className="modal" role="dialog" aria-label={tt("Änderungen übertragen")}>
+          <div className="modal-h"><b>⇄ {tt("Änderungen übertragen")}</b></div>
+          <div className="modal-b dup-bogen ueb-bogen">
+            <p className="dup-quelle"><b>{titel}</b> · {tt("von")} {tt(DAYS[bg.von])}{clean(b.days[bg.von].uhrzeit)?" · "+clean(b.days[bg.von].uhrzeit):""}</p>
+            <div className="lbl">{tt("Was übertragen?")}</div>
+            <div className="dup-schnell">
+              <button type="button" className={"pa2-chip"+(bg.zuletzt.length&&bg.zuletzt.every(p=>gewaehlt.has(p))&&n===bg.zuletzt.length?" pa2-chip-an":"")}
+                disabled={!bg.zuletzt.length} title={bg.zuletzt.length?undefined:tt("In dieser Sitzung wurde an diesem Tag noch nichts geändert.")}
+                onClick={()=>setPosten(bg.zuletzt)}>✎ {tt("Zuletzt geändert")} ({bg.zuletzt.length})</button>
+              <button type="button" className="pa2-chip" disabled={!unterschiede.length} onClick={()=>setPosten(unterschiede)}>≠ {tt("Nur Unterschiede")} ({unterschiede.length})</button>
+              <button type="button" className="pa2-chip" onClick={()=>setPosten(alle)}>{tt("Alles")}</button>
+              <button type="button" className="pa2-chip" disabled={!n} onClick={()=>setPosten([])}>{tt("Nichts")}</button>
+            </div>
+            {gruppen.map(([k,l,liste])=>{if(!liste.length)return null;
+              const gesperrt=k==="material"&&!kannMaterial;
+              const ids=liste.map(x=>x.posten);const anz=ids.filter(p=>gewaehlt.has(p)).length;
+              return(<div key={k} className="ueb-gruppe" data-anker={"kasten.uebertragen-"+k}>
+                <label className="ueb-gruppe-kopf"><input type="checkbox" disabled={gesperrt} checked={!!anz&&anz===ids.length}
+                  ref={el=>{if(el)el.indeterminate=anz>0&&anz<ids.length;}}
+                  onChange={e=>setPosten(e.target.checked?[...bg.posten,...ids]:bg.posten.filter(p=>!ids.includes(p)))}/>
+                  <b>{tt(l)}</b><span className="ueb-zahl">{anz}/{ids.length}</span></label>
+                {gesperrt&&<p className="hint">{tt("Material darf mit dieser Rolle nicht geändert werden.")}</p>}
+                {liste.map(x=>{const ab=bg.ziele.length?abweichend(x.posten):0;const frisch=bg.zuletzt.includes(x.posten);
+                  return(<label key={x.posten} className={"ueb-posten"+(gewaehlt.has(x.posten)?" an":"")}>
+                    <input type="checkbox" disabled={gesperrt} checked={gewaehlt.has(x.posten)}
+                      onChange={e=>setPosten(e.target.checked?[...bg.posten,x.posten]:bg.posten.filter(p=>p!==x.posten))}/>
+                    <span className="ueb-text"><span className="ueb-label">{tt(x.label)}{frisch?<span className="ueb-frisch">✎ {tt("geändert")}</span>:null}</span>
+                      {x.wert?<span className="ueb-wert">{x.wert}</span>:null}</span>
+                    {bg.ziele.length>0&&<span className={"ueb-stand"+(ab?" ab":"")}>{ab?`≠ ${ab} ${tt(ab===1?"Tag":"Tage")}`:`= ${tt("überall gleich")}`}</span>}
+                  </label>);})}
+              </div>);})}
+            {!alle.length&&<p className="hint">{tt("Dieser Tag trägt noch nichts, was übertragen werden kann.")}</p>}
+            <div className="lbl">{tt("Auf welche Tage?")}</div>
+            <div className="dup-schnell">
+              {[["alle","Alle anderen Tage"],["danach","Nur die Tage danach"],["davor","Nur die Tage davor"],["werktage","Nur Werktage"]].map(([k,l])=>{
+                const zs=uebZielTage(b,bg.von,k).filter(d=>!monatUrteil(d));
+                const an=zs.length>0&&zs.length===m&&zs.every(d=>bg.ziele.includes(d));
+                return<button key={k} type="button" className={"pa2-chip"+(an?" pa2-chip-an":"")} disabled={!zs.length} onClick={()=>setZiele(zs)}>{tt(l)}</button>;})}
+            </div>
+            <div className="dup-tage">
+              {[0,1,2,3,4,5,6].filter(d=>d!==bg.von).map(d=>{const geplant=planbar.includes(d);const gr=geplant?monatUrteil(d):"";
+                const an=bg.ziele.includes(d);const zs=zielAnsicht(b,d);
+                return(<div key={d} className={"dup-tag"+(an?" an":"")+(geplant?"":" aus")}>
+                  <label className="dup-tag-wahl"><input type="checkbox" checked={an} disabled={!geplant||!!gr}
+                    onChange={e=>setZiele(e.target.checked?[...bg.ziele,d]:bg.ziele.filter(x=>x!==d))}/>
+                    <b>{tt(DAYS[d])}</b>
+                    <span className="dup-tag-stand">{!geplant?tt("nicht geplant: erst oben aktivieren oder „Tag duplizieren“")
+                      :gr?gr:[zs.uhrzeit||tt("ohne Uhrzeit"),zs.personen+" "+tt("Personen"),zs.material+" "+tt("Material")].join(" · ")}</span></label>
+                </div>);})}
+            </div>
+            <div className="lbl">{tt("Wenn der Tag schon etwas trägt")}</div>
+            <div className="dup-modus" role="group" aria-label={tt("Wenn der Tag schon etwas trägt")}>
+              {[[UEB_MODUS.UEBERSCHREIBEN,"Überschreiben"],[UEB_MODUS.ERGAENZEN,"Nur leere Felder ergänzen"]].map(([md,l])=>(
+                <button key={md} type="button" className={"pa2-chip"+(bg.modus===md?" pa2-chip-an":"")} aria-pressed={bg.modus===md}
+                  onClick={()=>setUebBogen(x=>({...x,modus:md}))}>{tt(l)}</button>))}
+            </div>
+            <p className="hint">{tt("Nur die angehakten Änderungen gehen mit; alles andere an den Zieltagen bleibt, wie es ist. Status, kritisch, LN/RE/LO, Bestätigungen, Ist-Zeiten und der Zustand des Materials werden nie übertragen.")}</p>
+            <button type="button" className="btn-prim" data-anker="kasten.uebertragen-ok" disabled={!n||!m}
+              title={!n?tt("Zuerst mindestens eine Änderung anhaken."):!m?tt("Zuerst mindestens einen Tag wählen."):undefined}
+              onClick={()=>uebAusfuehren(bg)}>⇄ {tt("Übertragen")}{n&&m?` (${n} → ${m} ${tt(m===1?"Tag":"Tage")})`:""}</button>
+            <button type="button" className="btn-ghost" onClick={()=>setUebBogen(null)}>{tt("Abbrechen")}</button>
+          </div></div></div>);})()}
     {dupBogen&&week.blocks[dupBogen.bi]&&(()=>{const bg=dupBogen;const b=week.blocks[bg.bi];
       const titel=clean((b.titles||[])[bg.von])||clean((b.titles||[]).find(Boolean))||tt("Baustelle");
       const setZiele=(ziele)=>setDupBogen(x=>({...x,ziele,modi:Object.fromEntries(ziele.map(d=>[d,x.modi[d]!==undefined?x.modi[d]:(zielBelegt(b,d)?"":DUP_MODUS.UEBERSCHREIBEN)]))}));
@@ -17438,9 +17632,11 @@ function meldeZugangEntzug(kontoId,name,wer,art){
 // Ein Bereich wie das „Profil" beim Mitarbeiter. Jeder sieht seinen Zugang;
 // Master/Chefin vergeben & ändern hier die Rollen des Dispositions-Teams.
 // ================================================================
-function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfiles,droleList,onProfilwahl,ui,setUiStandard}){
+function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfiles,droleList,onProfilwahl,ui,setUiStandard,eigeneAkte=null}){
   const isAdmin=istAdmin(drole);
-  const mehrProfile=(droleList||[]).length>1&&typeof onProfilwahl==="function";
+  const mehrDispo=(droleList||[]).length>1&&typeof onProfilwahl==="function";
+  // 13.10.2026 — la double casquette : une fiche rattachée est un monde de plus.
+  const mehrProfile=mehrDispo||(!!eigeneAkte&&typeof onProfilwahl==="function");
   const sd=data?.stammdaten;
   const[pwOpen,setPwOpen]=useState(false);
   // Infos perso de l'accès connecté (nom, tél, anniversaire, photo) — partagées au sein de la Dispo
@@ -17686,7 +17882,8 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
             <button className="btn-prim" style={{width:"auto"}} onClick={saveInfo}>{tt("Speichern")}</button>
             <button className="btn-ghost" style={{width:"auto"}} onClick={openPw}>🔑 {tt("Passwort ändern")}</button>
             {mehrProfile&&<button className="btn-ghost" style={{width:"auto"}} onClick={onProfilwahl}>🔀 {tt("Profil wechseln")}</button>}</div>
-          {mehrProfile&&<div className="hint" style={{marginTop:2}}>{tt("Dein Konto hat mehrere Profile")}: {droleList.map(d=>tt(DROLE_LABEL[d]||d)).join(" · ")}.</div>}
+          {mehrDispo&&<div className="hint" style={{marginTop:2}}>{tt("Dein Konto hat mehrere Profile")}: {droleList.map(d=>tt(DROLE_LABEL[d]||d)).join(" · ")}.</div>}
+          {eigeneAkte&&typeof onProfilwahl==="function"&&<div className="hint" style={{marginTop:2}} data-anker="konto-eigene-akte">👷 {eigeneAkte.name} — {tt("Dein Konto ist auch mit deiner Mitarbeiter-Akte verknüpft — über „Profil wechseln“ öffnest du deine eigenen Schichten.")}</div>}
         </div>
       </div>
     </Sec>
@@ -19233,7 +19430,10 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
   // 29.09.2026 · Z4 (clause 226) — le constat et la promesse descendent
   // jusqu au telephone : la vue sakra de la Zeiterfassung recompose son
   // Zeitbefund depuis QUATRE magasins, pas deux. null = pas encore lu.
-  durchfuehrung=null,conf2=null}){
+  durchfuehrung=null,conf2=null,
+  // 13.10.2026 — la double casquette : retour à l'écran de choix du profil
+  // depuis sa vue salarié (null pour un vrai compte Mitarbeiter).
+  onProfilwahl=null}){
   // 30.09.2026 · D5 (clause 219, section 5, écran 16) — LA SAKRA-MAPPE DEVIENT
   // L'ACCUEIL DU JOUR. L'onglet « Plan » ne disparaît pas et ne change pas de
   // nom (menus sacrés, n°60) : il reste à sa place, juste à côté. Ce qui
@@ -19747,7 +19947,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       {tab==="material"&&<MaterialMaBereich maName={name} maId={me?.id} weeks={data.weeks} toast={toast}
         openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}} updateWeek={updateWeek} nurLesen={nurLesen}/>}
       {tab==="profil"&&<MaProfil me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} antraege={antraege} viewAs={viewAs} nurLesen={nurLesen}
-      ui={ui} setUi={setUi} setUiWieImHaus={setUiWieImHaus}/>}
+      ui={ui} setUi={setUi} setUiWieImHaus={setUiWieImHaus} onProfilwahl={onProfilwahl}/>}
       {/* Wortlaut 23.07 : Mein Fahrzeug (Übernahme/Rückgabe par QR + Panne melden).
           Rendu hors condition de tab pour que le SCAN ouvre le protocole partout. */}
       <MaFahrzeugPanel me={me} toast={toast} sichtbar={tab==="profil"}
@@ -21236,7 +21436,7 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurS
 }
 
 // ---------- MA · PROFIL (Foto · Lohnabrechnungen · PIN) ----------
-function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVerf,antraege,viewAs,ui:uiRoh,setUi,setUiWieImHaus,nurLesen=false}){
+function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVerf,antraege,viewAs,ui:uiRoh,setUi,setUiWieImHaus,onProfilwahl=null,nurLesen=false}){
   // 24.09.2026 : les reglages d'affichage vivent ici. Sans valeur par defaut
   // dans la signature (n303 lit que le drapeau y est le DERNIER parametre) ;
   // un appelant qui oublierait `ui` ne ferait pas tomber le Profil.
@@ -21532,6 +21732,9 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
     {!viewAs&&<Sec n="🔔" t={tt("BENACHRICHTIGUNGEN")} anker="ma-profil.benachrichtigungen"
       sub={tt("Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App.")}>
       <PushOptIn toast={toast}/></Sec>}
+    {!viewAs&&typeof onProfilwahl==="function"&&<Sec n="🔀" t={tt("Profil wechseln")} anker="ma-profil.profilwahl"
+      sub={tt("Dein Konto hat auch ein Dispositions-Profil.")}>
+      <button className="btn-ghost" style={{width:"auto"}} data-anker="ma-profilwahl" onClick={onProfilwahl}>🔀 {tt("Profil wechseln")}</button></Sec>}
     {!viewAs&&<Sec n="✱" t={tt("Passwort ändern")}>
       <label className="lbl">{tt("Neues Passwort")}<input className="inp" type={showP?"text":"password"} value={p1} onChange={e=>setP1(e.target.value)} autoComplete="new-password"/></label>
       <label className="lbl">{tt("Wiederholen")}<input className="inp" type={showP?"text":"password"} value={p2} onChange={e=>setP2(e.target.value)} autoComplete="new-password"/></label>
