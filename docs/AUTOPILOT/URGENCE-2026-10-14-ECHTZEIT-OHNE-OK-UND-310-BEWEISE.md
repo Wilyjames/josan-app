@@ -51,4 +51,4 @@ Ce qu'il fait : retire 310 de `app:stammdaten.funktionen` ; remplace « 310 SAT 
 ## E. Suite complète et build (14.10, 19:54 → 20:43)
 
 - Suite complète (un ouvrier, 2 911 s) : 2 278 fichiers, 31 898 cas verts, 16 rouges. Quatre sont les rouges connus du poseur (imports-pass, leser-anker ①③⑤, instruments K4/K7 du matin). Les douze autres venaient de ce lot et ont été corrigés : banc LN  (le code sans lettre du FWD devient 275 MO LF), recette  (nom de 300), fiches de jour K6 et Gate Sweep (la suite a rafraîchi  :  avait glissé de 24 lignes au lot de l'après-midi, le registre ne l'avait pas suivi ;  a recalé 418 citations,  a régénéré les fiches). Rejoués après correction :  +  + témoin = 95 fichiers, 1 081 verts, les 4 rouges connus.
-- Build :  →  (8,6 s), aucune erreur.
+- Build : vite build rend index-ga88qGUR.js (8,6 s), aucune erreur.
