@@ -1671,3 +1671,143 @@ describe("LAUF 4 · banc · la conduite des chantiers", () => {
     expect(r.unspielbar).toMatch(/^Einsatzsteuerung :/);
   });
 });
+
+// ------------------------------------------------------------
+//  LES HUIT DERNIÈRES FAMILLES DU RELEVÉ M7 (8 à 14/14, 14.10.2026)
+// ------------------------------------------------------------
+//  11 portes, 64 lignes, et PAS UNE RÈGLE NEUVE à deux exceptions près
+//  (`konsolidieren` et `varianteAnnehmen`, seules de leur espèce dans tout le
+//  relevé). Les cinq règles trouvées aux familles 1 à 7 couvrent le reste.
+//
+//  Ce que j'ai dû ajouter n'est pas une règle mais une VARIANTE D'ÉCRITURE du
+//  Drehbuch : il emballe parfois l'objet d'options déjà tout fait (`optionen`,
+//  `felder`) — d'où `huelle`, et la porte n'en sait rien.
+describe("LAUF 4 · banc · les huit dernières familles du relevé", () => {
+  const ctx = () => ({ tag: "2026-11-28", geste: { id: "essai-m7", uhr: "2026-11-28T10:00" },
+    akteur: { profil: "master", konto: "p-rolle-master", name: "Wilfrid Nya",
+      drole: "master", maId: null } });
+
+  it("⓪ les onze portes ont leur entrée, et plus aucune porte MESURÉE du relevé n'en manque", async () => {
+    const { AUFRUFER } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const PORTES = ["aktenRepository.setzen", "aktenRepository.konsolidieren",
+      "rueckRepository.erfassen", "datencenterRepository.unterlageAnfordern",
+      "verwaltung.dokumentRegelSetzen", "baremRepository.wechseln", "klaerungRepository.fragen",
+      "backup.backupWiederherstellen", "dokumentkatalogRepository.katalogBeobachten",
+      "projekteRepository.nachtragErfassen", "projekteRepository.varianteSpeichern",
+      "projekteRepository.varianteAnnehmen", "unterkunft.problemMelden"];
+    for (const t of PORTES) expect(typeof AUFRUFER[t], t).toBe("function");
+  });
+
+  it("① l'objet d'options emballé (`optionen`, `felder`) arrive à plat chez la porte", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("aktenRepository.setzen",
+      { register: { eintraege: [] }, optionen: { drole: "master", grund: "consolidation" } }, ctx());
+    expect(r.args).toEqual([{ eintraege: [] },
+      { drole: "master", schreibRechte: undefined, akteur: "Wilfrid Nya", grund: "consolidation" }]);
+    const v = await argumenteBauen("projekteRepository.varianteSpeichern",
+      { projektId: "p1", felder: { option: "plan", grund: "", ergebnis: "machbar" },
+        akteur: "Anne Vogel" }, ctx());
+    expect(v.args).toEqual(["p1", { option: "plan", grund: "", ergebnis: "machbar" }, "Anne Vogel"]);
+  });
+
+  it("② `konsolidieren` : DEUX objets déstructurés, aucun nom simple", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const gruppe = { baustelle: "VT2609-B01 Frankfurt", namen: ["VT2609-B01 Frankfurt"] };
+    const r = await argumenteBauen("aktenRepository.konsolidieren",
+      { gruppe, kunde: "DB InfraGO · RB Mitte", jetzt: "2026-11-28T10:00:00.000Z",
+        optionen: { drole: "master" } }, ctx());
+    expect(r.args).toHaveLength(2);
+    expect(r.args[0]).toEqual({ gruppe, kunde: "DB InfraGO · RB Mitte",
+      jetzt: "2026-11-28T10:00:00.000Z" });
+    expect(r.args[1].drole).toBe("master");
+    expect(r.args[1].akteur).toBe("Wilfrid Nya");
+  });
+
+  it("③ `varianteAnnehmen` : CINQ positions, deux déstructurées — la plus chargée du relevé", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("projekteRepository.varianteAnnehmen",
+      { projektId: "p1", varianteId: "v1", felder: { bedingungen: ["200 ARB"], grund: "Kunde wartet" },
+        optionen: { drole: "projektmanager" }, akteur: "Anne Vogel" }, ctx());
+    expect(r.args).toHaveLength(5);
+    expect(r.args.slice(0, 2)).toEqual(["p1", "v1"]);
+    expect(r.args[2]).toEqual({ bedingungen: ["200 ARB"], grund: "Kunde wartet" });
+    expect(r.args[3]).toBe("Anne Vogel");
+    expect(r.args[4].drole).toBe("projektmanager");
+    // Sans la seconde position, le geste est injouable et le motif la NOMME.
+    const sans = await argumenteBauen("projekteRepository.varianteAnnehmen", { projektId: "p1" }, ctx());
+    expect(sans.unspielbar).toMatch(/varianteId/);
+  });
+
+  it("④ `jetzt` ne se fabrique JAMAIS : sans lui la porte garde son horloge", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    for (const [tor, e, champ] of [
+      ["dokumentkatalogRepository.katalogBeobachten", { katalog: { version: "K2" } }, "jetzt"],
+      ["verwaltung.dokumentRegelSetzen", { regel: "auch_fehlend" }, "jetzt"],
+    ]) {
+      const r = await argumenteBauen(tor, e, ctx());
+      expect(r.args[1][champ], tor).toBeUndefined();
+    }
+    // Témoin : quand le geste le NOMME, il part.
+    const r = await argumenteBauen("dokumentkatalogRepository.katalogBeobachten",
+      { katalog: { version: "K2" }, jetzt: "2026-11-30T10:00:00.000Z" }, ctx());
+    expect(r.args[1].jetzt).toBe("2026-11-30T10:00:00.000Z");
+  });
+
+  it("⑤ la 51ᵉ porte, celle que la mesure ne voyait pas, reçoit enfin son ACTEUR", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("unterkunft.problemMelden",
+      { unterkunftId: "vt2609-uk-01", text: "Die Heizung fällt nachts aus.",
+        akteur: "Camille Perrin", mitarbeiter: "M03" }, ctx());
+    expect(r.args).toEqual([{ unterkunftId: "vt2609-uk-01", text: "Die Heizung fällt nachts aus." },
+      "Camille Perrin"]);
+    // Une maison NULLE est légitime : un homme sans logement attribué signale
+    // quand même, et la porte l'accepte (unterkunft/repository.js:2042).
+    const sansMaison = await argumenteBauen("unterkunft.problemMelden",
+      { text: "Kein Schlüssel für die Haustür." }, ctx());
+    expect(sansMaison.args[0].unterkunftId).toBeNull();
+    expect(sansMaison.args[1]).toBe("Wilfrid Nya");
+    // Mais un signalement SANS TEXTE n'est pas un signalement : c'est le seul
+    // champ que la porte exige (repository.js:2041).
+    const muet = await argumenteBauen("unterkunft.problemMelden", { unterkunftId: "vt2609-uk-01" }, ctx());
+    expect(muet.unspielbar).toMatch(/texte/);
+  });
+
+  it("⑥ témoin de couverture : plus une seule porte MESURÉE du relevé M7 sans entrée", async () => {
+    const { AUFRUFER } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // Les 51 portes nommées par RAPPORTS/CONSTAT-AUFRUFER-PORTES-EXPOSEES.md,
+    // moins les deux que la mesure ne connaît pas (0 ligne jouée) :
+    // `planungRepository.readWeek`, une LECTURE, et rien d'autre.
+    const SANS_MESURE = ["planungRepository.readWeek"];
+    const M7 = ["chatRepository.archivieren", "chatRepository.reaktivieren", "chatRepository.dispoSenden",
+      "rueckRepository.erfassen", "dateienRepository.baustelleArchivieren",
+      "dateienRepository.statusEntfernen", "lohnExportRepository.hinterlegen",
+      "datencenterRepository.unterlageAnfordern", "dokumentkatalogRepository.katalogBeobachten",
+      "dokumentregisterRepository.ablegen", "dokumentregisterRepository.ablegenViele",
+      "dokumentregisterRepository.ficheZuruecknehmen",
+      "dokumentregisterZeigerRepository.vorschlagBestaetigen",
+      "dokumentregisterZeigerRepository.vorschlagVerwerfen",
+      "dokumentregisterZeigerRepository.zeigerSchliessen",
+      "dokumentregisterZeigerRepository.zeigerSetzen",
+      "dokumentregisterZeigerRepository.zeigerSetzenViele",
+      "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
+      "baremRepository.wechseln", "distanzRepository.adresseGeaendert", "faelleRepository.antworten",
+      "fahrgemeinschaftenRepository.aktualitaetPruefen",
+      "fahrgemeinschaftenRepository.empfangZurueckziehen",
+      "fahrgemeinschaftenRepository.fahrerWechseln", "fahrgemeinschaftenRepository.mitfahrtAbsagen",
+      "fahrgemeinschaftenRepository.stornoKaskade", "fgProblemRepository.melden",
+      "fgVorschlagRepository.speichern", "backup.backupWiederherstellen",
+      "dokumentAblage.akzeptieren", "dokumentAblage.archivieren", "dokumentAblage.freigeben",
+      "dokumentAblage.geoeffnet", "dokumentAblage.geteilt", "dokumentAblage.heruntergeladen",
+      "dokumentAblage.korrekturAnfordern", "dokumentAblage.rueckgabe", "dokumentAblage.speichern",
+      "dokumentAblage.versionAnlegen", "dokumentAblage.zuordnen", "klaerungRepository.fragen",
+      "aktenRepository.konsolidieren", "aktenRepository.setzen",
+      "projekteRepository.nachtragErfassen", "projekteRepository.varianteAnnehmen",
+      "projekteRepository.varianteSpeichern", "unterkunft.problemMelden",
+      "unterkunftRepository.belegen", "unterkunftRepository.tagSetzen",
+      "unterkunftRepository.zahlungErfassen", "verwaltung.dokumentRegelSetzen",
+      "planungRepository.readWeek"];
+    const manquantes = M7.filter((t) => !AUFRUFER[t] && !SANS_MESURE.includes(t));
+    expect(manquantes).toEqual([]);
+    expect(M7).toHaveLength(52);
+  });
+});

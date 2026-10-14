@@ -418,20 +418,26 @@ function exportModulDes(e) {
 //  `akteur: true` ajoute la TROISIÈME position que certaines portes portent
 //  (`faelleRepository.antworten(fall, { … }, akteur)`) : l'acteur suit le
 //  partage de la maison — celui que le geste nomme, sinon celui de la session.
+//  `huelle` nomme le champ sous lequel le geste emballe parfois l'objet
+//  d'options déjà tout fait (`optionen`, `felder`). Le geste le fait à sa
+//  guise d'un corpus à l'autre ; la porte, elle, n'en sait rien.
 function registerTor(nom, champs, { sache = "Registre de documents",
-  sitzung = { von: "name" }, akteur = false } = {}) {
+  sitzung = { von: "name" }, akteur = false, huelle = null } = {}) {
   return async (eingabe, ctx) => {
     const e = eingabe || {};
     if (!Object.prototype.hasOwnProperty.call(e, nom) || e[nom] == null)
       return { unspielbar: `${sache} : le geste ne nomme aucun « ${nom} », que la porte exige en première position` };
+    const sous = (huelle && e[huelle] && typeof e[huelle] === "object") ? e[huelle] : null;
     const opt = {};
     for (const k of champs) {
       const source = sitzung[k];
       if (source) {
         const dSession = source === "drole" ? (ctx.akteur && ctx.akteur.drole) : (ctx.akteur && ctx.akteur.name);
-        opt[k] = e[k] || dSession || (source === "drole" ? "" : null);
+        const donne = sous && Object.prototype.hasOwnProperty.call(sous, k) ? sous[k] : e[k];
+        opt[k] = donne || dSession || (source === "drole" ? "" : null);
         continue;
       }
+      if (sous && Object.prototype.hasOwnProperty.call(sous, k)) { opt[k] = sous[k]; continue; }
       if (Object.prototype.hasOwnProperty.call(e, k)) opt[k] = e[k];
     }
     const args = akteur
@@ -1151,6 +1157,113 @@ export const AUFRUFER = {
   "distanzRepository.adresseGeaendert": datenTor(["alt", "neu"], { sache: "Einsatzsteuerung" }),
   "faelleRepository.antworten": registerTor("fall", ["bereich", "wer", "text", "am"],
     { sache: "Einsatzsteuerung", sitzung: { wer: "name" }, akteur: true }),
+  // ------------------------------------------------------------
+  //  LES HUIT DERNIÈRES FAMILLES DU RELEVÉ M7 (8 à 14/14, 14.10.2026)
+  // ------------------------------------------------------------
+  //  11 portes, 64 lignes, et PAS UNE RÈGLE NEUVE à deux exceptions près
+  //  (`konsolidieren` et `varianteAnnehmen`, seules de leur espèce). Les
+  //  cinq règles trouvées aux familles 1 à 7 couvrent tout le reste. Ce que
+  //  j'ai dû ajouter n'est pas une règle mais une VARIANTE D'ÉCRITURE du
+  //  Drehbuch : il emballe parfois l'objet d'options déjà tout fait
+  //  (`optionen`, `felder`) — d'où `huelle`.
+  //
+  //  ET UNE PRUDENCE QUI VAUT POUR TOUTES : `jetzt` ne se fabrique JAMAIS.
+  //  Sans lui la porte garde son défaut, qui lit l'horloge que le joueur a
+  //  posée à l'heure du geste. Lui inventer un horodatage, ce serait le banc
+  //  qui daterait l'acte à la place de la maison. (Posé à la famille 2, tenu
+  //  ici pour `katalogBeobachten`, `dokumentRegelSetzen` et `konsolidieren`.)
+
+  //  8/14 · LES AKTEN (18 lignes) — et `konsolidieren` est la seule porte du
+  //  relevé à prendre DEUX objets déstructurés et AUCUN nom simple.
+  "aktenRepository.setzen": registerTor("register", ["drole", "schreibRechte", "akteur", "grund"],
+    { sache: "Akten", sitzung: { drole: "drole", akteur: "name" }, huelle: "optionen" }),
+  "aktenRepository.konsolidieren": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    if (!e.gruppe) return { unspielbar: "Akten : le geste ne nomme aucune « gruppe », que la porte exige en première position" };
+    const o = (e.optionen && typeof e.optionen === "object") ? e.optionen : {};
+    const daten = { gruppe: e.gruppe };
+    for (const k of ["kunde", "jahr", "jetzt"]) if (e[k] !== undefined) daten[k] = e[k];
+    return { args: [daten, { drole: o.drole || (ctx.akteur && ctx.akteur.drole) || null,
+      schreibRechte: o.schreibRechte ?? null,
+      akteur: o.akteur || e.akteur || (ctx.akteur && ctx.akteur.name) || null,
+      grund: o.grund ?? e.grund ?? "" }],
+    objekt: { kunde: e.kunde || null } };
+  },
+
+  //  9/14 · LES RÉPONSES DE SEMAINE (8 lignes).
+  "rueckRepository.erfassen": registerTor("rueck", ["week", "istEinsatzleiter"],
+    { sache: "Bestätigungen", sitzung: {}, huelle: "optionen" }),
+
+  //  10/14 · LE DATENCENTER (8 lignes) — l'acteur et le rôle sont DANS l'objet
+  //  d'options, pas en position : c'est la porte qui le veut ainsi (:315).
+  "datencenterRepository.unterlageAnfordern": registerTor("dok", ["akteur", "drole", "notiz"],
+    { sache: "Datencenter", sitzung: { akteur: "name", drole: "drole" } }),
+
+  //  11/14 · LA RÈGLE DE BLOCAGE DES NACHWEISE (8 lignes).
+  "verwaltung.dokumentRegelSetzen": registerTor("regel", ["drole", "stammdaten", "schreiben", "jetzt"],
+    { sache: "Stammdaten", sitzung: { drole: "drole" } }),
+
+  //  12/14 · LE BARÈME (6 lignes) et LA CLARIFICATION (7) — règle A.
+  //  `frage` est exigée : une question sans texte n'est pas une question.
+  "baremRepository.wechseln": datenTor(["nach", "wer", "abIso", "clientRequestId"],
+    { sache: "Barème", pflicht: ["nach"] }),
+  "klaerungRepository.fragen": datenTor(["ref", "baustelle", "frage", "dateien"],
+    { sache: "Klärung", pflicht: ["frage"] }),
+
+  //  13/14 · LA DATENSICHERUNG (5) et LE CATALOGUE (5) — règle du registre.
+  "backup.backupWiederherstellen": registerTor("obj", ["schnappschuss", "wer"],
+    { sache: "Datensicherung", sitzung: { wer: "name" }, huelle: "optionen" }),
+  "dokumentkatalogRepository.katalogBeobachten": registerTor("katalog", ["von", "jetzt"],
+    { sache: "Katalog", sitzung: { von: "name" } }),
+
+  //  14/14 · LES PROJETS (5 lignes sur 3 portes) — et `varianteAnnehmen` est
+  //  la porte la plus chargée du relevé : CINQ positions, DEUX déstructurées.
+  "projekteRepository.nachtragErfassen": datenTor(["projektId", "ref", "typ", "betreff",
+    "menge", "einheit", "betrag", "begruendung", "dateien"],
+  { sache: "Nachträge", pflicht: ["projektId", "betreff"] }),
+  "projekteRepository.varianteSpeichern": registerTor("projektId",
+    ["option", "grund", "ergebnis", "anfrage"],
+    { sache: "Projekte", sitzung: {}, akteur: true, huelle: "felder" }),
+  "projekteRepository.varianteAnnehmen": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    if (!e.projektId) return { unspielbar: "Projekte : le geste ne nomme aucun « projektId », que la porte exige en première position" };
+    if (!e.varianteId) return { unspielbar: "Projekte : le geste ne nomme aucun « varianteId », que la porte exige en seconde position" };
+    const f = (e.felder && typeof e.felder === "object") ? e.felder : e;
+    const o = (e.optionen && typeof e.optionen === "object") ? e.optionen : {};
+    return { args: [e.projektId, e.varianteId,
+      { bedingungen: f.bedingungen, grund: f.grund },
+      e.akteur || (ctx.akteur && ctx.akteur.name) || null,
+      { drole: o.drole || e.drole || (ctx.akteur && ctx.akteur.drole) || null,
+        schreibRechte: o.schreibRechte }],
+    objekt: { projektId: e.projektId, varianteId: e.varianteId } };
+  },
+  //  LE SIGNALEMENT D'UN LOGEMENT — la 51ᵉ porte du relevé M7, et la seule
+  //  que la MESURE ne voyait pas : elle est absente du Gate Sweep, et le
+  //  Drehbuch l'appelle `unterkunft.problemMelden` là où le code l'exporte
+  //  `unterkunftProblemMelden` (constaté par K4 dans `kontrollen.mjs`). Elle
+  //  est pourtant JOUÉE, huit fois. Le repli lui passait un objet fusionné où
+  //  `unterkunftId` et `text` se trouvaient par chance — mais l'ACTEUR, en
+  //  seconde position, restait `undefined` : le journal de la maison
+  //  enregistrait un signalement sans son auteur.
+  //
+  //  UNE MAISON NULLE EST LÉGITIME ICI, et c'est écrit dans la source : un
+  //  homme sans logement attribué peut signaler (`App.jsx:19637` passe `null`)
+  //  et la porte l'accepte. Seul le TEXTE est exigé (`repository.js:2041`).
+  "unterkunft.problemMelden": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    if (!String(e.text || "").trim())
+      return { unspielbar: "Unterkunft : le geste ne nomme aucun texte de signalement, le seul champ que la porte exige" };
+    let id = e.unterkunftId || null;
+    let trace = null;
+    if (!id && (e.unterkunft || e.haus)) {
+      const h = await hausDes(e, "Unterkunft");
+      if (h.monde) return h;
+      if (h.u) { id = h.u.id; trace = h.aufgeloest; }
+    }
+    return { args: [{ unterkunftId: id, text: e.text },
+      e.akteur || (ctx.akteur && ctx.akteur.name) || null],
+    objekt: { unterkunftId: id }, aufgeloest: trace };
+  },
   "bestaetigungRepository.antwort": antwort,
   "bestaetigungRepository.zuruecknehmen": zuruecknehmen,
   "durchfuehrungRepository.setzen": durchfuehrung,
