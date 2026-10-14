@@ -18,6 +18,63 @@
 //  est une règle que personne ne relit.
 // ------------------------------------------------------------
 
+// ------------------------------------------------------------
+//  14.10.2026 · n°487 — LE COMPTE REMIS À L'APP NE PORTAIT PAS SON PROPRE
+//  IDENTIFIANT.
+//
+//  MESURÉ. `AuthGate` lit le profil par
+//  `.select("role,drole,mitarbeiter_id,email,aktiv").eq("id", session.user.id)` :
+//  `id` n'est PAS demandé. L'objet rendu partait tel quel dans
+//  `<App account={profile}>`, donc `account.id` valait `undefined` partout —
+//  et `App.jsx` l.4474 en tire `kontoId:(props.account&&props.account.id)||null`,
+//  donc `null`, TOUJOURS. Or `passtZuWho` exige l'inverse pour la cinquième
+//  forme (Q21, 03.09) : `if (istKontoZiel(n.an)) return !!who.kontoId && …`.
+//  Les avis `konto:<uuid>` — « Dein Recht wurde geändert », « Dein Zugang
+//  wurde deaktiviert/gelöscht » — n'atteignaient personne. C'est le défaut
+//  que le Wortlaut 477 (08.10) annonce avoir fermé : il avait câblé le NOM.
+//
+//  L'AUTORITÉ EST LA SESSION, PAS LA LIGNE. On ne demande pas une colonne de
+//  plus : `profiles.id` est déclaré `references auth.users (id)`
+//  (APPLY-ALL-v2.sql §4) et la ligne a été CHOISIE par
+//  `.eq("id", session.user.id)` — les deux sont le même uuid par
+//  construction. Prendre celui de la session ne dépend d'aucun droit de
+//  lecture de colonne, et vaut AUSSI pour les deux autres portes du compte,
+//  qui ne passent par aucun select : l'appareil qui se souvient (S57) et le
+//  harnais de développement.
+//
+//  UNE SEULE PORTE POUR CETTE VALEUR. Tout ce qui devient un `account` passe
+//  par `kontoAusProfil` — sinon la quatrième porte qu'on ouvrira demain
+//  repartira sans identifiant, et la cloche se taira de nouveau sans un mot.
+//
+//  ⚠ DEUX `kontoId` DANS L'APP, DEUX IDENTITÉS, UN SEUL NOM — et aucune des
+//  deux ne remplace l'autre :
+//   · LA CLOCHE (`App.jsx#glockeWer` → `passtZuWho`) : `profiles.id`, l'uuid
+//     du compte. C'est lui que vise `konto:<id>` (Q21) et lui seul ; le
+//     routage serveur le confirme — `glocke_empfaenger` fait
+//     `p.id::text = substr(p_an, 7)` (migration w532_glocke_tabellen).
+//     C'est CETTE identité que `kontoAusProfil` pose.
+//   · LES ÉCRANS TODO (`<AufgabeSchirm>`, `<TodoEcke>`) : le COURRIEL en
+//     minuscules (`emLow(account.email)`). Il fait foi LÀ-BAS, parce que
+//     c'est la valeur déjà écrite dans `todo.besitzerId` (`aufgabe.js#
+//     aufgabenFiltern`) et dans l'`akteur` de chaque Bericht. Lui substituer
+//     l'uuid orphelinerait toutes les tâches et tous les rapports signés.
+//  Le nom commun est la faute ; la renommer touche AufgabeSchirm,
+//  AufgabePanel, TodoEcke, BerichtBox et leurs bancs — c'est un lot à soi.
+//  Elle est écrite ici, chez l'autorité de l'identité de compte, et NON dans
+//  `App.jsx` : y ajouter des lignes décale ~2 000 ancres `datei:zeile` du
+//  registre LAUF-4, et une marque ne doit pas coûter plus que ce qu'elle dit.
+// ------------------------------------------------------------
+
+/** Le profil lu, devenu le COMPTE que l'app reçoit : il porte son identifiant.
+ *  Sans compte connu on n'estampille rien — jamais un « à peu près » : une
+ *  adresse inventée vaudrait pire qu'une adresse absente.
+ *  @returns {object|null} le profil tel quel s'il n'y a rien à poser */
+export function kontoAusProfil(benutzerId, profil) {
+  const uid = String(benutzerId == null ? "" : benutzerId).trim();
+  if (!profil || typeof profil !== "object" || !uid) return profil;
+  return { ...profil, id: uid };
+}
+
 /** Trois faits, trois issues — ÉCHEC n'est jamais ABSENCE.
  *  @returns {{zustand:"fehler"|"kein_profil"|"ok", profil:object|null}} */
 export function profilLadeErgebnis({ error = null, data = null } = {}) {
@@ -284,7 +341,11 @@ export function gemerktesProfil(roh, benutzerId) {
   if (String(roh.uid == null ? "" : roh.uid).trim() !== uid) return null;
   const p = roh.profil;
   if (!p || typeof p !== "object" || !kleinTrim(p.role)) return null;
-  return p;
+  //  n°487 — l'identifiant du compte EST déjà dans l'appareil (`roh.uid`, posé
+  //  par `merkbaresProfil`) ; il n'était simplement jamais rendu au profil.
+  //  On le repose À LA RELECTURE, et non au rangement : les appareils qui ont
+  //  mémorisé leur profil AVANT ce correctif repartent réparés, sans migration.
+  return kontoAusProfil(uid, p);
 }
 
 /** ① Combien de temps « j'attends » reste vrai.
