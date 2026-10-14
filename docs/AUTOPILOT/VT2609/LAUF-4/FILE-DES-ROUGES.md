@@ -11,6 +11,10 @@ Chaque ligne porte la commande qui la mesure et son **code de sortie nu**. Ce qu
 
 Une porte de phase n'est verte qu'à **zéro rouge ouvert dans son périmètre**.
 
+**Deuxième passe, 15.10.2026** : vérification de `lauf4-k4-reprise` `9c0afc82a` sur l'arbre
+fusionné avec le socle frais, **la chaîne jouée avant le banc** comme au train. Elle ouvre
+**R4** (prévu) et découvre **R10** (pas prévu). Détail du verdict : `RAPPORTS/A2.md`.
+
 ## Les cinq classes
 
 | Classe | Ce qu'elle veut dire | Qui corrige |
@@ -31,12 +35,13 @@ n'est **jamais** un progrès de l'app ; en I c'est le chiffre lui-même qui éta
 | R1 | `liens.mjs` sort 1 | I | K1 | **EXIT=1** (ouvert) | sentinelle remise à la mesure, 11 portes nommées |
 | R2 | porte B : 318 sans amont, 272 sans aval | B | K1 | 318 / 272 (ouvert) | un lien, un geste, ou une exclusion motivée |
 | R3 | `ecran/leseplan.mjs` sort 1 | B | K9 | **EXIT=1** (ouvert) : 2 sans porte, 18 sans compte | chaque lecture reçoit sa porte et son compte |
-| R4 | `leser-anker --lots kontrolle --pruefen` | I | K7 | **EXIT=0** aujourd'hui — rouge **conditionnel** | l'outil range `ohne-schirm` consommé comme porté |
+| R4 | `leser-anker --lots kontrolle` : `--pruefen` et `--tabelle` | I | K7 | socle **0** ; **avec K4 : 1**, 3 fautes (mesuré 15.10) | l'outil range `ohne-schirm` consommé comme porté |
 | R5 | gestes FAIL du banc, classe A | A | M4 trie, D1/D2/D3 corrigent | **non remesuré** (bilan 13.10 : A 2632) | banc rouge, puis correction, puis vert |
 | R6 | bruit C : `checkinBuchen` sans sa clef (157 contrôles) | C | K2 | **correction posée** sur le socle, **à prouver** | le rejeu unique de K2 fait tomber les 157 |
 | R7 | gestes FAIL, classes I et M | I, M | K2 (I), K3 (M) | **non remesuré** (bilan 13.10 : I 27, M 652) | l'objet est mis dans le monde ou dans l'outil |
 | R8 | oracle : 3 soirs fermés sur 28 | — (à requalifier) | K3 + dépendance de phase D | cause citée au §2 **non mesurable** aujourd'hui | voir R8 : une question pour COORD |
 | R9 | la phrase orpheline « Es ist noch nichts angehakt. » | A | D2 | **5 entrées** mesurées (ouvert) | la retirer du dictionnaire, 5 langues |
+| R10 | `ecran-schirmnamen.test.js` ④ : l'ensemble figé des raisons | I | K9 | socle **vert** ; **avec K4 : rouge** (mesuré 15.10) | remesurer l'ensemble, motif daté |
 
 ---
 
@@ -94,9 +99,33 @@ de `lauf4-k4-reprise` est posé, parce que l'outil de K7 ne connaît pas encore 
 `ohne-schirm` **consommé**. Il n'est donc pas ouvert sur le socle, et il ne faut pas le
 compter comme tel.
 
+**OUVERT depuis le 15.10, mesuré sur l'arbre fusionné** (socle `4f70dd84c` +
+`lauf4-k4-reprise` `9c0afc82a`) : `--lots kontrolle --pruefen` **EXIT=1**, et la chaîne du
+train met aussi `--lots kontrolle --tabelle` à **EXIT=1** (le `--pruefen` seul ne dit pas
+tout : la construction de la table rougit elle aussi). Les deux autres restent à **0**.
+
+Les **trois fautes**, mot pour mot de l'instrument :
+1. « décision *ancre à poser* dont le nom a quitté le tas sans être résolu :
+   `material-mitarbeiter-entfernt` » ;
+2. la même pour `master-personalakte-trennen` ;
+3. « `objekt` : *sans écran* déclaré alors que TOUS ses écrans se résolvent et qu'aucun ne
+   le dit — Anträge (7) ; Wochenplan (8) ; Leistungsnachweise (8) ; Unterkunft (14) ».
+
+**Ces trois fautes sont la signature d'un retrait réussi, pas d'un défaut** : les deux noms
+entièrement consommés ont quitté le tas (ce que la boucle `leser-anker.mjs:419-438` range
+sous le libellé « ancre à poser », faux pour une proposition `ohne-schirm`, pour qui quitter
+le tas est la réussite), et `objekt` n'a plus que ses 37 citations sur écran réel, donc
+`sans = 0` et `:545` faute.
+
+**Question de K7, telle que K4 la pose** : une décision `ohne-schirm` entièrement consommée
+sort-elle de la table en « porté », comme un `resolu`, ou y reste-t-elle avec une marque
+`retire: {train, tête}` — et qui reclasse les 37 citations restantes d'`objekt` ? K4 ne
+touche pas `ANKER-LECTEUR-KONTROLLE.json`, qui n'est pas à lui ; A2 confirme que c'est la
+table de K7 qui juge, pas le Drehbuch de K4.
+
 **Ce qu'il impose au train** : le retrait de K4 et le correctif de K7 se posent dans le
-**MÊME train**, sans quoi le socle passe à 1. A2 le vérifie au RENDU de K4 (`merge-tree`
-puis les trois `--pruefen` sur l'arbre fusionné, code nu), et non avant.
+**MÊME train** (décision ③ du 14.10), sans quoi le socle passe à 1. Mesuré : c'est bien le
+cas.
 
 ### R5 · gestes FAIL du banc, classe A — classe A — M4 trie, D1/D2/D3 corrigent
 
@@ -183,12 +212,35 @@ Correction : retirer la clef et ses 5 traductions. `src/i18n.auto.js` est un fic
 unique : **D2 en est le seul écrivain** pendant ce travail (deux lots n'écrivent jamais le
 même fichier). `src/legacy/App.jsx` n'est pas concerné et reste pris par jeton.
 
+### R10 · `ecran-schirmnamen.test.js` ④ : l'ensemble figé des raisons — classe I — K9 — OUVERT
+
+**Trouvé le 15.10 en vérifiant K4 ; aucune ligne d'état ne le portait.**
+
+Mesuré : `src/__tests__/lauf4/ecran-schirmnamen.test.js` est **vert sur le socle** et
+**rouge sur l'arbre fusionné** avec `lauf4-k4-reprise`. Le témoin ④ fige l'**ensemble** des
+raisons restantes : `:149` exige `["inconnu de l'app", "section-du-menu"]`, sur un
+commentaire daté (« 13.10 train 8 : … restent 190 inconnus de l'app et 7 sections »).
+L'instrument rend désormais `["inconnu de l'app"]` seul : le retrait de K4 a éteint les
+**7 dernières** citations dont la raison était `section-du-menu`.
+
+**C'est un progrès lu comme une régression**, exactement la forme de R1 : une sentinelle
+figée rougit quand la mesure s'améliore. Et la ligne suivante tombera aussi dès que `:149`
+sera corrigé : `:150` compare `warum.get("inconnu de l'app")` à
+`warum.get("section-du-menu")`, qui n'existe plus — il faut réécrire les **deux** lignes,
+pas une.
+
+Correction attendue (K9, seul écrivain de ce banc) : remesurer l'ensemble et le nombre, avec
+motif daté citant le retrait de K4 — et non retirer le témoin. À poser dans le **même train**
+que le retrait, comme le correctif de K7 (R4).
+
 ---
 
 ## Ce que la mesure corrige au §2, en quatre lignes
 
-- **R4 n'est pas ouvert** aujourd'hui (0 mesuré) : il s'ouvrira au train qui pose K4 — les
-  deux dans le même train.
+- **R4 est ouvert depuis le 15.10**, mesuré sur l'arbre fusionné avec K4 (il était à 0 sur
+  le socle seul) : les deux dans le même train, et le `--tabelle` rougit avec le `--pruefen`.
+- **R10 est neuf** : la sentinelle d'écran de K9, que le retrait de K4 fait rougir en
+  s'améliorant. Elle doit monter dans le même train.
 - **R6 est déjà corrigé** dans l'instrument (`aufrufer.mjs:813`) : il reste à prouver au
   rejeu de K2, pas à corriger.
 - **R8 a changé de cause** : la part « outil » est fermée, mesurée ; le reste est une
