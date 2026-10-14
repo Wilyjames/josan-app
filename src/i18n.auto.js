@@ -1,6 +1,13 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Documents de la demande de coupure (formulaire, ordre de commutation, numéro de confirmation)",
+    "Telefon / Funk für die Zentralschaltstelle (geladen, Nummer geprüft)": "Téléphone / radio pour le poste central de commutation (chargé, numéro vérifié)",
+    "Schaltantrag nur bei der zuständigen Zentralschaltstelle stellen": "Déposer la demande de coupure uniquement auprès du poste central de commutation compétent",
+    "Erst nach Rückmeldung „ausgeschaltet und geerdet“ die Arbeit freigeben": "Ne libérer le travail qu'après la confirmation « hors tension et mis à la terre »",
+    "Bahnerdung nur durch den Bahnerder, Sichtkontrolle beider Erdungen": "Mise à la terre uniquement par le Bahnerder, contrôle visuel des deux mises à la terre",
+    "Vor dem Wiedereinschalten: alle Erdungen entfernt, alle Kräfte außerhalb der Gefahrenzone": "Avant la remise sous tension : toutes les mises à la terre retirées, tout le personnel hors de la zone de danger",
+    "Abstand zur Oberleitung mindestens 1,5 m, bis die Erdung bestätigt ist": "Distance à la caténaire d'au moins 1,5 m tant que la mise à la terre n'est pas confirmée",
     "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.": "Non envoyé — la session avait expiré. La saisie partira d'elle-même après la connexion.",
     "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.": "La session avait expiré — la saisie partira d'elle-même dès que tu seras de nouveau connecté.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
@@ -13653,6 +13660,13 @@ export default {
     "(der Beweis nennt es nicht)": "(la preuve ne le dit pas)",
   },
   "en": {
+    "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Switching request documents (form, switching order, confirmation number)",
+    "Telefon / Funk für die Zentralschaltstelle (geladen, Nummer geprüft)": "Phone / radio for the central switching control (charged, number checked)",
+    "Schaltantrag nur bei der zuständigen Zentralschaltstelle stellen": "Submit the switching request only to the responsible central switching control",
+    "Erst nach Rückmeldung „ausgeschaltet und geerdet“ die Arbeit freigeben": "Release the work only after the confirmation “switched off and earthed”",
+    "Bahnerdung nur durch den Bahnerder, Sichtkontrolle beider Erdungen": "Rail earthing only by the Bahnerder, visual check of both earthings",
+    "Vor dem Wiedereinschalten: alle Erdungen entfernt, alle Kräfte außerhalb der Gefahrenzone": "Before re-energising: all earthings removed, all staff outside the danger zone",
+    "Abstand zur Oberleitung mindestens 1,5 m, bis die Erdung bestätigt ist": "Keep at least 1.5 m from the overhead line until the earthing is confirmed",
     "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.": "Not sent — the session had expired. Your entry will go out on its own after you sign in.",
     "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.": "The session had expired — the entry will go out on its own as soon as you are signed in again.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
@@ -27284,6 +27298,13 @@ export default {
     "(der Beweis nennt es nicht)": "(the evidence does not say)",
   },
   "tr": {
+    "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Kesme talebi belgeleri (form, anahtarlama emri, geri bildirim numarası)",
+    "Telefon / Funk für die Zentralschaltstelle (geladen, Nummer geprüft)": "Merkezi anahtarlama birimi için telefon / telsiz (şarjlı, numara kontrol edilmiş)",
+    "Schaltantrag nur bei der zuständigen Zentralschaltstelle stellen": "Kesme talebini yalnızca yetkili merkezi anahtarlama birimine ver",
+    "Erst nach Rückmeldung „ausgeschaltet und geerdet“ die Arbeit freigeben": "İşi yalnızca „kapatıldı ve topraklandı“ onayından sonra serbest bırak",
+    "Bahnerdung nur durch den Bahnerder, Sichtkontrolle beider Erdungen": "Ray topraklaması yalnızca Bahnerder tarafından, her iki topraklamanın gözle kontrolü",
+    "Vor dem Wiedereinschalten: alle Erdungen entfernt, alle Kräfte außerhalb der Gefahrenzone": "Yeniden enerji vermeden önce: tüm topraklamalar kaldırılmış, tüm personel tehlike bölgesinin dışında",
+    "Abstand zur Oberleitung mindestens 1,5 m, bis die Erdung bestätigt ist": "Topraklama onaylanana kadar katener hattına en az 1,5 m mesafe",
     "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.": "Gönderilmedi — oturum süresi dolmuştu. Giriş yaptıktan sonra kayıt kendiliğinden gönderilir.",
     "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.": "Oturum süresi dolmuştu — tekrar giriş yaptığında kayıt kendiliğinden gönderilir.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
@@ -40915,6 +40936,13 @@ export default {
     "(der Beweis nennt es nicht)": "(kanıt bunu söylemiyor)",
   },
   "pl": {
+    "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Dokumenty wniosku o wyłączenie (formularz, polecenie łączeniowe, numer potwierdzenia)",
+    "Telefon / Funk für die Zentralschaltstelle (geladen, Nummer geprüft)": "Telefon / radio do centralnej dyspozytorni łączeniowej (naładowany, numer sprawdzony)",
+    "Schaltantrag nur bei der zuständigen Zentralschaltstelle stellen": "Wniosek o wyłączenie składać wyłącznie do właściwej centralnej dyspozytorni łączeniowej",
+    "Erst nach Rückmeldung „ausgeschaltet und geerdet“ die Arbeit freigeben": "Zwolnić pracę dopiero po potwierdzeniu „wyłączone i uziemione”",
+    "Bahnerdung nur durch den Bahnerder, Sichtkontrolle beider Erdungen": "Uziemienie szyn wyłącznie przez Bahnerdera, kontrola wzrokowa obu uziemień",
+    "Vor dem Wiedereinschalten: alle Erdungen entfernt, alle Kräfte außerhalb der Gefahrenzone": "Przed ponownym załączeniem: wszystkie uziemienia zdjęte, cały personel poza strefą zagrożenia",
+    "Abstand zur Oberleitung mindestens 1,5 m, bis die Erdung bestätigt ist": "Odstęp od sieci trakcyjnej co najmniej 1,5 m, dopóki uziemienie nie jest potwierdzone",
     "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.": "Nie wysłano — sesja wygasła. Wpis wyśle się sam po zalogowaniu.",
     "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.": "Sesja wygasła — wpis wyśle się sam, gdy tylko znów się zalogujesz.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
@@ -54552,6 +54580,13 @@ export default {
     "(der Beweis nennt es nicht)": "(dowód tego nie podaje)",
   },
   "ro": {
+    "Schaltantrag-Unterlagen (Formblatt, Schaltauftrag, Rückmeldenummer)": "Documentele cererii de scoatere de sub tensiune (formular, ordin de comutare, număr de confirmare)",
+    "Telefon / Funk für die Zentralschaltstelle (geladen, Nummer geprüft)": "Telefon / stație radio pentru dispeceratul central de comutare (încărcat, număr verificat)",
+    "Schaltantrag nur bei der zuständigen Zentralschaltstelle stellen": "Cererea de scoatere de sub tensiune se depune numai la dispeceratul central de comutare competent",
+    "Erst nach Rückmeldung „ausgeschaltet und geerdet“ die Arbeit freigeben": "Lucrarea se eliberează numai după confirmarea „scos de sub tensiune și legat la pământ”",
+    "Bahnerdung nur durch den Bahnerder, Sichtkontrolle beider Erdungen": "Legarea la pământ numai de către Bahnerder, control vizual al ambelor legări",
+    "Vor dem Wiedereinschalten: alle Erdungen entfernt, alle Kräfte außerhalb der Gefahrenzone": "Înainte de repunerea sub tensiune: toate legările la pământ îndepărtate, tot personalul în afara zonei de pericol",
+    "Abstand zur Oberleitung mindestens 1,5 m, bis die Erdung bestätigt ist": "Distanță față de linia de contact de cel puțin 1,5 m până la confirmarea legării la pământ",
     "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.": "Netrimis — sesiunea expirase. Intrarea va pleca de la sine după autentificare.",
     "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.": "Sesiunea expirase — intrarea va pleca de la sine imediat ce te autentifici din nou.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots

@@ -77,7 +77,7 @@ const QUELLE_CHIP = Object.freeze({ schein: "green", schicht: "blue", dispo: "am
 const belegSatz = (v) => belegSatzMit(v, tt);
 
 /** Le libellé complet d'un code, pour l'infobulle : « 300 SAS ·
- *  Selbstsicherung ». Le sigle seul ne dit rien à qui arrive. */
+ *  Schaltantragsteller » (14.10.2026). Le sigle seul ne dit rien à qui arrive. */
 const codeTitel = (code) => {
   // `funktionsName` veut le NUMÉRO, pas l'écriture officielle : elle rend ""
   // pour « 150 SA » et « Sakra » pour « 150 ». Mesuré au banc ⑤, premier
