@@ -32819,7 +32819,7 @@
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
    "torOrt": "src/modules/kraftstoff/repository.js:2570",
    "eingabe": {
-    "id": "{lohnabzugId}",
+    "id": "{Lohnabzug de Lukas Brandt (m05), VT2609-B01 Frankfurt, 25 €, proposé le 30.11}",
     "grund": "LAUF 4, essai : l'écart est déjà expliqué, pas de retenue",
     "bearbeiter": "Lohnbuchhaltung",
     "basis": {
@@ -43137,7 +43137,7 @@
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
    "torOrt": "src/modules/kraftstoff/repository.js:2570",
    "eingabe": {
-    "id": "{lohnabzugId}",
+    "id": "{Lohnabzug de Lukas Brandt (m05), VT2609-B01 Frankfurt, 25 €, proposé le 30.11}",
     "grund": "LAUF 4, essai : l'écart est déjà expliqué, pas de retenue",
     "bearbeiter": "Lohnbuchhaltung",
     "basis": {

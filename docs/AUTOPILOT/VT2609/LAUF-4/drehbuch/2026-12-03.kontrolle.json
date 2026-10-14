@@ -7124,7 +7124,7 @@
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
    "torOrt": "src/modules/kraftstoff/repository.js:2566",
    "eingabe": {
-    "id": "{lohnabzugId}",
+    "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "bearbeiter": "Lohnbuchhaltung",
     "monat": "2026-11"
    },
@@ -12055,7 +12055,7 @@
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
    "torOrt": "src/modules/kraftstoff/repository.js:2570",
    "eingabe": {
-    "id": "{lohnabzugId}",
+    "id": "{Lohnabzug de Lukas Brandt (m05), VT2609-B01 Frankfurt, 25 €, proposé le 30.11}",
     "grund": "LAUF 4, essai : refus d'une retenue de novembre après la clôture",
     "bearbeiter": "Lohnbuchhaltung"
    },
@@ -12122,7 +12122,7 @@
    "tor": "kraftstoffRepository.lohnabzugStornieren",
    "torOrt": "src/modules/kraftstoff/repository.js:2577",
    "eingabe": {
-    "id": "{lohnabzugId}",
+    "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "LAUF 4, essai : reprise d'une retenue de novembre après la clôture",
     "bearbeiter": "Lohnbuchhaltung",
     "rolle": "lohn",
