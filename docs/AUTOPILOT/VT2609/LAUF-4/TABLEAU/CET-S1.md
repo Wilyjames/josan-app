@@ -7,7 +7,7 @@ Productrice du paquet S1 du catalogue des gabarits (brief CET, `GABARITS-EN-REVU
 
 ## 14.10.2026, push 1
 
-RENDU <tête du push> 5 gabarits
+RENDU 19d35d2a7 5 gabarits
 
 Paquet S1 (115 portes) rendu en entier : 5 gabarits écrits (famille `dossierRepository`,
 un seul chemin d'écran : Lage → « Deine Dossiers » → DossierListe → DossierSchirm),
