@@ -931,7 +931,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
                       le rapport sort de la liste et garde tout. Il vient AVANT
                       le 🗑, qui reste le seul geste sans retour. */}
                   <button className="linkbtn" onClick={(e) => { e.stopPropagation(); archivieren(b); }}>🗂 {tt("Archivieren")}</button>
-                  <button className="linkbtn" onClick={(e) => { e.stopPropagation(); loeschenFragen(b); }}>🗑</button>
+                  <button className="linkbtn" data-anker="koordination.koordination.bericht-loeschen" data-koordination-key={b.id} onClick={(e) => { e.stopPropagation(); loeschenFragen(b); }}>🗑</button>
                 </div>
               </div>
             ))}
