@@ -13,9 +13,40 @@ Branche : `l4c-didem`, partie de `origin/v2-socle` = `4f70dd84c` (train 74),
 
 ## LA LIGNE D'ÉTAT
 
-**BANCS ROUGES POSÉS <tête> 13/13** — les treize bancs sont posés et ROUGES.
-D-IDEM attend la décision de forme de Wilfrid pour corriger. Rien n'est posé
-dans l'app : pas une ligne.
+**BANCS ROUGES POSÉS c259ea897 13/13** — les treize bancs sont posés et ROUGES,
+chacun avec sa porte, son `fichier:ligne`, le chiffre doublé et le geste qui le
+double. Rien n'est posé dans l'app : pas une ligne.
+
+**BLOQUÉ — la question exacte, une seule, pour Wilfrid :**
+
+> **Laquelle des trois formes d'idempotence la maison veut-elle pour les
+> 12 + 1 portes — (a) une clef d'appelant (`clientRequestId`) portée par
+> l'envoi et relue par la porte, le second ignoré ; (b) une fenêtre de
+> dédoublonnage (même payload, même acteur, dans les N secondes) ; ou (c) une
+> règle métier par porte ?**
+>
+> **Recommandation de D-IDEM : (a).** Trois raisons, mesurées sur ces treize
+> portes et pas ailleurs :
+> 1. **elle ne refuse jamais une saisie légitime.** (c) le fait par
+>    construction : deux coûts identiques le même jour sur le même véhicule
+>    sont parfois deux vrais coûts ;
+> 2. **elle est la seule qui ferme ⑫** (`anschlaegeRepository.loeschen`). Cette
+>    porte est déjà idempotente sur sa cible — mesuré, clause ② de son banc.
+>    Ce qui double, c'est l'ENVOI, pas la cible : seule une clef portée par
+>    l'envoi le voit. (b) le verrait par accident, dans sa fenêtre ; (c) pas
+>    du tout ;
+> 3. **le patron existe déjà dans la maison** : `dokumentationRepository.senden`
+>    prend cette clef dans sa signature. Et elle ferme du même geste le double
+>    clic ET le rejeu de la file hors-ligne, qui sont le même geste vu de la
+>    porte.
+>
+> Ce que (a) coûte, dit d'avance : **une des treize portes devra changer de
+> signature** — `bueroRepository.eintragen` (`src/modules/lohn/buero.js:208`)
+> ne prend aucune clef et n'a aucun chemin gardé. Les douze autres ont déjà un
+> paramètre d'entrée où la clef se range.
+
+Dès que la décision arrive par message de la coordinatrice, D-IDEM applique la
+forme retenue aux 12 + 1 portes et passe chaque banc au vert.
 
 ---
 
