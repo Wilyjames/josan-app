@@ -992,3 +992,100 @@ describe("LAUF 4 · banc · la famille de l'Ablage, l'identifiant en première p
     expect(Object.keys(r.args[1])).toEqual(["von"]);
   });
 });
+
+// ------------------------------------------------------------
+//  LA FAMILLE DU REGISTRE DE DOCUMENTS : NEUF PORTES (14.10.2026)
+// ------------------------------------------------------------
+//  Famille 2/14 du relevé M7, 54 lignes de preuve sur 9 portes. Toutes de la
+//  forme `(premier, { von, jetzt, grund } = {})` — vérifié en exécutant.
+//
+//  CE QUI REND CETTE FAMILLE PLUS SÛRE QUE LES AUTRES, et c'est mesuré : CHAQUE
+//  geste nomme son premier argument SOUS LE NOM MÊME DU PARAMÈTRE de la porte
+//  (`fiche`, `fichen`, `wurzel`, `id`, `eingabe`, `liste`). Il n'y a donc rien
+//  à deviner et rien à résoudre dans le monde : la fabrique n'a qu'à lire le
+//  champ que la signature nomme. Quand le geste se tait, il est INJOUABLE et
+//  le dit — on n'invente pas une fiche de registre.
+describe("LAUF 4 · banc · la famille du registre de documents", () => {
+  const ctx = () => ({ tag: "2026-11-28", geste: { id: "essai-reg", uhr: "2026-11-28T09:30" },
+    akteur: { profil: "master", konto: "p-rolle-master", name: "Wilfrid Nya", drole: "master", maId: null } });
+  // (tor, nom du premier argument) — tel que la signature le nomme.
+  const PORTES = [
+    ["dokumentregisterRepository.ablegen", "fiche"],
+    ["dokumentregisterRepository.ablegenViele", "fichen"],
+    ["dokumentregisterRepository.ficheZuruecknehmen", "wurzel"],
+    ["dokumentregisterZeigerRepository.zeigerSetzen", "eingabe"],
+    ["dokumentregisterZeigerRepository.zeigerSetzenViele", "liste"],
+    ["dokumentregisterZeigerRepository.zeigerSchliessen", "id"],
+    ["dokumentregisterZeigerRepository.zeigerWiederOeffnen", "id"],
+    ["dokumentregisterZeigerRepository.vorschlagBestaetigen", "id"],
+    ["dokumentregisterZeigerRepository.vorschlagVerwerfen", "id"],
+  ];
+  const valeur = (nom) => (nom === "fichen" || nom === "liste"
+    ? [{ wurzel: "dr:q:re:RE-1" }]
+    : nom === "fiche" || nom === "eingabe" ? { wurzel: "dr:q:re:RE-1" } : "dr:q:re:RE-1");
+
+  it("⓪ les neuf portes sont exposées : leur signature ne se lit pas", async () => {
+    const { parameterNamen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const reg = await import("../../modules/datencenter/registerRepository.js");
+    const objets = { dokumentregisterRepository: reg.dokumentregisterRepository,
+      dokumentregisterZeigerRepository: reg.dokumentregisterZeigerRepository };
+    for (const [tor] of PORTES) {
+      const [o, m] = tor.split(".");
+      expect(typeof objets[o][m], tor).toBe("function");
+      expect(parameterNamen(objets[o][m]), tor).toBeNull();
+    }
+  });
+
+  it("① le premier argument part SEUL en première position, dans sa nature", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    for (const [tor, nom] of PORTES) {
+      const v = valeur(nom);
+      const r = await argumenteBauen(tor, { [nom]: v, von: "Wilfrid Nya",
+        basis: { art: "rest", tabelle: "app_state", methode: "PATCH" } }, ctx());
+      expect(r.modus, tor).toBe("adaptateur");
+      expect(r.args, tor).toHaveLength(2);
+      expect(r.args[0], tor).toEqual(v);
+      // L'essai interdit par la base n'entre jamais dans l'objet de la porte.
+      expect(r.args[1].basis, tor).toBeUndefined();
+    }
+  });
+
+  it("② l'objet d'options ne porte que ce que la signature nomme", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // `vorschlagBestaetigen(id, { von, jetzt })` : pas de `grund`, même si le
+    // geste en écrit un — la porte ne le nomme pas.
+    const b = await argumenteBauen("dokumentregisterZeigerRepository.vorschlagBestaetigen",
+      { id: "z1", von: "Wilfrid Nya", jetzt: "2026-12-04T09:00:00.000Z", grund: "ignoré" }, ctx());
+    expect(Object.keys(b.args[1]).sort()).toEqual(["jetzt", "von"]);
+    // `vorschlagVerwerfen(id, { von, jetzt, grund })` : les trois.
+    const v = await argumenteBauen("dokumentregisterZeigerRepository.vorschlagVerwerfen",
+      { id: "z1", von: "Carla Ihde", jetzt: "2026-12-04T09:05:00.000Z", grund: "fausse" }, ctx());
+    expect(Object.keys(v.args[1]).sort()).toEqual(["grund", "jetzt", "von"]);
+    expect(v.args[1].grund).toBe("fausse");
+  });
+
+  it("③ `jetzt` n'est PAS inventé : il ne part que si le geste le nomme", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // Sans `jetzt`, la porte garde SON défaut, qui lit l'horloge posée par le
+    // joueur à l'heure du geste. Lui fabriquer un horodatage, ce serait le
+    // banc qui daterait l'acte à la place de la maison.
+    const r = await argumenteBauen("dokumentregisterZeigerRepository.zeigerSchliessen",
+      { id: "z1", von: "Wilfrid Nya" }, ctx());
+    expect("jetzt" in r.args[1]).toBe(false);
+    expect(r.args[1].von).toBe("Wilfrid Nya");
+  });
+
+  it("④ `von` vient du geste, ou de la session quand il se tait", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("dokumentregisterZeigerRepository.zeigerSchliessen", { id: "z1" }, ctx());
+    expect(r.args[1].von).toBe("Wilfrid Nya");
+  });
+
+  it("⑤ un geste qui ne porte pas son premier argument est INJOUABLE, et le NOMME", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("dokumentregisterRepository.ablegen", { von: "Wilfrid Nya" }, ctx());
+    expect(r.unspielbar).toMatch(/ne nomme aucun/);
+    expect(r.unspielbar).toMatch(/fiche/);
+    expect(r.monde).toBeUndefined();
+  });
+});
