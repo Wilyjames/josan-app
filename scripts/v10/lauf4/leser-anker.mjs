@@ -330,6 +330,11 @@ export function dossier(lots = LOTS_K7) {
  */
 export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
   const d = dossier(lots);
+  // L'arbre et le contexte d'écran, lus une seule fois et seulement si une
+  // décision en a besoin (`poserFuerSchirm`) : les deux coûtent une seconde.
+  let _baum = null, _ctx = null;
+  const zielBaum = () => (_baum || (_baum = leseBaum()));
+  const zielKontext = () => (_ctx || (_ctx = schirmKontext()));
   const fehler = [], abweichungen = [], zeilen = [];
   const noms = new Set(d.out.map((x) => x.nom));
   // UNE ANCRE QUE L'APP CONSTRUIT SE PROUVE AUTREMENT, ET ELLE SE PROUVE QUAND
@@ -488,9 +493,30 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
         //  lecture. (Le guetteur par « racine d'écran » a été essayé et retiré :
         //  il criait 72 fois, presque toujours à juste titre — une racine EST
         //  souvent le bon endroit. Un garde qui crie toujours n'avertit plus.)
-        const dateien = new Set(x.ecrans.flatMap((s2) => s2.fichiers || []));
+        // UNE POSE PEUT VISER UN AUTRE ECRAN QUE CELUI DU LECTEUR, A CONDITION
+        //  DE LE DIRE. Une recette d'ecran P5 est LUE sur l'ecran de la recette
+        //  et VISE l'ecran que son nom designe (`hoch474-<ecran>` : le prefixe
+        //  nomme la recette, le suffixe l'ecran). Confronter sa pose a l'arbre
+        //  du lecteur faisait crier la garde 28 fois pour une raison qui n'en
+        //  etait pas une. Quand la decision ecrit `poserFuerSchirm`, c'est
+        //  CET ecran-la qu'on confronte — et la garde reste entiere : elle
+        //  compare toujours a un arbre, simplement au bon.
+        let dateien = new Set(x.ecrans.flatMap((s2) => s2.fichiers || []));
+        let wo = x.ecrans.map((s2) => s2.schirm).join(" / ");
+        if (e.poserFuerSchirm) {
+          const prof = (x.citations && x.citations[0] && x.citations[0].profil) || "master";
+          let w2 = null;
+          try { w2 = schirmWurzeln(e.poserFuerSchirm, prof, zielKontext()); } catch { /* */ }
+          if (w2 && w2.wurzeln && w2.wurzeln.length) {
+            dateien = new Set(portee(zielBaum(), w2.wurzeln).map((pt) => pt.datei));
+            wo = `${e.poserFuerSchirm} (l'écran VISÉ, nommé par la décision)`;
+          } else {
+            abweichungen.push(`${x.nom} : la décision vise l'écran « ${e.poserFuerSchirm} », qui ne résout aucune racine`);
+            dateien = new Set();
+          }
+        }
         if (dateien.size && !dateien.has(f))
-          abweichungen.push(`${x.nom} : le fichier de pose « ${f} » n'est pas dans l'arbre de rendu de ${x.ecrans.map((s2) => s2.schirm).join(" / ")} — ou la pose nomme le mauvais fichier, ou le lecteur nomme un écran qui ne rend pas ce qu'il lit`);
+          abweichungen.push(`${x.nom} : le fichier de pose « ${f} » n'est pas dans l'arbre de rendu de ${wo} — ou la pose nomme le mauvais fichier, ou le lecteur nomme un écran qui ne rend pas ce qu'il lit`);
       }
     } else fehler.push(`${x.nom} : proposition inconnue « ${e.proposition} »`);
     zeilen.push(zeile);

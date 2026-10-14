@@ -26,7 +26,11 @@ import { RACINE } from "./geste-schema.mjs";
 import { dossier, pruefeTabelle, dateienFuer, leseBaum, schirmWurzeln, schirmKontext, durchBaril } from "./leser-anker.mjs";
 
 const DOSSIER = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4");
-const QUELLEN = ["K7", "V3"];
+// LES TABLES SOURCES, ET LA CIBLE NE PEUT PAS ETRE SA PROPRE SOURCE.
+//  Sinon le transport relabelliserait en « repris » des decisions lues a la
+//  main sur ce lot-la, et la table mentirait sur l'origine de son travail.
+const ALLE_TABELLEN = ["K7", "KONTROLLE", "V3"];
+const QUELLEN = ALLE_TABELLEN;
 
 /** Les décisions déjà signées, par nom, avec la table d'où elles viennent. */
 export function quellen(namen = QUELLEN) {
@@ -170,8 +174,9 @@ function alleLesen() {
  * de décisions prêtes à écrire, `derives` les noms dont la pose ne tient pas
  * sur l'écran du lot d'arrivée.
  */
-export function uebertragen(lots) {
-  const signe = quellen();
+export function uebertragen(lots, quellNamen = null) {
+  const eigen = dateienFuer(lots).signe.split("/").pop().replace(/^ANKER-LECTEUR-|\.json$/g, "");
+  const signe = quellen(quellNamen || ALLE_TABELLEN.filter((n) => n !== eigen));
   const d = dossier(lots);
   const amTas = new Map(d.out.map((x) => [x.nom, x]));
   const sous = {};
@@ -218,8 +223,8 @@ export function uebertragen(lots) {
 }
 
 /** La table du lot d'arrivée, écrite ou seulement comptée. */
-export function schreibeTabelle(lots, { schreiben = false } = {}) {
-  const u = uebertragen(lots);
+export function schreibeTabelle(lots, { schreiben = false, quellNamen = null } = {}) {
+  const u = uebertragen(lots, quellNamen);
   const ziel = dateienFuer(lots).signe;
   const alt = existsSync(ziel) ? JSON.parse(readFileSync(ziel, "utf8")) : null;
   const decisions = { ...(alt && alt.decisions ? alt.decisions : {}) };

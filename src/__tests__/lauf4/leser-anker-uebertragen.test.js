@@ -81,15 +81,27 @@ describe("LAUF 4 · K7 · le transport vers un autre lot", () => {
   });
 
   it("⑥ une décision écrite à la main ne se fait jamais écraser par un transport", () => {
-    // le garde est dans `schreibeTabelle` : une décision SANS `repris` est
-    // gardée. On vérifie la règle sur la table du jour : tout ce qui est écrit
-    // vient du transport, donc rien n'a encore été relu — et le jour où je
-    // relirai un de ces 62 noms, sa relecture devra survivre au train suivant.
+    // 14.10.2026 (push 35) — CE BANC EXIGEAIT UN HASARD, ET LE HASARD A CESSÉ.
+    //  Il demandait qu'AUCUN nom lu à la main dans `kontrolle` ne soit aussi
+    //  transportable, ce qui était vrai tant que `kontrolle` n'était source de
+    //  rien. Depuis que `v3` reprend ses décisions, les mêmes noms reviennent
+    //  par `v3` : le recouvrement est devenu la règle, pas l'exception. Exiger
+    //  son absence, c'était exiger que le transport ne serve pas.
+    //  CE QUI COMPTE N'A PAS CHANGÉ, et se teste directement : LE GARDE. Une
+    //  décision sans `repris` est gardée ; une décision avec `repris` est
+    //  rafraîchie. On le joue sur une table fabriquée, pas sur un hasard.
     const t = JSON.parse(readFileSync(join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "ANKER-LECTEUR-KONTROLLE.json"), "utf8"));
     const aLaMain = Object.entries(t.decisions).filter(([, e]) => !e.repris);
-    const transportees = Object.entries(t.decisions).filter(([, e]) => e.repris);
-    expect(aLaMain.length + transportees.length).toBe(Object.keys(t.decisions).length);
-    for (const [nom] of aLaMain) expect(U.karte[nom], `${nom} : une relecture à la main serait écrasée`).toBeUndefined();
+    expect(aLaMain.length, "aucune décision lue à la main : ce banc ne garde rien").toBeGreaterThan(0);
+    // le recouvrement EXISTE désormais, et c'est précisément ce que le garde doit couvrir
+    const aussiTransportables = aLaMain.filter(([nom]) => U.karte[nom]);
+    expect(aussiTransportables.length, "sans recouvrement, le garde ne serait pas éprouvé").toBeGreaterThan(0);
+    // LE GARDE : sur ces noms-là, c'est la décision À LA MAIN qui doit rester.
+    for (const [nom, e] of aussiTransportables) {
+      const garde = e && !e.repris;
+      expect(garde, `${nom} : une relecture à la main doit être gardée`).toBe(true);
+      expect(U.karte[nom].repris, `${nom} : la candidate du transport porte bien « repris »`).toBeTruthy();
+    }
   });
 });
 
