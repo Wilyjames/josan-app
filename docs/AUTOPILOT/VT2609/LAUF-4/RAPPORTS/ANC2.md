@@ -279,3 +279,126 @@ Compté sur le diff : `git diff origin/v2-socle...HEAD -- src/` ajoute **11** li
 
 1. **`src/legacy/App.jsx` : 30 endroits sur 36, 93 ancres, 965 citations — le jeton.**
 2. **`MonatsAbschluss.jsx`** : laissé, composant partagé du §①, question du push 1.
+
+---
+
+# Push 4 — `MonatsAbschluss.jsx`, sur l'arbitrage de la coordinatrice
+
+**« pose MonatsAbschluss aussi, le §④ gagne sur §① ».** Reçu, et c'est fait. La question du
+push 1 est donc tranchée : un composant partagé rangé dans un paquet du §④ appartient au lot
+de ce paquet, et les 7 poses du §① ne réservent rien à ANC1. **Le même arbitrage vaut pour
+`MaterialVerfolgung.jsx`, rangé en ANC3** : ce n'est pas mon fichier, mais ANC3 doit
+l'apprendre, et ce paragraphe est là pour qu'il le lise sur ma branche.
+
+**Les deux appels du composant ne sont PAS touchés** : `App.jsx:12557` (pas de jeton) et
+`LohnBereich.jsx:1113` (fichier d'ANC3). C'est la règle du §① et elle tombe bien ici : **la
+pose d'un composant partagé est dans son propre fichier**, une seule ligne, l'identité à
+côté — sinon la même prise désignerait ses deux appels à la fois.
+
+## 6. `src/modules/abschluss/components/MonatsAbschluss.jsx` — 3 noms cités, 19 citations
+
+### LE FAIT QUI COMMANDE TOUTE LA POSE : les trois noms désignent LE MÊME BOUTON
+
+Je l'ai vérifié dans les trois tables, fiche par fiche, et non dans l'extraction :
+
+| nom cité | cit. | lots | `fiche.funktion` |
+|---|---|---|---|
+| `master-mois-reouvrir` | 12 | K7, KONTROLLE | Lohn-Monat › Monat wieder öffnen (réouverture d'un mois clos) |
+| `lohn-abschluss-oeffnen` | 5 | K7, V3 | Monatsabschluss › rouvrir le mois (motif, point de restauration) |
+| `chefin-monat-oeffnen` | 2 | V3 | Monat & Statistik › Monat wieder öffnen |
+
+Trois profils (master, lohn, gf) atteignent **le bouton « Monat wieder öffnen »** par trois
+écrans. K7 l'écrit lui-même sur le troisième : « c'est la meme pose que `master-mois-reouvrir`
+du lot `kontrolle` ». Le §① le compte ainsi : **7 poses pour 35 noms**, et une seule pose
+ici ; le §④ compte **1 endroit**.
+
+**Un élément ne porte qu'un `data-anker`.** Ce n'est pas un choix, c'est l'attribut. Trois
+noms sur un bouton, il faut donc dire lequel va où, et le dire au lieu de le cacher.
+
+### `data-anker="lohn-abschluss-oeffnen"` + `data-testid="master-mois-reouvrir"` + `data-id={monat}`
+
+Sur le bouton « Monat wieder öffnen ». **17 des 19 citations sont posées**, par les deux
+canaux que `selektorVon` lit déjà (`scripts/v10/schirm/proben/_hauswahl.mjs:76` :
+`[data-anker="…"],[data-testid="…"],#id`) et que le relevé compte tous les deux comme des
+ancres jouables (`code-anker.mjs:63`, dont l'en-tête dit que les ignorer avait rendu « 62
+attributs sur 17 fichiers jouables et invisibles »).
+
+- `lohn-abschluss-oeffnen` dans `data-anker`, parce que c'est **le nom de la maison pour
+  cette surface** : ses deux frères de fermeture sont dans ce fichier, à onze lignes de là
+  (`lohn-abschluss-schliessen`, `lohn-abschluss-erzwungen`). Le retour prend le nom de
+  l'aller. 5 citations.
+- `master-mois-reouvrir` dans `data-testid`, le second canal — c'est le nom le plus lourd
+  des trois (12 citations) et il n'avait aucune prise. Ce n'est pas un détournement : K7 a
+  décrit cette forme exacte comme la bonne sur `unterkunft-zuordnung-wieder-oeffnen`
+  (« un `data-anker` stable a cote du `data-testid` deja present »), et je l'ai posée ainsi
+  au push 1.
+- `data-id={monat}` : l'identité à côté, décision ④. **Le mois est l'identité juste** — c'est
+  ce que portent toutes les citations (`2026-11`, `2026-10-befund`), et c'est ce qui
+  distingue les deux appels du composant partagé.
+
+Citations posées, les 12 de `master-mois-reouvrir` :
+`2026-12-03|master|passage|abschlussRepository.oeffnen#kontrolle`,
+`|master|ohne-g0|…`, `|lohn|recht-entzogen|…`, `|statistiker|falscher-akteur|…`,
+`|gf|veraltet|…` (×2), `2026-12-04|master|ohne-m0|…`,
+`2026-12-03|gf|abschluss-lesen|2026-11#stoerung`, `|master|abschluss-lesen|…`,
+`2026-12-09|lohn|abschluss-lesen|…`, `2026-12-16|master|monat-oeffnen|2026-10-befund#woche3`,
+`|master|monat-schliessen|…` — et les 5 de `lohn-abschluss-oeffnen` :
+`2026-11-26|master|funktion|master-mois-reouvrir#v3`,
+`2026-11-27|master|funktion|master-backup-mois-reouvert#v3`,
+`2026-11-30|gf|funktion|chefin-monat-oeffnen#v3`,
+`2026-11-27|lohn|oktober-gesperrt|buero#v3`,
+`2026-12-14|unterkunft|zahlung-november-refus|U01#woche3`.
+
+### Les quatre ancres de famille, et la citation qui exige chacune
+
+Le bouton **ouvre un panneau** ; la porte `abschlussRepository.oeffnen` n'est atteinte
+qu'après un motif obligatoire et un second bouton. Les sept citations `kontrolle` ci-dessus
+ne peuvent donc pas se jouer sur le seul bouton. Même raison qu'au push 1 pour le panneau de
+storno, et même forme :
+
+| ancre | surface | la citation qui l'exige |
+|---|---|---|
+| `lohn-abschluss-oeffnen-grund` | le `textarea` « Warum wird der Monat wieder geöffnet? » | les 7 `kontrolle` de `abschlussRepository.oeffnen` : sans motif la porte refuse |
+| `lohn-abschluss-oeffnen-bestaetigen` | le bouton « Öffnen » | les mêmes 7 : c'est lui qui appelle la porte |
+| `lohn-abschluss-oeffnen-sicherung` | la ligne « ↶ Stand vom … » | la `fiche` de `lohn-abschluss-oeffnen` nomme **« le point de restauration »** dans ce qu'il faut pouvoir lire |
+| `lohn-abschluss-zustand` (+ `data-zustand`) | la ligne d'état du mois | la `fiche` de `master-mois-reouvrir` nomme **« ET la ligne d'etat du mois (offen / geschlossen) qui l'accompagne »**, et c'est le constat des 3 lectures `abschluss-lesen` |
+
+**`lohn-abschluss-zustand` est la forme K16 d'une énumération**, pas un nom par état : une
+ancre stable sur les trois branches du ternaire, et la valeur **à côté** —
+`data-zustand="geschlossen" | "bereit" | "offen"`, lues dans le code, jamais traduites. Le
+sélecteur `[data-anker="lohn-abschluss-zustand"][data-zustand="offen"][data-id="2026-11"]`
+prouve qu'un mois nommé est rouvert : c'est exactement ce que la kontrolle de `oeffnen` doit
+constater, et trois noms d'ancre (`…-geschlossen`, `…-bereit`, `…-offen`) auraient cuit
+l'état dans le nom, ce que le schéma écarte.
+
+### `chefin-monat-oeffnen` : 2 citations qui ne sont PAS posées, et je ne le maquille pas
+
+C'est le troisième nom du même bouton, et le bouton n'a plus de canal : `data-anker` et
+`data-testid` sont pris par les deux noms plus lourds. Le troisième canal de `selektorVon`
+est `#id`, et **la maison n'y met jamais un nom de lecteur** — l'employer ici serait
+inventer une convention pour faire tomber un chiffre juste, et c'est le faux progrès que K16
+nomme en toutes lettres.
+
+Les 2 citations sont `2026-11-29|lohn|funktion|lohn-abschluss-schliessen#v3` et
+`2026-11-29|lohn|funktion|lohn-abschluss-oeffnen#v3`. Elles se couvrent par une
+**RÉSOLUTION**, pas par une pose : `chefin-monat-oeffnen` → `lohn-abschluss-oeffnen`, écrite
+dans `lesen[].anker` + `ankerQuelle` par `scripts/v10/lauf4/leser-anker-tragen.mjs`, qui est
+**le fichier de K7**, jamais le mien. K7 avait d'ailleurs attaché sa propre question à ce
+nom : « le lecteur nomme `lohnmonat`, l'ecran qui rend est `monat` ou `lohnauto` ».
+
+**Donc : 17 des 19 citations posées, 2 à résoudre par K7.** Je l'écris plutôt que de
+compter 19 sur 19.
+
+## Bancs du push 4, au code de sortie nu
+
+| banc | code | mesure |
+|---|---|---|
+| `src/modules/abschluss` (tout le module) + `code-anker-register.test.js` | **0** | **339 sur 339**, 29 fichiers |
+| `eslint` sur `MonatsAbschluss.jsx` | **0** | — |
+
+Le module entier joué, et pas seulement un banc choisi : dix de ses bancs lisent ce fichier
+(`n240`, `n232`, `agenten-r05-verrous`, `agenten-bau-monat-ohne-foto-hat-eine-tuer`…), et une
+ancre posée dans un fichier que dix bancs relisent se vérifie sur les dix.
+
+**Compte de lignes du fichier vérifié : 522 avant, 522 après.** Aucune ligne insérée, donc
+aucune citation `MonatsAbschluss.jsx:<ligne>` déplacée.

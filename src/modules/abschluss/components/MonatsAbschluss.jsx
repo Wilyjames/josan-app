@@ -244,15 +244,15 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
         <span className="sec-t">{tt("MONATSABSCHLUSS")} — {monatLabel}</span>
         <span className="grow" />
         {geschlossen
-          ? <span className="wchip" style={{ background: C.lineSoft, color: C.green }}>
+          ? <span className="wchip" data-anker="lohn-abschluss-zustand" data-zustand="geschlossen" data-id={monat} style={{ background: C.lineSoft, color: C.green }}>
             ✓ {tt("geschlossen")}{ab.geschlossenVon ? " · " + ab.geschlossenVon : ""}</span>
           : pruefung && pruefung.bereit
-            ? <span className="wchip" style={{ background: C.lineSoft, color: C.green }}>{tt("bereit")}</span>
+            ? <span className="wchip" data-anker="lohn-abschluss-zustand" data-zustand="bereit" data-id={monat} style={{ background: C.lineSoft, color: C.green }}>{tt("bereit")}</span>
             // 05.09.2026, S79 : sans `pruefung` (mode `nurZustand`) le panneau
             // ne SAIT pas combien de points restent ouverts. Il disait
             // « — offen », un tiret qui se lit comme un chiffre manquant ; il
             // dit maintenant l'état qu'il connaît vraiment : le mois est ouvert.
-            : <span className="wchip" style={{ background: C.lineSoft, color: C.amber }}>
+            : <span className="wchip" data-anker="lohn-abschluss-zustand" data-zustand="offen" data-id={monat} style={{ background: C.lineSoft, color: C.amber }}>
               {pruefung ? `${pruefung.offenGesamt} ${tt("offen")}` : tt("offen")}</span>}
       </div>
       <div className="sec-b">
@@ -417,7 +417,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             </div>}
 
             {darfSchliessen && !oeffnenOffen &&
-              <button className="linkbtn" onClick={() => setOeffnenOffen(true)}>
+              <button className="linkbtn" data-anker="lohn-abschluss-oeffnen" data-testid="master-mois-reouvrir" data-id={monat} onClick={() => setOeffnenOffen(true)}>
                 {tt("Monat wieder öffnen")}</button>}
             {darfSchliessen && oeffnenOffen && (
               <div className="kf-beleg-row" style={{ marginTop: 8 }}>
@@ -426,10 +426,10 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                     et une étiquette qui ne disparaît pas à la frappe. */}
                 <label className="lbl grow" style={{ minWidth: 0 }}>
                   {tt("Warum wird der Monat wieder geöffnet?")}
-                  <textarea className="inp ta" rows={3} value={grund}
+                  <textarea className="inp ta" rows={3} value={grund} data-anker="lohn-abschluss-oeffnen-grund" data-id={monat}
                     onChange={(e) => setGrund(e.target.value)} />
                 </label>
-                <button className="btn-ghost sm" disabled={busy || !grund.trim()} onClick={oeffnen}>
+                <button className="btn-ghost sm" disabled={busy || !grund.trim()} data-anker="lohn-abschluss-oeffnen-bestaetigen" data-id={monat} onClick={oeffnen}>
                   {tt("Öffnen")}</button>
               </div>
             )}
@@ -450,7 +450,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                 l'écran où vit le retour, lui, est un nom propre — il ne se
                 traduit pas plus dans cette ligne que dans le menu. */}
             {ab.sicherungVorOeffnenVom &&
-              <div className="fns" style={{ marginTop: 6, color: C.slate }}>
+              <div className="fns" data-anker="lohn-abschluss-oeffnen-sicherung" data-id={monat} style={{ marginTop: 6, color: C.slate }}>
                 ↶ {tt("Stand vom")} {new Date(ab.sicherungVorOeffnenVom).toLocaleString()}
                 {/* 05.09.2026 (verificateur) — la ponctuation se range avec le
                     reste de la ligne ({" · "} deux caracteres plus haut) : le

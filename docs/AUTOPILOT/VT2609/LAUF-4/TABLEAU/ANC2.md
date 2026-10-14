@@ -13,7 +13,7 @@ consomme, est dans `RAPPORTS/ANC2.md`.
 |---|---|---|---|
 | `src/legacy/App.jsx` | 30 | 93 | **JETON demandé** — pas touché |
 | `src/modules/unterkunft/components/UnterkunftZuordnungen.jsx` | 1 | 3 | posé |
-| `src/modules/abschluss/components/MonatsAbschluss.jsx` | 1 | 3 | **laissé** — composant partagé (§①), à ANC1 |
+| `src/modules/abschluss/components/MonatsAbschluss.jsx` | 1 | 3 | posé (push 4, sur arbitrage : le §④ gagne sur §①) |
 | `src/modules/lohn/components/LohnabzuegeTab.jsx` | 1 | 2 | posé |
 | `src/modules/anschlaege/components/SchwarzesBrett.jsx` | 1 | 1 | posé |
 | `src/modules/material/components/MaterialLageVerbrauch.jsx` | 1 | 2 | **posé ailleurs** — les blocs sont dans `MaterialLage.jsx` |
@@ -100,8 +100,47 @@ Ce que ce push a fait sans le jeton, pour que la fenêtre du jeton soit courte :
 
 | | |
 |---|---|
-| posé | **11 ancres, 9 noms cités, 6 fichiers** — tout mon paquet hors monolithe (11 lignes `data-anker` au diff) |
-| bancs | 4 bancs, code de sortie **0** partout |
+| posé | **18 ancres, 12 noms cités, 7 fichiers** — tout mon paquet hors monolithe (18 lignes `data-anker` au diff) |
+| bancs | 339 essais sur 29 fichiers, code de sortie **0** partout |
 | en attente du jeton | `src/legacy/App.jsx` : 93 ancres, 30 endroits, 965 citations |
-| question ouverte | `MonatsAbschluss.jsx` : partagé (§①, à ANC1) ou mien (§④) ? |
-| correction due par K7 | 2 fichiers mal rangés dans son extraction (§4 et §5 du rapport) |
+| question tranchée | `MonatsAbschluss.jsx` : le §④ gagne sur §①, posé au push 4 |
+| dû par K7 | 2 fichiers mal rangés (§4, §5) et 1 résolution : `chefin-monat-oeffnen` → `lohn-abschluss-oeffnen` (§6) |
+| à savoir pour ANC3 | le même arbitrage lui donne `MaterialVerfolgung.jsx`, partagé du §① rangé dans son paquet |
+
+## 14.10.2026, push 4 : RENDU `<tête>` — `MonatsAbschluss.jsx`, 7 ancres, 17 citations sur 19
+
+**Arbitrage de la coordinatrice reçu et appliqué : le §④ gagne sur §①.** Un composant
+partagé rangé dans un paquet appartient au lot de ce paquet. **ANC3 doit le lire : le même
+arbitrage lui donne `MaterialVerfolgung.jsx`.**
+
+Les **trois noms cités désignent le même bouton** « Monat wieder öffnen » — vérifié fiche par
+fiche dans les trois tables, et K7 l'écrit lui-même (« c'est la meme pose que
+`master-mois-reouvrir` »). Un élément ne porte qu'un `data-anker`, donc :
+
+- `data-anker="lohn-abschluss-oeffnen"` (5 cit.) — le nom de la maison : ses deux frères de
+  fermeture sont à onze lignes de là dans le même fichier ;
+- `data-testid="master-mois-reouvrir"` (12 cit.) — le second canal que `selektorVon` lit
+  (`_hauswahl.mjs:76`) et que le relevé compte (`code-anker.mjs:63`) ; c'est le nom le plus
+  lourd des trois et il n'avait aucune prise ;
+- `data-id={monat}` — l'identité à côté, décision ④ : le mois est ce que portent toutes les
+  citations et ce qui distingue les deux appels du composant partagé.
+
+Quatre ancres de famille, chacune exigée par une citation nommée : `…-oeffnen-grund` et
+`…-oeffnen-bestaetigen` (sans elles les 7 kontrolle de `abschlussRepository.oeffnen`
+n'atteignent pas la porte), `…-oeffnen-sicherung` (le point de restauration, nommé par la
+fiche) et `lohn-abschluss-zustand` + `data-zustand="geschlossen|bereit|offen"` — la forme K16
+d'une énumération, l'état **à côté** de l'ancre et jamais cuit dans son nom.
+
+**`chefin-monat-oeffnen` : 2 citations NON posées, et je ne le maquille pas.** Le bouton n'a
+plus de canal ; le troisième (`#id`) n'est jamais un nom de lecteur dans cette maison.
+**C'est une résolution, et elle est de K7** : `chefin-monat-oeffnen` →
+`lohn-abschluss-oeffnen`, dans `lesen[].anker` par `leser-anker-tragen.mjs`. 17 sur 19
+posées, et je l'écris ainsi plutôt que de compter 19.
+
+**Les deux appels du composant ne sont pas touchés** : `App.jsx:12557` (pas de jeton) et
+`LohnBereich.jsx:1113` (fichier d'ANC3). La pose d'un composant partagé est dans son propre
+fichier, c'est la règle du §①.
+
+Bancs : **tout le module `src/modules/abschluss`** + `code-anker-register` → code **0**,
+**339 sur 339** sur 29 fichiers (dix de ces bancs relisent ce fichier) · `eslint` → **0**.
+Compte de lignes du fichier : **522 avant, 522 après** — aucune citation déplacée.
