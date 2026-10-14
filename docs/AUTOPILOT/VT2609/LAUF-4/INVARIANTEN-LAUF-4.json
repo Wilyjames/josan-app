@@ -729,8 +729,8 @@
         {
           "tor": "unterkunftRepository.mitarbeiterEntfernt",
           "datei": "src/modules/unterkunft/repository.js",
-          "zeile": 684,
-          "schreibt": "state:unterkunft — jede offene `belegungen[]` des Menschen bekommt `bis`, `beendetGrund: \"Mitarbeiter entfernt\"`, `beendetVon`, `beendetAm`; Verlauf `belegung_beendet` (Z. 703) und EINE Glocke `uk-austritt:<maId>` an `dispo:unterkunft` (Z. 710)",
+          "zeile": 742,
+          "schreibt": "state:unterkunft — jede offene `belegungen[]` des Menschen bekommt `bis`, `beendetGrund: \"Mitarbeiter entfernt\"`, `beendetVon`, `beendetAm`; Verlauf `belegung_beendet` (Z. 813) und EINE Glocke `uk-austritt:<maId>` an `dispo:unterkunft` (Z. 820). AUSNAHME seit 15.10.2026 (Lot D3, Befund CLOSED MONTH): faellt das zu setzende Ende in einen GESCHLOSSENEN Monat, so wird NICHTS geschrieben — die Belegung bleibt offen, und eine zweite Glocke `uk-austritt-monat-zu:<maId>` an `dispo:unterkunft` (Z. 832) nennt Mensch, Haus, Monat und Grund; der Bericht zaehlt sie als `gesperrt`. Ein geschlossener Monat wird nicht neu geschrieben, und das Ausbleiben wird gemeldet, nicht verschwiegen. Banc: src/__tests__/lauf4/gardien-unterkunft-austritt-monat-geschlossen.test.js",
           "anker": "async mitarbeiterEntfernt"
         },
         {

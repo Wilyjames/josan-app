@@ -358,7 +358,7 @@ describe("③ Le Gate Sweep : le vert de cette porte se lit maintenant sur un AP
     expect(p.beleg).toContain("Auszug zurücknehmen");
   });
 
-  it("L'EMPREINTE : il ne reste QU'UNE porte verte sur la DÉFINITION, et ce n'est plus celle-ci", () => {
+  it("L'EMPREINTE : plus AUCUNE porte n'est verte sur la DÉFINITION dans ce module", () => {
     const uk = SWEEP.tore.filter((t) => t.datei === "src/modules/unterkunft/repository.js");
     // 12.10 : quarante-trois depuis que « unterkunft.problemMelden » est entrée
     // au registre (constat K5, les 9 portes de domaine lues une à une).
@@ -367,13 +367,24 @@ describe("③ Le Gate Sweep : le vert de cette porte se lit maintenant sur un AP
       const c = t.kontrollen["CLOSED MONTH"];
       return c && c.stand === "gruen" && c.zeile === 56;
     }).map((t) => t.porte).sort();
-    // `mitarbeiterEntfernt` RESTE sur la définition : c'est l'autre moitié du
-    // constat ① — le moteur du Gate Sweep se rabat sur la DÉFINITION d'un
-    // garde quand le corps de la porte ne l'appelle pas, et peint vert quand
-    // même. Ce repli appartient au moteur (`scripts/v10/gardes/gate-sweep.mjs`,
-    // registre = lot K12), PAS à l'app : ce banc le mesure, il ne le corrige
-    // pas, et il interdit qu'on le masque en touchant l'app.
-    expect(surDieDefinition).toEqual(["unterkunftRepository.mitarbeiterEntfernt"]);
-    expect(surDieDefinition).not.toContain("unterkunftRepository.freigeben");
+    // 15.10.2026 — LA LISTE EST VIDE, et il faut dire exactement pourquoi.
+    // Le constat ① nommait DEUX portes peintes vertes sur la DÉFINITION du
+    // garde (l.56), faute d'appel dans leur corps : `freigeben`, corrigée le
+    // 14.10, et `mitarbeiterEntfernt`, corrigée le 15.10 par le lot D3 — la
+    // seconde refuse de réécrire un mois clos et SONNE au profil Unterkunft au
+    // lieu de laisser le lit ouvert en silence (banc
+    // `gardien-unterkunft-austritt-monat-geschlossen.test.js`). Les deux corps
+    // appellent désormais `monatSperrePruefen`, donc le balayage a un APPEL à
+    // citer pour chacune.
+    //
+    // CE QUI N'EST PAS CORRIGÉ POUR AUTANT : le REPLI du moteur. Il se rabat
+    // toujours sur la définition d'un garde quand le corps d'une porte ne
+    // l'appelle pas, et peint vert quand même ; ce défaut vit dans
+    // `scripts/v10/gardes/gate-sweep.mjs` (registre = lot K12), PAS dans
+    // l'app, et aucune correction d'app ne le touche. Cette clause ne le
+    // masque donc pas : elle devient sa SENTINELLE — toute porte de ce module
+    // qui naîtrait sans appeler son garde réapparaîtrait ici, et la liste
+    // cesserait d'être vide.
+    expect(surDieDefinition).toEqual([]);
   });
 });

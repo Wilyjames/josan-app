@@ -749,30 +749,103 @@ const _roh = {
         if (b && b.maId === maId && !b.bis) offen.push({ u, b });
     if (!offen.length) return { belegungen: 0, haeuser: 0 };
     const bisFuer = (b) => (ende < tagVon(b) ? tagVon(b) : ende);
-    const betroffeneHaeuser = new Set(offen.map((x) => x.u.id));
-    await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((u) => (betroffeneHaeuser.has(u.id)
-      ? { ...u, belegungen: (u.belegungen || []).map((b) => ((b && b.maId === maId && !b.bis)
-        ? { ...b, bis: bisFuer(b), beendetGrund: "Mitarbeiter entfernt",
-            beendetVon: (typeof akteur === "string" ? akteur : (akteur && akteur.name) || null),
-            beendetAm: new Date().toISOString() }
-        : b)) }
-      : u)) });
-    for (const { u, b } of offen)
-      await logEreignis({ domaene: "unterkunft", aktion: "belegung_beendet", akteur,
-        ref: u.id, grund: "Mitarbeiter entfernt",
-        vorher: `${tagVon(b)}→offen`, nachher: `${tagVon(b)}→${bisFuer(b)}`,
-        details: { wer: b.name || b.maId, mitarbeiterId: maId, haus: u.name,
-          bett: b.bett || null, freiAb: bisFuer(b) } });
-    invalidiere();
-    // Une seule cloche, id déterministe : « 5 cloches, aucun doublon » (S33).
-    await melde({ id: `uk-austritt:${maId}`, an: "dispo:unterkunft",
-      typ: "unterkunft_belegung_beendet", prioritaet: "wichtig",
-      titel: "Bett frei — Mitarbeiter entfernt",
-      text: offen.map(({ u, b }) => `${u.name || "—"}${b.bett ? ` · Bett ${b.bett}` : ""}`
-        + ` frei ab ${bisFuer(b)}`).join(" · ")
-        + ` — ${offen[0].b.name || maId} wurde aus dem Datencenter entfernt.`,
-      ziel: { view: "unterkunft" } });
-    return { belegungen: offen.length, haeuser: betroffeneHaeuser.size };
+    // ============================================================
+    //  15.10.2026, lot D3 — ET LE MOIS CLOS. Seconde des DEUX portes que le
+    //  constat ① nomme (RAPPORTS/M4-CLOSED-MONTH.md, les 11 portes vertes au
+    //  registre sur la DEFINITION du garde, faute d'appel dans leur corps).
+    //
+    //  CE QUE L'ECRITURE COUTE. `bis` decide quelles NUITS comptent : le poser
+    //  dans un mois CLOS retire des nuits d'un mois dont la paie et la
+    //  repartition du loyer ont deja ete lues — le loyer se redistribue sur
+    //  moins de tetes que celles qu'on a payees. C'est le motif que ce fichier
+    //  ecrit en tete (l.40-43), et le dommage exact du constat ①.
+    //
+    //  POURQUOI PAS UN REFUS NU. Cette porte est une CASCADE :
+    //  `verwaltungRepository.mitarbeiterEntfernt` l'appelle dans un `try` dont
+    //  le `catch` ecrit dans la console. Une exception ne casserait pas
+    //  l'Austritt — elle serait AVALEE : le sejour resterait ouvert, le lit
+    //  compte pour la capacite, le loyer court, et personne ne l'apprendrait.
+    //  On aurait troque un defaut d'argent visible contre un defaut muet, et
+    //  « un refus qui se cache n'est pas un refus » (constat du 12.10).
+    //
+    //  LA FORME EST DONC CELLE DE LA MAISON (« Regel 15 : melden statt
+    //  blockieren », deja suivie ici pour le lit double) : on ne reecrit pas le
+    //  mois arrete, on libere les lits qu'on PEUT liberer, et on SONNE au
+    //  profil Unterkunft — celui qui tient cet ecran — avec le mois, l'homme et
+    //  la maison, sur un id deterministe. Le compte rendu distingue enfin les
+    //  lits reellement liberes de ceux qu'un mois arrete retient.
+    //
+    //  C'est la VALEUR ECRITE qui est jugee, jamais le Stichtag : `bisFuer`
+    //  borne la fin sur le debut du sejour, et c'est cette date-la qui tombe
+    //  dans un mois ou dans l'autre. Banc :
+    //  `src/__tests__/lauf4/gardien-unterkunft-austritt-monat-geschlossen.test.js`.
+    // ============================================================
+    //  COMMENT ON POSE LA QUESTION SANS CASSER LA CASCADE : par le garde
+    //  lui-meme. `monatSperrePruefen` leve, et son erreur porte `monatGeschlossen`
+    //  — un champ pose « pour qu'un appelant qui parcourt plusieurs mois le
+    //  distingue d'une autre panne » (l.63-64). C'est exactement ce que fait
+    //  `planErzeugen` (l.1509-1517), qui range ses mois clos en « uebersprungen »
+    //  et releve tout le reste. Meme forme ici, et le registre y gagne : le
+    //  corps de la porte porte enfin un APPEL a `monatSperrePruefen`, au lieu
+    //  du repli du balayage sur sa DEFINITION, qui est le mecanisme du faux
+    //  vert que le constat ① a nomme.
+    const schliessbar = [];
+    const gesperrt = [];
+    for (const x of offen) {
+      try { await monatSperrePruefen(String(bisFuer(x.b)).slice(0, 7), "Austritt"); }
+      catch (e) {
+        if (e && e.monatGeschlossen) { gesperrt.push({ ...x, grund: e.message }); continue; }
+        throw e;
+      }
+      schliessbar.push(x);
+    }
+    const betroffeneHaeuser = new Set(schliessbar.map((x) => x.u.id));
+    const schliessbarIds = new Set(schliessbar.map((x) => x.b.id));
+    if (schliessbar.length) {
+      await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((u) => (betroffeneHaeuser.has(u.id)
+        ? { ...u, belegungen: (u.belegungen || []).map((b) => ((b && schliessbarIds.has(b.id))
+          ? { ...b, bis: bisFuer(b), beendetGrund: "Mitarbeiter entfernt",
+              beendetVon: (typeof akteur === "string" ? akteur : (akteur && akteur.name) || null),
+              beendetAm: new Date().toISOString() }
+          : b)) }
+        : u)) });
+      for (const { u, b } of schliessbar)
+        await logEreignis({ domaene: "unterkunft", aktion: "belegung_beendet", akteur,
+          ref: u.id, grund: "Mitarbeiter entfernt",
+          vorher: `${tagVon(b)}→offen`, nachher: `${tagVon(b)}→${bisFuer(b)}`,
+          details: { wer: b.name || b.maId, mitarbeiterId: maId, haus: u.name,
+            bett: b.bett || null, freiAb: bisFuer(b) } });
+      invalidiere();
+      // Une seule cloche, id déterministe : « 5 cloches, aucun doublon » (S33).
+      await melde({ id: `uk-austritt:${maId}`, an: "dispo:unterkunft",
+        typ: "unterkunft_belegung_beendet", prioritaet: "wichtig",
+        titel: "Bett frei — Mitarbeiter entfernt",
+        text: schliessbar.map(({ u, b }) => `${u.name || "—"}${b.bett ? ` · Bett ${b.bett}` : ""}`
+          + ` frei ab ${bisFuer(b)}`).join(" · ")
+          + ` — ${schliessbar[0].b.name || maId} wurde aus dem Datencenter entfernt.`,
+        ziel: { view: "unterkunft" } });
+    }
+    if (gesperrt.length) {
+      // L'AVIS QUI DIT L'INVERSE DE SON VOISIN : le lit n'est PAS libre, et il
+      // dit pourquoi et quoi faire. Son id est deterministe comme celui du
+      // voisin : rejouer l'Austritt remplace l'avis, il ne l'empile pas.
+      await melde({ id: `uk-austritt-monat-zu:${maId}`, an: "dispo:unterkunft",
+        typ: "unterkunft_austritt_monat_geschlossen", prioritaet: "wichtig",
+        titel: "Austritt: Bett bleibt belegt — Monat geschlossen",
+        text: gesperrt.map(({ u, b, grund }) => `${u.name || "—"}${b.bett ? ` · Bett ${b.bett}` : ""}`
+          + ` — Ende ${bisFuer(b)}: ${grund}`).join(" · ")
+          + ` — ${gesperrt[0].b.name || maId} wurde aus dem Datencenter entfernt;`
+          + " die Belegung läuft weiter.",
+        ziel: { view: "unterkunft" } });
+    }
+    // LE COMPTE RENDU NE GROSSIT QUE QUAND IL A QUELQUE CHOSE A DIRE. La
+    // cascade de l'Austritt et son banc (scenario S33, 05.09) lisent une forme
+    // a DEUX champs ; un troisieme toujours present serait un changement de
+    // contrat pour rien. Il n'apparait que lorsqu'un mois arrete retient un
+    // lit — c'est-a-dire quand il porte une information.
+    const bericht = { belegungen: schliessbar.length, haeuser: betroffeneHaeuser.size };
+    if (gesperrt.length) bericht.gesperrt = gesperrt.length;
+    return bericht;
   },
 };
 
