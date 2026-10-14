@@ -24,9 +24,16 @@ export const SPALTEN_FUNKTION = Object.freeze(["banc", "ecran"]);
 export const SYMBOL = Object.freeze({ gruen: "🟢", rot: "🔴", ohne: "⚪", offen: "◌", blockiert: "⊘" });
 export const FOLGEN_REIHE = Object.freeze(["rueckweg", "monatLock", "notification", "verlauf"]);
 
-/** Les états qu'un filtre peut demander, selon la colonne. */
+/** Les états qu'un filtre peut demander, selon la colonne.
+ *  14.10.2026 (K12) — LE CINQUIÈME ÉTAT SE DEMANDE AUSSI. Les colonnes jouées
+ *  n'offraient que quatre états, alors que leur cellule rend « ohne Objekt »
+ *  depuis le 13.10 (la case d'une porte de LECTURE touchée : rien ne lui est
+ *  demandé). Mesuré ce jour-là : 175 cellules de la colonne banc du Gate Sweep
+ *  se VOYAIENT ⚪ sans pouvoir se DEMANDER, et les états du filtre ne sommaient
+ *  plus la surface. Un état qu'un écran peint et qu'il ne sait pas filtrer est
+ *  une mesure à moitié montrée. */
 export function staendeFuer(spalte) {
-  return spalte === "code" ? ["gruen", "rot", "ohne"] : ["gruen", "rot", "blockiert", "offen"];
+  return spalte === "code" ? ["gruen", "rot", "ohne"] : ["gruen", "rot", "blockiert", "ohne", "offen"];
 }
 
 /** Une cellule de la lecture du code. Le RÜCKWEG cite sa porte jumelle et n'a pas de ligne. */
@@ -151,7 +158,12 @@ export function zaehleTore(tore, kontrollen, spalte) {
 }
 
 export function zaehleFunktionen(zeilen, spalte) {
-  const s = { gruen: 0, rot: 0, offen: 0, blockiert: 0 };
+  // `ohne` EST POSÉ ICI, et son absence était un défaut : `funktionZustand`
+  // rend « ohne » depuis le 13.10, et `s["ohne"]++` sur une clef absente
+  // rendait NaN — la fonction disparaissait alors de TOUS les comptes de
+  // l'écran. Une ligne qui existe et qui n'est comptée nulle part est le
+  // défaut même que ces registres existent pour empêcher (garde ㉑).
+  const s = { gruen: 0, rot: 0, offen: 0, ohne: 0, blockiert: 0 };
   for (const z of zeilen) s[funktionZustand(z, spalte).z]++;
   return s;
 }

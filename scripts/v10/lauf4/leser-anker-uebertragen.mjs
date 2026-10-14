@@ -21,7 +21,7 @@
 //  Drehbuch, rien dans `kontrollen.mjs`.
 // ============================================================
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, basename } from "node:path";
 import { RACINE } from "./geste-schema.mjs";
 import { dossier, pruefeTabelle, dateienFuer, leseBaum, schirmWurzeln, schirmKontext, durchBaril } from "./leser-anker.mjs";
 
@@ -175,7 +175,12 @@ function alleLesen() {
  * sur l'écran du lot d'arrivée.
  */
 export function uebertragen(lots, quellNamen = null) {
-  const eigen = dateienFuer(lots).signe.split("/").pop().replace(/^ANKER-LECTEUR-|\.json$/g, "");
+  // `basename()`, PAS `.split("/").pop()` : `dateienFuer(lots).signe` vient
+  //  de `join(RACINE, …)`, un chemin NATIF. Sous Windows il ne porte aucun
+  //  `/`, donc `.split("/").pop()` rendait le chemin ENTIER — `eigen` ne
+  //  valait alors jamais « KONTROLLE », et la table se prenait pour sa
+  //  propre source (ce que le commentaire ci-dessus interdit).
+  const eigen = basename(dateienFuer(lots).signe).replace(/^ANKER-LECTEUR-|\.json$/g, "");
   const signe = quellen(quellNamen || ALLE_TABELLEN.filter((n) => n !== eigen));
   const d = dossier(lots);
   const amTas = new Map(d.out.map((x) => [x.nom, x]));

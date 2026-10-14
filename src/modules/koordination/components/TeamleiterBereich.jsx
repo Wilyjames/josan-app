@@ -304,7 +304,7 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
               la LIGNE ENTIÈRE ouvre la lecture, souris et clavier. Chaque bouton
               stoppe la propagation, sinon la boîte s'ouvrirait deux fois. */}
           {zeigen.map((b) => (
-            <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))} data-koordination-key={b.id}>
+            <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))} data-koordination-key={b.id} data-id={b.id}>
               <div className="kf-item-h">
                 <b className="kf-item-t">📄 {b.titel}</b>
                 <span className="grow" />
