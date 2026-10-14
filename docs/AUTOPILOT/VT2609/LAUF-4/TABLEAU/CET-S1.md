@@ -36,7 +36,7 @@ Sur le paquet corrigé : 1 gabarit écrit et vérifié (`verwaltung.dokumentRege
 
 ## 14.10.2026, push 3 — réponse à COORD, module chat
 
-RECYCLE <tête du push 3>
+RECYCLE 0e3cdce19
 
 COORD a relayé l'avertissement de CET (5 portes `chatRepository` LEVÉES). Vérifiées :
 `archivieren`, `reaktivieren` ÉCRITS (+16 jouables en tout, 0 fautif). `nachrichtBearbeiten`,
