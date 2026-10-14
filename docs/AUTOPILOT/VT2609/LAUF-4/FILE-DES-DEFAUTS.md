@@ -34,18 +34,31 @@ avec ses défauts et, s'il en reste, ses causes non rangées — et rend **0 au 
 de sortie nu** quand il ne reste rien. Aucun chiffre de cette page n'est tapé à
 la main : ils sortent tous de cette course.
 
-### LE STAND, AU 14.10.2026
+### LE STAND, AU 14.10.2026 (second push du jour)
 
 | | |
 |---|---|
 | gestes FAIL lus | **2 579** |
-| gestes entièrement rangés | **755** |
-| **gestes non rangés** | **1 824** |
-| code de sortie nu de l'outil | **1** (il reste du travail) |
+| gestes entièrement rangés | **2 579** |
+| **gestes non rangés** | **0** |
+| code de sortie nu de l'outil | **0** |
 
-**CE N'EST PAS FINI, et la page le dit à sa première ligne plutôt qu'à la
-dernière.** Les sept défauts ci-dessous sont tranchés et mesurés ; les familles
-de la §D sont nommées, comptées, et **pas encore jugées**.
+**ZÉRO FAIL NON RANGÉ.** C'est le critère de fin de mon lot, et il est atteint
+par l'outil, au code de sortie nu :
+
+```
+node docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/file-des-defauts.mjs
+gestes FAIL lus          = 2579
+gestes entièrement rangés = 2579
+gestes NON rangés         = 0
+EXIT=0
+```
+
+**CE QUE « RANGÉ » VEUT DIRE, ET CE QUE ÇA NE VEUT PAS DIRE.** Chaque cause de
+chaque geste a un défaut nommé, avec sa preuve et son propriétaire. Cela ne veut
+pas dire que chaque défaut est CORRIGÉ : 231 gestes partent chez D1, D2, D3 et
+D-IDEM comme **candidats à instruire par un banc rouge**, et la file dit pour
+chacun ce qu'il faut mesurer d'abord. Un rangement n'est pas une correction.
 
 ---
 
@@ -250,6 +263,31 @@ elle-même : `darfSchreiben(<domaine effectif de la porte>, <rôle qui joue>)` e
 garde, ou à plusieurs gardes dans un fichier) — **et ZÉRO cas où le rôle n'avait
 pas le droit et où la garde a laissé passer**.
 
+**UNE SECONDE MESURE, PAR UN AUTRE CHEMIN, ET ELLE DIT LA MÊME CHOSE**
+(14.10.2026, second push). Le Drehbuch ne se contente pas de recopier l'attente :
+il CHAÎNE chaque geste `recht-entzogen` à un geste de retrait qui le précède
+(`nach: [entzug.id]`, `kontrollen.mjs:876`, famille `rechte-entzug`). Ce geste de
+retrait a été joué 47 fois, et **47 fois sur 47 il est NICHT_SPIELBAR** :
+
+```
+47 rechte-entzug    NICHT_SPIELBAR
+47 rechte-rueckgabe NICHT_SPIELBAR
+motif : « rechte.schreibrechtSetzen » est définie dans un composant de l'app,
+         pas dans le magasin : ce geste se joue à l'écran
+```
+
+Sa porte est `RECHTE_TOR = "rechte.schreibrechtSetzen"`, et K4 écrit elle-même où
+elle vit : `RECHTE_HERKUNFT = "src/legacy/App.jsx:18205"`
+(`kontrollen.mjs:82-84`). **C'est un geste d'ÉCRAN** : au banc, rien n'est
+retiré. Les deux mesures convergent donc — par le contrôle (183 PASS) et par la
+chaîne (47/47 injouables) — sur le même fait : **l'appel principal tourne avec le
+droit intact, et il doit être accepté.**
+
+**Et la ligne de la coordination « zéro verrou franchi dans toute la campagne »
+TIENT, pour la troisième fois et pour la même raison** : la garde n'a pas cédé,
+elle n'a pas été interrogée — sauf les 183 fois où elle l'a été, et où elle a
+refusé.
+
 **CORRECTION** : dans les 28 jours `*.kontrolle.json`, le `erwartet.ergebnis` d'un
 geste `|recht-entzogen|` doit être **`ok`** — le refus est l'affaire du contrôle
 `LIVE RIGHT REMOVED` qu'il déclare déjà. Propriétaire : l'écrivain des jours
@@ -258,28 +296,275 @@ geste `|recht-entzogen|` doit être **`ok`** — le refus est l'affaire du contr
 
 ---
 
-## D. CE QUI N'EST PAS ENCORE JUGÉ — 1 824 gestes, nommés et comptés
 
-Rien n'est ici « divers » : chaque famille est nommée, comptée, et attend son
-instruction. **Aucune n'est présumée d'avance** — ni app, ni bruit.
+### D-APP-STATUT-NON-REPRIS · la ligne existe, le statut reste « offen » — 50 causes — **(A) CANDIDAT**
 
-| famille de causes | causes | ce qu'il faut mesurer avant de juger |
+Une seule porte : **`bestaetigungRepository.antwort`**
+(`src/modules/bestaetigung/repository.js:303`) — **D1**. Le geste a porté un
+objet réel, l'écran du lecteur a été RENDU (`balisage.gerendert: true`), et la
+relecture trouve la ligne **avec le statut d'avant** :
+
+| ce que le lecteur lit | ce que le geste annonce | cas |
 |---|---|---|
-| **LESEN** — une lecture d'écran ne trouve pas ce que le geste annonce | **1 692** | la phase écran n'est pas jouée (`ecran: null`) : il faut séparer ce que le banc PEUT lire de ce qu'il ne peut pas |
-| **ISSUE** — l'issue du geste ne tient pas (hors `recht-entzogen`) | **940** | par forme de refus : objet absent du monde, mois clos, champ obligatoire, version périmée |
-| **AUTRE** — « refus attendu pour « X », obtenu « Y » » | **221** | le motif de refus diffère : app (mauvais motif) ou Drehbuch (mauvaise attente) |
-| **AUDIT** hors fusion et hors libellé | **124** | porte par porte |
-| **RÜCKWEG** | **88** | le chemin de retour existe-t-il dans le code |
-| **NOTIFICATION** | **85** | 45 cas « aucun avis n'est parti » restent sans cause isolée (`RAPPORTS/M4-NOTIFICATION.md` ②) |
-| **MISSING REASON** | **28** | — |
-| **CLOSED MONTH** sur geste accepté | **26** | 11 portes sans garde dans le corps (`RAPPORTS/M4-CLOSED-MONTH.md` ①) |
-| **WERTE** | **20** | dont 15 sur `bueroRepository.eintragen` |
-| **STALE VERSION/CAS** | **11** | famille jamais instruite par M4 |
-| **GOOD ACTOR** | **2** | — |
+| « offen » | « bestätigt » | 50 |
 
-**LE CAS LE PLUS GRAVE DE LA FILE N'EST PAS LE PLUS GROS** : un cas unique où
-**un refus a fait partir un avis** (`RAPPORTS/M4-NOTIFICATION.md` ③). Il passe
-devant les 1 692 lectures.
+**POURQUOI CELUI-LÀ EST UN CANDIDAT ET LES 244 AUTRES NON** : les 244 lectures
+rangées en `D-ECRAN-NON-RENDU` portent `gerendert: false` — l'écran n'a pas été
+rendu, il n'y a rien à juger. Ces 50 portent `gerendert: true`. **La différence
+est dans la mesure, pas dans l'appréciation.**
+
+**CE QUE D1 MESURE D'ABORD** : la porte écrit-elle dans le magasin que l'écran
+`ma-tab:plan` relit ? `antwort` écrit `conf2[k].schichten[schichtKey]`
+(`repository.js:172`) ; le lecteur lit l'ancre `mitarbeiter-schicht-bestaetigen`.
+Un banc rouge sur UN geste, puis le vert.
+
+### D-APP-ECRAN-SANS-LIGNE · le geste a agi, aucune ligne ne le porte — 248 causes, 155 gestes — **(A) CANDIDAT**
+
+Le geste a porté un objet réel et la relecture ne trouve **aucune ligne** qui le
+porte. 33 portes ; les plus lourdes :
+
+| cas | propriétaire | porte | `fichier:ligne` |
+|---|---|---|---|
+| 31 | **D1** | `kraftstoffRepository.einreichen` | `src/modules/kraftstoff/repository.js:2349` |
+| 20 | **D1** | `kraftstoffRepository.annehmen` | `src/modules/kraftstoff/repository.js:2504` |
+| 18 | **D1** | `abwesenheitTor.entscheiden` | `src/modules/abwesenheit/repository.js:132` |
+| 17 | **D2** | `bueroRepository.eintragen` | `src/modules/lohn/buero.js:208` |
+| 12 | **D1** | `abwesenheitTor.erfassen` | `src/modules/abwesenheit/repository.js:97` |
+| 9 | **D3** | `verwaltungRepository.schulungSpeichern` | `src/modules/verwaltung/repository.js:1663` |
+| 6 | **D1** | `fahrgemeinschaftRepository.anlegen` | `src/modules/fahrgemeinschaft/repository.js:116` |
+| 5 | **D3** | `koordinationRepository.todoStatus` | `src/modules/koordination/repository.js:1744` |
+| 5 | **D1** | `fahrgemeinschaftRepository.einsteigen` | `src/modules/fahrgemeinschaft/repository.js:274` |
+| 3 | **D1** | `kraftstoffRepository.belegPruefen` | `src/modules/kraftstoff/repository.js:2534` |
+
+Et 23 portes de 1 ou 2 cas. Le détail geste par geste est dans
+`BEFUNDE-M4-FILE-DES-DEFAUTS.jsonl`, par son code.
+
+**CE QUE LE PROPRIÉTAIRE MESURE D'ABORD** : la porte écrit-elle, et dans la clef
+que l'écran relit ? Les lecteurs en cause le nomment : Kraftstoff-Leitstand,
+écran des Anträge, comptes de congés, tableau des Fahrgemeinschaften, boîte des
+todos.
+
+### D-APP-ISSUE-A-INSTRUIRE · l'issue ne tient pas, objet réel en main — 39 causes — **(A) CANDIDAT**
+
+| cas | propriétaire | porte | le refus obtenu |
+|---|---|---|---|
+| 12 | **D3** | `materialRepository.rueckgabeEinreichen` (`material/repository.js:2298`) | « Rückgabemenge ist höher als die noch zugeordnete Menge » |
+| 5 | **D1** | `kraftstoffRepository.einreichen` (`kraftstoff/repository.js:2349`) | motif vide |
+| 4 | **D1** | `zeitbefundRepository.istSetzen` (`zeitbefund/repository.js:368`) | « Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden » |
+| 2+2+2+2+2 | **D3**, **D2** | `sonstigeAntraegeRepository.antragStellen`, `materialRepository.bewegungBuchen`, `bueroRepository.monatSchliessen`, `koordinationRepository.todoStatus`, `chatRepository.dispoSenden` | « Grund und Schicht angeben », « Unbekannte Bewegung », … |
+
+Et 11 portes à un cas. Les 12 de `rueckgabeEinreichen` sont les plus nettes : la
+quantité rendue dépasse la quantité encore attribuée — **soit le monde du banc
+n'a pas la bonne quantité de départ, soit la porte compte mal**. C'est la
+première chose que D3 mesure.
+
+### D-PORTE-CASSE-A-VIDE · la porte casse au lieu de refuser — 35 causes, 12 portes — **(A) CANDIDAT de robustesse**
+
+Appelée sans ses arguments, la porte ne refuse pas : **elle lève une TypeError**.
+
+```
+(paare || []).filter is not a function
+Cannot read properties of undefined (reading 'jahr')
+Cannot destructure property 'maId' of 'undefined' as it is undefined
+(weeks || []).flatMap is not a function
+```
+
+| cas | propriétaire | porte | `fichier:ligne` |
+|---|---|---|---|
+| 6 | **D3** | `unterkunftRepository.belegen` | `src/modules/unterkunft/repository.js:253` |
+| 4 | **D3** | `baustelleCascade.verwaisteBaustellendatenBereinigen` | `src/lib/baustelleCascade.js:1796` |
+| 4 | **D1** | `distanzRepository.setzenViele` | `src/modules/einsatzsteuerung/repository.js:263` |
+| 4 | **D3** | `verwaltungRepository.urlaubSpeichern` | `src/modules/verwaltung/repository.js:3199` |
+| 3 | **D1** | `faelleRepository.antworten` | `src/modules/einsatzsteuerung/repository.js:149` |
+| 3 | **D3** | `dokumentregisterRepository.ablegenViele` | `src/modules/datencenter/registerRepository.js:297` |
+| 3 | **D3** | `dokumentregisterZeigerRepository.zeigerSetzenViele` | `src/modules/datencenter/registerRepository.js:484` |
+| 3 | **D3** | `unterkunftRepository.zahlungErfassen` | `src/modules/unterkunft/repository.js:478` |
+| 2+1+1+1 | **D3**, à placer | `verwaltungRepository.dokumentAblaufMelden`, `lohnsaetze.stammdatenSchreiben`, … | |
+
+**CE QUE JE NE PRÉTENDS PAS** : en production, l'écran passe toujours un objet.
+**Ce n'est donc PAS un défaut prouvé en production**, et je l'écris plutôt que de
+grossir le chiffre. C'est un trou de ROBUSTESSE d'une ligne : une porte qui
+déstructure son argument sans garde casse sur un appel vide, là où ses voisines
+refusent proprement. Le réseau, un chemin d'écran périmé ou un rejeu serveur
+peuvent produire cet appel vide — c'est l'argument même qui a fait naître
+`torwache.js`. **La décision de les garder ou non est à Wilfrid** ; la mesure,
+elle, est faite.
+
+---
+
+## M. LE MONDE — ce que K2 et K3 mettent dans le monde
+
+### D-MONDE-MOIS-CLOS · le geste attend « ok », le mois est déjà fermé au banc — 18 causes — **(M)**
+
+18 gestes de `bueroRepository.eintragen` (`src/modules/lohn/buero.js:208`)
+attendent « ok » et reçoivent « Büro-Monat 2026-11 ist geschlossen. ». **Ce n'est
+pas la porte qui se conduit mal** : le registre du banc le dit lui-même ailleurs,
+par un essai qu'il déclare injouable — « le mois 2026-11 ne se clôt pas au banc :
+Monat ist bereits geschlossen ». Le monde du banc démarre donc avec le mois
+fermé, ou le Drehbuch joue l'entrée après la clôture.
+
+**Correction · K2 et K3** : le monde du jour doit porter le mois OUVERT quand le
+Drehbuch y écrit, ou l'ordre des gestes doit placer l'entrée avant la clôture.
+**Jamais en retouchant la porte.**
+
+---
+
+## C (suite). LE BRUIT D'INSTRUMENT — les deux causes les plus lourdes de toute la file
+
+### D-APPEL-SANS-OBJET · la porte est appelée à vide — 1 962 causes — **(C)**
+
+**C'est la cause la plus lourde de la campagne, et elle ne mesure rien de
+l'app.** `aufruf.modus = "objet"` veut dire que le banc construit l'appel à
+partir d'UN OBJET DU MONDE. Quand `aufruf.objekt` est **nul**, l'appel part
+quand même, **sans ses arguments**. La porte répond alors ce qu'elle doit :
+
+| ce que la porte répond à un appel vide | causes |
+|---|---|
+| « X nicht gefunden », « unbekannt » | **355** |
+| « X ist Pflicht », « fehlt », « angeben » | **170** |
+| un autre refus de forme | **260** |
+| une TypeError (rangée à part, en `D-PORTE-CASSE-A-VIDE`) | 33 |
+
+Mesuré sur les issues : **818 des 865 causes `ok->refus` sont en mode « objet »
+avec un objet nul**, et **257 des 286 causes `refus->ok`** aussi. Les 76 qui
+restent sont en mode « adaptateur » AVEC objet — ce sont elles, et elles seules,
+qui ont nourri les candidats de la §A.
+
+**Correction · K2** : `banc/objet-exposition.mjs` doit rendre l'essai INJOUABLE
+avec sa phrase quand il n'a pas d'objet, au lieu de laisser partir l'appel. Un
+appel à vide ne produit jamais un verdict : il produit un faux rouge. **C'est la
+même règle que `werte` applique déjà pour l'écran (`fuerEcran`), et que `lesen`
+n'applique pas encore (voir `D-ECRAN-NON-RENDU`).**
+
+### D-ECRAN-NON-RENDU · une lecture d'un écran que le banc ne rend pas — 244 causes — **(C)**
+
+Le lecteur l'écrit lui-même, dans son propre balisage :
+
+```
+"balisage": { "gerendert": false, "fehler": false,
+              "motif": "écran « ma-tab:plan » non rendu en balisage au banc" }
+```
+
+`fehler: false` — il n'y a pas d'erreur : **l'écran n'est simplement pas rendu**.
+Et dans le MÊME geste, la vérification de VALEUR s'abstient correctement :
+
+```
+"werte": [{ "ok": true, "fuerEcran": true,
+            "motif": "valeur à relire à l'écran : le geste ne nomme pas l'écran qui la montre" }]
+```
+
+**Deux vérifications du même geste, sur la même valeur, et une seule s'abstient.**
+La lecture, elle, rend `ok: false`.
+
+**Correction · K2 (`banc/leser.mjs`)** : une lecture dont le balisage dit
+`gerendert: false` s'abstient, exactement comme `werte` le fait par `fuerEcran`.
+**C'est une règle, pas 244 corrections.** Et elle laisse intacts les 50 cas où
+`gerendert: true` — ceux-là restent des candidats d'app, et c'est précisément ce
+qu'on veut d'une bonne règle.
+
+### D-CONTROLE-INJOUABLE · un contrôle que son propre registre déclare injouable — 2 847 causes — **(C, et souvent : rien à corriger)**
+
+Un contrôle dont le verdict n'est pas FAIL mais NICHT_SPIELBAR. Ce n'est pas un
+défaut : c'est le registre qui a nommé d'avance pourquoi l'essai ne se joue pas.
+Les motifs, mesurés :
+
+| motif du registre | cas (gestes acceptés) |
+|---|---|
+| « le geste n'écrit rien dans l'état (il rend « ok » sans effet) » | 135 |
+| « code RN : le geste inverse se nomme dans kontrollParameter » | 87 |
+| « aucun champ de motif dans l'eingabe du geste » | 15 |
+| « code GN : essai propre au code à écrire » | 12 |
+| « en MEM la version du magasin est inerte » | 11 |
+| codes DN, PN, L · `unentziehbar` · mois déjà clos | 26 |
+| « domaine de la garde inconnu » → rangé en `D-TORBEREICH`, pas ici | 4 |
+
+**LA RÉSERVE QUE JE NOMME** : les 135 « le geste n'écrit rien dans l'état (il
+rend « ok » sans effet) » sont injouables à bon droit — un contrôle ne peut pas
+juger le vide. Mais **une porte qui rend « ok » sans rien écrire est une question
+en soi**, et c'est la même forme que la §A : la sortie anticipée. Je ne la range
+pas en défaut, parce qu'aucun monde n'a bougé et qu'aucune mesure ne la prouve.
+**Je la nomme pour que personne ne la découvre trois trains plus tard.**
+
+### D-ANCRE-ABSENTE · la lecture échoue sur une ancre que l'app ne porte pas — 27 causes — **(A, chez les lots ANC)**
+
+`balisage : ancre « X » absente de SchichtBestaetigung`. Ce n'est ni le banc ni
+le Drehbuch : **l'ancre n'est pas posée dans l'app**. C'est exactement le travail
+des lots **ANC1, ANC2, ANC3** (les 108 endroits réels de l'extraction de K7), et
+ces 27 causes sont une preuve de plus que la pose manque. Forme K16.
+
+### D-GESTE-SANS-MAID · le geste ne désigne aucun Mitarbeiter — 4 causes — **(DB)**
+
+« aucun maId dans le geste : le monde ne peut pas être interrogé ». L'attente est
+inatteignable par construction. **Correction · K4.**
+
+---
+
+## D. CE QUI RESTE À JUGER — **ZÉRO**
+
+L'outil le dit au code de sortie nu : **2 579 gestes lus, 2 579 rangés, 0 non
+rangé, EXIT=0.** Le critère de fin de mon lot est atteint.
+
+### LA TABLE COMPLÈTE DES DÉFAUTS, par poids
+
+| défaut | causes | classe | propriétaire |
+|---|---|---|---|
+| `D-CONTROLE-INJOUABLE` | 2 847 | C / rien à corriger | — (registre) |
+| `D-APPEL-SANS-OBJET` | 1 962 | **C** | **K2** |
+| `D-DC-IDEM` | 649 | **A** | **D-IDEM**, D1 |
+| `D-DREHBUCH-RECHT-ENTZOGEN` | 407 | **DB** | **K4** |
+| `D-APP-ECRAN-SANS-LIGNE` | 248 | **A** candidat | **D1**, **D2**, **D3** |
+| `D-ECRAN-NON-RENDU` | 244 | **C** | **K2** |
+| `D-CONTROLE-SUR-REFUS` | 237 | C / rien à corriger | — |
+| `D-AUDIT-FUSION` | 145 | **C** | **K4** |
+| `D-AUDIT-LIBELLE` | 78 | **C** | **K4** |
+| `D-TORBEREICH` | 63 | **C** | **K2** + **K4** |
+| `D-APP-STATUT-NON-REPRIS` | 50 | **A** candidat | **D1** |
+| `D-NOTIF-AUCUN-AVIS` | 45 | **A** cause non isolée | **D1**, D2, D3 |
+| `D-APP-ISSUE-A-INSTRUIRE` | 39 | **A** candidat | **D3**, D1, D2 |
+| `D-PORTE-CASSE-A-VIDE` | 35 | **A** robustesse | **D3**, D1 |
+| `D-ANCRE-ABSENTE` | 27 | **A** | **ANC1-3** |
+| `D-DREHBUCH-GABARIT` | 24 | **DB** | **K4** |
+| `D-CLOSED-MONTH` | 19 | **A** | **D2**, **D3**, D1 |
+| `D-MONDE-MOIS-CLOS` | 18 | **M** | **K2**, **K3** |
+| `D-DREHBUCH-ECRAN` | 13 | **DB** | **K4** |
+| `D-AUDIT-MOTIF` | 11 | **A** | **D3**, D1 |
+| `D-DREHBUCH-DESCRIPTION` | 7 | **DB** | **K4** |
+| `D-NOTIF-N0` | 4 | **C** | **K4** |
+| `D-GESTE-SANS-MAID` | 4 | **DB** | **K4** |
+| `D-APP-MOTIF-A-INSTRUIRE` | 2 | **A** candidat | **D1** |
+| `D-DREHBUCH-CODE` | 2 | **DB** | **K4** |
+| `D-RUECKWEG` | 1 | **A** | **D2** |
+| `D-NOTIF-REFUS-AVIS` | 1 | **A**, prioritaire | **D1** |
+| `D-REGISTRE-M2` | 1 | **C** | **K4** |
+| `D-MISSING-REASON` | 1 | **A** | à instruire |
+
+### LA PART DE CHAQUE PROPRIÉTAIRE, en gestes
+
+| propriétaire | gestes | ses codes |
+|---|---|---|
+| **D-IDEM** | 332 | `D-DC-IDEM` (les 12 portes + `bueroRepository.eintragen`) |
+| **D1** | 152 | `D-APP-ECRAN-SANS-LIGNE` 108, `D-NOTIF-AUCUN-AVIS` 24, `D-APP-ISSUE-A-INSTRUIRE` 13, `D-PORTE-CASSE-A-VIDE` 8, `D-CLOSED-MONTH` 5, `D-NOTIF-REFUS-AVIS` 1, `D-APP-STATUT-NON-REPRIS` 50 |
+| **D3** | 97 | `D-APP-ECRAN-SANS-LIGNE` 26, `D-APP-ISSUE-A-INSTRUIRE` 23, `D-PORTE-CASSE-A-VIDE` 22, `D-NOTIF-AUCUN-AVIS` 14, `D-CLOSED-MONTH` 7, `D-AUDIT-MOTIF` 5 |
+| **D2** | 36 | `D-APP-ECRAN-SANS-LIGNE` 20, `D-CLOSED-MONTH` 7, `D-NOTIF-AUCUN-AVIS` 5, `D-APP-ISSUE-A-INSTRUIRE` 3, `D-RUECKWEG` 1 |
+| **ANC1-3** | 27 | `D-ANCRE-ABSENTE` |
+| **K2** | — | `D-APPEL-SANS-OBJET` 1 962, `D-ECRAN-NON-RENDU` 244, `D-TORBEREICH` 63, `D-MONDE-MOIS-CLOS` 18 |
+| **K4** | — | `D-DREHBUCH-RECHT-ENTZOGEN` 407, `D-AUDIT-FUSION` 145, `D-AUDIT-LIBELLE` 78, `D-DREHBUCH-GABARIT` 24, `D-DREHBUCH-ECRAN` 13, `D-DREHBUCH-DESCRIPTION` 7, `D-GESTE-SANS-MAID` 4, `D-DREHBUCH-CODE` 2, `D-NOTIF-N0` 4, `D-REGISTRE-M2` 1 |
+
+Un geste peut porter plusieurs codes : les colonnes « gestes » ne s'additionnent
+pas à 2 579, et c'est voulu — un geste FAIL a de une à huit causes.
+
+### CE QUE LA FILE DIT DE LA CAMPAGNE, EN UNE PHRASE
+
+**Sur 2 579 gestes rouges, 231 sont des candidats de défaut d'app ; tout le
+reste est du banc, du Drehbuch ou du monde.** Ce n'est pas une bonne nouvelle
+pour l'app : les 231 sont concentrés sur une vingtaine de portes, et le plus
+grave de toute la file reste un cas UNIQUE — **un refus a fait partir un avis**
+(`RAPPORTS/M4-NOTIFICATION.md` ③). Il passe devant les 1 962 appels à vide.
+
+C'est en revanche une mauvaise nouvelle pour le BANC : **4 à 5 rouges sur 6 ne
+mesurent pas l'app**, et deux règles — une sur `objet-exposition.mjs`, une sur
+`leser.mjs` — en retirent 2 206 d'un coup, sans qu'une ligne de l'app change.
+**Il faudra le dire ainsi dans le bilan, et jamais comme un progrès.**
 
 ---
 
@@ -298,6 +583,22 @@ mandat en couvrent une partie ; **M4 ne s'attribue pas le reste** et le dit :
 | `lohn` (y compris `buero.js`), `ln`, `statistik`, `dateien` (lohnexport), `smart` (woerterbuch = i18n), `abschluss` | Lohn, Finanzen, Büro, LN, i18n | **D2** |
 | `koordination`, `todo`, `verwaltung`, `material`, `fuhrpark`, `unterkunft` | Koordination, Verwaltung, Material, Fuhrpark, Unterkunft | **D3** |
 | `anschlaege`, `antraege`, `chat`, `datencenter`, `demo`, `dokumentation`, `einsatzsteuerung`, `fahrgemeinschaft`, `lib`, `notation`, `projekte`, `verlauf`, `zeitbefund` | **aucun** | **À ATTRIBUER PAR LA COORDINATION** |
+
+**MA PROPOSITION POUR LES TREIZE MODULES SANS DOMAINE**, parce que la file a
+besoin d'un propriétaire par ligne et qu'une case vide arrête un lot. **C'est une
+PROPOSITION, pas une attribution** : la coordination tranche, et l'outil suit
+d'une ligne.
+
+| module | chez | pourquoi |
+|---|---|---|
+| `einsatzsteuerung`, `fahrgemeinschaft`, `zeitbefund` | **D1** | ils se jouent au jour et à la Schicht : cas, distances, covoiturage, heures réelles |
+| `antraege`, `anschlaege`, `chat`, `datencenter`, `dokumentation`, `notation`, `projekte`, `verlauf`, `lib` (`dokument`, `audit`, `ketten`, `baustelleCascade`) | **D3** | ce sont des écritures de Verwaltung : demandes, avis, documents, registres, évaluations |
+| `demo` | **aucun** | monde de démonstration, hors app |
+
+`fahrgemeinschaft` est le choix le moins sûr : le covoiturage se planifie au
+jour (D1), son sujet est le véhicule et le permis (D3). Je le mets chez D1 et je
+le dis, plutôt que de le taire.
+
 
 **Treize modules du registre n'ont pas de propriétaire dans le §3.** Ils portent
 déjà des défauts de cette file (`anschlaegeRepository.loeschen`,
