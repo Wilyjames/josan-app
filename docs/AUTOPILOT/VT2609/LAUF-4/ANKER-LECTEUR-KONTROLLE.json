@@ -1,0 +1,1191 @@
+{
+ "_": "LAUF 4 · K7 · TABLE DE PROPOSITIONS A SIGNER, LOT kontrolle. Meme forme et meme instrument que ANKER-LECTEUR-K7.json. ETAT : EN COURS -- elle ne couvre pas encore tous les noms du lot, et `encours: true` le dit a l'instrument, qui ne rougit donc pas sur un nom pas encore decide. Ce qui est ecrit ici est decide et prouve ; ce qui manque est compte en clair ci-dessous.",
+ "encours": true,
+ "lots": [
+  "kontrolle"
+ ],
+ "generateur": "scripts/v10/lauf4/leser-anker.mjs --lots kontrolle",
+ "verdict": "node scripts/v10/lauf4/leser-anker.mjs --lots kontrolle --pruefen (code de sortie nu)",
+ "transport": "scripts/v10/lauf4/leser-anker-uebertragen.mjs --lots kontrolle --schreiben",
+ "propositions": {
+  "resolu": "l'app porte vraiment cette ancre ; le générateur rejoue sa preuve (relevé, notation « classe . » / « attribut [ ] », ou preuve signée pour une table gelée).",
+  "ancre-a-poser": "l'écran existe, rend la valeur lue, et aucune ancre ne la couvre. `poser` nomme le fichier et le composant. C'est la liste qu'une fenêtre d'ancres d'app prend."
+ },
+ "tete": "12066134d82101200b17f5282660754a4fbd6f9d",
+ "decisions": {
+  "antr": {
+   "proposition": "ancre-a-poser",
+   "motif": "Ce nom n'est pas une ancre : c'est l'ID DE LA VUE (`antr`), ecrit dans la colonne ancre du lecteur. Le geste lit « les absences de la semaine », donc le bloc d'absences de la vue Antraege, qui ne porte aucune ancre (App.jsx:13049-13534). Il n'est pas non plus du vocabulaire de fiche : aucune ligne de seiten-abdeckung.json ne le porte.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "Antraege",
+    "von": 13049,
+    "bis": 13534,
+    "quoi": "le bloc des absences de la semaine"
+   },
+   "vocabulaire": "nom-du-code",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 42,
+    "ecrans": [
+     "antr"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "mitarbeiter-chat-schicht": {
+   "proposition": "ancre-a-poser",
+   "motif": "Meme fichier, onglet Team-Chat par Schicht : les messages lus (« message de Mehmet Yildiz 11:40 ») sont dans le meme corps non ancre. Une seule pose sert les deux lecteurs.",
+   "poser": {
+    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+    "komponente": "MaChatSchichten",
+    "quoi": "la ligne d'un message de groupe ou prive, avec auteur et heure"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 33,
+    "ecrans": [
+     "ma:chat"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "einsatzleiter-fg-fahrer-fehlt": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le module fahrgemeinschaft porte 24 ancres, mais elles sont concentrees : les CINQ boutons d'onglet de FahrgemeinschaftBereich.jsx (:264-269) et le contenu des onglets Vorschlaege (FgVorschlaege.jsx) et Szenarien (FgSzenarien.jsx). L'onglet Fahrten, rendu dans FahrgemeinschaftBereich.jsx a partir de :308, ne porte AUCUNE ancre, et FgNichtOptimiert.jsx comme FgProbleme.jsx n'en portent aucune non plus. Meme forme : le bouton d'onglet est ancre (`fg.reiter-probleme`, :267), `FgProbleme.jsx` ne l'est pas. « B05 am 2026-11-28 » et « aucun Fahrer fehlt » sont dans ce contenu.",
+   "poser": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx",
+    "komponente": "FgProbleme",
+    "quoi": "la ligne d'un probleme « Fahrer fehlt » et l'etat vide"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 28,
+    "ecrans": [
+     "durchfuehrung"
+    ],
+    "verifie": "TRANSPORTÉE AVEC SA DÉRIVE : la preuve se rejoue, mais la pose ne tient pas sur l'écran que ce lot cite. À trancher au Drehbuch, pas ici."
+   },
+   "derive": "le fichier de pose « src/modules/fahrgemeinschaft/components/FgProbleme.jsx » n'est pas dans l'arbre de rendu de durchfuehrung — ou la pose nomme le mauvais fichier, ou le lecteur nomme un écran qui ne rend pas ce qu'il lit",
+   "deriveSchirme": [
+    "sicht:fahrgemeinschaft — profondeur 1, portée 8 fichiers (lu « fahrgemeinschaft »)",
+    "sicht:unterkunft — profondeur 1, portée 18 fichiers (lu « unterkunft »)",
+    "ma-tab:heute — profondeur 2, portée 179 fichiers (lu « ma:heute › mobbar »)",
+    "p5:menue — profondeur 2, portée 179 fichiers (lu « menue »)",
+    "p5:mobbar — profondeur 2, portée 179 fichiers (lu « mobbar »)",
+    "p5:nav-favoriten — profondeur 2, portée 179 fichiers (lu « nav-favoriten »)",
+    "… et 3 écran(s) de plus grande portée, laissés"
+   ]
+  },
+  "mitarbeiter-fahrgemeinschaft": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'onglet Profil rend `MaFahrgemeinschaftPanel` (App.jsx:20088), et toute cette portion ne porte qu'UNE ancre : `ma-fg-abgesprungen` (:20176), la ligne d'avertissement quand quelqu'un se desiste. L'etat lu (« DU FAEHRST 05:00 », « Mitfahrer · Fahrer Mehmet Yildiz », « aucune Fahrt aujourd'hui ») est la ligne d'etat du panneau, qui n'en a pas. Les 23 ancres fg.* sont celles de la VUE fahrgemeinschaft de la Disposition, un autre ecran.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "MaFahrgemeinschaftPanel",
+    "von": 20088,
+    "quoi": "la ligne d'etat du covoiturage du jour (Fahrer / Mitfahrer / aucune Fahrt) et l'heure de rendez-vous"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 28,
+    "ecrans": [
+     "ma:profil"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "verwaltung-stamm-mitarbeiter-entfernen": {
+   "proposition": "resolu",
+   "motif": "`stammdaten.mitarbeiter` (App.jsx:19162) porte la section MITARBEITER des Stammdaten, avec son compte dans le titre ; le depart d'un homme (« Austritt 14.12 », « U310 Person A presente ») s'y lit.",
+   "anker": [
+    "stammdaten.mitarbeiter"
+   ],
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 23,
+    "ecrans": [
+     "Stammdaten",
+     "stamm"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "teamleiter-antrag-urlaub": {
+   "proposition": "ancre-a-poser",
+   "motif": "La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. Ce lecteur decide un Urlaub : il est donc du cote NON ancre. L'Urlaubsantrag et son etat (eingereicht/beantragt) n'ont aucune surface.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "Antraege",
+    "von": 13049,
+    "bis": 13534,
+    "quoi": "la carte d'un Urlaub / Krankmeldung, avec son etat et ses dates"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 22,
+    "ecrans": [
+     "antr"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "einsatzleiter-todos-ziele-bericht": {
+   "proposition": "resolu",
+   "motif": "Frontiere mesuree : l'ecran `todos` rend `AufgabePanel.jsx` et ses 25 ancres `aufgabe-panel-*`, mais `todosall`, `ziele` et `ueberwachung` sont rendus par TeamleiterBereich.jsx (`AlleAufgaben` :880, `ZieleTab` :1228, `UeberwachungTab` :1375) et ce fichier ne porte que SIX ancres, toutes construites depuis `D4_ANKER`. Le panneau de taches n'y est pas en portee. Egalement servi : `meine-berichte` (module todo) porte le bloc des objectifs et rapports du coin todo, a cote de `bericht-form-baustelle` et `bericht-form-schicht`. L'etat lu (« Ziel offen ») y est.",
+   "anker": [
+    "meine-berichte"
+   ],
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 19,
+    "ecrans": [
+     "todos"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "pm-aushang-suivi": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ecran msgs est rendu par quatre composants — `DispoChatFaeden.jsx`, `DispoPosteingang.jsx`, `MsgsView` (monolithe) et le WeekPicker — et AUCUN ne pose d'ancre. Les deux seules choses en portee sont `antrag.<id>` (venu des Antraege, un autre bloc) et le `.blatt` de la coque. La seule prise existante est une CLASSE CSS, `.chat-post-zeile` (DispoPosteingang.jsx:137). Ici : la carte d'un Aushang avec son compteur « n gelesen » et ses gestes.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "MsgsView",
+    "quoi": "la carte d'un Aushang avec son compteur « n gelesen » et ses gestes"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 15,
+    "ecrans": [
+     "msgs"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "einsatzleiter-todos-meine-aufgaben": {
+   "proposition": "resolu",
+   "motif": "Frontiere mesuree : l'ecran `todos` rend `AufgabePanel.jsx` et ses 25 ancres `aufgabe-panel-*`, mais `todosall`, `ziele` et `ueberwachung` sont rendus par TeamleiterBereich.jsx (`AlleAufgaben` :880, `ZieleTab` :1228, `UeberwachungTab` :1375) et ce fichier ne porte que SIX ancres, toutes construites depuis `D4_ANKER`. Le panneau de taches n'y est pas en portee. Ce lecteur est du cote servi : `aufgabe-panel-zeile` (AufgabePanel.jsx:91) est la ligne d'une tache et `aufgabe-panel-status` (:76) sa puce d'etat — les etats lus (« Aufgabe offen », « erledigt ») sont la.",
+   "anker": [
+    "aufgabe-panel-zeile"
+   ],
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 14,
+    "ecrans": [
+     "todos"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "lnb-rechnung-manuel-zeitraum-anr": {
+   "proposition": "resolu",
+   "motif": "Le rattachement manuel est entierement ancre : `ln-postfach.zuordnen-form` porte le formulaire, avec `zu-baustelle`, `zu-von`, `zu-bis`, `zu-modell`, `zu-grund`, `zu-speichern` et `zu-abbrechen`, et `ln-postfach.zuordnen` (LnPostfach.jsx:602) le geste. « RE-VT2609-9003-N1 -> B03 » se lit la.",
+   "anker": [
+    "ln-postfach.zuordnen-form"
+   ],
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 14,
+    "ecrans": [
+     "ln"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "lnp-r7": {
+   "proposition": "resolu",
+   "anker": [
+    "ln-postfach"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE d'ecran P5 (la forme `<ecran>-r<N>`), ecrit dans la colonne `anker` du lecteur. La recette nomme un PARCOURS, pas un element du DOM. L'ecran qu'elle vise existe et porte sa racine, et c'est elle la surface lisible. Les 185 ids de recette des quatre autres lots se rangent sous 49 prefixes seulement : la decision est par ECRAN, pas par recette, et chaque racine est LUE dans le fichier de l'ecran (jamais la premiere ancre venue : ma premiere passe mecanique en donnait huit fausses, dont une qui pointait un autre fichier que celui de l'ecran). Ici la recette vise l'ecran P5 « ln-postfach » : LnPostfach.jsx:785 porte `aria-label=\"Leistungsnachweis-Postfach\"` : c'est l'ecran lui-meme. `ln.postfach` (:1201) est un `Sec` d'un AUTRE fichier et ne sert pas de racine.",
+   "vocabulaire": "recette-d-ecran-p5",
+   "repris": {
+    "de": "ANKER-LECTEUR-V3.json",
+    "vers": "kontrolle",
+    "citations": 14,
+    "ecrans": [
+     "ln"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "mitarbeiter-ln": {
+   "proposition": "resolu",
+   "motif": "`antr-ln-anfragen` (App.jsx:21408) porte le bloc des demandes de Leistungsnachweis du salarie, et c'est exactement l'etat lu (« Leistungsnachweis angefordert »).",
+   "anker": [
+    "antr-ln-anfragen"
+   ],
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 14,
+    "ecrans": [
+     "ma:plan"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "mitarbeiter-schwarzes-brett": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le Schwarzes Brett du salarie est `src/modules/anschlaege/components/MaAnschlaege.jsx`, et ce fichier ne porte AUCUNE ancre — verifie : zero `data-anker` et zero `data-testid`. L'accuse « gelesen & verstanden » qu'il lit est pourtant une SIGNATURE (le commentaire du fichier le dit, :21), et les etats neu / zu bestaetigen / gelesen n'ont pas de surface.",
+   "poser": {
+    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+    "komponente": "MaAnschlaege",
+    "quoi": "la carte d'un Anschlag, son etat de lecture, et le bouton « gelesen & verstanden »"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 13,
+    "ecrans": [
+     "ma:chat"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "teamleiter-sakra-kanal": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ecran ln porte 93 ancres `ln*` et AUCUNE ne nomme le Sakra-Kanal — verifie sur la liste complete du module. Le lecteur lit un message et son etat de lecture, sans surface. Le second ecran qu'il lit, `wa`, n'a aucune ancre du tout.",
+   "poser": {
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "komponente": "LnManagementView / Sakra-Kanal",
+    "quoi": "le fil du Sakra-Kanal, la ligne d'un message et son etat lu / non lu"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 13,
+    "ecrans": [
+     "ln"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "mitarbeiter-checkin": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le module antraege ne pose aucune ancre de check-in : `MaSonstigeAntraege.jsx` n'en porte que deux, `antrag-senden` (:258) et `antrag-absage` (:271). L'heure lue (« Tobias Reim · 07:40 ») n'a pas de surface, alors qu'elle nourrit la Puenktlichkeit du module notation.",
+   "poser": {
+    "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+    "komponente": "MaSonstigeAntraege",
+    "quoi": "le bouton de check-in et l'heure pointee"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 12,
+    "ecrans": [
+     "ma:antr"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "mitarbeiter-kraftstoff-anfrage": {
+   "proposition": "resolu",
+   "motif": "`ma-antrag-kraftstoff` (App.jsx:21387) est l'entree du salarie vers la demande de carburant ; l'etat lu (« aucune Anfrage ouverte ») est celui de ce bloc.",
+   "anker": [
+    "ma-antrag-kraftstoff"
+   ],
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 12,
+    "ecrans": [
+     "ma:antr"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "chefin-vorschuss": {
+   "proposition": "resolu",
+   "motif": "La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. Meme carte que mitarbeiter-vorschuss, lue par la gf qui decide : le montant et l'etat sont sur la meme carte ancree.",
+   "anker": [
+    "antrag."
+   ],
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 8,
+    "ecrans": [
+     "antr"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "lnb-entkoppeln": {
+   "proposition": "resolu",
+   "motif": "`ln-postfach.zeile` (LnPostfach.jsx:494) est la ligne d'un Leistungsnachweis avec sa Zuordnung ; « B07 » est ce que cette ligne porte, avant et apres le decouplage. Le module n'a pas d'ancre nommant « entkoppeln », mais la lecture porte sur la ligne, pas sur le bouton.",
+   "anker": [
+    "ln-postfach.zeile"
+   ],
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 8,
+    "ecrans": [
+     "ln"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "lnp-r8": {
+   "proposition": "resolu",
+   "anker": [
+    "ln-postfach"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE d'ecran P5 (la forme `<ecran>-r<N>`), ecrit dans la colonne `anker` du lecteur. La recette nomme un PARCOURS, pas un element du DOM. L'ecran qu'elle vise existe et porte sa racine, et c'est elle la surface lisible. Les 185 ids de recette des quatre autres lots se rangent sous 49 prefixes seulement : la decision est par ECRAN, pas par recette, et chaque racine est LUE dans le fichier de l'ecran (jamais la premiere ancre venue : ma premiere passe mecanique en donnait huit fausses, dont une qui pointait un autre fichier que celui de l'ecran). Ici la recette vise l'ecran P5 « ln-postfach » : LnPostfach.jsx:785 porte `aria-label=\"Leistungsnachweis-Postfach\"` : c'est l'ecran lui-meme. `ln.postfach` (:1201) est un `Sec` d'un AUTRE fichier et ne sert pas de racine.",
+   "vocabulaire": "recette-d-ecran-p5",
+   "repris": {
+    "de": "ANKER-LECTEUR-V3.json",
+    "vers": "kontrolle",
+    "citations": 8,
+    "ecrans": [
+     "ln"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "teamleiter-praesenz-kontrolle": {
+   "proposition": "resolu",
+   "motif": "Le tableau de la Durchfuehrung porte treize ancres `df*` : les trois volets, la section `df.schichten` (:452), la ligne `df.zeile` (:504) et les gestes (durchgefuehrt, nicht-durchgefuehrt, alle-bestaetigen, zuruecknehmen, abschluss, widersprueche, abweichungen, filter-offen). Aucune ne nomme une Klaerung. La Praesenz-Kontrolle se lit sur la ligne : `df.zeile` (DurchfuehrungBoard.jsx:504) porte une personne et son statut (sa classe est construite sur `z.status`), ce qui est exactement « Tobias Reim · 05:52 ».",
+   "anker": [
+    "df.zeile"
+   ],
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 8,
+    "ecrans": [
+     "durchfuehrung"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "einsatzleiter-durch-klaerung-ln": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le tableau de la Durchfuehrung porte treize ancres `df*` : les trois volets, la section `df.schichten` (:452), la ligne `df.zeile` (:504) et les gestes (durchgefuehrt, nicht-durchgefuehrt, alle-bestaetigen, zuruecknehmen, abschluss, widersprueche, abweichungen, filter-offen). Aucune ne nomme une Klaerung. Idem pour les Klaerungen du LN-Management : « Klaerung B03 10.12 » et les etats offen / abgeschlossen n'ont pas de surface. Une seule pose, a deux sources, sert les deux noms.",
+   "poser": {
+    "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+    "komponente": "DurchfuehrungBoard / Klaerungen",
+    "quoi": "la carte d'une Klaerung du LN-Management et son etat"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "durchfuehrung"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "einsatzleiter-durch-klaerung-lohn": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le tableau de la Durchfuehrung porte treize ancres `df*` : les trois volets, la section `df.schichten` (:452), la ligne `df.zeile` (:504) et les gestes (durchgefuehrt, nicht-durchgefuehrt, alle-bestaetigen, zuruecknehmen, abschluss, widersprueche, abweichungen, filter-offen). Aucune ne nomme une Klaerung. Les Klaerungen du bureau de paie n'ont pas de surface sur cet ecran : ni la question, ni l'etat « Frage gesendet » / « beantwortet ».",
+   "poser": {
+    "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+    "komponente": "DurchfuehrungBoard / Klaerungen",
+    "quoi": "la carte d'une Klaerung du Lohnbuero, sa question, sa reponse et son etat"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "durchfuehrung"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "einsatzleiter-wa-rueckmeldung": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ecran `wa` (WhatsApp-Rueckmeldung) ne porte AUCUNE ancre : rien en portee hors le `.blatt` de la coque. « Tobias Reim » et l'etat abgelehnt n'ont pas de surface.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "WhatsAppExport",
+    "quoi": "la ligne d'une personne dans la liste WhatsApp, son etat et les gestes relancer / bestaetigt / retirer"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "wa"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "fg-einsteigen": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le module fahrgemeinschaft porte 24 ancres, mais elles sont concentrees : les CINQ boutons d'onglet de FahrgemeinschaftBereich.jsx (:264-269) et le contenu des onglets Vorschlaege (FgVorschlaege.jsx) et Szenarien (FgSzenarien.jsx). L'onglet Fahrten, rendu dans FahrgemeinschaftBereich.jsx a partir de :308, ne porte AUCUNE ancre, et FgNichtOptimiert.jsx comme FgProbleme.jsx n'en portent aucune non plus. « Andrei Popescu a bord de MA-VT 2602 » est l'occupation d'une Fahrt dans ce meme onglet. L'occupation EST ancree, mais ailleurs : `fg.entschieden.besetzung` (FgVorschlaege.jsx:411) la porte pour les propositions tranchees, pas pour les Fahrten.",
+   "poser": {
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+    "komponente": "onglet Fahrten",
+    "von": 308,
+    "quoi": "la liste des passagers d'une Fahrt et le geste « Einsteigen »"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "fahrgemeinschaft"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "fg-fahrt-wiederherstellen": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le module fahrgemeinschaft porte 24 ancres, mais elles sont concentrees : les CINQ boutons d'onglet de FahrgemeinschaftBereich.jsx (:264-269) et le contenu des onglets Vorschlaege (FgVorschlaege.jsx) et Szenarien (FgSzenarien.jsx). L'onglet Fahrten, rendu dans FahrgemeinschaftBereich.jsx a partir de :308, ne porte AUCUNE ancre, et FgNichtOptimiert.jsx comme FgProbleme.jsx n'en portent aucune non plus. Le Papierkorb est un `<summary>` sans ancre (FahrgemeinschaftBereich.jsx:495). L'etat lu (« B03 au Papierkorb, rien a reprendre ») n'a pas de surface.",
+   "poser": {
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+    "komponente": "onglet Fahrten / Papierkorb",
+    "von": 495,
+    "quoi": "le bloc Papierkorb, ses lignes et le bouton « Wiederherstellen »"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "fahrgemeinschaft"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "fuhrpark-fuehrerschein-datenbank": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. L'ecran Fuehrerschein n'a pas d'ancre. Les etats lus (« laeuft in 1 Tagen ab », gueltig) sont les lignes de cette base. A noter : le radar TUEV, lui, EST ancre (`fp.tuev-faellig`) — les deux radars du meme module n'ont pas ete traites pareil.",
+   "poser": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "komponente": "onglet Fuehrerschein",
+    "quoi": "la ligne d'un permis avec son echeance et son etat"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "fzfuehrerschein"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "fuhrpark-kfzkosten-loeschen": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Meme tableau : le retrait d'une position n'a pas davantage de surface que son ajout.",
+   "poser": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "komponente": "onglet Kfz-Kosten",
+    "quoi": "le bouton de suppression d'une position de cout"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "fzkosten"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "fuhrpark-panne-leitung": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Meme carte, derniere etape : l'envoi a la direction (« an_leitung ») n'a pas de surface.",
+   "poser": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "komponente": "onglet Ereignisse",
+    "quoi": "le bouton « Rechnung an die Leitung » et l'etat an_leitung"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "fzereignis"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "fuhrpark-periode-bearbeiten": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Meme ecran, l'historique des periodes : la modification et son refus n'ont pas de surface.",
+   "poser": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "komponente": "onglet Zuordnung / Historie",
+    "quoi": "la ligne d'historique d'une periode et le refus de modification"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "fzzuord"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "fuhrpark-zuordnen-periode": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. L'ecran Zuordnung n'a pas d'ancre non plus. La ligne lue (« MA-VT 2602 · Mehmet Yildiz · ab 04.01.2027 · B08 ») est une periode d'attribution ; `fp.fahrzeug` (:186) est la carte du vehicule, pas la periode.",
+   "poser": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "komponente": "onglet Zuordnung",
+    "quoi": "la ligne d'une periode d'attribution (vehicule, conducteur, du-au, chantier)"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "fzzuord"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "kfv-r3": {
+   "proposition": "resolu",
+   "anker": [
+    "kraftstoff.verbrauch"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE d'ecran P5 (la forme `<ecran>-r<N>`), ecrit dans la colonne `anker` du lecteur. La recette nomme un PARCOURS, pas un element du DOM. L'ecran qu'elle vise existe et porte sa racine, et c'est elle la surface lisible. Les 185 ids de recette des quatre autres lots se rangent sous 49 prefixes seulement : la decision est par ECRAN, pas par recette, et chaque racine est LUE dans le fichier de l'ecran (jamais la premiere ancre venue : ma premiere passe mecanique en donnait huit fausses, dont une qui pointait un autre fichier que celui de l'ecran). Ici la recette vise l'ecran P5 « kraftstoff-verbrauch-woche » : VerbrauchWoche.jsx:127, `<section className=\"sec kfv\">` : la section de la semaine. Le registre du LAUF 3 a signe `kraftstoff-verbrauch-woche` -> `kraftstoff.meine-woche` pour la vue DU SALARIE ; ici l'ecran est celui du gestionnaire.",
+   "vocabulaire": "recette-d-ecran-p5",
+   "repris": {
+    "de": "ANKER-LECTEUR-V3.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "fuel"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "lnb-neu-zuordnen": {
+   "proposition": "resolu",
+   "motif": "Meme ligne : la re-affectation jour a jour se relit sur `ln-postfach.zeile` (LnPostfach.jsx:494), et le formulaire qui l'ecrit est `ln-postfach.zuordnen-form`.",
+   "anker": [
+    "ln-postfach.zeile"
+   ],
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "ln"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "lnb-sakra-kanal": {
+   "proposition": "ancre-a-poser",
+   "motif": "Meme canal, cote LN-Buchhaltung : annonce epinglee et message de groupe n'ont pas de surface. Une seule pose sert les deux noms.",
+   "poser": {
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "komponente": "LnManagementView / Sakra-Kanal",
+    "quoi": "l'annonce epinglee et la ligne d'un message de groupe"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "ln"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "lnp-r5": {
+   "proposition": "resolu",
+   "anker": [
+    "ln-postfach"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE d'ecran P5 (la forme `<ecran>-r<N>`), ecrit dans la colonne `anker` du lecteur. La recette nomme un PARCOURS, pas un element du DOM. L'ecran qu'elle vise existe et porte sa racine, et c'est elle la surface lisible. Les 185 ids de recette des quatre autres lots se rangent sous 49 prefixes seulement : la decision est par ECRAN, pas par recette, et chaque racine est LUE dans le fichier de l'ecran (jamais la premiere ancre venue : ma premiere passe mecanique en donnait huit fausses, dont une qui pointait un autre fichier que celui de l'ecran). Ici la recette vise l'ecran P5 « ln-postfach » : LnPostfach.jsx:785 porte `aria-label=\"Leistungsnachweis-Postfach\"` : c'est l'ecran lui-meme. `ln.postfach` (:1201) est un `Sec` d'un AUTRE fichier et ne sert pas de racine.",
+   "vocabulaire": "recette-d-ecran-p5",
+   "repris": {
+    "de": "ANKER-LECTEUR-V3.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "ln"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "lnw-vorbereitung-r3": {
+   "proposition": "resolu",
+   "anker": [
+    "lnw.schirm"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE d'ecran P5 (la forme `<ecran>-r<N>`), ecrit dans la colonne `anker` du lecteur. La recette nomme un PARCOURS, pas un element du DOM. L'ecran qu'elle vise existe et porte sa racine, et c'est elle la surface lisible. Les 185 ids de recette des quatre autres lots se rangent sous 49 prefixes seulement : la decision est par ECRAN, pas par recette, et chaque racine est LUE dans le fichier de l'ecran (jamais la premiere ancre venue : ma premiere passe mecanique en donnait huit fausses, dont une qui pointait un autre fichier que celui de l'ecran). Ici la recette vise l'ecran P5 « lnw-vorbereitung » : `.schirm` dans son propre fichier (LnwTab.jsx:387).",
+   "vocabulaire": "recette-d-ecran-p5",
+   "repris": {
+    "de": "ANKER-LECTEUR-V3.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "ln"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "lohn-klaerung-anlegen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ecran lohnauto porte 53 ancres et AUCUNE ne dit « Klaerung » : ce sont le calendrier du bureau (`bk-*`, 27), les exports et les gestes de paie (`lohn-freigeben`, `lohn-export-datev`, `lohn-abschluss-*`), le Pruefassistent (`lohn-pruef-*`) et les deux totaux de retenue. Le `ze-klaerung` qui existe (Zeiterfassung.jsx:1148) appartient a l'ecran `lohn`, pas a celui-ci, et ne designe pas le meme objet. Le cycle de Klaerung du bureau de paie n'a donc aucune surface. Ici : le bouton « Klaerung erforderlich » et la carte du cas cree.",
+   "poser": {
+    "datei": "src/modules/lohn/components/LohnBereich.jsx",
+    "komponente": "onglet Lohn automatisch / bloc Klaerung",
+    "quoi": "le bouton « Klaerung erforderlich » et la carte du cas cree"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "lohnauto"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "lohn-klaerung-fragen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ecran lohnauto porte 53 ancres et AUCUNE ne dit « Klaerung » : ce sont le calendrier du bureau (`bk-*`, 27), les exports et les gestes de paie (`lohn-freigeben`, `lohn-export-datev`, `lohn-abschluss-*`), le Pruefassistent (`lohn-pruef-*`) et les deux totaux de retenue. Le `ze-klaerung` qui existe (Zeiterfassung.jsx:1148) appartient a l'ecran `lohn`, pas a celui-ci, et ne designe pas le meme objet. Le cycle de Klaerung du bureau de paie n'a donc aucune surface. Ici : le geste « Frage an die Einsatzleitung » et l'etat « Frage gesendet ».",
+   "poser": {
+    "datei": "src/modules/lohn/components/LohnBereich.jsx",
+    "komponente": "onglet Lohn automatisch / bloc Klaerung",
+    "quoi": "le geste « Frage an die Einsatzleitung » et l'etat « Frage gesendet »"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "lohnauto"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "lohn-klaerung-freigeben": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ecran lohnauto porte 53 ancres et AUCUNE ne dit « Klaerung » : ce sont le calendrier du bureau (`bk-*`, 27), les exports et les gestes de paie (`lohn-freigeben`, `lohn-export-datev`, `lohn-abschluss-*`), le Pruefassistent (`lohn-pruef-*`) et les deux totaux de retenue. Le `ze-klaerung` qui existe (Zeiterfassung.jsx:1148) appartient a l'ecran `lohn`, pas a celui-ci, et ne designe pas le meme objet. Le cycle de Klaerung du bureau de paie n'a donc aucune surface. Ici : le geste « fuer Lohn freigegeben » et le compte d'Anfragen restantes.",
+   "poser": {
+    "datei": "src/modules/lohn/components/LohnBereich.jsx",
+    "komponente": "onglet Lohn automatisch / bloc Klaerung",
+    "quoi": "le geste « fuer Lohn freigegeben » et le compte d'Anfragen restantes"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "lohnauto"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "lohn-klaerung-geklaert": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ecran lohnauto porte 53 ancres et AUCUNE ne dit « Klaerung » : ce sont le calendrier du bureau (`bk-*`, 27), les exports et les gestes de paie (`lohn-freigeben`, `lohn-export-datev`, `lohn-abschluss-*`), le Pruefassistent (`lohn-pruef-*`) et les deux totaux de retenue. Le `ze-klaerung` qui existe (Zeiterfassung.jsx:1148) appartient a l'ecran `lohn`, pas a celui-ci, et ne designe pas le meme objet. Le cycle de Klaerung du bureau de paie n'a donc aucune surface. Ici : le geste « geklaert » et l'etat resultant.",
+   "poser": {
+    "datei": "src/modules/lohn/components/LohnBereich.jsx",
+    "komponente": "onglet Lohn automatisch / bloc Klaerung",
+    "quoi": "le geste « geklaert » et l'etat resultant"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "lohnauto"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "master-baustellen-waisen": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le bouton existe et n'a pas d'ancre : `<button className=\"btn-mini red\" … onClick={baustellenWaisenLeeren}>` (DiagnoseView.jsx:1402), dans ADMINISTRATOR-WERKZEUGE. L'etat lu (« 0 donnee orpheline pour B03 ») n'a pas de surface non plus.",
+   "poser": {
+    "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+    "komponente": "ADMINISTRATOR-WERKZEUGE",
+    "von": 1402,
+    "quoi": "le bouton « Verwaiste Baustellendaten loeschen » et le compte de donnees orphelines"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "diagnose"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "master-mois-reouvrir": {
+   "proposition": "ancre-a-poser",
+   "motif": "Meme geste que lohn-abschluss-oeffnen, lu depuis `lohnmonat` et `monat` : la reouverture n'a pas d'ancre alors que ses deux freres en ont une (MonatsAbschluss.jsx:313 et :315). Verifie en plus : `MonatView` (App.jsx:12395-12547) ne porte AUCUNE ancre. Les etats lus (« 2026-11 geschlossen », « Oktober nie geschlossen ») sont la ligne d'etat du mois. Une seule pose sert les deux noms.",
+   "poser": {
+    "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
+    "komponente": "MonatsAbschluss",
+    "von": 220,
+    "quoi": "le bouton de reouverture ET la ligne d'etat du mois (offen / geschlossen) qui l'accompagne"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "lohnmonat"
+    ],
+    "verifie": "TRANSPORTÉE AVEC SA DÉRIVE : la preuve se rejoue, mais la pose ne tient pas sur l'écran que ce lot cite. À trancher au Drehbuch, pas ici."
+   },
+   "derive": "le fichier de pose « src/modules/abschluss/components/MonatsAbschluss.jsx » n'est pas dans l'arbre de rendu de lohnmonat — ou la pose nomme le mauvais fichier, ou le lecteur nomme un écran qui ne rend pas ce qu'il lit",
+   "deriveSchirme": [
+    "sicht:lohnauto — profondeur 1, portée 13 fichiers (lu « lohnauto »)",
+    "sicht:loehne — profondeur 1, portée 14 fichiers (lu « loehne »)",
+    "sicht:cockpit — profondeur 1, portée 41 fichiers (lu « cockpit »)",
+    "sicht:monat — profondeur 1, portée 49 fichiers (lu « monat »)",
+    "ma-tab:heute — profondeur 1, portée 179 fichiers (lu « ma:heute › mobbar »)",
+    "p5:menue — profondeur 1, portée 179 fichiers (lu « menue »)",
+    "… et 5 écran(s) de plus grande portée, laissés"
+   ]
+  },
+  "material-nicht-angekommen": {
+   "proposition": "resolu",
+   "motif": "Meme journal : `material.journal.liste` (MaterialVerfolgung.jsx:1206) porte les lignes de la QR-Verfolgung, dont le « Nicht angekommen » que ce lecteur lit (« VT2609 Signalmittel · B07 », « 1 Meldung », offen).",
+   "anker": [
+    "material.journal.liste"
+   ],
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "matverfolgung"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "material-rueckgabe-freigeben": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le journal est ancre (`material.journal.liste`) mais pas la PRUEFUNG : le bouton « Freigeben » d'une restitution soumise et l'etat « in Pruefung » n'ont pas de surface dans MaterialVerfolgung.jsx.",
+   "poser": {
+    "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+    "komponente": "MaterialVerfolgung / Pruefung",
+    "quoi": "la ligne d'une restitution en attente, son etat et le bouton « Freigeben »"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "matverfolgung"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "mitarbeiter-schicht-bestaetigen": {
+   "proposition": "resolu",
+   "motif": "Trouve en corrigeant mon propre instrument : `<SchichtBestaetigung/>` est rendu dans l'onglet Plan du salarie (App.jsx:20797) mais il est IMPORTE PAR BARIL (`../modules/bestaetigung/index.js`, :409), et l'arbre de rendu s'arretait au baril. Le composant porte trois ancres — `bestaetigung.zeile` (:55), `.ja` (:114), `.nein` (:120). La Schicht lue (« B02 13:00-19:00 ») et ses etats offen/bestaetigt sont sur la ligne.",
+   "anker": [
+    "bestaetigung.zeile"
+   ],
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "ma:plan"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "mitarbeiter-vorschuss": {
+   "proposition": "resolu",
+   "motif": "La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. Le Vorschuss est du cote ancre : la carte porte le type, le nom, la puce du montant (`a.typ === \"vorschuss\" && a.betrag`, :168) et la puce d'etat — exactement les « 250,00 € » et les etats beantragt/genehmigt/abgezogen que ce lecteur lit.",
+   "anker": [
+    "antrag."
+   ],
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "ma:antr"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "pm-katalog-preis": {
+   "proposition": "resolu",
+   "motif": "Meme cellule que statistiker-projekte-lecture, lue par le projektmanager : les trois prix lus sont les cellules du Kundenkatalog, ancrees une par une par l'expression de ProjekteBereich.jsx:627.",
+   "anker": [
+    "projekte.preiskatalog."
+   ],
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "projekte"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "statistiker-leistungszeitraum": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le bloc Rechnungen de l'onglet rentab : le Leistungszeitraum lu (« 28.10.2026 au 30.11.2026 ») et son refus ne sont portes par aucune ancre de la portion RentabilitaetTab.",
+   "poser": {
+    "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+    "komponente": "RentabilitaetTab",
+    "von": 905,
+    "bis": 1280,
+    "quoi": "le champ Leistungszeitraum d'une Rechnung et la ligne de refus"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "rentab"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "statistiker-vorschlag-entscheiden": {
+   "proposition": "ancre-a-poser",
+   "motif": "La vue statzuord est rendue au meme fichier (dispatch `view === \"statzuord\"`, StatistikBereich.jsx:1872) et AUCUNE ancre n'y est posee : le fichier entier n'en porte que trois (:1163, :1172, :1909), toutes hors de cette vue. Le Vorschlag lu (« Kfz-Steuer 50,00 € -> VT2609-B04 ») et son etat offen/abgelehnt n'ont pas de surface lisible.",
+   "poser": {
+    "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+    "komponente": "vue statzuord",
+    "von": 1872,
+    "bis": 1896,
+    "quoi": "la carte d'un Vorschlag de Kosten-Zuordnung, avec son etat"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "statzuord"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "teamleiter-ziel-pruefung": {
+   "proposition": "ancre-a-poser",
+   "motif": "Frontiere mesuree : l'ecran `todos` rend `AufgabePanel.jsx` et ses 25 ancres `aufgabe-panel-*`, mais `todosall`, `ziele` et `ueberwachung` sont rendus par TeamleiterBereich.jsx (`AlleAufgaben` :880, `ZieleTab` :1228, `UeberwachungTab` :1375) et ce fichier ne porte que SIX ancres, toutes construites depuis `D4_ANKER`. Le panneau de taches n'y est pas en portee. `ZieleTab` (TeamleiterBereich.jsx:1228) ne porte aucune ancre. Les trois objectifs lus en toutes lettres (« Dezember: VT2609-B03 Karlsruhe ohne Rest abschliessen… ») n'ont pas de surface.",
+   "poser": {
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "komponente": "ZieleTab",
+    "von": 1228,
+    "quoi": "la ligne d'un Ziel, sa Rueckmeldung et les gestes Abschliessen / Unzureichend"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "ziele"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "verwaltung-dokument-endgueltig": {
+   "proposition": "resolu",
+   "motif": "`verwaltung.dokument.status` (VerwaltungBereich.jsx:1255) porte le `StatusChip` d'un document avec son age en jours ; c'est l'etat definitif que ce lecteur lit, et le geste voisin est `verwaltung.dokument-geprueft` (:1279).",
+   "anker": [
+    "verwaltung.dokument.status"
+   ],
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 7,
+    "ecrans": [
+     "dokumente"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "einsatzleiter-unbest-erinnern": {
+   "proposition": "ancre-a-poser",
+   "motif": "Meme fichier sans ancre : le bouton « Alle erinnern » de UnbestaetigtBoard n'a pas de surface.",
+   "poser": {
+    "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
+    "komponente": "UnbestaetigtBoard",
+    "quoi": "le bouton « Alle erinnern » et la confirmation de relance"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 6,
+    "ecrans": [
+     "unbest"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "fg-fahrt-anlegen": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le module fahrgemeinschaft porte 24 ancres, mais elles sont concentrees : les CINQ boutons d'onglet de FahrgemeinschaftBereich.jsx (:264-269) et le contenu des onglets Vorschlaege (FgVorschlaege.jsx) et Szenarien (FgSzenarien.jsx). L'onglet Fahrten, rendu dans FahrgemeinschaftBereich.jsx a partir de :308, ne porte AUCUNE ancre, et FgNichtOptimiert.jsx comme FgProbleme.jsx n'en portent aucune non plus. Les sept citations lisent une ligne de Fahrt (« 2027-01-04 · MA-VT 2602 · Fahrer Mehmet Yildiz »), dans l'onglet non ancre.",
+   "poser": {
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+    "komponente": "onglet Fahrten",
+    "von": 308,
+    "quoi": "la ligne d'une Fahrt (date, vehicule, conducteur) et le bouton « + Fahrt anlegen »"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 6,
+    "ecrans": [
+     "fahrgemeinschaft"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "fuhrpark-ereignis-anlegen": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. L'ecran Ereignisse n'a pas d'ancre : « KA-VT 2603 · gemeldet » est la carte d'un evenement neuf.",
+   "poser": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "komponente": "onglet Ereignisse",
+    "quoi": "la carte d'un evenement (type, vehicule, etat) et le bouton de creation"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 6,
+    "ecrans": [
+     "fzereignis"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "fuhrpark-kfzkosten-erfassen": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Kfz-Kosten est du cote non servi : aucune ancre ne porte « kosten ». Les quinze citations lisent une LIGNE de cout (« Kfz-Steuer · 50,00 € », « SB-VT 2604 · 150,00 € ») et son absence (« aucune ligne nouvelle »).",
+   "poser": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "komponente": "onglet Kfz-Kosten",
+    "quoi": "la ligne d'un poste de cout (vehicule, libelle, montant, date) et le bouton d'ajout"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 6,
+    "ecrans": [
+     "fzkosten"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "lohn-abzuege-vorschuss": {
+   "proposition": "resolu",
+   "motif": "La fiche nomme l'onglet Abzuege (ecran lohnauto) et le total retenu y est ancre : `vorschuss-summe-abgezogen` (LohnabzuegeTab.jsx:440) porte la puce du montant coupe, et son voisin `kraftstoff-summe-abgezogen` (:600) celle du carburant — les deux valeurs lues (« 250,00 € · faellig 2026-12-15 » et « Kraftstoff Dezember 65,00 € »). La lecture faite cote antr tombe, elle, sur la carte ancree `antrag.` du Vorschuss.",
+   "anker": [
+    "vorschuss-summe-abgezogen"
+   ],
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 6,
+    "ecrans": [
+     "lohnauto"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "lohn-nachweis-pdf": {
+   "proposition": "ancre-a-poser",
+   "motif": "`lohn-nachweis-azk` (NachweisTab.jsx:309) existe mais c'est un CHAMP de saisie (`<input type=\"number\" step=\"0.5\">`), pas la generation du Stundenzettel. Le bouton de generation PDF et l'etat « document remis » n'ont pas d'ancre.\n\nMÊME DÉSACCORD : le lecteur cite `lohnmonat`, dont l'arbre ne porte pas `NachweisTab.jsx`. La pose est juste, l'accord ne l'est pas.",
+   "poser": {
+    "datei": "src/modules/lohn/components/NachweisTab.jsx",
+    "komponente": "NachweisTab",
+    "quoi": "le bouton de generation du Stundenzettel (PDF Vorlage) et l'etat du document remis"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 6,
+    "ecrans": [
+     "lohnauto"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "mitarbeiter-ganze-woche": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le bouton « Ganze Woche bestaetigen » vit dans `GanzeWocheLeiste.jsx`, et ce fichier ne porte AUCUNE ancre — verifie : zero `data-anker` et zero `data-testid`, alors que ses deux voisins du meme dossier en portent trois et zero. Les comptes lus (« 5 », « 4 ») sont ceux de cette barre.",
+   "poser": {
+    "datei": "src/modules/bestaetigung/components/GanzeWocheLeiste.jsx",
+    "komponente": "GanzeWocheLeiste",
+    "quoi": "la barre « ganze Woche », son compte de Schichten restantes et son bouton"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 6,
+    "ecrans": [
+     "ma:plan"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "mitarbeiter-unterkunft": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le bloc « Meine Unterkunft » porte UNE ancre et c'est le bouton d'action : `ma-unterkunft-problem` (App.jsx:20053). L'adresse lue (« VT2609-U01 Mannheim, Kaefertaler Str. 190 ») et la date de fin sont a cote, sans ancre. Les 110 ancres unterkunft.* sont celles du module de gestion, pas de la carte du salarie.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "MaProfil / bloc Meine Unterkunft",
+    "quoi": "la carte du logement : nom, adresse, periode, etat (beendet)"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 6,
+    "ecrans": [
+     "ma:profil"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "teamleiter-aufgabe-zuweisen": {
+   "proposition": "resolu",
+   "motif": "Frontiere mesuree : l'ecran `todos` rend `AufgabePanel.jsx` et ses 25 ancres `aufgabe-panel-*`, mais `todosall`, `ziele` et `ueberwachung` sont rendus par TeamleiterBereich.jsx (`AlleAufgaben` :880, `ZieleTab` :1228, `UeberwachungTab` :1375) et ce fichier ne porte que SIX ancres, toutes construites depuis `D4_ANKER`. Le panneau de taches n'y est pas en portee. Servi aussi : le formulaire d'assignation est ancre, `aufgabe-panel-zuweisen-form` avec sa confirmation `aufgabe-panel-zuweisen-bestaetigen`. Les valeurs lues (« Sicherheitsunterweisung M16 », « Frist 14.12 07:30 ») sont dans ce formulaire puis sur `aufgabe-panel-zeile`.",
+   "anker": [
+    "aufgabe-panel-zuweisen-form"
+   ],
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 6,
+    "ecrans": [
+     "todosall"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "verwaltung-radare-dokumente": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le module verwaltung est tres ancre (101 ancres) et l'ecran Dokumente porte l'etat d'un document (`verwaltung.dokument.status`, VerwaltungBereich.jsx:1255) et la ligne de l'apercu (`verwaltung.uebersicht.zeile`, :560) — mais pas les DEUX RADARS que la fiche nomme (« Wer ist nicht planbar » / « Laeuft demnaechst ab »), dont les etats lus (« U310 Person B absente », « M16 planbar ») viennent.",
+   "poser": {
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "komponente": "onglet Dokumente / les deux radars",
+    "quoi": "le radar « nicht planbar » et le radar « laeuft demnaechst ab », chacun avec sa ligne de personne"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 6,
+    "ecrans": [
+     "Chargement de la Verwaltung (aucun bouton : effet au montage de VerwaltungBereich et au démarrage de l'app)"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "verwaltung-schulung-anlegen": {
+   "proposition": "ancre-a-poser",
+   "motif": "Le formulaire est a moitie servi : `schulung-baustelle` (VerwaltungBereich.jsx:1462) est le selecteur de chantier et `schulung-kosten-verteilung` la repartition des couts. La LIGNE creee que le lecteur relit (« Sicherheitsunterweisung 14.12 », « meme ligne ») n'a pas d'ancre.",
+   "poser": {
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "komponente": "onglet Schulungen",
+    "quoi": "la ligne d'une Schulung creee : intitule, date, participants"
+   },
+   "vocabulaire": "fiche",
+   "repris": {
+    "de": "ANKER-LECTEUR-K7.json",
+    "vers": "kontrolle",
+    "citations": 6,
+    "ecrans": [
+     "schulungen"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  },
+  "wi-r2": {
+   "proposition": "resolu",
+   "anker": [
+    "wirtschaft.schirm"
+   ],
+   "motif": "CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE d'ecran P5 (la forme `<ecran>-r<N>`), ecrit dans la colonne `anker` du lecteur. La recette nomme un PARCOURS, pas un element du DOM. L'ecran qu'elle vise existe et porte sa racine, et c'est elle la surface lisible. Les 185 ids de recette des quatre autres lots se rangent sous 49 prefixes seulement : la decision est par ECRAN, pas par recette, et chaque racine est LUE dans le fichier de l'ecran (jamais la premiere ancre venue : ma premiere passe mecanique en donnait huit fausses, dont une qui pointait un autre fichier que celui de l'ecran). Ici la recette vise l'ecran P5 « wirtschaft » : `.schirm` dans son propre fichier (Wirtschaft.jsx:281).",
+   "vocabulaire": "recette-d-ecran-p5",
+   "repris": {
+    "de": "ANKER-LECTEUR-V3.json",
+    "vers": "kontrolle",
+    "citations": 6,
+    "ecrans": [
+     "defizit"
+    ],
+    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
+   }
+  }
+ },
+ "ce_qui_reste": {
+  "tas": "264 noms / 3263 citations au tas du lot, mesurés en exécutant l'instrument",
+  "decide": "62 noms",
+  "a_lire": "202 noms / environ 2633 citations — jamais lus, aucune décision",
+  "transport": "62 décision(s) reprises d'un autre lot et REJOUÉES sur celui-ci (preuve + arbre de rendu des écrans de CE lot) ; 2 avec une dérive écrite."
+ }
+}
