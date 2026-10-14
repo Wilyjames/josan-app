@@ -44,6 +44,7 @@ et l'artefact JSON).
 | 14.10, ménage | Retrait de `scripts/v10/lauf4/.tmp-anc3-poser.mjs` — une copie de mesure de l'extracteur de K7 qu'un `git add -A` du push 2 avait emportée. Elle ne modifiait aucun fichier de K7 et n'était importée par rien. |
 | 14.10, chiffres | RENDU — la COUVERTURE du paquet recomptée nom par nom sur le code posé : **119 noms sur 139, 36 endroits = 28 entiers + 3 partiels + 5 sans pose**. Le bloc ci-dessous annonçait 129 / 33 / 10 : faux, corrigé ici. Aucune source touchée par ce push. |
 | 14.10, build | RENDU — `TZ=Europe/Berlin npm run build` **0** sur ma branche (`✓ built in 5.63s`, moteur OCR posé, Service Worker étampé). `src/` a bougé de 19 fichiers : la production se construit. Les seuls avertissements sont les `INEFFECTIVE_DYNAMIC_IMPORT` du socle, sur des imports d'`App.jsx` que je ne touche pas. |
+| 14.10, clôture | **RENDU `5b594ff93` — 19 sources, le paquet d'ANC3 posé en entier** : 119 noms sur 139, les 20 autres chacun avec sa mesure (aucun n'est à ma main). Aucun fichier d'ANC1 ni d'ANC2, aucun des 7 composants partagés, aucune ligne de `src/legacy/App.jsx` : le jeton n'a pas été demandé, mon paquet n'en contient aucun endroit. Restent ouvertes les quatre questions BLOQUÉ ci-dessous et les 4 bancs du LAUF 4 qui attendent K7 — ni l'un ni l'autre n'est une pose. |
 
 ## PAQUET POSÉ — 19 fichiers sur 21, 119 noms sur 139
 
