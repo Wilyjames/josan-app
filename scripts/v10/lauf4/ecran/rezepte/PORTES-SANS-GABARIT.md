@@ -123,6 +123,34 @@ hérités d'un relevé antérieur au train 53, et c'est précisément ce que ce 
 Pour (i) à (iv), la colonne « recette » donne les pas qui marcheraient une fois l'obstacle levé, `${eingabe.x}`
 marquant la valeur à interpoler.
 
+## L'AUDIT DU `bestaetige` — tout le catalogue relu, et il est sain (14.10)
+
+La fenêtre « Ancres d'app » a trouvé **neuf** de ses trente-et-une recettes qui s'arrêtaient trop tôt
+(cinq `bestaetige` manquants, quatre motifs non remplis) — plus large que les trois que j'avais
+relevées dans son seul paquet « bestaetigung ». Le mécanisme, vérifié dans la source :
+**`bestaetigen()` (`ecran/spielen.mjs:268-281`) ne remplit QUE le champ du MOT à recopier**, qu'il vise
+par son placeholder ; **il ne remplit JAMAIS le motif**, et sur un OK éteint il rend « bouton de
+validation fermé ». Un gabarit qui s'arrête au `bestaetige` devant une boîte à motif obligatoire est
+donc compté VERT par le juge sans jamais toucher la porte.
+
+**J'AI DONC RELU TOUT LE CATALOGUE SUR CET AXE, ET IL EST SAIN.** 26 gabarits jouent un `bestaetige` :
+**21 remplissent la boîte avant**, et les **5 autres n'ont rien à y mettre** — vérifié une par une dans
+la source, leur `frage()` ne passe aucun `eingabe` :
+
+- `rueckRepository.validieren` (`UnbestaetigtBoard.jsx:332-340`) et `rueckRepository.zuruecknehmen`
+  (`:393-401`) : boîtes sans champ ;
+- `durchfuehrungRepository.alleDurchgefuehrt` (`DurchfuehrungBoard.jsx:284-291`) : idem ;
+- `bueroRepository.monatSchliessen` (`BueroTab.jsx:849`) : `titel` et `text` seuls ;
+- `lnManagementRepository.ablehnen` : **le cas le plus fin, et il est juste**. Sa boîte porte un motif
+  obligatoire **seulement si la note du panneau est vide** (`LnManagementView.jsx:380,391-392` :
+  `const schon = note.trim()` puis `...(schon ? {} : { eingabe: {…pflicht: true} })`). Or le gabarit
+  REMPLIT cette note dans le panneau avant de cliquer — `schon` est donc vrai, la boîte n'a pas de
+  champ, et le `bestaetige` seul suffit. Le gabarit est sophistiqué, pas incomplet.
+
+Il n'y avait donc rien à corriger ici, et c'est un résultat qu'il fallait mesurer pour pouvoir le dire :
+le défaut qui a coûté neuf recettes à la fenêtre d'ancres et cinq au drehbuch du 09.12 n'a pas d'autre
+occurrence au catalogue.
+
 ## La famille `abschluss`, corrigée en un mouvement (14.10)
 
 Sur décision de la coordination, et parce qu'une correction de famille ne se fait pas en deux décisions qui

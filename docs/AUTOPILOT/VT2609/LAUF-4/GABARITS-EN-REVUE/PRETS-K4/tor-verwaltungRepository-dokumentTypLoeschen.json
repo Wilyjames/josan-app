@@ -1,0 +1,24 @@
+{
+  "familie": "tor-verwaltungRepository-dokumentTypLoeschen",
+  "schirm": "dokumente",
+  "braucht": [
+    "name",
+    "grund"
+  ],
+  "toren": [
+    "verwaltungRepository.dokumentTypLoeschen"
+  ],
+  "schritte": [
+    {
+      "klick": "tr:has-text(\"${eingabe.name}\") button.linkbtn.del[title=\"Dokumenttyp löschen\"]"
+    },
+    {
+      "fuelle": ".frage-box .frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "K4 a posé `name` (mesuré sur sa branche : cette porte gagne exactement cette clef). Elle est HORS des 170 du paquet II/III/I — elle est à l'annexe `_outils/annexe-k4.json`, et c'est précisément pour ne pas la perdre que la coordination a demandé cette annexe. Ancres relues sur `560baa328` dans `src/modules/verwaltung/components/VerwaltungBereich.jsx` : la rangée VIVANTE des types est `<tr key={t.id}>` (:770) dont la première cellule rend `📄 {t.name}` (:771) — à ne pas confondre avec la rangée de la CORBEILLE (:834), qui rend le même nom mais porte d'autres boutons ; la corbeille est dans un `<details>` replié, donc elle n'est pas visible tant qu'on ne l'ouvre pas, et ce gabarit ne l'ouvre pas. Le bouton est `<button className=\"linkbtn del\" title=\"Dokumenttyp löschen\">🗑</button>` (:812) — visé par son `title` et non par son emoji, parce que la rangée porte aussi un `✎` de la même classe `linkbtn` (:810). Sa boîte (:657-663) porte `eingabe: { label: \"Grund (Pflicht)\", pflicht: true, mehrzeilig: true }` → le motif est un `textarea.frage-voll`. GABARIT PRÉPARÉ, PAS ENCORE POSÉ : la clef est sur `lauf4-k4-reprise` et pas au socle `560baa328`. Il entre au catalogue au train qui suit sa pose, après le test d'ancêtre — même discipline que le reste du sas. LA BOÎTE EXIGE UN MOTIF, ET C'EST POURQUOI LE `fuelle` PRÉCÈDE LE `bestaetige` : `bestaetigen()` (`ecran/spielen.mjs:268-281`) ne remplit QUE le champ du MOT à recopier, qu'il vise par son placeholder — **il ne remplit jamais le motif**, et sur un OK éteint il rend « bouton de validation fermé ». Un gabarit qui s'arrêterait au `bestaetige` serait compté VERT par le juge sans jamais toucher la porte. Vérifié aussi qu'aucune de ces boîtes ne passe de `wort` : `.frage-box .frage-voll` y est donc sans ambiguïté."
+}
