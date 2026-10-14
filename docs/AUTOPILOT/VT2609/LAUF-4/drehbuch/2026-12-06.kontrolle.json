@@ -2286,10 +2286,10 @@
    "text": "Marco Lenz : la clôture du dossier, refusée tant que l'efficacité n'est pas vérifiée ET confirmée (nichtkonformitaetenRepository.schliessen), passage du geste",
    "rezept": {
     "schirm": "abweichungen",
-    "ankerVorschlag": [
+    "anker": [
      "nk.geste.schliessen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.schliessen » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:433 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -2363,10 +2363,10 @@
    "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.schliessen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "abweichungen",
-    "ankerVorschlag": [
+    "anker": [
      "nk.geste.schliessen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.schliessen » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:433 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
@@ -2458,10 +2458,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.schliessen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "abweichungen",
-    "ankerVorschlag": [
+    "anker": [
      "nk.geste.schliessen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.schliessen » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:433 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
@@ -2630,10 +2630,10 @@
    "text": "Qualitätsmanagement : la vérification d'efficacité, datée et avec sa preuve, elle peut aussi dire que la mesure n'a PAS été efficace (nichtkonformitaetenRepository.wirksamkeitPruefen), passage du geste",
    "rezept": {
     "schirm": "abweichungen",
-    "ankerVorschlag": [
+    "anker": [
      "nk.geste.wirksamkeit"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.wirksamkeit » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -2709,10 +2709,10 @@
    "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.wirksamkeitPruefen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "abweichungen",
-    "ankerVorschlag": [
+    "anker": [
      "nk.geste.wirksamkeit"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.wirksamkeit » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle"
@@ -2802,10 +2802,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.wirksamkeitPruefen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "abweichungen",
-    "ankerVorschlag": [
+    "anker": [
      "nk.geste.wirksamkeit"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.wirksamkeit » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle"
@@ -3184,7 +3184,7 @@
     "ankerVorschlag": [
      "master-schreibrecht-case"
     ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des trois relevés du code (2282 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    }
   },
   {
@@ -3769,7 +3769,7 @@
     "ankerVorschlag": [
      "master-schreibrecht-case"
     ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des trois relevés du code (2282 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "nach": [
     "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.archivieren#kontrolle",
@@ -3828,7 +3828,7 @@
     "ankerVorschlag": [
      "master-schreibrecht-case"
     ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des trois relevés du code (2282 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    }
   },
   {
@@ -3904,10 +3904,10 @@
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.bewerten : refus",
    "rezept": {
     "schirm": "abweichungen",
-    "ankerVorschlag": [
+    "anker": [
      "nk.geste.bewerten"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.bewerten » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:397 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
@@ -3986,10 +3986,10 @@
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.erklaerungAnfordern : refus",
    "rezept": {
     "schirm": "abweichungen",
-    "ankerVorschlag": [
+    "anker": [
      "nk.geste.erklaerung"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.erklaerung » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:415 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
@@ -4067,10 +4067,10 @@
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.erklaerungZurueckziehen : refus",
    "rezept": {
     "schirm": "abweichungen",
-    "ankerVorschlag": [
+    "anker": [
      "nk.geste.erklaerung-zurueck"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.erklaerung-zurueck » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:385 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
@@ -4148,10 +4148,10 @@
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.korrekturMelden : refus",
    "rezept": {
     "schirm": "abweichungen",
-    "ankerVorschlag": [
+    "anker": [
      "nk.geste.korrektur"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.korrektur » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:354 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
@@ -4232,10 +4232,10 @@
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.massnahmeHinzufuegen : refus",
    "rezept": {
     "schirm": "abweichungen",
-    "ankerVorschlag": [
+    "anker": [
      "nk.geste.massnahme"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeHinzufuegen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.massnahme » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:421 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeHinzufuegen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
@@ -4313,10 +4313,10 @@
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.massnahmeZurueckziehen : refus",
    "rezept": {
     "schirm": "abweichungen",
-    "ankerVorschlag": [
+    "anker": [
      "nk.geste.zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.zuruecknehmen » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:360 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
@@ -4393,10 +4393,10 @@
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.sofortmassnahme : refus",
    "rezept": {
     "schirm": "abweichungen",
-    "ankerVorschlag": [
+    "anker": [
      "nk.geste.sofort"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.sofort » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:403 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
@@ -4480,10 +4480,10 @@
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.ursacheFesthalten : refus",
    "rezept": {
     "schirm": "abweichungen",
-    "ankerVorschlag": [
+    "anker": [
      "nk.geste.ursache"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.ursache » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:409 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
@@ -4562,10 +4562,10 @@
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.wirksamkeitPruefen : refus",
    "rezept": {
     "schirm": "abweichungen",
-    "ankerVorschlag": [
+    "anker": [
      "nk.geste.wirksamkeit"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.wirksamkeit » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
@@ -4618,7 +4618,7 @@
     "ankerVorschlag": [
      "master-schreibrecht-case"
     ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des trois relevés du code (2282 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "nach": [
     "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.bewerten#kontrolle",
@@ -4679,7 +4679,7 @@
     "ankerVorschlag": [
      "master-schreibrecht-case"
     ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des trois relevés du code (2282 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    }
   },
   {
@@ -4885,7 +4885,7 @@
     "ankerVorschlag": [
      "master-schreibrecht-case"
     ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des trois relevés du code (2282 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "nach": [
     "2026-12-06|qm|recht-entzogen|qmFreigabeRepository.freigabeErteilen#kontrolle",
@@ -5457,10 +5457,10 @@
    "text": "CLOSED MONTH (M2) de nichtkonformitaetenRepository.schliessen : M2 : schliessen sur un dossier dont le fait date de novembre, rejoué après la clôture du 03.12, écrit encore",
    "rezept": {
     "schirm": "abweichungen",
-    "ankerVorschlag": [
+    "anker": [
      "nk.geste.schliessen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.schliessen » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:433 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
@@ -5534,10 +5534,10 @@
    "text": "CLOSED MONTH (M2) de nichtkonformitaetenRepository.wirksamkeitPruefen : M2 : wirksamkeitPruefen sur un dossier dont le fait date de novembre, rejoué après la clôture du 03.12, écrit encore",
    "rezept": {
     "schirm": "abweichungen",
-    "ankerVorschlag": [
+    "anker": [
      "nk.geste.wirksamkeit"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.wirksamkeit » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle"
@@ -5852,10 +5852,10 @@
    "text": "Marco Lenz : la réouverture motivée d'un dossier fermé, une clôture n'est pas une porte à sens unique (nichtkonformitaetenRepository.wiedereroeffnen), passage du geste",
    "rezept": {
     "schirm": "abweichungen",
-    "ankerVorschlag": [
+    "anker": [
      "nk.geste.wiedereroeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.wiedereroeffnen » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:437 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
@@ -6636,10 +6636,10 @@
    "text": "RÜCKWEG (R2) de nichtkonformitaetenRepository.schliessen : R2 ne colle pas : une fois fermé, schliessen refuse tout second appel (schon_geschlossen), le seul vrai retour est wiedereroeffnen, une porte SÉPARÉE",
    "rezept": {
     "schirm": "abweichungen",
-    "ankerVorschlag": [
+    "anker": [
      "nk.geste.schliessen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.schliessen » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:433 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
@@ -6713,10 +6713,10 @@
    "text": "RÜCKWEG (R2) de nichtkonformitaetenRepository.wirksamkeitPruefen : R2 : poser wirksam=true, le reposer à un autre état (wirksam=false) PAR LA MÊME PORTE, puis relire wirksamkeit, rien n'empêche cette porte de se contredire elle-même",
    "rezept": {
     "schirm": "abweichungen",
-    "ankerVorschlag": [
+    "anker": [
      "nk.geste.wirksamkeit"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.wirksamkeit » n'est pas une ancre du code (2055 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:427 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wirksamkeitPruefen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle"
