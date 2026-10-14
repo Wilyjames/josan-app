@@ -47,7 +47,10 @@ const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const CE_FICHIER = fileURLToPath(import.meta.url);
 const DOSSIERS = ["scripts/v10", "src"];
 const UEBERSPRINGEN = new Set(["node_modules", "dist", ".git", "__pycache__"]);
-const MUSTER = /resolve\(\s*["']\/["']\s*\+/;
+// (?<!posix\.) : `posix.resolve("/" + …)` est le correctif, pas la faute —
+// seul le `resolve()` NATIF (importé seul, sans `posix.`) rend un chemin
+// natif sur une racine POSIX fabriquée à la main.
+const MUSTER = /(?<!posix\.)resolve\(\s*["']\/["']\s*\+/;
 
 function dateienUnter(abs) {
   const aus = [];

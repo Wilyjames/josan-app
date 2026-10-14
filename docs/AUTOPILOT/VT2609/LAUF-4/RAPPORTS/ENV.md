@@ -153,9 +153,19 @@ dur dans le code source. Zéro `resolve("/"+…)` natif ailleurs que la ligne
 **L'ESSAI-GARDE** (posé, commité sur `l4c-env`) :
 `src/__tests__/v10.chemins-portables.test.js` — lit le texte source de
 `scripts/v10/` et `src/`, refuse le motif `resolve("/" + …)` n'importe où
-il reparaît (mord sur le geste, pas sur un nom de fichier). Mesuré
-actuellement **rouge** sur `leser-anker.mjs:102` (le rouge confirmé
-ci-dessus) — vert dès que K7 pose le diff fourni.
+il reparaît (mord sur le geste, pas sur un nom de fichier).
+
+**MISE À JOUR (train 78, `352cd8aa4`, fusionné sur `l4c-env`) : K7 a posé
+le correctif, exactement sous la forme proposée** — `posix.resolve("/" +
+…)` à la place de `resolve()` natif (`leser-anker.mjs:120` après le
+train), et `basename(e.id)` à la place de `e.id.split("/").pop()` aux deux
+occurrences (`schirmKontext()` et `dossier()`), avec un commentaire qui
+nomme exactement le même bug que celui mesuré ici. Le test-garde avait un
+faux positif sur `posix.resolve(` (qui contient la sous-chaîne
+`resolve("/" + `) — corrigé (`(?<!posix\.)resolve\(…`). Rejoué sur l'état
+fusionné : **vert**. Le banc complet des 12 fichiers + les deux gardes
+(`v10.chemins-portables`, `v10.oeil-sol-propre-port-libre`) : 14 fichiers,
+164/164, exit 0.
 
 ---
 
