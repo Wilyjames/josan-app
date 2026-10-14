@@ -1,0 +1,94 @@
+MODÈLE EXIGÉ : claude-opus-5
+
+# D-IDEM · LE PATRON D'IDEMPOTENCE · page d'état
+
+Modèle vérifié par `get_session` au premier tour : `session_context.model` =
+`claude-opus-5`, `external_metadata.last_served_model` = `claude-opus-5`.
+Clause 548 tenue (ni 5.5, ni Fable).
+
+Branche : `l4c-didem`, partie de `origin/v2-socle` = `4f70dd84c` (train 74),
+`npm ci` avec `TZ=Europe/Berlin`, code de sortie nu 0.
+
+---
+
+## LA LIGNE D'ÉTAT
+
+**BANCS ROUGES POSÉS <tête> 1/13** — ① `kfzKostenSpeichern` posé, rouge, 600 € mesurés.
+
+---
+
+## CE QUE D-IDEM FAIT, ET CE QU'IL NE FAIT PAS
+
+**LA FORME DU CORRECTIF N'EST PAS TRANCHÉE.** Elle est à la main de Wilfrid
+(`LANCEMENT-CLOUD-LAUF-4.md` §6 point 2). Recommandation posée par M4 et
+reprise par la coordination : **(a)** une clef d'appelant (`clientRequestId`)
+par envoi, le second ignoré.
+
+Tant que la décision n'est pas arrivée par message de la coordinatrice, D-IDEM
+pose **SEULEMENT les treize bancs ROUGES** — un par porte — qui prouvent le
+double effet. Aucune forme d'idempotence n'est posée dans l'app : pas une ligne.
+
+> **LES TREIZE BANCS SONT ROUGES PAR DESSEIN.** Ils énoncent le comportement
+> VOULU (un envoi, une écriture) et le mesurent contre ce qui est (deux
+> écritures). Ils ne doivent donc PAS rider un train avant que la correction
+> soit posée : ce sont les bancs rouges de la doctrine (`lauf4-lot`, « un banc
+> ROUGE d'abord, puis la correction, puis le banc vert »), et leur passage au
+> vert est le critère de fin de D-IDEM.
+
+Décision ⑤ du §1 tenue : l'IDEMPOTENCE « même dateiId » de
+`berichtAnlageNachreichen` reste au banc, par dessein — elle n'est pas dans ce
+lot et D-IDEM n'y touche pas.
+
+---
+
+## LES 13 PORTES, ET CE QUE LE SECOND GESTE DOUBLE
+
+Mesuré à blanc (MEM, mode démo, aucun réseau) par la sonde de D-IDEM, sur le
+socle `4f70dd84c`. Les treize portes sont déclarées **VERTES** sur
+`DOUBLE CLICK` **et** sur `IDEMPOTENCE` par le registre du Gate Sweep — c'est
+ce que ces bancs contredisent.
+
+| # | porte | garde inerte, `fichier:ligne` | ce que le second geste double | banc |
+|---|---|---|---|---|
+| ① | `fuhrparkRepository.kfzKostenSpeichern` | `src/modules/fuhrpark/repository.js:686` | **2 lignes de coût, 600 € au lieu de 300 €** 💰 | `didem-01-kfzkosten-300-devient-600` ROUGE |
+| ② | `koordinationRepository.berichtSpeichern` | `src/modules/koordination/repository.js:1090` | 2 rapports au lieu d'un | — |
+| ③ | `koordinationRepository.zielSpeichern` | `src/modules/koordination/repository.js:795` | 2 objectifs au lieu d'un | — |
+| ④ | `rueckRepository.erfassen` | `src/modules/bestaetigung/repository.js:502` | 2 retours transcrits au lieu d'un | — |
+| ⑤ | `statistikRepository.eigeneKostenSpeichern` | `src/modules/statistik/repository.js:597` | **2 lignes, 500 € au lieu de 250 €** 💰 | — |
+| ⑥ | `verwaltungRepository.dokumentSpeichern` | `src/modules/verwaltung/repository.js:754` | 2 documents au dossier au lieu d'un | — |
+| ⑦ | `verwaltungRepository.kostenSpeichern` | `src/modules/verwaltung/repository.js:2615` | **2 lignes, 240 € au lieu de 120 €** 💰 | — |
+| ⑧ | `materialRepository.inventarSpeichern` | `src/modules/material/repository.js:602` | 2 articles, **Bestand 20 au lieu de 10** | — |
+| ⑨ | `fuhrparkRepository.ereignisSpeichern` | `src/modules/fuhrpark/repository.js:592` | **2 événements, 900 € au lieu de 450 €** 💰 | — |
+| ⑩ | `lnManagementRepository.lnHochladen` | `src/modules/ln/managementRepository.js:742` | 2 lignes `ln_hochgeladen`, et un `ersetzt` né de rien | — |
+| ⑪ | `notationRepository.bewertungHinzufuegen` | `src/modules/notation/repository.js:239` | 2 écritures, **−6 points au lieu de −3** | — |
+| ⑫ | `anschlaegeRepository.loeschen` | `src/modules/anschlaege/repository.js:258` | **2 annonces retirées au lieu d'une**, 2 lignes `geloescht` | — |
+| ⑬ | `bueroRepository.eintragen` | `src/modules/lohn/buero.js:227` | 2 lignes, **8 h payables au lieu de 4 h** | — |
+
+**Quatre portes portent de l'argent** : ①, ⑤, ⑦, ⑨.
+
+### LA CAUSE, LA MÊME SUR LES DOUZE PREMIÈRES
+`const alt = x.id && S.<table>.find((y) => y.id === x.id);` puis
+`if (alt && <inchangé>) return alt;` — **la garde protège une MODIFICATION
+rejouée et reste inerte sur une CRÉATION, qui n'a pas encore d'id.** La
+treizième (`bueroRepository.eintragen`) n'a aucune garde du tout : elle frappe
+`id: rid()` à chaque appel et ne relit rien.
+
+### DEUX PORTES ONT UNE FORME PARTICULIÈRE, DITE ICI SANS L'ARRONDIR
+- **⑩ `lnHochladen`** : sa garde est armée par le `fileId`, pas par l'id. Un
+  dépôt SANS `fileId` (le chemin que le Drehbuch emprunte, `state:ln.undefined`
+  dans la mesure de K2) la laisse inerte : le second dépôt écrit un bloc
+  `ersetzt` qui déclare la pièce remplaçante d'elle-même, et une seconde ligne
+  `ln_hochgeladen` au journal. L'enregistrement, lui, ne double pas (il est
+  rangé par `key`).
+- **⑫ `anschlaegeRepository.loeschen`** : rejoué **avec le même id**, il est
+  idempotent (`if (!weg) return { unbekannt: true }`, l.262) — mesuré, et ce
+  banc le dit. Son double effet vient de ce que le geste **nomme sa cible comme
+  l'écran la lui donne** (« le premier du Brett ») : le second envoi résout un
+  AUTRE Aushang et retire une seconde annonce. C'est le cas que la forme (a)
+  ferme et que la forme (c) ne fermerait pas.
+
+---
+
+## CE QUE CES BANCS NE MESURENT PAS
+L'écran (aucune valeur relue par geste), le chemin des tables (le banc tourne
+en MEM), et la production — rien n'y est posé, jamais depuis le cloud.
