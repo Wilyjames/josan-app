@@ -1,19 +1,19 @@
 {
   "herkunft": {
-    "kopf": "d105fba550d28f2475a3fcb8b85f630c49d6bb8a",
-    "kopfKurz": "d105fba55",
+    "kopf": "69d24d8b57fcd1fdae76700f3b43f6cde2e07e31",
+    "kopfKurz": "69d24d8b5",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
-    "richter": "vergleich.mjs:9f1a88784055",
-    "geschrieben": "2026-12-15T22:59:00.000Z"
+    "richter": "vergleich.mjs:db65399cc3df",
+    "geschrieben": "2026-10-14T09:45:34.590Z"
   },
   "tag": "2026-12-15",
-  "erzeugt": "2026-12-15T22:59:00.000Z",
+  "erzeugt": "2026-10-14T09:45:34.552Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-15.jsonl",
-    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
+    "ecran": null,
     "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
   "klassen": {
@@ -21,14 +21,16 @@
     "A": "La logique : le banc diffère de l'oracle (moteur de l'app, ou monde qui ne porte pas ce que l'oracle croit)",
     "B": "L'affichage ou le chemin des tables : le banc égale l'oracle, l'écran lit autre chose",
     "C": "Le serveur : refusé au banc et accepté par la base, ou accepté au banc et refusé par la base",
+    "K": "Le contrôle seul : l'issue et les valeurs sont conformes à l'oracle, et SEUL un contrôle du Gate Sweep tombe",
     "I": "L'outil : la recette n'a pas pu lire, cause nommée",
     "M": "Le monde : il ne porte pas l'objet du geste"
   },
   "summe": {
     "PASS": 0,
-    "A": 30,
+    "A": 29,
     "B": 0,
     "C": 0,
+    "K": 1,
     "I": 0,
     "M": 43,
     "OFFEN": 44
@@ -1711,9 +1713,9 @@
     },
     {
       "id": "2026-12-15|projektmanager|aushang|B08#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-31\",\"text\":\"Urlaubsanträ → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-31\",\"text\":\"Urlaubsanträ)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT, DOUBLE CLICK",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -1738,7 +1740,11 @@
             "soll": "Team B08"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT",
+        "DOUBLE CLICK"
+      ]
     },
     {
       "id": "2026-12-15|k10-unterkunft-showroom#deckung",
