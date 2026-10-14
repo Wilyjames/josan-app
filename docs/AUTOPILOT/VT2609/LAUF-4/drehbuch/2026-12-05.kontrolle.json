@@ -256,7 +256,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/modules/chat/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -290,9 +291,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/chat/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "le fil figure une seule fois dans state:chatindex (écriture du premier onglet) et une seule ligne chatindex_repariert ; l'écriture d'index du second onglet, refusée en Kollision, est avalée par chatIndexEintragen (l.129-132) et la porte rend quand même sa liste, car les candidats se calculent sans l'index ; le passage suivant répare ce qui manquerait encore"
     }
@@ -610,7 +612,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
      {
       "was": "état final",
@@ -644,9 +647,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
      "endzustand": "le fil est archivé une seule fois, par Sabine Krug (archiviertVon et archivGrund du premier onglet) ; la reprise du second onglet relit le fil frais, voit archiviertAm et rend { schon: true } sans écraser ; une seule ligne faden_archiviert"
     }
@@ -955,7 +959,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -991,9 +996,10 @@
      "motif": "Diese Maßnahme ist bereits als erledigt gemeldet.",
      "quelle": "src/lib/audit/nichtkonformitaeten.js:106",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "le registre ne porte qu'une déclaration (celle du premier onglet) ; le rejeu du second après la collision trouve gemeldetAm déjà posé et refuse"
     }
@@ -1067,7 +1073,7 @@
     "ankerVorschlag": [
      "master-schreibrecht-case"
     ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    }
   },
   {
@@ -1213,7 +1219,7 @@
     "ankerVorschlag": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -1368,7 +1374,7 @@
     "ankerVorschlag": [
      "einsatzleiter-plan-kasten-dupliquer"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.bloeckeVerschieben : ansicht « plan », chemin « Wochenplan › Kasten dupliquer » ; ancre non trouvée dans le code : « einsatzleiter-plan-kasten-dupliquer » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.bloeckeVerschieben : ansicht « plan », chemin « Wochenplan › Kasten dupliquer » ; ancre non trouvée dans le code : « einsatzleiter-plan-kasten-dupliquer » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-plan-kasten-dupliquer"
@@ -1447,7 +1453,7 @@
     "ankerVorschlag": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -1528,7 +1534,7 @@
     "ankerVorschlag": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -1609,7 +1615,7 @@
     "ankerVorschlag": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -1771,7 +1777,7 @@
     "ankerVorschlag": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
@@ -1827,7 +1833,7 @@
     "ankerVorschlag": [
      "master-schreibrecht-case"
     ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "nach": [
     "2026-12-05|lohn|recht-entzogen|chatRepository.abteilungPosteingang#kontrolle",
@@ -2449,7 +2455,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
      {
       "was": "état final",
@@ -2483,9 +2490,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
      "endzustand": "le fil est rouvert une seule fois, par Sabine Krug ; la réouverture automatique du second onglet (l'homme réécrit) relit le fil frais, ne trouve plus archiviertAm et rend { schon: true } ; son message n'est pas perdu, une seule ligne faden_wieder_geoeffnet"
     }
@@ -2697,7 +2705,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -2733,9 +2742,10 @@
      "motif": "Diese Maßnahme ist bereits zurückgezogen.",
      "quelle": "src/lib/audit/nichtkonformitaeten.js:97",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "la mesure n'est retirée qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve zurueckgezogenAm déjà posé et refuse"
     }

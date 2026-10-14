@@ -190,7 +190,14 @@ describe("KONF2 · S07 — la cloche du Stundenzettel est la DERNIÈRE ligne du 
   });
 
   it("⑪ la cloche de la vue empruntée est bien celle de CET homme, et n'accuse pas sa lecture", () => {
-    expect(SRC_APP).toContain("<NotificationBell who={{art:\"ma\",id:me.id}}");
+    // 14.10.2026 (n°487 suite) : la cloche porte AUSSI kontoId, pour les avis
+    // konto:<uuid>. Elle lit toujours me.id, la fiche de CET homme ; et la vue
+    // empruntée ne lui passe AUCUN kontoId (défaut null) : les avis personnels
+    // de la Disposition qui regarde n'entrent pas dans la cloche d'un autre.
+    expect(SRC_APP).toContain("<NotificationBell who={{art:\"ma\",id:me.id,kontoId}}");
+    const emprunt = SRC_APP.split("\n").find((l) => l.includes("<MA {...shared} name={viewAsMa} viewAs")) || "";
+    expect(emprunt, "la ligne de la vue empruntée existe").not.toBe("");
+    expect(emprunt, "la vue empruntée ne passe pas de kontoId").not.toContain("kontoId");
     expect(SRC_APP).toContain("quittiert={maAnsichtLesequittung(viewAs).quittiert}");
   });
 

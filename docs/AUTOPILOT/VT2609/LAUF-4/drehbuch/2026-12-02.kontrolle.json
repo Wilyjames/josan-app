@@ -153,7 +153,7 @@
     "ankerVorschlag": [
      "kette.schritt-bestaetigung_anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    }
   },
   {
@@ -230,7 +230,7 @@
     "ankerVorschlag": [
      "kette.schritt-bestaetigung_anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle"
@@ -264,8 +264,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:ketten",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/ketten/repository.js:734"
      },
      {
       "was": "état final",
@@ -299,9 +300,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:ketten",
+      "clefQuelle": "src/lib/ketten/repository.js:734"
      },
      "endzustand": "sSeriell rejoue l'écriture du second onglet sur l'état frais : la freigabe de bestaetigung_anfordern porte désormais Marco Lenz (rang supérieur) ; celle de Marek Wolf reste au Verlauf mais n'est plus celle que le dossier porte"
     }
@@ -322,7 +324,7 @@
     "ankerVorschlag": [
      "kette.schritt-bestaetigung_anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle"
@@ -485,7 +487,7 @@
     "ankerVorschlag": [
      "kette.schritt-bestaetigung_anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    }
   },
   {
@@ -566,7 +568,7 @@
     "ankerVorschlag": [
      "kette.schritt-bestaetigung_anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle"
@@ -600,8 +602,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:ketten",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/ketten/repository.js:856"
      },
      {
       "was": "état final",
@@ -637,9 +640,10 @@
      "motif": "Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt.",
      "quelle": "src/lib/ketten/kette.js:100",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:ketten",
+      "clefQuelle": "src/lib/ketten/repository.js:856"
      },
      "endzustand": "le dossier garde le résultat erledigt du premier onglet jusqu'à ce que sSeriell rejoue l'écriture du second sur l'état frais ; ce rejeu trouve l'étape déjà erledigt et la bascule en blockiert avec schon_erledigt, le résultat du premier onglet est alors effacé par celui du second, qui n'est qu'un refus"
     }
@@ -660,7 +664,7 @@
     "ankerVorschlag": [
      "kette.schritt-bestaetigung_anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle"
@@ -915,7 +919,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/lib/ketten/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -949,9 +954,10 @@
      "motif": "Dieser Schritt ist bereits erledigt: er wird nicht zweimal ausgeführt.",
      "quelle": "src/lib/ketten/kette.js:100",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/ketten/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "le dossier garde le seul résultat erledigt du premier onglet ; le rejeu du second sur l'état frais est refusé par schrittWiederholbar avant toute écriture, rien n'est perdu ni écrasé"
     }
@@ -1225,7 +1231,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/lib/ketten/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -1259,9 +1266,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/ketten/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "rejoué sur l'état frais après la collision, le second onglet repose sa propre freigabe sur plan_ersetzen (rang supérieur, Bettina Rau) ; celle de Marek Wolf reste au Verlauf mais n'est plus celle que porte le dossier"
     }
@@ -1444,7 +1452,7 @@
     "ankerVorschlag": [
      "kette.kandidat-1"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.vorbereiten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.kandidat-1 » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.vorbereiten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.kandidat-1 » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    }
   },
   {
@@ -1529,7 +1537,7 @@
     "ankerVorschlag": [
      "kette.kandidat-1"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.vorbereiten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.kandidat-1 » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.vorbereiten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.kandidat-1 » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.vorbereiten#kontrolle"
@@ -1571,8 +1579,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:ketten",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/ketten/repository.js:680"
      },
      {
       "was": "état final",
@@ -1606,9 +1615,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:ketten",
+      "clefQuelle": "src/lib/ketten/repository.js:680"
      },
      "endzustand": "le contexte porte le remplaçant du second onglet (Camille Perrin) : sSeriell rejoue l'écriture du second onglet sur l'état frais après la collision, et comme aucune étape n'est encore partie, le dossier accepte le nouveau choix, celui du premier onglet (Emre Kaya) ne tient plus"
     }
@@ -1629,7 +1639,7 @@
     "ankerVorschlag": [
      "kette.kandidat-1"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.vorbereiten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.kandidat-1 » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.vorbereiten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.kandidat-1 » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.vorbereiten#kontrolle"
@@ -1915,7 +1925,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -1949,9 +1960,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "sSeriell (seriellesRepository) rejoue l'écriture du second onglet sur le registre relu ; sans garde propre à bewerten, le second onglet REMPLACE l'évaluation du premier (hoch au lieu de mittel) sans refus, la dernière écriture gagne"
     }
@@ -2281,8 +2293,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:nichtkonformitaeten",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/audit/nichtkonformitaeten.js:480"
      },
      {
       "was": "état final",
@@ -2318,9 +2331,10 @@
      "motif": "Dieselbe Nichtkonformität ist für dieses Objekt schon offen: sie wird nicht ein zweites Mal erfasst.",
      "quelle": "src/lib/audit/nichtkonformitaeten.js:96",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:nichtkonformitaeten",
+      "clefQuelle": "src/lib/audit/nichtkonformitaeten.js:480"
      },
      "endzustand": "une seule non-conformité ouverte pour ce fait ; le rejeu du second onglet après la collision (seriellesRepository) retrouve le jumeau déjà inscrit par le premier et refuse"
     }
@@ -2621,8 +2635,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:nichtkonformitaeten",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/audit/nichtkonformitaeten.js:480"
      },
      {
       "was": "état final",
@@ -2656,9 +2671,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:nichtkonformitaeten",
+      "clefQuelle": "src/lib/audit/nichtkonformitaeten.js:480"
      },
      "endzustand": "le second onglet, rejoué sur l'état frais, REMPLACE le texte du premier sans refus, sofortmassnahme ne garde que la dernière écriture"
     }
@@ -2732,7 +2748,7 @@
     "ankerVorschlag": [
      "master-schreibrecht-case"
     ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    }
   },
   {
@@ -2880,7 +2896,7 @@
     "ankerVorschlag": [
      "kette.schritt-bestaetigung_anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
@@ -2964,7 +2980,7 @@
     "ankerVorschlag": [
      "kette.schritt-bestaetigung_anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
@@ -3117,7 +3133,7 @@
     "ankerVorschlag": [
      "kette.schritt-bestaetigung_anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittZurueckziehen : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittZurueckziehen : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
@@ -3282,7 +3298,7 @@
     "ankerVorschlag": [
      "kette.kandidat-1"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.vorbereiten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.kandidat-1 » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.vorbereiten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.kandidat-1 » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
@@ -3335,7 +3351,7 @@
     "ankerVorschlag": [
      "master-schreibrecht-case"
     ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "nach": [
     "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.abbrechen#kontrolle",
@@ -3672,8 +3688,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:ketten",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/ketten/repository.js:972"
      },
      {
       "was": "état final",
@@ -3707,9 +3724,10 @@
      "motif": "Diese Kette ist schon abgebrochen.",
      "quelle": "src/lib/ketten/repository.js:212",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:ketten",
+      "clefQuelle": "src/lib/ketten/repository.js:972"
      },
      "endzustand": "le dossier n'est abandonné qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve abgebrochen déjà posé et refuse"
     }
@@ -3803,7 +3821,7 @@
     "ankerVorschlag": [
      "kette.schritt-bestaetigung_anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittZurueckziehen : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittZurueckziehen : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    }
   },
   {
@@ -3970,7 +3988,7 @@
     "ankerVorschlag": [
      "kette.schritt-bestaetigung_anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittZurueckziehen : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittZurueckziehen : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle",
@@ -4052,7 +4070,7 @@
     "ankerVorschlag": [
      "kette.schritt-bestaetigung_anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittZurueckziehen : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittZurueckziehen : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.schrittZurueckziehen#kontrolle"
@@ -4087,8 +4105,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:ketten",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/ketten/repository.js:949"
      },
      {
       "was": "état final",
@@ -4124,9 +4143,10 @@
      "motif": "Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen.",
      "quelle": "src/lib/ketten/kette.js:102",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:ketten",
+      "clefQuelle": "src/lib/ketten/repository.js:949"
      },
      "endzustand": "le dossier porte une seule marque de retrait (celle du premier onglet) ; le rejeu du second après la collision trouve l'étape déjà zu_genehmigen et refuse"
     }
@@ -4147,7 +4167,7 @@
     "ankerVorschlag": [
      "kette.schritt-bestaetigung_anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittZurueckziehen : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittZurueckziehen : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.schrittZurueckziehen#kontrolle"
@@ -4325,8 +4345,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:antraege",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/zeitbefund/repository.js:984"
      },
      {
       "was": "état final",
@@ -4362,9 +4383,10 @@
      "motif": "Diesen Abwesenheits-Eintrag des Büros gibt es nicht",
      "quelle": "src/modules/zeitbefund/repository.js:1082",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:antraege",
+      "clefQuelle": "src/modules/zeitbefund/repository.js:984"
      },
      "endzustand": "le premier onglet retire l'Antrag et les provenances des jours couverts ; le second, rejoué sur l'état frais après la collision, ne retrouve plus l'Antrag et échoue, l'absence reste retirée une seule fois, rien n'est perdu ni dupliqué"
     }
@@ -4465,7 +4487,7 @@
     "ankerVorschlag": [
      "kette.schritt-bestaetigung_anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est dans aucun des trois relevés du code (2330 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle"

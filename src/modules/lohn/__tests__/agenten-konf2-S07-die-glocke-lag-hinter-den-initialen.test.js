@@ -159,7 +159,9 @@ describe("KONF2 · S07 — l'écran : le groupe mène bien à la cloche de cet h
 
   it("⑧ la vue empruntée monte la cloche PERSONNELLE du salarié regardé", () => {
     expect(APP).toMatch(/const me=maByName\(data\.stammdaten,name\)/);
-    expect(APP).toMatch(/\{me&&<NotificationBell who=\{\{art:"ma",id:me\.id\}\}/);
+    // 14.10.2026 (n°487 suite) : kontoId s'ajoute pour les avis konto:<uuid> ;
+    // la cloche lit toujours me.id, et la vue empruntée ne passe aucun kontoId.
+    expect(APP).toMatch(/\{me&&<NotificationBell who=\{\{art:"ma",id:me\.id,kontoId\}\}/);
     // n°302 : on regarde, on n'accuse pas réception à sa place.
     expect(APP).toMatch(/quittiert=\{maAnsichtLesequittung\(viewAs\)\.quittiert\}/);
   });

@@ -7,6 +7,32 @@ dans le dépôt, les fenêtres se joignent par leur NOM D'AFFICHAGE depuis tout
 compte, et ce document donne le stand exact et tous les outils.
 
 ## LE STAND (au moment de cette écriture — REDATE TOUT à ton premier fetch)
+- MISE À JOUR DU 14.10 AU MATIN (trains 57 à 61, tenus par la session de
+  coordination `session_016aj3Kdo5b6Lyws9y8k2Y6a`, compte de Wilfrid) :
+  ① LES TRENTE FENÊTRES SONT SUR UN AUTRE COMPTE. Depuis ce compte, leurs
+  identifiants répondent « not found » : on ne les voit ni ne leur écrit. Leur
+  état se lit par leurs branches (`TABLEAU/<lot>.md`). Aucune n'a écrit de ligne
+  d'état après le 13.10 13 h 12 ; presque toutes sont RENDUES et attendent une
+  suite. ② K4 ET K2 RECRÉÉES SUR CE COMPTE, sur l'ordre de Wilfrid (Opus 5,
+  clause 548), chacune sur une branche NEUVE pour ne jamais écrire sur celle de
+  l'ancienne : K4 = `session_01VDSMYwbVC43BisvK4RS9Bk` → `lauf4-k4-reprise`
+  (rendu déclaré, les six pièces) ; K2 = `session_018d8Zvsh8rbaLXYNSqSts1A` →
+  `lauf4-k2-reprise` (instruments, puis rejeu UNIQUE sur la tête fusionnée).
+  L'ancienne course de K2 sur `1b082ede4` est tenue pour MORTE. Les deux restent
+  HORS TRAINS jusqu'à leur rendu. Puis, toujours sur l'ordre de Wilfrid :
+  K7 = `session_01D8bFZCE2U7M2tJyBBWMXK2` → `lauf4-k7-reprise` (les 163 noms
+  de lecteur, en TABLE DE PROPOSITIONS À SIGNER, rien d'appliqué) ;
+  CET = `session_01KBPDPaVYmrB2zDsCjsdnLi` → `lauf4-cet-reprise` (seule
+  écrivaine du catalogue : LOTS.md à jour, les 5 restes de S2, le groupe VI,
+  le paquet II/III/I prêt pour le rendu de K4) ; ANCRES D'APP =
+  `session_01EjVon9i1fpGfvhBRvzBdSM` → `lauf4-ancres-app` (le groupe IV : les
+  ancres que l'app n'a pas, les 40 portes à seul obstacle d'abord ; livre par
+  PAQUETS verts, qui se posent au fil des trains). AUCUN producteur de
+  gabarits relancé : aucune des 383 portes n'est produisible avant la levée
+  de son prérequis (PLAN-COMBLEMENT.md). Les fenêtres Sonnet S1, S3–S7
+  restent à la main de Wilfrid. ③ LE RÉSEAU EST OUVERT (14.10) :
+  `cdn.sheetjs.com` répond, la vraie `xlsx` est installée, la SUITE COMPLÈTE se
+  joue enfin ici (après `npm run build`). ④ Clause 549 posée (« ⇄ Übertragen »).
 - Tête : voir `origin/v2-socle` (56 trains posés ; dernier connu ici :
   train 56, `3ec678094`). Thermomètre joubar, en TRIPLET : 3 828/7 281 =
   52,6 %, socle 5fbbb8f74, `node scripts/v10/lauf4/joubar.mjs` — rejoue

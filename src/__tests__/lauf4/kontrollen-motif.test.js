@@ -22,22 +22,10 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { motifPasst } from "../../../scripts/v10/lauf4/banc/ergebnis.mjs";
-import * as GEN from "../../../scripts/v10/lauf4/kontrollen.mjs";
+import { erzeugeKontrollen, kollisionMotif, KOLLISION_GABARIT } from "../../../scripts/v10/lauf4/kontrollen.mjs";
 
 /** Ce que LE juge de cet arbre fait d'une accolade : joker, ou texte littéral. */
 const GABARIT_EST_JOKER = motifPasst("Kollision: {key}", "Kollision: state:material");
-
-//  13.10.2026 — CE BANC VOYAGE AVEC SA SPEC. `scripts/v10/lauf4/kontrollen.mjs`
-//  a un propriétaire unique, K4, et la règle du motif de collision lui est
-//  rendue en patch (RAPPORTS/K7-SPEC-KONTROLLEN-MOTIF.md). Le générateur de
-//  CET arbre ne la porte donc pas. Les deux tests de la règle se LISENT du
-//  générateur : ils s'exécutent là où la règle est posée, et se déclarent
-//  sautés là où elle ne l'est pas, au lieu de rougir chez son livreur ou de
-//  se taire chez son destinataire. L'invariant, lui, vaut des deux côtés.
-const { erzeugeKontrollen } = GEN;
-const REGEL_DA = typeof GEN.kollisionMotif === "function" && typeof GEN.KOLLISION_GABARIT === "string";
-const kollisionMotif = GEN.kollisionMotif || (() => null);
-const KOLLISION_GABARIT = GEN.KOLLISION_GABARIT || "Kollision: {key}";
 
 describe("LAUF 4 · K7 · le contrat du motif de refus", () => {
   it("① un attendu vide accepte TOUT : c'est pourquoi un refus sans motif est aveugle", () => {
@@ -47,7 +35,7 @@ describe("LAUF 4 · K7 · le contrat du motif de refus", () => {
     }
   });
 
-  it.skipIf(!REGEL_DA)("② la clef mesurée est acceptée par le juge, et elle discrimine (la règle est chez K4)", () => {
+  it("② la clef mesurée est acceptée par le juge, et elle discrimine", () => {
     const m = kollisionMotif("state:material");
     expect(m).toBe("Kollision: state:material");
     expect(motifPasst(m, "Kollision: state:material")).toBe(true);
@@ -56,7 +44,7 @@ describe("LAUF 4 · K7 · le contrat du motif de refus", () => {
     expect(motifPasst(m, "Kollision: state:mitarbeiter")).toBe(false);
   });
 
-  it.skipIf(!REGEL_DA)("③ le gabarit survit à l'absence de clef, et ce que vaut le gabarit se LIT du juge (la règle est chez K4)", () => {
+  it("③ le gabarit survit à l'absence de clef, et ce que vaut le gabarit se LIT du juge", () => {
     // La règle : sans clef lisible, on garde le gabarit. Jamais null.
     expect(kollisionMotif(null)).toBe(KOLLISION_GABARIT);
     expect(kollisionMotif(undefined)).toBe(KOLLISION_GABARIT);
@@ -93,7 +81,7 @@ describe("LAUF 4 · K7 · le contrat du motif de refus", () => {
     expect(okAvecMotif.map((g) => g.id)).toEqual([]);
   });
 
-  it.skipIf(!REGEL_DA)("⑤ aucune phrase de collision ne reste à l'état de gabarit quand la clef se lit (la règle est chez K4)", () => {
+  it("⑤ aucune phrase de collision ne reste à l'état de gabarit quand la clef se lit", () => {
     const { tage } = erzeugeKontrollen();
     const gesten = Object.values(tage).flat();
     const kollisionen = gesten.filter((g) => {

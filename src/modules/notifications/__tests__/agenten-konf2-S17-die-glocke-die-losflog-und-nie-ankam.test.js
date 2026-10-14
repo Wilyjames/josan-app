@@ -272,8 +272,9 @@ describe("KONF2 · S17 · SONDE — ce que ce banc élimine pour la main suivant
       .toContain("<MA {...shared} name={viewAsMa} viewAs");
     expect(APP, "et la vue MA résout ce nom par maByName, comme la porte")
       .toContain("const me=maByName(data.stammdaten,name);");
+    // 14.10.2026 (n°487 suite) : kontoId s'ajoute à côté, l'id lu reste me.id.
     expect(APP, "la cloche lue est donc celle de CET id")
-      .toContain('<NotificationBell who={{art:"ma",id:me.id}}');
+      .toContain('<NotificationBell who={{art:"ma",id:me.id,kontoId}}');
     expect(APP, "et la porte adresse par la même résolution")
       .toContain("(name)=>maByName(data.stammdaten,name)?.id");
     // …et la preuve par les modules, sur le sol exact du mesureur.

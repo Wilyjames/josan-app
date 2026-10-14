@@ -3289,7 +3289,7 @@ export default function App({account,onSignOut}={}){
       onExport={async()=>{const {exportWorkbook}=await import("../lib/excel.js");exportWorkbook(data);toast(tt("Excel exportiert"));}} onImport={()=>fileRef.current.click()}
       onViewAsMa={setViewAsMa}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
-    {screen==="ma"&&data&&<MA {...shared} name={session.name}
+    {screen==="ma"&&data&&<MA {...shared} name={session.name} kontoId={(account&&account.id)||null}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}
       onProfilwahl={(account&&account.role==="disposition"&&eigeneFiche)?zurProfilwahl:null}/>}
     <input ref={fileRef} type="file" accept=".xlsx" style={{display:"none"}}
@@ -8267,7 +8267,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // suivante) repart s'il est encore le dernier : aucun index ne glisse.
       updateWeek(e.wi,w=>{if(e.neu&&!e.vorher){if(w.blocks.length-1===e.bi)w.blocks.pop();else w.blocks[e.bi]=emptyBlock();}
         else w.blocks[e.bi]=JSON.parse(JSON.stringify(e.vorher));});
-      logEreignis({domaene:"plan",aktion:"tag_duplizieren_zurueck",ref:(data.weeks[e.wi]||{}).tag,details:{block:e.bi}}).catch(()=>{});}
+      logEreignis({domaene:"plan",aktion:u.was==="ueb"?"aenderung_uebertragen_zurueck":"tag_duplizieren_zurueck",ref:(data.weeks[e.wi]||{}).tag,details:{block:e.bi}}).catch(()=>{});}
     setDupZurueck(null);toast(u.was==="ueb"?tt("Übertragung zurückgenommen"):tt("Duplizierung zurückgenommen"),"ok");};
   // Wortlaut 400 : « ＋ Früh », « ＋ Nacht », « Rund um die Uhr » ouvrent la
   // MÊME feuille, avec la Schicht demandée déjà cochée ; rien ne s'écrit avant OK.
@@ -11903,9 +11903,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               <button type="button" className={"pa2-chip"+(bg.zuletzt.length&&bg.zuletzt.every(p=>gewaehlt.has(p))&&n===bg.zuletzt.length?" pa2-chip-an":"")}
                 disabled={!bg.zuletzt.length} title={bg.zuletzt.length?undefined:tt("In dieser Sitzung wurde an diesem Tag noch nichts geändert.")}
                 onClick={()=>setPosten(bg.zuletzt)}>✎ {tt("Zuletzt geändert")} ({bg.zuletzt.length})</button>
-              <button type="button" className="pa2-chip" disabled={!unterschiede.length} onClick={()=>setPosten(unterschiede)}>≠ {tt("Nur Unterschiede")} ({unterschiede.length})</button>
+              <button type="button" className="pa2-chip" disabled={!unterschiede.length} title={!unterschiede.length?tt("Keine Unterschiede: die gewählten Tage haben das schon."):""} onClick={()=>setPosten(unterschiede)}>≠ {tt("Nur Unterschiede")} ({unterschiede.length})</button>
               <button type="button" className="pa2-chip" onClick={()=>setPosten(alle)}>{tt("Alles")}</button>
-              <button type="button" className="pa2-chip" disabled={!n} onClick={()=>setPosten([])}>{tt("Nichts")}</button>
+              <button type="button" className="pa2-chip" disabled={!n} title={!n?tt("Es ist noch nichts angehakt."):""} onClick={()=>setPosten([])}>{tt("Nichts")}</button>
             </div>
             {gruppen.map(([k,l,liste])=>{if(!liste.length)return null;
               const gesperrt=k==="material"&&!kannMaterial;
@@ -11931,7 +11931,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               {[["alle","Alle anderen Tage"],["danach","Nur die Tage danach"],["davor","Nur die Tage davor"],["werktage","Nur Werktage"]].map(([k,l])=>{
                 const zs=uebZielTage(b,bg.von,k).filter(d=>!monatUrteil(d));
                 const an=zs.length>0&&zs.length===m&&zs.every(d=>bg.ziele.includes(d));
-                return<button key={k} type="button" className={"pa2-chip"+(an?" pa2-chip-an":"")} disabled={!zs.length} onClick={()=>setZiele(zs)}>{tt(l)}</button>;})}
+                return<button key={k} type="button" className={"pa2-chip"+(an?" pa2-chip-an":"")} disabled={!zs.length} title={!zs.length?tt("Keine geplanten Tage in dieser Auswahl."):""} onClick={()=>setZiele(zs)}>{tt(l)}</button>;})}
             </div>
             <div className="dup-tage">
               {[0,1,2,3,4,5,6].filter(d=>d!==bg.von).map(d=>{const geplant=planbar.includes(d);const gr=geplant?monatUrteil(d):"";
@@ -19433,7 +19433,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
   durchfuehrung=null,conf2=null,
   // 13.10.2026 — la double casquette : retour à l'écran de choix du profil
   // depuis sa vue salarié (null pour un vrai compte Mitarbeiter).
-  onProfilwahl=null}){
+  onProfilwahl=null,kontoId=null}){ // n°487 : kontoId = profiles.id, pour les avis konto:<uuid> (null en vue EMPRUNTÉE : ils sont personnels)
   // 30.09.2026 · D5 (clause 219, section 5, écran 16) — LA SAKRA-MAPPE DEVIENT
   // L'ACCUEIL DU JOUR. L'onglet « Plan » ne disparaît pas et ne change pas de
   // nom (menus sacrés, n°60) : il reste à sa place, juste à côté. Ce qui
@@ -19734,7 +19734,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
             (`roles.js#maAnsichtLesequittung`). Les actes de la cloche —
             Bestätigen/Ablehnen — ne sont PAS touchés : leur droit est une
             question ouverte, la quittance de lecture n'en est pas une. */}
-        {me&&<NotificationBell who={{art:"ma",id:me.id}} toast={toast}
+        {me&&<NotificationBell who={{art:"ma",id:me.id,kontoId}} toast={toast}
           quittiert={maAnsichtLesequittung(viewAs).quittiert}
           // Audit 23.07 : Bestätigen/Ablehnen dans la cloche écrit la VRAIE
           // Bestätigung (même chemin que le tri-état du Plan) — fini la notif

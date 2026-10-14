@@ -2,6 +2,11 @@
 export default {
   "fr": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Keine Unterschiede: die gewählten Tage haben das schon.": "Aucune différence : les jours choisis l'ont déjà.",
+    "Es ist noch nichts angehakt.": "Rien n'est encore coché.",
+    "Keine geplanten Tage in dieser Auswahl.": "Aucun jour planifié dans cette sélection.",
+    "Änderung übertragen": "Modification transférée",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Übertragen": "Transférer",
     "Änderungen übertragen": "Transférer les modifications",
     "Änderung übertragen.": "Modification transférée.",
@@ -13644,6 +13649,11 @@ export default {
   },
   "en": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Keine Unterschiede: die gewählten Tage haben das schon.": "No differences: the chosen days already have it.",
+    "Es ist noch nichts angehakt.": "Nothing is ticked yet.",
+    "Keine geplanten Tage in dieser Auswahl.": "No planned days in this selection.",
+    "Änderung übertragen": "Change transferred",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Übertragen": "Transfer",
     "Änderungen übertragen": "Transfer changes",
     "Änderung übertragen.": "Change transferred.",
@@ -27265,6 +27275,11 @@ export default {
   },
   "tr": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Keine Unterschiede: die gewählten Tage haben das schon.": "Fark yok: seçilen günlerde bu zaten var.",
+    "Es ist noch nichts angehakt.": "Henüz hiçbir şey işaretlenmedi.",
+    "Keine geplanten Tage in dieser Auswahl.": "Bu seçimde planlanmış gün yok.",
+    "Änderung übertragen": "Değişiklik aktarıldı",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Übertragen": "Aktar",
     "Änderungen übertragen": "Değişiklikleri aktar",
     "Änderung übertragen.": "Değişiklik aktarıldı.",
@@ -40885,6 +40900,11 @@ export default {
     "(der Beweis nennt es nicht)": "(kanıt bunu söylemiyor)",
   },
   "pl": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Keine Unterschiede: die gewählten Tage haben das schon.": "Brak różnic: wybrane dni już to mają.",
+    "Es ist noch nichts angehakt.": "Żadna zmiana nie jest jeszcze zaznaczona.",
+    "Keine geplanten Tage in dieser Auswahl.": "W tym wyborze nie ma żadnego zaplanowanego dnia.",
+    "Änderung übertragen": "Zmiana przeniesiona",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Übertragen": "Przenieś",
     "Änderungen übertragen": "Przenieś zmiany",
@@ -54512,6 +54532,11 @@ export default {
     "(der Beweis nennt es nicht)": "(dowód tego nie podaje)",
   },
   "ro": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Keine Unterschiede: die gewählten Tage haben das schon.": "Nicio diferență: zilele alese au deja asta.",
+    "Es ist noch nichts angehakt.": "Încă nu este nimic bifat.",
+    "Keine geplanten Tage in dieser Auswahl.": "Nicio zi planificată în această selecție.",
+    "Änderung übertragen": "Modificare transferată",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Übertragen": "Transferă",
     "Änderungen übertragen": "Transferă modificările",

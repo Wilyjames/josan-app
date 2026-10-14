@@ -110,6 +110,64 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
   return treffer;
 }
 
+// 14.10.2026 — QUATRIÈME FAÇON, ET C'EST LE REGISTRE SIGNÉ QUI LA NOMME.
+//  `ankerPruefen` filtrait les cibles du registre du LAUF 3 sur le relevé du
+//  code. Le relevé ne porte que des valeurs de `data-anker`/`data-testid` ; le
+//  LAUF 3 a pourtant signé une cible d'une AUTRE forme — `"lohn-monat":
+//  ["classe .lm-det"]` — que ce filtre jetait, pour rendre ensuite « ni tranché
+//  par ANKER-RESOLUTION-LAUF3.json » d'un nom que le registre TRANCHE. Une
+//  décision signée annulée en silence par l'instrument qui la cite.
+//  La garde que le filtre portait reste entière : une cible disparue du code
+//  doit tomber. On ne la retire donc pas, on la joue DANS LA NOTATION DE LA
+//  CIBLE, qui dit elle-même où regarder : `classe .X` se lit sur les
+//  `className` de `src`, `attribut [data-x]` sur les attributs. Ce qui ne se
+//  vérifie pas retombe en proposition, comme avant. Rien n'est deviné : seul un
+//  nom DÉJÀ TRANCHÉ PAR UNE SIGNATURE passe par ici, et il passe seulement si
+//  l'endroit qu'il nomme existe encore.
+const RE_KLASSE_ZIEL = /^(?:classe|klasse)\s+\.([A-Za-z][\w-]*)$/;
+const RE_ATTRIBUT_ZIEL = /^attribut\s+\[(data-[a-z0-9-]+)\]$/;
+const maskieren = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Le premier `fichier:ligne` de `src` dont la ligne satisfait `pruefer`. */
+function imQuelltext(pruefer, wurzel = join(RACINE, "src")) {
+  let treffer = null;
+  const gehe = (d) => {
+    if (treffer) return;
+    for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      if (treffer) return;
+      const p = join(d, e.name);
+      if (e.isDirectory()) { if (!UEBERSPRINGEN.has(e.name)) gehe(p); continue; }
+      if (!/\.(jsx?|tsx?)$/.test(e.name)) continue;
+      const zeilen = readFileSync(p, "utf8").split("\n");
+      const kurz = (p.startsWith(RACINE) ? p.slice(RACINE.length + 1) : p).split("\\").join("/");
+      for (let i = 0; i < zeilen.length; i++) if (pruefer(zeilen[i])) { treffer = `${kurz}:${i + 1}`; return; }
+    }
+  };
+  if (existsSync(wurzel)) gehe(wurzel);
+  return treffer;
+}
+
+/**
+ * Une cible signée qui n'est pas une valeur de `data-anker`, vérifiée dans la
+ * notation qu'elle porte. Rend `{ ort, wie }` ou `null` si l'endroit a disparu.
+ */
+export function sonderZiel(ziel, wurzel = join(RACINE, "src")) {
+  const z = String(ziel == null ? "" : ziel).trim();
+  const k = RE_KLASSE_ZIEL.exec(z);
+  if (k) {
+    const re = new RegExp(`className=(?:"|'|\\{\\s*"|\\{\`)[^"'\`]*\\b${maskieren(k[1])}\\b`);
+    const ort = imQuelltext((l) => re.test(l), wurzel);
+    return ort ? { ort, wie: "klasse" } : null;
+  }
+  const a = RE_ATTRIBUT_ZIEL.exec(z);
+  if (a) {
+    const re = new RegExp(`\\b${maskieren(a[1])}=`);
+    const ort = imQuelltext((l) => re.test(l), wurzel);
+    return ort ? { ort, wie: "eigenes-attribut" } : null;
+  }
+  return null;
+}
+
 let REGISTER = null;
 /** Le registre signé du LAUF 3 : nom de fiche -> ancres du code. */
 export function ankerRegister(datei = join(RACINE, "docs", "AUTOPILOT", "VT2609", "ANKER-RESOLUTION-LAUF3.json")) {
@@ -137,8 +195,15 @@ export function ankerPruefen(name, { code = null, register = null } = {}) {
     return { anker: [n], quelle: C.get(n), ...(wie && wie !== "attribut" ? { wie } : {}) };
   }
   const R = register || ankerRegister();
-  const gelenkt = (R[n] || []).filter((x) => C.has(x));
+  const ziele = R[n] || [];
+  const gelenkt = ziele.filter((x) => C.has(x));
   if (gelenkt.length) return { anker: gelenkt, quelle: C.get(gelenkt[0]), aus: n };
+  // Une cible signée d'une autre forme (`classe .X`, `attribut [data-x]`), lue
+  // à l'endroit que sa notation nomme. Elle ne passe que si cet endroit existe.
+  for (const z of ziele) {
+    const s = sonderZiel(z);
+    if (s) return { anker: [z], quelle: s.ort, aus: n, wie: s.wie };
+  }
   // CE QU'IL NE SAIT PAS, IL NE LE DÉCLARE PAS. L'ancien motif concluait « c'est
   // le vocabulaire des fiches » : une conclusion que le relevé ne porte pas.
   // Mesure du 13.10 : une QUATRIÈME façon de poser une ancre existe, une table

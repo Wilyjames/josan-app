@@ -95,7 +95,9 @@ describe("② les lecteurs nomment l'homme qui part", () => {
     // Quatre gestes copient des personnes : la copie de semaine, la duplication
     // d'un Kasten, la duplication d'un jour (Wortlaut 374, lot C), et le
     // dimanche dupliqué vers le lundi de la semaine suivante (concept §5.6).
-    expect((APP.match(/kopieDurchDieTuer\(pd,/g) || []).length).toBe(4);
+    // 14.10.2026 : un CINQUIÈME, le report « ⇄ Übertragen » d'un jour du Kasten
+    // vers les autres (Wortlaut 549) — et il passe lui aussi par la porte.
+    expect((APP.match(/kopieDurchDieTuer\(pd,/g) || []).length).toBe(5);
     expect(APP).not.toContain('forEach(pd=>{pd.abgerechnet="";pd.abMaId="";})');
   });
 });

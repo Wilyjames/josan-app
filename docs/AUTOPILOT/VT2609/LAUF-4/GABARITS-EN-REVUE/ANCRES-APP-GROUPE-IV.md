@@ -1,0 +1,622 @@
+# LE BRIEF DES ANCRES D'APP — groupe IV, 152 portes
+
+Écrit par CET le 14.10.2026, tête `93e776a0f` (train 60). **CE FICHIER EST UN BRIEF, PAS UNE POSE :
+je ne touche pas `src/`.** Il s'adresse à la fenêtre d'ancres d'app qui prendra ce travail, et il lui
+donne les trois choses dont elle a besoin pour ne pas refaire mon relevé : LE FICHIER, L'ÉLÉMENT,
+LE NOM.
+
+**152 portes, 876 fautes, 62 fichiers source.** C'est le plus gros bloc du reste, et le seul qui ne
+se lève ni par une clef de K4 ni par un pas de K9 : il faut toucher des composants.
+
+## LA RÈGLE DU NOM N'EST PAS LA MIENNE, C'EST CELLE DE K16
+
+`docs/AUTOPILOT/VT2609/LAUF-4/K16-ANKER-SCHEMA.md`, en une phrase : **L'ANCRE EST STABLE, L'IDENTITÉ
+EST À CÔTÉ.** L'ancre nomme un CHAMP ou un GESTE ; elle ne porte jamais un indice, un chiffre, une
+date, un nom propre ni un mot traduit. Ce qui désigne l'OBJET vit dans un attribut de donnée voisin.
+Le joueur vise les deux ensemble, et `selektorVon` le sait déjà faire :
+
+    [data-anker="<geste>"][data-<objet>-key="<identité>"]
+
+C'est pour cela que la colonne « Identité à côté » ne propose PAS un `data-…-id` au hasard quand le
+code donne déjà sa clef : React exige une `key` sur toute liste, et `key={box.key}` dit noir sur blanc
+par quoi la maison distingue ses cartes. Inventer une seconde identité à côté de celle qui existe est
+exactement ce que le schéma de K16 interdit.
+
+## LES NUMÉROS DE LIGNE SONT DATÉS, ET JE LE DIS AU LIEU DE LES RECOPIER
+
+PLAN_TAG a eu raison contre K16 sur ce point : **un numéro appartient à un arbre et se périme à chaque
+train**. J'ai donc REDATÉ chacune des citations de mon registre sur la tête d'aujourd'hui — l'outil
+rouvre le fichier à la ligne et rend ce qu'elle porte MAINTENANT. Le résultat est sévère et il faut le
+lire avant le tableau :
+
+- **111 citations montrent encore un élément** : la ligne est bonne, la colonne la cite mot pour mot.
+- **127 citations ne montrent plus d'élément** (marquées ⚠) : la ligne a bougé sous elles. Elles ne
+  sont pas effacées, parce que le FICHIER et la PORTE restent justes ; mais l'élément s'y retrouve par
+  son nom, pas par son rang. **44 % de mes propres citations étaient périmées en un jour** — c'est la
+  quatrième fois en deux jours qu'une de mes notes est démentie par la mesure, et c'est la raison
+  d'être de ce redatage.
+- **49 citations écartées** : elles ne sont pas des demandes d'ancre. Soit elles visent la BOÎTE DE
+  QUESTION partagée de la maison (`src/components/Bestaetigen.jsx`, `.frage-box` / `.frage-voll`) que
+  les recettes visent déjà par sa classe — elle est citée comme ÉTAPE du chemin, jamais comme trou —
+  soit la ligne porte DÉJÀ un `data-anker` ou un `data-testid`. Les laisser aurait envoyé la fenêtre
+  d'ancres poser ce qui est là.
+- **4 portes n'ont aucune citation** dans leur note : elles ne sont pas dans ce tableau, et leur ligne
+  au registre dit ce qu'on sait d'elles.
+
+## CE QUE LA FENÊTRE D'ANCRES DOIT SAVOIR AVANT DE POSER
+
+1. **Une ancre posée ne se mesure pas toute seule.** Le juge d'écran (`pruefen.mjs`) ne sait PAS si une
+   ancre existe dans l'app — il le dit lui-même. Une pose se prouve par un banc qui lit la source,
+   à la discipline de M7, et le chiffre qui bouge est celui du CATALOGUE, après que j'aie écrit le
+   gabarit. **Poser l'ancre ne rend aucun geste jouable ; c'est le gabarit qui le fait, et il est à
+   moi.** Qu'on ne mesure donc pas ce travail au thermomètre : il le fait monter au coup d'après.
+2. **La preuve que ça marche existe déjà** : `rechte.schreibrechtSetzen`, la porte la plus lourde de ce
+   groupe (82 fautes), est tombée le 13.10 parce que l'app a posé `data-anker={"schreibrecht."+b+"."+r}`
+   sur chaque case (`b4c3025db`). Une ancre, six gestes d'un coup.
+3. **Trois endroits où K16 dit de ne rien poser**, et je les répète : les panneaux du Wochenplan
+   (`plan.import-vorschau`, `plan.schicht-detail`, les bogen) n'ont ni croix ni Échap ; `KontrolleVorbereiten`
+   écrit au montage sans clic ; `aufgabe-panel-starten` et `aufgabe-panel-pruefen` écrivent au clic
+   sans champ.
+4. **L'ordre à suivre est celui du tableau** : les fichiers sont triés par POIDS (la somme des fautes
+   des portes qu'ils tiennent), parce qu'un fichier ouvert une fois coûte moins que dix fichiers
+   ouverts une fois chacun — c'est la leçon des six ancres d'`auditMappe` écrites ensemble.
+5. **Le levier le moins cher du groupe, nommé par le plan et toujours vrai** : un SÉLECTEUR DE MOIS À
+   SAUT DIRECT. Aujourd'hui le Lohn-Monat ne se règle que par un pager `‹` / `›` (`LohnBereich.jsx`,
+   deux boutons qui avancent d'un mois). Il tient `lohnRepository.freigeben`, `befundRepository.befundAnlegen`
+   et — mesuré aujourd'hui — `lohnExportRepository.hinterlegen`. Une seule forme répétée, trois portes.
+
+## LE TABLEAU, PAR FICHIER SOURCE
+
+Lecture : « Ligne (au 14.10) » est le rang CE JOUR ; un ⚠ dit que la ligne a bougé et que l'élément se
+retrouve par son nom. « Ancre proposée » suit le schéma de K16 (`<module>.<objet>.<geste>`).
+« Identité à côté » est l'attribut de donnée à poser AVEC l'ancre — quand le code donne déjà sa clef
+React, c'est elle qu'il faut porter, pas une nouvelle.
+
+### `src/legacy/App.jsx` — 15 porte(s), 146 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 2340 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `planungRepository.writeWeekZusammengefuehrt` (7) | `app.planung.write-week-zusammengefuehrt` | `data-planung-id` |
+| 5790 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `sonstigeAntraegeRepository.checkinKorrigieren` (7) | `app.sonstige-antraege.checkin-korrigieren` | `data-sonstige-antraege-id` |
+| 5888 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `lnManagementRepository.dateiLoeschen` (7) | `app.ln-management.datei-loeschen` | `data-ln-management-id` |
+| 5900 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `dateienRepository.fotoVerschieben` (7) | `app.dateien.foto-verschieben` | `data-dateien-id` |
+| 8024 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `unterkunftRepository.tagSetzen` (6) | `app.unterkunft.tag-setzen` | `data-unterkunft-id` |
+| 8405 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `chatRepository.bloeckeVerschieben` (6) | `app.chat.bloecke-verschieben` | `data-chat-id` |
+| 8622 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `distanzRepository.adresseGeaendert` (5) | `app.distanz.adresse-geaendert` | `data-distanz-id` |
+| 9240 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `bestaetigungRepository.zeileEntfernt` (3) | `app.bestaetigung.zeile-entfernt` | `data-bestaetigung-id` |
+| 10524 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `unterkunftRepository.tagSetzen` (6) | `app.unterkunft.tag-setzen` | `data-unterkunft-id` |
+| 10628 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `unterkunftRepository.tagSetzen` (6) | `app.unterkunft.tag-setzen` | `data-unterkunft-id` |
+| 10628 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `unterkunftRepository.tagSetzen` (6) | `app.unterkunft.tag-setzen` | `data-unterkunft-id` |
+| 11825 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `planungRepository.writeWeekZusammengefuehrt` (7) | `app.planung.write-week-zusammengefuehrt` | `data-planung-id` |
+| 11845 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `dateienRepository.fotoVerschieben` (7) | `app.dateien.foto-verschieben` | `data-dateien-id` |
+| 12880 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `verwaltungRepository.urlaubVerbuchen` (5) | `app.verwaltung.urlaub-verbuchen` | `data-verwaltung-id` |
+| 13104 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `verwaltungRepository.urlaubStornieren` (8) | `app.verwaltung.urlaub-stornieren` | `data-verwaltung-id` |
+| 13200 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `verwaltungRepository.urlaubStornieren` (8) | `app.verwaltung.urlaub-stornieren` | `data-verwaltung-id` |
+| 13286 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `verwaltungRepository.urlaubStornieren` (8) | `app.verwaltung.urlaub-stornieren` | `data-verwaltung-id` |
+| 14152 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `lnManagementRepository.akzeptanzZuruecknehmen` (8) | `app.ln-management.akzeptanz-zuruecknehmen` | `data-ln-management-id` |
+| 15233 | `{(st==null)&&<button className="linkbtn" onClick={pruefen}>🌍 {tt("prüfen")}</button>}` | `materialRepository.inventarLoeschen` (6) | `app.material.inventar-loeschen` | `data-material-id` |
+| 15526 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `materialRepository.inventarLoeschen` (6) | `app.material.inventar-loeschen` | `data-material-id` |
+| 18870 | `<span className="pause-lbl">{tt("ab")}</span>` | `verwaltung.dokumentRegelSetzen` (6) | `app.verwaltung.dokument-regel-setzen` | `data-verwaltung-id` |
+| 21066 | `<input ref={lnFileRef} type="file" accept="image/*,application/pdf" style={{display:"none"}} onChange={upLn}/>` | `lnRepository.einreichen` (5) | `app.ln.einreichen` | `data-ln-id` |
+| 21163 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `sonstigeAntraegeRepository.checkinBuchen` (6) | `app.sonstige-antraege.checkin-buchen` | `data-sonstige-antraege-id` |
+
+### `src/modules/ln/components/LnManagementView.jsx` — 10 porte(s), 104 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 502 | `<div key={e.key} className="ln-card" ref={fokus ? fokusRef : null}` | `lnManagementRepository.akzeptanzZuruecknehmen` (8) | `ln.ln-management.akzeptanz-zuruecknehmen` | `data-ln-management-key={e.key} (la clef React de la ligne)` |
+| 502 | `<div key={e.key} className="ln-card" ref={fokus ? fokusRef : null}` | `lnManagementRepository.akzeptieren` (5) | `ln.ln-management.akzeptieren` | `data-ln-management-key={e.key} (la clef React de la ligne)` |
+| 571 | `<button className="linkbtn del" onClick={() => dateiLoeschenFragen(e)}>🗑 {tt("Datei löschen")}</button>` | `lnManagementRepository.dateiLoeschen` (7) | `ln.ln-management.datei-loeschen` | `data-ln-management-id` |
+| 795 | `<div key={box.key} className="ln-card">` | `lnManagementRepository.boxZuordnungAufheben` (9) | `ln.ln-management.box-zuordnung-aufheben` | `data-ln-management-key={box.key} (la clef React de la ligne)` |
+| 1128 | `<button className={seg === "tankbelege" ? "on" : ""} onClick={() => setSeg("tankbelege")}>{tt("Tankbelege")}` | `lnManagementRepository.tankbelegAufheben` (8) | `ln.ln-management.tankbeleg-aufheben` | `data-ln-management-id` |
+| 1303 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `lnManagementRepository.tankbelegDateiLoeschen` (7) | `ln.ln-management.tankbeleg-datei-loeschen` | `data-ln-management-id` |
+| 1344 | `<div key={e.key} className="drow">` | `lnManagementRepository.dateiLoeschen` (7) | `ln.ln-management.datei-loeschen` | `data-ln-management-key={e.key} (la clef React de la ligne)` |
+| 1385 | `<button className="linkbtn" onClick={async () => {` | `lnManagementRepository.dateiLoeschen` (7) | `ln.ln-management.datei-loeschen` | `data-ln-management-id` |
+| 1551 | `<button className={"btn-mini" + (modus === "zeitraum" ? " green" : "")} onClick={() => setModus("zeitraum")}>🗓 {tt("Leistungszeitraum")}</button>` | `lnManagementRepository.tankbelegMehrfachZuordnen` (6) | `ln.ln-management.tankbeleg-mehrfach-zuordnen` | `data-ln-management-id` |
+| 1614 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `lnManagementRepository.tankbelegZuordnen` (6) | `ln.ln-management.tankbeleg-zuordnen` | `data-ln-management-id` |
+| 1633 | `<button className="btn-mini" onClick={() => start(b)}>{b.zugeordnet ? "✎ " + tt("Zuordnung ändern") : "🛠 " + tt("Baustellenkasten zuordnen")}</button` | `lnManagementRepository.tankbelegMehrfachZuordnen` (6) | `ln.ln-management.tankbeleg-mehrfach-zuordnen` | `data-ln-management-id` |
+| 1667 | `<div key={b.belegId} className="drow">` | `lnManagementRepository.tankbelegAufheben` (8) | `ln.ln-management.tankbeleg-aufheben` | `data-ln-management-key={b.belegId} (la clef React de la ligne)` |
+| 1667 | `<div key={b.belegId} className="drow">` | `lnManagementRepository.tankbelegZuordnungVerwerfen` (7) | `ln.ln-management.tankbeleg-zuordnung-verwerfen` | `data-ln-management-key={b.belegId} (la clef React de la ligne)` |
+| 1667 | `<div key={b.belegId} className="drow">` | `lnManagementRepository.tankbelegZuordnungFreigeben` (5) | `ln.ln-management.tankbeleg-zuordnung-freigeben` | `data-ln-management-key={b.belegId} (la clef React de la ligne)` |
+| 1682 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `lnManagementRepository.tankbelegAufheben` (8) | `ln.ln-management.tankbeleg-aufheben` | `data-ln-management-id` |
+
+### `src/modules/fuhrpark/components/FuhrparkBereich.jsx` — 10 porte(s), 85 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 784 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `fuhrparkRepository.zuordnungPeriodeLoeschen` (6) | `fuhrpark.fuhrpark.zuordnung-periode-loeschen` | `data-fuhrpark-id` |
+| 802 | `<div className="kf-item">` | `fuhrparkRepository.zuordnungPeriodeSpeichern` (6) | `fuhrpark.fuhrpark.zuordnung-periode-speichern` | `data-fuhrpark-id` |
+| 813 | `<button className="linkbtn no-print" onClick={() => setHistorie((x) => !x)}>🕓 {tt("Historie")} ({eintraege.length})</button>}` | `fuhrparkRepository.zuordnungPeriodeBearbeiten` (6) | `fuhrpark.fuhrpark.zuordnung-periode-bearbeiten` | `data-fuhrpark-id` |
+| 813 | `<button className="linkbtn no-print" onClick={() => setHistorie((x) => !x)}>🕓 {tt("Historie")} ({eintraege.length})</button>}` | `fuhrparkRepository.zuordnungPeriodeLoeschen` (6) | `fuhrpark.fuhrpark.zuordnung-periode-loeschen` | `data-fuhrpark-id` |
+| 817 | `<div className="kf-lt-form no-print">` | `fuhrparkRepository.zuordnen` (6) | `fuhrpark.fuhrpark.zuordnen` | `data-fuhrpark-id` |
+| 828 | `? <button className="linkbtn" onClick={() => { setPeriodeOffen(true); setPMa(f.mitarbeiterId \|\| ""); }}>➕ {tt("Neue Periode (von–bis)")}</button>` | `fuhrparkRepository.zuordnungPeriodeSpeichern` (6) | `fuhrpark.fuhrpark.zuordnung-periode-speichern` | `data-fuhrpark-id` |
+| 851 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `fuhrparkRepository.zuordnungPeriodeBearbeiten` (6) | `fuhrpark.fuhrpark.zuordnung-periode-bearbeiten` | `data-fuhrpark-id` |
+| 908 | `<input className="inp search" style={{ margin: "8px 0" }} placeholder={tt("Mitarbeiter suchen …")} value={q} onChange={(e) => setQ(e.target.value)} />` | `fuhrparkRepository.fuehrerscheinSetzen` (6) | `fuhrpark.fuhrpark.fuehrerschein-setzen` | `data-fuhrpark-id` |
+| 1116 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `fuhrparkRepository.protokollWiderrufen` (7) | `fuhrpark.fuhrpark.protokoll-widerrufen` | `data-fuhrpark-id` |
+| 1139 | `<tbody>{liste.map((p) => (<tr key={p.id}>` | `fuhrparkRepository.protokollWiderrufen` (7) | `fuhrpark.fuhrpark.protokoll-widerrufen` | `data-fuhrpark-key={p.id} (la clef React de la ligne)` |
+| 1373 | `<button className="btn-ghost sm" onClick={() => setProtFz(f)}>📝 {tt("Übergabe / Rückgabe-Protokoll (unterschreiben)")}</button>` | `fuhrparkRepository.protokollAnlegen` (5) | `fuhrpark.fuhrpark.protokoll-anlegen` | `data-fuhrpark-id` |
+| 1691 | `<div key={e.id} className={"kf-item " + info.farbe}>` | `fuhrparkRepository.ereignisLoeschen` (6) | `fuhrpark.fuhrpark.ereignis-loeschen` | `data-fuhrpark-key={e.id} (la clef React de la ligne)` |
+| 1896 | `{rows.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id}><td className="b" data-l={tt("Fahrzeug")}>🚗 {f?.kennzeichen\|\|v.kennzeichen\|\|"—"}` | `fuhrparkRepository.versicherungLoeschen` (6) | `fuhrpark.fuhrpark.versicherung-loeschen` | `data-fuhrpark-key={v.id} (la clef React de la ligne)` |
+| 1995 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `fuhrparkRepository.kfzKostenLoeschen` (6) | `fuhrpark.fuhrpark.kfz-kosten-loeschen` | `data-fuhrpark-id` |
+
+### `src/modules/lohn/components/LohnBereich.jsx` — 12 porte(s), 78 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 688 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `lohnRepository.freigabeZuruecknehmen` (1) | `lohn.lohn.freigabe-zuruecknehmen` | `data-lohn-id` |
+| 1929 | `<label className="chk"><input type="checkbox" checked={!!konfig.ausfallBezahltZuschlaege}` | `lohnRepository.konfigSetzen` (6) | `lohn.lohn.konfig-setzen` | `data-lohn-id` |
+| 2089 | `<JosanWahl className="inp" value={vmaFeld("modus")}` | `lohnRepository.vmaRegelSetzen` (6) | `lohn.lohn.vma-regel-setzen` | `data-lohn-id` |
+| 2303 | `<div className="plan-toolbar no-print lohn-bar">` | `bueroRepository.pruefungAufheben` (8) | `lohn.buero.pruefung-aufheben` | `data-buero-id` |
+| 2303 | `<div className="plan-toolbar no-print lohn-bar">` | `bueroRepository.bearbeiten` (7) | `lohn.buero.bearbeiten` | `data-buero-id` |
+| 2303 | `<div className="plan-toolbar no-print lohn-bar">` | `bueroRepository.loeschen` (6) | `lohn.buero.loeschen` | `data-buero-id` |
+| 2303 | `<div className="plan-toolbar no-print lohn-bar">` | `bueroRepository.pruefen` (5) | `lohn.buero.pruefen` | `data-buero-id` |
+| 2303 | `<div className="plan-toolbar no-print lohn-bar">` | `bueroRepository.wiederherstellen` (5) | `lohn.buero.wiederherstellen` | `data-buero-id` |
+| 2312 | `<button className={seg === "abzuege" ? "on" : ""} onClick={() => setSeg("abzuege")}>{tt("Abzüge")}</button>` | `kraftstoffRepository.lohnabzugStornieren` (7) | `lohn.kraftstoff.lohnabzug-stornieren` | `data-kraftstoff-id` |
+| 2312 | `<button className={seg === "abzuege" ? "on" : ""} onClick={() => setSeg("abzuege")}>{tt("Abzüge")}</button>` | `sonstigeAntraegeRepository.abzugStornieren` (6) | `lohn.sonstige-antraege.abzug-stornieren` | `data-sonstige-antraege-id` |
+| 2312 | `<button className={seg === "abzuege" ? "on" : ""} onClick={() => setSeg("abzuege")}>{tt("Abzüge")}</button>` | `kraftstoffRepository.lohnabzugBestaetigen` (5) | `lohn.kraftstoff.lohnabzug-bestaetigen` | `data-kraftstoff-id` |
+| 2317 | `<input className="inp search w-text" value={suche}` | `sonstigeAntraegeRepository.abzugStornieren` (6) | `lohn.sonstige-antraege.abzug-stornieren` | `data-sonstige-antraege-id` |
+| 2317 | `<input className="inp search w-text" value={suche}` | `kraftstoffRepository.lohnabzugBestaetigen` (5) | `lohn.kraftstoff.lohnabzug-bestaetigen` | `data-kraftstoff-id` |
+| 2317 | `<input className="inp search w-text" value={suche}` | `sonstigeAntraegeRepository.vorschussAbziehen` (5) | `lohn.sonstige-antraege.vorschuss-abziehen` | `data-sonstige-antraege-id` |
+
+### `src/modules/material/components/MaterialVerfolgung.jsx` — 8 porte(s), 76 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 636 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `materialRepository.bewegungMengeKorrigieren` (6) | `material.material.bewegung-menge-korrigieren` | `data-material-id` |
+| 658 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `materialRepository.annahmeKorrigieren` (1) | `material.material.annahme-korrigieren` | `data-material-id` |
+| 691 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `materialRepository.stornoAufheben` (6) | `material.material.storno-aufheben` | `data-material-id` |
+| 755 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `materialRepository.rueckgabeNeuEntscheiden` (8) | `material.material.rueckgabe-neu-entscheiden` | `data-material-id` |
+| 755 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `materialRepository.bewegungLoeschen` (7) | `material.material.bewegung-loeschen` | `data-material-id` |
+| 1334 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `materialRepository.fehlschlagVerbuchen` (6) | `material.material.fehlschlag-verbuchen` | `data-material-id` |
+| 1373 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `materialRepository.fehlschlagVerbuchen` (6) | `material.material.fehlschlag-verbuchen` | `data-material-id` |
+| 1398 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `materialRepository.fehlschlagAufheben` (6) | `material.material.fehlschlag-aufheben` | `data-material-id` |
+| 1409 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `materialRepository.fehlschlagAufheben` (6) | `material.material.fehlschlag-aufheben` | `data-material-id` |
+| 1420 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `materialRepository.ausgabeStornieren` (6) | `material.material.ausgabe-stornieren` | `data-material-id` |
+| 1469 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `materialRepository.ausgabeStornieren` (6) | `material.material.ausgabe-stornieren` | `data-material-id` |
+| 1483 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `materialRepository.bewegungMengeKorrigieren` (6) | `material.material.bewegung-menge-korrigieren` | `data-material-id` |
+| 1486 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `materialRepository.stornoAufheben` (6) | `material.material.storno-aufheben` | `data-material-id` |
+
+### `src/modules/verwaltung/components/VerwaltungBereich.jsx` — 10 porte(s), 65 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 134 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `verwaltungRepository.dokumentAnfordern` (4) | `verwaltung.verwaltung.dokument-anfordern` | `data-verwaltung-id` |
+| 662 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `verwaltungRepository.dokumentTypLoeschen` (6) | `verwaltung.verwaltung.dokument-typ-loeschen` | `data-verwaltung-id` |
+| 767 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `verwaltungRepository.dokumentTypLoeschen` (6) | `verwaltung.verwaltung.dokument-typ-loeschen` | `data-verwaltung-id` |
+| 768 | `<tr key={t.id}>` | `verwaltungRepository.dokumentTypPflichtUmschalten` (6) | `verwaltung.verwaltung.dokument-typ-pflicht-umschalten` | `data-verwaltung-key={t.id} (la clef React de la ligne)` |
+| 1059 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `verwaltungRepository.dokumentLoeschen` (6) | `verwaltung.verwaltung.dokument-loeschen` | `data-verwaltung-id` |
+| 1504 | `<tr key={s.id}>` | `verwaltungRepository.schulungLoeschen` (7) | `verwaltung.verwaltung.schulung-loeschen` | `data-verwaltung-key={s.id} (la clef React de la ligne)` |
+| 1924 | `<td className="b" data-lbl={tt("Mitarbeiter")}>🏖 {m.name}</td>` | `verwaltungRepository.urlaubSpeichern` (4) | `verwaltung.verwaltung.urlaub-speichern` | `data-lbl (déjà posé)` |
+| 2198 | `<tr key={p.id}>` | `verwaltungRepository.kostenLoeschen` (6) | `verwaltung.verwaltung.kosten-loeschen` | `data-verwaltung-key={p.id} (la clef React de la ligne)` |
+| 2612 | `<tr key={a.id}>` | `verwaltungRepository.psaArtikelLoeschen` (7) | `verwaltung.verwaltung.psa-artikel-loeschen` | `data-verwaltung-key={a.id} (la clef React de la ligne)` |
+| 2692 | `<tr key={b.id}>` | `verwaltungRepository.psaBestellungLoeschen` (8) | `verwaltung.verwaltung.psa-bestellung-loeschen` | `data-verwaltung-key={b.id} (la clef React de la ligne)` |
+| 2692 | `<tr key={b.id}>` | `verwaltungRepository.psaBestellungLiefern` (5) | `verwaltung.verwaltung.psa-bestellung-liefern` | `data-verwaltung-key={b.id} (la clef React de la ligne)` |
+
+### `src/modules/koordination/components/TeamleiterBereich.jsx` — 8 porte(s), 64 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 180 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `koordinationRepository.berichtLoeschen` (6) | `koordination.koordination.bericht-loeschen` | `data-koordination-id` |
+| 286 | `<button className="btn-ghost sm no-print" onClick={() => setAlle((o) => !o)}>` | `koordinationRepository.berichtStatusSetzen` (6) | `koordination.koordination.bericht-status-setzen` | `data-koordination-id` |
+| 306 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `koordinationRepository.berichtAnlageNachreichen` (3) | `koordination.koordination.bericht-anlage-nachreichen` | `data-koordination-id` |
+| 307 | `<div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))}>` | `koordinationRepository.berichtStatusSetzen` (6) | `koordination.koordination.bericht-status-setzen` | `data-koordination-key={b.id} (la clef React de la ligne)` |
+| 309 | `<b className="kf-item-t">📄 {b.titel}</b>` | `koordinationRepository.berichtAlsGelesen` (3) | `koordination.koordination.bericht-als-gelesen` | `data-koordination-id` |
+| 320 | `<button className="linkbtn" onClick={(e) => { e.stopPropagation(); lesen(b); }}>📖 {tt("Lesen")}</button>` | `koordinationRepository.berichtAlsGelesen` (3) | `koordination.koordination.bericht-als-gelesen` | `data-koordination-id` |
+| 321 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `koordinationRepository.berichtStatusSetzen` (6) | `koordination.koordination.bericht-status-setzen` | `data-koordination-id` |
+| 711 | `<div className={"taa-zeile kf-item " + st.farbe}>` | `koordinationRepository.todoNachricht` (6) | `koordination.koordination.todo-nachricht` | `data-koordination-id` |
+| 824 | `: <button className="btn-ghost sm" onClick={() => setPruefungOffen(true)}>` | `koordinationRepository.todoPruefungAufheben` (6) | `koordination.koordination.todo-pruefung-aufheben` | `data-koordination-id` |
+| 832 | `<button className="btn-ghost sm" onClick={() => setMsgOpen((o) => !o)}>` | `koordinationRepository.todoNachricht` (6) | `koordination.koordination.todo-nachricht` | `data-koordination-id` |
+| 851 | `<button className="linkbtn" onClick={async () => {` | `koordinationRepository.todoLoeschen` (6) | `koordination.koordination.todo-loeschen` | `data-koordination-id` |
+| 1191 | `<button className="btn-ghost sm" onClick={() => abschliessen(z)}>✓ {tt("Abschließen")}</button>` | `koordinationRepository.zielStatus` (7) | `koordination.koordination.ziel-status` | `data-koordination-id` |
+
+### `src/modules/lohn/components/BueroTab.jsx` — 5 porte(s), 62 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 478 | `<input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />` | `bueroRepository.pruefungAufheben` (8) | `lohn.buero.pruefung-aufheben` | `data-buero-id` |
+| 478 | `<input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />` | `bueroRepository.bearbeiten` (7) | `lohn.buero.bearbeiten` | `data-buero-id` |
+| 478 | `<input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />` | `bueroRepository.loeschen` (6) | `lohn.buero.loeschen` | `data-buero-id` |
+| 478 | `<input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />` | `bueroRepository.pruefen` (5) | `lohn.buero.pruefen` | `data-buero-id` |
+| 478 | `<input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />` | `bueroRepository.wiederherstellen` (5) | `lohn.buero.wiederherstellen` | `data-buero-id` |
+| 601 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `bueroRepository.pruefungAufheben` (8) | `lohn.buero.pruefung-aufheben` | `data-buero-id` |
+| 601 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `bueroRepository.bearbeiten` (7) | `lohn.buero.bearbeiten` | `data-buero-id` |
+| 601 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `bueroRepository.loeschen` (6) | `lohn.buero.loeschen` | `data-buero-id` |
+| 601 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `bueroRepository.pruefen` (5) | `lohn.buero.pruefen` | `data-buero-id` |
+| 746 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `bueroRepository.wiederherstellen` (5) | `lohn.buero.wiederherstellen` | `data-buero-id` |
+
+### `src/modules/abschluss/logic.js` — 7 porte(s), 43 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 536 ⚠ | **la ligne 536 n'existe plus (526 lignes)** | `kraftstoffRepository.ablehnen` (7) | `abschluss.kraftstoff.ablehnen` | `data-kraftstoff-id` |
+| 536 ⚠ | **la ligne 536 n'existe plus (526 lignes)** | `kraftstoffRepository.annehmen` (6) | `abschluss.kraftstoff.annehmen` | `data-kraftstoff-id` |
+| 941 ⚠ | **la ligne 941 n'existe plus (526 lignes)** | `koordinationRepository.berichtLoeschen` (6) | `abschluss.koordination.bericht-loeschen` | `data-koordination-id` |
+| 941 ⚠ | **la ligne 941 n'existe plus (526 lignes)** | `koordinationRepository.berichtStatusSetzen` (6) | `abschluss.koordination.bericht-status-setzen` | `data-koordination-id` |
+| 941 ⚠ | **la ligne 941 n'existe plus (526 lignes)** | `koordinationRepository.berichtArchivieren` (5) | `abschluss.koordination.bericht-archivieren` | `data-koordination-id` |
+| 983 ⚠ | **la ligne 983 n'existe plus (526 lignes)** | `statistikRepository.eigeneKostenLoeschen` (6) | `abschluss.statistik.eigene-kosten-loeschen` | `data-statistik-id` |
+| 2652 ⚠ | **la ligne 2652 n'existe plus (526 lignes)** | `distanzRepository.setzen` (7) | `abschluss.distanz.setzen` | `data-distanz-id` |
+
+### `src/modules/notation/components/StellungnahmeBereich.jsx` — 7 porte(s), 42 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 452 | `<div key={e.id} className="noten-posten-z">` | `notationRepository.bewertungLoeschen` (6) | `notation.notation.bewertung-loeschen` | `data-notation-key={e.id} (la clef React de la ligne)` |
+| 750 | `<div key={s.id} className="kf-item rot">` | `notationRepository.schuldEntscheiden` (6) | `notation.notation.schuld-entscheiden` | `data-notation-key={s.id} (la clef React de la ligne)` |
+| 750 | `<div key={s.id} className="kf-item rot">` | `notationRepository.stellungnahmeAntworten` (6) | `notation.notation.stellungnahme-antworten` | `data-notation-key={s.id} (la clef React de la ligne)` |
+| 750 | `<div key={s.id} className="kf-item rot">` | `notationRepository.stellungnahmeLoeschen` (6) | `notation.notation.stellungnahme-loeschen` | `data-notation-key={s.id} (la clef React de la ligne)` |
+| 750 | `<div key={s.id} className="kf-item rot">` | `notationRepository.stellungnahmeStatus` (6) | `notation.notation.stellungnahme-status` | `data-notation-key={s.id} (la clef React de la ligne)` |
+| 805 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `notationRepository.ereignisEntscheiden` (6) | `notation.notation.ereignis-entscheiden` | `data-notation-key={v.id} (la clef React de la ligne)` |
+| 831 | `<div key={m.id} className={"kf-item " + (NOTE_FARBE[noteStufe100(n.gesamt, regeln)] \|\| "grau")}>` | `notationRepository.bewertungHinzufuegen` (6) | `notation.notation.bewertung-hinzufuegen` | `data-notation-key={m.id} (la clef React de la ligne)` |
+
+### `src/modules/todo/components/TodoEcke.jsx` — 3 porte(s), 36 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 396 | `<div className="td-msg-in no-print">` | `koordinationRepository.todoNachricht` (6) | `todo.koordination.todo-nachricht` | `data-koordination-id` |
+| 427 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `koordinationRepository.todoLoeschen` (6) | `todo.koordination.todo-loeschen` | `data-koordination-id` |
+| 546 | `<div className={"kf-item " + st.farbe}>` | `koordinationRepository.todoNachricht` (6) | `todo.koordination.todo-nachricht` | `data-koordination-id` |
+| 588 | `<div className="td-org no-print">` | `koordinationRepository.todoOrganisation` (6) | `todo.koordination.todo-organisation` | `data-koordination-id` |
+| 588 | `<div className="td-org no-print">` | `koordinationRepository.todoOrganisation` (6) | `todo.koordination.todo-organisation` | `data-koordination-id` |
+| 617 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `koordinationRepository.todoLoeschen` (6) | `todo.koordination.todo-loeschen` | `data-koordination-id` |
+
+### `src/modules/kraftstoff/components/LeitstandBelege.jsx` — 4 porte(s), 33 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 239 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `kraftstoffRepository.bewegungStornieren` (7) | `kraftstoff.kraftstoff.bewegung-stornieren` | `data-kraftstoff-id` |
+| 239 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `kraftstoffRepository.belegverlustErfassen` (6) | `kraftstoff.kraftstoff.belegverlust-erfassen` | `data-kraftstoff-id` |
+| 321 | `<button className="btn-ghost sm" disabled={busy} onClick={() => setVerlustAn(true)}` | `kraftstoffRepository.belegverlustErfassen` (6) | `kraftstoff.kraftstoff.belegverlust-erfassen` | `data-kraftstoff-id` |
+| 339 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `kraftstoffRepository.pruefungWiederOeffnen` (7) | `kraftstoff.kraftstoff.pruefung-wieder-oeffnen` | `data-kraftstoff-id` |
+| 414 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `kraftstoffRepository.tankbelegWiederherstellen` (7) | `kraftstoff.kraftstoff.tankbeleg-wiederherstellen` | `data-kraftstoff-id` |
+
+### `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx` — 5 porte(s), 31 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 406 | `<div key={f.id} className="uk-karte">` | `fahrgemeinschaftenRepository.statusSetzen` (7) | `fahrgemeinschaft.fahrgemeinschaften.status-setzen` | `data-fahrgemeinschaften-key={f.id} (la clef React de la ligne)` |
+| 406 | `<div key={f.id} className="uk-karte">` | `fahrgemeinschaftenRepository.ablehnungAufheben` (6) | `fahrgemeinschaft.fahrgemeinschaften.ablehnung-aufheben` | `data-fahrgemeinschaften-key={f.id} (la clef React de la ligne)` |
+| 406 | `<div key={f.id} className="uk-karte">` | `fahrgemeinschaftenRepository.aendern` (6) | `fahrgemeinschaft.fahrgemeinschaften.aendern` | `data-fahrgemeinschaften-key={f.id} (la clef React de la ligne)` |
+| 406 | `<div key={f.id} className="uk-karte">` | `fahrgemeinschaftenRepository.bestaetigungAufheben` (6) | `fahrgemeinschaft.fahrgemeinschaften.bestaetigung-aufheben` | `data-fahrgemeinschaften-key={f.id} (la clef React de la ligne)` |
+| 406 | `<div key={f.id} className="uk-karte">` | `fahrgemeinschaftenRepository.durchgefuehrtSetzen` (6) | `fahrgemeinschaft.fahrgemeinschaften.durchgefuehrt-setzen` | `data-fahrgemeinschaften-key={f.id} (la clef React de la ligne)` |
+
+### `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx` — 5 porte(s), 31 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 282 | `<div className="kf-lt-akt no-print">` | `fahrgemeinschaftenRepository.statusSetzen` (7) | `fahrgemeinschaft.fahrgemeinschaften.status-setzen` | `data-fahrgemeinschaften-id` |
+| 282 | `<div className="kf-lt-akt no-print">` | `fahrgemeinschaftenRepository.ablehnungAufheben` (6) | `fahrgemeinschaft.fahrgemeinschaften.ablehnung-aufheben` | `data-fahrgemeinschaften-id` |
+| 282 | `<div className="kf-lt-akt no-print">` | `fahrgemeinschaftenRepository.aendern` (6) | `fahrgemeinschaft.fahrgemeinschaften.aendern` | `data-fahrgemeinschaften-id` |
+| 282 | `<div className="kf-lt-akt no-print">` | `fahrgemeinschaftenRepository.bestaetigungAufheben` (6) | `fahrgemeinschaft.fahrgemeinschaften.bestaetigung-aufheben` | `data-fahrgemeinschaften-id` |
+| 282 | `<div className="kf-lt-akt no-print">` | `fahrgemeinschaftenRepository.durchgefuehrtSetzen` (6) | `fahrgemeinschaft.fahrgemeinschaften.durchgefuehrt-setzen` | `data-fahrgemeinschaften-id` |
+
+### `src/modules/koordination/components/GfCockpit.jsx` — 3 porte(s), 28 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 898 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `koordinationRepository.berichtArchivieren` (5) | `koordination.koordination.bericht-archivieren` | `data-koordination-id` |
+| 908 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `koordinationRepository.berichtArchivieren` (5) | `koordination.koordination.bericht-archivieren` | `data-koordination-id` |
+| 909 | `<div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))}>` | `koordinationRepository.berichtLoeschen` (6) | `koordination.koordination.bericht-loeschen` | `data-koordination-key={b.id} (la clef React de la ligne)` |
+| 929 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `koordinationRepository.berichtStatusSetzen` (6) | `koordination.koordination.bericht-status-setzen` | `data-koordination-id` |
+| 934 | `<button className="linkbtn" onClick={(e) => { e.stopPropagation(); loeschenFragen(b); }}>🗑</button>` | `koordinationRepository.berichtLoeschen` (6) | `koordination.koordination.bericht-loeschen` | `data-koordination-id` |
+
+### `src/modules/dateien/components/BaustellenPostfach.jsx` — 4 porte(s), 24 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 381 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `dateienRepository.fotoHinzufuegen` (5) | `dateien.dateien.foto-hinzufuegen` | `data-dateien-id` |
+| 811 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `dateienRepository.fotoLoeschen` (6) | `dateien.dateien.foto-loeschen` | `data-dateien-id` |
+| 846 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `dateienRepository.fotoWiederherstellen` (6) | `dateien.dateien.foto-wiederherstellen` | `data-dateien-id` |
+| 886 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `dateienRepository.fotoVerschieben` (7) | `dateien.dateien.foto-verschieben` | `data-dateien-id` |
+
+### `src/modules/statistik/components/StatistikBereich.jsx` — 4 porte(s), 24 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 396 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `statistikRepository.zuordnungSetzen` (6) | `statistik.statistik.zuordnung-setzen` | `data-statistik-id` |
+| 1576 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `statistikRepository.eigeneKostenWiederherstellen` (6) | `statistik.statistik.eigene-kosten-wiederherstellen` | `data-statistik-id` |
+| 1889 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `statistikRepository.kostenmodellZuruecksetzen` (6) | `statistik.statistik.kostenmodell-zuruecksetzen` | `data-statistik-id` |
+| 1901 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `statistikRepository.eigeneKostenLoeschen` (6) | `statistik.statistik.eigene-kosten-loeschen` | `data-statistik-id` |
+
+### `src/modules/lohn/components/LohnabzuegeTab.jsx` — 4 porte(s), 23 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 127 | `<div className="kf-saldozeile">` | `kraftstoffRepository.lohnabzugStornieren` (7) | `lohn.kraftstoff.lohnabzug-stornieren` | `data-kraftstoff-id` |
+| 127 | `<div className="kf-saldozeile">` | `kraftstoffRepository.lohnabzugBestaetigen` (5) | `lohn.kraftstoff.lohnabzug-bestaetigen` | `data-kraftstoff-id` |
+| 460 | `<tr key={a.id}>` | `sonstigeAntraegeRepository.abzugStornieren` (6) | `lohn.sonstige-antraege.abzug-stornieren` | `data-sonstige-antraege-key={a.id} (la clef React de la ligne)` |
+| 460 | `<tr key={a.id}>` | `sonstigeAntraegeRepository.vorschussAbziehen` (5) | `lohn.sonstige-antraege.vorschuss-abziehen` | `data-sonstige-antraege-key={a.id} (la clef React de la ligne)` |
+
+### `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` — 4 porte(s), 23 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 662 | `return (<div key={r.id} className={"ub-hist-i " + r.st}>` | `rueckRepository.zuruecknehmen` (5) | `bestaetigung.rueck.zuruecknehmen` | `data-rueck-key={r.id} (la clef React de la ligne)` |
+| 690 | `return (<div key={r.id} className="ub-rk">` | `rueckRepository.verwerfen` (7) | `bestaetigung.rueck.verwerfen` | `data-rueck-key={r.id} (la clef React de la ligne)` |
+| 690 | `return (<div key={r.id} className="ub-rk">` | `rueckRepository.validieren` (5) | `bestaetigung.rueck.validieren` | `data-rueck-key={r.id} (la clef React de la ligne)` |
+| 714 | `{ub.offeneFaelle.length ? ub.offeneFaelle.map((f) => (<div key={f.id} className="ub-fall">` | `rueckRepository.fallErledigt` (6) | `bestaetigung.rueck.fall-erledigt` | `data-rueck-key={f.id} (la clef React de la ligne)` |
+
+### `src/modules/anschlaege/hooks.js` — 3 porte(s), 21 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 863 ⚠ | **la ligne 863 n'existe plus (228 lignes)** | `lnManagementRepository.tankbelegAufheben` (8) | `anschlaege.ln-management.tankbeleg-aufheben` | `data-ln-management-id` |
+| 902 ⚠ | **la ligne 902 n'existe plus (228 lignes)** | `lnManagementRepository.tankbelegZuordnungVerwerfen` (7) | `anschlaege.ln-management.tankbeleg-zuordnung-verwerfen` | `data-ln-management-id` |
+| 919 ⚠ | **la ligne 919 n'existe plus (228 lignes)** | `lnManagementRepository.tankbelegMehrfachZuordnen` (6) | `anschlaege.ln-management.tankbeleg-mehrfach-zuordnen` | `data-ln-management-id` |
+
+### `src/modules/antraege/components/SonstigeAntraegeBereich.jsx` — 3 porte(s), 20 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 328 | `<div className="kf-item grau">` | `sonstigeAntraegeRepository.antragWiederherstellen` (6) | `antraege.sonstige-antraege.antrag-wiederherstellen` | `data-sonstige-antraege-id` |
+| 364 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `notationRepository.puenktlichkeitStornieren` (0) | `antraege.notation.puenktlichkeit-stornieren` | `data-notation-id` |
+| 395 | `<input className="inp" type="datetime-local" value={am}` | `sonstigeAntraegeRepository.checkinKorrigieren` (7) | `antraege.sonstige-antraege.checkin-korrigieren` | `data-sonstige-antraege-id` |
+| 501 | `<div key={c.id} className={"kf-item " + pi.farbe}>` | `sonstigeAntraegeRepository.checkinKorrigieren` (7) | `antraege.sonstige-antraege.checkin-korrigieren` | `data-sonstige-antraege-key={c.id} (la clef React de la ligne)` |
+
+### `src/modules/unterkunft/components/UnterkunftHaeuser.jsx` — 2 porte(s), 20 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 558 | `<div className="uk-zahlungen">` | `unterkunftRepository.zahlungLoeschen` (7) | `unterkunft.unterkunft.zahlung-loeschen` | `data-unterkunft-id` |
+| 560 | `<span key={z.id} className="wchip slate">` | `unterkunftRepository.zahlungLoeschen` (7) | `unterkunft.unterkunft.zahlung-loeschen` | `data-unterkunft-key={z.id} (la clef React de la ligne)` |
+| 651 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `unterkunftRepository.loeschen` (6) | `unterkunft.unterkunft.loeschen` | `data-unterkunft-id` |
+
+### `src/modules/kraftstoff/components/LeitstandAnfragen.jsx` — 2 porte(s), 19 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 112 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `kraftstoffRepository.annehmen` (6) | `kraftstoff.kraftstoff.annehmen` | `data-kraftstoff-id` |
+| 220 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `kraftstoffRepository.ablehnen` (7) | `kraftstoff.kraftstoff.ablehnen` | `data-kraftstoff-id` |
+| 220 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `kraftstoffRepository.annehmen` (6) | `kraftstoff.kraftstoff.annehmen` | `data-kraftstoff-id` |
+
+### `src/modules/abwesenheit/components/AbwesenheitenView.jsx` — 2 porte(s), 19 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 159 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `verwaltungRepository.einsatzFreigabeZurueckziehen` (6) | `abwesenheit.verwaltung.einsatz-freigabe-zurueckziehen` | `data-verwaltung-id` |
+| 190 | `<div key={f.antragId} className="kf-item orange" style={{ marginTop: 8 }}>` | `verwaltungRepository.einsatzFreigabeEntscheiden` (7) | `abwesenheit.verwaltung.einsatz-freigabe-entscheiden` | `data-verwaltung-key={f.antragId} (la clef React de la ligne)` |
+| 261 | `<div key={f.antragId} className="abw-fg-entschieden">` | `verwaltungRepository.einsatzFreigabeZurueckziehen` (6) | `abwesenheit.verwaltung.einsatz-freigabe-zurueckziehen` | `data-verwaltung-key={f.antragId} (la clef React de la ligne)` |
+
+### `src/modules/chat/components/MaChatSchichten.jsx` — 3 porte(s), 18 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 327 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `chatRepository.alsGelesen` (5) | `chat.chat.als-gelesen` | `data-chat-id` |
+| 338 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `chatRepository.nachrichtZuruecknehmen` (7) | `chat.chat.nachricht-zuruecknehmen` | `data-chat-id` |
+| 341 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `chatRepository.nachrichtBearbeiten` (6) | `chat.chat.nachricht-bearbeiten` | `data-chat-id` |
+
+### `src/modules/durchfuehrung/repository.js` — 3 porte(s), 18 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 99 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `fahrgemeinschaftRepository.fahrerAusgefallen` (6) | `durchfuehrung.fahrgemeinschaft.fahrer-ausgefallen` | `data-fahrgemeinschaft-id` |
+| 105 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `fahrgemeinschaftRepository.fahrerZurueck` (6) | `durchfuehrung.fahrgemeinschaft.fahrer-zurueck` | `data-fahrgemeinschaft-id` |
+| 413 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `fahrgemeinschaftenRepository.fahrerAusgefallen` (6) | `durchfuehrung.fahrgemeinschaften.fahrer-ausgefallen` | `data-fahrgemeinschaften-id` |
+
+### `src/modules/koordination/components/BerichtEingang.jsx` — 2 porte(s), 17 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 108 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `koordinationRepository.berichtStatusSetzen` (6) | `koordination.koordination.bericht-status-setzen` | `data-koordination-id` |
+| 111 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `koordinationRepository.berichtStatusSetzen` (6) | `koordination.koordination.bericht-status-setzen` | `data-koordination-id` |
+| 140 | `{onEntfernen && <button className="linkbtn no-print"` | `koordinationRepository.berichtAnlageEntfernen` (5) | `koordination.koordination.bericht-anlage-entfernen` | `data-koordination-id` |
+
+### `src/modules/chat/components/DispoPosteingang.jsx` — 2 porte(s), 12 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 80 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `chatRepository.archivieren` (6) | `chat.chat.archivieren` | `data-chat-id` |
+| 87 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `chatRepository.reaktivieren` (6) | `chat.chat.reaktivieren` | `data-chat-id` |
+
+### `src/modules/datencenter/components/DatencenterView.jsx` — 2 porte(s), 12 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 308 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `dateienRepository.statusEntfernen` (6) | `datencenter.dateien.status-entfernen` | `data-dateien-id` |
+| 653 | `onClick={() => setPruefen(d)}>🔍 {tt("Prüfen")}</button>` | `datencenterRepository.unterlageAnfordern` (6) | `datencenter.datencenter.unterlage-anfordern` | `data-datencenter-id` |
+
+### `src/modules/antraege/components/MaSonstigeAntraege.jsx` — 1 porte(s), 12 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 50 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `sonstigeAntraegeRepository.checkinBuchen` (6) | `antraege.sonstige-antraege.checkin-buchen` | `data-sonstige-antraege-id` |
+| 56 | `<div key={s.ref} className="kf-item">` | `sonstigeAntraegeRepository.checkinBuchen` (6) | `antraege.sonstige-antraege.checkin-buchen` | `data-sonstige-antraege-key={s.ref} (la clef React de la ligne)` |
+
+### `src/modules/statistik/components/KostenInventar.jsx` — 1 porte(s), 12 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 117 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `statistikRepository.kostenmodellZuruecksetzen` (6) | `statistik.statistik.kostenmodell-zuruecksetzen` | `data-statistik-id` |
+| 138 | `<div className="ki-zeile">` | `statistikRepository.kostenmodellZuruecksetzen` (6) | `statistik.statistik.kostenmodell-zuruecksetzen` | `data-statistik-id` |
+
+### `src/lib/befehle.metier.js` — 2 porte(s), 11 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 165 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `unterkunftRepository.belegen` (5) | `lib.unterkunft.belegen` | `data-unterkunft-id` |
+| 306 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `statistikRepository.zuordnungSetzen` (6) | `lib.statistik.zuordnung-setzen` | `data-statistik-id` |
+
+### `src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx` — 1 porte(s), 10 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 98 | `<div className="seg2" style={{ margin: "8px 0" }}>` | `fuhrparkRepository.protokollAnlegen` (5) | `fuhrpark.fuhrpark.protokoll-anlegen` | `data-fuhrpark-id` |
+| 170 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `fuhrparkRepository.protokollAnlegen` (5) | `fuhrpark.fuhrpark.protokoll-anlegen` | `data-fuhrpark-id` |
+
+### `src/modules/kraftstoff/components/MeineAnfragen.jsx` — 2 porte(s), 10 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 120 | `<input ref={ref} type="file" accept="image/*,application/pdf" multiple style={{ display: "none" }} onChange={fotoWaehlen} />` | `kraftstoffRepository.belegEinreichen` (5) | `kraftstoff.kraftstoff.beleg-einreichen` | `data-kraftstoff-id` |
+| 277 | `<input ref={ref} type="file" accept="image/*,application/pdf" multiple style={{ display: "none" }} onChange={fotoWaehlen} />` | `kraftstoffRepository.belegErgaenzen` (5) | `kraftstoff.kraftstoff.beleg-ergaenzen` | `data-kraftstoff-id` |
+
+### `src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx` — 1 porte(s), 7 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 86 | `<div key={z.schluessel} className="dist-korr-z">` | `distanzRepository.setzen` (7) | `einsatzsteuerung.distanz.setzen` | `data-distanz-key={z.schluessel} (la clef React de la ligne)` |
+
+### `src/modules/kraftstoff/components/RevisionKnopf.jsx` — 1 porte(s), 7 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 43 | `<button className="btn-ghost sm" title={titel} onClick={() => setOffen(true)}>` | `kraftstoffRepository.bewegungStornieren` (7) | `kraftstoff.kraftstoff.bewegung-stornieren` | `data-kraftstoff-id` |
+
+### `src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx` — 1 porte(s), 7 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 205 | `{erledigt.length > 0 && <section className="sec">` | `kraftstoffRepository.rueckzahlungWiederOeffnen` (7) | `kraftstoff.kraftstoff.rueckzahlung-wieder-oeffnen` | `data-kraftstoff-id` |
+
+### `src/modules/fahrgemeinschaft/repository.js` — 1 porte(s), 6 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 1369 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `fahrgemeinschaftenRepository.fahrerAusgefallen` (6) | `fahrgemeinschaft.fahrgemeinschaften.fahrer-ausgefallen` | `data-fahrgemeinschaften-id` |
+
+### `src/lib/erfahrung/repository.js` — 1 porte(s), 6 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 474 ⚠ | **la ligne 474 n'existe plus (226 lignes)** | `fahrgemeinschaftenRepository.fahrerZurueck` (6) | `lib.fahrgemeinschaften.fahrer-zurueck` | `data-fahrgemeinschaften-id` |
+
+### `src/components/DatumFeld.jsx` — 1 porte(s), 6 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 80 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `fuhrparkRepository.zuordnungPeriodeBearbeiten` (6) | `lib.fuhrpark.zuordnung-periode-bearbeiten` | `data-fuhrpark-id` |
+
+### `src/lib/roles.js` — 1 porte(s), 6 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 269 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `koordinationRepository.berichtLoeschen` (6) | `lib.koordination.bericht-loeschen` | `data-koordination-id` |
+
+### `src/modules/koordination/components/BerichtLeser.jsx` — 1 porte(s), 6 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 535 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `koordinationRepository.berichtStatusSetzen` (6) | `koordination.koordination.bericht-status-setzen` | `data-koordination-id` |
+
+### `src/modules/todo/logic.js` — 1 porte(s), 6 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 48 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `koordinationRepository.todoOrganisation` (6) | `todo.koordination.todo-organisation` | `data-koordination-id` |
+
+### `src/modules/material/components/MaterialMaBereich.jsx` — 1 porte(s), 6 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 204 | `const draussen=uebergabeUnterwegsMenge(b, bewegungen);return <article className="ma-mat-card" key={b.id}>` | `materialRepository.uebergabeBestaetigen` (6) | `material.material.uebergabe-bestaetigen` | `data-material-key={b.id} (la clef React de la ligne)` |
+
+### `src/modules/notation/components/MaStellungnahme.jsx` — 1 porte(s), 6 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 89 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `notationRepository.stellungnahmeAntworten` (6) | `notation.notation.stellungnahme-antworten` | `data-notation-id` |
+
+### `src/modules/notation/logic.js` — 1 porte(s), 6 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 316 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `notationRepository.stellungnahmeLoeschen` (6) | `notation.notation.stellungnahme-loeschen` | `data-notation-id` |
+
+### `src/modules/projekte/components/ProjekteBereich.jsx` — 1 porte(s), 6 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 626 | `<tbody><tr>{CODES.map((c) => (` | `projekteRepository.katalogSetzen` (6) | `projekte.projekte.katalog-setzen` | `data-projekte-id` |
+
+### `src/modules/einsatzsteuerung/components/NamensWahl.jsx` — 1 porte(s), 6 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 199 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `unterkunftRepository.tagSetzen` (6) | `einsatzsteuerung.unterkunft.tag-setzen` | `data-unterkunft-id` |
+
+### `src/modules/ln/components/LnwTab.jsx` — 1 porte(s), 6 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 376 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `lehrenRepository.lehreSchreiben` (3) | `ln.lehren.lehre-schreiben` | `data-lehren-id` |
+| 501 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `lehrenRepository.lehreSchreiben` (3) | `ln.lehren.lehre-schreiben` | `data-lehren-id` |
+
+### `src/modules/ln/components/LnPostfach.jsx` — 2 porte(s), 6 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 1040 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `lnPostfachRepository.ausnahmeSetzen` (3) | `ln.ln-postfach.ausnahme-setzen` | `data-ln-postfach-id` |
+| 1045 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `lnPostfachRepository.ausnahmeZuruecknehmen` (3) | `ln.ln-postfach.ausnahme-zuruecknehmen` | `data-ln-postfach-id` |
+
+### `src/modules/lohn/buero.js` — 1 porte(s), 5 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 374 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `bueroRepository.pruefen` (5) | `lohn.buero.pruefen` | `data-buero-id` |
+
+### `src/modules/chat/hooks.js` — 1 porte(s), 5 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 68 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `chatRepository.lesungZuruecknehmen` (5) | `chat.chat.lesung-zuruecknehmen` | `data-chat-id` |
+
+### `src/modules/ln/components/LnwBearbeiten.jsx` — 1 porte(s), 5 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 186 | `<input className="inp" type="text" value={feldWert(f)} disabled={laeuft}` | `dokumentAblage.korrigieren` (5) | `ln.dokument-ablage.korrigieren` | `data-dokument-ablage-id` |
+
+### `src/modules/statistik/components/WirtschaftCockpit.jsx` — 1 porte(s), 5 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 759 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `entscheidungRepository.wirkungErfassen` (5) | `statistik.entscheidung.wirkung-erfassen` | `data-entscheidung-id` |
+
+### `src/components/SignaturPad.jsx` — 1 porte(s), 5 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 11 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `fuhrparkRepository.protokollAnlegen` (5) | `lib.fuhrpark.protokoll-anlegen` | `data-fuhrpark-id` |
+
+### `src/modules/koordination/components/MeineZiele.jsx` — 1 porte(s), 5 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 174 | `<div key={z.id} className="kf-item klickbar" {...klickbar(() => zielLesen(z))}>` | `koordinationRepository.zielRueckmelden` (5) | `koordination.koordination.ziel-rueckmelden` | `data-koordination-key={z.id} (la clef React de la ligne)` |
+
+### `src/modules/kraftstoff/components/KraftstoffAnfrage.jsx` — 1 porte(s), 5 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 322 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `kraftstoffRepository.einreichen` (5) | `kraftstoff.kraftstoff.einreichen` | `data-kraftstoff-id` |
+
+### `src/modules/notifications/components/NotificationBell.jsx` — 2 porte(s), 5 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 166 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `notificationsRepository.erinnern` (2) | `notifications.notifications.erinnern` | `data-notifications-id` |
+| 199 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `notificationsRepository.ablehnungGrundKorrigieren` (3) | `notifications.notifications.ablehnung-grund-korrigieren` | `data-notifications-id` |
+
+### `src/modules/datencenter/nachweisPaketVorbereiten.js` — 1 porte(s), 3 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 120 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `dokumentkatalogRepository.katalogBeobachten` (3) | `datencenter.dokumentkatalog.katalog-beobachten` | `data-dokumentkatalog-id` |
+
+### `src/modules/erfahrung/components/ErfahrungAbschnitt.jsx` — 1 porte(s), 3 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 213 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `lehrenRepository.lehreSchreiben` (3) | `erfahrung.lehren.lehre-schreiben` | `data-lehren-id` |
+
+### `src/modules/antraege/repository.js` — 1 porte(s), 0 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 1558 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `notationRepository.puenktlichkeitStornieren` (0) | `antraege.notation.puenktlichkeit-stornieren` | `data-notation-id` |
+
+### `src/modules/notation/hooks.js` — 1 porte(s), 0 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 55 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `notationRepository.puenktlichkeitStornieren` (0) | `notation.notation.puenktlichkeit-stornieren` | `data-notation-id` |
+

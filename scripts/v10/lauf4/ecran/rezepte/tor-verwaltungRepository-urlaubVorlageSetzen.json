@@ -1,0 +1,11 @@
+{
+  "familie": "tor-verwaltungRepository-urlaubVorlageSetzen",
+  "schirm": "urlaubverw",
+  "braucht": ["fname"],
+  "toren": ["verwaltungRepository.urlaubVorlageSetzen"],
+  "schritte": [
+    { "warte": "section.sec:has(.sec-t:has-text(\"URLAUB-VERWALTUNG\"))" },
+    { "lade": "input[type=\"file\"][accept=\"application/pdf,image/*\"]", "name": "${eingabe.fname}" }
+  ],
+  "anmerkung": "Ancres relues une par une dans src/modules/verwaltung/components/VerwaltungBereich.jsx : le titre « URLAUB-VERWALTUNG » (l.1748, span.sec-t) atteste que la section est montée ; le champ de dépôt est l.1772, <input ref={vorlageRef} type=\"file\" accept=\"application/pdf,image/*\" style={{display:\"none\"}}>. IL N'A PAS D'ANCRE, et c'est voulu ici : le composant ne porte QUE DEUX input[type=file] (l.1772 et l.2407) et leurs accept diffèrent à la lettre près (« application/pdf,image/* » contre « image/*,application/pdf ») — le sélecteur d'attribut les sépare sans ambiguïté, et c'est pourquoi cette porte n'avait pas besoin d'une ancre d'app comme ses voisines du groupe IV. Le bouton « 📤 Vorlage hochladen » (l.1771) n'est PAS cliqué : il ne sert qu'à ouvrir la boîte du système pour un humain ; laden() (scripts/v10/lauf4/ecran/seite.mjs:619-627) attend « attached » et non « visible » et pose le fichier par setInputFiles directement sur l'input caché. L'onChange (vorlageWaehlen, l.1615-1627) fait prepFile puis saveFile puis appelle la porte avec {fileId, fname, akteur} : le fileId est fabriqué par l'app (Date.now()) et n'a jamais eu à venir du geste — l'ancienne note du registre en faisait un blocage à tort. MESURÉ à la pose : +6 gestes jouables, 0 DEVENU FAUTIF. DEUX des six attendent un REFUS (statistiker|falscher-akteur, verwaltung|recht-entzogen) et CE NE SONT PAS DES FAUX VERTS, vérifié à la source : le champ de fichier ne porte AUCUN disabled, donc le dépôt aboutit et c'est la PORTE qui refuse — urlaubVorlageSetzen passe par torWache(\"verwaltung\") (src/modules/verwaltung/repository.js:3277) et ne figure pas dans sa liste ohneWache (l.3283). Le refus vient de la garde, pas d'un bouton éteint."
+}

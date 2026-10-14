@@ -1,6 +1,6 @@
 {
- "erzeugtAm": "2026-10-14T03:44:35.155Z",
- "source": "7281 gestes lus par liesDrehbuch()",
+ "erzeugtAm": "2026-10-14T05:32:43.099Z",
+ "source": "7282 gestes lus par liesDrehbuch()",
  "fenetre": {
   "von": "2026-11-26",
   "bis": "2026-12-16",
@@ -42,7 +42,7 @@
   "2026-12-31": 1,
   "2027-01-04": 2,
   "2027-01-06": 3,
-  "2027-01-07": 14
+  "2027-01-07": 15
  },
  "profils": {
   "master": {
@@ -156,8 +156,8 @@
      "lecteur": 0
     },
     "2027-01-07": {
-     "akteur": 4,
-     "lecteur": 17
+     "akteur": 5,
+     "lecteur": 20
     }
    }
   },
@@ -2301,7 +2301,7 @@
   {
    "profil": "teamleiter",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 14 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
   },
   {
    "profil": "einsatzleiter",
@@ -2396,7 +2396,7 @@
   {
    "profil": "material",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 14 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
   },
   {
    "profil": "fuhrpark",
@@ -2431,7 +2431,7 @@
   {
    "profil": "fuhrpark",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 14 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
   },
   {
    "profil": "kraftstoff",
@@ -2466,7 +2466,7 @@
   {
    "profil": "kraftstoff",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 14 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
   },
   {
    "profil": "unterkunft",
@@ -2501,7 +2501,7 @@
   {
    "profil": "unterkunft",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 14 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
   },
   {
    "profil": "fahrgemeinschaft",
@@ -2536,7 +2536,7 @@
   {
    "profil": "fahrgemeinschaft",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 14 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
   },
   {
    "profil": "statistiker",
@@ -2571,7 +2571,7 @@
   {
    "profil": "statistiker",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 14 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
   },
   {
    "profil": "lnb",
@@ -2606,7 +2606,7 @@
   {
    "profil": "lnb",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 14 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
   },
   {
    "profil": "projektmanager",
@@ -2641,7 +2641,7 @@
   {
    "profil": "projektmanager",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 14 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
   },
   {
    "profil": "qm",
@@ -2676,7 +2676,7 @@
   {
    "profil": "qm",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 14 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
   },
   {
    "profil": "mitarbeiter",
@@ -2706,7 +2706,7 @@
   {
    "profil": "mitarbeiter",
    "tag": "2027-01-07",
-   "motif": "aucun geste acteur ce jour, alors que 14 gestes d'autres profils y sont posés"
+   "motif": "aucun geste acteur ce jour, alors que 15 gestes d'autres profils y sont posés"
   }
  ],
  "droitsDeLecture": "inconnu : PROFILE-LAUF-4.json (menue et droits de lecture par profil, lot K10) n'est pas encore pousse ; un profil jamais lecteur d'un module qu'il a le droit de lire ne peut pas encore se dire"
