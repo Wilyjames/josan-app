@@ -512,7 +512,7 @@ const kv = {
       const { notificationsRepository } = await import("../notifications/repository.js");
       await notificationsRepository.sende({
         an: "dispo:statistiker", typ: "statistik_zeitraum_zurueck", prioritaet: "info",
-        titel: "Leistungszeitraum zurückgesetzt",
+        id: `statistik-zeitraum-zurueck:${clean(nr)}:${(vorher && vorher.von) || ""}:${(vorher && vorher.bis) || ""}`, titel: "Leistungszeitraum zurückgesetzt",
         text: `${clean(nr)} · ${zeit(vorher)} — ${clean(grund)}`,
         ziel: { view: "rentab" },
       });
