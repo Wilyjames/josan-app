@@ -16568,6 +16568,8 @@
    "torOrt": "src/modules/projekte/repository.js:265",
    "eingabe": {
     "id": "<id du projet VT2609-B08 LAUF 4 Essai>",
+    "titel": "VT2609-B08 LAUF 4 Essai",
+    "pnr": "VT2609-B08",
     "akteur": "Ruben Alt",
     "grund": ""
    },
@@ -16635,6 +16637,8 @@
    "torOrt": "src/modules/projekte/repository.js:265",
    "eingabe": {
     "id": "<id du projet VT2609-B08 LAUF 4 Essai>",
+    "titel": "VT2609-B08 LAUF 4 Essai",
+    "pnr": "VT2609-B08",
     "akteur": "Ruben Alt",
     "grund": "LAUF 4, essai : projet d'essai supprimé"
    },
@@ -16792,6 +16796,8 @@
    "torOrt": "src/modules/projekte/repository.js:265",
    "eingabe": {
     "id": "<id du projet VT2609-B08 LAUF 4 Essai>",
+    "titel": "VT2609-B08 LAUF 4 Essai",
+    "pnr": "VT2609-B08",
     "akteur": "Qualitätsmanagement",
     "grund": "LAUF 4, essai : projet d'essai supprimé"
    },
