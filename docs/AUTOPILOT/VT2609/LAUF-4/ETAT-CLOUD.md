@@ -42,6 +42,80 @@ moi de forcer ce choix.
 
 ---
 
+## À REMETTRE PAR COORD (verdict ci-dessus : je ne peux joindre aucune fenêtre)
+
+Lu `origin/l4c-coord` `3765230fc`, `FILE-DES-ETAPES.md`. Comme je ne peux rien remettre
+moi-même, voici fenêtre par fenêtre ce que la lecture des branches établit — pas plus —
+et, pour celles dont la page ne nomme aucune étape suivante, la ligne EXACTE de la file,
+mot pour mot, que la coordinatrice peut leur donner.
+
+### Déjà sur l'étape de la file, par leur propre page — rien à remettre
+- **K2** — « EN MAIN · famille 5/14, `dateien/lohnexport.js` » colle à la lettre à la ligne de
+  la file.
+- **D1** — « reste : le jeton App.jsx pour la moitié ⑤ du constat ④ » déjà nommé sur sa
+  propre page. Le jeton `src/legacy/App.jsx` est bien à elle seule jusqu'à son prochain
+  RENDU (noté, retenu).
+- **D-IDEM** — « BANCS ROUGES POSÉS 5/13 » colle à la lettre (file : « jusqu'à 13/13, tu es
+  à 5 »). N'applique aucune forme — vérifié sur sa page, aucune forme appliquée. Noté,
+  retenu : pas de forme avant la décision de Wilfrid.
+- **CET** — sa page dit elle-même attendre que K4, l'app (ancres) et la coordination
+  lèvent ses trois paquets ; ça correspond au « en attendant » de la file. Rien à relire
+  pour l'instant : aucune branche `l4c-cets1/2/3` n'existe encore.
+
+### Page sans étape suivante nommée — ligne exacte de la file
+- **A2** (adjointe, pas un lot) — *« vérifier les CINQ RENDU prêts pour le train et rendre
+  un verdict par branche : `l4c-anc1` `d30ebcf1a`, `l4c-cet` `30a1f97bf`, `l4c-d1`
+  `45bb8ca75`, `l4c-d2` `1ba644d19`, `l4c-k7` `0297ccb19`. Pour chacune : `merge-tree`
+  contre le socle frais, les bancs du lot au code de sortie nu, chaque affirmation contre
+  une mesure. « BON POUR TRAIN <branche> <tête> » ou « EXCLU <branche> <tête> : <motif> ». »*
+- **K4** — ⚠ sa propre page (`TABLEAU/K4.md`) montre encore le BLOQUÉ OUVERT que j'ai
+  recopié dans mon relevé de 22:07. La file dit qu'il est refermé : *« ton BLOQUÉ est
+  refermé (§2 : un `ohne-schirm` consommé sort en « porté », et le reclassement des 37
+  d'`objekt` est à K7, pas à toi). En main : ton groupe II, puis la suite de ta page. Puis
+  le groupe III que CET te nomme : 31 portes. »*
+- **K7** — *« les 2 trous d'inventaire : `hoch474-wochenplan-reihe` et `-woche`. Ton
+  extraction est livrée et ANC2/ANC3 travaillent dessus ; reclasse les 37 citations
+  d'`objekt`, c'est ton outil qui porte la règle. »*
+- **D2** — *« phrase orpheline faite. Suite : les défauts de ton domaine dans la file de
+  M4 (`origin/l4c-m4`), banc rouge, correction, vert. »* (dépend d'une file que M4 n'a pas
+  encore écrite — aucune branche `l4c-m4` active à cette heure.)
+- **ANC1** — *« (a) est RENDU. En main : (b) les composants partagés, `RueckwegKnopf`
+  (une REPRISE : sortir l'identité de `testId`) et `RevisionKnopf`. Les 7 partagés sont à
+  toi seule. Pas de jeton App.jsx pour l'instant : il est chez D1. »*
+
+### Aucune branche `l4c-<lot>` poussée — je ne peux pas dire si la fenêtre existe et
+travaille sans avoir encore poussé, ou si elle n'a rien reçu. Ligne de la file au cas où :
+- **K1** — *« SON ROUGE, en main : `liens.mjs` sort 1 sur `portesEcriture !== 502 ||
+  fonctions !== 765` (l.6268) alors que le code porte 513 portes. Recompte INDÉPENDANT, les
+  11 portes nées depuis nommées une par une avec leur commit, sentinelle et `liens.test.js`
+  mis à la mesure, motif daté. Puis la porte B (318 sans amont, 272 sans aval). »*
+- **K3** — *« fermer les soirs de l'oracle jusqu'à 28/28. Avec K2 pour les classes I et
+  M. »*
+- **M4** — *« continuer le tri : tout geste FAIL devient défaut d'app (porte,
+  `fichier:ligne`, domaine), bruit d'instrument, ou défaut du Drehbuch. Pousse tôt : D1,
+  D2, D3 attendent ta file. »*
+- **D3** — *« les défauts de ton domaine dans la file de M4. Les 12 portes d'idempotence
+  ne sont pas à toi. »*
+- **ANC2** — *« poser ton paquet de l'extraction de K7, fichiers disjoints d'ANC1 et
+  ANC3. »*
+- **ANC3** — *« poser ton paquet de l'extraction de K7, fichiers disjoints d'ANC1 et
+  ANC2. »*
+- **CET-S1** — *« produire les gabarits de ton paquet : 115 portes. »*
+- **CET-S2** — *« produire les gabarits de ton paquet : 114 portes. »*
+- **CET-S3** — *« produire les gabarits de ton paquet : 130 portes. »*
+- **K9** — *« rouge `leseplan` FERMÉ (sort 0, 193 lectures qu'il cachait) : bon travail. En
+  main : le relevé de présence des trois variables de staging, puis la porte D. »*
+- **K12** — *« SON ROUGE, en main : `gate-sweep.test.js` tombe en TIMEOUT à 20 000 ms
+  (l.362, triple boucle `SPALTEN.tore × KONTROLLEN`). Corriger la cause, jamais relever le
+  plafond. Puis les colonnes banc et écran des deux registres. »*
+
+### ATTEND — rien à remettre, respecté tel quel
+`E1`, `F-COND`, `F-CLASS`, `K13` : leur ligne dit ATTEND dans la file (variables de
+staging + réseau pour les trois premiers, portes de phase pour K13). Je ne leur donne
+rien, je ne les cite même pas à COORD pour remise.
+
+---
+
 ## UNE LIGNE PAR LOT (branches `origin/l4c-*` actives)
 
 - **A1** (moi) — `l4c-a1` tête `<cette page, à son push>`. Page neuve, aucune ligne d'état
