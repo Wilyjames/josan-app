@@ -34,3 +34,4 @@ Reste à ma main : **19 fichiers, 33 endroits**.
 | quand | ligne |
 |---|---|
 | 14.10, ouverture | OUVERT — paquet remesuré (21/36/1368/139), page posée, pose commencée. |
+| 14.10, pose 1 | RENDU `FuhrparkBereich.jsx` — 8 endroits, 39 noms (28 gestes + 11 racines d'écran), 275 citations. eslint 0, `src/modules/fuhrpark` 0 (595 essais), les 6 bancs qui lisent le texte du fichier 0 (167 essais). Reste : 18 fichiers, 25 endroits. |
