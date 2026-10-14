@@ -1,0 +1,89 @@
+# LAUF 4 · ANC3 — LES POSES, CHACUNE AVEC LA CITATION QUI LA CONSOMME
+
+MODÈLE EXIGÉ : claude-opus-5
+
+Forme K16 (décision ④ du 14.10) : `data-anker` littéral et STABLE, l'identité à côté
+(`data-id={…}`), jamais cuite dans le nom. **Aucune ancre neuve ne porte un nom que rien
+ne cite** : chaque ligne ci-dessous nomme le nom de lecteur consommé, son compte de
+citations et les lots qui le lisent.
+
+Une racine d'écran se pose au nom de l'ÉCRAN (`data-anker="fzkosten"` pour le lecteur
+`hoch474-fzkosten`), comme `BilanzSchirm.jsx:39` et les 16 écrans P5 le font déjà.
+
+## `src/modules/fuhrpark/components/FuhrparkBereich.jsx` — 8 endroits, 39 noms, 275 citations
+
+| ancre posée | cit. | lots | où, et pourquoi là |
+|---|---|---|---|
+| `fuhrpark-kfzkosten-erfassen` | 46 | K7, KONTROLLE, V3 | le formulaire de saisie d'un coût et le bouton « ＋ Kfz-Kosten » qui l'ouvre. Les deux s'excluent (`{form && …}` / `{!form && …}`) : le document n'en porte **jamais deux à la fois**. Le geste consommé est `fuhrparkRepository.kfzKostenSpeichern` (`ANCRES-PAR-VUE`, vue `fzkosten`) — c'est la SAISIE, pas la ligne. |
+| `fuhrpark-zuordnen-sofort` | 15 | KONTROLLE, V3 | le bloc « Aktueller Fahrer (sofort) » de `ZuordnungKarte`, avec `data-id={f.id}` : une carte par véhicule. |
+| `fuhrpark-fahrten` | 14 | K7, V3 | la ligne d'un trajet (`<tr>` de `FahrtenTab`), `data-id={fa.id}`. |
+| `fuhrpark-panne-leitung` | 12 | K7, KONTROLLE, V3 | le bouton « Rechnung an die Leitung senden », `data-id={e.id}`. |
+| `fuhrpark-zuordnen-periode` | 12 | K7, KONTROLLE, V3 | la carte d'attribution d'un véhicule (plaque, conducteur, période), `data-id={f.id}`. L'historique a son propre nom ci-dessous. |
+| `fuhrpark-ereignis-anlegen` | 11 | K7, KONTROLLE, V3 | le formulaire de création d'un évènement. |
+| `fuhrpark-fuehrerschein-datenbank` | 11 | K7, KONTROLLE | la ligne d'un permis (`<tr>`), `data-id={m.id}` — échéance et état s'y lisent. |
+| `fuhrpark-protokoll-unterschreiben` | 11 | KONTROLLE, V3 | le bouton « Protokoll unterschreiben », posé **aux deux endroits** où il est rendu (`ProtokollTab`, `ZuordnungTab`) : deux vues qui ne sont jamais à l'écran en même temps. `data-id={f.id}`. |
+| `fuhrpark-postfach-oeffnen` | 10 | K7, V3 | la carte d'une pièce du Fahrzeugpostfach, `data-id={d.id}`. |
+| `fuhrpark-anfrage-beantworten` | 9 | KONTROLLE, V3 | le bouton « Beantworten » d'une Fahrzeug-Anfrage, `data-id={a.id}`. |
+| `fuhrpark-versicherung-anlegen` | 9 | KONTROLLE, V3 | le formulaire d'une Versicherung (numéro, Von, Bis, Beitrag). |
+| `fuhrpark-fahrzeug-anlegen` | 8 | KONTROLLE, V3 | le bouton « ＋ Fahrzeug hinzufügen » ET `FahrzeugFormular`, qui s'excluent (`{!form && …}`) : un seul dans le document à tout instant. |
+| `fuhrpark-fahrzeug-loeschen` | 8 | KONTROLLE, V3 | le bouton « 🗑 Löschen » de la carte, `data-id={f.id}` — son voisin « Bearbeiten » était déjà ancré, lui non. |
+| `fuhrpark-kfzkosten-loeschen` | 8 | K7, KONTROLLE | le 🗑 d'une position de coût. **REPRISE** : ce bouton portait `fuhrpark.fuhrpark.kfz-kosten-loeschen`, un nom que ni le Drehbuch (`drehbuch/`, 0 occurrence) ni `src/` ne citent — une ancre que rien ne consomme. Elle prend le nom qui est lu, et gagne `data-id={p.id}`. |
+| `fuhrpark-periode-bearbeiten` | 8 | K7, KONTROLLE | la ligne d'historique d'une période (`.fp-hist-z`), `data-id={z.id}`. |
+| `fuhrpark-panne-schaetzen` | 7 | K7, V3 | le bouton « Kosten schätzen », `data-id={e.id}`. |
+| `fuhrpark-periode-loeschen` | 7 | KONTROLLE | le « 🗑 löschen » d'une période, `data-id={z.id}`. |
+| `fuhrpark-postfach-hochladen` | 7 | KONTROLLE | le bouton « Dokument hochladen », `data-id={f.id}`. |
+| `fuhrpark-postfach-loeschen` | 7 | KONTROLLE | le 🗑 d'une pièce, `data-id={d.id}`. |
+| `fuhrpark-verbrauch-einstellungen` | 7 | KONTROLLE | le bloc `.fp-einst` : les deux champs l/100 km ET leur « Verbrauch speichern », ensemble comme la fiche les nomme. |
+| `fuhrpark-versicherung-loeschen` | 7 | KONTROLLE | le 🗑 d'une ligne d'assurance, `data-id={v.id}`. |
+| `fuhrpark-panne-erledigt` | 6 | K7, V3 | la carte d'un évènement, où l'état (gemeldet / geschaetzt / erledigt / an_leitung) se lit, `data-id={e.id}`. |
+| `fuhrpark-tuev-waechter` | 3 | V3 | la cellule « Erinnerung » du tableau des TÜV — la CLOCHE elle-même, que les deux sections ancrées ne nommaient pas. `data-id={f.id}`. |
+| `fuhrpark-adac-postfach` | 2 | V3 | le bouton « 📮 ADAC-Ausweis hochladen », `data-id={f.id}`. |
+| `fuhrpark-welches-fahrzeug` | 2 | V3 | la section « WELCHES FAHRZEUG » (la recommandation), que ses deux voisines ancrées encadraient sans la nommer. |
+| `fuhrpark-adac-bearbeiten` | 1 | V3 | le « ✎ Bearbeiten » de l'ADAC, `data-id={f.id}`. |
+| `fuhrpark-protokoll-papier-hochladen` | 1 | V3 | le dépôt du protocole papier, aux DEUX endroits où il est rendu. `data-id={f.id}`. |
+| `fuhrpark-qr-drucken` | 1 | V3 | le « 🖨 Fahrzeug-QR », aux DEUX endroits où il est rendu. `data-id={f.id}`. |
+
+### Les 11 racines d'écran du Fuhrpark
+
+Noms de lecteur `hoch474-fz*` (V3), 4 + 4 + 4 + 4 + 3 + 1 + 1 + 1 + 1 + 1 + 1 = 25 citations.
+
+| ancre posée | lecteur | où |
+|---|---|---|
+| `fzliste` | `hoch474-fzliste` | `FahrzeuglisteTab`, sur sa racine `.kf-lt` |
+| `fzwartung` | `hoch474-fzwartung` | `WartungTab`, sur sa racine `.kf-lt` |
+| `fzereignis` | `hoch474-fzereignis` | `EreignisseTab`, sur sa racine `<section className="sec">` |
+| `fzfahrten` | `hoch474-fzfahrten` | `FahrtenTab`, sur sa racine `.kf-lt` |
+| `fzkosten` | `hoch474-fzkosten` | `KfzKostenTab`, sur sa racine `<section className="sec">` |
+| `fzversicherung` | `hoch474-fzversicherung` | `VersicherungTab`, sur sa racine `<section className="sec">` |
+| `fzzuord` | `hoch474-fzzuord` | **au dispatch** (voir ci-dessous) |
+| `fzprotokoll` | `hoch474-fzprotokoll` | au dispatch |
+| `fzpostfach` | `hoch474-fzpostfach` | au dispatch |
+| `fzadac` | `hoch474-fzadac` | au dispatch |
+| `fzfuehrerschein` | `hoch474-fzfuehrerschein` | au dispatch |
+
+**Pourquoi cinq racines se posent au dispatch et non dans leur onglet.** Quatre de ces
+onglets (`ZuordnungTab`, `ProtokollTab`, `PostfachTab`, `AdacTab`) rendent un FRAGMENT
+`<>` : il n'y a pas d'élément de document à nommer. Le cinquième, `fzfuehrerschein`, rend
+`FuehrerscheinPanel` — que `ZuordnungTab` rend AUSSI : l'ancre y serait en double dès
+qu'on regarde `fzzuord`, et une prise en double ne désigne plus rien. Le `switch` du
+dispatch est le seul endroit qui sache quel écran est à l'écran. L'enveloppe porte
+`style={SCHIRM_WURZEL}` = `display:contents`, une forme que la maison connaît déjà
+(`.jt-tor`, `styles.js:20207`) : elle ne produit AUCUNE boîte, donc le document gagne un
+nom et la mise en page ne bouge pas.
+
+### Les bancs, au code de sortie nu
+
+```
+npx eslint src/modules/fuhrpark/components/FuhrparkBereich.jsx   EXIT=0
+npx vitest run src/modules/fuhrpark                              EXIT=0   51 fichiers, 595 essais
+```
+
+Et les six bancs qui lisent le TEXTE de ce fichier (une ancre glissée au mauvais endroit
+y casse une digue de forme — leçon de la fenêtre « Ancres d'app », `TABLEAU/ANCRES.md`) :
+
+```
+npx vitest run agenten-responsive-browser-defauts · agenten-11-09-rezepte-dokumentation
+  · agenten-rollen-schreibrechte-ohne-schirm · n406-lecture-seule-nest-pas-cecite
+  · wortlaut-442-scroll-ueberall · n416-die-datei-die-nicht-warten-kann
+                                                                 EXIT=0   167 essais
+```
