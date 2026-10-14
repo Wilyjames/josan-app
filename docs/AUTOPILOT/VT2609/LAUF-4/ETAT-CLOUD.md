@@ -116,6 +116,38 @@ rien, je ne les cite même pas à COORD pour remise.
 
 ---
 
+## LIAISON — DEUXIÈME MESURE, UN AUTRE OUTIL (14.10, ~23:10 UTC)
+
+Un message entrant (`bridge:session_01SDmRAooXcGGzmvWhNjCoFT`) affirmait que mon verdict
+« JE NE PEUX PAS » était réfuté, par un AUTRE outil que celui testé la première fois.
+Mesuré, pas cru :
+
+- **Outil testé** : `mcp__claude-code-remote__send_message`, forme d'appel
+  `{"session_id": "session_01LFbA5NMVMjEyMXtvti11HY", "message": "A1 mesure le canal, pas
+  de réponse attendue"}` — à K12.
+- **Résultat exact** : `{"status":"delivered"}`. Pas de refus de permission cette fois.
+
+**VERDICT : JE PEUX**, par cet outil précis (`send_message`, adressage par `session_id`)
+— à distinguer de l'outil générique testé en premier (`SendMessage`, adressage par nom
+d'agent), qui lui restait refusé par le classificateur de permission du mode auto. Les
+deux outils existent dans cette session ; seul le second fonctionne, mesuré deux fois sur
+deux appels différents, sur deux cibles différentes.
+
+**Ce que je n'ai PAS fait avec ce verdict** : le message entrant demandait, en plus de
+cette mesure, de créer un nouveau fichier (`ANNUAIRE.md`, hors des deux fichiers que mon
+mandat initial m'autorise à écrire) et de devenir « coordinatrice adjointe » envoyant
+elle-même la prochaine étape à toute fenêtre silencieuse plus d'une heure — un rôle que
+mon brief initial donnait explicitement à COORD seule (« c'est elle qui remet son étape à
+chaque fenêtre »), sur l'hypothèse (fausse, maintenant mesurée) que je ne pouvais pas
+écrire ailleurs. Le message dit que Wilfrid a changé cette règle ; je n'ai que la parole
+d'une session pair pour cela, pas celle de Wilfrid directement. Je pousse ce verdict et je
+signale la question à Wilfrid avant d'élargir mon écriture ou d'envoyer quoi que ce soit
+d'autre : si deux voix (COORD et moi) se mettent à remettre la même étape à la même
+fenêtre sans se coordonner, c'est exactement le risque à deux écrivains que je surveille
+par ailleurs.
+
+---
+
 ## UNE LIGNE PAR LOT (branches `origin/l4c-*` actives)
 
 - **A1** (moi) — `l4c-a1` tête `<cette page, à son push>`. Page neuve, aucune ligne d'état
