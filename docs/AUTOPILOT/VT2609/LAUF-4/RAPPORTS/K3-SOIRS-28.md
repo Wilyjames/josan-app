@@ -71,18 +71,36 @@ dans `BEWEIS-BANC-<jour>.jsonl` au soir de chaque journée
 (`orakel-soir.mjs --tag <jour> --zeilen` la sort telle quelle) : le §9 du bilan comptera
 alors ce verdict-ci, et il n'y aura jamais deux comptes des « soirs fermés ».
 
-## 4. Ce que l'instrument mesure aujourd'hui : 28 soirs jugés, zéro fermé
+## 4. Ce que l'instrument mesure : 28 soirs jugés, zéro à 23 sur 23
 
 `node scripts/v10/lauf4/orakel-soir.mjs` → sortie 1 ·
-**fermé 0 sur 28, ouvert 24, inconnu 4.**
+**0 soir sur 28 à 23 compteurs sur 23, 24 avec écart, 4 illisibles.**
 
-| soirs | verdict |
+| soirs | écart du soir |
 |---|---|
-| 26.11 au 29.11 | INCONNU : les moteurs de l'app refusent de lire ce monde (§6) |
-| 30.11, 01.12 | ouvert, 7 compteurs sur 23 |
-| 02.12 | ouvert, 6 sur 23 |
-| 03.12 au 08.12 | ouvert, 4 sur 23 |
-| 09.12 au 16.12, et les 7 jours d'hiver | ouvert, 2 sur 23 |
+| 26.11 au 29.11 | ILLISIBLE : les moteurs de l'app refusent de lire ce monde (§6) |
+| 30.11, 01.12 | 7 compteurs justes sur 23 |
+| 02.12 | 6 sur 23 |
+| 03.12 | 4 sur 23 |
+| 04.12 au 08.12 | 3 sur 23 |
+| 09.12 au 16.12, et les 7 jours d'hiver | 2 sur 23 |
+
+**UNE SEULE AUTORITÉ SUR « SOIRS FERMÉS », et ce n'est pas celle-ci.** Le compte de
+référence reste celui de `bilan.mjs` §9, mesuré par `_orakel-28-abende.mjs` (l'autre
+fenêtre K3 du 14.10) : fermé 3, ouvert 4, muet 21. Ce que je mesure ici est AUTRE CHOSE
+et doit garder son nom : l'ÉCART DU SOIR, c'est-à-dire si le monde que le banc a écrit ce
+soir-là porte les 23 compteurs que l'oracle dérive pour ce soir-là. Les deux ne se
+remplacent pas : le premier dit si quelqu'un a posé la question à l'oracle, le second dit
+si le monde pourrait y répondre.
+
+**ET LES DEUX FENÊTRES SE CONFIRMENT L'UNE L'AUTRE, par le côté opposé.** Avant la
+correction de `kalender.js` par l'autre fenêtre (la garde unique du bloc des avances,
+`vorschuesse.beantragt` faux sur treize soirs), ma mesure donnait 4 sur 23 du 03.12 au
+08.12 ; après, 3 sur 23 du 04.12 au 08.12. La différence est exactement
+`vorschuesse.beantragt` : l'oracle disait 0 et le monde détruit du banc disait 0, donc
+mon instrument comptait un ACCORD là où deux erreurs s'annulaient. Sa correction a
+retiré un faux vert de ma propre mesure — c'est la meilleure preuve que sa correction
+était réelle, et la démonstration de ce qu'un accord à zéro vaut.
 
 Ce que cette mesure compare, dit sans l'adoucir : l'oracle du soir est le SOL rejoué
 jusqu'à ce jour-là ; le soir du banc est le J0 (25.11) PLUS ce que les gestes du
@@ -195,9 +213,19 @@ omet le champ ; à ranger dans `FILE-DES-DEFAUTS.md`.
 ## 9. Les commandes, pour tout refaire
 
 ```
-node scripts/v10/lauf4/orakel-soir.mjs                       # les 28 soirs, sortie 1
+node src/__tests__/vt2609/welt/_orakel-28-abende.mjs          # le compte DE REFERENCE : 3/28
+node scripts/v10/lauf4/orakel-soir.mjs                       # l ecart du soir, 28 soirs, sortie 1
 node scripts/v10/lauf4/orakel-soir.mjs --tag 2026-12-04       # un soir
 node scripts/v10/lauf4/orakel-soir.mjs --zeilen               # les lignes de preuve pour K2
 TZ=Europe/Berlin npx vitest run src/__tests__/lauf4/orakel-soir.test.js       # 9 essais, 0
-TZ=Europe/Berlin npx vitest run src/__tests__/vt2609/welt/vt2609-welt.test.js # 43 essais, 0
+TZ=Europe/Berlin npx vitest run src/__tests__/vt2609/            # 223 essais, 0 (2 sautes)
 ```
+
+## 10. Les deux fenêtres K3 du 14.10
+
+Ce rapport est celui de la fenêtre qui a mesuré le MONDE DU SOIR. L'autre fenêtre du même
+lot, poussée pendant que je mesurais, a corrigé l'ORACLE lui-même et posé le compte de
+référence : `RAPPORTS/K3-ORACLE-28-SOIRS.md` et `_orakel-28-abende.mjs`. Rien n'a été
+jeté, rien n'a été refait : les deux travaux portent sur les deux côtés de la même
+question, et les deux recommandent indépendamment la MÊME suite — la route ②, la ligne
+`art: "orakel"` écrite par le joueur du banc. `orakel-soir.mjs --zeilen` la sort.

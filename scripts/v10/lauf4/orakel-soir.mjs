@@ -24,12 +24,22 @@
 //  fonction qui a dérivé l'oracle, jamais une seconde définition — et nomme
 //  chaque écart. Aucun nombre n'est posé à la main des deux côtés.
 //
-//  UNE SEULE AUTORITÉ. Le verdict sort dans la forme que `bilan.mjs` lit
-//  DÉJÀ en premier (`istOrakelZeile` : une ligne de preuve d'`art: "orakel"`,
-//  avec `geprueft` et `gleich`). Le lot K2 n'a qu'à écrire cette ligne dans
-//  `BEWEIS-BANC-<jour>.jsonl` au soir de chaque journée : le §9 du bilan
-//  comptera alors ce verdict-ci, et il n'y aura jamais deux comptes du même
-//  « soirs fermés ».
+//  UNE SEULE AUTORITÉ, ET CE N'EST PAS CELLE-CI. Le compte de référence des
+//  « soirs fermés » reste celui de `bilan.mjs` §9, mesuré par
+//  `src/__tests__/vt2609/welt/_orakel-28-abende.mjs` : il dit si QUELQU'UN a
+//  posé la question à l'oracle ce soir-là (3 fermés, 4 ouverts, 21 muets au
+//  14.10). Cet instrument-ci mesure AUTRE CHOSE, et son nom le dit :
+//  l'ÉCART DU SOIR — le monde que le banc a écrit ce soir-là porte-t-il les 23
+//  compteurs que l'oracle dérive pour ce soir-là. Les deux ne se remplacent
+//  pas : le premier dit si la question est posée, le second si le monde
+//  pourrait y répondre.
+//
+//  CE QUI LES RÉUNIRA. Le verdict sort dans la forme que `bilan.mjs` lit DÉJÀ
+//  en premier (`istOrakelZeile` : une ligne de preuve d'`art: "orakel"`, avec
+//  `geprueft` et `gleich`). Le jour où le lot K2 écrit cette ligne dans
+//  `BEWEIS-BANC-<jour>.jsonl` au soir de chaque journée, le §9 du bilan
+//  comptera CE verdict et la question sera posée les 28 soirs — sans jamais
+//  deux comptes du même « soirs fermés », puisque le bilan n'en lit qu'un.
 //
 //  UNE ABSENCE N'EST JAMAIS UN ZÉRO. Pas d'instantané pour ce soir, ou pas de
 //  jalon à ce jour : le verdict est `null` (« inconnu »), jamais « fermé » et
@@ -42,8 +52,8 @@
 //    node scripts/v10/lauf4/orakel-soir.mjs --tag 2026-12-06
 //         [--orakel <fichier>] [--instantanes <dossier>] [--zeilen]
 //  `--zeilen` sort les lignes de preuve (JSONL) que le banc du lot K2 écrit.
-//  Sortie 0 si tous les soirs demandés sont fermés ; 1 si un soir est ouvert ;
-//  2 si une source manque ou est illisible.
+//  Sortie 0 si tous les soirs demandés sont à 23 sur 23 ; 1 sinon ; 2 si une
+//  source manque ou si l'oracle est introuvable.
 // ============================================================
 import { readFileSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -224,10 +234,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     if (a.includes("--zeilen")) for (const u of urteile) console.log(JSON.stringify(urteilAlsBeweisZeile(u)));
     else {
       for (const u of urteile) {
-        const etat = u.geschlossen === true ? "FERMÉ" : u.geschlossen === false ? "OUVERT" : "INCONNU";
+        const etat = u.geschlossen === true ? "SANS ÉCART" : u.geschlossen === false ? "ÉCART" : "ILLISIBLE";
         console.log(`${u.tag} ${etat} ${u.geprueft === null ? u.grund : `${u.gleich}/${u.geprueft}`}${u.ecarts && u.ecarts.length ? ` · ${u.ecarts.map((e) => `${e.compteur} ${JSON.stringify(e.orakel)}≠${JSON.stringify(e.banc)}`).join(" · ")}` : ""}`);
       }
-      console.log(`LAUF 4 · oracle du soir : fermé ${summe.fermes} sur ${summe.soirs}, ouvert ${summe.ouverts}, inconnu ${summe.inconnus}`);
+      console.log(`LAUF 4 · écart du soir : ${summe.fermes} soir(s) sur ${summe.soirs} à 23 compteurs sur 23, ${summe.ouverts} avec écart, ${summe.inconnus} illisible(s). Le compte des « soirs fermés » reste celui de bilan.mjs §9 (_orakel-28-abende.mjs).`);
     }
     process.exit(summe.fermes === summe.soirs ? 0 : 1);
   } catch (e) {
