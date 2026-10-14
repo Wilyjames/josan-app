@@ -13,7 +13,8 @@ Branche : `l4c-didem`, partie de `origin/v2-socle` = `4f70dd84c` (train 74),
 
 ## LA LIGNE D'ÉTAT
 
-**13/13 VERTES** — les treize portes sont corrigées, chacune avec son banc.
+**13/13 VERTES c5cb5a5e2** — les treize portes sont corrigées, chacune avec son
+banc.
 `npx vitest run src/__tests__/lauf4/didem-` : **13 fichiers, 77 clauses, code
 de sortie nu 0.** Les quatre portes qui portent de l'argent d'abord, chacune
 avec son banc qui prouve le montant AVANT et APRÈS.
@@ -51,6 +52,14 @@ soit prévisible :
 +13 koordination/repository.js  (149)             +13 material/repository.js     (136)
 +13 statistik/repository.js     ( 48)             +11 ln/managementRepository.js (100)
 ```
+
+### CE QUE LA BRANCHE PORTE, ET RIEN D'AUTRE
+25 fichiers : les 10 sources de `src/modules`, les 13 bancs, leur socle commun
+`_didem-banc.js`, et cette page. **Aucun artefact fabriqué.** Jouer
+`src/__tests__/gate-sweep.test.js` pour contrôler les registres avait regénéré
+`src/diagnose/gate-sweep.json` et un commit l'avait emporté : il est rendu au
+socle tel quel. La règle du skill nomme ce fichier — les artefacts fabriqués
+naissent à la pose, chez la coordinatrice.
 
 ### ⚠ UN BANC D'UN AUTRE LOT EST À RELIRE
 `src/__tests__/lauf4/banc-doublon.test.js` mesure le Bürotag doublé **en
