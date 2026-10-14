@@ -110,7 +110,7 @@ export default function DispoChatFaeden({ data, week, drole = null, schreibRecht
   }
 
   return (
-    <section className="sec chatwrap dispo-chat">
+    <section className="sec chatwrap dispo-chat" data-anker="msgs">
       <div className="sec-h"><span className="sec-n">💬</span>
         <span className="sec-t">{tt("BAUSTELLEN-CHAT")}</span></div>
       <div className="sec-sub">
@@ -286,7 +286,7 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
   };
 
   return (
-    <section className="sec chatwrap dispo-chat">
+    <section className="sec chatwrap dispo-chat" data-anker="msgs">
       <div className="sec-h">
         <button className="btn-ghost sm" onClick={onZurueck}>‹ {tt("Zurück")}</button>
         <span className="sec-n" aria-hidden>💬</span>

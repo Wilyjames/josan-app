@@ -87,3 +87,63 @@ npx vitest run agenten-responsive-browser-defauts · agenten-11-09-rezepte-dokum
   · wortlaut-442-scroll-ueberall · n416-die-datei-die-nicht-warten-kann
                                                                  EXIT=0   167 essais
 ```
+
+## `src/modules/chat/components/MaChatSchichten.jsx` — 1 endroit, 2 noms, 120 citations
+
+| ancre posée | cit. | lots | où, et pourquoi là |
+|---|---|---|---|
+| `mitarbeiter-chat-schicht` | 93 | K7, KONTROLLE, V3 | la racine du FIL (`.chatwrap` de la conversation) quand l'art est `gruppe` ou `direkt`, avec `data-id={aktiv.konvId}`. Gestes consommés : `chat-gruppe`, `chat-antwort`, `chat-privat`, `chat-bearbeiten`, et le passage `chatRepository.alsGelesen` (`ANCRES-PAR-VUE`, vue `ma:chat`). |
+| `mitarbeiter-chat-dispo` | 27 | K7, V3 | la MÊME racine quand l'art est `abteilung` — le fil de la Dispo est une autre lecture du Drehbuch (`einsatzleiter-msgs-envoyer`, `team-mitteilung`, `chat-lesen`), donc un autre nom. |
+
+**Pourquoi un ternaire et non deux ancres.** Les bulles portaient déjà
+`data-anker={"ma-chat.nachricht." + m.id}` : une ancre CUITE, que le schéma K16 écarte et
+que **rien ne cite** (0 occurrence dans `drehbuch/`, 0 ailleurs dans `src/`). L'extraction
+dit que la forme cuite « n'est pas à défaire dans cette fenêtre » : elle reste donc où elle
+est, intacte. Ce qui manquait est le nom du FIL. Un fil est de l'un des deux arts, jamais
+des deux : deux littéraux dans l'expression — la forme de `TutorialStart.jsx`, jamais une
+concaténation — et l'identité à côté en `data-id`.
+
+## `src/modules/chat/components/DispoChatFaeden.jsx` — 1 endroit, 2 noms, 21 citations
+
+| ancre posée | cit. | lots | où |
+|---|---|---|---|
+| `msgs` | 20 (KONTROLLE) + 1 (V3, `hoch474-msgs`) | KONTROLLE, V3 | la racine de l'écran, `<section className="sec chatwrap dispo-chat">`. Les deux lecteurs demandent la MÊME valeur (le nom de la vue, comme `BilanzSchirm.jsx:39`), donc une seule pose. Elle se répète aux DEUX retours du composant (la liste des fils et `DispoFaden`), qui ne sont jamais rendus en même temps : le document n'en porte qu'une. |
+
+## `src/modules/antraege/components/MaSonstigeAntraege.jsx` — 1 endroit, 2 noms, 104 citations
+
+| ancre posée | cit. | lots | où |
+|---|---|---|---|
+| `mitarbeiter-checkin` | 94 | K7, KONTROLLE, V3 | la carte d'une Schicht de la semaine, `data-id={s.ref}` : elle porte l'heure prévue, le bouton « 📍 Ich bin vor Ort » et, après le pointage, la ligne « Vor Ort gemeldet » avec son heure. Le bouton et la ligne s'excluent — c'est la carte qui les tient ensemble, comme la fiche le demande. |
+| `mitarbeiter-tausch-antwort` | 10 | KONTROLLE, V3 | la carte d'une demande de Tausch d'un collègue, `data-id={a.id}`, avec ses deux réponses opposées. |
+
+## `src/modules/fahrgemeinschaft/components/FgProbleme.jsx` — 1 endroit, 3 noms, 80 citations
+
+Ce fichier ne portait **aucune** ancre.
+
+| ancre posée | cit. | lots | où |
+|---|---|---|---|
+| `einsatzleiter-fg-fahrer-fehlt` | 61 | K7, KONTROLLE, V3 | la ligne d'un problème ouvert (`.drow`, `data-id={p.id}`) ET l'état vide `.empty.fg-empty`. La fiche nomme les deux ; ils s'excluent (`{offen.map…}` / `{!offen.length && …}`), donc un seul porte le nom à tout instant — l'état vide sans `data-id`, la ligne avec. |
+| `fg-problem-klaeren` | 11 | KONTROLLE, V3 | le bouton « ✓ klären », `data-id={p.id}`. |
+| `fg-problem-wieder-oeffnen` | 8 | KONTROLLE, V3 | le bouton « ↺ wieder öffnen » d'un cas classé, `data-id={p.id}`. |
+
+### Les bancs, au code de sortie nu
+
+```
+npx eslint (les 4 fichiers)                                             EXIT=0
+TZ=Europe/Berlin npx vitest run src/modules/chat src/modules/antraege
+  src/modules/fahrgemeinschaft                     EXIT=0  102 fichiers, 1 262 essais
+```
+
+Et les bancs hors module qui lisent le TEXTE de ces quatre fichiers :
+
+```
+h3-telefon-474-reste · agenten-fix-a9-ronde8-dunkle-tinten-und-breite
+  · n303-die-geliehene-ansicht · agenten-bauD-glocke-brett-chat-fragen
+  · agenten-szenario-s28-mitarbeiter-ohne-akte · szenario.13-mitarbeiter-untereinander
+  · n145-eine-zusage-nennt-ihre-tat · n124-keine-systemfenster       EXIT=0
+TZ=Europe/Berlin npx vitest run src/__tests__/lauf4/banc-spielen.test.js
+                                                                     EXIT=0  64 essais
+```
+
+⚠ `banc-spielen.test.js` EXIGE `TZ=Europe/Berlin` (il refuse un décalage de 0 min) :
+sans la variable il sort 1 sans rien jouer. Ce n'est pas un rouge de pose.
