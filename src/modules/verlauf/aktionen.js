@@ -42,7 +42,10 @@ export const AKTION_LABEL = {
   // journal (App.jsx, `logEreignis({domaene:"plan",aktion:"aenderung_uebertragen"})`)
   // et la table ne le nommait pas : il retombait sur le repli brut
   // « aenderung uebertragen », hors de tt() et donc hors des cinq langues.
-  aenderung_uebertragen: "Änderungen auf andere Tage übertragen",
+  // Le libellé REPREND la clé que le lot porte déjà, traduite dans les cinq
+  // langues : inventer une phrase neuve aurait rouvert `i18n.logik` (un mot
+  // de logique resté en allemand) pour ne rien dire de plus que l'écran.
+  aenderung_uebertragen: "Änderungen übertragen",
   "absenz-regeln standard": "Abwesenheitsregeln zurückgesetzt",
   abwesenheit_abgeglichen: "Abwesenheit abgeglichen",
   aktualitaet_geprueft: "Aktualität geprüft",
