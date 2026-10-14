@@ -1,0 +1,381 @@
+// ============================================================
+//  LAUF 4 · K7 · LE TAS DES ANCRES DE LECTEUR, NOM PAR NOM (14.10.2026).
+//
+//  POURQUOI CE MODULE EXISTE. Le push 18 a mesuré que le gros des citations
+//  d'ancre hors du code n'est pas dans l'ACTION d'un geste (`rezept.anker`,
+//  37 citations) mais chez son LECTEUR (`lesen[].anker`). Pour les deux lots
+//  de K7 le tas vaut 642 citations sur 159 noms — et NON les 654/163 que la
+//  proposition de suite du push 18 annonçait : ces deux-là sont les chiffres
+//  de l'instrument d'AVANT le correctif que ce même push posait, jamais
+//  redatés (preuve : remettre `code-anker.mjs` du parent `dd1562196^` dans
+//  l'arbre de `dd1562196` rend exactement 654/163).
+//
+//  CE QUE CE MODULE REND, ET CE QU'IL NE REND PAS. Il rend des PREUVES, pas
+//  des décisions : pour chaque nom, où il est cité, quel écran le lecteur
+//  nomme, quel composant rend cet écran, et QUELLES ANCRES CE COMPOSANT REND
+//  VRAIMENT. La décision — résolu, ancre à poser, vocabulaire de fiche — est
+//  écrite À LA MAIN dans ANKER-LECTEUR-K7.json, exactement comme le LAUF 3 a
+//  écrit ANKER-RESOLUTION-LAUF3.json pour ses 29 noms. L'inférence
+//  automatique est mesurée à 71 % de justes (push 3) : une fausse ancre sur
+//  trois, donc elle est écartée et ce module ne propose rien.
+//
+//  L'ARBRE DE RENDU EST SUIVI POUR DE VRAI, et c'est le point délicat. Une
+//  portée calculée sur les lignes d'une fonction SOUS-COUVRE : la table de
+//  `rentab` est rendue par `RentabilitaetTab`, et l'écran `fahrgemeinschaft`
+//  par un composant importé. Sous-couvrir fait déclarer « absente de l'app »
+//  une ancre qui y est — l'erreur exacte que le push 18 a trouvée dans
+//  `code-anker.mjs`, à l'envers. On part donc du composant que l'écran rend
+//  (l'inventaire pour une vue de module, le dispatch `view==="…"` de
+//  src/legacy/App.jsx pour le monolithe, `datei` pour un écran P5) et on suit
+//  les balises JSX, dans le fichier et à travers les imports. Sur-couvrir est
+//  le sens SÛR de l'erreur : un candidat de trop se refuse à la lecture, une
+//  ancre manquante se déclare absente à tort.
+//
+//  Verdict : `node scripts/v10/lauf4/leser-anker.mjs` écrit le dossier de
+//  preuves ; `--pruefen` vérifie la table signée et sort 1 si une preuve a
+//  bougé.
+// ============================================================
+import { readdirSync, readFileSync, existsSync, writeFileSync } from "node:fs";
+import { join, dirname, resolve } from "node:path";
+import { RACINE, liesDrehbuch } from "./geste-schema.mjs";
+import { ankerPruefen, codeAnker, ankerHerkunft, sonderZiel } from "./code-anker.mjs";
+import { kopfAufloesen } from "./ecran/schirmnamen.mjs";
+
+export const LOTS_K7 = Object.freeze(["woche3", "stoerung"]);
+export const TABELLE_DATEI = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "ANKER-LECTEUR-K7.json");
+const INVENTAR = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "APP-STRUKTUR-LAUF-4.json");
+const FICHEN = join(RACINE, "src", "diagnose", "seiten-abdeckung.json");
+const LEGACY = "src/legacy/App.jsx";
+const UEBERSPRINGEN = new Set(["node_modules", "__tests__", "__snapshots__"]);
+
+const RE_DEF = /^(?:export\s+)?(?:default\s+)?function\s+([A-Z][A-Za-z0-9_]*)\s*\(|^(?:export\s+)?const\s+([A-Z][A-Za-z0-9_]*)\s*=\s*(?:React\.)?(?:memo\(|forwardRef\(|faul\(|lazy\(|\(|function\b|async\b)/;
+const RE_IMPORT = /^import\s+(?:([A-Z][A-Za-z0-9_]*)\s*,?\s*)?(?:\{([^}]*)\})?\s*from\s*["']([^"']+)["']/;
+const RE_FAUL = /^(?:export\s+)?const\s+([A-Z][A-Za-z0-9_]*)\s*=\s*(?:faul|lazy)\(\s*\(\)\s*=>\s*import\(\s*["']([^"']+)["']/;
+// 14.10.2026 — LE BARIL. `import { SchichtBestaetigung } from "…/bestaetigung/
+//  index.js"` : le baril ne DÉFINIT rien et ne rend aucun JSX, donc l'arbre
+//  s'arrêtait là et l'onglet Plan du Mitarbeiter paraissait sans ancre alors
+//  qu'il en porte trois. On lit donc aussi les ré-exports et on les suit.
+const RE_REEXPORT = /^export\s*\{([^}]*)\}\s*from\s*["']([^"']+)["']/;
+
+/** Tous les fichiers de `src`, avec leurs composants et leurs imports. */
+export function leseBaum(racine = RACINE) {
+  const dateien = new Map();
+  const gehe = (d) => {
+    for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      const p = join(d, e.name);
+      if (e.isDirectory()) { if (!UEBERSPRINGEN.has(e.name)) gehe(p); continue; }
+      if (!/\.(jsx?|tsx?)$/.test(e.name)) continue;
+      const kurz = p.slice(racine.length + 1).split("\\").join("/");
+      const zeilen = readFileSync(p, "utf8").split("\n");
+      const defs = [], imports = new Map(), reexports = new Map();
+      for (let i = 0; i < zeilen.length; i++) {
+        const l = zeilen[i];
+        const d2 = RE_DEF.exec(l); if (d2) defs.push({ nom: d2[1] || d2[2], von: i + 1 });
+        const f = RE_FAUL.exec(l); if (f) imports.set(f[1], f[2]);
+        const rx = RE_REEXPORT.exec(l);
+        if (rx) for (const n of rx[1].split(",").map((x) => x.trim().split(/\s+as\s+/).pop()).filter((x) => /^[A-Z]/.test(x))) reexports.set(n, rx[2]);
+        const im = RE_IMPORT.exec(l);
+        if (im) {
+          if (im[1]) imports.set(im[1], im[3]);
+          if (im[2]) for (const n of im[2].split(",").map((x) => x.trim().split(/\s+as\s+/).pop()).filter((x) => /^[A-Z]/.test(x))) imports.set(n, im[3]);
+        }
+      }
+      for (let k = 0; k < defs.length; k++) defs[k].bis = k + 1 < defs.length ? defs[k + 1].von - 1 : zeilen.length;
+      dateien.set(kurz, { zeilen, defs, imports, reexports, dir: dirname(kurz) });
+    }
+  };
+  if (existsSync(join(racine, "src"))) gehe(join(racine, "src"));
+  const aufl = (von, spec) => {
+    if (!spec.startsWith(".") || !dateien.has(von)) return null;
+    const base = resolve("/" + dateien.get(von).dir, spec).slice(1);
+    for (const c of [base, `${base}.jsx`, `${base}.js`, `${base}/index.jsx`, `${base}/index.js`]) if (dateien.has(c)) return c;
+    return null;
+  };
+  return { dateien, aufl };
+}
+
+/**
+ * Le composant au bout du baril : tant que le fichier atteint ne DÉFINIT pas
+ * `nom` mais le RÉ-EXPORTE, on suit le ré-export. Rend `[datei, nom|null]` —
+ * `null` quand le fichier le définit lui-même ou qu'on ne sait plus suivre,
+ * auquel cas la portée est le fichier entier (le sens SÛR de l'erreur).
+ */
+export function durchBaril(baum, datei, nom, tiefe = 8) {
+  let d = datei;
+  for (let i = 0; i < tiefe; i++) {
+    const f = baum.dateien.get(d);
+    if (!f) return [d, null];
+    if (f.defs.some((x) => x.nom === nom)) return [d, nom];
+    const weiter = f.reexports.get(nom) || f.imports.get(nom);
+    if (!weiter) return [d, null];
+    const naechst = baum.aufl(d, weiter);
+    if (!naechst || naechst === d) return [d, null];
+    d = naechst;
+  }
+  return [d, null];
+}
+
+/** Tout ce qu'un composant racine peut rendre : [{ datei, von, bis }]. */
+export function portee(baum, wurzeln, grenze = 500) {
+  const vu = new Set(), out = [], vuKomp = new Set();
+  const todo = [...wurzeln];
+  while (todo.length) {
+    const [d, k] = todo.shift();
+    const ck = `${d}#${k || "*"}`;
+    if (vuKomp.has(ck) || vuKomp.size > grenze) continue;
+    vuKomp.add(ck);
+    const f = baum.dateien.get(d); if (!f) continue;
+    let von = 1, bis = f.zeilen.length;
+    if (k) { const def = f.defs.find((x) => x.nom === k); if (def) { von = def.von; bis = def.bis; } else continue; }
+    const cle = `${d}:${von}-${bis}`;
+    if (!vu.has(cle)) { vu.add(cle); out.push({ datei: d, von, bis }); }
+    for (const m of f.zeilen.slice(von - 1, bis).join("\n").matchAll(/<([A-Z][A-Za-z0-9_]*)[\s/>]/g)) {
+      const nom = m[1];
+      // L'IMPORT D'ABORD. `const X = faul(() => import("…"))` a la forme d'une
+      // définition locale et la regex des composants le prenait pour telle : la
+      // portée se réduisait à la ligne de l'import, et un écran entier chargé en
+      // paresseux (l'onglet Material du Mitarbeiter) paraissait sans ancre. Un
+      // fichier ne peut pas à la fois importer et définir le même nom, donc
+      // consulter les imports en premier ne retire rien aux vraies définitions.
+      const spec = f.imports.get(nom);
+      if (!spec) { if (f.defs.some((x) => x.nom === nom)) todo.push([d, nom]); continue; }
+      const cible = baum.aufl(d, spec);
+      if (!cible) continue;
+      const [fd, fk] = durchBaril(baum, cible, nom);
+      todo.push([fd, fk]);
+    }
+  }
+  return out;
+}
+
+/** Le dispatch du monolithe : id de vue -> composants rendus là. */
+export function legacyVues(baum) {
+  const f = baum.dateien.get(LEGACY);
+  const karte = new Map();
+  if (!f) return karte;
+  for (let i = 0; i < f.zeilen.length; i++) {
+    for (const m of f.zeilen[i].matchAll(/view\s*===\s*"([a-zA-Z0-9_-]+)"/g)) {
+      const bloc = f.zeilen.slice(i, i + 12).join("\n");
+      const comps = [...bloc.matchAll(/<([A-Z][A-Za-z0-9_]*)[\s/>]/g)].map((x) => x[1]);
+      if (!comps.length) continue;
+      if (!karte.has(m[1])) karte.set(m[1], new Set());
+      for (const c of comps) karte.get(m[1]).add(c);
+    }
+  }
+  return karte;
+}
+
+/** Le tas : les citations de `lesen[].anker` qu'aucun relevé ne résout. */
+export function tas(lots = LOTS_K7) {
+  const { gesten, fehler } = liesDrehbuch();
+  const M = new Map();
+  for (const g of gesten) {
+    if (!lots.includes(g.quelle)) continue;
+    for (const l of Array.isArray(g.lesen) ? g.lesen : []) {
+      if (!l || !l.anker) continue;
+      for (const a of [].concat(l.anker)) {
+        if (!ankerPruefen(a).vorschlag) continue;
+        const e = M.get(a) || { nom: a, citations: [], schirme: new Map() };
+        e.citations.push({ geste: g.id, tag: g.tag, lot: g.quelle, modul: g.modul, profil: l.profil, schirm: l.schirm, wert: l.wert, zustand: l.zustand });
+        const sc = e.schirme.get(l.schirm) || { n: 0, profils: new Set() };
+        sc.n++; sc.profils.add(l.profil); e.schirme.set(l.schirm, sc);
+        M.set(a, e);
+      }
+    }
+  }
+  return { noms: M, fehler, gesten: gesten.length };
+}
+
+/**
+ * Les composants qu'un nom d'écran du Drehbuch fait rendre.
+ *
+ * 14.10.2026 — LES ONGLETS DU MITARBEITER. `ma:plan` était rabattu sur
+ * « plan », et `kopfAufloesen` rend l'ID DE VUE avant de regarder les onglets :
+ * on partait donc du Wochenplan de la DISPOSITION (`PlanEdit`) quand le lecteur
+ * lisait SON onglet, où vivent `bestaetigung.*`, `ma-anwesenheit-*` et
+ * `ma-plan-naechste`. Trois noms d'écran portent le conflit (`plan`, `antr`,
+ * `material` sont à la fois une vue et un onglet) : le préfixe `ma:` tranche,
+ * et il est écrit exprès par le lot. On consulte donc l'onglet D'ABORD quand le
+ * nom le porte.
+ */
+export function schirmWurzeln(schirm, profil, ctx = null) {
+  const c = ctx || schirmKontext();
+  const { parId, compDatei, vues } = c;
+  const istMa = /^ma:/.test(schirm);
+  const base = schirm.split("\u203a")[0].trim().replace(/^ma:/, "");
+  const sous = schirm.includes("\u203a") ? schirm.split("\u203a")[1].trim() : null;
+  const maTab = istMa ? parId.get(`ma-tab:${base}`) : null;
+  const r = maTab ? { art: "ma-tab", id: base } : kopfAufloesen(base, { profil });
+  const w = [];
+  const p5 = sous ? parId.get(`schirm-p5:${sous}`) : r.art === "p5" ? parId.get(`schirm-p5:${r.id}`) : null;
+  if (p5 && p5.datei) w.push([p5.datei, null]);
+  const el = maTab || (r.art === "sicht" ? parId.get(`ansicht:${r.id}`) : r.art === "ma-tab" ? parId.get(`ma-tab:${r.id}`) : null);
+  for (const k of (el && el.komponenten) || []) {
+    const d = compDatei.get(k);
+    w.push(d ? [d, null] : [LEGACY, k]);
+  }
+  if (!maTab) for (const k of vues.get(r.id) || []) { const d = compDatei.get(k); w.push(d ? [d, null] : [LEGACY, k]); }
+  return { art: r.art || `REFUS:${r.grund}`, id: r.id || null, wurzeln: w };
+}
+
+let KONTEXT = null;
+/** L'inventaire, les composants et le dispatch du monolithe, lus une fois. */
+export function schirmKontext() {
+  if (KONTEXT) return KONTEXT;
+  const INV = JSON.parse(readFileSync(INVENTAR, "utf8")).elemente;
+  const parId = new Map(INV.map((e) => [`${e.art}:${e.id}`, e]));
+  const compDatei = new Map();
+  for (const e of INV) if (e.art === "komponente") { const b = e.id.split("/").pop().replace(/\.jsx?$/, ""); if (!compDatei.has(b)) compDatei.set(b, e.id); }
+  KONTEXT = { INV, parId, compDatei, vues: legacyVues(leseBaum()) };
+  return KONTEXT;
+}
+
+/** Le dossier de preuves, un bloc par nom. */
+export function dossier(lots = LOTS_K7) {
+  const baum = leseBaum();
+  const vues = legacyVues(baum);
+  const INV = JSON.parse(readFileSync(INVENTAR, "utf8")).elemente;
+  const parId = new Map(INV.map((e) => [`${e.art}:${e.id}`, e]));
+  const compDatei = new Map();
+  for (const e of INV) if (e.art === "komponente") { const b = e.id.split("/").pop().replace(/\.jsx?$/, ""); if (!compDatei.has(b)) compDatei.set(b, e.id); }
+  const SA = JSON.parse(readFileSync(FICHEN, "utf8"));
+  const fiches = new Map();
+  for (const z of SA.zeilen || []) if (z.anker) { if (!fiches.has(z.anker)) fiches.set(z.anker, []); fiches.get(z.anker).push(z); }
+  const C = codeAnker(), H = ankerHerkunft();
+  const ancres = [...C].map(([a, o]) => ({ a, datei: o.split(":")[0], zeile: Number(o.split(":")[1]), wie: H.get(a) }));
+
+  const wurzelnVon = (schirm, profil) => schirmWurzeln(schirm, profil, { parId, compDatei, vues });
+
+  const { noms, fehler, gesten } = tas(lots);
+  const out = [];
+  for (const [nom, e] of [...noms].sort((a, b) => b[1].citations.length - a[1].citations.length || a[0].localeCompare(b[0]))) {
+    const ecrans = [];
+    for (const [s, sc] of e.schirme) {
+      const w = wurzelnVon(s, [...sc.profils][0]);
+      const pts = portee(baum, w.wurzeln);
+      const dedans = ancres.filter((x) => pts.some((p) => x.datei === p.datei && x.zeile >= p.von && x.zeile <= p.bis));
+      ecrans.push({ schirm: s, n: sc.n, art: w.art, id: w.id,
+        wurzeln: w.wurzeln.map(([d, k]) => (k ? `${d}#${k}` : d)),
+        fichiers: [...new Set(pts.map((p) => p.datei))],
+        ancres: dedans.map((x) => `${x.a}@${x.datei}:${x.zeile}${x.wie !== "attribut" ? `[${x.wie}]` : ""}`).sort() });
+    }
+    const f = fiches.get(nom) || [];
+    out.push({ nom, n: e.citations.length, lots: [...new Set(e.citations.map((c) => c.lot))],
+      valeurs: [...new Set(e.citations.map((c) => c.wert).filter(Boolean))],
+      zustands: [...new Set(e.citations.map((c) => c.zustand).filter(Boolean))],
+      estFiche: f.length > 0,
+      fiche: f.length ? { profil: f[0].profil, funktion: f[0].funktion, input: f[0].input || "", tore: f[0].tore || [] } : null,
+      ecrans, citations: e.citations });
+  }
+  return { out, fehler, gesten, releve: C.size };
+}
+
+/**
+ * LA TABLE SIGNEE, VERIFIEE. Chaque proposition « resolu » doit prouver son
+ * ancre SUR L'ARBRE D'AUJOURD'HUI, par l'un des trois chemins, dans cet ordre :
+ *   ① le relevé du code (les trois façons de code-anker.mjs) ;
+ *   ② la notation d'une cible spéciale (`classe .X`, `attribut [data-x]`) ;
+ *   ③ une preuve EXPLICITE `fichier:ligne`, dont la ligne doit contenir le nom
+ *      en toutes lettres — c'est le seul chemin pour une table gelée rendue
+ *      ailleurs (`D4_ANKER`, `BEFEHLE`), que le relevé ne lit pas à dessein.
+ * Une preuve qui ne se rejoue pas sort 1 : la table se périme toute seule
+ * plutôt que de rester signée sur un arbre qui a bougé.
+ */
+export function pruefeTabelle(entscheidungen, lots = LOTS_K7) {
+  const d = dossier(lots);
+  const fehler = [], abweichungen = [], zeilen = [];
+  const noms = new Set(d.out.map((x) => x.nom));
+  for (const n of Object.keys(entscheidungen)) if (!noms.has(n)) fehler.push(`décision sans nom dans le tas : ${n}`);
+  for (const x of d.out) {
+    const e = entscheidungen[x.nom];
+    if (!e) { fehler.push(`nom sans décision : ${x.nom}`); continue; }
+    const zeile = { ...x, ...e };
+    if (e.proposition === "resolu") {
+      const preuves = [];
+      for (const a of e.anker || []) {
+        const r = ankerPruefen(a);
+        if (!r.vorschlag) { preuves.push({ anker: a, quelle: r.quelle, wie: r.wie || "attribut", par: "relevé" }); continue; }
+        const sz = sonderZiel(a);
+        if (sz) { preuves.push({ anker: a, quelle: sz.ort, wie: sz.wie, par: "notation" }); continue; }
+        if (e.preuve) {
+          // UNE TABLE GELÉE SE PROUVE EN DEUX MOITIÉS, et une seule porte le nom
+          // en toutes lettres. `preuve` est la ligne de la TABLE : elle doit
+          // contenir le nom. `preuveRendu` est la ligne qui le REND, et elle ne
+          // porte justement pas le nom — c'est toute la raison pour laquelle le
+          // relevé ne la voit pas ; on exige donc d'elle qu'elle soit bien un
+          // rendu d'ancre (`data-anker=`). Exiger le nom aux deux endroits
+          // refuserait la seule forme que cette preuve peut prendre.
+          const ligne = (ort) => {
+            const i = String(ort).lastIndexOf(":");
+            try { return readFileSync(join(RACINE, String(ort).slice(0, i)), "utf8").split("\n")[Number(String(ort).slice(i + 1)) - 1] || ""; }
+            catch { return null; }
+          };
+          // RÉGRESSION ET DÉRIVE, la distinction que le push 5 de K7 a posée
+          // dans torort.mjs : l'écrivain n'est plus dans le fichier -> ça rougit ;
+          // il y est, à une autre ligne -> c'est nommé avec sa correction et ça
+          // ne rougit pas. Une table de propositions qui rougirait au premier
+          // commit qui déplace dix lignes ne serait jamais signée.
+          if (!e.preuveRendu) { fehler.push(`${x.nom} : une preuve de table gelée sans son lieu de rendu (preuveRendu)`); continue; }
+          const neuOrt = (ort, test) => {
+            const i = String(ort).lastIndexOf(":");
+            const datei = String(ort).slice(0, i);
+            try {
+              const Z = readFileSync(join(RACINE, datei), "utf8").split("\n");
+              const zl = Number(String(ort).slice(i + 1));
+              if (test(Z[zl - 1] || "")) return { ort, derive: null };
+              const j = Z.findIndex(test);
+              return j < 0 ? { ort: null, derive: null } : { ort: `${datei}:${j + 1}`, derive: `${ort} -> ${datei}:${j + 1}` };
+            } catch { return { ort: null, derive: null }; }
+          };
+          const T = neuOrt(e.preuve, (l) => l.includes(a));
+          if (!T.ort) { fehler.push(`${x.nom} : RÉGRESSION — « ${a} » n'est plus dans ${String(e.preuve).split(":")[0]}`); continue; }
+          const Rd = neuOrt(e.preuveRendu, (l) => /data-anker=/.test(l));
+          if (!Rd.ort) { fehler.push(`${x.nom} : RÉGRESSION — ${String(e.preuveRendu).split(":")[0]} ne rend plus aucune ancre`); continue; }
+          if (T.derive) abweichungen.push(`${x.nom} : dérive de la table, ${T.derive}`);
+          if (Rd.derive) abweichungen.push(`${x.nom} : dérive du rendu, ${Rd.derive}`);
+          preuves.push({ anker: a, quelle: T.ort, rendu: Rd.ort, wie: "table-gelée", par: "preuve explicite (table + rendu)" });
+          continue;
+        }
+        fehler.push(`${x.nom} : « ${a} » ne se prouve par aucun des trois chemins`);
+      }
+      zeile.preuveVerifiee = preuves;
+    } else if (e.proposition === "ancre-a-poser") {
+      const f = (e.poser || {}).datei;
+      if (!f) fehler.push(`${x.nom} : une pose sans fichier`);
+      else if (!existsSync(join(RACINE, f))) fehler.push(`${x.nom} : le fichier de pose « ${f} » n'existe plus`);
+    } else fehler.push(`${x.nom} : proposition inconnue « ${e.proposition} »`);
+    zeilen.push(zeile);
+  }
+  return { zeilen, fehler, abweichungen, gesten: d.gesten, releve: d.releve };
+}
+
+if (process.argv[1] && process.argv[1].endsWith("leser-anker.mjs")) {
+  if (process.argv.includes("--pruefen") || process.argv.includes("--tabelle")) {
+    const signe = JSON.parse(readFileSync(TABELLE_DATEI, "utf8"));
+    const { zeilen, fehler, abweichungen, gesten, releve } = pruefeTabelle(signe.decisions || {});
+    const par = {};
+    for (const z of zeilen) par[z.proposition] = (par[z.proposition] || 0) + 1;
+    const cit = {};
+    for (const z of zeilen) cit[z.proposition] = (cit[z.proposition] || 0) + z.n;
+    if (process.argv.includes("--tabelle")) {
+      const ziel = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "ANKER-LECTEUR-K7-TABLE.json");
+      writeFileSync(ziel, `${JSON.stringify({ ...signe, erzeugtAm: new Date().toISOString(), gesten, releve,
+        noms: zeilen.length, citations: zeilen.reduce((s, z) => s + z.n, 0), parProposition: par, citationsParProposition: cit,
+        zeilen }, null, 1)}\n`);
+      console.log(`table écrite : ${ziel}`);
+    }
+    for (const x of fehler) console.error(x);
+    for (const x of abweichungen) console.log(`(dérive, non bloquante) ${x}`);
+    console.log(`LAUF 4 · table du lecteur : ${zeilen.length} noms, ${zeilen.reduce((s, z) => s + z.n, 0)} citations ; ${JSON.stringify(par)} ; citations ${JSON.stringify(cit)} ; ${fehler.length} faute(s), ${abweichungen.length} dérive(s).`);
+    process.exit(fehler.length ? 1 : 0);
+  }
+  const d = dossier();
+  const total = d.out.reduce((s, x) => s + x.n, 0);
+  if (process.argv.includes("--dossier")) {
+    const ziel = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "ANKER-LECTEUR-K7-PREUVES.json");
+    writeFileSync(ziel, `${JSON.stringify({ erzeugtAm: new Date().toISOString(), lots: LOTS_K7, gesten: d.gesten, releve: d.releve, noms: d.out.length, citations: total, dossier: d.out }, null, 1)}\n`);
+    console.log(`dossier écrit : ${ziel}`);
+  }
+  console.log(`LAUF 4 · lecteur : ${d.gesten} gestes, relevé ${d.releve} ancres, ${d.out.length} noms non résolus, ${total} citations (lots ${LOTS_K7.join("+")}), ${d.fehler.length} faute(s) de schéma.`);
+  process.exit(d.fehler.length ? 1 : 0);
+}

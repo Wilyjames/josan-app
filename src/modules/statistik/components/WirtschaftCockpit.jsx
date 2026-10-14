@@ -753,18 +753,18 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
               {(darfEntscheiden || darfVorschlagen) && <div className="uk-akt no-print">
                 {darfEntscheiden && <>
                 {["In Prüfung", "Entschieden", "In Umsetzung", "Umgesetzt"].includes(nextStatus(e.status)) &&
-                  <button className="btn-ghost sm" onClick={() => statusWechsel(e, nextStatus(e.status))}>
+                  <button className="btn-ghost sm" data-anker="entscheidung.status-weiter" data-id={e.id} data-wert={nextStatus(e.status)} onClick={() => statusWechsel(e, nextStatus(e.status))}>
                     → {tt(nextStatus(e.status))}</button>}
                 {!["Abgelehnt", "Wirkung bestätigt", "Ohne Wirkung"].includes(e.status) && <>
                   {["In Umsetzung", "Umgesetzt"].includes(e.status) &&
-                    <button className="btn-ghost sm" onClick={() => wirkung(e)}>📏 {tt("Wirkung erfassen")}</button>}
-                  <button className="btn-ghost sm" onClick={() => statusWechsel(e, "Abgelehnt")}>✗ {tt("Ablehnen (mit Grund)")}</button>
+                    <button className="btn-ghost sm" data-anker="entscheidung.wirkung" data-id={e.id} onClick={() => wirkung(e)}>📏 {tt("Wirkung erfassen")}</button>}
+                  <button className="btn-ghost sm" data-anker="entscheidung.ablehnen" data-id={e.id} data-wert="Abgelehnt" onClick={() => statusWechsel(e, "Abgelehnt")}>✗ {tt("Ablehnen (mit Grund)")}</button>
                 </>}
                 {e.status === "Abgelehnt" &&
-                  <button className="btn-ghost sm" onClick={() => statusWechsel(e, "In Prüfung", true)}>
+                  <button className="btn-ghost sm" data-anker="entscheidung.ablehnung-aufheben" data-id={e.id} data-wert="In Prüfung" onClick={() => statusWechsel(e, "In Prüfung", true)}>
                     ↩ {tt("Ablehnung aufheben (mit Grund)")}</button>}
                 {["Wirkung bestätigt", "Ohne Wirkung"].includes(e.status) &&
-                  <button className="btn-ghost sm" onClick={() => wirkung(e, true)}>
+                  <button className="btn-ghost sm" data-anker="entscheidung.wirkung-korrigieren" data-id={e.id} onClick={() => wirkung(e, true)}>
                     ✏ {tt("Messung korrigieren")}</button>}
                 </>}
                 {darfVorschlagen && e.status === "Vorgeschlagen" &&

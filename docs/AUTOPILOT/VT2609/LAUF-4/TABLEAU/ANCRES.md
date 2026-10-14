@@ -1,0 +1,85 @@
+# ANCRES D'APP — ligne d'état
+
+Fenêtre « Ancres d'app » du LAUF 4 (session cloud, Opus 5 — clause 548).
+Branche : `lauf4-ancres-app`, partie de `v2-socle` **93e776a0f** (train 60, redaté au
+premier fetch du 14.10 : la tête lue à la création était la même).
+Je pose dans l'app les ancres qui manquent pour que CET puisse écrire ses gabarits.
+Je n'écris rien dans `scripts/v10/lauf4/ecran/rezepte/` (catalogue de CET), ni dans le
+Drehbuch, ni dans `kontrollen.mjs`. Je livre des SOURCES ; les artefacts naissent à la pose.
+
+Mes livraisons détaillées : `docs/AUTOPILOT/VT2609/LAUF-4/ANCRES-APP/`.
+La mesure transversale, à lire avant d'attaquer une porte (iv) :
+`ANCRES-APP/00-LE-RELEVE-EST-PLUS-AVEUGLE-QUE-LE-JOUEUR.md`.
+
+| Date (Berlin) | État | Quoi |
+|---|---|---|
+| 14.10.2026 | RENDU `chat` | Six portes (35 fautes). `konvId` et `nachrichtId` sont dans `eingabe` ; l'obstacle « id composite opaque » portait sur le filtre par TEXTE, pas sur l'ancre. 14 attributs. `8c1aff156`. |
+| 14.10.2026 | RENDU `dateien` | Quatre portes examinées, **deux posées** : `fotoVerschieben` et `fotoWiederherstellen` portent déjà un `data-testid` clé par `f.id` — FAUX (iv), rien posé sur elles. 5 attributs. `29ed72c1a`. |
+| 14.10.2026 | RENDU `datencenter` | Trois portes examinées, **une posée** : `unterlageAnfordern` (`pruefen-<id>`) et `statusEntfernen` (`stand-weg-<id>`) sont de FAUX (iv). 2 attributs. `87b3fff08`. |
+| 14.10.2026 | RENDU `lohn` | Quatre portes (24 fautes). L'ancre existait mais ne disait pas DE QUI : `data-id` posé à côté, les ancres existantes ne bougent pas. `data-antrag-id` posé sur le `<tr>` — le nom que la recette du registre exige nommément. 15 attributs. `497f8f54f`. |
+| 14.10.2026 | RENDU `ln-postfach` | Trois portes (20 fautes). Les recettes du registre s'arrêtaient à « une fois sur la bonne ligne » : `data-id` posé (e.sid, a.id). 4 attributs. `e754559fc`. |
+| 14.10.2026 | RENDU `bestaetigung` | Quatre portes (23 fautes). Fichier sans AUCUNE écriture d'ancre : un vrai (iv). 7 attributs. `41d5e0dbc`. |
+| 14.10.2026 | RENDU `statistik` | Deux portes (11 fautes). La carte est ancrée depuis longtemps (`entscheidung.<id>`, WirtschaftCockpit.jsx:718, là où le registre écrit « sans ancre ni id (:718) ») ; ses cinq boutons ne l'étaient pas. 5 attributs. `2bfa3c323`. |
+| 14.10.2026 | COMPTEUR | **26 des 41 portes du groupe « (iv) seul obstacle » redatées** (155 des 243 fautes). 52 attributs posés sur 9 fichiers. Relevé `codeAnker()` : 2 286 → 2 330. `liens.mjs --ancres` : 2 096 → 2 140 ancres, 67 → 69 vues. |
+| 14.10.2026 | MESURE | **La cause (iv) est surestimée.** Le joueur résout quatre écritures (`seite.mjs:5`, `:52`), le relevé en lit trois et pas les mêmes : **62 attributs de `src/`, sur 17 fichiers, sont jouables et invisibles au relevé**. Cinq portes du groupe sont pleinement de FAUX (iv) — 31 fautes — et une partiellement. Détail et liste : `ANCRES-APP/00-…md`. |
+| 14.10.2026 | NOTE | **Aucune ligne n'entre ni ne sort d'aucun des 9 fichiers** (diff : n ajoutées / n retirées, fichier par fichier) : aucun `fichier:ligne` du registre ne se décale, aucun recalage n'est dû à la pose. Preuve rejouable : `git diff -U0 \| grep -E '^[-+][^-+]'`, attributs retirés, toute ligne s'apparie. |
+| 14.10.2026 | ATTENTION (pour le poseur) | **`src/__tests__/lauf4/kontrollen.test.js` ① passe au rouge à chaque ancre posée, où qu'elle soit.** Cause exacte et unique : les fichiers de jour `*.kontrolle.json` figent, DANS UN MOTIF EN PROSE, la TAILLE du relevé (« n'est dans aucun des trois relevés du code (**2 286** ancres…) »). Mesuré : 876 lignes de diff, qui s'apparient TOUTES une fois le nombre normalisé — seul ce nombre change. Ce sont des artefacts : `schreibeKontrollen` (`kontrollen.mjs:798`) les régénère, et c'est l'étape 3 de la chaîne du train. **Rien à corriger chez moi ; la régénération à la pose l'efface.** K4 est sur ce fichier en ce moment (`lauf4-k4-kontrollen`, 19 commits d'avance) — il ne touche aucun de mes 9 fichiers source, aucun conflit. |
+| 14.10.2026 | ATTENTION (compteur) | Le compte « citées et absentes » de `liens.mjs --ancres` **ne baisse pas** (762 → 762) et ne le peut pas : il compte les noms qu'un geste CITE et que le code ne porte pas, or les portes (iv) n'ont aucune recette, donc ne citent rien. Il baissera **quand CET écrira les gabarits qui citent mes noms**. Ce qui a bougé : 336 → 340 introuvables ont désormais une candidate de leur propre vue. |
+| 14.10.2026 | BLOQUÉ-1 | `mitarbeiter-chat-schicht` est cité comme `rezept.anker` par des gestes de `chatRepository.nachrichtZuruecknehmen` et `nachrichtBearbeiten`, **absent du code** et **non tranché** par `docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json` (29 entrées, aucune de chat). **Question exacte à la coordination / K7 : quel élément ce nom de FICHE désigne-t-il — la carte de fil de Baustelle (`ma-chat.fil.<konvId>`, MaChatSchichten.jsx:259), ou l'onglet qui mène à l'écran `ma:chat` ?** Trancher la passerelle entre le vocabulaire des fiches et celui du code est la décision du registre signé (« on ne la devine pas, on la lit », `code-anker.mjs`) : elle dépasse une ancre, je ne la prends pas. Le reste du paquet chat est livré. |
+| 14.10.2026 | BLOQUÉ-2 | `entscheidungRepository.statusSetzen`, variante `ohne-r2` : le registre note qu'elle « demande un statut qu'aucun bouton ne pose ». Un seul bouton pose les quatre statuts successifs (`→ {nextStatus(e.status)}`, WirtschaftCockpit.jsx:756). J'ai rendu le fait LISIBLE (`data-wert` porte le statut visé, la recette peut donc constater que ce n'est pas celui demandé) — **mais ajouter un bouton par statut est un écran à restructurer, pas une ancre.** Question : la variante sort-elle de la mesure, ou l'écran gagne-t-il ses boutons ? |
+| 14.10.2026 | BLOQUÉ-3 | `dateienRepository.fotoHinzufuegen` garde, après l'ancre, un obstacle qui n'est pas une ancre : `SCHRITT_ARTEN` (`ecran/schritte.mjs:29`) n'a pas de pas qui TÉLÉVERSE un fichier, et `eingabe.foto.fileId` suppose un fichier déjà déposé. L'ancre `bau-postfach.foto-datei` est posée sur le `<input type="file">` pour le jour où ce pas existera. Question : K9 ajoute-t-il un pas de téléversement, ou la porte sort-elle de la mesure ? |
+| 14.10.2026 | DIVERGENCE | Les trois branches que mon ordre me donne à croiser **n'existent pas à origin** : `lauf4-cet-reprise`, `lauf4-k4-reprise`, `lauf4-k7-reprise`. Ce que j'ai mesuré à la place, au fetch du 14.10 : CET est sur `claude/active-cet-environment-72cko6` (**0 commit d'avance** sur le socle), K7 sur `lauf4-k7-woche3` (**0 d'avance**), K4 sur `lauf4-k4-kontrollen` (**19 d'avance**, et seulement sur `src/__tests__/lauf4/kontrollen*.test.js`). **Ni la liste du groupe IV par fichier source de CET, ni le groupe des noms de lecteur de K7 n'existent au dépôt** : je n'ai donc rien pu croiser, et je n'ai pas attendu. Si ces listes sortent, le fichier `ANCRES-APP/00-…md` est ce qu'il faut leur opposer. |
+
+## Les preuves, au CODE DE SORTIE NU (jamais à travers un grep ni un tube)
+
+| Mesure | Verdict |
+|---|---|
+| `npm run build` | **EXIT 0** |
+| `npx vitest run src/modules/chat/` | **EXIT 0** — 21 fichiers, 256 essais |
+| `npx vitest run src/modules/lohn/ src/modules/dateien/ src/modules/datencenter/` | **EXIT 0** — 223 fichiers, 2 484 essais |
+| `npx vitest run src/modules/ln/` | **EXIT 0** — 62 fichiers, 985 essais |
+| `npx vitest run src/modules/bestaetigung/` | **EXIT 0** — 27 fichiers, 325 essais |
+| `npx vitest run src/modules/statistik/` | **EXIT 0** — 55 fichiers, 724 essais |
+| `npx vitest run src/modules/notifications/__tests__/agenten-bauD-glocke-brett-chat-fragen.test.js` | **EXIT 0** — 12 essais |
+| `npx vitest run src/__tests__/lauf4/` | **EXIT 1** — 989 verts, **1 rouge**, et c'est `kontrollen.test.js` ① : voir la ligne ATTENTION (poseur) ci-dessus. Le même banc seul, **sur le socle nu : EXIT 0** |
+| `node scripts/v10/lauf4/liens.mjs --ancres` | **EXIT 0** — 2 096 → 2 140 ancres |
+
+### La suite complète, et la ligne de base qu'il faut lui opposer
+
+**Le socle n'est pas vert.** Mesuré dans un arbre de travail séparé, sur `93e776a0f` nu,
+sans aucun de mes fichiers : `npx vitest run` → **EXIT 1**, 9 fichiers rouges,
+**11 essais rouges** sur 31 782 (2 257 fichiers verts). Ce sont :
+
+```
+src/__tests__/audit-knopf-ohne-grund.test.js
+src/__tests__/p0.design-premium.test.js
+src/__tests__/p2.phasec-premium.test.js
+src/__tests__/v10.ein-wort-bricht-nicht-in-der-mitte.test.js
+src/__tests__/v10.oeil-sol-propre-port-libre.test.js
+src/__tests__/wortlaut-444-dispo-uniformitaet.test.js
+src/lib/__tests__/kopie-tuer-wortlaut-378.test.js
+src/modules/koordination/__tests__/n337-das-woerterbuch-nahm-den-woertern-ihre-zeichen.test.js
+src/modules/verlauf/__tests__/k1676-aktionen-sprechen-sechs-sprachen.test.js
+```
+
+`src/__tests__/lauf4/kontrollen.test.js` **n'y est pas** : il confirme par l'absence que
+le ① rouge chez moi vient bien de ma pose (le compteur du relevé figé en prose), et non
+du socle. Vérifié aussi un à un : `audit-knopf-ohne-grund` rend « expected 3 to be +0 »
+**à l'identique sur le socle nu** (EXIT 1) et chez moi — pré-existant, pas de moi.
+
+L'attendu de ma suite complète est donc : **les 9 fichiers du socle + `kontrollen.test.js`**,
+et rien d'autre. La course est LANCÉE et pas finie à l'heure de ce push ; une course en
+cours n'est pas une livraison, le résultat sera ajouté ici au push suivant. Les bancs
+voisins de chaque fichier touché, eux, sont verts au code de sortie nu (tableau ci-dessus).
+
+### Un banc que mon ancre a fait bouger, et pourquoi (lu, pas contourné)
+
+`src/modules/notifications/__tests__/agenten-bauD-glocke-brett-chat-fragen.test.js`
+(« AUDIT DES CHAMPS · corriger un message se fait dans une textarea ») est passé au rouge
+à ma première pose. Il lit la SOURCE et exige, l.126,
+`<textarea className="inp cell chat-ta-ed" rows={2}` **d'un seul tenant** — j'avais glissé
+l'ancre ENTRE les deux. La digue a raison : la correction d'un message doit tenir sur
+trois lignes, et ce banc le garde. **L'ancre a été déplacée après `rows={2}` ; le banc
+n'a pas été touché**, et il est vert (EXIT 0, 12 essais).
+
+C'est le seul banc de source que la pose ait fait bouger sur les 9 fichiers.
