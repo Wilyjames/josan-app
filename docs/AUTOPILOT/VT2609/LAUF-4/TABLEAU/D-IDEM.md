@@ -13,7 +13,7 @@ Branche : `l4c-didem`, partie de `origin/v2-socle` = `4f70dd84c` (train 74),
 
 ## LA LIGNE D'ÉTAT
 
-**BANCS ROUGES POSÉS <tête> 9/13** — ① à ⑨ posés, rouges.
+**BANCS ROUGES POSÉS <tête> 11/13** — ① à ⑪ posés, rouges.
 
 ---
 
@@ -59,8 +59,8 @@ ce que ces bancs contredisent.
 | ⑦ | `verwaltungRepository.kostenSpeichern` | `src/modules/verwaltung/repository.js:2615` | **2 lignes, 240 € au lieu de 120 €** 💰 | `didem-07-verwaltungskosten-120-devient-240` ROUGE |
 | ⑧ | `materialRepository.inventarSpeichern` | `src/modules/material/repository.js:602` | 2 articles, **Bestand 20 au lieu de 10** | `didem-08-inventar-bestand-10-devient-20` ROUGE |
 | ⑨ | `fuhrparkRepository.ereignisSpeichern` | `src/modules/fuhrpark/repository.js:592` | **2 événements, 900 € au lieu de 450 €** 💰 | `didem-09-fahrzeugereignis-450-devient-900` ROUGE |
-| ⑩ | `lnManagementRepository.lnHochladen` | `src/modules/ln/managementRepository.js:742` | 2 lignes `ln_hochgeladen`, et un `ersetzt` né de rien | — |
-| ⑪ | `notationRepository.bewertungHinzufuegen` | `src/modules/notation/repository.js:239` | 2 écritures, **−6 points au lieu de −3** | — |
+| ⑩ | `lnManagementRepository.lnHochladen` | `src/modules/ln/managementRepository.js:742` | 2 lignes `ln_hochgeladen`, et un `ersetzt` né de rien | `didem-10-lnhochladen-deux-depots` ROUGE |
+| ⑪ | `notationRepository.bewertungHinzufuegen` | `src/modules/notation/repository.js:239` | 2 écritures, **−6 points au lieu de −3** | `didem-11-bewertung-moins3-devient-moins6` ROUGE |
 | ⑫ | `anschlaegeRepository.loeschen` | `src/modules/anschlaege/repository.js:258` | **2 annonces retirées au lieu d'une**, 2 lignes `geloescht` | — |
 | ⑬ | `bueroRepository.eintragen` | `src/modules/lohn/buero.js:227` | 2 lignes, **8 h payables au lieu de 4 h** | — |
 
