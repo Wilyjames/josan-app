@@ -95,29 +95,59 @@ qu'elle peut RECONNAÎTRE. Un envoi sans clef double encore. **Chaque banc porte
 donc une clause ⑥ qui MESURE ce reste**, au lieu de le taire — elle tombera
 quand les écrans frapperont leur clef, et devra alors être relue, pas supprimée.
 
-Les dix écrans émetteurs de ces treize portes :
+**LES ÉMETTEURS, RELEVÉS SITE D'APPEL PAR SITE D'APPEL** (un premier relevé par
+nom de fichier comptait des mentions en commentaire : il était faux, celui-ci
+est fait sur les appels réels, et c'est lui qui vaut) :
 
-| écran émetteur | lot |
-|---|---|
-| `src/modules/koordination/components/MeineZiele.jsx` | **libre** |
-| `src/modules/lohn/components/BueroKalender.jsx` | **libre** |
-| `src/legacy/App.jsx` | **JETON** (COORD) |
-| `src/modules/dateien/components/BaustellenPostfach.jsx` | liste ANC |
-| `src/modules/fuhrpark/components/FuhrparkBereich.jsx` | liste ANC |
-| `src/modules/koordination/components/TeamleiterBereich.jsx` | liste ANC |
-| `src/modules/lohn/components/BueroTab.jsx` | liste ANC |
-| `src/modules/notation/components/StellungnahmeBereich.jsx` | liste ANC |
-| `src/modules/statistik/components/StatistikBereich.jsx` | liste ANC |
-| `src/modules/verwaltung/components/VerwaltungBereich.jsx` | liste ANC |
+| porte | écran émetteur | clef déjà frappée ? | lot |
+|---|---|---|---|
+| ② `berichtSpeichern` | `todo/components/TodoEcke.jsx:116` | **OUI** | — |
+| ② `berichtSpeichern` | `koordination/…/TeamleiterBereich.jsx:1242` | non | ANC |
+| ③ `zielSpeichern` | `koordination/…/TeamleiterBereich.jsx:1242` | non | ANC |
+| ① `kfzKostenSpeichern` | `fuhrpark/…/FuhrparkBereich.jsx` | non | ANC |
+| ⑨ `ereignisSpeichern` | `fuhrpark/…/FuhrparkBereich.jsx` | non | ANC |
+| ⑤ `eigeneKostenSpeichern` | `statistik/…/StatistikBereich.jsx` | non | ANC |
+| ⑥ `dokumentSpeichern` | `verwaltung/…/VerwaltungBereich.jsx` | non | ANC |
+| ⑦ `kostenSpeichern` | `verwaltung/…/VerwaltungBereich.jsx` | non | ANC |
+| ⑩ `lnHochladen` | `dateien/…/BaustellenPostfach.jsx` | non | ANC |
+| ⑪ `bewertungHinzufuegen` | `notation/…/StellungnahmeBereich.jsx` | non | ANC |
+| ⑫ `anschlaege.loeschen` | `anschlaege/…/SchwarzesBrett.jsx` | non | ANC |
+| ⑬ `buero.eintragen` | `lohn/…/BueroTab.jsx` | non | ANC |
+| ⑬ `buero.eintragen` | `lohn/…/BueroKalender.jsx:232` | non | **libre** |
+| ⑧ `inventarSpeichern` | `src/legacy/App.jsx` | non | **JETON** |
+| ④ `rueck.erfassen` | — voir le piège ② ci-dessous | — | à instruire |
 
-**Huit des dix sont sur la liste des 52 fichiers des lots ANC** (comparé
-fichier par fichier avec `ANKER-APP-A-POSER.md`), et `App.jsx` se prend par
-jeton. D-IDEM ne les touche donc pas de sa propre main : **deux lots n'écrivent
-jamais le même fichier.** La pose de la clef chez l'émetteur est une ligne par
-site d'appel (`clientRequestId: ruf()`, l'idiome de `GfCockpit.jsx:342`).
-**Question à la coordination : jeton pour ces huit + `App.jsx`, ou la pose
-part-elle avec les lots ANC ?** En attendant, D-IDEM fait les deux fichiers
-libres.
+**② EST DÉJÀ FERMÉE DES DEUX CÔTÉS, et c'est la preuve que la chaîne marche** :
+`TodoEcke.jsx:116` frappe `clientRequestId: ruf()` et la porte le relit depuis
+le 23.09.2026. Son banc était rouge uniquement parce que la MESURE ne modélisait
+pas l'émetteur — pas parce qu'il manquait quoi que ce soit à l'app.
+`TeamleiterBereich.jsx` et `StellungnahmeBereich.jsx` portent bien un
+`clientRequestId`, mais pour `todoSpeichern` et `stellungnahmeSpeichern`, PAS
+pour les portes de ce lot : leur site d'appel reste à équiper.
+
+### DEUX PIÈGES, POUR QUE LA SESSION SUIVANTE N'Y TOMBE PAS
+1. **`lohn/…/BueroKalender.jsx:232` est une BOUCLE EN LOT** (« Monat
+   übernehmen » écrit N journées). Une clef unique pour tout le lot
+   dédoublonnerait le mois en UNE ligne. Il faut UNE clef par journée, stable
+   au rejeu : la clef du lot (frappée une fois à l'appui) **plus** le jour,
+   p. ex. `` `${ruf()}-${e.datum}` ``. L'identité reste la part aléatoire ; le
+   jour ne fait que distinguer les lignes DANS un même envoi.
+2. **`bestaetigung/befehle.js:268` est un PASSE-PLAT** — il ne doit SURTOUT pas
+   frapper la clef : il est traversé à chaque livraison, donc il en fabriquerait
+   une neuve par clic et la garde ne verrait jamais rien. Pour ④, la clef doit
+   naître là où la Rückmeldung est BÂTIE (`neueRueckmeldung`), une fois par
+   envoi. C'est à instruire, pas à improviser.
+
+**D-IDEM N'A TOUCHÉ AUCUN DE CES FICHIERS** : onze des douze restants sont sur
+la liste des 52 fichiers des lots ANC ou se prennent par jeton (`App.jsx`), et
+**deux lots n'écrivent jamais le même fichier**. Le douzième
+(`BueroKalender.jsx`) est libre mais c'est le piège ① : il mérite son banc à
+lui, pas une ligne posée en passant.
+
+**Question à la coordination : jeton pour ces fichiers, ou la pose de la clef
+part-elle avec les lots ANC ?** La pose est une ligne par site d'appel
+(`clientRequestId: ruf()`, idiome de `GfCockpit.jsx:336-342`), sauf les deux
+pièges ci-dessus.
 
 ### CE QUI NE CHANGE PAS
 Décision ⑤ tenue : l'IDEMPOTENCE « même dateiId » de
