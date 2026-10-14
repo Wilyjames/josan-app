@@ -636,3 +636,49 @@ prioritaires sont nommées et attendent leur lecture.
 | Date | État | Quoi |
 |---|---|---|
 | 15.10.2026 01:10 | **RENDU `l4c-cet`** | Instrument réparé et livré : `_outils/prise-par-nom.mjs` + `GABARITS-EN-REVUE/BALAYAGE-PRISES-PAR-NOM.md`. **117 portes déclarent un manque de prise · 64 en portent une · 29 à relire en priorité · 35 dont l'obstacle passe de l'app à K4.** Le `0 gagnée sur 116 lignes` qui motivait 135 portes du groupe IV n'est plus établi. Relu à la main : `chat` (**5 levées + 1 candidate**), `bueroRepository` (5 portes : ancre posée sur le BOUTON, `id` de remplacement → **à K4, plus à l'app**), les deux portes de Bericht (**le premier travail d'ANC1 est déjà posé au socle sous le nom `data-koordination-key`**). Deux garde-fous publiés avec l'outil parce que je m'étais trompée d'abord : 98 → 64 par resserrage sur le nom de la porte, 9 citations écartées pour ambiguïté. Juge au socle **3 941 jouables, catalogue 0 faute** · `src/` **0 fichier modifié** · catalogue **0 gabarit posé**. En attente : les branches `l4c-cets1/2/3` n'existent pas encore — rien à relire pour (b). |
+
+### LES 27 PRIORITAIRES RELUES À LA MAIN — 11 LEVÉES, 7 CANDIDATES, 9 MOTIFS NOMMÉS
+
+Relecture complète dans `GABARITS-EN-REVUE/BALAYAGE-PRISES-PAR-NOM.md`. **Deux corrections de mes propres
+chiffres d'abord** : ① j'avais écrit « 21 autres prioritaires » en soustrayant 8 des 29, alors que **2
+seulement** étaient relues — la famille `bueroRepository` que je comptais est dans les 35 qui changent de
+propriétaire, pas dans les 29. Il en restait **27**. ② J'ai rangé `psaArtikelLoeschen` en candidate en écrivant
+« le 🗑 n'a pas d'ancre », déduit d'un `grep` tronqué ; ligne ouverte, `VerwaltungBereich.jsx:2617` porte bien
+son ancre. Elle est **levée**. Les deux corrections sont écrites à leur place dans le balayage.
+
+**LE FAIT STRUCTUREL QUI A DÉBLOQUÉ LES ONZE, ET IL VAUT POUR TOUT LE GROUPE IV.** L'idiome de l'app n'est pas
+« une ancre par bouton » : c'est **une clef par RANGÉE (`data-<module>-key={x.id}`) et une ancre FIXE par GESTE
+à l'intérieur**. Mon registre lisait chaque moitié séparément et concluait « l'ancre est la même sur chaque
+rangée » ou « la rangée n'a pas d'id » — **les deux vraies, et ensemble elles font un sélecteur** :
+`[data-<module>-key="${eingabe.id}"] [data-anker="<module>.<module>.<geste>"]`. Le DSL le résout (`selektorVon`
+laisse passer un sélecteur CSS écrit, `seite.mjs:64-78`) et **six gabarits DÉJÀ POSÉS** s'en servent
+(`tor-auditMappeRepository-*`, `tor-dokumentAblage-nachfuehren`, `tor-koordinationRepository-berichtSpeichern`).
+La forme est éprouvée, pas inventée ce soir.
+
+| Verdict | Portes | Fautes | Lesquelles |
+|---|---|---|---|
+| **LEVÉES** — rangée, ancre et clefs mesurées des deux côtés | **11** | **65** | `verwaltungRepository.psaBestellungLoeschen` (8) · `psaArtikelLoeschen` (7) · `psaBestellungLiefern` (5) · `koordinationRepository.todoNachricht`, `todoOrganisation`, `todoLoeschen`, `berichtLoeschen` (6 ch.) · `berichtAlsGelesen` (3) · `notationRepository.stellungnahmeLoeschen` (6) · `fuhrparkRepository.ereignisLoeschen`, `kfzKostenLoeschen` (6 ch.) |
+| **CANDIDATES** — un côté tient, réserve nommée | **7** | **39** | `stellungnahmeStatus`, `bewertungHinzufuegen`, `berichtStatusSetzen`, `entscheidungRepository.statusSetzen` (6 ch.) · `psaArtikelSpeichern`, `kraftstoffRepository.einreichen`, `vorschussAbziehen` (5 ch.) |
+| **NON LEVÉES** — motif nommé, pas reporté | **9** | **52** | à l'APP : `fuhrparkRepository.loeschen`, `versicherungLoeschen`, `versicherungSpeichern`, `antragWiederherstellen`, `todoPruefungAufheben`, `stellungnahmeAntworten` · à K4 (iii) : `antragBearbeiten` (7), `todoStatus` · à la COORDINATION (V) : `berichtGelesen` (3) |
+
+**TROIS DEMANDES À L'APP NE SONT QU'UNE LIGNE CHACUNE ET VALENT 18 FAUTES**, chacune dans l'idiome déjà en
+place à quelques lignes près dans le MÊME fichier : `data-koordination-key={t.id}` à
+`TeamleiterBereich.jsx:821` (l'ancre y est, la clef manque, alors que la ligne 864 du même fichier en porte
+une) · ancre + `data-notation-key` sur le bouton qui OUVRE le formulaire de réponse
+(`StellungnahmeBereich.jsx:339` — son bouton de soumission a déjà l'ancre) · `data-anker` + `data-id` sur la
+carte du Papierkorb (`SonstigeAntraegeBereich.jsx:328`). **C'est le meilleur rapport de tout le groupe IV, et
+c'est ANC1 à ANC3 qui le posent.**
+
+**ET TROIS `✱` ÉTAIENT DE FAUX APPELS, CE QUI EST LE PRIX ANNONCÉ DE L'OUTIL** : les trois portes de
+`fuhrpark` (`loeschen`, `versicherungLoeschen`, `versicherungSpeichern`) étaient signalées par la prise
+`:1139`, qui est la table des PROTOKOLLE et non la leur — recherche faite, **aucune** ancre n'existe pour ces
+trois gestes. À l'inverse `kfzKostenLoeschen` était signalée par la même prise fausse et s'est révélée LEVÉE,
+sa vraie rangée étant à la `:1996` : l'outil montre le bon MODULE, le fichier ouvert montre le bon endroit.
+
+**UNE TROUVAILLE HORS DES 27** : `sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen` (7 fautes, la
+plus lourde du pool (iv) de S3) porte son ancre ET sa clef — `antrag.kollege-antwort-zuruecknehmen` avec
+`data-id={a.id}`, et le textarea du motif juste au-dessus. À relire tout de suite par qui ouvre ce module.
+
+| Date | État | Quoi |
+|---|---|---|
+| 15.10.2026 01:40 | **RENDU `l4c-cet`** | Les 27 prioritaires relues une par une, fichier ouvert : **11 LEVÉES (65 fautes), 7 candidates (39), 9 motifs nommés (52)** — 27 portes, 156 fautes, sommes recomptées par machine. Le fait qui les débloque est structurel et vaut pour tout le groupe IV : **clef par RANGÉE + ancre FIXE par GESTE**, un sélecteur descendant que six gabarits déjà posés utilisent. Mon registre lisait les deux moitiés séparément. **Trois demandes à l'app d'UNE LIGNE chacune valent 18 fautes** (`TeamleiterBereich.jsx:821`, `StellungnahmeBereich.jsx:339`, `SonstigeAntraegeBereich.jsx:328`). Deux de mes propres chiffres corrigés et dits : « 21 » était 27, et `psaArtikelLoeschen` est levée (j'avais déduit d'un `grep` tronqué au lieu d'ouvrir la ligne). **Je n'écris pas les 11 gabarits** : le mandat me donne la relecture et la pose, pas la production, et les paquets des trois productrices tiennent déjà ces modules — la rangée, l'ancre et les clefs sont données, un gabarit s'écrit en minutes. `src/` **0 fichier modifié** · catalogue **0 gabarit posé**. |
