@@ -1038,15 +1038,15 @@ export default function LnPostfach({
                           title={sperre("erwartung") || tt("Die Bestätigung mit Grund zurücknehmen; sie bleibt im Verlauf lesbar.")}
                           onClick={() => zuruecknehmen(e)}>{tt("Bestätigung zurücknehmen")}</button>)}
                       {e.bestaetigt && !e.ausnahme && e.stand !== ERWARTUNG_STAND.GEDECKT && (
-                        <button type="button" className="btn-ghost" data-anker="ln-postfach.ausnahme-setzen" data-id={e.sid}
+                        <button type="button" className="btn-ghost" data-anker="ln-postfach.ausnahme-setzen"
                           disabled={laeuft || !!sperre("erwartung")}
                           title={sperre("erwartung") || tt("Eine Ausnahme mit Grund nennen — die Woche schließt dann mit dieser Ausnahme.")}
-                          onClick={() => ausnahmeSetzen(e)}>{tt("Ausnahme nennen")}</button>)}
+                          onClick={() => ausnahmeSetzen(e)} data-id={e.sid}>{tt("Ausnahme nennen")}</button>)}
                       {e.ausnahme && (
-                        <button type="button" className="btn-ghost" data-anker="ln-postfach.ausnahme-zuruecknehmen" data-id={e.sid}
+                        <button type="button" className="btn-ghost" data-anker="ln-postfach.ausnahme-zuruecknehmen"
                           disabled={laeuft || !!sperre("erwartung")}
                           title={sperre("erwartung") || tt("Die Ausnahme mit Grund zurücknehmen; sie bleibt im Verlauf lesbar.")}
-                          onClick={() => ausnahmeZuruecknehmen(e)}>{tt("Ausnahme zurücknehmen")}</button>)}
+                          onClick={() => ausnahmeZuruecknehmen(e)} data-id={e.sid}>{tt("Ausnahme zurücknehmen")}</button>)}
                     </div>);
                 })}
               </div>
