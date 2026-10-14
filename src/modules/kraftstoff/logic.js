@@ -16,6 +16,7 @@ import { belegverlustPruefung } from "./plausibilitaet.js";
 // 24.09.2026 · n°453 — `berlinDatum` : la relance dit le JOUR du fait, jamais
 // son âge. Voir le pavé devant `tankbelegMahnungen`.
 import { berlinDatum } from "../../lib/dates.js";
+import { tagEnde } from "../../lib/ladeplan.js";
 
 // 03.09 (17 h 30) : les refus de l'entrée 76 portaient leur ADRESSE D'EXEMPLE
 // et leur « Straße + Ort » DANS la chaîne — un littéral d'un seul bloc que le
@@ -291,6 +292,51 @@ export function ocrSummeAusTexten(texte) {
 export function schichtWaehlbar(e) {
   if (!e || !e.wirk) return false;
   return !!e.wirk.fuel || !!e.unbestaetigt;
+}
+
+// ============================================================
+//  14.10.2026 · URGENCE (Wilfrid) — « pour la demande du carburant les
+//  Schichten planifiées ne sont pas reconnues automatiquement ; le
+//  chargement des Schichten planifiées est un problème dans le compte des
+//  Mitarbeiter ».
+//
+//  DEUX DÉFAUTS MESURÉS DANS `useMeineSchichten` (hooks.js) :
+//   ① LA LISTE ÉTAIT COUPÉE PAR LE MAUVAIS BOUT. Triée de la plus ANCIENNE à
+//      la plus récente puis réduite aux 15 PREMIÈRES : avec 21 jours de
+//      recul, un homme qui travaille tous les jours a déjà ~15 Schichten
+//      passées — celle du JOUR et toutes les suivantes tombaient, et
+//      `schichtDesTages` (la Schicht du jour proposée, clause 419 ②) ne la
+//      trouvait jamais. Désormais : les 10 dernières passées ET les 20
+//      prochaines, aujourd'hui compris, dans l'ordre du calendrier.
+//   ② ELLE LISAIT TOUTES LES SEMAINES DU PLAN, UNE PAR UNE, pour n'en garder
+//      que trois. Sur un téléphone de chantier : des dizaines de lectures en
+//      file, et une seule semaine illisible faisait tomber toute la liste
+//      (« Keine anstehende Schicht gefunden »). Désormais : seules les
+//      semaines qui touchent la fenêtre (fin de semaine ≥ début du recul),
+//      lues en parallèle, une semaine illisible ignorée sans emporter les
+//      autres. Un tag illisible est LU (prudence, comme `wochenFenster`).
+// ============================================================
+
+/** Les tags de semaines qui peuvent porter une Schicht ≥ `ab`. */
+export function schichtWochenImFenster(tags = [], ab = null) {
+  const grenze = ab instanceof Date && !isNaN(ab) ? ab.getTime() : null;
+  return (Array.isArray(tags) ? tags : []).filter((t) => {
+    if (grenze == null) return true;
+    const e = tagEnde(t);
+    return !e || e.getTime() + 86400000 > grenze;
+  });
+}
+
+/** Ce que la demande montre : les `vorbei` dernières Schichten passées et
+ *  les `kommend` prochaines (aujourd'hui compris), dans l'ordre du calendrier. */
+export function schichtAuswahl(schichten = [], heute0 = new Date(), { vorbei = 10, kommend = 20 } = {}) {
+  const h = heute0 instanceof Date ? heute0.getTime() : Number(heute0);
+  const sortiert = (Array.isArray(schichten) ? schichten : [])
+    .filter((s) => s && s.datum instanceof Date && !isNaN(s.datum))
+    .sort((a, b) => a.datum - b.datum);
+  const alt = sortiert.filter((s) => s.datum.getTime() < h);
+  const neu = sortiert.filter((s) => s.datum.getTime() >= h);
+  return [...alt.slice(Math.max(0, alt.length - vorbei)), ...neu.slice(0, kommend)];
 }
 
 // ============================================================

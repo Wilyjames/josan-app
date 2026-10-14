@@ -10,10 +10,10 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { planungRepository } from "../../data/repositories/planung.js";
 import { weekEinsaetze } from "../../lib/woche.js";
-import { dayDate } from "../../lib/dates.js";
+import { dayDate, today0 } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { kraftstoffRepository } from "./repository.js";
-import { schichtWaehlbar } from "./logic.js";
+import { schichtWaehlbar, schichtWochenImFenster, schichtAuswahl } from "./logic.js";
 // Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
 // CONFIRMÉE » — l'état Bestätigung voyage avec chaque Schicht proposée.
 import { sGet } from "../../lib/storage.js";
@@ -295,8 +295,12 @@ export function useMeineSchichten(name, sd) {
       // ou qu'il n'est pas rangé chronologiquement — des semaines VALIDES
       // étaient purement ignorées et le MA ne voyait aucune Schicht. Le coût
       // est négligeable (quelques semaines) : on les parcourt TOUTES.
-      for (const tag of tags) {
-        const week = await planungRepository.readWeek(tag, { basis: false });
+      // 14.10.2026 · URGENCE (logic.js, `schichtWochenImFenster`) : seules les
+      // semaines de la fenêtre, lues EN PARALLÈLE ; une semaine illisible est
+      // ignorée sans emporter les autres.
+      const wochen = await Promise.all(schichtWochenImFenster(tags, ab)
+        .map((tag) => planungRepository.readWeek(tag, { basis: false }).catch(() => null)));
+      for (const week of wochen) {
         if (!week) continue;
         const bstMap = wochenStatus(week, conf, conf2);
         for (const e of weekEinsaetze(week)) {
@@ -337,7 +341,9 @@ export function useMeineSchichten(name, sd) {
           });
         }
       }
-      return out.sort((a, b) => a.datum - b.datum).slice(0, 15);
+      // 14.10.2026 · URGENCE : la Schicht du jour et les suivantes ne sont plus
+      // coupées par les passées (logic.js, `schichtAuswahl`).
+      return schichtAuswahl(out, today0());
     },
   });
   return { schichten: q.data || [], laedt: q.isLoading };
