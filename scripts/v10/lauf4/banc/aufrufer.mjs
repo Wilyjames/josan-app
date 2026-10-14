@@ -230,6 +230,50 @@ async function gruppenFaden({ maId, baustelle = null, datum, schicht = null }) {
   return { konvId: schichtKonvId(week.tag, r.e.block, r.e.tag), einsatz: r.e };
 }
 
+/** RÈGLE A · « LES DONNÉES EN UN OBJET, L'ACTEUR EN SECOND ». La forme la plus
+ *  répandue de la maison. `champs` dit ce que l'objet de données porte ;
+ *  `enveloppe` nomme le champ sous lequel le geste emballe parfois cet objet
+ *  déjà tout fait (`daten`). L'acteur suit le partage de la maison : celui que
+ *  le geste nomme, sinon celui de la SESSION. */
+function datenTor(champs, { enveloppe = null } = {}) {
+  return (eingabe, ctx) => {
+    const e = eingabe || {};
+    const akteur = e.akteur || (ctx.akteur && ctx.akteur.name) || null;
+    if (enveloppe && e[enveloppe] && typeof e[enveloppe] === "object")
+      return { args: [e[enveloppe], akteur], objekt: { quelle: enveloppe } };
+    const daten = {};
+    for (const k of champs) if (Object.prototype.hasOwnProperty.call(e, k)) daten[k] = e[k];
+    if (!Object.keys(daten).length)
+      return { unspielbar: `Covoiturage : le geste ne nomme aucun de « ${champs.join(", ")} », que la porte attend en premier` };
+    return { args: [daten, akteur], objekt: { champs: Object.keys(daten) } };
+  };
+}
+
+/** RÈGLE B · « L'IDENTIFIANT, LA PERSONNE, LE MOTIF, L'ACTEUR » — quatre
+ *  positions. `champs` dit ce que le SECOND objet nomme, et il change d'une
+ *  porte à l'autre (`{maId,name}` pour l'annulation, `{fahrerId,…}` pour le
+ *  changement de conducteur).
+ *
+ *  LA PERSONNE VIENT DE LA SESSION QUAND LE GESTE SE TAIT : à l'écran, c'est
+ *  l'homme connecté qui annule SA mitfahrt, et la porte ne le devine pas. */
+function idPersonTor(champs) {
+  return (eingabe, ctx) => {
+    const e = eingabe || {};
+    const id = typeof e.id === "string" ? e.id : null;
+    if (!id) return { unspielbar: "Covoiturage : le geste ne nomme aucun identifiant de Fahrgemeinschaft" };
+    const p = (e.person && typeof e.person === "object") ? e.person : {};
+    const zweite = {};
+    for (const k of champs) {
+      if (Object.prototype.hasOwnProperty.call(p, k)) { zweite[k] = p[k]; continue; }
+      if (Object.prototype.hasOwnProperty.call(e, k)) { zweite[k] = e[k]; continue; }
+      if (k === "maId" && ctx.akteur && ctx.akteur.maId) zweite.maId = ctx.akteur.maId;
+      if (k === "name" && ctx.akteur && ctx.akteur.name) zweite.name = ctx.akteur.name;
+    }
+    return { args: [id, zweite, e.grund ?? "", e.akteur || (ctx.akteur && ctx.akteur.name) || null],
+      objekt: { id } };
+  };
+}
+
 /** LA FABRIQUE DE LA FAMILLE DU REGISTRE. `nom` est le champ sous lequel le
  *  geste écrit le premier argument — c'est le nom même du paramètre de la
  *  porte — et `champs` dit quels champs SON objet d'options nomme.
@@ -843,6 +887,37 @@ export const AUFRUFER = {
   "dokumentregisterZeigerRepository.zeigerWiederOeffnen": registerTor("id", ["von", "jetzt", "grund"]),
   "dokumentregisterZeigerRepository.vorschlagBestaetigen": registerTor("id", ["von", "jetzt"]),
   "dokumentregisterZeigerRepository.vorschlagVerwerfen": registerTor("id", ["von", "jetzt", "grund"]),
+  // ------------------------------------------------------------
+  //  LE COVOITURAGE : UN MODULE, TROIS FAMILLES (14.10.2026)
+  // ------------------------------------------------------------
+  //  Famille 3/14 du relevé M7, et c'est elle qui met ma propre règle à
+  //  l'épreuve : « une famille se déclare par sa RÈGLE, jamais par son
+  //  module ». Sept portes exposées, TROIS formes, lues à la signature :
+  //    A · `({ … données }, akteur)`            — les données, puis l'acteur
+  //    B · `(id, { … } = {}, grund, akteur)`    — QUATRE positions
+  //    C · `({ … }, akteur, { still } = {})`    — trois, deux déstructurées
+  //  Les forcer en une seule famille parce qu'elles partagent un fichier,
+  //  ce serait refaire la faute que je viens de corriger sur l'ordre des
+  //  familles : le module n'est pas la règle.
+  //
+  //  LES IDENTIFIANTS DÉCRITS EN PROSE sont déjà résolus en amont par
+  //  `beschreibungenAufloesen` : ces adaptateurs reçoivent un identifiant
+  //  réel, ou le geste est injouable avant eux. Rien à refaire ici.
+  "fgVorschlagRepository.speichern": datenTor(["datum", "baustelle", "vorschlaege"]),
+  "fahrgemeinschaftenRepository.stornoKaskade": datenTor(["datum", "baustelle", "eintraege"]),
+  "fahrgemeinschaftenRepository.aktualitaetPruefen":
+    datenTor(["datum", "eintraege", "fahrzeuge", "sperreFn", "fuehrerscheine"], { enveloppe: "daten" }),
+  "fahrgemeinschaftenRepository.empfangZurueckziehen": idPersonTor(["maId", "name"]),
+  "fahrgemeinschaftenRepository.mitfahrtAbsagen": idPersonTor(["maId", "name"]),
+  "fahrgemeinschaftenRepository.fahrerWechseln": idPersonTor(["fahrerId", "fahrerName", "fuehrerscheine"]),
+  "fgProblemRepository.melden": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    if (!e.text) return { unspielbar: "Covoiturage : le geste ne nomme aucun texte de signalement" };
+    return { args: [{ fgId: e.fgId ?? null, typ: e.typ || "sonstiges", text: e.text },
+      e.akteur || (ctx.akteur && ctx.akteur.name) || null,
+      { still: e.still === true }],
+    objekt: { fgId: e.fgId ?? null } };
+  },
   "bestaetigungRepository.antwort": antwort,
   "bestaetigungRepository.zuruecknehmen": zuruecknehmen,
   "durchfuehrungRepository.setzen": durchfuehrung,
