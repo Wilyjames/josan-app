@@ -1,13 +1,15 @@
 {
   "herkunft": {
-    "kopf": "638ef90962e25ae96f3a3dbf58f15b2296555a2a",
-    "kopfKurz": "638ef9096",
-    "sauber": false,
-    "richter": "vergleich.mjs:cf13efe17645",
-    "geschrieben": "2026-10-13T04:38:28.730Z"
+    "kopf": "d105fba550d28f2475a3fcb8b85f630c49d6bb8a",
+    "kopfKurz": "d105fba55",
+    "quellenSauber": true,
+    "quellenUnrein": [],
+    "arbeitsbaumSauber": false,
+    "richter": "vergleich.mjs:9f1a88784055",
+    "geschrieben": "2026-12-14T22:59:00.000Z"
   },
   "tag": "2026-12-14",
-  "erzeugt": "2026-10-13T04:38:28.672Z",
+  "erzeugt": "2026-12-14T22:59:00.000Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-14.jsonl",
@@ -28,10 +30,10 @@
     "B": 0,
     "C": 0,
     "I": 0,
-    "M": 49,
-    "OFFEN": 46
+    "M": 50,
+    "OFFEN": 45
   },
-  "offen": 66,
+  "offen": 67,
   "ohneGeste": [],
   "gesten": [
     {
@@ -193,11 +195,11 @@
       "id": "2026-12-14|master|lage|morgen#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 648 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : ungelesen, gelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 652 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : ungelesen, gelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "648 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : ungelesen, gelesen)"
+        "motif": "652 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : ungelesen, gelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -1540,10 +1542,14 @@
     },
     {
       "id": "2026-12-14|verwaltung|austritt-kaskade|U310-B#woche3",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Grund ist Pflicht)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
@@ -1584,8 +1590,7 @@
             "soll": "aucune ligne touchee"
           }
         ]
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-14|lohn|austritt-refus|U310-A#woche3",
@@ -1644,19 +1649,20 @@
     },
     {
       "id": "2026-12-14|k10-mitarbeiter-refus-antr-lnrepository-entfernen#deckung",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Grund ist Pflicht (src/modules/ln/repository.js:294) », obtenu « Grund ist Pflicht »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Grund ist Pflicht (src/modules/ln/repository.js:294) », obtenu « Grund ist Pflicht »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-14|projektmanager|rentabilitaet|B03#woche3",
@@ -1832,11 +1838,11 @@
       "id": "2026-12-14|lohn|letzte-lohn|U310-B#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 465 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen)",
+      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 471 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 465 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen)"
+        "motif": "120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 471 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)"
       },
       "ecran": null,
       "orakel": {
@@ -1892,11 +1898,11 @@
       "id": "2026-12-14|master|verlauf-austritt|U310-B#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 465 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen)",
+      "motif": "le monde ne porte pas l'objet du geste : 471 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "465 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen)"
+        "motif": "471 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)"
       },
       "ecran": null,
       "orakel": {
@@ -2478,12 +2484,13 @@
     },
     {
       "id": "2026-12-14|mitarbeiter|verfuegbarkeit|M07#woche3",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : « App.cycVerf » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : la semaine 14.12-20.12.26 n'existe pas au plan ; 1 ligne(s) au registre des projets, aucune ne porte « réserve » (états vus : offen)",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "« App.cycVerf » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
+        "verdict": "MONDE",
+        "ergebnis": null,
+        "motif": "la semaine 14.12-20.12.26 n'existe pas au plan ; 1 ligne(s) au registre des projets, aucune ne porte « réserve » (états vus : offen)"
       },
       "ecran": null,
       "orakel": {
@@ -2511,8 +2518,7 @@
             "soll": "aucune : la Verfügbarkeit n'a pas de porte, donc aucun contrôle du Gate Sweep ne la garde ; seul nurLesen la retient à l'écran (sperrHinweis)"
           }
         ]
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-14|k10-gf-datencenter#deckung",

@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-11",
-  "kopf": "72fb3858a",
+  "kopf": null,
   "gemessenAm": "2026-12-11T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-10.json",
   "banc": {
@@ -18,18 +18,18 @@
   "gespielt": 129,
   "summe": {
     "MONDE": 49,
-    "FAIL": 42,
-    "PASS": 36,
+    "FAIL": 40,
+    "PASS": 38,
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 646,
-    "gesten_ms": 117043,
-    "gesamt_ms": 117690
+    "aufbau_ms": 635,
+    "gesten_ms": 120113,
+    "gesamt_ms": 120747
   },
   "klassen": {
     "MONDE": 49,
-    "FAIL": 42,
+    "FAIL": 40,
     "FEHLER": 2
   },
   "ecarts": [
@@ -405,13 +405,6 @@
       "zitat": "10 ligne(s) au registre de l'entretien, aucune ne porte « KA-VT 2603 31.01.2027 » (états vus : verfuegbar) ; 10 ligne(s) au registre de l'entretien, aucune ne porte « SB-VT 2604 gesperrt » (états vus : verfuegbar)"
     },
     {
-      "id": "2026-12-11|k10-material-refus-datencenter-datencenterrepository-dokumentsetzen#deckung",
-      "tor": "datencenterRepository.dokumentSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Retirer/restaurer/renommer une pièce (couche document) (boutons ✎ et 🗑, src/modules/datencenter/components/DatencenterView.jsx:655-657) : le façade datencenterRepository est enveloppé par torWache(\"dateien\") (src/modules/datencenter/repository.js:364-368), donc Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81). entfernen/wiederherstellen/bearbeitenSpeichern n'ont pas de catch (src/modules/datencenter/components/DatencenterView.jsx:236-247, 345-350) : le refus ne produit aucun message. tore.json classe cette porte « lecture sans garde », ce que src/modules/datencenter/repository.js:364 dément. Lu, non exécuté. », obtenu « Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben »"
-    },
-    {
       "id": "2026-12-11|einsatzleiter|material-planen|B08#woche3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
       "verdict": "MONDE",
@@ -556,7 +549,7 @@
       "tor": "koordinationRepository.berichtSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1171 → 1174 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2 → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1171 → 1174 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2 → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1172 → 1175 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2 → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1172 → 1175 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2 → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2)"
     },
     {
       "id": "2026-12-11|unterkunft|zahlung|U03-2026-12#woche3",
@@ -592,13 +585,6 @@
       "verdict": "MONDE",
       "klasse": null,
       "zitat": "4 ligne(s) au registre des logements, aucune ne porte « U01 1 / 8 ab 14.12 » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « 4 Häuser leer bis 14.12 » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « Miete Dezember » (états vus : frei)"
-    },
-    {
-      "id": "2026-12-11|k10-einsatzleiter-refus-projekte#deckung",
-      "tor": "aktenRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) »"
     },
     {
       "id": "2026-12-11|lohn|pruefassistent|2026-12#woche3",
@@ -647,7 +633,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "465 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt) ; 465 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt) ; 465 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt)"
+      "zitat": "469 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt) ; 469 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt) ; 469 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt)"
     },
     {
       "id": "2026-12-11|mitarbeiter|vorschuss-lesen|abzug-dezember-M14#woche3",
@@ -691,11 +677,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 42,
+    "A": 40,
     "B": 0,
     "C": 0,
     "I": 2,
     "M": 49,
-    "OFFEN": 36
+    "OFFEN": 38
   }
 }

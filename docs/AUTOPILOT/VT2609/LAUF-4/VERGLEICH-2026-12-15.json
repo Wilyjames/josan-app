@@ -1,13 +1,15 @@
 {
   "herkunft": {
-    "kopf": "638ef90962e25ae96f3a3dbf58f15b2296555a2a",
-    "kopfKurz": "638ef9096",
-    "sauber": false,
-    "richter": "vergleich.mjs:cf13efe17645",
-    "geschrieben": "2026-10-13T04:38:29.029Z"
+    "kopf": "d105fba550d28f2475a3fcb8b85f630c49d6bb8a",
+    "kopfKurz": "d105fba55",
+    "quellenSauber": true,
+    "quellenUnrein": [],
+    "arbeitsbaumSauber": false,
+    "richter": "vergleich.mjs:9f1a88784055",
+    "geschrieben": "2026-12-15T22:59:00.000Z"
   },
   "tag": "2026-12-15",
-  "erzeugt": "2026-10-13T04:38:28.962Z",
+  "erzeugt": "2026-12-15T22:59:00.000Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-15.jsonl",
@@ -24,14 +26,14 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 31,
+    "A": 30,
     "B": 0,
     "C": 0,
     "I": 0,
-    "M": 44,
-    "OFFEN": 42
+    "M": 43,
+    "OFFEN": 44
   },
-  "offen": 75,
+  "offen": 73,
   "ohneGeste": [],
   "gesten": [
     {
@@ -624,11 +626,11 @@
       "id": "2026-12-15|master|verlauf-lesen|U310-B-M16#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 478 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen) ; 478 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)",
+      "motif": "le monde ne porte pas l'objet du geste : 484 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 484 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "478 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen) ; 478 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
+        "motif": "484 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 484 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
       },
       "ecran": null,
       "orakel": {
@@ -1255,11 +1257,11 @@
       "id": "2026-12-15|verwaltung|akte-lesen|U310-B#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 0 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 15.12.2026 » ; 479 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 0 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 15.12.2026 » ; 485 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 0 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 15.12.2026 » ; 479 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen)"
+        "motif": "0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 0 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 15.12.2026 » ; 485 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)"
       },
       "ecran": null,
       "orakel": {
@@ -1353,12 +1355,13 @@
     },
     {
       "id": "2026-12-15|lohn|klaerung-anlegen|M09-2026-12-14#woche3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucun Mitarbeiter « undefined » dans le monde",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « Klärung erforderlich ») ; lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « 1 offener Fall »)",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "aucun Mitarbeiter « undefined » dans le monde"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "relecture en échec : lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « Klärung erforderlich ») ; lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « 1 offener Fall »)"
       },
       "ecran": null,
       "orakel": {
@@ -1431,19 +1434,20 @@
     },
     {
       "id": "2026-12-15|k10-fahrgemeinschaft-refus-verlauf#deckung",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben) », obtenu « Richtigstellung nicht erlaubt — nur wer den ganzen Verlauf liest, darf ihn richtigstellen. »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben) », obtenu « Richtigstellung nicht erlaubt — nur wer den ganzen Verlauf liest, darf ihn richtigstellen. »"
+        "motif": "vert ; contrôles non jouables au banc : WRONG ACTOR"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-15|statistiker|zeitraum-uebernehmen|RE-VT2609-9003-N1#woche3",
@@ -1638,11 +1642,11 @@
       "id": "2026-12-15|statistiker|aushang-refus|statistiker#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Diese Rolle darf keine Aushänge verwalten », obtenu « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben »",
+      "motif": "le banc juge le geste FAIL : relecture en échec : msgs (15 ligne(s) au fils de chat, aucune ne porte « Refus angezeigt » (états vus : gesendet)) ; msgs (15 ligne(s) au fils de chat, aucune ne porte « kein neuer Aushang » (états vus : gesendet))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Diese Rolle darf keine Aushänge verwalten », obtenu « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben »"
+        "motif": "relecture en échec : msgs (15 ligne(s) au fils de chat, aucune ne porte « Refus angezeigt » (états vus : gesendet)) ; msgs (15 ligne(s) au fils de chat, aucune ne porte « kein neuer Aushang » (états vus : gesendet))"
       },
       "ecran": null,
       "orakel": {
@@ -1887,11 +1891,11 @@
       "id": "2026-12-15|mitarbeiter|aushang-gelesen|jahresende-M04#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma:chat (14 ligne(s) au fils de chat, aucune ne porte « gelesen » (états vus : gesendet)) ; msgs (14 ligne(s) au fils de chat, aucune ne porte « eine Lesebestätigung mehr » (états vus : gesendet))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « gelesen » (états vus : gesendet)) ; msgs (15 ligne(s) au fils de chat, aucune ne porte « eine Lesebestätigung mehr » (états vus : gesendet))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma:chat (14 ligne(s) au fils de chat, aucune ne porte « gelesen » (états vus : gesendet)) ; msgs (14 ligne(s) au fils de chat, aucune ne porte « eine Lesebestätigung mehr » (états vus : gesendet))"
+        "motif": "relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « gelesen » (états vus : gesendet)) ; msgs (15 ligne(s) au fils de chat, aucune ne porte « eine Lesebestätigung mehr » (états vus : gesendet))"
       },
       "ecran": null,
       "orakel": {
@@ -2327,19 +2331,20 @@
     },
     {
       "id": "2026-12-15|k10-unterkunft-refus-projekte#deckung",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-15|qm|nk-bewerten|B03#woche3",

@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-15",
-  "kopf": "72fb3858a",
+  "kopf": null,
   "gemessenAm": "2026-12-15T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-14.json",
   "banc": {
@@ -11,31 +11,25 @@
   },
   "schirm": {
     "spielbar": 108,
-    "ausgeschlossen": 1,
-    "fehlerhaft": 8,
-    "ursachen": {
-      "essai interdit sans ancre": 4,
-      "autre": 8,
-      "aucune recette": 4,
-      "basis fautif": 2,
-      "WRONG ACTOR sans basis": 2
-    }
+    "ausgeschlossen": 9,
+    "fehlerhaft": 0,
+    "ursachen": {}
   },
   "gespielt": 117,
   "summe": {
-    "MONDE": 44,
-    "FAIL": 31,
+    "MONDE": 43,
+    "FAIL": 30,
     "NICHT_SPIELBAR": 3,
-    "PASS": 39
+    "PASS": 41
   },
   "dauer": {
-    "aufbau_ms": 647,
-    "gesten_ms": 102897,
-    "gesamt_ms": 103544
+    "aufbau_ms": 686,
+    "gesten_ms": 105173,
+    "gesamt_ms": 105859
   },
   "klassen": {
-    "MONDE": 44,
-    "FAIL": 31,
+    "MONDE": 43,
+    "FAIL": 30,
     "NICHT_SPIELBAR": 3
   },
   "ecarts": [
@@ -163,7 +157,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "478 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen) ; 478 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
+      "zitat": "484 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 484 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
     },
     {
       "id": "2026-12-15|fuhrpark|fahrten-lesen|KA-VT2603#woche3",
@@ -289,7 +283,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 0 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 15.12.2026 » ; 479 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen)"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 0 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 15.12.2026 » ; 485 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)"
     },
     {
       "id": "2026-12-15|lohn|lohnmonat-lesen|M02-1415#stoerung",
@@ -308,9 +302,9 @@
     {
       "id": "2026-12-15|lohn|klaerung-anlegen|M09-2026-12-14#woche3",
       "tor": "lohnKlaerungRepository.anlegen",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucun Mitarbeiter « undefined » dans le monde"
+      "zitat": "relecture en échec : lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « Klärung erforderlich ») ; lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « 1 offener Fall »)"
     },
     {
       "id": "2026-12-15|lohn|klaerung-fragen|M09-2026-12-14#woche3",
@@ -318,13 +312,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Die Frage ist Pflicht"
-    },
-    {
-      "id": "2026-12-15|k10-fahrgemeinschaft-refus-verlauf#deckung",
-      "tor": "verlaufRepository.richtigstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben) », obtenu « Richtigstellung nicht erlaubt — nur wer den ganzen Verlauf liest, darf ihn richtigstellen. »"
     },
     {
       "id": "2026-12-15|statistiker|zeitraum-uebernehmen|RE-VT2609-9003-N1#woche3",
@@ -352,7 +339,7 @@
       "tor": "anschlaegeRepository.erstellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Diese Rolle darf keine Aushänge verwalten », obtenu « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben »"
+      "zitat": "relecture en échec : msgs (15 ligne(s) au fils de chat, aucune ne porte « Refus angezeigt » (états vus : gesendet)) ; msgs (15 ligne(s) au fils de chat, aucune ne porte « kein neuer Aushang » (états vus : gesendet))"
     },
     {
       "id": "2026-12-15|gf|rentab-lesen|B03#woche3",
@@ -394,7 +381,7 @@
       "tor": "anschlaegeRepository.alsGelesen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:chat (14 ligne(s) au fils de chat, aucune ne porte « gelesen » (états vus : gesendet)) ; msgs (14 ligne(s) au fils de chat, aucune ne porte « eine Lesebestätigung mehr » (états vus : gesendet))"
+      "zitat": "relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « gelesen » (états vus : gesendet)) ; msgs (15 ligne(s) au fils de chat, aucune ne porte « eine Lesebestätigung mehr » (états vus : gesendet))"
     },
     {
       "id": "2026-12-15|mitarbeiter|abweichung-melden|B03-M11#woche3",
@@ -437,13 +424,6 @@
       "verdict": "MONDE",
       "klasse": null,
       "zitat": "2 ligne(s) au registre des non-conformités, aucune ne porte « Bewertung fehlt » (états vus : erfasst) ; 2 ligne(s) au registre des non-conformités, aucune ne porte « gleich » (états vus : erfasst)"
-    },
-    {
-      "id": "2026-12-15|k10-unterkunft-refus-projekte#deckung",
-      "tor": "aktenRepository.setzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) »"
     },
     {
       "id": "2026-12-15|qm|nk-bewerten|B03#woche3",
@@ -592,11 +572,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 31,
+    "A": 30,
     "B": 0,
     "C": 0,
     "I": 0,
-    "M": 44,
-    "OFFEN": 42
+    "M": 43,
+    "OFFEN": 44
   }
 }
