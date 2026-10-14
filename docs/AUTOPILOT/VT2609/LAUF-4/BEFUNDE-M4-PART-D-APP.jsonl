@@ -7,13 +7,21 @@
 {"chez":"D-IDEM","defaut":"D-IDEM-PATRON","tor":"koordinationRepository.berichtSpeichern","ort":"src/modules/koordination/repository.js:1757","gestes":5}
 {"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"anschlaegeRepository.erstellen","ort":"src/modules/anschlaege/repository.js:72","gestes":5}
 {"chez":"(à attribuer)","defaut":"D-JOURNAL-MUET","tor":"anschlaegeRepository.erstellen","ort":"src/modules/anschlaege/repository.js:72","gestes":5}
+{"chez":"(à attribuer)","defaut":"D-PORTE-CASSE-A-VIDE","tor":"distanzRepository.setzenViele","ort":"src/modules/einsatzsteuerung/repository.js:263","gestes":5}
+{"chez":"(à attribuer)","defaut":"D-PORTE-CASSE-A-VIDE","tor":"baustelleCascade.verwaisteBaustellendatenBereinigen","ort":"src/lib/baustelleCascade.js:1796","gestes":4}
+{"chez":"D3","defaut":"D-PORTE-CASSE-A-VIDE","tor":"verwaltungRepository.urlaubSpeichern","ort":"src/modules/verwaltung/repository.js:3199","gestes":4}
+{"chez":"D3","defaut":"D-PORTE-CASSE-A-VIDE","tor":"unterkunftRepository.belegen","ort":"src/modules/unterkunft/repository.js:253","gestes":4}
 {"chez":"D3","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"koordinationRepository.todoSpeichern","ort":"src/modules/koordination/repository.js:1743","gestes":4}
+{"chez":"(à attribuer)","defaut":"D-PORTE-CASSE-A-VIDE","tor":"faelleRepository.antworten","ort":"src/modules/einsatzsteuerung/repository.js:149","gestes":3}
+{"chez":"D3","defaut":"D-PORTE-CASSE-A-VIDE","tor":"verwaltungRepository.dokumentAblaufMelden","ort":"src/modules/verwaltung/repository.js:3214","gestes":3}
 {"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"fuhrparkRepository.fahrzeugAnfrageStellen","ort":"src/modules/fuhrpark/repository.js:1490","gestes":3}
+{"chez":"D3","defaut":"D-PORTE-CASSE-A-VIDE","tor":"unterkunftRepository.zahlungErfassen","ort":"src/modules/unterkunft/repository.js:478","gestes":3}
 {"chez":"D1","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"kraftstoffRepository.belegPruefen","ort":"src/modules/kraftstoff/repository.js:2534","gestes":3}
 {"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"abschlussRepository.schliessen","ort":"src/modules/abschluss/repository.js:197","gestes":3}
 {"chez":"D-IDEM","defaut":"D-IDEM-PATRON","tor":"koordinationRepository.zielSpeichern","ort":"src/modules/koordination/repository.js:1752","gestes":2}
 {"chez":"D-IDEM","defaut":"D-IDEM-PATRON","tor":"rueckRepository.erfassen","ort":"src/modules/bestaetigung/repository.js:487","gestes":2}
 {"chez":"D2","defaut":"D-MOIS-CLOS-SANS-GARDE","tor":"rechnungRepository.zeitraumZuordnen","ort":"src/modules/ln/rechnungRepository.js:149","gestes":2}
+{"chez":"(à attribuer)","defaut":"D-PORTE-CASSE-A-VIDE","tor":"chatRepository.dispoSenden","ort":"src/modules/chat/repository.js:784","gestes":2}
 {"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"global.globalDemoAktivieren","ort":"src/modules/demo/global.js:68","gestes":1}
 {"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"fgProblemRepository.melden","ort":"src/modules/fahrgemeinschaft/repository.js:1447","gestes":1}
 {"chez":"D1","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"durchfuehrungRepository.setzen","ort":"src/modules/durchfuehrung/repository.js:232","gestes":1}
@@ -27,6 +35,7 @@
 {"chez":"D-IDEM","defaut":"D-IDEM-PATRON","tor":"anschlaegeRepository.loeschen","ort":"src/modules/anschlaege/repository.js:252","gestes":1}
 {"chez":"D2","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"lnDossierRepository.phaseZuruecknehmen","ort":"src/modules/ln/dossierRepository.js:164","gestes":1}
 {"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"zeitbefundRepository.korrigieren","ort":"src/modules/zeitbefund/repository.js:522","gestes":1}
+{"chez":"(à attribuer)","defaut":"D-PORTE-CASSE-A-VIDE","tor":"lohnsaetze.stammdatenSchreiben","ort":"(hors registre du Gate Sweep)","gestes":1}
 {"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"fuhrparkRepository.panneMelden","ort":"src/modules/fuhrpark/repository.js:1497","gestes":1}
 {"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"backup.adminProtokolleLoeschen","ort":"src/lib/backup.js:1267","gestes":1}
 {"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"backup.dashboardsZuruecksetzen","ort":"src/lib/backup.js:1017","gestes":1}

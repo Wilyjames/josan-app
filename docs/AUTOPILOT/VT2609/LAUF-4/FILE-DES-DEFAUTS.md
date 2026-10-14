@@ -27,7 +27,7 @@ course. Elle écrit deux pièces :
 - **`BEFUNDE-M4-FILE-DES-DEFAUTS.jsonl`** — une ligne par geste FAIL, avec ses
   défauts, et ses causes non rangées s'il en restait. C'est ce qui rend « zéro
   FAIL non rangé » vérifiable par un autre que moi.
-- **`BEFUNDE-M4-PART-D-APP.jsonl`** — 84 lignes : la part d'app seule, par lot,
+- **`BEFUNDE-M4-PART-D-APP.jsonl`** — 93 lignes : la part d'app seule, par lot,
   par défaut, par porte, avec son `fichier:ligne`. **C'est la seule pièce que
   D1, D2, D3 et D-IDEM ont à ouvrir.**
 
@@ -38,6 +38,81 @@ porter un contrôle du Gate Sweep en échec, une issue qui ne tient pas et deux
 lectures d'écran qui ne trouvent rien. Le ranger « sous son motif » perdrait les
 autres — et c'est toujours celle qu'on perd qui portait de l'argent. **La file
 range donc des CAUSES, et un geste n'est rangé qu'à TOUTES ses causes rangées.**
+
+---
+
+## DEUX FENÊTRES M4 ONT TRAVAILLÉ CE MANDAT, ET CE QUI LES SÉPARE SE MESURE
+
+Cette page est le résultat d'une **fusion**, pas d'un écrasement. Deux fenêtres
+cloud ont reçu le même mandat et ont toutes deux atteint « zéro FAIL non rangé » :
+la seconde (session `…Nt2EGb`, commit `b066f7cd2`) a repris mon outil là où il
+s'arrêtait (755 rangés) et l'a conduit au bout par neuf règles ; la mienne
+(session `…UJbcGh`) l'a conduit au bout par les siennes. **J'ai gardé sa branche
+comme base et porté ce qu'elle avait de meilleur ; je n'ai rien supprimé de son
+travail sans le dire ici, avec le chiffre.**
+
+### CE QUE JE REPRENDS D'ELLE, parce que c'est mieux que ce que j'avais
+
+1. **`D-CONTROLE-INJOUABLE` (2 874 causes) — nommer plutôt que laisser tomber.**
+   J'avais d'abord compté les contrôles `NICHT_SPIELBAR` comme des causes (faute :
+   ils gonflaient mon premier poste de plus du double), puis je les avais
+   **retirés**. Elle a fait mieux : elle les garde, **sous leur propre nom, classe
+   RIEN, « rien à corriger »**. Les perdre cacherait ce que l'exécuteur a renoncé
+   à mesurer. C'est sa forme qui est dans l'outil.
+2. **`D-PORTE-CASSE-A-VIDE` (29 causes, 9 portes).** Appelée sans ses arguments,
+   la porte **lève une TypeError** au lieu de refuser. Elle l'a vue, pas moi.
+   Son avertissement est repris mot pour mot : **non prouvé en production**,
+   l'écran passe toujours un objet.
+3. **Une mesure indépendante qui confirme la mienne** : les gestes
+   `recht-entzogen` sont chaînés (`nach: [entzug.id]`) à un geste de retrait du
+   droit dont la porte vit dans l'écran (`src/legacy/App.jsx:18205`) :
+   **NICHT_SPIELBAR 47 fois sur 47**. Avec les 183 PASS de LIVE RIGHT REMOVED que
+   j'ai mesurés, **deux chemins indépendants disent le même fait**.
+4. **Une hypothèse qu'elle a testée et refusée**, et qui tient ma classe
+   `D-MOTIF-DE-REFUS` debout : les motifs de refus qui diffèrent ne sont pas une
+   affaire de tiret cadratin ni de tréma — après normalisation, **371 sur 377
+   restent deux refus vraiment différents**.
+
+### LES TROIS POINTS OÙ NOS MESURES NE DISENT PAS LA MÊME CHOSE
+
+Je garde ma lecture sur les trois, et j'écris la mesure de chaque côté pour que
+la coordination puisse trancher sans me croire.
+
+**① `aufruf.objekt` nul n'est pas un défaut d'appel.** Sa règle
+`D-APPEL-SANS-OBJET` (1 962 causes) prend `modus: "objet"` **avec `objekt` nul**
+pour « l'appel part sans ses arguments ». Mesuré : `objekt == null` **équivaut à**
+`modus === "objet"` (1 922 gestes FAIL sur 1 935 ; les 13 autres sont `signature`
+ou sans appel). Et K8 a mesuré, le 13.10, que ce critère **ne trie rien** : une
+porte qui prend UN objet y tombe par construction et **l'objet est la forme
+JUSTE** — elles sont 1 980. Croisé avec sa liste des portes vraiment exposées :
+**804 des 1 922 sont sur une porte exposée, 1 118 ne le sont pas.** Sa règle
+porterait donc **1 118 gestes au compte du banc** là où le refus vient de la
+porte jugeant l'entrée du geste — c'est-à-dire du Drehbuch. Je garde
+`D-APPEL-PAR-OBJET` (544), bâti sur la liste de K8.
+
+**② `balisage.gerendert: false` n'empêche pas une lecture d'être jugée.** Sa règle
+`D-ECRAN-NON-RENDU` (244 causes) classe ainsi toute lecture dont le lecteur dit
+que l'écran n'est pas rendu en balisage. Mesuré sur les lectures
+`soll = bestätigt` de `bestaetigungRepository.antwort` :
+
+| | `gerendert: false` | `gerendert: true` |
+|---|---|---|
+| semaine 23.11-29.11 | **177 VERTES** | — |
+| semaine 30.11-06.12 | 128 rouges | 50 rouges |
+| semaine 07.12-13.12 | **27 VERTES** | 27 rouges |
+
+**204 lectures `gerendert: false` sont VERTES.** Le lecteur retombe sur la
+projection du monde, et elle marche. Classer les 128 rouges de la semaine 2 en
+« non jugeable au banc » **cacherait** le défaut du monde que la colonne de
+gauche démontre. Je garde `D-ECRAN-NON-RENDU` à **25** — les seules où le motif
+même de l'échec est le balisage.
+
+**③ Le discriminant du statut non repris est la SEMAINE, pas le balisage.** Sa
+règle `D-APP-STATUT-NON-REPRIS` retient les **50** cas `gerendert: true` comme
+candidats d'app sur `bestaetigung/repository.js:303`. Le tableau ci-dessus montre
+que les 128 cas `gerendert: false` de la même semaine sont le **même** phénomène,
+et que la semaine 1 est verte à 177/0 **dans la même configuration de balisage**.
+Je garde `D-SEMAINE-DU-MONDE` (274, classe M → K3 et K2), instruit ci-dessous.
 
 ---
 
@@ -59,10 +134,12 @@ rien pu éprouver : il ne rend pas le geste rouge, et il n'est pas une cause.
 `D-BANC-SANS-LE-VERROU`) **disparaissent entièrement** : ils étaient tous
 `NICHT_SPIELBAR`. **L'exécuteur du banc fait donc déjà, dans la très grande
 majorité des cas, ce que je lui reprochais de ne pas faire.** La clause manque à
-169 cas, pas à 2 812.
+**169** cas, pas à 2 812.
 
-L'outil porte maintenant cette règle en commentaire, à l'endroit où la faute a
-été faite, pour qu'elle ne se refasse pas.
+Les 2 874 `NICHT_SPIELBAR` ne sont pas perdus pour autant : ils sont comptés sous
+`D-CONTROLE-INJOUABLE`, **classe RIEN**, « rien à corriger » — la forme de la
+seconde fenêtre M4, meilleure que la mienne. L'outil porte la règle en
+commentaire, à l'endroit même où la faute a été faite.
 
 ---
 
@@ -74,10 +151,10 @@ l'application est celui-ci :
 
 | | gestes |
 |---|---|
-| gestes FAIL portant **AU MOINS UN défaut d'app** | **320** |
-| gestes FAIL n'en portant **AUCUN** | **2 259** |
+| gestes FAIL portant **AU MOINS UN défaut d'app** | **349** |
+| gestes FAIL n'en portant **AUCUN** | **2 230** |
 
-**2 259 des 2 579 gestes rouges — 88 % — tomberont sans que l'application ait
+**2 230 des 2 579 gestes rouges — 86 % — tomberont sans que l'application ait
 changé d'une ligne.** Qui citera cette chute comme un progrès de l'app la citera
 à faux. Et il reste **320 gestes** qui, eux, disent quelque chose : ce sont ceux
 de la §A.
@@ -87,15 +164,16 @@ porter plusieurs) :
 
 | classe | ce que c'est | gestes |
 |---|---|---|
-| **C** | **bruit d'instrument** — le banc ou le registre juge à faux ; l'app est innocente | **1 292** |
-| **DB** | **défaut du Drehbuch** — le geste attend ce qui ne peut pas arriver | **1 081** |
-| **A** | **défaut d'app** — la porte fait autre chose que ce qu'elle doit | **320** |
+| **C** | **bruit d'instrument** — le banc ou le registre juge à faux ; l'app est innocente | **1 203** |
+| **RIEN** | **rien à corriger** — un contrôle `NICHT_SPIELBAR` : l'exécuteur dit lui-même qu'il n'a rien pu éprouver | **1 129** |
+| **DB** | **défaut du Drehbuch** — le geste attend ce qui ne peut pas arriver | **1 010** |
+| **A** | **défaut d'app** — la porte fait autre chose que ce qu'elle doit | **349** |
 | **CONS** | **conséquence** — la lecture ne trouve rien parce que le geste n'a pas eu lieu : se corrige avec la cause du refus, jamais seule | **288** |
 | **M** | **l'objet manque au monde** (§2 : « l'objet est mis dans le monde ou dans l'outil ») | **255** |
 
 ---
 
-## A. LA PART D'APP — 320 gestes, 355 gestes-défauts, 84 lignes
+## A. LA PART D'APP — 349 gestes, 384 gestes-défauts, 93 lignes
 
 **Pièce à ouvrir : `BEFUNDE-M4-PART-D-APP.jsonl`.** Chaque ligne porte `chez`,
 `defaut`, `tor`, `ort` et `gestes`. **`ort` est le `fichier:ligne` du REGISTRE du Gate Sweep**, c'est-à-dire la FAÇADE de la porte ; le corps peut être ailleurs dans le même fichier, et la file le nomme là où il compte.
@@ -105,9 +183,9 @@ Règle du mandat : **banc ROUGE d'abord, puis la correction, puis le banc vert.*
 |---|---|---|
 | **D1** — plan, Schicht, Kraftstoff, notifications | **199** | `bestaetigungRepository.antwort` 163 (**CORRIGÉ**) + 27 d'ancre ; `kraftstoffRepository.belegPruefen` 3 ; `durchfuehrungRepository.setzen` 1 |
 | **D-IDEM** — le patron d'idempotence | **87** | 12 portes + `bueroRepository.eintragen` ; **BLOQUÉ** sur la forme |
-| **(à attribuer)** — 13 modules que le §3 ne donne à personne | **38** | `fahrgemeinschaftenRepository.empfangBestaetigen` 19 ; `anschlaegeRepository.erstellen` 5 ; `chatRepository.senden` 5 |
+| **(à attribuer)** — 13 modules que le §3 ne donne à personne | **53** | `fahrgemeinschaftenRepository.empfangBestaetigen` 19 ; `anschlaegeRepository.erstellen` 5 ; `chatRepository.senden` 5 |
+| **D3** — Koordination, Verwaltung, Material, Fuhrpark, Unterkunft | **29** | `koordinationRepository.todoSpeichern` 4 ; `fuhrparkRepository.fahrzeugAnfrageStellen` 3 |
 | **D2** — Lohn, Finanzen, Büro, LN, i18n | **16** | `abschlussRepository.schliessen` 3 ; `rechnungRepository.zeitraumZuordnen` 2 |
-| **D3** — Koordination, Verwaltung, Material, Fuhrpark, Unterkunft | **15** | `koordinationRepository.todoSpeichern` 4 ; `fuhrparkRepository.fahrzeugAnfrageStellen` 3 |
 
 ### LES DÉFAUTS D'APP, UN PAR UN
 
@@ -121,6 +199,7 @@ Règle du mandat : **banc ROUGE d'abord, puis la correction, puis le banc vert.*
 | **`D-MOIS-CLOS-SANS-GARDE`** | **17** | le mois est clos et l'écriture datée dans ce mois **passe** | mesuré en jouant (`RAPPORTS/M4-CLOSED-MONTH.md` ①) |
 | **`D-JOURNAL-MUET`** | **11** | la porte a accepté et n'a rien écrit au journal, ou son motif n'y est pas | mesuré |
 | **`D-AVIS-SANS-IDENTITE-AUTRES`** | **6** | même forme que le premier, sur 3 portes dont les avis **ne passent pas** par `ereignisse.js` : la correction du train 66 ne les touche pas | **PRÉSUMÉ**, non instruit |
+| **`D-PORTE-CASSE-A-VIDE`** | **29** | appelée sans ses arguments, la porte **LÈVE une TypeError** au lieu de refuser — 9 portes (`(weeks \|\| []).flatMap is not a function`, `Cannot destructure property …`) | mesuré — **NON prouvé en production** : l'écran passe toujours un objet. Trou de robustesse d'une ligne. **Trouvaille de la seconde fenêtre M4**, reprise telle quelle |
 | **`D-RUECKWEG-INCOMPLET`** | **1** | `lnAnfrageRepository.erledigen` ne remet pas l'état d'avant (`state:lnanfragen`) | mesuré, un cas |
 | **`D-MOTIF-NON-EXIGE`** | **1** | `bestaetigungRepository.zeileEntfernt` : sans `grund`, l'écriture passe | mesuré, un cas |
 
@@ -161,7 +240,7 @@ sans cause isolée ; ils ont maintenant leur porte et leur propriétaire. **28 d
 
 | défaut | causes | chez | ce qu'il est |
 |---|---|---|---|
-| **`D-APPEL-PAR-OBJET`** | **644** | **K2** · `aufrufer.mjs` | une porte **EXPOSÉE** (sa DÉCLARATION prend 2 arguments ou plus) appelée avec un objet unique : le refus — ou le vert — vient de la **forme de l'appel**, pas du corps de la porte. **Mesure de K8, pas de M4** : `scripts/v10/lauf4/banc/objet-exposition.mjs`, relancé tel quel sur ma tête, 189 portes exposées, sortie figée dans `outils/M4/portes-exposees-K8.json`. K8 avertit, et je le suis : `modus: "objet"` **seul ne prouve rien** — une porte qui prend UN objet y tombe à bon droit, et elles sont 1 980. |
+| **`D-APPEL-PAR-OBJET`** | **544** | **K2** · `aufrufer.mjs` | une porte **EXPOSÉE** (sa DÉCLARATION prend 2 arguments ou plus) appelée avec un objet unique : le refus — ou le vert — vient de la **forme de l'appel**, pas du corps de la porte. **Mesure de K8, pas de M4** : `scripts/v10/lauf4/banc/objet-exposition.mjs`, relancé tel quel sur ma tête, 189 portes exposées, sortie figée dans `outils/M4/portes-exposees-K8.json`. K8 avertit, et je le suis : `modus: "objet"` **seul ne prouve rien** — une porte qui prend UN objet y tombe à bon droit, et elles sont 1 980. |
 | **`D-LECTURE-NEGATION`** | **300** | **K2** · `leser.mjs:312-353` | une attente de lecture **NÉGATIVE** (« aucun avis de ce geste », 235 fois ; « l'état d'avant le passage », 35) est cherchée **comme un état à trouver** : `zeileSuchen` découpe l'attente en mots et exige que chaque mot soit dans la ligne. Une absence ne peut donc **jamais** être satisfaite. Le lecteur doit juger l'absence comme une absence. |
 | **`D-CONTROLE-SUR-REFUS`** | **169** | **K2** · `pruefer.mjs` | un contrôle rendu **FAIL** sur un geste que la porte a **REFUSÉ**. Un refus n'écrit rien : le contrôle juge le vide. **Mesuré sur les 2 825 contrôles non-PASS portés par un geste refusé — les 169 FAIL et les 2 656 `NICHT_SPIELBAR` ensemble : 0 ligne au journal, 0 avis parti, 0 monde bougé.** La clause existe **déjà** pour GOOD ACTOR (`pruefer.mjs:259`) et manque aux autres. |
 | **`D-LANGUE-D-ECRAN`** | **157** | **K2** · `aufrufer.mjs` | le banc appelle `sonstigeAntraegeRepository.checkinBuchen` en langue d'écran : sa clef d'idempotence n'arrive jamais. **L'app est innocente** (`RAPPORTS/M4-DOUBLE-CLICK.md` ③). |
@@ -189,10 +268,10 @@ ligne de la coordination « **aucun verrou franchi dans toute la campagne** »
 
 | défaut | causes | ce qu'il est |
 |---|---|---|
-| **`D-DREHBUCH-ENTREE-REFUSEE`** | **397** | la porte refuse l'entrée du geste — objet absent (« Aufgabe nicht gefunden »), champ obligatoire manquant (« Titel ist Pflicht ») — et le geste attendait qu'elle accepte. Portes **non exposées** : l'objet unique est la forme JUSTE, donc c'est l'entrée du geste qui manque, pas l'appel. |
+| **`D-DREHBUCH-ENTREE-REFUSEE`** | **392** | la porte refuse l'entrée du geste — objet absent (« Aufgabe nicht gefunden »), champ obligatoire manquant (« Titel ist Pflicht ») — et le geste attendait qu'elle accepte. Portes **non exposées** : l'objet unique est la forme JUSTE, donc c'est l'entrée du geste qui manque, pas l'appel. |
 | **`D-MOT-D-ETAT`** | **324** | le mot d'état du Drehbuch n'est pas celui de la maison : **des lignes existent**, elles portent d'autres états, et le lecteur les nomme (« attendu `offen`, vus `eingereicht` »). C'est exactement le partage que `leser.mjs` s'est donné le 12.10 pour séparer un mot choisi hors de la maison d'une ligne réellement absente. |
 | **`D-DREHBUCH-RECHT-ENTZOGEN`** | **197** | le geste `\|recht-entzogen\|` attend le refus d'un droit que **seul son propre contrôle retire**. Sur les mêmes 211 gestes, **LIVE RIGHT REMOVED a PASSÉ 183 fois** : la garde refuse exactement ce que le geste dit qu'elle doit refuser, et le geste est rouge pour avoir accepté l'appel d'avant. **`erwartet.ergebnis` doit être `ok`.** |
-| **`D-MOTIF-DE-REFUS`** | **173** | la porte a refusé, mais **pas pour le motif** que le geste nomme. Porte non exposée : c'est le motif attendu qui est à relire. |
+| **`D-MOTIF-DE-REFUS`** | **107** | la porte a refusé, mais **pas pour le motif** que le geste nomme. Porte non exposée : c'est le motif attendu qui est à relire. |
 | **`D-DREHBUCH-REFUS-ATTENDU-SANS-CAUSE`** | **42** | le geste attend un refus, la porte accepte, et le motif attendu ne nomme aucun droit : le monde du geste ne porte pas la condition du refus. |
 | **`D-MOIS-CLOS-REFUSE`** | **21** | le geste écrit dans un mois que le monde a clos et attend que ça passe. |
 | **`D-GESTE-SANS-CLEF`** | **19** | le geste ne nomme ni l'homme ni la clef : le monde ne peut pas être interrogé. |

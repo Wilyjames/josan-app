@@ -35,13 +35,17 @@ export function causesDe(o) {
   const accepte = erg.erhalten === 'ok';
   const tor = o.tor || '(sans porte)';
   const cs = [];
-  // SEUL UN CONTRÔLE « FAIL » EST UNE CAUSE. `NICHT_SPIELBAR` est le mot par
-  // lequel l'exécuteur dit lui-même qu'il n'a rien pu éprouver : il ne rend pas
-  // le geste rouge et il ne se range pas. (Mesuré sur les 2 579 gestes FAIL :
-  // 1 226 contrôles FAIL, 2 874 NICHT_SPIELBAR, 3 351 PASS. Les compter
-  // ensemble gonflerait le premier poste de la file de plus du double — faute
-  // que la première version de cet outil a faite, et que celle-ci corrige.)
-  for (const k of (o.kontrollen || [])) if (k.verdict === 'FAIL')
+  // IL Y A TROIS VERDICTS DE CONTRÔLE, PAS DEUX. Mesuré sur les 2 579 gestes
+  // FAIL : 1 226 `FAIL`, 2 874 `NICHT_SPIELBAR`, 3 351 `PASS`. `NICHT_SPIELBAR`
+  // est le mot par lequel l'exécuteur dit LUI-MÊME qu'il n'a rien pu éprouver :
+  // il ne rend pas le geste rouge et il n'y a RIEN à corriger. La première
+  // version de cet outil les comptait avec les `FAIL`, ce qui gonflait son
+  // premier poste de plus du double. Ils restent comptés — les perdre
+  // cacherait ce que l'exécuteur a renoncé à mesurer — mais sous leur propre
+  // nom (`D-CONTROLE-INJOUABLE`, classe RIEN), jamais mêlés à un défaut.
+  // (Forme reprise de la seconde fenêtre M4, session …Nt2EGb : la nommer vaut
+  // mieux que la laisser tomber, et c'est sa trouvaille.)
+  for (const k of (o.kontrollen || [])) if (k.verdict !== 'PASS')
     cs.push({ typ: 'KONTROLLE', fam: k.kontrolle, verdict: k.verdict, accepte, motif: k.motif, mesure: k.mesure, tor });
   if (erg.erwartet != null && erg.erhalten != null && erg.erwartet !== erg.erhalten)
     cs.push({ typ: 'ISSUE', fam: erg.erwartet + '->' + erg.erhalten, accepte, motif: erg.motif, motifErwartet: erg.motifErwartet, modus: (o.aufruf || {}).modus, tor });
@@ -69,6 +73,7 @@ export function defautDe(c, o) {
   // Les contrôles joués sur un geste que la porte a REFUSÉ : rien n'a été
   // écrit, donc le contrôle juge le vide. Deux exceptions nommées, qui ne
   // sont pas du vide et se rangent ailleurs.
+  if (c.typ === 'KONTROLLE' && c.verdict !== 'FAIL') return 'D-CONTROLE-INJOUABLE';
   if (c.typ === 'KONTROLLE' && !c.accepte) {
     const mes = c.mesure || {};
     if (c.fam === 'WRONG ACTOR' && mes.ergebnis === 'ok') return 'D-TORBEREICH';
@@ -113,6 +118,12 @@ export function defautDe(c, o) {
     return 'D-VALEUR-ABSENTE';
   }
   if (c.typ === 'ISSUE') {
+    // LA PORTE LÈVE AU LIEU DE REFUSER — avant tout le reste, parce qu'une
+    // TypeError est un fait de l'app même quand c'est l'appel du banc qui la
+    // déclenche : l'écran passe toujours un objet, donc ce n'est PAS prouvé en
+    // production, mais le trou est réel et se bouche d'une ligne. Trouvaille de
+    // la seconde fenêtre M4 (session …Nt2EGb), reprise telle quelle.
+    if (/is not a function|Cannot destructure|Cannot read propert|Cannot convert|of undefined|of null/.test(m)) return 'D-PORTE-CASSE-A-VIDE';
     // Une porte EXPOSÉE appelée par objet : le refus (ou le vert) vient de la
     // forme de l'appel, pas du corps de la porte. Mesure de K8.
     if (c.modus === 'objet' && EXPOSEES.has(c.tor)) return 'D-APPEL-PAR-OBJET';
@@ -205,6 +216,8 @@ export const DEFAUTS = {
   'D-VALEUR-ABSENTE':     { classe: 'DB', chez: 'écrivain du jour',          quoi: 'la valeur que le geste annonce ne se retrouve pas sur les lignes qui existent' },
   'D-REGISTRE-N0':        { classe: 'C',  chez: 'K4 · le registre',          quoi: 'le registre affirme N0 (aucun avis) et des avis partent : c est le registre qui se trompe' },
   'D-RUECKWEG-INCOMPLET': { classe: 'A',  chez: 'par domaine (voir la file)', quoi: 'le geste inverse ne remet pas l état d avant' },
+  'D-CONTROLE-INJOUABLE': { classe: 'RIEN', chez: 'personne',               quoi: 'un contrôle NICHT_SPIELBAR : l exécuteur dit lui-même qu il n a rien pu éprouver. RIEN À CORRIGER — compté pour ne pas le perdre, jamais mêlé à un défaut' },
+  'D-PORTE-CASSE-A-VIDE': { classe: 'A',  chez: 'par domaine (robustesse)', quoi: 'appelée sans ses arguments, la porte LÈVE une TypeError au lieu de refuser — 9 portes. NON prouvé en production : l écran passe toujours un objet. Trou de robustesse d une ligne' },
   'D-NOTIF-ERWARTET':     { classe: 'C',  chez: 'K2 · pruefer.mjs:526',      quoi: 'le contrôle lit l issue ATTENDUE et non l issue OBTENUE : il appelle « un refus » une acceptation' },
   'D-MOTIF-NON-EXIGE':    { classe: 'A',  chez: 'par domaine (voir la file)', quoi: 'l écriture passe sans le motif que la maison exige' },
 };
