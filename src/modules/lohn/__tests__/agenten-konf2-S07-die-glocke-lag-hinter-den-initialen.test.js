@@ -159,7 +159,18 @@ describe("KONF2 · S07 — l'écran : le groupe mène bien à la cloche de cet h
 
   it("⑧ la vue empruntée monte la cloche PERSONNELLE du salarié regardé", () => {
     expect(APP).toMatch(/const me=maByName\(data\.stammdaten,name\)/);
-    expect(APP).toMatch(/\{me&&<NotificationBell who=\{\{art:"ma",id:me\.id\}\}/);
+    // 14.10.2026 (n°487) — RELU À LA NOUVELLE ADRESSE, DÉCISION INCHANGÉE. La
+    // cloche du salarié porte désormais `kontoId` en plus (profiles.id, pour
+    // les avis konto:<uuid> du Q21). Ce que CE banc garde n'a pas bougé d'un
+    // mot : la BOÎTE lue est celle de `me.id`, l'homme regardé. On épingle
+    // donc le geste et non la ponctuation qui le suit — un champ de plus ne
+    // doit pas faire rougir une mesure qui parle de l'identité de la boîte.
+    expect(APP).toMatch(/\{me&&<NotificationBell who=\{\{art:"ma",id:me\.id[,}]/);
+    // Et le renfort qui va avec : la vue EMPRUNTÉE ne passe aucun `kontoId`.
+    // `konto:<uuid>` est une adresse personnelle ; la Disposition qui regarde
+    // la fiche d'un autre n'a pas à y voir ses propres avis (règle du n°302).
+    expect(APP, "la vue empruntée ne porte pas d'adresse personnelle")
+      .toMatch(/<MA \{\.\.\.shared\} name=\{viewAsMa\} viewAs\n/);
     // n°302 : on regarde, on n'accuse pas réception à sa place.
     expect(APP).toMatch(/quittiert=\{maAnsichtLesequittung\(viewAs\)\.quittiert\}/);
   });

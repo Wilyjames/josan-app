@@ -95,7 +95,14 @@ describe("② les lecteurs nomment l'homme qui part", () => {
     // Quatre gestes copient des personnes : la copie de semaine, la duplication
     // d'un Kasten, la duplication d'un jour (Wortlaut 374, lot C), et le
     // dimanche dupliqué vers le lundi de la semaine suivante (concept §5.6).
-    expect((APP.match(/kopieDurchDieTuer\(pd,/g) || []).length).toBe(4);
+    // 14.10.2026 — UN CINQUIÈME, ET C'EST LA RÈGLE OBÉIE, PAS ENFREINTE :
+    // « Änderungen übertragen » recopie lui aussi des jours-personne vers les
+    // jours cibles, et il passe par la MÊME porte. Ce banc ne compte pas pour
+    // borner le nombre de copieurs : il compte pour qu'aucun ne copie À CÔTÉ
+    // de la règle. Un geste de copie de plus doit donc faire monter ce
+    // nombre — c'est le jour où il copierait sans la porte qu'il faudrait
+    // s'alarmer, et c'est la ligne suivante qui le dit.
+    expect((APP.match(/kopieDurchDieTuer\(pd,/g) || []).length).toBe(5);
     expect(APP).not.toContain('forEach(pd=>{pd.abgerechnet="";pd.abMaId="";})');
   });
 });

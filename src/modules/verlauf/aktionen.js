@@ -38,6 +38,11 @@ export const AKTION_LABEL = {
   // « qui a fait quoi » disait de nouveau le QUOI en allemand bricole.
   abschluss_klaerungen_erledigt: "Lohn-Klärungen erledigt",
   "absenz-regel geaendert": "Abwesenheitsregel geändert",
+  // 14.10.2026 (K-1676 ②) — le lot « Änderungen übertragen » écrit ce code au
+  // journal (App.jsx, `logEreignis({domaene:"plan",aktion:"aenderung_uebertragen"})`)
+  // et la table ne le nommait pas : il retombait sur le repli brut
+  // « aenderung uebertragen », hors de tt() et donc hors des cinq langues.
+  aenderung_uebertragen: "Änderungen auf andere Tage übertragen",
   "absenz-regeln standard": "Abwesenheitsregeln zurückgesetzt",
   abwesenheit_abgeglichen: "Abwesenheit abgeglichen",
   aktualitaet_geprueft: "Aktualität geprüft",

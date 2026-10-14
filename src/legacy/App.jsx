@@ -11903,9 +11903,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               <button type="button" className={"pa2-chip"+(bg.zuletzt.length&&bg.zuletzt.every(p=>gewaehlt.has(p))&&n===bg.zuletzt.length?" pa2-chip-an":"")}
                 disabled={!bg.zuletzt.length} title={bg.zuletzt.length?undefined:tt("In dieser Sitzung wurde an diesem Tag noch nichts geändert.")}
                 onClick={()=>setPosten(bg.zuletzt)}>✎ {tt("Zuletzt geändert")} ({bg.zuletzt.length})</button>
-              <button type="button" className="pa2-chip" disabled={!unterschiede.length} onClick={()=>setPosten(unterschiede)}>≠ {tt("Nur Unterschiede")} ({unterschiede.length})</button>
+              <button type="button" className="pa2-chip" disabled={!unterschiede.length} title={unterschiede.length?undefined:tt("Nichts übertragen: die gewählten Tage haben das schon.")} onClick={()=>setPosten(unterschiede)}>≠ {tt("Nur Unterschiede")} ({unterschiede.length})</button>
               <button type="button" className="pa2-chip" onClick={()=>setPosten(alle)}>{tt("Alles")}</button>
-              <button type="button" className="pa2-chip" disabled={!n} onClick={()=>setPosten([])}>{tt("Nichts")}</button>
+              <button type="button" className="pa2-chip" disabled={!n} title={n?undefined:tt("Nichts ausgewählt, was dupliziert werden könnte.")} onClick={()=>setPosten([])}>{tt("Nichts")}</button>
             </div>
             {gruppen.map(([k,l,liste])=>{if(!liste.length)return null;
               const gesperrt=k==="material"&&!kannMaterial;
@@ -11931,7 +11931,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               {[["alle","Alle anderen Tage"],["danach","Nur die Tage danach"],["davor","Nur die Tage davor"],["werktage","Nur Werktage"]].map(([k,l])=>{
                 const zs=uebZielTage(b,bg.von,k).filter(d=>!monatUrteil(d));
                 const an=zs.length>0&&zs.length===m&&zs.every(d=>bg.ziele.includes(d));
-                return<button key={k} type="button" className={"pa2-chip"+(an?" pa2-chip-an":"")} disabled={!zs.length} onClick={()=>setZiele(zs)}>{tt(l)}</button>;})}
+                return<button key={k} type="button" className={"pa2-chip"+(an?" pa2-chip-an":"")} disabled={!zs.length} title={zs.length?undefined:tt("Keine anderen geplanten Tage in diesem Kasten.")} onClick={()=>setZiele(zs)}>{tt(l)}</button>;})}
             </div>
             <div className="dup-tage">
               {[0,1,2,3,4,5,6].filter(d=>d!==bg.von).map(d=>{const geplant=planbar.includes(d);const gr=geplant?monatUrteil(d):"";

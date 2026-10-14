@@ -190,7 +190,12 @@ describe("KONF2 · S07 — la cloche du Stundenzettel est la DERNIÈRE ligne du 
   });
 
   it("⑪ la cloche de la vue empruntée est bien celle de CET homme, et n'accuse pas sa lecture", () => {
-    expect(SRC_APP).toContain("<NotificationBell who={{art:\"ma\",id:me.id}}");
+    // 14.10.2026 (n°487) — RELU À LA NOUVELLE ADRESSE, DÉCISION INCHANGÉE. La
+    // cloche porte maintenant `kontoId` (profiles.id) à côté de `id` : les
+    // avis konto:<uuid> du Q21 n'atteignaient aucun salarié faute de ce
+    // champ. Ce que ce banc garde reste mot pour mot le même : la boîte lue
+    // est celle de CET homme, `me.id`.
+    expect(SRC_APP).toMatch(/<NotificationBell who=\{\{art:"ma",id:me\.id[,}]/);
     expect(SRC_APP).toContain("quittiert={maAnsichtLesequittung(viewAs).quittiert}");
   });
 

@@ -272,8 +272,13 @@ describe("KONF2 · S17 · SONDE — ce que ce banc élimine pour la main suivant
       .toContain("<MA {...shared} name={viewAsMa} viewAs");
     expect(APP, "et la vue MA résout ce nom par maByName, comme la porte")
       .toContain("const me=maByName(data.stammdaten,name);");
+    // 14.10.2026 (n°487) — RELU À LA NOUVELLE ADRESSE, DÉCISION INCHANGÉE.
+    // `kontoId` s'ajoute au `who` de la cloche (profiles.id, Q21) ; l'ADRESSE
+    // de la boîte, elle, reste `me.id`, et c'est tout ce que l'hypothèse (b)
+    // élimine ici. Le motif tolère un champ de plus pour que la mesure parle
+    // de l'identité de la boîte, pas de la virgule qui la suit.
     expect(APP, "la cloche lue est donc celle de CET id")
-      .toContain('<NotificationBell who={{art:"ma",id:me.id}}');
+      .toMatch(/<NotificationBell who=\{\{art:"ma",id:me\.id[,}]/);
     expect(APP, "et la porte adresse par la même résolution")
       .toContain("(name)=>maByName(data.stammdaten,name)?.id");
     // …et la preuve par les modules, sur le sol exact du mesureur.
