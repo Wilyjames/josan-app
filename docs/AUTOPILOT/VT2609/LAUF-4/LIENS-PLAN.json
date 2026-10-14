@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-14T06:39:21.640Z",
+ "erzeugtAm": "2026-10-14T09:41:51.085Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -65819,7 +65819,7 @@
     "kv:state:antraege"
    ],
    "orte": [
-    "src/legacy/App.jsx:1946"
+    "src/legacy/App.jsx:1959"
    ],
    "liensDuMemeFait": [
     "backup.dashboardsZuruecksetzen>kv:state:antraege",
@@ -65860,8 +65860,8 @@
     "kv:state:anwesen"
    ],
    "orte": [
-    "src/legacy/App.jsx:2139",
-    "src/legacy/App.jsx:2166"
+    "src/legacy/App.jsx:2152",
+    "src/legacy/App.jsx:2179"
    ],
    "liensDuMemeFait": [
     "backup.dashboardsZuruecksetzen>kv:state:anwesen",
@@ -66383,7 +66383,7 @@
     "kv:state:msgs"
    ],
    "orte": [
-    "src/legacy/App.jsx:1962"
+    "src/legacy/App.jsx:1975"
    ],
    "liensDuMemeFait": [
     "backup.dashboardsZuruecksetzen>kv:state:msgs"
@@ -66416,7 +66416,7 @@
    },
    "resoluParSonEcrivainSigne": "App.savePassword",
    "definiEn": [
-    "src/legacy/App.jsx:21528"
+    "src/legacy/App.jsx:21544"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.savePassword), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -66433,7 +66433,7 @@
     "kv:state:fuelwk"
    ],
    "orte": [
-    "src/legacy/App.jsx:1971"
+    "src/legacy/App.jsx:1984"
    ],
    "liensDuMemeFait": [
     "backup.dashboardsZuruecksetzen>kv:state:fuelwk"
@@ -66450,7 +66450,7 @@
    },
    "resoluParSonEcrivainSigne": "App.setStammdaten",
    "definiEn": [
-    "src/legacy/App.jsx:2430"
+    "src/legacy/App.jsx:2443"
    ],
    "parCeQuElleAppelle": [
     "MITARBEITER_COLLATOR.compare",
@@ -66507,7 +66507,7 @@
     "kv:state:ln"
    ],
    "orte": [
-    "src/legacy/App.jsx:1985"
+    "src/legacy/App.jsx:1998"
    ],
    "liensDuMemeFait": [
     "backup.dashboardsZuruecksetzen>kv:state:ln",
@@ -66667,10 +66667,10 @@
     "kv:foto:d:*"
    ],
    "orte": [
-    "src/legacy/App.jsx:17654",
-    "src/legacy/App.jsx:17655",
-    "src/legacy/App.jsx:21519",
-    "src/legacy/App.jsx:21522"
+    "src/legacy/App.jsx:17670",
+    "src/legacy/App.jsx:17671",
+    "src/legacy/App.jsx:21535",
+    "src/legacy/App.jsx:21538"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.upFoto), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -66688,7 +66688,7 @@
     "kv:state:psaq"
    ],
    "orte": [
-    "src/legacy/App.jsx:2079"
+    "src/legacy/App.jsx:2092"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.setPsaq), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -66705,7 +66705,7 @@
     "kv:state:qualis"
    ],
    "orte": [
-    "src/legacy/App.jsx:1981"
+    "src/legacy/App.jsx:1994"
    ],
    "liensDuMemeFait": [
     "backup.dashboardsZuruecksetzen>kv:state:qualis",
@@ -66730,7 +66730,7 @@
    },
    "resoluParSonEcrivainSigne": "App.setStammdaten",
    "definiEn": [
-    "src/legacy/App.jsx:2430"
+    "src/legacy/App.jsx:2443"
    ],
    "parCeQuElleAppelle": [
     "MITARBEITER_COLLATOR.compare",
@@ -66760,7 +66760,7 @@
    },
    "resoluParSonEcrivainSigne": "App.setStammdaten",
    "definiEn": [
-    "src/legacy/App.jsx:2430"
+    "src/legacy/App.jsx:2443"
    ],
    "parCeQuElleAppelle": [
     "MITARBEITER_COLLATOR.compare",
@@ -66790,7 +66790,7 @@
    },
    "resoluParSonEcrivainSigne": "App.setStammdaten",
    "definiEn": [
-    "src/legacy/App.jsx:2430"
+    "src/legacy/App.jsx:2443"
    ],
    "parCeQuElleAppelle": [
     "MITARBEITER_COLLATOR.compare",
@@ -66820,8 +66820,8 @@
    },
    "resoluParSonEcrivainSigne": "Stammdaten.schreibListe",
    "definiEn": [
-    "src/legacy/App.jsx:18938",
-    "src/legacy/App.jsx:18985"
+    "src/legacy/App.jsx:18954",
+    "src/legacy/App.jsx:19001"
    ],
    "parCeQuElleAppelle": [
     "mitarbeiterAlphabetisch",
@@ -66861,7 +66861,7 @@
    },
    "resoluParSonEcrivainSigne": "App.setStammdaten",
    "definiEn": [
-    "src/legacy/App.jsx:2430"
+    "src/legacy/App.jsx:2443"
    ],
    "parCeQuElleAppelle": [
     "MITARBEITER_COLLATOR.compare",
@@ -66891,7 +66891,7 @@
    },
    "resoluParSonEcrivainSigne": "App.setStammdaten",
    "definiEn": [
-    "src/legacy/App.jsx:2430"
+    "src/legacy/App.jsx:2443"
    ],
    "parCeQuElleAppelle": [
     "MITARBEITER_COLLATOR.compare",
@@ -66921,7 +66921,7 @@
     "schreiber": "App.mutiereStammdaten"
    },
    "definiEn": [
-    "src/legacy/App.jsx:18451"
+    "src/legacy/App.jsx:18467"
    ],
    "parCeQuElleAppelle": [
     "akteurPerson",
@@ -66951,7 +66951,7 @@
     "schreiber": "App.setStammdaten"
    },
    "definiEn": [
-    "src/legacy/App.jsx:18367"
+    "src/legacy/App.jsx:18383"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
@@ -66983,7 +66983,7 @@
     "schreiber": "App.setStammdaten"
    },
    "definiEn": [
-    "src/legacy/App.jsx:18370"
+    "src/legacy/App.jsx:18386"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
@@ -67043,7 +67043,7 @@
     "kv:state:verf"
    ],
    "orte": [
-    "src/legacy/App.jsx:2058"
+    "src/legacy/App.jsx:2071"
    ],
    "liensDuMemeFait": [
     "backup.dashboardsZuruecksetzen>kv:state:verf"
