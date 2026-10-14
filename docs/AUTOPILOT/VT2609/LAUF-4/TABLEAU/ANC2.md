@@ -73,3 +73,35 @@ citation.** Reste `src/legacy/App.jsx` (30 des 36 endroits) et `MonatsAbschluss.
 ## JETON App.jsx demandé
 
 C'est tout ce qui me reste, et c'est 30 de mes 36 endroits.
+
+## 14.10.2026, push 3 : JETON App.jsx demandé — le plan est prêt, rien n'est posé
+
+`RAPPORTS/ANC2-PLAN-APP-JSX.md` : les **93 ancres sur 30 endroits** de mon paquet dans le
+monolithe, prêtes à poser. Aucune ligne écrite dans `src/legacy/App.jsx`.
+
+Ce que ce push a fait sans le jeton, pour que la fenêtre du jeton soit courte :
+
+1. **Recompté l'extraction depuis les trois tables, et elle tombe juste** : 93 noms,
+   965 citations, 30 endroits. Sur le monolithe, l'extraction de K7 est bonne.
+2. **Résolu les lignes sur le socle.** Les numéros de l'extraction sont mesurés sur
+   `30855b13d` et ont bougé jusqu'à deux mille lignes (`MA` : 21418 → `App.jsx:19439`,
+   `MaterialView` : 15312 → `15306`, `Cockpit` → `6243`). 25 des 30 endroits sont résolus par
+   la déclaration du composant ; 2 ne se retrouvent pas par leur nom (`CockpitView`,
+   `nav-fav-zeile`, 1 citation chacun) et le seront à la pose par le texte voisin ; 3 sont
+   des blocs d'un composant plus grand.
+3. **Posé la règle d'écriture** : toute ancre sur la MÊME ligne, compte de lignes du fichier
+   vérifié avant et après chaque pose, sinon la pose est annulée.
+4. **Fixé l'ordre** : par poids de citations. Les six premiers endroits portent 684 des 965
+   citations, donc un jeton rendu tôt est rendu sur un compte qui vaut quelque chose.
+
+**Je ne tiens pas le jeton et je n'ouvre pas le fichier en écriture avant de l'avoir.**
+
+## En résumé, pour le tableau
+
+| | |
+|---|---|
+| posé | **12 ancres, 9 noms cités, 6 fichiers** — tout mon paquet hors monolithe |
+| bancs | 4 bancs, code de sortie **0** partout |
+| en attente du jeton | `src/legacy/App.jsx` : 93 ancres, 30 endroits, 965 citations |
+| question ouverte | `MonatsAbschluss.jsx` : partagé (§①, à ANC1) ou mien (§④) ? |
+| correction due par K7 | 2 fichiers mal rangés dans son extraction (§4 et §5 du rapport) |
