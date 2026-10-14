@@ -235,7 +235,7 @@ async function gruppenFaden({ maId, baustelle = null, datum, schicht = null }) {
  *  `enveloppe` nomme le champ sous lequel le geste emballe parfois cet objet
  *  déjà tout fait (`daten`). L'acteur suit le partage de la maison : celui que
  *  le geste nomme, sinon celui de la SESSION. */
-function datenTor(champs, { enveloppe = null } = {}) {
+function datenTor(champs, { enveloppe = null, sache = "Le geste", pflicht = [] } = {}) {
   return (eingabe, ctx) => {
     const e = eingabe || {};
     const akteur = e.akteur || (ctx.akteur && ctx.akteur.name) || null;
@@ -244,7 +244,10 @@ function datenTor(champs, { enveloppe = null } = {}) {
     const daten = {};
     for (const k of champs) if (Object.prototype.hasOwnProperty.call(e, k)) daten[k] = e[k];
     if (!Object.keys(daten).length)
-      return { unspielbar: `Covoiturage : le geste ne nomme aucun de « ${champs.join(", ")} », que la porte attend en premier` };
+      return { unspielbar: `${sache} : le geste ne nomme aucun de « ${champs.join(", ")} », que la porte attend en premier` };
+    const manque = pflicht.filter((k) => daten[k] === undefined || daten[k] === null || daten[k] === "");
+    if (manque.length)
+      return { unspielbar: `${sache} : le geste ne nomme pas « ${manque.join(", ")} », que la porte exige` };
     return { args: [daten, akteur], objekt: { champs: Object.keys(daten) } };
   };
 }
@@ -271,6 +274,71 @@ function idPersonTor(champs) {
     }
     return { args: [id, zweite, e.grund ?? "", e.akteur || (ctx.akteur && ctx.akteur.name) || null],
       objekt: { id } };
+  };
+}
+
+/** LA MAISON QUE LE GESTE DÉSIGNE : par son identifiant, ou par son NOM.
+ *  Le Drehbuch écrit les deux — `id: "vt2609-uk-02"` dans le corpus de
+ *  contrôle, `unterkunft: "VT2609-U01 Mannheim"` dans les recettes d'écran, où
+ *  personne ne tape un identifiant : on clique la carte du logement.
+ *
+ *  LES TROIS RÉPONSES SONT DISTINCTES, ET C'EST LE POINT. Le geste ne nomme
+ *  AUCUN logement : il est INJOUABLE, et c'est à son auteur de le nommer. Il
+ *  en nomme un que le parc ne porte pas : c'est le MONDE qui manque. Les
+ *  confondre rendrait un seul chiffre pour deux causes qui n'ont pas le même
+ *  propriétaire. */
+async function hausDes(eingabe, sache) {
+  const e = eingabe || {};
+  const haeuser = await unterkunftRepository.liste();
+  const id = typeof e.id === "string" && e.id.trim() ? e.id.trim() : null;
+  if (id) {
+    const u = haeuser.find((x) => x.id === id);
+    return u ? { u } : { monde: `${sache} : aucun logement « ${id} » au parc (${haeuser.length} en tout)` };
+  }
+  const nom = String(e.unterkunft || e.haus || "").trim();
+  if (!nom) return { unspielbar: `${sache} : le geste ne nomme pas le logement, que la porte exige en première position` };
+  const u = haeuser.find((x) => x.name === nom)
+    || haeuser.find((x) => x.name && String(x.name).includes(nom))
+    || haeuser.find((x) => x.name && nom.includes(String(x.name)));
+  return u ? { u, aufgeloest: `le geste nomme le logement « ${nom} »` }
+    : { monde: `${sache} : aucun logement « ${nom} » au parc (${haeuser.length} en tout)` };
+}
+
+/** RÈGLE D · « LA MAISON, LA CHOSE, L'ACTEUR » — trois positions. La chose du
+ *  milieu arrive tantôt sous son enveloppe (`belegung`, `zahlung`, dans le
+ *  corpus de contrôle), tantôt à plat (dans les recettes d'écran).
+ *
+ *  `pflicht` NOMME LES CHAMPS SANS LESQUELS LA PORTE JETTE. Un geste qui ne
+ *  les porte pas est INJOUABLE, et le motif dit lequel manque. On n'invente
+ *  ni le début d'un séjour (`von`) ni le montant d'un loyer (`betrag`) : le
+ *  banc qui comble un champ absent décide à la place de la maison, et rend
+ *  un vert que personne n'a joué.
+ *
+ *  `person` dit que la chose porte quelqu'un (`maId`, `name`) : l'écran le
+ *  choisit dans une liste, le geste l'écrit « M05 » ou « M10 Tobias Reim ».
+ *  Celui-là N'EST PAS l'acteur de la session — on loge un autre homme que
+ *  soi — donc aucun repli sur la session, et une occupation sans nom reste
+ *  possible, parce que la maison la connaît (cloche `uk-belegt-namenlos`). */
+function hausTor({ sache, huelle, champs, pflicht = [], person = false }) {
+  return async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const h = await hausDes(e, sache);
+    if (h.monde || h.unspielbar) return h;
+    const sous = (e[huelle] && typeof e[huelle] === "object") ? e[huelle] : null;
+    const chose = {};
+    for (const k of champs) {
+      if (sous && Object.prototype.hasOwnProperty.call(sous, k)) { chose[k] = sous[k]; continue; }
+      if (Object.prototype.hasOwnProperty.call(e, k)) chose[k] = e[k];
+    }
+    if (person && !chose.maId && !chose.name) {
+      const ma = personVon(e.mitarbeiter || e.person || e.wer);
+      if (ma) { chose.maId = ma.id; chose.name = ma.name; }
+    }
+    const manque = pflicht.filter((k) => chose[k] === undefined || chose[k] === null || chose[k] === "");
+    if (manque.length)
+      return { unspielbar: `${sache} : le geste ne nomme pas « ${manque.join(", ")} », que la porte exige` };
+    return { args: [h.u.id, chose, e.akteur || (ctx.akteur && ctx.akteur.name) || null],
+      objekt: { id: h.u.id }, aufgeloest: h.aufgeloest };
   };
 }
 
@@ -903,10 +971,10 @@ export const AUFRUFER = {
   //  LES IDENTIFIANTS DÉCRITS EN PROSE sont déjà résolus en amont par
   //  `beschreibungenAufloesen` : ces adaptateurs reçoivent un identifiant
   //  réel, ou le geste est injouable avant eux. Rien à refaire ici.
-  "fgVorschlagRepository.speichern": datenTor(["datum", "baustelle", "vorschlaege"]),
-  "fahrgemeinschaftenRepository.stornoKaskade": datenTor(["datum", "baustelle", "eintraege"]),
+  "fgVorschlagRepository.speichern": datenTor(["datum", "baustelle", "vorschlaege"], { sache: "Covoiturage" }),
+  "fahrgemeinschaftenRepository.stornoKaskade": datenTor(["datum", "baustelle", "eintraege"], { sache: "Covoiturage" }),
   "fahrgemeinschaftenRepository.aktualitaetPruefen":
-    datenTor(["datum", "eintraege", "fahrzeuge", "sperreFn", "fuehrerscheine"], { enveloppe: "daten" }),
+    datenTor(["datum", "eintraege", "fahrzeuge", "sperreFn", "fuehrerscheine"], { enveloppe: "daten", sache: "Covoiturage" }),
   "fahrgemeinschaftenRepository.empfangZurueckziehen": idPersonTor(["maId", "name"]),
   "fahrgemeinschaftenRepository.mitfahrtAbsagen": idPersonTor(["maId", "name"]),
   "fahrgemeinschaftenRepository.fahrerWechseln": idPersonTor(["fahrerId", "fahrerName", "fuehrerscheine"]),
@@ -918,6 +986,40 @@ export const AUFRUFER = {
       { still: e.still === true }],
     objekt: { fgId: e.fgId ?? null } };
   },
+  // ------------------------------------------------------------
+  //  LE LOGEMENT : UN MODULE, DEUX RÈGLES (14.10.2026)
+  // ------------------------------------------------------------
+  //  Famille 4/14 du relevé M7, classée PAR MESURE : 3 portes, 20 lignes de
+  //  preuve en `modus: "objet"` (l'instrument de K8, `objet-exposition.mjs`,
+  //  croisé au relevé par FICHIER). Deux règles, lues à la signature :
+  //    D · `(id, { … }, akteur)`   — belegen, zahlungErfassen
+  //    A · `({ … }, akteur)`       — tagSetzen, la forme de la maison
+  //
+  //  CE QUE CETTE FAMILLE M'A APPRIS, ET QUI VAUT POUR LES DIX QUI SUIVENT :
+  //  le Drehbuch écrit CHAQUE porte sous DEUX formes selon le corpus — le
+  //  contrôle porte les arguments de la porte (`id`, `belegung: {…}`), la
+  //  recette d'écran décrit l'acte en mots de métier (`unterkunft` par son
+  //  NOM, `mitarbeiter: "M05"`). Un adaptateur qui ne sert qu'une forme
+  //  laisse l'autre au repli « objet fusionné », c'est-à-dire au mensonge.
+  //
+  //  CINQ GESTES DEVIENNENT INJOUABLES, ET C'EST LA MESURE QUI S'AMÉLIORE,
+  //  PAS L'APP : trois recettes d'écran de `belegen` et deux de
+  //  `zahlungErfassen` ne nomment ni le début du séjour ni le montant. Elles
+  //  tombaient en « refus » (la porte jetait « Beginn (von) ist Pflicht. »)
+  //  contre un « ok » attendu : un FAIL que le banc fabriquait lui-même.
+  //  Désormais elles sont NICHT_SPIELBAR, le motif nomme le champ, et leur
+  //  auteur sait quoi écrire.
+  "unterkunftRepository.belegen": hausTor({ sache: "Unterkunft",
+    huelle: "belegung", champs: ["maId", "name", "von", "bis", "bett"],
+    pflicht: ["von"], person: true }),
+  "unterkunftRepository.zahlungErfassen": hausTor({ sache: "Unterkunft",
+    huelle: "zahlung", champs: ["monat", "betrag", "bezahltAm", "notiz"],
+    pflicht: ["monat", "betrag"] }),
+  //  `tagSetzen` prend l'objet en PREMIER : c'est la règle A, déjà outillée.
+  //  `datum` est le seul champ que la porte exige (repository.js:429) ; le
+  //  logement peut être `null`, et c'est alors le RETRAIT du jour.
+  "unterkunftRepository.tagSetzen": datenTor(["maId", "name", "datum", "unterkunftId"],
+    { sache: "Unterkunft", pflicht: ["datum"] }),
   "bestaetigungRepository.antwort": antwort,
   "bestaetigungRepository.zuruecknehmen": zuruecknehmen,
   "durchfuehrungRepository.setzen": durchfuehrung,
@@ -1696,9 +1798,20 @@ export async function argumenteBauen(torName, eingabe, ctx) {
   const a = AUFRUFER[torName];
   if (a) {
     const r = await a(e, ctx);
-    if (r.monde) return { monde: r.monde, modus: "adaptateur", aufgeloest: aufl.aufgeloest };
-    if (r.unspielbar) return { unspielbar: r.unspielbar, modus: "adaptateur", aufgeloest: aufl.aufgeloest };
-    return { ...r, modus: "adaptateur", aufgeloest: aufl.aufgeloest };
+    // L'INFÉRENCE DE L'ADAPTATEUR NE SE PERD PLUS (14.10.2026, famille 4).
+    // Un adaptateur qui choisit un enregistrement dans le monde l'écrit dans
+    // son `aufgeloest` (`registerTor`, `hausTor`, `dossierTor`) ; cette ligne
+    // l'ÉCRASAIT par la résolution des phrases, et la trace mourait là — la
+    // preuve disait « adaptateur » sans dire QUEL enregistrement, ce que le
+    // commentaire de ce fichier exige pourtant depuis le 13.10. Les deux
+    // traces cohabitent désormais : les phrases résolues en tête, le choix de
+    // l'adaptateur à la suite.
+    const trace = r.aufgeloest
+      ? [...aufl.aufgeloest, { feld: torName, phrase: r.aufgeloest, gewaehlt: (r.objekt && r.objekt.id) || null }]
+      : aufl.aufgeloest;
+    if (r.monde) return { monde: r.monde, modus: "adaptateur", aufgeloest: trace };
+    if (r.unspielbar) return { unspielbar: r.unspielbar, modus: "adaptateur", aufgeloest: trace };
+    return { ...r, modus: "adaptateur", aufgeloest: trace };
   }
   // La fonction BRUTE, pas l'enveloppe que `torAufloesen` rend : c'est elle
   // qui porte les noms des paramètres.

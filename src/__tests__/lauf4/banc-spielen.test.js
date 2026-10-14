@@ -1199,3 +1199,143 @@ describe("LAUF 4 · banc · le covoiturage, un module et trois règles", () => {
     expect(r.monde).toBeUndefined();
   });
 });
+
+// ------------------------------------------------------------
+//  LE LOGEMENT : UN MODULE, DEUX RÈGLES (14.10.2026)
+// ------------------------------------------------------------
+//  Famille 4/14 du relevé M7, classée PAR MESURE et non par impression :
+//  3 portes, 20 lignes de preuve en `modus: "objet"` sur les 28 jours
+//  (`objet-exposition.mjs`, l'instrument de K8, croisé au relevé par
+//  FICHIER). Deux règles, lues à la signature :
+//
+//    D · `(id, { … }, akteur)` — belegen (repository.js:253),
+//        zahlungErfassen (:478). La maison, la chose, l'acteur.
+//    A · `({ … }, akteur)`     — tagSetzen (:428). La forme de la maison,
+//        déjà outillée par `datenTor` chez le covoiturage.
+//
+//  CE QUE CETTE FAMILLE APPREND, ET QUI VAUT POUR LES DIX QUI SUIVENT : le
+//  Drehbuch écrit CHAQUE porte sous DEUX formes selon le corpus. Le corpus de
+//  contrôle porte les arguments de la porte (`id`, `belegung: {…}`) ; la
+//  recette d'écran décrit l'acte en mots de métier (`unterkunft` par son NOM,
+//  `mitarbeiter: "M05"`), parce qu'à l'écran personne ne tape un identifiant.
+//  Servir une seule des deux formes laisse l'autre au repli « objet fusionné ».
+//
+//  ET LE POINT QUI COMPTE POUR LA MESURE : cinq gestes deviennent INJOUABLES.
+//  Trois recettes d'écran de `belegen` et deux de `zahlungErfassen` ne nomment
+//  ni le début du séjour (`von`) ni le montant (`betrag`). Elles tombaient en
+//  « refus » — la porte jetait « Beginn (von) ist Pflicht. » — contre un « ok »
+//  attendu : un FAIL que le banc fabriquait lui-même. L'app n'a pas changé ;
+//  le banc a cessé de mentir, et le motif nomme désormais le champ qui manque.
+describe("LAUF 4 · banc · le logement, un module et deux règles", () => {
+  const HAEUSER = [
+    { id: "vt2609-uk-01", name: "VT2609-U01 Mannheim", plaetze: 6, kostenMonat: 900 },
+    { id: "vt2609-uk-02", name: "VT2609-U02 Karlsruhe", plaetze: 4, kostenMonat: 600 },
+    { id: "vt2609-uk-03", name: "VT2609-U03 Saarbrücken", plaetze: 4, kostenMonat: 700 },
+  ];
+  const ctx = () => ({ tag: "2026-11-28", geste: { id: "essai-uk", uhr: "2026-11-28T10:00" },
+    akteur: { profil: "unterkunft", konto: "p-rolle-unterkunft", name: "Rita Falk",
+      drole: "unterkunft", maId: null } });
+
+  beforeAll(async () => {
+    const z = await zustandNehmen();
+    await zustandSetzen({ ...z, mem: { ...z.mem, "state:unterkunft": { unterkuenfte: HAEUSER } } });
+  });
+
+  it("⓪ les trois portes sont exposées : leur signature ne se lit pas", async () => {
+    const { parameterNamen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const m = await import("../../modules/unterkunft/repository.js");
+    for (const n of ["belegen", "tagSetzen", "zahlungErfassen"]) {
+      expect(typeof m.unterkunftRepository[n], n).toBe("function");
+      expect(parameterNamen(m.unterkunftRepository[n]), n).toBeNull();
+    }
+  });
+
+  it("D① la maison, la chose SOUS SON ENVELOPPE, l'acteur — la forme du contrôle", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("unterkunftRepository.belegen",
+      { id: "vt2609-uk-02", belegung: { maId: "m05", name: "Lukas Brandt", von: "2026-11-30",
+        bis: "2026-12-04", bett: "B7" }, akteur: "Rita Falk",
+        basis: { art: "rest", tabelle: "app_state", methode: "PATCH" } }, ctx());
+    expect(r.modus).toBe("adaptateur");
+    expect(r.args).toHaveLength(3);
+    expect(r.args[0]).toBe("vt2609-uk-02");
+    expect(r.args[1]).toEqual({ maId: "m05", name: "Lukas Brandt", von: "2026-11-30",
+      bis: "2026-12-04", bett: "B7" });
+    expect(r.args[2]).toBe("Rita Falk");
+    // L'essai interdit par la base n'entre jamais dans l'objet de la porte.
+    expect(r.args[1].basis).toBeUndefined();
+  });
+
+  it("D② la maison par son NOM et l'homme par son code — la forme de l'écran", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("unterkunftRepository.belegen",
+      { unterkunft: "VT2609-U01 Mannheim", bett: "M16", mitarbeiter: "M10 Tobias Reim",
+        von: "2026-12-14", bis: "2026-12-18" }, ctx());
+    expect(r.args[0]).toBe("vt2609-uk-01");
+    expect(r.args[1]).toMatchObject({ maId: "m10", bett: "M16", von: "2026-12-14", bis: "2026-12-18" });
+    // L'inférence est ÉCRITE dans la preuve : un relecteur doit savoir sur
+    // quelle phrase le banc a choisi cette maison. Elle était ÉCRASÉE par la
+    // résolution des phrases (argumenteBauen) ; les deux traces cohabitent.
+    expect(r.aufgeloest.map((x) => x.phrase).join(" ")).toMatch(/VT2609-U01 Mannheim/);
+    expect(r.aufgeloest.at(-1).gewaehlt).toBe("vt2609-uk-01");
+  });
+
+  it("D③ un geste qui ne nomme pas `von` est INJOUABLE, et le motif NOMME le champ", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("unterkunftRepository.belegen",
+      { datum: "2026-11-26", unterkunft: "VT2609-U01 Mannheim", mitarbeiter: "M01",
+        monat: "2026-11", text: "VT2609 · Unterkünfte › Loger quelqu'un" }, ctx());
+    expect(r.unspielbar).toMatch(/von/);
+    expect(r.monde).toBeUndefined();
+    expect(r.args).toBeUndefined();
+    // Le banc n'invente PAS le début du séjour à partir de `datum` : ce serait
+    // lui, et non la maison, qui daterait l'entrée dans le logement.
+    expect(r.unspielbar).not.toMatch(/2026-11-26/);
+  });
+
+  it("D④ `zahlungErfassen` : son enveloppe, et le montant qu'on n'invente pas", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const ok = await argumenteBauen("unterkunftRepository.zahlungErfassen",
+      { unterkunft: "VT2609-U03 Saarbrücken", monat: "2026-12", betrag: 700,
+        bezahltAm: "2026-12-11", notiz: "Miete Dezember 2026" }, ctx());
+    expect(ok.args[0]).toBe("vt2609-uk-03");
+    expect(ok.args[1]).toEqual({ monat: "2026-12", betrag: 700, bezahltAm: "2026-12-11",
+      notiz: "Miete Dezember 2026" });
+    const muet = await argumenteBauen("unterkunftRepository.zahlungErfassen",
+      { datum: "2026-11-26", unterkunft: "VT2609-U01 Mannheim", mitarbeiter: "M01",
+        monat: "2026-11", text: "VT2609 · Unterkünfte › Zahlung erfassen" }, ctx());
+    expect(muet.unspielbar).toMatch(/betrag/);
+    // Zéro EST un message, pas une absence : la porte doit le juger elle-même.
+    const zero = await argumenteBauen("unterkunftRepository.zahlungErfassen",
+      { id: "vt2609-uk-01", zahlung: { monat: "2026-11", betrag: 0 } }, ctx());
+    expect(zero.args[1].betrag).toBe(0);
+  });
+
+  it("A① `tagSetzen` prend son objet en PREMIER, l'acteur en SECOND", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("unterkunftRepository.tagSetzen",
+      { maId: null, name: "Tobias Reim", datum: "2026-11-27", unterkunftId: "vt2609-uk-02",
+        akteur: "Einsatzleitung", basis: { art: "rest" } }, ctx());
+    expect(r.args).toHaveLength(2);
+    expect(Object.keys(r.args[0]).sort()).toEqual(["datum", "maId", "name", "unterkunftId"]);
+    expect(r.args[0].unterkunftId).toBe("vt2609-uk-02");
+    expect(r.args[1]).toBe("Einsatzleitung");
+    // `unterkunftId: null` est le RETRAIT du jour, pas une donnée manquante.
+    const retrait = await argumenteBauen("unterkunftRepository.tagSetzen",
+      { maId: "m07", name: "Kamil Nowak", datum: "2026-12-02", unterkunftId: null }, ctx());
+    expect(retrait.args[0].unterkunftId).toBeNull();
+    expect(retrait.args[1]).toBe("Rita Falk");
+  });
+
+  it("⑤ nommer une maison que le parc ne porte pas est un MONDE, se taire est un INJOUABLE", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const inconnue = await argumenteBauen("unterkunftRepository.zahlungErfassen",
+      { unterkunft: "VT2609-U09 Trier", monat: "2026-12", betrag: 100 }, ctx());
+    expect(inconnue.monde).toMatch(/VT2609-U09 Trier/);
+    expect(inconnue.unspielbar).toBeUndefined();
+    const muette = await argumenteBauen("unterkunftRepository.zahlungErfassen",
+      { monat: "2026-12", betrag: 100 }, ctx());
+    expect(muette.unspielbar).toMatch(/ne nomme pas le logement/);
+    expect(muette.monde).toBeUndefined();
+  });
+});
