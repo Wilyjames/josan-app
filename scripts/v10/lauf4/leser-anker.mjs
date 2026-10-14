@@ -162,7 +162,19 @@ export function legacyVues(baum) {
   if (!f) return karte;
   for (let i = 0; i < f.zeilen.length; i++) {
     for (const m of f.zeilen[i].matchAll(/view\s*===\s*"([a-zA-Z0-9_-]+)"/g)) {
-      const bloc = f.zeilen.slice(i, i + 12).join("\n");
+      // JUSQU'AU DISPATCH SUIVANT, PAS JUSQU'A UN NOMBRE CHOISI AU HASARD.
+      //  14.10.2026 (push 34) — la fenetre etait de douze lignes, et une vue
+      //  sur 68 tombait a cote : `abwesenheiten` s'ouvre sur un fragment `<>`
+      //  suivi d'un commentaire de huit lignes, et son premier composant
+      //  arrive DIX-SEPT lignes plus bas (App.jsx:5859 -> :5876). L'ecran ne
+      //  resolvait alors aucune racine, donc aucun de ses noms de lecteur ne
+      //  pouvait etre confronte a son arbre de rendu — la garde qui dit « ce
+      //  fichier de pose n'est pas dans l'arbre » restait muette pour eux.
+      //  Tout ce qui separe deux dispatchs appartient au premier : la borne
+      //  est donc la STRUCTURE, et le plafond ne sert que pour le dernier.
+      let fin = Math.min(f.zeilen.length, i + 120);
+      for (let k = i + 1; k < fin; k++) if (/view\s*===\s*"/.test(f.zeilen[k])) { fin = k; break; }
+      const bloc = f.zeilen.slice(i, fin).join("\n");
       const comps = [...bloc.matchAll(/<([A-Z][A-Za-z0-9_]*)[\s/>]/g)].map((x) => x[1]);
       if (!comps.length) continue;
       if (!karte.has(m[1])) karte.set(m[1], new Set());

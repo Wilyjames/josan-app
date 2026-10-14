@@ -2708,12 +2708,562 @@
     "quoi": "la mise en oeuvre d'une Entscheidung, a cote de « + Entscheidung vorschlagen » (l.711) et de « Messung korrigieren » (l.767) — MAIS LE GESTE LUI-MEME N'EXISTE PAS ENCORE DANS L'ECRAN : a confirmer avant de poser"
    },
    "vocabulaire": "fiche"
+  },
+  "pm-nachtrag-candidat": {
+   "proposition": "resolu",
+   "anker": [
+    "projekte.nachtrag-kandidaten"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : la liste des candidats au Nachtrag (src/modules/projekte/components/ProjekteBereich.jsx:930). La fiche du lecteur (« Projekte › Nachträge — les candidats proposés ») nomme exactement ce geste. CONSTAT DU MODULE PROJEKTE : `ProjekteBereich.jsx` porte treize ancres, et elles couvrent bien LE CIRCUIT DU NACHTRAG (`projekte.nachtrag-kandidaten` l.930, `.nachtrag-erfassen` l.982, `.nachtraege` l.992, `.nachtrag-pdf` l.1079, `.nachtrag-status` l.1081) ainsi que les sections (`projekte.projekt`, `.titel`, `.baustellen`, `.soll`, `.verlauf`, `.zurueck`). CE QUI N'EST PAS ANCRE, c'est LE CYCLE DE VIE DU PROJET lui-meme : creer, corriger, supprimer.",
+   "vocabulaire": "fiche"
+  },
+  "pm-nachtrag-circuit": {
+   "proposition": "resolu",
+   "anker": [
+    "projekte.nachtrag-erfassen"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le bouton « Als Nachtrag erfassen », PREMIER MAILLON D'UN CIRCUIT ENTIEREMENT ANCRE : la section `projekte.nachtraege` (l.992), le statut `projekte.nachtrag-status` (l.1081) et le PDF client `projekte.nachtrag-pdf` (l.1079). Le lecteur peut suivre le circuit de bout en bout (src/modules/projekte/components/ProjekteBereich.jsx:982). La fiche du lecteur (« Projekte › Nachträge — le circuit (erfasser, suivre, PDF) ») nomme exactement ce geste. CONSTAT DU MODULE PROJEKTE : `ProjekteBereich.jsx` porte treize ancres, et elles couvrent bien LE CIRCUIT DU NACHTRAG (`projekte.nachtrag-kandidaten` l.930, `.nachtrag-erfassen` l.982, `.nachtraege` l.992, `.nachtrag-pdf` l.1079, `.nachtrag-status` l.1081) ainsi que les sections (`projekte.projekt`, `.titel`, `.baustellen`, `.soll`, `.verlauf`, `.zurueck`). CE QUI N'EST PAS ANCRE, c'est LE CYCLE DE VIE DU PROJET lui-meme : creer, corriger, supprimer.",
+   "vocabulaire": "fiche"
+  },
+  "pm-projekt-anlegen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Neues Projekt » (l.437), les champs du formulaire — « Kunde », « Projekt-Nr. », « A-Nummern », « Share-ID (FWD) », « SAP-Nr. », « von », « bis », « Budget (€, vom Kunden) » (l.444-455) — et son « Anlegen » (l.464) — src/modules/projekte/components/ProjekteBereich.jsx:437. CONSTAT DU MODULE PROJEKTE : `ProjekteBereich.jsx` porte treize ancres, et elles couvrent bien LE CIRCUIT DU NACHTRAG (`projekte.nachtrag-kandidaten` l.930, `.nachtrag-erfassen` l.982, `.nachtraege` l.992, `.nachtrag-pdf` l.1079, `.nachtrag-status` l.1081) ainsi que les sections (`projekte.projekt`, `.titel`, `.baustellen`, `.soll`, `.verlauf`, `.zurueck`). CE QUI N'EST PAS ANCRE, c'est LE CYCLE DE VIE DU PROJET lui-meme : creer, corriger, supprimer.",
+   "poser": {
+    "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
+    "komponente": "ProjekteBereich",
+    "von": 437,
+    "quoi": "le bouton « Neues Projekt » (l.437), les champs du formulaire — « Kunde », « Projekt-Nr. », « A-Nummern », « Share-ID (FWD) », « SAP-Nr. », « von », « bis », « Budget (€, vom Kunden) » (l.444-455) — et son « Anlegen » (l.464)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "pm-projekt-bearbeiten": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la correction d'un projet : le champ « Kunde wählen/tippen … » (l.607) et les champs du Projekt-Kopf. Le catalogue de prix voisin EST ancre (`projekte.preiskatalog.`, l.627, une ancre construite par poste) ; le reste du bandeau ne l'est pas — src/modules/projekte/components/ProjekteBereich.jsx:607. CONSTAT DU MODULE PROJEKTE : `ProjekteBereich.jsx` porte treize ancres, et elles couvrent bien LE CIRCUIT DU NACHTRAG (`projekte.nachtrag-kandidaten` l.930, `.nachtrag-erfassen` l.982, `.nachtraege` l.992, `.nachtrag-pdf` l.1079, `.nachtrag-status` l.1081) ainsi que les sections (`projekte.projekt`, `.titel`, `.baustellen`, `.soll`, `.verlauf`, `.zurueck`). CE QUI N'EST PAS ANCRE, c'est LE CYCLE DE VIE DU PROJET lui-meme : creer, corriger, supprimer.",
+   "poser": {
+    "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
+    "komponente": "ProjekteBereich",
+    "von": 607,
+    "quoi": "la correction d'un projet : le champ « Kunde wählen/tippen … » (l.607) et les champs du Projekt-Kopf. Le catalogue de prix voisin EST ancre (`projekte.preiskatalog.`, l.627, une ancre construite par poste) ; le reste du bandeau ne l'est pas"
+   },
+   "vocabulaire": "fiche"
+  },
+  "pm-projekt-loeschen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Löschen » du bandeau de projet, a cote du « PDF » (l.650) — et deux lignes avant `projekte.zurueck` (l.668), qui est ancre — src/modules/projekte/components/ProjekteBereich.jsx:665. CONSTAT DU MODULE PROJEKTE : `ProjekteBereich.jsx` porte treize ancres, et elles couvrent bien LE CIRCUIT DU NACHTRAG (`projekte.nachtrag-kandidaten` l.930, `.nachtrag-erfassen` l.982, `.nachtraege` l.992, `.nachtrag-pdf` l.1079, `.nachtrag-status` l.1081) ainsi que les sections (`projekte.projekt`, `.titel`, `.baustellen`, `.soll`, `.verlauf`, `.zurueck`). CE QUI N'EST PAS ANCRE, c'est LE CYCLE DE VIE DU PROJET lui-meme : creer, corriger, supprimer.",
+   "poser": {
+    "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
+    "komponente": "ProjekteBereich",
+    "von": 665,
+    "quoi": "le bouton « Löschen » du bandeau de projet, a cote du « PDF » (l.650) — et deux lignes avant `projekte.zurueck` (l.668), qui est ancre"
+   },
+   "vocabulaire": "fiche"
+  },
+  "master-demo-globale-on": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la bascule « Demo einschalten » / « Demo AUSSCHALTEN » — un seul bouton pour les deux sens — src/modules/diagnose/components/DiagnoseView.jsx:1013. CONSTAT DU MODULE DIAGNOSE : `DiagnoseView.jsx` compte 1 400 lignes et SEPT ancres, dont une seule sur un geste (`dg.reparieren`, l.273). Toutes les commandes d'administration — demo, reset, journal, backup, bascule de roles — sont nues, et ce sont precisement celles que ce lot fait jouer.",
+   "poser": {
+    "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+    "komponente": "DiagnoseView",
+    "von": 1013,
+    "quoi": "la bascule « Demo einschalten » / « Demo AUSSCHALTEN » — un seul bouton pour les deux sens"
+   },
+   "vocabulaire": "fiche"
+  },
+  "master-demo-globale-off": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. LE MEME BOUTON que `master-demo-globale-on` : « Demo AUSSCHALTEN » quand la demo est allumee. Une seule pose sert les deux noms, et c'est le libelle qui dit le sens — src/modules/diagnose/components/DiagnoseView.jsx:1013. CONSTAT DU MODULE DIAGNOSE : `DiagnoseView.jsx` compte 1 400 lignes et SEPT ancres, dont une seule sur un geste (`dg.reparieren`, l.273). Toutes les commandes d'administration — demo, reset, journal, backup, bascule de roles — sont nues, et ce sont precisement celles que ce lot fait jouer.",
+   "poser": {
+    "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+    "komponente": "DiagnoseView",
+    "von": 1013,
+    "quoi": "LE MEME BOUTON que `master-demo-globale-on` : « Demo AUSSCHALTEN » quand la demo est allumee. Une seule pose sert les deux noms, et c'est le libelle qui dit le sens"
+   },
+   "vocabulaire": "fiche"
+  },
+  "master-protokolle-leeren": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Nur Protokolle leeren » du bloc d'administration (`mat-admin-danger`), voisin de « Alle Dashboards zurücksetzen » (l.1401) et « Verwaiste Baustellendaten löschen » (l.1402) ; il existe aussi un « Journal leeren » plus haut (l.1082) — src/modules/diagnose/components/DiagnoseView.jsx:1403. CONSTAT DU MODULE DIAGNOSE : `DiagnoseView.jsx` compte 1 400 lignes et SEPT ancres, dont une seule sur un geste (`dg.reparieren`, l.273). Toutes les commandes d'administration — demo, reset, journal, backup, bascule de roles — sont nues, et ce sont precisement celles que ce lot fait jouer.",
+   "poser": {
+    "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+    "komponente": "DiagnoseView",
+    "von": 1403,
+    "quoi": "le bouton « Nur Protokolle leeren » du bloc d'administration (`mat-admin-danger`), voisin de « Alle Dashboards zurücksetzen » (l.1401) et « Verwaiste Baustellendaten löschen » (l.1402) ; il existe aussi un « Journal leeren » plus haut (l.1082)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "master-dashboards-zuruecksetzen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Alle Dashboards zurücksetzen », premier des trois boutons rouges du bloc d'administration — src/modules/diagnose/components/DiagnoseView.jsx:1401. CONSTAT DU MODULE DIAGNOSE : `DiagnoseView.jsx` compte 1 400 lignes et SEPT ancres, dont une seule sur un geste (`dg.reparieren`, l.273). Toutes les commandes d'administration — demo, reset, journal, backup, bascule de roles — sont nues, et ce sont precisement celles que ce lot fait jouer.",
+   "poser": {
+    "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+    "komponente": "DiagnoseView",
+    "von": 1401,
+    "quoi": "le bouton « Alle Dashboards zurücksetzen », premier des trois boutons rouges du bloc d'administration"
+   },
+   "vocabulaire": "fiche"
+  },
+  "master-backup-mois-reouvert": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Stand vor letztem Reset wiederherstellen » (rendu deux fois, l.1285 et l.1287) et le « Backup herunterladen » qui le precede (l.1281) — src/modules/diagnose/components/DiagnoseView.jsx:1285. CONSTAT DU MODULE DIAGNOSE : `DiagnoseView.jsx` compte 1 400 lignes et SEPT ancres, dont une seule sur un geste (`dg.reparieren`, l.273). Toutes les commandes d'administration — demo, reset, journal, backup, bascule de roles — sont nues, et ce sont precisement celles que ce lot fait jouer.",
+   "poser": {
+    "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+    "komponente": "DiagnoseView",
+    "von": 1285,
+    "quoi": "le bouton « Stand vor letztem Reset wiederherstellen » (rendu deux fois, l.1285 et l.1287) et le « Backup herunterladen » qui le precede (l.1281)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "einsatzleiter-unbest-valider": {
+   "proposition": "resolu",
+   "anker": [
+    "bestaetigung.rueck-validieren"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le bouton « Validieren & übernehmen » (src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:701). La fiche du lecteur (« Unbestätigt › Rückmeldung validieren & übernehmen ») nomme exactement ce geste. CONSTAT : `UnbestaetigtBoard.jsx` ancre la RANGEE DE DECISION (`bestaetigung.rueck-validieren`, `.rueck-verwerfen`, `.rueck-zuruecknehmen`, `.fall-erledigt`, l.673-717) et laisse nue LA SAISIE qui l'alimente — « Rückmeldung erfassen » (l.552), « Ganze Woche bestätigt » (l.595), « Alle erinnern » (l.451).",
+   "vocabulaire": "fiche"
+  },
+  "einsatzleiter-unbest-verwerfen": {
+   "proposition": "resolu",
+   "anker": [
+    "bestaetigung.rueck-verwerfen"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le bouton « Verwerfen », voisin immediat du precedent (src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:702). La fiche du lecteur (« Unbestätigt › Rückmeldung verwerfen ») nomme exactement ce geste. CONSTAT : `UnbestaetigtBoard.jsx` ancre la RANGEE DE DECISION (`bestaetigung.rueck-validieren`, `.rueck-verwerfen`, `.rueck-zuruecknehmen`, `.fall-erledigt`, l.673-717) et laisse nue LA SAISIE qui l'alimente — « Rückmeldung erfassen » (l.552), « Ganze Woche bestätigt » (l.595), « Alle erinnern » (l.451).",
+   "vocabulaire": "fiche"
+  },
+  "einsatzleiter-unbest-fall-erledigt": {
+   "proposition": "resolu",
+   "anker": [
+    "bestaetigung.fall-erledigt"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le bouton « Als entschieden markieren » (src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:717). La fiche du lecteur (« Unbestätigt › Als entschieden markieren ») nomme exactement ce geste. CONSTAT : `UnbestaetigtBoard.jsx` ancre la RANGEE DE DECISION (`bestaetigung.rueck-validieren`, `.rueck-verwerfen`, `.rueck-zuruecknehmen`, `.fall-erledigt`, l.673-717) et laisse nue LA SAISIE qui l'alimente — « Rückmeldung erfassen » (l.552), « Ganze Woche bestätigt » (l.595), « Alle erinnern » (l.451).",
+   "vocabulaire": "fiche"
+  },
+  "chefin-bericht-loeschen": {
+   "proposition": "resolu",
+   "anker": [
+    "koordination.koordination.bericht-loeschen"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le bouton de suppression d'un rapport — « le seul geste sans retour », dit le commentaire du fichier (l.931) (src/modules/koordination/components/GfCockpit.jsx:934). La fiche du lecteur (« Berichte › 🗑 Bericht löschen ») nomme exactement ce geste. CONSTAT DU MODULE KOORDINATION : les ancres y sont posees par GESTE et non par ecran (`koordination.koordination.bericht-als-gelesen`, `.bericht-status-setzen`, `.bericht-loeschen`, `.todo-pruefung-aufheben`, `.todo-nachricht`), ce qui est la bonne forme — mais elles s'arretent a mi-chemin : l'archivage et la restauration d'un rapport, la suppression d'une tache et l'ouverture du fil de commentaires n'en ont pas.",
+   "vocabulaire": "fiche"
+  },
+  "chefin-pruefung-aufheben": {
+   "proposition": "resolu",
+   "anker": [
+    "koordination.koordination.todo-pruefung-aufheben"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le bouton qui leve l'Endabnahme d'une tache (« Die Aufgabe gilt danach wieder als nicht geprüft ») (src/modules/koordination/components/TeamleiterBereich.jsx:821). La fiche du lecteur (« Aufgaben › Endabnahme aufheben ») nomme exactement ce geste. CONSTAT DU MODULE KOORDINATION : les ancres y sont posees par GESTE et non par ecran (`koordination.koordination.bericht-als-gelesen`, `.bericht-status-setzen`, `.bericht-loeschen`, `.todo-pruefung-aufheben`, `.todo-nachricht`), ce qui est la bonne forme — mais elles s'arretent a mi-chemin : l'archivage et la restauration d'un rapport, la suppression d'une tache et l'ouverture du fil de commentaires n'en ont pas.",
+   "vocabulaire": "fiche"
+  },
+  "einsatzleiter-postfach-foto": {
+   "proposition": "resolu",
+   "anker": [
+    "bau-postfach.foto-hochladen"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le depot d'une photo, ANCRE DE BOUT EN BOUT : la note (`bau-postfach.foto-notiz`, l.525), le fichier (`.foto-datei`, l.528), le televersement (l.530) et le retrait (`bau-postfach.foto-entfernen.`, l.1326) (src/modules/dateien/components/BaustellenPostfach.jsx:530). La fiche du lecteur (« Baustellen-Postfach › Foto déposer ») nomme exactement ce geste. CONSTAT : `BaustellenPostfach.jsx` ancre LA PHOTO de bout en bout (`bau-postfach.foto-notiz`, `.foto-datei`, `.foto-hochladen`, `.foto-entfernen.`) et laisse nus les trois autres depots — LN, Rechnung et Tankbeleg — ainsi que leurs retraits (l.1175, l.1242, l.1274).",
+   "vocabulaire": "fiche"
+  },
+  "einsatzleiter-plan-kasten-dupliquer": {
+   "proposition": "resolu",
+   "anker": [
+    "kasten.duplizieren"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le bouton de duplication d'un Baustellenkasten (il existe aussi `kasten.tag-duplizieren`, l.9968, pour un seul jour, et `wochenplan.duplizieren`, l.6723) (src/legacy/App.jsx:9884). La fiche du lecteur (« Wochenplan › Baustellenkasten duplizieren ») nomme exactement ce geste. CONSTAT : le Kasten du Wochenplan est l'une des surfaces les MIEUX ancrees de la maison — `kasten.duplizieren`, `.zeile-loeschen`, `.baustelle-loeschen`, `.werkzeug`, `.rund-um-die-uhr`, `.soll`, `.luecken`, `.tag-duplizieren` (App.jsx:9884-9968).",
+   "vocabulaire": "fiche"
+  },
+  "einsatzleiter-unbest-rueckmeldung-erfassen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Rückmeldung erfassen » et son champ « Grund — Pflicht bei nachträglicher Erfassung » (l.582) ; les quatre boutons qui DECIDENT de cette Rückmeldung sont ancres (l.673-717), celui qui la SAISIT ne l'est pas — src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:552. CONSTAT : `UnbestaetigtBoard.jsx` ancre la RANGEE DE DECISION (`bestaetigung.rueck-validieren`, `.rueck-verwerfen`, `.rueck-zuruecknehmen`, `.fall-erledigt`, l.673-717) et laisse nue LA SAISIE qui l'alimente — « Rückmeldung erfassen » (l.552), « Ganze Woche bestätigt » (l.595), « Alle erinnern » (l.451).",
+   "poser": {
+    "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
+    "komponente": "UnbestaetigtBoard",
+    "von": 552,
+    "quoi": "le bouton « Rückmeldung erfassen » et son champ « Grund — Pflicht bei nachträglicher Erfassung » (l.582) ; les quatre boutons qui DECIDENT de cette Rückmeldung sont ancres (l.673-717), celui qui la SAISIT ne l'est pas"
+   },
+   "vocabulaire": "fiche"
+  },
+  "chefin-bericht-archivieren": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 🗂 Archivieren » d'un rapport — il est rendu juste AVANT le « 🗑 » qui, lui, est ancre (l.934), et le commentaire du fichier (l.931) explique qu'il vient avant lui a dessein — src/modules/koordination/components/GfCockpit.jsx:933. CONSTAT DU MODULE KOORDINATION : les ancres y sont posees par GESTE et non par ecran (`koordination.koordination.bericht-als-gelesen`, `.bericht-status-setzen`, `.bericht-loeschen`, `.todo-pruefung-aufheben`, `.todo-nachricht`), ce qui est la bonne forme — mais elles s'arretent a mi-chemin : l'archivage et la restauration d'un rapport, la suppression d'une tache et l'ouverture du fil de commentaires n'en ont pas.",
+   "poser": {
+    "datei": "src/modules/koordination/components/GfCockpit.jsx",
+    "komponente": "GfCockpit",
+    "von": 933,
+    "quoi": "le bouton « 🗂 Archivieren » d'un rapport — il est rendu juste AVANT le « 🗑 » qui, lui, est ancre (l.934), et le commentaire du fichier (l.931) explique qu'il vient avant lui a dessein"
+   },
+   "vocabulaire": "fiche"
+  },
+  "chefin-bericht-wiederherstellen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton de restauration d'un rapport archive (« Bericht wiederherstellen? », l.814) — src/modules/koordination/components/GfCockpit.jsx:970. CONSTAT DU MODULE KOORDINATION : les ancres y sont posees par GESTE et non par ecran (`koordination.koordination.bericht-als-gelesen`, `.bericht-status-setzen`, `.bericht-loeschen`, `.todo-pruefung-aufheben`, `.todo-nachricht`), ce qui est la bonne forme — mais elles s'arretent a mi-chemin : l'archivage et la restauration d'un rapport, la suppression d'une tache et l'ouverture du fil de commentaires n'en ont pas.",
+   "poser": {
+    "datei": "src/modules/koordination/components/GfCockpit.jsx",
+    "komponente": "GfCockpit",
+    "von": 970,
+    "quoi": "le bouton de restauration d'un rapport archive (« Bericht wiederherstellen? », l.814)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "teamleiter-aufgabe-kommentare": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 💬 Kommentare » qui ouvre le fil d'une tache — LE CHAMP du fil EST ancre (`koordination.koordination.todo-nachricht`, l.864), le bouton qui l'ouvre ne l'est pas : le lecteur peut ecrire sans pouvoir ouvrir — src/modules/koordination/components/TeamleiterBereich.jsx:833. CONSTAT DU MODULE KOORDINATION : les ancres y sont posees par GESTE et non par ecran (`koordination.koordination.bericht-als-gelesen`, `.bericht-status-setzen`, `.bericht-loeschen`, `.todo-pruefung-aufheben`, `.todo-nachricht`), ce qui est la bonne forme — mais elles s'arretent a mi-chemin : l'archivage et la restauration d'un rapport, la suppression d'une tache et l'ouverture du fil de commentaires n'en ont pas.",
+   "poser": {
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "komponente": "TeamleiterBereich",
+    "von": 833,
+    "quoi": "le bouton « 💬 Kommentare » qui ouvre le fil d'une tache — LE CHAMP du fil EST ancre (`koordination.koordination.todo-nachricht`, l.864), le bouton qui l'ouvre ne l'est pas : le lecteur peut ecrire sans pouvoir ouvrir"
+   },
+   "vocabulaire": "fiche"
+  },
+  "teamleiter-aufgabe-loeschen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton de suppression d'une tache (`aufgabeLoeschenMitFrage`), nu entre deux voisins ancres — l'aufhebung de l'Endabnahme (l.821) et le champ du fil (l.864) — src/modules/koordination/components/TeamleiterBereich.jsx:852. CONSTAT DU MODULE KOORDINATION : les ancres y sont posees par GESTE et non par ecran (`koordination.koordination.bericht-als-gelesen`, `.bericht-status-setzen`, `.bericht-loeschen`, `.todo-pruefung-aufheben`, `.todo-nachricht`), ce qui est la bonne forme — mais elles s'arretent a mi-chemin : l'archivage et la restauration d'un rapport, la suppression d'une tache et l'ouverture du fil de commentaires n'en ont pas.",
+   "poser": {
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "komponente": "TeamleiterBereich",
+    "von": 852,
+    "quoi": "le bouton de suppression d'une tache (`aufgabeLoeschenMitFrage`), nu entre deux voisins ancres — l'aufhebung de l'Endabnahme (l.821) et le champ du fil (l.864)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "kraftstoff-postfach-hochladen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le depot d'un Tankbeleg : sa note explicative (l.505) et son « Tankbeleg hochladen » (l.509) — src/modules/dateien/components/BaustellenPostfach.jsx:509. CONSTAT : `BaustellenPostfach.jsx` ancre LA PHOTO de bout en bout (`bau-postfach.foto-notiz`, `.foto-datei`, `.foto-hochladen`, `.foto-entfernen.`) et laisse nus les trois autres depots — LN, Rechnung et Tankbeleg — ainsi que leurs retraits (l.1175, l.1242, l.1274).",
+   "poser": {
+    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+    "komponente": "BaustellenPostfach",
+    "von": 509,
+    "quoi": "le depot d'un Tankbeleg : sa note explicative (l.505) et son « Tankbeleg hochladen » (l.509)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "kraftstoff-postfach-entfernen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Tankbeleg entfernen » — son equivalent pour la PHOTO est ancre (`bau-postfach.foto-entfernen.`, l.1326), celui du Tankbeleg non, pas plus que « LN entfernen » (l.1175) ni « Rechnungs-Zuordnung entfernen » (l.1242) — src/modules/dateien/components/BaustellenPostfach.jsx:1274. CONSTAT : `BaustellenPostfach.jsx` ancre LA PHOTO de bout en bout (`bau-postfach.foto-notiz`, `.foto-datei`, `.foto-hochladen`, `.foto-entfernen.`) et laisse nus les trois autres depots — LN, Rechnung et Tankbeleg — ainsi que leurs retraits (l.1175, l.1242, l.1274).",
+   "poser": {
+    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+    "komponente": "BaustellenPostfach",
+    "von": 1274,
+    "quoi": "le bouton « Tankbeleg entfernen » — son equivalent pour la PHOTO est ancre (`bau-postfach.foto-entfernen.`, l.1326), celui du Tankbeleg non, pas plus que « LN entfernen » (l.1175) ni « Rechnungs-Zuordnung entfernen » (l.1242)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "verwaltung-datencenter-pruefen": {
+   "proposition": "resolu",
+   "anker": [
+    "pruef-status"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le dialogue de verification d'un document est ancre de bout en bout — l'etat (`pruef-status`, src/modules/datencenter/components/DokumentPruefDialog.jsx:124), la validite (`pruef-gueltig`, l.118), la note (`pruef-notiz`, l.131) et l'enregistrement (`pruef-speichern`, l.147). La fiche du lecteur (« Datencenter › « Dokument prüfen » — Bearbeitungsstand & Notiz ») nomme exactement ces champs. CONSTAT : `DokumentPruefDialog.jsx` est l'un des rares ecrans de ce lot dont TOUTE la surface est ancree.",
+   "vocabulaire": "fiche"
+  },
+  "verwaltung-datencenter-anfordern": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 📨 Dokument anfordern » — SEUL bouton nu d'un dialogue dont les quatre autres commandes sont ancrees (`pruef-gueltig` l.118, `pruef-status` l.124, `pruef-notiz` l.131, `pruef-speichern` l.147) — src/modules/datencenter/components/DokumentPruefDialog.jsx:146.",
+   "poser": {
+    "datei": "src/modules/datencenter/components/DokumentPruefDialog.jsx",
+    "komponente": "DokumentPruefDialog",
+    "von": 146,
+    "quoi": "le bouton « 📨 Dokument anfordern » — SEUL bouton nu d'un dialogue dont les quatre autres commandes sont ancrees (`pruef-gueltig` l.118, `pruef-status` l.124, `pruef-notiz` l.131, `pruef-speichern` l.147)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "chefin-schuldfrage": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton qui ouvre la question de faute — le geste QUI TRANCHE est ancre deux lignes plus bas (`notation.notation.schuld-entscheiden` avec `data-wert=\"verschuldet\"` / `\"kein_verschulden\"`, l.377-379), celui qui l'OUVRE ne l'est pas — src/modules/notation/components/StellungnahmeBereich.jsx:341.",
+   "poser": {
+    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+    "komponente": "StellungnahmeBereich",
+    "von": 341,
+    "quoi": "le bouton qui ouvre la question de faute — le geste QUI TRANCHE est ancre deux lignes plus bas (`notation.notation.schuld-entscheiden` avec `data-wert=\"verschuldet\"` / `\"kein_verschulden\"`, l.377-379), celui qui l'OUVRE ne l'est pas"
+   },
+   "vocabulaire": "fiche"
+  },
+  "chefin-note-korrektur": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la correction manuelle d'une note — le voisin `notation.notation.bewertung-loeschen` (l.467) est ancre, la correction d'un point ne l'est pas — src/modules/notation/components/StellungnahmeBereich.jsx:467.",
+   "poser": {
+    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+    "komponente": "StellungnahmeBereich",
+    "von": 467,
+    "quoi": "la correction manuelle d'une note — le voisin `notation.notation.bewertung-loeschen` (l.467) est ancre, la correction d'un point ne l'est pas"
+   },
+   "vocabulaire": "fiche"
+  },
+  "teamleiter-aufgabe-organisation": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ↺ Organisation » d'acceptation d'une organisation de tache — src/modules/koordination/components/TeamleiterBereich.jsx:1342.",
+   "poser": {
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "komponente": "TeamleiterBereich",
+    "von": 1342,
+    "quoi": "le bouton « ↺ Organisation » d'acceptation d'une organisation de tache"
+   },
+   "vocabulaire": "fiche"
+  },
+  "chefin-organisation-zuruecknehmen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. LE MEME BOUTON, dans l'autre sens : retirer l'organisation d'une tache. Une seule pose sert les deux noms si l'ancre porte le sens, comme `data-wert` le fait a StellungnahmeBereich.jsx:377 — src/modules/koordination/components/TeamleiterBereich.jsx:1342.",
+   "poser": {
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "komponente": "TeamleiterBereich",
+    "von": 1342,
+    "quoi": "LE MEME BOUTON, dans l'autre sens : retirer l'organisation d'une tache. Une seule pose sert les deux noms si l'ancre porte le sens, comme `data-wert` le fait a StellungnahmeBereich.jsx:377"
+   },
+   "vocabulaire": "fiche"
+  },
+  "teamleiter-ziel-anlegen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ＋ Ziel anlegen » — src/modules/koordination/components/TeamleiterBereich.jsx:1285.",
+   "poser": {
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "komponente": "TeamleiterBereich",
+    "von": 1285,
+    "quoi": "le bouton « ＋ Ziel anlegen »"
+   },
+   "vocabulaire": "fiche"
+  },
+  "teamleiter-ziel-loeschen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 🗑 Ziel löschen » de la meme liste de Ziele, nu comme son voisin de creation — src/modules/koordination/components/TeamleiterBereich.jsx:1285.",
+   "poser": {
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "komponente": "TeamleiterBereich",
+    "von": 1285,
+    "quoi": "le bouton « 🗑 Ziel löschen » de la meme liste de Ziele, nu comme son voisin de creation"
+   },
+   "vocabulaire": "fiche"
+  },
+  "fuhrpark-anfrage-ma": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 🙋 Fahrzeug anfragen » du cote Mitarbeiter (Mein Fahrzeug) — src/legacy/App.jsx:20335.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "App",
+    "von": 20335,
+    "quoi": "le bouton « 🙋 Fahrzeug anfragen » du cote Mitarbeiter (Mein Fahrzeug)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "fuhrpark-panne-melden-ma": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ⚠ Panne melden » du cote Mitarbeiter — src/legacy/App.jsx:20284.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "App",
+    "von": 20284,
+    "quoi": "le bouton « ⚠ Panne melden » du cote Mitarbeiter"
+   },
+   "vocabulaire": "fiche"
+  },
+  "mitarbeiter-tausch-antwort": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la reponse a une demande de Tausch d'un collegue — src/modules/antraege/components/MaSonstigeAntraege.jsx:232.",
+   "poser": {
+    "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+    "komponente": "MaSonstigeAntraege",
+    "von": 232,
+    "quoi": "la reponse a une demande de Tausch d'un collegue"
+   },
+   "vocabulaire": "fiche"
+  },
+  "master-sperrregel": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la regle de blocage de la planification (« Sperrregel für die Planung ändern? ») dans les Stammdaten › Nachweise — src/legacy/App.jsx:18273.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "App",
+    "von": 18273,
+    "quoi": "la regle de blocage de la planification (« Sperrregel für die Planung ändern? ») dans les Stammdaten › Nachweise"
+   },
+   "vocabulaire": "fiche"
+  },
+  "mitarbeiter-sakra-team": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le geste « ⭐ Team melden (Sakra) » de l'onglet Plan du Mitarbeiter — src/legacy/App.jsx:20865.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "App",
+    "von": 20865,
+    "quoi": "le geste « ⭐ Team melden (Sakra) » de l'onglet Plan du Mitarbeiter"
+   },
+   "vocabulaire": "fiche"
+  },
+  "pm-aushang-veroeffentlichen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Veröffentlichen » d'un Aushang du Schwarzes Brett — src/modules/anschlaege/components/SchwarzesBrett.jsx:266.",
+   "poser": {
+    "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+    "komponente": "SchwarzesBrett",
+    "von": 266,
+    "quoi": "le bouton « Veröffentlichen » d'un Aushang du Schwarzes Brett"
+   },
+   "vocabulaire": "fiche"
+  },
+  "verwaltung-medizinisch-oeffnen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 🔓 Öffnen (protokolliert) » des Unterlagen medicales — src/modules/verwaltung/components/VerwaltungBereich.jsx:2426.",
+   "poser": {
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "komponente": "VerwaltungBereich",
+    "von": 2426,
+    "quoi": "le bouton « 🔓 Öffnen (protokolliert) » des Unterlagen medicales"
+   },
+   "vocabulaire": "fiche"
+  },
+  "verwaltung-kosten-erfassen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le formulaire d'une Kostenposition — « Bezeichnung », « Betrag (€) », « Datum », « Verteilung » (l.2138-2142) — et son « Speichern » (l.2180) — src/modules/verwaltung/components/VerwaltungBereich.jsx:2117.",
+   "poser": {
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "komponente": "VerwaltungBereich",
+    "von": 2117,
+    "quoi": "le formulaire d'une Kostenposition — « Bezeichnung », « Betrag (€) », « Datum », « Verteilung » (l.2138-2142) — et son « Speichern » (l.2180)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "verwaltung-verfall-aufheben": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le retour « ↩ Verfall aufheben » d'un Übertrag de conges, rendu par `<RueckwegKnopf testId={\"verfall-zurueck-\" + …}>` (VerwaltungBereich.jsx:1986) : MEME CAS QUE LES SIX AUTRES — une ancre clee par la ligne, pas un nom de geste. Un prop `anker` stable dans le composant sert ce nom comme les six autres — src/modules/verwaltung/components/RueckwegKnopf.jsx:70.",
+   "poser": {
+    "datei": "src/modules/verwaltung/components/RueckwegKnopf.jsx",
+    "komponente": "RueckwegKnopf",
+    "von": 70,
+    "quoi": "le retour « ↩ Verfall aufheben » d'un Übertrag de conges, rendu par `<RueckwegKnopf testId={\"verfall-zurueck-\" + …}>` (VerwaltungBereich.jsx:1986) : MEME CAS QUE LES SIX AUTRES — une ancre clee par la ligne, pas un nom de geste. Un prop `anker` stable dans le composant sert ce nom comme les six autres"
+   },
+   "vocabulaire": "fiche"
+  },
+  "einsatzleiter-plan-kasten-nommer": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le nommage du chantier et de son adresse dans un Baustellenkasten — la rangee de commandes du Kasten est tres ancree (`kasten.duplizieren`, `.zeile-loeschen`, `.baustelle-loeschen`, `.werkzeug`, `.soll`, l.9884-9940), mais les CHAMPS de titre et d'adresse ne le sont pas — src/legacy/App.jsx:9884.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "App",
+    "von": 9884,
+    "quoi": "le nommage du chantier et de son adresse dans un Baustellenkasten — la rangee de commandes du Kasten est tres ancree (`kasten.duplizieren`, `.zeile-loeschen`, `.baustelle-loeschen`, `.werkzeug`, `.soll`, l.9884-9940), mais les CHAMPS de titre et d'adresse ne le sont pas"
+   },
+   "vocabulaire": "fiche"
+  },
+  "einsatzleiter-plan-kasten-poser": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la pose d'un nouveau Baustellenkasten dans la semaine, au meme endroit que la rangee de commandes ancree du Kasten — src/legacy/App.jsx:9884.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "App",
+    "von": 9884,
+    "quoi": "la pose d'un nouveau Baustellenkasten dans la semaine, au meme endroit que la rangee de commandes ancree du Kasten"
+   },
+   "vocabulaire": "fiche"
+  },
+  "verwaltung-kosten-loeschen-retour": {
+   "proposition": "ancre-a-poser",
+   "motif": "SEPTIEME NOM DE LA FAMILLE `RueckwegKnopf`, et le meme diagnostic : le retour d'une Kostenposition est rendu par `<RueckwegKnopf testId={\"kosten-zurueck-\" + …}>` (src/modules/verwaltung/components/VerwaltungBereich.jsx:2257), une ancre CLEE PAR LA LIGNE qui ne nomme pas le geste. La moitie « entfernen » est nue elle aussi. Un prop `anker` STABLE rendu en `data-anker={anker}` a cote du `data-testid` clee, dans le composant, sert ce nom et les six autres d'un coup.",
+   "poser": {
+    "datei": "src/modules/verwaltung/components/RueckwegKnopf.jsx",
+    "komponente": "RueckwegKnopf",
+    "von": 70,
+    "bis": 74,
+    "quoi": "un prop `anker` rendu en `data-anker={anker}` a cote du `data-testid={testId}`, PUIS `anker=\"verwaltung-kosten-loeschen-retour\"` a l'appel « Kostenposition wiederherstellen » (src/modules/verwaltung/components/VerwaltungBereich.jsx:2257)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "teamleiter-durchfuehrung-abschluss": {
+   "proposition": "resolu",
+   "anker": [
+    "df.durchgefuehrt"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : LES DEUX SENS SONT ANCRES : « Durchgeführt » (`df.durchgefuehrt`, l.530) et « Nicht durchgeführt » (`df.nicht-durchgefuehrt`, l.538) (src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:530). La fiche du lecteur (« Durchführung › Schicht durchgeführt / nicht durchgeführt (Ausfall) ») nomme exactement ce geste. CONSTAT : `DurchfuehrungBoard.jsx` porte dix ancres et elles couvrent exactement les gestes de DECISION (`df.durchgefuehrt`, `df.nicht-durchgefuehrt`, `df.alle-bestaetigen`, `df.filter-offen`) ; ce qui reste nu sont les deux panneaux de REPONSE (au LN-Management l.407-417, au Lohnbüro l.437-447).",
+   "vocabulaire": "fiche"
+  },
+  "einsatzleiter-durch-alle-bestaetigen": {
+   "proposition": "resolu",
+   "anker": [
+    "df.alle-bestaetigen"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le bouton de confirmation en masse (src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:479). La fiche du lecteur (« Durchführung — « Alle offenen als durchgeführt bestätigen » ») nomme exactement ce geste. CONSTAT : `DurchfuehrungBoard.jsx` porte dix ancres et elles couvrent exactement les gestes de DECISION (`df.durchgefuehrt`, `df.nicht-durchgefuehrt`, `df.alle-bestaetigen`, `df.filter-offen`) ; ce qui reste nu sont les deux panneaux de REPONSE (au LN-Management l.407-417, au Lohnbüro l.437-447).",
+   "vocabulaire": "fiche"
+  },
+  "mitarbeiter-material-uebergabe": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la confirmation de remise sur le chantier : « Ja, alles erhalten » (l.290), « Nur teilweise … » (l.299) et le couple « Angenommen / Abgelehnt (geht zurück) » (l.239). Le SCAN est ancre (`ma-material-scan`, l.183), la remise qu'il ouvre ne l'est pas — src/modules/material/components/MaterialMaBereich.jsx:290.",
+   "poser": {
+    "datei": "src/modules/material/components/MaterialMaBereich.jsx",
+    "komponente": "MaterialMaBereich",
+    "von": 290,
+    "quoi": "la confirmation de remise sur le chantier : « Ja, alles erhalten » (l.290), « Nur teilweise … » (l.299) et le couple « Angenommen / Abgelehnt (geht zurück) » (l.239). Le SCAN est ancre (`ma-material-scan`, l.183), la remise qu'il ouvre ne l'est pas"
+   },
+   "vocabulaire": "fiche"
+  },
+  "mitarbeiter-material-zurueck": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le retour au depot : les champs « Zustand », « Besonderheiten », « Mängel beschreiben (Pflicht) » et le temoin « Foto/Dokument angehängt ✓ » (l.221-226), dont la fiche dit que la photo est obligatoire — src/modules/material/components/MaterialMaBereich.jsx:221.",
+   "poser": {
+    "datei": "src/modules/material/components/MaterialMaBereich.jsx",
+    "komponente": "MaterialMaBereich",
+    "von": 221,
+    "quoi": "le retour au depot : les champs « Zustand », « Besonderheiten », « Mängel beschreiben (Pflicht) » et le temoin « Foto/Dokument angehängt ✓ » (l.221-226), dont la fiche dit que la photo est obligatoire"
+   },
+   "vocabulaire": "fiche"
+  },
+  "teamleiter-verlauf-richtigstellen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ✎ Diese Eintragung richtigstellen » (l.643) et le panneau qu'il ouvre — « Was war falsch? (Pflicht) » (l.625), « Was ist richtig? » et « Korrektur eintragen » (l.633-636). MEME FICHIER QUE LA PLUS GROSSE POSE DU LOT (`verlauf-zeile`, l.530) : l'ecran ancre ses filtres et sa recherche, et aucun des gestes qui ECRIVENT — src/modules/verlauf/components/VerlaufView.jsx:643.",
+   "poser": {
+    "datei": "src/modules/verlauf/components/VerlaufView.jsx",
+    "komponente": "VerlaufView",
+    "von": 643,
+    "quoi": "le bouton « ✎ Diese Eintragung richtigstellen » (l.643) et le panneau qu'il ouvre — « Was war falsch? (Pflicht) » (l.625), « Was ist richtig? » et « Korrektur eintragen » (l.633-636). MEME FICHIER QUE LA PLUS GROSSE POSE DU LOT (`verlauf-zeile`, l.530) : l'ecran ancre ses filtres et sa recherche, et aucun des gestes qui ECRIVENT"
+   },
+   "vocabulaire": "fiche"
+  },
+  "material-artikel-anlegen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la creation d'une fiche d'inventaire (« Artikel gespeichert ») dans Bestand & Radar — les trois volets du Material sont ancres (`mat-volet-woche`, `-bestand`, `-verbrauch`, l.15509-15517), aucune commande ne l'est — src/legacy/App.jsx:15441.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "MaterialView",
+    "von": 15441,
+    "quoi": "la creation d'une fiche d'inventaire (« Artikel gespeichert ») dans Bestand & Radar — les trois volets du Material sont ancres (`mat-volet-woche`, `-bestand`, `-verbrauch`, l.15509-15517), aucune commande ne l'est"
+   },
+   "vocabulaire": "fiche"
+  },
+  "material-artikel-supprimer": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la suppression d'un article de l'inventaire (« Artikel wirklich aus dem Inventar entfernen? ») et son motif obligatoire — src/legacy/App.jsx:15467.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "MaterialView",
+    "von": 15467,
+    "quoi": "la suppression d'un article de l'inventaire (« Artikel wirklich aus dem Inventar entfernen? ») et son motif obligatoire"
+   },
+   "vocabulaire": "fiche"
+  },
+  "einsatzleiter-freigabe-decider": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. Les deux boutons qui TRANCHENT l'Einsatz-Freigabe — « ✓ Freigeben — er geht aus der Schicht » (src/modules/abwesenheit/components/AbwesenheitenView.jsx:229) et « ✕ Ablehnen — Schicht bleibt » (l.232) — avec le champ « Warum bleibt die Schicht stehen? … » qu'ils exigent (l.225). CONSTAT, ET IL A FALLU REPARER UN INSTRUMENT POUR L'OBTENIR : l'ecran `abwesenheiten` etait la SEULE des 68 vues du registre a ne resoudre AUCUNE racine, parce que son dispatch du monolithe s'ouvre sur un fragment `<>` suivi d'un commentaire de huit lignes et que son premier composant arrive dix-sept lignes plus bas (App.jsx:5859 -> :5876), au-dela de la fenetre de douze lignes que `legacyVues` lisait. Tant que l'ecran ne resolvait pas, ces deux noms ne pouvaient pas etre confrontes a leur arbre de rendu. La fenetre lit maintenant JUSQU'AU DISPATCH SUIVANT — la borne est la structure, pas un nombre choisi. Et ce qu'on voit alors : `AbwesenheitenView.jsx` ne porte AUCUN `data-anker`, pas un seul.",
+   "poser": {
+    "datei": "src/modules/abwesenheit/components/AbwesenheitenView.jsx",
+    "komponente": "AbwesenheitenView",
+    "von": 229,
+    "bis": 232,
+    "quoi": "les deux boutons de decision de l'Einsatz-Freigabe (« Freigeben » / « Ablehnen ») et leur champ de motif (l.225)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "einsatzleiter-freigabe-zuruecknehmen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. Le bouton « ↩ Entscheidung zurücknehmen » (src/modules/abwesenheit/components/AbwesenheitenView.jsx:278), qui reprend une Einsatz-Freigabe deja tranchee. Le commentaire du fichier (l.136-139) note que ce retour portait « drole » et « schreibRechte » depuis la ronde 7 quand le geste qui TRANCHE ne les portait pas : « meme couple, meme autorite ». Les deux sont aujourd'hui sans ancre, du meme pas. CONSTAT, ET IL A FALLU REPARER UN INSTRUMENT POUR L'OBTENIR : l'ecran `abwesenheiten` etait la SEULE des 68 vues du registre a ne resoudre AUCUNE racine, parce que son dispatch du monolithe s'ouvre sur un fragment `<>` suivi d'un commentaire de huit lignes et que son premier composant arrive dix-sept lignes plus bas (App.jsx:5859 -> :5876), au-dela de la fenetre de douze lignes que `legacyVues` lisait. Tant que l'ecran ne resolvait pas, ces deux noms ne pouvaient pas etre confrontes a leur arbre de rendu. La fenetre lit maintenant JUSQU'AU DISPATCH SUIVANT — la borne est la structure, pas un nombre choisi. Et ce qu'on voit alors : `AbwesenheitenView.jsx` ne porte AUCUN `data-anker`, pas un seul.",
+   "poser": {
+    "datei": "src/modules/abwesenheit/components/AbwesenheitenView.jsx",
+    "komponente": "AbwesenheitenView",
+    "von": 278,
+    "quoi": "le bouton « ↩ Entscheidung zurücknehmen » de l'Einsatz-Freigabe"
+   },
+   "vocabulaire": "fiche"
   }
  },
  "ce_qui_reste": {
-  "tas": "264 noms / 3263 citations au tas du lot, mesurés en exécutant l'instrument",
-  "decide": "62 noms",
-  "a_lire": "202 noms / environ 2633 citations — jamais lus, aucune décision",
-  "transport": "62 décision(s) reprises d'un autre lot et REJOUÉES sur celui-ci (preuve + arbre de rendu des écrans de CE lot) ; 2 avec une dérive écrite."
+  "tas": "264 noms / 3 263 citations au tas du lot, mesurés en exécutant l'instrument sur la tête du train 67",
+  "decide": "261 noms / 2 983 citations (91 %)",
+  "transport": "62 décision(s) reprises d'un autre lot et REJOUÉES sur celui-ci (preuve + arbre de rendu des écrans de CE lot) ; 2 avec une dérive écrite.",
+  "lues_a_la_main": "199 noms, lus écran par écran : tous les boutons et champs de l'écran relevés avec leur étiquette visible ET l'ancre qu'ils portent, puis confrontés à la fiche du lecteur.",
+  "a_lire": "3 noms / 280 citations — et ce sont les TROIS SEULS que le Drehbuch lui-même déclare SANS ÉCRAN : `objekt` (265), `material-mitarbeiter-entfernt` (8), `master-personalakte-trennen` (7). BLOQUÉ, question posée à la coordination : un geste dont le Drehbuch écrit qu'il n'a pas d'écran peut-il porter un `lesen[].anker` ? Je ne décide pas à sa place, et je n'invente pas une pose sur un écran qui n'existe pas."
  }
 }

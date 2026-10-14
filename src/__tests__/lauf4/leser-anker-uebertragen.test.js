@@ -154,3 +154,38 @@ describe("LAUF 4 · K7 · une ancre que l'app construit", () => {
     expect(g.abweichungen.join(" ")).toContain("dérive de l'ancre construite");
   });
 });
+
+// ============================================================
+//  LA FENETRE DU DISPATCH LEGACY (14.10.2026, push 34).
+//
+//  `legacyVues` lit le dispatch du monolithe — `{view==="x"&&<Composant…>}` —
+//  dans une fenetre de DOUZE lignes. Mesure du 14.10 : une vue sur 68 tombe a
+//  cote, `abwesenheiten`, parce que son bloc s'ouvre sur un fragment `<>` suivi
+//  d'un commentaire de huit lignes, et que son premier composant arrive
+//  DIX-SEPT lignes plus bas (App.jsx:5859 -> :5876). Resultat : l'ecran
+//  `abwesenheiten` ne resolvait AUCUNE racine, donc aucun de ses deux noms de
+//  lecteur ne pouvait etre confronte a son arbre de rendu — la garde qui dit
+//  « ce fichier de pose n'est pas dans l'arbre » restait muette pour eux.
+//
+//  LA REPARATION EST BORNEE PAR LA STRUCTURE ELLE-MEME : on lit jusqu'au
+//  DISPATCH SUIVANT (`view===`), pas jusqu'a un nombre de lignes choisi au
+//  hasard. Tout ce qui est entre deux dispatchs appartient au premier.
+// ============================================================
+describe("LAUF 4 · le dispatch du monolithe se lit jusqu'au dispatch suivant", () => {
+  it("⑩ `abwesenheiten` resout sa racine, et les 68 vues du registre aussi", async () => {
+    const { leseBaum, legacyVues, schirmWurzeln, schirmKontext } = await import("../../../scripts/v10/lauf4/leser-anker.mjs");
+    const v = legacyVues(leseBaum());
+    expect(v.get("abwesenheiten"), "la vue tombait a cote de la fenetre de 12 lignes").toBeTruthy();
+    expect([...v.get("abwesenheiten")]).toContain("AbwesenheitenView");
+    // et plus aucune vue du registre ne reste sans racine
+    const INV = JSON.parse(readFileSync(join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "APP-STRUKTUR-LAUF-4.json"), "utf8")).elemente;
+    const ctx = schirmKontext();
+    const sans = [];
+    for (const e of INV.filter((x) => x.art === "ansicht" && !x.onglet)) {
+      let w;
+      try { w = schirmWurzeln(e.id, (e.profile || ["master"])[0], ctx); } catch { continue; }
+      if (!w || !w.wurzeln || !w.wurzeln.length) sans.push(e.id);
+    }
+    expect(sans, `vues du registre sans racine : ${sans.join(" ")}`).toEqual([]);
+  });
+});
