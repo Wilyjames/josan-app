@@ -16,7 +16,7 @@ ordre (les vagues), et comment on économise les tokens et le temps.
 
 ## 1. LE STAND EXACT (redate tout à ton premier `git fetch`)
 
-- Socle `origin/v2-socle` : **train 73, `b49e2f53e`** (73 trains posés).
+- Socle `origin/v2-socle` : **train 74** (74 trains posés ; le train 73 est `b49e2f53e`).
 - Thermomètre (triplet) : JOUBAR **3 941 / 7 283 = 54,1 %**, socle `407a23bee`,
   `node scripts/v10/lauf4/joubar.mjs`.
 - Phases (concept §8) :
@@ -29,8 +29,11 @@ ordre (les vagues), et comment on économise les tokens et le temps.
     puis UN rejeu unique. M4 a rangé les 649 cas DOUBLE CLICK et IDEMPOTENCE :
     326 corrigés dans l'app, 157 de bruit d'instrument, 81 + 30 bloqués sur la forme
     (Wilfrid).
-  - **D, l'écran à blanc : OUVERTE.** La table du lecteur de K7 est complète (955 noms) :
-    557 ancres à poser (4 459 citations). CET : 359 portes sans gabarit
+  - **D, l'écran à blanc : OUVERTE.** La table du lecteur de K7 est complète (955 noms).
+    Son extraction des trois lots (push 40, `ANKER-APP-A-POSER.md`) : 557 lignes à poser
+    ramenées à **108 endroits réels dans 53 fichiers** (4 459 citations). Ce sont ces 108
+    endroits que les lots ANC posent, pas 557. Sept composants partagés ; `RueckwegKnopf`
+    est une reprise (sortir l'identité de `testId`), pas une pose neuve. CET : 359 portes sans gabarit
     (V 47, IV 135, II 103, III 31, I 38, VI 5).
   - **E, F, G : pas ouvertes.** 0 geste joué à l'écran.
 - En attente au moment de l'écriture :
@@ -38,7 +41,7 @@ ordre (les vagues), et comment on économise les tokens et le temps.
     243 citations exactes. Il fait passer `leser-anker --lots kontrolle --pruefen` à 1,
     parce que l'outil de K7 ne connaît pas encore un `ohne-schirm` consommé (question
     posée à K7). Les deux se posent dans le MÊME train.
-  - `lauf4-k2-reprise` `7c8058430` : sa famille 3/14 en cours.
+  - K2 : famille 3/14 (le covoiturage) posée au train 74 ; la suivante est la 4/14.
   - `w477-kontoid-wert` `187a759ca` : PÉRIMÉE (le socle porte déjà chacun de ses
     correctifs ; ses 5 bancs sont verts sur le socle). Ne la fusionne JAMAIS.
 - Décisions prises le 14.10 au soir, à tenir :
