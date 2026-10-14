@@ -6,6 +6,8 @@ Base : `origin/v2-socle` à `0e7437f88`, branche `lauf4-k16v-video`. Le traceur 
 
 **Paquet 5 (12.10.2026, après-midi) : les 171 portes sont closes.** Les 28 « chaîne non résolue restantes » du paquet 4 ont toutes été vérifiées à la main — 7 se révèlent RÉSOLUES (ancre prouvée), les 21 autres rejoignent les « chaîne non résolue » avec leur constat écrit. Plus aucune porte n'attend son tour : 57 RÉSOLU, 81 CHAÎNE NON RÉSOLUE (toutes vérifiées), 33 SANS ANCRE DANS L'APP — 57 + 81 + 33 = 171.
 
+**Correction du 13.10.2026 (après fusion d'un train de `v2-socle` postérieur au paquet 5) : `fahrgemeinschaftenRepository.statusSetzen` passe de CHAÎNE NON RÉSOLUE à RÉSOLU.** `scripts/v10/lauf4/ecran/seite.mjs` reconnaît désormais `data-geste` comme une quatrième écriture d'ancre, à côté de `data-anker`/`data-testid`/`id` — décision de la coordination du 13.10, prise sur la découverte du lot K16V (ce traceur) que ce même attribut existait déjà sur les boutons réels sans que l'exécuteur le lise. Les trois boutons de `FgVorschlaege.jsx` (`data-geste="wieder-aktivieren"/"beenden"/"problem-melden"`) sont donc une ancre valide depuis ce train, pas avant — ancien classement correct au moment où il a été écrit, corrigé dès la règle changée. Nouveau compte : **58 RÉSOLU, 80 CHAÎNE NON RÉSOLUE, 33 SANS ANCRE — 58 + 80 + 33 = 171.**
+
 ## Les 33 « sans ancre dans l'app » — famille « écrans à construire » (décision de Wilfrid)
 
 Vérifié à la main, élargi à tout `src/` : aucun écran n'appelle ces 33 portes (certaines n'ont qu'un semis/migration, qu'un passage automatique, ou qu'un composant jamais importé comme appelant). Ce ne sont pas des ancres à chercher plus longtemps ; la coordination les route comme la même famille que les 17 jamais câblés de l'après-test. Une ligne chacune, pour lire la décision d'un regard.
@@ -50,8 +52,8 @@ Vérifié à la main, élargi à tout `src/` : aucun écran n'appelle ces 33 por
 
 | État | Portes | Ce que ça veut dire |
 |---|---|---|
-| **RÉSOLU** | 57 | Ancre vérifiée en source, à la main, preuve `fichier:ligne` |
-| **CHAÎNE NON RÉSOLUE** | 81 | Un appel réel de la porte existe (fichier:ligne donné), toutes vérifiées à la main (constat écrit — le plus souvent « bouton réel, aucune ancre posée ») — 0 restante |
+| **RÉSOLU** | 58 | Ancre vérifiée en source, à la main, preuve `fichier:ligne` |
+| **CHAÎNE NON RÉSOLUE** | 80 | Un appel réel de la porte existe (fichier:ligne donné), toutes vérifiées à la main (constat écrit — le plus souvent « bouton réel, aucune ancre posée ») — 0 restante |
 | **SANS ANCRE DANS L'APP** | 33 | Aucun appel de cette porte nulle part dans `src/`, même élargi à tout l'arbre : famille « écrans à construire », routée ci-dessus |
 
 Le fichier `ANCRES-TRACEUR-K12.json` porte les 171 entrées complètes. Les tableaux ci-dessous en sont la vue lisible.
@@ -88,6 +90,7 @@ Pour les « chaîne non résolue » déjà vérifiées, les quatre constats habi
 | `dossierRepository.loesungBestaetigen` | `dossier.geste` | `src/modules/smart/components/DossierSchirm.jsx:208 (data-geste="loesung"), confirmé par dossier.ja (ligne 240), appelé App.jsx:4899` |
 | `dossierRepository.weitergeben` | `dossier.geste` | `src/modules/smart/components/DossierSchirm.jsx:208 (data-geste="weitergeben"), confirmé par dossier.ja (ligne 240), appelé App.jsx:4901` |
 | `dossierRepository.wiederOeffnen` | `dossier.geste` | `src/modules/smart/components/DossierSchirm.jsx:208 (data-geste="wieder"), confirmé par dossier.ja (ligne 240), appelé App.jsx:4900` |
+| `fahrgemeinschaftenRepository.statusSetzen` | `data-geste="wieder-aktivieren" / "beenden" / "problem-melden"` (paramétrée par statut cible) | `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:482, :556, :588 — data-geste reconnu par l'exécuteur depuis le 13.10 (voir note ci-dessous)` |
 | `kettenRepository.starten` | `kette.start` | `src/modules/ketten/components/ErsatzVorbereiten.jsx:303` |
 | `kettenRepository.vorbereiten` | `kette.dossier-oeffnen` | `src/modules/ketten/components/ErsatzKetteHost.jsx:98` |
 | `koordinationRepository.berichtAnlageEntfernen` | `bericht-leser-anlage-entfernen` | `src/modules/koordination/components/BerichtLeser.jsx:401` |
@@ -132,7 +135,7 @@ Pour les « chaîne non résolue » déjà vérifiées, les quatre constats habi
 | `zeitbefundRepository.korrigieren` | `ze-korrektur` | `src/modules/zeitbefund/components/Zeiterfassung.jsx:1145` |
 | `zeitbefundRepository.qualifizierungZuruecknehmen` | `ze-ruecknahme` | `src/modules/zeitbefund/components/Zeiterfassung.jsx:930` |
 
-## 81 portes à chaîne non résolue
+## 80 portes à chaîne non résolue
 
 Toutes vérifiées à la main, constat écrit pour chacune — plus aucune en attente.
 
@@ -174,7 +177,6 @@ Toutes vérifiées à la main, constat écrit pour chacune — plus aucune en at
 | `fahrgemeinschaftRepository.mitarbeiterEntfernt` | fahrgemeinschaft | `src/modules/verwaltung/repository.js:1127` | effet secondaire du retrait d'un salarié (Verwaltung), pas un clic propre |
 | `fahrgemeinschaftenRepository.aktualitaetPruefen` | fahrgemeinschaft | `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:62` | effet automatique (useEffect relancé par jour/plan/Fuhrpark), pas un clic |
 | `fahrgemeinschaftenRepository.mitarbeiterEntfernt` | fahrgemeinschaft | `src/modules/verwaltung/repository.js:1131` | effet secondaire du retrait d'un salarié (Verwaltung), pas un clic propre |
-| `fahrgemeinschaftenRepository.statusSetzen` | fahrgemeinschaft | `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:486` | boutons réels (wieder-aktivieren/beenden/Problem melden), FgVorschlaege.jsx:482-592 — portent `data-geste` mais AUCUN `data-anker` ni `data-testid` (data-geste n'est pas une forme reconnue par le juge) |
 | `fahrgemeinschaftenRepository.stornoKaskade` | fahrgemeinschaft | `src/legacy/App.jsx:8820` | effet secondaire automatique (cascade au changement de statut d'une Schicht), pas un clic propre |
 | `kanalRepository.pinnen` | ln | `src/modules/ln/hooks.js:1197` | boutons réels (📌), SakraKanal.jsx:118 et 140 — aucune ancre posée |
 | `kettenRepository.freigeben` | lib | `src/modules/ketten/components/ErsatzKetteHost.jsx:108` | bouton réel ("Ja"), ErsatzVorbereiten.jsx:246 — aucune ancre posée |

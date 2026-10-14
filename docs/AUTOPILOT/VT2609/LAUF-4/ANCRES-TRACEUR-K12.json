@@ -419,18 +419,10 @@
   "constat": "effet secondaire du retrait d'un salarié (Verwaltung), pas un clic propre"
  },
  "fahrgemeinschaftenRepository.statusSetzen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:486",
-  "autresAppels": [
-   "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:563",
-   "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:592",
-   "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:486",
-   "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:563",
-   "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:592"
-  ],
-  "modul": "fahrgemeinschaft",
-  "constat": "boutons réels (wieder-aktivieren/beenden/Problem melden), FgVorschlaege.jsx:482-592 — portent `data-geste` mais AUCUN `data-anker` ni `data-testid` (data-geste n'est pas une forme reconnue par le juge)"
+  "etat": "RESOLU",
+  "anker": "data-geste=\"wieder-aktivieren\" / \"beenden\" / \"problem-melden\" (paramétrée par statut cible)",
+  "preuve": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:482, :556, :588 (data-geste reconnu par scripts/v10/lauf4/ecran/seite.mjs:71-76 depuis le train du 13.10, décision de la coordination suite à la découverte du lot K16V)",
+  "modul": "fahrgemeinschaft"
  },
  "fahrgemeinschaftenRepository.stornoKaskade": {
   "etat": "CHAINE_NON_RESOLUE",
