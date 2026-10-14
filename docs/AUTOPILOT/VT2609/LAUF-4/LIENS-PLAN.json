@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-14T09:41:51.085Z",
+ "erzeugtAm": "2026-10-14T10:02:24.399Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7282
+   "gestes": 7283
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,8 +27,8 @@
   "liens": 1669,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7282,
-  "gestesPorteurs": 5381,
+  "gestes": 7283,
+  "gestesPorteurs": 5382,
   "liensOuverts": 1669,
   "liensFermes": 0,
   "liensSansGeste": 0,
@@ -36,8 +36,8 @@
   "portesEcriture": 513,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13593,
-  "ancresIntrouvables": 766
+  "lectures": 13594,
+  "ancresIntrouvables": 754
  },
  "parJour": {
   "2026-11-26": {
@@ -4209,6 +4209,15 @@
       "lien:projekteRepository.nachtragStatus>kv:state:nachtraege",
       "lien:projekteRepository.nachtragStatus>kv:state:notifv2",
       "lien:projekteRepository.nachtragStatus>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle",
+     "tor": "projekteRepository.anlegen",
+     "akteur": "projektmanager",
+     "deckt": [
+      "lien:projekteRepository.anlegen>kv:state:eventlog",
+      "lien:projekteRepository.anlegen>kv:state:projekte"
      ]
     },
     {
@@ -9051,6 +9060,8 @@
     "planungRepository.writeWeek>tabelle:tankbelege",
     "planungRepository.writeWeek>tabelle:zuweisungen",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
+    "projekteRepository.anlegen>kv:state:eventlog",
+    "projekteRepository.anlegen>kv:state:projekte",
     "projekteRepository.nachtragErfassen>kv:state:eventlog",
     "projekteRepository.nachtragErfassen>kv:state:nachtraege",
     "projekteRepository.nachtragStatus>kv:state:eventlog",
@@ -67246,14 +67257,6 @@
    "2026-11-28|gf|veraltet|koordinationRepository.berichtArchivieren#kontrolle",
    "2026-11-28|qm|falscher-akteur|koordinationRepository.berichtArchivieren#kontrolle"
   ],
-  "chefin-bericht-lesen": [
-   "2026-11-26|teamleiter|bericht-lesen|einsatzleiter#v3",
-   "2026-11-28|gf|funktion|chefin-bericht-loeschen#v3",
-   "2026-11-28|gf|funktion|chefin-bericht-wiederherstellen#v3",
-   "2026-11-28|teamleiter|funktion|teamleiter-berichte-lesen#v3",
-   "2026-11-29|teamleiter|wochenbericht|KW48#v3",
-   "2026-11-29|teamleiter|wochenbericht|KW48#v3"
-  ],
   "chefin-bericht-loeschen": [
    "2026-11-26|gf|passage|koordinationRepository.berichtLoeschen#kontrolle",
    "2026-11-28|gf|ohne-grund|koordinationRepository.berichtLoeschen#kontrolle",
@@ -67790,14 +67793,6 @@
    "2026-12-12|unterkunft|zahlung|U01-2026-12#woche3",
    "2026-12-12|unterkunft|zahlung|U02-2026-12#woche3",
    "2026-12-12|unterkunft|zahlung|U04-2026-12#woche3"
-  ],
-  "einsatzleiter-unbest-board-lecture": [
-   "2026-11-26|einsatzleiter|bestaetigung-erinnern|kw48#v3",
-   "2026-11-26|einsatzleiter|zuruecknehmen|M10-KW48#stoerung",
-   "2026-11-26|mitarbeiter|schicht-ablehnen|B02-1300-M10#stoerung",
-   "2026-11-26|mitarbeiter|schicht-bestaetigen|M01-B05-1300#v3",
-   "2026-11-26|mitarbeiter|schicht-bestaetigen|M02-B05-0600#v3",
-   "2026-11-26|mitarbeiter|schicht-bestaetigen|M03-B01-1300#v3"
   ],
   "einsatzleiter-unbest-erinnern": [
    "2026-11-29|einsatzleiter|bestaetigung-erinnern|alle-29-11#v3",
@@ -68836,10 +68831,6 @@
   "kontrolle-vorbereiten-r9": [
    "2026-11-26|teamleiter|funktion|kontrolle-vorbereiten-r9#v3"
   ],
-  "koord": [
-   "2026-11-28|k10-master-koord#deckung",
-   "2026-12-02|k10-gf-koord#deckung"
-  ],
   "kraftstoff-ablehnen": [
    "2026-11-26|gf|veraltet|kraftstoffRepository.ablehnen#kontrolle",
    "2026-11-26|gf|veraltet|kraftstoffRepository.ablehnen#kontrolle",
@@ -69201,14 +69192,6 @@
   "lnb-postfach-dokument": [
    "2026-11-30|projektmanager|funktion|pm-postfach-lecture#v3"
   ],
-  "lnb-rechnung-abgleich": [
-   "2026-11-26|gf|veraltet|rechnungRepository.bestaetigen#kontrolle",
-   "2026-11-26|gf|veraltet|rechnungRepository.bestaetigen#kontrolle",
-   "2026-11-26|lnb|ohne-grund|rechnungRepository.ablehnen#kontrolle",
-   "2026-11-26|lnb|passage|rechnungRepository.ablehnen#kontrolle",
-   "2026-11-26|lnb|passage|rechnungRepository.bestaetigen#kontrolle",
-   "2026-11-26|qm|falscher-akteur|rechnungRepository.bestaetigen#kontrolle"
-  ],
   "lnb-rechnung-manuel-zeitraum-anr": [
    "2026-11-26|gf|veraltet|rechnungRepository.zeitraumZuordnen#kontrolle",
    "2026-11-26|gf|veraltet|rechnungRepository.zeitraumZuordnen#kontrolle",
@@ -69359,14 +69342,6 @@
    "2026-12-01|gf|abwesenheit-entscheiden|krank-M05#v3",
    "2026-12-01|gf|abwesenheit-entscheiden|krank-M07#v3",
    "2026-12-01|gf|abwesenheit-entscheiden|krank-M11#v3"
-  ],
-  "lohn-abzuege-kraftstoff-decide": [
-   "2026-11-26|kraftstoff|funktion|kraftstoff-tankbeleg-pruefen#v3",
-   "2026-11-27|mitarbeiter|funktion|mitarbeiter-kraftstoff-beleg#v3",
-   "2026-11-28|kraftstoff|funktion|kraftstoff-lohnabzug-vorschlagen#v3",
-   "2026-11-28|lohn|ohne-r0|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
-   "2026-11-28|lohn|passage|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
-   "2026-11-29|lohn|passage|kraftstoffRepository.lohnabzugBestaetigen#kontrolle"
   ],
   "lohn-abzuege-kraftstoff-storno": [
    "2026-11-28|kraftstoff|konto-schuld-lesen|nr1#v3",
@@ -69806,12 +69781,6 @@
   "material-bedarf-historie": [
    "2026-11-30|material|funktion|material-bedarf-historie#v3"
   ],
-  "material-engpass-avant-einsatz": [
-   "2026-11-26|material|funktion|material-engpass-avant-einsatz#v3",
-   "2026-11-30|material|funktion|material-artikel-anlegen#v3",
-   "2026-11-30|material|funktion|material-woche-position-editer#v3",
-   "2026-12-14|material|woche-lesen|B08#woche3"
-  ],
   "material-etiketten-qr-einzel": [
    "2026-11-26|gf|ohne-r2|materialRepository.qrEinzelKategorieSetzen#kontrolle",
    "2026-11-26|gf|passage|materialRepository.qrEinzelKategorieSetzen#kontrolle",
@@ -70135,14 +70104,6 @@
    "2026-11-26|mitarbeiter|veraltet|kraftstoffRepository.einreichen#kontrolle",
    "2026-11-26|statistiker|falscher-akteur|kraftstoffRepository.einreichen#kontrolle"
   ],
-  "mitarbeiter-kraftstoff-beleg": [
-   "2026-11-26|kraftstoff|funktion|kraftstoff-annehmen#v3",
-   "2026-11-26|kraftstoff|funktion|kraftstoff-belegverlust#v3",
-   "2026-11-26|kraftstoff|funktion|kraftstoff-erinnern#v3",
-   "2026-11-26|kraftstoff|funktion|kraftstoff-freigabe-korrigieren#v3",
-   "2026-11-26|kraftstoff|funktion|kraftstoff-pruefung-wieder-oeffnen#v3",
-   "2026-11-26|kraftstoff|funktion|kraftstoff-tankbeleg-pruefen#v3"
-  ],
   "mitarbeiter-krank": [
    "2026-11-27|gf|abwesenheit-entscheiden|krank-M10#v3",
    "2026-11-27|mitarbeiter|abwesenheit-krank|M10#v3",
@@ -70340,14 +70301,6 @@
   "nk-r5": [
    "2026-12-01|master|funktion|nk-r5#v3"
   ],
-  "notation": [
-   "2026-11-27|k10-einsatzleiter-notation#deckung",
-   "2026-11-28|gf|ohne-g0|notationRepository.bewertungHinzufuegen#kontrolle",
-   "2026-11-28|gf|passage|notationRepository.bewertungHinzufuegen#kontrolle",
-   "2026-11-28|statistiker|falscher-akteur|notationRepository.bewertungHinzufuegen#kontrolle",
-   "2026-11-28|teamleiter|veraltet|notationRepository.bewertungHinzufuegen#kontrolle",
-   "2026-11-28|teamleiter|veraltet|notationRepository.bewertungHinzufuegen#kontrolle"
-  ],
   "pfl-r1": [
    "2026-11-27|verwaltung|pruefungsschein-lesen|funktionen#v3",
    "2026-11-30|verwaltung|funktion|pfl-r1#v3"
@@ -70428,12 +70381,12 @@
    "2026-11-30|projektmanager|funktion|pm-postfach-lecture#v3"
   ],
   "pm-projekt-anlegen": [
+   "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle",
    "2026-11-27|gf|veraltet|projekteRepository.anlegen#kontrolle",
    "2026-11-27|gf|veraltet|projekteRepository.anlegen#kontrolle",
    "2026-11-27|projektmanager|passage|projekteRepository.anlegen#kontrolle",
    "2026-11-27|qm|falscher-akteur|projekteRepository.anlegen#kontrolle",
-   "2026-11-28|projektmanager|recht-entzogen|projekteRepository.anlegen#kontrolle",
-   "2026-12-04|projektmanager|ohne-m2|projekteRepository.anlegen#kontrolle"
+   "2026-11-28|projektmanager|recht-entzogen|projekteRepository.anlegen#kontrolle"
   ],
   "pm-projekt-bearbeiten": [
    "2026-11-27|gf|veraltet|projekteRepository.aendern#kontrolle",
@@ -70811,14 +70764,6 @@
   "teamleiter-aufgabe-pruefung-aufheben": [
    "2026-11-28|gf|funktion|chefin-pruefung-aufheben#v3",
    "2026-12-01|teamleiter|pruefung-aufheben|einsatzleiter#v3"
-  ],
-  "teamleiter-aufgabe-statut": [
-   "2026-11-28|gf|funktion|chefin-zuweisen#v3",
-   "2026-11-29|teamleiter|funktion|teamleiter-ueberwachung-abteilungen#v3",
-   "2026-12-02|qm|nk-massnahme|M08#v3",
-   "2026-12-08|teamleiter|aufgabe-frist|aufgabe#v3",
-   "2026-12-13|einsatzleiter|aufgabe-lesen|M16#stoerung",
-   "2026-12-16|teamleiter|ueberwachung|M16#woche3"
   ],
   "teamleiter-aufgabe-zuweisen": [
    "2026-11-26|gf|veraltet|koordinationRepository.todoSpeichern#kontrolle",
@@ -71245,14 +71190,6 @@
    "2026-11-26|projektmanager|passage|anschlaegeRepository.aendern#kontrolle",
    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
   ],
-  "verwaltung-abwesenheit-telefonisch": [
-   "2026-11-27|mitarbeiter|funktion|mitarbeiter-gespraech#v3",
-   "2026-11-27|mitarbeiter|funktion|mitarbeiter-sonstige#v3",
-   "2026-11-29|einsatzleiter|funktion|einsatzleiter-antr-telephonique#v3",
-   "2026-11-30|mitarbeiter|au-nachreichen|M10#v3",
-   "2026-12-01|verwaltung|au-m10-lesen|M10#v3",
-   "2026-12-14|lohn|lohnmonat-dezember|absenzen#woche3"
-  ],
   "verwaltung-bestaetigungen": [
    "2026-11-26|mitarbeiter|schicht-bestaetigen|M01-B05-1300#v3",
    "2026-11-26|mitarbeiter|schicht-bestaetigen|M02-B05-0600#v3",
@@ -71300,14 +71237,6 @@
    "2026-11-26|verwaltung|funktion|verwaltung-dokumenttyp-loeschen-retour#v3",
    "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentSpeichern#kontrolle",
    "2026-11-28|master|funktion|master-personalakte-trennen#v3"
-  ],
-  "verwaltung-dokument-pruefen": [
-   "2026-11-26|gf|veraltet|verwaltungRepository.dokumentPruefen#kontrolle",
-   "2026-11-26|gf|veraltet|verwaltungRepository.dokumentPruefen#kontrolle",
-   "2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentPruefen#kontrolle",
-   "2026-11-26|verwaltung|ohne-g0|verwaltungRepository.dokumentPruefen#kontrolle",
-   "2026-11-26|verwaltung|ohne-r2|verwaltungRepository.dokumentPruefen#kontrolle",
-   "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentPruefen#kontrolle"
   ],
   "verwaltung-dokumenttyp-loeschen-retour": [
    "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypLoeschen#kontrolle",
@@ -71441,14 +71370,6 @@
    "2026-11-26|mitarbeiter|funktion|mitarbeiter-sans-fiche#v3",
    "2026-11-27|master|funktion|master-mitarbeiter-crud#v3",
    "2026-11-28|gf|funktion|chefin-mitarbeiter-dashboard#v3"
-  ],
-  "verwaltung-unterkunft-vertrag": [
-   "2026-11-26|unterkunft|funktion|uh-r5#v3",
-   "2026-11-28|unterkunft|funktion|unterkunft-zahlung-erfassen-legacy#v3",
-   "2026-11-29|unterkunft|funktion|unterkunft-zahlung-loeschen-legacy#v3",
-   "2026-11-30|unterkunft|funktion|unterkunft-faelligkeit-loeschen#v3",
-   "2026-11-30|unterkunft|funktion|unterkunft-vertrag-anlegen#v3",
-   "2026-11-30|unterkunft|funktion|unterkunft-zahlung-korrigieren#v3"
   ],
   "verwaltung-urlaub-vorlage": [
    "2026-11-27|gf|veraltet|verwaltungRepository.urlaubVorlageSetzen#kontrolle",

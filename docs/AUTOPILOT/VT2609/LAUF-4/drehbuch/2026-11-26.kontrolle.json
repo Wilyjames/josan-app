@@ -68,7 +68,7 @@
     "ankerVorschlag": [
      "pm-projekt-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.anlegen : ansicht « projekte », chemin « Projekte › ➕ Neues Projekt » ; ancre non trouvée dans le code : « pm-projekt-anlegen » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.anlegen : ansicht « projekte », chemin « Projekte › ➕ Neues Projekt » ; ancre non trouvée dans le code : « pm-projekt-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
    },
    "funktion": [
     "BE|projektmanager|pm-projekt-anlegen"
@@ -17777,10 +17777,10 @@
    "text": "Carla Ihde : la Zuordnung confirmée d'une Rechnung à un Kasten de Baustelle (audit rechnungzuordnung avec son Leistungszeitraum) ; le hook pose en plus rechnr et RE sur la semaine (rechnungRepository.bestaetigen), passage du geste",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen » ; ancre non trouvée dans le code : « lnb-rechnung-abgleich » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:167 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich",
@@ -17860,10 +17860,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente rechnungRepository.bestaetigen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen » ; ancre non trouvée dans le code : « lnb-rechnung-abgleich » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:167 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich",
@@ -17960,10 +17960,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit rechnungRepository.bestaetigen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen » ; ancre non trouvée dans le code : « lnb-rechnung-abgleich » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:167 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich",
@@ -28061,10 +28061,10 @@
    "text": "MISSING REASON (G0) de verwaltungRepository.dokumentPruefen : G0 contredit la source : un contrôle unklar sans note est refusé (le motif est exigé pour unklar et ungueltig, pas pour geprueft)",
    "rezept": {
     "schirm": "dokumente",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-dokument-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentPruefen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › ✓ geprüft / ? unklar / ✕ ungültig » ; ancre non trouvée dans le code : « verwaltung-dokument-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1268 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentPruefen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › ✓ geprüft / ? unklar / ✕ ungültig »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokument-pruefen"
@@ -28197,10 +28197,10 @@
    "text": "Petra Sommer : le contrôle d'un document de la Personalakte (geprueft, unklar ou ungueltig) avec sa note (verwaltungRepository.dokumentPruefen), passage du geste",
    "rezept": {
     "schirm": "dokumente",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-dokument-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentPruefen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › ✓ geprüft / ? unklar / ✕ ungültig » ; ancre non trouvée dans le code : « verwaltung-dokument-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1268 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentPruefen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › ✓ geprüft / ? unklar / ✕ ungültig »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokument-pruefen"
@@ -28270,10 +28270,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.dokumentPruefen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "dokumente",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-dokument-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentPruefen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › ✓ geprüft / ? unklar / ✕ ungültig » ; ancre non trouvée dans le code : « verwaltung-dokument-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1268 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentPruefen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › ✓ geprüft / ? unklar / ✕ ungültig »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokument-pruefen"
@@ -28365,10 +28365,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.dokumentPruefen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "dokumente",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-dokument-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentPruefen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › ✓ geprüft / ? unklar / ✕ ungültig » ; ancre non trouvée dans le code : « verwaltung-dokument-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1268 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentPruefen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › ✓ geprüft / ? unklar / ✕ ungültig »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokument-pruefen"
@@ -43598,10 +43598,10 @@
    "text": "Carla Ihde tente rechnungRepository.ablehnen sans motif : refus (le refus motivé d'un Vorschlag auto de Rechnung : la clé est marquée abgelehnt dans l'audit rechnungzuordnung, rien n'est attribué)",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen » ; ancre non trouvée dans le code : « lnb-rechnung-abgleich » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:167 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -43752,10 +43752,10 @@
    "text": "Carla Ihde : le refus motivé d'un Vorschlag auto de Rechnung : la clé est marquée abgelehnt dans l'audit rechnungzuordnung, rien n'est attribué (rechnungRepository.ablehnen), passage du geste",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen » ; ancre non trouvée dans le code : « lnb-rechnung-abgleich » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:167 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -43835,10 +43835,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente rechnungRepository.ablehnen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen » ; ancre non trouvée dans le code : « lnb-rechnung-abgleich » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:167 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -43932,10 +43932,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit rechnungRepository.ablehnen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen » ; ancre non trouvée dans le code : « lnb-rechnung-abgleich » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:167 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -55471,10 +55471,10 @@
    "text": "Carla Ihde : le retour d'un Vorschlag refusé à l'état de Vorschlag auto : la trace abgelehnt de la clé est retirée de l'audit rechnungzuordnung (rechnungRepository.vorschlagWiederherstellen), passage du geste",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen » ; ancre non trouvée dans le code : « lnb-rechnung-abgleich » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:167 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -55551,10 +55551,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente rechnungRepository.vorschlagWiederherstellen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen » ; ancre non trouvée dans le code : « lnb-rechnung-abgleich » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:167 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -55645,10 +55645,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit rechnungRepository.vorschlagWiederherstellen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen » ; ancre non trouvée dans le code : « lnb-rechnung-abgleich » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:167 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -60840,10 +60840,10 @@
    "text": "RÜCKWEG (R2) de rechnungRepository.bestaetigen : R2 : écraser la Zuordnung de la clé par une correction manuelle (RE-VT2609-9002), puis reposer l'ancienne valeur RE-VT2609-9001 par la même porte ; l'écran relit la facture d'avant sur le Kasten",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen » ; ancre non trouvée dans le code : « lnb-rechnung-abgleich » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:167 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich",
@@ -61686,10 +61686,10 @@
    "text": "RÜCKWEG (R2) de verwaltungRepository.dokumentPruefen : R2 : poser unklar, reposer le contrôle d'avant (geprueft) par la même porte, relire la pièce : le statut revient à geprueft, la cloche chez m13 est remplacée, deux lignes de Verlauf",
    "rezept": {
     "schirm": "dokumente",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-dokument-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentPruefen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › ✓ geprüft / ? unklar / ✕ ungültig » ; ancre non trouvée dans le code : « verwaltung-dokument-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1268 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentPruefen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › ✓ geprüft / ? unklar / ✕ ungültig »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokument-pruefen"

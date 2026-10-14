@@ -4458,10 +4458,10 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentPruefen : refus",
    "rezept": {
     "schirm": "dokumente",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-dokument-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentPruefen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › ✓ geprüft / ? unklar / ✕ ungültig » ; ancre non trouvée dans le code : « verwaltung-dokument-pruefen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1268 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentPruefen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › ✓ geprüft / ? unklar / ✕ ungültig »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokument-pruefen"

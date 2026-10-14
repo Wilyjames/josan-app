@@ -1,6 +1,6 @@
 {
- "erzeugtAm": "2026-10-14T09:42:20.473Z",
- "source": "7282 gestes lus par liesDrehbuch()",
+ "erzeugtAm": "2026-10-14T10:02:46.561Z",
+ "source": "7283 gestes lus par liesDrehbuch()",
  "fenetre": {
   "von": "2026-11-26",
   "bis": "2026-12-16",
@@ -15,7 +15,7 @@
   ]
  },
  "totalParJour": {
-  "2026-11-26": 983,
+  "2026-11-26": 984,
   "2026-11-27": 541,
   "2026-11-28": 816,
   "2026-11-29": 818,
@@ -1556,8 +1556,8 @@
   "projektmanager": {
    "jours": {
     "2026-11-26": {
-     "akteur": 29,
-     "lecteur": 44
+     "akteur": 30,
+     "lecteur": 45
     },
     "2026-11-27": {
      "akteur": 19,
