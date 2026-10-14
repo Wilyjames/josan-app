@@ -10,6 +10,8 @@ ancre » sur la fenêtre, au juge, à la mesure du relevé.
 **REDATÉ LE 14.10.2026 SUR LA TÊTE `201fc8557` (train 65 : il porte K4 jusqu'à `0daebb0c0`, PAQUET 4 COMPRIS, et les
 ancres d'app jusqu'à `be6f050d9`), LE JUGE EXÉCUTÉ.** Portes de la fenêtre : 560 ;
 gabarit écrit : 136 ; non jouables par dessein : 21 ; sans gabarit, à combler : 360.
+**PUIS LE 15.10.2026 SUR `4f70dd84c` (train 75) : gabarit écrit 137, sans gabarit 359** — `lohnRepository.konfigSetzen`
+est posée, sur la décision de la coordination citée à sa ligne. Jouables 3 941 → **3 946**.
 
 **LES HUIT DU SAS SONT AU CATALOGUE (14.10).** `PRETS-K4/` attendait les clefs de K4 ; le train 65 les porte toutes,
 paquet 4 compris — vérifié par test d'ancêtre (`0daebb0c0` est ancêtre du socle) et non sur parole : la coordination
@@ -127,17 +129,26 @@ un instrument (ancre, clef, interpolation, appelant) ; c'est là que se comble l
 ## Le partage par prérequis, mesuré sur cette tête
 
 Ordre de rangement (celui du PLAN-COMBLEMENT) : **V > IV > II > III > I > VI** — une porte qui cumule deux
-obstacles est rangée au plus LOURD des deux, jamais au plus léger. Les 359 portes à combler de la fenêtre :
+obstacles est rangée au plus LOURD des deux, jamais au plus léger. Les 358 portes à combler de la fenêtre :
 
-| Prérequis | Qui le lève | Portes | Fautes | Au plan du 13.10 |
+| Prérequis | Qui le lève | Portes | Fautes | Au relevé du 14.10 |
 |---|---|---|---|---|
-| V | l'app, ou la coordination tranche | 47 | 143 | 48 portes, 267 fautes |
-| IV | l'app (une ancre) | 135 | 778 | 150 portes, 986 fautes |
-| II | K4 (FAKTEN) | 103 | 563 | 102 portes, 635 fautes |
-| III | K4 (famille par valeur) | 31 | 158 | 30 portes, 196 fautes |
-| I | K4 ou K9 | 38 | 152 | 38 portes, 215 fautes |
-| VI | à instruire | 5 | 21 | 15 portes, 81 fautes |
-| **total** | | **359** | **1815** | 383 portes, 2 380 fautes |
+| V | l'app, ou la coordination tranche | 47 | 143 | 47 portes, 143 fautes |
+| IV | l'app (une ancre) | 135 | 764 | 135 portes, 778 fautes |
+| II | K4 (FAKTEN) | 102 | 553 | 103 portes, 563 fautes |
+| III | K4 (famille par valeur) | 31 | 155 | 31 portes, 158 fautes |
+| I | K4 ou K9 | 38 | 152 | 38 portes, 152 fautes |
+| VI | à instruire | 5 | 21 | 5 portes, 21 fautes |
+| **total** | | **358** | **1788** | 359 portes, 1 815 fautes |
+
+**REDATÉ LE 15.10.2026, LE JUGE EXÉCUTÉ SUR LE SOCLE `4f70dd84c`, ET L'ÉCART EST NOMMÉ PLUTÔT QUE FONDU.**
+Une porte quitte le compte : `lohnRepository.konfigSetzen` est ÉCRITE (voir plus bas), II passe de 103 à 102
+et perd ses 6 fautes. Les 21 autres fautes qui tombent ne sont PAS un travail fait par moi : le juge en mesure
+moins que le relevé du 14.10 sur SEPT portes, parce que le socle a bougé sous le registre —
+`kraftstoffRepository.lohnabzugAblehnen` (8 → 4), `verwaltungRepository.dokumentPruefen` (7 → 4),
+`rechnungRepository.bestaetigen` (6 → 3), `kraftstoffRepository.belegErgaenzen` (5 → 2),
+`kraftstoffRepository.belegEinreichen` (5 → 1), `kraftstoffRepository.lohnabzugBestaetigen` (5 → 1).
+Leur COMPTE baisse, leur cause tient : aucune n'est écrivable pour autant.
 
 **LES HUIT PORTES QUI QUITTENT LE COMPTE DE 383 NE SONT PAS HUIT TROUS COMBLÉS, ET LE PARTAGE LE DIT.** Quatre
 sont les gabarits de K6A, posés au socle au train 56 (IV −1, V −2, I −1). Une est `logEreignis`, qu'aucun geste de
@@ -464,7 +475,6 @@ re-tag des destructrices de K4, et `durchfuehrungRepository.setzen` attend la fa
 | `lohnKlaerungRepository.verwerfenZuruecknehmen` | 6 | ii | eingabe.id = « <id d'un cas écarté par fallVerwerfen> » — valeur de remplacement. |  |
 | `lohnRepository.freigabeZuruecknehmen` | 1 | iv | src/modules/lohn/components/LohnBereich.jsx:688-696 (bouton data-anker="lohn-freigabe-zurueck" ligne 1204, par ligne de Mitarbeiter du mois) ; confirmation frage() avec un champ Grund libre (pas un mot fixe). eingabe.mitarbeiterId est un id interne (« m01 ») — pas le nom affiché à l'écran ; aucune valeur de eingabe ne permet de viser la bonne ligne sans deviner le nom (le champ de recherche visible, ligne 2317-2318, appartient à une autre section de l'écran). |  |
 | `lohnRepository.konditionenZuruecknehmen` | 1 | i | eingabe.id = « m03\|grundlohn\|\|2026-12-01 » = konditionSchluessel(k) + « \| » + gueltigAb (src/modules/lohn/konditionen.js:125-134,183). Le bouton « Zurücknehmen » est bien adressable SANS deviner : data-testid={"kge-zurueck-"+v.id} (KonditionenGueltigAb.jsx:308), exact match par ${eingabe.id}. Mais il est caché dans l'historique d'une « Serie » repliée par défaut (auf===false, :286-296) qu'il faut d'abord ouvrir via data-testid={"kge-serie-"+serie.schluessel} (:290) — et schluessel est le PRÉFIXE de l'id MOINS son dernier segment « \|2026-12-01 », une sous-chaîne que le DSL ne sait pas extraire (aucune primitive de split/slice, seulement des lectures de chemin entières ou une interpolation littérale). Aucun autre champ de l'eingabe (grund, akteur, drole) ne porte séparément le Mitarbeiter ni l'art pour nommer la Serie autrement. |  |
-| `lohnRepository.konfigSetzen` | 6 | ii | **L'ANCRE EXISTE DEPUIS LE TRAIN 65, ET CE N'ÉTAIT PAS LE VRAI OBSTACLE (CET, 14.10).** La case porte désormais `data-anker="lohn.konfig.ausfallBezahltZuschlaege"` (`LohnBereich.jsx:1929`) : la cause (iv) TOMBE. Mais la porte ne s'écrit toujours pas, et la raison est la règle 4 : **un clic sur une case INVERSE l'état**, et `eingabe.patch` ne donne que l'état VOULU APRÈS (`{ausfallBezahltZuschlaege: true}`), jamais l'état AVANT. Sans l'état de départ, le gabarit écrirait l'inverse de son geste une fois sur deux, en silence. Je n'ai pas non plus de garde-fou : `lies`/`zustand` se mesure sur un status, une classe, un libellé ou un title — la coche d'une case n'est aucun des quatre. **LA LEVÉE EST NOMMÉE ET ELLE A UN PRÉCÉDENT** : que K4 porte une clef `vorher` dans l'eingabe, exactement comme il l'a fait pour `rechte.schreibrechtSetzen`, dont le gabarit tient aujourd'hui par `{"lies": "…", "zustand": "$eingabe.vorher"}`. Le jour où elle est là, la recette s'écrit. | `klick .lohn-bar .seg2 button:has-text("Konditionen") nav ; lies lohn.konfig.ausfallBezahltZuschlaege zustand $eingabe.vorher ; klick lohn.konfig.ausfallBezahltZuschlaege` (braucht patch, vorher) |
 | `materialRepository.ausgabeStornieren` | 6 | ii+iii+iv | Deux chemins (Journal « ↩ Storno » par Ausgabe, src/modules/material/components/MaterialVerfolgung.jsx:1420-1472 ; Übersicht « ✕ Ganze Position stornieren » qui storne TOUTE la position, l.1010 et l.393-460) ; lignes du Journal sans id (l.1210) ; eingabe.id = « {id de l'Ausgabe a08 …} ». En plus, 6 refus #deckung (eingabe {basis} seul) et 2026-12-02\|material\|doppel-ausgabe\|scan#v3 ({doppelScan}) n'ont pas de famille : un braucht [id, grund] les ferait tomber en « exige des valeurs » (régression, règle 5 bis). | `geh matverfolgung ; klick .mat-verf .seg2.wrap button:has-text("Journal") nav ; klick [data-anker="material.journal.liste"] tr[data-id="${eingabe.id}"] button.linkbtn:has-text("Storno"):not(:has-text("aufheben")) ; fuelle .frage-box input.frage-voll[aria-label="Grund"] = $eingabe.grund ; bestaetige (src/modules/material/components/MaterialVerfolgung.jsx:1469)` |
 | `materialRepository.bewegungMengeKorrigieren` | 6 | ii+iv | « ✎ Menge » par ligne du Journal (src/modules/material/components/MaterialVerfolgung.jsx:1483-1485), lignes sans id (l.1210) ; eingabe.id = « {id de l'Ausgabe a01 …} ». | `geh matverfolgung ; klick .mat-verf .seg2.wrap button:has-text("Journal") nav ; klick [data-anker="material.journal.liste"] tr[data-id="${eingabe.id}"] button.linkbtn:has-text("Menge") ; fuelle .frage-box input.frage-voll[aria-label="Menge"] = $eingabe.menge ; bestaetige ; fuelle .frage-box input.frage-voll[aria-label="Grund der Korrektur (Pflicht)"] = $eingabe.grund ; bestaetige (src/modules/material/components/MaterialVerfolgung.jsx:636-659)` |
 | `materialRepository.fehlschlagAufheben` | 6 | ii+iv | « ↺ Fehlschlag aufheben » n'est rendu que sur les Ausgaben fehlgeschlagen non stornées (src/modules/material/components/MaterialVerfolgung.jsx:1398-1412), mais rien ne garantit qu'a12 soit la seule (veille automatique des 14 jours, l.157-178) ; lignes sans id (l.1210), eingabe.id de remplacement. | `geh matverfolgung ; klick .mat-verf .seg2.wrap button:has-text("Journal") nav ; klick [data-anker="material.journal.liste"] tr[data-id="${eingabe.id}"] button.linkbtn:has-text("Fehlschlag aufheben") ; fuelle .frage-box input.frage-voll[aria-label="Grund (Pflicht)"] = $eingabe.grund ; bestaetige (src/modules/material/components/MaterialVerfolgung.jsx:1409)` |
@@ -674,13 +684,20 @@ Les gabarits retenus pour la séance finale sont gardés hors du catalogue, dans
 
 ## Les portes qui ont leur gabarit
 
-136 portes. Les quatre marquées (†) ne sont pas nées de ma main : K6A les a posées au catalogue le 13.10
+137 portes (136 au 14.10, plus `lohnRepository.konfigSetzen` posée le 15.10). Les quatre marquées (†) ne sont pas nées de ma main : K6A les a posées au catalogue le 13.10
 (`435f7c13f`), la coordination les a fondues au train 56, et elle a tranché le 14.10 que **je les ADOPTE** — la règle du
 seul écrivain tient, et ces trois gabarits-là passent sous ma signature parce que leur relecture a été faite. Je les porte
 donc comme les miens : relus ancre par ancre, citations redatées, et **durcis** (le détail en tête de ce fichier, point 1).
 Mesure du durcissement : **3 853 → 3 853 jouables, 0 devenu fautif** — il ne coûte aucun geste et ferme deux trous réels,
 dont la garde d'état absente sur la bascule de la Rechte-Matrix, qui aurait écrit l'inverse du geste en silence.
 Le (†) reste pour que la provenance ne s'efface pas : adopter n'est pas prétendre avoir écrit.
+
+**LA FAUTE QUI RESTE À `lohnRepository.konfigSetzen` EST BRUYANTE, ET LE JUGE LA NOMME LUI-MÊME (15.10).**
+Son gabarit couvre 5 de ses 6 gestes en faute. Le sixième, `2026-11-30|gf|veraltet`, rend désormais
+« pas 1 : zustand cite $eingabe.vorher.ausfallBezahltZuschlaege, que le geste ne porte pas » — parce qu'il
+porte `vorher.rundung`, un `JosanWahl` (`LohnBereich.jsx:1936`) et non la case. Il attend « ok » et non
+« refus » : le trou CRIE au lieu de passer au vert, ce qui est exactement ce qu'on demande à un trou
+(règle 3 du PLAN-COMBLEMENT). Il se comble par une famille par variante (K4) ou par les pas propres du geste.
 
 **QUATRE PORTES ÉCRITES GARDENT DES FAUTES, ET C'EST STRUCTUREL, PAS UN TROU.** Les 114 autres tombent à zéro ;
 `chatRepository.abteilungPosteingang` (2), `kanalRepository.alsGelesen` (2), `lohnkostenRepository.hinterlegen` (3) et
@@ -763,6 +780,7 @@ pour qu'on cesse de les lire comme un reste de mon travail.
 - `lohnKlaerungRepository.anlegen` (0 fautes)
 - `lohnRepository.vmaRegelSetzen` (0 fautes)
 - `lohnkostenRepository.hinterlegen` (3 fautes)
+- `lohnRepository.konfigSetzen` (1 fautes)
 - `lohnRepository.konditionenSetzen` (0 fautes)
 - `lohnRepository.nachweisErzeugt` (0 fautes)
 - `materialRepository.inventarSpeichern` (0 fautes)
