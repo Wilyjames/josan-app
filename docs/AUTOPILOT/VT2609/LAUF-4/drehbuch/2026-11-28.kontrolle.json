@@ -29835,9 +29835,8 @@
     },
     {
      "profil": "teamleiter",
-     "schirm": "berichte",
-     "anker": "chefin-bericht-loeschen",
-     "ort": "Berichte › 🗑 Bericht löschen"
+     "schirm": "koord",
+     "anker": "chefin-bericht-loeschen"
     }
    ],
    "kontrollen": [

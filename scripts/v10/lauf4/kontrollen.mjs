@@ -316,6 +316,25 @@ const SAGT_OHNE_SCHIRM = /aucun écran|sans écran|aucun bouton|sans bouton|n'a 
 // pourquoi « aucun bouton » n'y figure pas, à la différence de SAGT_OHNE_SCHIRM.
 const SAGT_OHNE_SCHIRM_ORT = /aucun écran|sans écran|n'appelle (?:cette porte|pas)|n'a pas d'appelant|jamais appelée|migration automatique/i;
 
+// 14.10.2026, coordination (mesure CET, train 78) — L'ÉCRAN DIFFÈRE PAR RÔLE
+// POUR LA MÊME INFORMATION, ET `schirmFuer` NE LE SAIT PAS : il ne connaît
+// qu'une ADRESSE (existe-t-elle dans l'app), jamais une redirection PAR RÔLE
+// vers une adresse différente pour le même contenu. Repéré sur
+// `koordinationRepository.berichtLoeschen` : le second onglet (famille
+// `veraltet`) joue `teamleiter`, et sa lecture citait « berichte » — l'écran
+// de `gf`/`master`/`qm`, jamais celui du teamleiter. La preuve, dans le code
+// de l'app, PAS devinée : `src/modules/koordination/logic.js:1339`,
+// `BERICHT_ZIEL = { chefin: "berichte", master: "berichte", teamleiter:
+// "koord" }` — la SEULE table de ce genre dans tout `src/` (recherche
+// `_ZIEL\s*=\s*\{` sur l'arbre entier, un seul fichier). Vérifié qu'elle ne
+// touche qu'une fiche : aucune autre citation `#kontrolle` (toutes portes,
+// tous profils) ne porte teamleiter+berichte. Le repli est donc étroit et
+// nommé par fiche, jamais deviné par profil seul — une fiche différente avec
+// le même profil pourrait légitimement vouloir « berichte ».
+const SCHIRM_PAR_FICHE_ET_PROFIL = Object.freeze({
+  "koordinationRepository.berichtLoeschen": { teamleiter: "koord" },
+});
+
 const STRICH = /\s*[—–]\s*/g;
 const glatt = (s) => (typeof s === "string" ? s.replace(STRICH, ", ") : s);
 
@@ -382,6 +401,12 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
   const schreibTore = new Map(tore.map((t) => [t.porte, t]));
   const bericht = { fehlendeFakten: [], ankerNichtImCode: [], ohneBasis: [], ohneFalschen: [], rechtNichtEntziehbar: [], refusOhneMotif: [], codeWiderspruch: [], sweepIrrtum: [], rueckwegAbweichung: [], zweifel: [], verschmolzen: [], nachErgaenzt: [], uhrNachProduzent: [], ohneSchirmLesen: [] };
   const F = (p) => fakten[p];
+  // Le nom de la porte, retrouvé depuis SA FICHE (par référence d'objet, pas
+  // par contenu) : `objektLesen` ne reçoit que `f`, jamais le nom qui l'a
+  // donnée, et c'est SON nom qu'il faut pour consulter
+  // `SCHIRM_PAR_FICHE_ET_PROFIL` sans changer la signature des huit sites
+  // d'appel d'`objektLeser`.
+  const NOM_PAR_FICHE = new Map(Object.entries(fakten).map(([nom, v]) => [v, nom]));
   for (const t of tore) if (!F(t.porte)) bericht.fehlendeFakten.push(t.porte);
   if (bericht.fehlendeFakten.length) return { tage: {}, bericht };
 
@@ -499,7 +524,13 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
   //  Le lecteur nomme l'ADRESSE de l'écran (schirmFuer, en tête de ce fichier) ;
   //  le chemin du menu en prose reste à côté, sous `ort`, quand il dit plus.
   const objektLesen = (f, p) => {
-    const schirm = schirmFuer(f, p);
+    // L'écran divergent par rôle (BERICHT_ZIEL et son unique pareille) EST
+    // UNE ADRESSE À PART ENTIÈRE, posée AVANT `schirmFuer` : sans ce repli,
+    // `schirm` résoudrait quand même « berichte » (c'est une adresse réelle
+    // de l'app, juste pas celle du rôle `p` pour CETTE fiche), et rien dans
+    // `schirmFuer`/`adressierbar` ne sait qu'un rôle a sa propre redirection.
+    const reprisPourRole = SCHIRM_PAR_FICHE_ET_PROFIL[NOM_PAR_FICHE.get(f)]?.[p];
+    const schirm = reprisPourRole || schirmFuer(f, p);
     const anker = f.anker || f.ansicht || "objekt";
     const l = { profil: p, schirm: schirm || glatt(f.schirm), anker };
     // 14.10.2026, K7 — LE RETRAIT DES « SANS ÉCRAN » SE FAIT PAR CITATION,
@@ -551,7 +582,10 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       });
       return null;
     }
-    if (schirm && ort && ort !== schirm) l.ort = ort;
+    // `ort` est le chemin de menu de LA FICHE (celui de son acteur premier) :
+    // sous le repli par rôle, ce chemin n'est plus celui de `p`, et je ne le
+    // porte pas — un `ort` faux serait pire qu'un `ort` absent.
+    if (!reprisPourRole && schirm && ort && ort !== schirm) l.ort = ort;
     return l;
   };
   /** Les lecteurs d'objet d'un geste, le retrait des « sans écran » déjà fait. */
