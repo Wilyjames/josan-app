@@ -72,7 +72,7 @@ import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
 import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext } from "../lib/planNachricht.js";
-import { planBildBlobs } from "../lib/planBild.js";
+import { planBildBlob } from "../lib/planBild.js";
 // SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à une personne,
 // à travers les modules. Le volet ne lit rien lui-même ; cet écran lui donne le
 // monde qu'il a MESURÉ, et une source non lue reste absente plutôt que vide.
@@ -12908,19 +12908,13 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     const T=curSprache?(s)=>ttFor(curSprache,s):tt;
     // le mois dans SA langue (« EKİ », « OCT ») : le dictionnaire n'a pas les mois
     const monatsName=(i)=>{try{return new Intl.DateTimeFormat(curSprache||"de",{month:"short"}).format(new Date(2026,i,15));}catch{return "";}};
-    planBildBlobs(curModell,T,document,{monatsName}).then(blobs=>{if(weg)return;
-      setBild(alt=>{if(alt)alt.urls.forEach(u=>URL.revokeObjectURL(u));
-        return{fuer:bildFuer,blobs,urls:blobs.map(b=>URL.createObjectURL(b))};});})
+    planBildBlob(curModell,T,document,{monatsName}).then(blob=>{if(weg)return;
+      setBild(alt=>{if(alt&&alt.url)URL.revokeObjectURL(alt.url);
+        return{fuer:bildFuer,blob,url:URL.createObjectURL(blob)};});})
       .catch(e=>console.warn("[wa] Plan-Bild",e));
     return()=>{weg=true;};
   },[bildFuer]);
   const bildBereit=!!(bild&&bild.fuer===bildFuer);
-  // 12.10.2026 (soir) — une PAGE par image, au format du téléphone
-  // (planBild.js) : au PC, le presse-papiers n'en tient qu'une, donc un clic
-  // par page ; `kopierStand` retient la suivante.
-  const seitenZahl=bildBereit?bild.blobs.length:0;
-  const[kopierStand,setKopierStand]=useState(null); // { fuer, n }
-  const naechsteSeite=kopierStand&&kopierStand.fuer===bildFuer?kopierStand.n:0;
   const ladeBild=(datei)=>{const a=document.createElement("a");a.href=URL.createObjectURL(datei);a.download=datei.name;
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
   const[kopiertHinweis,setKopiertHinweis]=useState(null); // { fuer, text }
@@ -12929,28 +12923,31 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   // le chat du BON numéro, sans texte : ce qui part est collé (Strg+V)
   const chatOeffnen=()=>window.open(waLink(curTel,""),"_blank","noopener");
   const hinweisZeigen=(text)=>{setKopiertHinweis({fuer:cur,text});toast(text);};
+  // ============================================================
+  //  13.10.2026 — UN SEUL CLIC, UNE SEULE PHOTO.
+  //  Wilfrid : « c'est important qu'on puisse envoyer la photo en 1 clic ».
+  //  La semaine tient maintenant sur UNE image (planBild.js), donc le geste
+  //  n'a plus de suite : au téléphone, le partage système l'emporte avec sa
+  //  légende ; au PC, le même clic la met au presse-papiers ET ouvre le chat
+  //  du bon numéro — il ne reste que le Strg+V que WhatsApp exige de toute
+  //  façon (aucune app web ne peut déposer une image dans un chat).
+  // ============================================================
   const bildSenden=async()=>{
     if(!bildBereit)return;
-    const stamm=`Einsatzplan-KW${curModell.kw}-${cur.replace(/[^\p{L}\p{N}]+/gu,"_")}`;
-    const dateien=bild.blobs.map((b,i)=>new File([b],seitenZahl>1?`${stamm}-${i+1}.png`:`${stamm}.png`,{type:"image/png"}));
-    if(amTelefon()&&navigator.canShare&&navigator.canShare({files:dateien})){
-      try{await navigator.share({files:dateien,text:curBegleit});gesendet();}
+    const datei=new File([bild.blob],`Einsatzplan-KW${curModell.kw}-${cur.replace(/[^\p{L}\p{N}]+/gu,"_")}.png`,{type:"image/png"});
+    if(amTelefon()&&navigator.canShare&&navigator.canShare({files:[datei]})){
+      try{await navigator.share({files:[datei],text:curBegleit});gesendet();}
       catch(e){if(!e||e.name!=="AbortError")console.warn("[wa] Teilen",e);}
       return;}
-    const n=naechsteSeite;
     let kopiert=false;
     try{if(navigator.clipboard&&window.ClipboardItem){
-      await navigator.clipboard.write([new window.ClipboardItem({"image/png":bild.blobs[n]})]);kopiert=true;}}
-    catch{/* presse-papiers refusé : les pages se téléchargent */}
-    if(!kopiert){dateien.forEach(ladeBild);chatOeffnen();gesendet();setKopierStand(null);
-      hinweisZeigen(tt("Bild heruntergeladen — im WhatsApp-Chat anhängen und senden."));return;}
-    if(n===0)chatOeffnen();
-    const letzte=n+1>=seitenZahl;
-    setKopierStand(letzte?null:{fuer:bildFuer,n:n+1});
-    if(letzte)gesendet();
-    hinweisZeigen((seitenZahl>1?`${tt("Bild")} ${n+1}/${seitenZahl} · `:"")
-      +(letzte?tt("Bild kopiert — im WhatsApp-Chat mit Strg+V einfügen und senden.")
-        :tt("Bild kopiert — im WhatsApp-Chat mit Strg+V einfügen, dann das nächste Bild kopieren.")));};
+      await navigator.clipboard.write([new window.ClipboardItem({"image/png":bild.blob})]);kopiert=true;}}
+    catch{/* presse-papiers refusé : la photo se télécharge */}
+    if(!kopiert)ladeBild(datei);
+    chatOeffnen();
+    gesendet();
+    hinweisZeigen(kopiert?tt("Bild kopiert — im WhatsApp-Chat mit Strg+V einfügen und senden.")
+      :tt("Bild heruntergeladen — im WhatsApp-Chat anhängen und senden."));};
   // le texte formaté, même geste au PC ; au téléphone le lien wa.me garde
   // ses émoticônes et part tel quel
   const textSenden=async(ev)=>{
@@ -13009,9 +13006,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
             <a className="btn-wa" href={waLink(curTel,curMsg)} target="_blank" rel="noreferrer" onClick={textSenden}>{I.send}<span>WhatsApp</span></a>
             <button className="btn-wa" disabled={!bildBereit} onClick={bildSenden}
               title={tt("Plan als Bild: am Handy über Teilen, am PC kopiert und im Chat einfügen.")}>
-              🖼 <span>{!bildBereit?tt("Wird geladen …")
-                :naechsteSeite>0?`${tt("Nächstes Bild kopieren")} (${naechsteSeite+1}/${seitenZahl})`
-                :seitenZahl>1?`${tt("Als Bild senden")} (${seitenZahl})`:tt("Als Bild senden")}</span></button></div>
+              🖼 <span>{bildBereit?tt("Als Bild senden"):tt("Wird geladen …")}</span></button></div>
         </div>
         {/* 12.10.2026 — la consigne reste là le temps de coller : un toast
             disparaît pendant que WhatsApp s'ouvre. */}
@@ -13038,8 +13033,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
         </div>
         {vorschau==="bild"
           ?<div className="wax-phone">{bildBereit
-            ?<div className="wax-bilder">{bild.urls.map((u,i)=>(
-              <img key={u} className="wax-bild" src={u} alt={`${tt("Vorschau")} · ${cur}${seitenZahl>1?` · ${i+1}/${seitenZahl}`:""}`}/>))}</div>
+            ?<img className="wax-bild" src={bild.url} alt={`${tt("Vorschau")} · ${cur}`}/>
             :<div className="hint">{tt("Wird geladen …")}</div>}</div>
           :<div className="wax-phone"><div className="wax-bubble">{curMsg}<span className="wax-time">{curSent?"✓✓":""}</span></div></div>}
       </div>
