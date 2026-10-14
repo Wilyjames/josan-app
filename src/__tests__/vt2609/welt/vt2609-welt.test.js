@@ -34,7 +34,7 @@ import { ct } from "../../../modules/statistik/logic.js";
 import { weltBauen, DATENSATZ, KALENDER, PHASEN, ABSCHNITTE, phaseBis, AKTEURE, baustelleName, maVon } from "./welt.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2, jalonMessen, woche3Messen,
-  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen, tagesZaehlerMessen, tagesJalonMessen, beschriebeneGestenMessen, winterJalonMessen } from "./messung.js";
+  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen, tagesZaehlerMessen, tagesJalonMessen, beschriebeneGestenMessen, winterJalonMessen, abendUrteilMessen } from "./messung.js";
 
 const ORAKEL = JSON.parse(readFileSync(new URL("./orakel.json", import.meta.url), "utf8"));
 const Z = ORAKEL.ziel;
@@ -582,6 +582,38 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
     expect(tj.ruecklaeufig, "aucun compteur ne décroît d'un jour au suivant").toEqual([]);
     for (const j of Object.keys(ORAKEL.jalons).filter((k) => k !== "_"))
       expect(tj.tage[j], `le jalon du ${j} se retrouve dans la table quotidienne`).toEqual(ORAKEL.jalons[j].welt);
+  }, 900000);
+
+  it("le jugement d'un soir se rend dans la forme que le bilan lit, et il est fermé sur le monde du sol", async () => {
+    // 14.10.2026 · LAUF 4 (K3) — la garde de `abendUrteilMessen`, le chaînon qui permet à un soir
+    // de se fermer sur l'ORACLE DU SOIR au lieu de ce qu'un geste cite par hasard : 21 des 28
+    // soirs ne citent rien, donc `bilan.mjs` ne les juge ni fermés ni ouverts.
+    //
+    // CE QUE CE CAS PROUVE, ET CE QU'IL NE PROUVE PAS : il mesure la FONCTION, pas le banc. Sur le
+    // monde du sol rejoué jusqu'au jour, le jugement doit être fermé et sans écart — si ce n'était
+    // pas le cas, la fonction ou le jalon seraient faux. Le jour où le JOUEUR DU BANC l'appelle
+    // avec son propre monde, la même fonction juge le banc, et c'est là qu'elle mord.
+    const jours = ["2026-11-26", "2026-12-03", "2026-12-16", "2027-01-04"];
+    for (const tag of jours) {
+      const u = await abendUrteilMessen(tag, ORAKEL);
+      expect(u.art, "la ligne porte l'art que `istOrakelZeile` reconnaît").toBe("orakel");
+      expect(u.abweichungen, `${tag} : aucun compteur en désaccord sur le monde du sol`).toEqual([]);
+      expect(u.geschlossen, `${tag} : le soir est fermé`).toBe(true);
+      expect(u.gleich, `${tag} : tous les compteurs mesurés sont égaux`).toBe(u.geprueft);
+      expect(u.geprueft, `${tag} : le jalon porte ses compteurs`).toBeGreaterThan(0);
+    }
+    // Les 21 jours du lauf portent les 23 compteurs ; les jours d'hiver portent les leurs.
+    expect((await abendUrteilMessen("2026-12-03", ORAKEL)).geprueft).toBe(ORAKEL.tagesJalon.zaehler.length);
+    // Un jour que l'oracle ne porte pas n'est ni fermé ni ouvert : il le DIT, au lieu de se taire.
+    const hors = await abendUrteilMessen("2026-10-01", ORAKEL);
+    expect(hors.geschlossen, "un jour sans jalon n'est ni fermé ni ouvert").toBe(null);
+    expect(hors.geprueft).toBe(0);
+    expect(hors.grund).toMatch(/aucun jalon/);
+    // Ce cas rejoue des mondes TRONQUÉS et laisserait le dépôt au 03.12 : les voisins qui
+    // relisent le monde du 16.12 rougiraient, et ce serait ma faute, pas la leur. Le monde
+    // complet est remis comme le font les deux autres cas qui rejouent (`:452`, `:517`).
+    W = await mondeMitLohn(DATENSATZ.periode.bis);
+    expect(W, "le monde complet est remis pour les cas suivants").toBeTruthy();
   }, 900000);
 
   it("les compteurs des Schulungen et des Bürotage disent juste CHAQUE jour, pas seulement au dernier", () => {

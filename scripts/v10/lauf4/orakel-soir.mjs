@@ -13,6 +13,15 @@
 //  2 800 attendus — écrits à la main, ne citant rien. Un soir sans citation
 //  n'est pas un soir juste : c'est un soir que PERSONNE ne juge.
 //
+//  LA DÉFINITION DU JUGEMENT N'EST PAS ICI. Elle vit dans
+//  `messung.js#abendUrteilMessen`, à côté de `weltZaehlerMessen` qui a dérivé
+//  l'oracle, et cet instrument l'APPELLE. Ce qu'il apporte en propre : le monde
+//  du soir du banc chargé depuis l'instantané committé, la cause nommée quand
+//  les moteurs refusent de le lire, le chemin d'oracle de chaque écart, et une
+//  ligne de commande pour les 28 soirs à la fois. Une définition, deux
+//  appelants : le joueur du banc passe son monde, cette commande passe celui
+//  de l'instantané.
+//
 //  CE QUE CET INSTRUMENT AJOUTE, ET POURQUOI IL NE REMONTE AUCUN CHIFFRE.
 //  L'oracle porte DÉJÀ ce qu'il faut : les vingt-trois compteurs du monde à
 //  chacun des 28 soirs (`orakel.json#tagesJalon.tage.<jour>` pour les 21 jours,
@@ -118,13 +127,12 @@ export const instantaneDatei = (dir, tag) => join(dir, `SCHNAPPSCHUSS-BANC-${tag
  * des clefs du 26.11 restées en mémoire, et un compteur qui ne sait que compter le
  * dépôt entier (dix-sept des vingt-trois) compterait deux soirs à la fois.
  */
-export async function abendMessen(mem, tag) {
+export async function abendWeltAusMem(mem) {
   const { MEM } = await import(SPEICHER);
   for (const k of Object.keys(MEM)) delete MEM[k];
   for (const [k, v] of Object.entries(mem)) MEM[k] = v;
-  const { mondeAusSpeicher, weltZaehlerMessen } = await import(MESSUNG);
-  const W = await mondeAusSpeicher();
-  return weltZaehlerMessen(W, tag);
+  const { mondeAusSpeicher } = await import(MESSUNG);
+  return mondeAusSpeicher();
 }
 
 /** Ce que le monde du soir a de cassé AVANT qu'on le mesure, nommé plutôt que
@@ -152,31 +160,34 @@ export function weltBruch(mem) {
  * `geschlossen` ne vaut `true` qu'à vingt-trois compteurs égaux sur vingt-trois.
  */
 export async function abendUrteil({ tag, orakel, mem, quellen = {} }) {
+  const { abendUrteilMessen } = await import(MESSUNG);
   const j = jalonDesAbends(orakel, tag);
-  if (!j) return { tag, geprueft: null, gleich: null, geschlossen: null, grund: `l'oracle ne porte aucun jalon du soir pour le ${tag}`, quellen };
-  if (!mem) return { tag, pfad: j.pfad, geprueft: null, gleich: null, geschlossen: null, grund: `le banc n'a pas écrit le monde du soir du ${tag} (SCHNAPPSCHUSS-BANC-${tag}.json, zustand.mem)`, quellen };
+  if (!j) {
+    // La définition dit elle-même ce qu'est un jour sans jalon ; on ne le redit pas.
+    const u = await abendUrteilMessen(tag, orakel, { W: {} });
+    return { ...u, geprueft: null, gleich: null, geschlossen: null, ecarts: [],
+      grund: `l'oracle ne porte aucun jalon du soir pour le ${tag}`, quellen };
+  }
+  if (!mem) return { art: "orakel", tag, pfad: j.pfad, geprueft: null, gleich: null, geschlossen: null, ecarts: [],
+    grund: `le banc n'a pas écrit le monde du soir du ${tag} (SCHNAPPSCHUSS-BANC-${tag}.json, zustand.mem)`, quellen };
   const bruch = weltBruch(mem);
-  let gemessen;
-  try { gemessen = await abendMessen(mem, tag); }
+  let u;
+  try { u = await abendUrteilMessen(tag, orakel, { W: await abendWeltAusMem(mem) }); }
   catch (e) {
     // Les moteurs de l'app ont refusé de lire ce monde. L'oracle ne devine pas à
-    // leur place : le soir reste INCONNU, avec ce que les moteurs ont dit et, quand
+    // leur place : le soir reste ILLISIBLE, avec ce que les moteurs ont dit et, quand
     // on sait pourquoi, la cause nommée.
-    return { tag, pfad: j.pfad, geprueft: null, gleich: null, geschlossen: null,
+    return { art: "orakel", tag, pfad: j.pfad, geprueft: null, gleich: null, geschlossen: null, ecarts: [],
       grund: `les moteurs de l'app n'ont pas pu lire le monde du soir du ${tag} : ${e.message}${bruch ? ` — ${bruch}` : ""}`,
       ...(bruch ? { bruch } : {}), quellen };
   }
-  const soll = new Map(blaetter(j.wert));
-  const ist = new Map(blaetter(gemessen));
-  const ecarts = [];
-  let gleich = 0;
-  for (const [compteur, attendu] of soll) {
-    const obtenu = ist.has(compteur) ? ist.get(compteur) : undefined;
-    if (JSON.stringify(attendu) === JSON.stringify(obtenu)) { gleich++; continue; }
-    ecarts.push({ compteur, orakel: attendu, banc: obtenu === undefined ? null : obtenu,
-      banqueAbsente: obtenu === undefined, chemin: `orakel.json#${j.pfad}.${compteur}` });
-  }
-  return { tag, pfad: j.pfad, geprueft: soll.size, gleich, geschlossen: gleich === soll.size, ecarts, quellen };
+  // Le seul ajout de cet instrument au jugement : le CHEMIN d'oracle de chaque écart,
+  // pour qu'un geste du Drehbuch puisse le citer sans le chercher.
+  const ecarts = (u.abweichungen || []).map((a) => ({
+    compteur: a.zaehler, orakel: a.soll, banc: a.ist === undefined ? null : a.ist,
+    chemin: `orakel.json#${j.pfad}.${a.zaehler}`,
+  }));
+  return { ...u, pfad: j.pfad, ecarts, quellen };
 }
 
 /** La ligne de preuve que le banc du lot K2 écrit dans `BEWEIS-BANC-<jour>.jsonl`
@@ -190,8 +201,11 @@ export function urteilAlsBeweisZeile(u) {
     geprueft: u.geprueft, gleich: u.gleich, geschlossen: u.geschlossen,
     ...(u.pfad ? { orakelPfad: `orakel.json#${u.pfad}` } : {}),
     ...(u.grund ? { grund: u.grund } : {}),
-    ...(u.ecarts && u.ecarts.length ? { ecarts: u.ecarts } : {}),
-    richter: "orakel-soir.mjs",
+    // `abweichungen` est la forme de `messung.js#abendUrteilMessen` : la ligne écrite
+    // ne porte QUE celle-là, pour qu'un relecteur n'ait jamais deux listes d'écarts
+    // du même soir sous les yeux. Les chemins d'oracle restent à l'affichage.
+    ...(u.abweichungen && u.abweichungen.length ? { abweichungen: u.abweichungen } : {}),
+    richter: "orakel-soir.mjs → messung.js#abendUrteilMessen",
   };
 }
 

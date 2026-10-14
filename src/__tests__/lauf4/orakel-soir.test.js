@@ -20,6 +20,10 @@
 //     (`istOrakelZeile` l. 301 : `art === "orakel"` ; `orakelNorm` l. 307 :
 //     `geprueft` et `gleich` numériques) — sans quoi le §9 du bilan
 //     continuerait de compter autre chose que ce verdict-ci ;
+//   · que le jugement soit bien celui de `messung.js#abendUrteilMessen` et non
+//     une seconde définition : les mêmes `geprueft`, `gleich` et `geschlossen`
+//     sur le même monde (essai ⑩). Deux définitions du même soir finiraient par
+//     se contredire, et c'est précisément ce que la maison interdit ;
 //   · que le monde cassé des quatre premiers soirs soit NOMMÉ (index de
 //     semaines incomplet, `src/lib/geld.js:183`) et non avalé.
 // ============================================================
@@ -30,6 +34,7 @@ import {
   abendUrteil, urteilAlsBeweisZeile, instantaneDatei, soirsLaufen,
   ORAKEL_STANDARD, LAUF4_DIR,
 } from "../../../scripts/v10/lauf4/orakel-soir.mjs";
+import { abendUrteilMessen } from "../vt2609/welt/messung.js";
 
 const ORAKEL = JSON.parse(readFileSync(ORAKEL_STANDARD, "utf8"));
 const SOIRS = soirsDesOrakels(ORAKEL);
@@ -135,6 +140,19 @@ describe("LAUF 4 · l'oracle du soir (K3)", () => {
     const inconnu = urteilAlsBeweisZeile(await abendUrteil({ tag: "2026-12-10", orakel: ORAKEL, mem: null }));
     expect(inconnu.geprueft).toBeNull();
     expect(inconnu.grund).toBeTruthy();
+  });
+
+  it("⑩ le jugement est celui de messung.js, pas une seconde définition", async () => {
+    const mem = memDe("2026-11-30");
+    const { abendWeltAusMem } = await import("../../../scripts/v10/lauf4/orakel-soir.mjs");
+    const direct = await abendUrteilMessen("2026-11-30", ORAKEL, { W: await abendWeltAusMem(mem) });
+    const parInstrument = await abendUrteil({ tag: "2026-11-30", orakel: ORAKEL, mem });
+    expect(parInstrument.geprueft).toBe(direct.geprueft);
+    expect(parInstrument.gleich).toBe(direct.gleich);
+    expect(parInstrument.geschlossen).toBe(direct.geschlossen);
+    expect(parInstrument.abweichungen).toEqual(direct.abweichungen);
+    // Et le seul ajout de l'instrument : le chemin d'oracle de chaque écart.
+    expect(parInstrument.ecarts.length).toBe(direct.abweichungen.length);
   });
 
   it("⑨ l'instrument juge les soirs demandés et compte ce qu'il a jugé", async () => {

@@ -53,18 +53,26 @@ Rien ne comparait les deux. Livré :
    n'importe quel magasin. `mondeJusqua` l'appelle : **une définition, deux appelants**,
    jamais un second jeu de lecteurs. Le banc maître du monde reste vert (43 essais,
    `vt2609-welt.test.js`, sortie 0).
-2. **`scripts/v10/lauf4/orakel-soir.mjs` — le juge du soir.** Il charge `zustand.mem`
-   dans le magasin, mesure avec `mondeAusSpeicher()` + `weltZaehlerMessen()` — LES
-   MÊMES lecteurs qui ont dérivé l'oracle — et rend, par soir :
+2. **`scripts/v10/lauf4/orakel-soir.mjs` — la commande du soir.** Elle charge
+   `zustand.mem` dans le magasin, construit le monde par `mondeAusSpeicher()` et
+   DÉLÈGUE le jugement à `messung.js#abendUrteilMessen` — la définition écrite par
+   l'autre fenêtre K3, à côté de `weltZaehlerMessen` qui a dérivé l'oracle. **Une
+   définition, deux appelants** : le joueur du banc passera son monde, cette commande
+   passe celui de l'instantané committé. Ce qui lui est propre : le chargement de
+   l'instantané, la cause nommée quand les moteurs refusent de lire ce monde, le chemin
+   d'oracle de chaque écart, et les 28 soirs en une commande. Elle rend, par soir :
    `{ tag, geprueft: 23, gleich, geschlossen, ecarts: [{ compteur, orakel, banc, chemin }] }`.
    Un soir n'est fermé qu'à 23 sur 23. Une source absente rend `null` et son motif,
    jamais un zéro ni un « fermé ».
-3. **`src/__tests__/lauf4/orakel-soir.test.js` — son banc,** 9 essais, sortie 0 ; il MORD
+3. **`src/__tests__/lauf4/orakel-soir.test.js` — son banc,** 10 essais, sortie 0 ; il MORD
    (verdict forcé à « fermé » : 2 essais rouges). Il vérifie sur les sources réelles que
    les 28 soirs ont un jalon, que les chemins rendus existent dans `orakel.json`, que
    `gleich + ecarts = 23`, et que la ligne de preuve est celle que `bilan.mjs` lit déjà.
 
-**UNE SEULE AUTORITÉ, et il reste un geste à K2.** Le verdict sort dans la forme que
+**UNE SEULE AUTORITÉ, et il reste un geste à K2.** (L'essai ⑩ de mon banc mesure la
+délégation : mêmes `geprueft`, `gleich`, `geschlossen` et mêmes écarts que
+`abendUrteilMessen` sur le même monde, sans quoi deux définitions du même soir
+finiraient par se contredire.) Le verdict sort dans la forme que
 `bilan.mjs` lit EN PREMIER (`istOrakelZeile` l. 301 : `art: "orakel"` ; `orakelNorm`
 l. 307 : `geprueft` et `gleich`). Il suffit que le joueur du banc écrive cette ligne
 dans `BEWEIS-BANC-<jour>.jsonl` au soir de chaque journée

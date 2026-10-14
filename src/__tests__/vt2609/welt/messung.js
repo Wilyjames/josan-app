@@ -765,6 +765,48 @@ export async function tagesJalonMessen() {
   return out;
 }
 
+/** 14.10.2026 · LAUF 4 (K3) — LE JUGEMENT D'UN SOIR, et ce qu'il faut pour qu'un soir se ferme.
+ *
+ *  Le §2 du concept porte « Oracle : 3 soirs fermés sur 28 », à mener à 28 sur 28, et la mesure a
+ *  montré que 21 des 28 soirs ne sont pas FAUX mais MUETS : `bilan.mjs` ne rend ni fermé ni ouvert
+ *  (`geschlossen: null`) quand aucun geste du jour ne cite l'oracle, et seuls sept jours du
+ *  Drehbuch en citent un. La matière du soir, elle, existe pour les 28 jours — les compteurs du
+ *  jalon quotidien et ceux des jours d'hiver.
+ *
+ *  Cette fonction est le chaînon qui manque, et elle est écrite pour être appelée PAR LE JOUEUR DU
+ *  BANC : à la fin d'un jour joué, elle confronte les compteurs du monde TEL QU'IL EST au jalon que
+ *  l'oracle porte pour ce jour, et rend la ligne que `orakelNorm` de `bilan.mjs` lit déjà
+ *  (`art: "orakel"`, `geprueft`, `gleich`, `geschlossen`). Un soir se ferme alors sur l'ORACLE DU
+ *  SOIR, et non sur ce qu'un geste cite par hasard.
+ *
+ *  LA DÉFINITION DES COMPTEURS N'EST PAS REDITE : `weltZaehlerMessen` est la même pour les quatre
+ *  jalons, pour la table quotidienne et pour ce jugement, et elle lit les dépôts, donc elle mesure
+ *  le monde du banc quand c'est le banc qui l'appelle. Sans `W`, elle rejoue le monde du sol jusqu'à
+ *  ce jour : le jugement rend alors 23 sur 23, ce qui garde la FONCTION et n'affirme rien du banc.
+ *
+ *  `abweichungen` nomme chaque compteur en désaccord, avec le soll et l'ist : un soir ouvert doit
+ *  dire POURQUOI, sinon il n'est pas corrigible.
+ */
+export async function abendUrteilMessen(tag, orakel, { W = null } = {}) {
+  const soll = (orakel && orakel.tagesJalon && orakel.tagesJalon.tage && orakel.tagesJalon.tage[tag])
+    || (orakel && orakel.winterJalon && orakel.winterJalon.tage && orakel.winterJalon.tage[tag])
+    || null;
+  if (!soll) return { art: "orakel", tag, geprueft: 0, gleich: 0, geschlossen: null,
+    grund: "l'oracle ne porte aucun jalon pour ce jour", abweichungen: [] };
+  const welt = W || await mondeJusqua(tag);
+  const ist = await weltZaehlerMessen(welt, tag);
+  const plat = (x, p = "") => Object.entries(x).flatMap(([k, v]) =>
+    (v && typeof v === "object" && !Array.isArray(v)) ? plat(v, `${p}${k}.`) : [[`${p}${k}`, v]]);
+  const S = Object.fromEntries(plat(soll)), I = Object.fromEntries(plat(ist));
+  const schluessel = Object.keys(S);
+  const abweichungen = schluessel
+    .filter((k) => String(S[k]) !== String(I[k]))
+    .map((k) => ({ zaehler: k, soll: S[k], ist: I[k] === undefined ? null : I[k] }));
+  return { art: "orakel", tag,
+    geprueft: schluessel.length, gleich: schluessel.length - abweichungen.length,
+    geschlossen: abweichungen.length === 0, abweichungen };
+}
+
 /** 13.10.2026 · LAUF 4 — LES COMPTEURS JOUR PAR JOUR DES SCHULUNGEN ET DES BÜROTAGE (étage 1 de
  *  l'ordre du 13.10). L'oracle portait leurs TOTAUX au dernier jour (19 et 34) et ne disait pas ce
  *  que l'écran doit montrer AU JOUR où chacun tombe. Un compteur juste en fin de fenêtre peut être
