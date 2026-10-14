@@ -35,3 +35,18 @@ Reste à ma main : **19 fichiers, 33 endroits**.
 |---|---|
 | 14.10, ouverture | OUVERT — paquet remesuré (21/36/1368/139), page posée, pose commencée. |
 | 14.10, pose 1 | RENDU `FuhrparkBereich.jsx` — 8 endroits, 39 noms (28 gestes + 11 racines d'écran), 275 citations. eslint 0, `src/modules/fuhrpark` 0 (595 essais), les 6 bancs qui lisent le texte du fichier 0 (167 essais). Reste : 18 fichiers, 25 endroits. |
+| 14.10, pose 2 | RENDU `MaChatSchichten.jsx`, `DispoChatFaeden.jsx`, `MaSonstigeAntraege.jsx`, `FgProbleme.jsx` — 4 endroits, 9 noms, 325 citations. eslint 0 ; chat+antraege+fahrgemeinschaft 0 (1 262 essais) ; les 9 bancs hors module 0. |
+| 14.10, pose 3 | RENDU `LnManagementView.jsx` — 2 endroits, 18 noms, 141 citations. eslint 0 ; `src/modules/ln` 0 (985 essais) ; les 10 bancs hors module 0. Reste : 14 fichiers, 15 endroits. |
+
+## BLOQUÉ — une question, exacte
+
+**`src/modules/ln/components/SakraKanal.jsx` n'est dans AUCUN des trois paquets. À qui ?**
+
+Les deux fiches du Sakra-Kanal (`teamleiter-sakra-kanal`, 18 cit. ; `lnb-sakra-kanal`,
+12 cit.) sont rangées par l'extraction sous l'endroit
+`LnManagementView.jsx # LnManagementView / Sakra-Kanal` — mon paquet. J'y ai posé la
+RACINE du fil (sous le nom du rôle qui le lit, voir `RAPPORTS/ANC3.md`). Mais « la ligne
+d'un message », « son état lu / non lu » et « l'annonce épinglée », que les deux fiches
+nomment aussi, sont rendues par `SakraKanal.jsx` — un fichier qui n'apparaît ni dans la
+liste d'ANC1, ni dans celle d'ANC2, ni dans la mienne au §④. Je n'écris pas un fichier
+hors paquet. **Me l'attribues-tu, ou va-t-il à un autre lot ?**

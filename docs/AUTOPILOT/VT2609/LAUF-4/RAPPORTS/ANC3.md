@@ -147,3 +147,54 @@ TZ=Europe/Berlin npx vitest run src/__tests__/lauf4/banc-spielen.test.js
 
 ⚠ `banc-spielen.test.js` EXIGE `TZ=Europe/Berlin` (il refuse un décalage de 0 min) :
 sans la variable il sort 1 sans rien jouer. Ce n'est pas un rouge de pose.
+
+## `src/modules/ln/components/LnManagementView.jsx` — 2 endroits, 18 noms, 141 citations
+
+| ancre posée | cit. | lots | où |
+|---|---|---|---|
+| `lnb-ln-anfordern` | 11 | KONTROLLE, V3 | le bouton « Erneut erinnern / LN anfordern », posé aux DEUX panneaux de box où il est rendu (« aucun LN déposé » et « proposition de période ») — ils s'excluent sur `boxHatUpload(box)`. `data-id={box.key}`. |
+| `lnb-box-akzeptieren` | 10 | KONTROLLE, V3 | « ✓ Vorschlag akzeptieren », `data-id={box.key}`. |
+| `lnb-klaerung-reponse-cloture` | 10 | KONTROLLE, V3 | la rangée « Finale Entscheidung … » + « Abschließen », ET le bouton « ↩ Korrigieren » qui rouvre la décision. Pour un même fil `k`, un seul des deux est rendu (`beantwortet` / `abgeschlossen`), donc `data-id={k.id}` suffit à les distinguer. |
+| `lnb-ablehnen` | 8 | KONTROLLE | le bouton « ✕ Ablehnen » de la carte de prüfung, `data-id={e.key}`. |
+| `lnb-akzeptanz-zurueck` | 8 | KONTROLLE | « ↩ Entscheidung zurücknehmen », `data-id={e.key}`. |
+| `lnb-box-manuell` | 8 | KONTROLLE, V3 | « 🗓 Manuell zuordnen », `data-id={box.key}`. |
+| `lnb-box-zuordnung-aufheben` | 8 | KONTROLLE | « ↩ Zeitraum-Zuordnung aufheben », `data-id={box.key}`. |
+| `lnb-klaerung-fragen` | 8 | KONTROLLE, V3 | « ❓ Einsatzleitung fragen », `data-id={e.key}`. |
+| `lnb-ln-hochladen` | 8 | KONTROLLE, V3 | « 🗂 LN selbst hochladen », aux DEUX panneaux, `data-id={box.key}`. |
+| `lnb-als-erhalten` | 7 | KONTROLLE | « 📱 per WhatsApp erhalten ✓ », `data-id={e.key}`. |
+| `lnb-box-neu-zuordnen` | 7 | KONTROLLE | « ↔ Neu zuordnen » de la carte de prüfung (le panneau « Verschieben » qu'il ouvre est à la l.685, comme la fiche le dit), `data-id={e.key}`. |
+| `lnb-zeitraum-multi` | 7 | KONTROLLE | « 🗓 Zeitraum auf alle Baustellen », `data-id={box.key}`. |
+| `lnb-sakra-anschreiben` | 5 | KONTROLLE | « 📨 Team anschreiben / Sakra anschreiben » de la carte de prüfung, `data-id={e.key}`. |
+| `ln` (racine) | 4 | V3 (`hoch474-ln`) | la racine de l'écran, `<div className="ln-mgmt">`. |
+| `lnb-ouvrir-avant-decider` | 1 | V3 | le bouton d'ouverture d'un Nachweis — l'app connaissait la règle (« zuerst öffnen », dans l'infobulle du bouton voisin ancré) sans nommer le geste qui la satisfait. `data-id={d.fileId || e.key}`. |
+| `lnb-sakra-qualitaet` | 1 | V3 | la ligne d'un Sakra dans « SAKRA-QUALITÄT — ABLEHNQUOTE », où le taux se lit. `data-id={s.name}`. |
+| `teamleiter-sakra-kanal` / `lnb-sakra-kanal` | 18 + 12 | K7, KONTROLLE, V3 | **le même fil, sous le nom du rôle qui le regarde.** Un élément ne porte qu'un `data-anker`, et le Drehbuch donne deux noms à ce fil selon son lecteur ; c'est donc le rôle qui tranche : `drole === "teamleiter"` → `teamleiter-sakra-kanal`, sinon `lnb-sakra-kanal`. Deux littéraux dans l'expression (forme de `TutorialStart.jsx`), jamais une concaténation. L'enveloppe est en `display:contents` (`FIL_WURZEL`) : aucune boîte produite. |
+
+### ⚠ Ce qui reste à trancher sur cet endroit
+
+Les deux fiches du Sakra-Kanal nomment aussi « la ligne d'un message », « son état lu /
+non lu » et « l'annonce épinglée ». Ces éléments ne sont PAS rendus par
+`LnManagementView.jsx` : ils le sont par `src/modules/ln/components/SakraKanal.jsx`, un
+fichier qu'AUCUN des trois paquets ne porte (il n'apparaît ni dans ANC1, ni dans ANC2, ni
+dans ANC3 au §④). Je n'y écris donc pas. Depuis la racine du fil que je pose, le lecteur
+atteint les lignes en descendant ; nommer la ligne elle-même demande une attribution.
+**Question portée dans `TABLEAU/ANC3.md`.**
+
+### Les bancs, au code de sortie nu
+
+```
+npx eslint src/modules/ln/components/LnManagementView.jsx            EXIT=0
+TZ=Europe/Berlin npx vitest run src/modules/ln     EXIT=0  62 fichiers, 985 essais
+```
+
+Les 10 bancs hors module qui lisent le TEXTE de ce fichier (dont
+`lauf4/deckung-rot-pforten` et les deux `zeitbefund` qui comptent ses portes) :
+
+```
+TZ=Europe/Berlin npx vitest run i2-das-kabel-in-app-jsx-e3-f1-w7
+  · lauf4/deckung-rot-pforten · wortlaut-270-revue-entscheidungen
+  · n286-der-dritte-schirm · wortlaut-516-ln-aus-echten-daten
+  · agenten-responsive-planung · n337-das-woerterbuch
+  · c5-die-kette-der-integration · z4-alte-federn · z311-die-tuer-sagt-wo
+                                                   EXIT=0  196 essais
+```

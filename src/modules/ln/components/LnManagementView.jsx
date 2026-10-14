@@ -107,6 +107,11 @@ function ContactActions({ tel, mail }) {
   </span>);
 }
 
+// 14.10.2026, ANC3 — l'enveloppe qui nomme un fil sans produire de boîte :
+//  `display:contents` est déjà la graphie de la maison pour cela (`.jt-tor`,
+//  styles.js:20207). Le document gagne un nom, la mise en page ne bouge pas.
+const FIL_WURZEL = { display: "contents" };
+
 export default function LnManagementView(props) {
   const { data, week, wi, updateWeek, lnState = {}, setLnState, msgs, setMsgs, toast,
     akteur = "LN-Management", klassisch, rechnreg = null, drole, lnZiel = null,
@@ -547,7 +552,7 @@ export default function LnManagementView(props) {
         {e.fileId &&
           <div className="ln-card-z">
             {dateienVon(e).map((d, di) =>
-              <button key={d.fileId || di} className="linkbtn" onClick={() => oeffnen(e, d)}>
+              <button key={d.fileId || di} className="linkbtn" data-anker="lnb-ouvrir-avant-decider" data-id={d.fileId || e.key} onClick={() => oeffnen(e, d)}>
                 {geoeffnet.current.has(d.fileId) ? "✓" : "📎"} {d.fname || tt("Nachweis ansehen")}</button>)}
             {mussOeffnen(e) && <span className="fns" style={{ color: C.amber }}>
               · {dateienVon(e).length > 1
@@ -565,9 +570,9 @@ export default function LnManagementView(props) {
               title={mussOeffnen(e) ? tt("zuerst öffnen") : ""} data-anker="ln.ln-management.akzeptieren" data-ln-management-key={e.key}
               onClick={() => akzeptieren(e)}>✓ {tt("Akzeptieren")}</button>
             <button className="btn-mini red" disabled={mussOeffnen(e)}
-              title={mussOeffnen(e) ? tt("zuerst öffnen") : ""}
+              title={mussOeffnen(e) ? tt("zuerst öffnen") : ""} data-anker="lnb-ablehnen" data-id={e.key}
               onClick={() => ablehnenStart(e)}>✕ {tt("Ablehnen")}</button>
-            <button className="linkbtn" onClick={() => zuordnenStart(e)}>↔ {tt("Neu zuordnen")}</button>
+            <button className="linkbtn" data-anker="lnb-box-neu-zuordnen" data-id={e.key} onClick={() => zuordnenStart(e)}>↔ {tt("Neu zuordnen")}</button>
             <button className="linkbtn del" onClick={() => dateiLoeschenFragen(e)} data-anker="ln.ln-management.datei-loeschen" data-ln-management-key={e.key}>🗑 {tt("Datei löschen")}</button>
           </>}
           {e.needsLn && e.lnStatus !== "eingereicht" && <>
@@ -575,11 +580,12 @@ export default function LnManagementView(props) {
                 pour rien et l envoi rend « Kein Mitarbeiter gefunden ». */}
             <button className="btn-mini" disabled={!zz.ziele.length}
               title={zz.ziele.length ? empfLabel : tt("Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.")}
+              data-anker="lnb-sakra-anschreiben" data-id={e.key}
               onClick={() => schreibenStart(e)}>📨 {zz.anTeam ? tt("Team anschreiben") : tt("Sakra anschreiben")}</button>
             {!zz.ziele.length &&
               <span className="fns" style={{ color: C.red, fontWeight: 700 }}>
                 ⚠ {tt("Niemand ist für diese Baustelle eingeplant — es kann niemand angeschrieben werden.")}</span>}
-            <button className="linkbtn" style={{ color: C.green }} onClick={() => mgmt.alsErhalten(e)}>📱 {tt("per WhatsApp erhalten ✓")}</button>
+            <button className="linkbtn" style={{ color: C.green }} data-anker="lnb-als-erhalten" data-id={e.key} onClick={() => mgmt.alsErhalten(e)}>📱 {tt("per WhatsApp erhalten ✓")}</button>
           </>}
           {/* ============================================================
               04.09.2026 — UN LN ACCEPTÉ REDEVIENT EXAMINABLE.
@@ -596,7 +602,7 @@ export default function LnManagementView(props) {
               ailleurs l'acceptation se défait là où elle a été posée (la box :
               « ↩ Zeitraum-Zuordnung aufheben »). */}
           {e.lnStatus === "akzeptiert" && darfEntscheidungZurueck && zurueckZiel !== e.key && lnRecAkzeptiert(e.rec) &&
-            <button className="linkbtn" onClick={() => { setZurueckZiel(e.key); setZurueckGrund(""); }}>
+            <button className="linkbtn" data-anker="lnb-akzeptanz-zurueck" data-id={e.key} onClick={() => { setZurueckZiel(e.key); setZurueckGrund(""); }}>
               ↩ {tt("Entscheidung zurücknehmen")}</button>}
           {/* ============================================================
               04.09.2026 — S77 : LA BAUSTELLE A DISPARU, PAS LE NACHWEIS.
@@ -613,6 +619,7 @@ export default function LnManagementView(props) {
           {e.needsRe &&
             <button className="linkbtn" style={{ color: C.green }} onClick={() => mgmt.reSetzen(e, true)}>€ {tt("RE setzen ✓")}</button>}
           <button className="linkbtn" title={tt("Frage an die Einsatzleitung — Antwort und Entscheidung bleiben an dieser Schicht")}
+            data-anker="lnb-klaerung-fragen" data-id={e.key}
             onClick={() => { setKlaerZiel(klaerZiel === e.key ? null : e.key); setKlaerTxt(""); }}>❓ {tt("Einsatzleitung fragen")}</button>
         </div>
 
@@ -708,7 +715,7 @@ export default function LnManagementView(props) {
                     Le rôle habilité peut désormais la corriger, ici même. */}
                 {(k.status === "beantwortet"
                   || (k.status === "abgeschlossen" && darfEntscheidungZurueck && korrKlaer === k.id)) &&
-                  <div className="rowbtns no-print" style={{ marginTop: 4 }}>
+                  <div className="rowbtns no-print" style={{ marginTop: 4 }} data-anker="lnb-klaerung-reponse-cloture" data-id={k.id}>
                     <input className="inp w-text" placeholder={tt("Finale Entscheidung …")}
                       value={entschTxt} onChange={(ev) => setEntschTxt(ev.target.value)} />
                     <button className="btn-mini" onClick={async () => {
@@ -724,7 +731,7 @@ export default function LnManagementView(props) {
                       <button className="linkbtn" onClick={() => setKorrKlaer(null)}>{tt("Abbrechen")}</button>}
                   </div>}
                 {k.status === "abgeschlossen" && darfEntscheidungZurueck && korrKlaer !== k.id &&
-                  <button className="linkbtn no-print" onClick={() => { setKorrKlaer(k.id); setEntschTxt(k.entscheidung || ""); }}>
+                  <button className="linkbtn no-print" data-anker="lnb-klaerung-reponse-cloture" data-id={k.id} onClick={() => { setKorrKlaer(k.id); setEntschTxt(k.entscheidung || ""); }}>
                     ↩ {tt("Korrigieren")}</button>}
                 {k.status === "offen" && <span className="wchip amber">{tt("wartet auf die Einsatzleitung")}</span>}
               </div>))}
@@ -867,9 +874,9 @@ export default function LnManagementView(props) {
                   le Sakra-Kanal ne suffit pas »). Un simple message se perd
                   dans un fil ; l'Anfrage, elle, se relance, se voit dans les
                   Anträge du Mitarbeiter, et se referme seule au dépôt. */}
-              <button className="btn-mini" onClick={() => mgmt.lnAnfordern(box)}>
+              <button className="btn-mini" data-anker="lnb-ln-anfordern" data-id={box.key} onClick={() => mgmt.lnAnfordern(box)}>
                 📨 {offeneAnfrage(box) ? tt("Erneut erinnern") : tt("LN anfordern")}</button>
-              <button className="linkbtn" onClick={() => lnUploadStart(box)}>🗂 {tt("LN selbst hochladen")}</button>
+              <button className="linkbtn" data-anker="lnb-ln-hochladen" data-id={box.key} onClick={() => lnUploadStart(box)}>🗂 {tt("LN selbst hochladen")}</button>
             </div>
           </div>}
         {box.needsLn && boxHatUpload(box) &&
@@ -877,14 +884,14 @@ export default function LnManagementView(props) {
             <div className="ln-panel-t">🗓 {tt("Vorschlag Leistungszeitraum")}: <b>{zr}</b>{!einTag ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</div>
             <div className="fns">{tt("Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren, Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE Baustellen der Periode anwenden.")}</div>
             <div className="rowbtns no-print">
-              <button className="btn-mini green" onClick={() => mgmt.boxAkzeptieren(box)}>✓ {tt("Vorschlag akzeptieren")}</button>
-              <button className="btn-mini" onClick={() => zeitraumManuellStart(box)}>🗓 {tt("Manuell zuordnen")}</button>
-              <button className="btn-mini" onClick={() => alleStart(box)}>🗓 {tt("Zeitraum auf alle Baustellen")}</button>
+              <button className="btn-mini green" data-anker="lnb-box-akzeptieren" data-id={box.key} onClick={() => mgmt.boxAkzeptieren(box)}>✓ {tt("Vorschlag akzeptieren")}</button>
+              <button className="btn-mini" data-anker="lnb-box-manuell" data-id={box.key} onClick={() => zeitraumManuellStart(box)}>🗓 {tt("Manuell zuordnen")}</button>
+              <button className="btn-mini" data-anker="lnb-zeitraum-multi" data-id={box.key} onClick={() => alleStart(box)}>🗓 {tt("Zeitraum auf alle Baustellen")}</button>
               <button className="btn-mini" onClick={() => anrStart(box)}>🔑 {tt("Nach A-Nummer")}</button>
-              <button className="linkbtn" onClick={() => lnUploadStart(box)}>🗂 {tt("LN selbst hochladen")}</button>
+              <button className="linkbtn" data-anker="lnb-ln-hochladen" data-id={box.key} onClick={() => lnUploadStart(box)}>🗂 {tt("LN selbst hochladen")}</button>
               {/* Wortlaut 24.07 (14) : depuis la BOX, trois voies —
                   réclamer · piocher dans le Datencenter · déposer soi-même. */}
-              <button className="btn-mini" onClick={() => mgmt.lnAnfordern(box)}>
+              <button className="btn-mini" data-anker="lnb-ln-anfordern" data-id={box.key} onClick={() => mgmt.lnAnfordern(box)}>
                 📨 {offeneAnfrage(box) ? tt("Erneut erinnern") : tt("LN anfordern")}</button>
               <button className="btn-mini" onClick={() => setDcBox(box)}>
                 🗄 {tt("Aus Datencenter zuordnen")}</button>
@@ -1012,7 +1019,7 @@ export default function LnManagementView(props) {
                 clos refusé (la porte le dit, l'écran l'affiche).
                 ============================================================ */}
             {box.bestaetigt && darfEntscheidungZurueck && zrZurueckZiel !== box.key &&
-              <button className="linkbtn" onClick={() => { setZrZurueckZiel(box.key); setZrZurueckGrund(""); }}>
+              <button className="linkbtn" data-anker="lnb-box-zuordnung-aufheben" data-id={box.key} onClick={() => { setZrZurueckZiel(box.key); setZrZurueckGrund(""); }}>
                 ↩ {tt("Zeitraum-Zuordnung aufheben")}</button>}
           </div>}
 
@@ -1061,7 +1068,7 @@ export default function LnManagementView(props) {
   };
 
   return (
-    <div className="ln-mgmt">
+    <div className="ln-mgmt" data-anker="ln">
       {/* Input caché — upload direct d'un LN par le LN-Manager (source c, §92) */}
       <input ref={fileInput} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={onFilePicked} />
 
@@ -1305,8 +1312,23 @@ export default function LnManagementView(props) {
           darfFreigeben={darfEntscheidungZurueck} />}
 
       {/* ---------- Canal groupe Sakras (Wortlaut §14) ---------- */}
+      {/* 14.10.2026, ANC3 — LE FIL DU SAKRA-KANAL PORTE LE NOM DE SON LECTEUR.
+          Deux lecteurs lisent ce même fil, et le Drehbuch leur donne DEUX noms :
+          le Teamleiter lit `teamleiter-sakra-kanal` (18 citations), le
+          LN-Manager `lnb-sakra-kanal` (12). Un élément ne porte qu'un
+          `data-anker` : c'est donc le RÔLE qui tranche, ce qui est exactement ce
+          que les deux fiches décrivent — le même fil, sous le nom du rôle qui le
+          regarde. Deux littéraux dans l'expression (la forme de
+          `TutorialStart.jsx`), jamais une concaténation.
+          ⚠ CE QUI N'EST PAS POSÉ ICI : « la ligne d'un message » et « l'annonce
+          épinglée » que les deux fiches nomment aussi sont rendues par
+          `src/modules/ln/components/SakraKanal.jsx` — un fichier qu'AUCUN des
+          trois paquets ne porte. Question à la coordinatrice (TABLEAU/ANC3.md).
+          Depuis cette racine, le lecteur atteint les lignes en descendant. */}
       {seg === "kanal" &&
-        <SakraKanal data={data} mich={mich} toast={toast} />}
+        <div data-anker={(drole || "lnb") === "teamleiter" ? "teamleiter-sakra-kanal" : "lnb-sakra-kanal"} style={FIL_WURZEL}>
+          <SakraKanal data={data} mich={mich} toast={toast} />
+        </div>}
 
       {/* ---------- Qualité par Sakra ---------- */}
       {seg === "qualitaet" &&
@@ -1322,7 +1344,7 @@ export default function LnManagementView(props) {
                 <tbody>{qualitaet.map((s) => {
                   const q = Math.round(s.ablehnQuote * 100);
                   const c = q >= 30 ? C.red : q >= 15 ? C.amber : C.green;
-                  return (<tr key={s.name}>
+                  return (<tr key={s.name} data-anker="lnb-sakra-qualitaet" data-id={s.name}>
                     <td className="b" data-l={tt("Sakra")}>{s.name}</td>
                     <td className="r mono" data-l={tt("LN gesamt")}>{s.gesamt}</td>
                     <td className="r mono" data-l={tt("akzeptiert")}>{s.akzeptiert}</td>
