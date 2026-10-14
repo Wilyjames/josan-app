@@ -1,0 +1,24 @@
+{
+  "familie": "tor-verwaltungRepository-schulungLoeschen",
+  "schirm": "schulungen",
+  "braucht": [
+    "id",
+    "grund"
+  ],
+  "toren": [
+    "verwaltungRepository.schulungLoeschen"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-anker=\"verwaltung.schulung-loeschen\"][data-id=\"${eingabe.id}\"]"
+    },
+    {
+      "fuelle": ".frage-box .frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "PORTE DÉBLOQUÉE PAR LA FENÊTRE D'ANCRES, et trouvée en vérifiant une remarque de la coordination plutôt qu'en la croyant. Son registre disait (iv) sur DEUX manques : « lignes sans id (`VerwaltungBereich.jsx:1504`), 🗑 sans ancre (l.1520) ». **LES DEUX SONT COMBLÉS** et je les ai relus un par un sur `201fc8557` : la rangée porte `data-anker=\"verwaltung.schulung\" data-id={s.id}` (l.1504) et le 🗑 porte `data-anker=\"verwaltung.schulung-loeschen\" data-id={s.id}` (l.1520, second bouton de la cellule, après `verwaltung.schulung-bearbeiten`). C'est le schéma K16 exactement : l'ancre nomme le GESTE, `data-id` porte l'IDENTITÉ à côté. Je vise les deux ensemble, jamais « le premier 🗑 visible » — les deux boutons vivent dans la MÊME cellule et viser la rangée aurait pu ouvrir l'édition au lieu de supprimer. `eingabe.id` est une VALEUR RÉELLE (« vt2609-up-m02-2026-12-01 »), pas une phrase de remplacement : rien n'est attendu de K4 ici. La boîte : `frage({ eingabe: { label: \"Grund (Pflicht)\", pflicht: true, mehrzeilig: true } })` (l.1395-1399) — le motif est OBLIGATOIRE et le gabarit le remplit AVANT `bestaetige`, conformément à l'audit du 14.10 (`bestaetigen()` ne remplit jamais le motif). LES REFUS : `ohne-grund` porte `grund: \"\"` — une chaîne vide n'est pas une absence, le geste est donc joué, et l'OK reste ÉTEINT sur `pflicht: true` : le refus est PROUVÉ PAR L'ÉCRAN, pas par la porte. `monat-zu` (03.12 sur une Schulung de novembre) et `recht-entzogen` sont portés par la porte. `qm|falscher-akteur` est lui aussi un REFUS VRAI DE LA PORTE, et je l'ai vérifié au lieu de le supposer : la cellule d'action `<td className=\"no-print\">` (l.1520) ne porte AUCUNE garde de rôle — `SchulungenTab` reçoit bien `rolle` et `darfRueckweg` (l.1360) mais ne s'en sert pas pour rendre ces deux boutons. Le 🗑 est donc rendu pour `qm`, le clic atteint la porte, et c'est elle qui refuse sur l'acteur. Ce n'est PAS la classe WRONG ACTOR des `RueckwegKnopf`, où le bouton n'est pas rendu du tout."
+}
