@@ -122,10 +122,16 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       if (g.kontrollen.includes("GOOD ACTOR")) expect(g.erwartet.ergebnis, g.id).toBe("ok");
     }
     // les seuls gestes sans contrôle sont le retrait et la remise du droit dans la Rechte-Matrix,
-    // et l'essai d'écran des portes destructrices rejoué en séance finale (le banc a déjà prouvé
-    // ses contrôles au passage du jour naturel ; ce doublon ne prouve rien de nouveau)
+    // l'essai d'écran des portes destructrices rejoué en séance finale (le banc a déjà prouvé
+    // ses contrôles au passage du jour naturel ; ce doublon ne prouve rien de nouveau),
+    // et les gestes d'AMONT — un producteur posé pour qu'un objet existe avant ses
+    // consommateurs (14.10 : le projet des Nachträge, parce que les six portes `projekte`
+    // visaient un projet que rien ne semait). Un amont ne porte aucun contrôle PROPRE : il
+    // ne prouve rien, il rend jouable ce qui le suit. S'il en portait un, il doublerait la
+    // couverture du passage de sa propre porte — c'est pourquoi la liste reste NOMMÉE ici
+    // plutôt qu'ouverte à tout geste sans contrôle.
     for (const g of GESTEN.filter((x) => !x.pruefungen.length))
-      expect(g.id, g.id).toMatch(/\|master\|rechte-(entzug|rueckgabe)\||\|passage-ecran-final\|/);
+      expect(g.id, g.id).toMatch(/\|master\|rechte-(entzug|rueckgabe)\||\|passage-ecran-final\||\|projekt-nachtraege-anlegen\|/);
   });
 
   it("⑤ le mauvais acteur n'a pas le droit selon la matrice ; le droit retiré l'était à un profil qui l'avait", () => {
