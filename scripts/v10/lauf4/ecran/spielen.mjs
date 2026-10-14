@@ -102,17 +102,18 @@ const warten = (ms) => new Promise((r) => setTimeout(r, ms));
  */
 export function gesteBezeugt(geste, { schritte = null, schreibungen = null, trocken = false } = {}) {
   const g = geste || {};
-  if (trocken) return { ok: true, grund: "jeu à blanc : rien n'est touché, et son vert est ANKER_OK" };
-  if (g.tor === null || g.tor === undefined) return { ok: true, grund: "lecture : sa preuve est la valeur relue" };
-  if (g.erwartet && g.erwartet.ergebnis === "refus") return { ok: true, grund: "essai interdit : sa preuve est le refus" };
+  if (trocken) return { ok: true, art: "blanc", grund: "jeu à blanc : rien n'est touché, et son vert est ANKER_OK" };
+  if (g.tor === null || g.tor === undefined) return { ok: true, art: "lecture", grund: "lecture : sa preuve est la valeur relue" };
+  if (g.erwartet && g.erwartet.ergebnis === "refus") return { ok: true, art: "refus", grund: "essai interdit : sa preuve est le refus" };
   const pas = Array.isArray(schritte) ? schritte : [];
-  if (pas.some(schreibt)) return { ok: true, grund: "un pas a agi dans l'app" };
+  if (pas.some(schreibt)) return { ok: true, art: "pas", grund: "un pas a agi dans l'app" };
   const w = (schreibungen || []).length;
-  if (w) return { ok: true, grund: `aucun pas n'agit, mais ${w} écriture(s) mesurée(s) sur le fil : la porte part au montage` };
+  if (w) return { ok: true, art: "fil", grund: `aucun pas n'agit, mais ${w} écriture(s) mesurée(s) sur le fil : la porte part au montage` };
   const familie = (g.rezept && g.rezept.familie) || "(aucune famille nommée)";
   const arten = pas.map((x) => schrittArt(x) || "?").join("+") || "aucun pas";
   return {
     ok: false,
+    art: null,
     grund: `recette sans geste : aucun pas n'agit (${arten}) et aucune écriture n'a été mesurée sur le fil pendant ce geste`
       + ` — un PASS ici prouverait l'arrivée à l'écran, pas le geste. Le gabarit « ${familie} » doit nommer son pas qui agit ;`
       + " si sa porte part au montage (useEffect, sans bouton), l'écriture doit se VOIR, et elle ne s'est pas vue.",
@@ -626,10 +627,9 @@ export class Spieler {
 
     // LA PORTE D : avant de rendre un PASS, le joueur exige la trace mesurée
     // du geste. Un geste sans faute d'action mais sans trace n'est pas vert.
-    if (!aktionsFehler && !this.trocken) {
-      const bezeugt = gesteBezeugt(g, { schritte, schreibungen, trocken: false });
-      if (!bezeugt.ok) aktionsFehler = { ursache: "rezept", klasse: "I", grund: bezeugt.grund };
-    }
+    const bezeugt = gesteBezeugt(g, { schritte, schreibungen, trocken: this.trocken });
+    if (!aktionsFehler && !this.trocken && !bezeugt.ok)
+      aktionsFehler = { ursache: "rezept", klasse: "I", grund: bezeugt.grund };
     let statut;
     if (this.trocken) statut = aktionsFehler ? (aktionsFehler.ursache === "objekt" ? "ANKER_FEHLT" : "BLOCKED") : "ANKER_OK";
     else statut = aktionsFehler ? (aktionsFehler.statut || statutVonUrsache(aktionsFehler.ursache)) : "PASS";
@@ -638,6 +638,7 @@ export class Spieler {
       statut, grund: aktionsFehler ? aktionsFehler.grund : "", ursache: aktionsFehler ? aktionsFehler.ursache : null,
       klasse: aktionsFehler ? (aktionsFehler.klasse || klasseVon(aktionsFehler.ursache)) : null,
       lu, assertions, gelesen, verbot, schreibungen, trace, spieler: konto,
+      bezeugt: { art: bezeugt.art, grund: bezeugt.grund },
       ...this.blindErklaeren(g),
     });
   }
