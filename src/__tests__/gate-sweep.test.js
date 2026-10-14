@@ -60,8 +60,9 @@
 //  ce banc.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, existsSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
+import { tmpdir } from "node:os";
 import { repositoriesVon, nacktAlle } from "../../scripts/v10/gardes/g8-bildschirm-je-tuer.mjs";
 import {
   SRC, KONTROLLEN, GRUENDE, RUECKWEG_WORT, KRITERIEN, balayen, zaehle,
@@ -70,6 +71,7 @@ import {
 import {
   beweiseLaden, spaltenFuerTore, gruenMitBeweis, SPALTEN_GATE, SEITEN, STAENDE, OFFEN, PASS, FAIL, BLOCKED, herkunftVon,
   LAUF4_DIR, BEWEIS_ORDNER, DATEI_MUSTER,
+  beweisTraegtSeinGeste, beweisZeilen, beweisZeilenLesungen, beweisZeilenCacheLeeren, idDerZeile,
 } from "../../scripts/v10/lauf4/register-spalten.mjs";
 
 const ZIEL = join(SRC, "diagnose", "gate-sweep.json");
@@ -326,11 +328,6 @@ describe("GATE SWEEP · ce que la maison montre", () => {
 // ------------------------------------------------------------
 //  ④ WORTLAUT 541 — LES COLONNES BANC ET ÉCRAN, À CÔTÉ DU CODE.
 // ------------------------------------------------------------
-/** L'id du geste que porte une ligne de preuve, ou null si la ligne n'en porte pas. */
-function idDerZeile(zeile) {
-  try { return JSON.parse(zeile).id; } catch { return null; }
-}
-
 describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", () => {
   it("chaque contrôle de chaque porte porte ses trois colonnes, chacune dans un état connu", () => {
     const mauvais = [];
@@ -366,12 +363,39 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
       if (c.stand !== PASS) continue;
       if (!gruenMitBeweis(c)) { faux.push(`${t.porte} · ${k} · ${s} : vert sans preuve`); continue; }
       expect(c.beweis.datei, "le fichier de preuve porte le nom de son côté").toMatch(DATEI_MUSTER[s]);
-      const zeilen = readFileSync(join(LAUF4_DIR, c.beweis.datei), "utf8").split("\n");
-      const zeile = zeilen[c.beweis.zeile - 1] || "";
-      const id = idDerZeile(zeile);
-      if (id !== c.beweis.geste) faux.push(`${t.porte} · ${k} · ${s} : ${c.beweis.datei}:${c.beweis.zeile} ne porte pas ${c.beweis.geste}`);
+      // La MÊME vérification, sur le même octet du même fichier ; chaque
+      // fichier n'est lu qu'une fois (register-spalten.mjs, bloc du 13.10).
+      if (!beweisTraegtSeinGeste(c.beweis)) faux.push(`${t.porte} · ${k} · ${s} : ${c.beweis.datei}:${c.beweis.zeile} ne porte pas ${c.beweis.geste}`);
     }
     expect(faux, faux.slice(0, 10).join(" | ")).toEqual([]);
+  });
+
+  it("GARDE — vérifier un vert ne RELIT pas son fichier : le coût suit les fichiers, pas les cellules", () => {
+    // 13.10.2026, K12 — LE DÉFAUT QUE CE GARDE EMPÊCHE DE ROUVRIR. L'essai
+    // ci-dessus relisait le fichier de preuve ENTIER à chaque cellule PASS :
+    // 2 099 cellules pour 21 fichiers, 2,18 Go lus, 11 386 ms, à 8,6 s d'un
+    // plafond qui NE MONTE PAS. Le coût grandissait avec chaque jour joué du
+    // LAUF 4, donc le banc serait tombé de lui-même, et un timeout n'est pas
+    // un vert. La primitive lit chaque fichier une fois ; ce garde le MESURE,
+    // parce qu'une famille close sans garde se rouvre en silence.
+    const dateien = BEWEISE.banc.dateien;
+    expect(dateien.length, "aucun fichier de preuve au banc : ce garde ne mesurerait rien").toBeGreaterThan(0);
+    beweisZeilenCacheLeeren();
+    const demandes = 400;
+    for (let i = 0; i < demandes; i += 1) beweisZeilen(dateien[i % dateien.length]);
+    const attendu = Math.min(demandes, dateien.length);
+    expect(beweisZeilenLesungen(), `${demandes} demandes sur ${attendu} fichiers : le fichier est relu à chaque demande`).toBe(attendu);
+
+    // ET LE CACHE NE SERT JAMAIS UNE MESURE PÉRIMÉE : un fichier qui change
+    // en cours de course est relu. Sans cette moitié, l'économie ci-dessus
+    // deviendrait un mensonge dès qu'un lot écrit une preuve pendant la course.
+    const bac = mkdtempSync(join(tmpdir(), "k12-preuve-"));
+    const nom = "BEWEIS-BANC-2026-11-26.jsonl";
+    writeFileSync(join(bac, nom), JSON.stringify({ id: "avant" }) + "\n");
+    expect(idDerZeile(beweisZeilen(nom, { dir: bac })[0])).toBe("avant");
+    writeFileSync(join(bac, nom), JSON.stringify({ id: "apres" }) + "\n");
+    expect(idDerZeile(beweisZeilen(nom, { dir: bac })[0]), "le cache sert une mesure périmée").toBe("apres");
+    rmSync(bac, { recursive: true, force: true });
   });
 
   it("une absence d'appelant n'est jamais conclue d'un NOM : l'alias d'import est cherché", () => {
@@ -508,6 +532,54 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     expect(LAUF4_DIR.split(/[\\/]/).slice(-4).join("/")).toBe(BEWEIS_ORDNER.split("/").slice(-4).join("/"));
     for (const s of SEITEN) for (const d of SPALTEN.quellen[s].dateien) expect(d).toMatch(DATEI_MUSTER[s]);
     expect(SPALTEN.quellen.banc.dateien.filter((d) => SPALTEN.quellen.ecran.dateien.includes(d)), "un fichier compté des deux côtés").toEqual([]);
+  });
+
+  it("PHASE G — la colonne ÉCRAN se remplit PAR LE JEU : zéro est un état, pas un câblage mort", () => {
+    // 14.10.2026, K12 — POURQUOI CE TÉMOIN EXISTE. La colonne écran du Gate
+    // Sweep vaut « nicht gespielt » sur ses 7 392 cellules, et c'est l'état
+    // NORMAL de la préparation : aucun geste d'écran n'a encore nommé une
+    // porte et un contrôle. Mais rien ne distinguait ce zéro honnête d'un
+    // CÂBLAGE MORT — l'essai voisin ne garde que la moitié « rien de vert
+    // sans preuve », et il ne se déclenche même plus, puisqu'un fichier
+    // d'écran existe (2 lignes, 2 PASS, qui nomment des ancres et vont donc
+    // à la Seitenabdeckung, où elles comptent : `summeLauf4.ecran.pass = 2`).
+    // Un registre qui ne peut pas prouver qu'il se remplirait est un registre
+    // qu'on croit. Celui-ci le MONTRE, sur une preuve d'écran témoin, de la
+    // forme exacte que lit l'instrument (`statut`, `tor`, `kontrollen`).
+    const porte = TORE.find((t) => t.schreibend).porte;
+    const kontrolle = KONTROLLEN[0];
+    const geste = "2026-12-15|master|k12-temoin-colonne-ecran|tce-r1";
+    const bac = mkdtempSync(join(tmpdir(), "k12-ecran-"));
+    const nom = "BEWEIS-2026-12-15.jsonl";
+    writeFileSync(join(bac, nom), JSON.stringify({
+      id: geste, tag: "2026-12-15", spieler: "master", rezept: "tce-r1",
+      statut: "PASS", tor: porte,
+      kontrollen: [{ kontrolle, verdict: "PASS", stand: "gruen", motif: "témoin du câblage", mesure: null }],
+    }) + "\n");
+
+    const temoin = spaltenFuerTore(TORE, beweiseLaden({ dir: bac, gesten: [] }));
+    const c = temoin.tore.find((t) => t.porte === porte).kontrollen[kontrolle].ecran;
+
+    // ① la cellule est devenue verte, PAR LA PREUVE et nulle part ailleurs.
+    expect(c.stand, "une preuve d'écran ne colore pas la colonne écran : le câblage est mort").toBe(PASS);
+    expect(gruenMitBeweis(c), "la cellule est verte sans porter sa preuve entière").toBe(true);
+    expect(c.beweis.datei).toBe(nom);
+    expect(c.beweis.geste).toBe(geste);
+    // ② et la preuve citée porte BIEN ce geste, vérifié sur l'octet du fichier.
+    expect(beweisTraegtSeinGeste(c.beweis, { dir: bac }), "la ligne citée ne porte pas le geste cité").toBe(true);
+    // ③ UNE SEULE cellule bouge : une preuve ne peint pas la surface.
+    expect(temoin.summe.ecran.pass, "une seule preuve a verdi plus d'une cellule").toBe(1);
+    expect(temoin.summe.ecran.nichtGespielt).toBe(TORE.length * KONTROLLEN.length - 1);
+    // ④ et le banc, qu'aucune preuve ne touche ici, reste entier à « non joué ».
+    expect(temoin.summe.banc.nichtGespielt, "une preuve d'écran a coloré le banc").toBe(TORE.length * KONTROLLEN.length);
+    rmSync(bac, { recursive: true, force: true });
+
+    // ⑤ L'ÉTAT DU SOCLE, DIT COMME IL EST : zéro vert à l'écran, et aucune
+    // ligne d'écran perdue en silence (celles qui existent nomment des ancres,
+    // pas des portes — elles comptent dans l'autre registre).
+    expect(SPALTEN.summe.ecran.pass, "la colonne écran est verte sans que le jeu l'ait remplie").toBe(0);
+    expect(SPALTEN.quellen.ecran.nichtZuordenbar, "une ligne d'écran ne se range nulle part").toBe(0);
+    expect(SPALTEN.quellen.ecran.unlesbar).toBe(0);
   });
 
   it("tant qu'un contrôle n'est pas joué, il vaut « nicht gespielt », et rien n'est vert sans une ligne de preuve", () => {
