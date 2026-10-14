@@ -67,7 +67,7 @@ Bancs : `code-anker-register.test.js` **0** (18/18) ·
 `material/agenten-bauD-bestaetigung-kacheln-felder.test.js` **0** ·
 `koordination/n337-…-zeichen.test.js` **0** (25/25) · `eslint` sur les 2 fichiers **0**.
 
-**Mon paquet hors monolithe est fini : 9 noms cités, 12 ancres, 6 fichiers, chacune avec sa
+**Mon paquet hors monolithe est fini : 9 noms cités, 11 ancres, 6 fichiers, chacune avec sa
 citation.** Reste `src/legacy/App.jsx` (30 des 36 endroits) et `MonatsAbschluss.jsx`.
 
 ## JETON App.jsx demandé
@@ -100,7 +100,7 @@ Ce que ce push a fait sans le jeton, pour que la fenêtre du jeton soit courte :
 
 | | |
 |---|---|
-| posé | **12 ancres, 9 noms cités, 6 fichiers** — tout mon paquet hors monolithe |
+| posé | **11 ancres, 9 noms cités, 6 fichiers** — tout mon paquet hors monolithe (11 lignes `data-anker` au diff) |
 | bancs | 4 bancs, code de sortie **0** partout |
 | en attente du jeton | `src/legacy/App.jsx` : 93 ancres, 30 endroits, 965 citations |
 | question ouverte | `MonatsAbschluss.jsx` : partagé (§①, à ANC1) ou mien (§④) ? |

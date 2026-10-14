@@ -272,8 +272,10 @@ Les deux derniers bancs sont ceux qui LISENT ces deux fichiers (`grep` sur leurs
 
 ## Mon paquet, après le push 2
 
-**Tout ce qui est hors du monolithe est posé.** 9 noms cités, 12 ancres (les 3 surnuméraires
-sont les deux pièces du panneau de storno et rien d'autre), 6 fichiers. Reste :
+**Tout ce qui est hors du monolithe est posé.** 9 noms cités, **11 ancres** (les 2
+surnuméraires sont les deux pièces du panneau de storno et rien d'autre), 6 fichiers.
+Compté sur le diff : `git diff origin/v2-socle...HEAD -- src/` ajoute **11** lignes portant
+`data-anker`. Reste :
 
 1. **`src/legacy/App.jsx` : 30 endroits sur 36, 93 ancres, 965 citations — le jeton.**
 2. **`MonatsAbschluss.jsx`** : laissé, composant partagé du §①, question du push 1.
