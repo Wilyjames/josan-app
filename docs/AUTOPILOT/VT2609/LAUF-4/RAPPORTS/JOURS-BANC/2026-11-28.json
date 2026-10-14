@@ -1,6 +1,6 @@
 {
   "tag": "2026-11-28",
-  "kopf": "1b082ede4",
+  "kopf": null,
   "gemessenAm": "2026-11-28T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-27.json",
   "banc": {
@@ -10,12 +10,12 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 244,
+    "spielbar": 269,
     "ausgeschlossen": 216,
-    "fehlerhaft": 356,
+    "fehlerhaft": 331,
     "ursachen": {
-      "aucune recette": 214,
-      "essai interdit sans ancre": 140,
+      "aucune recette": 195,
+      "essai interdit sans ancre": 134,
       "basis fautif": 5,
       "WRONG ACTOR sans basis": 5
     }
@@ -28,9 +28,9 @@
     "MONDE": 32
   },
   "dauer": {
-    "aufbau_ms": 51,
-    "gesten_ms": 107486,
-    "gesamt_ms": 107537
+    "aufbau_ms": 49,
+    "gesten_ms": 98391,
+    "gesamt_ms": 98440
   },
   "klassen": {
     "FAIL": 269,
@@ -1310,7 +1310,7 @@
       "tor": "dokumentAblage.papierLnAnlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-es0ryq9 : {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" → absent ; file:dokr-x61io0v : absent → {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" ; state:dokumente[2].wurzel : \"dok-6imhy67\" → \"dok-ez1lo4r\")"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-s8yk2yw : absent → {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" ; file:dokr-vbxp56k : {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" → absent ; state:dokumente[2].wurzel : \"dok-vtyivpe\" → \"dok-s3lt1n9\")"
     },
     {
       "id": "2026-11-28|lnb|ohne-g0|dokumentAblage.zuordnen#kontrolle",

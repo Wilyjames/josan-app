@@ -1,8 +1,8 @@
 {
   "tag": "2026-11-26",
-  "kopf": "1b082ede4",
+  "kopf": null,
   "gemessenAm": "2026-11-26T22:59:00.000Z",
-  "herkunft": "J0 : weltBauen + kalenderSpielen(2026-11-25)",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-25.json",
   "banc": {
     "gesamt": 983,
     "spielbar": 900,
@@ -10,15 +10,15 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 312,
+    "spielbar": 337,
     "ausgeschlossen": 259,
-    "fehlerhaft": 412,
+    "fehlerhaft": 387,
     "ursachen": {
-      "essai interdit sans ancre": 149,
-      "aucune recette": 257,
+      "essai interdit sans ancre": 146,
+      "aucune recette": 235,
       "basis fautif": 9,
       "WRONG ACTOR sans basis": 9,
-      "autre": 1
+      "valeur de gabarit absente du geste": 1
     }
   },
   "gespielt": 900,
@@ -30,9 +30,9 @@
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 114,
-    "gesten_ms": 74044,
-    "gesamt_ms": 74159
+    "aufbau_ms": 18,
+    "gesten_ms": 67046,
+    "gesamt_ms": 67065
   },
   "klassen": {
     "FAIL": 289,

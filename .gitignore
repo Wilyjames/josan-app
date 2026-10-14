@@ -125,3 +125,7 @@ docs/AUTOPILOT/VT2609/PROBE/.vorspiel-monat.json
 docs/AUTOPILOT/V10/BILD-SWEEP/**/*.png
 # 29.09 : les index du sweep (13 Mo de JSON qui ne pointent que vers les PNG hors depot) restent hors depot ; bilan, contraste et releve entrent.
 docs/AUTOPILOT/V10/BILD-SWEEP/**/index*.json
+
+# LAUF 4 · K2 : le verrou de concurrence du joueur de jour porte un PID vivant.
+# C est un etat de course, jamais un artefact : il ne se commite pas.
+docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_coureur.json
