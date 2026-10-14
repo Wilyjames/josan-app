@@ -3268,7 +3268,7 @@
    "tor": "kraftstoffRepository.freigabeKorrigieren",
    "torOrt": "src/modules/kraftstoff/repository.js:2576",
    "eingabe": {
-    "anfrageId": "{anfrageId}",
+    "anfrageId": "{Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "betragNeu": 250,
     "grund": "LAUF 4, essai : montant ramené à celui du ticket",
     "bearbeiter": "Hakan Öz",
@@ -11985,7 +11985,7 @@
    "tor": "kraftstoffRepository.freigabeKorrigieren",
    "torOrt": "src/modules/kraftstoff/repository.js:2576",
    "eingabe": {
-    "anfrageId": "{anfrageId}",
+    "anfrageId": "{Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "betragNeu": 250,
     "grund": "LAUF 4, essai : correction d'une Freigabe de novembre après la clôture",
     "bearbeiter": "Hakan Öz",
