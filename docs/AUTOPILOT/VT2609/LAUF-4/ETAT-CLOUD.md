@@ -1,0 +1,169 @@
+MODÈLE EXIGÉ : claude-sonnet-5
+
+# ÉTAT-CLOUD — la veille par les branches (A1)
+
+Écrit par A1 (`l4c-a1`), modèle `claude-sonnet-5` (clause 548 tenue : ni 5.5, ni Fable).
+Relevé du **14.10.2026, ~22:07 UTC**, après `git fetch origin --prune`. Socle de
+référence : `origin/v2-socle` = `4f70dd84c` (train 75, « chaque session cloud démarre
+prête et économe »).
+
+Je ne juge jamais le fond, je ne fusionne rien, je ne tranche rien. Chaque ligne vient de
+la lecture de la branche du lot — tête, dernière ligne d'état de sa page `TABLEAU/<LOT>.md`,
+et `git log --oneline origin/v2-socle..<branche>`.
+
+---
+
+## UNE LIGNE PAR LOT (branches `origin/l4c-*` actives)
+
+- **A1** (moi) — `l4c-a1` tête `<cette page, à son push>`. Page neuve, aucune ligne d'état
+  antérieure. 0 commit d'avance au moment d'écrire (vient d'être recréée depuis le socle).
+  Attend : rien, j'écris ce relevé.
+
+- **A2** — `l4c-a2` tête `42eef222a`. 1 commit d'avance (*« A2 : la file des rouges, chaque
+  rouge mesure sur le socle frais »*). Dernière ligne de `TABLEAU/A2.md` : « Aucun RENDU
+  nommé à cette heure : aucun verdict rendu. J'attends le prochain message. » Une question
+  est notée « en R8 de la file » (`FILE-DES-ROUGES.md`), mais rien n'est tagué BLOQUÉ sur sa
+  page. Attend : un RENDU de lot à vérifier (BON POUR TRAIN / EXCLU) pour avoir matière.
+
+- **ANC1** — `l4c-anc1` tête `d30ebcf1a`. 1 commit d'avance. Dernière ligne de
+  `TABLEAU/ANC1.md` : « **RENDU (a) — décision ②.** `data-id={b.id}` sur les deux rangées
+  de Berichte… Bancs : `vitest src/modules/koordination/` EXIT 0 (789 essais) ;
+  `leser-anker --lots kontrolle --pruefen` EXIT 0. » Attend : le train.
+
+- **CET** — `l4c-cet` tête `30a1f97bf`. 2 commits d'avance (⚠ deux fenêtres, voir plus bas).
+  Dernières lignes de `TABLEAU/CET.md` (14.10 23:50) : « LES TROIS PAQUETS SONT ÉCRITS… 359
+  portes, 59 modules, trois paquets disjoints : S1 115 portes, S2 114, S3 130 » et « 22
+  portes levées, 48 candidates mesurées, 289 motivées ». Pas de mot RENDU/BLOQUÉ sur la
+  toute dernière ligne, mais le contenu décrit un livrable. Attend, dans l'ordre qu'elle
+  écrit elle-même : K4 (groupe III, 31 portes), l'app/ancres (groupe IV, 135 portes), la
+  coordination (groupe V, 47 portes, « il ne se comble pas, il se tranche »).
+
+- **D1** — `l4c-d1` tête `45bb8ca75`. 3 commits d'avance (⚠ deux fenêtres, voir plus bas).
+  Dernière ligne de `TABLEAU/D1.md` : « RENDU 4f70dd84c+3 défauts 1 et 2 verts — bancs
+  EXIT=0 (6 et 17 clauses) ; reste : le jeton App.jsx pour la moitié ⑤ du constat ④. »
+  Attend : le jeton `App.jsx` (COORD), pour la suite du constat ④.
+
+- **D2** — `l4c-d2` tête `1ba644d19`. 1 commit d'avance. Dernière ligne de `TABLEAU/D2.md` :
+  « RENDU 4f70dd84c — la phrase orpheline retirée des cinq langues, banc rouge puis vert. »
+  Attend : le train.
+
+- **D-IDEM** — `l4c-didem` tête `23577c868`. 5 commits d'avance (une seule fenêtre). Ligne
+  d'état de `TABLEAU/D-IDEM.md` : « BANCS ROUGES POSÉS 5/13 — ① à ⑤ posés, rouges. » Sa page
+  dit elle-même : « La forme du correctif n'est pas tranchée… tant que la décision n'est pas
+  arrivée par message de la coordinatrice, D-IDEM [ne pose que les bancs rouges]. » Attend :
+  la décision de forme de Wilfrid (§6 du mandat — connue, pas une question neuve).
+
+- **K2** — `l4c-k2` tête `1b3328e6b`. 2 commits d'avance (⚠ deux fenêtres, voir plus bas).
+  Dernière ligne de `TABLEAU/K2.md` : famille 4/14 (le logement) RENDU, puis « EN MAIN ·
+  famille 5/14, `dateien/lohnexport.js` ». Sa page rappelle elle-même : « aucun rejeu avant
+  la fin de TOUT l'outillage (décision ① du 14.10)… branche hors des trains pendant la
+  course. » — donc en avance sur le socle mais PAS candidate au train pour l'instant, par
+  sa propre doctrine.
+
+- **K4** — `l4c-k4` tête `2ca23946d`. 4 commits d'avance (⚠ deux fenêtres, voir plus bas).
+  Dernière ligne de fond de `TABLEAU/K4.md` : RENDU (retrait des « sans écran », 243
+  citations), puis « SEPT citations de plus retirées d'`objekt` (push 41 de K7) » et une
+  ligne de housekeeping sur le hash. **Une question reste taguée BLOQUÉ, plus bas sur sa
+  même page, non refermée depuis** : « *une décision `ohne-schirm` entièrement consommée
+  sort-elle de la table en « porté » comme un `resolu`, ou y reste-t-elle avec une marque
+  `retire: {train, tête}` — et qui reclasse les 37 restantes de `objekt` ?* » (question
+  exacte pour K7).
+
+- **K7** — `l4c-k7` tête `0297ccb19`. 5 commits d'avance (⚠ deux fenêtres, voir plus bas).
+  Dernière ligne de `TABLEAU/K7.md` : « **RENDU `49b647214`** (branche `l4c-k7`). Les trois
+  `--pruefen` à **0**, l'extraction livrée en paquets disjoints. » Attend : le train.
+
+### Lots du §3 sans branche `l4c-<lot>` poussée à cette heure
+K1, K3, M4, D3, ANC2, ANC3, CET-S1, CET-S2, CET-S3, K9, E1, F-COND, F-CLASS, K12, K13 —
+aucun `origin/l4c-*` trouvé au fetch pour ces lots. Simple constat de branches, pas un
+jugement sur leur avancement (plusieurs sont en vague 2+, pas encore lancés).
+
+---
+
+## EN AVANCE, PRÊT POUR LE TRAIN (RENDU non fondu)
+
+- **ANC1** `d30ebcf1a` — décision ②, data-id Berichte, bancs à 0.
+- **CET** `30a1f97bf` — trois paquets S1/S2/S3 livrés (359 portes réparties).
+- **D1** `45bb8ca75` — défauts 1 et 2 verts (reste le jeton App.jsx pour la suite).
+- **D2** `1ba644d19` — phrase orpheline retirée, banc vert.
+- **K7** `0297ccb19` — extraction des ancres d'app en 3 paquets, `--pruefen` à 0.
+
+*(K4 porte aussi un RENDU, mais avec un BLOQUÉ non refermé sur la même page — voir plus
+bas. K2 est en avance mais sa propre page la déclare hors-train pendant la course.)*
+
+## AU REPOS SANS TRAVAIL (la page ne nomme pas d'étape suivante)
+
+- **A2** — dernière ligne : « j'attends le prochain message », aucune étape suivante
+  nommée sur sa page au-delà de cette attente.
+
+## BLOQUÉS (question exacte, recopiée mot pour mot)
+
+- **K4** (`l4c-k4`, tête `2ca23946d`) : « *une décision `ohne-schirm` entièrement consommée
+  sort-elle de la table en « porté » comme un `resolu`, ou y reste-t-elle avec une marque
+  `retire: {train, tête}` — et qui reclasse les 37 restantes de `objekt` ?* »
+
+## ⚠ DEUX ÉCRIVAINS SUR UNE MÊME BRANCHE
+
+Cinq branches de lot portent des commits de DEUX sessions (`Claude-Session`) différentes,
+qui se suivent. Rien n'est jugé ici — fait brut, écarts mesurés entre les deux premiers
+commits de fenêtres différentes :
+
+- **D1** (`l4c-d1`) — session `01J4baadfvMFMYXXdrqGyZUT` (`3e7891ebf`, 21:52:56Z) puis
+  session `01BgwiQ88iiDwsL763LZ5MEc` (`e6dba0121`, 21:54:30Z) : **écart de 94 secondes**.
+  Le commit suivant de la seconde session (`45bb8ca75`) s'intitule lui-même
+  « fusion des deux fenêtres D1 ». C'est l'écart le plus court des cinq, et la seule
+  fenêtre à nommer elle-même une fusion de deux fenêtres.
+- **CET** (`l4c-cet`) — session `01KBPDPaVYmrB2zDsCjsdnLi` (`7b6773a21`, « arret de la
+  fenetre, passage de main », 23:23:12+02:00) puis session `01VfCvyuAdDC8BoSXmJNKFru`
+  (`30a1f97bf`, 23:52:54+02:00) : écart ~30 min, passation nommée.
+- **K2** (`l4c-k2`) — session `018d8Zvsh8rbaLXYNSqSts1A` (`79e39af0f`, « ARRÊT sur
+  ordre — état poussé et passation », 23:22:27+02:00) puis session
+  `0183KAJEDenNP5kHUnrGXf2r` (`1b3328e6b`, 23:58:41+02:00) : écart ~36 min, passation
+  nommée.
+- **K4** (`l4c-k4`) — session `01VDSMYwbVC43BisvK4RS9Bk` (dernier commit `9c0afc82a`,
+  « ARRÊT — passation pour la fenêtre suivante », 23:21:56+02:00) puis session
+  `01MvAdRgQjnDyteXke3QU1uY` (`49d4c6480`, 23:56:07+02:00) : écart ~35 min, passation
+  nommée.
+- **K7** (`l4c-k7`) — session `01D8bFZCE2U7M2tJyBBWMXK2` (dernier commit `0e9e8fa19`,
+  « CLOTURE du lot… passe sur un autre compte », 23:21:58+02:00) puis session
+  `01D5ibqMXh3YujAe5LC5K7Gv` (`49b647214`, 23:57:12+02:00) : écart ~35 min, passation
+  nommée.
+
+C'est à la coordinatrice de trancher si l'écart de 94 s sur D1 est une fusion propre (comme
+son propre commit le dit) ou un risque d'écrasement à vérifier à la main.
+
+---
+
+## Branches `origin/lauf4-*` — l'ancien nom, déjà repris
+
+Ces cinq branches sont les anciens noms (avant le renommage en `l4c-*`) des lots actifs
+ci-dessus ; leurs commits figurent déjà, tels quels, dans la branche `l4c-*` correspondante
+— rien de neuf propre à elles :
+
+- `lauf4-ancres-app` `82149985c` → reprise dans `l4c-anc1`.
+- `lauf4-cet-reprise` `af4cfe76b` → reprise dans `l4c-cet` (commit `7b6773a21`).
+- `lauf4-k2-reprise` `3a61c48ce` → reprise dans `l4c-k2` (commit `79e39af0f`).
+- `lauf4-k4-reprise` `9c0afc82a` → reprise dans `l4c-k4` (mêmes commits `7ae787d45` et
+  `9c0afc82a`).
+- `lauf4-k7-reprise` `0e9e8fa19` → reprise dans `l4c-k7` (mêmes trois commits).
+
+## Branches `origin/lauf4-*` sans aucune avance sur le socle (0 commit, déjà fondues)
+
+Fetchées et vérifiées (`git log --oneline origin/v2-socle..<branche>` vide) : aucune ligne
+d'état à en tirer, rien n'y attend.
+
+`lauf4-adjointe-balayage-ancres`, `lauf4-adjointe-doctrine-ecran`, `lauf4-apres-test-welle`,
+`lauf4-befunde-101`, `lauf4-cet-gabarits-s2`, `lauf4-f1-dirigent`, `lauf4-f2-jouables`,
+`lauf4-harmonie-app`, `lauf4-k1-liens`, `lauf4-k10-profile`, `lauf4-k11-deckung`,
+`lauf4-k12-register`, `lauf4-k13-bilan`, `lauf4-k14-plandatum`, `lauf4-k15-schnappschuss`,
+`lauf4-k16-tutorial`, `lauf4-k16v-video`, `lauf4-k2-banc`, `lauf4-k3-orakel`,
+`lauf4-k4-kontrollen`, `lauf4-k5-tage1-7`, `lauf4-k6-tage8-14`, `lauf4-k6a-tage`,
+`lauf4-k6b-tage`, `lauf4-k6c-tage`, `lauf4-k7-woche3`, `lauf4-k8-heritage`,
+`lauf4-k9-ecran`, `lauf4-konzept`, `lauf4-lecteurs-plan`, `lauf4-m2-phase-e`,
+`lauf4-m4-reprise`, `lauf4-modelle-journal`, `lauf4-p3-lectures-cloud`, `lauf4-p5-arriere`,
+`lauf4-phase-a`, `lauf4-plantag-21tage`, `lauf4-quittance-socle`, `lauf4-rouges-suite`,
+`lauf4-schirm-arbitrage`, `lauf4-trigger-whatsapp`.
+
+---
+
+Prochain relevé : au réveil suivant. Je pousse ce relevé maintenant.
