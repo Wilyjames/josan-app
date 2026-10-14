@@ -15,8 +15,16 @@
 //  Statistiker. 250 € de trop ne se voient pas sur une ligne : ils se voient
 //  sur une marge.
 //
-//  CE BANC EST **ROUGE PAR DESSEIN** ; il passe au vert avec la forme
-//  d'idempotence retenue par Wilfrid (§6 point 2 ; recommandation (a)).
+//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Wilfrid a tranché la FORME
+//  (a) le 14.10.2026 : « un `clientRequestId` par envoi, le second ignoré ».
+//  La porte prend la clef de l'envoi (`src/modules/statistik/repository.js:606`) et rend
+//  l'écriture déjà faite quand la clef a déjà été vue — sans erreur rendue à
+//  l'appelant, sans second effet. Le premier envoi fait foi.
+//
+//  CE BANC MESURE L'AVANT ET L'APRÈS SUR LE MÊME MONTANT : l'APRÈS (un envoi
+//  = 250 €), le témoin qui prouve qu'aucune saisie légitime n'est refusée
+//  (deux envois distincts = 500 €, et c'est juste), et l'AVANT qui
+//  SUBSISTE tant que l'émetteur ne frappe pas sa clef.
 //
 //  À blanc : MEM, mode démo, aucun réseau, aucune base.
 // ============================================================
@@ -26,11 +34,15 @@ import { statistikRepository, STATISTIK_KEY } from "../../modules/statistik/repo
 import { monde, registreDitVert, somme, deuxFois } from "./_didem-banc.js";
 
 const PORTE = "statistikRepository.eigeneKostenSpeichern";
-const LIGNE = "src/modules/statistik/repository.js:597";
+const LIGNE = "src/modules/statistik/repository.js:606";
 
 /** 250 € de matériel, le 26.11. Aucun `id` : une CRÉATION. */
 const COUT = { kategorie: "material", bezeichnung: "Schalungsplatten",
   betrag: 250, datum: "2026-11-26" };
+/** LA CLEF DE L'ENVOI, frappée par l'émetteur. Elle ne se dérive JAMAIS d'une
+ *  horloge ni d'un contenu qui peut se répéter (garde ④ de la coordination) :
+ *  c'est une valeur opaque, propre à cet envoi-là. */
+const RUF = "ruf-eigenekosten-2026-11-26-schalung-01";
 
 const lignes = async () => ((await sGet(STATISTIK_KEY, {})).eigeneKosten) || [];
 
@@ -51,10 +63,34 @@ describe(`LAUF 4 · D-IDEM ⑤ · ${PORTE} — 250 € saisis deux fois font 500
     expect(somme(l, "betrag")).toBe(250);
   });
 
-  it("③ LE COMPORTEMENT VOULU : la même dépense envoyée deux fois n'est QU'UNE ligne de 250 €", async () => {
-    await deuxFois(statistikRepository.eigeneKostenSpeichern, COUT);
+  it("③ LA CORRECTION : le MÊME ENVOI livré deux fois n'est QU'UNE ligne de 250 €", async () => {
+    // L'écran bâtit UN envoi et le frappe d'une clef ; le double clic, le F5
+    // et le rejeu hors-ligne livrent CE MÊME envoi deux fois.
+    await deuxFois(statistikRepository.eigeneKostenSpeichern, { ...COUT, clientRequestId: RUF });
     const l = await lignes();
     expect(somme(l, "betrag"), `${PORTE} (${LIGNE}) : deux envois d'une dépense de 250 € font ${somme(l, "betrag")} € sur ${l.length} ligne(s) dans les coûts propres`).toBe(250);
     expect(l.length, `${PORTE} (${LIGNE}) : ${l.length} ligne(s) pour une seule dépense`).toBe(1);
+  });
+
+  it("⑤ ET RIEN DE LÉGITIME N'EST REFUSÉ : deux saisies distinctes font bien 500 €", async () => {
+    // Ce que la forme (a) garantit et que la forme (c) n'aurait pas pu
+    // garantir : deux dépenses identiques sont parfois DEUX vrais faits.
+    await statistikRepository.eigeneKostenSpeichern({ ...COUT, clientRequestId: `${RUF}-a` });
+    await statistikRepository.eigeneKostenSpeichern({ ...COUT, clientRequestId: `${RUF}-b` });
+    const l = await lignes();
+    expect(l.length, `${PORTE} : deux saisies distinctes doivent rester deux écritures`).toBe(2);
+    expect(somme(l, "betrag"), `${PORTE} : ${somme(l, "betrag")} pour deux saisies`).toBe(500);
+  });
+
+  it("⑥ L'AVANT SUBSISTE TANT QUE L'ÉMETTEUR NE FRAPPE PAS SA CLEF — mesuré, pas supposé", async () => {
+    // LA FORME (a) EST PAR CONSTRUCTION PILOTÉE PAR L'ÉMETTEUR : la porte ne
+    // dédoublonne que ce qu'elle peut RECONNAÎTRE. Un envoi sans clef double
+    // donc encore, et ce banc le mesure au lieu de le taire. Les écrans
+    // émetteurs sont nommés dans `TABLEAU/D-IDEM.md` ; ceux qui sont sur la
+    // liste des lots ANC attendent leur jeton. Cette clause TOMBERA quand ils
+    // frapperont leur clef — elle devra alors être relue, pas supprimée.
+    await deuxFois(statistikRepository.eigeneKostenSpeichern, COUT);
+    const l = await lignes();
+    expect(somme(l, "betrag"), `${PORTE} : sans clef d'émetteur, deux envois font encore ${somme(l, "betrag")}`).toBe(500);
   });
 });

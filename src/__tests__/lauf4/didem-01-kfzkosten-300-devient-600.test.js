@@ -22,12 +22,17 @@
 //  cette garde même — c'est-à-dire une garde qui ne peut pas s'armer pour le
 //  cas joué. Le banc lit le registre, il ne le récite pas.
 //
-//  CE BANC EST **ROUGE PAR DESSEIN**. Il énonce le comportement VOULU — un
-//  envoi, une ligne, 300 € — et le mesure contre ce qui est. Il passe au VERT
-//  le jour où la forme d'idempotence retenue par Wilfrid est posée
-//  (`LANCEMENT-CLOUD-LAUF-4.md` §6 point 2 ; recommandation : (a), une clef
-//  d'appelant `clientRequestId` par envoi, le second ignoré). D-IDEM ne pose
-//  AUCUNE forme avant cette décision.
+//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Wilfrid a tranché la FORME
+//  (a) le 14.10.2026 : « un `clientRequestId` par envoi, le second ignoré ».
+//  La porte prend donc la clef de l'envoi (`src/modules/fuhrpark/repository.js:700`)
+//  et rend la ligne déjà écrite quand la clef a déjà été vue — sans erreur
+//  rendue à l'appelant, sans second effet. Le premier envoi fait foi.
+//
+//  CE BANC MESURE L'AVANT ET L'APRÈS SUR LE MÊME MONTANT, comme la
+//  coordination l'a demandé pour les quatre portes qui portent de l'argent :
+//  l'APRÈS (un envoi = 300 €), le témoin qui prouve qu'aucune saisie
+//  légitime n'est refusée (deux envois distincts = 600 €, et c'est juste),
+//  et l'AVANT qui SUBSISTE tant que l'émetteur ne frappe pas sa clef.
 //
 //  À blanc : MEM, mode démo, horloge réelle, aucun réseau, aucune base.
 // ============================================================
@@ -37,12 +42,17 @@ import { fuhrparkRepository, FUHRPARK_KEY } from "../../modules/fuhrpark/reposit
 import { monde, registreDitVert, journal, somme, deuxFois } from "./_didem-banc.js";
 
 const PORTE = "fuhrparkRepository.kfzKostenSpeichern";
-const LIGNE = "src/modules/fuhrpark/repository.js:686";
+const LIGNE = "src/modules/fuhrpark/repository.js:700";
 
 /** Une réparation de freins à 300 €, posée le 26.11 sur le véhicule F1.
  *  Aucun `id` : c'est une CRÉATION, le seul chemin d'un double clic. */
 const COUT = { art: "reparatur", fahrzeugId: "F1", bezeichnung: "Bremsen vorne",
   betrag: 300, datum: "2026-11-26" };
+
+/** LA CLEF DE L'ENVOI, frappée par l'émetteur. Elle ne se dérive JAMAIS d'une
+ *  horloge ni d'un contenu qui peut se répéter (garde ④ de la coordination) :
+ *  c'est une valeur opaque, propre à cet envoi-là. */
+const RUF = "ruf-kfz-2026-11-26-f1-bremsen-01";
 
 const lignes = async () => ((await sGet(FUHRPARK_KEY, {})).kfzKosten) || [];
 
@@ -67,8 +77,12 @@ describe(`LAUF 4 · D-IDEM ① · ${PORTE} — 300 € enregistrés deux fois fo
     expect(somme(l, "betrag")).toBe(300);
   });
 
-  it("③ LE COMPORTEMENT VOULU : le même coût envoyé deux fois n'est QU'UNE ligne de 300 €", async () => {
-    await deuxFois(fuhrparkRepository.kfzKostenSpeichern, COUT);
+  it("③ LA CORRECTION : le MÊME ENVOI livré deux fois n'est QU'UNE ligne de 300 €", async () => {
+    // LE GESTE, MODÉLISÉ COMME IL SE PRODUIT : l'écran bâtit UN envoi et le
+    // frappe d'une clef en s'ouvrant ; le double clic, le F5 et le rejeu de
+    // la file hors-ligne livrent CE MÊME envoi deux fois — donc deux fois la
+    // même clef. Ce n'est pas la même chose que deux saisies (clause ⑤).
+    await deuxFois(fuhrparkRepository.kfzKostenSpeichern, { ...COUT, clientRequestId: RUF });
     const l = await lignes();
     // CE QUI EST MESURÉ AUJOURD'HUI : 2 lignes, 600 €. Le ledger des Kfz-Kosten
     // remonte au Statistiker et à la Verwaltung (K035, l.666-668) : ces 300 €
@@ -77,10 +91,34 @@ describe(`LAUF 4 · D-IDEM ① · ${PORTE} — 300 € enregistrés deux fois fo
     expect(l.length, `${PORTE} (${LIGNE}) : ${l.length} ligne(s) de coût pour un seul enregistrement`).toBe(1);
   });
 
-  it("④ ET LE JOURNAL PORTE LE DOUBLON : deux arrivées de coût pour un seul coût", async () => {
-    await deuxFois(fuhrparkRepository.kfzKostenSpeichern, COUT);
+  it("④ ET LA TRACE NE DOUBLE PAS : une seule arrivée de coût au Verlauf", async () => {
+    await deuxFois(fuhrparkRepository.kfzKostenSpeichern, { ...COUT, clientRequestId: RUF });
     const j = await journal("fuhrpark", "kfz_kosten_erfasst");
     // La règle de la l.687-689 promet « ni écriture, NI LIGNE DE VERLAUF ».
     expect(j.length, `${PORTE} : ${j.length} lignes « kfz_kosten_erfasst » pour un seul enregistrement`).toBe(1);
+  });
+
+  it("⑤ ET RIEN DE LÉGITIME N'EST REFUSÉ : deux saisies distinctes font bien 600 €", async () => {
+    // C'est ce que la forme (a) garantit et que la forme (c) n'aurait pas pu
+    // garantir : deux réparations de 300 € le même jour sur le même véhicule
+    // sont parfois DEUX vrais coûts. Deux envois = deux clefs = deux lignes.
+    await fuhrparkRepository.kfzKostenSpeichern({ ...COUT, clientRequestId: `${RUF}-a` });
+    await fuhrparkRepository.kfzKostenSpeichern({ ...COUT, clientRequestId: `${RUF}-b` });
+    const l = await lignes();
+    expect(l.length, `${PORTE} : deux saisies distinctes doivent rester deux lignes`).toBe(2);
+    expect(somme(l, "betrag"), `${PORTE} : ${somme(l, "betrag")} € pour deux réparations de 300 €`).toBe(600);
+  });
+
+  it("⑥ L'AVANT SUBSISTE TANT QUE L'ÉMETTEUR NE FRAPPE PAS SA CLEF — mesuré, pas supposé", async () => {
+    // LA FORME (a) EST PAR CONSTRUCTION PILOTÉE PAR L'ÉMETTEUR : la porte ne
+    // peut dédoublonner que ce qu'elle peut RECONNAÎTRE. Un envoi sans clef
+    // double donc encore, et ce banc le mesure au lieu de le passer sous
+    // silence. Les dix écrans émetteurs de ce lot sont nommés dans
+    // `TABLEAU/D-IDEM.md` ; huit sont sur la liste des lots ANC et attendent
+    // leur jeton. Cette clause TOMBERA quand ils frapperont leur clef — et
+    // elle doit alors être relue, pas supprimée.
+    await deuxFois(fuhrparkRepository.kfzKostenSpeichern, COUT);
+    const l = await lignes();
+    expect(somme(l, "betrag"), `${PORTE} : sans clef d'émetteur, deux envois font encore ${somme(l, "betrag")} €`).toBe(600);
   });
 });

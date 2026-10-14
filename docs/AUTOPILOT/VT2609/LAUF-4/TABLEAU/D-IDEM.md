@@ -13,37 +13,66 @@ Branche : `l4c-didem`, partie de `origin/v2-socle` = `4f70dd84c` (train 74),
 
 ## LA LIGNE D'ÉTAT
 
-**BANCS ROUGES POSÉS c259ea897 13/13** — les treize bancs sont posés et ROUGES,
-chacun avec sa porte, son `fichier:ligne`, le chiffre doublé et le geste qui le
-double. Rien n'est posé dans l'app : pas une ligne.
+**4/13 VERTES** — les quatre portes qui portent de l'argent, d'abord, chacune
+avec son banc qui prouve le montant AVANT et APRÈS.
 
-**BLOQUÉ — la question exacte, une seule, pour Wilfrid :**
+**LA DÉCISION EST ARRIVÉE** (coordination, 14.10.2026). Wilfrid a tranché la
+**FORME (a)** : « un `clientRequestId` par envoi, le second ignoré ». Les treize
+bancs rouges sont posés (13/13) ; la correction suit, porte par porte, dans
+l'ordre du banc : rouge, correction, vert.
 
-> **Laquelle des trois formes d'idempotence la maison veut-elle pour les
-> 12 + 1 portes — (a) une clef d'appelant (`clientRequestId`) portée par
-> l'envoi et relue par la porte, le second ignoré ; (b) une fenêtre de
-> dédoublonnage (même payload, même acteur, dans les N secondes) ; ou (c) une
-> règle métier par porte ?**
->
-> **Recommandation de D-IDEM : (a).** Trois raisons, mesurées sur ces treize
-> portes et pas ailleurs :
-> 1. **elle ne refuse jamais une saisie légitime.** (c) le fait par
->    construction : deux coûts identiques le même jour sur le même véhicule
->    sont parfois deux vrais coûts ;
-> 2. **elle est la seule qui ferme ⑫** (`anschlaegeRepository.loeschen`). Cette
->    porte est déjà idempotente sur sa cible — mesuré, clause ② de son banc.
->    Ce qui double, c'est l'ENVOI, pas la cible : seule une clef portée par
->    l'envoi le voit. (b) le verrait par accident, dans sa fenêtre ; (c) pas
->    du tout ;
-> 3. **le patron existe déjà dans la maison** : `dokumentationRepository.senden`
->    prend cette clef dans sa signature. Et elle ferme du même geste le double
->    clic ET le rejeu de la file hors-ligne, qui sont le même geste vu de la
->    porte.
->
-> Ce que (a) coûte, dit d'avance : **une des treize portes devra changer de
-> signature** — `bueroRepository.eintragen` (`src/modules/lohn/buero.js:208`)
-> ne prend aucune clef et n'a aucun chemin gardé. Les douze autres ont déjà un
-> paramètre d'entrée où la clef se range.
+### LA FORME, TELLE QU'ELLE EST POSÉE
+L'idiome n'est pas inventé : c'est celui que la maison tient déjà dans
+`koordinationRepository.todoSpeichern` (l.334) et `berichtSpeichern` (l.1152) —
+**et la clef vit SUR L'ENREGISTREMENT qu'elle a créé**, pas dans un registre à
+part qui grossirait sans fin :
+
+```js
+const clientRequestId = !x.id ? (clean(x.clientRequestId) || null) : null;
+const gleicherRuf = clientRequestId
+  && S.<table>.find((y) => y && y.clientRequestId === clientRequestId);
+if (gleicherRuf) return gleicherRuf;          // ni erreur, ni second effet
+```
+
+La clef est frappée par l'**ÉMETTEUR**, à chaque envoi, et ne se dérive jamais
+d'une horloge ni d'un contenu qui peut se répéter (garde ④). Aucun plafond n'a
+été relevé, aucun seuil déplacé : les gardes existantes (droit, mois clos,
+`freigabeSperre`, validateurs) sont intactes et passent toujours **avant**.
+
+### ⚠ CE QUE LA FORME (a) N'ÉTEINT PAS TOUTE SEULE — À LA COORDINATION
+La forme (a) est **pilotée par l'émetteur** : une porte ne dédoublonne que ce
+qu'elle peut RECONNAÎTRE. Un envoi sans clef double encore. **Chaque banc porte
+donc une clause ⑥ qui MESURE ce reste**, au lieu de le taire — elle tombera
+quand les écrans frapperont leur clef, et devra alors être relue, pas supprimée.
+
+Les dix écrans émetteurs de ces treize portes :
+
+| écran émetteur | lot |
+|---|---|
+| `src/modules/koordination/components/MeineZiele.jsx` | **libre** |
+| `src/modules/lohn/components/BueroKalender.jsx` | **libre** |
+| `src/legacy/App.jsx` | **JETON** (COORD) |
+| `src/modules/dateien/components/BaustellenPostfach.jsx` | liste ANC |
+| `src/modules/fuhrpark/components/FuhrparkBereich.jsx` | liste ANC |
+| `src/modules/koordination/components/TeamleiterBereich.jsx` | liste ANC |
+| `src/modules/lohn/components/BueroTab.jsx` | liste ANC |
+| `src/modules/notation/components/StellungnahmeBereich.jsx` | liste ANC |
+| `src/modules/statistik/components/StatistikBereich.jsx` | liste ANC |
+| `src/modules/verwaltung/components/VerwaltungBereich.jsx` | liste ANC |
+
+**Huit des dix sont sur la liste des 52 fichiers des lots ANC** (comparé
+fichier par fichier avec `ANKER-APP-A-POSER.md`), et `App.jsx` se prend par
+jeton. D-IDEM ne les touche donc pas de sa propre main : **deux lots n'écrivent
+jamais le même fichier.** La pose de la clef chez l'émetteur est une ligne par
+site d'appel (`clientRequestId: ruf()`, l'idiome de `GfCockpit.jsx:342`).
+**Question à la coordination : jeton pour ces huit + `App.jsx`, ou la pose
+part-elle avec les lots ANC ?** En attendant, D-IDEM fait les deux fichiers
+libres.
+
+### CE QUI NE CHANGE PAS
+Décision ⑤ tenue : l'IDEMPOTENCE « même dateiId » de
+`berichtAnlageNachreichen` **RESTE au banc, par dessein**. D-IDEM n'y a pas
+touché — aucun de ses treize fichiers ne la nomme.
 
 Dès que la décision arrive par message de la coordinatrice, D-IDEM applique la
 forme retenue aux 12 + 1 portes et passe chaque banc au vert.

@@ -2613,7 +2613,19 @@ const kv = {
       erstelltRolle: k.erstelltRolle || "verwaltung",
     };
     const alt = k.id && S.kostenPositionen.find((x) => x.id === k.id);
-    const neu = alt ? { ...alt, ...felder } : { id: k.id || uid(), ...felder, createdAt: new Date().toISOString() };
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
+    // ENVOI N'EST PAS DEUX POSITIONS DE COUT. La garde du dessus est armee par l'id : elle
+    // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
+    // seul chemin qu'un double clic emprunte. Mesure du banc rouge : deux envois d'une position de 120 EUR posaient 2 lignes, 240 EUR, que la regle de ventilation repartissait ensuite sur toutes les tetes qu'elle touche.
+    // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
+    // (`clientRequestId`, l'idiome de la maison : `todoSpeichern` et
+    // `berichtSpeichern`) : une clef deja vue rend l'ecriture deja faite, sans
+    // erreur rendue a l'appelant et sans second effet. Le premier fait foi.
+    const clientRequestId = !k.id ? (clean(k.clientRequestId) || null) : null;
+    const gleicherRuf = clientRequestId
+      && S.kostenPositionen.find((x) => x && x.clientRequestId === clientRequestId);
+    if (gleicherRuf) return gleicherRuf;
+    const neu = alt ? { ...alt, ...felder } : { id: k.id || uid(), ...felder, clientRequestId, createdAt: new Date().toISOString() };
     await sSet(VERWALTUNG_KEY, {
       ...S,
       kostenPositionen: alt ? S.kostenPositionen.map((x) => (x.id === neu.id ? neu : x)) : [...S.kostenPositionen, neu],
