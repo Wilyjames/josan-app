@@ -33,6 +33,27 @@ Conséquences, déjà portées au registre :
 fausses. Je n'ai pas redaté les 146 une par une — c'est un travail que je n'ai pas fait et je ne le
 présente pas comme fait.
 
+## RÉSERVE EN TÊTE : JE NE PEUX PAS CERTIFIER CES 146 (iv), ET JE NE LE PRÉTENDS PAS
+
+K7 a nommé trois façons dont une lecture de l'app déclare « sans ancre » un écran qui EN PORTE une :
+un baril de ré-exports qui arrête l'arbre de rendu ; les onglets du salarié (`ma/plan`, `ma/antr`,
+`ma/material`) rabattus sur les vues de la Disposition ; et `const X = faul(() => import(…))` pris
+pour une définition locale, qui rend aveugle à TOUT écran chargé en paresseux (67 noms, 36 fichiers).
+La fenêtre « Ancres d'app » en a nommé une quatrième et l'a prouvée cinq fois : le relevé ne lit ni
+`data-testid={…}` interpolé ni `data-geste`.
+
+**J'ai essayé d'en faire une mesure sur ces 146 portes, et j'ai échoué deux fois** — le détail est
+dans `ANCRES-APP-REPONSE.md`. Mon premier outil comptait les ancres de sections voisines dans
+`App.jsx` et manquait les appelants qui sont des HOOKS, c'est-à-dire qu'il reproduisait l'angle mort
+(a) de K7 dans l'instrument censé le mesurer ; publié, il aurait fait SAUTER des trous réels. Le
+second, plus étroit (`_outils/ancre-existe.mjs`), rend 10 portes à re-mesurer, et les deux que j'ai
+vérifiées sont des faux positifs.
+
+**Donc, pour quiconque pose à partir de ce brief :** vérifie le composant RÉELLEMENT RENDU avant de
+poser une ancre sur une porte de ce tableau. Cinq des sept portes que la fenêtre d'ancres a vérifiées
+avec sa méthode étaient de fausses (iv). Je n'ai pas redaté les 146 une par une, et une seconde ancre
+posée à côté d'une ancre existante dirait faussement que la première manquait.
+
 ## LA RÈGLE DU NOM N'EST PAS LA MIENNE, C'EST CELLE DE K16
 
 `K16-ANKER-SCHEMA.md`, en une phrase : **L'ANCRE EST STABLE, L'IDENTITÉ EST À CÔTÉ.** L'ancre nomme un
