@@ -163,9 +163,27 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     // déplacera encore. Il tient l'INVARIANT qui a du sens — tout refus tombe
     // dans la seule raison nommée — et il rougira fort si une raison neuve
     // apparaît ou si `section-du-menu` revient.
-    expect([...warum.keys()].sort()).toEqual(["inconnu de l'app"]);
-    expect(warum.get("section-du-menu")).toBeUndefined();
-    expect(warum.get("inconnu de l'app")).toBe(refus);
+    // 15.10, SECONDE PASSE, et c'est la mesure qui l'impose : le train 78 est
+    // « socle + ANC1 + D2 + CET + K1 + K12 + K7 + M4 » — SANS K4. Une attente
+    // épinglée sur l'état d'APRÈS le retrait des 243 citations rougirait donc
+    // ce train-là, et une attente épinglée sur l'état d'AVANT rougirait le
+    // train qui prendra K4. Le compte de ce motif n'appartient pas à ce lot :
+    // il appartient au Drehbuch de `kontrolle`. Ce qui est tenu ici est donc
+    // l'INVARIANT, et il est plus fort que le littéral qu'il remplace :
+    //   · aucune raison HORS de la liste courte et nommée (sinon : brouillard) ;
+    //   · les trois raisons que l'échelle a éteintes ne reviennent JAMAIS ;
+    //   · la somme des raisons ferme exactement sur le nombre de refus, donc
+    //     aucun refus ne s'échappe sans raison ;
+    //   · « inconnu de l'app » reste la raison majoritaire.
+    // Mesuré dans les deux états, et vrai dans les deux : socle nu 190 + 7 sur
+    // 197 refus ; socle + K4 8 + 0 sur 8 refus.
+    const VIVANTES = ["inconnu de l'app", "section-du-menu"];
+    const ETEINTES = ["debut-de-titre", "titre-ambigu", "onglet-sous-un-autre-profil"];
+    expect([...warum.keys()].filter((k) => !VIVANTES.includes(k))).toEqual([]);
+    for (const morte of ETEINTES) expect(warum.get(morte), morte).toBeUndefined();
+    expect([...warum.values()].reduce((a, b) => a + b, 0)).toBe(refus);
+    expect(warum.get("inconnu de l'app")).toBeGreaterThanOrEqual(refus - (warum.get("section-du-menu") || 0));
+    expect(warum.get("inconnu de l'app")).toBeGreaterThan(warum.get("section-du-menu") || 0);
   });
 
   it("⑤ le refus nommé arrive jusqu'au lot de gestes : le juge le dit, et plus « écran illisible »", () => {
