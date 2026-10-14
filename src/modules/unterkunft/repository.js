@@ -381,11 +381,23 @@ const _roh = {
     // ============================================================
     for (const [feld, was] of [["von", "Beginn ändern"], ["bis", "Ende ändern"]]) {
       if (!patch || !(feld in patch)) continue;
-      const altM = String(b[feld] || "").slice(0, 7);
-      const neuM = String(nb[feld] || "").slice(0, 7);
-      if (altM === neuM) continue;
+      // 15.10.2026, lot D3 — LE NON-GESTE SE LIT SUR LA VALEUR, PAS SUR LE
+      // MOIS. Cette boucle comparait les deux MOIS : un bord deplace A
+      // L INTERIEUR du mois clos — le debut d un sejour qui passe du 02 au 05
+      // novembre — avait donc le meme mois avant et apres, et passait sans un
+      // mot, pendant que trois nuits quittaient un mois dont la paie et la
+      // repartition du loyer ont deja ete lues. C est le dommage meme du
+      // constat ①, par la porte d a cote ; `freigeben` ne portait pas ce trou
+      // (elle juge le mois d arrivee sans condition). Les deux mois ne se
+      // comparent plus que pour ne pas poser deux fois la meme question.
+      // Banc : `gardien-unterkunft-bord-im-geschlossenen-monat.test.js`.
+      const altWert = String(b[feld] || "");
+      const neuWert = String(nb[feld] || "");
+      if (altWert === neuWert) continue;
+      const altM = altWert.slice(0, 7);
+      const neuM = neuWert.slice(0, 7);
       await monatSperrePruefen(neuM, was);
-      if (altM) await monatSperrePruefen(altM, was);
+      if (altM && altM !== neuM) await monatSperrePruefen(altM, was);
     }
     const neu = { ...u, belegungen: u.belegungen.map((x) => (x.id === belegungId ? nb : x)) };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === u.id ? neu : x)) });
