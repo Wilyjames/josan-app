@@ -33,11 +33,26 @@ C'est la troisième citation de CET qui montre le mauvais fichier, après
 ⚠, **le FICHIER aussi peut être faux**, pas seulement la ligne. Le nom du geste reste le
 seul repère sûr.
 
-## Restent de cette section
+## `berichtAnlageNachreichen` — SUIVIE JUSQU'À SON RENDU : FAUX (iv), rien à poser
 
-`berichtAnlageNachreichen` (3) : passée en PROP depuis `TeamleiterBereich.jsx:269-270`
-(`onAnlageNachreichen`) et rendue par un autre composant — à suivre jusqu'à son rendu,
-ce que ce paquet n'a pas fait.
+Elle est passée en PROP (`onAnlageNachreichen`) par **deux** appelants —
+`TeamleiterBereich.jsx:269-270` ET `GfCockpit.jsx:847` — et rendue par un **troisième**
+fichier, `src/modules/koordination/components/BerichtLeser.jsx`, qui appelle
+`onAnlageNachreichen(b, {dateiId, …})` à sa ligne 255.
+
+**Ce fichier porte déjà 36 ancres**, dont tout le bloc de la pièce jointe :
+
+- `bericht-leser-anlage-neu` (:423) — le bloc ;
+- `bericht-leser-anlage-waehlen` (:426) — « Dateien wählen » ;
+- **`bericht-leser-anlage-senden` (:456) — le bouton qui APPELLE la porte** ;
+- `bericht-leser-anlage` (:387), `…-nachgereicht` (:391), `…-entfernen` (:401).
+
+Donc **FAUX (iv)**, et rien n'est posé : décision ④, l'ancre existante l'emporte. CET doit
+écrire son gabarit sur `bericht-leser-anlage-waehlen` puis `bericht-leser-anlage-senden`.
+
+C'est le cas d'école de l'avertissement d'instrument de K7 : un geste passé en prop à
+travers deux appelants et rendu dans un troisième fichier paraît « sans ancre » à qui
+s'arrête au fichier cité.
 
 ## Une place de plus pour l'attribut
 
