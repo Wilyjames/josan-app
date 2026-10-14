@@ -56741,6 +56741,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3135",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ B, au Papierkorb}",
+    "name": "LAUF 4 Essai-Typ B",
     "grund": "LAUF 4, second onglet : autre type de test",
     "akteur": "Wilfrid Nya",
     "drole": "master",
@@ -57152,6 +57153,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3130",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ B, au Papierkorb}",
+    "name": "LAUF 4 Essai-Typ B",
     "grund": "LAUF 4, second onglet : autre type remis",
     "akteur": "Wilfrid Nya",
     "drole": "master",
@@ -58540,6 +58542,7 @@
    "torOrt": "src/modules/anschlaege/repository.js:72",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
+    "titel": "LAUF 4, essai : Betriebsversammlung am Freitag",
     "grund": "LAUF 4, essai : Aushang d'essai retiré",
     "von": "Ruben Alt",
     "vonRolle": "projektmanager"

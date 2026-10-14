@@ -16815,6 +16815,8 @@
    "torOrt": "src/modules/projekte/repository.js:265",
    "eingabe": {
     "id": "<id du projet VT2609-B09 LAUF 4 Essai>",
+    "titel": "VT2609-B09 LAUF 4 Essai",
+    "pnr": "VT2609-B09",
     "akteur": "Bettina Rau",
     "grund": "second onglet",
     "_zweitesOnglet": {
