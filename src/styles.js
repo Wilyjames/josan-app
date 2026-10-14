@@ -14856,13 +14856,13 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ueb-posten.an{background:${C.skyPale}}
 .ueb-text{display:flex;flex-direction:column;min-width:0;flex:1}
 .ueb-label{font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.ueb-wert{font-size:var(--fs-sm);color:${C.slate};overflow-wrap:anywhere}
+.ueb-wert{font-size:var(--fs-sm);color:${C.slate};overflow-wrap:break-word}
 .ueb-frisch{font-size:var(--fs-xs,11px);font-weight:800;color:${C.prim};border:1px solid ${C.primSoft};border-radius:999px;padding:0 6px}
 .ueb-stand{flex:none;font-size:var(--fs-sm);color:${C.green};white-space:nowrap}
 .ueb-stand.ab{color:${C.bordeaux};font-weight:700}
 .k2-tag-ueb.frisch{border-color:${C.prim};color:${C.prim};font-weight:800}
 .k2-tag-ueb:disabled{opacity:.5;cursor:not-allowed}
-.k2-ueb-n{display:inline-block;margin-left:6px;min-width:18px;padding:0 5px;border-radius:999px;background:${C.prim};color:#221A08;font-weight:900;font-size:var(--fs-xs,11px);text-align:center}
+.k2-ueb-n{display:inline-block;margin-left:6px;min-width:18px;padding:0 5px;border-radius:999px;background:${C.prim};color:var(--auf-akzent);font-weight:900;font-size:var(--fs-xs,11px);text-align:center}
 /* Frueh, Tag, Spaet, Nacht (Wortlaut 374/375) : chaque Spur porte sa
    pastille, toujours a la meme place, et la ligne dit si elle tourne
    « rund um die Uhr » et si les 24 heures sont couvertes. */

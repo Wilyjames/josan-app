@@ -52,5 +52,13 @@ export const MOTS_LEGITIMES = {
   // français garde « Kästen ». Le soupçon est né quand « Dieser Kasten » est
   // entré au dictionnaire (Wochenplan, Wortlaut 420 à 424) à côté du pluriel
   // « Kästen » déjà présent : « Kasten » n'est pas « Kästen » sans son tréma.
-  pl: new Set(["kasten"]),
+  // 14.10.2026 : « Informacje » est le NOMINATIF PLURIEL de « informacja »,
+  // nu de naissance ; « informację » est l'accusatif singulier. `sansSignes`
+  // rabaisse l'ogonek du second sur le premier, et le balayage de famille y
+  // lit un accent perdu. Le soupçon est né quand « Informacje o budowie »
+  // (Infos der Baustelle, lot Änderungen übertragen) est entré au
+  // dictionnaire à côté de « Informacje » (Infos), déjà là : deux cas d'une
+  // déclinaison ne sont pas un mot et sa version amputée. La digue descend
+  // donc de 8 à 7 en polonais — elle ne monte jamais.
+  pl: new Set(["kasten", "informacje"]),
 };

@@ -1100,10 +1100,10 @@ const PORTEURS_L209 = [
 // deplace une valeur ANCIENNE, dans un sens ou dans l autre. Et mesurer sur
 // le socle, pas sur sa seule branche : le 02.10, deux fenetres ont annonce
 // deux chiffres turcs differents parce qu elles mesuraient deux arbres.
-// digue réécrite par scripts/reprise/n337-plafond.mjs le 2026-10-07
-// La digue baisse : pl 9 → 8. La cause n'est pas devinée ici : les clés et
+// digue réécrite par scripts/reprise/n337-plafond.mjs le 2026-10-14
+// La digue baisse : pl 8 → 7. La cause n'est pas devinée ici : les clés et
 // les mots encore en cause sont nommés par le journal de ce script.
-const PLAFOND = { fr: 9, tr: 13, pl: 8, ro: 6 };
+const PLAFOND = { fr: 9, tr: 13, pl: 7, ro: 6 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");
@@ -1399,8 +1399,16 @@ describe("n°337 · LOT L209 — les 100 valeurs vues dans les boites et les for
     // desormais ecrit nu dans des phrases turques qui portent leurs signes,
     // posees par les ecrans des phases P, C bis, D et S. La valeur reste
     // pinnee ci-dessus ; seule la candidature est levee (voir PLAFOND).
+    // 14.10.2026 : même levée pour « Infos » (pl) — « informacje » est entré
+    // aux MOTS_LEGITIMES. C'est le NOMINATIF PLURIEL de « informacja », nu de
+    // naissance ; « informację » est l'accusatif singulier, et `sansSignes`
+    // rabaisse l'ogonek du second sur le premier. Deux cas d'une déclinaison
+    // ne sont pas un mot et sa version amputée. Le soupçon est né quand
+    // « Informacje o budowie » (lot Änderungen übertragen) est entré à côté
+    // de « Informacje », déjà là. La valeur reste pinnée ci-dessus ; seule la
+    // candidature est levée, et la digue polonaise descend de 8 à 7.
     const PLUS_CANDIDAT = new Set(["tr" + "\u0000" + "Zu prüfen", "fr" + "\u0000" + "Pflicht — Klick hebt auf",
-      "tr" + "\u0000" + "Fristen", "tr" + "\u0000" + "Datencenter"]);
+      "tr" + "\u0000" + "Fristen", "tr" + "\u0000" + "Datencenter", "pl" + "\u0000" + "Infos"]);
     for (const [langue, cle] of INTACTS_L209) {
       if (PLUS_CANDIDAT.has(langue + "\u0000" + cle)) continue;
       expect(encore.has(langue + "\u0000" + cle), `${langue} · ${cle} doit rester un candidat`).toBe(true);
