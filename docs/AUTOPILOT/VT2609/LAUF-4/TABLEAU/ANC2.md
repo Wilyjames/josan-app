@@ -19,7 +19,7 @@ consomme, est dans `RAPPORTS/ANC2.md`.
 | `src/modules/material/components/MaterialLageVerbrauch.jsx` | 1 | 2 | à poser |
 | `src/modules/kraftstoff/components/KraftstoffLeitstand.jsx` | 1 | 1 | à poser |
 
-## 14.10.2026, push 1 : RENDU `<tête>` — 3 fichiers, 6 ancres
+## 14.10.2026, push 1 : RENDU `6d69402a2` — 3 fichiers, 6 ancres
 
 `UnterkunftZuordnungen.jsx` 3, `LohnabzuegeTab.jsx` 2 (plus les deux pièces du panneau
 de storno que la même citation consomme), `SchwarzesBrett.jsx` 1. Forme K16 partout :
