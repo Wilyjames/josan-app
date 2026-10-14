@@ -9,7 +9,7 @@ ancre » sur la fenêtre, au juge, à la mesure du relevé.
 
 **REDATÉ LE 14.10.2026 SUR LA TÊTE `201fc8557` (train 65 : il porte K4 jusqu'à `0daebb0c0`, PAQUET 4 COMPRIS, et les
 ancres d'app jusqu'à `be6f050d9`), LE JUGE EXÉCUTÉ.** Portes de la fenêtre : 560 ;
-gabarit écrit : 135 ; non jouables par dessein : 21 ; sans gabarit, à combler : 361.
+gabarit écrit : 136 ; non jouables par dessein : 21 ; sans gabarit, à combler : 360.
 
 **LES HUIT DU SAS SONT AU CATALOGUE (14.10).** `PRETS-K4/` attendait les clefs de K4 ; le train 65 les porte toutes,
 paquet 4 compris — vérifié par test d'ancêtre (`0daebb0c0` est ancêtre du socle) et non sur parole : la coordination
@@ -27,6 +27,14 @@ désormais en entier. **Deux autres demandes du brief IV changent de sens**, et 
 ligne dit pourquoi ; et `dokumentAblage.korrigieren` portait son ancre DEPUIS TOUJOURS, si bien que ma demande était
 fausse dès l'origine. **« L'ancre existe » n'a jamais voulu dire « la porte est libre » : une porte sur trois seulement
 l'était.**
+
+**ET UNE DIXIÈME, TROUVÉE EN VÉRIFIANT UNE REMARQUE AU LIEU DE LA CROIRE : `verwaltungRepository.schulungLoeschen` (+7).**
+La coordination m'a signalé que cette porte « a son ancre depuis le paquet 2 de la fenêtre d'ancres ». Je suis allé voir :
+son registre portait DEUX manques (« lignes sans id `:1504`, 🗑 sans ancre `:1520` ») et **les deux sont comblés** —
+`data-anker="verwaltung.schulung" data-id={s.id}` sur la rangée, `data-anker="verwaltung.schulung-loeschen" data-id={s.id}`
+sur le 🗑. C'est le schéma K16 au mot près. La porte s'écrit, et son `id` est une valeur RÉELLE : rien n'était attendu de
+K4. **Mesuré : +7, 0 devenu fautif.** Une remarque vérifiée vaut une porte ; la même remarque crue sur parole n'aurait rien
+donné, puisqu'elle ne disait pas que la porte était libre.
 
 Les trois comptes ci-dessus sont ceux du juge d'aujourd'hui, pas ceux d'hier, et quatre choses ont bougé depuis
 l'écriture du 13.10 — elles sont nommées ici plutôt que fondues dans les chiffres :
@@ -90,17 +98,17 @@ un instrument (ancre, clef, interpolation, appelant) ; c'est là que se comble l
 ## Le partage par prérequis, mesuré sur cette tête
 
 Ordre de rangement (celui du PLAN-COMBLEMENT) : **V > IV > II > III > I > VI** — une porte qui cumule deux
-obstacles est rangée au plus LOURD des deux, jamais au plus léger. Les 360 portes à combler de la fenêtre :
+obstacles est rangée au plus LOURD des deux, jamais au plus léger. Les 359 portes à combler de la fenêtre :
 
 | Prérequis | Qui le lève | Portes | Fautes | Au plan du 13.10 |
 |---|---|---|---|---|
 | V | l'app, ou la coordination tranche | 47 | 143 | 48 portes, 267 fautes |
-| IV | l'app (une ancre) | 137 | 792 | 150 portes, 986 fautes |
+| IV | l'app (une ancre) | 136 | 785 | 150 portes, 986 fautes |
 | II | K4 (FAKTEN) | 103 | 563 | 102 portes, 635 fautes |
 | III | K4 (famille par valeur) | 30 | 151 | 30 portes, 196 fautes |
 | I | K4 ou K9 | 38 | 152 | 38 portes, 215 fautes |
 | VI | à instruire | 5 | 21 | 15 portes, 81 fautes |
-| **total** | | **360** | **1822** | 383 portes, 2 380 fautes |
+| **total** | | **359** | **1815** | 383 portes, 2 380 fautes |
 
 **LES HUIT PORTES QUI QUITTENT LE COMPTE DE 383 NE SONT PAS HUIT TROUS COMBLÉS, ET LE PARTAGE LE DIT.** Quatre
 sont les gabarits de K6A, posés au socle au train 56 (IV −1, V −2, I −1). Une est `logEreignis`, qu'aucun geste de
@@ -336,7 +344,6 @@ re-tag des destructrices de K4, et `durchfuehrungRepository.setzen` attend la fa
 | `verwaltungRepository.dokumentPruefen` | 7 | i+ii+iv | id de remplacement « {dokument:m13/…} » et aucune clef maId ; ligne data-anker=verwaltung.dokument sans id (VerwaltungBereich.jsx:1240) ; le bouton dépend de status (verwaltung.dokument-geprueft l.1279, verwaltung.dokument-unklar l.1280). | `geh dokumente ; waehle verwaltung.ma-wahl wert ${eingabe.maId} (l.467) ; klick [data-anker="verwaltung.dokument"][data-id="${eingabe.id}"] [data-anker="verwaltung.dokument-${eingabe.status}"] ; si status ≠ geprueft : fuelle .frage-box textarea.frage-voll ← $eingabe.notiz (Motiv Pflicht, l.1088) ; bestaetige` |
 | `verwaltungRepository.einsatzFreigabeEntscheiden` | 7 | i+ii+iv | antragId est un remplacement ; les entrées .kf-item.orange n'ont ni id ni filtre (AbwesenheitenView.jsx:190) ; le bouton dépend de status (bst-ok l.229 / bst-nein l.232) ; les refus #deckung (basis seule) sont hors gabarit. | `geh abwesenheiten ; fuelle .kf-item.orange[data-id="${eingabe.antragId}"] textarea.inp.ta ← $eingabe.grund (l.225) ; klick .kf-item.orange[data-id="${eingabe.antragId}"] button.${eingabe.status === "freigegeben" ? "bst-ok" : "bst-nein"} ; bestaetige` |
 | `verwaltungRepository.psaArtikelLoeschen` | 7 | iii+iv | Lignes du stock <tr key={a.id}> sans id ni filtre (VerwaltungBereich.jsx:2612), 🗑 l.2617 ; eingabe ne porte que l'id ; la variante ohne-r0\|psaArtikelWiederherstellen porte cette porte. | `geh psakleidung ; klick tr[data-id="${eingabe.id}"] button.linkbtn:has-text("🗑") ; fuelle .frage-box textarea.frage-voll ← $eingabe.grund (frage l.2507-2511, Grund Pflicht) ; bestaetige` |
-| `verwaltungRepository.schulungLoeschen` | 7 | iv | lignes sans id (VerwaltungBereich.jsx:1504), 🗑 sans ancre (l.1520) |  |
 | `verwaltungRepository.urlaubStornieren` | 8 | iii+iv | Lignes .antrag-row sans id ni filtre (App.jsx:13200) et eingabe sans nom ; le motif tapé n'est pas transmis (grund fixé App.jsx:13104) ; la variante gf\|ohne-r2\|urlaubVerbuchen porte cette porte. | `geh antr ; klick .antrag-row[data-id="${eingabe.antragId}"] button.linkbtn:has-text("→ stornieren") (App.jsx:13286-13302) ; fuelle .frage-box input.frage-voll ← $eingabe.grund ; bestaetige` |
 | `anschlaegeRepository.lesungZuruecknehmen` | 6 | ii | eingabe.id = « <id de l'Aushang rendu par erstellen> » — valeur de remplacement. |  |
 | `anschlaegeRepository.migriereVomLegacy` | 0 | v | schirmHints du dossier : « Démarrage de l'app (legacy/App.jsx:1573), sans écran ». Migration ponctuelle au chargement, jamais un geste UI — eingabe vide ({}) dans tous les exemples. |  |
@@ -638,7 +645,7 @@ Les gabarits retenus pour la séance finale sont gardés hors du catalogue, dans
 
 ## Les portes qui ont leur gabarit
 
-135 portes. Les quatre marquées (†) ne sont pas nées de ma main : K6A les a posées au catalogue le 13.10
+136 portes. Les quatre marquées (†) ne sont pas nées de ma main : K6A les a posées au catalogue le 13.10
 (`435f7c13f`), la coordination les a fondues au train 56, et elle a tranché le 14.10 que **je les ADOPTE** — la règle du
 seul écrivain tient, et ces trois gabarits-là passent sous ma signature parce que leur relecture a été faite. Je les porte
 donc comme les miens : relus ancre par ancre, citations redatées, et **durcis** (le détail en tête de ce fichier, point 1).
@@ -778,6 +785,7 @@ pour qu'on cesse de les lire comme un reste de mon travail.
 - `verwaltungRepository.psaArtikelWiederherstellen` (0 fautes)
 - `verwaltungRepository.psaBestellungWiederherstellen` (0 fautes)
 - `verwaltungRepository.psaLieferungStornieren` (0 fautes)
+- `verwaltungRepository.schulungLoeschen` (0 fautes)
 - `verwaltungRepository.schulungWiederherstellen` (0 fautes)
 - `verwaltungRepository.standardTypenSicherstellen` (0 fautes) †
 - `verwaltungRepository.uebertragVerfallAufheben` (0 fautes)

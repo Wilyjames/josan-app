@@ -105,6 +105,34 @@ demande d'IDENTITÉ : c'est moi qui ai dû trancher les trois à la main, et pou
 leçon que ce brief porte déjà : des trois portes dont l'ancre existe, UNE SEULE était écrivable.** « L'ancre existe »
 ne veut pas dire « la porte est libre ».
 
+## UNE PORTE SUR TROIS EST CITÉE SOUS PLUSIEURS FICHIERS — ET UN SEUL PORTE SON GESTE (14.10)
+
+La coordination m'a signalé qu'une citation ⚠ peut se tromper de **FICHIER**, pas seulement de ligne
+(`berichtLoeschen` est dans `GfCockpit.jsx:934`, pas `TeamleiterBereich.jsx:180`) et que c'était le
+troisième cas. **Je l'ai vérifié, c'est juste — puis je l'ai COMPTÉ, parce qu'un troisième cas nommé à
+la main ne dit pas l'étendue du défaut.** `_outils/porte-multi-fichier.mjs` :
+
+    portes citées : 133 · citées dans PLUSIEURS fichiers : 42
+    couples (porte, fichier) où le nom de la méthode n'est PAS écrit dans le fichier : 48
+
+**42 portes sur 133 — près d'UNE SUR TROIS.** Mon tableau étant rangé PAR FICHIER SOURCE, la même porte y
+réapparaît sous chaque fichier où mon relevé a cru la voir ; `koordinationRepository.berichtStatusSetzen`
+y figure sous CINQ fichiers, `berichtLoeschen` sous quatre. Un seul porte le geste. **Poser à partir des
+autres ferait exactement les doublons que la règle ④ interdit** — et le compteur ne le dirait pas, puisque
+poser une ancre ne rend aucun geste jouable.
+
+**CE QUE CE CHIFFRE N'EST PAS.** « Le nom de la méthode n'est pas écrit dans ce fichier » ne veut PAS dire
+« mauvais fichier » : K7 a prouvé que l'appelant peut être un **HOOK**, et le fichier du composant ne nomme
+alors pas la méthode — c'est son angle mort (a), celui-là même qui a fait échouer mon deuxième instrument,
+qui avait conclu « aucun appelant » pour `chatRepository.nachrichtZuruecknehmen` alors que l'appelant est
+`src/modules/chat/hooks.js:62`. Les 48 couples « muets » sont donc **À VÉRIFIER, pas à retirer**, et je n'en
+ai retiré aucun sur cette seule foi : les quatre lignes corrigées aujourd'hui l'ont été en ouvrant la source.
+
+**LA CONSÉQUENCE POUR QUI POSE, ET ELLE EST SIMPLE :** la colonne « fichier » de ce tableau **se vérifie,
+elle ne se suit pas**. Avant de poser, ouvrir le fichier et s'assurer que c'est bien LUI qui rend le geste —
+le relevé qui a produit cette colonne est le même qui s'est trompé trois fois de fichier et une fois de rôle
+de ligne (`urlaubSpeichern`, un `<td>` d'affichage).
+
 ## LA RÈGLE DU NOM N'EST PAS LA MIENNE, C'EST CELLE DE K16
 
 `K16-ANKER-SCHEMA.md`, en une phrase : **L'ANCRE EST STABLE, L'IDENTITÉ EST À CÔTÉ.** L'ancre nomme un
@@ -257,13 +285,13 @@ J'ai REDATÉ chaque citation de mon registre en rouvrant le fichier à la ligne 
 
 | Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
 |---|---|---|---|---|
-| 134 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `verwaltungRepository.dokumentAnfordern` (4) | `verwaltung.verwaltung.dokument-anfordern` | `data-verwaltung-id` |
+| 134 ⚠ | **RIEN À POSER — L'ANCRE EXISTE (CET, 14.10)** : `verwaltung.dokument-anfordern`, `VerwaltungBereich.jsx:127`. Mon nom `verwaltung.verwaltung.dokument-anfordern` est RETIRÉ : l'existante l'emporte (décision ④), et un second nom serait le doublon que ma règle interdit. **MAIS LA PORTE N'EST PAS LIBRE POUR AUTANT** : ce bouton est répété une fois par motif et par pièce (l.296, 331, 1285) sans attribut désignant l'homme ni le type — ce qui manque est l'IDENTITÉ À CÔTÉ, pas l'ancre ; et `typId`/`dokumentId` restent des phrases de remplacement (K4). | `verwaltungRepository.dokumentAnfordern` (4) | — *(ancre existante : `verwaltung.dokument-anfordern`)* | `data-ma-id` + `data-typ-id` à côté de l'ancre |
 | 662 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `verwaltungRepository.dokumentTypLoeschen` (6) | `verwaltung.verwaltung.dokument-typ-loeschen` | `data-verwaltung-id` |
 | 767 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `verwaltungRepository.dokumentTypLoeschen` (6) | `verwaltung.verwaltung.dokument-typ-loeschen` | `data-verwaltung-id` |
 | 768 | `<tr key={t.id}>` | `verwaltungRepository.dokumentTypPflichtUmschalten` (6) | `verwaltung.verwaltung.dokument-typ-pflicht-umschalten` | `data-verwaltung-key={t.id} (la clef React de la ligne)` |
 | 1059 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `verwaltungRepository.dokumentLoeschen` (6) | `verwaltung.verwaltung.dokument-loeschen` | `data-verwaltung-id` |
-| 1504 | `<tr key={s.id}>` | `verwaltungRepository.schulungLoeschen` (7) | `verwaltung.verwaltung.schulung-loeschen` | `data-verwaltung-key={s.id} (la clef React de la ligne)` |
-| 1924 | `<td className="b" data-lbl={tt("Mitarbeiter")}>🏖 {m.name}</td>` | `verwaltungRepository.urlaubSpeichern` (4) | `verwaltung.verwaltung.urlaub-speichern` | `data-lbl (déjà posé)` |
+| 1504 | **SERVIE — ET LA PORTE EST ÉCRITE DEPUIS (CET, 14.10, +7 gestes, 0 devenu fautif)** : la rangée porte `data-anker="verwaltung.schulung" data-id={s.id}` et le 🗑 `data-anker="verwaltung.schulung-loeschen" data-id={s.id}` (l.1520). Mes DEUX manques relevés étaient comblés. Rien à poser. | `verwaltungRepository.schulungLoeschen` (7) | — *(ancre existante : `verwaltung.schulung-loeschen`)* | `data-id` *(déjà posé)* |
+| 1924 ⚠ | **MA CITATION EST FAUSSE, ET JE LA RETIRE (CET, 14.10)** : la ligne 1924 est un `<td className="b">🏖 {m.name}</td>` — une cellule d'AFFICHAGE, pas un geste. Poser une ancre de geste dessus l'aurait mise sur du texte. L'appel réel est `vw.urlaubSpeichern(maId, …)` à `VerwaltungBereich.jsx:1733` : **l'élément est à retrouver par son nom**, dans le formulaire qui appelle cette fonction. | `verwaltungRepository.urlaubSpeichern` (4) | `app.verwaltung.urlaub-speichern` | `data-verwaltung-id` |
 | 2198 | `<tr key={p.id}>` | `verwaltungRepository.kostenLoeschen` (6) | `verwaltung.verwaltung.kosten-loeschen` | `data-verwaltung-key={p.id} (la clef React de la ligne)` |
 | 2612 | `<tr key={a.id}>` | `verwaltungRepository.psaArtikelLoeschen` (7) | `verwaltung.verwaltung.psa-artikel-loeschen` | `data-verwaltung-key={a.id} (la clef React de la ligne)` |
 | 2692 | `<tr key={b.id}>` | `verwaltungRepository.psaBestellungLoeschen` (8) | `verwaltung.verwaltung.psa-bestellung-loeschen` | `data-verwaltung-key={b.id} (la clef React de la ligne)` |
@@ -273,7 +301,7 @@ J'ai REDATÉ chaque citation de mon registre en rouvrant le fichier à la ligne 
 
 | Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
 |---|---|---|---|---|
-| 180 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `koordinationRepository.berichtLoeschen` (6) | `koordination.koordination.bericht-loeschen` | `data-koordination-id` |
+| 180 ⚠ | **MAUVAIS FICHIER, PAS SEULEMENT MAUVAISE LIGNE (CET, 14.10)** : `berichtLoeschen` n'est pas dans `TeamleiterBereich.jsx` du tout — le 🗑 qui l'appelle est `GfCockpit.jsx:934`, et il a DÉJÀ sa ligne dans ce brief. Cette ligne-ci est donc un DOUBLON à ne pas poser. | `koordinationRepository.berichtLoeschen` (6) | — *(voir `GfCockpit.jsx:934`)* | — |
 | 286 | `<button className="btn-ghost sm no-print" onClick={() => setAlle((o) => !o)}>` | `koordinationRepository.berichtStatusSetzen` (6) | `koordination.koordination.bericht-status-setzen` | `data-koordination-id` |
 | 306 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `koordinationRepository.berichtAnlageNachreichen` (3) | `koordination.koordination.bericht-anlage-nachreichen` | `data-koordination-id` |
 | 307 | `<div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))}>` | `koordinationRepository.berichtStatusSetzen` (6) | `koordination.koordination.bericht-status-setzen` | `data-koordination-key={b.id} (la clef React de la ligne)` |
