@@ -380,6 +380,86 @@ async function hausDes(eingabe, sache) {
     : { monde: `${sache} : aucun logement « ${nom} » au parc (${haeuser.length} en tout)` };
 }
 
+// ------------------------------------------------------------
+//  LA CLEF DU CAHIER, PARTOUT OÙ ELLE PASSE (14.10.2026, deux fenêtres K2)
+// ------------------------------------------------------------
+//  LA TROUVAILLE EST DE LA SECONDE FENÊTRE, et elle est juste : les gestes
+//  nomment les maisons « vt2609-uk-01…04 », et AUCUNE n'existe au monde.
+//  `welt.js:260` fait naître les maisons PAR LA PORTE, et `anlegen` frappe son
+//  propre `rid()` (unterkunft/repository.js:96) : la clef du cahier ne survit
+//  que dans la carte `ids.unterkuenfte`, que `weltJ0()` (spieler.mjs:108)
+//  JETTE. Lu dans le monde lui-même (SCHNAPPSCHUSS-BANC-2026-11-25) :
+//  `state:unterkunft` porte `fe0e68f3-79bb-…`.
+//
+//  CE QUI N'EST PAS VRAI, ET QUE J'AI CRU UNE HEURE : que les véhicules et
+//  les articles soient dans le même cas. Ils ont la même ligne de carte
+//  (`ids.fahrzeuge`, `ids.artikel`), mais LEURS portes honorent l'identifiant
+//  qu'on leur donne — `id: fahrzeug.id || uid()`, `id: artikel.id || uid()`.
+//  Le monde porte bien `vt2609-fz-01` et `vt2609-art-atws`. **Déduire le
+//  remapping d'une ligne de carte au lieu de lire la porte, c'est refaire la
+//  faute que cette correction répare.** Mesuré, pas supposé : une seule
+//  famille de clefs est morte, celle des maisons.
+//
+//  POURQUOI ICI ET PAS DANS LES ADAPTATEURS. 138 gestes portent une clef de
+//  maison, sur 24 portes. QUATRE ont un adaptateur ; les VINGT autres n'en
+//  ont pas, et le repli leur passe la clef morte telle quelle. Elles lèvent :
+//  dans les preuves, 11 « Belegung nicht gefunden », 8 « Zahlung nicht
+//  gefunden », 7 « Unterkunft nicht gefunden », 7 « Zuordnung nicht
+//  gefunden » — des refus que le BANC fabrique, contre des « ok » attendus.
+//  Les servir une par une demanderait vingt adaptateurs ; la clef se traduit
+//  UNE fois, avant que la porte ou le repli la voie, et les vingt-quatre sont
+//  servies. Les quatre adaptateurs de l'autre fenêtre restent : ils ne voient
+//  plus qu'un identifiant réel, et leur recherche par nom devient le filet.
+//
+//  ON NE TRADUIT QUE LA VALEUR ENTIÈRE. Une clef incrustée dans une phrase
+//  reste la phrase : personne n'écrit « vt2609-uk-02 » en prose, et une
+//  valeur qui vaut EXACTEMENT la clef est un identifiant, jamais un texte.
+const CLEF_MAISON = /^vt2609-uk-\d+$/;
+
+/** Les maisons du monde, par la clef du cahier → l'identifiant réel.
+ *  Rend une Map vide quand le parc ne répond pas : on ne traduit rien plutôt
+ *  que de traduire à faux. */
+async function hausKarte() {
+  const karte = new Map();
+  let haeuser = [];
+  try { haeuser = await unterkunftRepository.liste(); } catch { return karte; }
+  for (const [clef, nom] of SCHLUESSEL_HAUS) {
+    const u = haeuser.find((x) => x.name === nom)
+      || haeuser.find((x) => x.name && String(x.name).includes(nom));
+    if (u) karte.set(clef, { id: u.id, nom: u.name });
+  }
+  return karte;
+}
+
+/** L'eingabe dont les clefs de maison sont devenues des identifiants du
+ *  monde. Rend { eingabe, aufgeloest[] } ; `aufgeloest` dit CE QUI a été
+ *  traduit, pour qu'un relecteur sache ce que le banc a changé au geste. */
+export async function hausSchluesselAufloesen(eingabe) {
+  const vu = JSON.stringify(eingabe || {});
+  if (!/vt2609-uk-\d/.test(vu)) return { eingabe, aufgeloest: [] };
+  const karte = await hausKarte();
+  if (!karte.size) return { eingabe, aufgeloest: [] };
+  const aufgeloest = [];
+  const gehen = (v, feld) => {
+    if (typeof v === "string") {
+      if (!CLEF_MAISON.test(v.trim())) return v;
+      const t = karte.get(v.trim());
+      if (!t) return v;
+      aufgeloest.push({ feld, phrase: `la clef du cahier « ${v.trim()} » nomme « ${t.nom} »`, gewaehlt: t.id });
+      return t.id;
+    }
+    if (Array.isArray(v)) return v.map((x, i) => gehen(x, `${feld}[${i}]`));
+    if (v && typeof v === "object") {
+      const o = {};
+      for (const [k, w] of Object.entries(v)) o[k] = gehen(w, feld ? `${feld}.${k}` : k);
+      return o;
+    }
+    return v;
+  };
+  const sortie = gehen(eingabe, "");
+  return { eingabe: aufgeloest.length ? sortie : eingabe, aufgeloest };
+}
+
 /** RÈGLE D · « LA MAISON, LA CHOSE, L'ACTEUR » — trois positions. La chose du
  *  milieu arrive tantôt sous son enveloppe (`belegung`, `zahlung`, dans le
  *  corpus de contrôle), tantôt à plat (dans les recettes d'écran).
@@ -2184,7 +2264,12 @@ export async function argumenteBauen(torName, eingabe, ctx) {
   // la liste que la porte tient elle-même (voir au-dessus). Ce que le banc a
   // choisi est écrit dans la preuve ; ce qu'il n'a pas pu choisir rend le
   // geste injouable, avec sa phrase.
-  const aufl = await beschreibungenAufloesen(brut, ctx);
+  // La clef du cahier se traduit AVANT tout le reste : les phrases qui
+  // décrivent une donnée, les adaptateurs et le repli doivent tous voir un
+  // identifiant que le monde porte.
+  const hk = await hausSchluesselAufloesen(brut);
+  const aufl = await beschreibungenAufloesen(hk.eingabe, ctx);
+  if (hk.aufgeloest.length) aufl.aufgeloest = [...hk.aufgeloest, ...aufl.aufgeloest];
   if (aufl.offen.length)
     return { unspielbar: `l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : ${aufl.offen.map((o) => `${o.feld} = ${o.phrase}`).join(" ; ")}`,
       modus: "adaptateur", aufgeloest: aufl.aufgeloest };

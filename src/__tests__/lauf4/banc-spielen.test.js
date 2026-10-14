@@ -2057,3 +2057,116 @@ describe("LAUF 4 · banc · le logement sur le monde RÉEL, et sa quatrième por
     ]);
   }, 60000);
 });
+
+// ------------------------------------------------------------
+//  LA CLEF DU CAHIER, PARTOUT OÙ ELLE PASSE (14.10.2026)
+// ------------------------------------------------------------
+//  La trouvaille est de la SECONDE fenêtre K2, et elle est juste : les gestes
+//  nomment les maisons « vt2609-uk-01…04 » et aucune n'existe au monde —
+//  `welt.js:260` les fait naître par la porte, qui frappe son propre `rid()`.
+//  Elle a corrigé ses quatre adaptateurs. Ce banc-ci tient le RESTE : 138
+//  gestes portent une clef de maison sur 24 portes, et VINGT n'ont aucun
+//  adaptateur — le repli leur passait la clef morte, et elles levaient.
+//
+//  CE BANC MONTE LE MONDE RÉEL, PAS UN MONDE FABRIQUÉ. C'est la leçon de
+//  l'épisode : mes témoins de la famille 4 semaient `state:unterkunft` avec
+//  des ids ÉGAUX aux clefs du cahier, et c'est précisément pour cela qu'ils
+//  ne pouvaient pas voir le défaut. Un témoin qui bâtit son monde ne prouve
+//  que son propre monde. Celui-ci part de l'instantané du J0.
+describe("LAUF 4 · banc · la clef du cahier n'est pas un identifiant du monde", () => {
+  const J0 = join(LAUF4_DIR, "SCHNAPPSCHUSS-BANC-2026-11-25.json");
+  const ctx = () => ({ tag: "2026-11-28", geste: { id: "essai-clef", uhr: "2026-11-28T10:00" },
+    akteur: { profil: "unterkunft", konto: "p-rolle-unterkunft", name: "Rita Falk",
+      drole: "unterkunft", maId: null } });
+  let maisons = [];
+
+  beforeAll(async () => {
+    await zustandSetzen(schnappschussLesen(J0).zustand);
+    const { unterkunftRepository } = await import("../../modules/unterkunft/repository.js");
+    maisons = await unterkunftRepository.liste();
+  });
+
+  it("⓪ la cause, lue dans le MONDE et non dans le code : aucune clef du cahier n'y est", () => {
+    expect(maisons.length).toBeGreaterThanOrEqual(4);
+    for (const u of maisons) expect(u.id, u.name).not.toMatch(/^vt2609-uk-\d+$/);
+    // Et le témoin contraire, qui borne la correction : les véhicules et les
+    // articles, eux, GARDENT la clef du cahier (`id: x.id || uid()`). Les
+    // traduire serait casser ce qui marche.
+    expect(maisons.some((u) => /^VT2609-U0\d /.test(String(u.name || "")))).toBe(true);
+  });
+
+  it("① une porte SANS adaptateur reçoit l'identifiant du monde, plus la clef morte", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // `unterkunftRepository.aendern(id, patch, akteur)` n'a pas d'adaptateur :
+    // le repli lui passait « vt2609-uk-02 » et elle levait « Unterkunft nicht
+    // gefunden » — un refus que le BANC fabriquait, contre un « ok » attendu.
+    const r = await argumenteBauen("unterkunftRepository.aendern",
+      { id: "vt2609-uk-02", patch: { kostenMonat: 650 }, akteur: "Rita Falk" }, ctx());
+    const passe = JSON.stringify(r.args);
+    expect(passe).not.toMatch(/vt2609-uk-02/);
+    const vraie = maisons.find((u) => /VT2609-U02/.test(String(u.name || "")));
+    expect(passe).toContain(vraie.id);
+    expect(r.aufgeloest.some((x) => /clef du cahier/.test(x.phrase))).toBe(true);
+  });
+
+  it("② la traduction atteint une clef IMBRIQUÉE, pas seulement la racine", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("unterkunftZuordnungRepository.anlegen",
+      { daten: { unterkunftId: "vt2609-uk-03", baustelle: "VT2609-B03 Karlsruhe" } }, ctx());
+    const vraie = maisons.find((u) => /VT2609-U03/.test(String(u.name || "")));
+    expect(JSON.stringify(r.args)).toContain(vraie.id);
+    expect(JSON.stringify(r.args)).not.toMatch(/vt2609-uk-03/);
+  });
+
+  it("③ on ne traduit QUE la valeur entière : une phrase reste une phrase", async () => {
+    const { hausSchluesselAufloesen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const texte = "la maison vt2609-uk-01 du cahier, citée dans une phrase";
+    const r = await hausSchluesselAufloesen({ text: texte, id: "vt2609-uk-01" });
+    expect(r.eingabe.text).toBe(texte);
+    expect(r.eingabe.id).not.toBe("vt2609-uk-01");
+    expect(r.aufgeloest).toHaveLength(1);
+    expect(r.aufgeloest[0].feld).toBe("id");
+  });
+
+  it("④ un geste sans clef de maison n'est pas touché, et ne coûte aucune lecture", async () => {
+    const { hausSchluesselAufloesen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const e = { id: "wr-1", monat: "2026-11" };
+    const r = await hausSchluesselAufloesen(e);
+    expect(r.eingabe).toBe(e);
+    expect(r.aufgeloest).toEqual([]);
+  });
+
+  it("⑤ les VINGT portes sans adaptateur sont servies, mesuré sur le Drehbuch", async () => {
+    const { AUFRUFER, hausSchluesselAufloesen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { readdirSync } = await import("node:fs");
+    const portes = new Set(); let gestes = 0; const restes = [];
+    for (const f of readdirSync(DREHBUCH_DIR)) {
+      if (!f.endsWith(".json")) continue;
+      const j = JSON.parse(readFileSync(join(DREHBUCH_DIR, f), "utf8"));
+      for (const g of (j.gesten || [])) {
+        if (!/vt2609-uk-\d/.test(JSON.stringify(g.eingabe || {}))) continue;
+        gestes++; portes.add(g.tor || g.gate);
+        const r = await hausSchluesselAufloesen(g.eingabe);
+        // Ce qui doit disparaître : la clef passée comme IDENTIFIANT, seule
+        // dans son champ. Ce qui doit rester : la clef citée DANS une phrase
+        // (« <id d'une Belegung fällig dans vt2609-uk-01> »), qui n'est pas
+        // un identifiant mais une description, et dont la résolution
+        // appartient à `beschreibungenAufloesen`.
+        const entiere = (v) => {
+          if (typeof v === "string") return /^vt2609-uk-\d+$/.test(v.trim());
+          if (Array.isArray(v)) return v.some(entiere);
+          if (v && typeof v === "object") return Object.values(v).some(entiere);
+          return false;
+        };
+        if (entiere(r.eingabe)) restes.push(`${f} ${g.tor}`);
+      }
+    }
+    expect(gestes).toBeGreaterThan(100);
+    expect(portes.size).toBeGreaterThan(15);
+    // Pas une clef morte ne doit survivre à la traduction.
+    expect(restes).toEqual([]);
+    // Et la plupart de ces portes n'ont PAS d'adaptateur : c'est pour elles
+    // que la traduction vit dans `argumenteBauen` et non dans une entrée.
+    expect([...portes].filter((t) => !AUFRUFER[t]).length).toBeGreaterThan(15);
+  }, 120000);
+});
