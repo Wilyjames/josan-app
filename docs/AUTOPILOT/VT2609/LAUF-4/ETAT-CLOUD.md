@@ -301,4 +301,97 @@ d'état à en tirer, rien n'y attend.
 
 ---
 
-Prochain relevé : au réveil suivant. Je pousse ce relevé maintenant.
+---
+
+## BATTEMENT 2 — 14.10.2026 ~23:30 UTC, après `git fetch origin --prune`
+
+Explosion d'activité depuis le premier relevé (socle toujours `4f70dd84c`, aucun train
+posé). 26 branches `l4c-*` existent maintenant (toutes les lots du §3 ont une fenêtre),
+plus `l4c-coord`, `l4c-env` (nouveau lot) et DEUX paires de branches dédoublées. Je garde
+ce relevé court — une ligne par lot, le reste dans les sections dédiées.
+
+### Une ligne par lot (têtes fraîches)
+- **A2** `67719e78f` — verdicts rendus : BON POUR TRAIN `anc1`/`d2`/`cet`, EXCLU `k7`/`d1`.
+  Sa propre page dit avoir eu une seconde fenêtre, arrêtée, travail repris.
+- **ANC1** `91e63797e` — paquet (b) rendu (composants partagés + K16), **cède `l4c-anc1` à
+  sa fenêtre 2** après une fusion déclarée propre.
+- **ANC2** `20fb9d51f` — **BLOQUÉ**, voir plus bas.
+- **ANC3** `5b594ff93` — « les douze derniers fichiers — 12 endroits, 38 noms », en cours,
+  pas de mot RENDU/BLOQUÉ sur la tête.
+- **CET** `81f1cc062` — en cours (JOUBAR 54,1→54,7 %), une fusion de branches distantes
+  dans son historique (deux poussées divergentes réconciliées).
+- **CET-S1** `9a6ef2fa0` — a signalé RECYCLE plus tôt dans son historique, tête actuelle =
+  housekeeping après.
+- **CET-S2** `e0275ab9d` — paquet rendu, housekeeping sur la tête.
+- **CET-S3** `fa0a81121` — registre reconstruit, ADRESSE publiée.
+- **D1** `cec90016c` / **D1-b** `df2e04e2b` — ⚠ **DEUX BRANCHES DIVERGENTES**, voir plus
+  bas, en tête des risques.
+- **D2** `62ffaa6e2` — en cours (« D-AVIS-SANS-IDENTITE-AUTRES »), plusieurs fusions de
+  deux fenêtres déjà réconciliées sur la même branche.
+- **D3** `ac60b608f` — « collision des deux fenêtres, résolue » (sur sa propre branche,
+  une fenêtre).
+- **D-IDEM** `476065abf` — 13/13 bancs rouges posés, forme (a) de Wilfrid appliquée,
+  émetteurs 10/11 fichiers.
+- **E1** `32990ca8d` — ADRESSE publiée ; jeton Supabase toujours absent (conteneur non
+  neuf) — reste ATTEND de fait.
+- **ENV** `e631739ad` (lot neuf) — quantification de la portée d'un correctif, en cours.
+- **K1** `0a7d854a2` — signature de Wilfrid posée sur les exclusions ; une fusion de deux
+  fenêtres déjà réconciliée dans son historique.
+- **K12** `66ac5dd30` — partage des 223 FAIL orphelins posé ; a lui-même mesuré et réfuté
+  « je ne peux pas écrire aux autres sessions » (corrobore ma deuxième mesure).
+- **K2** `1e5808fcf` — REJEU unique terminé (RENDU puis arrêt) ; dernière ligne : avertit
+  que **la session de K3 semble inactive**.
+- **K3** `ce879b087` — **RECYCLE demandé : 387 964 tokens**, voir plus bas.
+- **K4** `d384a0386` — groupe II balayé, groupe III en cours ; son BLOQUÉ du premier relevé
+  est clos (relais coordination, confirmé par son propre historique).
+- **K7** `2bc49ddf6` — réponse ①②③ à la coordination, en cours.
+- **K9** `cdd36e189` — sa part de la porte D est finie, avis à A2 pour vérification.
+- **M4** `40230948d` / **M4-b** `e4c945ff4` — deux branches, risque moindre que D1/D1-b :
+  voir plus bas.
+
+### EN AVANCE, PRÊT POUR LE TRAIN
+Verdicts d'A2 (`l4c-a2` `67719e78f`), pas les miens : **BON POUR TRAIN** `l4c-anc1`,
+`l4c-d2`, `l4c-cet` (têtes CITÉES PAR A2, pas forcément leurs têtes actuelles : ANC1 et CET
+ont bougé depuis) ; **EXCLU** `l4c-k7`, `l4c-d1`.
+
+### AU REPOS SANS TRAVAIL
+Rien d'évident à cette heure — toutes les branches lues portent un commit récent ou un
+« EN MAIN » explicite, sauf K3 (voir RECYCLE).
+
+### BLOQUÉS (question exacte)
+- **ANC2** (`l4c-anc2`, tête `20fb9d51f`) : *« BLOQUÉ sur le jeton d'App.jsx, rien n'est
+  écrit dans le monolithe… Deux lots sur un fichier est l'interdit absolu du §3, et
+  App.jsx est le fichier où un conflit ne se rattrape pas. »* Sa recommandation : ne pas
+  lui donner le jeton maintenant, que D1 finisse et entre dans un train.
+
+### ⚠ RISQUE CRITIQUE — DEUX BRANCHES DIVERGENTES (pas juste deux commits qui se suivent)
+Cette fois ce n'est pas une passation propre : deux branches origin EXISTENT EN MÊME TEMPS
+pour le même lot, chacune continuée par une fenêtre différente depuis un même ancêtre.
+
+- **D1 vs D1-b** — ancêtre commun `18a35ca54`. `l4c-d1` (session
+  `01BgwiQ88iiDwsL763LZ5MEc`) continue avec « la page est mon seul canal : send_message
+  refusé ». `l4c-d1-b` (session `01J4baadfvMFMYXXdrqGyZUT` — **c'est la fenêtre QUI AVAIT
+  ÉCRIT LE PREMIER commit de la toute première paire que j'avais signalée** au relevé 1)
+  continue séparément avec « deux mesures corrigées, revérifiées ici » — une correction de
+  diagnostic de banc que `l4c-d1` ne porte pas. **Les deux têtes ne sont pas identiques et
+  portent des contenus différents.** C'est à la coordinatrice de trancher laquelle garder
+  ou comment les refondre — je ne fusionne rien.
+- **M4 vs M4-b** — ancêtre commun `004a8fef6`. `l4c-m4` (session `01UJbcGhh3efyt1xqogqyX5t`)
+  continue avec « ADRESSE publiée ». `l4c-m4-b` (session `01Nt2EGbxZeeytrVHwGq5gzz`) s'arrête
+  d'elle-même après avoir déposé « le seul travail non poussé » ; son dernier message dit
+  son travail antérieur déjà fusionné dans `l4c-m4`. Risque plus faible (fenêtre 2
+  explicitement arrêtée), mais la branche `l4c-m4-b` existe toujours sur origin et porte un
+  commit que `l4c-m4` n'a pas.
+
+### AUTRES SIGNAUX À NE PAS PERDRE
+- **K3** (`l4c-k3`, tête `ce879b087`) — **RECYCLE : 387 964 tokens**, state line le dit
+  elle-même. K2 la signale aussi comme « session inactive ». Je ne l'archive ni ne la
+  recrée (hors de ce que mon mandat couvre) : je le signale pour que COORD ou Wilfrid
+  décide.
+- **K12** et **D1** (`l4c-d1`, pas `-b`) ont chacun testé, chacun de leur côté, une
+  capacité de message entre sessions — K12 dit avoir réussi (« réfuté par la mesure »), D1
+  dit avoir été refusé par un outil générique. Les deux peuvent être vrais en même temps :
+  ce sont probablement deux outils différents, comme pour moi (voir les deux relevés de
+  liaison ci-dessus).
+
+Pousse maintenant. Prochain battement programmé dans 30 min.
