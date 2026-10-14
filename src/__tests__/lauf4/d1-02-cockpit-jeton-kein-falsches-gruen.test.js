@@ -38,8 +38,9 @@ import { readFileSync } from "node:fs";
 import { ANWESEN_JETON, anwesenJeton, praesenzMeta,
   PRAESENZ_STATUS, FAHRT_STATUS } from "../../modules/zeitbefund/logic.js";
 
+import AUTO from "../../i18n.auto.js";
+
 const STYLES = readFileSync(new URL("../../styles.js", import.meta.url), "utf8");
-const AUTO = readFileSync(new URL("../../i18n.auto.js", import.meta.url), "utf8");
 
 // ------------------------------------------------------------
 //  ① LE VERT SE MÉRITE
@@ -170,12 +171,22 @@ describe("⑥ Aucune teinte et aucune chaîne inventées", () => {
     }
   });
 
-  it("les deux mots ajoutés au jeton sont DÉJÀ au dictionnaire", () => {
+  it("les deux mots ajoutés au jeton sont DÉJÀ au dictionnaire, dans les 5 langues", () => {
     // Les trois libellés de trajet sont ceux d'hier, au caractère près : ce
     // banc n'ajoute rien à traduire. `anwesend` et `abwesend` entrent dans le
     // jeton, et le dictionnaire les porte déjà — vérifié, pas supposé.
+    //
+    // LU PAR L'IMPORT, PAS PAR LE TEXTE DU FICHIER. `src/i18n.auto.js` est
+    // écrit par D2 (i18n) : une clause qui grepperait sa MISE EN FORME
+    // rougirait au premier passage d'un autre lot sur un fichier qui n'est
+    // pas le mien, et pour rien. C'est la TABLE qu'on interroge.
+    const langues = Object.keys(AUTO);
+    expect(langues.length, "les langues du dictionnaire").toBeGreaterThanOrEqual(4);
     for (const mot of ["anwesend", "abwesend"]) {
-      expect(AUTO, mot).toContain(JSON.stringify(mot) + ":");
+      for (const l of langues) {
+        expect(AUTO[l], l + " · " + mot).toHaveProperty(mot);
+        expect(String(AUTO[l][mot] || "").length, l + " · " + mot).toBeGreaterThan(0);
+      }
     }
   });
 });
