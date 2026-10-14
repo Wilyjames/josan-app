@@ -92,3 +92,65 @@ describe("LAUF 4 · K7 · le transport vers un autre lot", () => {
     for (const [nom] of aLaMain) expect(U.karte[nom], `${nom} : une relecture à la main serait écrasée`).toBeUndefined();
   });
 });
+
+// ============================================================
+//  UNE ANCRE QUE L'APP CONSTRUIT (14.10.2026, push 31).
+//
+//  `data-anker={"kette.schritt-" + s.code}` : le nom n'existe NULLE PART en
+//  toutes lettres. Ni le relevé (qui lit du texte) ni la preuve en deux
+//  moitiés (qui exige le nom dans la ligne de la table) ne peuvent le porter.
+//  Six noms de `kontrolle` sont dans ce cas, 55 citations, et l'app les rend
+//  tous les six.
+//
+//  CE QU'ON NE FERA PAS, ET LA MESURE DIT POURQUOI : une règle de préfixe.
+//  184 préfixes distincts dans `src/`, 35 noms du Drehbuch commencent par
+//  l'un d'eux — et 29 sont des COÏNCIDENCES (`dokument-ansicht-r19` commence
+//  par `dokument-` dont la variable est un id de DOCUMENT ; `mobbar-r1` par
+//  `mobbar-` dont la variable est un id de VUE). Un relevé qui prendrait le
+//  préfixe pour une preuve résoudrait 29 noms à FAUX pour en gagner 6 vrais :
+//  le faux couvert du LAUF 3, à l'échelle. On lit donc la variable À LA MAIN,
+//  nom par nom, et l'instrument ne rejoue QUE ce qu'il peut rejouer : le lieu
+//  et l'écriture.
+// ============================================================
+describe("LAUF 4 · K7 · une ancre que l'app construit", () => {
+  const T = () => JSON.parse(readFileSync(join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "ANKER-LECTEUR-KONTROLLE.json"), "utf8"));
+
+  it("⑦ chaque ancre construite porte son lieu ET son préfixe, et les deux se rejouent", () => {
+    const d = Object.entries(T().decisions).filter(([, e]) => e.preuveGebaut);
+    expect(d.length, "aucune ancre construite : ce banc ne garde rien").toBeGreaterThan(0);
+    for (const [nom, e] of d) {
+      expect(e.preuveGebaut.ort, nom).toMatch(/^src\/.+:\d+$/);
+      expect(e.preuveGebaut.praefix, nom).toBeTruthy();
+      const [datei, zeile] = [e.preuveGebaut.ort.slice(0, e.preuveGebaut.ort.lastIndexOf(":")), Number(e.preuveGebaut.ort.slice(e.preuveGebaut.ort.lastIndexOf(":") + 1))];
+      const l = readFileSync(join(RACINE, datei), "utf8").split("\n")[zeile - 1] || "";
+      expect(l, `${nom} : la ligne ne construit plus d'ancre`).toMatch(/data-(?:anker|testid|geste)=\{/);
+      expect(l.includes(e.preuveGebaut.praefix), `${nom} : le préfixe « ${e.preuveGebaut.praefix} » n'est plus sur la ligne`).toBe(true);
+    }
+  });
+
+  it("⑧ la preuve ne prétend PAS que la variable prend cette valeur", () => {
+    // ce que l'instrument rejoue est le LIEU et l'ÉCRITURE ; la valeur se lit
+    // à la main et se dit au motif. Le motif doit donc la nommer.
+    const d = Object.entries(T().decisions).filter(([, e]) => e.preuveGebaut);
+    for (const [nom, e] of d) {
+      expect(String(e.motif), `${nom} : le motif ne dit pas quelle variable a été lue`).toMatch(/LA PREUVE EST LA VARIABLE, LUE/);
+      expect(e.vocabulaire, nom).toBe("ancre-construite");
+    }
+  });
+
+  it("⑨ une ligne qui ne construit plus rien RÉGRESSE, un déplacement DÉRIVE", () => {
+    const t = T();
+    const nom = Object.keys(t.decisions).find((n) => t.decisions[n].preuveGebaut);
+    // ① le fichier ne porte plus rien de cette famille -> régression
+    const mort = JSON.parse(JSON.stringify(t.decisions));
+    mort[nom].preuveGebaut = { ort: "src/supabase.js:1", praefix: "ceci-nexiste-nulle-part-" };
+    expect(pruefeTabelle(mort, ["kontrolle"], true).fehler.join(" ")).toContain("RÉGRESSION");
+    // ② la ligne a bougé -> dérive nommée, et ça ne rougit pas
+    const bouge = JSON.parse(JSON.stringify(t.decisions));
+    const o = bouge[nom].preuveGebaut.ort;
+    bouge[nom].preuveGebaut = { ...bouge[nom].preuveGebaut, ort: `${o.slice(0, o.lastIndexOf(":"))}:${Number(o.slice(o.lastIndexOf(":") + 1)) + 9}` };
+    const g = pruefeTabelle(bouge, ["kontrolle"], true);
+    expect(g.fehler, "un déplacement ne doit pas rougir").toEqual([]);
+    expect(g.abweichungen.join(" ")).toContain("dérive de l'ancre construite");
+  });
+});

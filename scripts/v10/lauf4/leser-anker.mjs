@@ -309,6 +309,10 @@ export function dossier(lots = LOTS_K7) {
  *      `BEFEHLE` — raison de plus pour le rejouer : il se vérifie AVANT les
  *      deux autres, et ce qu'il trouve vaut quoi qu'en dise le relevé. Une
  *      preuve signée qu'on ne rejoue plus pourrit en silence.
+ *   ④ une ancre que l'APP CONSTRUIT (`preuveGebaut`), dont on rejoue LE LIEU
+ *      ET L'ÉCRITURE — la ligne pose-t-elle encore une ancre sur ce préfixe —
+ *      et rien de plus : que la variable prenne cette valeur-là se lit à la
+ *      main et se dit au motif.
  * Une preuve qui ne se rejoue pas sort 1 : la table se périme toute seule
  * plutôt que de rester signée sur un arbre qui a bougé.
  */
@@ -316,6 +320,34 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
   const d = dossier(lots);
   const fehler = [], abweichungen = [], zeilen = [];
   const noms = new Set(d.out.map((x) => x.nom));
+  // UNE ANCRE QUE L'APP CONSTRUIT SE PROUVE AUTREMENT, ET ELLE SE PROUVE QUAND
+  //  MÊME. `data-anker={"kette.schritt-" + s.code}` : le nom n'existe nulle
+  //  part en toutes lettres, donc ni le relevé ni la preuve en deux moitiés ne
+  //  peuvent le porter. Ce qui se rejoue est LE LIEU ET L'ÉCRITURE : la ligne
+  //  citée doit encore poser une ancre et porter le préfixe littéral. Ce que
+  //  cela prouve est exactement cela — que l'app construit des noms de cette
+  //  famille à cet endroit — et PAS que la variable prend cette valeur-là ;
+  //  cette dernière est lue à la main et dite dans le motif. Une table qui
+  //  porterait un `preuveGebaut` que personne ne rejoue pourrirait en silence,
+  //  comme la preuve en deux moitiés avant le push 29.
+  /** Le lieu d'une ancre construite, rejoué. Rend `{ ort }` ou `null`. */
+  function preuveGebautPruefen(nom, e) {
+    const g = e.preuveGebaut || {};
+    if (!g.ort || !g.praefix) { fehler.push(`${nom} : une ancre construite sans son lieu ou son préfixe (preuveGebaut)`); return null; }
+    const i = String(g.ort).lastIndexOf(":");
+    const datei = String(g.ort).slice(0, i);
+    let Z;
+    try { Z = readFileSync(join(RACINE, datei), "utf8").split("\n"); }
+    catch { fehler.push(`${nom} : RÉGRESSION — ${datei} n'existe plus`); return null; }
+    const passt = (l) => l.includes(g.praefix) && /data-(?:anker|testid|geste)=\{/.test(l);
+    const zl = Number(String(g.ort).slice(i + 1));
+    if (passt(Z[zl - 1] || "")) return { ort: g.ort };
+    const j = Z.findIndex(passt);
+    if (j < 0) { fehler.push(`${nom} : RÉGRESSION — ${datei} ne construit plus d'ancre sur « ${g.praefix} »`); return null; }
+    abweichungen.push(`${nom} : dérive de l'ancre construite, ${g.ort} -> ${datei}:${j + 1}`);
+    return { ort: `${datei}:${j + 1}` };
+  }
+
   /** La preuve SIGNÉE en deux moitiés d'une table gelée, rejouée sur l'arbre du
    *  jour : `preuve` est la ligne de la TABLE et doit porter le nom en toutes
    *  lettres ; `preuveRendu` est la ligne qui le REND et ne le porte justement
@@ -395,6 +427,11 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
         //  table continue de citer l'ancienne, et personne ne l'apprend. Elle
         //  se vérifie donc AVANT les deux autres chemins, et ce qu'elle trouve
         //  (régression, dérive) vaut quoi qu'en dise le relevé.
+        if (e.preuveGebaut) {
+          const g = preuveGebautPruefen(x.nom, e);
+          if (g) preuves.push({ anker: a, quelle: g.ort, wie: "construite", par: "preuve signée (lieu + préfixe), la valeur de la variable lue à la main et dite au motif" });
+          continue;
+        }
         const paar = e.preuve ? preuvePaar(x.nom, e, a) : null;
         if (e.preuve && !paar) continue;                 // la faute est déjà dite
         const r = ankerPruefen(a);

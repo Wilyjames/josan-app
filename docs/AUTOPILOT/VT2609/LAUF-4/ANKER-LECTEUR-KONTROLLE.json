@@ -1180,6 +1180,254 @@
     ],
     "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
    }
+  },
+  "verlauf-zeile": {
+   "proposition": "ancre-a-poser",
+   "motif": "527 CITATIONS SUR UNE SEULE POSE, et c'est la plus grosse de toute la campagne — plus que les 81 poses du lot K7 reunies (379). L'ecran `verlauf` se resout (VerlaufView.jsx) et porte 17 ancres : la liste (`verlauf.liste`, l.409), le corps (`verlauf.koerper`, l.521), les trois filtres et la recherche. AUCUNE n'est sur la LIGNE : `g.eintraege.map((e) => <div key={e.id} className=\"vlf-e\">` (l.530-531) ne porte aucun attribut d'ancre. CE QUE LES LECTEURS DEMANDENT : 476 valeurs distinctes, et ce sont les CODES D'ACTION du journal — `anschlag_geaendert`, `verdraengt`, `plan_konflikt_geloest`… Verifie : les depots ecrivent `aktion: \"anschlag_geaendert\"` (anschlaege/repository.js:203, planung.js:889) et `verlauf/aktionen.js:1075` traduit le meme code. Le lecteur lit donc LA LIGNE DE CETTE ACTION-LA. 520 lectures positives, 7 negatives (« aucune ligne de ce geste »). DONC UNE ANCRE NUE NE SUFFIT PAS, ET CE SERAIT UN FAUX COUVERT : `verlauf-zeile` posee sur toutes les lignes rendrait 150 elements indiscernables, et le joueur ne pourrait ni trouver la bonne ni prouver l'absence des 7. La pose doit rendre l'ACTION lisible — la maison le fait deja ainsi (`data-id={rolle}` GfCockpit.jsx:873, `data-entscheidung` / `data-regel` GfCockpit.jsx:507-508, `data-wert` StellungnahmeBereich.jsx:377). Proposition : `data-anker=\"verlauf-zeile\"` SUR LA LIGNE, plus `data-aktion={e.aktion}` a cote.",
+   "poser": {
+    "datei": "src/modules/verlauf/components/VerlaufView.jsx",
+    "komponente": "VerlaufView",
+    "von": 530,
+    "bis": 531,
+    "quoi": "la ligne du journal (`<div key={e.id} className=\"vlf-e\">`), avec le code d'action lisible a cote (`data-aktion={e.aktion}`) : sans lui l'ancre ne distingue aucune des 476 valeurs lues"
+   },
+   "vocabulaire": "nom-du-code"
+  },
+  "plan": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `plan`, lire `plan` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 84 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/legacy/App.jsx#PlanEdit), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "PlanEdit",
+    "von": 6931,
+    "bis": 12217,
+    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"plan\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "notation": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `notation`, lire `notation` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 58 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/modules/notation/components/StellungnahmeBereich.jsx#StellungnahmeBereich), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "poser": {
+    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+    "komponente": "StellungnahmeBereich",
+    "von": 1,
+    "bis": 949,
+    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"notation\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "dokumentation": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `dokumentation`, lire `dokumentation` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 37 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/modules/dokumentation/components/DokumentationBereich.jsx#DokumentationBereich), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "poser": {
+    "datei": "src/modules/dokumentation/components/DokumentationBereich.jsx",
+    "komponente": "DokumentationBereich",
+    "von": 1,
+    "bis": 571,
+    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"dokumentation\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "unterkunft": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `unterkunft`, lire `unterkunft` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 28 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/modules/unterkunft/components/UnterkunftBereich.jsx#UnterkunftBereich), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "poser": {
+    "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+    "komponente": "UnterkunftBereich",
+    "von": 1,
+    "bis": 363,
+    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"unterkunft\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "postfach": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `postfach`, lire `postfach` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 27 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/modules/dateien/components/BaustellenPostfach.jsx#BaustellenPostfach), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "poser": {
+    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+    "komponente": "BaustellenPostfach",
+    "von": 1,
+    "bis": 1481,
+    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"postfach\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "material": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `material`, lire `material` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 22 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/legacy/App.jsx#MaterialView), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "MaterialView",
+    "von": 15312,
+    "bis": 15850,
+    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"material\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "msgs": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `msgs`, lire `msgs` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 20 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/modules/chat/components/DispoChatFaeden.jsx#DispoChatFaeden), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "poser": {
+    "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
+    "komponente": "DispoChatFaeden",
+    "von": 1,
+    "bis": 393,
+    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"msgs\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "datencenter": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `datencenter`, lire `datencenter` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 14 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/modules/datencenter/components/DatencenterView.jsx#DatencenterView), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "poser": {
+    "datei": "src/modules/datencenter/components/DatencenterView.jsx",
+    "komponente": "DatencenterView",
+    "von": 1,
+    "bis": 807,
+    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"datencenter\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "rentab": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `rentab`, lire `rentab` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 14 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/modules/statistik/components/StatistikBereich.jsx#StatistikBereich), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "poser": {
+    "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+    "komponente": "StatistikBereich",
+    "von": 1,
+    "bis": 1915,
+    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"rentab\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "urlaubverw": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `urlaubverw`, lire `urlaubverw` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 13 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/modules/verwaltung/components/VerwaltungBereich.jsx#VerwaltungBereich), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "poser": {
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "komponente": "VerwaltungBereich",
+    "von": 1,
+    "bis": 2886,
+    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"urlaubverw\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "fahrgemeinschaft": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `fahrgemeinschaft`, lire `fahrgemeinschaft` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 7 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx#FahrgemeinschaftBereich), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "poser": {
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+    "komponente": "FahrgemeinschaftBereich",
+    "von": 1,
+    "bis": 579,
+    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"fahrgemeinschaft\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "fuel": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `fuel`, lire `fuel` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 7 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/legacy/App.jsx#KraftstoffFuelView), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "KraftstoffFuelView",
+    "von": 14884,
+    "bis": 15022,
+    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"fuel\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "lohnauto": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `lohnauto`, lire `lohnauto` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 7 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/modules/lohn/components/LohnBereich.jsx#LohnBereich), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "poser": {
+    "datei": "src/modules/lohn/components/LohnBereich.jsx",
+    "komponente": "LohnBereich",
+    "von": 1,
+    "bis": 2342,
+    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"lohnauto\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "unbest": {
+   "proposition": "resolu",
+   "anker": [
+    "einsatzleiter-unbest-board-lecture"
+   ],
+   "motif": "MEME FAMILLE QUE LES TREIZE AUTRES — le nom est l'id de la vue ou il est lu, et il ne lit aucune valeur : il affirme que l'ecran est affiche. MAIS CELUI-CI N'A RIEN A POSER : la racine de `UnbestaetigtBoard` porte deja une ancre inconditionnelle, `<section className=\"sec\" data-anker=\"einsatzleiter-unbest-board-lecture\">` (UnbestaetigtBoard.jsx:445), rendue des que l'ecran l'est. On ne pose pas ce qui existe : le lecteur a deja de quoi affirmer que l'ecran est la.",
+   "vocabulaire": "nom-de-vue"
+  },
+  "kette.schritt-bestaetigung_anfordern": {
+   "proposition": "resolu",
+   "anker": [
+    "kette.schritt-bestaetigung_anfordern"
+   ],
+   "motif": "L'APP REND CE NOM, ET LE RELEVE NE PEUT PAS LE VOIR. Ecrit : `data-anker={\"kette.schritt-\" + s.code}` (src/modules/ketten/components/ErsatzVorbereiten.jsx:193). Le nom n'existe nulle part en toutes lettres : il est CONSTRUIT a l'execution, et ce releve lit du texte, pas un programme. LA PREUVE EST LA VARIABLE, LUE : `s.code`, le code du pas de la chaine ; `bestaetigung_anfordern` en est un, et ses voisins du meme ecran sont au releve (`kette.dossier`, `kette.eigenes-ja`, `kette.gesperrt`). ET CE N'EST PAS UNE REGLE DE PREFIXE, PARCE QU'UNE REGLE DE PREFIXE SERAIT FAUSSE. Mesure du 14.10 sur les six lots : 184 prefixes distincts dans `src/`, et 35 noms du Drehbuch commencent par l'un d'eux — mais 29 de ces 35 sont des COINCIDENCES. `dokument-ansicht-r19` (v3) commence par `dokument-` parce que DatencenterView.jsx:638 rend `data-testid={\"dokument-\" + d.id}` ou `d.id` est un ID DE DOCUMENT, jamais « ansicht-r19 » qui est un id de RECETTE P5 ; `mobbar-r1` commence par `mobbar-` (App.jsx:6225) ou la variable est un ID DE VUE. Un releve qui prendrait le prefixe pour une preuve resoudrait 29 noms a FAUX (38 citations) pour en gagner 6 vrais (55) : c'est exactement le faux couvert du LAUF 3. On lit donc la variable, nom par nom, et on n'etend pas l'instrument.",
+   "vocabulaire": "ancre-construite",
+   "preuveGebaut": {
+    "ort": "src/modules/ketten/components/ErsatzVorbereiten.jsx:193",
+    "praefix": "kette.schritt-"
+   }
+  },
+  "bericht-leser-status-in_bearbeitung": {
+   "proposition": "resolu",
+   "anker": [
+    "bericht-leser-status-in_bearbeitung"
+   ],
+   "motif": "L'APP REND CE NOM, ET LE RELEVE NE PEUT PAS LE VOIR. Ecrit : `data-anker={\"bericht-leser-status-\" + s}` (src/modules/koordination/components/BerichtLeser.jsx:537). Le nom n'existe nulle part en toutes lettres : il est CONSTRUIT a l'execution, et ce releve lit du texte, pas un programme. LA PREUVE EST LA VARIABLE, LUE : `s`, le statut du rapport ; `in_bearbeitung` en est un, et `bericht-leser-status` nu est rendu douze lignes plus bas (l.545). ET CE N'EST PAS UNE REGLE DE PREFIXE, PARCE QU'UNE REGLE DE PREFIXE SERAIT FAUSSE. Mesure du 14.10 sur les six lots : 184 prefixes distincts dans `src/`, et 35 noms du Drehbuch commencent par l'un d'eux — mais 29 de ces 35 sont des COINCIDENCES. `dokument-ansicht-r19` (v3) commence par `dokument-` parce que DatencenterView.jsx:638 rend `data-testid={\"dokument-\" + d.id}` ou `d.id` est un ID DE DOCUMENT, jamais « ansicht-r19 » qui est un id de RECETTE P5 ; `mobbar-r1` commence par `mobbar-` (App.jsx:6225) ou la variable est un ID DE VUE. Un releve qui prendrait le prefixe pour une preuve resoudrait 29 noms a FAUX (38 citations) pour en gagner 6 vrais (55) : c'est exactement le faux couvert du LAUF 3. On lit donc la variable, nom par nom, et on n'etend pas l'instrument.",
+   "vocabulaire": "ancre-construite",
+   "preuveGebaut": {
+    "ort": "src/modules/koordination/components/BerichtLeser.jsx:537",
+    "praefix": "bericht-leser-status-"
+   }
+  },
+  "kette.kandidat-1": {
+   "proposition": "resolu",
+   "anker": [
+    "kette.kandidat-1"
+   ],
+   "motif": "L'APP REND CE NOM, ET LE RELEVE NE PEUT PAS LE VOIR. Ecrit : `data-anker={KETTEN_KANDIDAT_ANKER + k.rang}` (src/modules/ketten/components/ErsatzVorbereiten.jsx:145). Le nom n'existe nulle part en toutes lettres : il est CONSTRUIT a l'execution, et ce releve lit du texte, pas un programme. LA PREUVE EST LA VARIABLE, LUE : `k.rang`, le rang du candidat, et la constante vaut exactement « kette.kandidat- » (src/modules/ketten/anker.js:54). ET CE N'EST PAS UNE REGLE DE PREFIXE, PARCE QU'UNE REGLE DE PREFIXE SERAIT FAUSSE. Mesure du 14.10 sur les six lots : 184 prefixes distincts dans `src/`, et 35 noms du Drehbuch commencent par l'un d'eux — mais 29 de ces 35 sont des COINCIDENCES. `dokument-ansicht-r19` (v3) commence par `dokument-` parce que DatencenterView.jsx:638 rend `data-testid={\"dokument-\" + d.id}` ou `d.id` est un ID DE DOCUMENT, jamais « ansicht-r19 » qui est un id de RECETTE P5 ; `mobbar-r1` commence par `mobbar-` (App.jsx:6225) ou la variable est un ID DE VUE. Un releve qui prendrait le prefixe pour une preuve resoudrait 29 noms a FAUX (38 citations) pour en gagner 6 vrais (55) : c'est exactement le faux couvert du LAUF 3. On lit donc la variable, nom par nom, et on n'etend pas l'instrument.",
+   "vocabulaire": "ancre-construite",
+   "preuveGebaut": {
+    "ort": "src/modules/ketten/components/ErsatzVorbereiten.jsx:145",
+    "praefix": "KETTEN_KANDIDAT_ANKER"
+   }
+  },
+  "machbarkeit.annehmen-0": {
+   "proposition": "resolu",
+   "anker": [
+    "machbarkeit.annehmen-0"
+   ],
+   "motif": "L'APP REND CE NOM, ET LE RELEVE NE PEUT PAS LE VOIR. Ecrit : `data-anker={`machbarkeit.annehmen-${i}`}` (src/modules/projekte/components/MachbarkeitPanel.jsx:425). Le nom n'existe nulle part en toutes lettres : il est CONSTRUIT a l'execution, et ce releve lit du texte, pas un programme. LA PREUVE EST LA VARIABLE, LUE : `i`, l'index de la variante dans son `.map` — il commence a 0, donc la premiere variante rend exactement ce nom. ET CE N'EST PAS UNE REGLE DE PREFIXE, PARCE QU'UNE REGLE DE PREFIXE SERAIT FAUSSE. Mesure du 14.10 sur les six lots : 184 prefixes distincts dans `src/`, et 35 noms du Drehbuch commencent par l'un d'eux — mais 29 de ces 35 sont des COINCIDENCES. `dokument-ansicht-r19` (v3) commence par `dokument-` parce que DatencenterView.jsx:638 rend `data-testid={\"dokument-\" + d.id}` ou `d.id` est un ID DE DOCUMENT, jamais « ansicht-r19 » qui est un id de RECETTE P5 ; `mobbar-r1` commence par `mobbar-` (App.jsx:6225) ou la variable est un ID DE VUE. Un releve qui prendrait le prefixe pour une preuve resoudrait 29 noms a FAUX (38 citations) pour en gagner 6 vrais (55) : c'est exactement le faux couvert du LAUF 3. On lit donc la variable, nom par nom, et on n'etend pas l'instrument.",
+   "vocabulaire": "ancre-construite",
+   "preuveGebaut": {
+    "ort": "src/modules/projekte/components/MachbarkeitPanel.jsx:425",
+    "praefix": "machbarkeit.annehmen-"
+   }
+  },
+  "machbarkeit.verwerfen-0": {
+   "proposition": "resolu",
+   "anker": [
+    "machbarkeit.verwerfen-0"
+   ],
+   "motif": "L'APP REND CE NOM, ET LE RELEVE NE PEUT PAS LE VOIR. Ecrit : `data-anker={`machbarkeit.verwerfen-${i}`}` (src/modules/projekte/components/MachbarkeitPanel.jsx:429). Le nom n'existe nulle part en toutes lettres : il est CONSTRUIT a l'execution, et ce releve lit du texte, pas un programme. LA PREUVE EST LA VARIABLE, LUE : `i`, l'index de la variante dans son `.map` — il commence a 0. ET CE N'EST PAS UNE REGLE DE PREFIXE, PARCE QU'UNE REGLE DE PREFIXE SERAIT FAUSSE. Mesure du 14.10 sur les six lots : 184 prefixes distincts dans `src/`, et 35 noms du Drehbuch commencent par l'un d'eux — mais 29 de ces 35 sont des COINCIDENCES. `dokument-ansicht-r19` (v3) commence par `dokument-` parce que DatencenterView.jsx:638 rend `data-testid={\"dokument-\" + d.id}` ou `d.id` est un ID DE DOCUMENT, jamais « ansicht-r19 » qui est un id de RECETTE P5 ; `mobbar-r1` commence par `mobbar-` (App.jsx:6225) ou la variable est un ID DE VUE. Un releve qui prendrait le prefixe pour une preuve resoudrait 29 noms a FAUX (38 citations) pour en gagner 6 vrais (55) : c'est exactement le faux couvert du LAUF 3. On lit donc la variable, nom par nom, et on n'etend pas l'instrument.",
+   "vocabulaire": "ancre-construite",
+   "preuveGebaut": {
+    "ort": "src/modules/projekte/components/MachbarkeitPanel.jsx:429",
+    "praefix": "machbarkeit.verwerfen-"
+   }
+  },
+  "plan-konflikt-0-nimm-meins": {
+   "proposition": "resolu",
+   "anker": [
+    "plan-konflikt-0-nimm-meins"
+   ],
+   "motif": "L'APP REND CE NOM, ET LE RELEVE NE PEUT PAS LE VOIR. Ecrit : `data-anker={`plan-konflikt-${i}-nimm-meins`}` (src/modules/einsatzsteuerung/components/PlanKonflikte.jsx:161). Le nom n'existe nulle part en toutes lettres : il est CONSTRUIT a l'execution, et ce releve lit du texte, pas un programme. LA PREUVE EST LA VARIABLE, LUE : `i`, l'index du conflit dans son `.map` (l.146) — il commence a 0, et la meme ligne rend aussi `plan-konflikt-0` et `plan-konflikt-0-meins`. ET CE N'EST PAS UNE REGLE DE PREFIXE, PARCE QU'UNE REGLE DE PREFIXE SERAIT FAUSSE. Mesure du 14.10 sur les six lots : 184 prefixes distincts dans `src/`, et 35 noms du Drehbuch commencent par l'un d'eux — mais 29 de ces 35 sont des COINCIDENCES. `dokument-ansicht-r19` (v3) commence par `dokument-` parce que DatencenterView.jsx:638 rend `data-testid={\"dokument-\" + d.id}` ou `d.id` est un ID DE DOCUMENT, jamais « ansicht-r19 » qui est un id de RECETTE P5 ; `mobbar-r1` commence par `mobbar-` (App.jsx:6225) ou la variable est un ID DE VUE. Un releve qui prendrait le prefixe pour une preuve resoudrait 29 noms a FAUX (38 citations) pour en gagner 6 vrais (55) : c'est exactement le faux couvert du LAUF 3. On lit donc la variable, nom par nom, et on n'etend pas l'instrument.",
+   "vocabulaire": "ancre-construite",
+   "preuveGebaut": {
+    "ort": "src/modules/einsatzsteuerung/components/PlanKonflikte.jsx:161",
+    "praefix": "plan-konflikt-"
+   }
   }
  },
  "ce_qui_reste": {
