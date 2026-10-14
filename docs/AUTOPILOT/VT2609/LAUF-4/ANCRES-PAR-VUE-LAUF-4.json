@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-14T10:31:59.631Z",
+ "erzeugtAm": "2026-10-14T10:51:42.089Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -2578,22 +2578,22 @@
    {
     "anker": "ma-gruss",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19709
+    "zeile": 19703
    },
    {
     "anker": "ma-tab-",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19836
+    "zeile": 19830
    },
    {
     "anker": "ma-tabbar",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19834
+    "zeile": 19828
    },
    {
     "anker": "ma-tutorial",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19713
+    "zeile": 19707
    },
    {
     "anker": "plan.import-vorschau",
@@ -3669,7 +3669,7 @@
    {
     "anker": "verwaltung-abwesenheit-telefonisch",
     "datei": "src/legacy/App.jsx",
-    "zeile": 13405
+    "zeile": 13399
    }
   ],
   "assistent": [
@@ -7102,7 +7102,7 @@
    {
     "anker": "kraftstoff.leitstand",
     "datei": "src/legacy/App.jsx",
-    "zeile": 14946
+    "zeile": 14940
    },
    {
     "anker": "kraftstoff.reiter-anfragen",
@@ -8458,17 +8458,17 @@
    {
     "anker": "konto-eigene-akte",
     "datei": "src/legacy/App.jsx",
-    "zeile": 17902
+    "zeile": 17896
    },
    {
     "anker": "konto.benachrichtigungen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 17928
+    "zeile": 17922
    },
    {
     "anker": "konto.zugang-suche",
     "datei": "src/legacy/App.jsx",
-    "zeile": 17987
+    "zeile": 17981
    },
    {
     "anker": "push.aktiv",
@@ -9541,7 +9541,7 @@
    {
     "anker": "ln-klassisch-dossier",
     "datei": "src/legacy/App.jsx",
-    "zeile": 14596
+    "zeile": 14590
    },
    {
     "anker": "ln-nachweise",
@@ -9956,7 +9956,7 @@
    {
     "anker": "ln-verlauf-dossier",
     "datei": "src/legacy/App.jsx",
-    "zeile": 14640
+    "zeile": 14634
    },
    {
     "anker": "ln-volet-dossier",
@@ -11222,7 +11222,7 @@
    {
     "anker": "lm-volet-zeit",
     "datei": "src/legacy/App.jsx",
-    "zeile": 16571
+    "zeile": 16565
    },
    {
     "anker": "ze-abr",
@@ -11704,12 +11704,12 @@
    {
     "anker": "ma-antrag-kraftstoff",
     "datei": "src/legacy/App.jsx",
-    "zeile": 21403
+    "zeile": 21397
    },
    {
     "anker": "ma-antrag-urlaub",
     "datei": "src/legacy/App.jsx",
-    "zeile": 21410
+    "zeile": 21404
    },
    {
     "anker": "ma.nk-erklaerung",
@@ -12593,7 +12593,7 @@
    {
     "anker": "heute.abweichung.tor",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19911
+    "zeile": 19905
    },
    {
     "anker": "kundenmodus",
@@ -12813,7 +12813,7 @@
    {
     "anker": "lage-ma.tor",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19881
+    "zeile": 19875
    },
    {
     "anker": "ln-unterwegs",
@@ -13078,7 +13078,7 @@
    {
     "anker": "ma-dokument-tor",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19919
+    "zeile": 19913
    },
    {
     "anker": "ma-dokument-ungelesen",
@@ -13627,22 +13627,22 @@
    {
     "anker": "ma-anwesenheit-",
     "datei": "src/legacy/App.jsx",
-    "zeile": 20849
+    "zeile": 20843
    },
    {
     "anker": "ma-plan-naechste",
     "datei": "src/legacy/App.jsx",
-    "zeile": 20743
+    "zeile": 20737
    },
    {
     "anker": "ma-plan.push",
     "datei": "src/legacy/App.jsx",
-    "zeile": 20757
+    "zeile": 20751
    },
    {
     "anker": "ma-sakra-zeit",
     "datei": "src/legacy/App.jsx",
-    "zeile": 20690
+    "zeile": 20684
    },
    {
     "anker": "ze-abr",
@@ -14084,32 +14084,32 @@
    {
     "anker": "ma-fg-abgesprungen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 20192
+    "zeile": 20186
    },
    {
     "anker": "ma-profil.benachrichtigungen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 21748
+    "zeile": 21742
    },
    {
     "anker": "ma-profil.profilwahl",
     "datei": "src/legacy/App.jsx",
-    "zeile": 21751
+    "zeile": 21745
    },
    {
     "anker": "ma-profilwahl",
     "datei": "src/legacy/App.jsx",
-    "zeile": 21753
+    "zeile": 21747
    },
    {
     "anker": "ma-unterkunft-problem",
     "datei": "src/legacy/App.jsx",
-    "zeile": 20069
+    "zeile": 20063
    },
    {
     "anker": "ma-verfuegbarkeit",
     "datei": "src/legacy/App.jsx",
-    "zeile": 21734
+    "zeile": 21728
    },
    {
     "anker": "push.aktiv",
@@ -14126,7 +14126,7 @@
    {
     "anker": "ma-stunden-kopf",
     "datei": "src/legacy/App.jsx",
-    "zeile": 21152
+    "zeile": 21146
    }
   ],
   "material": [
@@ -14278,67 +14278,67 @@
    {
     "anker": "mat-volet-bestand",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15511
+    "zeile": 15505
    },
    {
     "anker": "mat-volet-verbrauch",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15517
+    "zeile": 15511
    },
    {
     "anker": "mat-volet-woche",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15509
+    "zeile": 15503
    },
    {
     "anker": "mat.baustelle",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15543
+    "zeile": 15537
    },
    {
     "anker": "mat.engpass.liste",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15538
+    "zeile": 15532
    },
    {
     "anker": "mat.engpass.position",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15538
+    "zeile": 15532
    },
    {
     "anker": "mat.inventar",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15721
+    "zeile": 15715
    },
    {
     "anker": "mat.nachbestellen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15795
+    "zeile": 15789
    },
    {
     "anker": "mat.position",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15551
+    "zeile": 15545
    },
    {
     "anker": "mat.position-neu",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15591
+    "zeile": 15585
    },
    {
     "anker": "mat.position-status",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15578
+    "zeile": 15572
    },
    {
     "anker": "mat.rueckgabe-radar",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15805
+    "zeile": 15799
    },
    {
     "anker": "material-engpass-avant-einsatz",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15533
+    "zeile": 15527
    },
    {
     "anker": "material.journal.liste",
@@ -14488,7 +14488,7 @@
    {
     "anker": "mlv-schicht-wahl",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15672
+    "zeile": 15666
    },
    {
     "anker": "mlv-storno-",
@@ -19659,97 +19659,97 @@
    {
     "anker": "schreibrecht.",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19173
+    "zeile": 19167
    },
    {
     "anker": "stammdaten.funktionen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19340
+    "zeile": 19334
    },
    {
     "anker": "stammdaten.kombinationen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19014
+    "zeile": 19008
    },
    {
     "anker": "stammdaten.kombinationen.aktiv",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19043
+    "zeile": 19037
    },
    {
     "anker": "stammdaten.kombinationen.code",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19035
+    "zeile": 19029
    },
    {
     "anker": "stammdaten.kombinationen.entfernen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19057
+    "zeile": 19051
    },
    {
     "anker": "stammdaten.kombinationen.erste",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19039
+    "zeile": 19033
    },
    {
     "anker": "stammdaten.kombinationen.gueltigab",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19045
+    "zeile": 19039
    },
    {
     "anker": "stammdaten.kombinationen.hinzufuegen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19063
+    "zeile": 19057
    },
    {
     "anker": "stammdaten.kombinationen.kuerzel",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19037
+    "zeile": 19031
    },
    {
     "anker": "stammdaten.kombinationen.verdikt",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19050
+    "zeile": 19044
    },
    {
     "anker": "stammdaten.kombinationen.zeile",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19034
+    "zeile": 19028
    },
    {
     "anker": "stammdaten.kombinationen.zweite",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19039
+    "zeile": 19033
    },
    {
     "anker": "stammdaten.kunden",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19099
+    "zeile": 19093
    },
    {
     "anker": "stammdaten.mitarbeiter",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19178
+    "zeile": 19172
    },
    {
     "anker": "stammdaten.mitarbeiter-suche",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19199
+    "zeile": 19193
    },
    {
     "anker": "stammdaten.schreibrechte",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19155
+    "zeile": 19149
    },
    {
     "anker": "stammdaten.verbunden-oeffnen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19280
+    "zeile": 19274
    },
    {
     "anker": "stammdaten.verbunden-tiroir",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19286
+    "zeile": 19280
    },
    {
     "anker": "verbunden-gehzu",
@@ -19834,7 +19834,7 @@
    {
     "anker": "verwaltung.dokumentregel.",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19108
+    "zeile": 19102
    }
   ],
   "statkosten": [
@@ -22624,7 +22624,7 @@
      {
       "anker": "stammdaten.schreibrechte",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19155
+      "zeile": 19149
      }
     ]
    }
@@ -22771,12 +22771,12 @@
      {
       "anker": "ma-antrag-kraftstoff",
       "datei": "src/legacy/App.jsx",
-      "zeile": 21403
+      "zeile": 21397
      },
      {
       "anker": "ma-antrag-urlaub",
       "datei": "src/legacy/App.jsx",
-      "zeile": 21410
+      "zeile": 21404
      }
     ]
    }
@@ -22793,12 +22793,12 @@
      {
       "anker": "ma-antrag-kraftstoff",
       "datei": "src/legacy/App.jsx",
-      "zeile": 21403
+      "zeile": 21397
      },
      {
       "anker": "ma-antrag-urlaub",
       "datei": "src/legacy/App.jsx",
-      "zeile": 21410
+      "zeile": 21404
      }
     ]
    }
@@ -23890,12 +23890,12 @@
      {
       "anker": "schreibrecht.",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19173
+      "zeile": 19167
      },
      {
       "anker": "stammdaten.schreibrechte",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19155
+      "zeile": 19149
      }
     ]
    }
@@ -28796,32 +28796,32 @@
      {
       "anker": "mat-volet-bestand",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15511
+      "zeile": 15505
      },
      {
       "anker": "mat-volet-verbrauch",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15517
+      "zeile": 15511
      },
      {
       "anker": "mat-volet-woche",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15509
+      "zeile": 15503
      },
      {
       "anker": "mat.baustelle",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15543
+      "zeile": 15537
      },
      {
       "anker": "mat.engpass.liste",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15538
+      "zeile": 15532
      },
      {
       "anker": "mat.engpass.position",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15538
+      "zeile": 15532
      }
     ]
    },
@@ -34696,12 +34696,12 @@
      {
       "anker": "stammdaten.mitarbeiter",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19178
+      "zeile": 19172
      },
      {
       "anker": "stammdaten.mitarbeiter-suche",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19199
+      "zeile": 19193
      }
     ]
    }
@@ -34773,12 +34773,12 @@
      {
       "anker": "schreibrecht.",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19173
+      "zeile": 19167
      },
      {
       "anker": "stammdaten.schreibrechte",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19155
+      "zeile": 19149
      }
     ]
    }
@@ -34909,32 +34909,32 @@
      {
       "anker": "mat-volet-bestand",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15511
+      "zeile": 15505
      },
      {
       "anker": "mat-volet-verbrauch",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15517
+      "zeile": 15511
      },
      {
       "anker": "mat-volet-woche",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15509
+      "zeile": 15503
      },
      {
       "anker": "mat.baustelle",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15543
+      "zeile": 15537
      },
      {
       "anker": "mat.engpass.liste",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15538
+      "zeile": 15532
      },
      {
       "anker": "mat.engpass.position",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15538
+      "zeile": 15532
      }
     ]
    }
@@ -34962,32 +34962,32 @@
      {
       "anker": "mat-volet-bestand",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15511
+      "zeile": 15505
      },
      {
       "anker": "mat-volet-verbrauch",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15517
+      "zeile": 15511
      },
      {
       "anker": "mat-volet-woche",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15509
+      "zeile": 15503
      },
      {
       "anker": "mat.baustelle",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15543
+      "zeile": 15537
      },
      {
       "anker": "mat.engpass.liste",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15538
+      "zeile": 15532
      },
      {
       "anker": "mat.engpass.position",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15538
+      "zeile": 15532
      }
     ]
    }
@@ -35265,32 +35265,32 @@
      {
       "anker": "mat-volet-bestand",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15511
+      "zeile": 15505
      },
      {
       "anker": "mat-volet-verbrauch",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15517
+      "zeile": 15511
      },
      {
       "anker": "mat-volet-woche",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15509
+      "zeile": 15503
      },
      {
       "anker": "mat.baustelle",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15543
+      "zeile": 15537
      },
      {
       "anker": "mat.engpass.liste",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15538
+      "zeile": 15532
      },
      {
       "anker": "mat.engpass.position",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15538
+      "zeile": 15532
      }
     ]
    }
@@ -37005,7 +37005,7 @@
      {
       "anker": "ma-sakra-zeit",
       "datei": "src/legacy/App.jsx",
-      "zeile": 20690
+      "zeile": 20684
      }
     ]
    }
@@ -37123,7 +37123,7 @@
      {
       "anker": "ma-stunden-kopf",
       "datei": "src/legacy/App.jsx",
-      "zeile": 21152
+      "zeile": 21146
      }
     ]
    }
@@ -37188,7 +37188,7 @@
      {
       "anker": "ma-unterkunft-problem",
       "datei": "src/legacy/App.jsx",
-      "zeile": 20069
+      "zeile": 20063
      }
     ]
    }
@@ -39918,12 +39918,12 @@
      {
       "anker": "schreibrecht.",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19173
+      "zeile": 19167
      },
      {
       "anker": "stammdaten.schreibrechte",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19155
+      "zeile": 19149
      }
     ]
    }
@@ -41800,12 +41800,12 @@
      {
       "anker": "verwaltung.dokumentregel.",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19108
+      "zeile": 19102
      },
      {
       "anker": "stammdaten.kombinationen.hinzufuegen",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19063
+      "zeile": 19057
      }
     ]
    }
@@ -42015,7 +42015,7 @@
      {
       "anker": "verwaltung.dokumentregel.",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19108
+      "zeile": 19102
      }
     ]
    }
@@ -42687,42 +42687,42 @@
      {
       "anker": "stammdaten.kombinationen.entfernen",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19057
+      "zeile": 19051
      },
      {
       "anker": "stammdaten.mitarbeiter",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19178
+      "zeile": 19172
      },
      {
       "anker": "stammdaten.mitarbeiter-suche",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19199
+      "zeile": 19193
      },
      {
       "anker": "stammdaten.funktionen",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19340
+      "zeile": 19334
      },
      {
       "anker": "stammdaten.kombinationen",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19014
+      "zeile": 19008
      },
      {
       "anker": "stammdaten.kombinationen.aktiv",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19043
+      "zeile": 19037
      },
      {
       "anker": "stammdaten.kombinationen.code",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19035
+      "zeile": 19029
      },
      {
       "anker": "stammdaten.kombinationen.erste",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19039
+      "zeile": 19033
      }
     ]
    }
@@ -42739,42 +42739,42 @@
      {
       "anker": "stammdaten.mitarbeiter",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19178
+      "zeile": 19172
      },
      {
       "anker": "stammdaten.mitarbeiter-suche",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19199
+      "zeile": 19193
      },
      {
       "anker": "stammdaten.funktionen",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19340
+      "zeile": 19334
      },
      {
       "anker": "stammdaten.kombinationen",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19014
+      "zeile": 19008
      },
      {
       "anker": "stammdaten.kombinationen.aktiv",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19043
+      "zeile": 19037
      },
      {
       "anker": "stammdaten.kombinationen.code",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19035
+      "zeile": 19029
      },
      {
       "anker": "stammdaten.kombinationen.entfernen",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19057
+      "zeile": 19051
      },
      {
       "anker": "stammdaten.kombinationen.erste",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19039
+      "zeile": 19033
      }
     ]
    }
