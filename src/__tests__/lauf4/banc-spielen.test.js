@@ -1606,3 +1606,68 @@ describe("LAUF 4 · banc · les fichiers d'un chantier", () => {
     expect(r.unspielbar).toMatch(/^Dateien :/);
   });
 });
+
+// ------------------------------------------------------------
+//  LA CONDUITE DES CHANTIERS (famille 7/14, 14.10.2026)
+// ------------------------------------------------------------
+//  2 portes, 10 lignes, et AUCUNE fabrique neuve — la deuxième famille de
+//  suite dans ce cas, ce qui dit que le fond du travail est fait :
+//    A  · `adresseGeaendert({ alt, neu }, akteur)` — la règle du covoiturage.
+//    D' · `antworten(fall, { bereich, wer, text, am }, akteur)` — la règle du
+//         registre, avec une TROISIÈME position pour l'acteur.
+describe("LAUF 4 · banc · la conduite des chantiers", () => {
+  const ctx = () => ({ tag: "2026-11-28", geste: { id: "essai-es", uhr: "2026-11-28T09:00" },
+    akteur: { profil: "einsatzleiter", konto: "p-rolle-einsatzleiter", name: "Rita Falk",
+      drole: "einsatzleiter", maId: null } });
+
+  it("⓪ les deux portes sont exposées : leur signature ne se lit pas", async () => {
+    const { parameterNamen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const m = await import("../../modules/einsatzsteuerung/repository.js");
+    expect(parameterNamen(m.distanzRepository.adresseGeaendert)).toBeNull();
+    expect(parameterNamen(m.faelleRepository.antworten)).toBeNull();
+  });
+
+  it("A① l'ancienne et la nouvelle adresse en UN objet, l'acteur en second", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("distanzRepository.adresseGeaendert",
+      { alt: "Im Hauptbahnhof, 60329 Frankfurt", neu: "Hauptbahnhof Süd, 60329 Frankfurt",
+        akteur: "stammdaten", basis: { art: "rest" } }, ctx());
+    expect(r.args).toHaveLength(2);
+    expect(Object.keys(r.args[0]).sort()).toEqual(["alt", "neu"]);
+    expect(r.args[1]).toBe("stammdaten");
+  });
+
+  it("D'① le cas, ses options, PUIS l'acteur — trois positions", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const fall = { schluessel: "fall:unterkunft:vt2609-b05:2026-11-26",
+      baustelle: "VT2609-B05 Darmstadt", datum: "2026-11-26", zielBereich: "unterkunft",
+      status: "offen", antwort: [] };
+    const r = await argumenteBauen("faelleRepository.antworten",
+      { fall, bereich: "unterkunft", wer: "Rita Falk", text: "Zimmer frei ab Montag",
+        am: "2026-11-26T18:00:00.000Z", akteur: "Rita Falk" }, ctx());
+    expect(r.args).toHaveLength(3);
+    expect(r.args[0]).toEqual(fall);
+    expect(r.args[1]).toEqual({ bereich: "unterkunft", wer: "Rita Falk",
+      text: "Zimmer frei ab Montag", am: "2026-11-26T18:00:00.000Z" });
+    expect(r.args[2]).toBe("Rita Falk");
+  });
+
+  it("D'② `wer` vient de la session, mais ni `am` ni `bereich` ne s'inventent", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("faelleRepository.antworten",
+      { fall: { schluessel: "fall:x" }, text: "ok" }, ctx());
+    expect(r.args[1].wer).toBe("Rita Falk");
+    // L'un date la réponse, l'autre dit À QUI elle s'adresse : le banc n'a
+    // rien à dire sur ni l'un ni l'autre.
+    expect(r.args[1].am).toBeUndefined();
+    expect(r.args[1].bereich).toBeUndefined();
+    expect(r.args[2]).toBe("Rita Falk");
+  });
+
+  it("③ un geste sans son cas est INJOUABLE et le NOMME", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("faelleRepository.antworten", { text: "ok" }, ctx());
+    expect(r.unspielbar).toMatch(/fall/);
+    expect(r.unspielbar).toMatch(/^Einsatzsteuerung :/);
+  });
+});

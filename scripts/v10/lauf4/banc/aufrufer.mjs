@@ -415,8 +415,11 @@ function exportModulDes(e) {
 //  profil. Chez `dateien`, `drole` n'est pas un ornement : c'est le SEUL
 //  verrou de `baustelleArchivieren`, que la maison a mise hors garde
 //  volontairement (dateien/repository.js:662).
+//  `akteur: true` ajoute la TROISIÈME position que certaines portes portent
+//  (`faelleRepository.antworten(fall, { … }, akteur)`) : l'acteur suit le
+//  partage de la maison — celui que le geste nomme, sinon celui de la session.
 function registerTor(nom, champs, { sache = "Registre de documents",
-  sitzung = { von: "name" } } = {}) {
+  sitzung = { von: "name" }, akteur = false } = {}) {
   return async (eingabe, ctx) => {
     const e = eingabe || {};
     if (!Object.prototype.hasOwnProperty.call(e, nom) || e[nom] == null)
@@ -431,7 +434,10 @@ function registerTor(nom, champs, { sache = "Registre de documents",
       }
       if (Object.prototype.hasOwnProperty.call(e, k)) opt[k] = e[k];
     }
-    return { args: [e[nom], opt], objekt: { [nom]: typeof e[nom] === "string" ? e[nom] : undefined },
+    const args = akteur
+      ? [e[nom], opt, e.akteur || (ctx.akteur && ctx.akteur.name) || null]
+      : [e[nom], opt];
+    return { args, objekt: { [nom]: typeof e[nom] === "string" ? e[nom] : undefined },
       aufgeloest: `le geste nomme son « ${nom} »` };
   };
 }
@@ -1130,6 +1136,21 @@ export const AUFRUFER = {
     { sache: "Dateien", sitzung: { wer: "name", drole: "drole" } }),
   "dateienRepository.statusEntfernen": registerTor("dateiIds", ["wer", "grund", "drole"],
     { sache: "Dateien", sitzung: { wer: "name", drole: "drole" } }),
+  // ------------------------------------------------------------
+  //  LA CONDUITE DES CHANTIERS (famille 7/14, 14.10.2026)
+  // ------------------------------------------------------------
+  //  2 portes, 10 lignes, et DEUX règles déjà outillées — aucune fabrique
+  //  neuve, la deuxième famille de suite dans ce cas :
+  //    A · `({ alt, neu }, akteur)`               — adresseGeaendert (:299)
+  //    D' · `(fall, { … }, akteur)`               — antworten (:149), la règle
+  //        du registre avec une TROISIÈME position pour l'acteur.
+  //  `wer` suit le partage de la maison : qui répond vient de la session
+  //  quand le geste se tait ; `am` et `bereich` restent au geste, parce que
+  //  l'un date la réponse et l'autre dit à QUI elle s'adresse — le banc n'a
+  //  rien à dire sur ni l'un ni l'autre.
+  "distanzRepository.adresseGeaendert": datenTor(["alt", "neu"], { sache: "Einsatzsteuerung" }),
+  "faelleRepository.antworten": registerTor("fall", ["bereich", "wer", "text", "am"],
+    { sache: "Einsatzsteuerung", sitzung: { wer: "name" }, akteur: true }),
   "bestaetigungRepository.antwort": antwort,
   "bestaetigungRepository.zuruecknehmen": zuruecknehmen,
   "durchfuehrungRepository.setzen": durchfuehrung,
