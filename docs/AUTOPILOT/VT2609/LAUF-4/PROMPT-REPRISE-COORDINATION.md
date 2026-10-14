@@ -7,6 +7,21 @@ dans le dépôt, les fenêtres se joignent par leur NOM D'AFFICHAGE depuis tout
 compte, et ce document donne le stand exact et tous les outils.
 
 ## LE STAND (au moment de cette écriture — REDATE TOUT à ton premier fetch)
+- MISE À JOUR DU 14.10 AU MATIN (trains 57 à 61, tenus par la session de
+  coordination `session_016aj3Kdo5b6Lyws9y8k2Y6a`, compte de Wilfrid) :
+  ① LES TRENTE FENÊTRES SONT SUR UN AUTRE COMPTE. Depuis ce compte, leurs
+  identifiants répondent « not found » : on ne les voit ni ne leur écrit. Leur
+  état se lit par leurs branches (`TABLEAU/<lot>.md`). Aucune n'a écrit de ligne
+  d'état après le 13.10 13 h 12 ; presque toutes sont RENDUES et attendent une
+  suite. ② K4 ET K2 RECRÉÉES SUR CE COMPTE, sur l'ordre de Wilfrid (Opus 5,
+  clause 548), chacune sur une branche NEUVE pour ne jamais écrire sur celle de
+  l'ancienne : K4 = `session_01VDSMYwbVC43BisvK4RS9Bk` → `lauf4-k4-reprise`
+  (rendu déclaré, les six pièces) ; K2 = `session_018d8Zvsh8rbaLXYNSqSts1A` →
+  `lauf4-k2-reprise` (instruments, puis rejeu UNIQUE sur la tête fusionnée).
+  L'ancienne course de K2 sur `1b082ede4` est tenue pour MORTE. Les deux restent
+  HORS TRAINS jusqu'à leur rendu. ③ LE RÉSEAU EST OUVERT (14.10) :
+  `cdn.sheetjs.com` répond, la vraie `xlsx` est installée, la SUITE COMPLÈTE se
+  joue enfin ici (après `npm run build`). ④ Clause 549 posée (« ⇄ Übertragen »).
 - Tête : voir `origin/v2-socle` (56 trains posés ; dernier connu ici :
   train 56, `3ec678094`). Thermomètre joubar, en TRIPLET : 3 828/7 281 =
   52,6 %, socle 5fbbb8f74, `node scripts/v10/lauf4/joubar.mjs` — rejoue

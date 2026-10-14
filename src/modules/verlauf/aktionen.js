@@ -1242,6 +1242,11 @@ export const AKTION_LABEL = {
   // ============================================================
   tag_dupliziert: "Tag dupliziert",
   tag_duplizieren_zurueck: "Duplizieren eines Tages zurückgenommen",
+  // 14.10.2026 (Wortlaut 549) : le report d une modification d un jour du
+  // Kasten vers d autres jours, et son annulation. L annulation ecrivait
+  // « tag_duplizieren_zurueck » : la trace nommait un autre acte.
+  aenderung_uebertragen: "Änderung übertragen",
+  aenderung_uebertragen_zurueck: "Übertragung zurückgenommen",
   schichten_angelegt: "Schichten der Baustelle angelegt",
   sollbesetzung_gesetzt: "Sollbesetzung festgelegt",
 };
