@@ -208,48 +208,40 @@ export function tas(lots = LOTS_K7) {
 export function schirmWurzeln(schirm, profil, ctx = null) {
   const c = ctx || schirmKontext();
   const { parId, compDatei, vues } = c;
-  // TROIS GRAPHIES POUR UN ONGLET DU MITARBEITER. `woche3` écrit `ma:plan`,
-  // `v3` écrit `ma-tab:plan` (1 322 citations, 36 % du lot), `deckung` écrit
-  // `ma/antr` — la forme que le refus de `kopfAufloesen` recommande lui-même —
-  // et quelques lignes écrivent `ma-stunden`. On les lit toutes ; `ma-<id>` n'est
-  // admis que si `<id>` EST un onglet, sinon `ma-dokument` deviendrait un onglet.
+  // LA RÉSOLUTION DU NOM D'ÉCRAN N'EST PLUS ICI. Les trois graphies de l'onglet
+  // du Mitarbeiter, la glose entre parenthèses et la prose « aucun écran » sont
+  // passées dans `kopfAufloesen` (ecran/schirmnamen.mjs) le 14.10, parce que
+  // c'est le résolveur PARTAGÉ : `ecran/seite.mjs` et le juge `ecran/pruefen.mjs`
+  // lisent les mêmes noms, et garder la correction dans mon seul instrument
+  // laissait 36 % de `v3` déclaré « sans écran » en silence chez eux. Ce module
+  // ne garde que ce qui lui appartient : du nom résolu vers les COMPOSANTS.
+  // Ce qui reste ICI : le « › » qui compose « une vue › son écran P5 ». Il se
+  // coupe APRÈS la glose, jamais avant — `antr (KOMMUNIKATION › Anträge)` porte
+  // un « › » DANS sa parenthèse, et couper d'abord donnerait « antr (KOMMUNIKATION ».
+  // `kopfAufloesen` retire la glose de son côté aussi : le geste est idempotent.
   const roh = String(schirm == null ? "" : schirm).trim();
-  let tete = roh;
-  let istMa = false;
-  const maPrefix = /^ma(?:-tab)?[:/]\s*/i.exec(tete);
-  if (maPrefix) { tete = tete.slice(maPrefix[0].length); istMa = true; }
-  else {
-    const kurz = /^ma-([a-z0-9]+)\b/i.exec(tete);
-    if (kurz && parId.has(`ma-tab:${kurz[1].toLowerCase()}`)) { tete = tete.slice(3); istMa = true; }
-  }
-  // UNE GLOSE ENTRE PARENTHÈSES derrière un id valide (`lohnauto (lecture)`,
-  // `antr (KOMMUNIKATION › Anträge)`) : l'écran est devant, la glose explique.
-  // Elle s'enlève AVANT le « › », sinon un « › » vivant dans la parenthèse
-  // couperait le nom en deux.
-  let ohneGlose = tete;
-  for (let i = 0; i < 4; i++) { const n = ohneGlose.replace(/\s*\([^()]*\)\s*$/, "").trim(); if (n === ohneGlose) break; ohneGlose = n; }
-  const base = ohneGlose.split("\u203a")[0].trim();
+  const ohneGlose = roh.replace(/\s*\([^()]*\)\s*$/, "").trim();
+  const base = ohneGlose.split("\u203a")[0].trim() || roh;
   const sous = ohneGlose.includes("\u203a") ? ohneGlose.split("\u203a")[1].trim() : null;
-  const maTab = istMa ? parId.get(`ma-tab:${base}`) : null;
-  let r = maTab ? { art: "ma-tab", id: base } : kopfAufloesen(base, { profil });
+  const r = kopfAufloesen(base, { profil });
   // UN LOT QUI DÉCLARE QU'IL N'Y A PAS D'ÉCRAN RÉPOND, IL NE SE TROMPE PAS.
   // 249 citations de `kontrolle` écrivent « aucun écran : la porte n'a pas
   // d'appelant dans l'app ». Le forcer à résoudre inventerait un écran là où le
   // lot a pris la peine de dire qu'il n'y en a pas. On ne le teste qu'EN DERNIER,
   // après avoir essayé de résoudre : « Datencenter (porte de retour sans bouton :
   // aucun écran ne l'appelle) » NOMME un écran, et c'est celui-là qu'on garde.
-  if ((!r.art || r.grund) && /aucun(?:e)?\s+(?:écran|ecran|bouton)|sans\s+(?:écran|ecran|bouton)|kein(?:e)?\s+schirm/i.test(roh)) {
-    return { art: "kein-schirm", id: null, grund: roh, wurzeln: [] };
-  }
+  // `kopfAufloesen` NOMME désormais ce refus-là : le lot a écrit qu'il n'y a pas
+  // d'écran, et ce n'est pas une faute de nommage.
+  if (r.grund === "kein-schirm") return { art: "kein-schirm", id: null, grund: r.fehlt, wurzeln: [] };
   const w = [];
   const p5 = sous ? parId.get(`schirm-p5:${sous}`) : r.art === "p5" ? parId.get(`schirm-p5:${r.id}`) : null;
   if (p5 && p5.datei) w.push([p5.datei, null]);
-  const el = maTab || (r.art === "sicht" ? parId.get(`ansicht:${r.id}`) : r.art === "ma-tab" ? parId.get(`ma-tab:${r.id}`) : null);
+  const el = (r.art === "ma-tab" ? parId.get(`ma-tab:${r.id}`) : null) || (r.art === "sicht" ? parId.get(`ansicht:${r.id}`) : r.art === "ma-tab" ? parId.get(`ma-tab:${r.id}`) : null);
   for (const k of (el && el.komponenten) || []) {
     const d = compDatei.get(k);
     w.push(d ? [d, null] : [LEGACY, k]);
   }
-  if (!maTab) for (const k of vues.get(r.id) || []) { const d = compDatei.get(k); w.push(d ? [d, null] : [LEGACY, k]); }
+  if (r.art !== "ma-tab") for (const k of vues.get(r.id) || []) { const d = compDatei.get(k); w.push(d ? [d, null] : [LEGACY, k]); }
   return { art: r.art || `REFUS:${r.grund}`, id: r.id || null, wurzeln: w };
 }
 
