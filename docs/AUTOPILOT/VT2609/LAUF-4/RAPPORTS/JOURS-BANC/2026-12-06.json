@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-06",
-  "kopf": "72fb3858a",
+  "kopf": null,
   "gemessenAm": "2026-12-06T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-05.json",
   "banc": {
@@ -10,30 +10,30 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 190,
+    "spielbar": 236,
     "ausgeschlossen": 3,
-    "fehlerhaft": 73,
+    "fehlerhaft": 27,
     "ursachen": {
-      "aucune recette": 40,
-      "essai interdit sans ancre": 33,
-      "basis fautif": 11,
-      "WRONG ACTOR sans basis": 11
+      "aucune recette": 18,
+      "essai interdit sans ancre": 6,
+      "basis fautif": 5,
+      "WRONG ACTOR sans basis": 5
     }
   },
   "gespielt": 249,
   "summe": {
-    "FAIL": 134,
+    "FAIL": 133,
     "MONDE": 10,
-    "PASS": 96,
+    "PASS": 97,
     "NICHT_SPIELBAR": 9
   },
   "dauer": {
-    "aufbau_ms": 328,
-    "gesten_ms": 430310,
-    "gesamt_ms": 430638
+    "aufbau_ms": 326,
+    "gesten_ms": 431922,
+    "gesamt_ms": 432248
   },
   "klassen": {
-    "FAIL": 134,
+    "FAIL": 133,
     "MONDE": 10,
     "NICHT_SPIELBAR": 9
   },
@@ -120,7 +120,7 @@
       "tor": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Grund ist Pflicht - eine Absage wird nie stumm ausgesprochen. », obtenu « Grund ist Pflicht — eine Absage wird nie stumm ausgesprochen. »"
+      "zitat": "relecture en échec : ma:plan (valeur lue \"06:00-18:00\", attendue \"Mitfahrer bei Jonas Weber\")"
     },
     {
       "id": "2026-12-06|mitarbeiter|mitfahrt-absagen|B05-M02#stoerung",
@@ -155,7 +155,7 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 959 → 960 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 959 → 960 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 960 → 961 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 960 → 961 avis)"
     },
     {
       "id": "2026-12-06|fuhrpark|glocke-lesen|absage-M02#stoerung",
@@ -176,7 +176,7 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 960 → 961 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 960 → 961 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 961 → 962 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 961 → 962 avis)"
     },
     {
       "id": "2026-12-06|fahrgemeinschaft|problem-lesen|B05#stoerung",
@@ -197,14 +197,14 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 961 → 962 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 961 → 962 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 962 → 963 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 962 → 963 avis)"
     },
     {
       "id": "2026-12-06|mitarbeiter|schicht-bestaetigen|M05#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 962 → 963 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 962 → 963 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 963 → 964 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 963 → 964 avis)"
     },
     {
       "id": "2026-12-06|fahrgemeinschaft|status-bestaetigt|B05#stoerung",
@@ -218,14 +218,14 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 963 → 964 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 963 → 964 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 964 → 965 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 964 → 965 avis)"
     },
     {
       "id": "2026-12-06|mitarbeiter|schicht-bestaetigen|M07#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 965 → 966 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 965 → 966 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 966 → 967 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 966 → 967 avis)"
     },
     {
       "id": "2026-12-06|einsatzleiter|wochenplan-lesen|B05-fg-bestaetigt#stoerung",
@@ -239,14 +239,14 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 971 → 972 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 971 → 972 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 972 → 973 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 972 → 973 avis)"
     },
     {
       "id": "2026-12-06|mitarbeiter|schicht-bestaetigen|M09#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 972 → 973 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 972 → 973 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 973 → 974 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 973 → 974 avis)"
     },
     {
       "id": "2026-12-06|kraftstoff|fg-konflikt-lesen|M02#stoerung",
@@ -260,7 +260,7 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 977 → 978 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 977 → 978 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 978 → 979 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 978 → 979 avis)"
     },
     {
       "id": "2026-12-06|mitarbeiter|fg-antworten|M09#v3",
@@ -274,14 +274,14 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 978 → 979 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 978 → 979 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 979 → 980 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 979 → 980 avis)"
     },
     {
       "id": "2026-12-06|mitarbeiter|schicht-bestaetigen|M12#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 984 → 985 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 984 → 985 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 985 → 986 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 985 → 986 avis)"
     },
     {
       "id": "2026-12-06|mitarbeiter|fg-antworten|M11#v3",
@@ -295,7 +295,7 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 986 → 987 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 986 → 987 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 987 → 988 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 987 → 988 avis)"
     },
     {
       "id": "2026-12-06|mitarbeiter|kraftstoff-anfrage|nr12#v3",
@@ -309,7 +309,7 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 994 → 995 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 994 → 995 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 995 → 996 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 995 → 996 avis)"
     },
     {
       "id": "2026-12-06|mitarbeiter|fg-antworten|M01#v3",
@@ -323,7 +323,7 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 995 → 996 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 995 → 996 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 996 → 997 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 996 → 997 avis)"
     },
     {
       "id": "2026-12-06|mitarbeiter|fg-antworten|M14#v3",
@@ -344,98 +344,98 @@
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 998 → 999 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 998 → 999 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 999 → 1000 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 999 → 1000 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
     },
     {
       "id": "2026-12-06|mitarbeiter|check-in|M02#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 999 → 1000 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 999 → 1000 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1000 → 1001 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1000 → 1001 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
     },
     {
       "id": "2026-12-06|mitarbeiter|check-in|M03#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1000 → 1001 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1000 → 1001 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1001 → 1002 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1001 → 1002 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
     },
     {
       "id": "2026-12-06|mitarbeiter|check-in|M05#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1001 → 1002 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1001 → 1002 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1002 → 1003 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1002 → 1003 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
     },
     {
       "id": "2026-12-06|mitarbeiter|check-in|M06#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1002 → 1003 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1002 → 1003 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1003 → 1004 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1003 → 1004 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
     },
     {
       "id": "2026-12-06|mitarbeiter|check-in|M07#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1003 → 1004 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1003 → 1004 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1004 → 1005 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1004 → 1005 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
     },
     {
       "id": "2026-12-06|mitarbeiter|check-in|M08#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1004 → 1005 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1004 → 1005 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1005 → 1006 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1005 → 1006 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
     },
     {
       "id": "2026-12-06|mitarbeiter|check-in|M09#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1005 → 1006 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1005 → 1006 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1006 → 1007 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1006 → 1007 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
     },
     {
       "id": "2026-12-06|mitarbeiter|check-in|M10#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1006 → 1007 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1006 → 1007 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1007 → 1008 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1007 → 1008 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
     },
     {
       "id": "2026-12-06|mitarbeiter|check-in|M11#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1007 → 1008 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1007 → 1008 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1008 → 1009 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1008 → 1009 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
     },
     {
       "id": "2026-12-06|mitarbeiter|check-in|M12#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1008 → 1009 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1008 → 1009 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1009 → 1010 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1009 → 1010 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
     },
     {
       "id": "2026-12-06|mitarbeiter|check-in|M13#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1009 → 1010 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1009 → 1010 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1010 → 1011 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1010 → 1011 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
     },
     {
       "id": "2026-12-06|mitarbeiter|check-in|M14#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1010 → 1011 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1010 → 1011 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1011 → 1012 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1011 → 1012 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
     },
     {
       "id": "2026-12-06|mitarbeiter|check-in|M15#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1011 → 1012 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1011 → 1012 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1012 → 1013 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1012 → 1013 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
     },
     {
       "id": "2026-12-06|mitarbeiter|tankbeleg-hochladen|nr24#v3",
@@ -456,7 +456,7 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1012 → 1013 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1012 → 1013 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1013 → 1014 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1013 → 1014 avis)"
     },
     {
       "id": "2026-12-06|kraftstoff|anfrage-freigeben|nr12#v3",
@@ -470,7 +470,7 @@
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1013 → 1014 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1013 → 1014 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1014 → 1015 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1014 → 1015 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
     },
     {
       "id": "2026-12-06|einsatzleiter|korrektur-ist-november|M01#v3",
@@ -589,14 +589,14 @@
       "tor": "lohnRepository.freigeben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Lohn-Freigabe wartet auf Klärung: K-2026-11-001 · Oliver Grant"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Lohn-Freigabe wartet auf Klärung: K-2026-11-001 · Oliver Grant, K-2026-11-002 · Lukas Brandt, K-2026-11-003 · Kamil Nowak"
     },
     {
       "id": "2026-12-06|master|t8-9-monat-schliessen|2026-11#v3",
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-1c9ok8f : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-1mwt7jo : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-2k0re6h : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-05huez7 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-2f6yncf : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-2w9mh5l : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
     },
     {
       "id": "2026-12-06|master|bueromonat-schliessen|2026-11#v3",
@@ -604,13 +604,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Büro-Monat 2026-11 ist bereits geschlossen."
-    },
-    {
-      "id": "2026-12-06|k10-verwaltung-refus-verlauf#deckung",
-      "tor": "verlaufRepository.richtigstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben) », obtenu « Richtigstellung nicht erlaubt — nur wer den ganzen Verlauf liest, darf ihn richtigstellen. »"
     },
     {
       "id": "2026-12-06|einsatzleiter|durchfuehrung|M04#v3",
@@ -694,7 +687,7 @@
       "tor": "dokumentationRepository.archivieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Einsatzleitung · Marek Wolf » (vus : Marek Wolf)) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-56gy5ey : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-fzlg2i2 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-pdqlebg : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Einsatzleitung · Marek Wolf » (vus : Marek Wolf)) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-0r6f8ao : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-rvou4ym : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-u4fmg84 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
     },
     {
       "id": "2026-12-06|material|passage|dokumentationRepository.archivMitBelegen#kontrolle",
@@ -708,7 +701,7 @@
       "tor": "dokumentationRepository.erstellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Einsatzleitung · Marek Wolf » (vus : Marek Wolf)) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-8xw6kcd : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-fek1f09 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-niihndw : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Einsatzleitung · Marek Wolf » (vus : Marek Wolf)) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-1yzdhj9 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-5dzjzaj : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-h3ir0ki : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
     },
     {
       "id": "2026-12-06|einsatzleiter|ohne-s3|dokumentationRepository.erstellen#kontrolle",
@@ -778,7 +771,7 @@
       "tor": "dokumentationRepository.senden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Kraftstoff · Hakan Öz » (vus : Hakan Öz)) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-5afvxuf : {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr → absent ; file:doku-iq9nlug : absent → {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr ; file:doku-tg7jlhm : absent → {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr)"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Kraftstoff · Hakan Öz » (vus : Hakan Öz)) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1020 → 1020 avis ; file:doku-2jd0b0x : {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr → absent ; file:doku-hagn61u : absent → {\"data\":\"data:application/pdf;base64,JVBERi0x...\",\"name\":\"Josan_Dokumentation_Kr)"
     },
     {
       "id": "2026-12-06|einsatzleiter|durchfuehrung|M05#v3",
@@ -1142,11 +1135,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 134,
+    "A": 133,
     "B": 0,
     "C": 0,
     "I": 0,
     "M": 10,
-    "OFFEN": 122
+    "OFFEN": 123
   }
 }

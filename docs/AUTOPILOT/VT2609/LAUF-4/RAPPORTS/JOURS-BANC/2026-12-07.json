@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-07",
-  "kopf": "72fb3858a",
+  "kopf": null,
   "gemessenAm": "2026-12-07T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-06.json",
   "banc": {
@@ -10,32 +10,29 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 125,
-    "ausgeschlossen": 6,
-    "fehlerhaft": 105,
+    "spielbar": 159,
+    "ausgeschlossen": 12,
+    "fehlerhaft": 65,
     "ursachen": {
-      "essai interdit sans ancre": 86,
-      "aucune recette": 19,
-      "basis fautif": 6,
-      "WRONG ACTOR sans basis": 6,
-      "autre": 13
+      "aucune recette": 10,
+      "essai interdit sans ancre": 55
     }
   },
   "gespielt": 221,
   "summe": {
-    "PASS": 73,
-    "FAIL": 101,
-    "MONDE": 24,
+    "PASS": 75,
+    "FAIL": 100,
+    "MONDE": 23,
     "NICHT_SPIELBAR": 23
   },
   "dauer": {
-    "aufbau_ms": 578,
-    "gesten_ms": 305149,
-    "gesamt_ms": 305727
+    "aufbau_ms": 588,
+    "gesten_ms": 305143,
+    "gesamt_ms": 305731
   },
   "klassen": {
-    "FAIL": 101,
-    "MONDE": 24,
+    "FAIL": 100,
+    "MONDE": 23,
     "NICHT_SPIELBAR": 23
   },
   "ecarts": [
@@ -51,7 +48,7 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1039 → 1040 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1039 → 1040 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1040 → 1041 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1040 → 1041 avis)"
     },
     {
       "id": "2026-12-07|einsatzleiter|schicht-planen|M03#v3",
@@ -65,7 +62,7 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1040 → 1041 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1040 → 1041 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1041 → 1042 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1041 → 1042 avis)"
     },
     {
       "id": "2026-12-07|fuhrpark|uebergabe|KL-VT2607#v3",
@@ -79,7 +76,7 @@
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1041 → 1042 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1041 → 1042 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1042 → 1043 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1042 → 1043 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
     },
     {
       "id": "2026-12-07|k10-projektmanager-refus-bestaetigung#deckung",
@@ -292,18 +289,11 @@
       "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:buero : [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-12-03\",\"gepru → [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-12-03\",\"gepru) ; IDEMPOTENCE (le geste rejoué change le monde : state:buero : [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-12-03\",\"gepru → [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-12-03\",\"gepru)"
     },
     {
-      "id": "2026-12-07|lohn|buero-pruefen|M03#v3",
-      "tor": "bueroRepository.pruefen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : lohnauto › Büro (0 ligne(s) au registre des Abzüge, aucune ne porte « geprüft »)"
-    },
-    {
       "id": "2026-12-07|mitarbeiter|check-in|M03#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1043 → 1044 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1043 → 1044 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1044 → 1045 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1044 → 1045 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
     },
     {
       "id": "2026-12-07|statistiker|entscheidung-vorschlagen|B04#v3",
@@ -359,7 +349,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "407 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
+      "zitat": "410 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
     },
     {
       "id": "2026-12-07|mitarbeiter|material-rueckgabe|M03-funkgeraet#v3",
@@ -910,9 +900,9 @@
     {
       "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.schulungSpeichern#kontrolle",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "Schulung : aucun Mitarbeiter désigné"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.schulungWiederherstellen#kontrolle",
@@ -1055,13 +1045,6 @@
       "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Ohne Grund: warum wird das Dossier wieder geöffnet? · ohne_grund)"
     },
     {
-      "id": "2026-12-07|gf|veraltet|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
-      "tor": "nichtkonformitaetenRepository.wiedereroeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Diese Nichtkonformität steht nicht im Register. · unbekannt)"
-    },
-    {
       "id": "2026-12-07|verwaltung|ohne-g3|materialRepository.mitarbeiterEntfernt#kontrolle",
       "tor": "verwaltungRepository.mitarbeiterEntfernt",
       "verdict": "FAIL",
@@ -1108,11 +1091,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 101,
+    "A": 100,
     "B": 0,
     "C": 0,
     "I": 0,
-    "M": 24,
-    "OFFEN": 111
+    "M": 23,
+    "OFFEN": 113
   }
 }

@@ -1,28 +1,31 @@
 {
   "tag": "2027-01-07",
-  "kopf": "72fb3858a",
+  "kopf": null,
   "gemessenAm": "2027-01-07T22:59:00.000Z",
-  "herkunft": "SCHNAPPSCHUSS-BANC-2027-01-06.json (veille nommée : le calendrier n'en a pas)",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2027-01-06.json",
   "banc": {
-    "gesamt": 1,
+    "gesamt": 14,
     "spielbar": 1,
-    "ausgeschlossen": 0,
+    "ausgeschlossen": 13,
     "ordnung": 0
   },
   "schirm": {
     "spielbar": 1,
     "ausgeschlossen": 0,
-    "fehlerhaft": 0,
-    "ursachen": {}
+    "fehlerhaft": 13,
+    "ursachen": {
+      "aucune recette": 13,
+      "schirm hors inventaire": 3
+    }
   },
   "gespielt": 1,
   "summe": {
     "FAIL": 1
   },
   "dauer": {
-    "aufbau_ms": 205,
-    "gesten_ms": 4418,
-    "gesamt_ms": 4624
+    "aufbau_ms": 735,
+    "gesten_ms": 4398,
+    "gesamt_ms": 5133
   },
   "klassen": {
     "FAIL": 1
@@ -33,12 +36,38 @@
       "tor": "lohnRepository.freigabeZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Der Monat 2026-12 ist geschlossen. Monat wieder öffnen (src/modules/lohn/repository.js:441) », obtenu « Der Monat 2026-12 ist geschlossen. Monat wieder öffnen »"
+      "zitat": "refus attendu pour « Der Monat 2026-12 ist geschlossen. Monat wieder öffnen », obtenu « Dieser Lohn ist nicht freigegeben »"
     }
   ],
   "injouables": {
-    "ausgeschlossen": 0,
-    "beispiele": []
+    "ausgeschlossen": 13,
+    "beispiele": [
+      {
+        "id": "2027-01-07|master|passage-ecran-final|backup.dashboardsZuruecksetzen#kontrolle",
+        "tor": "backup.dashboardsZuruecksetzen",
+        "motif": "déjà joué au banc le 2026-11-27 (monde jetable) ; voir 2026-11-27|master|passage|backup.dashboardsZuruecksetzen#kontrolle"
+      },
+      {
+        "id": "2027-01-07|master|passage-ecran-final|backup.adminProtokolleLoeschen#kontrolle",
+        "tor": "backup.adminProtokolleLoeschen",
+        "motif": "déjà joué au banc le 2026-11-27 (monde jetable) ; voir 2026-11-27|master|passage|backup.adminProtokolleLoeschen#kontrolle"
+      },
+      {
+        "id": "2027-01-07|master|passage-ecran-final|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle",
+        "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
+        "motif": "déjà joué au banc le 2026-11-27 (monde jetable) ; voir 2026-11-27|master|passage|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle"
+      },
+      {
+        "id": "2027-01-07|gf|passage-ecran-final|materialRepository.bewegungenLeeren#kontrolle",
+        "tor": "materialRepository.bewegungenLeeren",
+        "motif": "déjà joué au banc le 2026-11-26 (monde jetable) ; voir 2026-11-26|gf|passage|materialRepository.bewegungenLeeren#kontrolle"
+      },
+      {
+        "id": "2027-01-07|gf|passage-ecran-final|notationRepository.regelnZuruecksetzen#kontrolle",
+        "tor": "notationRepository.regelnZuruecksetzen",
+        "motif": "déjà joué au banc le 2026-11-28 (monde jetable) ; voir 2026-11-28|gf|passage|notationRepository.regelnZuruecksetzen#kontrolle"
+      }
+    ]
   },
   "vergleich": {
     "PASS": 0,
@@ -47,6 +76,6 @@
     "C": 0,
     "I": 0,
     "M": 0,
-    "OFFEN": 0
+    "OFFEN": 13
   }
 }

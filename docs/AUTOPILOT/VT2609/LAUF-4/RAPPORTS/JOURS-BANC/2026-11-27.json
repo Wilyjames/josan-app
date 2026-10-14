@@ -1,6 +1,6 @@
 {
   "tag": "2026-11-27",
-  "kopf": "72fb3858a",
+  "kopf": null,
   "gemessenAm": "2026-11-27T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-26.json",
   "banc": {
@@ -10,36 +10,34 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 112,
-    "ausgeschlossen": 219,
-    "fehlerhaft": 210,
+    "spielbar": 197,
+    "ausgeschlossen": 202,
+    "fehlerhaft": 142,
     "ursachen": {
-      "essai interdit sans ancre": 84,
-      "autre": 55,
-      "aucune recette": 124,
-      "basis fautif": 50,
-      "WRONG ACTOR sans basis": 50,
+      "essai interdit sans ancre": 49,
+      "aucune recette": 91,
       "lecteur sans konto": 1,
-      "gabarit sans valeurs": 2
+      "basis fautif": 7,
+      "WRONG ACTOR sans basis": 7
     }
   },
   "gespielt": 496,
   "summe": {
-    "FAIL": 180,
-    "PASS": 200,
-    "NICHT_SPIELBAR": 79,
-    "MONDE": 31,
+    "FAIL": 178,
+    "PASS": 207,
+    "NICHT_SPIELBAR": 78,
+    "MONDE": 27,
     "FEHLER": 6
   },
   "dauer": {
-    "aufbau_ms": 37,
-    "gesten_ms": 50834,
-    "gesamt_ms": 50870
+    "aufbau_ms": 36,
+    "gesten_ms": 53284,
+    "gesamt_ms": 53320
   },
   "klassen": {
-    "FAIL": 180,
-    "NICHT_SPIELBAR": 79,
-    "MONDE": 31,
+    "FAIL": 178,
+    "NICHT_SPIELBAR": 78,
+    "MONDE": 27,
     "FEHLER": 6
   },
   "ecarts": [
@@ -146,98 +144,98 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 247 → 248 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 247 → 248 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 249 → 250 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 249 → 250 avis)"
     },
     {
       "id": "2026-11-27|mitarbeiter|schicht-bestaetigen|M02-B05-1300#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 248 → 249 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 248 → 249 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 250 → 251 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 250 → 251 avis)"
     },
     {
       "id": "2026-11-27|mitarbeiter|schicht-bestaetigen|M03-B01-0600#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 249 → 250 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 249 → 250 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 251 → 252 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 251 → 252 avis)"
     },
     {
       "id": "2026-11-27|mitarbeiter|schicht-bestaetigen|M04-B01-1300#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 250 → 251 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 250 → 251 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 252 → 253 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 252 → 253 avis)"
     },
     {
       "id": "2026-11-27|mitarbeiter|schicht-bestaetigen|M05-B07-0600#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 251 → 252 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 251 → 252 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 253 → 254 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 253 → 254 avis)"
     },
     {
       "id": "2026-11-27|mitarbeiter|schicht-bestaetigen|M06-B02-1300#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 252 → 253 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 252 → 253 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 254 → 255 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 254 → 255 avis)"
     },
     {
       "id": "2026-11-27|mitarbeiter|schicht-bestaetigen|M07-B06-1300#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 253 → 254 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 253 → 254 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 255 → 256 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 255 → 256 avis)"
     },
     {
       "id": "2026-11-27|mitarbeiter|schicht-bestaetigen|M08-B03-1300#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 254 → 255 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 254 → 255 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 256 → 257 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 256 → 257 avis)"
     },
     {
       "id": "2026-11-27|mitarbeiter|schicht-bestaetigen|M09-B02-1300#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 255 → 256 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 255 → 256 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 257 → 258 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 257 → 258 avis)"
     },
     {
       "id": "2026-11-27|mitarbeiter|schicht-bestaetigen|M11-B03-1300#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 256 → 257 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 256 → 257 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 258 → 259 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 258 → 259 avis)"
     },
     {
       "id": "2026-11-27|mitarbeiter|schicht-bestaetigen|M12-B04-1300#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 257 → 258 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 257 → 258 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 259 → 260 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 259 → 260 avis)"
     },
     {
       "id": "2026-11-27|mitarbeiter|schicht-bestaetigen|M13-B04-1300#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 258 → 259 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 258 → 259 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 260 → 261 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 260 → 261 avis)"
     },
     {
       "id": "2026-11-27|mitarbeiter|schicht-bestaetigen|M14-B06-1300#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 259 → 260 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 259 → 260 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 261 → 262 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 261 → 262 avis)"
     },
     {
       "id": "2026-11-27|mitarbeiter|schicht-bestaetigen|M15-B06-1300#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 260 → 261 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 260 → 261 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 262 → 263 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 262 → 263 avis)"
     },
     {
       "id": "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M01-B01-0600#v3",
@@ -300,7 +298,7 @@
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (4 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, angenommen, fehlt))"
+      "zitat": "relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, angenommen, fehlt))"
     },
     {
       "id": "2026-11-27|mitarbeiter|kraftstoff-anfrage|nr25#v3",
@@ -349,7 +347,7 @@
       "tor": "kraftstoffRepository.annehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (5 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « freigegeben » (états vus : angenommen, fehlt, eingereicht)) ; ma-tab:heute (statut lu « offen », attendu « freigegeben »)"
+      "zitat": "relecture en échec : fuel (4 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « freigegeben » (états vus : angenommen, fehlt)) ; ma-tab:heute (statut lu « offen », attendu « freigegeben »)"
     },
     {
       "id": "2026-11-27|kraftstoff|anfrage-annehmen|nr25#v3",
@@ -692,7 +690,7 @@
       "tor": "verwaltungRepository.uebertragVerfallAufheben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Verwaltung · Petra Sommer » (vus : p-rolle-verwaltung)) ; NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Für dieses Jahr ist kein Verfall gebucht"
     },
     {
       "id": "2026-11-27|master|funktion|master-mitarbeiter-crud#v3",
@@ -863,13 +861,6 @@
       "zitat": "aucune entrée Büro de Burak Şahin le 2026-11-27"
     },
     {
-      "id": "2026-11-27|mitarbeiter|chat-bearbeiten-spaet|M07-B06#v3",
-      "tor": "chatRepository.nachrichtBearbeiten",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « délai de 30 minutes dépassé : la modification est refusée et le dit », obtenu « fensterAbgelaufen »"
-    },
-    {
       "id": "2026-11-27|mitarbeiter|anwesenheit-feierabend|M01-B01-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
       "verdict": "NICHT_SPIELBAR",
@@ -965,14 +956,14 @@
       "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 307 → 308 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 307 → 308 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 309 → 310 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 309 → 310 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell)"
     },
     {
       "id": "2026-11-27|mitarbeiter|passage|fuhrparkRepository.panneMelden#kontrolle",
       "tor": "fuhrparkRepository.panneMelden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 310 → 312 avis ; state:fuhrpark.ereignisse : [{\"beschreibung\":\"LAUF 4, essai : Reifendruck-Warnung leuchtet, Fahrzeug steht a → [{\"beschreibung\":\"LAUF 4, essai : Reifendruck-Warnung leuchtet, Fahrzeug steht a) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 310 → 312 avis ; state:fuhrpark.ereignisse : [{\"beschreibung\":\"LAUF 4, essai : Reifendruck-Warnung leuchtet, Fahrzeug steht a → [{\"beschreibung\":\"LAUF 4, essai : Reifendruck-Warnung leuchtet, Fahrzeug steht a)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 312 → 314 avis ; state:fuhrpark.ereignisse : [{\"beschreibung\":\"LAUF 4, essai : Reifendruck-Warnung leuchtet, Fahrzeug steht a → [{\"beschreibung\":\"LAUF 4, essai : Reifendruck-Warnung leuchtet, Fahrzeug steht a) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 312 → 314 avis ; state:fuhrpark.ereignisse : [{\"beschreibung\":\"LAUF 4, essai : Reifendruck-Warnung leuchtet, Fahrzeug steht a → [{\"beschreibung\":\"LAUF 4, essai : Reifendruck-Warnung leuchtet, Fahrzeug steht a)"
     },
     {
       "id": "2026-11-27|einsatzleiter|passage|koordinationRepository.zielRueckmelden#kontrolle",
@@ -1530,23 +1521,9 @@
     {
       "id": "2026-11-27|verwaltung|passage|verwaltungRepository.schulungSpeichern#kontrolle",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "Schulung : aucun Mitarbeiter désigné"
-    },
-    {
-      "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.schulungSpeichern#kontrolle",
-      "tor": "verwaltungRepository.schulungSpeichern",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "Schulung : aucun Mitarbeiter désigné"
-    },
-    {
-      "id": "2026-11-27|gf|veraltet|verwaltungRepository.schulungSpeichern#kontrolle",
-      "tor": "verwaltungRepository.schulungSpeichern",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "Schulung : aucun Mitarbeiter désigné"
+      "zitat": "relecture en échec : glocke (3 ligne(s) au cloche, aucune ne porte « schulung_angekuendigt » (états vus : gelesen))"
     },
     {
       "id": "2026-11-27|verwaltung|passage|verwaltungRepository.urlaubSpeichern#kontrolle",
@@ -1700,7 +1677,7 @@
       "tor": "distanzRepository.entfernenWo",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (5 ligne(s) au journal, aucune ne porte « distanzen_entfernt » (états vus : zugriff_verweigert, ziel_angelegt, ziel_geloescht, dashboards_zurueckgesetzt)) ; glocke (194 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (5 ligne(s) au journal, aucune ne porte « distanzen_entfernt » (états vus : zugriff_verweigert, ziel_angelegt, ziel_geloescht, dashboards_zurueckgesetzt)) ; glocke (197 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-27|mitarbeiter|passage|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle",
@@ -1850,13 +1827,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
     },
     {
-      "id": "2026-11-27|gf|veraltet|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
-      "tor": "verwaltungRepository.uebertragVerfallAufheben",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Für dieses Jahr ist kein Verfall gebucht)"
-    },
-    {
       "id": "2026-11-27|verwaltung|passage|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
       "tor": "verwaltungRepository.urlaubVorlageEntfernen",
       "verdict": "FAIL",
@@ -1918,13 +1888,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Schulung nicht im Papierkorb"
-    },
-    {
-      "id": "2026-11-27|gf|veraltet|verwaltungRepository.schulungWiederherstellen#kontrolle",
-      "tor": "verwaltungRepository.schulungWiederherstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Schulung nicht im Papierkorb)"
     },
     {
       "id": "2026-11-27|mitarbeiter|ohne-r2|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle",
@@ -2039,32 +2002,18 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Cannot read properties of undefined (reading 'jahr')"
     },
     {
-      "id": "2026-11-27|lnb|ohne-r0|lnManagementRepository.tankbelegDateiLoeschen#kontrolle",
-      "tor": "kraftstoffRepository.belegEinreichen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "Kraftstoff : le geste ne nomme pas la demande par son numéro"
-    },
-    {
       "id": "2026-11-27|verwaltung|ohne-r0|verwaltungRepository.schulungLoeschen#kontrolle",
-      "tor": "verwaltungRepository.schulungSpeichern",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "Schulung : aucun Mitarbeiter désigné"
-    },
-    {
-      "id": "2026-11-27|verwaltung|ohne-r0|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
-      "tor": "verwaltungRepository.urlaubVorlageSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Datei fehlt"
-    },
-    {
-      "id": "2026-11-27|verwaltung|ohne-r0|verwaltungRepository.schulungWiederherstellen#kontrolle",
       "tor": "verwaltungRepository.schulungLoeschen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
+    },
+    {
+      "id": "2026-11-27|verwaltung|ohne-r0|verwaltungRepository.schulungWiederherstellen#kontrolle",
+      "tor": "verwaltungRepository.schulungWiederherstellen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Schulung nicht im Papierkorb"
     },
     {
       "id": "2026-11-27|mitarbeiter|rueckweg|fuhrparkRepository.panneMelden#kontrolle",
@@ -2148,11 +2097,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 180,
+    "A": 178,
     "B": 0,
     "C": 0,
     "I": 6,
-    "M": 31,
-    "OFFEN": 324
+    "M": 27,
+    "OFFEN": 330
   }
 }

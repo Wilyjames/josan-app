@@ -23,6 +23,10 @@ const REMPLACEMENT = /^\s*[<{].*[>}]\s*$/;                     // « <id du doss
 const estRemplacement = (v) => typeof v === "string" && REMPLACEMENT.test(v);
 
 /** Le relevé d'un arbre : porte -> { remplacements, trousOk, familles, gestes } */
+const plat2 = (o, p = "") => { const r = {}; for (const [k, v] of Object.entries(o || {})) {
+  const c = p ? `${p}.${k}` : k;
+  if (v && typeof v === "object" && !Array.isArray(v)) Object.assign(r, plat2(v, c)); else r[c] = v; } return r; };
+
 async function releve(racine) {
   const { liesDrehbuch, DREHBUCH_DIR } = await import(pathToFileURL(`${racine}/scripts/v10/lauf4/geste-schema.mjs`).href);
   const { schritteVon } = await import(pathToFileURL(`${racine}/scripts/v10/lauf4/ecran/schritte.mjs`).href);
@@ -47,6 +51,13 @@ async function releve(racine) {
       else if (v && typeof v === "object" && !Array.isArray(v)) plat(v, c); } };
     plat(ein);
     if (g.erwartet && g.erwartet.ergebnis === "ok") e.ok.push({ id: g.id, keys: Object.keys(ein) });
+    // TOUTES les clefs de CHAQUE geste, à plat : c'est le seul relevé qui voit une clef AJOUTÉE par
+    // un rendu. Ma première version ne cherchait que les valeurs de remplacement et les trous entre
+    // variantes « ok » — elle a donc manqué lnPostfachRepository.erwartungZuruecknehmen, dont K4 a
+    // ajouté `datum` et `baustelleKey` qui n'étaient sur AUCUNE variante. Un obstacle qui n'est sur
+    // aucune variante ne se voit pas en comparant les variantes entre elles.
+    e.clefs = e.clefs || new Map();
+    e.clefs.set(g.id, new Set(Object.keys(plat2(ein))));
     e.familles.add((g.rezept && g.rezept.familie) || null);
     parPorte.set(g.tor, e);
   }
@@ -76,14 +87,19 @@ const A = await releve(R);
 const B = arg("--contre") ? await releve(arg("--contre")) : null;
 
 const lignes = [];
-let regle = 0, reste = 0, sansObstacleLisible = 0, pretes = 0;
+let regle = 0, reste = 0, sansObstacleLisible = 0, pretes = 0, avecClefNeuve = 0;
 for (const p of portes) {
   const a = A.get(p.tor); if (!a) continue;
   const b = B ? B.get(p.tor) : null;
   const rA = [...a.remplacements], rB = b ? new Set(b.remplacements.keys()) : null;
   const tombes = rB ? rA.filter(([k]) => !rB.has(k)) : [];
+  // (voir plus bas : une clef AJOUTÉE compte aussi comme un obstacle qui saute)
   const restants = rB ? rA.filter(([k]) => rB.has(k)) : rA;
   const quoi = [];
+  // LES CLEFS QUE L'AUTRE ARBRE A AJOUTÉES — le relevé qui manquait.
+  const ajoutees = new Set();
+  if (b && a.clefs && b.clefs) for (const [id, kb] of b.clefs) { const ka = a.clefs.get(id); if (!ka) continue;
+    for (const k of kb) if (!ka.has(k)) ajoutees.add(k); }
   if (restants.length) quoi.push(`**valeur(s) de remplacement** : ${restants.map(([k, v]) => `\`${k}\` = « ${v} »`).join(" ; ")}`);
   if (a.trousOk.length) quoi.push(`**clef absente d'une variante ok** : ${a.trousOk.map((t) => `\`${t.manque.join(", ")}\` manque à ${t.id.slice(0, 58)}`).join(" ; ")}`);
   if (p.groupe === "III") {
@@ -100,12 +116,13 @@ for (const p of portes) {
   }
   if (!quoi.length) { sansObstacleLisible++; quoi.push("*rien de lisible dans l'eingabe* : l'obstacle est ailleurs (ancre, appelant) — voir sa ligne au registre"); }
   if (quoi.some((q) => q.includes("FAMILLES NEUVES RENDUES PAR K4"))) pretes++;
-  if (tombes.length) regle++; else reste++;
+  if (ajoutees.size) { quoi.unshift(`**CLEF(S) AJOUTÉE(S) PAR LE RENDU COMPARÉ** : ${[...ajoutees].map((k) => `\`${k}\``).join(", ")} — à re-mesurer : l'obstacle a peut-être sauté`); avecClefNeuve++; }
+  if (tombes.length || ajoutees.size) regle++; else reste++;
   lignes.push(`| \`${p.tor}\` | ${p.groupe} | ${p.fautes} | ${quoi.join("<br>")} | ${tombes.length ? `✅ réglé par K4 : ${tombes.map(([k]) => `\`${k}\``).join(", ")}` : (B ? "— rien" : "")} |`);
 }
 const tete = [`| Porte | Groupe | Fautes | Ce qui manque exactement côté FAKTEN | ${B ? "Le rendu de K4" : ""} |`,
   `|---|---|---|---|${B ? "---|" : "---|"}`];
 const txt = [...tete, ...lignes].join("\n");
 if (arg("--md")) writeFileSync(arg("--md"), txt + "\n");
-console.log(`${portes.length} porte(s) relevées · ${regle} dont au moins une valeur de remplacement tombe chez K4 · ${reste} intactes · ${sansObstacleLisible} sans obstacle lisible dans l'eingabe · ${pretes} porte(s) du groupe III dont K4 a rendu la famille par variante`);
+console.log(`${portes.length} porte(s) relevées · ${regle} dont au moins une valeur de remplacement tombe chez K4 · ${reste} intactes · ${sansObstacleLisible} sans obstacle lisible dans l'eingabe · ${pretes} porte(s) du groupe III dont K4 a rendu la famille par variante · ${avecClefNeuve} porte(s) dont le rendu comparé AJOUTE une clef`);
 if (!arg("--md")) console.log(txt);

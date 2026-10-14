@@ -268,6 +268,91 @@ export function profilEinstieg({ droleList = [], akte = null, gemerkt = null, ko
   return { ziel: "dispo", drole: start };
 }
 
+// ------------------------------------------------------------
+//  14.10.2026 · URGENCE (Wilfrid, Wortlaut 550) — DEUX PORTES, DEUX MONDES.
+//
+//  « les comptes Mitarbeiter doivent être bien séparés des comptes
+//  Disposition, même à l'Anmeldung… il faut choisir obligatoirement
+//  Mitarbeiter pour se connecter au compte Mitarbeiter, il faut choisir
+//  Disposition pour se connecter sur le compte Disposition. Now tout est
+//  mélangé et ça peut créer des conflits. »
+//
+//  LE FAIT. L'onglet Mitarbeiter / Disposition de la porte était cosmétique
+//  (AuthGate : « aucun blocage selon l'onglet choisi ») : on entrait dans le
+//  monde du COMPTE, quel que fût l'onglet. Et depuis le 13.10 (la double
+//  casquette, plus haut), un compte Disposition relié à une fiche voyait ses
+//  DEUX mondes sur un même écran de choix, avec « Profil wechseln » de l'un
+//  à l'autre au milieu d'une session.
+//
+//  LA RÈGLE, et rien de plus :
+//   ① l'onglet ALLUMÉ est le choix, et l'or le montre : « Mitarbeiter »
+//      d'avance (« n'enlève pas ma bannière jaune »), « Disposition » dès
+//      qu'on le choisit. Un compte Disposition choisit donc « Disposition »
+//      de la main ;
+//   ② l'onglet LIE la session à un monde. « Disposition » n'ouvre que la
+//      coquille dispo : un compte qui n'est pas Disposition y est refusé.
+//      « Mitarbeiter » n'ouvre que la vue salarié : celle du compte
+//      Mitarbeiter, ou, pour un compte Disposition, SA fiche (la double
+//      casquette) — refusé s'il n'en a pas ;
+//   ③ aucun passage d'un monde à l'autre dans une session : la fiche n'est
+//      plus une tuile de « Profil wählen », et « Profil wechseln » ne change
+//      plus que de profil Disposition. Changer de monde, c'est « Abmelden »
+//      puis l'autre onglet.
+//  L'onglet ne donne AUCUN droit : les droits restent ceux du compte (RLS).
+//  Il restreint. La vue EMPRUNTÉE de l'Administrator (`viewAsMa`) ne change
+//  pas : elle n'écrit rien et reste dans la Disposition.
+// ------------------------------------------------------------
+export const WELT_MA = "mitarbeiter";
+export const WELT_DISPO = "disposition";
+
+/** Le choix d'onglet, s'il en est un valable — sinon `null`. */
+export function weltGueltig(w) {
+  return w === WELT_MA || w === WELT_DISPO ? w : null;
+}
+
+/** Le monde d'une session. Une session ouverte AVANT cette règle n'a pas de
+ *  choix rangé : elle reçoit le monde de son rôle, jamais l'autre.
+ *  @returns {"mitarbeiter"|"disposition"} */
+export function sitzungsWelt({ welt = null, role = "" } = {}) {
+  return weltGueltig(welt) || (kleinTrim(role) === "disposition" ? WELT_DISPO : WELT_MA);
+}
+
+/** ② au niveau du COMPTE — tranché par la porte dès que le profil est lu,
+ *  AVANT que l'application ne soit montée.
+ *  @returns {{ok:true}|{ok:false, grund:"kein_dispo"}} */
+export function weltZugang({ welt = null, role = "" } = {}) {
+  const w = sitzungsWelt({ welt, role });
+  if (w === WELT_DISPO && kleinTrim(role) !== "disposition") return { ok: false, grund: "kein_dispo" };
+  return { ok: true };
+}
+
+/** ② au niveau de la FICHE — un compte Disposition entré par « Mitarbeiter ».
+ *  Même correspondance que partout (`eigeneAkte`). `warten` tant que les
+ *  fiches ne sont pas là : sans elles, on ne sait pas.
+ *  @returns {{ziel:"warten"}|{ziel:"ma",name:string}|{ziel:"verweigert",grund:"keine_akte"}} */
+export function maWeltEinstieg({ mitarbeiterId = null, email = "", mitarbeiter = null } = {}) {
+  if (!Array.isArray(mitarbeiter)) return { ziel: "warten" };
+  const akte = eigeneAkte({ mitarbeiterId, email, mitarbeiter });
+  return akte ? { ziel: "ma", name: akte.name } : { ziel: "verweigert", grund: "keine_akte" };
+}
+
+/** Le choix d'onglet à ranger dans l'appareil, lié à l'adresse saisie.
+ *  @returns {{email:string, welt:string}|null} */
+export function merkbareWelt(email, welt) {
+  const em = kleinTrim(email);
+  const w = weltGueltig(welt);
+  return em && w ? { email: em, welt: w } : null;
+}
+
+/** Le choix rangé, RELU pour la session de CE compte — et d'aucun autre.
+ *  @returns {"mitarbeiter"|"disposition"|null} */
+export function gemerkteWelt(roh, email) {
+  const em = kleinTrim(email);
+  if (!em || !roh || typeof roh !== "object") return null;
+  if (kleinTrim(roh.email) !== em) return null;
+  return weltGueltig(roh.welt);
+}
+
 /** Ce que l'écran doit montrer, à partir du SEUL fait établi.
  *  @returns {"login"|"laedt"|"netz"|"kein_zugang"|"app"} */
 export function authAnzeige({ session = null, zustand = "laedt", profil = null } = {}) {

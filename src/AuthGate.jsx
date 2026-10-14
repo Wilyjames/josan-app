@@ -13,9 +13,10 @@ import { tt, LANGS, setActiveLang } from "./i18n.js";
 // S57 (05.09.2026) — les deux règles du démarrage hors ligne vivent au même
 // endroit que leurs sœurs, pour la même raison : un test doit les lire sans DOM.
 import { profilLadeErgebnis, authAnzeige, zustandBeiNeuerSitzung, abmeldungAnzeige,
-  merkbaresProfil, gemerktesProfil, profilWartefrist, profilNotausgang, kontoAusProfil } from "./lib/profil-laden.js";
+  merkbaresProfil, gemerktesProfil, profilWartefrist, profilNotausgang, kontoAusProfil,
+  weltGueltig, weltZugang, sitzungsWelt, merkbareWelt, gemerkteWelt } from "./lib/profil-laden.js";
 import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js";
-import { LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY } from "./lib/geraete-schluessel.js";
+import { LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, ANMELDE_WELT_KEY } from "./lib/geraete-schluessel.js";
 // L6 · 01.10.2026 — module léger, sans portes ni PDF : la déconnexion efface la
 // Mappe du jour gardée pour unterwegs.
 import { mappeVerwerfen } from "./lib/unterwegs-mappe.js";
@@ -107,6 +108,23 @@ function profilErinnert(benutzerId) {
 }
 function profilVergessen() {
   try { localStorage.removeItem(CLE_PROFIL); } catch { /* rien à oublier */ }
+}
+// 14.10.2026 · URGENCE — LE MONDE CHOISI À LA PORTE (Mitarbeiter / Disposition).
+// Même plomberie que le profil ci-dessus ; la règle est dans lib/profil-laden.js
+// (`merkbareWelt`, `gemerkteWelt`). Un verrou, effacé à chaque départ.
+const CLE_WELT = ANMELDE_WELT_KEY;
+function weltMerken(email, welt) {
+  try {
+    const w = merkbareWelt(email, welt);
+    if (w) localStorage.setItem(CLE_WELT, JSON.stringify(w)); else localStorage.removeItem(CLE_WELT);
+  } catch { /* stockage refusé : la page garde le choix en mémoire (weltRef) */ }
+}
+function weltErinnert(email) {
+  try { return gemerkteWelt(JSON.parse(localStorage.getItem(CLE_WELT) || "null"), email); }
+  catch { return null; }
+}
+function weltVergessen() {
+  try { localStorage.removeItem(CLE_WELT); } catch { /* rien à oublier */ }
 }
 function netzDa() {
   try { return navigator.onLine; } catch { return undefined; }
@@ -292,7 +310,16 @@ export default function AuthGate() {
   // ============================================================
   const [zustand, setZustand] = useState("laedt");
   const [versuch, setVersuch] = useState(0);           // « Erneut versuchen » relance l'effet
-  const [mode, setMode] = useState("mitarbeiter");       // onglet choisi Disposition / Mitarbeiter (purement cosmétique — les droits viennent du COMPTE)
+  // 14.10.2026 · URGENCE (Wilfrid, Wortlaut 550) — l'onglet n'est plus cosmétique :
+  // celui qui est allumé, laissé ou choisi, LIE la session à son monde
+  // (lib/profil-laden.js, « DEUX PORTES, DEUX MONDES »). La bannière jaune
+  // (l'onglet en or) SUIT le choix : « Mitarbeiter » allumé d'avance — « n'enlève
+  // pas ma bannière jaune » —, « Disposition » allumé dès qu'on le choisit
+  // (« quand on choisit Dispo on doit aussi voir que le choix est sur
+  // Disposition », Wilfrid, le même jour).
+  const [mode, setMode] = useState("mitarbeiter");       // "mitarbeiter" | "disposition"
+  const weltRef = useRef(null);                          // le choix de CETTE page, si le stockage le refuse
+  const [welt, setWelt] = useState(null);                // le monde de la session en cours, posé AVEC le profil
   const [recovery, setRecovery] = useState(() => {
     const hash = window.location.hash || "";
     return hash.includes("type=invite") || hash.includes("type=recovery");
@@ -413,6 +440,7 @@ export default function AuthGate() {
         // S57 — la mémoire hors ligne appartient à la SESSION qui l'a écrite.
         // Un départ, voulu ou subi, l'emporte : l'appareil suivant repart nu.
         profilVergessen();
+        weltVergessen(); weltRef.current = null; setWelt(null);   // 14.10 — le monde part avec la session
         const sagen = abmeldungAnzeige({ gewollt: abmeldungGewollt.current, sitzungWarDa: sitzungWarDa.current });
         abmeldungGewollt.current = false;
         sitzungWarDa.current = false;
@@ -439,6 +467,7 @@ export default function AuthGate() {
       abmeldungGewollt.current = false;
       sitzungWarDa.current = false;
       profilVergessen();   // S57 — même règle qu'au `SIGNED_OUT` : la session part, la mémoire aussi
+      weltVergessen(); weltRef.current = null; setWelt(null);   // 14.10 — et le monde choisi à la porte
       setSession(null); setProfile(null); setZustand("laedt");
       if (sagen === "abgelaufen") setInfo(tt("Deine Sitzung ist abgelaufen. Bitte melde dich erneut an."));
     };
@@ -449,6 +478,40 @@ export default function AuthGate() {
     };
   }, []);
 
+  // ============================================================
+  //  14.10.2026 · URGENCE (Wilfrid) — ② LA PORTE TIENT SON ONGLET.
+  //
+  //  Le rôle du compte ne se lit qu'APRÈS l'Anmeldung : on ne peut pas
+  //  refuser avant. On refuse donc au premier instant où l'on sait — le
+  //  profil lu (ou repris de l'appareil, S57) —, AVANT de le poser : le
+  //  profil d'un compte refusé n'atteint jamais l'état, et `App` ne se
+  //  monte pas (la branche de rendu redemande `weltZugang` par sûreté). Le refus est
+  //  un départ VOULU, et il passe par la SEULE porte de départ du bouton
+  //  « Abmelden » (`signOut`, n°338 : pas de troisième sortie dans cet
+  //  écran) : la session tombe sur CET appareil seulement, le formulaire
+  //  revient avec le motif, l'onglet refusé encore allumé (on passe à
+  //  l'autre de la main), l'adresse et le mot de passe saisis. Une seule différence avec le bouton : pas de
+  //  `pushAbmelden` — refuser un onglet ne désabonne pas le téléphone de
+  //  son propriétaire.
+  //  L'application appelle la même porte (`onWeltVerweigert`) quand un compte
+  //  Disposition entré par « Mitarbeiter » n'a pas de fiche — elle seule
+  //  connaît les fiches.
+  // ============================================================
+  const weltVerweigertText = (grund) => (grund === "keine_akte"
+    ? tt("Dieses Konto ist mit keiner Mitarbeiter-Akte verknüpft. Bitte „Disposition“ wählen und erneut anmelden.")
+    : tt("Dieses Konto hat keinen Zugang zur Disposition. Bitte „Mitarbeiter“ wählen und erneut anmelden."));
+  const weltGrundRef = useRef(null);   // le motif d'un refus EN COURS — lu par `signOut`
+  const weltVerweigern = async (grund) => {
+    if (weltGrundRef.current) return;  // un refus est déjà en route : un seul départ
+    weltGrundRef.current = grund || "kein_dispo";
+    try { await signOut(); } finally { weltGrundRef.current = null; }
+  };
+  // Le monde de CETTE session, lu dans les gestes et les réponses — jamais au
+  // rendu (le rendu lit l'état `welt`, posé avec le profil).
+  const weltDerSitzung = (s, role) => {
+    const em = s && s.user && s.user.email;
+    return sitzungsWelt({ welt: gemerkteWelt(weltRef.current, em) || weltErinnert(em), role });
+  };
   // Charge le profil (rôle) du compte connecté — SEULE source de vérité des droits
   useEffect(() => {
     if (!session) return;
@@ -474,8 +537,12 @@ export default function AuthGate() {
       erledigt = true;
       const gemerkt = profilErinnert(session.user.id);
       if (profilNotausgang({ gemerkt }) === "offline_weiter") {
+        // 14.10 — le monde choisi à la porte vaut aussi dans le tunnel.
+        const w = weltDerSitzung(session, gemerkt.role);
+        const zugang = weltZugang({ welt: w, role: gemerkt.role });
+        if (!zugang.ok) { weltVerweigern(zugang.grund); return; }
         durchDenNotausgang = true;
-        setProfile(gemerkt); setZustand("ok");
+        setWelt(w); setProfile(gemerkt); setZustand("ok");
       } else { setProfile(null); setZustand("fehler"); }
     }, profilWartefrist({ online: netzDa() }));
     const fertig = () => { erledigt = true; clearTimeout(uhr); };
@@ -518,10 +585,16 @@ export default function AuthGate() {
         fertig();
         if (!cancel) {
           const voll = kontoAusProfil(session.user.id, droles ? { ...data, droles } : data); // n°487 — le compte porte son id ; le pourquoi est chez `kontoAusProfil`
+          // 14.10.2026 · URGENCE — ② l'onglet choisi à la porte est tenu ICI,
+          // avant que le profil n'entre dans l'état : un compte refusé dans ce
+          // monde ne voit jamais l'application.
+          const w = weltDerSitzung(session, voll.role);
+          const zugang = weltZugang({ welt: w, role: voll.role });
+          if (!zugang.ok) { weltVerweigern(zugang.grund); return; }
           // S57 : c'est ICI, et seulement ici, que l'appareil apprend le rôle —
           // sur une lecture RÉUSSIE, sous le `user.id` qui l'a obtenue.
           profilMerken(session.user.id, voll);
-          setProfile(voll); setZustand("ok");
+          setWelt(w); setProfile(voll); setZustand("ok");
         }
       })
       // Un rejet (fetch coupé) ne renvoie PAS `{error}` : il jette. Sans ce
@@ -534,7 +607,7 @@ export default function AuthGate() {
         setProfile(null);
       });
     return () => { cancel = true; clearTimeout(uhr); };
-  }, [session, versuch]);
+  }, [session, versuch]); // eslint-disable-line react-hooks/exhaustive-deps -- 14.10 : `weltVerweigern` n'écrit que des setters et des refs ; le rejouer sur son identité relirait le profil à chaque rendu
 
   // ============================================================
   //  24.09.2026 — L APPAREIL DEJA ABONNE SE FAIT RECONNAITRE (chaine push,
@@ -584,6 +657,11 @@ export default function AuthGate() {
   const login = async (e) => {
     e.preventDefault();
     if (busy) return;   // no-reentry : un geste qui vole ne repart pas
+    // 14.10.2026 · URGENCE — ① pas d'Anmeldung sans un onglet valable (garde : il
+    // y en a toujours un d'allumé). Le choix est rangé AVANT la porte : la
+    // session qui naît le trouve déjà.
+    if (!weltGueltig(mode)) { setInfo(""); setErr(tt("Bitte zuerst „Mitarbeiter“ oder „Disposition“ wählen.")); return; }
+    weltRef.current = merkbareWelt(email, mode); weltMerken(email, mode);
     setErr(""); setInfo(""); setBusy(true);
     let antwortDa = false;
     clearTimeout(anmeldeUhr.current);
@@ -690,6 +768,9 @@ export default function AuthGate() {
   // 03.09.2026 — la valeur initiale n'est jamais lue (les deux branches
   // assignent) : on la déclare sans elle (no-useless-assignment).
   const signOut = async () => {
+    // 14.10.2026 · URGENCE — un refus d'onglet (`weltVerweigern`) passe par ici : il dit son motif.
+    const weltGrund = weltGrundRef.current;
+    if (weltGrund) { setInfo(""); setErr(weltVerweigertText(weltGrund)); }   // l'onglet refusé reste allumé : on passe à l'autre de la main
     // ----------------------------------------------------------
     //  24.09.2026 — LE PUSH PART AVEC LA PERSONNE (chaine push, decision
     //  de Wilfrid). Rien ne liberait l appareil au depart : les avis du
@@ -700,13 +781,14 @@ export default function AuthGate() {
     //  jamais sur le push. Sans cle VAPID dans le build ni service worker,
     //  rien n est tente, et rien n attend.
     // ----------------------------------------------------------
-    if (pushImSpiel()) {
+    if (pushImSpiel() && !weltGrund) {
       await Promise.race([
         import("./modules/notifications/push.js").then((m) => m.pushAbmelden(), () => null),
         new Promise((fertig) => setTimeout(fertig, 2500)),
       ]);
     }
     profilVergessen();                 // S57 — un départ voulu efface aussi la mémoire hors ligne
+    weltVergessen(); weltRef.current = null; setWelt(null);   // 14.10 — et le monde choisi à la porte
     // L6 · 01.10.2026 (concept LN digital §8) — la Mappe du jour gardée pour
     // unterwegs part avec la personne. La FILE des gestes, elle, reste : une
     // signature que le serveur n'a pas vue ne se jette pas à la déconnexion
@@ -865,7 +947,7 @@ export default function AuthGate() {
     </div>
   );
 
-  // 3) Connecté → router selon le RÔLE DU COMPTE (profiles), jamais selon le bouton choisi
+  // 3) Connecté → router selon le RÔLE DU COMPTE (profiles), DANS le monde choisi à la porte (14.10)
   if (session) {
     // n°165 : la règle d'affichage vit dans son module, lisible par un test
     // sans DOM ni Supabase. Elle n'accuse que sur un fait ÉTABLI.
@@ -902,9 +984,13 @@ export default function AuthGate() {
         <button onClick={signOut} style={{ marginTop: 8, padding: "11px 22px", minHeight: 44, border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.08)", color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Abmelden")}</button>
       </div>
     );
-    // Le rôle vient UNIQUEMENT du compte (profiles.role). L'onglet Disposition/Mitarbeiter
-    // est purement cosmétique : aucun blocage selon l'onglet choisi à la connexion.
-    return <App account={profile} onSignOut={signOut} />;
+    // Les DROITS viennent UNIQUEMENT du compte (profiles.role). 14.10.2026 ·
+    // URGENCE : l'onglet choisi à la porte n'en donne aucun, il RESTREINT —
+    // un compte refusé dans ce monde ne voit jamais l'application (l'effet
+    // `weltZugang` ci-dessus le renvoie au formulaire).
+    const sitzungWelt = sitzungsWelt({ welt, role: profile.role });
+    if (!weltZugang({ welt: sitzungWelt, role: profile.role }).ok) return loadingScreen(tt("Lädt …"));
+    return <App account={profile} onSignOut={signOut} welt={sitzungWelt} onWeltVerweigert={weltVerweigern} />;
   }
 
   return (
@@ -953,8 +1039,8 @@ export default function AuthGate() {
 
         <form onSubmit={login} className="jg-in3" style={formStyle}>
           <div className="jg-tabs">
-            <button type="button" className={"jg-tab" + (mode === "mitarbeiter" ? " on" : "")} onClick={() => { setMode("mitarbeiter"); setErr(""); }}>{tt("Mitarbeiter")}</button>
-            <button type="button" className={"jg-tab" + (mode === "disposition" ? " on" : "")} onClick={() => { setMode("disposition"); setErr(""); }}>{tt("Disposition")}</button>
+            <button type="button" className={"jg-tab" + (mode === "mitarbeiter" ? " on" : "")} data-welt="mitarbeiter" aria-pressed={mode === "mitarbeiter"} onClick={() => { setMode("mitarbeiter"); setErr(""); }}>{tt("Mitarbeiter")}</button>
+            <button type="button" className={"jg-tab" + (mode === "disposition" ? " on" : "")} data-welt="disposition" aria-pressed={mode === "disposition"} onClick={() => { setMode("disposition"); setErr(""); }}>{tt("Disposition")}</button>
           </div>
           {/* 04.09.2026, règle (3) : les deux champs de l'écran d'accueil n'avaient
               QUE leur placeholder pour se nommer. Aucune reprise visuelle. */}

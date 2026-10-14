@@ -101,3 +101,17 @@ export function harnischKonto(suche, istEntwicklung) {
     return { role: "mitarbeiter", mitarbeiter_id: p.get("mid") || "", __devDemo: true };
   return null;
 }
+
+/** 14.10.2026 · URGENCE (Wilfrid) — le monde que la porte aurait lié à la
+ *  session (onglet « Mitarbeiter » / « Disposition »), joué sans porte :
+ *  `&welt=ma` ou `&welt=dispo`. Absent = le monde du rôle, comme une session
+ *  ouverte avant la règle. Rien de plus : le harnais ne refuse personne, il
+ *  montre ce que l'app fait du monde qu'on lui donne. */
+export function harnischWelt(suche) {
+  let p;
+  try { p = new URLSearchParams(suche || ""); } catch { return null; }
+  const w = p.get("welt");
+  if (w === "ma" || w === "mitarbeiter") return "mitarbeiter";
+  if (w === "dispo" || w === "disposition") return "disposition";
+  return null;
+}

@@ -1,6 +1,6 @@
 {
   "tag": "2027-01-06",
-  "kopf": "72fb3858a",
+  "kopf": null,
   "gemessenAm": "2027-01-06T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2027-01-04.json (veille nommée : le calendrier n'en a pas)",
   "banc": {
@@ -21,9 +21,9 @@
     "MONDE": 1
   },
   "dauer": {
-    "aufbau_ms": 193,
-    "gesten_ms": 10369,
-    "gesamt_ms": 10562
+    "aufbau_ms": 222,
+    "gesten_ms": 9536,
+    "gesamt_ms": 9757
   },
   "klassen": {
     "FAIL": 2,
@@ -35,14 +35,14 @@
       "tor": "lohnRepository.freigeben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « M01 décembre : freigegeben ») ; ma/stunden (0 ligne(s) au heures du Mitarbeiter, aucune ne porte « décembre de M01 libéré »)"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Lohn-Freigabe wartet auf Klärung: K-2026-12-001 · Lukas Brandt, K-2026-12-002 · Emre Kaya, K-2026-12-003 · Mehmet Yıldız"
     },
     {
       "id": "2027-01-06|lohn|dezember-abschluss|2026-12#regression",
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-1xrj104 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-4fudhqu : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-5aum75a : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-1c8emnc : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-1u78bbd : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-5sqbnaj : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
     },
     {
       "id": "2027-01-06|lohn|datev-dezember|export#regression",

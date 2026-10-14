@@ -659,3 +659,104 @@ describe("LAUF 4 · banc · la réponse du bureau au Mitarbeiter", () => {
     expect(r.unspielbar).toMatch(/ne nomme aucun homme connu/);
   });
 });
+
+// ------------------------------------------------------------
+//  LA FAMILLE DU FIL DE CHAT, ET POURQUOI UNE FAMILLE (14.10.2026, K2 reprise)
+// ------------------------------------------------------------
+//  La fenêtre précédente avait posé l'entrée de `dispoSenden` et nommé d'avance
+//  ce que sa passe ne mesurait PAS : ses sœurs restaient dans le repli par
+//  objet. Mesuré ici en EXÉCUTANT `parameterNamen` sur les portes réelles :
+//  les quatre portes de fil (`alsGelesen`, `archivieren`, `reaktivieren`,
+//  `lesungZuruecknehmen`) sont des ENVELOPPES (`mitWache` rend `(...a) => …`),
+//  donc la lecture de signature décline et le joueur passait UN SEUL OBJET
+//  FUSIONNÉ.
+//
+//  CE QUE ÇA FABRIQUAIT, et c'est pire qu'un refus : `konvId` devenait l'OBJET
+//  ENTIER. `archivieren` teste `if (!konvId)` — un objet est vrai — puis écrit
+//  sous `CHAT_KONV_KEY(objet)`, c'est-à-dire la clef `chat:konv:[object
+//  Object]`. La porte rend `{ archiviertAm }`, donc « ok », et le fil visé
+//  n'est pas archivé. UN FAUX VERT, exactement la famille que ce lot passe ses
+//  nuits à retirer.
+//
+//  POURQUOI UNE FAMILLE ET NON QUATRE ENTRÉES. Les quatre portes partagent une
+//  seule règle — LE FIL EST EN PREMIÈRE POSITION — et ne diffèrent que par ce
+//  qui suit. Vingt entrées identiques sont vingt occasions de divergence ; une
+//  fabrique de famille n'en est qu'une. Et la phrase qui va avec : une famille
+//  déclarée close se réouvre si sa règle n'est pas dans une garde — c'est
+//  l'entrée de `dispoSenden` qui l'a prouvé en laissant trois sœurs dehors.
+describe("LAUF 4 · banc · la famille du fil de chat, en première position", () => {
+  const ctx = () => ({ tag: "2026-12-05", geste: { id: "essai-famille", uhr: "2026-12-05T09:00" },
+    akteur: { profil: "lohn", konto: "p-rolle-lohn", name: "VT2609 Lohn · Sabine Krug", drole: "lohn" } });
+
+  it("⓪ les quatre portes sont bien des ENVELOPPES : la signature ne se lit pas", async () => {
+    const { parameterNamen, argumenteNachSignatur } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { chatRepository } = await import("../../modules/chat/repository.js");
+    // C'est la CAUSE, mesurée et non supposée : sans elle la famille n'a pas
+    // lieu d'être, et le jour où la maison rend ces signatures lisibles ce
+    // témoin rougit pour le dire.
+    for (const m of ["alsGelesen", "archivieren", "reaktivieren", "lesungZuruecknehmen"]) {
+      expect(parameterNamen(chatRepository[m]), m).toBeNull();
+      expect(argumenteNachSignatur(chatRepository[m], { konvId: "k1", michId: "m07" }, ctx()), m).toBeNull();
+    }
+  });
+
+  it("① le fil part en PREMIÈRE position, et c'est une chaîne — jamais l'objet entier", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    for (const [tor, eingabe] of [
+      ["chatRepository.archivieren", { konvId: "a_lohn_jonas-weber", akteur: "Sabine Krug", drole: "lohn", grund: "affaire classée" }],
+      ["chatRepository.reaktivieren", { konvId: "a_lohn_jonas-weber", akteur: "Sabine Krug", drole: "lohn" }],
+      ["chatRepository.alsGelesen", { konvId: "b_23-11-29-11-26_b7", michId: "m07" }],
+      ["chatRepository.lesungZuruecknehmen", { konvId: "b_23-11-29-11-26_b7", michId: "m07" }],
+    ]) {
+      const r = await argumenteBauen(tor, eingabe, ctx());
+      expect(r.modus, tor).toBe("adaptateur");
+      expect(typeof r.args[0], tor).toBe("string");
+      expect(r.args[0], tor).toBe(eingabe.konvId);
+      // La clef que la porte bâtira ne porte pas la trace d'un objet fusionné.
+      expect(String(r.args[0]), tor).not.toMatch(/\[object Object\]/);
+    }
+  });
+
+  it("② chaque porte reçoit CE QU'ELLE nomme après le fil, et rien d'autre", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const c = ctx();
+    // archivieren(konvId, { akteur, drole, grund })
+    const a = await argumenteBauen("chatRepository.archivieren",
+      { konvId: "a_lohn_jonas-weber", akteur: "Sabine Krug", drole: "lohn", grund: "affaire classée" }, c);
+    expect(a.args).toHaveLength(2);
+    expect(a.args[1]).toMatchObject({ akteur: "Sabine Krug", drole: "lohn", grund: "affaire classée" });
+    // reaktivieren(konvId, { akteur, drole, automatisch })
+    const r = await argumenteBauen("chatRepository.reaktivieren",
+      { konvId: "a_lohn_jonas-weber", akteur: "Sabine Krug", drole: "lohn" }, c);
+    expect(r.args).toHaveLength(2);
+    expect(r.args[1]).toMatchObject({ drole: "lohn" });
+    expect(r.args[1].automatisch).toBe(false);
+    // alsGelesen(konvId, michId, { kanal }) : le michId est une POSITION, pas un champ.
+    const g = await argumenteBauen("chatRepository.alsGelesen",
+      { konvId: "b_23-11-29-11-26_b7", michId: "m07" }, c);
+    expect(g.args).toHaveLength(3);
+    expect(g.args[1]).toBe("m07");
+    // lesungZuruecknehmen(konvId, michId) : deux positions, pas d'objet d'options.
+    const l = await argumenteBauen("chatRepository.lesungZuruecknehmen",
+      { konvId: "b_23-11-29-11-26_b7", michId: "m07" }, c);
+    expect(l.args).toHaveLength(2);
+    expect(l.args[1]).toBe("m07");
+  });
+
+  it("③ la session ne remplace jamais ce que le geste écrit lui-même", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // Le geste nomme Sabine Krug sous le rôle `mitarbeiter` (le témoin du
+    // mauvais acteur) : l'adaptateur porte CE rôle à la porte, sinon le banc
+    // fabriquerait lui-même le refus qu'il prétend mesurer.
+    const r = await argumenteBauen("chatRepository.archivieren",
+      { konvId: "a_lohn_jonas-weber", akteur: "Sabine Krug", drole: "mitarbeiter" }, ctx());
+    expect(r.args[1]).toMatchObject({ drole: "mitarbeiter", akteur: "Sabine Krug" });
+  });
+
+  it("④ un geste qui ne nomme aucun fil est INJOUABLE, et le dit — jamais MONDE", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("chatRepository.archivieren", { akteur: "Sabine Krug", drole: "lohn" }, ctx());
+    expect(r.unspielbar).toMatch(/ne nomme aucun fil/);
+    expect(r.monde).toBeUndefined();
+  });
+});

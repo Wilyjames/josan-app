@@ -1,12 +1,12 @@
 {
   "tag": "2026-12-10",
-  "kopf": "72fb3858a",
+  "kopf": null,
   "gemessenAm": "2026-12-10T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-09.json",
   "banc": {
     "gesamt": 117,
-    "spielbar": 117,
-    "ausgeschlossen": 0,
+    "spielbar": 116,
+    "ausgeschlossen": 1,
     "ordnung": 0
   },
   "schirm": {
@@ -15,37 +15,37 @@
     "fehlerhaft": 0,
     "ursachen": {}
   },
-  "gespielt": 117,
+  "gespielt": 116,
   "summe": {
-    "MONDE": 28,
+    "FAIL": 42,
+    "MONDE": 26,
     "PASS": 46,
-    "FAIL": 40,
-    "NICHT_SPIELBAR": 3
+    "NICHT_SPIELBAR": 2
   },
   "dauer": {
-    "aufbau_ms": 580,
-    "gesten_ms": 120976,
-    "gesamt_ms": 121555
+    "aufbau_ms": 603,
+    "gesten_ms": 122251,
+    "gesamt_ms": 122853
   },
   "klassen": {
-    "MONDE": 28,
-    "FAIL": 40,
-    "NICHT_SPIELBAR": 3
+    "FAIL": 42,
+    "MONDE": 26,
+    "NICHT_SPIELBAR": 2
   },
   "ecarts": [
     {
       "id": "2026-12-10|einsatzleiter|zeile-hinzufuegen|B03-1012-M10#stoerung",
       "tor": "planungRepository.writeWeek",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
+      "zitat": "relecture en échec : plan (1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M10 · 06:00-12:00 » (états vus : offen)) ; plan (1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « B03 · 3 Personen » (états vus : offen))"
     },
     {
       "id": "2026-12-10|mitarbeiter|glocke-lesen|neue-schicht-B03-M10#stoerung",
       "tor": null,
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Schicht de Tobias Reim le 2026-12-10 au plan"
+      "zitat": "relecture en échec : ma:plan (valeur lue \"undefined-undefined\", attendue \"VT2609-B03 Karlsruhe 06:00-12:00\")"
     },
     {
       "id": "2026-12-10|mitarbeiter|schicht-ablehnen|B03-1012-M10#stoerung",
@@ -73,7 +73,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08 · M11 · bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « aucune Schicht le 10.12 »"
+      "zitat": "1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08 · M11 · bestätigt » (états vus : offen) ; 1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « aucune Schicht le 10.12 » (états vus : offen)"
     },
     {
       "id": "2026-12-10|teamleiter|abnahme-aufgaben|sieben#woche3",
@@ -143,7 +143,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « un document échu bloque la cellule et se nomme »"
+      "zitat": "1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « un document échu bloque la cellule et se nomme » (états vus : offen)"
     },
     {
       "id": "2026-12-10|k10-projektmanager-refus-dateien#deckung",
@@ -290,7 +290,7 @@
       "tor": "zeitbefundRepository.abrechnungNachtragen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (478 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
+      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (482 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
     },
     {
       "id": "2026-12-10|teamleiter|cloche-machbarkeit|B08#woche3",
@@ -326,13 +326,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rückgabemenge ist höher als die noch zugeordnete Menge"
-    },
-    {
-      "id": "2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3",
-      "tor": "stammdaten.neuerMitarbeiterMitSpur",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "« stammdaten.neuerMitarbeiterMitSpur » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-10|verwaltung|funktionen-bestaetigen|M16#woche3",
@@ -532,16 +525,22 @@
     }
   ],
   "injouables": {
-    "ausgeschlossen": 0,
-    "beispiele": []
+    "ausgeschlossen": 1,
+    "beispiele": [
+      {
+        "id": "2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3",
+        "tor": "stammdaten.neuerMitarbeiterMitSpur",
+        "motif": "porte inexistante : fermeture locale d'App.jsx, exportee nulle part. Mesure du 13.10 : neuerMitarbeiterMitSpur est declare const a src/legacy/App.jsx:18229 et n apparait qu a :18223 (son seul appelant) et dans un commentaire ; aucun export, aucun module ne peut l appeler, donc aucun banc ne joue ce geste par une porte. L acte persiste pourtant (la fiche est ecrite), c est le cas (2) du registre TORE-AUSSER-REGISTER.json : la porte reste a creer. Ce geste se joue a l ECRAN seulement."
+      }
+    ]
   },
   "vergleich": {
     "PASS": 0,
-    "A": 40,
+    "A": 42,
     "B": 0,
     "C": 0,
     "I": 0,
-    "M": 28,
+    "M": 26,
     "OFFEN": 49
   }
 }
