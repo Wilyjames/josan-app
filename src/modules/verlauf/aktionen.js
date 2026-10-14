@@ -1241,6 +1241,7 @@ export const AKTION_LABEL = {
   //  bouger ce que Wilfrid lit, sans que ce soit le sujet.
   // ============================================================
   tag_dupliziert: "Tag dupliziert",
+  aenderung_uebertragen: "Änderung auf andere Tage übertragen",
   tag_duplizieren_zurueck: "Duplizieren eines Tages zurückgenommen",
   schichten_angelegt: "Schichten der Baustelle angelegt",
   sollbesetzung_gesetzt: "Sollbesetzung festgelegt",

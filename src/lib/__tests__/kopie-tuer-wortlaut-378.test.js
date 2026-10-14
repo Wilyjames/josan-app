@@ -92,10 +92,15 @@ describe("② les lecteurs nomment l'homme qui part", () => {
 
   it("la copie de semaine ne vide plus « abgerechnet als », et les deux copies passent par la même règle", () => {
     expect(APP).toContain('import { kopieDurchDieTuer } from "../lib/kopieTuer.js";');
-    // Quatre gestes copient des personnes : la copie de semaine, la duplication
-    // d'un Kasten, la duplication d'un jour (Wortlaut 374, lot C), et le
-    // dimanche dupliqué vers le lundi de la semaine suivante (concept §5.6).
-    expect((APP.match(/kopieDurchDieTuer\(pd,/g) || []).length).toBe(4);
+    // Cinq gestes copient des personnes : la copie de semaine, la duplication
+    // d'un Kasten, la duplication d'un jour (Wortlaut 374, lot C), le
+    // dimanche dupliqué vers le lundi de la semaine suivante (concept §5.6),
+    // et — 14.10.2026 — le TRANSFERT d'une modification d'un jour vers les
+    // autres jours de la Baustelle (« ⇄ Übertragen » du Kasten), qui copie
+    // une ligne de personnel choisie et doit donc, lui aussi, faire juger le
+    // nom sur le jour CIBLE. Ce chiffre ne monte pas tout seul : il monte
+    // quand un geste de copie NAÎT, et ce geste-là est nommé ici.
+    expect((APP.match(/kopieDurchDieTuer\(pd,/g) || []).length).toBe(5);
     expect(APP).not.toContain('forEach(pd=>{pd.abgerechnet="";pd.abMaId="";})');
   });
 });

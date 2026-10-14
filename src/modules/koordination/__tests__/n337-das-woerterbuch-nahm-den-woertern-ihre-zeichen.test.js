@@ -1103,7 +1103,15 @@ const PORTEURS_L209 = [
 // digue réécrite par scripts/reprise/n337-plafond.mjs le 2026-10-07
 // La digue baisse : pl 9 → 8. La cause n'est pas devinée ici : les clés et
 // les mots encore en cause sont nommés par le journal de ce script.
-const PLAFOND = { fr: 9, tr: 13, pl: 8, ro: 6 };
+// 14.10.2026 : le polonais passe de 8 a 9 — « Infos der Baustelle » →
+// « Informacje o budowie », entre au dictionnaire avec l ecran « ⇄ Übertragen »
+// du Baustellenkasten. « informacje » est le NOMINATIF PLURIEL de
+// « informacja » ; son jumeau accentue « informację » (« Die Einsatzleitung
+// sieht deine Angabe … ») est un ACCUSATIF SINGULIER, pas le meme mot ampute.
+// Valeur juste, admise en le disant. Le mot n est PAS nomme dans
+// n337-mots-legitimes.js : le nommer sortirait aussi « Infos », que ㉓ pinne
+// comme candidat (essaye le 14.10, le banc l a refuse, et il a raison).
+const PLAFOND = { fr: 9, tr: 13, pl: 9, ro: 6 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");
