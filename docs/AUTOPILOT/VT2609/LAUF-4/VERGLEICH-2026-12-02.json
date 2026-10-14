@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "ffbd6cd1d3f9e24e8256c7bf27e797d1e3231985",
-    "kopfKurz": "ffbd6cd1d",
+    "kopf": "b78be17615d962a6d0a1bc4ee2be0c09b392d8f9",
+    "kopfKurz": "b78be1761",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -26,14 +26,14 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 79,
+    "A": 78,
     "B": 0,
     "C": 0,
     "I": 0,
     "M": 22,
-    "OFFEN": 105
+    "OFFEN": 106
   },
-  "offen": 101,
+  "offen": 100,
   "ohneGeste": [],
   "gesten": [
     {
@@ -1709,19 +1709,19 @@
     },
     {
       "id": "2026-12-02|k10-mitarbeiter-refus-chat-chatrepository-alsgelesen#deckung",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : Chat : le geste ne nomme aucun fil (ni konvId ni description)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "Chat : le geste ne nomme aucun fil (ni konvId ni description)"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-02|einsatzleiter|zelle-dokument-refus|M06#v3",

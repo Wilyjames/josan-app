@@ -1,6 +1,6 @@
 {
   "tag": "2026-11-30",
-  "kopf": "1b082ede4",
+  "kopf": null,
   "gemessenAm": "2026-11-30T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-29.json",
   "banc": {
@@ -10,15 +10,15 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 200,
+    "spielbar": 231,
     "ausgeschlossen": 223,
-    "fehlerhaft": 305,
+    "fehlerhaft": 274,
     "ursachen": {
-      "aucune recette": 125,
-      "essai interdit sans ancre": 174,
+      "aucune recette": 107,
+      "essai interdit sans ancre": 161,
       "basis fautif": 4,
       "WRONG ACTOR sans basis": 4,
-      "autre": 2,
+      "valeur de gabarit absente du geste": 2,
       "gabarit sans valeurs": 1
     }
   },
@@ -31,9 +31,9 @@
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 63,
-    "gesten_ms": 123699,
-    "gesamt_ms": 123763
+    "aufbau_ms": 58,
+    "gesten_ms": 112341,
+    "gesamt_ms": 112399
   },
   "klassen": {
     "FAIL": 289,

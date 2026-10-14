@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "ffbd6cd1d3f9e24e8256c7bf27e797d1e3231985",
-    "kopfKurz": "ffbd6cd1d",
+    "kopf": "b78be17615d962a6d0a1bc4ee2be0c09b392d8f9",
+    "kopfKurz": "b78be1761",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -1059,11 +1059,11 @@
       "id": "2026-12-01|lohn|konditionen-lesen|M03-M08#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « M08 44,40 € ab 01.12.2026 » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « M03 48,00 € ab 01.12.2026 » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « 2 Versionen je Person » (états vus : vollzeit_168, stamm, teilzeit_100)",
+      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au données de base, aucune ne porte « 44,40 € ab 01.12.2026 » (aucun montant sur ces lignes) ; 1 ligne(s) au données de base, aucune ne porte « 48,00 € ab 01.12.2026 » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « 2 Versionen je Person » (états vus : vollzeit_168, stamm, teilzeit_100)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "120 ligne(s) au données de base, aucune ne porte « M08 44,40 € ab 01.12.2026 » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « M03 48,00 € ab 01.12.2026 » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « 2 Versionen je Person » (états vus : vollzeit_168, stamm, teilzeit_100)"
+        "motif": "1 ligne(s) au données de base, aucune ne porte « 44,40 € ab 01.12.2026 » (aucun montant sur ces lignes) ; 1 ligne(s) au données de base, aucune ne porte « 48,00 € ab 01.12.2026 » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « 2 Versionen je Person » (états vus : vollzeit_168, stamm, teilzeit_100)"
       },
       "ecran": null,
       "orakel": {
@@ -1378,11 +1378,11 @@
       "id": "2026-12-01|statistiker|kondition-november-falscher-akteur|M08#stoerung",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : loehne (120 ligne(s) au données de base, aucune ne porte « M08 45,60 € bis 30.11.2026 » (aucun montant sur ces lignes))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : loehne (1 ligne(s) au données de base, aucune ne porte « 45,60 € bis 30.11.2026 » (aucun montant sur ces lignes))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : loehne (120 ligne(s) au données de base, aucune ne porte « M08 45,60 € bis 30.11.2026 » (aucun montant sur ces lignes))"
+        "motif": "relecture en échec : loehne (1 ligne(s) au données de base, aucune ne porte « 45,60 € bis 30.11.2026 » (aucun montant sur ces lignes))"
       },
       "ecran": null,
       "orakel": {

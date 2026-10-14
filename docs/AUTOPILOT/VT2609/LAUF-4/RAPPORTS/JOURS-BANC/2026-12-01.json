@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-01",
-  "kopf": "1b082ede4",
+  "kopf": null,
   "gemessenAm": "2026-12-01T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-30.json",
   "banc": {
@@ -29,9 +29,9 @@
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 85,
-    "gesten_ms": 47805,
-    "gesamt_ms": 47890
+    "aufbau_ms": 83,
+    "gesten_ms": 41443,
+    "gesamt_ms": 41525
   },
   "klassen": {
     "FAIL": 77,
@@ -304,7 +304,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "120 ligne(s) au données de base, aucune ne porte « M08 44,40 € ab 01.12.2026 » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « M03 48,00 € ab 01.12.2026 » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « 2 Versionen je Person » (états vus : vollzeit_168, stamm, teilzeit_100)"
+      "zitat": "1 ligne(s) au données de base, aucune ne porte « 44,40 € ab 01.12.2026 » (aucun montant sur ces lignes) ; 1 ligne(s) au données de base, aucune ne porte « 48,00 € ab 01.12.2026 » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « 2 Versionen je Person » (états vus : vollzeit_168, stamm, teilzeit_100)"
     },
     {
       "id": "2026-12-01|verwaltung|schulung-speichern|M03#v3",
@@ -395,7 +395,7 @@
       "tor": "lohnRepository.konditionenSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : loehne (120 ligne(s) au données de base, aucune ne porte « M08 45,60 € bis 30.11.2026 » (aucun montant sur ces lignes))"
+      "zitat": "relecture en échec : loehne (1 ligne(s) au données de base, aucune ne porte « 45,60 € bis 30.11.2026 » (aucun montant sur ces lignes))"
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|KA-VT2603-leasing#v3",
