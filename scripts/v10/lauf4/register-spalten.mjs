@@ -758,6 +758,66 @@ const zaehle = (s, c) => {
  * collecteur ⑥ de la Diagnose, les plans de couverture, les bancs) les lisent
  * déjà là. Les colonnes BANC et ÉCRAN s'ajoutent à côté : `banc`, `ecran`.
  */
+/** Les états d'un contrôle sur un côté, comptés — pour que la tête ne dise
+ *  jamais « hors banc » sans montrer la mesure qui le confirme. */
+function zaehleStand(tore, seite, kontrolle) {
+  const raus = {};
+  for (const t of tore) {
+    const c = (t.kontrollen[kontrolle] || {})[seite];
+    const st = c ? c.stand : OFFEN;
+    raus[st] = (raus[st] || 0) + 1;
+  }
+  return raus;
+}
+
+/**
+ * CE QUE LE BANC NE PEUT PAS MESURER, PAR SA PROPRE CONSTRUCTION (15.10.2026,
+ * classe TROU de M4, fondement vérifié à la source par K12 et par A2).
+ *
+ * Un BLOCKED dit « cette fois-là, le monde n'avait pas semé la prémisse » : il
+ * se lit comme un essai à refaire. Ce bloc dit autre chose, et de plus fort :
+ * ce contrôle-là ne peut JAMAIS être vert ni rouge AU BANC, parce que le banc
+ * se prive lui-même de la garde qu'il faudrait éprouver. Sans cette phrase,
+ * chaque fenêtre qui lit les 184 bloqués de `STALE VERSION/CAS` croit qu'un
+ * rejeu les refermera, et le §11 attend un vert qui ne viendra jamais de ce
+ * côté.
+ *
+ * LES DEUX LIGNES QUI LE PROUVENT, lues et non rapportées :
+ *   · `src/lib/storage.js:682` — la garde de collision exige `!DEMO` :
+ *     `if(!DEMO&&istTeamModus()&&nachKollision.has(key)&&!versionen.has(key))`
+ *   · `scripts/v10/lauf4/banc/sandkasten.mjs:69` — le bac à sable du banc
+ *     pose `setDemo(true)` dans `zustandSetzen`.
+ * Donc au banc, DEMO est vrai, la garde ne se déclenche pas, et l'essai de la
+ * version périmée ne rencontre rien à éprouver. Dix des motifs que la recette
+ * a écrits le disaient déjà cellule par cellule (« en MEM la version du
+ * magasin est inerte (storage.js:691), l'essai se juge à l'écran ») : ce bloc
+ * ne fait que le dire UNE FOIS, à la bonne altitude, parce que ce n'est pas
+ * une propriété d'une cellule mais du couple (contrôle × côté).
+ *
+ * CE N'EST PAS UN SIXIÈME ÉTAT, ET C'EST DÉLIBÉRÉ. Un sixième état toucherait
+ * les huit lecteurs du registre et la légende à cinq états de l'écran, pour
+ * exprimer quelque chose qui n'est pas dans la cellule. Les cellules restent
+ * BLOCKED, avec le motif de la recette ; la tête dit pourquoi ce côté-là est
+ * clos. L'ÉCRAN, lui, reste le juge de ce contrôle : hors banc ne veut pas
+ * dire hors du test.
+ */
+export const HORS_BANC = Object.freeze([Object.freeze({
+  seite: "banc",
+  kontrolle: "STALE VERSION/CAS",
+  grund: "le bac à sable du banc pose setDemo(true), et la garde de collision exige !DEMO : la version périmée ne rencontre aucune garde à éprouver",
+  quellen: Object.freeze([
+    "src/lib/storage.js:682",
+    "scripts/v10/lauf4/banc/sandkasten.mjs:69",
+  ]),
+  gemeldetVon: "M4 (classe D-STALE-VERSION-HORS-BANC, 189 lignes), fondement vérifié par A2 et par K12",
+  richter: "l'écran",
+})]);
+
+/** Ce contrôle est-il hors de portée de ce côté-là, par construction ? */
+export function istHorsBanc(seite, kontrolle) {
+  return HORS_BANC.some((h) => h.seite === seite && h.kontrolle === kontrolle);
+}
+
 export function spaltenFuerTore(tore, beweise) {
   const proSeite = {};
   for (const s of SEITEN) proSeite[s] = torZellen(tore, beweise[s]);
@@ -783,6 +843,12 @@ export function spaltenFuerTore(tore, beweise) {
     ausserRegister: Object.fromEntries(SEITEN.map((s) => [s, proSeite[s].ausserRegister])),
     summeAusserRegister: Object.fromEntries(SEITEN.map((s) => [s, ausserRegisterSumme(proSeite[s].ausserRegister)])),
     zellen: Object.fromEntries(SEITEN.map((s) => [s, proSeite[s].zellen])),
+    // Ce que ce côté ne peut pas mesurer, et pourquoi (voir HORS_BANC).
+    horsBanc: HORS_BANC.map((h) => ({
+      ...h,
+      zellen: tore.filter((t) => t.schreibend).length,
+      gemessen: zaehleStand(neu, h.seite, h.kontrolle),
+    })),
   };
 }
 

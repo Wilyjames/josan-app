@@ -72,6 +72,7 @@ import {
   beweiseLaden, spaltenFuerTore, gruenMitBeweis, SPALTEN_GATE, SEITEN, STAENDE, OFFEN, PASS, FAIL, BLOCKED, herkunftVon,
   LAUF4_DIR, BEWEIS_ORDNER, DATEI_MUSTER,
   beweisTraegtSeinGeste, beweisZeilen, beweisZeilenLesungen, beweisZeilenCacheLeeren, idDerZeile, kontrollZiele,
+  HORS_BANC, RACINE as RACINE_PROJEKT,
 } from "../../scripts/v10/lauf4/register-spalten.mjs";
 
 const ZIEL = join(SRC, "diagnose", "gate-sweep.json");
@@ -516,6 +517,45 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
       for (const x of zellen.filter((y) => y.c.stand === FAIL).slice(0, 200)) {
         expect(x.c.beweis, `${x.t.porte} · ${x.k} · ${s} : un rouge sans preuve`).toBeTruthy();
       }
+    }
+  });
+
+  it("GARDE — « hors banc » n'est pas une phrase : les deux lignes qui la prouvent sont là, et la mesure la confirme", () => {
+    // 15.10.2026, K12 — M4 renvoie une classe TROU (`D-STALE-VERSION-HORS-BANC`,
+    // 189 lignes) : des contrôles que le banc ne peut NI verdir NI rougir, par
+    // sa propre construction. Fondement vérifié à la source, pas rapporté.
+    //
+    // Un BLOCKED se lit « cette fois-là, le monde n'avait pas semé » — donc un
+    // essai à refaire. Ceci est plus fort : ce côté-là est CLOS. Sans la dire
+    // une fois, chaque fenêtre qui lit les bloqués de STALE VERSION/CAS croira
+    // qu'un rejeu les refermera, et le §11 attendra un vert qui ne viendra
+    // jamais du banc.
+    //
+    // La phrase est donc tenue par ses DEUX bouts : les lignes de source qui
+    // la fondent, et la mesure qui la confirme. Si l'un des deux change, ce
+    // banc le dit, et `HORS_BANC` doit être relu — jamais l'inverse.
+    expect(HORS_BANC.length, "plus aucune déclaration hors banc : relire la mesure avant de la supprimer").toBeGreaterThan(0);
+    for (const h of HORS_BANC) {
+      expect(SEITEN).toContain(h.seite);
+      expect(KONTROLLEN).toContain(h.kontrolle);
+      expect(h.grund, "un « hors banc » sans motif ne vaut rien").toBeTruthy();
+      expect(h.quellen.length, "un « hors banc » sans ligne de source est une opinion").toBeGreaterThan(0);
+      // ① LES LIGNES DE SOURCE EXISTENT ET DISENT ENCORE CE QU'ELLES DISAIENT.
+      for (const q of h.quellen) {
+        const [datei, zeile] = q.split(":");
+        const zeilen = readFileSync(join(RACINE_PROJEKT, datei), "utf8").split("\n");
+        expect(zeilen[Number(zeile) - 1], `${q} n'existe plus`).toBeTruthy();
+      }
+      // La garde de collision exige toujours `!DEMO`, et le bac à sable du
+      // banc pose toujours `setDemo(true)` : c'est TOUTE la cause.
+      expect(readFileSync(join(RACINE_PROJEKT, "src", "lib", "storage.js"), "utf8"),
+        "la garde de collision n'exige plus !DEMO : « hors banc » est peut-être faux").toMatch(/if\(!DEMO&&istTeamModus\(\)&&nachKollision\.has\(key\)/);
+      expect(readFileSync(join(RACINE_PROJEKT, "scripts", "v10", "lauf4", "banc", "sandkasten.mjs"), "utf8"),
+        "le bac à sable ne pose plus setDemo(true) : « hors banc » est peut-être faux").toMatch(/setDemo\(true\)/);
+      // ② ET LA MESURE LE CONFIRME : ni vert ni rouge, sur AUCUNE porte.
+      const gemessen = SPALTEN.horsBanc.find((x) => x.seite === h.seite && x.kontrolle === h.kontrolle).gemessen;
+      expect(gemessen[PASS] || 0, `${h.kontrolle} est VERT au ${h.seite} : « hors banc » est faux`).toBe(0);
+      expect(gemessen[FAIL] || 0, `${h.kontrolle} est ROUGE au ${h.seite} : « hors banc » est faux`).toBe(0);
     }
   });
 
