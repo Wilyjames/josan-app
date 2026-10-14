@@ -172,7 +172,7 @@ const lnMonatVerriegelt = async (monat) => {
   if (!m) return null;
   const zu = await abschlussRepository.istGeschlossen(m);
   return zu ? `${ttFor("de", "Der Monat")} ${m} ${ttFor("de", "ist geschlossen.")} ${ttFor("de", "Monat wieder öffnen")}` : null;
-};
+}; const monatSperreAusKasten = (key) => { const wo = /^(\d{2})\.(\d{2})-\d{2}\.\d{2}\.(\d{2})/.exec(String(key || "")); return wo ? `20${wo[3]}-${wo[2]}` : null; }; // D2 · le mois du LUNDI, lu dans la clé du Kasten, comme ln/repository.js et ln/dossierRepository.js depuis le 17.09 ; clé illisible = aucun refus. Tenu sur UNE ligne : le registre cite des numéros de ligne (DÉCALAGE NUL)
 
 // ============================================================
 //  05.09.2026 · S06 — LE REFUS PARTAIT SANS ESCALADE.
@@ -542,9 +542,9 @@ const _lnManagementRepositoryRoh = {
   async neuZuordnen({ vonKey, zielKey, rec, akteur, vonBaustelle, zielBaustelle,
     monat = null, zielMonat = null }) {
     if (vonKey === zielKey) return { ln: await sGet(LN_KEY, {}), rec, unveraendert: true };
-    const mvVon = await lnMonatVerriegelt(monat);
+    const mvVon = await lnMonatVerriegelt(monat || monatSperreAusKasten(vonKey)); // D2 · mois clos : à défaut d'argument, le mois se lit dans la clé
     if (mvVon) throw new Error(mvVon);
-    const mvZiel = await lnMonatVerriegelt(zielMonat);
+    const mvZiel = await lnMonatVerriegelt(zielMonat || monatSperreAusKasten(zielKey)); // idem pour le Kasten d'ARRIVÉE
     if (mvZiel) throw new Error(mvZiel);
     const ln = await sGet(LN_KEY, {});
     const neu = { ...ln };
@@ -695,9 +695,9 @@ const _lnManagementRepositoryRoh = {
   async boxNeuZuordnen({ vonBoxKey, zielBoxKey, rec, akteur, vonBaustelle, zielBaustelle,
     monat = null, zielMonat = null }) {
     if (vonBoxKey === zielBoxKey) return { ln: await sGet(LN_KEY, {}), unveraendert: true };
-    const mvVon = await lnMonatVerriegelt(monat);
+    const mvVon = await lnMonatVerriegelt(monat || monatSperreAusKasten(vonBoxKey)); // D2 · même cause, même défense (la clé d'une box porte sa semaine)
     if (mvVon) throw new Error(mvVon);
-    const mvZiel = await lnMonatVerriegelt(zielMonat);
+    const mvZiel = await lnMonatVerriegelt(zielMonat || monatSperreAusKasten(zielBoxKey)); // idem à l'arrivée
     if (mvZiel) throw new Error(mvZiel);
     const ln = await sGet(LN_KEY, {});
     const neu = { ...ln };
