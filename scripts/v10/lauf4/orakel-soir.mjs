@@ -1,0 +1,237 @@
+// ============================================================
+//  LAUF 4 · L'ORACLE DU SOIR (lot K3) — le verdict de CHACUN des 28 soirs du
+//  Drehbuch, mesuré des deux côtés par LES MÊMES LECTEURS.
+//
+//  LE ROUGE QUI L'IMPOSE (LANCEMENT-CLOUD-LAUF-4.md §2) : « Oracle : 3 soirs
+//  fermés sur 28 ». Mesuré le 14.10.2026 sur la tête du jour, la coupe exacte
+//  est : 3 fermés (04.12, 05.12, 07.12), 4 ouverts (03.12, 06.12, 08.12,
+//  09.12) et VINGT-UN SANS AUCUN JUGEMENT. Le bilan (bilan.mjs §9) ne sait
+//  juger un soir que par les gestes du Drehbuch qui CITENT l'oracle ; or sur
+//  les 86 fichiers du Drehbuch il n'y a que 65 citations, toutes sur sept
+//  jours, et toutes vers des valeurs de FIN DE FENÊTRE (`kosten.*`,
+//  `lohnTotal`, `statistik.*`). Les vingt et un autres soirs portent pourtant
+//  2 800 attendus — écrits à la main, ne citant rien. Un soir sans citation
+//  n'est pas un soir juste : c'est un soir que PERSONNE ne juge.
+//
+//  CE QUE CET INSTRUMENT AJOUTE, ET POURQUOI IL NE REMONTE AUCUN CHIFFRE.
+//  L'oracle porte DÉJÀ ce qu'il faut : les vingt-trois compteurs du monde à
+//  chacun des 28 soirs (`orakel.json#tagesJalon.tage.<jour>` pour les 21 jours,
+//  `#winterJalon.tage.<jour>` pour les 7 jours d'hiver), dérivés par les
+//  moteurs de l'app. Le banc du lot K2 écrit DÉJÀ le monde de chaque soir
+//  (`SCHNAPPSCHUSS-BANC-<jour>.json`, `zustand.mem`). Rien ne les comparait.
+//  L'objet manquant était donc dans l'OUTIL, et le voici : il charge le monde
+//  du soir dans le magasin, le mesure avec `weltZaehlerMessen` — LA MÊME
+//  fonction qui a dérivé l'oracle, jamais une seconde définition — et nomme
+//  chaque écart. Aucun nombre n'est posé à la main des deux côtés.
+//
+//  UNE SEULE AUTORITÉ. Le verdict sort dans la forme que `bilan.mjs` lit
+//  DÉJÀ en premier (`istOrakelZeile` : une ligne de preuve d'`art: "orakel"`,
+//  avec `geprueft` et `gleich`). Le lot K2 n'a qu'à écrire cette ligne dans
+//  `BEWEIS-BANC-<jour>.jsonl` au soir de chaque journée : le §9 du bilan
+//  comptera alors ce verdict-ci, et il n'y aura jamais deux comptes du même
+//  « soirs fermés ».
+//
+//  UNE ABSENCE N'EST JAMAIS UN ZÉRO. Pas d'instantané pour ce soir, ou pas de
+//  jalon à ce jour : le verdict est `null` (« inconnu »), jamais « fermé » et
+//  jamais « 0 sur 23 ». C'est la règle de la maison (invarianten/welt.mjs,
+//  `ohne_gegenstand`), et c'est ce qui empêche un soir muet de passer pour
+//  un soir juste.
+//
+//  Usage :
+//    node scripts/v10/lauf4/orakel-soir.mjs                      (les 28 soirs)
+//    node scripts/v10/lauf4/orakel-soir.mjs --tag 2026-12-06
+//         [--orakel <fichier>] [--instantanes <dossier>] [--zeilen]
+//  `--zeilen` sort les lignes de preuve (JSONL) que le banc du lot K2 écrit.
+//  Sortie 0 si tous les soirs demandés sont fermés ; 1 si un soir est ouvert ;
+//  2 si une source manque ou est illisible.
+// ============================================================
+import { readFileSync, existsSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { RACINE } from "./geste-schema.mjs";
+
+export const LAUF4_DIR = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4");
+export const ORAKEL_STANDARD = join(RACINE, "src", "__tests__", "vt2609", "welt", "orakel.json");
+export const MESSUNG = join(RACINE, "src", "__tests__", "vt2609", "welt", "messung.js");
+export const SPEICHER = join(RACINE, "src", "lib", "storage.js");
+
+/** Les 28 soirs du Drehbuch : les 21 jours de la fenêtre, puis les 7 jours d'hiver.
+ *  Lus dans l'oracle lui-même (`tagesJalon.tage` et `winterJalon.tage`), jamais
+ *  recopiés : le jour où la fenêtre bouge, cette liste bouge avec elle. Le jour de
+ *  référence du jalon d'hiver (le 16.12, dernier jour du lauf) n'est pas un soir de
+ *  plus — il est déjà dans les 21. */
+export function soirsDesOrakels(orakel) {
+  const a = Object.keys((orakel && orakel.tagesJalon && orakel.tagesJalon.tage) || {});
+  const b = Object.keys((orakel && orakel.winterJalon && orakel.winterJalon.tage) || {});
+  return [...new Set([...a, ...b])].sort();
+}
+
+/** Le jalon du soir d'un jour, et le chemin d'oracle qui le porte. Les 21 jours de
+ *  la fenêtre vivent dans `tagesJalon`, les 7 jours d'hiver dans `winterJalon` ;
+ *  un jour présent dans les deux (le 16.12) est pris dans `tagesJalon`, qui est sa
+ *  table d'origine. */
+export function jalonDesAbends(orakel, tag) {
+  const t = (orakel && orakel.tagesJalon && orakel.tagesJalon.tage) || {};
+  if (Object.prototype.hasOwnProperty.call(t, tag)) return { wert: t[tag], pfad: `tagesJalon.tage.${tag}` };
+  const w = (orakel && orakel.winterJalon && orakel.winterJalon.tage) || {};
+  if (Object.prototype.hasOwnProperty.call(w, tag)) return { wert: w[tag], pfad: `winterJalon.tage.${tag}` };
+  return null;
+}
+
+/** Les feuilles d'un compteur, à plat : `abwesenheiten: {krank: 14}` devient
+ *  `abwesenheiten.krank -> 14`. Les vingt-trois compteurs comptent VINGT-TROIS
+ *  feuilles, et c'est ce nombre qui fait le `geprueft` du verdict. */
+export function blaetter(x, praefix = "") {
+  if (!x || typeof x !== "object" || Array.isArray(x)) return [[praefix.replace(/\.$/, ""), x]];
+  return Object.entries(x).flatMap(([k, v]) => blaetter(v, `${praefix}${k}.`));
+}
+
+/** Le monde du soir, tel que le banc du lot K2 l'a écrit. On ne lit QUE
+ *  `zustand.mem` : c'est déjà la table clef -> valeur que `sGet` lit, et le
+ *  moteur des invariants (invarianten/welt.mjs) l'a mesuré ainsi. */
+export function memDesSchnappschusses(snap) {
+  const z = snap && typeof snap === "object" && snap.zustand && typeof snap.zustand === "object" ? snap.zustand : null;
+  if (!z || !z.mem || typeof z.mem !== "object" || Array.isArray(z.mem)) return null;
+  return z.mem;
+}
+
+/** Le chemin de l'instantané d'un soir. */
+export const instantaneDatei = (dir, tag) => join(dir, `SCHNAPPSCHUSS-BANC-${tag}.json`);
+
+/**
+ * Mesure les vingt-trois compteurs du monde d'un soir, avec LES LECTEURS DE
+ * L'ORACLE. Le magasin est chargé de `mem`, puis `mondeAusSpeicher()` demande aux
+ * moteurs ce qu'ils voient et `weltZaehlerMessen(W, tag)` compte. Les deux viennent
+ * de `messung.js` : une définition, deux appelants.
+ *
+ * Le magasin est VIDÉ avant chaque mesure. Sans cela le soir du 27.11 hériterait
+ * des clefs du 26.11 restées en mémoire, et un compteur qui ne sait que compter le
+ * dépôt entier (dix-sept des vingt-trois) compterait deux soirs à la fois.
+ */
+export async function abendMessen(mem, tag) {
+  const { MEM } = await import(SPEICHER);
+  for (const k of Object.keys(MEM)) delete MEM[k];
+  for (const [k, v] of Object.entries(mem)) MEM[k] = v;
+  const { mondeAusSpeicher, weltZaehlerMessen } = await import(MESSUNG);
+  const W = await mondeAusSpeicher();
+  return weltZaehlerMessen(W, tag);
+}
+
+/** Ce que le monde du soir a de cassé AVANT qu'on le mesure, nommé plutôt que
+ *  deviné. Aujourd'hui un seul cas, et il est réel : `plan:index` nomme une semaine
+ *  dont la clef `plan:week:<semaine>` est absente. Les quatre premiers soirs du
+ *  Drehbuch (26.11 au 29.11) sont dans cet état — l'index porte « 30.11-06.12.26 »
+ *  dès le J0, la semaine n'est écrite qu'au 30.11 —, et le moteur d'argent de l'app
+ *  (`src/lib/geld.js:183`, `buildGeld` : `data.weeks.forEach((w) => w.blocks…`) ne
+ *  s'en protège pas : il JETTE un TypeError au lieu de traiter la semaine comme
+ *  vide. Un écran qui chiffre dans cet état plante. Le dire ici ne le corrige pas
+ *  (le moteur est de l'app, pas de l'oracle) : c'est un défaut à ranger par le lot
+ *  M4, et la mesure du soir doit rester un INCONNU motivé, jamais un zéro. */
+export function weltBruch(mem) {
+  const index = mem["plan:index"];
+  if (!Array.isArray(index)) return null;
+  const fehlend = index.filter((w) => mem[`plan:week:${w}`] === undefined);
+  if (!fehlend.length) return null;
+  return `le monde du soir porte un index de semaines incomplet : plan:index nomme ${fehlend.map((w) => `« ${w} »`).join(", ")} sans la clef plan:week correspondante, et le moteur d'argent de l'app (src/lib/geld.js:183, buildGeld) jette un TypeError au lieu de lire une semaine vide`;
+}
+
+/**
+ * Le verdict d'un soir. Rend :
+ *   { tag, pfad, geprueft, gleich, geschlossen, ecarts: [{ compteur, orakel, banc, chemin }] }
+ * ou, quand une source manque, { tag, geprueft: null, gleich: null, geschlossen: null, grund }.
+ * `geschlossen` ne vaut `true` qu'à vingt-trois compteurs égaux sur vingt-trois.
+ */
+export async function abendUrteil({ tag, orakel, mem, quellen = {} }) {
+  const j = jalonDesAbends(orakel, tag);
+  if (!j) return { tag, geprueft: null, gleich: null, geschlossen: null, grund: `l'oracle ne porte aucun jalon du soir pour le ${tag}`, quellen };
+  if (!mem) return { tag, pfad: j.pfad, geprueft: null, gleich: null, geschlossen: null, grund: `le banc n'a pas écrit le monde du soir du ${tag} (SCHNAPPSCHUSS-BANC-${tag}.json, zustand.mem)`, quellen };
+  const bruch = weltBruch(mem);
+  let gemessen;
+  try { gemessen = await abendMessen(mem, tag); }
+  catch (e) {
+    // Les moteurs de l'app ont refusé de lire ce monde. L'oracle ne devine pas à
+    // leur place : le soir reste INCONNU, avec ce que les moteurs ont dit et, quand
+    // on sait pourquoi, la cause nommée.
+    return { tag, pfad: j.pfad, geprueft: null, gleich: null, geschlossen: null,
+      grund: `les moteurs de l'app n'ont pas pu lire le monde du soir du ${tag} : ${e.message}${bruch ? ` — ${bruch}` : ""}`,
+      ...(bruch ? { bruch } : {}), quellen };
+  }
+  const soll = new Map(blaetter(j.wert));
+  const ist = new Map(blaetter(gemessen));
+  const ecarts = [];
+  let gleich = 0;
+  for (const [compteur, attendu] of soll) {
+    const obtenu = ist.has(compteur) ? ist.get(compteur) : undefined;
+    if (JSON.stringify(attendu) === JSON.stringify(obtenu)) { gleich++; continue; }
+    ecarts.push({ compteur, orakel: attendu, banc: obtenu === undefined ? null : obtenu,
+      banqueAbsente: obtenu === undefined, chemin: `orakel.json#${j.pfad}.${compteur}` });
+  }
+  return { tag, pfad: j.pfad, geprueft: soll.size, gleich, geschlossen: gleich === soll.size, ecarts, quellen };
+}
+
+/** La ligne de preuve que le banc du lot K2 écrit dans `BEWEIS-BANC-<jour>.jsonl`
+ *  au soir d'une journée. C'est la forme que `bilan.mjs` lit DÉJÀ EN PREMIER
+ *  (`istOrakelZeile`, puis `orakelNorm`) : `art: "orakel"`, `geprueft` et `gleich`.
+ *  Un verdict inconnu sort quand même, avec son motif : le bilan dira « inconnu »
+ *  et non « fermé », ce qui est la vérité. */
+export function urteilAlsBeweisZeile(u) {
+  return {
+    art: "orakel", id: `${u.tag}|orakel`, tag: u.tag, seite: "banc",
+    geprueft: u.geprueft, gleich: u.gleich, geschlossen: u.geschlossen,
+    ...(u.pfad ? { orakelPfad: `orakel.json#${u.pfad}` } : {}),
+    ...(u.grund ? { grund: u.grund } : {}),
+    ...(u.ecarts && u.ecarts.length ? { ecarts: u.ecarts } : {}),
+    richter: "orakel-soir.mjs",
+  };
+}
+
+/** Les 28 soirs, l'un après l'autre. `tage` restreint la liste. */
+export async function soirsLaufen({ orakelDatei = ORAKEL_STANDARD, instantane = LAUF4_DIR, tage = null } = {}) {
+  if (!existsSync(orakelDatei)) throw new Error(`oracle absent : ${relative(RACINE, orakelDatei)}`);
+  const orakel = JSON.parse(readFileSync(orakelDatei, "utf8"));
+  const liste = tage && tage.length ? tage : soirsDesOrakels(orakel);
+  if (!liste.length) throw new Error("l'oracle ne porte aucun jalon du soir");
+  const urteile = [];
+  for (const tag of liste) {
+    const datei = instantaneDatei(instantane, tag);
+    let mem = null, grund = null;
+    if (!existsSync(datei)) grund = `instantané absent : ${relative(RACINE, datei)}`;
+    else {
+      try { mem = memDesSchnappschusses(JSON.parse(readFileSync(datei, "utf8"))); }
+      catch (e) { grund = `instantané illisible : ${relative(RACINE, datei)} (${e.message})`; }
+      if (!grund && !mem) grund = `instantané sans zustand.mem : ${relative(RACINE, datei)}`;
+    }
+    const u = await abendUrteil({ tag, orakel, mem,
+      quellen: { orakel: relative(RACINE, orakelDatei), instantane: existsSync(datei) ? relative(RACINE, datei) : null } });
+    urteile.push(grund && u.grund === undefined ? { ...u, grund } : grund ? { ...u, grund } : u);
+  }
+  const fermes = urteile.filter((u) => u.geschlossen === true).length;
+  const ouverts = urteile.filter((u) => u.geschlossen === false).length;
+  const inconnus = urteile.filter((u) => u.geschlossen === null).length;
+  return { urteile, summe: { soirs: urteile.length, fermes, ouverts, inconnus } };
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const a = process.argv.slice(2);
+  const lire = (n) => { const i = a.indexOf(n); return i >= 0 ? a[i + 1] : null; };
+  try {
+    const tag = lire("--tag");
+    const { urteile, summe } = await soirsLaufen({
+      orakelDatei: lire("--orakel") || ORAKEL_STANDARD,
+      instantane: lire("--instantanes") || LAUF4_DIR,
+      tage: tag ? [tag] : null,
+    });
+    if (a.includes("--zeilen")) for (const u of urteile) console.log(JSON.stringify(urteilAlsBeweisZeile(u)));
+    else {
+      for (const u of urteile) {
+        const etat = u.geschlossen === true ? "FERMÉ" : u.geschlossen === false ? "OUVERT" : "INCONNU";
+        console.log(`${u.tag} ${etat} ${u.geprueft === null ? u.grund : `${u.gleich}/${u.geprueft}`}${u.ecarts && u.ecarts.length ? ` · ${u.ecarts.map((e) => `${e.compteur} ${JSON.stringify(e.orakel)}≠${JSON.stringify(e.banc)}`).join(" · ")}` : ""}`);
+      }
+      console.log(`LAUF 4 · oracle du soir : fermé ${summe.fermes} sur ${summe.soirs}, ouvert ${summe.ouverts}, inconnu ${summe.inconnus}`);
+    }
+    process.exit(summe.fermes === summe.soirs ? 0 : 1);
+  } catch (e) {
+    console.error(`LAUF 4 · oracle du soir : ${e.message}`);
+    process.exit(2);
+  }
+}

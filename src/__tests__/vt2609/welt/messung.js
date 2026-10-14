@@ -53,6 +53,23 @@ export async function mondeJusqua(bis, { vorKalender = null, nachKalender = null
   // `nachKalender` (12.10.2026 · LAUF 4) : des gestes posés APRÈS le rejeu, pour une variante du
   // monde — la semaine 3 de K7. Le monde du sol ne les connaît pas.
   if (nachKalender) await nachKalender();
+  return mondeAusSpeicher();
+}
+
+/** 14.10.2026 · LAUF 4 (K3, l'oracle) — LE MONDE TEL QUE LE MAGASIN LE PORTE, sans rien rejouer.
+ *
+ *  POURQUOI CETTE COUPE. `mondeJusqua` faisait deux choses : il BÂTISSAIT le monde du sol (weltBauen
+ *  + kalenderSpielen), puis il le LISAIT chez les moteurs. Seule la seconde moitié est une mesure, et
+ *  elle vaut pour N'IMPORTE QUEL magasin — celui du sol rejoué, ou celui que le banc du lot K2 écrit
+ *  au soir d'une journée (`SCHNAPPSCHUSS-BANC-<jour>.json`, `zustand.mem`). Tant que la lecture
+ *  restait soudée à la construction, l'oracle du soir ne POUVAIT pas se mesurer sur le monde du banc :
+ *  il aurait fallu un second jeu de lecteurs, donc deux autorités sur les mêmes nombres, et c'est
+ *  exactement ce qui fait mentir un oracle le jour où l'une des deux bouge.
+ *
+ *  Une définition, deux appelants (la même règle que `weltZaehlerMessen` plus bas) : le sol passe par
+ *  `mondeJusqua`, le soir du banc par `mondeAusSpeicher` après avoir chargé `MEM`. Cette fonction
+ *  n'écrit rien et ne rejoue rien ; elle ne fait que demander aux moteurs ce qu'ils voient. */
+export async function mondeAusSpeicher() {
   const index = await planungRepository.listWeeks();
   const weeks = [];
   for (const tag of index || []) weeks.push(await planungRepository.readWeek(tag));
