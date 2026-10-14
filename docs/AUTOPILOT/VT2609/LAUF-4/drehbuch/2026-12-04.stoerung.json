@@ -326,8 +326,9 @@
     {
      "profil": "lohn",
      "schirm": "lohn",
-     "anker": "lohn-pruefassistent",
-     "wert": "M07 ohne Abzug"
+     "anker": "lohn-pruef-ursachen",
+     "wert": "M07 ohne Abzug",
+     "ankerQuelle": "src/modules/lohn/components/PruefassistentPanel.jsx:191"
     }
    ],
    "kontrollen": [],

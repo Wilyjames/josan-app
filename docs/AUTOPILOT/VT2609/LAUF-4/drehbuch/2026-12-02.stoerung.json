@@ -42,9 +42,10 @@
         {
           "profil": "material",
           "schirm": "material",
-          "anker": "material-nicht-angekommen",
+          "anker": "material.journal.liste",
           "wert": "VT2609 Signalmittel · B07",
-          "zustand": "offen"
+          "zustand": "offen",
+          "ankerQuelle": "src/modules/material/components/MaterialVerfolgung.jsx:1206"
         },
         {
           "profil": "mitarbeiter",
@@ -259,8 +260,9 @@
         {
           "profil": "material",
           "schirm": "material",
-          "anker": "material-nicht-angekommen",
-          "wert": "1 Meldung"
+          "anker": "material.journal.liste",
+          "wert": "1 Meldung",
+          "ankerQuelle": "src/modules/material/components/MaterialVerfolgung.jsx:1206"
         }
       ],
       "kontrollen": [
@@ -335,8 +337,9 @@
         {
           "profil": "material",
           "schirm": "material",
-          "anker": "material-nicht-angekommen",
-          "wert": "offen"
+          "anker": "material.journal.liste",
+          "wert": "offen",
+          "ankerQuelle": "src/modules/material/components/MaterialVerfolgung.jsx:1206"
         }
       ],
       "kontrollen": [
@@ -412,8 +415,9 @@
         {
           "profil": "material",
           "schirm": "material",
-          "anker": "material-nicht-angekommen",
-          "wert": "zurückgezogen"
+          "anker": "material.journal.liste",
+          "wert": "zurückgezogen",
+          "ankerQuelle": "src/modules/material/components/MaterialVerfolgung.jsx:1206"
         },
         {
           "profil": "mitarbeiter",
@@ -598,8 +602,9 @@
         {
           "profil": "statistiker",
           "schirm": "material",
-          "anker": "material-lage-bestandslage",
-          "wert": "Signalmittel"
+          "anker": "mlv",
+          "wert": "Signalmittel",
+          "ankerQuelle": "src/modules/material/components/MaterialLageVerbrauch.jsx:231"
         }
       ],
       "kontrollen": [],

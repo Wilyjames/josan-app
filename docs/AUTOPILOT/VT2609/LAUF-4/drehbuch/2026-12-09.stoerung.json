@@ -96,8 +96,9 @@
         {
           "profil": "lnb",
           "schirm": "ln",
-          "anker": "lnb-neu-zuordnen",
-          "wert": "B07"
+          "anker": "ln-postfach.zeile",
+          "wert": "B07",
+          "ankerQuelle": "src/modules/ln/components/LnPostfach.jsx:494"
         }
       ],
       "kontrollen": [
@@ -167,8 +168,9 @@
         {
           "profil": "lnb",
           "schirm": "ln",
-          "anker": "lnb-entkoppeln",
-          "wert": "B07"
+          "anker": "ln-postfach.zeile",
+          "wert": "B07",
+          "ankerQuelle": "src/modules/ln/components/LnPostfach.jsx:494"
         }
       ],
       "kontrollen": [
@@ -464,8 +466,9 @@
         {
           "profil": "einsatzleiter",
           "schirm": "postfach",
-          "anker": "teamleiter-postfach",
-          "wert": "B07"
+          "anker": "bau-postfach.akte",
+          "wert": "B07",
+          "ankerQuelle": "src/modules/dateien/components/BaustellenPostfach.jsx:1115"
         }
       ],
       "kontrollen": [],

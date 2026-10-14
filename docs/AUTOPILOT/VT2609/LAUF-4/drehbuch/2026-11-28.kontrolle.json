@@ -3075,7 +3075,7 @@
    "tor": "fgProblemRepository.geklaert",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1471",
    "eingabe": {
-    "id": "{id du cas « sonstiges » ouvert, signalé par m15 sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
+    "id": "{id du cas « sonstiges » ouvert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26 (signalement de m15), rendu par fgProblemRepository.melden}",
     "akteur": "Nils Broder",
     "grund": null
    },
@@ -3124,6 +3124,9 @@
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-problem-klaeren"
+   ],
+   "nach": [
+    "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle"
    ]
   },
   {
@@ -3139,7 +3142,7 @@
    "tor": "fgProblemRepository.geklaert",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1471",
    "eingabe": {
-    "id": "{id du cas « sonstiges » ouvert, signalé par m15 sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
+    "id": "{id du cas « sonstiges » ouvert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26 (signalement de m15), rendu par fgProblemRepository.melden}",
     "akteur": "Nils Broder",
     "grund": "Treffpunkt corrigé, Burak Şahin a été prévenu",
     "basis": {
@@ -3266,7 +3269,8 @@
     "BE|fahrgemeinschaft|fg-problem-klaeren"
    ],
    "nach": [
-    "2026-11-28|fahrgemeinschaft|ohne-g0|fgProblemRepository.geklaert#kontrolle"
+    "2026-11-28|fahrgemeinschaft|ohne-g0|fgProblemRepository.geklaert#kontrolle",
+    "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle"
    ]
   },
   {
@@ -3282,7 +3286,7 @@
    "tor": "fgProblemRepository.geklaert",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1471",
    "eingabe": {
-    "id": "{id du cas « sonstiges » ouvert, signalé par m15 sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
+    "id": "{id du cas « sonstiges » ouvert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26 (signalement de m15), rendu par fgProblemRepository.melden}",
     "akteur": "Qualitätsmanagement",
     "grund": "Treffpunkt corrigé, Burak Şahin a été prévenu",
     "basis": {
@@ -3346,7 +3350,8 @@
     "BE|fahrgemeinschaft|fg-problem-klaeren"
    ],
    "nach": [
-    "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.geklaert#kontrolle"
+    "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.geklaert#kontrolle",
+    "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle"
    ]
   },
   {
@@ -3362,7 +3367,7 @@
    "tor": "fgProblemRepository.geklaert",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1471",
    "eingabe": {
-    "id": "{id d'un second cas ouvert sur la Fahrgemeinschaft VT2609-B04 Saarbrücken du 2026-11-30}",
+    "id": "{id d'un second cas ouvert sur la Fahrgemeinschaft VT2609-B04 Saarbrücken du 2026-11-30, rendu par fgProblemRepository.melden}",
     "akteur": "Bettina Rau",
     "grund": "second onglet, autre cas clarifié",
     "_zweitesOnglet": {
@@ -3440,7 +3445,8 @@
     "BE|fahrgemeinschaft|fg-problem-klaeren"
    ],
    "nach": [
-    "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.geklaert#kontrolle"
+    "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.geklaert#kontrolle",
+    "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle"
    ]
   },
   {
@@ -3928,6 +3934,9 @@
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-anfrage-beantworten"
+   ],
+   "nach": [
+    "2026-11-27|mitarbeiter|passage|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle"
    ]
   },
   {
@@ -4006,7 +4015,8 @@
     "BE|fuhrpark|fuhrpark-anfrage-beantworten"
    ],
    "nach": [
-    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle"
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
+    "2026-11-27|mitarbeiter|passage|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle"
    ]
   },
   {
@@ -4099,7 +4109,8 @@
     "BE|fuhrpark|fuhrpark-anfrage-beantworten"
    ],
    "nach": [
-    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle"
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
+    "2026-11-27|mitarbeiter|passage|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle"
    ]
   },
   {
@@ -4630,6 +4641,9 @@
     "BE|fuhrpark|fuhrpark-panne-schaetzen",
     "BE|fuhrpark|fuhrpark-panne-leitung",
     "BE|fuhrpark|fuhrpark-panne-erledigt"
+   ],
+   "nach": [
+    "2026-11-27|mitarbeiter|passage|fuhrparkRepository.panneMelden#kontrolle"
    ]
   },
   {
@@ -4711,7 +4725,8 @@
     "BE|fuhrpark|fuhrpark-panne-erledigt"
    ],
    "nach": [
-    "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle"
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
+    "2026-11-27|mitarbeiter|passage|fuhrparkRepository.panneMelden#kontrolle"
    ]
   },
   {
@@ -4806,7 +4821,8 @@
     "BE|fuhrpark|fuhrpark-panne-erledigt"
    ],
    "nach": [
-    "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle"
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
+    "2026-11-27|mitarbeiter|passage|fuhrparkRepository.panneMelden#kontrolle"
    ]
   },
   {
@@ -5202,7 +5218,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
    }
   },
   {
@@ -5352,7 +5368,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
    },
    "nach": [
     "2026-11-28|master|ohne-g0|koordinationRepository.entscheidungSchliessen#kontrolle"
@@ -5436,7 +5452,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
    },
    "nach": [
     "2026-11-28|master|passage|koordinationRepository.entscheidungSchliessen#kontrolle"
@@ -5537,7 +5553,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
    },
    "nach": [
     "2026-11-28|master|passage|koordinationRepository.entscheidungSchliessen#kontrolle"
@@ -5612,7 +5628,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
    }
   },
   {
@@ -5758,7 +5774,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
    },
    "nach": [
     "2026-11-28|master|ohne-g0|koordinationRepository.entscheidungVertagen#kontrolle"
@@ -5843,7 +5859,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
    },
    "nach": [
     "2026-11-28|master|passage|koordinationRepository.entscheidungVertagen#kontrolle"
@@ -5941,7 +5957,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
    },
    "nach": [
     "2026-11-28|master|passage|koordinationRepository.entscheidungVertagen#kontrolle"
@@ -10902,6 +10918,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:374",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Carla Ihde",
     "grund": ""
    },
@@ -10967,6 +10985,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:374",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Carla Ihde",
     "grund": "Kunde reicht den Nachweis erst nach dem Wochenende ein",
     "basis": {
@@ -11112,6 +11132,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:374",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Qualitätsmanagement",
     "grund": "Kunde reicht den Nachweis erst nach dem Wochenende ein",
     "basis": {
@@ -11189,6 +11211,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:374",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B05 Darmstadt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B05 Darmstadt",
     "von": "Bettina Rau",
     "grund": "Kunde in Darmstadt unterschreibt am Montag",
     "_zweitesOnglet": {
@@ -13699,7 +13723,10 @@
    "rezept": {
     "schirm": "notation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.ereignisEntscheiden : ansicht « notation », chemin « Notation & Stellungnahme › Notenpunkt vorgeschlagen › annehmen / ablehnen »"
-   }
+   },
+   "nach": [
+    "2026-11-26|mitarbeiter|passage|notationRepository.puenktlichkeitBuchen#kontrolle"
+   ]
   },
   {
    "id": "2026-11-28|einsatzleiter|passage|notationRepository.ereignisEntscheiden#kontrolle",
@@ -13836,7 +13863,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.ereignisEntscheiden : ansicht « notation », chemin « Notation & Stellungnahme › Notenpunkt vorgeschlagen › annehmen / ablehnen »"
    },
    "nach": [
-    "2026-11-28|einsatzleiter|ohne-g0|notationRepository.ereignisEntscheiden#kontrolle"
+    "2026-11-28|einsatzleiter|ohne-g0|notationRepository.ereignisEntscheiden#kontrolle",
+    "2026-11-26|mitarbeiter|passage|notationRepository.puenktlichkeitBuchen#kontrolle"
    ]
   },
   {
@@ -13911,7 +13939,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.ereignisEntscheiden : ansicht « notation », chemin « Notation & Stellungnahme › Notenpunkt vorgeschlagen › annehmen / ablehnen »"
    },
    "nach": [
-    "2026-11-28|einsatzleiter|passage|notationRepository.ereignisEntscheiden#kontrolle"
+    "2026-11-28|einsatzleiter|passage|notationRepository.ereignisEntscheiden#kontrolle",
+    "2026-11-26|mitarbeiter|passage|notationRepository.puenktlichkeitBuchen#kontrolle"
    ]
   },
   {
@@ -14000,7 +14029,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.ereignisEntscheiden : ansicht « notation », chemin « Notation & Stellungnahme › Notenpunkt vorgeschlagen › annehmen / ablehnen »"
    },
    "nach": [
-    "2026-11-28|einsatzleiter|passage|notationRepository.ereignisEntscheiden#kontrolle"
+    "2026-11-28|einsatzleiter|passage|notationRepository.ereignisEntscheiden#kontrolle",
+    "2026-11-26|mitarbeiter|passage|notationRepository.puenktlichkeitBuchen#kontrolle"
    ]
   },
   {
@@ -16350,9 +16380,109 @@
    ]
   },
   {
+   "id": "2026-11-28|projektmanager|ohne-g0|projekteRepository.varianteSpeichern#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T19:18",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteSpeichern (src/modules/projekte/repository.js:315)",
+   "tor": "projekteRepository.varianteSpeichern",
+   "torOrt": "src/modules/projekte/repository.js:315",
+   "eingabe": {
+    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "felder": {
+     "option": "plan",
+     "grund": "",
+     "ergebnis": {
+      "stand": {
+       "gelesenAm": "2026-11-28T10:00:00.000Z",
+       "zeitraum": {
+        "von": "2026-12-07",
+        "bis": "2026-12-11"
+       },
+       "fehlendeQuellen": [],
+       "grenzen": []
+      },
+      "zeilen": [
+       {
+        "art": "naechte",
+        "label": "Nächte Karlsruhe",
+        "status": "gedeckt",
+        "text": "Alle Nächte gedeckt",
+        "luecken": []
+       }
+      ],
+      "optionen": null,
+      "wirtschaft": null
+     },
+     "anfrage": {
+      "zeitraum": {
+       "von": "2026-12-07",
+       "bis": "2026-12-11"
+      },
+      "baustelle": "VT2609-B03 Karlsruhe"
+     }
+    },
+    "akteur": "Ruben Alt"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Grund ist Pflicht",
+    "quelle": "src/lib/zwilling/variante.js:44"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "projekte",
+     "anker": "machbarkeit.variante.speichern",
+     "ort": "Projekte › fiche du projet › Machbarkeit prüfen › Variante speichern"
+    }
+   ],
+   "kontrollen": [
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "projekteRepository.varianteSpeichern",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "ergebnis": "refus",
+     "motif": "Grund ist Pflicht",
+     "quelle": "src/lib/zwilling/variante.js:44",
+     "erwartung": "G0 dit qu'aucun motif n'est dû ; la source l'exige pourtant : sans motif, la variante est refusée"
+    }
+   ],
+   "deckt": [
+    "kontrolle:projekteRepository.varianteSpeichern|MISSING REASON",
+    "tor:projekteRepository.varianteSpeichern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "MISSING REASON (G0) de projekteRepository.varianteSpeichern : G0 dit qu'aucun motif n'est dû ; la source l'exige pourtant : sans motif, la variante est refusée",
+   "rezept": {
+    "schirm": "projekte",
+    "anker": [
+     "machbarkeit.variante.speichern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/MachbarkeitPanel.jsx:273 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.varianteSpeichern : ansicht « projekte », chemin « Projekte › fiche du projet › Machbarkeit prüfen › Variante speichern »"
+   },
+   "funktion": [
+    "U|machbarkeit|mb-r3"
+   ]
+  },
+  {
    "id": "2026-11-28|gf|ohne-g0|projekteRepository.varianteAnnehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:16",
+   "uhr": "2026-11-28T19:19",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -16363,7 +16493,7 @@
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "felder": {
      "bedingungen": [
       "Zusatzfahrzeug ab 07.12. bestätigt"
@@ -16424,12 +16554,15 @@
    },
    "funktion": [
     "U|machbarkeit|mb-r3"
+   ],
+   "nach": [
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {
    "id": "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:17",
+   "uhr": "2026-11-28T19:19",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -16440,7 +16573,7 @@
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "felder": {
      "bedingungen": [
       "Zusatzfahrzeug ab 07.12. bestätigt",
@@ -16583,13 +16716,14 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
-    "2026-11-28|gf|ohne-g0|projekteRepository.varianteAnnehmen#kontrolle"
+    "2026-11-28|gf|ohne-g0|projekteRepository.varianteAnnehmen#kontrolle",
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {
    "id": "2026-11-28|projektmanager|falscher-akteur|projekteRepository.varianteAnnehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:17",
+   "uhr": "2026-11-28T19:19",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -16600,7 +16734,7 @@
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "felder": {
      "bedingungen": [
       "Zusatzfahrzeug ab 07.12. bestätigt",
@@ -16673,13 +16807,14 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
-    "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle"
+    "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle",
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {
    "id": "2026-11-28|gf|veraltet|projekteRepository.varianteAnnehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:18",
+   "uhr": "2026-11-28T19:19",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -16690,7 +16825,7 @@
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "felder": {
      "bedingungen": [
       "Bedingung des zweiten Onglets"
@@ -16780,107 +16915,8 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
-    "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle"
-   ]
-  },
-  {
-   "id": "2026-11-28|projektmanager|ohne-g0|projekteRepository.varianteSpeichern#kontrolle",
-   "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:18",
-   "akteur": {
-    "profil": "projektmanager",
-    "konto": "p-rolle-projektmanager"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteSpeichern (src/modules/projekte/repository.js:315)",
-   "tor": "projekteRepository.varianteSpeichern",
-   "torOrt": "src/modules/projekte/repository.js:315",
-   "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "felder": {
-     "option": "plan",
-     "grund": "",
-     "ergebnis": {
-      "stand": {
-       "gelesenAm": "2026-11-28T10:00:00.000Z",
-       "zeitraum": {
-        "von": "2026-12-07",
-        "bis": "2026-12-11"
-       },
-       "fehlendeQuellen": [],
-       "grenzen": []
-      },
-      "zeilen": [
-       {
-        "art": "naechte",
-        "label": "Nächte Karlsruhe",
-        "status": "gedeckt",
-        "text": "Alle Nächte gedeckt",
-        "luecken": []
-       }
-      ],
-      "optionen": null,
-      "wirtschaft": null
-     },
-     "anfrage": {
-      "zeitraum": {
-       "von": "2026-12-07",
-       "bis": "2026-12-11"
-      },
-      "baustelle": "VT2609-B03 Karlsruhe"
-     }
-    },
-    "akteur": "Ruben Alt"
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Grund ist Pflicht",
-    "quelle": "src/lib/zwilling/variante.js:44"
-   },
-   "lesen": [
-    {
-     "profil": "projektmanager",
-     "schirm": "projekte",
-     "anker": "machbarkeit.variante.speichern",
-     "ort": "Projekte › fiche du projet › Machbarkeit prüfen › Variante speichern"
-    }
-   ],
-   "kontrollen": [
-    "MISSING REASON"
-   ],
-   "pruefungen": [
-    {
-     "porte": "projekteRepository.varianteSpeichern",
-     "kontrolle": "MISSING REASON",
-     "stand": "ohne",
-     "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
-     "ergebnis": "refus",
-     "motif": "Grund ist Pflicht",
-     "quelle": "src/lib/zwilling/variante.js:44",
-     "erwartung": "G0 dit qu'aucun motif n'est dû ; la source l'exige pourtant : sans motif, la variante est refusée"
-    }
-   ],
-   "deckt": [
-    "kontrolle:projekteRepository.varianteSpeichern|MISSING REASON",
-    "tor:projekteRepository.varianteSpeichern"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "MISSING REASON (G0) de projekteRepository.varianteSpeichern : G0 dit qu'aucun motif n'est dû ; la source l'exige pourtant : sans motif, la variante est refusée",
-   "rezept": {
-    "schirm": "projekte",
-    "anker": [
-     "machbarkeit.variante.speichern"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/MachbarkeitPanel.jsx:273 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.varianteSpeichern : ansicht « projekte », chemin « Projekte › fiche du projet › Machbarkeit prüfen › Variante speichern »"
-   },
-   "funktion": [
-    "U|machbarkeit|mb-r3"
+    "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle",
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {
@@ -17754,7 +17790,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
    }
   },
   {
@@ -17841,7 +17877,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.anlegen#kontrolle"
@@ -17945,7 +17981,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.anlegen#kontrolle"
@@ -23311,7 +23347,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -23448,7 +23484,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -23655,7 +23691,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.anlegen#kontrolle"
@@ -24165,7 +24201,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -24438,7 +24474,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.ereignisEntscheiden : ansicht « notation », chemin « Notation & Stellungnahme › Notenpunkt vorgeschlagen › annehmen / ablehnen »"
    },
    "nach": [
-    "2026-11-28|master|rechte-entzug|notation|einsatzleiter#kontrolle"
+    "2026-11-28|master|rechte-entzug|notation|einsatzleiter#kontrolle",
+    "2026-11-26|mitarbeiter|passage|notationRepository.puenktlichkeitBuchen#kontrolle"
    ]
   },
   {
@@ -24982,7 +25019,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -25044,7 +25081,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -26189,7 +26226,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -26255,7 +26292,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -26904,7 +26941,7 @@
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "felder": {
      "bedingungen": [
       "Zusatzfahrzeug ab 07.12. bestätigt",
@@ -26977,7 +27014,8 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
-    "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle"
+    "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle",
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {
@@ -27106,7 +27144,7 @@
    "torOrt": "src/modules/projekte/repository.js:386",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "LAUF 4, essai : Option nicht mehr nötig",
     "akteur": "Ruben Alt",
     "optionen": {
@@ -27173,7 +27211,8 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
-    "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle"
+    "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle",
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {
@@ -27185,7 +27224,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -27367,7 +27406,7 @@
     "anker": [
      "kasten.person-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10712 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10728 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
    }
   },
   {
@@ -27442,7 +27481,7 @@
     "anker": [
      "kasten.person-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10712 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10728 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zeileEntfernt#kontrolle"
@@ -27534,7 +27573,7 @@
     "anker": [
      "kasten.person-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10712 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10728 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zeileEntfernt#kontrolle"
@@ -29127,6 +29166,9 @@
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-postfach-loeschen"
+   ],
+   "nach": [
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle"
    ]
   },
   {
@@ -29359,7 +29401,8 @@
     "BE|fuhrpark|fuhrpark-postfach-loeschen"
    ],
    "nach": [
-    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle"
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle"
    ]
   },
   {
@@ -29452,7 +29495,8 @@
     "BE|fuhrpark|fuhrpark-postfach-loeschen"
    ],
    "nach": [
-    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle"
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle"
    ]
   },
   {
@@ -29529,6 +29573,9 @@
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-protokoll-widerrufen"
+   ],
+   "nach": [
+    "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollAnlegen#kontrolle"
    ]
   },
   {
@@ -29609,7 +29656,8 @@
     "BE|fuhrpark|fuhrpark-protokoll-widerrufen"
    ],
    "nach": [
-    "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollWiderrufen#kontrolle"
+    "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollWiderrufen#kontrolle",
+    "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollAnlegen#kontrolle"
    ]
   },
   {
@@ -29704,7 +29752,8 @@
     "BE|fuhrpark|fuhrpark-protokoll-widerrufen"
    ],
    "nach": [
-    "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollWiderrufen#kontrolle"
+    "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollWiderrufen#kontrolle",
+    "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollAnlegen#kontrolle"
    ]
   },
   {
@@ -30798,7 +30847,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
    }
   },
   {
@@ -30958,7 +31007,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
    },
    "nach": [
     "2026-11-28|master|ohne-grund|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle"
@@ -31036,7 +31085,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
    },
    "nach": [
     "2026-11-28|master|passage|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle"
@@ -31127,7 +31176,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
    },
    "nach": [
     "2026-11-28|master|passage|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle"
@@ -31202,7 +31251,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
    }
   },
   {
@@ -31367,7 +31416,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
    },
    "nach": [
     "2026-11-28|master|passage|koordinationRepository.entscheidungSchliessen#kontrolle",
@@ -31446,7 +31495,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
    },
    "nach": [
     "2026-11-28|master|passage|koordinationRepository.entscheidungZuruecknehmen#kontrolle"
@@ -31541,7 +31590,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
    },
    "nach": [
     "2026-11-28|master|passage|koordinationRepository.entscheidungZuruecknehmen#kontrolle"
@@ -35127,6 +35176,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:400",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Carla Ihde",
     "grund": "",
     "basis": {
@@ -35199,6 +35250,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:400",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Carla Ihde",
     "grund": "Nachweis liegt inzwischen vor : Ausnahme entfällt",
     "basis": {
@@ -35356,6 +35409,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:400",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Qualitätsmanagement",
     "grund": "Nachweis liegt inzwischen vor : Ausnahme entfällt",
     "basis": {
@@ -35433,6 +35488,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:400",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Bettina Rau",
     "grund": "second onglet, même retrait",
     "_zweitesOnglet": {
@@ -37592,7 +37649,7 @@
    "torOrt": "src/modules/projekte/repository.js:386",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "",
     "akteur": "Ruben Alt",
     "optionen": {
@@ -37655,6 +37712,9 @@
    },
    "funktion": [
     "U|machbarkeit|mb-r3"
+   ],
+   "nach": [
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {
@@ -37671,7 +37731,7 @@
    "torOrt": "src/modules/projekte/repository.js:386",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "LAUF 4, essai : Option nicht mehr nötig",
     "akteur": "Ruben Alt",
     "optionen": {
@@ -37840,7 +37900,7 @@
    "torOrt": "src/modules/projekte/repository.js:386",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "LAUF 4, essai : Option nicht mehr nötig",
     "akteur": "Qualitätsmanagement",
     "optionen": {
@@ -37907,7 +37967,8 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
-    "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle"
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle",
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {
@@ -37924,7 +37985,7 @@
    "torOrt": "src/modules/projekte/repository.js:386",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "second onglet, même rejet",
     "akteur": "Bettina Rau",
     "optionen": {
@@ -38005,7 +38066,8 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
-    "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle"
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle",
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {
@@ -38468,6 +38530,9 @@
    },
    "funktion": [
     "BE|unterkunft|unterkunft-auszug-zuruecknehmen"
+   ],
+   "nach": [
+    "2026-11-28|unterkunft|passage|unterkunftRepository.freigeben#kontrolle"
    ]
   },
   {
@@ -38625,7 +38690,8 @@
     "BE|unterkunft|unterkunft-auszug-zuruecknehmen"
    ],
    "nach": [
-    "2026-11-28|unterkunft|ohne-g0|unterkunftRepository.belegungWiederOeffnen#kontrolle"
+    "2026-11-28|unterkunft|ohne-g0|unterkunftRepository.belegungWiederOeffnen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.freigeben#kontrolle"
    ]
   },
   {
@@ -38706,7 +38772,8 @@
     "BE|unterkunft|unterkunft-auszug-zuruecknehmen"
    ],
    "nach": [
-    "2026-11-28|unterkunft|passage|unterkunftRepository.belegungWiederOeffnen#kontrolle"
+    "2026-11-28|unterkunft|passage|unterkunftRepository.belegungWiederOeffnen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.freigeben#kontrolle"
    ]
   },
   {
@@ -38801,7 +38868,8 @@
     "BE|unterkunft|unterkunft-auszug-zuruecknehmen"
    ],
    "nach": [
-    "2026-11-28|unterkunft|passage|unterkunftRepository.belegungWiederOeffnen#kontrolle"
+    "2026-11-28|unterkunft|passage|unterkunftRepository.belegungWiederOeffnen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.freigeben#kontrolle"
    ]
   },
   {
@@ -38870,6 +38938,9 @@
    "funktion": [
     "BE|unterkunft|unterkunft-loeschen",
     "U|unterkunft-haeuser|uh-r8"
+   ],
+   "nach": [
+    "2026-11-28|unterkunft|passage|unterkunftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -39100,7 +39171,8 @@
     "U|unterkunft-haeuser|uh-r8"
    ],
    "nach": [
-    "2026-11-28|unterkunft|passage|unterkunftRepository.loeschen#kontrolle"
+    "2026-11-28|unterkunft|passage|unterkunftRepository.loeschen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -39195,7 +39267,8 @@
     "U|unterkunft-haeuser|uh-r8"
    ],
    "nach": [
-    "2026-11-28|unterkunft|passage|unterkunftRepository.loeschen#kontrolle"
+    "2026-11-28|unterkunft|passage|unterkunftRepository.loeschen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -39580,6 +39653,9 @@
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen"
+   ],
+   "nach": [
+    "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle"
    ]
   },
   {
@@ -39823,7 +39899,8 @@
     "BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen"
    ],
    "nach": [
-    "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.wiederOeffnen#kontrolle"
+    "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle"
    ]
   },
   {
@@ -39917,7 +39994,8 @@
     "BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen"
    ],
    "nach": [
-    "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.wiederOeffnen#kontrolle"
+    "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle"
    ]
   },
   {
@@ -40752,7 +40830,7 @@
    "tor": "fgProblemRepository.wiederOeffnen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1471",
    "eingabe": {
-    "id": "{id du cas « sonstiges » clarifié sur B06}",
+    "id": "{id du cas « sonstiges » clarifié sur B06, rendu par fgProblemRepository.geklaert}",
     "grund": "LAUF 4, essai R2 : le cas revient",
     "akteur": "Nils Broder"
    },
@@ -40870,7 +40948,8 @@
     "BE|fuhrpark|fuhrpark-anfrage-beantworten"
    ],
    "nach": [
-    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle"
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
+    "2026-11-27|mitarbeiter|passage|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle"
    ]
   },
   {
@@ -41008,7 +41087,8 @@
     "BE|fuhrpark|fuhrpark-panne-erledigt"
    ],
    "nach": [
-    "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle"
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
+    "2026-11-27|mitarbeiter|passage|fuhrparkRepository.panneMelden#kontrolle"
    ]
   },
   {
@@ -41599,6 +41679,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:374",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Carla Ihde",
     "grund": "LAUF 4, essai Rückweg : Nachweis liegt vor, Ausnahme entfällt"
    },
@@ -42190,7 +42272,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5656 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.anlegen#kontrolle"
@@ -43028,7 +43110,7 @@
    "tor": "unterkunftZuordnungRepository.wiederOeffnen",
    "torOrt": "src/modules/unterkunft/repository.js:1101",
    "eingabe": {
-    "id": "<id de la Zuordnung B07 close>",
+    "id": "<id de la Zuordnung B07 close par unterkunftZuordnungRepository.beenden>",
     "grund": "LAUF 4, essai : Zuordnung irrtümlich beendet",
     "akteur": "Rita Falk"
    },
@@ -44469,7 +44551,7 @@
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "LAUF 4, essai : acceptation retirée",
     "akteur": "Bettina Rau",
     "optionen": {
@@ -44524,7 +44606,8 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
-    "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle"
+    "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle",
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {

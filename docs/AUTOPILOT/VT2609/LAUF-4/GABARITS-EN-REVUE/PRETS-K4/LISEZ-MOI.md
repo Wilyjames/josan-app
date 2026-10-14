@@ -63,6 +63,32 @@ contre la bonne :
   (RueckwegKnopf.jsx:47) — le bouton n'est pas rendu du tout. C'est la classe WRONG ACTOR, que le
   brief me dit de laisser.
 
+## DEUXIÈME VAGUE (14.10, paquets 3 et 4 de K4) — quatre gabarits de plus
+
+Mesurés ensemble avec les quatre premiers sur `lauf4-k4-reprise` (`e4beee3c5`) :
+**jouables 3 874 → 3 889, +15, 0 DEVENU FAUTIF.**
+
+| Gabarit | Porte | Ce que K4 a posé |
+|---|---|---|
+| `tor-lnPostfachRepository-ausnahmeSetzen.json` | `lnPostfachRepository.ausnahmeSetzen` | `datum`, `baustelleKey` |
+| `tor-lnPostfachRepository-ausnahmeZuruecknehmen.json` | …`ausnahmeZuruecknehmen` | `datum`, `baustelleKey` |
+| `tor-verwaltungRepository-dokumentTypLoeschen.json` | …`dokumentTypLoeschen` | `name` |
+| `tor-projekteRepository-loeschen.json` | `projekteRepository.loeschen` | `titel`, `pnr` |
+
+**LA DEMANDE QUE J'AVAIS FAITE EST SERVIE, ET C'ÉTAIT LA BONNE.** J'avais écrit que les deux portes
+d'Ausnahme n'étaient PAS débloquées par l'ancre posée sur elles (`data-id={e.sid}`), parce que leur
+`sid` reste un remplacement, et que la levée était « les deux mêmes clefs que K4 vient de poser sur
+leur voisine de rangée `erwartungZuruecknehmen` » — prouvée par précédent, pas supposée. K4 les a
+posées, et les six gestes gagnés attendent TOUS « ok » : aucune question de faux vert sur ce lot.
+
+**CE QUE J'AI VÉRIFIÉ DANS LE JUGE AVANT D'ÉCRIRE CES QUATRE-LÀ.** `bestaetigen()`
+(`ecran/spielen.mjs:268-281`) ne remplit QUE le champ du MOT à recopier, qu'il vise par son
+placeholder : **il ne remplit jamais le motif**, et sur un OK éteint il rend « bouton de validation
+fermé ». Un gabarit qui s'arrêterait au `bestaetige` sur une boîte à motif obligatoire serait compté
+VERT par le juge sans jamais toucher la porte. Les deux gabarits à boîte (`dokumentTypLoeschen`,
+`projekteRepository.loeschen`) remplissent donc `.frage-box .frage-voll` AVANT de confirmer, et
+j'ai vérifié qu'aucune de ces boîtes ne passe de `wort` — le sélecteur y est sans ambiguïté.
+
 ## Le jour J
 
 ```

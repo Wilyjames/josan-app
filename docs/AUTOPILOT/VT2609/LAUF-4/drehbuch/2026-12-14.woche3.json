@@ -147,23 +147,26 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
+     "anker": "bestaetigung.zeile",
      "zustand": "bestätigt",
-     "konto": "p-vt2609-m06"
+     "konto": "p-vt2609-m06",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
+     "anker": "bestaetigung.zeile",
      "zustand": "bestätigt",
-     "konto": "p-vt2609-m10"
+     "konto": "p-vt2609-m10",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
+     "anker": "bestaetigung.zeile",
      "zustand": "bestätigt",
-     "konto": "p-vt2609-m09"
+     "konto": "p-vt2609-m09",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
     }
    ],
    "kontrollen": [],
@@ -236,8 +239,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "fzereignis",
-     "anker": "einsatzleiter-plan-fuhrpark-lecture",
-     "zustand": "einsatzbereit"
+     "anker": "fp.fahrzeug",
+     "zustand": "einsatzbereit",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
     },
     {
      "profil": "mitarbeiter",
@@ -455,8 +459,9 @@
     {
      "profil": "material",
      "schirm": "material",
-     "anker": "material-lage-bestandslage",
-     "zustand": "im Lager"
+     "anker": "mlv",
+     "zustand": "im Lager",
+     "ankerQuelle": "src/modules/material/components/MaterialLageVerbrauch.jsx:231"
     },
     {
      "profil": "einsatzleiter",
@@ -472,8 +477,9 @@
     {
      "profil": "qm",
      "schirm": "material",
-     "anker": "material-lage-bestandslage",
-     "zustand": "lecture"
+     "anker": "mlv",
+     "zustand": "lecture",
+     "ankerQuelle": "src/modules/material/components/MaterialLageVerbrauch.jsx:231"
     }
    ],
    "kontrollen": [],
@@ -549,9 +555,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
-     "anker": "mitarbeiter-kraftstoff-anfrage",
+     "anker": "ma-antrag-kraftstoff",
      "wert": "aucune Anfrage ouverte",
-     "konto": "p-vt2609-m10"
+     "konto": "p-vt2609-m10",
+     "ankerQuelle": "src/legacy/App.jsx:21387"
     }
    ],
    "kontrollen": [],
@@ -630,9 +637,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil › kraftstoff-meine-woche",
-     "anker": "kfm-r1",
+     "anker": "kraftstoff.meine-woche",
      "zustand": "semaine de janvier estimée",
-     "konto": "p-vt2609-m10"
+     "konto": "p-vt2609-m10",
+     "ankerQuelle": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx:44"
     },
     {
      "profil": "gf",
@@ -703,9 +711,10 @@
     {
      "profil": "lohn",
      "schirm": "antr",
-     "anker": "lohn-abzuege-vorschuss",
+     "anker": "vorschuss-summe-abgezogen",
      "wert": "250,00 €",
-     "zustand": "à retenir"
+     "zustand": "à retenir",
+     "ankerQuelle": "src/modules/lohn/components/LohnabzuegeTab.jsx:440"
     },
     {
      "profil": "gf",
@@ -801,8 +810,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "plan",
-     "anker": "einsatzleiter-plan-equipe-affecter",
-     "zustand": "M16 planbar"
+     "anker": "wochenplan.besetzung",
+     "zustand": "M16 planbar",
+     "ankerQuelle": "src/legacy/App.jsx:6719"
     },
     {
      "profil": "statistiker",
@@ -897,7 +907,8 @@
      "profil": "teamleiter",
      "schirm": "ueberwachung",
      "anker": "teamleiter-ueberwachung-zugewiesen",
-     "zustand": "erledigt, à prüfen"
+     "zustand": "erledigt, à prüfen",
+     "ankerQuelle": "src/modules/koordination/sichten.js:74 (rendu src/modules/koordination/components/TeamleiterBereich.jsx:1583)"
     },
     {
      "profil": "gf",
@@ -1012,8 +1023,9 @@
     {
      "profil": "teamleiter",
      "schirm": "verlauf",
-     "anker": "teamleiter-verlauf-lire",
-     "zustand": "nachricht_gesendet"
+     "anker": "verlauf.koerper",
+     "zustand": "nachricht_gesendet",
+     "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
     }
    ],
    "kontrollen": [
@@ -1091,7 +1103,8 @@
     {
      "profil": "gf",
      "schirm": "gfcockpit",
-     "anker": "chefin-digest"
+     "anker": "chefin-digest",
+     "ankerQuelle": "src/modules/koordination/sichten.js:71 (rendu src/modules/koordination/components/GfCockpit.jsx:494)"
     },
     {
      "profil": "gf",
@@ -1102,7 +1115,8 @@
      "profil": "teamleiter",
      "schirm": "koord",
      "anker": "teamleiter-koord-cockpit",
-     "zustand": "mêmes compteurs"
+     "zustand": "mêmes compteurs",
+     "ankerQuelle": "src/modules/koordination/sichten.js:70 (rendu src/modules/koordination/components/TeamleiterBereich.jsx:443)"
     }
    ],
    "kontrollen": [],
@@ -1182,9 +1196,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
-     "anker": "mitarbeiter-krank",
+     "anker": "antrag-krank",
      "zustand": "AU fehlt, seit zwei Wochen",
-     "konto": "p-vt2609-m06"
+     "konto": "p-vt2609-m06",
+     "ankerQuelle": "src/legacy/App.jsx:21395"
     }
    ],
    "kontrollen": [],
@@ -1264,8 +1279,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "plan",
-     "anker": "einsatzleiter-plan-equipe-affecter",
-     "wert": "0 Einsatz le 15.12"
+     "anker": "wochenplan.besetzung",
+     "wert": "0 Einsatz le 15.12",
+     "ankerQuelle": "src/legacy/App.jsx:6719"
     },
     {
      "profil": "unterkunft",
@@ -1364,8 +1380,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fzprotokoll",
-     "anker": "kraftstoff-fuhrpark-lecture",
-     "zustand": "Fahrer M09"
+     "anker": "fp.fahrzeug",
+     "zustand": "Fahrer M09",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -1469,15 +1486,17 @@
     {
      "profil": "einsatzleiter",
      "schirm": "plan › nachweis-panel",
-     "anker": "nw-r1",
-     "zustand": "même plan"
+     "anker": "nw",
+     "zustand": "même plan",
+     "ankerQuelle": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx:249"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil › ma-dokument",
-     "anker": "mad-r1",
+     "anker": "ma-dokument",
      "zustand": "LN KW01 2027 à signer le 08.01 par la Sakra",
-     "konto": "p-vt2609-m06"
+     "konto": "p-vt2609-m06",
+     "ankerQuelle": "src/components/MaDokument.jsx:70"
     }
    ],
    "kontrollen": [],
@@ -1535,12 +1554,14 @@
     {
      "profil": "teamleiter",
      "schirm": "ueberwachung",
-     "anker": "teamleiter-ueberwachung-zugewiesen"
+     "anker": "teamleiter-ueberwachung-zugewiesen",
+     "ankerQuelle": "src/modules/koordination/sichten.js:74 (rendu src/modules/koordination/components/TeamleiterBereich.jsx:1583)"
     },
     {
      "profil": "gf",
      "schirm": "ueberwachung",
-     "anker": "chefin-ueberwachung"
+     "anker": "teamleiter-ueberwachung-abteilungen",
+     "ankerQuelle": "src/modules/koordination/sichten.js:73 (rendu src/modules/koordination/components/TeamleiterBereich.jsx:1485)"
     },
     {
      "profil": "teamleiter",
@@ -1941,8 +1962,9 @@
     {
      "profil": "teamleiter",
      "schirm": "verlauf",
-     "anker": "teamleiter-verlauf-lire",
-     "zustand": "nachricht_gesendet"
+     "anker": "verlauf.koerper",
+     "zustand": "nachricht_gesendet",
+     "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
     }
    ],
    "kontrollen": [
@@ -2217,7 +2239,8 @@
     {
      "profil": "lohn",
      "schirm": "loehne",
-     "anker": "lohn-stundenloehne"
+     "anker": "kondition.version",
+     "ankerQuelle": "src/modules/lohn/components/KonditionenGueltigAb.jsx:299"
     },
     {
      "profil": "qm",
@@ -2290,8 +2313,9 @@
     {
      "profil": "statistiker",
      "schirm": "projekte › machbarkeit",
-     "anker": "mb-r1",
-     "zustand": "même tableau"
+     "anker": "machbarkeit.tabelle",
+     "zustand": "même tableau",
+     "ankerQuelle": "src/modules/projekte/components/MachbarkeitPanel.jsx:245"
     }
    ],
    "kontrollen": [],
@@ -2364,13 +2388,15 @@
     {
      "profil": "einsatzleiter",
      "schirm": "unterkunft",
-     "anker": "uu-r1",
-     "zustand": "même compte"
+     "anker": "unterkunft.uebersicht.kennzahlen",
+     "zustand": "même compte",
+     "ankerQuelle": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:549"
     },
     {
      "profil": "verwaltung",
      "schirm": "unterkunft",
-     "anker": "uh-r1"
+     "anker": "unterkunft.haeuser.karte",
+     "ankerQuelle": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:382"
     }
    ],
    "kontrollen": [],
@@ -2447,8 +2473,9 @@
     {
      "profil": "lnb",
      "schirm": "ln",
-     "anker": "lnb-rechnung-manuel-zeitraum-anr",
-     "zustand": "RE-VT2609-9003-N1 déjà rattaché"
+     "anker": "ln-postfach.zuordnen-form",
+     "zustand": "RE-VT2609-9003-N1 déjà rattaché",
+     "ankerQuelle": "src/modules/ln/components/LnPostfach.jsx:655"
     }
    ],
    "kontrollen": [
@@ -2602,8 +2629,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "plan",
-     "anker": "einsatzleiter-plan-equipe-affecter",
-     "zustand": "U310 Person B n'est plus proposée"
+     "anker": "wochenplan.besetzung",
+     "zustand": "U310 Person B n'est plus proposée",
+     "ankerQuelle": "src/legacy/App.jsx:6719"
     },
     {
      "profil": "lohn",
@@ -2824,8 +2852,9 @@
     {
      "profil": "verwaltung",
      "schirm": "stamm",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-     "zustand": "U310 Person A présente"
+     "anker": "stammdaten.mitarbeiter",
+     "zustand": "U310 Person A présente",
+     "ankerQuelle": "src/legacy/App.jsx:19162"
     },
     {
      "profil": "master",
@@ -3036,7 +3065,8 @@
     {
      "profil": "gf",
      "schirm": "qmcockpit",
-     "anker": "qm-ue-r1"
+     "anker": "qm.schirm",
+     "ankerQuelle": "src/modules/audit/components/QmUebersicht.jsx:66"
     }
    ],
    "kontrollen": [],
@@ -3215,8 +3245,9 @@
     {
      "profil": "lohn",
      "schirm": "lohn",
-     "anker": "lohn-pruefassistent",
-     "zustand": "aucune alerte"
+     "anker": "lohn-pruef-ursachen",
+     "zustand": "aucune alerte",
+     "ankerQuelle": "src/modules/lohn/components/PruefassistentPanel.jsx:191"
     },
     {
      "profil": "master",
@@ -3292,8 +3323,9 @@
     {
      "profil": "teamleiter",
      "schirm": "verlauf",
-     "anker": "teamleiter-verlauf-lire",
-     "zustand": "même ligne"
+     "anker": "verlauf.koerper",
+     "zustand": "même ligne",
+     "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
     },
     {
      "profil": "qm",
@@ -3374,23 +3406,26 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil › sakra-mappe",
-     "anker": "sm-r1",
+     "anker": "sakra-mappe",
      "zustand": "consigne LN KW01 2027",
-     "konto": "p-vt2609-m04"
+     "konto": "p-vt2609-m04",
+     "ankerQuelle": "src/components/SakraMappe.jsx:217"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil › sakra-mappe",
-     "anker": "sm-r1",
+     "anker": "sakra-mappe",
      "zustand": "consigne LN KW01 2027",
-     "konto": "p-vt2609-m06"
+     "konto": "p-vt2609-m06",
+     "ankerQuelle": "src/components/SakraMappe.jsx:217"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil › sakra-mappe",
-     "anker": "sm-r1",
+     "anker": "sakra-mappe",
      "zustand": "consigne LN KW01 2027",
-     "konto": "p-vt2609-m10"
+     "konto": "p-vt2609-m10",
+     "ankerQuelle": "src/components/SakraMappe.jsx:217"
     }
    ],
    "kontrollen": [
@@ -4062,12 +4097,14 @@
     {
      "profil": "material",
      "schirm": "material",
-     "anker": "material-rueckgabe-radar"
+     "anker": "mat.rueckgabe-radar",
+     "ankerQuelle": "src/legacy/App.jsx:15789"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "matverfolgung",
-     "anker": "material-verlauf-filtrable"
+     "anker": "material.journal.liste",
+     "ankerQuelle": "src/modules/material/components/MaterialVerfolgung.jsx:1206"
     },
     {
      "profil": "teamleiter",
@@ -4141,8 +4178,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "plan",
-     "anker": "einsatzleiter-plan-equipe-affecter",
-     "zustand": "M07 verfügbar"
+     "anker": "wochenplan.besetzung",
+     "zustand": "M07 verfügbar",
+     "ankerQuelle": "src/legacy/App.jsx:6719"
     },
     {
      "profil": "master",
@@ -4236,8 +4274,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "plan",
-     "anker": "einsatzleiter-plan-equipe-affecter",
-     "zustand": "M16 et M06 proposables"
+     "anker": "wochenplan.besetzung",
+     "zustand": "M16 et M06 proposables",
+     "ankerQuelle": "src/legacy/App.jsx:6719"
     }
    ],
    "kontrollen": [],
@@ -4707,8 +4746,9 @@
     {
      "profil": "lohn",
      "schirm": "lohn",
-     "anker": "lohn-abzuege-vorschuss",
-     "wert": "200,00 €"
+     "anker": "vorschuss-summe-abgezogen",
+     "wert": "200,00 €",
+     "ankerQuelle": "src/modules/lohn/components/LohnabzuegeTab.jsx:440"
     },
     {
      "profil": "gf",
@@ -4777,9 +4817,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
-     "anker": "mitarbeiter-urlaub",
+     "anker": "ma-antrag-urlaub",
      "zustand": "genehmigt",
-     "konto": "p-vt2609-m06"
+     "konto": "p-vt2609-m06",
+     "ankerQuelle": "src/legacy/App.jsx:21394"
     },
     {
      "profil": "verwaltung",
@@ -5001,9 +5042,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
+     "anker": "bestaetigung.zeile",
      "zustand": "0 offen",
-     "konto": "p-vt2609-m04"
+     "konto": "p-vt2609-m04",
+     "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
     },
     {
      "profil": "teamleiter",
@@ -5096,7 +5138,8 @@
      "profil": "gf",
      "schirm": "gfcockpit",
      "anker": "chefin-digest",
-     "wert": "0 Bestätigung offen"
+     "wert": "0 Bestätigung offen",
+     "ankerQuelle": "src/modules/koordination/sichten.js:71 (rendu src/modules/koordination/components/GfCockpit.jsx:494)"
     }
    ],
    "kontrollen": [],
@@ -5154,12 +5197,14 @@
     {
      "profil": "kraftstoff",
      "schirm": "fzfahrten",
-     "anker": "kraftstoff-fuhrpark-lecture"
+     "anker": "fp.fahrzeug",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "fzfahrten",
-     "anker": "einsatzleiter-plan-fuhrpark-lecture"
+     "anker": "fp.fahrzeug",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
     }
    ],
    "kontrollen": [],
@@ -5215,8 +5260,9 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
-     "anker": "mitarbeiter-krank",
-     "konto": "p-vt2609-m06"
+     "anker": "antrag-krank",
+     "konto": "p-vt2609-m06",
+     "ankerQuelle": "src/legacy/App.jsx:21395"
     },
     {
      "profil": "verwaltung",
@@ -5297,8 +5343,9 @@
     {
      "profil": "kraftstoff",
      "schirm": "fuel",
-     "anker": "kraftstoff-fuhrpark-lecture",
-     "zustand": "TÜV abgelaufen"
+     "anker": "fp.fahrzeug",
+     "zustand": "TÜV abgelaufen",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
     }
    ],
    "kontrollen": [],

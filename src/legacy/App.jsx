@@ -313,7 +313,7 @@ import { tagesSpanne } from "../lib/spanne.js";
 // disait « Noch keine Rollen-Zugänge. » : le statut HTTP est le fait, il vit là.
 import { adminAntwortFehler } from "../lib/kontenFehler.js";
 // S26 (04.09.2026) : « Lädt … » n'est plus le repli d'une fiche introuvable.
-import { maStartZiel, eigeneAkte, profilEinstieg, EIGENE_AKTE } from "../lib/profil-laden.js";
+import { maStartZiel, eigeneAkte, profilEinstieg, EIGENE_AKTE, sitzungsWelt, maWeltEinstieg, WELT_MA } from "../lib/profil-laden.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFuer, safeFuer } from "../lib/psa.js";
 import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel, DOPPELFUNKTIONEN_STANDARD, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor,
   // F1 et update 15 (28.09.2026, clauses 219/220) — l'identité d'une Schicht et
@@ -1029,7 +1029,7 @@ export const stableJson=(v)=>{
 // ================================================================
 // ROOT
 // ================================================================
-export default function App({account,onSignOut}={}){
+export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}={}){
   const[data,setData]=useState(null);
   const[loaded,setLoaded]=useState(false);
   const[screen,setScreen]=useState("landing");
@@ -1234,10 +1234,17 @@ export default function App({account,onSignOut}={}){
   // `eigeneAkte` / `profilEinstieg`). La fiche que ce compte Disposition porte
   // AUSSI, par `mitarbeiter_id` sinon par e-mail — Dimitri, Nya, Arthur.
   // `null` tant que les fiches ne sont pas là, ou qu'aucune ne répond.
-  const eigeneFiche=useMemo(()=>account&&account.role==="disposition"
+  // 14.10.2026 · URGENCE (Wilfrid) — UN MONDE PAR SESSION (lib/profil-laden.js,
+  // « DEUX PORTES, DEUX MONDES »). Le monde vient de l'onglet choisi à la porte
+  // (AuthGate), à défaut du rôle. La fiche n'existe que dans le monde
+  // « Mitarbeiter » : dans la Disposition, ni tuile ni « Profil wechseln » vers
+  // elle. `akteDesKontos` ne sert qu'à DIRE où elle se trouve (Mein Konto).
+  const kontoWelt=sitzungsWelt({welt,role:account&&account.role});
+  const akteDesKontos=useMemo(()=>account&&account.role==="disposition"
     ?eigeneAkte({mitarbeiterId:account.mitarbeiter_id,email:account.email,
       mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null})
     :null,[account,data]);
+  const eigeneFiche=kontoWelt===WELT_MA?akteDesKontos:null;
   // Choisit SA fiche → entre dans sa vue salarié, EN ÉCRITURE (pas la vue
   // empruntée `viewAsMa`, qui n'écrit rien), et le mémorise pour l'onglet.
   const chooseEigeneAkte=()=>{if(!eigeneFiche)return;
@@ -1246,6 +1253,11 @@ export default function App({account,onSignOut}={}){
   useEffect(()=>{
     if(routedRef.current||!account)return; // router UNE seule fois (sinon écrase les bascules démo)
     if(account.role==="disposition"){
+    // 14.10.2026 · URGENCE — entré par « Mitarbeiter » : SA fiche, et rien d'autre ; sans fiche, la porte le refuse.
+    if(kontoWelt===WELT_MA){const z=maWeltEinstieg({mitarbeiterId:account.mitarbeiter_id,email:account.email,mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null});
+      if(z.ziel==="ma"){setViewAsMa(null);setSession({role:"ma",name:z.name});setScreen("ma");routedRef.current=true;}
+      else if(z.ziel==="verweigert"&&onWeltVerweigert){routedRef.current=true;onWeltVerweigert(z.grund);}
+      return;}
     let rem=null;try{rem=sessionStorage.getItem(droleKey);}catch{}
       // 13.10.2026 — LA DOUBLE CASQUETTE. Un compte Disposition qui porte
       // aussi une fiche a DEUX mondes. La règle d'entrée vit dans
@@ -1276,6 +1288,7 @@ export default function App({account,onSignOut}={}){
       setSession({role:"dispo",drole:ein.drole});
       setScreen("dispo");routedRef.current=true;
     }else if(account.role==="mitarbeiter"){
+      if(kontoWelt!==WELT_MA){if(onWeltVerweigert)onWeltVerweigert("kein_dispo");return;} // 14.10 — jamais la Disposition
       // 05.09.2026 · S26 — MÊME RÈGLE QUE L'ÉCRAN DE REPLI (`maOhneAkte`,
       // plus bas) : une seule copie du choix, dans lib/profil-laden.js.
       // `routedRef` ne se ferme QUE sur une fiche trouvée — le jour où la
@@ -3122,7 +3135,10 @@ export default function App({account,onSignOut}={}){
   //  métier (`rolle_unbekannt`).
   const maOhneAkte=!!account&&!session
     &&maStartZiel({role:account.role,mitarbeiterId:account.mitarbeiter_id,email:account.email,
-      mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null}).ziel==="keine_akte";
+      mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null}).ziel==="keine_akte"
+    // 14.10.2026 · URGENCE — un compte Disposition entré par « Mitarbeiter » sans fiche, quand aucune porte ne le renvoie (banc, harnais)
+    ||!!account&&!session&&account.role==="disposition"&&kontoWelt===WELT_MA&&!onWeltVerweigert
+      &&maWeltEinstieg({mitarbeiterId:account.mitarbeiter_id,email:account.email,mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null}).ziel==="verweigert";
   if(maOhneAkte)
     return(<div className="app-bg"><style>{css}</style>{demoBanner}
       <div style={{minHeight:"100svh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:24,textAlign:"center",fontFamily: "var(--jf)"}}>
@@ -3282,7 +3298,7 @@ export default function App({account,onSignOut}={}){
         écran servait le trousseau de l'Administrator ; il sert désormais
         KEIN_PROFIL — 0 vue, l'écran « Mein Konto » et KEIN_PROFIL_TEXT. */}
     {screen==="dispo"&&!viewAsMa&&data&&<Dispo {...shared} drole={session?.drole||KEIN_PROFIL} account={account}
-      droleList={droleList} onProfilwahl={(droleList.length>1||eigeneFiche)?zurProfilwahl:null} eigeneAkte={eigeneFiche}
+      droleList={droleList} onProfilwahl={(droleList.length>1||eigeneFiche)?zurProfilwahl:null} eigeneAkte={akteDesKontos}
       dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} dpEintragRef={dpEintragRef}
       dispoMsgs={dispoMsgs} setDispoMsgs={setDispoMsgs} showroom={showroom} setShowroom={setShowroom}
       updateWeek={updateWeek} addWeek={addWeek} copyWeek={copyWeek}
@@ -3291,7 +3307,7 @@ export default function App({account,onSignOut}={}){
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
     {screen==="ma"&&data&&<MA {...shared} name={session.name} kontoId={(account&&account.id)||null}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}
-      onProfilwahl={(account&&account.role==="disposition"&&eigeneFiche)?zurProfilwahl:null}/>}
+      onProfilwahl={null/* 14.10.2026 · URGENCE : un monde par session — d'ici, aucun passage vers la Disposition */}/>}
     <input ref={fileRef} type="file" accept=".xlsx" style={{display:"none"}}
       onChange={(e)=>{if(e.target.files[0])loadFile(e.target.files[0]);e.target.value="";}}/>
     {/* 06.09.2026 · S98 — UN REPÈRE, PAS UNE DEVINETTE. Les sondes lisaient
@@ -17635,8 +17651,8 @@ function meldeZugangEntzug(kontoId,name,wer,art){
 function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfiles,droleList,onProfilwahl,ui,setUiStandard,eigeneAkte=null}){
   const isAdmin=istAdmin(drole);
   const mehrDispo=(droleList||[]).length>1&&typeof onProfilwahl==="function";
-  // 13.10.2026 — la double casquette : une fiche rattachée est un monde de plus.
-  const mehrProfile=mehrDispo||(!!eigeneAkte&&typeof onProfilwahl==="function");
+  // 14.10.2026 · URGENCE — la fiche rattachée n'est plus un profil d'ici : elle s'ouvre par l'onglet « Mitarbeiter » de la porte.
+  const mehrProfile=mehrDispo;
   const sd=data?.stammdaten;
   const[pwOpen,setPwOpen]=useState(false);
   // Infos perso de l'accès connecté (nom, tél, anniversaire, photo) — partagées au sein de la Dispo
@@ -17883,7 +17899,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
             <button className="btn-ghost" style={{width:"auto"}} onClick={openPw}>🔑 {tt("Passwort ändern")}</button>
             {mehrProfile&&<button className="btn-ghost" style={{width:"auto"}} onClick={onProfilwahl}>🔀 {tt("Profil wechseln")}</button>}</div>
           {mehrDispo&&<div className="hint" style={{marginTop:2}}>{tt("Dein Konto hat mehrere Profile")}: {droleList.map(d=>tt(DROLE_LABEL[d]||d)).join(" · ")}.</div>}
-          {eigeneAkte&&typeof onProfilwahl==="function"&&<div className="hint" style={{marginTop:2}} data-anker="konto-eigene-akte">👷 {eigeneAkte.name} — {tt("Dein Konto ist auch mit deiner Mitarbeiter-Akte verknüpft — über „Profil wechseln“ öffnest du deine eigenen Schichten.")}</div>}
+          {eigeneAkte&&<div className="hint" style={{marginTop:2}} data-anker="konto-eigene-akte">👷 {eigeneAkte.name} — {tt("Dein Konto ist auch mit deiner Mitarbeiter-Akte verknüpft. Deine eigenen Schichten: abmelden und mit „Mitarbeiter“ anmelden.")}</div>}
         </div>
       </div>
     </Sec>

@@ -54,6 +54,20 @@ poser une ancre sur une porte de ce tableau. Cinq des sept portes que la fenêtr
 avec sa méthode étaient de fausses (iv). Je n'ai pas redaté les 146 une par une, et une seconde ancre
 posée à côté d'une ancre existante dirait faussement que la première manquait.
 
+## QUATRE DE MES NOMS NE SERONT PAS POSÉS, ET C'EST JUSTE (14.10)
+
+La coordination a tranché : pour `chatRepository.bloeckeVerschieben`, `bestaetigungRepository.zeileEntfernt`,
+`verwaltungRepository.dokumentRegelSetzen` et `distanzRepository.adresseGeaendert`, **l'ancre existante
+l'emporte sur le nom que je proposais**. La maison porte déjà une prise sur ces éléments
+(`kasten.person-loeschen` avec `data-kasten` / `data-zeile` ; `ankerName="kasten-adresse"`), et un second
+nom serait exactement le DOUBLON que ma propre règle interdit. **Mes gabarits s'écriront sur les ancres
+existantes**, et le schéma K16 ne vaut que pour les poses NEUVES.
+
+Cela découvre une **SIXIÈME écriture** que le relevé ne voit pas, après les deux que la fenêtre d'ancres
+avait nommées : `ankerName="…"`, un PROP rendu en `data-anker` par le composant qui le reçoit. Elle est
+transmise à K7 avec les autres. Mon outil `_outils/ancre-existe.mjs` la connaît déjà (il lit `prop anker`
+et `prop ankerName`), ce qui ne le rend pas pour autant fiable — voir la réserve ci-dessous.
+
 ## LA RÈGLE DU NOM N'EST PAS LA MIENNE, C'EST CELLE DE K16
 
 `K16-ANKER-SCHEMA.md`, en une phrase : **L'ANCRE EST STABLE, L'IDENTITÉ EST À CÔTÉ.** L'ancre nomme un

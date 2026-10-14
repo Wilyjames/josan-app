@@ -1856,7 +1856,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -2080,7 +2080,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -2134,7 +2134,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -4056,7 +4056,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -4131,7 +4131,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -4268,7 +4268,7 @@
    "tor": "lohnKlaerungRepository.fallVerwerfen",
    "torOrt": "src/modules/lohn/klaerung.js:655",
    "eingabe": {
-    "id": "<id d'un cas ouvert au statut « Klärung erforderlich »>",
+    "id": "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>",
     "grund": "LAUF 4, essai : cas ouvert sur le mauvais homme",
     "akteur": "Sabine Krug",
     "rolle": "lohn",
@@ -4333,7 +4333,8 @@
     "BE|lohn|lohn-klaerung-verwerfen"
    ],
    "nach": [
-    "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
+    "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle",
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -4413,7 +4414,8 @@
     "BE|lohn|lohn-klaerung-fragen"
    ],
    "nach": [
-    "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
+    "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle",
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -5306,7 +5308,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -10955,7 +10957,10 @@
    "rezept": {
     "schirm": "antr",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinKorrigieren : ansicht « antr », chemin « Anträge › Check-ins › ↩ Check-in korrigieren »"
-   }
+   },
+   "nach": [
+    "2026-11-26|mitarbeiter|passage|sonstigeAntraegeRepository.checkinBuchen#kontrolle"
+   ]
   },
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.ablehnen#kontrolle",
@@ -11345,7 +11350,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat abgeschlossen: keine Änderung mehr möglich.",
-    "quelle": "src/legacy/App.jsx:7577"
+    "quelle": "src/legacy/App.jsx:7593"
    },
    "lesen": [
     {
@@ -11366,7 +11371,7 @@
      "bedeutung": "Kaskade oder Systemtor: das Monatsschloss gehört dem Tor, das sie ruft — dort wird es gefragt, hier wäre es ein zweites Nein auf dieselbe Frage",
      "ergebnis": "refus",
      "motif": "Monat abgeschlossen: keine Änderung mehr möglich.",
-     "quelle": "src/legacy/App.jsx:7577",
+     "quelle": "src/legacy/App.jsx:7593",
      "erwartung": "M3 : après la clôture de novembre (03.12), annuler à l'écran une Schicht du 28.11 est refusé par l'appelante, setDay (verrou monatSperrt) ; la cascade ne part pas et la Fahrgemeinschaft du 28.11 reste Bestätigt"
     }
    ],
@@ -13008,7 +13013,7 @@
    "tor": "bueroRepository.pruefungAufheben",
    "torOrt": "src/modules/lohn/buero.js:477",
    "eingabe": {
-    "id": "<id d'une ligne Büro validée de m01 datée du 27.11>",
+    "id": "<id d'une ligne Büro validée de m01 datée du 27.11, rendue par bueroRepository.pruefen>",
     "grund": "LAUF 4, essai : reprise tentée après la clôture de novembre",
     "akteur": "Sabine Krug",
     "rolle": "lohn"
@@ -13061,6 +13066,9 @@
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefung-aufheben"
+   ],
+   "nach": [
+    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
    ]
   },
   {
@@ -13076,7 +13084,7 @@
    "tor": "lohnKlaerungRepository.fallVerwerfen",
    "torOrt": "src/modules/lohn/klaerung.js:655",
    "eingabe": {
-    "id": "<id d'un cas ouvert de novembre>",
+    "id": "<id d'un cas ouvert de novembre, rendu par lohnKlaerungRepository.anlegen>",
     "grund": "LAUF 4, essai : cas écarté après la clôture de novembre",
     "akteur": "Sabine Krug",
     "rolle": "lohn"
@@ -13129,6 +13137,9 @@
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
+   ],
+   "nach": [
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -14205,7 +14216,7 @@
    "torOrt": "src/modules/unterkunft/repository.js:580",
    "eingabe": {
     "id": "vt2609-uk-02",
-    "belegungId": "<id de la Belegung de m11 close le 2026-11-28>",
+    "belegungId": "<id de la Belegung de m11 close le 2026-11-28, rendue par unterkunftRepository.freigeben>",
     "grund": "LAUF 4, essai : Auszug nach Abschluss zurücknehmen",
     "akteur": "Rita Falk"
    },
@@ -14257,6 +14268,9 @@
    },
    "funktion": [
     "BE|unterkunft|unterkunft-auszug-zuruecknehmen"
+   ],
+   "nach": [
+    "2026-11-28|unterkunft|passage|unterkunftRepository.freigeben#kontrolle"
    ]
   },
   {
@@ -14544,7 +14558,7 @@
    "tor": "unterkunftZuordnungRepository.wiederOeffnen",
    "torOrt": "src/modules/unterkunft/repository.js:1155",
    "eingabe": {
-    "id": "<id d'une Zuordnung close dont le bis tombe en novembre>",
+    "id": "<id d'une Zuordnung close dont le bis tombe en novembre, rendue par unterkunftZuordnungRepository.beenden>",
     "grund": "LAUF 4, essai : Wiedereröffnung nach Abschluss",
     "akteur": "Rita Falk"
    },
@@ -14596,6 +14610,9 @@
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen"
+   ],
+   "nach": [
+    "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle"
    ]
   },
   {
@@ -15920,6 +15937,9 @@
    "torOrt": "src/modules/verwaltung/repository.js:3174",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-27, purge tentée après la clôture du 03.12}",
+    "typName": "Aufenthaltstitel und Arbeitserlaubnis",
+    "mitarbeiterId": "m15",
+    "mitarbeiterName": "Burak Şahin",
     "grund": "LAUF 4, essai : purge d'une pièce archivée en novembre",
     "akteur": "Petra Sommer",
     "drole": "verwaltung"
@@ -15988,6 +16008,9 @@
    "torOrt": "src/modules/verwaltung/repository.js:3176",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-27, retour tenté après la clôture du 03.12}",
+    "typName": "Aufenthaltstitel und Arbeitserlaubnis",
+    "mitarbeiterId": "m15",
+    "mitarbeiterName": "Burak Şahin",
     "grund": "LAUF 4, essai : retour d'une pièce archivée en novembre",
     "akteur": "Petra Sommer",
     "drole": "verwaltung"

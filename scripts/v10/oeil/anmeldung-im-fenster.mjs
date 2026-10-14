@@ -220,6 +220,17 @@ export async function anmeldenImFenster(page, opts = {}) {
   // On releve aussi le texte du formulaire AVANT : c'est le temoin qui
   // permettra de nommer un refus sans dependre d'une langue (l'ecran de
   // connexion passe toutes ses chaines par tt, six langues).
+  // 14.10.2026 · URGENCE (Wilfrid, Wortlaut 550) — LA PORTE A DEUX MONDES.
+  // L'onglet allumé LIE la session (AuthGate, lib/profil-laden.js « DEUX
+  // PORTES, DEUX MONDES ») et « Mitarbeiter » l'est d'avance : un compte
+  // Disposition laissé sur lui est refusé. Le coffre porte un compte
+  // Disposition — « disposition » par défaut ; `opts.welt` choisit l'autre. Un build d'avant la règle n'a pas
+  // de `data-welt` : on n'y clique rien, comme avant.
+  const welt = opts.welt === "mitarbeiter" ? "mitarbeiter" : "disposition";
+  await page.evaluate((w) => {
+    const t = document.querySelector(`form button[data-welt="${w}"]`);
+    if (t && t.getAttribute("aria-pressed") !== "true") t.click();
+  }, welt);
   const avantTexte = await texteDuFormulaires(page);
   const clic = await page.evaluate(() => {
     const b = document.querySelector("form button[type=submit]");

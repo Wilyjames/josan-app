@@ -312,7 +312,17 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
   const d = dossier(lots);
   const fehler = [], abweichungen = [], zeilen = [];
   const noms = new Set(d.out.map((x) => x.nom));
-  for (const n of Object.keys(entscheidungen)) if (!noms.has(n)) fehler.push(`décision sans nom dans le tas : ${n}`);
+  // UNE DÉCISION QUI QUITTE LE TAS N'EST PAS UNE FAUTE : C'EST LE PORT.
+  //  Quand un « resolu » est porté dans le Drehbuch, son nom de fiche cesse
+  //  d'être cité et le tas maigrit — c'est le but. Ce qui serait suspect, c'est
+  //  qu'un « ancre à poser » disparaisse : rien ne l'a résolu, donc son geste a
+  //  bougé, et il faut le dire.
+  const portees = [];
+  for (const n of Object.keys(entscheidungen)) {
+    if (noms.has(n)) continue;
+    if (entscheidungen[n].proposition === "resolu") portees.push(n);
+    else fehler.push(`décision « ancre à poser » dont le nom a quitté le tas sans être résolu : ${n}`);
+  }
   for (const x of d.out) {
     const e = entscheidungen[x.nom];
     if (!e) { if (!encours) fehler.push(`nom sans décision : ${x.nom}`); continue; }
@@ -373,7 +383,7 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
     } else fehler.push(`${x.nom} : proposition inconnue « ${e.proposition} »`);
     zeilen.push(zeile);
   }
-  return { zeilen, fehler, abweichungen, gesten: d.gesten, releve: d.releve };
+  return { zeilen, fehler, abweichungen, portees, gesten: d.gesten, releve: d.releve };
 }
 
 if (process.argv[1] && process.argv[1].endsWith("leser-anker.mjs")) {
@@ -382,7 +392,7 @@ if (process.argv[1] && process.argv[1].endsWith("leser-anker.mjs")) {
   const DATEIEN = dateienFuer(LOTS);
   if (process.argv.includes("--pruefen") || process.argv.includes("--tabelle")) {
     const signe = JSON.parse(readFileSync(DATEIEN.signe, "utf8"));
-    const { zeilen, fehler, abweichungen, gesten, releve } = pruefeTabelle(signe.decisions || {}, LOTS, signe.encours === true);
+    const { zeilen, fehler, abweichungen, portees, gesten, releve } = pruefeTabelle(signe.decisions || {}, LOTS, signe.encours === true);
     const par = {};
     for (const z of zeilen) par[z.proposition] = (par[z.proposition] || 0) + 1;
     const cit = {};
@@ -396,7 +406,7 @@ if (process.argv[1] && process.argv[1].endsWith("leser-anker.mjs")) {
     }
     for (const x of fehler) console.error(x);
     for (const x of abweichungen) console.log(`(dérive, non bloquante) ${x}`);
-    console.log(`LAUF 4 · table du lecteur : ${zeilen.length} noms, ${zeilen.reduce((s, z) => s + z.n, 0)} citations ; ${JSON.stringify(par)} ; citations ${JSON.stringify(cit)} ; ${fehler.length} faute(s), ${abweichungen.length} dérive(s).`);
+    console.log(`LAUF 4 · table du lecteur : ${zeilen.length} nom(s) encore au tas, ${zeilen.reduce((s, z) => s + z.n, 0)} citations ; ${JSON.stringify(par)} ; citations ${JSON.stringify(cit)} ; ${portees.length} décision(s) PORTÉE(S) et sortie(s) du tas ; ${fehler.length} faute(s), ${abweichungen.length} dérive(s).`);
     process.exit(fehler.length ? 1 : 0);
   }
   const d = dossier(LOTS);

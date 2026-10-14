@@ -152,6 +152,9 @@
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
+   ],
+   "nach": [
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -232,7 +235,8 @@
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
    ],
    "nach": [
-    "2026-11-29|mitarbeiter|passage|anschlaegeRepository.alsGelesen#kontrolle"
+    "2026-11-29|mitarbeiter|passage|anschlaegeRepository.alsGelesen#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -326,7 +330,8 @@
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
    ],
    "nach": [
-    "2026-11-29|mitarbeiter|passage|anschlaegeRepository.alsGelesen#kontrolle"
+    "2026-11-29|mitarbeiter|passage|anschlaegeRepository.alsGelesen#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -2122,6 +2127,7 @@
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
     "fotoId": "foto-{fileId du fichier téléversé}",
+    "fotoName": "Absperrung_montiert.jpg",
     "wer": "Marek Wolf",
     "drole": "einsatzleiter",
     "grund": ""
@@ -2187,6 +2193,7 @@
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
     "fotoId": "foto-{fileId du fichier téléversé}",
+    "fotoName": "Absperrung_montiert.jpg",
     "wer": "Marek Wolf",
     "drole": "einsatzleiter",
     "grund": "LAUF 4, essai : la photo appartient au Postfach de VT2609-B02 Mannheim",
@@ -2329,6 +2336,7 @@
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
     "fotoId": "foto-{fileId du fichier téléversé}",
+    "fotoName": "Absperrung_montiert.jpg",
     "wer": "Jonas Reuter",
     "drole": "statistiker",
     "grund": "LAUF 4, essai : la photo appartient au Postfach de VT2609-B02 Mannheim",
@@ -12093,6 +12101,9 @@
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln"
+   ],
+   "nach": [
+    "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
    ]
   },
   {
@@ -12172,7 +12183,8 @@
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln"
    ],
    "nach": [
-    "2026-11-29|einsatzleiter|passage|klaerungRepository.antworten#kontrolle"
+    "2026-11-29|einsatzleiter|passage|klaerungRepository.antworten#kontrolle",
+    "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
    ]
   },
   {
@@ -12188,7 +12200,7 @@
    "tor": "klaerungRepository.antworten",
    "torOrt": "src/modules/ln/klaerung.js:106",
    "eingabe": {
-    "id": "{id d'une seconde Klärung ouverte}",
+    "id": "{id d'une seconde Klärung ouverte, rendue par klaerungRepository.fragen}",
     "antwort": "Die Unterschrift des Kunden wird am Freitag nachgereicht.",
     "akteur": "Bettina Rau",
     "_zweitesOnglet": {
@@ -12266,7 +12278,8 @@
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln"
    ],
    "nach": [
-    "2026-11-29|einsatzleiter|passage|klaerungRepository.antworten#kontrolle"
+    "2026-11-29|einsatzleiter|passage|klaerungRepository.antworten#kontrolle",
+    "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
    ]
   },
   {
@@ -17375,6 +17388,9 @@
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-fragen"
+   ],
+   "nach": [
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -17454,7 +17470,8 @@
     "BE|lohn|lohn-klaerung-fragen"
    ],
    "nach": [
-    "2026-11-29|lohn|passage|lohnKlaerungRepository.fragen#kontrolle"
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.fragen#kontrolle",
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -17548,7 +17565,8 @@
     "BE|lohn|lohn-klaerung-fragen"
    ],
    "nach": [
-    "2026-11-29|lohn|passage|lohnKlaerungRepository.fragen#kontrolle"
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.fragen#kontrolle",
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -19841,7 +19859,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -20058,7 +20076,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -20112,7 +20130,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -20537,7 +20555,7 @@
     "anker": [
      "kasten.person-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10712 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10728 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
    },
    "nach": [
     "2026-11-29|master|rechte-entzug|bestaetigung|einsatzleiter#kontrolle"
@@ -21189,7 +21207,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -21253,7 +21271,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -21382,7 +21400,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -21436,7 +21454,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -21656,7 +21674,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -21710,7 +21728,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -22179,7 +22197,8 @@
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln"
    ],
    "nach": [
-    "2026-11-29|master|rechte-entzug|durchfuehrung|einsatzleiter#kontrolle"
+    "2026-11-29|master|rechte-entzug|durchfuehrung|einsatzleiter#kontrolle",
+    "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
    ]
   },
   {
@@ -22271,7 +22290,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -22329,7 +22348,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -22543,7 +22562,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -22597,7 +22616,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -22715,7 +22734,8 @@
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
    ],
    "nach": [
-    "2026-11-29|master|rechte-entzug|lesequittung|statistiker#kontrolle"
+    "2026-11-29|master|rechte-entzug|lesequittung|statistiker#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -22798,7 +22818,8 @@
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
    ],
    "nach": [
-    "2026-11-29|master|rechte-entzug|lesequittung|statistiker#kontrolle"
+    "2026-11-29|master|rechte-entzug|lesequittung|statistiker#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -22810,7 +22831,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -22864,7 +22885,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -23083,7 +23104,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -23137,7 +23158,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -23271,7 +23292,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -23600,6 +23621,9 @@
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
+   ],
+   "nach": [
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -23773,7 +23797,8 @@
    ],
    "nach": [
     "2026-11-29|mitarbeiter|passage|anschlaegeRepository.alsGelesen#kontrolle",
-    "2026-11-29|mitarbeiter|ohne-grund|anschlaegeRepository.lesungZuruecknehmen#kontrolle"
+    "2026-11-29|mitarbeiter|ohne-grund|anschlaegeRepository.lesungZuruecknehmen#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -23857,7 +23882,8 @@
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
    ],
    "nach": [
-    "2026-11-29|mitarbeiter|passage|anschlaegeRepository.lesungZuruecknehmen#kontrolle"
+    "2026-11-29|mitarbeiter|passage|anschlaegeRepository.lesungZuruecknehmen#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -23958,7 +23984,8 @@
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
    ],
    "nach": [
-    "2026-11-29|mitarbeiter|passage|anschlaegeRepository.lesungZuruecknehmen#kontrolle"
+    "2026-11-29|mitarbeiter|passage|anschlaegeRepository.lesungZuruecknehmen#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -24695,6 +24722,7 @@
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
+    "fotoName": "Absperrung_montiert.jpg",
     "wer": "Marek Wolf",
     "drole": "einsatzleiter",
     "grund": ""
@@ -24758,6 +24786,7 @@
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
+    "fotoName": "Absperrung_montiert.jpg",
     "wer": "Marek Wolf",
     "drole": "einsatzleiter",
     "grund": "LAUF 4, essai : photo du mauvais chantier, retirée au Papierkorb"
@@ -24911,6 +24940,7 @@
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
+    "fotoName": "Absperrung_montiert.jpg",
     "wer": "Jonas Reuter",
     "drole": "statistiker",
     "grund": "LAUF 4, essai : photo du mauvais chantier, retirée au Papierkorb"
@@ -31818,7 +31848,7 @@
    "tor": "lohnKlaerungRepository.fallVerwerfen",
    "torOrt": "src/modules/lohn/klaerung.js:655",
    "eingabe": {
-    "id": "<id d'un cas ouvert au statut « Klärung erforderlich »>",
+    "id": "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>",
     "grund": "",
     "akteur": "Sabine Krug",
     "rolle": "lohn",
@@ -31879,6 +31909,9 @@
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
+   ],
+   "nach": [
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -31894,7 +31927,7 @@
    "tor": "lohnKlaerungRepository.fallVerwerfen",
    "torOrt": "src/modules/lohn/klaerung.js:655",
    "eingabe": {
-    "id": "<id d'un cas ouvert au statut « Klärung erforderlich »>",
+    "id": "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>",
     "grund": "LAUF 4, essai : cas ouvert sur le mauvais homme",
     "akteur": "Sabine Krug",
     "rolle": "lohn",
@@ -32075,7 +32108,7 @@
    "tor": "lohnKlaerungRepository.fallVerwerfen",
    "torOrt": "src/modules/lohn/klaerung.js:655",
    "eingabe": {
-    "id": "<id d'un cas ouvert au statut « Klärung erforderlich »>",
+    "id": "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>",
     "grund": "LAUF 4, essai : cas ouvert sur le mauvais homme",
     "akteur": "Qualitätsmanagement",
     "rolle": "qm",
@@ -32140,7 +32173,8 @@
     "BE|lohn|lohn-klaerung-verwerfen"
    ],
    "nach": [
-    "2026-11-29|lohn|passage|lohnKlaerungRepository.fallVerwerfen#kontrolle"
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.fallVerwerfen#kontrolle",
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -32156,7 +32190,7 @@
    "tor": "lohnKlaerungRepository.fallVerwerfen",
    "torOrt": "src/modules/lohn/klaerung.js:655",
    "eingabe": {
-    "id": "<id d'un cas ouvert au statut « Klärung erforderlich »>",
+    "id": "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>",
     "grund": "LAUF 4, essai : second onglet, même cas",
     "akteur": "Bettina Rau",
     "rolle": "chefin",
@@ -32239,7 +32273,8 @@
     "BE|lohn|lohn-klaerung-verwerfen"
    ],
    "nach": [
-    "2026-11-29|lohn|passage|lohnKlaerungRepository.fallVerwerfen#kontrolle"
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.fallVerwerfen#kontrolle",
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -33674,6 +33709,9 @@
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-loeschen-legacy"
+   ],
+   "nach": [
+    "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungErfassen#kontrolle"
    ]
   },
   {
@@ -33754,7 +33792,8 @@
     "BE|unterkunft|unterkunft-zahlung-loeschen-legacy"
    ],
    "nach": [
-    "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungLoeschen#kontrolle"
+    "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungLoeschen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungErfassen#kontrolle"
    ]
   },
   {
@@ -33849,7 +33888,8 @@
     "BE|unterkunft|unterkunft-zahlung-loeschen-legacy"
    ],
    "nach": [
-    "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungLoeschen#kontrolle"
+    "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungLoeschen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungErfassen#kontrolle"
    ]
   },
   {
@@ -34463,6 +34503,7 @@
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
+    "fotoName": "Absperrung_montiert.jpg",
     "wer": "Marek Wolf",
     "drole": "einsatzleiter",
     "grund": ""
@@ -34527,6 +34568,7 @@
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
+    "fotoName": "Absperrung_montiert.jpg",
     "wer": "Marek Wolf",
     "drole": "einsatzleiter",
     "grund": "LAUF 4, essai : la photo était retirée par erreur"
@@ -34677,6 +34719,7 @@
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
+    "fotoName": "Absperrung_montiert.jpg",
     "wer": "Jonas Reuter",
     "drole": "statistiker",
     "grund": "LAUF 4, essai : la photo était retirée par erreur"
@@ -34745,6 +34788,7 @@
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
+    "fotoName": "Absperrung_montiert.jpg",
     "wer": "Bettina Rau",
     "drole": "chefin",
     "grund": "LAUF 4, essai : second onglet, même photo",
@@ -35963,6 +36007,7 @@
     "vonKey": "23.11-29.11.26|1",
     "nachKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
+    "fotoName": "Absperrung_montiert.jpg",
     "wer": "Marek Wolf",
     "drole": "einsatzleiter",
     "grund": "LAUF 4, essai R2 : la photo revient au Postfach d'origine"
@@ -36922,7 +36967,8 @@
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln"
    ],
    "nach": [
-    "2026-11-29|einsatzleiter|passage|klaerungRepository.antworten#kontrolle"
+    "2026-11-29|einsatzleiter|passage|klaerungRepository.antworten#kontrolle",
+    "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
    ]
   },
   {
@@ -37590,7 +37636,8 @@
     "BE|lohn|lohn-klaerung-fragen"
    ],
    "nach": [
-    "2026-11-29|lohn|passage|lohnKlaerungRepository.fragen#kontrolle"
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.fragen#kontrolle",
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {

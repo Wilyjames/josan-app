@@ -6,7 +6,7 @@
   {
    "id": "2026-11-26|projektmanager|ohne-g0|anschlaegeRepository.aendern#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T18:00",
+   "uhr": "2026-11-26T18:02",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -72,12 +72,15 @@
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
     "BE|material|material-aushang-publier"
+   ],
+   "nach": [
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
    "id": "2026-11-26|projektmanager|passage|anschlaegeRepository.aendern#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T18:00",
+   "uhr": "2026-11-26T18:02",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -218,13 +221,14 @@
     "BE|material|material-aushang-publier"
    ],
    "nach": [
-    "2026-11-26|projektmanager|ohne-g0|anschlaegeRepository.aendern#kontrolle"
+    "2026-11-26|projektmanager|ohne-g0|anschlaegeRepository.aendern#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
    "id": "2026-11-26|statistiker|falscher-akteur|anschlaegeRepository.aendern#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T18:01",
+   "uhr": "2026-11-26T18:02",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -302,13 +306,14 @@
     "BE|material|material-aushang-publier"
    ],
    "nach": [
-    "2026-11-26|projektmanager|passage|anschlaegeRepository.aendern#kontrolle"
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.aendern#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
    "id": "2026-11-26|gf|veraltet|anschlaegeRepository.aendern#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T18:01",
+   "uhr": "2026-11-26T18:02",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -399,7 +404,8 @@
     "BE|material|material-aushang-publier"
    ],
    "nach": [
-    "2026-11-26|projektmanager|passage|anschlaegeRepository.aendern#kontrolle"
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.aendern#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -16488,7 +16494,7 @@
   {
    "id": "2026-11-26|lnb|passage|klaerungRepository.abschliessen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T19:14",
+   "uhr": "2026-11-26T19:16",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -16636,12 +16642,15 @@
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-reponse-cloture"
+   ],
+   "nach": [
+    "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
    ]
   },
   {
    "id": "2026-11-26|qm|falscher-akteur|klaerungRepository.abschliessen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T19:15",
+   "uhr": "2026-11-26T19:16",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -16715,13 +16724,14 @@
     "BE|lnb|lnb-klaerung-reponse-cloture"
    ],
    "nach": [
-    "2026-11-26|lnb|passage|klaerungRepository.abschliessen#kontrolle"
+    "2026-11-26|lnb|passage|klaerungRepository.abschliessen#kontrolle",
+    "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
    ]
   },
   {
    "id": "2026-11-26|gf|veraltet|klaerungRepository.abschliessen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T19:15",
+   "uhr": "2026-11-26T19:16",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -18262,7 +18272,7 @@
   {
    "id": "2026-11-26|lohn|ohne-g0|bueroRepository.bearbeiten#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T19:22",
+   "uhr": "2026-11-26T19:24",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -18327,12 +18337,15 @@
    },
    "funktion": [
     "BE|lohn|lohn-buero-bearbeiten"
+   ],
+   "nach": [
+    "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
    ]
   },
   {
    "id": "2026-11-26|lohn|passage|bueroRepository.bearbeiten#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T19:23",
+   "uhr": "2026-11-26T19:24",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -18474,13 +18487,14 @@
     "BE|lohn|lohn-buero-bearbeiten"
    ],
    "nach": [
-    "2026-11-26|lohn|ohne-g0|bueroRepository.bearbeiten#kontrolle"
+    "2026-11-26|lohn|ohne-g0|bueroRepository.bearbeiten#kontrolle",
+    "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
    ]
   },
   {
    "id": "2026-11-26|qm|falscher-akteur|bueroRepository.bearbeiten#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T19:23",
+   "uhr": "2026-11-26T19:24",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -18556,7 +18570,8 @@
     "BE|lohn|lohn-buero-bearbeiten"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.bearbeiten#kontrolle"
+    "2026-11-26|lohn|passage|bueroRepository.bearbeiten#kontrolle",
+    "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
    ]
   },
   {
@@ -18652,7 +18667,8 @@
     "BE|lohn|lohn-buero-bearbeiten"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.bearbeiten#kontrolle"
+    "2026-11-26|lohn|passage|bueroRepository.bearbeiten#kontrolle",
+    "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
    ]
   },
   {
@@ -20157,6 +20173,9 @@
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
+   ],
+   "nach": [
+    "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
    ]
   },
   {
@@ -20235,7 +20254,8 @@
     "BE|lohn|lohn-buero-pruefen"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
+    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle",
+    "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
    ]
   },
   {
@@ -20328,7 +20348,8 @@
     "BE|lohn|lohn-buero-pruefen"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
+    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle",
+    "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
    ]
   },
   {
@@ -33989,7 +34010,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -34128,7 +34149,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -34181,7 +34202,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -34303,7 +34324,8 @@
     "BE|material|material-aushang-publier"
    ],
    "nach": [
-    "2026-11-26|master|rechte-entzug|anschlaege|projektmanager#kontrolle"
+    "2026-11-26|master|rechte-entzug|anschlaege|projektmanager#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -34459,7 +34481,8 @@
     "BE|material|material-aushang-publier"
    ],
    "nach": [
-    "2026-11-26|master|rechte-entzug|anschlaege|projektmanager#kontrolle"
+    "2026-11-26|master|rechte-entzug|anschlaege|projektmanager#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -34471,7 +34494,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -34526,7 +34549,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -34646,7 +34669,8 @@
     "BE|lohn|lohn-buero-bearbeiten"
    ],
    "nach": [
-    "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle"
+    "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle",
+    "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
    ]
   },
   {
@@ -34977,7 +35001,8 @@
     "BE|lohn|lohn-buero-corbeille"
    ],
    "nach": [
-    "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle"
+    "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle",
+    "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
    ]
   },
   {
@@ -35296,7 +35321,8 @@
     "BE|lohn|lohn-buero-pruefen"
    ],
    "nach": [
-    "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle"
+    "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle",
+    "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
    ]
   },
   {
@@ -35312,7 +35338,7 @@
    "tor": "bueroRepository.pruefungAufheben",
    "torOrt": "src/modules/lohn/buero.js:477",
    "eingabe": {
-    "id": "<id de la ligne Büro validée de m01 du 26.11>",
+    "id": "<id de la ligne Büro validée de m01 du 26.11, rendue par bueroRepository.pruefen>",
     "grund": "LAUF 4, essai : validation posée sur la mauvaise ligne",
     "akteur": "Sabine Krug",
     "rolle": "lohn",
@@ -35377,7 +35403,8 @@
     "BE|lohn|lohn-buero-pruefung-aufheben"
    ],
    "nach": [
-    "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle"
+    "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle",
+    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
    ]
   },
   {
@@ -35469,7 +35496,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -35777,7 +35804,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -35898,7 +35925,8 @@
     "BE|statistiker|statistiker-entscheidung-korrigieren"
    ],
    "nach": [
-    "2026-11-26|master|rechte-entzug|entscheidung_vorschlag|statistiker#kontrolle"
+    "2026-11-26|master|rechte-entzug|entscheidung_vorschlag|statistiker#kontrolle",
+    "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
    ]
   },
   {
@@ -36000,7 +36028,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -36054,7 +36082,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -36201,7 +36229,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -36254,7 +36282,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -36548,7 +36576,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18195 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -36724,6 +36752,9 @@
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
     "BE|material|material-aushang-publier"
+   ],
+   "nach": [
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -36948,7 +36979,8 @@
     "BE|material|material-aushang-publier"
    ],
    "nach": [
-    "2026-11-26|projektmanager|passage|anschlaegeRepository.loeschen#kontrolle"
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.loeschen#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -37045,7 +37077,8 @@
     "BE|material|material-aushang-publier"
    ],
    "nach": [
-    "2026-11-26|projektmanager|passage|anschlaegeRepository.loeschen#kontrolle"
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.loeschen#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -37499,7 +37532,10 @@
    "rezept": {
     "schirm": "antr",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinKorrigieren : ansicht « antr », chemin « Anträge › Check-ins › ↩ Check-in korrigieren »"
-   }
+   },
+   "nach": [
+    "2026-11-26|mitarbeiter|passage|sonstigeAntraegeRepository.checkinBuchen#kontrolle"
+   ]
   },
   {
    "id": "2026-11-26|einsatzleiter|passage|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
@@ -37733,7 +37769,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinKorrigieren : ansicht « antr », chemin « Anträge › Check-ins › ↩ Check-in korrigieren »"
    },
    "nach": [
-    "2026-11-26|einsatzleiter|passage|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle"
+    "2026-11-26|einsatzleiter|passage|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
+    "2026-11-26|mitarbeiter|passage|sonstigeAntraegeRepository.checkinBuchen#kontrolle"
    ]
   },
   {
@@ -37824,7 +37861,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinKorrigieren : ansicht « antr », chemin « Anträge › Check-ins › ↩ Check-in korrigieren »"
    },
    "nach": [
-    "2026-11-26|einsatzleiter|passage|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle"
+    "2026-11-26|einsatzleiter|passage|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
+    "2026-11-26|mitarbeiter|passage|sonstigeAntraegeRepository.checkinBuchen#kontrolle"
    ]
   },
   {
@@ -38535,7 +38573,7 @@
     "anker": [
      "kasten.person-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10712 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10728 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
    },
    "nach": [
     "2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle"
@@ -44720,6 +44758,9 @@
    },
    "funktion": [
     "BE|lohn|lohn-buero-corbeille"
+   ],
+   "nach": [
+    "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
    ]
   },
   {
@@ -44966,7 +45007,8 @@
     "BE|lohn|lohn-buero-corbeille"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.loeschen#kontrolle"
+    "2026-11-26|lohn|passage|bueroRepository.loeschen#kontrolle",
+    "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
    ]
   },
   {
@@ -45061,7 +45103,8 @@
     "BE|lohn|lohn-buero-corbeille"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.loeschen#kontrolle"
+    "2026-11-26|lohn|passage|bueroRepository.loeschen#kontrolle",
+    "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
    ]
   },
   {
@@ -45505,7 +45548,7 @@
    "tor": "bueroRepository.pruefungAufheben",
    "torOrt": "src/modules/lohn/buero.js:477",
    "eingabe": {
-    "id": "<id de la ligne Büro validée de m01 du 26.11>",
+    "id": "<id de la ligne Büro validée de m01 du 26.11, rendue par bueroRepository.pruefen>",
     "grund": "",
     "akteur": "Sabine Krug",
     "rolle": "lohn",
@@ -45566,6 +45609,9 @@
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefung-aufheben"
+   ],
+   "nach": [
+    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
    ]
   },
   {
@@ -45581,7 +45627,7 @@
    "tor": "bueroRepository.pruefungAufheben",
    "torOrt": "src/modules/lohn/buero.js:477",
    "eingabe": {
-    "id": "<id de la ligne Büro validée de m01 du 26.11>",
+    "id": "<id de la ligne Büro validée de m01 du 26.11, rendue par bueroRepository.pruefen>",
     "grund": "LAUF 4, essai : validation posée sur la mauvaise ligne",
     "akteur": "Sabine Krug",
     "rolle": "lohn",
@@ -45745,7 +45791,7 @@
    "tor": "bueroRepository.pruefungAufheben",
    "torOrt": "src/modules/lohn/buero.js:477",
    "eingabe": {
-    "id": "<id de la ligne Büro validée de m01 du 26.11>",
+    "id": "<id de la ligne Büro validée de m01 du 26.11, rendue par bueroRepository.pruefen>",
     "grund": "LAUF 4, essai : validation posée sur la mauvaise ligne",
     "akteur": "Qualitätsmanagement",
     "rolle": "qm",
@@ -45810,7 +45856,8 @@
     "BE|lohn|lohn-buero-pruefung-aufheben"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.pruefungAufheben#kontrolle"
+    "2026-11-26|lohn|passage|bueroRepository.pruefungAufheben#kontrolle",
+    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
    ]
   },
   {
@@ -45826,7 +45873,7 @@
    "tor": "bueroRepository.pruefungAufheben",
    "torOrt": "src/modules/lohn/buero.js:477",
    "eingabe": {
-    "id": "<id de la ligne Büro validée de m01 du 26.11>",
+    "id": "<id de la ligne Büro validée de m01 du 26.11, rendue par bueroRepository.pruefen>",
     "grund": "LAUF 4, essai : second onglet, même ligne",
     "akteur": "Bettina Rau",
     "rolle": "chefin",
@@ -45909,7 +45956,8 @@
     "BE|lohn|lohn-buero-pruefung-aufheben"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.pruefungAufheben#kontrolle"
+    "2026-11-26|lohn|passage|bueroRepository.pruefungAufheben#kontrolle",
+    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
    ]
   },
   {
@@ -46913,7 +46961,7 @@
    "tor": "materialRepository.bewegungLoeschen",
    "torOrt": "src/modules/material/repository.js:2285",
    "eingabe": {
-    "id": "{id d'une Ausgabe saisie à tort le 26.11}",
+    "id": "{id d'une Ausgabe saisie à tort le 26.11, rendue par materialRepository.bewegungBuchen}",
     "wer": "Tim Reuter",
     "grund": "",
     "basis": {
@@ -46974,6 +47022,9 @@
    "funktion": [
     "BE|material|material-journal-supprimer-ligne",
     "BE|gf|chefin-material-admin"
+   ],
+   "nach": [
+    "2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle"
    ]
   },
   {
@@ -46989,7 +47040,7 @@
    "tor": "materialRepository.bewegungLoeschen",
    "torOrt": "src/modules/material/repository.js:2285",
    "eingabe": {
-    "id": "{id d'une Ausgabe saisie à tort le 26.11}",
+    "id": "{id d'une Ausgabe saisie à tort le 26.11, rendue par materialRepository.bewegungBuchen}",
     "wer": "Tim Reuter",
     "grund": "LAUF 4, essai : ligne saisie à tort",
     "basis": {
@@ -47155,7 +47206,7 @@
    "tor": "materialRepository.bewegungLoeschen",
    "torOrt": "src/modules/material/repository.js:2285",
    "eingabe": {
-    "id": "{id d'une Ausgabe saisie à tort le 26.11}",
+    "id": "{id d'une Ausgabe saisie à tort le 26.11, rendue par materialRepository.bewegungBuchen}",
     "wer": "Jonas Reuter",
     "grund": "LAUF 4, essai : ligne saisie à tort",
     "basis": {
@@ -47220,7 +47271,8 @@
     "BE|gf|chefin-material-admin"
    ],
    "nach": [
-    "2026-11-26|material|passage|materialRepository.bewegungLoeschen#kontrolle"
+    "2026-11-26|material|passage|materialRepository.bewegungLoeschen#kontrolle",
+    "2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle"
    ]
   },
   {
@@ -47236,7 +47288,7 @@
    "tor": "materialRepository.bewegungLoeschen",
    "torOrt": "src/modules/material/repository.js:2285",
    "eingabe": {
-    "id": "{id d'une seconde Ausgabe saisie à tort}",
+    "id": "{id d'une seconde Ausgabe saisie à tort, rendue par materialRepository.bewegungBuchen}",
     "wer": "Bettina Rau",
     "grund": "LAUF 4, essai : second onglet, seconde ligne",
     "_zweitesOnglet": {
@@ -47315,7 +47367,8 @@
     "BE|gf|chefin-material-admin"
    ],
    "nach": [
-    "2026-11-26|material|passage|materialRepository.bewegungLoeschen#kontrolle"
+    "2026-11-26|material|passage|materialRepository.bewegungLoeschen#kontrolle",
+    "2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle"
    ]
   },
   {
@@ -48356,7 +48409,10 @@
     "spielbar": false,
     "motif": "aucun écran n'appelle cette porte (seul le hook src/modules/material/hooks.js:69 la câble)"
    },
-   "text": "Tim Reuter tente materialRepository.nichtErhaltenZuruecknehmen sans motif : refus (un signalement « nicht erhalten » marqué zurueckgezogen (zurueckGrund, -Am, -Von) ; la ligne reste lisible)"
+   "text": "Tim Reuter tente materialRepository.nichtErhaltenZuruecknehmen sans motif : refus (un signalement « nicht erhalten » marqué zurueckgezogen (zurueckGrund, -Am, -Von) ; la ligne reste lisible)",
+   "nach": [
+    "2026-11-26|mitarbeiter|passage|materialRepository.nichtErhaltenMelden#kontrolle"
+   ]
   },
   {
    "id": "2026-11-26|material|passage|materialRepository.nichtErhaltenZuruecknehmen#kontrolle",
@@ -48584,7 +48640,8 @@
    },
    "text": "Jonas Reuter (sans le droit) tente materialRepository.nichtErhaltenZuruecknehmen : refus, l'action est absente de son écran",
    "nach": [
-    "2026-11-26|material|passage|materialRepository.nichtErhaltenZuruecknehmen#kontrolle"
+    "2026-11-26|material|passage|materialRepository.nichtErhaltenZuruecknehmen#kontrolle",
+    "2026-11-26|mitarbeiter|passage|materialRepository.nichtErhaltenMelden#kontrolle"
    ]
   },
   {
@@ -50247,6 +50304,9 @@
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-korrigieren"
+   ],
+   "nach": [
+    "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
    ]
   },
   {
@@ -50415,7 +50475,8 @@
     "BE|statistiker|statistiker-entscheidung-korrigieren"
    ],
    "nach": [
-    "2026-11-26|statistiker|ohne-g0|entscheidungRepository.korrigieren#kontrolle"
+    "2026-11-26|statistiker|ohne-g0|entscheidungRepository.korrigieren#kontrolle",
+    "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
    ]
   },
   {
@@ -50498,7 +50559,8 @@
     "BE|statistiker|statistiker-entscheidung-korrigieren"
    ],
    "nach": [
-    "2026-11-26|statistiker|passage|entscheidungRepository.korrigieren#kontrolle"
+    "2026-11-26|statistiker|passage|entscheidungRepository.korrigieren#kontrolle",
+    "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
    ]
   },
   {
@@ -50595,7 +50657,8 @@
     "BE|statistiker|statistiker-entscheidung-korrigieren"
    ],
    "nach": [
-    "2026-11-26|statistiker|passage|entscheidungRepository.korrigieren#kontrolle"
+    "2026-11-26|statistiker|passage|entscheidungRepository.korrigieren#kontrolle",
+    "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
    ]
   },
   {
@@ -51929,6 +51992,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3125",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A}",
+    "name": "LAUF 4 Essai-Typ A",
     "akteur": "Petra Sommer",
     "grund": "",
     "basis": {
@@ -52004,6 +52068,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3125",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A}",
+    "name": "LAUF 4 Essai-Typ A",
     "akteur": "Petra Sommer",
     "grund": "LAUF 4, essai : type de test retiré",
     "basis": {
@@ -52173,6 +52238,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3125",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A}",
+    "name": "LAUF 4 Essai-Typ A",
     "akteur": "Qualitätsmanagement",
     "grund": "LAUF 4, essai : type de test retiré",
     "basis": {
@@ -56443,6 +56509,7 @@
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
     "mitarbeiterId": "m15",
+    "mitarbeiterName": "Burak Şahin",
     "grund": "LAUF 4, essai : purge Art. 17 DSGVO sur demande de l'intéressé",
     "akteur": "Petra Sommer",
     "drole": "verwaltung"
@@ -57430,6 +57497,7 @@
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
     "mitarbeiterId": "m15",
+    "mitarbeiterName": "Burak Şahin",
     "grund": "",
     "akteur": "Petra Sommer",
     "drole": "verwaltung"
@@ -57501,6 +57569,7 @@
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
     "mitarbeiterId": "m15",
+    "mitarbeiterName": "Burak Şahin",
     "grund": "LAUF 4, essai : pièce remise au dossier",
     "akteur": "Petra Sommer",
     "drole": "verwaltung",
@@ -57666,6 +57735,7 @@
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
     "mitarbeiterId": "m15",
+    "mitarbeiterName": "Burak Şahin",
     "grund": "LAUF 4, essai : pièce remise au dossier",
     "akteur": "Qualitätsmanagement",
     "drole": "qm",
@@ -57747,6 +57817,9 @@
    "torOrt": "src/modules/verwaltung/repository.js:3176",
    "eingabe": {
     "id": "{dokument:m14/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
+    "typName": "Aufenthaltstitel und Arbeitserlaubnis",
+    "mitarbeiterId": "m14",
+    "mitarbeiterName": "Stefan Huber",
     "grund": "LAUF 4, second onglet : autre pièce remise",
     "akteur": "Wilfrid Nya",
     "drole": "master",
@@ -58697,7 +58770,8 @@
     "BE|material|material-aushang-publier"
    ],
    "nach": [
-    "2026-11-26|projektmanager|passage|anschlaegeRepository.aendern#kontrolle"
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.aendern#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -60553,7 +60627,8 @@
     "BE|lnb|lnb-klaerung-reponse-cloture"
    ],
    "nach": [
-    "2026-11-26|lnb|passage|klaerungRepository.abschliessen#kontrolle"
+    "2026-11-26|lnb|passage|klaerungRepository.abschliessen#kontrolle",
+    "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
    ]
   },
   {
@@ -60830,7 +60905,8 @@
     "BE|lohn|lohn-buero-bearbeiten"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.bearbeiten#kontrolle"
+    "2026-11-26|lohn|passage|bueroRepository.bearbeiten#kontrolle",
+    "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
    ]
   },
   {
@@ -60970,7 +61046,8 @@
     "BE|lohn|lohn-buero-pruefen"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.monatPruefen#kontrolle"
+    "2026-11-26|lohn|passage|bueroRepository.monatPruefen#kontrolle",
+    "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
    ]
   },
   {
@@ -61039,7 +61116,8 @@
     "BE|lohn|lohn-buero-pruefen"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
+    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle",
+    "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
    ]
   },
   {
