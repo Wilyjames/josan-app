@@ -110,7 +110,14 @@ const RE_GLIED = /^([A-Za-z_$][\w$]*)\s*\.\s*([A-Za-z_$][\w$]*)$/;
  *  des commentaires français ouvriraient sinon une chaîne qui ne se ferme
  *  jamais, et tout le comptage de profondeur partirait de travers. */
 function ohneKommentare(text) {
-  const out = text.split("");
+  if (!text.includes("//") && !text.includes("/*")) return text;
+  // PAR TRANCHES, JAMAIS CARACTÈRE PAR CARACTÈRE. La première écriture faisait
+  // `text.split("")` : 1,6 million de chaînes d'un caractère pour le seul
+  // `src/legacy/App.jsx`, et le relevé passait de 1,0 s à 4,6 s — assez pour
+  // faire expirer un banc de 20 s qui passait. Un instrument qui ralentit la
+  // chaîne de quatre fois pour seize noms est une faute, même quand il a raison.
+  let out = "";
+  let debut = 0;
   let i = 0;
   let str = null;
   while (i < text.length) {
@@ -121,17 +128,19 @@ function ohneKommentare(text) {
       i++; continue;
     }
     if (c === '"' || c === "'" || c === "`") { str = c; i++; continue; }
-    if (c === "/" && text[i + 1] === "/") {
-      while (i < text.length && text[i] !== "\n") { out[i] = " "; i++; }
-      continue;
-    }
-    if (c === "/" && text[i + 1] === "*") {
-      while (i < text.length && !(text[i] === "*" && text[i + 1] === "/")) { if (text[i] !== "\n") out[i] = " "; i++; }
-      out[i] = " "; out[i + 1] = " "; i += 2; continue;
+    if (c === "/" && (text[i + 1] === "/" || text[i + 1] === "*")) {
+      let ende;
+      if (text[i + 1] === "*") { const j = text.indexOf("*/", i + 2); ende = j < 0 ? text.length : j + 2; }
+      else { const j = text.indexOf("\n", i + 2); ende = j < 0 ? text.length : j; }
+      out += text.slice(debut, i);
+      // blanchi, SAUTS DE LIGNE CONSERVÉS : les numéros de ligne du relevé sont
+      // comptés sur ce texte, et une ligne perdue déplacerait chaque preuve.
+      out += text.slice(i, ende).replace(/[^\n]/g, " ");
+      i = ende; debut = ende; continue;
     }
     i++;
   }
-  return out.join("");
+  return out + text.slice(debut);
 }
 
 /** Le contenu du groupe ouvert en `start`, parenthèses, accolades et crochets
@@ -295,7 +304,12 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
       if (!/\.(jsx?|tsx?)$/.test(e.name)) continue;
       const text = readFileSync(p, "utf8");
       const kurz0 = (p.startsWith(RACINE) ? p.slice(RACINE.length + 1) : p).split("\\").join("/");
-      for (const [nom, tab] of tabellenLesen(text, kurz0)) {
+      // UN TRI PAR UN `includes` AVANT LE LEXEUR. `ohneKommentare` et `tiefen`
+      // lisent caractère par caractère ; les passer sur tout `src` coûtait
+      // 3,6 s au relevé (1,0 -> 4,6), assez pour faire expirer un banc de 20 s
+      // qui passait. Un fichier sans `Object.freeze(` ne porte aucune table :
+      // il n'a pas à être lexé.
+      for (const [nom, tab] of (text.includes("Object.freeze(") ? tabellenLesen(text, kurz0) : [])) {
         if (!tabellen.has(nom)) { tabellen.set(nom, tab); continue; }
         // deux fichiers qui gèlent le MÊME nom : on garde la première lecture
         // et on complète, jamais on n'écrase — une valeur déjà lue reste la
@@ -334,7 +348,11 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
       const kurz = (p.startsWith(RACINE) ? p.slice(RACINE.length + 1) : p).split("\\").join("/");
       // ⑦ les tables gelées que CE fichier rend. La visibilité d'abord : seule
       //    une table qu'il définit ou qu'il importe peut se résoudre ici.
-      if (tabellen.size) {
+      // MÊME TRI ICI, ET IL EST PLUS SERRÉ : il faut à la fois un attribut
+      // d'ancre en EXPRESSION et le NOM d'une table connue. Sans les deux,
+      // aucune résolution n'est possible et le lexeur ne sert à rien.
+      if (tabellen.size && RE_ANKER_ATTRIBUT.test(text) && [...tabellen.keys()].some((n) => text.includes(n))) {
+        RE_ANKER_ATTRIBUT.lastIndex = 0;
         const rein = ohneKommentare(text);
         const sichtbar = new Map();
         const nimm = (nom) => { if (tabellen.has(nom) && !sichtbar.has(nom)) sichtbar.set(nom, tabellen.get(nom)); };

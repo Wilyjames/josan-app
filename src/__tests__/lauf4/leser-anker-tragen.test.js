@@ -116,13 +116,33 @@ describe("LAUF 4 · le port des résolus de la table signée", () => {
         expect(l.ankerQuelle, `${g.id} : ${l.anker} porté sans preuve`).toBe(z.quelle);
       }
     }
-    // …et ils subsistent intacts dans les AUTRES, que je ne touche pas
+    // …ET LES AUTRES LOTS N'ONT PAS BOUGÉ.
+    // 14.10.2026 (push 29) — CE CONTRÔLE EXIGEAIT UN RECOUVREMENT, ET IL A
+    //  DISPARU. Il demandait qu'au moins un nom PORTÉ soit encore cité hors de
+    //  mes lots, pour que la phrase « ils subsistent intacts » porte sur
+    //  quelque chose. Depuis que le relevé lit les tables gelées rendues, les
+    //  six noms partagés avec `v3` se résolvent seuls : ils ont quitté le tas,
+    //  donc la carte du port, et le recouvrement est tombé à zéro. Exiger un
+    //  nombre positif, c'était exiger qu'une réparation n'ait pas lieu.
+    //  L'INVARIANT, LUI, N'A PAS CHANGÉ, et il se dit mieux sur TOUTE la table
+    //  que sur la seule carte du port : le port écrit `ankerQuelle` dans MES
+    //  lots et nulle part ailleurs. Mesuré sur l'arbre du jour, cela porte sur
+    //  des centaines de citations réelles de `v3`, `kontrolle` et `deckung` —
+    //  le contrôle reste plein, et il ne dépend plus d'un hasard de tas.
+    const deMaTable = new Set(TAB.zeilen.map((z) => z.nom));
+    for (const z of TAB.portees || []) deMaTable.add(typeof z === "string" ? z : z.nom);
     let ailleurs = 0;
+    const fautes = [];
     for (const g of gesten) {
       if (LOTS_K7.includes(g.quelle)) continue;
-      for (const l of Array.isArray(g.lesen) ? g.lesen : []) if (l && portes.has(l.anker)) ailleurs++;
+      for (const l of Array.isArray(g.lesen) ? g.lesen : []) {
+        if (!l || !deMaTable.has(l.anker)) continue;
+        ailleurs++;
+        if (l.ankerQuelle) fautes.push(`${g.quelle}/${g.id} : ${l.anker}`);
+      }
     }
-    expect(ailleurs, "les autres lots citent encore ces noms : ils ne sont pas de ce port").toBeGreaterThan(0);
+    expect(ailleurs, "aucune citation hors de mes lots : le contrôle serait vide").toBeGreaterThan(0);
+    expect(fautes, "le port a écrit une preuve hors de mes lots").toEqual([]);
   });
 
   it("⑥ la prose du registre devient le sélecteur que le joueur consomme", () => {

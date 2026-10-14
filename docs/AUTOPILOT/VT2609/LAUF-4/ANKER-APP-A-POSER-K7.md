@@ -18,36 +18,23 @@ Drehbuch, ni dans `kontrollen.mjs`.
 
 | | noms | citations |
 |---|---|---|
-| résolus vers une ancre réelle | 14 | 64 |
-| **ancres d’app à poser** | **91** | **426** |
-| total du tas | 105 | 490 |
+| résolus vers une ancre réelle | 8 | 35 |
+| **ancres d’app à poser** | **81** | **379** |
+| total du tas | 89 | 414 |
 
-Les 91 poses se répartissent sur **29 fichiers**.
+Les 81 poses se répartissent sur **26 fichiers**.
 
-## D’abord : les 10 dont **l’app a déjà fixé le nom**
+## Les noms que l’app fixait et ne rendait pas : POSÉS
 
-Pour celles-ci il n’y a rien à choisir. Deux registres de navigation de l’app portent le nom
-en clair — `ENTSCHEIDUNG_ANKER` (`src/lib/entscheidungen.js:876-888`), la cible où une escalade
-envoie, et `REF_TABELLEN` (`src/modules/todo/aufgabe.js:102-120`), la pièce que cite une tâche —
-et **aucun composant ne le rend**. L’escalade ouvre donc la vue et ne trouve pas son ancre.
-C’est un défaut d’app à part entière, qui dépasse ce lot.
-
-| nom (fixé par l’app) | cit. | où l’app le nomme | écran cible | fichier de pose |
-|---|---|---|---|---|
-| `einsatzleiter-unbest-board-lecture` | 17 | `src/lib/entscheidungen.js:877`<br>`src/modules/todo/aufgabe.js:117` | `unbest` | `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` |
-| `lnb-rechnung-abgleich` | 11 | `src/modules/todo/aufgabe.js:114` | `ln` | `src/modules/ln/components/LnPostfach.jsx` |
-| `verwaltung-abwesenheit-telefonisch` | 4 | `src/lib/entscheidungen.js:886` | `antr` | `src/legacy/App.jsx` |
-| `verwaltung-unterkunft-vertrag` | 4 | `src/lib/entscheidungen.js:887`<br>`src/modules/todo/aufgabe.js:109` | `unterkunft` | `src/modules/unterkunft/components/UnterkunftBereich.jsx` |
-| `mitarbeiter-kraftstoff-beleg` | 3 | `src/lib/entscheidungen.js:881`<br>`src/modules/todo/aufgabe.js:116` | `fuel` | `src/legacy/App.jsx` |
-| `teamleiter-aufgabe-statut` | 3 | `src/lib/entscheidungen.js:884` | `todos` | `src/modules/koordination/components/TeamleiterBereich.jsx` |
-| `chefin-bericht-lesen` | 2 | `src/lib/entscheidungen.js:883`<br>`src/modules/koordination/sichten.js:86`<br>`src/modules/todo/aufgabe.js:104` | `berichte` | `src/modules/koordination/components/GfCockpit.jsx` |
-| `lohn-abzuege-kraftstoff-decide` | 1 | `src/lib/entscheidungen.js:880` | `lohn` | `src/modules/lohn/components/LohnabzuegeTab.jsx` |
-| `material-engpass-avant-einsatz` | 1 | `src/lib/entscheidungen.js:882`<br>`src/modules/todo/aufgabe.js:110` | `material` | `src/legacy/App.jsx` |
-| `verwaltung-dokument-pruefen` | 1 | `src/modules/todo/aufgabe.js:105`<br>`src/modules/todo/aufgabe.js:115` | `dokumente` | `src/modules/verwaltung/components/VerwaltungBereich.jsx` |
+Il n’en reste aucun dans cette liste. Les dix que `ENTSCHEIDUNG_ANKER`
+(`src/lib/entscheidungen.js:876-888`) et `REF_TABELLEN` (`src/modules/todo/aufgabe.js:102-120`)
+nommaient sans qu’aucun composant les rende sont posés dans `src/` par la fenêtre
+« Ancres d’app ». Chaque décision qui les portait est passée à « resolu » dans
+`ANKER-LECTEUR-K7.json`, avec le commit de la pose sous `poseePar`.
 
 ## Ensuite : toutes les poses, par fichier source
 
-### `src/legacy/App.jsx` — 24 ancre(s), 103 citation(s)
+### `src/legacy/App.jsx` — 21 ancre(s), 95 citation(s)
 
 | nom cité | cit. | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|
@@ -60,9 +47,7 @@ C’est un défaut d’app à part entière, qui dépasse ce lot.
 | `mitarbeiter-lohnabrechnung` | 5 | MaProfil (21439+) | la ligne d'un bulletin depose (mois, montant, lien de telechargement) |
 | `mitarbeiter-unterkunft` | 4 | MaProfil / bloc Meine Unterkunft | la carte du logement : nom, adresse, periode, etat (beendet) |
 | `statistiker-finanzen-rechnung` | 4 | FinanzenView | la ligne d'un Kasten avec sa Rechnungs-Nr. et son montant |
-| `verwaltung-abwesenheit-telefonisch` **(nom fixé)** | 4 | Antraege (13049-13534) | le bouton « Abwesenheit erfassen », la ligne creee et le compte par type |
 | `einsatzleiter-msgs-envoyer` | 3 | MsgsView | le fil d'un destinataire et la ligne d'un message envoye |
-| `mitarbeiter-kraftstoff-beleg` **(nom fixé)** | 3 | MaAntraege / bloc Kraftstoff | la ligne du Tankbeleg du salarie : etat (fehlt / eingereicht / geprueft) et montant |
 | `teamleiter-schwarzes-brett` | 3 | MsgsView | la carte d'un Aushang publie et son compteur de lectures |
 | `einsatzleiter-antr-krank-decider` | 2 | Antraege (13049-13534) | la carte d'une Krankmeldung et son compte de Schichten touchees |
 | `einsatzleiter-cockpit-accueil` | 2 | Cockpit | le bloc « Heute im Einsatz » avec son compte, et le bloc Warnungen avec son etat vide |
@@ -71,7 +56,6 @@ C’est un défaut d’app à part entière, qui dépasse ce lot.
 | `einsatzleiter-wa-rueckmeldung` | 1 | WhatsAppExport | la ligne d'une personne dans la liste WhatsApp, son etat et les gestes relancer / bestaetigt / retirer |
 | `lohn-suche-globale` | 1 | MsgsView / recherche globale | le champ de recherche globale et la ligne de resultat |
 | `lohn-verlauf-exports` | 1 | LohnView (13733-13827) | le bloc Mitarbeiter-Verlauf et ses trois boutons d'export |
-| `material-engpass-avant-einsatz` **(nom fixé)** | 1 | MaterialView / bloc Woche | l'alerte « Materialpruefung vor Einsatz erforderlich » et son etat vide |
 | `mitarbeiter-nachweise` | 1 | MaProfil (21439+) | la liste des Nachweise du salarie et leur etat |
 | `statistiker-mitteilungen` | 1 | MsgsView | l'onglet d'un sujet de Mitteilungen et sa ligne de refus |
 | `unterkunft-msgs` | 1 | MsgsView | le fil d'un sujet Unterkunft et sa ligne de message |
@@ -105,29 +89,12 @@ C’est un défaut d’app à part entière, qui dépasse ce lot.
 | `fuhrpark-panne-leitung` | 1 | onglet Ereignisse | le bouton « Rechnung an die Leitung » et l'etat an_leitung |
 | `fuhrpark-periode-bearbeiten` | 1 | onglet Zuordnung / Historie | la ligne d'historique d'une periode et le refus de modification |
 
-### `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` — 3 ancre(s), 30 citation(s)
-
-| nom cité | cit. | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|
-| `einsatzleiter-unbest-board-lecture` **(nom fixé)** | 17 | UnbestaetigtBoard | la ligne d'une personne non confirmee, son etat, et le compte « n offen » |
-| `teamleiter-unbest-board` | 12 | UnbestaetigtBoard | la ligne d'une personne et le compteur « n offen » de la semaine |
-| `einsatzleiter-unbest-erinnern` | 1 | UnbestaetigtBoard | le bouton « Alle erinnern » et la confirmation de relance |
-
 ### `src/modules/chat/components/MaChatSchichten.jsx` — 2 ancre(s), 26 citation(s)
 
 | nom cité | cit. | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|
 | `mitarbeiter-chat-dispo` | 18 | MaChatSchichten | la ligne d'un message du fil (auteur, heure, texte) ; la carte de fil, elle, peut se contenter de `.chat-abt-karte` |
 | `mitarbeiter-chat-schicht` | 8 | MaChatSchichten | la ligne d'un message de groupe ou prive, avec auteur et heure |
-
-### `src/modules/koordination/components/TeamleiterBereich.jsx` — 4 ancre(s), 15 citation(s)
-
-| nom cité | cit. | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|
-| `chefin-aufgabe-pruefen` | 6 | AlleAufgaben (880+) | la ligne d'une tache dans la vue « Alle Aufgaben » et ses gestes Abschliessen / Unzureichend |
-| `teamleiter-aufgabe-pruefung` | 3 | AlleAufgaben (880+) | les deux gestes de verification d'une tache et l'etat resultant |
-| `teamleiter-aufgabe-statut` **(nom fixé)** | 3 | AlleAufgaben (880+) | la ligne d'une tache et sa puce d'etat, dans la vue todosall |
-| `teamleiter-ziel-pruefung` | 3 | ZieleTab (1228+) | la ligne d'un Ziel, sa Rueckmeldung et les gestes Abschliessen / Unzureichend |
 
 ### `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx` — 3 ancre(s), 14 citation(s)
 
@@ -137,20 +104,20 @@ C’est un défaut d’app à part entière, qui dépasse ce lot.
 | `fg-einsteigen` | 6 | onglet Fahrten (308+) | la liste des passagers d'une Fahrt et le geste « Einsteigen » |
 | `fg-fahrt-wiederherstellen` | 1 | onglet Fahrten / Papierkorb (495+) | le bloc Papierkorb, ses lignes et le bouton « Wiederherstellen » |
 
-### `src/modules/ln/components/LnPostfach.jsx` — 1 ancre(s), 11 citation(s)
+### `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` — 2 ancre(s), 13 citation(s)
 
 | nom cité | cit. | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|
-| `lnb-rechnung-abgleich` **(nom fixé)** | 11 | LnPostfach | la ligne de rapprochement d'une Rechnung : numero, montant, etat de la Zuordnung |
+| `teamleiter-unbest-board` | 12 | UnbestaetigtBoard | la ligne d'une personne et le compteur « n offen » de la semaine |
+| `einsatzleiter-unbest-erinnern` | 1 | UnbestaetigtBoard | le bouton « Alle erinnern » et la confirmation de relance |
 
-### `src/modules/verwaltung/components/VerwaltungBereich.jsx` — 4 ancre(s), 11 citation(s)
+### `src/modules/koordination/components/TeamleiterBereich.jsx` — 3 ancre(s), 12 citation(s)
 
 | nom cité | cit. | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|
-| `verwaltung-radare-dokumente` | 6 | onglet Dokumente / les deux radars | le radar « nicht planbar » et le radar « laeuft demnaechst ab », chacun avec sa ligne de personne |
-| `verwaltung-schulung-anlegen` | 3 | onglet Schulungen | la ligne d'une Schulung creee : intitule, date, participants |
-| `hoch474-schulungen` | 1 | onglet Schulungen | l'etat vide « keine Unterweisung » de la liste |
-| `verwaltung-dokument-pruefen` **(nom fixé)** | 1 | onglet dokumente | le bloc de verification d'un document, sous le nom que REF_TABELLEN cite |
+| `chefin-aufgabe-pruefen` | 6 | AlleAufgaben (880+) | la ligne d'une tache dans la vue « Alle Aufgaben » et ses gestes Abschliessen / Unzureichend |
+| `teamleiter-aufgabe-pruefung` | 3 | AlleAufgaben (880+) | les deux gestes de verification d'une tache et l'etat resultant |
+| `teamleiter-ziel-pruefung` | 3 | ZieleTab (1228+) | la ligne d'un Ziel, sa Rueckmeldung et les gestes Abschliessen / Unzureichend |
 
 ### `src/modules/anschlaege/components/MaAnschlaege.jsx` — 1 ancre(s), 10 citation(s)
 
@@ -169,6 +136,14 @@ C’est un défaut d’app à part entière, qui dépasse ce lot.
 | `lohn-klaerung-fragen` | 1 | onglet Lohn automatisch / bloc Klaerung | le geste « Frage an die Einsatzleitung » et l'etat « Frage gesendet » |
 | `lohn-klaerung-freigeben` | 1 | onglet Lohn automatisch / bloc Klaerung | le geste « fuer Lohn freigegeben » et le compte d'Anfragen restantes |
 
+### `src/modules/verwaltung/components/VerwaltungBereich.jsx` — 3 ancre(s), 10 citation(s)
+
+| nom cité | cit. | composant / endroit | ce qu’il faut pouvoir lire |
+|---|---|---|---|
+| `verwaltung-radare-dokumente` | 6 | onglet Dokumente / les deux radars | le radar « nicht planbar » et le radar « laeuft demnaechst ab », chacun avec sa ligne de personne |
+| `verwaltung-schulung-anlegen` | 3 | onglet Schulungen | la ligne d'une Schulung creee : intitule, date, participants |
+| `hoch474-schulungen` | 1 | onglet Schulungen | l'etat vide « keine Unterweisung » de la liste |
+
 ### `src/modules/diagnose/components/DiagnoseView.jsx` — 3 ancre(s), 9 citation(s)
 
 | nom cité | cit. | composant / endroit | ce qu’il faut pouvoir lire |
@@ -176,13 +151,6 @@ C’est un défaut d’app à part entière, qui dépasse ce lot.
 | `master-warnungen-bereiche` | 6 | Sec « WARNUNGEN ALLER BEREICHE » (1104+) | ajouter la prop `anker` a ce `Sec`, comme ses voisines en portent une |
 | `master-lupe-sentinelle` | 2 | SYSTEM-LUPE / Sentinelle | la liste des Konstate de la Sentinelle et son etat vide |
 | `master-baustellen-waisen` | 1 | ADMINISTRATOR-WERKZEUGE (1402+) | le bouton « Verwaiste Baustellendaten loeschen » et le compte de donnees orphelines |
-
-### `src/modules/unterkunft/components/UnterkunftBereich.jsx` — 2 ancre(s), 9 citation(s)
-
-| nom cité | cit. | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|
-| `einsatzleiter-uk-vertraege` | 5 | onglet Vertraege | la ligne d'echeance d'un contrat : logement, mois, montant, etat de paiement |
-| `verwaltung-unterkunft-vertrag` **(nom fixé)** | 4 | onglet vertraege | la ligne d'un contrat : logement, mois, montant paye |
 
 ### `src/modules/abschluss/components/MonatsAbschluss.jsx` — 2 ancre(s), 6 citation(s)
 
@@ -235,6 +203,12 @@ C’est un défaut d’app à part entière, qui dépasse ce lot.
 |---|---|---|---|
 | `material-ma-mein-verlauf` | 5 | MaterialMaBereich | la ligne de « Mein Verlauf » : article, quantite encore detenue, etat de la restitution |
 
+### `src/modules/unterkunft/components/UnterkunftBereich.jsx` — 1 ancre(s), 5 citation(s)
+
+| nom cité | cit. | composant / endroit | ce qu’il faut pouvoir lire |
+|---|---|---|---|
+| `einsatzleiter-uk-vertraege` | 5 | onglet Vertraege | la ligne d'echeance d'un contrat : logement, mois, montant, etat de paiement |
+
 ### `src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx` — 1 ancre(s), 3 citation(s)
 
 | nom cité | cit. | composant / endroit | ce qu’il faut pouvoir lire |
@@ -247,23 +221,11 @@ C’est un défaut d’app à part entière, qui dépasse ce lot.
 |---|---|---|---|
 | `einsatzleiter-fg-fahrer-fehlt` | 2 | FgProbleme | la ligne d'un probleme « Fahrer fehlt » et l'etat vide |
 
-### `src/modules/koordination/components/GfCockpit.jsx` — 1 ancre(s), 2 citation(s)
-
-| nom cité | cit. | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|
-| `chefin-bericht-lesen` **(nom fixé)** | 2 | GfCockpit / bloc Berichte | la carte d'un Bericht et sa ligne d'accuse de lecture |
-
 ### `src/modules/kraftstoff/components/KraftstoffLeitstand.jsx` — 1 ancre(s), 1 citation(s)
 
 | nom cité | cit. | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|
 | `kraftstoff-abweichungen` | 1 | Leitstand / Bericht | le bloc des ecarts Vorschlag vs gesendet, la ligne d'un conflit et l'etat « kein Konflikt » |
-
-### `src/modules/lohn/components/LohnabzuegeTab.jsx` — 1 ancre(s), 1 citation(s)
-
-| nom cité | cit. | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|
-| `lohn-abzuege-kraftstoff-decide` **(nom fixé)** | 1 | LohnabzuegeTab | la ligne d'une retenue carburant proposee, avec son etat bestaetigt / abgelehnt |
 
 ### `src/modules/lohn/components/NachweisTab.jsx` — 1 ancre(s), 1 citation(s)
 
