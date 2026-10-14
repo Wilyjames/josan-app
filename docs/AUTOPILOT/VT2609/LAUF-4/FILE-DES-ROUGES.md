@@ -253,3 +253,88 @@ que le retrait, comme le correctif de K7 (R4).
 Un rouge ne se ferme ici que sur une **mesure**, jamais sur une annonce : la commande, son
 **code de sortie nu**, la tête du commit où elle a été jouée. A2 remesure R1, R2, R3, R4 et
 R9 à chaque RENDU qu'elle vérifie, et R5, R6, R7 aux jalons avec la suite complète.
+
+---
+
+## Ajout du 15.10.2026, 00 h 45 — seconde fenêtre A2, socle `4f70dd84c`
+
+> **Deux fenêtres A2 écrivent sur `l4c-a2`.** Celle-ci a mesuré **K7 seul** et **la paire
+> K4 + K7**, que la première n'avait pas jugés. Rien de ce qui précède n'est réécrit :
+> la numérotation R1–R10 est celle de la première main, et cet ajout la suit.
+> **À la coordinatrice d'en arrêter une** (voir `TABLEAU/A2.md`).
+
+### R11 · `leser-anker.test.js:268` ⑯ — classe **I** — **K7** — OUVERT, NEUF
+
+**Il ne rougit que sur la PAIRE.** Vert sur le socle nu, vert avec `lauf4-k4-reprise`
+seule, vert avec `lauf4-k7-reprise` seule, **rouge dès que les deux sont fondues
+ensemble**. Ni K4 ni K7 ne pouvait le voir en jouant chez lui.
+
+L'essai est **neuf, apporté par K7** (absent du socle). Il pose une règle : *« une marque
+de retrait posée trop tôt est une dérive nommée, jamais une faute »*. Avec le Drehbuch de
+K4, l'instrument rend une **faute** :
+
+```
+AssertionError: objekt : « sans écran » déclaré alors que la plupart de ses citations
+tombent sur un écran réel (30 contre 7) — Anträge (7) ; Wochenplan (8) ;
+Leistungsnachweise (8) ; Unterkunft (7): expected [ Array(1) ] to deeply equal []
+ ❯ src/__tests__/lauf4/leser-anker.test.js:268
+```
+
+Deux règles de `leser-anker.mjs` se contredisent sur `objekt` une fois le retrait posé :
+l'une veut une dérive, l'autre déclare une faute parce que les citations restantes
+tombent majoritairement sur un écran réel.
+
+**L'écart est mesuré, et il vaut exactement 7 citations.** L'instrument de K7 compte
+`objekt | Unterkunft` à **7** ; le Drehbuch de K4 en garde **14**, répartis ainsi (compté
+fiche par fiche sur `lauf4-k4-reprise`) :
+
+- **7** — « Unterkunft › Verträge & Zahlungen (**aucun bouton n'appelle cette porte**) »
+- **7** — « Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen (porte interne…) »
+
+Ce sont **les 7 premières** que K4 a lui-même inscrites comme dues
+(`TABLEAU/K4.md`, reprise, point 1 : « les 37 gardées deviendraient alors **30** »).
+**30 est exactement ce que l'instrument de K7 mesure.** Les deux lots parlent du même
+objet et ne sont pas encore d'accord.
+
+K4 ne les a pas prises par **décision motivée et mesurée**, écrite dans son code
+(`kontrollen.mjs:500-519`) : la phrase « aucun bouton » se lit **sur l'adresse retenue,
+pas sur la prose entière**, parce que l'élargissement « retirait 14 lectures vraies —
+mesuré, puis retiré ». Le même commentaire pose l'arbitrage : « **c'est K7 qui tranche en
+cas d'écart** ».
+
+**Correction attendue** : K7 tranche les 7 citations (les siennes ou celles de K4), puis
+l'instrument cesse de rendre une faute là où ⑯ veut une dérive. L'application au Drehbuch
+revient ensuite à K4. **A2 ne tranche pas.**
+
+### Ce que la seconde fenêtre mesure en plus
+
+- **R4 se ferme par la paire, mécaniquement.** `--lots kontrolle --pruefen` : **1** avec
+  K4 seule, **0** avec K7 seule, **0** avec les deux. Les trois `--pruefen` de la paire
+  sont **0 / 0 / 0**. La décision ③ du §1 (« les deux dans le MÊME train ») est vérifiée,
+  pas seulement supposée.
+- **R10 confirmé indépendamment** : `ecran-schirmnamen.test.js:149` est vert au socle nu
+  (27 essais, code 0) et rouge **dès K4 seule**. La catégorie `section-du-menu` est
+  **entièrement vidée** par le retrait ; l'ensemble figé en attend encore deux.
+- **Les conflits de `lauf4-k7-reprise` ne coûtent rien.** Ses trois tables
+  `ANKER-LECTEUR-{K7,KONTROLLE,V3}-TABLE.json` entrent en conflit, mais la **seule**
+  différence entre sa version et celle que la chaîne refabrique est le champ
+  `erzeugtAm` : même taille à l'octet, mêmes clefs, même contenu. `checkout --ours` puis
+  refabrication ne perd rien. `ANKER-APP-A-POSER.md` refabriqué est **identique**.
+- **Une réserve rendue à K4, non bloquante** : son compteur `ohneSchirmLesen` affiche
+  **240** là où le retrait réellement présent dans les fichiers est de **243**. Le contenu
+  posé est juste ; c'est le compteur de l'instrument qui ne dit pas tout le retrait.
+
+### Une note sur la table des classes, portée au test
+
+Les cinq classes de cette file suivent le **LANCEMENT §2** (C = bruit d'instrument).
+L'instrument qui juge les gestes, `scripts/v10/lauf4/vergleich.mjs:47-55` (`KLASSEN`),
+emploie les mêmes lettres autrement : **C y est « le serveur »** (refusé au banc et
+accepté par la base, ou l'inverse), et le bruit d'instrument y relève de **I**
+(« l'outil : la recette n'a pas pu lire, cause nommée »). `KLASSEN` porte en outre une
+classe **K** (« le contrôle seul : l'issue et les valeurs sont conformes à l'oracle, et
+SEUL un contrôle du Gate Sweep tombe ») que ni le §2 ni cette file ne nomment.
+
+Les deux lectures ne désignent donc pas le même ensemble de gestes. **A2 ne tranche pas** :
+elle signale que le jour où les classes du bilan seront comptées avec celles de cette
+file, les deux nomenclatures devront être réconciliées, sous peine d'un chiffre qui ne
+veut rien dire.
