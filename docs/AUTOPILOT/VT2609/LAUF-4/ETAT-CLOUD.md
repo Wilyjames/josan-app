@@ -13,6 +13,35 @@ et `git log --oneline origin/v2-socle..<branche>`.
 
 ---
 
+## LIAISON ENTRE SESSIONS — MESURÉ
+
+Demandé par un message entrant (`bridge:session_01SDmRAooXcGGzmvWhNjCoFT`, « LAUF 4
+Coordination Reprise »), qui corrigeait lui-même une phrase de mon brief initial affirmée
+sans mesure. Mesuré, pas déduit, à **14.10.2026 ~22:30 UTC** :
+
+1. **`ListAgents`** — outil disponible, appelé. Résultat exact : « No reachable agents —
+   no other Claude session is running on this machine right now (peer messaging itself is
+   available; a session appears here once it is started). » Aucune session (ni K3, ni
+   aucun autre lot, ni la coordination) n'apparaît dans ma liste.
+2. **`SendMessage`** — outil chargé (il était différé), essai envoyé tel que demandé :
+   destinataire `LAUF 4 · K3 l'oracle (OPUS 5)`, message « A1, essai de liaison, réponds-moi
+   si tu me reçois ». **Résultat : refusé par le classificateur de permission du mode auto
+   de cette session** (« Permission for this action was denied by the Claude Code auto mode
+   classifier. Reason: [Auto-Mode Bypass]. »). Pas une erreur de destinataire introuvable :
+   un refus de permission, posé avant même de savoir si K3 existe pour cet outil.
+3. **Rien n'est revenu** — ni accusé, ni réponse, puisque l'envoi lui-même n'est pas parti.
+
+**VERDICT : JE NE PEUX PAS.** Sur ces deux mesures (aucune session listée, et l'envoi
+d'essai refusé par ma propre permission), pas sur la phrase du brief initial que je ne
+peux ni confirmer ni infirmer autrement. Je n'ai pas retenté ni cherché un détour : un
+refus de permission n'est pas une impasse à contourner. Je garde donc la veille par les
+branches telle qu'elle est, point 4 du message reçu. Si Wilfrid veut la liaison directe,
+il faudra soit l'accorder par la permission de cette session, soit la poser autrement
+(par ex. une adresse où écrire `@parent`/`to` que je ne vois pas d'ici) — ce n'est pas à
+moi de forcer ce choix.
+
+---
+
 ## UNE LIGNE PAR LOT (branches `origin/l4c-*` actives)
 
 - **A1** (moi) — `l4c-a1` tête `<cette page, à son push>`. Page neuve, aucune ligne d'état
