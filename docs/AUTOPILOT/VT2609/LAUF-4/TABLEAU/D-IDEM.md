@@ -13,7 +13,7 @@ Branche : `l4c-didem`, partie de `origin/v2-socle` = `4f70dd84c` (train 74),
 
 ## LA LIGNE D'ÉTAT
 
-**BANCS ROUGES POSÉS <tête> 1/13** — ① `kfzKostenSpeichern` posé, rouge, 600 € mesurés.
+**BANCS ROUGES POSÉS <tête> 3/13** — ① ② ③ posés, rouges.
 
 ---
 
@@ -51,8 +51,8 @@ ce que ces bancs contredisent.
 | # | porte | garde inerte, `fichier:ligne` | ce que le second geste double | banc |
 |---|---|---|---|---|
 | ① | `fuhrparkRepository.kfzKostenSpeichern` | `src/modules/fuhrpark/repository.js:686` | **2 lignes de coût, 600 € au lieu de 300 €** 💰 | `didem-01-kfzkosten-300-devient-600` ROUGE |
-| ② | `koordinationRepository.berichtSpeichern` | `src/modules/koordination/repository.js:1090` | 2 rapports au lieu d'un | — |
-| ③ | `koordinationRepository.zielSpeichern` | `src/modules/koordination/repository.js:795` | 2 objectifs au lieu d'un | — |
+| ② | `koordinationRepository.berichtSpeichern` | `src/modules/koordination/repository.js:1090` | 2 rapports au lieu d'un | `didem-02-bericht-deux-rapports` ROUGE |
+| ③ | `koordinationRepository.zielSpeichern` | `src/modules/koordination/repository.js:795` | 2 objectifs au lieu d'un | `didem-03-ziel-deux-objectifs` ROUGE |
 | ④ | `rueckRepository.erfassen` | `src/modules/bestaetigung/repository.js:502` | 2 retours transcrits au lieu d'un | — |
 | ⑤ | `statistikRepository.eigeneKostenSpeichern` | `src/modules/statistik/repository.js:597` | **2 lignes, 500 € au lieu de 250 €** 💰 | — |
 | ⑥ | `verwaltungRepository.dokumentSpeichern` | `src/modules/verwaltung/repository.js:754` | 2 documents au dossier au lieu d'un | — |
