@@ -22,6 +22,10 @@ import { mappeVerwerfen } from "./lib/unterwegs-mappe.js";
 // 03.09.2026, R23 — la regle des motifs de refus a quitte ce composant pour
 // `lib/sessionMeldungen.js` : elle etait injouable ici (aucun DOM montable).
 import { anmeldeFehlerText } from "./lib/sessionMeldungen.js";
+// 14.10.2026 — LA MÉMOIRE DES REFUS DE DROIT SUIT LE COMPTE (voir plus bas,
+// « L'APPAREIL PARTAGÉ »). Module sans aucun import, comme ses sœurs : cet
+// écran l'emporte pour rien au démarrage.
+import { kontoMelden } from "./lib/recht-gedaechtnis.js";
 // S70 (05.09.2026) — la regle du veilleur de la PORTE D ENTREE vit dans son
 // module, sans import, pour la meme raison que ses soeurs : un banc doit la
 // lire sans DOM, sans React et sans Supabase.
@@ -107,6 +111,32 @@ function profilVergessen() {
 function netzDa() {
   try { return navigator.onLine; } catch { return undefined; }
 }
+
+// ============================================================
+//  14.10.2026 — L'APPAREIL PARTAGÉ : DEUX COMPTES, UN SEUL ONGLET.
+//
+//  Le client RETIENT les refus de droit du serveur (« Keine Berechtigung »,
+//  42501) pour ne pas les redemander à chaque geste : c'est la règle posée en
+//  urgence le 13.10, après huit refus en quelques minutes sur le compte d'un
+//  salarié. Ce souvenir vivait dans le module de la paie — donc aussi
+//  longtemps que la PAGE, et non aussi longtemps que la session.
+//
+//  CE QUE ÇA COÛTAIT. Un salarié se déconnecte, une Verwaltung se connecte
+//  dans le même onglet, sans rechargement : le drapeau du premier était
+//  encore levé, et la Verwaltung — qui a pourtant `mitarbeiter.write` — ne
+//  mettait plus à jour une seule ligne `mitarbeiter`. Rien n'était perdu (le
+//  bloc `app:stammdaten` part toujours, et c'est lui que les écrans lisent),
+//  mais les lignes vieillissaient en silence jusqu'au prochain rechargement.
+//
+//  LE COMPTE EST ANNONCÉ LÀ OÙ LA SESSION ARRIVE, et nulle part ailleurs : au
+//  premier `getSession()` et à chaque événement de la bibliothèque, dans le
+//  MÊME tour synchrone — donc toujours avant que `App` soit monté et qu'une
+//  première lecture des Stammdaten parte. La porte (`lib/recht-gedaechtnis.js`)
+//  ne vide la mémoire que sur une identité DIFFÉRENTE : le rafraîchissement du
+//  jeton, toutes les heures pour le même homme, ne lui fait rien, et un départ
+//  (compte nul) non plus.
+// ============================================================
+const kontoVonSitzung = (s) => (s && s.user && s.user.id) || null;
 
 
 const CSS = `
@@ -362,11 +392,18 @@ export default function AuthGate() {
     // on ne démonte pas l'app toutes les heures.
     supabase.auth.getSession().then(({ data }) => {
       setZustand(zustandBeiNeuerSitzung); setSession(data.session);
+      kontoMelden(kontoVonSitzung(data.session));        // 14.10 — l'appareil partagé
       if (data.session) sitzungWarDa.current = true;     // n°338
     });
     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
       setZustand(zustandBeiNeuerSitzung);
       setSession(s);
+      // 14.10 — l'appareil partagé. Dans le MÊME tour synchrone que
+      // l'événement : les deux lignes au-dessus ne font que programmer un
+      // rendu (React 18 diffère), donc rien n'a encore pu lire la mémoire des
+      // refus quand on l'ajuste ici. Et la règle de transition garde sa place
+      // de première instruction, que le banc n°165 ⑫ exige voisine de l'appel.
+      kontoMelden(kontoVonSitzung(s));
       if (s) sitzungWarDa.current = true;                // n°338
       if (event === "PASSWORD_RECOVERY") setRecovery(true);
       // n°338 — le seul endroit où l'on sait DIRE pourquoi le formulaire

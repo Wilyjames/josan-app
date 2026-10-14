@@ -40,6 +40,10 @@ const ANCRES_PANNEAUX = new Set([
 const EXECUTION = /(^|[.\-])(ja|nein|ausfuehren|senden|speichern|anlegen|loeschen|bestaetigen|abrechnen|melden|freigeben|buchen|absenden|starten|uebertragen|zuordnen|erfassen|abschliessen)($|[.\-])/i;
 /** Les écrans qui écrivent au montage, sans aucun clic. */
 const ECRIT_AU_MONTAGE = new Set(["kontrolle-vorbereiten"]);
+/** Le contrat de la preuve d ecran prend effet a sa PUBLICATION, pas avant :
+ *  un dossier plus ancien ne se condamne pas pour un champ qui n existait pas.
+ *  Publie le 13.10 ; en vigueur pour les courses du 14.10 et apres. */
+const CONTRAT_EN_VIGUEUR_LE = "2026-10-14";
 const FORMES = new Set(["OUVERT_PAR_LE_PAS", "OUVERT_PAR_NAVIGATION", "OUVERTE_A_L_ARRIVEE"]);
 
 // ============================================================
@@ -155,6 +159,30 @@ export function juger(donnees, registreBrut, herkunftInjecte = null) {
     if (!p.hash_joue && !((donnees.porte_3 || {}).hash_joue)) dit("NON_VERIFIABLE", "(la passe)", "HASH_JOUE_ABSENT", "la passe ne nomme pas le hash JOUE, seulement son socle de reference", "nommer les deux : « socle X, joue Y » — un socle ne dit pas ce qui a ete mesure si la fenetre a commite par-dessus");
   }
 
+  // ---- MOURIR DE MÉMOIRE N'EST PAS ÉCHOUER ----
+  //
+  // Les deux rendent un non-vert ; l'une accuse le CODE, l'autre la MACHINE. Un
+  // juge qui ne les distingue pas CONDAMNE UNE MACHINE. Le guichet vient de
+  // constater que sa passe précédente « était morte en MÉMOIRE, pas en CODE »,
+  // d'où son `maxWorkers=1` — et un `maxWorkers` à 1 dit déjà qu'on se
+  // protégeait.
+  //
+  // Une interruption ne RÉTRO-INVALIDE PAS ce qui est déjà prouvé : les lignes
+  // mesurées avant l'arrêt restent valables, et le juge le dit pour que
+  // personne ne les rejoue.
+  const c = donnees.porte_3 || {};
+  if (c.interrompu) {
+    dit("NON_VERIFIABLE", "(la passe)", "COURSE_INTERROMPUE",
+      `la course n est pas allee au bout : cause « ${c.interrompu_cause || "non dite"} »` + (c.ram_libre_mo != null ? `, ${c.ram_libre_mo} Mo libres au moment de l arret` : "") + (c.workers != null ? `, maxWorkers=${c.workers}` : ""),
+      (c.interrompu_cause === "memoire" ? "ce n est PAS un echec du code : c est la machine. Rejouer quand la RAM revient, et ne rien conclure du non-vert." : "nommer la cause si elle manque") + " Les lignes deja mesurees avant l arret RESTENT valables : une interruption ne retro-invalide pas une preuve.");
+  } else if (c.attendues != null && dejaMesurees.length < c.attendues) {
+    // Une course qui s arrete SANS LE DIRE : on ne devine pas, on nomme un
+    // inconnu. Un manque n est pas un echec.
+    dit("NON_VERIFIABLE", "(la passe)", "COMPTE_INCOMPLET_SANS_CAUSE",
+      `${dejaMesurees.length} lignes mesurees pour ${c.attendues} attendues, et la passe ne dit pas qu elle a ete interrompue`,
+      "soit la course s est arretee sans le dire — alors poser `interrompu` et sa cause —, soit les lignes manquantes ont ete sautees pour une raison qui doit se nommer. C est un INCONNU, pas un echec.");
+  }
+
   // ---- LIGNE PAR LIGNE ----
   let mesurees = 0, parForme = {};
   for (const s of donnees.schirme || []) {
@@ -226,12 +254,44 @@ export function juger(donnees, registreBrut, herkunftInjecte = null) {
     }
 
     mesurees += 1;
+    // CE QUI A AGI SUR LE VERDICT DOIT ETRE LISIBLE DANS LE VERDICT.
+    //
+    // `aufruf.modus` est le champ qui a permis de DISCULPER UNE PORTE SANS
+    // DEVINER : un faux refus venait de l ADAPTATEUR et non du DROIT, reconnu a
+    // la seule signature `modus: "objet"`. Sans lui, un refus est illisible —
+    // on ne sait pas si la porte a refuse, ou si c est la FACON de l appeler
+    // qui l a ete. Le juge ne peut pas inventer cette distinction, donc il ne
+    // l invente pas : il la reclame, et n accuse aucune porte en attendant.
     // DEUX FORMES DE DOSSIER, et un juge qui n en connaît qu'une condamne
     // l'autre. `preuve[]` est celui que mon vérificateur écrit ; `beweis{}` est
     // celui que la fenêtre des lectures a écrit pour ses cinq, et il porte tout
     // ce qu'il faut — forme, ancre trouvée, pas, arbre joué, socle, rapport, et
     // une phrase sur le monde. Les deux sont recevables.
     const b = o.beweis && typeof o.beweis === "object" ? o.beweis : null;
+    // CE QUI A AGI SUR LE VERDICT DOIT ETRE LISIBLE DANS LE VERDICT.
+    //
+    // `aufruf.modus` est le champ qui a permis de DISCULPER UNE PORTE SANS
+    // DEVINER : un faux refus venait de l ADAPTATEUR et non du DROIT, reconnu a
+    // la seule signature `modus: "objet"`. Sans lui, un refus est illisible —
+    // porte, ou facon de l appeler ? Le juge ne peut pas inventer cette
+    // distinction, donc il ne l invente pas : il la reclame, et n accuse aucune
+    // porte en attendant. C est la regle du herkunft de K2 etendue a l appel.
+    // ET UN CONTRAT NE VAUT PAS POUR LE PASSE. En exigeant `aufruf.modus` j ai
+    // rendu NON_VERIFIABLES les CINQ preuves du train 4 — ecrites avant que ce
+    // champ existe, par une fenetre a qui personne ne l avait demande. C est
+    // exactement la faute que je reproche aux autres : condamner un dossier
+    // pour une forme qu il ne pouvait pas deviner. Un contrat prend effet a sa
+    // PUBLICATION, et le juge le dit au lieu de retro-invalider.
+    const appel = o.aufruf || (b && b.aufruf);
+    if (!appel || !appel.modus) {
+      const quand = (b && b.quand) || (donnees.porte_3 || {}).verifie_le || null;
+      const avant = quand ? quand < CONTRAT_EN_VIGUEUR_LE : false;
+      dit(avant ? "INFO" : "NON_VERIFIABLE", s.id, avant ? "APPEL_NON_DIT_AVANT_LE_CONTRAT" : "APPEL_NON_DIT",
+        `le dossier ne dit pas COMMENT la porte a ete appelee (aufruf.modus)` + (avant ? `, mais il est date du ${quand}, avant l entree en vigueur du contrat (${CONTRAT_EN_VIGUEUR_LE})` : ""),
+        avant
+          ? "rien a corriger et rien a rejouer : un contrat prend effet a sa publication. Le champ est exige pour les courses SUIVANTES."
+          : "sans ce champ, un refus ne se lit pas : porte ou appel ? Le juge n accuse donc aucune porte.");
+    }
     const forme = o.forme || (b && b.forme) || null;
     parForme[forme || "(sans forme)"] = (parForme[forme || "(sans forme)"] || 0) + 1;
     if (!FORMES.has(forme)) {
@@ -316,7 +376,7 @@ function controle() {
   const provenanceOk = { serveur_lance_comment: "Vite par URL dans l arbre", entree_servie: "index-X.js", identite_ok: true, zero_fiable: true, hash_joue: "abc1234", marqueurs_releves_avant_la_mesure: { vus: ["josan:x"], sur: 7 } };
   const ligne = (id, o) => ({ id, ouverture: o });
   const cas = [
-    { nom: "une ligne JUSTE (ouverte par le pas)", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["bon.panneau"], pas: [{ anker: "bon.tor", fait: true }] }] })] }, veut: (r) => !r.constats.some((c) => c.gravite === "DIVERGENT" || c.gravite === "NON_VERIFIABLE"), attendu: "AUCUN constat grave" },
+    { nom: "une ligne JUSTE (ouverte par le pas)", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, aufruf: { modus: "objet" }, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["bon.panneau"], pas: [{ anker: "bon.tor", fait: true }] }] })] }, veut: (r) => !r.constats.some((c) => c.gravite === "DIVERGENT" || c.gravite === "NON_VERIFIABLE"), attendu: "AUCUN constat grave" },
     { nom: "une preuve qui n est PAS au registre", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["un-mot-de-l-id"], pas: [{ anker: "bon.tor", fait: true }] }] })] }, veut: (r) => r.constats.some((c) => c.code === "PREUVE_HORS_REGISTRE"), attendu: "PREUVE_HORS_REGISTRE" },
     { nom: "un bouton d EXECUTION clique", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["bon.panneau"], pas: [{ anker: "assistent.befehl.ja", fait: true }] }] })] }, veut: (r) => r.constats.some((c) => c.code === "VERBE_EXECUTION_CLIQUE"), attendu: "VERBE_EXECUTION_CLIQUE" },
     { nom: "une ancre-PANNEAU cliquee", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["bon.panneau"], pas: [{ anker: "plan.import-vorschau", fait: true }] }] })] }, veut: (r) => r.constats.some((c) => c.code === "ANCRE_PANNEAU_CLIQUEE"), attendu: "ANCRE_PANNEAU_CLIQUEE" },
@@ -336,6 +396,12 @@ function controle() {
     // LE CAS DE L ARTEFACT PERIME : le constat doit envoyer REGENERER, pas
     // relire le code. « Le generateur est a jour, sa sortie non. »
     { nom: "une ancre hors registre, SORTIE PERIMEE", herkunft: { richter: "p5-juger-les-mesures.mjs:deadbeef", tete_du_juge: "deadbeef", registre: { dernier_commit: "0000001", genere_le: "2026-09-30", sortie_perimee: true, ce_que_cela_veut_dire: "x" }, lequel_a_bouge: "x" }, d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["bon.panneau"], pas: [{ anker: "une-ancre-hors-registre", fait: true }] }] })] }, veut: (r) => r.constats.some((c) => c.code === "ANCRE_HORS_REGISTRE" && /regenerer/i.test(c.quefaire) && /0000001/.test(c.quoi)), attendu: "ANCRE_HORS_REGISTRE qui dit REGENERER, et qui cite la tete du registre" },
+    // MOURIR DE MEMOIRE N EST PAS ECHOUER : non verifiable, jamais divergent,
+    // et les lignes deja prouvees restent valables.
+    { nom: "une course morte en MEMOIRE", d: { porte_3: { paquet_servi: provenanceOk, interrompu: true, interrompu_cause: "memoire", ram_libre_mo: 230, workers: 1 }, schirme: [] }, veut: (r) => r.constats.some((c) => c.code === "COURSE_INTERROMPUE" && c.gravite === "NON_VERIFIABLE" && /pas un echec du code/i.test(c.quefaire) && /RESTENT valables/i.test(c.quefaire)) && !r.constats.some((c) => c.gravite === "DIVERGENT"), attendu: "COURSE_INTERROMPUE en NON_VERIFIABLE, jamais DIVERGENT" },
+    { nom: "une course courte qui ne dit PAS pourquoi", d: { porte_3: { paquet_servi: provenanceOk, attendues: 42 }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, aufruf: { modus: "objet" }, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["bon.panneau"], pas: [{ anker: "bon.tor", fait: true }] }] })] }, veut: (r) => r.constats.some((c) => c.code === "COMPTE_INCOMPLET_SANS_CAUSE" && /INCONNU/i.test(c.quefaire)), attendu: "COMPTE_INCOMPLET_SANS_CAUSE : un inconnu, pas un echec" },
+    // L APPEL NON DIT : le juge reclame et n accuse pas.
+    { nom: "une ligne prouvee qui ne dit pas COMMENT elle a appele", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["bon.panneau"], pas: [{ anker: "bon.tor", fait: true }] }] })] }, veut: (r) => r.constats.some((c) => c.code === "APPEL_NON_DIT" && c.gravite === "NON_VERIFIABLE"), attendu: "APPEL_NON_DIT en NON_VERIFIABLE" },
     { nom: "une ligne JAMAIS jouee", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: false })] }, veut: (r) => r.constats.some((c) => c.code === "PAS_ENCORE_MESUREE" && c.gravite === "INFO") && !r.constats.some((c) => c.code === "ECHEC_SANS_CAUSE"), attendu: "PAS_ENCORE_MESUREE en INFO, et surtout PAS un echec" },
     { nom: "une ABSTENTION nommee (porte qui n est pas un clic)", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: false, porte_non_mecanisable: { quoi: "cet ecran s ouvre par une TOUCHE" } })] }, veut: (r) => r.constats.some((c) => c.code === "ABSTENTION_NOMMEE" && c.gravite === "INFO") && !r.constats.some((c) => c.gravite === "NON_VERIFIABLE" && c.id === "bon-ecran"), attendu: "ABSTENTION_NOMMEE en INFO" },
     { nom: "un echec SANS cause, mais JOUE", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: false, preuve: [{ forme: "RIEN", pas: [] }] })] }, veut: (r) => r.constats.some((c) => c.code === "ECHEC_SANS_CAUSE"), attendu: "ECHEC_SANS_CAUSE" },

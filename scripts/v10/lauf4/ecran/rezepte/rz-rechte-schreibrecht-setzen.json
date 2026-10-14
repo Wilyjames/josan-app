@@ -1,0 +1,12 @@
+{
+  "familie": "rz-rechte-schreibrecht-setzen",
+  "schirm": "stamm",
+  "braucht": ["zelle"],
+  "toren": ["rechte.schreibrechtSetzen"],
+  "schritte": [
+    { "geh": "stamm" },
+    { "warte": "stammdaten.schreibrechte" },
+    { "klick": "[data-anker=\"${eingabe.zelle}\"]" }
+  ],
+  "anmerkung": "src/legacy/App.jsx:18942 (<Sec anker=\"stammdaten.schreibrechte\">, rendue seulement si darfRegelnAendern) ; :18960 chaque case porte data-anker={\"schreibrecht.\"+b+\".\"+r} (onChange -> rechtUmschalten(b,r,e.target.checked)) — exactement eingabe.zelle du geste (bereich.rolle). Un clic suffit dans les deux sens : la case part toujours de l'état opposé à `an` (vu dans eingabe.vorher), donc le même clic la coche ou la décoche."
+}
