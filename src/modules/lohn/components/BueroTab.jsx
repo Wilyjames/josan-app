@@ -635,7 +635,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                                   {tt("Grund (Pflicht)")}
                                   <textarea className="inp ta" rows={3} value={aufhebenGrund}
                                     onChange={(ev) => setAufhebenGrund(ev.target.value)} /></label>
-                                <button className="btn-mini" disabled={!aufhebenGrund.trim()} onClick={async () => {
+                                <button className="btn-mini" data-anker="lohn.buero.pruefung-aufheben" data-buero-key={e.id} disabled={!aufhebenGrund.trim()} onClick={async () => {
                                   try {
                                     await bueroRepository.pruefungAufheben(e.id, aufhebenGrund, wer, drole || null, schreibRechte);
                                     setAufhebenFuer(null); setAufhebenGrund("");
@@ -646,7 +646,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                               </span>)}
                         </>
                       : darfBuchen && !geschlossen
-                        ? <button className="btn-mini" onClick={async () => {
+                        ? <button className="btn-mini" data-anker="lohn.buero.pruefen" data-buero-key={e.id} onClick={async () => {
                             try { await bueroRepository.pruefen(e.id, wer); toast && toast(tt("Validiert ✓")); }
                             catch (err) { toast && toast(err.message, "err"); }
                           }}>{tt("Validieren")}</button>
@@ -667,7 +667,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                           setKorrForm({ datum: e.datum, von: e.von || "", bis: e.bis || "",
                             stunden: e.stunden, notiz: e.notiz || "" }); }}>
                         ✎ {tt("Korrigieren")}</button>
-                      <button className="edp-del" onClick={async () => {
+                      <button className="edp-del" data-anker="lohn.buero.loeschen" data-buero-key={e.id} onClick={async () => {
                         const a = await frage({ gefahr: true,
                           titel: tt("Büro-Stunden in den Papierkorb legen?"),
                           text: `${berlinDatum(e.datum)} · ${fh(e.stunden)} h${m ? " · " + m.name : ""}`,
@@ -714,7 +714,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                             <textarea className="inp ta" rows={3} value={korrGrund}
                               onChange={(ev) => setKorrGrund(ev.target.value)} /></label>
                           <div className="fakt">
-                            <button className="btn-mini" disabled={!korrGrund.trim()}
+                            <button className="btn-mini" data-anker="lohn.buero.bearbeiten" data-buero-key={e.id} disabled={!korrGrund.trim()}
                               title={korrGrund.trim() ? "" : tt("Grund ist Pflicht")}
                               onClick={async () => {
                                 try {
@@ -756,7 +756,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                     {e.deletedAt ? ` · ${berlinZeit(e.deletedAt)}` : ""}</span>
                   <span className="grow" />
                   {darfBuchen && !geschlossen &&
-                    <button className="btn-mini" onClick={async () => {
+                    <button className="btn-mini" data-anker="lohn.buero.wiederherstellen" data-buero-key={e.id} onClick={async () => {
                       try { await bueroRepository.wiederherstellen(e.id, wer, drole || null, schreibRechte);
                         toast && toast(tt("Wiederhergestellt")); }
                       catch (err) { toast && toast(err.message, "err"); }
