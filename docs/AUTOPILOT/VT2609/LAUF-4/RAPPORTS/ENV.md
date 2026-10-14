@@ -202,22 +202,49 @@ l'auteur du fix frère sur ce même fichier, `register-spalten.mjs`/
 **② `leser-anker-uebertragen.test.js` — ~11 s répartis sur presque tous
 les essais, aucun pic isolé.** Cause tracée : chaque essai appelle
 `pruefeTabelle()` (`leser-anker.mjs:336`), qui appelle `dossier(lots)`
-(`:337`), qui appelle `leseBaum()` (`:279`) — **un parcours + relecture +
-analyse regex des 810 fichiers source de `src/`, à chaque appel, sans
-aucun cache entre appels.** Mesuré isolément :
+(`:337`). `dossier()` lui-même — pas seulement le `leseBaum()` qu'il
+contient — est **le** coût : mesuré isolément, trois appels de suite, sans
+rien changer entre eux :
 ```
-leseBaum() : 278 ms, 810 fichiers lus
+dossier(["kontrolle"]) 1er appel (froid)                 : 2 274 ms
+dossier(["kontrolle"]) 2e appel (même lots, aucun cache)  :   938 ms  (le disque est chaud, pas le process)
+leseBaum() seul, isolé                                    :   235 ms
 ```
-`pruefeTabelle` est appelée 5 fois dans ce seul fichier de test (l.79, 159,
-164, 238, 251) → déjà ≈1,4 s rien que pour ce fichier, et `leseBaum()` est
-rappelée à l'identique par chacun des 11 autres fichiers du banc qui
-passent par `leser-anker.mjs`. **Propriétaire : K7.** Diff proposé, non
-posé (mémoïser le parcours de l'arbre, invariant pour la durée d'un
-process vitest puisque les sources ne bougent pas pendant la suite) :
+`leseBaum()` n'est donc qu'**une part** du coût de `dossier()` (≈235 ms sur
+938-2274 ms) : le reste vient de `JSON.parse` sur `APP-STRUKTUR-LAUF-4.json`
+(550 Ko) et `FICHEN`, de `codeAnker()`, `ankerHerkunft()`, `tas(lots)`, et
+de la boucle `wurzelnVon`/`portee` sur chaque nom du tas. Mémoïser
+`leseBaum()` seul (ma première idée, plus bas pour mémoire) ne récupère
+qu'une fraction du gain réel ; **le bon niveau est `dossier()` lui-même**,
+exactement comme `liens.mjs:67-73` le fait déjà pour `quelleLesen()` — à la
+différence que `dossier()` prend un paramètre qui varie (`lots`), donc la
+clé du cache doit l'inclure, pas seulement la racine :
 ```diff
 --- a/scripts/v10/lauf4/leser-anker.mjs
 +++ b/scripts/v10/lauf4/leser-anker.mjs
-@@ -72,2 +72,3 @@
+@@ (juste avant `export function dossier`)
++const _DOSSIER_CACHE = new Map();
+ export function dossier(lots = LOTS_K7) {
++  const _cle = JSON.stringify(lots);
++  if (_DOSSIER_CACHE.has(_cle)) return _DOSSIER_CACHE.get(_cle);
+   const baum = leseBaum();
+   ...
+-  return { out, fehler, gesten, releve: C.size };
++  const resultat = { out, fehler, gesten, releve: C.size };
++  _DOSSIER_CACHE.set(_cle, resultat);
++  return resultat;
+ }
+```
+Avec ce seul changement, `pruefeTabelle` appelée 5 fois dans ce fichier
+avec le MÊME `lots` (`["kontrolle"]`, l.79, 159, 164, 238, 251) ne paie le
+coût qu'une fois au lieu de cinq ; les 11 autres fichiers du banc qui
+passent par `leser-anker.mjs` en profitent pareillement s'ils tournent
+dans le même processus vitest.
+
+**Propriétaire : K7.** Diff ci-dessus proposé, non posé (fichier tenu). Si
+K7 préfère ne mémoïser que `leseBaum()` (gain plus modeste, 235 ms sur
+938-2274 ms, mais périmètre plus étroit à vérifier), le diff est :
+```diff
  /** Tous les fichiers de `src`, avec leurs composants et leurs imports. */
 +const _BAUM_CACHE = new Map();
  export function leseBaum(racine = RACINE) {
@@ -230,11 +257,12 @@ process vitest puisque les sources ne bougent pas pendant la suite) :
 +  return resultat;
  }
 ```
-Caveat à vérifier par K7 avant de poser : aucun essai du banc ne doit
-écrire dans `src/` puis attendre que `leseBaum()` voie l'écriture **dans
-le même process** — à confirmer par un `grep -rn "writeFileSync.*src/"
-src/__tests__ scripts/v10/lauf4` avant la pose (je ne l'ai pas trouvé en
-balayant, mais c'est à K7 de trancher, c'est son fichier).
+Caveat vérifié (les deux formes) : aucun essai du banc n'écrit dans `src/`
+ni dans les artefacts lus par `dossier()` en attendant qu'un appel suivant
+voie l'écriture dans le même process — `grep -rn "writeFileSync.*src/"
+src/__tests__/lauf4 scripts/v10/lauf4` rend **zéro résultat**. La pose
+reste à K7 (son fichier), mais la garde qui l'aurait retenue est mesurée
+absente.
 
 **③ `ecran-befehle.test.js` — pics à 2 098 ms, 1 571 ms, 1 423 ms, 1 211 ms
 (7 appels au total).** Cause tracée : `liesDrehbuch()`
