@@ -16,15 +16,24 @@
 //  La mesure va jusqu'à la PAIE : ce banc relit les heures de bureau du mois
 //  par le lecteur du monde, et compte combien d'heures le second clic ajoute.
 //
-//  ② LA CLOCHE DE LA CONFIRMATION, SANS IDENTITÉ. `bestaetigungRepository.antwort`
-//  (src/modules/bestaetigung/repository.js:315-317) envoie
-//  `zuweisungStatusNotif` à CHAQUE appel, sans condition sur le statut déjà
-//  posé ; et cet avis-là ne porte pas d'`id`
-//  (src/modules/notifications/ereignisse.js:328-338), quand son voisin de
-//  douze lignes plus bas, `schichtZuweisungNotif` (l.341-353), en frappe un
-//  stable par `schichtZuweisungId`. L'ÉTAT, lui, ne double pas : la semaine
-//  se réécrit à l'identique. C'est la cloche de l'Einsatzleitung qui prend
-//  une seconde ligne, mot pour mot la même.
+//  ② LA CLOCHE DE LA CONFIRMATION — FERMÉE LE 14.10.2026 (constat M4 ⑧).
+//  `bestaetigungRepository.antwort` (src/modules/bestaetigung/repository.js:315-317)
+//  envoyait `zuweisungStatusNotif` à CHAQUE appel, et cet avis-là ne portait
+//  pas d'`id` — quand son voisin `schichtZuweisungNotif` en frappe un stable
+//  par `schichtZuweisungId`. L'ÉTAT ne doublait pas : la semaine se réécrit à
+//  l'identique. C'était la cloche de l'Einsatzleitung qui prenait une seconde
+//  ligne, mot pour mot la même.
+//
+//  CE QUI L'A FERMÉE : `zuweisungStatusId(name, tag, schichtKey, status)`
+//  (notifications/ereignisse.js), l'idiome de la voisine, qui arme la règle
+//  que la maison tenait déjà depuis le 08.08 — « réémettre à l'identique
+//  n'est pas émettre ». Le rejeu unique de K2 comptait 163 DOUBLE CLICK et
+//  163 IDEMPOTENCE sur cette seule porte, avec pour seul écart
+//  `<meldungen> : n → n+1` ; ce banc les rejoue et les lit VERTS.
+//  La règle de la voisine est gardée entière : un geste qui ne NOMME PAS sa
+//  Schicht n'invente aucune clef, et son avis garde son identifiant libre.
+//  Le banc neuf qui porte la correction, ses témoins contraires et ce qu'elle
+//  ne doit pas emporter : `befunde-08-die-glocke-der-antwort-ohne-identitaet`.
 //
 //  Ce banc ne corrige rien et n'attend rien d'autre que ce qui est : chaque
 //  cas est VERT quand la mesure confirme le doublon, et il tombe le jour où
@@ -118,7 +127,7 @@ describe("LAUF 4 · constat ① · deux saisies du même Bürotag font deux jour
 // ------------------------------------------------------------
 //  ② La cloche de la confirmation, sans identité
 // ------------------------------------------------------------
-describe("LAUF 4 · constat ② · la confirmation rejouée sonne deux fois", () => {
+describe("LAUF 4 · constat ② (FERMÉ) · la confirmation rejouée ne sonne plus deux fois", () => {
   let z = null;
 
   beforeAll(async () => {
@@ -139,44 +148,59 @@ describe("LAUF 4 · constat ② · la confirmation rejouée sonne deux fois", ()
     z = r.zeilen[0];
   }, 300000);
 
-  it("① l'avis de la RÉPONSE ne porte pas d'identité, celui de l'ASSIGNATION en porte une", () => {
+  it("① l'avis de la RÉPONSE porte désormais une identité, comme celui de l'ASSIGNATION", () => {
     const antwort = zuweisungStatusNotif({ name: "Jonas Weber", status: "bestaetigt",
-      baustelle: "VT2609-B05 Darmstadt", tag: "23.11-29.11.2026", ziel: { bi: 0, tag: 3 } });
-    expect(antwort.id).toBeUndefined();
+      baustelle: "VT2609-B05 Darmstadt", tag: "23.11-29.11.2026", schichtKey: "b0:t3:0",
+      ziel: { bi: 0, tag: 3 } });
+    expect(typeof antwort.id).toBe("string");
+    // CE QUE CELA REMPLACE : `undefined`. Et la règle de la voisine tient
+    // entière — sans schichtKey, aucune clef n'est inventée.
+    expect(zuweisungStatusNotif({ name: "Jonas Weber", status: "bestaetigt",
+      baustelle: "VT2609-B05 Darmstadt", tag: "23.11-29.11.2026" }).id).toBeUndefined();
     const zuweisung = schichtZuweisungNotif("m01", "VT2609-B05 Darmstadt", { weekTag: "23.11-29.11.2026", block: 0, tag: 3 });
     expect(typeof zuweisung.id).toBe("string");
     expect(zuweisung.id.length).toBeGreaterThan(0);
   });
 
-  it("② MESURE : le double clic et le rejeu ajoutent chacun un avis, et rien d'autre", () => {
+  it("② MESURE : le double clic et le rejeu n'ajoutent plus rien — les deux contrôles sont VERTS", () => {
     expect(z.ergebnis.erhalten).toBe("ok");
     for (const nom of ["DOUBLE CLICK", "IDEMPOTENCE"]) {
       const k = kon(z, nom);
-      expect(k.verdict, nom).toBe("FAIL");
-      // L'écart est sur la cloche SEULE : aucune clef d'état ne bouge.
-      expect(k.mesure.abweichung, nom).toEqual(["<meldungen>"]);
-      expect(k.motif, nom).toMatch(/avis/);
+      // CE QUE CELA REMPLACE : FAIL, avec `abweichung: ["<meldungen>"]` — un
+      // avis de plus pour un clic de plus. Mesuré par la MÊME machinerie que
+      // le rejeu des 28 jours, sur le même geste.
+      expect(k.verdict, nom).toBe("PASS");
+      expect(k.mesure.abweichung, nom).toEqual([]);
     }
-    expect(z.verdict).toBe("FAIL");
   });
 
-  it("③ l'avis en trop est mot pour mot le même, et il va à la même cloche", async () => {
+  it("③ la réponse rejouée ne laisse qu'un avis — et un geste sans Schicht garde l'ancien comportement", async () => {
     await zustandSetzen(J0);
     const vor = await zustandNehmen();
     const { bestaetigungRepository } = await import("../../modules/bestaetigung/repository.js");
     const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
     const ma = maVon("m01");
     setVerlaufAkteur({ name: ma.name, rolle: "mitarbeiter", drole: "mitarbeiter" });
-    const args = { name: ma.name, maId: ma.id, status: "bestaetigt",
+    const args = { name: ma.name, maId: ma.id, status: "bestaetigt", schichtKey: "b0:t3:0",
       baustelle: "VT2609-B05 Darmstadt", tag: "23.11-29.11.2026", ziel: { bi: 0, tag: 3 } };
     await bestaetigungRepository.antwort(args);
     await bestaetigungRepository.antwort(args);
-    const neu = neueMeldungen(vor, await zustandNehmen());
-    const avis = neu.filter((n) => n.typ === "zuweisung_status");
-    expect(avis).toHaveLength(2);
-    expect(avis[0].an).toBe(avis[1].an);
-    expect(avis[0].titel).toBe(avis[1].titel);
-    expect(avis[0].text).toBe(avis[1].text);
-    expect(avis[0].id).not.toBe(avis[1].id);
+    const avis = neueMeldungen(vor, await zustandNehmen()).filter((n) => n.typ === "zuweisung_status");
+    // CE QUE CELA REMPLACE : 2 avis, mot pour mot les mêmes, à la même cloche.
+    expect(avis).toHaveLength(1);
+    expect(avis[0].id).toBeTruthy();
+
+    // LE BORD QUE LA CORRECTION NE FRANCHIT PAS : un appel qui ne nomme pas
+    // sa Schicht n'a pas de clef, donc pas d'identité — l'avis garde le
+    // comportement d'avant, et c'est la règle que la voisine tient aussi.
+    await zustandSetzen(J0);
+    const vor2 = await zustandNehmen();
+    setVerlaufAkteur({ name: ma.name, rolle: "mitarbeiter", drole: "mitarbeiter" });
+    const sansSchicht = { ...args, schichtKey: undefined };
+    await bestaetigungRepository.antwort(sansSchicht);
+    await bestaetigungRepository.antwort(sansSchicht);
+    const libres = neueMeldungen(vor2, await zustandNehmen()).filter((n) => n.typ === "zuweisung_status");
+    expect(libres).toHaveLength(2);
+    expect(libres[0].id).not.toBe(libres[1].id);
   }, 300000);
 });

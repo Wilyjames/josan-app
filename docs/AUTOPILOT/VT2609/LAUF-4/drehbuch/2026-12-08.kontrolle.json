@@ -1081,7 +1081,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18205 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -1120,7 +1120,7 @@
     "ankerVorschlag": [
      "master-schreibrecht-case"
     ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    }
   },
   {
@@ -1389,7 +1389,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18205 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -1428,7 +1428,7 @@
     "ankerVorschlag": [
      "master-schreibrecht-case"
     ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
     "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchliessen#kontrolle",
@@ -1445,7 +1445,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18205 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -1483,7 +1483,7 @@
     "ankerVorschlag": [
      "master-schreibrecht-case"
     ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    }
   },
   {
@@ -1558,7 +1558,7 @@
     "ankerVorschlag": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen » ; ancre non trouvée dans le code : « einsatzleiter-todos-ziele-bericht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen » ; ancre non trouvée dans le code : « einsatzleiter-todos-ziele-bericht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
@@ -1638,7 +1638,7 @@
     "ankerVorschlag": [
      "chefin-bericht-archivieren"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtArchivieren : ansicht « berichte », chemin « Berichte › 🗂 Archivieren » ; ancre non trouvée dans le code : « chefin-bericht-archivieren » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtArchivieren : ansicht « berichte », chemin « Berichte › 🗂 Archivieren » ; ancre non trouvée dans le code : « chefin-bericht-archivieren » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|gf|chefin-bericht-archivieren",
@@ -1799,7 +1799,7 @@
     "ankerVorschlag": [
      "chefin-bericht-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtLoeschen : ansicht « berichte », chemin « Berichte › 🗑 Bericht löschen » ; ancre non trouvée dans le code : « chefin-bericht-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtLoeschen : ansicht « berichte », chemin « Berichte › 🗑 Bericht löschen » ; ancre non trouvée dans le code : « chefin-bericht-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|gf|chefin-bericht-loeschen"
@@ -1886,7 +1886,7 @@
     "ankerVorschlag": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtSpeichern : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › ＋ Bericht » ; ancre non trouvée dans le code : « einsatzleiter-todos-ziele-bericht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtSpeichern : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › ＋ Bericht » ; ancre non trouvée dans le code : « einsatzleiter-todos-ziele-bericht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
@@ -1968,7 +1968,7 @@
     "ankerVorschlag": [
      "bericht-leser-status-in_bearbeitung"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtStatusSetzen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht-Leser › In Bearbeitung » ; ancre non trouvée dans le code : « bericht-leser-status-in_bearbeitung » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtStatusSetzen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht-Leser › In Bearbeitung » ; ancre non trouvée dans le code : « bericht-leser-status-in_bearbeitung » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
@@ -2049,7 +2049,7 @@
     "ankerVorschlag": [
      "chefin-bericht-wiederherstellen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtWiederherstellen : ansicht « berichte », chemin « Berichte › Archiv › Bericht wiederherstellen » ; ancre non trouvée dans le code : « chefin-bericht-wiederherstellen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtWiederherstellen : ansicht « berichte », chemin « Berichte › Archiv › Bericht wiederherstellen » ; ancre non trouvée dans le code : « chefin-bericht-wiederherstellen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|gf|chefin-bericht-wiederherstellen",
@@ -2525,7 +2525,7 @@
     "ankerVorschlag": [
      "teamleiter-aufgabe-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoLoeschen : ansicht « todosall », chemin « Alle Aufgaben › 🗑 (corbeille d'une tâche) » ; ancre non trouvée dans le code : « teamleiter-aufgabe-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoLoeschen : ansicht « todosall », chemin « Alle Aufgaben › 🗑 (corbeille d'une tâche) » ; ancre non trouvée dans le code : « teamleiter-aufgabe-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-aufgabe-loeschen"
@@ -2605,7 +2605,7 @@
     "ankerVorschlag": [
      "teamleiter-aufgabe-kommentare"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoNachricht : ansicht « todosall », chemin « Alle Aufgaben › 💬 Kommentare » ; ancre non trouvée dans le code : « teamleiter-aufgabe-kommentare » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoNachricht : ansicht « todosall », chemin « Alle Aufgaben › 💬 Kommentare » ; ancre non trouvée dans le code : « teamleiter-aufgabe-kommentare » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-aufgabe-kommentare"
@@ -2684,7 +2684,7 @@
     "ankerVorschlag": [
      "einsatzleiter-todos-meine-aufgaben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisation : ansicht « todos », chemin « Meine Aufgaben › Organisation vorschlagen (Frist) » ; ancre non trouvée dans le code : « einsatzleiter-todos-meine-aufgaben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisation : ansicht « todos », chemin « Meine Aufgaben › Organisation vorschlagen (Frist) » ; ancre non trouvée dans le code : « einsatzleiter-todos-meine-aufgaben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-meine-aufgaben"
@@ -2762,7 +2762,7 @@
     "ankerVorschlag": [
      "teamleiter-aufgabe-organisation"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisationAkzeptieren : ansicht « ueberwachung », chemin « Überwachung › Organisation akzeptieren » ; ancre non trouvée dans le code : « teamleiter-aufgabe-organisation » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisationAkzeptieren : ansicht « ueberwachung », chemin « Überwachung › Organisation akzeptieren » ; ancre non trouvée dans le code : « teamleiter-aufgabe-organisation » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-aufgabe-organisation"
@@ -2842,7 +2842,7 @@
     "ankerVorschlag": [
      "chefin-organisation-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisationZurueckziehen : ansicht « ueberwachung », chemin « Überwachung › Organisation zurücknehmen » ; ancre non trouvée dans le code : « chefin-organisation-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisationZurueckziehen : ansicht « ueberwachung », chemin « Überwachung › Organisation zurücknehmen » ; ancre non trouvée dans le code : « chefin-organisation-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|gf|chefin-organisation-zuruecknehmen",
@@ -2923,7 +2923,7 @@
     "ankerVorschlag": [
      "chefin-pruefung-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoPruefungAufheben : ansicht « todosall », chemin « Alle Aufgaben › Prüfung aufheben » ; ancre non trouvée dans le code : « chefin-pruefung-aufheben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoPruefungAufheben : ansicht « todosall », chemin « Alle Aufgaben › Prüfung aufheben » ; ancre non trouvée dans le code : « chefin-pruefung-aufheben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|gf|chefin-pruefung-aufheben",
@@ -3012,7 +3012,7 @@
     "ankerVorschlag": [
      "teamleiter-aufgabe-zuweisen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoSpeichern : ansicht « todosall », chemin « Alle Aufgaben › ＋ Aufgabe zuweisen » ; ancre non trouvée dans le code : « teamleiter-aufgabe-zuweisen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoSpeichern : ansicht « todosall », chemin « Alle Aufgaben › ＋ Aufgabe zuweisen » ; ancre non trouvée dans le code : « teamleiter-aufgabe-zuweisen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-aufgabe-zuweisen",
@@ -3093,7 +3093,7 @@
     "ankerVorschlag": [
      "einsatzleiter-todos-meine-aufgaben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoStatus : ansicht « todos », chemin « Meine Aufgaben › ✓ Erledigt » ; ancre non trouvée dans le code : « einsatzleiter-todos-meine-aufgaben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoStatus : ansicht « todos », chemin « Meine Aufgaben › ✓ Erledigt » ; ancre non trouvée dans le code : « einsatzleiter-todos-meine-aufgaben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-meine-aufgaben",
@@ -3176,7 +3176,7 @@
     "ankerVorschlag": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielRueckmelden : ansicht « todos », chemin « Meine Aufgaben › Ziele & Bericht › Rückmeldung » ; ancre non trouvée dans le code : « einsatzleiter-todos-ziele-bericht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielRueckmelden : ansicht « todos », chemin « Meine Aufgaben › Ziele & Bericht › Rückmeldung » ; ancre non trouvée dans le code : « einsatzleiter-todos-ziele-bericht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht"
@@ -3257,7 +3257,7 @@
     "ankerVorschlag": [
      "teamleiter-ziel-pruefung"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielStatus : ansicht « ziele », chemin « Ziele › ✓ Abschließen (Prüfung d'une Rückmeldung) » ; ancre non trouvée dans le code : « teamleiter-ziel-pruefung » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielStatus : ansicht « ziele », chemin « Ziele › ✓ Abschließen (Prüfung d'une Rückmeldung) » ; ancre non trouvée dans le code : « teamleiter-ziel-pruefung » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-ziel-pruefung",
@@ -3426,7 +3426,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18211 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18205 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -3464,7 +3464,7 @@
     "ankerVorschlag": [
      "master-schreibrecht-case"
     ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
     "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtAnlageEntfernen#kontrolle",

@@ -62,9 +62,19 @@ const BEFUNDE = {
   // Deux saisies du même Bürotag, en vol ou rejouées, font deux lignes payables :
   // la porte n'a aucune garde de doublon (src/modules/lohn/buero.js:226-229).
   "2026-11-26|lohn|buero-eintragen|M01": ["DOUBLE CLICK", "IDEMPOTENCE"],
-  // La confirmation rejouée renvoie une seconde cloche à l'Einsatzleitung : l'avis
-  // part sans id stable (src/modules/bestaetigung/repository.js:316).
-  "2026-11-26|mitarbeiter|schicht-bestaetigen-essai|M01": ["DOUBLE CLICK", "IDEMPOTENCE"],
+  // 14.10.2026 — CE CONSTAT EST FERMÉ (constat M4 ⑧), et il quitte donc la
+  // liste par le haut : la confirmation rejouée renvoyait une seconde cloche à
+  // l'Einsatzleitung parce que l'avis partait SANS id stable. Il en porte un
+  // désormais (`zuweisungStatusId`, notifications/ereignisse.js), et la règle
+  // que la maison tenait déjà — « réémettre à l'identique n'est pas émettre »,
+  // mesurée en production le 08.08 — s'arme enfin pour lui. Les deux contrôles
+  // de ce geste sont VERTS, donc il n'a plus d'écart à déclarer ici : c'est
+  // exactement le « il faut alors le retirer de la liste et le dire au compte
+  // rendu » de l'en-tête. Le banc qui porte la fermeture et ses témoins :
+  // `befunde-08-die-glocke-der-antwort-ohne-identitaet`, et la relecture du
+  // constat ② de `banc-doublon`.
+  // (l'entrée est RETIRÉE de la liste, pas mise à vide : un écart nommé est un
+  //  écart qui existe, et celui-ci n'existe plus.)
   // Le registre dit M2 (« n'écrit ni date ni montant ») ; la porte exige un motif
   // pour une Schicht d'un mois clos : c'est le registre qui se trompe.
   "2026-11-26|einsatzleiter|durchfuehrung|M01": ["CLOSED MONTH"],
@@ -142,7 +152,10 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
         expect(fehlKontrollen(z), z.id).toEqual([...bekannt].sort());
       } else expect(z.verdict, `${z.id} : ${z.motif}`).toBe("PASS");
     }
-    expect(TAG1.summe).toEqual({ PASS: 10, FAIL: 4 });
+    // 14.10.2026 : 10 → 11 PASS, 4 → 3 FAIL. UN geste a changé de couleur, et
+    // un seul : `schicht-bestaetigen-essai|M01`, dont la cloche a reçu son id
+    // stable (constat M4 ⑧). Les trois autres écarts n'ont pas bougé.
+    expect(TAG1.summe).toEqual({ PASS: 11, FAIL: 3 });
   });
 
   it("③ l'Einsatzleitung pose, le Mitarbeiter confirme, la Lohn relit : le même fait se lit chez les trois", () => {
@@ -335,7 +348,13 @@ describe("LAUF 4 · banc · le Drehbuch RÉEL du 26.11, joué depuis le J0", () 
       // GESTE que la donnée manque, et le motif porte la phrase pour que son
       // auteur la nomme.
       { re: /décrit sa donnée au lieu de la porter/, tor: false },
-      { re: /ne nomme pas|ne nomme ni|n'invente pas|ne dit pas/, tor: false },
+      // 14.10.2026 — les adaptateurs de FAMILLE (le fil de chat, l'Ablage)
+      // disent « le geste ne nomme aucun fil / aucun document ». C'est la même
+      // cause que les voisines — l'eingabe ne dit pas ce que la porte exige —
+      // avec ses mots à elle : un geste de couverture qui ne porte que son
+      // essai de base ne nomme aucun objet, et c'est au geste que ça manque,
+      // pas au monde.
+      { re: /ne nomme pas|ne nomme ni|ne nomme aucun|n'invente pas|ne dit pas/, tor: false },
     ];
     const schirm = ns.filter((z) => !deklariert.includes(z.id));
     for (const z of schirm) {
@@ -758,5 +777,218 @@ describe("LAUF 4 · banc · la famille du fil de chat, en première position", (
     const r = await argumenteBauen("chatRepository.archivieren", { akteur: "Sabine Krug", drole: "lohn" }, ctx());
     expect(r.unspielbar).toMatch(/ne nomme aucun fil/);
     expect(r.monde).toBeUndefined();
+  });
+});
+
+// ------------------------------------------------------------
+//  LE CHECK-IN « ICH BIN VOR ORT » : SA CLEF, COMME L'ÉCRAN LA FRAPPE
+// ------------------------------------------------------------
+//  (14.10.2026, demandé par le POSEUR sur un constat de M4.)
+//
+//  CE QUE J'AI VÉRIFIÉ AVANT D'ÉCRIRE, parce que le constat tel qu'il m'est
+//  arrivé disait « le banc ne lui donne JAMAIS sa clef » et que c'est FAUX :
+//  exécuté, le repli par objet transmet `zuweisungRef` verbatim quand le geste
+//  le porte. Le compte exact, au Drehbuch : sur 87 gestes `checkinBuchen`,
+//  SIX le portent (les `#kontrolle`) et QUATRE-VINGT-UN ne le portent pas —
+//  ils décrivent la Schicht en langue d'écran (`mitarbeiter`, `baustelle`,
+//  `schicht`, `datum`). Le constat est donc juste sur le fond et faux sur le
+//  mot : ce n'est pas « jamais », c'est « pour 81 gestes sur 87 ».
+//
+//  CE QUE ÇA FABRIQUE. La porte ne déstructure que
+//  `{ zuweisungRef, mitarbeiterId, startIso, baustelle }` : les champs d'écran
+//  tombent par terre, `zuweisungRef` vaut undefined, et la garde
+//  `if (zuweisungRef && schonEingecheckt(...))` (antraege/repository.js:1443)
+//  reste INERTE. Deux appels posent alors deux pointages — et la garde de
+//  l'app est saine, elle n'a simplement jamais été interrogée.
+//
+//  LA CLEF SE FRAPPE COMME L'ÉCRAN LA FRAPPE, et pas autrement :
+//  `${week.tag}:${e.block}:${e.tag}:${me.id}` (MaSonstigeAntraege.jsx:38), ce
+//  qui est exactement la forme que les six gestes `#kontrolle` écrivent à la
+//  main (« 23.11-29.11.26:0:3:m01 »). Aucun format inventé.
+describe("LAUF 4 · banc · le check-in reçoit la clef que l'écran frappe", () => {
+  // L'adaptateur interroge LE MONDE (il cherche la Schicht au plan) : ces
+  // témoins repartent donc de l'instantané du 27.11, comme un jour repart de
+  // la veille. Sans lui ils rendraient « aucune Schicht » et prouveraient
+  // seulement que le monde est vide — ce que personne ne demande.
+  beforeAll(async () => {
+    await zustandSetzen(TAG2.ende);
+    // On lit le plan PAR LA PORTE de l'app (`readWeek`), comme le banc le fait
+    // lui-même : lire le magasin à la main, c'est relire la forme COMPRESSÉE
+    // et conclure « absent » sur une semaine bien présente. Je m'y suis laissé
+    // prendre une fois en instruisant ce correctif ; une fois suffit.
+    const { weekEinsaetze } = await import("../../lib/woche.js");
+    const { planungRepository } = await import("../../data/repositories/planung.js");
+    const w = await planungRepository.readWeek("23.11-29.11.26");
+    const e = weekEinsaetze(w).find((x) => x.name && x.baustelle && x.von && x.bis);
+    if (!e) throw new Error("le monde de ce banc ne porte aucune Schicht : le témoin n'a rien à éprouver");
+    const { isoDay, dayDate } = await import("../../lib/dates.js");
+    REEL = { name: e.name, baustelle: e.baustelle, tag: e.tag, block: e.block,
+      weekTag: "23.11-29.11.26", datum: isoDay(dayDate(w.monday, e.tag)) };
+  }, 120000);
+
+  // LE GESTE EST RÉEL, pris au Drehbuch : `2026-11-29|mitarbeiter|checkin-spaet|
+  // B03-M10#stoerung`. C'est exactement l'un de ceux qui échouent aujourd'hui
+  // (IDEMPOTENCE, « le geste rejoué change le monde »). Un témoin bâti sur un
+  // geste inventé ne prouverait que mon imagination.
+  // Le jour du ctx est celui de la Schicht tirée, et l'acteur est SON homme :
+  // un check-in se joue sous le compte de celui qui pointe.
+  const ctx = () => ({ tag: REEL.datum, geste: { id: "essai-checkin", uhr: `${REEL.datum}T07:40` },
+    akteur: { profil: "mitarbeiter", konto: "p-essai", name: REEL.name, drole: "mitarbeiter", maId: null } });
+  // LE GESTE EST BÂTI SUR UNE SCHICHT QUE LE MONDE PORTE VRAIMENT, tirée du
+  // plan à l'exécution. Ce n'est pas circulaire : ce qu'on éprouve, c'est que
+  // l'adaptateur frappe la clef DANS LA FORME DE L'ÉCRAN à partir de ce que le
+  // monde donne. Écrire la Schicht en dur ferait d'un témoin d'adaptateur un
+  // témoin de semis, et il rougirait le jour où le semis bouge.
+  let REEL = null;
+  const gesteReel = () => ({ mitarbeiter: REEL.name, baustelle: REEL.baustelle,
+    datum: REEL.datum, geste: "📍 Ich bin vor Ort" });
+
+  it("① un geste en langue d'écran reçoit QUAND MÊME sa clef, bâtie du monde", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("sonstigeAntraegeRepository.checkinBuchen", gesteReel(), ctx());
+    // Si l'adaptateur rend MONDE, le témoin le DIT au lieu de mourir sur un
+    // `undefined[0]` illisible : un banc qui n'explique pas son rouge fait
+    // perdre la demi-heure que j'ai perdue ici.
+    if (r.monde || r.unspielbar) throw new Error(`l'adaptateur n'a pas bâti d'argument : ${JSON.stringify(r)}`);
+    expect(r.modus).toBe("adaptateur");
+    expect(r.args).toHaveLength(1);
+    const a = r.args[0];
+    // La forme de l'écran : <semaine>:<bloc>:<jour>:<maId>, quatre morceaux.
+    expect(a.zuweisungRef, "la clef doit être frappée").toBeTruthy();
+    expect(String(a.zuweisungRef).split(":")).toHaveLength(4);
+    // La clef finit par l'identifiant de l'homme, et l'objet le porte aussi.
+    expect(String(a.zuweisungRef).split(":")[3]).toBe(a.mitarbeiterId);
+    expect(a.mitarbeiterId).toBeTruthy();
+    // Et elle commence par la SEMAINE, comme l'écran la frappe.
+    expect(String(a.zuweisungRef)).toMatch(/^23\.11-29\.11\.26:/);
+    expect(a.startIso).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+    expect(a.baustelle).toBeTruthy();
+  });
+
+  it("② le même geste rejoué frappe LA MÊME clef : c'est tout l'enjeu", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const un = await argumenteBauen("sonstigeAntraegeRepository.checkinBuchen", gesteReel(), ctx());
+    const deux = await argumenteBauen("sonstigeAntraegeRepository.checkinBuchen", gesteReel(), ctx());
+    // Une clef qui change au rejeu ne garderait rien : la garde de l'app
+    // compare des `zuweisungRef`, pas des horodatages.
+    expect(deux.args[0].zuweisungRef).toBe(un.args[0].zuweisungRef);
+  });
+
+  it("③ un geste qui PORTE déjà sa clef garde la SIENNE, jamais la mienne", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("sonstigeAntraegeRepository.checkinBuchen",
+      { zuweisungRef: "23.11-29.11.26:0:3:m01", mitarbeiterId: "m01",
+        startIso: "2026-11-26T12:00:00.000Z", baustelle: "VT2609-B05 Darmstadt" },
+      { ...ctx(), tag: "2026-11-26" });
+    expect(r.args[0].zuweisungRef).toBe("23.11-29.11.26:0:3:m01");
+    expect(r.args[0].startIso).toBe("2026-11-26T12:00:00.000Z");
+  });
+
+  it("④ l'objet passé à la porte ne porte QUE ses quatre champs", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("sonstigeAntraegeRepository.checkinBuchen",
+      { ...gesteReel(), basis: { art: "rest", tabelle: "app_state", methode: "PATCH" } }, ctx());
+    // `basis` est l'essai INTERDIT PAR LA BASE, pas une donnée de la porte :
+    // le repli par objet le lui passait, et il n'avait rien à y faire.
+    expect(Object.keys(r.args[0]).sort()).toEqual(["baustelle", "mitarbeiterId", "startIso", "zuweisungRef"]);
+  });
+
+  it("⑤ un geste dont le monde ne porte pas la Schicht est MONDE, et le dit", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("sonstigeAntraegeRepository.checkinBuchen",
+      { ...gesteReel(), baustelle: "VT2609-B99 Nulle part" }, ctx());
+    expect(r.monde).toMatch(/aucune Schicht/);
+  });
+});
+
+// ------------------------------------------------------------
+//  LA FAMILLE DE L'ABLAGE : ONZE PORTES, UNE SEULE RÈGLE (14.10.2026)
+// ------------------------------------------------------------
+//  Première famille des 47 portes exposées du relevé M7, prise dans l'ordre
+//  qu'il a fixé : celle qui couvre le plus de gestes d'abord. Mesuré sur mes
+//  propres preuves, `src/lib/dokument/ablage.js` en porte **85 lignes sur
+//  11 portes** — la plus grande, et M7 la décrit « même forme partout ».
+//
+//  VÉRIFIÉ EN EXÉCUTANT, pas sur la foi du relevé : les onze signatures sont
+//  `(id, { … } = {})` — deux positions dont la seconde est déstructurée, donc
+//  `parameterNamen` décline et le joueur passait UN SEUL OBJET FUSIONNÉ. Le
+//  premier argument devenait l'objet entier au lieu de l'identifiant du
+//  document, et la porte cherchait une fiche nommée « [object Object] ».
+//
+//  UNE FABRIQUE, PAS ONZE ENTRÉES. La règle commune est « l'identifiant du
+//  document est en première position » ; chaque porte ne déclare que les
+//  champs de SON objet d'options, ceux que sa propre signature nomme. On ne
+//  lui passe rien d'autre : `basis` est l'essai interdit par la base, pas une
+//  donnée de la porte, et il n'a jamais eu à y entrer.
+describe("LAUF 4 · banc · la famille de l'Ablage, l'identifiant en première position", () => {
+  const ctx = () => ({ tag: "2026-12-03", geste: { id: "essai-ablage", uhr: "2026-12-03T09:00" },
+    akteur: { profil: "einsatzleiter", konto: "p-rolle-el", name: "VT2609 Einsatzleitung · Marek Wolf",
+      drole: "einsatzleiter", maId: null } });
+  const PORTES = ["akzeptieren", "archivieren", "freigeben", "geoeffnet", "geteilt", "heruntergeladen",
+    "korrekturAnfordern", "rueckgabe", "versionAnlegen", "zuordnen"];
+
+  it("⓪ les onze portes sont bien exposées : leur signature ne se lit pas", async () => {
+    const { parameterNamen, argumenteNachSignatur } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { dokumentAblage } = await import("../../lib/dokument/ablage.js");
+    for (const m of [...PORTES, "speichern"]) {
+      expect(typeof dokumentAblage[m], m).toBe("function");
+      expect(parameterNamen(dokumentAblage[m]), m).toBeNull();
+      expect(argumenteNachSignatur(dokumentAblage[m], { id: "d1" }, ctx()), m).toBeNull();
+    }
+  });
+
+  it("① l'identifiant part en PREMIÈRE position, et c'est une chaîne", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    for (const m of PORTES) {
+      const r = await argumenteBauen(`dokumentAblage.${m}`,
+        { id: "dok-vt2609-ln-b01-kw48", von: "Carla Ihde" }, ctx());
+      expect(r.modus, m).toBe("adaptateur");
+      expect(typeof r.args[0], m).toBe("string");
+      expect(r.args[0], m).toBe("dok-vt2609-ln-b01-kw48");
+      expect(String(r.args[0]), m).not.toMatch(/\[object Object\]/);
+      expect(r.args, m).toHaveLength(2);
+    }
+  });
+
+  it("② chaque porte ne reçoit QUE les champs que sa signature nomme", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const commun = { id: "d1", von: "Carla Ihde",
+      basis: { art: "rest", tabelle: "app_state", methode: "PATCH" } };
+    // `archivieren(id, { grund, von })` : deux champs, et `basis` dehors.
+    const a = await argumenteBauen("dokumentAblage.archivieren", { ...commun, grund: "classé" }, ctx());
+    expect(Object.keys(a.args[1]).sort()).toEqual(["grund", "von"]);
+    // `geoeffnet(id, { von, maId })`.
+    const g = await argumenteBauen("dokumentAblage.geoeffnet", { ...commun, maId: "m01" }, ctx());
+    expect(Object.keys(g.args[1]).sort()).toEqual(["maId", "von"]);
+    // `heruntergeladen(id, { von })` : un seul champ.
+    const h = await argumenteBauen("dokumentAblage.heruntergeladen", commun, ctx());
+    expect(Object.keys(h.args[1])).toEqual(["von"]);
+    // L'essai interdit par la base n'entre JAMAIS dans l'objet de la porte.
+    for (const r of [a, g, h]) expect(r.args[1].basis).toBeUndefined();
+  });
+
+  it("③ `von` vient du geste quand il le nomme, de la session sinon", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const dit = await argumenteBauen("dokumentAblage.geteilt", { id: "d1", von: "Carla Ihde" }, ctx());
+    expect(dit.args[1].von).toBe("Carla Ihde");
+    const tait = await argumenteBauen("dokumentAblage.geteilt", { id: "d1" }, ctx());
+    expect(tait.args[1].von).toBe("VT2609 Einsatzleitung · Marek Wolf");
+  });
+
+  it("④ un geste sans identifiant est INJOUABLE et le dit — jamais MONDE", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("dokumentAblage.archivieren",
+      { von: "Carla Ihde", basis: { art: "rest" } }, ctx());
+    expect(r.unspielbar).toMatch(/ne nomme aucun document/);
+    expect(r.monde).toBeUndefined();
+  });
+
+  it("⑤ `speichern` prend la FICHE, pas un identifiant : sa place est la même, sa nature non", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("dokumentAblage.speichern",
+      { dokument: { id: "d1", felder: { baustelle: "VT2609-B01" } }, von: "Carla Ihde" }, ctx());
+    expect(r.modus).toBe("adaptateur");
+    expect(r.args[0]).toMatchObject({ id: "d1" });
+    expect(Object.keys(r.args[1])).toEqual(["von"]);
   });
 });
