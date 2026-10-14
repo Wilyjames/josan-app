@@ -342,9 +342,14 @@ export async function kalenderSpielen(bisDatum = DATENSATZ.periode.bis) {
         maId: ma.id, maName: ma.name, monat: (abz && abz.monat) || "2026-09",
         bearbeiter: AKTEURE.kraftstoff.name, grund: (abz && abz.grund) || k.fall,
       }));
-      await alsAkteur(AKTEURE.lohn, () => kraftstoffRepository.lohnabzugBestaetigen({
-        id: vorschlag.id, bearbeiter: AKTEURE.lohn.name, monat: (abz && abz.monat) || "2026-09",
-      }));
+      // 14.10.2026 · LAUF 4 (K3, décision de Wilfrid du 14.10) — LE SOL NE FAIT PLUS L'ACTE QUE LE
+      // DREHBUCH JOUE. La confirmation (`lohnabzugBestaetigen`) était faite ici, le jour même où
+      // six gestes `#v3` la jouent, et la correspondance est exacte au jour, à l'homme et au
+      // montant : M03 50 € le 29.11, M09 100 € + M13 50 € + M05 25 € le 30.11, M11 35 € le 01.12,
+      // M02 30 € le 03.12 — soit les paliers de `lohnabzuege` que l'oracle portait, 1/50, 4/225,
+      // 5/260, 6/290. Le geste du banc trouvait donc un abzug DÉJÀ confirmé, et aucun adaptateur
+      // ne pouvait le sauver. La PROPOSITION reste : c'est l'objet que le geste confirme, et sans
+      // elle il n'aurait rien à trouver. L'objet est mis dans le monde, l'acte est laissé au test.
       abzugIds.kraftstoff.push(vorschlag.id);
     }
     if (k.rueckzahlung > 0) {
@@ -386,13 +391,16 @@ export async function kalenderSpielen(bisDatum = DATENSATZ.periode.bis) {
       await alsAkteur(AKTEURE.gf, () => antraegeRepository.antragBearbeiten({
         id: antrag.id, status: "genehmigt", bearbeitetVon: AKTEURE.gf.name, darfEntscheiden: true,
       }));
-      // `abzugIds.vorschuss` ne porte que les avances RETENUES : son nom le dit,
-      // et une demande approuvée sans retenue n'y entre pas.
-      if (!bis(abz.abgezogenAm)) continue;
-      vi.setSystemTime(D(abz.abgezogenAm));
-      await alsAkteur(AKTEURE.lohn, () => antraegeRepository.vorschussAbziehen({
-        id: antrag.id, abgezogenVon: AKTEURE.lohn.name, monat: abz.monat, betrag: abz.betrag, rolle: "lohn",
-      }));
+      // 14.10.2026 · LAUF 4 (K3, décision de Wilfrid du 14.10) — LE SOL NE RETIENT PLUS L'AVANCE.
+      // La retenue (`vorschussAbziehen`) était faite ici au `abgezogenAm` du sol, le 09.12, le
+      // jour même où cinq gestes `#v3` la jouent à 09:00 sur les mêmes cinq hommes et les mêmes
+      // montants (M01 300, M04 200, M07 250, M12 150, M14 400 €, tous sur 2026-12). Le geste du
+      // banc trouvait donc un Antrag DÉJÀ `abgezogen` : l'identifiant, pourtant déterministe
+      // (`vt2609-vorschuss-<maId>-<monat>`), n'était pas le vrai obstacle.
+      // L'avance reste DEMANDÉE et APPROUVÉE au sol — c'est l'objet que le geste retient, et son
+      // identifiant est dans `abzugIds.vorschuss` pour l'appelant du banc. `abgezogenAm` du sol
+      // n'est plus une date d'acte : elle reste le JOUR OÙ LE DREHBUCH retient, et c'est elle qui
+      // nomme ce jour dans `VORSCHUESSE`.
       abzugIds.vorschuss.push(antrag.id);
     }
   }

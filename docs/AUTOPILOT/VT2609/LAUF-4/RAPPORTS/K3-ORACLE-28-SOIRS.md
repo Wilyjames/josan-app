@@ -231,3 +231,58 @@ variable il se saute, parce que 28 mondes rejoués n'ont pas à être payés par
 palier par palier, le jugement du soir existe dans la forme que `bilan.mjs` lit, et sa garde est
 verte sur les 28. Du côté du concept, toujours 3 fermés sur 28, et les deux décisions du §5 et du
 §7 sont ce qui manque — l'une pour les 21 muets, l'autre pour deux des quatre soirs ouverts.
+
+## 9. Décision de Wilfrid du 14.10 appliquée : le sol déclare les retenues, il ne les exécute plus
+
+**Onze actes retirés du calendrier**, et seulement ceux-là : les cinq retenues d'avance du 09.12 et
+les six confirmations d'abzug de carburant. La correspondance avec les gestes du Drehbuch a été
+mesurée avant de toucher au code, au jour, à l'homme et au montant :
+
+| Acte du sol retiré | Geste du Drehbuch qui le joue |
+|---|---|
+| retenue M01 300 €, M04 200 €, M07 250 €, M12 150 €, M14 400 €, sur 2026-12 | cinq gestes `vorschuss-abziehen` du 09.12, `erwartet: ok` |
+| confirmation M03 50 € le 29.11 | `lohnabzug-bestaetigen M03` du 29.11 |
+| confirmations M09 100 €, M13 50 €, M05 25 € le 30.11 | trois gestes du 30.11 |
+| confirmation M11 35 € le 01.12 | geste du 01.12 |
+| confirmation M02 30 € le 03.12 | `lohnabzug-bestaetigen M02` du 03.12 |
+
+Les six confirmations recoupent exactement les paliers que l'oracle portait, 1/50 au 29.11, 4/225 au
+30.11, 5/260 au 01.12, 6/290 au 03.12. Ce qui RESTE au sol est l'objet : l'avance demandée et
+approuvée, l'abzug proposé. Sans lui le geste n'aurait rien à trouver.
+
+**Je corrige le prix que j'avais annoncé.** J'avais chiffré « 1 300 € d'avances plus 30 € ». Le vrai
+prix est **1 590 €**, parce que la cohérence commandait de retirer les six confirmations et non la
+seule de M02 : laisser les cinq autres aurait condamné cinq gestes du Drehbuch à échouer de la même
+manière, pour la même cause. La décision de principe était la bonne, mon chiffre était trop petit.
+
+**Effet mesuré clef par clef, et c'est le point qui compte** : seul `auszahlung` change parmi les
+valeurs de paie, 11 valeurs pour 1 590 € exactement, une par acte retiré. `lohnTotal` 91 500 €,
+`kosten` 130 830 €, `wirtschaft`, `lohnBaustelle`, `lohnJeMonat`, `bruttoJeMitarbeiter` et `nachweis`
+sont IDENTIQUES : aucune cible du cahier n'est touchée. Et **`abzuege` est inchangé**, parce qu'il
+est dérivé du SOL et non du monde rejoué : l'attendu que les cinq gestes du 09.12 citent par
+`orakel.json#abzuege.m01.vorschuss` vaut toujours 300 €, et c'est bien l'état APRÈS le geste.
+
+**Quatre assertions retournées, aucune ajustée pour passer.** Deux dans la dérivation : la coupe du
+monde du sol vaut maintenant zéro partout, et sept compteurs ne bougent jamais au lieu de quatre —
+nommés en deux groupes, parce qu'un vide du sol et un vide laissé au test ne se lisent pas pareil.
+Deux dans le banc du monde : les avances sont `genehmigt` et non `abgezogen`, les abzüge
+`vorgeschlagen` et non `bestaetigt`, les six écarts et les 290 € restant des cibles.
+
+**Ce que cela ferme, et ce que cela ne ferme pas.** Retirer l'acte lève le SECOND obstacle. Le
+PREMIER reste entier et il est chez K2 : l'entrée du geste ne porte pas l'identifiant que la porte
+réclame. Les deux conditions sont nécessaires, et voici la règle de résolution, mesurée :
+
+- **les cinq avances** : l'identifiant se CALCULE, `vt2609-vorschuss-<maId>-<monat>`, donc
+  `vt2609-vorschuss-m01-2026-12` pour M01 au 09.12. Aucune recherche n'est nécessaire.
+- **l'abzug de carburant** : l'identifiant est tiré, donc il se résout par attributs, dans
+  `state:fuelreq.lohnabzuege`, sur `maId`, `betrag`, `monat` et `status: "vorgeschlagen"`.
+
+Avec les deux, le soir du 09.12 peut fermer entièrement : ses cinq gestes A sont les cinq avances.
+Le 03.12 perdrait un de ses quatre, les trois autres étant la cardinalité de `nachweise-erzeugen`,
+l'ordre de la chaîne sur `lohn-freigeben` et le mois clos de `t8-4-bueromonat-schliessen`. Le 06.12
+et le 08.12 ne bougent pas : ordre de la chaîne et cascade PSA.
+
+**Bancs** : `src/__tests__/vt2609/` 224 verts 2 sautés EXIT=0 ; `src/__tests__/lauf4/` 1 115 verts
+EXIT=0 ; `buecher.test.js` 29 verts EXIT=0 ; dérivation `ORAKEL_ABLEITEN=orakel` EXIT=0 ;
+`ORAKEL_SOIR=28` EXIT=0, les 28 soirs toujours fermés sur le monde du sol ; lint EXIT=0. Les bancs
+`vt10f` ne sont pas touchés : ils lisent leur propre monde, vérifié.

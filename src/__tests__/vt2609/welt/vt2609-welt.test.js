@@ -314,9 +314,16 @@ describe("§AJ · Lohn = Statistik au centime, par chantier et par homme", () =>
       expect(E2(T[`${m.id}|${baustelleName(z.baustelle)}`]), `${m.testRolle} → ${z.baustelle}`).toBe(z.ziel);
   });
   it("les Abzüge : cinq Vorschüsse retenus au dernier mois (n°115) et six Kraftstoff-Abzüge de 290 €, chacun au mois que le sol lui donne", async () => {
+    // 14.10.2026 · LAUF 4 (K3, décision de Wilfrid du 14.10) — LE SOL LAISSE LES ONZE ACTES DE
+    // RETENUE AU DREHBUCH, qui les joue : cinq avances le 09.12 et six confirmations d'abzug de
+    // carburant entre le 29.11 et le 03.12. Le calendrier les faisait le jour même, et le banc
+    // trouvait donc l'acte déjà fait. Ce cas mesurait les objets FAITS ; il mesure maintenant les
+    // objets PRÊTS, et ce qu'il prouve est plus fort : le sol pose exactement ce qu'il faut pour
+    // que le test joue, et rien de plus.
     const v = (await sonstigeAntraegeRepository.uebersicht()).antraege.filter((a) => a.typ === "vorschuss");
     expect(v).toHaveLength(5);
-    expect(v.every((a) => a.status === "abgezogen")).toBe(true);
+    expect(v.every((a) => a.status === "genehmigt"), "approuvées et prêtes, pas retenues").toBe(true);
+    expect(v.some((a) => a.status === "abgezogen"), "le sol ne retient aucune avance").toBe(false);
     // Décision n°7 (05.09) : les six écarts de Beleg passent par la paie ; le mois est celui du jour
     // où le Kraftstoff propose la retenue (Beleg + 3 jours). 08.10.2026 · LAUF 3 : la répartition
     // entre les deux mois ne s'écrit plus en dur (« cinq en septembre, un en octobre »). Elle se LIT
@@ -328,17 +335,28 @@ describe("§AJ · Lohn = Statistik au centime, par chantier et par homme", () =>
         attendu[a.monat] = { n: ((attendu[a.monat] || {}).n || 0) + 1, eur: E2(((attendu[a.monat] || {}).eur || 0) + a.betrag) };
     expect(Object.keys(attendu).sort(), "les deux mois de la fenêtre portent des Abzüge").toEqual([...MONATE]);
     for (const monat of MONATE) {
-      const lu = (await kraftstoffRepository.lohnabzuege(monat) || []).filter((l) => l.status === "bestaetigt");
+      // Les abzüge sont PROPOSÉS et attendent le geste du Drehbuch : leur compte et leur somme
+      // par mois restent ceux du sol, c'est leur STATUT qui change.
+      const alle = await kraftstoffRepository.lohnabzuege(monat) || [];
+      const lu = alle.filter((l) => l.status === "vorgeschlagen");
       expect(lu, `Abzüge ${monat}`).toHaveLength(attendu[monat].n);
       expect(E2(lu.reduce((s, l) => s + l.betrag, 0)), `Abzüge ${monat}`).toBe(attendu[monat].eur);
+      expect(alle.filter((l) => l.status === "bestaetigt"),
+        `${monat} : le sol ne confirme aucun abzug`).toHaveLength(0);
     }
     expect(Object.values(attendu).reduce((s, x) => s + x.n, 0), "six écarts de Beleg").toBe(6);
     expect(E2(Object.values(attendu).reduce((s, x) => s + x.eur, 0)), "290 € au cahier").toBe(290);
+    // Et la conséquence sur la paie, dite dans le sens de la décision : le monde du sol ne coupe
+    // RIEN. Les 1 590 € de retenues déclarées au sol (1 300 d'avances, 290 de carburant) sont ce
+    // que le rejeu du Drehbuch doit produire, et une coupe qui apparaîtrait ici serait un acte que
+    // le test ne pourrait plus jouer.
     for (const m of DATENSATZ.mitarbeiter) for (const monat of MONATE) {
       const A = W.monat[monat].rows.find((x) => x.maId === m.id);
-      const erwartet = E2((m.abzuege || []).filter((x) => x.monat === monat).reduce((s, x) => s + x.betrag, 0));
-      expect(E2(A.brutto - A.auszahlung), `${m.testRolle} ${monat}`).toBe(erwartet);
+      expect(E2(A.brutto - A.auszahlung), `${m.testRolle} ${monat} · le sol ne coupe rien`).toBe(0);
     }
+    const deklariert = E2(DATENSATZ.mitarbeiter
+      .flatMap((m) => m.abzuege || []).reduce((s, x) => s + x.betrag, 0));
+    expect(deklariert, "les retenues déclarées au sol, à produire par le Drehbuch").toBe(1590);
   });
 });
 
@@ -411,9 +429,14 @@ describe("§4 F, §5 H/I/J · Erlös 189 300 · Kosten 130 830 par sept sources 
     // Décision n°7 de Wilfrid (05.09) : un écart de Beleg vit au Kraftstoff-Konto et se règle par la
     // paie ; aucune Rückzahlung écrite (réservée aux Schichten storniert/Ausfall). Six écarts, 290 €.
     expect((fr.rueckzahlungen || []).filter((r) => r.status === "erledigt")).toHaveLength(0);
-    const abz = (fr.lohnabzuege || []).filter((l) => l.status === "bestaetigt");
+    // 14.10.2026 · LAUF 4 (K3, décision de Wilfrid du 14.10) : le sol PROPOSE les six abzüge et
+    // laisse leur confirmation aux six gestes du Drehbuch qui la jouent, du 29.11 au 03.12. Les
+    // six écarts et les 290 € restent des cibles du cahier ; c'est leur statut qui change.
+    const abz = (fr.lohnabzuege || []).filter((l) => l.status === "vorgeschlagen");
     expect(abz).toHaveLength(6);
     expect(E2(abz.reduce((s, l) => s + l.betrag, 0))).toBe(290);
+    expect((fr.lohnabzuege || []).filter((l) => l.status === "bestaetigt"),
+      "le sol ne confirme aucun abzug : le Drehbuch le fait").toHaveLength(0);
   });
   it("Material (§5 K) : 24 sorties, six retours intacts, deux Schaden, deux Verlust — 5 950 € et les huit articles du cahier", async () => {
     const mat = await sGet("state:material", {});

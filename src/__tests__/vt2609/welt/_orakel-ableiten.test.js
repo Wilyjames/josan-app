@@ -213,13 +213,27 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
         o.abzuege[m.id] = e; summeAbz = E2(summeAbz + abz.betrag);
       }
     }
+    // 14.10.2026 · LAUF 4 (K3, décision de Wilfrid du 14.10) — LE SOL DÉCLARE LES RETENUES, IL NE
+    // LES EXÉCUTE PLUS. Les onze actes de retenue (cinq avances, six abzüge de carburant) sont
+    // laissés aux gestes du Drehbuch qui les jouent, parce que le calendrier les faisait le jour
+    // même et que le banc trouvait l'acte déjà fait. `o.abzuege` ci-dessus est inchangé : il est
+    // dérivé du SOL et non du monde rejoué, donc il reste l'attendu APRÈS le geste, celui que les
+    // gestes du 09.12 citent par `orakel.json#abzuege.m01.vorschuss`.
+    //
+    // Cette assertion exigeait du MONDE DU SOL qu'il porte la coupe déclarée. Elle dit maintenant
+    // l'inverse, et c'est le sens de la décision : le monde du sol ne coupe RIEN, et toute coupe
+    // qui y apparaîtrait serait un acte que le test ne pourrait plus jouer.
     for (const m of DATENSATZ.mitarbeiter) {
       for (const monat of MONATE) {
         const A = W.monat[monat].rows.find((x) => x.maId === m.id);
-        const erwartet = E2((m.abzuege || []).filter((x) => x.monat === monat).reduce((s, x) => s + x.betrag, 0));
-        expect(E2(A.brutto - A.auszahlung), `${m.id} ${monat} · coupe`).toBe(erwartet);
+        expect(E2(A.brutto - A.auszahlung), `${m.id} ${monat} · le monde du sol ne coupe rien`).toBe(0);
       }
     }
+    // Et ce que le Drehbuch devra produire reste nommé, lu au sol : si ces deux comptes tombaient,
+    // les gestes de retenue n'auraient plus d'objet à retenir.
+    const retenues = DATENSATZ.mitarbeiter.flatMap((m) => m.abzuege || []);
+    expect(retenues.filter((x) => x.art === "vorschuss").length, "cinq avances déclarées au sol").toBe(5);
+    expect(retenues.filter((x) => x.art === "kraftstoff").length, "six abzüge de carburant déclarés au sol").toBe(6);
     o.abzuege.summe = summeAbz;
 
     let delta = 0; let dokumente = 0;
@@ -653,8 +667,15 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(vorschussZeilen.length, "le sol porte cinq avances").toBe(5);
     expect(tj.ersterTag["vorschuesse.beantragt"], "la première demande d'avance, lue au sol")
       .toBe(frueheste("beantragtAm"));
-    expect(tj.ersterTag["vorschuesse.abgezogen"], "et la première retenue, lue au sol")
-      .toBe(frueheste("abgezogenAm"));
+    // 14.10.2026 (décision de Wilfrid du 14.10) — le sol ne RETIENT plus : l'acte est laissé aux
+    // cinq gestes du 09.12. Le compteur des retenues ne bouge donc JAMAIS dans le monde du sol.
+    // `abgezogenAm` n'est plus la date d'un acte du sol ; elle reste le jour où le Drehbuch
+    // retiendra, et les deux règles ci-dessous lui gardent un lecteur sans écrire la date en dur.
+    expect(tj.ersterTag["vorschuesse.abgezogen"], "le monde du sol ne retient jamais").toBe(null);
+    for (const v of vorschussZeilen)
+      expect(v.abgezogenAm > v.beantragtAm, `${v.maId} : la retenue est déclarée après la demande`).toBe(true);
+    expect(new Set(vorschussZeilen.map((x) => x.abgezogenAm)).size,
+      "les cinq retenues sont déclarées pour le même jour").toBe(1);
     expect(tj.ersterTag["material.verluste"], "les pertes de matériel qu'au 03.12").toBe("2026-12-03");
     expect(tj.ersterTag["abwesenheiten.urlaub"], "et le premier Urlaub au 30.11").toBe("2026-11-30");
     // 13.10.2026 au soir — QUATRE COMPTEURS NE BOUGENT JAMAIS, et c'est un fait du monde, pas un
@@ -663,11 +684,21 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     // jetable que le rejeu du calendrier ne porte pas. L'assertion nomme donc les quatre au lieu
     // d'exiger que tous bougent : c'était un lecteur du « dix-neuf » que je n'avais pas vu, et
     // c'est ma propre garde qui l'a trouvé.
+    // 14.10.2026 · LAUF 4 (K3, décision de Wilfrid du 14.10) — ILS SONT SEPT, ET POUR DEUX RAISONS
+    // QU'IL NE FAUT PAS CONFONDRE. Les quatre ci-dessus sont un VIDE DU SOL : le monde ne libère
+    // aucune paie et n'ouvre aucun dossier, personne n'a à les remplir. Les trois nouveaux sont un
+    // VIDE VOULU, que le test DOIT remplir : depuis la décision, le calendrier ne confirme plus les
+    // six abzüge de carburant et ne retient plus les cinq avances, et ce sont les gestes du
+    // Drehbuch qui les jouent. Un zéro du premier groupe est un fait ; un zéro du second, après le
+    // rejeu du banc, serait un rouge.
     const nieBewegt = Object.entries(tj.ersterTag).filter(([, v]) => !v).map(([k]) => k);
-    expect(nieBewegt, "les quatre compteurs de la paie ne bougent jamais dans la fenêtre")
-      .toEqual(["lohnFreigabe.freigegeben", "lohnFreigabe.zurueckgenommen", "lohnKlaerung.faelle", "lohnKlaerung.offen"]);
+    const leerImSol = ["lohnFreigabe.freigegeben", "lohnFreigabe.zurueckgenommen",
+      "lohnKlaerung.faelle", "lohnKlaerung.offen"];
+    const demTestUeberlassen = ["lohnabzuege.anzahl", "lohnabzuege.summe", "vorschuesse.abgezogen"];
+    expect(nieBewegt.slice().sort(), "sept compteurs ne bougent jamais dans le monde du sol")
+      .toEqual([...leerImSol, ...demTestUeberlassen].sort());
     expect(Object.entries(tj.ersterTag).filter(([k]) => !nieBewegt.includes(k)).every(([, v]) => !!v),
-      "et les dix-neuf autres bougent tous au moins une fois").toBe(true);
+      "et les seize autres bougent tous au moins une fois").toBe(true);
     // Et `summe` est bien le dernier jour APLATI : comparé au jalon du dernier jour, aplati pareil.
     const aplatir = (x, p = "") => Object.entries(x).flatMap(([k, v]) =>
       (v && typeof v === "object" && !Array.isArray(v)) ? aplatir(v, `${p}${k}.`) : [[`${p}${k}`, v]]);

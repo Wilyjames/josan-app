@@ -504,22 +504,22 @@
     "_": "Brutto − Abzüge (Vorschüsse retenus au dernier jour, Kraftstoff-Abzüge au mois du jour où le Kraftstoff les propose : Beleg + 3 jours).",
     "m01": {
       "2026-11": 3275.2,
-      "2026-12": 5747.2
+      "2026-12": 6047.2
     },
     "m02": {
       "2026-11": 2856,
-      "2026-12": 5426
+      "2026-12": 5456
     },
     "m03": {
-      "2026-11": 2874.08,
+      "2026-11": 2924.08,
       "2026-12": 5652.72
     },
     "m04": {
       "2026-11": 3423.48,
-      "2026-12": 4696.52
+      "2026-12": 4896.52
     },
     "m05": {
-      "2026-11": 2871.68,
+      "2026-11": 2896.68,
       "2026-12": 5522.52
     },
     "m06": {
@@ -528,14 +528,14 @@
     },
     "m07": {
       "2026-11": 3426.68,
-      "2026-12": 6060.92
+      "2026-12": 6310.92
     },
     "m08": {
       "2026-11": 2797.8,
       "2026-12": 5779
     },
     "m09": {
-      "2026-11": 2824.6,
+      "2026-11": 2924.6,
       "2026-12": 4526.6
     },
     "m10": {
@@ -544,19 +544,19 @@
     },
     "m11": {
       "2026-11": 3277.2,
-      "2026-12": 4770.2
+      "2026-12": 4805.2
     },
     "m12": {
       "2026-11": 2763.4,
-      "2026-12": 3773.8
+      "2026-12": 3923.8
     },
     "m13": {
-      "2026-11": 2603.2,
+      "2026-11": 2653.2,
       "2026-12": 5193.2
     },
     "m14": {
       "2026-11": 3890.88,
-      "2026-12": 4550.72
+      "2026-12": 4950.72
     },
     "m15": {
       "2026-11": 2652.12,
@@ -1451,7 +1451,7 @@
         "2026-12": 0
       },
       "auszahlungJeMonat": {
-        "2026-11": 44657.28,
+        "2026-11": 44882.28,
         "2026-12": 0
       },
       "bruttoJeMitarbeiter": {
@@ -1556,13 +1556,13 @@
           "2026-11": 2856
         },
         "m03": {
-          "2026-11": 2874.08
+          "2026-11": 2924.08
         },
         "m04": {
           "2026-11": 3423.48
         },
         "m05": {
-          "2026-11": 2871.68
+          "2026-11": 2896.68
         },
         "m06": {
           "2026-11": 2607.56
@@ -1574,7 +1574,7 @@
           "2026-11": 2797.8
         },
         "m09": {
-          "2026-11": 2824.6
+          "2026-11": 2924.6
         },
         "m10": {
           "2026-11": 2513.4
@@ -1586,7 +1586,7 @@
           "2026-11": 2763.4
         },
         "m13": {
-          "2026-11": 2603.2
+          "2026-11": 2653.2
         },
         "m14": {
           "2026-11": 3890.88
@@ -1733,8 +1733,8 @@
         "kraftstoffFreigegeben": 5340,
         "kraftstoffBelege": 4300,
         "lohnabzuege": {
-          "anzahl": 4,
-          "summe": 225
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
@@ -1787,8 +1787,8 @@
         "2026-12": 35455.58
       },
       "auszahlungJeMonat": {
-        "2026-11": 44657.28,
-        "2026-12": 35390.58
+        "2026-11": 44882.28,
+        "2026-12": 35455.58
       },
       "bruttoJeMitarbeiter": {
         "m01": {
@@ -1921,10 +1921,10 @@
         },
         "m02": {
           "2026-11": 2856,
-          "2026-12": 2293.2
+          "2026-12": 2323.2
         },
         "m03": {
-          "2026-11": 2874.08,
+          "2026-11": 2924.08,
           "2026-12": 2469
         },
         "m04": {
@@ -1932,7 +1932,7 @@
           "2026-12": 2838.4
         },
         "m05": {
-          "2026-11": 2871.68,
+          "2026-11": 2896.68,
           "2026-12": 2225.4
         },
         "m06": {
@@ -1948,7 +1948,7 @@
           "2026-12": 2284.2
         },
         "m09": {
-          "2026-11": 2824.6,
+          "2026-11": 2924.6,
           "2026-12": 2187.4
         },
         "m10": {
@@ -1957,14 +1957,14 @@
         },
         "m11": {
           "2026-11": 3277.2,
-          "2026-12": 2297.8
+          "2026-12": 2332.8
         },
         "m12": {
           "2026-11": 2763.4,
           "2026-12": 1755.4
         },
         "m13": {
-          "2026-11": 2603.2,
+          "2026-11": 2653.2,
           "2026-12": 2068.8
         },
         "m14": {
@@ -2114,8 +2114,8 @@
         "kraftstoffFreigegeben": 8190,
         "kraftstoffBelege": 7400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
@@ -2168,8 +2168,8 @@
         "2026-12": 65894.52
       },
       "auszahlungJeMonat": {
-        "2026-11": 44657.28,
-        "2026-12": 64529.52
+        "2026-11": 44882.28,
+        "2026-12": 65894.52
       },
       "bruttoJeMitarbeiter": {
         "m01": {
@@ -2298,22 +2298,22 @@
       "auszahlung": {
         "m01": {
           "2026-11": 3275.2,
-          "2026-12": 4336
+          "2026-12": 4636
         },
         "m02": {
           "2026-11": 2856,
-          "2026-12": 4581.2
+          "2026-12": 4611.2
         },
         "m03": {
-          "2026-11": 2874.08,
+          "2026-11": 2924.08,
           "2026-12": 4414.32
         },
         "m04": {
           "2026-11": 3423.48,
-          "2026-12": 4216.52
+          "2026-12": 4416.52
         },
         "m05": {
-          "2026-11": 2871.68,
+          "2026-11": 2896.68,
           "2026-12": 4312.92
         },
         "m06": {
@@ -2322,14 +2322,14 @@
         },
         "m07": {
           "2026-11": 3426.68,
-          "2026-12": 4592.12
+          "2026-12": 4842.12
         },
         "m08": {
           "2026-11": 2797.8,
           "2026-12": 4540.6
         },
         "m09": {
-          "2026-11": 2824.6,
+          "2026-11": 2924.6,
           "2026-12": 4113.8
         },
         "m10": {
@@ -2338,19 +2338,19 @@
         },
         "m11": {
           "2026-11": 3277.2,
-          "2026-12": 4770.2
+          "2026-12": 4805.2
         },
         "m12": {
           "2026-11": 2763.4,
-          "2026-12": 3773.8
+          "2026-12": 3923.8
         },
         "m13": {
-          "2026-11": 2603.2,
+          "2026-11": 2653.2,
           "2026-12": 4070
         },
         "m14": {
           "2026-11": 3890.88,
-          "2026-12": 4550.72
+          "2026-12": 4950.72
         },
         "m15": {
           "2026-11": 2652.12,
@@ -2495,12 +2495,12 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 8400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
-          "abgezogen": 5
+          "abgezogen": 0
         },
         "material": {
           "ausgaben": 24,
@@ -2549,8 +2549,8 @@
         "2026-12": 76195.32
       },
       "auszahlungJeMonat": {
-        "2026-11": 44657.28,
-        "2026-12": 74830.32
+        "2026-11": 44882.28,
+        "2026-12": 76195.32
       },
       "bruttoJeMitarbeiter": {
         "m01": {
@@ -2679,22 +2679,22 @@
       "auszahlung": {
         "m01": {
           "2026-11": 3275.2,
-          "2026-12": 5747.2
+          "2026-12": 6047.2
         },
         "m02": {
           "2026-11": 2856,
-          "2026-12": 5426
+          "2026-12": 5456
         },
         "m03": {
-          "2026-11": 2874.08,
+          "2026-11": 2924.08,
           "2026-12": 5652.72
         },
         "m04": {
           "2026-11": 3423.48,
-          "2026-12": 4696.52
+          "2026-12": 4896.52
         },
         "m05": {
-          "2026-11": 2871.68,
+          "2026-11": 2896.68,
           "2026-12": 5522.52
         },
         "m06": {
@@ -2703,14 +2703,14 @@
         },
         "m07": {
           "2026-11": 3426.68,
-          "2026-12": 6060.92
+          "2026-12": 6310.92
         },
         "m08": {
           "2026-11": 2797.8,
           "2026-12": 5779
         },
         "m09": {
-          "2026-11": 2824.6,
+          "2026-11": 2924.6,
           "2026-12": 4526.6
         },
         "m10": {
@@ -2719,19 +2719,19 @@
         },
         "m11": {
           "2026-11": 3277.2,
-          "2026-12": 4770.2
+          "2026-12": 4805.2
         },
         "m12": {
           "2026-11": 2763.4,
-          "2026-12": 3773.8
+          "2026-12": 3923.8
         },
         "m13": {
-          "2026-11": 2603.2,
+          "2026-11": 2653.2,
           "2026-12": 5193.2
         },
         "m14": {
           "2026-11": 3890.88,
-          "2026-12": 4550.72
+          "2026-12": 4950.72
         },
         "m15": {
           "2026-11": 2652.12,
@@ -2876,12 +2876,12 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 8400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
-          "abgezogen": 5
+          "abgezogen": 0
         },
         "material": {
           "ausgaben": 24,
@@ -3896,12 +3896,12 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 8400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
-          "abgezogen": 5
+          "abgezogen": 0
         },
         "material": {
           "ausgaben": 24,
@@ -3933,12 +3933,12 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 8400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
-          "abgezogen": 5
+          "abgezogen": 0
         },
         "material": {
           "ausgaben": 24,
@@ -3970,12 +3970,12 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 8400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
-          "abgezogen": 5
+          "abgezogen": 0
         },
         "material": {
           "ausgaben": 24,
@@ -4007,12 +4007,12 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 8400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
-          "abgezogen": 5
+          "abgezogen": 0
         },
         "material": {
           "ausgaben": 24,
@@ -4044,12 +4044,12 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 8400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
-          "abgezogen": 5
+          "abgezogen": 0
         },
         "material": {
           "ausgaben": 24,
@@ -4081,12 +4081,12 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 8400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
-          "abgezogen": 5
+          "abgezogen": 0
         },
         "material": {
           "ausgaben": 24,
@@ -4118,12 +4118,12 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 8400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
-          "abgezogen": 5
+          "abgezogen": 0
         },
         "material": {
           "ausgaben": 24,
@@ -4155,12 +4155,12 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 8400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
-          "abgezogen": 5
+          "abgezogen": 0
         },
         "material": {
           "ausgaben": 24,
@@ -4582,8 +4582,8 @@
         "kraftstoffFreigegeben": 4560,
         "kraftstoffBelege": 4300,
         "lohnabzuege": {
-          "anzahl": 1,
-          "summe": 50
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 4,
@@ -4619,8 +4619,8 @@
         "kraftstoffFreigegeben": 5340,
         "kraftstoffBelege": 4300,
         "lohnabzuege": {
-          "anzahl": 4,
-          "summe": 225
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
@@ -4656,8 +4656,8 @@
         "kraftstoffFreigegeben": 6390,
         "kraftstoffBelege": 5050,
         "lohnabzuege": {
-          "anzahl": 5,
-          "summe": 260
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
@@ -4693,8 +4693,8 @@
         "kraftstoffFreigegeben": 6390,
         "kraftstoffBelege": 6100,
         "lohnabzuege": {
-          "anzahl": 5,
-          "summe": 260
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
@@ -4730,8 +4730,8 @@
         "kraftstoffFreigegeben": 7090,
         "kraftstoffBelege": 6100,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
@@ -4767,8 +4767,8 @@
         "kraftstoffFreigegeben": 7690,
         "kraftstoffBelege": 6800,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
@@ -4804,8 +4804,8 @@
         "kraftstoffFreigegeben": 8190,
         "kraftstoffBelege": 7400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
@@ -4841,8 +4841,8 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 7900,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
@@ -4878,8 +4878,8 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 8400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
@@ -4915,8 +4915,8 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 8400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
@@ -4952,12 +4952,12 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 8400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
-          "abgezogen": 5
+          "abgezogen": 0
         },
         "material": {
           "ausgaben": 24,
@@ -4989,12 +4989,12 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 8400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
-          "abgezogen": 5
+          "abgezogen": 0
         },
         "material": {
           "ausgaben": 24,
@@ -5026,12 +5026,12 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 8400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
-          "abgezogen": 5
+          "abgezogen": 0
         },
         "material": {
           "ausgaben": 24,
@@ -5063,12 +5063,12 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 8400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
-          "abgezogen": 5
+          "abgezogen": 0
         },
         "material": {
           "ausgaben": 24,
@@ -5100,12 +5100,12 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 8400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
-          "abgezogen": 5
+          "abgezogen": 0
         },
         "material": {
           "ausgaben": 24,
@@ -5137,12 +5137,12 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 8400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
-          "abgezogen": 5
+          "abgezogen": 0
         },
         "material": {
           "ausgaben": 24,
@@ -5174,12 +5174,12 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 8400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
-          "abgezogen": 5
+          "abgezogen": 0
         },
         "material": {
           "ausgaben": 24,
@@ -5211,12 +5211,12 @@
         "kraftstoffFreigegeben": 8690,
         "kraftstoffBelege": 8400,
         "lohnabzuege": {
-          "anzahl": 6,
-          "summe": 290
+          "anzahl": 0,
+          "summe": 0
         },
         "vorschuesse": {
           "beantragt": 5,
-          "abgezogen": 5
+          "abgezogen": 0
         },
         "material": {
           "ausgaben": 24,
@@ -5272,10 +5272,10 @@
       "kraftstoffAnfragen": "2026-11-26",
       "kraftstoffFreigegeben": "2026-11-26",
       "kraftstoffBelege": "2026-11-27",
-      "lohnabzuege.anzahl": "2026-11-29",
-      "lohnabzuege.summe": "2026-11-29",
+      "lohnabzuege.anzahl": null,
+      "lohnabzuege.summe": null,
       "vorschuesse.beantragt": "2026-11-26",
-      "vorschuesse.abgezogen": "2026-12-09",
+      "vorschuesse.abgezogen": null,
       "material.ausgaben": "2026-11-26",
       "material.verluste": "2026-12-03",
       "material.rueckgaben": "2026-12-03",
@@ -5297,10 +5297,10 @@
       "kraftstoffAnfragen": 31,
       "kraftstoffFreigegeben": 8690,
       "kraftstoffBelege": 8400,
-      "lohnabzuege.anzahl": 6,
-      "lohnabzuege.summe": 290,
+      "lohnabzuege.anzahl": 0,
+      "lohnabzuege.summe": 0,
       "vorschuesse.beantragt": 5,
-      "vorschuesse.abgezogen": 5,
+      "vorschuesse.abgezogen": 0,
       "material.ausgaben": 24,
       "material.verluste": 2,
       "material.rueckgaben": 8,
