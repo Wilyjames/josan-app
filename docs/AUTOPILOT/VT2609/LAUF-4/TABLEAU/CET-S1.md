@@ -26,7 +26,7 @@ lnManagement, dateien, verwaltung, fuhrpark, chat, fahrgemeinschaft, buero,
 notifications, unterkunftEntscheidung, planung, lnPostfach, datencenter,
 dokumentation, lnDossier, rueck, dokumentkatalog, kanal, lnAnfrage).
 
-RENDU <tête du push 2> 1 gabarit
+RENDU d62d4db44 1 gabarit
 
 Sur le paquet corrigé : 1 gabarit écrit et vérifié (`verwaltung.dokumentRegelSetzen`,
 +4 jouables, 0 fautif), 12 candidates ouvertes et vérifiées restantes bloquées,
