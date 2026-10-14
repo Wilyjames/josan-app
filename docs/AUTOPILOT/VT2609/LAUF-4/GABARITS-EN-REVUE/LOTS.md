@@ -86,8 +86,13 @@ leçon de R1 (19 portes écrites en un paquet le jour de l'interpolation de K9) 
 
 ## À ne pas toucher
 
-~~`rechte.schreibrechtSetzen` (ancre d'app chez K14, cellule chez K4)~~ — **CADUC depuis le 14.10** : l'app a posé
-l'ancre (`b4c3025db`, `data-anker` schreibrecht.<bereich>.<rolle>, App.jsx:19157) et K6A a posé le gabarit
-(`435f7c13f`, au socle au train 56). La porte est écrite ; ce qui reste sur elle est un DURCISSEMENT, pas un lot
-(la bascule a besoin de son `lies`/`zustand`, registre). Restent interdites : toute porte `mitarbeiterEntfernt`
-(Austritt irréversible), toute porte déjà déclarée par un `.json` du catalogue.
+**`rechte.schreibrechtSetzen` N'EST PLUS À NE PAS TOUCHER — LA MENTION EST RETIRÉE LE 14.10, SUR DEMANDE DE LA
+COORDINATION, ET SA RAISON EST REDATÉE PLUTÔT QUE RECOPIÉE.** Elle tenait sur deux manques, et les DEUX sont comblés,
+vérifiés sur la tête `271759dd9` : ① l'ANCRE D'APP, qui devait venir de K14 — posée depuis `b4c3025db` (13.10),
+`data-anker={"schreibrecht."+b+"."+r}` sur chaque case (`src/legacy/App.jsx:19157`, sous
+`<Sec anker="stammdaten.schreibrechte">` l.19139) ; ② la CELLULE DANS L'EINGABE, qui devait venir de K4 — les six
+gestes jouables portent `zelle` (« schreibrecht.abwesenheit.fahrgemeinschaft ») ET `vorher` (« checked » / « unchecked »),
+relevé geste par geste. La porte est ÉCRITE et comptée au registre, son gabarit est adopté et durci par CET (la garde
+d'état de la bascule, qui manquait), et ce qui reste sur elle n'est plus un lot mais rien du tout.
+
+Restent interdites : toute porte `mitarbeiterEntfernt` (Austritt irréversible), toute porte déjà déclarée par un `.json` du catalogue.

@@ -13,13 +13,35 @@ gabarit écrit : 122 ; non jouables par dessein : 21 ; sans gabarit, à combler 
 Les trois comptes ci-dessus sont ceux du juge d'aujourd'hui, pas ceux d'hier, et quatre choses ont bougé depuis
 l'écriture du 13.10 — elles sont nommées ici plutôt que fondues dans les chiffres :
 
-1. **LE CATALOGUE A EU UN SECOND ÉCRIVAIN.** `435f7c13f` (K6A, branche `lauf4-k6a-tage`, 13.10 08:21 Berlin,
-   fondue au socle au train 56 le 14.10 à 04:55) a posé TROIS gabarits : `rz-rechte-schreibrecht-setzen`,
-   `rz-verwaltung-dokumenttypen-montage`, `rz-abschluss-oeffnen` — quatre portes, dont `rechte.schreibrechtSetzen`
-   que `GABARITS-EN-REVUE/LOTS.md` range sous « à ne pas toucher ». Les quatre portes quittent donc cette liste
-   pour « ont leur gabarit » ; leurs ancres ont été relues une par une dans `src/` et elles tiennent (relevé plus bas).
-   Le sort de la règle du seul écrivain n'est pas à moi : la question est posée à la coordination, ligne BLOQUÉ de
-   `TABLEAU/CET.md`, et les gabarits restent en place en attendant — les retirer coûterait 98 gestes jouables (mesuré : `_outils/regress.mjs`, 3 730 -> 3 828, 0 devenu fautif).
+1. **LE CATALOGUE A EU UN SECOND ÉCRIVAIN — TRANCHÉ LE 14.10, ET LES TROIS GABARITS SONT ADOPTÉS.**
+   `435f7c13f` (K6A, branche `lauf4-k6a-tage`, 13.10 08:21 Berlin, fondue au socle au train 56) a posé TROIS
+   gabarits — `rz-rechte-schreibrecht-setzen`, `rz-verwaltung-dokumenttypen-montage`, `rz-abschluss-oeffnen`,
+   quatre portes — sans passer par le seul écrivain du catalogue, ce que la décision du 13.10 interdit.
+   **LA COORDINATION A TRANCHÉ : la règle du seul écrivain TIENT, et ces trois-là sont ADOPTÉS PAR CET.** Son
+   motif, que je recopie parce qu'il est juste : la règle existe pour garantir une relecture ancre par ancre et
+   une mesure au juge ; cette relecture a été faite, ils tiennent, ils valent **+98 gestes jouables** — les
+   retirer détruirait exactement ce que la règle protège. Pour la suite : **aucun autre écrivain.**
+   **CE QUE J'AI FAIT EN LES ADOPTANT**, et qui est la raison d'être de l'adoption plutôt que de la simple
+   acceptation — relecture sur la tête `271759dd9`, **durcissement mesuré : 3 853 → 3 853 jouables, 0 devenu
+   fautif, 0 faute nouvelle** (un durcissement qui ne coûte aucun geste) :
+   - `rz-rechte-schreibrecht-setzen` : **il manquait la garde d'état d'une BASCULE.** Un clic inverse la case ;
+     sans `lies`/`zustand` avant, un clic sur une case déjà dans l'état visé écrit l'INVERSE du geste, en
+     silence. Les gestes portent `eingabe.vorher` (« checked » / « unchecked »), les deux mots sont au
+     vocabulaire du juge, et c'est l'usage POUR LEQUEL K9 a construit la résolution de `zustand` — son
+     commentaire le dit mot pour mot (`ecran/schritte.mjs:66-69`). Ajouté.
+   - `rz-abschluss-oeffnen` : **le premier pas attendait la mauvaise ancre.** Il attendait
+     `lohn-abschluss-schliessen`, le bouton qui FERME le mois, rendu seulement si `pruefung.bereit`
+     (`MonatsAbschluss.jsx:313`) — or on ne rouvre que ce qui est CLOS. L'attente porte désormais sur
+     « Monat wieder öffnen » (:420-421), qui doit être là pour que le chemin existe. Sélecteurs précisés en
+     plus (`button.btn-ghost.sm`, parce que `:has-text("Öffnen")` est une sous-chaîne insensible à la casse qui
+     attrape aussi « Monat wieder öffnen » ; `textarea.inp.ta`, la forme réelle).
+   - `rz-verwaltung-dokumenttypen-montage` : juste, inchangé ; seules ses citations sont redatées (elles avaient
+     toutes bougé d'un à trois trains en un jour).
+   **DURCISSEMENT ENCORE À INSTRUIRE, et je le nomme plutôt que de le faire seul :** les gestes
+   d'`abschlussRepository.oeffnen` portent `monat`, et le gabarit ne règle pas le mois (règle 5 quater). Sa
+   sœur `rz-abschluss-schliessen`, au catalogue depuis le 12.10, ne le fait pas non plus : changer les deux est
+   une décision de FAMILLE, pas un durcissement d'un gabarit.
+
 2. **L'ANCRE DE LA RECHTE-MATRIX EXISTE DÉSORMAIS.** Ma note disait « case sans ancre (App.jsx:18935) » et elle
    était vraie à son heure : `b4c3025db` (13.10) a posé `data-anker={"schreibrecht."+b+"."+r}` sur chaque case
    (aujourd'hui `src/legacy/App.jsx:19157`, sous `<Sec anker="stammdaten.schreibrechte">` l.19139). Le prérequis
@@ -532,18 +554,13 @@ Les gabarits retenus pour la séance finale sont gardés hors du catalogue, dans
 
 ## Les portes qui ont leur gabarit
 
-118 portes. Les quatre dernières (†) ne sont pas de ma main : K6A les a posées au catalogue le 13.10
-(`435f7c13f`), et la coordination les a fondues au train 56. Je les ai relues ancre par ancre dans `src/` avant de
-les compter ici — les trois gabarits tiennent, avec deux réserves que je porte et qui ne sont pas des refus :
-
-- **citations datées** : `rz-rechte-schreibrecht-setzen` cite App.jsx:18942 et :18960, le code porte aujourd'hui
-  :19139 et :19157 (le fichier a bougé aux trains 54 à 60). Les ancres, elles, sont les bonnes.
-- **une garde d'état manque** : la case est une BASCULE, et la règle 4 du BRIEF exige alors un `lies` avec
-  `zustand` avant le clic. Les gestes PORTENT cette valeur (`eingabe.vorher` vaut « checked » ou « unchecked »)
-  et le gabarit ne la lit pas : un seul clic sur une case déjà dans l'état visé écrirait l'inverse de ce que le
-  geste demande. C'est un durcissement à faire, de la même espèce que celui de `bestaetigungRepository.wocheBestaetigen`
-  au paquet 18 ; il ne change aucun geste jouable et il ferme le trou. À faire par l'écrivain du catalogue, donc moi,
-  dès que la coordination a tranché la question du second écrivain.
+122 portes. Les quatre marquées (†) ne sont pas nées de ma main : K6A les a posées au catalogue le 13.10
+(`435f7c13f`), la coordination les a fondues au train 56, et elle a tranché le 14.10 que **je les ADOPTE** — la règle du
+seul écrivain tient, et ces trois gabarits-là passent sous ma signature parce que leur relecture a été faite. Je les porte
+donc comme les miens : relus ancre par ancre, citations redatées, et **durcis** (le détail en tête de ce fichier, point 1).
+Mesure du durcissement : **3 853 → 3 853 jouables, 0 devenu fautif** — il ne coûte aucun geste et ferme deux trous réels,
+dont la garde d'état absente sur la bascule de la Rechte-Matrix, qui aurait écrit l'inverse du geste en silence.
+Le (†) reste pour que la provenance ne s'efface pas : adopter n'est pas prétendre avoir écrit.
 
 **QUATRE PORTES ÉCRITES GARDENT DES FAUTES, ET C'EST STRUCTUREL, PAS UN TROU.** Les 114 autres tombent à zéro ;
 `chatRepository.abteilungPosteingang` (2), `kanalRepository.alsGelesen` (2), `lohnkostenRepository.hinterlegen` (3) et
