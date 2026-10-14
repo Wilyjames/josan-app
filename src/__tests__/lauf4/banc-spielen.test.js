@@ -1427,14 +1427,13 @@ describe("LAUF 4 · banc · le dépôt d'un export de paie", () => {
     for (const f of ["csv", "datev", "pdf", "excel"]) expect(r.unspielbar).toContain(f);
   });
 
-  it("⑤ le SONDAGE DE DROIT est muet par dessein : il passe `null`, la garde juge", async () => {
+  it("⑤ le SONDAGE DE DROIT est muet par dessein, et l'adaptateur ne l'avale pas", async () => {
     const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
     const r = await argumenteBauen("lohnExportRepository.hinterlegen",
       { basis: { art: "rest", tabelle: "app_state", filter: { key: "eq.state:lohnexporte" } } },
       ctx("einsatzleiter"));
     expect(r.unspielbar).toBeUndefined();
-    expect(r.args[0]).toBeNull();
-    expect(r.args[1]).toEqual({ akteur: "Nadia Keller", drole: "einsatzleiter" });
+    expect(r.modus).toBe("sondage");
     // Et la garde prononce bien le refus de droit, pièce ou pas : vérifié en
     // l'exécutant, parce que c'est de cela que dépendent neuf épreuves.
     const { lohnExportRepository } = await import("../../modules/dateien/lohnexport.js");
@@ -1454,4 +1453,78 @@ describe("LAUF 4 · banc · le dépôt d'un export de paie", () => {
     expect(r.unspielbar).toMatch(/datev/);
     expect(r.unspielbar).toMatch(/aucun format/);
   });
+});
+
+// ------------------------------------------------------------
+//  LE SONDAGE : UN GESTE QUI NE NOMME RIEN (14.10.2026)
+// ------------------------------------------------------------
+//  UNE PERTE SÈCHE QUE MES PROPRES ADAPTATEURS CREUSAIENT, et que ce banc
+//  empêche de revenir. 405 gestes du Drehbuch ne portent QUE leur `basis` :
+//  386 du corpus `deckung` (« Einsatzleitung essaie telle porte : refusé »,
+//  tous attendant un refus) et 19 portes de migration qui ne prennent aucun
+//  argument. L'absence de donnée n'y est pas un manque : c'est le geste.
+//
+//  Un adaptateur, lui, cherche son premier argument, ne le trouve pas, et
+//  déclare le geste INJOUABLE — ou va le chercher dans le monde et rend
+//  MONDE. Mesuré avant correction : 66 sondages de droit perdus sur 28 portes
+//  déjà adaptées. Plus une porte recevait un adaptateur, plus la couverture
+//  des droits se vidait : LE PROGRÈS DÉTRUISAIT LA MESURE.
+//
+//  La garde n'a besoin d'aucun argument : elle lit la SESSION (torwache.js:68)
+//  et refuse avant le corps. Le banc passe donc ce que le geste porte — rien.
+describe("LAUF 4 · banc · le sondage de droit d'un geste muet", () => {
+  const ctx = () => ({ tag: "2026-12-04", geste: { id: "sondage", uhr: "2026-12-04T09:00" },
+    akteur: { profil: "einsatzleiter", konto: "p-rolle-einsatzleiter", name: "Rita Falk",
+      drole: "einsatzleiter", maId: null } });
+  // Une porte par famille déjà posée, plus celles d'autres lots : le sondage
+  // ne doit dépendre d'aucune d'elles.
+  const PORTES = ["dokumentAblage.archivieren", "dokumentregisterZeigerRepository.vorschlagBestaetigen",
+    "fahrgemeinschaftenRepository.empfangZurueckziehen", "fgProblemRepository.melden",
+    "lohnExportRepository.hinterlegen", "unterkunftRepository.belegen",
+    "lohnKlaerungRepository.anlegen", "bestaetigungRepository.antwort",
+    "planungRepository.writeWeek", "materialRepository.bewegungBuchen"];
+
+  it("① un geste qui ne porte que sa `basis` reste JOUABLE sur toute porte adaptée", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    for (const tor of PORTES) {
+      const r = await argumenteBauen(tor, { basis: { art: "rest", tabelle: "app_state" } }, ctx());
+      expect(r.unspielbar, tor).toBeUndefined();
+      expect(r.monde, tor).toBeUndefined();
+      expect(r.modus, tor).toBe("sondage");
+      expect(Array.isArray(r.args), tor).toBe(true);
+    }
+  });
+
+  it("② le mode le DIT : un sondage muet n'est pas un appel « objet fusionné »", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const muet = await argumenteBauen("verwaltungRepository.standardTypenSicherstellen",
+      { basis: { art: "rest" } }, ctx());
+    expect(muet.modus).toBe("sondage");
+    // Témoin contraire : dès que le geste NOMME quelque chose, il reprend son
+    // chemin ordinaire — le sondage ne doit rien avaler d'autre.
+    const parle = await argumenteBauen("unterkunftRepository.belegen",
+      { id: "vt2609-uk-02", belegung: { von: "2026-11-30" } }, ctx());
+    expect(parle.modus).toBe("adaptateur");
+  });
+
+  it("③ témoin de non-régression : AUCUN geste muet du Drehbuch n'est perdu", async () => {
+    const { AUFRUFER, argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { readdirSync } = await import("node:fs");
+    const perdus = [];
+    let vus = 0;
+    for (const f of readdirSync(DREHBUCH_DIR)) {
+      if (!f.endsWith(".json")) continue;
+      const j = JSON.parse(readFileSync(join(DREHBUCH_DIR, f), "utf8"));
+      for (const g of (j.gesten || [])) {
+        const tor = g.tor || g.gate;
+        if (!tor || !AUFRUFER[tor]) continue;
+        if (Object.keys(g.eingabe || {}).some((k) => k !== "basis")) continue;
+        vus++;
+        const r = await argumenteBauen(tor, g.eingabe || {}, ctx());
+        if (r.unspielbar || r.monde) perdus.push(`${f} ${tor}`);
+      }
+    }
+    expect(vus).toBeGreaterThan(50);
+    expect(perdus).toEqual([]);
+  }, 120000);
 });

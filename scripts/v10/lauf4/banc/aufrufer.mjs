@@ -1087,13 +1087,11 @@ export const AUFRUFER = {
     const a = exportArtDes(e);
     if (a.mehrere)
       return { unspielbar: `Lohn-Export : le geste nomme ${a.mehrere.length} formats à la fois (${a.mehrere.join(", ")}) ; un geste, un bouton — au banc comme à l'écran` };
-    if (a.aucun) {
-      // LE SONDAGE DE DROIT : muet par dessein, la garde juge avant le corps.
-      if (!e.monat && !e.zeitraum && !e.datei)
-        return { args: [null, bei], objekt: null,
-          aufgeloest: "sondage de droit : le geste ne porte aucune pièce, la garde du domaine juge le rôle avant le corps" };
-      return { unspielbar: `Lohn-Export : le geste nomme un mois mais aucun format (${LOHN_EXPORT_ARTEN.join(", ")}) ; sans « typ » la porte ne dépose rien et se tait` };
-    }
+    // Le geste MUET ne vient jamais jusqu'ici : `argumenteBauen` le reconnaît
+    // comme un sondage avant de consulter cette table. Ce qui reste est un
+    // geste qui nomme quelque chose, mais pas ce qu'il faut.
+    if (a.aucun)
+      return { unspielbar: `Lohn-Export : le geste ne nomme aucun format (${LOHN_EXPORT_ARTEN.join(", ")}) ; sans « typ » la porte ne dépose rien et se tait, sans lever` };
     const modul = exportModulDes(e);
     const eintrag = lohnExportEintrag(a.art, { modul, monat: e.monat || e.zeitraum || "",
       mitarbeiter: e.mitarbeiter || "", datei: e.datei || "" }, null);
@@ -1866,6 +1864,32 @@ export async function beschreibungenAufloesen(eingabe, ctx) {
 export async function argumenteBauen(torName, eingabe, ctx) {
   const brut = eingabe || {};
   if (Array.isArray(brut.aufruf)) return { args: gabaritAufloesen(brut.aufruf, ctx), modus: "explizit" };
+  // ------------------------------------------------------------
+  //  LE SONDAGE : UN GESTE QUI NE NOMME RIEN (14.10.2026, famille 5)
+  // ------------------------------------------------------------
+  //  405 gestes du Drehbuch ne portent QUE leur `basis` : 386 du corpus
+  //  `deckung` (« Einsatzleitung essaie telle porte : refusé », et tous
+  //  attendent un refus) et 19 portes de migration qui ne prennent aucun
+  //  argument (`migriereVomLegacy`, `standardTypenSicherstellen`). Dans les
+  //  deux cas, l'absence de donnée N'EST PAS UN MANQUE : c'est le geste.
+  //
+  //  CE QUE MES PROPRES ADAPTATEURS EN FAISAIENT, ET C'ÉTAIT UNE PERTE SÈCHE :
+  //  un adaptateur cherche son premier argument, ne le trouve pas, et déclare
+  //  le geste INJOUABLE — ou pire, va le chercher dans le monde et rend
+  //  MONDE. Mesuré avant correction : **66 sondages de droit perdus sur 28
+  //  portes déjà adaptées**, tous attendant un refus que la garde prononce
+  //  pourtant très bien. Plus une porte recevait un adaptateur, plus la
+  //  couverture des droits se vidait : le progrès détruisait la mesure.
+  //
+  //  LA GARDE N'A BESOIN D'AUCUN ARGUMENT : `torWache` lit la SESSION
+  //  (torwache.js:68), juge le rôle, et refuse AVANT le corps. Le banc passe
+  //  donc ce que le geste porte — rien — et laisse la porte parler.
+  //  Le mode le DIT (`sondage`), pour qu'un sondage muet ne se compte plus
+  //  comme un appel « objet fusionné » : ce n'en a jamais été un, il n'y a
+  //  aucune position à écraser quand il n'y a aucune donnée.
+  if (!Object.keys(brut).some((k) => k !== "basis"))
+    return { args: [await mitFahrzeug(mitSitzung(gabaritAufloesen(brut, ctx), ctx))],
+      modus: "sondage", aufgeloest: [] };
   // Une entrée qui DÉCRIT son identifiant au lieu de le porter se résout sur
   // la liste que la porte tient elle-même (voir au-dessus). Ce que le banc a
   // choisi est écrit dans la preuve ; ce qu'il n'a pas pu choisir rend le
