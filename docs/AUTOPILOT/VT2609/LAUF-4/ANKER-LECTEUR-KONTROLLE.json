@@ -9,7 +9,8 @@
  "transport": "scripts/v10/lauf4/leser-anker-uebertragen.mjs --lots kontrolle --schreiben",
  "propositions": {
   "resolu": "l'app porte vraiment cette ancre ; le générateur rejoue sa preuve (relevé, notation « classe . » / « attribut [ ] », ou preuve signée pour une table gelée).",
-  "ancre-a-poser": "l'écran existe, rend la valeur lue, et aucune ancre ne la couvre. `poser` nomme le fichier et le composant. C'est la liste qu'une fenêtre d'ancres d'app prend."
+  "ancre-a-poser": "l'écran existe, rend la valeur lue, et aucune ancre ne la couvre. `poser` nomme le fichier et le composant. C'est la liste qu'une fenêtre d'ancres d'app prend.",
+  "ohne-schirm": "le Drehbuch declare lui-meme que le geste n'a pas d'ecran : il se joue AU BANC SEUL et ne doit porter aucun `lesen[].anker`. Ni a poser, ni resolu — compte a part. Decision de la coordination du 14.10.2026 ; le retrait des citations est une ecriture du generateur du Drehbuch, confiee a K4. La proposition se PROUVE : pour chaque ecran du lecteur, ou il ne resout aucune racine, ou son libelle dit lui-meme qu'il n'y en a pas."
  },
  "tete": "12066134d82101200b17f5282660754a4fbd6f9d",
  "decisions": {
@@ -3257,13 +3258,35 @@
     "quoi": "le bouton « ↩ Entscheidung zurücknehmen » de l'Einsatz-Freigabe"
    },
    "vocabulaire": "fiche"
+  },
+  "objekt": {
+   "proposition": "ohne-schirm",
+   "motif": "SANS ECRAN PAR DESSEIN — decision de la coordination du 14.10.2026 : « un geste que le Drehbuch declare lui-meme sans ecran se joue AU BANC SEUL ; il ne porte aucun `lesen[].anker`, le joueur d'ecran n'a rien a lire la ou il n'y a pas d'ecran ». Ce n'est donc NI une ancre a poser NI une ancre resolue : c'est une lecture qui n'aurait pas du etre ecrite, et son retrait est une ecriture du GENERATEUR du Drehbuch, confiee a K4. Ma table la compte a part, et la PROUVE comme les deux autres propositions : pour chaque ecran du lecteur, ou il ne resout aucune racine, ou son libelle dit lui-meme qu'il n'y en a pas. ICI, ET C'EST UNE NUANCE QUI COMPTE POUR LE RETRAIT : `objekt` est le deuxieme nom le plus cite du lot (265 citations) et IL N'EST PAS UNIFORMEMENT SANS ECRAN. Mesure de l'instrument : 228 citations sans ecran — ou l'ecran ne resout aucune racine, ou son libelle dit lui-meme qu'aucun ecran n'appelle la porte (« porte sans bouton », « la porte n'a pas d'appelant dans l'app », « montage de l'ecran … sans bouton ») — ET 37 SUR UN ECRAN REEL QUI NE DIT RIEN DE TEL : Unterkunft (14), Wochenplan (8), Leistungsnachweise (8), Antraege (7). LE RETRAIT DOIT DONC SE FAIRE PAR CITATION ET NON PAR NOM : retirer les 265 d'un bloc emporterait 37 lectures legitimes, sur des ecrans qui existent et que le joueur sait ouvrir.",
+   "sansEcran": 228,
+   "surEcranReel": 37,
+   "vocabulaire": "nom-du-code"
+  },
+  "material-mitarbeiter-entfernt": {
+   "proposition": "ohne-schirm",
+   "motif": "SANS ECRAN PAR DESSEIN — decision de la coordination du 14.10.2026 : « un geste que le Drehbuch declare lui-meme sans ecran se joue AU BANC SEUL ; il ne porte aucun `lesen[].anker`, le joueur d'ecran n'a rien a lire la ou il n'y a pas d'ecran ». Ce n'est donc NI une ancre a poser NI une ancre resolue : c'est une lecture qui n'aurait pas du etre ecrite, et son retrait est une ecriture du GENERATEUR du Drehbuch, confiee a K4. Ma table la compte a part, et la PROUVE comme les deux autres propositions : pour chaque ecran du lecteur, ou il ne resout aucune racine, ou son libelle dit lui-meme qu'il n'y en a pas. ICI LA MESURE EST NETTE : les 8 citations tombent toutes sur un ecran qui ne resout aucune racine — « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material », qui est une PHRASE et non un ecran. La fiche le dit elle aussi : « un Mitarbeiter est retire du Datencenter alors qu'il porte du materiel » — une cascade de porte, pas un geste d'ecran.",
+   "sansEcran": 8,
+   "surEcranReel": 0,
+   "vocabulaire": "fiche"
+  },
+  "master-personalakte-trennen": {
+   "proposition": "ohne-schirm",
+   "motif": "SANS ECRAN PAR DESSEIN — decision de la coordination du 14.10.2026 : « un geste que le Drehbuch declare lui-meme sans ecran se joue AU BANC SEUL ; il ne porte aucun `lesen[].anker`, le joueur d'ecran n'a rien a lire la ou il n'y a pas d'ecran ». Ce n'est donc NI une ancre a poser NI une ancre resolue : c'est une lecture qui n'aurait pas du etre ecrite, et son retrait est une ecriture du GENERATEUR du Drehbuch, confiee a K4. Ma table la compte a part, et la PROUVE comme les deux autres propositions : pour chaque ecran du lecteur, ou il ne resout aucune racine, ou son libelle dit lui-meme qu'il n'y en a pas. ICI AUSSI LA MESURE EST NETTE : les 7 citations tombent toutes sur « Verwaltung (montage de l'ecran, migration sans bouton) », qui ne resout aucune racine. Et la fiche l'ecrit sans detour : « Personalakte trennen (migration automatique, PAS un bouton) ».",
+   "sansEcran": 7,
+   "surEcranReel": 0,
+   "vocabulaire": "fiche"
   }
  },
  "ce_qui_reste": {
-  "tas": "264 noms / 3 263 citations au tas du lot, mesurés en exécutant l'instrument sur la tête du train 67",
-  "decide": "261 noms / 2 983 citations (91 %)",
-  "transport": "62 décision(s) reprises d'un autre lot et REJOUÉES sur celui-ci (preuve + arbre de rendu des écrans de CE lot) ; 2 avec une dérive écrite.",
-  "lues_a_la_main": "199 noms, lus écran par écran : tous les boutons et champs de l'écran relevés avec leur étiquette visible ET l'ancre qu'ils portent, puis confrontés à la fiche du lecteur.",
-  "a_lire": "3 noms / 280 citations — et ce sont les TROIS SEULS que le Drehbuch lui-même déclare SANS ÉCRAN : `objekt` (265), `material-mitarbeiter-entfernt` (8), `master-personalakte-trennen` (7). BLOQUÉ, question posée à la coordination : un geste dont le Drehbuch écrit qu'il n'a pas d'écran peut-il porter un `lesen[].anker` ? Je ne décide pas à sa place, et je n'invente pas une pose sur un écran qui n'existe pas."
+  "tas": "264 noms / 3 263 citations au tas du lot, mesures en executant l'instrument",
+  "decide": "264 noms / 3 263 citations — LE LOT EST COMPLET",
+  "transport": "62 decision(s) reprises d'un autre lot et REJOUEES sur celui-ci ; 2 avec une derive ecrite.",
+  "lues_a_la_main": "199 noms, lus ecran par ecran : tous les boutons et champs releves avec leur etiquette visible ET l'ancre qu'ils portent, puis confrontes a la fiche du lecteur.",
+  "sans_ecran": "3 noms / 280 citations, « sans ecran par dessein » (decision de la coordination). ATTENTION POUR LE RETRAIT : `objekt` n'est pas uniformement sans ecran — 228 de ses 265 citations le sont, 37 tombent sur un ecran REEL (Unterkunft 14, Wochenplan 8, Leistungsnachweise 8, Antraege 7). LE RETRAIT DOIT SE FAIRE PAR CITATION, PAS PAR NOM.",
+  "a_lire": "0 noms / 0 citation — le lot est a 100 % de decide."
  }
 }

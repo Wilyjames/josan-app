@@ -201,3 +201,54 @@ describe("LAUF 4 · le dispatch du monolithe se lit jusqu'au dispatch suivant", 
     expect(sans, `vues du registre sans racine : ${sans.join(" ")}`).toEqual([]);
   });
 });
+
+// ============================================================
+//  « SANS ÉCRAN PAR DESSEIN » : UNE TROISIÈME PROPOSITION, ET SA GARDE
+//  (14.10.2026, push 38 — décision de la coordination).
+//
+//  Trois noms de `kontrolle` sont lus sur ce que le Drehbuch lui-même déclare
+//  SANS ÉCRAN : `objekt` (265 citations), `material-mitarbeiter-entfernt` (8),
+//  `master-personalakte-trennen` (7). La coordination tranche : un geste que le
+//  Drehbuch déclare sans écran se joue AU BANC SEUL et ne porte aucun
+//  `lesen[].anker` — le joueur d'écran n'a rien à lire là où il n'y a pas
+//  d'écran. Le retrait des 280 citations est une écriture du générateur, et
+//  elle va chez K4 ; ma table, elle, doit les COMPTER À PART.
+//
+//  CE QUI SERAIT DANGEREUX SANS GARDE : « sans écran » deviendrait la sortie
+//  par le haut de tout nom qu'on ne sait pas trancher. La proposition se PROUVE
+//  donc comme les deux autres, et par la mesure : ou l'écran du lecteur ne
+//  résout AUCUNE racine, ou son libellé dit lui-même qu'il n'y a pas d'écran.
+//  Un nom dont tous les écrans se résolvent et dont aucun ne le dit est une
+//  FAUTE — on ne déclare pas sans écran un écran qui existe.
+// ============================================================
+describe("LAUF 4 · « sans écran par dessein » se prouve comme les deux autres", () => {
+  const T = () => JSON.parse(readFileSync(join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "ANKER-LECTEUR-KONTROLLE.json"), "utf8"));
+
+  it("⑪ les trois noms sans écran sont décidés, et `kontrolle` est à 100 %", () => {
+    const t = T();
+    const sans = Object.entries(t.decisions).filter(([, e]) => e.proposition === "ohne-schirm");
+    expect(sans.map(([n]) => n).sort()).toEqual(["master-personalakte-trennen", "material-mitarbeiter-entfernt", "objekt"]);
+    const d = dossier(["kontrolle"]);
+    const sansDecision = d.out.filter((x) => !t.decisions[x.nom]);
+    expect(sansDecision.map((x) => x.nom), "le lot n'est pas à 100 % de décidé").toEqual([]);
+  });
+
+  it("⑫ chacun porte sa preuve : l'écran ne résout pas, ou il dit lui-même qu'il n'y en a pas", () => {
+    const t = T();
+    const r = pruefeTabelle(t.decisions, ["kontrolle"], true);
+    expect(r.fehler, r.fehler.join(" ; ")).toEqual([]);
+    for (const z of r.zeilen.filter((x) => x.proposition === "ohne-schirm")) {
+      expect(z.preuveVerifiee.length, `${z.nom} : aucune preuve de « sans écran »`).toBeGreaterThan(0);
+      for (const p of z.preuveVerifiee) expect(["aucune racine", "le Drehbuch le dit"]).toContain(p.par);
+    }
+  });
+
+  it("⑬ on ne déclare pas « sans écran » un écran qui existe", () => {
+    const t = T();
+    // `verlauf-zeile` est lu sur l'écran `verlauf`, qui se résout et porte 17 ancres.
+    const faux = JSON.parse(JSON.stringify(t.decisions));
+    faux["verlauf-zeile"] = { proposition: "ohne-schirm", motif: "x".repeat(90) };
+    const g = pruefeTabelle(faux, ["kontrolle"], true);
+    expect(g.fehler.join(" "), "un écran qui se résout doit refuser « sans écran »").toContain("verlauf-zeile");
+  });
+});

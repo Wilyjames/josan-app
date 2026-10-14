@@ -54,6 +54,11 @@ const INVENTAR = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "APP-STRU
 const FICHEN = join(RACINE, "src", "diagnose", "seiten-abdeckung.json");
 const LEGACY = "src/legacy/App.jsx";
 const UEBERSPRINGEN = new Set(["node_modules", "__tests__", "__snapshots__"]);
+// Les mots par lesquels le Drehbuch dit LUI-MÊME qu'un geste n'a pas d'écran.
+//  On ne les devine pas : ils sont dans la colonne `schirm` du lecteur, écrits
+//  par qui a monté le lot (« aucun écran : la porte n'a pas d'appelant dans
+//  l'app », « porte sans bouton », « migration automatique, PAS un bouton »).
+const RE_KEIN_SCHIRM_WORT = /aucun écran|sans écran|aucun bouton|sans bouton|n'a pas d'appelant|jamais appelée|pas un bouton|migration automatique/i;
 
 const RE_DEF = /^(?:export\s+)?(?:default\s+)?function\s+([A-Z][A-Za-z0-9_]*)\s*\(|^(?:export\s+)?const\s+([A-Z][A-Za-z0-9_]*)\s*=\s*(?:React\.)?(?:memo\(|forwardRef\(|faul\(|lazy\(|\(|function\b|async\b)/;
 const RE_IMPORT = /^import\s+(?:([A-Z][A-Za-z0-9_]*)\s*,?\s*)?(?:\{([^}]*)\})?\s*from\s*["']([^"']+)["']/;
@@ -518,6 +523,37 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
         if (dateien.size && !dateien.has(f))
           abweichungen.push(`${x.nom} : le fichier de pose « ${f} » n'est pas dans l'arbre de rendu de ${wo} — ou la pose nomme le mauvais fichier, ou le lecteur nomme un écran qui ne rend pas ce qu'il lit`);
       }
+    } else if (e.proposition === "ohne-schirm") {
+      // « SANS ÉCRAN PAR DESSEIN » (décision de la coordination, 14.10.2026).
+      //  Un geste que le Drehbuch déclare lui-même sans écran se joue AU BANC
+      //  SEUL : il ne porte aucun `lesen[].anker`, parce que le joueur d'écran
+      //  n'a rien à lire là où il n'y a pas d'écran. CE QUI SERAIT DANGEREUX
+      //  SANS GARDE : « sans écran » deviendrait la sortie par le haut de tout
+      //  nom qu'on ne sait pas trancher. La proposition se PROUVE donc comme
+      //  les deux autres, et par la mesure : ou l'écran ne résout AUCUNE
+      //  racine, ou son libellé dit lui-même qu'il n'y en a pas. Un nom dont
+      //  la plupart des citations tombent sur un écran RÉEL qui ne dit rien de
+      //  tel est une faute — on ne déclare pas sans écran un écran qui existe.
+      const preuves = [];
+      let sans = 0, reel = 0;
+      const reels = [];
+      for (const s2 of x.ecrans) {
+        if (!(s2.fichiers || []).length) { sans += s2.n; preuves.push({ schirm: s2.schirm, n: s2.n, par: "aucune racine" }); continue; }
+        if (RE_KEIN_SCHIRM_WORT.test(s2.schirm)) { sans += s2.n; preuves.push({ schirm: s2.schirm, n: s2.n, par: "le Drehbuch le dit" }); continue; }
+        reel += s2.n;
+        reels.push(`${s2.schirm} (${s2.n})`);
+      }
+      if (!sans) fehler.push(`${x.nom} : « sans écran » déclaré alors que TOUS ses écrans se résolvent et qu'aucun ne le dit — ${reels.join(" ; ")}`);
+      else if (reel > sans) fehler.push(`${x.nom} : « sans écran » déclaré alors que la plupart de ses citations tombent sur un écran réel (${reel} contre ${sans}) — ${reels.join(" ; ")}`);
+      else if (reel) {
+        // LA PART QUI RESTE SUR UN ÉCRAN RÉEL NE DISPARAÎT PAS EN SILENCE : le
+        //  retrait des citations, chez qui écrit le Drehbuch, doit se faire PAR
+        //  CITATION et non par nom, sinon il emporte des lectures légitimes.
+        abweichungen.push(`${x.nom} : « sans écran » pour ${sans} citation(s), mais ${reel} tombent sur un écran RÉEL qui ne dit rien de tel — ${reels.join(" ; ")} ; le retrait doit se faire PAR CITATION, pas par nom`);
+      }
+      zeile.preuveVerifiee = preuves;
+      zeile.sansEcran = sans;
+      zeile.surEcranReel = reel;
     } else fehler.push(`${x.nom} : proposition inconnue « ${e.proposition} »`);
     zeilen.push(zeile);
   }
