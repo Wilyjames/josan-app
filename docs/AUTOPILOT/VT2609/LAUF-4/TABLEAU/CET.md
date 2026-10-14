@@ -849,3 +849,34 @@ l'obstacle y change de propriétaire (app → K4) et le rendu attendu est un mot
 C'est du travail de lecture, pas de pose, et il y en a pour trois fenêtres.
 
 | 15.10.2026 03:05 | **PAQUETS PRÊTS `fe080f65c`** | Briefs rafraîchis transmis aux trois Sonnet (S1 `session_016UwQQT9MQson4rVbeeJHG5` · S2 `session_01RdzcZGXoaYMyGViCpbXrGz` · S3 `session_019vBeL9ohGmroVapkeDrsp9`), avec pour chacune la prise mesurée, l'état chez moi, et les motifs des portes déjà tombées pour qu'elles ne refassent pas le chemin. Les 24 portes du groupe IV relayées **directement** à ANC1 (`session_01EVujNaBoDQRtvdfWWhg41F`) et ANC3 (`session_011M4yEhEnoetBW6P61gbH7L`), nommément, avec l'idiome, les trois lignes qui le prouvent et la commande de l'instrument. Correction concédée à ANC2 (`session_01XzmRL3BCQvRzCLtqFsLotu`) et **absolution refusée à la coordination** (`session_01SDmRAooXcGGzmvWhNjCoFT`) : je lui ai demandé de retirer de son tableau la ligne qui me donnait raison contre ANC2. Tête à juger : **`fe080f65c`**, les 7 gabarits inchangés depuis `0c0dba4c0`. Point (b) toujours sans matière : `git branch -r \| grep -c l4c-cets` → **0**. |
+
+### LA TÊTE DEMANDÉE À A2 TIENT CONTRE LE SOCLE DU TRAIN 78 — VÉRIFIÉ PAR NOM, PAS PAR LIGNE
+
+Le socle a bougé pendant que j'écrivais : `origin/v2-socle` = `352cd8aa4`, **61 commits** devant ma base
+`ad2bcd5b1`. Je n'ai pas supposé que mes 7 poses survivaient : je l'ai mesuré dans un arbre de travail
+séparé sur le socle neuf, **par nom d'attribut et par valeur d'ancre**, jamais par ligne citée.
+
+| ce que j'ai vérifié | résultat sur `352cd8aa4` |
+|---|---|
+| les 22 fichiers de `src/` que le socle a changés depuis ma base | **un seul** touche mes gabarits : `TeamleiterBereich.jsx`, **+1/−1 ligne** |
+| `VerwaltungBereich.jsx`, `FuhrparkBereich.jsx`, `StellungnahmeBereich.jsx`, `App.jsx`, `Bestaetigen.jsx` | **0/0 — intacts** |
+| les 7 clefs de rangée (`data-verwaltung-key`, `data-fuhrpark-key`, `data-koordination-key`, `data-notation-key`) | **toutes présentes** |
+| les 7 valeurs d'ancre (`verwaltung.verwaltung.psa-*`, `fuhrpark.fuhrpark.*`, `koordination.koordination.bericht-als-gelesen`, `notation.notation.stellungnahme-loeschen`) | **toutes présentes** |
+| `.frage-box .frage-voll` (le champ des 5 gabarits qui confirment par motif) | présent, `Bestaetigen.jsx:78` et `:111/115/127` |
+| `git merge-tree --write-tree HEAD origin/v2-socle` | **0 conflit** |
+
+**LE SEUL CHANGEMENT QUI M'APPROCHE, ET IL NE CASSE RIEN.** La `:307` de `TeamleiterBereich.jsx` porte
+désormais `data-koordination-key={b.id} data-id={b.id}` : ANC1 a posé son `data-id` **à côté** de la clef
+qui existait déjà. C'est la décision de lancement ② dont je leur avais dit qu'elle était déjà satisfaite
+sous un autre nom — elle l'était, et la pose n'a fait que doubler la prise. Mon gabarit vise
+`data-koordination-key`, donc il est indifférent à l'ajout.
+
+**UN RISQUE QUE J'AI CHERCHÉ ET QUI N'EST PAS LÀ.** `koordination.koordination.bericht-als-gelesen`
+apparaît **deux fois** au socle (`:320` et `:353`), et deux éléments trouvés feraient échouer le pas en
+mode strict. Vérifié : la `:320` est dans `zeigen.map` (les Berichte actifs), la `:353` dans
+`archiv.map`, derrière `archivOffen` — **non monté par défaut**, et un Bericht est dans l'une OU l'autre
+liste, jamais dans les deux. Le sélecteur est de toute façon borné par la rangée. Un seul élément trouvé.
+
+| quand | état | quoi |
+|---|---|---|
+| 15.10.2026 03:30 | **RENDU `l4c-cet`** | La tête demandée à A2 **tient contre le socle du train 78** (`352cd8aa4`, 61 commits devant ma base) : 14 moitiés de sélecteur sur 14 présentes, `.frage-voll` présent, **0 conflit** au `merge-tree`. Un seul fichier d'appui touché (`TeamleiterBereich.jsx` +1/−1) : ANC1 a doublé la prise de la `:307` avec son `data-id`, mes gabarits visent `data-koordination-key` et sont indifférents. Le double de `bericht-als-gelesen` (`:320`/`:353`) est inoffensif : `archiv.map` est derrière `archivOffen`, non monté, et un Bericht n'est jamais dans les deux listes. |
