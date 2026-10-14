@@ -82,6 +82,14 @@ import { stammdatenTeilen, lohnsaetzeTeilen,
 // réseau : ce fichier reste le seul à décider du chemin.
 import { stammdatenUnterschied, maZeileNennen, zeilenZuerstSchreiben }
   from "./stammdatenZeilen.js";
+// 14.10.2026 — LA MÉMOIRE DES REFUS DE DROIT APPARTIENT À LA SESSION, pas à
+// ce module. Les deux drapeaux vivaient ici ; sur un appareil partagé, celui
+// du salarié survivait à son départ et fermait les lignes `mitarbeiter` à la
+// Verwaltung qui entrait ensuite, jusqu'au prochain rechargement. Le souvenir
+// est donc tenu là où `AuthGate.jsx` peut le vider au changement de compte —
+// un module sans aucun import, que l'écran de connexion joint pour rien.
+import { rechtVerweigert, rechtVerweigertMerken, rechtWiederFragen,
+  RECHT_FICHEN, RECHT_LOHN } from "./recht-gedaechtnis.js";
 
 export const STAMMDATEN_KEY = "app:stammdaten";
 /** `state:lohn…` : la serrure du 13.08 la couvre par son LIKE, dès sa naissance. */
@@ -275,9 +283,10 @@ export function tabellenNieBefuellt(satz, ls) {
 //  10.10.2026 · WORTLAUT 532 — LES STUNDENLÖHNE D'ABORD, LE BLOC ENSUITE.
 // ============================================================
 
-let lohnOhneRecht = false;
-/** Pour le banc : oublie ce refus. */
-export function lohnRechtVergessen() { lohnOhneRecht = false; }
+/** Pour le banc : oublie ce refus. Au changement de COMPTE, c'est la porte
+ *  `kontoMelden` de `recht-gedaechtnis.js` qui l'oublie, pour les deux
+ *  domaines à la fois. */
+export function lohnRechtVergessen() { rechtWiederFragen(RECHT_LOHN); }
 
 /** Les taux et Funktionszusätze d'un bloc `state:lohnsaetze`, par clé de ligne. */
 function lohnKarte(ls) {
@@ -312,7 +321,7 @@ function lohnAenderungen(soll, ist) {
  *  les barèmes voit des tables vides (RLS) : le serveur refuse l'écriture une
  *  fois, on ne redemande pas. */
 async function lohnAbgleichen(ls) {
-  if (lohnOhneRecht) return;
+  if (rechtVerweigert(RECHT_LOHN)) return;
   let ist;
   try { ist = await lohnZeilenLesen(); }
   catch (e) { console.warn("[lohnsaetze] Tabellen nicht gelesen — das KV gilt:", e && e.message); return; }
@@ -325,7 +334,7 @@ async function lohnAbgleichen(ls) {
         details: { anzahl: liste.length, grund: "Stundenlöhne ausserhalb der Tabellen geschrieben" } });
     } catch { /* journal best-effort */ }
   } catch (e) {
-    if (e && e.code === "kein_recht") { lohnOhneRecht = true; return; }
+    if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_LOHN); return; }
     console.warn("[lohnsaetze] Sätze nicht in die Tabellen nachgezogen — das KV gilt:", e && e.message);
   }
 }
@@ -352,21 +361,23 @@ async function lohnZuerst(altLs, neuLs) {
 // ============================================================
 
 /** Un profil sans `mitarbeiter.write` (un salarié, un rôle sans fiches) ne
- *  rattrape rien : le serveur le lui refuse une fois, on ne redemande pas. */
-let fichenOhneRecht = false;
-/** Pour le banc : oublie ce refus. */
-export function fichenRechtVergessen() { fichenOhneRecht = false; }
+ *  rattrape rien : le serveur le lui refuse une fois, on ne redemande pas —
+ *  et ce souvenir dure ce que dure SA session (`recht-gedaechtnis.js`).
+ *
+ *  Pour le banc : oublie ce refus. Au changement de COMPTE, c'est la porte
+ *  `kontoMelden` qui l'oublie, pour les deux domaines à la fois. */
+export function fichenRechtVergessen() { rechtWiederFragen(RECHT_FICHEN); }
 
 /** LE RATTRAPAGE DE LECTURE. Chaque fiche du bloc qui n'a pas sa ligne, ou
  *  dont la ligne dit autre chose, repart à sa ligne sur la version qu'on vient
  *  de lire. Un échec ne prive personne de ses Stammdaten : le bloc est lu de
  *  toute façon, et le manque se dit au journal de la console. */
 async function fichenAbgleichen(sd) {
-  if (fichenOhneRecht || !sd || !Array.isArray(sd.mitarbeiter)) return;
+  if (rechtVerweigert(RECHT_FICHEN) || !sd || !Array.isArray(sd.mitarbeiter)) return;
   let fichen;
   try { fichen = await fichenZeilenLesen(null); }
   catch (e) {
-    if (e && e.code === "kein_recht") { fichenOhneRecht = true; return; }
+    if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_FICHEN); return; }
     console.warn("[stammdaten] Fichen nicht gelesen — das KV gilt:", e && e.message);
     return;
   }
@@ -386,7 +397,7 @@ async function fichenAbgleichen(sd) {
           grund: "Stammdaten ausserhalb der Tabellen geschrieben" } });
     } catch { /* journal best-effort */ }
   } catch (e) {
-    if (e && e.code === "kein_recht") { fichenOhneRecht = true; return; }
+    if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_FICHEN); return; }
     console.warn("[stammdaten] Fichen nicht in die Tabellen nachgezogen — das KV gilt:", e && e.message);
   }
 }
@@ -421,9 +432,16 @@ const kollisionWegen = (m, ursache) => {
  *  partait pas, et personne ne recevait ses Schichten.
  *
  *  LE TROU ÉTAIT D'UN CÔTÉ SEULEMENT. Le chemin de LECTURE porte la règle
- *  depuis le premier jour (`fichenOhneRecht`, l.356) ; le chemin d'ÉCRITURE
- *  ne l'avait pas, et aucun essai ne la lui demandait — le banc client ne
- *  jouait le refus de droit que sur la lecture. C'est par là que c'est passé.
+ *  depuis le premier jour (`fichenAbgleichen`, plus haut dans ce fichier) ;
+ *  le chemin d'ÉCRITURE ne l'avait pas, et aucun essai ne la lui demandait —
+ *  le banc client ne jouait le refus de droit que sur la lecture. C'est par
+ *  là que c'est passé.
+ *
+ *  14.10.2026 · ET CE SOUVENIR DURE UNE SESSION, PAS UNE PAGE. Les deux
+ *  chemins lisent maintenant `recht-gedaechtnis.js`, que `AuthGate.jsx` vide
+ *  quand un AUTRE compte se connecte dans le même onglet : sans cela, le
+ *  refus essuyé par un salarié fermait encore les lignes à la Verwaltung qui
+ *  lui succédait sur l'appareil partagé.
  *
  *  LA RÈGLE EST CELLE DE LA LECTURE, à LA LETTRE : le serveur refuse une
  *  fois, on ne redemande pas, et LE GESTE CONTINUE. Rien n'est perdu — le
@@ -442,7 +460,7 @@ const kollisionWegen = (m, ursache) => {
  *  par tous les profils qui lisent `mitarbeiter`. Une panne ne se troque pas
  *  contre une fuite. */
 async function fichenZuerst(basis, neuSd) {
-  if (fichenOhneRecht) return;          // refusé une fois : on ne redemande pas
+  if (rechtVerweigert(RECHT_FICHEN)) return;   // refusé une fois : on ne redemande pas
   const d = stammdatenUnterschied(basis, neuSd);
   const geaendert = d.geaendert.map((z) => String(z.ref));
   const register = neuSd && neuSd.austritte && typeof neuSd.austritte === "object" ? neuSd.austritte : {};
@@ -453,7 +471,7 @@ async function fichenZuerst(basis, neuSd) {
   let ist;
   try { ist = await fichenZeilenLesen([...geaendert, ...weg]); }
   catch (e) {
-    if (e && e.code === "kein_recht") { fichenOhneRecht = true; return; }
+    if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_FICHEN); return; }
     throw e;
   }
   const liste = [];
@@ -473,7 +491,7 @@ async function fichenZuerst(basis, neuSd) {
   try { await fichenSchreiben(liste); }
   catch (e) {
     if (e && e.code === "fiche_geaendert") throw kollisionWegen(neuFiche.get(String(e.ref)) || altFiche.get(String(e.ref)), e);
-    if (e && e.code === "kein_recht") { fichenOhneRecht = true; return; }
+    if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_FICHEN); return; }
     throw e;
   }
 }
