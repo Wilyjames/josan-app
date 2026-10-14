@@ -19,6 +19,14 @@
 //
 //  LA LIGNE ROUGE : pour un compte SANS fiche, `profilEinstieg` rend mot pour
 //  mot l'ancienne règle du 03.09 (« les deux replis master s'en vont »).
+//
+//  14.10.2026 · URGENCE (Wilfrid) — DEUX PORTES, DEUX MONDES. La fiche ne se
+//  choisit plus sur « Profil wählen » ni par « Profil wechseln » : elle
+//  s'ouvre par l'onglet « Mitarbeiter » de la porte, et seulement par lui.
+//  `profilEinstieg` garde sa règle (ci-dessous, inchangée) ; App.jsx ne lui
+//  passe la fiche QUE dans le monde Mitarbeiter, où il ne l'appelle plus —
+//  dans la Disposition, `eigeneFiche` vaut `null`. Banc de la porte :
+//  agenten-urgence-zwei-welten-an-der-tuer.test.js.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -119,10 +127,15 @@ describe("doppelrolle · App.jsx est câblé sur la règle, pas sur une copie", 
   it("② la validation du choix dispo (chooseDrole) n'a pas bougé d'un octet", () => {
     expect(APP).toContain("const chooseDrole=(d)=>{if(!droleList.includes(d))return;");
   });
-  it("③ la tuile « ma fiche » et « Profil wechseln » dans les deux sens", () => {
+  it("③ 14.10 — la tuile et « Profil wechseln » ne passent plus d'un monde à l'autre", () => {
+    // La fiche n'existe que dans le monde « Mitarbeiter » : dans la
+    // Disposition, `eigeneFiche` est nulle — ni tuile, ni retour vers elle.
+    expect(APP).toContain("const eigeneFiche=kontoWelt===WELT_MA?akteDesKontos:null;");
     expect(APP).toContain("eigeneAkte={eigeneFiche} onPickAkte={chooseEigeneAkte}");
     expect(APP).toContain('onProfilwahl={(droleList.length>1||eigeneFiche)?zurProfilwahl:null}');
-    expect(APP).toContain('onProfilwahl={(account&&account.role==="disposition"&&eigeneFiche)?zurProfilwahl:null}');
+    // La vue salarié n'offre plus « Profil wechseln » vers la Disposition.
+    expect(APP).not.toContain('onProfilwahl={(account&&account.role==="disposition"&&eigeneFiche)?zurProfilwahl:null}');
+    expect(APP).toMatch(/screen==="ma"&&data&&<MA \{\.\.\.shared\}[\s\S]{0,240}?onProfilwahl=\{null/);
     expect(APP).toContain('data-anker="ma-profilwahl"');
   });
   it("④ sa vue salarié s'ouvre en ÉCRITURE : jamais par `viewAsMa`, qui n'écrit rien", () => {

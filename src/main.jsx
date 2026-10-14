@@ -57,7 +57,7 @@ import AuthGate from "./AuthGate.jsx";
 import { faul } from "./components/FaulerBildschirm.jsx";
 import AppRouter from "./router.jsx";
 import { queryClient } from "./data/queryClient.js";
-import { harnischKonto } from "./lib/dev-harnisch.js";
+import { harnischKonto, harnischWelt } from "./lib/dev-harnisch.js";
 import { uebersetzungenLaden } from "./i18n.js";
 import { lokaleAnzeige } from "./lib/ui-schrift.js";
 import { LOGIN_SPRACHE_KEY } from "./lib/geraete-schluessel.js";
@@ -99,7 +99,7 @@ const harnisch = harnischKonto(location.search, import.meta.env.DEV);
 // ============================================================
 const App = faul(() => import("./legacy/App.jsx"));
 
-const tree = harnisch ? <App account={harnisch} /> : <AuthGate />;
+const tree = harnisch ? <App account={harnisch} welt={harnischWelt(location.search)} /> : <AuthGate />;
 
 // ------------------------------------------------------------
 //  13.09.2026 — LA LANGUE DÉCIDE CE QU'ON TÉLÉCHARGE, AVANT DE DESSINER.

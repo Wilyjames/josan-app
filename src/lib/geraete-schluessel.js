@@ -51,6 +51,13 @@ export const PUSH_INHABER_KEY = "josan:push:inhaber";
  *  Elle n'est PAS du cache : vider le cache de l'app ne lève pas un verrou,
  *  et `wirdVomCacheGeleert` le sait déjà, puisqu'il ne nomme que ce qui part. */
 export const KUNDENMODUS_KEY = "josan:kundenmodus";
+/** 14.10.2026 · URGENCE (Wilfrid) — LE MONDE CHOISI À LA PORTE.
+ *  « Mitarbeiter » ou « Disposition », l'onglet de l'Anmeldung, lié à
+ *  l'adresse saisie (lib/profil-laden.js, `merkbareWelt`). Ni une décision ni
+ *  une copie : un VERROU, comme le mode client. Il tient la session dans le
+ *  monde choisi à travers un rechargement ; chaque départ, voulu ou subi,
+ *  l'efface. Pas du cache : vider le cache ne change pas de monde. */
+export const ANMELDE_WELT_KEY = "josan:anmelde-welt";
 /** 07.10.2026 · Wortlaut 374 (concept §7.4) — la densité du Wochenplan en
  *  lignes (Übersicht, Normal, Detail), choisie sur CET appareil : un écran de
  *  bureau et un téléphone n'ont pas la même. Une préférence d'affichage, pas
