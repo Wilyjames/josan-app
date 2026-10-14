@@ -304,7 +304,7 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
               la LIGNE ENTIÈRE ouvre la lecture, souris et clavier. Chaque bouton
               stoppe la propagation, sinon la boîte s'ouvrirait deux fois. */}
           {zeigen.map((b) => (
-            <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))}>
+            <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))} data-koordination-key={b.id}>
               <div className="kf-item-h">
                 <b className="kf-item-t">📄 {b.titel}</b>
                 <span className="grow" />
@@ -317,9 +317,9 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
               <BerichtAnlagen b={b} />
               <BerichtGelesenZeile b={b} />
               <div className="kf-lt-akt no-print">
-                <button className="linkbtn" onClick={(e) => { e.stopPropagation(); lesen(b); }}>📖 {tt("Lesen")}</button>
+                <button className="linkbtn" onClick={(e) => { e.stopPropagation(); lesen(b); }} data-anker="koordination.koordination.bericht-als-gelesen">📖 {tt("Lesen")}</button>
                 <BerichtStatusAktionen b={b} aktuell={berichtStatus(b)} onStatus={setzeStatus} />
-                <button className="linkbtn" onClick={(e) => { e.stopPropagation(); archivieren(b); }}>🗂 {tt("Archivieren")}</button>
+                <button className="linkbtn" onClick={(e) => { e.stopPropagation(); archivieren(b); }} data-anker="koordination.koordination.bericht-status-setzen">🗂 {tt("Archivieren")}</button>
               </div>
             </div>
           ))}
@@ -342,7 +342,7 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
           </div>}
         <div className="kf-liste">
           {archiv.map((b) => (
-            <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))}>
+            <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))} data-koordination-key={b.id}>
               <div className="kf-item-h">
                 <b className="kf-item-t">🗂 {b.titel}</b>
                 <span className="grow" />
@@ -350,7 +350,7 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
                 <BerichtChips b={b} dim />
               </div>
               <div className="kf-lt-akt no-print">
-                <button className="linkbtn" onClick={(e) => { e.stopPropagation(); lesen(b); }}>📖 {tt("Lesen")}</button>
+                <button className="linkbtn" onClick={(e) => { e.stopPropagation(); lesen(b); }} data-anker="koordination.koordination.bericht-als-gelesen">📖 {tt("Lesen")}</button>
                 <button className="linkbtn" onClick={(e) => { e.stopPropagation(); wiederherstellen(b); }}>↩ {tt("Wiederherstellen")}</button>
               </div>
             </div>
@@ -818,7 +818,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
             <input className="inp sm w-text" aria-label={tt("Begründung")} placeholder={tt("Begründung")}
               value={pruefGrund} onChange={(e) => setPruefGrund(e.target.value)} />
             <button className="btn-ghost sm" disabled={!pruefGrund.trim()}
-              onClick={() => pruefungAufheben()}>↺ {tt("Prüfung")}</button>
+              onClick={() => pruefungAufheben()} data-anker="koordination.koordination.todo-pruefung-aufheben">↺ {tt("Prüfung")}</button>
             <button className="linkbtn" onClick={() => setPruefungOffen(false)}>{tt("Abbrechen")}</button>
           </>
           : <button className="btn-ghost sm" onClick={() => setPruefungOffen(true)}>
@@ -861,7 +861,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
             </div>
           ))}
           <div className="td-msg-in no-print">
-            <input className="inp" placeholder={tt("Kommentar …")} value={msgText}
+            <input className="inp" data-anker="koordination.koordination.todo-nachricht" data-koordination-key={t.id} placeholder={tt("Kommentar …")} value={msgText}
               onChange={(e) => setMsgText(e.target.value)}
               onKeyDown={async (e) => { if (e.key === "Enter" && msgText.trim()) {
                 try { await ko.todoNachricht({ id: t.id, von: akteur, text: msgText }); setMsgText(""); }

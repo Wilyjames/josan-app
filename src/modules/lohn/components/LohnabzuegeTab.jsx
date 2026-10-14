@@ -574,9 +574,9 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                                   {tt("Grund (Pflicht)")}
                                   <textarea className="inp ta" rows={3} data-anker="lohn-abzuege.storno-grund" value={stoGrund}
                                     onChange={(e) => setStoGrund(e.target.value)} /></label>
-                                <button className="btn-ghost sm" data-anker="lohn-abzuege.storno-bestaetigen" disabled={busyId === a.id || !clean(stoGrund)}
+                                <button className="btn-ghost sm" disabled={busyId === a.id || !clean(stoGrund)}
                                   title={clean(stoGrund) ? "" : tt("Grund ist Pflicht")}
-                                  onClick={() => stornieren(a, i)}>{tt("Zurücknehmen")}</button>
+                                  onClick={() => stornieren(a, i)} data-anker="lohn-abzuege.storno-bestaetigen">{tt("Zurücknehmen")}</button>
                                 <button className="linkbtn" onClick={() => setStoFuer(null)}>{tt("Abbrechen")}</button>
                               </span>}
                         </span>))}

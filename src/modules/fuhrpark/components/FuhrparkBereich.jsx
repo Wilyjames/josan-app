@@ -840,7 +840,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
                 {pBis ? tt("Begrenzte Periode — ändert den aktuellen Fahrer nicht.") : tt("Offene Periode = neuer aktueller Fahrer (schließt die laufende Periode).")}
               </div>
               <div className="rowbtns">
-                <button className="btn-mini gruen" disabled={busy} onClick={periodeSpeichern}>✓ {tt("Periode speichern")}</button>
+                <button className="btn-mini gruen" disabled={busy} onClick={periodeSpeichern} data-anker="fuhrpark.fuhrpark.zuordnung-periode-speichern">✓ {tt("Periode speichern")}</button>
                 <button className="linkbtn" onClick={() => setPeriodeOffen(false)}>{tt("Abbrechen")}</button>
               </div>
             </div>}
@@ -1136,7 +1136,7 @@ function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = 
           Au bureau, rien ne change. */}
       <div className="sec-b"><div className="table-scroll tbl-karten"><table className="tbl">
         <thead><tr><th>{tt("Datum")}</th><th>{tt("Fahrzeug")}</th><th>{tt("Art")}</th><th>{tt("Mitarbeiter")}</th><th className="r">km</th><th>{tt("Tank")}</th><th>{tt("Ort")}</th><th /><th className="no-print" /></tr></thead>
-        <tbody>{liste.map((p) => (<tr key={p.id}>
+        <tbody>{liste.map((p) => (<tr key={p.id} data-fuhrpark-key={p.id}>
           <td className="fns" data-l={tt("Datum")} style={{ whiteSpace: "nowrap" }}>{dateLabel(new Date(p.ts))}</td>
           <td className="b" data-l={tt("Fahrzeug")}>{p.kennzeichen}</td>
           <td data-l={tt("Art")}>{p.art === "uebernahme" ? "➡ " + tt("Übernahme") : "↩ " + tt("Rückgabe")}{p.selbstAbholung && <span className="kf-chip orange" style={{ marginLeft: 5 }}>{tt("QR")}</span>}</td>
@@ -1148,7 +1148,7 @@ function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = 
           <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" data-anker="fp.protokoll-unterschrift" onClick={() => oeffnen(p)}>✍ {tt("Unterschrift")}</button>
             {darfWiderrufen && !p.widerrufen && <button className="linkbtn"
               title={tt("Dieses Protokoll war ein Irrtum — es bleibt stehen, die Zuordnung wird zurückgesetzt")}
-              onClick={() => widerrufen(p)}>↩ {tt("Widerrufen")}</button>}</td>
+              onClick={() => widerrufen(p)} data-anker="fuhrpark.fuhrpark.protokoll-widerrufen">↩ {tt("Widerrufen")}</button>}</td>
         </tr>))}</tbody></table></div>
         {vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />}
       </div>
@@ -1688,7 +1688,7 @@ function EreignisseTab({ fp, toast }) {
             // range elle aussi le futur et le passé sous le même libellé.
             const zl = ereignisZeitlage(e.datum);
             return (
-              <div key={e.id} className={"kf-item " + info.farbe}>
+              <div key={e.id} className={"kf-item " + info.farbe} data-fuhrpark-key={e.id}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">{info.ic} {tt(ereignisTypLabel(e.typ))} · {e.kennzeichen}{e.fahrzeugName ? " · " + e.fahrzeugName : ""}</b>
                   {zl && zl.kuenftig &&
@@ -1698,7 +1698,7 @@ function EreignisseTab({ fp, toast }) {
                   {e.kosten > 0 && <span className="kf-chip blau">{euro(e.kosten)}</span>}
                   {e.dateiId && <button className="linkbtn no-print" onClick={() => anhangOeffnen(e)}>📎 {tt("Anhang")}</button>}
                   <button className="linkbtn no-print" onClick={() => setForm({ ...e, kosten: e.kosten })}>✎</button>
-                  <button className="linkbtn no-print" onClick={() => loeschen(e)}>🗑</button>
+                  <button className="linkbtn no-print" data-anker="fuhrpark.fuhrpark.ereignis-loeschen" onClick={() => loeschen(e)}>🗑</button>
                 </div>
                 <div className="kf-item-g">{e.beschreibung}</div>
                 {/* Wortlaut 23.07 — cycle PANNE : MA meldet → Manager schätzt die
@@ -1993,13 +1993,13 @@ function KfzKostenTab({ fp, toast }) {
             <thead><tr><th>{tt("Kostenart")}</th><th>{tt("Fahrzeug")}</th><th>{tt("Bezeichnung")}</th><th>{tt("Datum")}</th><th className="r">{tt("Betrag")}</th><th /></tr></thead>
             <tbody>
               {rows.map((p) => (
-                <tr key={p.id}>
+                <tr key={p.id} data-fuhrpark-key={p.id}>
                   <td className="b" data-l={tt("Kostenart")}>{tt(kfzKostenArtLabel(p.art))}</td>
                   <td data-l={tt("Fahrzeug")}>{p.fahrzeugId ? "🚗 " + p.kennzeichen + (p.fahrzeugName ? " · " + p.fahrzeugName : "") : tt("Flotte")}</td>
                   <td data-l={tt("Bezeichnung")}>{p.bezeichnung || "—"}</td>
                   <td data-l={tt("Datum")}>{tagLbl(p.datum)}</td>
                   <td className="r b" data-l={tt("Betrag")}>{euro(p.betrag)}</td>
-                  <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button> <button className="linkbtn" onClick={() => loeschen(p)}>🗑</button></td>
+                  <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button> <button className="linkbtn" data-anker="fuhrpark.fuhrpark.kfz-kosten-loeschen" onClick={() => loeschen(p)}>🗑</button></td>
                 </tr>
               ))}
             </tbody>
