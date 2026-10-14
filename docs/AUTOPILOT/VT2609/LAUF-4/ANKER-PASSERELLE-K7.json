@@ -1,0 +1,25 @@
+{
+ "_": "LAUF 4 · K7 · LA PASSERELLE D'UN NOM DE FICHE, PROPOSÉE À SIGNER. BLOQUÉ-1 de la fenêtre « Ancres d'app », qui demande à K7 de trancher par la lecture et non par l'usage. Ce fichier ne contient QUE des propositions ; rien n'est posé, et la fenêtre des ancres n'y touche pas avant signature. Il est à part de ANKER-LECTEUR-K7.json parce qu'il porte un nom cité en `rezept.anker` (le champ de l'ACTION) et non en `lesen[].anker` (le champ du LECTEUR) : les deux tables ne répondent pas à la même question et ne doivent pas se mélanger.",
+ "tete": "aae91088ae022859a908310d27ed2d5998f19799",
+ "tetePortee": "v2-socle, train 61",
+ "propositions": {
+  "mitarbeiter-chat-schicht": {
+   "champ": "rezept.anker",
+   "citations": 46,
+   "lot": "v3",
+   "portes": [
+    "chatRepository.senden",
+    "chatRepository.nachrichtBearbeiten",
+    "chatRepository.nachrichtZuruecknehmen"
+   ],
+   "proposition": "resolu-apres-pose",
+   "anker": [
+    "ma-chat.fil.<konvId>"
+   ],
+   "preuveApresPose": "src/modules/chat/components/MaChatSchichten.jsx:259 (branche lauf4-ancres-app)",
+   "verifiableQuand": "le socle porte la pose de la fenêtre « Ancres d'app » ; d'ici là ce nom N'EST PAS dans le relevé et je ne le déclare pas résolu — vérifié ce jour sur le train 61 : `ma-chat.fil.` ne s'y trouve pas.",
+   "motif": "LA LECTURE, pas l'usage. Trois faits, chacun mesuré.\n① LA FICHE DIT « PAR SCHICHT ». Son libellé est « [mitarbeiter] Chat › Team-Chat par Schicht (groupe et privé) » : le nom désigne le fil D'UNE Schicht, pas l'onglet qui mène aux chats.\n② LE CODE KEYE PAR SCHICHT. La carte qui ouvre ce fil est `chat-schicht-karte` (MaChatSchichten.jsx:259), `key={s.id}` et `onClick={() => oeffneGruppe(s)}` : une carte par Schicht. La pose de la fenêtre des ancres y met `data-anker={\"ma-chat.fil.\" + s.id}`, donc une ancre par Schicht. Le suffixe `-schicht` du nom de fiche et le keying par `s.id` disent la même chose.\n③ L'AUTRE CANDIDAT CRÉERAIT UN FAUX COUVERT, et la maison a déjà tranché ce cas-là. L'onglet existe bel et bien — `ma-tab-` (App.jsx:19820, `data-anker={\"ma-tab-\"+id}`) — mais il est UN pour tous les chats : les 46 gestes qui citent ce nom viseraient tous le même élément, et aucun ne distinguerait sa Schicht. C'est exactement le motif par lequel le registre signé du LAUF 3 a REFUSÉ d'écrire les 17 ancres `navg.*` (note_navg) : « assigner une ancre de groupe à un geste qui vise un item précis créerait un FAUX COUVERT ». Le même raisonnement refuse l'onglet ici.\nCE QUE CETTE PROPOSITION NE RÈGLE PAS, et il faut le dire : les trois portes citées sont des actions DANS le fil (envoyer, modifier, retirer un message), pas l'ouverture du fil. La carte est le chemin d'ENTRÉE ; les boutons d'envoi et d'édition d'un message restent sans ancre et sont une pose à part — la fenêtre des ancres en a déjà posé une voisine, `ma-chat.lesung-zuruecknehmen` (MaChatSchichten.jsx:466 sur sa branche).",
+   "consequenceSurMaTableDesLecteurs": "AUCUNE, et c'est mesuré, pas supposé. `mitarbeiter-chat-schicht` est AUSSI dans ANKER-LECTEUR-K7.json, en « ancre à poser », pour 8 citations de LECTEUR. Mais ce lecteur-là lit « message de Mehmet Yıldız 11:40 » — une LIGNE DE MESSAGE dans le fil, pas la carte qui ouvre le fil. La pose de `ma-chat.fil.<konvId>` résout donc l'ACTION et laisse la LECTURE entière : ma ligne « ancre à poser » tient, et elle demande toujours la ligne de message dans MaChatSchichten.jsx. Deux champs, deux objets, deux poses."
+  }
+ }
+}

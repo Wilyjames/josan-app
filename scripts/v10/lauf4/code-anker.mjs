@@ -49,7 +49,20 @@ const RE = /data-(?:anker|testid)="([^"]+)"/g;
 //  que si LE MÊME FICHIER rend `data-anker={anker…}`. Mesuré : sur les 867 noms
 //  du Drehbuch hors relevé littéral, 17 passent cette preuve et ZÉRO tombe dans
 //  le cas sans preuve. On ne devine donc rien ; on lit le rendu.
-const RE_AUSDRUCK = /data-anker=\{([^}]*)\}/g;
+// 14.10.2026 — CINQUIÈME FAÇON, ET C'EST LE JOUEUR QUI LA DICTE. Mesure de la
+//  fenêtre « Ancres d'app », recomptée : le joueur et le juge cherchent sous
+//  QUATRE écritures (`ecran/seite.mjs:5` et `:52` — les trois de `selektorVon`
+//  plus `data-geste`, ajouté le 13.10 avec ce motif : « une ancre que l'APP POSE
+//  elle-même et que l'exécuteur ignore fabrique des “sans ancre” FAUX »). Ce
+//  relevé en lisait trois, ET PAS LES MÊMES : il voyait `data-anker={…}` mais
+//  pas `data-testid={…}` (52 dans src/), et ignorait `data-geste` (9 + 1).
+//  62 attributs sur 17 fichiers étaient jouables et invisibles. Un objet que le
+//  joueur sait atteindre et que ce module déclare sans ancre fait poser une
+//  SECONDE ancre à côté de celle qui marchait : c'est le sens dangereux, le même
+//  que les trois sous-couvertures de leser-anker.mjs.
+const RE_AUSDRUCK = /data-(?:anker|testid)=\{([^}]*)\}/g;
+const RE_GESTE = /data-geste="([^"]+)"/g;
+const RE_GESTE_AUSDRUCK = /data-geste=\{([^}]*)\}/g;
 const RE_PROP = /\banker=\{?"([^"]+)"\}?/g;
 const RE_RENDERT_PROP = /data-anker=\{\s*anker\b/;
 const UEBERSPRINGEN = new Set(["node_modules", "__tests__", "__snapshots__"]);
@@ -70,7 +83,10 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
   const herkunft = new Map();
   // L'attribut littéral gagne sur l'expression, qui gagne sur le prop : le plus
   // sûr des trois nomme la provenance quand une ancre se pose de deux façons.
-  const RANG = { attribut: 0, ausdruck: 1, prop: 2 };
+  // L'attribut littéral gagne, puis l'expression, puis le prop, puis `data-geste`
+  // : un attribut se grep, un `data-geste` ne se trouve qu'en sachant que l'app
+  // le pose. La façon la plus sûre nomme la provenance.
+  const RANG = { attribut: 0, ausdruck: 1, prop: 2, geste: 3 };
   const setze = (name, ort, wie) => {
     if (treffer.has(name) && RANG[herkunft.get(name)] <= RANG[wie]) return;
     treffer.set(name, ort);
@@ -98,6 +114,13 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
         let a;
         while ((a = RE_AUSDRUCK.exec(zeilen[i])))
           for (const lit of a[1].matchAll(/"([^"]+)"/g)) setze(lit[1], ort, "ausdruck");
+        RE_GESTE.lastIndex = 0;
+        let g;
+        while ((g = RE_GESTE.exec(zeilen[i]))) setze(g[1], ort, "geste");
+        RE_GESTE_AUSDRUCK.lastIndex = 0;
+        let ga;
+        while ((ga = RE_GESTE_AUSDRUCK.exec(zeilen[i])))
+          for (const lit of ga[1].matchAll(/"([^"]+)"/g)) setze(lit[1], ort, "geste");
         if (!rendertProp) continue;
         RE_PROP.lastIndex = 0;
         let q;
@@ -217,6 +240,16 @@ export function ankerPruefen(name, { code = null, register = null } = {}) {
   // le motif dit l'ignorance au lieu de la combler.
   return {
     vorschlag: [n],
-    grund: `« ${n} » n'est dans aucun des trois relevés du code (${C.size} ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas`,
+    // LE MOTIF NE PORTE PLUS LA TAILLE DU RELEVÉ, et c'est une réparation à
+    //  part. Ce texte est RECOPIÉ dans les fichiers posés du lot `kontrolle`
+    //  (kontrollen.mjs:343 écrit `grund` tel quel) — 445 fois dans le seul
+    //  fichier du 26.11. Tant qu'il portait `${C.size}`, le lot entier se
+    //  périmait dès que l'app gagnait ou perdait UNE ancre, sans qu'aucun geste
+    //  ni aucune règle n'ait bougé : la fraîcheur du lot était l'otage de chaque
+    //  commit qui touche un attribut. La taille du relevé est une mesure de
+    //  l'INSTRUMENT, pas un fait sur le nom refusé ; elle se lit en exécutant
+    //  l'instrument, et elle n'a rien à faire dans l'artefact. Ce que le motif
+    //  doit dire — les façons lues et l'ignorance assumée — y est entier.
+    grund: `« ${n} » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas`,
   };
 }

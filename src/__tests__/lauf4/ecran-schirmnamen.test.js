@@ -205,3 +205,59 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     expect(r.spielbar + r.nurTrocken).toBeLessThanOrEqual(r.anzahl);
   });
 });
+
+// ============================================================
+//  TROIS GRAPHIES POUR UN ONGLET, ET UNE PROSE QUI EST UNE RÉPONSE (14.10.2026,
+//  K7, sur demande de la coordination).
+//
+//  Mesure : sur `woche3`+`stoerung`, 113 noms d'écran sur 113 se résolvent. Sur
+//  `v3`, 29 noms portant 1 322 citations — 36 % du lot — ne se résolvent pas, et
+//  ce n'est pas la faute du lot : il écrit l'onglet du Mitarbeiter `ma-tab:plan`
+//  là où `woche3` écrit `ma:plan`, et `deckung` écrit `ma/antr` — LA FORME QUE
+//  LE REFUS DE CETTE FONCTION RECOMMANDE ELLE-MÊME (voir l'essai « ma-tab-fremd »
+//  plus haut : son `fehlt` dit « l'écrire sous sa forme adressable “ma/<tab>” »).
+//  Une fonction qui conseille une écriture doit savoir la relire.
+//
+//  La correction vit ICI, dans le résolveur PARTAGÉ, et non dans le seul
+//  instrument de K7 : `ecran/seite.mjs` et le juge `ecran/pruefen.mjs` lisent
+//  les mêmes noms, et garder le trou chez eux laisserait 36 % de `v3` déclaré
+//  « sans écran » en silence.
+// ============================================================
+describe("LAUF 4 · les écritures d'un nom d'écran, hors des lots de K7", () => {
+  it("les quatre graphies de l'onglet du Mitarbeiter mènent au même onglet", () => {
+    for (const [kopf, id] of [["ma:plan", "plan"], ["ma-tab:plan", "plan"], ["ma/antr", "antr"], ["ma-stunden", "stunden"]]) {
+      expect(kopfAufloesen(kopf, { profil: "mitarbeiter" }), `« ${kopf} »`).toMatchObject({ art: "ma-tab", id });
+    }
+  });
+
+  it("le préfixe explicite vaut AUSSI pour un profil qui n'est pas le Mitarbeiter", () => {
+    // `ma/heute` est la forme adressable que le refus recommande à un lecteur
+    // qui n'est pas mitarbeiter : il faut donc qu'elle se relise sous ce profil.
+    expect(kopfAufloesen("ma/heute", { profil: "lohn" })).toMatchObject({ art: "ma-tab", id: "heute" });
+  });
+
+  it("le préfixe court n'invente pas un onglet (`ma-dokument` n'en est pas un)", () => {
+    const r = kopfAufloesen("ma-dokument", { profil: "mitarbeiter" });
+    expect(r.art === "ma-tab" && r.id === "dokument").toBe(false);
+  });
+
+  it("une glose entre parenthèses ne cache pas l'écran qui la précède", () => {
+    for (const [kopf, id] of [["lohnauto (lecture)", "lohnauto"], ["statzuord (Kosten-Zuordnung)", "statzuord"],
+      ["antr (KOMMUNIKATION › Anträge)", "antr"], ["loehne (Stundenlöhne)", "loehne"]]) {
+      expect(kopfAufloesen(kopf, { profil: "einsatzleiter" }), `« ${kopf} »`).toMatchObject({ art: "sicht", id });
+    }
+  });
+
+  it("« aucun écran » est une RÉPONSE du lot, et le refus le dit au lieu de « unbekannt »", () => {
+    const r = kopfAufloesen("aucun écran : la porte n'a pas d'appelant dans l'app", { profil: "master" });
+    expect(r.art).toBeUndefined();          // cela reste un refus : aucun caller ne change de comportement
+    expect(r.grund).toBe("kein-schirm");    // mais il est NOMMÉ, et ne se confond plus avec une faute du lot
+    expect(r.fehlt).toContain("aucun écran");
+  });
+
+  it("un écran NOMMÉ avant une glose qui dit « sans bouton » reste cet écran", () => {
+    const r = kopfAufloesen("Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)", { profil: "master" });
+    expect(r.grund).not.toBe("kein-schirm");
+    expect(r.art).toBeTruthy();
+  });
+});

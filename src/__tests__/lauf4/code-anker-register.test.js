@@ -65,3 +65,72 @@ describe("LAUF 4 · le relevé des ancres honore le registre signé du LAUF 3", 
     expect(ankerPruefen("akte.schirm").vorschlag).toBeUndefined();
   });
 });
+
+// ============================================================
+//  LE RELEVÉ DOIT VOIR CE QUE LE JOUEUR RÉSOUT (14.10.2026, cinquième faute).
+//
+//  Mesure de la fenêtre « Ancres d'app » (docs/AUTOPILOT/VT2609/LAUF-4/
+//  ANCRES-APP/00-LE-RELEVE-EST-PLUS-AVEUGLE-QUE-LE-JOUEUR.md), recomptée ici
+//  avant d'y croire, et exacte : le joueur et le juge cherchent une ancre sous
+//  QUATRE écritures — `data-anker`, `data-testid`, `#id` et `data-geste`
+//  (scripts/v10/lauf4/ecran/seite.mjs:5 et :52, cette dernière ajoutée sur
+//  décision de la coordination du 13.10 avec ce motif : « une ancre que l'APP
+//  POSE elle-même et que l'exécuteur ignore fabrique des “sans ancre” FAUX »).
+//  Le relevé en lit trois, ET PAS LES MÊMES : il voit `data-anker={…}` mais pas
+//  `data-testid={…}` (52 dans src/), et il ignore `data-geste` (9 + 1).
+//  62 attributs sur 17 fichiers sont jouables et invisibles.
+//
+//  C'EST LE MÊME SENS DANGEREUX QUE MES TROIS SOUS-COUVERTURES : un objet que
+//  le joueur sait atteindre est déclaré sans ancre, et on pose une SECONDE
+//  ancre à côté de celle qui marchait déjà.
+// ============================================================
+describe("LAUF 4 · le relevé lit les quatre écritures du joueur", () => {
+  it("⑤ un `data-testid={…}` interpolé est au relevé comme un `data-anker={…}`", () => {
+    for (const [nom, datei] of [["foto-verschieben-", "src/modules/dateien/components/BaustellenPostfach.jsx"],
+      ["pruefen-", "src/modules/datencenter/components/DatencenterView.jsx"],
+      ["stand-weg-", "src/modules/datencenter/components/DatencenterView.jsx"]]) {
+      const r = ankerPruefen(nom);
+      expect(r.vorschlag, `« ${nom} » doit être au relevé`).toBeUndefined();
+      expect(r.quelle.split(":")[0]).toBe(datei);
+    }
+  });
+
+  it("⑥ `data-geste` est une ancre : l'app la pose, le joueur la résout", () => {
+    for (const nom of ["durchgefuehrt", "treffpunkt-aendern", "problem-melden",
+      "bestaetigung-zuruecknehmen", "fahrer-wechseln"]) {
+      const r = ankerPruefen(nom);
+      expect(r.vorschlag, `« ${nom} » est posé par l'app en data-geste`).toBeUndefined();
+      expect(r.wie).toBe("geste");
+    }
+  });
+
+  it("⑦ la façon est DITE, parce qu'elle décide ce qu'un lecteur doit chercher", () => {
+    expect(ankerPruefen("durchgefuehrt").wie).toBe("geste");
+    expect(ankerPruefen("tutorial.kapitel-hier").wie).toBe("ausdruck");
+    expect(ankerPruefen("nk.geste.schliessen").wie).toBe("prop");
+    expect(ankerPruefen("akte.schirm").wie).toBeUndefined(); // attribut littéral : le cas sûr, muet
+  });
+
+  it("⑧ le motif d'un refus ne porte PAS la taille du relevé", () => {
+    // Ce texte est recopié tel quel dans les fichiers posés du lot `kontrolle`
+    // (kontrollen.mjs:343) — 445 fois dans le seul fichier du 26.11. Tant qu'il
+    // portait `${C.size}`, le lot se périmait dès que l'app gagnait UNE ancre,
+    // sans qu'aucun geste ni aucune règle n'ait bougé. La taille du relevé est
+    // une mesure de l'instrument, pas un fait sur le nom refusé.
+    const taille = String(codeAnker().size);
+    const g = ankerPruefen("nom-que-personne-ne-porte").grund;
+    expect(g).toBeTruthy();
+    expect(g, `le motif porte encore « ${taille} »`).not.toContain(taille);
+    // et il dit toujours ce qu'il doit dire
+    for (const mot of ["data-anker", "data-testid", "data-geste", "ANKER-RESOLUTION-LAUF3.json", "table gelée"])
+      expect(g, `le motif doit nommer « ${mot} »`).toContain(mot);
+  });
+
+  it("⑨ l'attribut littéral garde la priorité sur les écritures plus faibles", () => {
+    // Une ancre posée des deux façons nomme la plus sûre : un attribut se grep,
+    // un `data-geste` ne se trouve qu'en sachant que l'app le pose.
+    const C = codeAnker();
+    expect(C.size).toBeGreaterThan(2286);
+    expect(ankerPruefen("akte.schirm").quelle).toMatch(/AkteAnsicht\.jsx:\d+$/);
+  });
+});
