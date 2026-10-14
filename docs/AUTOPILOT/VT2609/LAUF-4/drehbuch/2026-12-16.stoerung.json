@@ -97,8 +97,9 @@
     {
      "profil": "gf",
      "schirm": "stamm",
-     "anker": "chefin-schreibrechte",
-     "wert": "Kosten-Zuordnung"
+     "anker": "stammdaten.schreibrechte",
+     "wert": "Kosten-Zuordnung",
+     "ankerQuelle": "src/legacy/App.jsx:19139"
     }
    ],
    "kontrollen": [
@@ -298,8 +299,9 @@
     {
      "profil": "teamleiter",
      "schirm": "verlauf",
-     "anker": "teamleiter-verlauf-lire",
-     "wert": "schreibrechte_geaendert"
+     "anker": "verlauf.koerper",
+     "wert": "schreibrechte_geaendert",
+     "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
     }
    ],
    "kontrollen": [],
@@ -565,8 +567,9 @@
     {
      "profil": "teamleiter",
      "schirm": "verlauf",
-     "anker": "teamleiter-verlauf-lire",
-     "wert": "schreibrechte_geaendert · Standard"
+     "anker": "verlauf.koerper",
+     "wert": "schreibrechte_geaendert · Standard",
+     "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
     }
    ],
    "kontrollen": [],

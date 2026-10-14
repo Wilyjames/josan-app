@@ -199,9 +199,10 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
-     "anker": "mitarbeiter-krank",
+     "anker": "antrag-krank",
      "wert": "genehmigt",
-     "konto": "p-vt2609-m02"
+     "konto": "p-vt2609-m02",
+     "ankerQuelle": "src/legacy/App.jsx:21395"
     },
     {
      "profil": "lohn",
@@ -651,8 +652,9 @@
     {
      "profil": "lohn",
      "schirm": "lohn",
-     "anker": "lohn-pruefassistent",
-     "wert": "AU fehlt · Emre Kaya"
+     "anker": "lohn-pruef-ursachen",
+     "wert": "AU fehlt · Emre Kaya",
+     "ankerQuelle": "src/modules/lohn/components/PruefassistentPanel.jsx:191"
     }
    ],
    "kontrollen": [],
