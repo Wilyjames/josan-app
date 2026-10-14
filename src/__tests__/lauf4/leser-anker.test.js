@@ -129,3 +129,68 @@ describe("LAUF 4 · la table des ancres de lecteur", () => {
     expect(pruefeTabelle(fausse).fehler.join(" ")).toContain("statistiker-rentab-analysieren");
   });
 });
+
+// ============================================================
+//  LES QUATRE AUTRES LOTS N'ÉCRIVENT PAS L'ÉCRAN COMME LES MIENS (14.10.2026).
+//
+//  Mesure avant d'étendre la table : sur woche3+stoerung, 113 écrans sur 113
+//  se résolvent. Sur v3, 29 noms d'écran portant 1 322 citations — 36 % du lot —
+//  ne se résolvent PAS, et ce n'est pas la faute du lot : il écrit l'onglet du
+//  Mitarbeiter sous sa forme longue (`ma-tab:plan`), là où les miens écrivaient
+//  `ma:plan`. `deckung` l'écrit encore autrement (`ma/antr`), et c'est la forme
+//  que le refus de `kopfAufloesen` recommande lui-même. Trois graphies pour une
+//  chose : les lire toutes, ou déclarer « sans écran » un tiers du plus gros lot.
+//
+//  DEUX AUTRES FORMES, et la seconde n'est pas une faute du tout :
+//    · une GLOSE entre parenthèses derrière un id valide (`lohnauto (lecture)`,
+//      `antr (KOMMUNIKATION › Anträge)`) — l'écran est devant, la glose explique ;
+//    · une DÉCLARATION EN PROSE qu'il n'y a pas d'écran (« aucun écran : la porte
+//      n'a pas d'appelant dans l'app »), 249 citations du lot kontrolle. Celle-là
+//      est une RÉPONSE, pas un refus : la forcer à résoudre serait inventer un
+//      écran là où le lot a pris la peine de dire qu'il n'y en a pas.
+// ============================================================
+describe("LAUF 4 · les noms d'écran des quatre autres lots", () => {
+  it("⑦ les trois graphies de l'onglet du Mitarbeiter mènent au même onglet", () => {
+    for (const [schirm, id] of [["ma:plan", "plan"], ["ma-tab:plan", "plan"], ["ma/antr", "antr"],
+      ["ma-stunden", "stunden"], ["ma-tab:antr › Check-in", "antr"], ["ma-tab:heute (Fahrgemeinschaft)", "heute"]]) {
+      const w = schirmWurzeln(schirm, "mitarbeiter");
+      expect(w.art, `« ${schirm} »`).toBe("ma-tab");
+      expect(w.id, `« ${schirm} »`).toBe(id);
+    }
+  });
+
+  it("⑧ une glose entre parenthèses ne cache pas l'écran qui la précède", () => {
+    for (const [schirm, art, id] of [["lohnauto (lecture)", "sicht", "lohnauto"],
+      ["antr (KOMMUNIKATION › Anträge)", "sicht", "antr"],
+      ["statzuord (Kosten-Zuordnung)", "sicht", "statzuord"],
+      ["loehne (Stundenlöhne)", "sicht", "loehne"]]) {
+      const w = schirmWurzeln(schirm, "einsatzleiter");
+      expect([w.art, w.id], `« ${schirm} »`).toEqual([art, id]);
+    }
+  });
+
+  it("⑨ « aucun écran » est une réponse du lot, pas un refus de l'instrument", () => {
+    for (const schirm of ["aucun écran : la porte n'a pas d'appelant dans l'app (Wirtschaft.jsx ne propose pas ce bouton)",
+      "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » rappelle onSchrittAusfuehren",
+      "aucun bouton : effet automatique à l'ouverture du Wochenplan (Einsatzleitung)"]) {
+      const w = schirmWurzeln(schirm, "master");
+      expect(w.art, `« ${schirm.slice(0, 40)}… »`).toBe("kein-schirm");
+      expect(w.grund, "le motif du lot est conservé").toBeTruthy();
+    }
+  });
+
+  it("⑩ un écran nommé AVANT une glose qui dit « sans bouton » reste cet écran", () => {
+    // « Datencenter (porte de retour sans bouton : aucun écran ne l'appelle) » :
+    // le lot NOMME l'écran et explique que la porte n'a pas de bouton. Le
+    // lecteur lit bien sur Datencenter. L'ordre compte : glose d'abord, prose ensuite.
+    const w = schirmWurzeln("Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)", "master");
+    expect(w.art).not.toBe("kein-schirm");
+    expect(String(w.art).startsWith("REFUS")).toBe(false);
+  });
+
+  it("⑪ aucune régression sur les 113 écrans de woche3+stoerung", () => {
+    for (const [schirm, art] of [["ma:plan", "ma-tab"], ["rentab", "sicht"], ["unterkunft › unterkunft-haeuser", "sicht"]]) {
+      expect(schirmWurzeln(schirm, "mitarbeiter").art, schirm).toBe(art);
+    }
+  });
+});

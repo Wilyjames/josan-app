@@ -201,11 +201,39 @@ export function tas(lots = LOTS_K7) {
 export function schirmWurzeln(schirm, profil, ctx = null) {
   const c = ctx || schirmKontext();
   const { parId, compDatei, vues } = c;
-  const istMa = /^ma:/.test(schirm);
-  const base = schirm.split("\u203a")[0].trim().replace(/^ma:/, "");
-  const sous = schirm.includes("\u203a") ? schirm.split("\u203a")[1].trim() : null;
+  // TROIS GRAPHIES POUR UN ONGLET DU MITARBEITER. `woche3` écrit `ma:plan`,
+  // `v3` écrit `ma-tab:plan` (1 322 citations, 36 % du lot), `deckung` écrit
+  // `ma/antr` — la forme que le refus de `kopfAufloesen` recommande lui-même —
+  // et quelques lignes écrivent `ma-stunden`. On les lit toutes ; `ma-<id>` n'est
+  // admis que si `<id>` EST un onglet, sinon `ma-dokument` deviendrait un onglet.
+  const roh = String(schirm == null ? "" : schirm).trim();
+  let tete = roh;
+  let istMa = false;
+  const maPrefix = /^ma(?:-tab)?[:/]\s*/i.exec(tete);
+  if (maPrefix) { tete = tete.slice(maPrefix[0].length); istMa = true; }
+  else {
+    const kurz = /^ma-([a-z0-9]+)\b/i.exec(tete);
+    if (kurz && parId.has(`ma-tab:${kurz[1].toLowerCase()}`)) { tete = tete.slice(3); istMa = true; }
+  }
+  // UNE GLOSE ENTRE PARENTHÈSES derrière un id valide (`lohnauto (lecture)`,
+  // `antr (KOMMUNIKATION › Anträge)`) : l'écran est devant, la glose explique.
+  // Elle s'enlève AVANT le « › », sinon un « › » vivant dans la parenthèse
+  // couperait le nom en deux.
+  let ohneGlose = tete;
+  for (let i = 0; i < 4; i++) { const n = ohneGlose.replace(/\s*\([^()]*\)\s*$/, "").trim(); if (n === ohneGlose) break; ohneGlose = n; }
+  const base = ohneGlose.split("\u203a")[0].trim();
+  const sous = ohneGlose.includes("\u203a") ? ohneGlose.split("\u203a")[1].trim() : null;
   const maTab = istMa ? parId.get(`ma-tab:${base}`) : null;
-  const r = maTab ? { art: "ma-tab", id: base } : kopfAufloesen(base, { profil });
+  let r = maTab ? { art: "ma-tab", id: base } : kopfAufloesen(base, { profil });
+  // UN LOT QUI DÉCLARE QU'IL N'Y A PAS D'ÉCRAN RÉPOND, IL NE SE TROMPE PAS.
+  // 249 citations de `kontrolle` écrivent « aucun écran : la porte n'a pas
+  // d'appelant dans l'app ». Le forcer à résoudre inventerait un écran là où le
+  // lot a pris la peine de dire qu'il n'y en a pas. On ne le teste qu'EN DERNIER,
+  // après avoir essayé de résoudre : « Datencenter (porte de retour sans bouton :
+  // aucun écran ne l'appelle) » NOMME un écran, et c'est celui-là qu'on garde.
+  if ((!r.art || r.grund) && /aucun(?:e)?\s+(?:écran|ecran|bouton)|sans\s+(?:écran|ecran|bouton)|kein(?:e)?\s+schirm/i.test(roh)) {
+    return { art: "kein-schirm", id: null, grund: roh, wurzeln: [] };
+  }
   const w = [];
   const p5 = sous ? parId.get(`schirm-p5:${sous}`) : r.art === "p5" ? parId.get(`schirm-p5:${r.id}`) : null;
   if (p5 && p5.datei) w.push([p5.datei, null]);
