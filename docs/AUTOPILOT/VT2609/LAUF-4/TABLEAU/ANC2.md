@@ -16,8 +16,8 @@ consomme, est dans `RAPPORTS/ANC2.md`.
 | `src/modules/abschluss/components/MonatsAbschluss.jsx` | 1 | 3 | **laissé** — composant partagé (§①), à ANC1 |
 | `src/modules/lohn/components/LohnabzuegeTab.jsx` | 1 | 2 | posé |
 | `src/modules/anschlaege/components/SchwarzesBrett.jsx` | 1 | 1 | posé |
-| `src/modules/material/components/MaterialLageVerbrauch.jsx` | 1 | 2 | à poser |
-| `src/modules/kraftstoff/components/KraftstoffLeitstand.jsx` | 1 | 1 | à poser |
+| `src/modules/material/components/MaterialLageVerbrauch.jsx` | 1 | 2 | **posé ailleurs** — les blocs sont dans `MaterialLage.jsx` |
+| `src/modules/kraftstoff/components/KraftstoffLeitstand.jsx` | 1 | 1 | **posé ailleurs** — le bloc est dans `KraftstoffAbweichungen.jsx` |
 
 ## 14.10.2026, push 1 : RENDU `6d69402a2` — 3 fichiers, 6 ancres
 
@@ -47,3 +47,29 @@ posée **sur la même ligne**, sans jamais décaler une ligne. Je ne l'ouvre pas
    pour trois de mes fichiers. Je pose **tout ce que le §③ nomme** pour mes fichiers, qui
    est le compte réel des surfaces ; la colonne « endroits » du §④ ne sert qu'à l'équilibre
    des trois paquets.
+
+## 14.10.2026, push 2 : RENDU `<tête>` — 2 fichiers, 3 ancres. HORS MONOLITHE : TOUT POSÉ
+
+`MaterialLage.jsx` 2 (`material-lage-reutilisation`, `material-lage-cout-pour-rien`),
+`KraftstoffAbweichungen.jsx` 1 (`kraftstoff-abweichungen`). Forme K16.
+
+**Les deux fichiers que K7 me donnait pour ces trois ancres ne rendent pas les blocs
+cités, et je l'ai mesuré.** `MaterialLageVerbrauch.jsx` est le segment « mit Verbrauch »
+(`data-anker="mlv"`), pas « Lage & Analyse » ; `KraftstoffLeitstand.jsx` est la coque à
+onglets, 123 lignes, aucun calcul d'écart — et le geste qui consomme l'ancre nomme lui-même
+`KraftstoffAbweichungen.jsx:19`. J'ai posé sur le composant qui REND. Poser sur le fichier
+nommé par l'extraction aurait fait un faux couvert : l'ancre comptée dans la source,
+introuvable à l'écran. Les deux fichiers de remplacement ne sont dans AUCUN des trois
+paquets du §④ : aucune collision avec ANC1 ni ANC3. Détail et citations : `RAPPORTS/ANC2.md`
+§4 et §5. **K7 a une correction d'extraction à faire ; aucun autre lot n'est touché.**
+
+Bancs : `code-anker-register.test.js` **0** (18/18) ·
+`material/agenten-bauD-bestaetigung-kacheln-felder.test.js` **0** ·
+`koordination/n337-…-zeichen.test.js` **0** (25/25) · `eslint` sur les 2 fichiers **0**.
+
+**Mon paquet hors monolithe est fini : 9 noms cités, 12 ancres, 6 fichiers, chacune avec sa
+citation.** Reste `src/legacy/App.jsx` (30 des 36 endroits) et `MonatsAbschluss.jsx`.
+
+## JETON App.jsx demandé
+
+C'est tout ce qui me reste, et c'est 30 de mes 36 endroits.

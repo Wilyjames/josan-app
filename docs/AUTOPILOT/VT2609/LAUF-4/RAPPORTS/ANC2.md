@@ -166,3 +166,114 @@ porte**, et aucun chiffre de ce paquet ne doit être lu comme un geste devenu jo
    range dans mon paquet ; le §① le compte parmi les 7 composants partagés, et mon brief me
    défend d'y toucher. Je ne l'ai pas touché. Qui le pose — ANC1 par le §①, ou moi par
    le §④ ? Le même écart vise `MaterialVerfolgung.jsx`, rangé en ANC3.
+
+---
+
+# Push 2 — les deux derniers fichiers hors monolithe, et une correction de fichier
+
+**LES DEUX FICHIERS QUE K7 ME DONNE NE RENDENT PAS LES BLOCS CITÉS.** Mesuré, pas supposé.
+J'ai posé sur le composant qui les rend, et je dis exactement pourquoi : poser l'ancre sur
+le fichier nommé par l'extraction aurait fabriqué un **faux couvert** — l'ancre existerait
+dans la source, le relevé la compterait, et le joueur ne la trouverait jamais à l'écran,
+parce que le composant n'est pas monté quand la recette regarde. C'est la faute de
+`note_navg` au LAUF 3, que l'extraction elle-même interdit au §②.
+
+Les deux fichiers de remplacement **n'appartiennent à aucun des trois paquets** du §④ : ni
+ANC1, ni ANC3 ne les porte. Aucun risque que deux lots écrivent le même fichier.
+
+## 4. `material-lage-reutilisation` et `material-lage-cout-pour-rien`
+
+**K7 les range dans `src/modules/material/components/MaterialLageVerbrauch.jsx`.** Ce
+fichier est le segment « Material-Lage mit Verbrauch » (son `aria-label` le dit,
+`data-anker="mlv"` l.231, atteint par `mat-volet-verbrauch`, App.jsx:15511). Les deux blocs
+cités y sont introuvables : `grep` sur « umsonst » et « Neu-Ausgeben » ne rend **rien**
+dans tout `src/`, parce que les titres sont en capitales (`WAS DAS MATERIAL UMSONST
+KOSTET`, `VOR DEM NEU-AUSGEBEN`).
+
+**Où ils sont réellement.** `src/modules/material/components/MaterialLage.jsx`, le segment
+« 📉 Lage & Analyse » (`seg === "lage"`, App.jsx:15516 pour l'onglet, :15652 pour le rendu).
+Son en-tête nomme ses trois volets dans l'ordre du concept : *6.3 l'état RÉEL du stock*,
+*6.2 ce qui est réutilisable avant de sortir du neuf*, *6.6 ce que le matériel coûte pour
+rien*. Ce sont mot pour mot les trois noms du lecteur.
+
+### `data-anker="material-lage-reutilisation"` — MaterialLage.jsx, section 6.2
+
+Sur la `<section className="sec">` du volet « VOR DEM NEU-AUSGEBEN ». Pas de `data-id` : un
+volet est unique dans son écran.
+
+Consommée par **1 citation du lot `v3`** :
+`2026-11-26|material|funktion|material-lage-reutilisation#v3`, « Material › Lage & Analyse
+— "Vor dem Neu-Ausgeben" (réutilisation) », dont le `lesen` demande l'ancre
+`material-lage-reutilisation` sur l'écran `ma-tab:material`.
+
+### `data-anker="material-lage-cout-pour-rien"` — MaterialLage.jsx, section 6.6
+
+Sur la `<section className="sec">` du volet « WAS DAS MATERIAL UMSONST KOSTET » : elle
+couvre les pertes par chantier, les immobilisations, **son total** (`analyse.text` dans
+l'en-tête) et l'état « Nichts Auffälliges », qui est le cas vide que la recette doit pouvoir
+lire aussi.
+
+Consommée par **5 citations**, un du lot `woche3` et quatre du lot `v3` :
+
+- `2026-12-16|statistiker|material-dezember|B03-B08#woche3`
+- `2026-11-26|material|funktion|material-lage-cout-pour-rien#v3`
+- `2026-11-26|material|funktion|material-lage-bestandslage#v3`
+- `2026-11-26|material|funktion|material-verlust-melden#v3`
+- `2026-11-26|material|funktion|material-schaden-melden#v3`
+
+**Ce que je n'ai PAS posé, et pourquoi.** La section 6.3 (« BESTANDSLAGE ») est la surface
+naturelle de `material-lage-bestandslage`, qui a 4 citations. Mais la table de K7 le juge
+déjà **`resolu`**, porté par `mlv` dans l'autre fichier. Une ligne `resolu` n'est pas à
+poser : ce serait une seconde ancre à côté d'une qui marche, le sens dangereux que K7 nomme.
+Je laisse donc 6.3 nu. **Si la coordination juge que cette résolution est la dérive même que
+K7 signale ici, le mot « resolu » doit changer dans sa table avant que quiconque pose.**
+
+## 5. `kraftstoff-abweichungen`
+
+**K7 le range dans `src/modules/kraftstoff/components/KraftstoffLeitstand.jsx`**, composant
+« Leitstand / Bericht ». Ce fichier fait 123 lignes : c'est la **coque à onglets** du
+Leitstand (ses 5 `data-anker="kraftstoff.reiter-*"`), et il ne contient aucun calcul d'écart.
+
+**Où il est réellement — et le Drehbuch le dit lui-même.** Le geste qui consomme l'ancre
+porte `aufruf: src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx:19`. Le fichier
+est un composant autonome de 77 lignes, sans **aucun** `data-anker`, dont l'en-tête dit son
+sujet : « vue de contrôle (LECTURE SEULE) des écarts entre le montant PROPOSÉ par
+l'application (Vorschlag) et le montant réellement ENVOYÉ ». L'extraction n'avait pas à
+deviner : l'adresse était dans le geste.
+
+### `data-anker="kraftstoff-abweichungen"` — KraftstoffAbweichungen.jsx, la section racine
+
+Sur la `<section className="sec">` du composant, qui couvre d'un coup les trois choses que
+l'extraction demande de pouvoir lire : le bloc des écarts, la ligne d'un conflit, et l'état
+« kein Konflikt » (ici « ✓ Keine Abweichungen — jeder gesendete Betrag entspricht dem
+Vorschlag. »). Pas de `data-id` : le bloc est unique, et les lignes de conflit ne sont visées
+par aucune citation — leur donner un nom que rien ne lit ne vaudrait rien.
+
+Consommée par **4 citations**, un du lot `woche3` et trois du lot `v3` :
+
+- `2026-12-15|fahrgemeinschaft|nicht-optimiert|B08#woche3`
+- `2026-11-29|kraftstoff|funktion|kraftstoff-abweichungen#v3` (« Leitstand › Bericht › ⚖️
+  Kraftstoff — Abweichungen (Vorschlag ≠ gesendet) », `lesen` : ancre
+  `kraftstoff-abweichungen` sur l'écran `fuel`)
+- `2026-11-29|kraftstoff|funktion|kraftstoff-bericht#v3`
+- `2026-11-26|kraftstoff|funktion|kraftstoff-freigabe-korrigieren#v3`
+
+## Bancs du push 2, au code de sortie nu
+
+| banc | code | mesure |
+|---|---|---|
+| `src/__tests__/lauf4/code-anker-register.test.js` | **0** | 18 sur 18 |
+| `src/modules/material/__tests__/agenten-bauD-bestaetigung-kacheln-felder.test.js` | **0** | 34 sur 34 avec le précédent |
+| `src/modules/koordination/__tests__/n337-…-zeichen.test.js` | **0** | 25 sur 25 |
+| `eslint` sur `MaterialLage.jsx` et `KraftstoffAbweichungen.jsx` | **0** | — |
+
+Les deux derniers bancs sont ceux qui LISENT ces deux fichiers (`grep` sur leurs noms dans
+`src/**/*.test.js`) : ce sont mes bancs, et je ne joue pas la suite entière.
+
+## Mon paquet, après le push 2
+
+**Tout ce qui est hors du monolithe est posé.** 9 noms cités, 12 ancres (les 3 surnuméraires
+sont les deux pièces du panneau de storno et rien d'autre), 6 fichiers. Reste :
+
+1. **`src/legacy/App.jsx` : 30 endroits sur 36, 93 ancres, 965 citations — le jeton.**
+2. **`MonatsAbschluss.jsx`** : laissé, composant partagé du §①, question du push 1.
