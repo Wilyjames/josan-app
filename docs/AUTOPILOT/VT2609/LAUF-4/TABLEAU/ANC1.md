@@ -55,6 +55,13 @@ Branche : `l4c-anc1` (la seule où ANC1 écrit). Base : `origin/v2-socle` **4f70
 | 15.10.2026 | **BLOQUÉ du 14.10 — TRANCHÉ, et pas en ma faveur.** Je recommandais qu'on me donne `VerwaltungBereich.jsx`, `LeitstandBelege.jsx` et `LeitstandRueckzahlungen.jsx` pour y passer les 13 `anker=` d'appel. La réponse de COORD scope mon paquet aux **7 partagés** et ne me les donne pas. **Je ne les prends donc pas**, malgré la règle « continue sans attendre » : ce sont trois endroits à part du § ③ de K7 (17, 4 et 3 ancres), donc le paquet probable d'ANC2/ANC3, et y écrire serait la collision que le §3 interdit. **Conséquence à porter au tableau : les 13 noms de `RueckwegKnopf` (8) et `RevisionKnopf` (5) restent MUETS** jusqu'à ce que le lot qui tient ces trois fichiers passe le prop `anker`. La moitié composant est posée et les attend ; elle ne coûte rien en attendant. |
 | 15.10.2026 | **JETON `App.jsx` — pas demandé pour l'instant, et je dirai quand.** Il est chez D1 (exclue du train, elle le garde). Mesuré : des 7 partagés, **seul `BaustellenPostfach` a ses appels dans `App.jsx`** (`:12079` et `:5955`) — et seule la moitié APPEL en dépend ; ses **5 ancres propres se posent dans son propre fichier**, sans jeton. Les six autres n'en demandent aucun. Je travaille donc tout ce qui ne le demande pas, et **je n'écrirai « JETON App.jsx demandé » que le jour où une pose l'exige vraiment**. Rappel que je tiens pour absolu : dans `App.jsx`, **jamais une ligne insérée** — toute pose sur la MÊME ligne, sinon toutes les citations du LAUF 4 se décalent. |
 
+| 15.10.2026 | **RENDU `VerlaufView.jsx`** (1er des 4 partagés qui me restent) — **6 attributs, 6+/6−, aucune ligne décalée.** Les 3 noms de K7 : `verlauf-zeile` (527 cit.), `teamleiter-verlauf-richtigstellen` (6) et `hoch474-verlauf` (4), plus les **3 éléments du panneau de correction** que K7 nomme avec le second. Compteur : `--lots kontrolle` **263 → 261** noms au tas et **3 244 → 2 711 citations** — **533 citations** que le code porte d'un coup. Bancs : 24 fichiers / **439 essais EXIT 0** ; `npm run build` **EXIT 0**. |
+| 15.10.2026 | **CITATION PÉRIMÉE CHEZ K7 (la 5e du lot, et la 1re chez lui).** `hoch474-verlauf` est cité « VerlaufView (155+) » : la l.155 est **dans le helper `gedeckteSchichtenText`**, pas la racine. La racine réelle de l'écran est **l.408** (`<div className="kf-lt vlf">`) — le `return` du composant ne commence qu'à la l.407. Posé à la racine réelle. Les 5 autres citations de ce fichier sont **exactes** (530-531, 625, 633, 636, 641 pour le texte l.643). C'est l'avertissement de CET vérifié sur la table de K7 : **une citation se redate en ouvrant le fichier, jamais en la suivant.** |
+| 15.10.2026 | **DIVERGENCE TECHNIQUE CHEZ K7 — `data-aktion` aurait été INVISIBLE, et c'était la plus grosse pose du lot.** K7 écrit pour `verlauf-zeile` : « le code d'action lisible à côté (`data-aktion={e.aktion}`) ». **Mesuré : le joueur ne lit jamais `data-aktion`.** Les 527 citations vivent toutes dans `gesten[].lesen[].anker` avec `wert: "<code>"` (ex. `{profil:"master", schirm:"verlauf", anker:"verlauf-zeile", wert:"anschlag_geaendert"}`), et `wertPasst` (`scripts/v10/lauf4/ecran/seite.mjs`) ne compare que **`[el.text, el.wert, el.anzeige]`**, où `el.wert` est **`data-wert`** (`seite.mjs:264`). Le texte ne peut pas servir non plus : la ligne n'affiche que `aktionLabel(e.aktion)`, un libellé **traduit** (l.546). **Posé `data-wert={e.aktion}`** — l'intention de K7 est juste, le nom d'attribut ne l'était pas. Avec `data-aktion`, les 527 lectures auraient été vertes à la pose et aveugles à l'écran : un faux vert à 527. |
+| 15.10.2026 | **UN BANC CHANGÉ, AUX TROIS CONDITIONS DU PRÉCÉDENT BLOQUÉ-5, ET JE LE DIS FORT.** `agenten-form-verlauf-schrift-2026-09-06.test.js:146` interdisait `/\{e\.aktion\}/` **n'importe où** dans la rangée. Son titre dit pourtant « aucun code d'état ni JSON ne **s'affiche** en clair » : un attribut ne s'affiche pas — **la lecture était plus large que son propre titre.** ① commentaire daté avec le pourquoi et les chiffres ; ② **TÉMOIN QUE LA DIGUE MORD ENCORE, mesuré** : j'ai rendu `{e.aktion}` comme TEXTE à la l.546 → **EXIT 1** sur cette assertion exacte (2 essais rouges), texte retiré → **EXIT 0, 30 essais** ; ③ les ancres posées. Le regex devient `/(?<!=)\{e\.aktion\}/` : `{e.aktion}` reste interdit **partout sauf en valeur d'attribut**. **L'invariant ne change pas d'un mot**, et personne d'autre ne tient ce banc (mesuré sur toutes les refs d'`origin`). |
+| 15.10.2026 | **ROUGE NOMMÉ, PROPRIÉTAIRE K7 — ET IL EST STRUCTUREL, PAS DE MOI.** `leser-anker --lots kontrolle --pruefen` passe de **0 à 2 fautes**, et les deux disent la même chose : « décision *ancre à poser* que **L'APP POSE DÉSORMAIS** (`VerlaufView.jsx:531` / `:641`) : la passer à *resolu* ». C'est **BLOQUÉ-6 à l'identique** (ligne du 14.10) : poser un nom fait sortir sa décision du tas et périmer la table qui la disait « à poser ». La doctrine du module le dit elle-même (`leser-anker.mjs:281-282`). **Le remède est dans `ANKER-LECTEUR-KONTROLLE.json`, le fichier de K7 ; je n'y écris pas.** |
+| 15.10.2026 | **ET CE N'EST PAS UN CAS ISOLÉ : LA MESURE SYSTÉMIQUE.** J'ai joué le même `--pruefen` sur `origin/l4c-anc3` dans un arbre séparé : **48 fautes**, exactement de cette forme, et `--pruefen` y est déjà **EXIT 1**. Donc **chaque pose d'un nom « ancre-a-poser » de la table de K7 produit une faute**, et les trois lots ANC en accumulent. **Pire : la chaîne du train NE les absorbe PAS** — vérifié, `--lots kontrolle --tabelle` régénère la table DÉRIVÉE (`ANKER-LECTEUR-KONTROLLE-TABLE.json`) mais **pas les décisions SIGNÉES**, et `--pruefen` reste à 2 après (artefact reverté). **Recommandation à la coordinatrice** : la chaîne du §5 a besoin d'une re-signature des décisions par K7 à chaque train, sinon la porte `--pruefen` sera rouge de façon croissante dès la fonte d'ANC2 et ANC3 — et le §2 (« aucun rouge ne reste connu au-delà du train suivant ») l'exige. J'écris directement à K7, comme tu me l'as dit. |
+
 ## DIVERGENCE mesurée : la décision ② lève UNE porte sur deux, et la seconde vit ailleurs
 
 La décision ② dit : « les deux portes de Bericht (`berichtAnlageEntfernen`,
@@ -201,3 +208,46 @@ les générateurs rendent**, et les artefacts sur disque datent d'avant. Régén
 passent ; revertés, ils rougissent de nouveau. C'est l'étape 3 de la chaîne du train qui
 les efface, chez la coordinatrice — et le `quelle` régénéré est justement la phrase qui
 prouve que la citation consomme la pose.
+
+## `VerlaufView.jsx` — les 6 attributs et la citation que chacun consomme
+
+| pose | ligne | citation qui la consomme |
+|---|---|---|
+| `data-anker="verlauf"` sur la RACINE | 408 | `2026-11-28.v3.json` gesten[300], `rezept.anker = ["hoch474-verlauf"]` — l'élément racine de l'écran « verlauf », comme `BilanzSchirm.jsx:39` porte `data-anker="bilanz"`. **Citation de K7 périmée (155 → 408).** |
+| `data-anker="verlauf-zeile" data-wert={e.aktion}` sur la rangée | 531 | **527 citations**, toutes `gesten[].lesen[].anker`, chacune avec son `wert` = le code d'action. C'est la plus grosse pose de tout le lot ANC. |
+| `data-anker="teamleiter-verlauf-richtigstellen"` sur le bouton qui ouvre | 641 | `2026-11-29.deckung.json` gesten[31] et `2026-11-29.kontrolle.json` gesten[336], `tor = verlaufRepository.richtigstellen` — 15 citations de recette au total. |
+| `…-grund` sur « Was war falsch? (Pflicht) » | 625 | la même recette : le motif est **OBLIGATOIRE** (`disabled={!korrGrund.trim() || korrLaeuft}`, l.636). |
+| `…-richtig` sur « Was ist richtig? » | 633 | la même recette, champ facultatif. |
+| `…-eintragen` sur « Korrektur eintragen » | 636 | la même recette : **c'est ce bouton qui ÉCRIT** (`korrigieren(e)`, l.637). |
+
+**Pourquoi trois ancres que K7 ne nomme pas, et pourquoi ce n'est pas du vocabulaire
+inventé.** K7 demande, pour `teamleiter-verlauf-richtigstellen`, « le bouton **et le panneau
+qu'il ouvre** — « Was war falsch? (Pflicht) » (l.625), « Was ist richtig? » et « Korrektur
+eintragen » (l.633-636) » : les trois éléments sont **nommés dans la demande**. Et sans eux
+l'ancre du bouton ne vaudrait rien : le motif est obligatoire, donc une recette qui ne peut
+pas remplir le champ **s'arrête avant d'écrire** — exactement le défaut que
+`ANCRES-APP/01-CORRECTIF` a mesuré sur 9 recettes sur 31 (« 5 `bestaetige`, 4 `fuelle` de
+motif »). Les trois portent le même préfixe que le nom cité, suffixé par leur rôle, comme
+`BerichtLeser.jsx` le fait déjà pour sa famille `bericht-leser-anlage-*`.
+
+**Ce que je n'ai PAS posé, et pourquoi.** Aucun `data-id={e.id}` sur la rangée : **aucune
+des 527 lectures ne vise l'id** — elles visent toutes le `wert`, c'est-à-dire le SENS de
+l'acte, comme `data-wert` le fait déjà à `StellungnahmeBereich.jsx:377` et à
+`WirtschaftCockpit`. Poser une identité que rien ne consomme serait un attribut mort.
+
+## Les quatre partagés qui me restaient, et pourquoi ils ne sont plus que trois
+
+COORD m'a donné « les 7 partagés à toi SEULE ». Mesuré sur toutes les refs d'`origin` :
+**`MonatsAbschluss.jsx` est déjà posé par ANC2** (`be5cc1850`, « le §④ gagne sur §①
+(arbitrage) » — `lohn-abschluss-oeffnen` + 4 sœurs + `data-id={monat}`). Je n'y touche pas :
+son travail est poussé, le mien serait le second écrivain, et c'est la seule loi du §3 que
+rien ne lève. Signalé à COORD avec deux faits pour elle : ANC2 a tranché « §④ gagne sur §① »
+seul, et des **3** noms que K7 donne à ce fichier il n'en sert **qu'un** —
+`master-mois-reouvrir` (12 cit.) et `chefin-monat-oeffnen` (2 cit.) restent à vérifier chez lui.
+
+| partagé | état |
+|---|---|
+| `RueckwegKnopf` · `RevisionKnopf` | moitié composant POSÉE (14.10) ; les 13 noms attendent le prop `anker` aux appels — dette chez ANC3 (8 noms, `VerwaltungBereich.jsx`) et sans propriétaire (5 noms, les deux `Leitstand*`) |
+| `VerlaufView` | **POSÉ** (15.10) — 537 citations |
+| `BaustellenPostfach` · `MaterialVerfolgung` · `AufgabeSchirm` | à poser, et **aucun ne demande le jeton `App.jsx`** pour ses ancres propres |
+| `MonatsAbschluss` | **PAS À MOI EN FAIT** — déjà posé par ANC2 |

@@ -405,7 +405,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   if (laedt) return <VerlaufSkelett />;
 
   return (
-    <div className="kf-lt vlf">
+    <div className="kf-lt vlf" data-anker="verlauf">
       <section className="sec" data-anker="verlauf.liste">
         <div className="sec-h">
           <span className="sec-n">🧾</span>
@@ -528,7 +528,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
               </div>
               <div className="vlf-liste">
                 {g.eintraege.map((e) => (
-                <div key={e.id} className="vlf-e">
+                <div key={e.id} className="vlf-e" data-anker="verlauf-zeile" data-wert={e.aktion}>
                   {/* La ligne de tête : QUAND en colonne fixe tabulaire, PUIS le
                       domaine, PUIS l'acte. L'horodatage passait à droite derrière
                       un `.grow` : sur 150 lignes, aucune colonne ne s'alignait et
@@ -622,7 +622,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                     <div className="vlf-korr-akt no-print">
                       {korrFuer === e.id ? (
                         <>
-                          <input className="inp sm w-kurz"
+                          <input className="inp sm w-kurz" data-anker="teamleiter-verlauf-richtigstellen-grund"
                             placeholder={tt("Was war falsch? (Pflicht)")}
                             value={korrGrund} onChange={(ev) => setKorrGrund(ev.target.value)} />
                           {/* S18 — le second champ : CE QUI EST JUSTE. Sans lui,
@@ -630,15 +630,15 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                               et jamais un « après ». Facultatif : une correction
                               peut n'être qu'un démenti, mais quand la bonne valeur
                               est connue, elle doit pouvoir s'écrire. */}
-                          <input className="inp sm w-kurz"
+                          <input className="inp sm w-kurz" data-anker="teamleiter-verlauf-richtigstellen-richtig"
                             placeholder={tt("Was ist richtig?")}
                             value={korrRichtig} onChange={(ev) => setKorrRichtig(ev.target.value)} />
-                          <button className="btn-ghost sm" disabled={!korrGrund.trim() || korrLaeuft}
+                          <button className="btn-ghost sm" data-anker="teamleiter-verlauf-richtigstellen-eintragen" disabled={!korrGrund.trim() || korrLaeuft}
                             onClick={() => korrigieren(e)}>✎ {tt("Korrektur eintragen")}</button>
                           <button className="linkbtn" onClick={korrSchliessen}>{tt("Abbrechen")}</button>
                         </>
                       ) : (
-                        <button className="linkbtn"
+                        <button className="linkbtn" data-anker="teamleiter-verlauf-richtigstellen"
                           onClick={() => { setKorrFuer(e.id); setKorrGrund(""); setKorrRichtig(""); }}>
                           ✎ {tt("Diese Eintragung richtigstellen")}</button>
                       )}
