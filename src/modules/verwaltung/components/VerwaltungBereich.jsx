@@ -1501,7 +1501,7 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
                   : heute > String(bis).slice(0, 10) ? tt("vorbei")
                   : tt("läuft — MA nicht planbar");
                 return (
-                <tr key={s.id}>
+                <tr key={s.id} data-anker="verwaltung.schulung" data-id={s.id}>
                   <td className="b" data-lbl={tt("Thema")}>🎓 {s.thema}{s.notiz ? <span className="kf-item-g"> · {s.notiz}</span> : ""}</td>
                   {/* n°218 : un id sans nom se dit — comme la Baustelle disparue. */}
                   <td data-lbl={tt("Mitarbeiter")}>{s.maName ? s.maName + (s.maFehlt ? " · " + tt("nicht mehr vorhanden") : "") : tt("alle")}</td>
@@ -1517,7 +1517,7 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
                     : <button className="btn-ghost sm no-print" title={tt("Als bezahlt markieren")}
                         onClick={async () => { try { await vw.schulungSpeichern({ ...s, bezahlt: "bezahlt" }); toast && toast(tt("Schulung als bezahlt markiert ✓")); } catch (e) { toast && toast(tt(e.message), "err"); } }}>
                         ⏳ {tt("offen — bezahlt?")}</button>}</td>
-                  <td className="no-print"><button className="linkbtn" onClick={() => setForm({ ...s, kosten: s.kosten })}>✎</button> <button className="linkbtn" onClick={() => loeschen(s.id)}>🗑</button></td>
+                  <td className="no-print"><button className="linkbtn" data-anker="verwaltung.schulung-bearbeiten" data-id={s.id} onClick={() => setForm({ ...s, kosten: s.kosten })}>✎</button> <button className="linkbtn" data-anker="verwaltung.schulung-loeschen" data-id={s.id} onClick={() => loeschen(s.id)}>🗑</button></td>
                 </tr>);
               })}
             </tbody>

@@ -9865,7 +9865,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             title={tt("Unterkunft dieser Baustelle mit freiem Platz")}>🏠 {u.name}</span>;})()}
         <div className="k2-hbtns">
           <button className="k2-mini" title={tt("Baustellen-Postfach — komplettes Dossier (LN, Rechnung, Tankbelege, Material, Fotos, Ereignisse)")} onClick={()=>setPostfachBi(bi)}>🗂</button>
-          {!nurLesen&&<button className="k2-mini" title={tt("Duplizieren")} onClick={()=>{dupB(bi).catch(e=>console.warn("[plan] duplizieren",e));}}>{I.copy}</button>}
+          {!nurLesen&&<button className="k2-mini" data-anker="kasten.duplizieren" data-id={bi} title={tt("Duplizieren")} onClick={()=>{dupB(bi).catch(e=>console.warn("[plan] duplizieren",e));}}>{I.copy}</button>}
           {/* S77 — pendant la cascade (~50 magasins), le Kasten est encore là :
               l'écran doit dire qu'il part, et le bouton ne doit plus repartir. */}
           {/* Wortlaut 435 : la ligne de cette semaine seule, ou la Baustelle partout. */}
@@ -10709,7 +10709,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   onWahl={({wert})=>setP(bi,pi,d,"gemeldet",wert)}
                   onLeeren={()=>setP(bi,pi,d,"gemeldet","")}
                   zeileChips={(en)=>(<>{auslChip(en.name)}{ruheChip(en.name,week.tag,d)}{noteChip(en.name,{gemeldet:en.name,maId:en.maId})}</>)}
-                  chips={<>{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}</>}/>{!nurLesen&&<button type="button" className="k2-mini danger k2-zeile-weg" data-anker="kasten.person-loeschen"
+                  chips={<>{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}</>}/>{!nurLesen&&<button type="button" className="k2-mini danger k2-zeile-weg" data-anker="kasten.person-loeschen" data-kasten={bi} data-zeile={pi}
                   title={tt("Diese Personenzeile löschen")} onClick={()=>delPersonenZeile(bi,pi)}>🗑</button>}</td>
                 <td><NamensWahl anker="k2-abgerechnet" kennung={{"data-tag":dd,"data-kasten":bi,"data-zeile":pi,"data-ma":effektiveZelle(pd).maId||"","data-baustelle":clean(b.titles&&b.titles[d])||""}} wert={pd.abgerechnet||""} eintraege={maEintraegeFuer(pd.funktion)} tt={tt}
                   className={"k2-in cell"+(bstFarbe&&bstAufAb?" bst-nm-"+bstFarbe:"")}
@@ -19089,7 +19089,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
       sub="Wann darf jemand NICHT eingeplant werden? Nur bei abgelaufenem Nachweis (Standard), oder auch, wenn ein geforderter Nachweis gar nicht vorliegt.">
       {DOKUMENT_REGELN.map(r=>(
         <label key={r} className="lbl" style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:6}}>
-          <input type="radio" name="dokregel" checked={dokumentRegel(sd)===r}
+          <input type="radio" name="dokregel" data-anker={"verwaltung.dokumentregel."+r} checked={dokumentRegel(sd)===r}
             onChange={()=>dokRegelWechseln(r)}/>
           <span><b>{tt(dokumentRegelLabel(r))}</b><br/>
             <span className="fns">{r==="auch_fehlend"

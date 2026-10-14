@@ -277,9 +277,9 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
             <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap" }}>
               {/* 04.09 — RÈGLE (3) : label + trois lignes. */}
               <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Grund (Pflicht)")}
-                <textarea className="inp ta" rows={3}
+                <textarea className="inp ta" rows={3} data-anker="antrag.kollege-antwort-grund" data-id={a.id}
                   value={notiz} onChange={(e) => setNotiz(e.target.value)} /></label>
-              <button className="btn-ghost sm" disabled={!clean(notiz)}
+              <button className="btn-ghost sm" data-anker="antrag.kollege-antwort-zuruecknehmen" data-id={a.id} disabled={!clean(notiz)}
                 title={clean(notiz) ? "" : tt("Grund ist Pflicht")}
                 onClick={kollegeAntwortZurueck}>
                 ↩ {tt("Antwort des Kollegen zurücknehmen")}</button>

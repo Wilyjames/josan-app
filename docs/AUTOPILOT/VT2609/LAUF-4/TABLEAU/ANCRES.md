@@ -20,8 +20,10 @@ La mesure transversale, à lire avant d'attaquer une porte (iv) :
 | 14.10.2026 | RENDU `ln-postfach` | Trois portes (20 fautes). Les recettes du registre s'arrêtaient à « une fois sur la bonne ligne » : `data-id` posé (e.sid, a.id). 4 attributs. `e754559fc`. |
 | 14.10.2026 | RENDU `bestaetigung` | Quatre portes (23 fautes). Fichier sans AUCUNE écriture d'ancre : un vrai (iv). 7 attributs. `41d5e0dbc`. |
 | 14.10.2026 | RENDU `statistik` | Deux portes (11 fautes). La carte est ancrée depuis longtemps (`entscheidung.<id>`, WirtschaftCockpit.jsx:718, là où le registre écrit « sans ancre ni id (:718) ») ; ses cinq boutons ne l'étaient pas. 5 attributs. `2bfa3c323`. |
-| 14.10.2026 | COMPTEUR | **26 des 41 portes du groupe « (iv) seul obstacle » redatées** (155 des 243 fautes). 52 attributs posés sur 9 fichiers. Relevé `codeAnker()` : 2 286 → 2 330. `liens.mjs --ancres` : 2 096 → 2 140 ancres, 67 → 69 vues. |
-| 14.10.2026 | MESURE | **La cause (iv) est surestimée.** Le joueur résout quatre écritures (`seite.mjs:5`, `:52`), le relevé en lit trois et pas les mêmes : **62 attributs de `src/`, sur 17 fichiers, sont jouables et invisibles au relevé**. Cinq portes du groupe sont pleinement de FAUX (iv) — 31 fautes — et une partiellement. Détail et liste : `ANCRES-APP/00-…md`. |
+| 14.10.2026 | RENDU `paquet-2` | Neuf portes de plus sur six fichiers : `erinnern`, `ablehnungGrundKorrigieren`, `schulungLoeschen`, `tauschKollegeAntwortZuruecknehmen`, `tankbelegDateiLoeschen`, `distanzRepository.setzen`, `dokumentRegelSetzen`, `zeileEntfernt`, `bloeckeVerschieben`. `zeileEntfernt` reprend la convention de clef déjà présente SUR LA MÊME LIGNE de source (`data-kasten`/`data-zeile` de la `NamensWahl` voisine) au lieu d'un `data-id` inventé. `f7b4e31df`. |
+| 14.10.2026 | MESURE | **Une CINQUIÈME écriture d'ancre, invisible au relevé** : `ankerName="…"` passé à `GeduldigesFeld`, qui le rend en vrai `data-anker` (`src/components/GeduldigesFeld.jsx:114`). 34 usages. `code-anker.mjs` ne l'attrape par aucune de ses trois voies. Vérifié : `kasten-adresse` est ABSENT du relevé et présent dans le DOM. **Total des ancres jouables et invisibles au relevé : 96.** |
+| 14.10.2026 | COMPTEUR | **LES 41 PORTES DU GROUPE « (iv) SEUL OBSTACLE » SONT TOUTES REDATÉES.** 31 ancrées, 8 pleinement de FAUX (iv), 1 partiellement, 2 relevant de la cause (v) — soit **11 sur 41 (27 %) qui n'étaient pas du travail d'app**. **111 attributs neufs sur 15 fichiers source, 74 lignes touchées, 0 ligne ajoutée ou retirée.** Relevé `codeAnker()` : 2 286 → 2 351. `liens.mjs --ancres` : 2 096 → 2 161 ancres, 67 → 69 vues. |
+| 14.10.2026 | MESURE | **La cause (iv) est surestimée — 27 % du groupe.** Le joueur résout quatre écritures (`seite.mjs:5`, `:52`), le relevé en lit trois et pas les mêmes : **96 attributs de `src/` sont jouables et invisibles au relevé** (52 `data-testid` interpolés, 10 `data-geste`, 34 `ankerName`). Huit portes du groupe sont pleinement de FAUX (iv), une partiellement, deux relèvent de (v). Détail et liste : `ANCRES-APP/00-…md`. |
 | 14.10.2026 | NOTE | **Aucune ligne n'entre ni ne sort d'aucun des 9 fichiers** (diff : n ajoutées / n retirées, fichier par fichier) : aucun `fichier:ligne` du registre ne se décale, aucun recalage n'est dû à la pose. Preuve rejouable : `git diff -U0 \| grep -E '^[-+][^-+]'`, attributs retirés, toute ligne s'apparie. |
 | 14.10.2026 | ATTENTION (pour le poseur) | **`src/__tests__/lauf4/kontrollen.test.js` ① passe au rouge à chaque ancre posée, où qu'elle soit.** Cause exacte et unique : les fichiers de jour `*.kontrolle.json` figent, DANS UN MOTIF EN PROSE, la TAILLE du relevé (« n'est dans aucun des trois relevés du code (**2 286** ancres…) »). Mesuré : 876 lignes de diff, qui s'apparient TOUTES une fois le nombre normalisé — seul ce nombre change. Ce sont des artefacts : `schreibeKontrollen` (`kontrollen.mjs:798`) les régénère, et c'est l'étape 3 de la chaîne du train. **Rien à corriger chez moi ; la régénération à la pose l'efface.** K4 est sur ce fichier en ce moment (`lauf4-k4-kontrollen`, 19 commits d'avance) — il ne touche aucun de mes 9 fichiers source, aucun conflit. |
 | 14.10.2026 | ATTENTION (compteur) | Le compte « citées et absentes » de `liens.mjs --ancres` **ne baisse pas** (762 → 762) et ne le peut pas : il compte les noms qu'un geste CITE et que le code ne porte pas, or les portes (iv) n'ont aucune recette, donc ne citent rien. Il baissera **quand CET écrira les gabarits qui citent mes noms**. Ce qui a bougé : 336 → 340 introuvables ont désormais une candidate de leur propre vue. |
@@ -42,7 +44,10 @@ La mesure transversale, à lire avant d'attaquer une porte (iv) :
 | `npx vitest run src/modules/statistik/` | **EXIT 0** — 55 fichiers, 724 essais |
 | `npx vitest run src/modules/notifications/__tests__/agenten-bauD-glocke-brett-chat-fragen.test.js` | **EXIT 0** — 12 essais |
 | `npx vitest run src/__tests__/lauf4/` | **EXIT 1** — 989 verts, **1 rouge**, et c'est `kontrollen.test.js` ① : voir la ligne ATTENTION (poseur) ci-dessus. Le même banc seul, **sur le socle nu : EXIT 0** |
-| `node scripts/v10/lauf4/liens.mjs --ancres` | **EXIT 0** — 2 096 → 2 140 ancres |
+| `npx vitest run src/modules/verwaltung/ src/modules/antraege/ src/modules/ln/ src/modules/einsatzsteuerung/ src/modules/notifications/` | **EXIT 0** — 310 fichiers, 4 032 essais |
+| `npx vitest run src/__tests__/n467-die-lohnschirme-trugen-keine-anker.test.js` | **EXIT 0** — 4 essais (digue remise d'aplomb sans être touchée, voir plus bas) |
+| `npx vitest run` (suite complète, arbre final) | **EXIT 1** — 9 rouges, dont **8 communs avec le socle** et 1 de moi (`kontrollen` ①) |
+| `node scripts/v10/lauf4/liens.mjs --ancres` | **EXIT 0** — 2 096 → 2 161 ancres, 67 → 69 vues |
 
 ### La suite complète, et la ligne de base qu'il faut lui opposer
 
@@ -67,10 +72,23 @@ le ① rouge chez moi vient bien de ma pose (le compteur du relevé figé en pro
 du socle. Vérifié aussi un à un : `audit-knopf-ohne-grund` rend « expected 3 to be +0 »
 **à l'identique sur le socle nu** (EXIT 1) et chez moi — pré-existant, pas de moi.
 
-L'attendu de ma suite complète est donc : **les 9 fichiers du socle + `kontrollen.test.js`**,
-et rien d'autre. La course est LANCÉE et pas finie à l'heure de ce push ; une course en
-cours n'est pas une livraison, le résultat sera ajouté ici au push suivant. Les bancs
-voisins de chaque fichier touché, eux, sont verts au code de sortie nu (tableau ci-dessus).
+**La course est finie, et elle tient l'attendu.** `npx vitest run` sur l'arbre final
+(les 15 fichiers source posés) : **EXIT 1**, 9 fichiers rouges, **9 essais rouges** sur
+31 782 (2 257 fichiers verts, 31 761 essais verts).
+
+Comparaison des DEUX listes de rouges, fichier par fichier :
+
+- **8 fichiers en commun avec le socle** — pré-existants, pas de moi ;
+- **1 seul fichier rouge de plus que le socle** : `src/__tests__/lauf4/kontrollen.test.js` ①,
+  le compteur du relevé figé en prose dans les artefacts (voir la ligne ATTENTION) ;
+- **1 fichier rouge sur le socle et VERT chez moi** : `v10.oeil-sol-propre-port-libre.test.js`.
+  Ce n'est pas un gain de ma pose : ce banc prend le port 4173, et la course du socle le
+  trouvait occupé (« l'Œil n'a pas pris de sol ») sous dix ouvriers en parallèle. Joué
+  seul sur mon arbre : **EXIT 0**, 3 essais. C'est une contention de port, pas du code.
+
+Les deux comptes se recoupent exactement : socle 11 essais = 8 communs + 3 du banc de port ;
+chez moi 9 = 8 communs + 1 `kontrollen` ①. **Ma pose ajoute un seul rouge, et il s'efface
+à la régénération des artefacts par l'étape 3 de la chaîne du train.**
 
 ### Un banc que mon ancre a fait bouger, et pourquoi (lu, pas contourné)
 

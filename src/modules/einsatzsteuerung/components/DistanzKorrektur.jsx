@@ -73,42 +73,42 @@ export default function DistanzKorrektur({ matrix, darfKorrigieren = false, akte
 
   return (
     <div className="dist-korr no-print">
-      <button className="linkbtn dist-korr-auf" onClick={() => setOffen((o) => !o)}>
+      <button className="linkbtn dist-korr-auf" data-anker="distanz.korrektur-auf" onClick={() => setOffen((o) => !o)}>
         {offen ? "▾" : "▸"} ✎ {tt("Entfernung korrigieren")}
       </button>
       {offen && (
         <div className="dist-korr-b">
           <div className="fns">{tt("Eine von Hand gesetzte Entfernung gilt als „berechnet“ — sie ersetzt keine Messung, sie ersetzt eine Schätzung.")}</div>
-          <input className="inp" placeholder={tt("Adresse suchen …")} value={filter}
+          <input className="inp" data-anker="distanz.suche" placeholder={tt("Adresse suchen …")} value={filter}
             onChange={(e) => setFilter(e.target.value)} />
           {zeilen.length === 0 && <div className="fns">{tt("Keine Strecke gefunden")}</div>}
           {zeilen.slice(0, 40).map((z) => (
-            <div key={z.schluessel} className="dist-korr-z">
+            <div key={z.schluessel} className="dist-korr-z" data-anker="distanz.strecke" data-id={z.schluessel}>
               <span className="fns dist-korr-s">{z.von} → {z.nach}</span>
               <span className={"wchip" + (z.quelle === DISTANZ_QUELLE.LUFTLINIE ? " amber" : "")}
                 title={tt("Quelle")}>{z.km == null ? "—" : z.km} {tt("km")} · {tt(z.quelle || "unbekannt")}</span>
               {bearb && bearb.schluessel === z.schluessel
                 ? (
                   <>
-                    <input className="inp dist-korr-km" inputMode="decimal"
+                    <input className="inp dist-korr-km" data-anker="distanz.km" inputMode="decimal"
                       value={bearb.km} placeholder="km"
                       onChange={(e) => setBearb({ ...bearb, km: e.target.value })} />
                     {/* Audit des champs 04.09.2026 — le dimensionnement est
                         juste (flex:1;min-width:150) ; ce qui manquait est
                         l'étiquette : le placeholder disparaît à la frappe et
                         le motif obligatoire n'a alors plus de nom. */}
-                    <input className="inp dist-korr-g" placeholder={tt("Grund (Pflicht)")}
+                    <input className="inp dist-korr-g" data-anker="distanz.grund" placeholder={tt("Grund (Pflicht)")}
                       aria-label={tt("Grund (Pflicht)")}
                       value={bearb.grund}
                       onChange={(e) => setBearb({ ...bearb, grund: e.target.value })} />
                     <button className="btn-ghost sm" onClick={() => setBearb(null)}>{tt("Abbrechen")}</button>
-                    <button className="btn-prim" disabled={!String(bearb.grund || "").trim()}
+                    <button className="btn-prim" data-anker="distanz.speichern" disabled={!String(bearb.grund || "").trim()}
                       title={String(bearb.grund || "").trim() ? "" : tt("Grund ist Pflicht")}
                       onClick={() => speichern(z)}>{tt("Speichern")}</button>
                   </>
                 )
                 : (
-                  <button className="btn-ghost sm"
+                  <button className="btn-ghost sm" data-anker="distanz.strecke-korrigieren" data-id={z.schluessel}
                     onClick={() => setBearb({ schluessel: z.schluessel, km: z.km == null ? "" : String(z.km), grund: "" })}>
                     ✎ {tt("Korrigieren")}</button>
                 )}
