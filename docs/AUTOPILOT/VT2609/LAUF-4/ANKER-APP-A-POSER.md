@@ -56,6 +56,15 @@ dans une pose neuve.
 Un nom cité dans deux lots est **une seule pose**. Les 378 noms à poser ne font que
 **108 endroits** : c’est le volume réel de la fenêtre, pas le nombre de lignes.
 
+## `hoch474-*` n’est pas une ancre : c’est l’id d’une recette (69 nom(s) dans ce tas)
+
+Mesuré (CET, 15.10) : **3** occurrences dans `src/` hors bancs, **les trois en commentaire**
+(deux écrivent le mot « recette ») ; **77** fois comme `"id"` dans `src/diagnose/*.json` ;
+**zéro** `data-anker=`/`data-testid=`. C’est l’ID d’une **recette** de l’écran P5
+(`scripts/v10/register-schirme-p5.mjs`), pas un attribut du DOM — ne le cherchez pas comme tel.
+Chaque nom `hoch474-*` de ce document **partage déjà** la pose de l’écran qu’il vise (sa ligne
+dans ① ou ② ci-dessous le dit), jamais une pose à lui tout seul.
+
 ## À trancher d’abord : 2 nom(s) à **deux verdicts**
 
 Le même nom est jugé différemment selon le lot où il est lu. Ce n’est pas une faute de table :
