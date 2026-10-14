@@ -53,6 +53,7 @@
 import { isoDay, weekTagFor, dayDate } from "../../../../src/lib/dates.js";
 import { weekEinsaetze, schnappschuss } from "../../../../src/lib/woche.js";
 import { schichtStartIso } from "../../../../src/modules/antraege/logic.js";
+import { dokumentAblage } from "../../../../src/lib/dokument/ablage.js";
 import { bestaetigungRepository } from "../../../../src/modules/bestaetigung/repository.js";
 import { wochenStatus, faelligeVon, alleSchichtenVon } from "../../../../src/modules/bestaetigung/logic.js";
 import { planungRepository } from "../../../../src/data/repositories/planung.js";
@@ -227,6 +228,53 @@ async function gruppenFaden({ maId, baustelle = null, datum, schicht = null }) {
   const tag = wocheVon(datum);
   const week = await wocheLesen(tag);
   return { konvId: schichtKonvId(week.tag, r.e.block, r.e.tag), einsatz: r.e };
+}
+
+/** LA FICHE QUE LE GESTE VISE, pour la famille de l'Ablage. Le geste nomme
+ *  presque toujours son identifiant en clair (`id: "dok-vt2609-ln-b01-kw48"`) ;
+ *  quand il la DÉCRIT en prose, on la résout sur la liste que la porte tient
+ *  elle-même (`dokumentAblage.liste()`), comme un homme clique la ligne qu'il
+ *  vient de lire, et le choix est écrit dans la preuve. Rien n'est inventé :
+ *  un geste qui ne nomme aucun document est INJOUABLE, jamais MONDE — le monde
+ *  ne manque de rien, c'est le geste qui ne dit pas sur quoi il porte. */
+async function dokumentAufloesen(eingabe, ctx) {
+  const e = eingabe || {};
+  // `speichern` porte la FICHE elle-même : son identifiant est dedans, et il
+  // n'y a rien à résoudre. Un geste qui tend l'objet ne se fait pas corriger.
+  if (e.dokument && typeof e.dokument === "object" && e.dokument.id)
+    return { id: String(e.dokument.id), fiche: e.dokument, quelle: "le geste porte la fiche" };
+  const direkt = typeof e.id === "string" ? e.id.trim() : "";
+  if (direkt && !beschreibungVon(direkt)) return { id: direkt, quelle: "le geste nomme le document" };
+  const prose = beschreibungVon(e.dokument) || beschreibungVon(e.id) || e.name || null;
+  if (!prose) return { unspielbar: "Ablage : le geste ne nomme aucun document (ni id ni description)" };
+  let liste = [];
+  try { liste = await dokumentAblage.liste(); } catch { liste = []; }
+  const mots = String(prose).match(/[A-Za-z0-9][\w-]{3,}/g) || [];
+  const d = (liste || []).find((x) => x && x.id && mots.some((m) => String(x.id).includes(m)));
+  if (!d) return { unspielbar: `Ablage : aucun document ne répond à « ${String(prose).slice(0, 80)} »` };
+  return { id: d.id, fiche: d, quelle: `document résolu depuis « ${String(prose).slice(0, 60)} »` };
+}
+
+/** LA FABRIQUE DE LA FAMILLE DE L'ABLAGE. `champs` dit QUELS champs l'objet
+ *  d'options de CETTE porte nomme — et lui seul les reçoit. `fiche` dit que le
+ *  premier argument est le document entier et non son identifiant. */
+function ablageTor(champs, { fiche = false } = {}) {
+  return async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const d = await dokumentAufloesen(e, ctx);
+    if (d.monde || d.unspielbar) return d;
+    const opt = {};
+    for (const k of champs) {
+      if (k === "von") { opt.von = e.von || (ctx.akteur && ctx.akteur.name) || null; continue; }
+      if (Object.prototype.hasOwnProperty.call(e, k)) opt[k] = e[k];
+    }
+    let premier = d.id;
+    if (fiche) {
+      premier = (e.dokument && typeof e.dokument === "object") ? e.dokument : d.fiche;
+      if (!premier) return { unspielbar: "Ablage : `speichern` veut la fiche entière, que le geste ne porte pas" };
+    }
+    return { args: [premier, opt], objekt: { id: d.id }, aufgeloest: d.quelle };
+  };
 }
 
 /** LE FIL QUE LE GESTE VISE, pour la famille des portes de fil. Le Drehbuch
@@ -713,6 +761,39 @@ export const AUFRUFER = {
     objekt: { zuweisungRef: ref, name: f.e.name },
     aufgeloest: `clef bâtie du monde comme l'écran la frappe (${ref})` };
   },
+  // ------------------------------------------------------------
+  //  LA FAMILLE DE L'ABLAGE : ONZE PORTES, UNE SEULE RÈGLE (14.10.2026)
+  // ------------------------------------------------------------
+  //  Première famille des 47 portes exposées du relevé M7, prise dans l'ordre
+  //  fixé par le POSEUR : la plus couvrante d'abord. Mesuré sur mes preuves,
+  //  `src/lib/dokument/ablage.js` porte 85 lignes sur 11 portes — la plus
+  //  grande, et M7 la décrit « même forme partout ».
+  //
+  //  VÉRIFIÉ EN EXÉCUTANT, pas sur la foi du relevé : les onze signatures sont
+  //  `(id, { … } = {})`. `parameterNamen` décline sur le paramètre déstructuré,
+  //  donc le joueur passait UN SEUL OBJET FUSIONNÉ : le premier argument
+  //  devenait l'objet entier, et la porte cherchait une fiche « [object
+  //  Object] ». Le témoin ⓪ de `banc-spielen` garde cette cause : le jour où
+  //  la maison rend ces signatures lisibles, il rougit pour le dire.
+  //
+  //  UNE FABRIQUE, PAS ONZE ENTRÉES. La règle commune — l'identifiant du
+  //  document est en première position — vit à UN seul endroit ; chaque porte
+  //  ne déclare que les champs de SON objet d'options, ceux que sa propre
+  //  signature nomme. Rien d'autre n'entre : `basis` est l'essai interdit par
+  //  la base, pas une donnée de la porte, et le repli le lui passait.
+  "dokumentAblage.akzeptieren": ablageTor(["von", "beweise", "grund"]),
+  "dokumentAblage.archivieren": ablageTor(["grund", "von"]),
+  "dokumentAblage.freigeben": ablageTor(["von", "grund", "gabarit", "einsaetze", "empfaenger", "profile"]),
+  "dokumentAblage.geoeffnet": ablageTor(["von", "maId"]),
+  "dokumentAblage.geteilt": ablageTor(["von"]),
+  "dokumentAblage.heruntergeladen": ablageTor(["von"]),
+  "dokumentAblage.korrekturAnfordern": ablageTor(["von", "art", "zellen", "grund", "gabarit", "imAuftragVon"]),
+  "dokumentAblage.rueckgabe": ablageTor(["datei", "woche", "version", "von"]),
+  "dokumentAblage.versionAnlegen": ablageTor(["felder", "tabellen", "zuErgaenzen", "grund", "von"]),
+  "dokumentAblage.zuordnen": ablageTor(["baustelle", "zeitraum", "sids", "kunde", "modell", "revision", "von", "grund"]),
+  // `speichern(dokument, { von })` : la MÊME place, une autre nature — le
+  // premier argument est la FICHE entière, pas un identifiant.
+  "dokumentAblage.speichern": ablageTor(["von"], { fiche: true }),
   "bestaetigungRepository.antwort": antwort,
   "bestaetigungRepository.zuruecknehmen": zuruecknehmen,
   "durchfuehrungRepository.setzen": durchfuehrung,

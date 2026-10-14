@@ -335,7 +335,13 @@ describe("LAUF 4 · banc · le Drehbuch RÉEL du 26.11, joué depuis le J0", () 
       // GESTE que la donnée manque, et le motif porte la phrase pour que son
       // auteur la nomme.
       { re: /décrit sa donnée au lieu de la porter/, tor: false },
-      { re: /ne nomme pas|ne nomme ni|n'invente pas|ne dit pas/, tor: false },
+      // 14.10.2026 — les adaptateurs de FAMILLE (le fil de chat, l'Ablage)
+      // disent « le geste ne nomme aucun fil / aucun document ». C'est la même
+      // cause que les voisines — l'eingabe ne dit pas ce que la porte exige —
+      // avec ses mots à elle : un geste de couverture qui ne porte que son
+      // essai de base ne nomme aucun objet, et c'est au geste que ça manque,
+      // pas au monde.
+      { re: /ne nomme pas|ne nomme ni|ne nomme aucun|n'invente pas|ne dit pas/, tor: false },
     ];
     const schirm = ns.filter((z) => !deklariert.includes(z.id));
     for (const z of schirm) {
@@ -879,5 +885,97 @@ describe("LAUF 4 · banc · le check-in reçoit la clef que l'écran frappe", ()
     const r = await argumenteBauen("sonstigeAntraegeRepository.checkinBuchen",
       { ...gesteReel(), baustelle: "VT2609-B99 Nulle part" }, ctx());
     expect(r.monde).toMatch(/aucune Schicht/);
+  });
+});
+
+// ------------------------------------------------------------
+//  LA FAMILLE DE L'ABLAGE : ONZE PORTES, UNE SEULE RÈGLE (14.10.2026)
+// ------------------------------------------------------------
+//  Première famille des 47 portes exposées du relevé M7, prise dans l'ordre
+//  qu'il a fixé : celle qui couvre le plus de gestes d'abord. Mesuré sur mes
+//  propres preuves, `src/lib/dokument/ablage.js` en porte **85 lignes sur
+//  11 portes** — la plus grande, et M7 la décrit « même forme partout ».
+//
+//  VÉRIFIÉ EN EXÉCUTANT, pas sur la foi du relevé : les onze signatures sont
+//  `(id, { … } = {})` — deux positions dont la seconde est déstructurée, donc
+//  `parameterNamen` décline et le joueur passait UN SEUL OBJET FUSIONNÉ. Le
+//  premier argument devenait l'objet entier au lieu de l'identifiant du
+//  document, et la porte cherchait une fiche nommée « [object Object] ».
+//
+//  UNE FABRIQUE, PAS ONZE ENTRÉES. La règle commune est « l'identifiant du
+//  document est en première position » ; chaque porte ne déclare que les
+//  champs de SON objet d'options, ceux que sa propre signature nomme. On ne
+//  lui passe rien d'autre : `basis` est l'essai interdit par la base, pas une
+//  donnée de la porte, et il n'a jamais eu à y entrer.
+describe("LAUF 4 · banc · la famille de l'Ablage, l'identifiant en première position", () => {
+  const ctx = () => ({ tag: "2026-12-03", geste: { id: "essai-ablage", uhr: "2026-12-03T09:00" },
+    akteur: { profil: "einsatzleiter", konto: "p-rolle-el", name: "VT2609 Einsatzleitung · Marek Wolf",
+      drole: "einsatzleiter", maId: null } });
+  const PORTES = ["akzeptieren", "archivieren", "freigeben", "geoeffnet", "geteilt", "heruntergeladen",
+    "korrekturAnfordern", "rueckgabe", "versionAnlegen", "zuordnen"];
+
+  it("⓪ les onze portes sont bien exposées : leur signature ne se lit pas", async () => {
+    const { parameterNamen, argumenteNachSignatur } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { dokumentAblage } = await import("../../lib/dokument/ablage.js");
+    for (const m of [...PORTES, "speichern"]) {
+      expect(typeof dokumentAblage[m], m).toBe("function");
+      expect(parameterNamen(dokumentAblage[m]), m).toBeNull();
+      expect(argumenteNachSignatur(dokumentAblage[m], { id: "d1" }, ctx()), m).toBeNull();
+    }
+  });
+
+  it("① l'identifiant part en PREMIÈRE position, et c'est une chaîne", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    for (const m of PORTES) {
+      const r = await argumenteBauen(`dokumentAblage.${m}`,
+        { id: "dok-vt2609-ln-b01-kw48", von: "Carla Ihde" }, ctx());
+      expect(r.modus, m).toBe("adaptateur");
+      expect(typeof r.args[0], m).toBe("string");
+      expect(r.args[0], m).toBe("dok-vt2609-ln-b01-kw48");
+      expect(String(r.args[0]), m).not.toMatch(/\[object Object\]/);
+      expect(r.args, m).toHaveLength(2);
+    }
+  });
+
+  it("② chaque porte ne reçoit QUE les champs que sa signature nomme", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const commun = { id: "d1", von: "Carla Ihde",
+      basis: { art: "rest", tabelle: "app_state", methode: "PATCH" } };
+    // `archivieren(id, { grund, von })` : deux champs, et `basis` dehors.
+    const a = await argumenteBauen("dokumentAblage.archivieren", { ...commun, grund: "classé" }, ctx());
+    expect(Object.keys(a.args[1]).sort()).toEqual(["grund", "von"]);
+    // `geoeffnet(id, { von, maId })`.
+    const g = await argumenteBauen("dokumentAblage.geoeffnet", { ...commun, maId: "m01" }, ctx());
+    expect(Object.keys(g.args[1]).sort()).toEqual(["maId", "von"]);
+    // `heruntergeladen(id, { von })` : un seul champ.
+    const h = await argumenteBauen("dokumentAblage.heruntergeladen", commun, ctx());
+    expect(Object.keys(h.args[1])).toEqual(["von"]);
+    // L'essai interdit par la base n'entre JAMAIS dans l'objet de la porte.
+    for (const r of [a, g, h]) expect(r.args[1].basis).toBeUndefined();
+  });
+
+  it("③ `von` vient du geste quand il le nomme, de la session sinon", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const dit = await argumenteBauen("dokumentAblage.geteilt", { id: "d1", von: "Carla Ihde" }, ctx());
+    expect(dit.args[1].von).toBe("Carla Ihde");
+    const tait = await argumenteBauen("dokumentAblage.geteilt", { id: "d1" }, ctx());
+    expect(tait.args[1].von).toBe("VT2609 Einsatzleitung · Marek Wolf");
+  });
+
+  it("④ un geste sans identifiant est INJOUABLE et le dit — jamais MONDE", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("dokumentAblage.archivieren",
+      { von: "Carla Ihde", basis: { art: "rest" } }, ctx());
+    expect(r.unspielbar).toMatch(/ne nomme aucun document/);
+    expect(r.monde).toBeUndefined();
+  });
+
+  it("⑤ `speichern` prend la FICHE, pas un identifiant : sa place est la même, sa nature non", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("dokumentAblage.speichern",
+      { dokument: { id: "d1", felder: { baustelle: "VT2609-B01" } }, von: "Carla Ihde" }, ctx());
+    expect(r.modus).toBe("adaptateur");
+    expect(r.args[0]).toMatchObject({ id: "d1" });
+    expect(Object.keys(r.args[1])).toEqual(["von"]);
   });
 });
