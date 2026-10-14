@@ -14862,7 +14862,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ueb-stand.ab{color:${C.bordeaux};font-weight:700}
 .k2-tag-ueb.frisch{border-color:${C.prim};color:${C.prim};font-weight:800}
 .k2-tag-ueb:disabled{opacity:.5;cursor:not-allowed}
-.k2-ueb-n{display:inline-block;margin-left:6px;min-width:18px;padding:0 5px;border-radius:999px;background:${C.prim};color:#fff;font-size:var(--fs-xs,11px);text-align:center}
+.k2-ueb-n{display:inline-block;margin-left:6px;min-width:18px;padding:0 5px;border-radius:999px;background:${C.prim};color:#221A08;font-weight:900;font-size:var(--fs-xs,11px);text-align:center}
 /* Frueh, Tag, Spaet, Nacht (Wortlaut 374/375) : chaque Spur porte sa
    pastille, toujours a la meme place, et la ligne dit si elle tourne
    « rund um die Uhr » et si les 24 heures sont couvertes. */
