@@ -1,0 +1,24 @@
+RENDU — PAQUET CET-S1, 115 portes (branche l4c-cets1), socle v2-socle 4f70dd84c (train 75).
+
+5 gabarits écrits (famille dossierRepository, un seul chemin d'écran partagé : Lage →
+« Deine Dossiers » (stapel offen) → DossierListe (data-dossier) → DossierSchirm) :
+  dossierRepository.aufschieben, .entscheiden, .weitergeben, .loesungBestaetigen,
+  .ketteVermerken.
+Mesurés par _outils/essai-pose.mjs : jouables 3941 -> 3956 (+15), DEVENUS FAUTIFS 0,
+0 geste gagné qui n'attend pas « ok ».
+
+110 portes motivées dans _registre.txt (12 levées mesurées par CET mais encore
+bloquées à l'examen, 12 candidates ouvertes et encore bloquées, 91 non attribuées —
+motif de CET repris et sourcé).
+
+POINT POUR CET : sur les 12 « levées » et les 12 « candidates » que le brief désignait,
+SEULES les 5 portes dossierRepository tiennent à la vérification (essai-pose.mjs +
+lecture src). Les 19 autres citent soit une forme non exécutable par le DSL
+(${artikelName}, ${f(x)}, une boucle sur eingabe.deltas — schritte.mjs n'interpole que
+${eingabe.<chemin>}), soit un eingabe.id resté un texte de remplacement malgré la classe
+« levée » (le compteur « valeur(s) interpolée(s), toutes réelles » de CET ne voit que ce
+que la recette stockée interpole : une recette vide ou invalide passe le test sans rien
+résoudre). Détail porte par porte dans _registre.txt. Un progrès réel et notable à signaler :
+notationRepository.schuldEntscheiden a maintenant un id réel ET des ancres propres
+(data-notation-key, data-anker+data-wert) — ne manque plus que la désambiguïsation entre
+plusieurs verursacher d'une même Stellungnahme (pas de data-ma).

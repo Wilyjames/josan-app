@@ -1,0 +1,14 @@
+{
+  "familie": "tor-dossierRepository-entscheiden",
+  "schirm": "lage",
+  "braucht": ["id", "text"],
+  "toren": ["dossierRepository.entscheiden"],
+  "schritte": [
+    { "klick": "[data-anker=\"lage.dossiers.oeffnen\"][data-stapel=\"offen\"]", "nav": true },
+    { "klick": "[data-anker=\"dossiers.zeile\"][data-dossier=\"${eingabe.id}\"]", "nav": true },
+    { "klick": "[data-anker=\"dossier.geste\"][data-geste=\"entscheiden\"]" },
+    { "fuelle": "[data-anker=\"dossier.bestaetigung\"] textarea", "wert": "$eingabe.text" },
+    { "klick": "[data-anker=\"dossier.ja\"]" }
+  ],
+  "anmerkung": "Même chemin que dossierRepository.aufschieben (Lage.jsx:122-128 → DossierListe.jsx:29 → App.jsx:5672-5688). DossierSchirm.jsx:208 bouton data-geste=\"entscheiden\" ouvre dossier.bestaetigung (:216) : textarea « Wortlaut der Entscheidung » (:230-233, label dépend de offen==='entscheiden'), fehlt exige text.trim() (:181) → dossier.ja (:240). La case erledigen (:235-237) démarre à true par défaut (oeffnen(), :179) et tous les gestes relevés de cette porte au Drehbuch portent erledigen:true (kontrollen.mjs:1192 et les 6 gestes de drehbuch/2026-11-28 et 2026-12-04) : aucun pas n'est nécessaire pour elle. ja() construit args={text:text.trim(),erledigen} (:189) → dossierGeste(\"entscheiden\",...) → dossierRepository.entscheiden. Catalogue vérifié sans doublon."
+}

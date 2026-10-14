@@ -1,0 +1,14 @@
+{
+  "familie": "tor-dossierRepository-weitergeben",
+  "schirm": "lage",
+  "braucht": ["id", "an"],
+  "toren": ["dossierRepository.weitergeben"],
+  "schritte": [
+    { "klick": "[data-anker=\"lage.dossiers.oeffnen\"][data-stapel=\"offen\"]", "nav": true },
+    { "klick": "[data-anker=\"dossiers.zeile\"][data-dossier=\"${eingabe.id}\"]", "nav": true },
+    { "klick": "[data-anker=\"dossier.geste\"][data-geste=\"weitergeben\"]" },
+    { "waehle": "[data-anker=\"dossier.bestaetigung\"] .jw-knopf", "wert": "$eingabe.an" },
+    { "klick": "[data-anker=\"dossier.ja\"]" }
+  ],
+  "anmerkung": "Même chemin que dossierRepository.aufschieben. DossierSchirm.jsx:208 bouton data-geste=\"weitergeben\" ouvre dossier.bestaetigung (:216) : JosanWahl SANS data-anker propre (:222-227, props anker absente), seule JosanWahl visible du panneau → sélecteur [data-anker=\"dossier.bestaetigung\"] .jw-knopf ; options <option value={t.code}> (:226) donc waehle par wert=$eingabe.an. fehlt exige seulement !an (:182) : la textarea « Bemerkung (freiwillig) » (notiz) est OPTIONNELLE à l'écran — omise par dessein, même convention que les champs facultatifs déjà actés au registre (ex. korrekturAlsGelesen/kommentar) : un pas qui la remplirait avec $eingabe.notiz lèverait « valeur introuvable » quand notiz est null (variante MISSING REASON, kontrollen.mjs:1195) ou écrirait le texte littéral « null » (seite.mjs:656, el.fill(String(wert))) quand elle l'est — un gabarit faux. ja() construit args={an,anLabel:traegerLabel,notiz:text.trim()||null} (:188) → dossierGeste(\"weitergeben\",...) → dossierRepository.weitergeben. Catalogue vérifié sans doublon."
+}

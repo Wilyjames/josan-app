@@ -1,0 +1,572 @@
+{
+ "dossierRepository.aufschieben": {
+  "etat": "ecrit",
+  "note": "Lage → « Deine Dossiers » (offen) → DossierListe (data-dossier) → DossierSchirm, geste aufschieben. Vérifié par essai-pose.mjs : 0 régression, gestes gagnés attendent tous « ok »."
+ },
+ "dossierRepository.entscheiden": {
+  "etat": "ecrit",
+  "note": "Même chemin que aufschieben. Vérifié par essai-pose.mjs : 0 régression."
+ },
+ "dossierRepository.weitergeben": {
+  "etat": "ecrit",
+  "note": "Même chemin que aufschieben ; notiz (facultative) omise par dessein (valeur introuvable si null). Vérifié par essai-pose.mjs : 0 régression."
+ },
+ "dossierRepository.loesungBestaetigen": {
+  "etat": "ecrit",
+  "note": "Même chemin que aufschieben ; text (facultatif) omis par dessein. Vérifié par essai-pose.mjs : 0 régression."
+ },
+ "dossierRepository.ketteVermerken": {
+  "etat": "ecrit",
+  "note": "Même chemin que aufschieben ; ketteId lu par l'app elle-même (dossierKette), pas par l'écran. Vérifié par essai-pose.mjs : 0 régression."
+ },
+ "materialRepository.transferBuchen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "La recette du registre cite ${artikelName}, qui n'est PAS un chemin $eingabe (schritte.mjs n'interpole que ${eingabe.<chemin>}) : forme non exécutable par le DSL, donc non comptée par le compteur « valeur(s) interpolée(s) » de CET (qui n'a vu que les 6 $eingabe.* réels, tous réels). eingabe ne porte que artikelId (« vt2609-art-absperr »), pas le nom affiché (MaterialVerfolgung.jsx:959 « 📦 {o.name} ») ; le bouton ⇄ Transferieren (l.1016-1021) et son .kf-item (l.957) ne portent aucun data-* (vérifié : seuls data-anker=\"material.material.ausgabe-stornieren\" et data-material-key={o.id} existent sur d'AUTRES boutons de la même ligne, pas sur celui-ci, et o.id est d'ailleurs undefined dans offeneRueckgaben, logic.js:1904). Filtrer par seule vonBaustelle ne garantit pas l'article si plusieurs articles sont dehors sur la même Baustelle (règle 4 : ne pas viser sans garantie). Recette qui marcherait si l'obstacle tombait : geh matverfolgung ; klick .kf-item:has(.kf-chip.blau:has-text(\"${eingabe.vonBaustelle}\")):has(b.kf-item-t:has-text(\"<le nom de l'article>\")) button[title=\"Auf eine andere Baustelle transferieren\"] nav ; fuelle .kf-lt-akt input[list=\"mat-transfer-ziele\"] = $eingabe.nachBaustelle ; fuelle .kf-lt-akt input.w-menge[type=number] = $eingabe.menge ; waehle .kf-lt-akt select.inp wert=$eingabe.empfaenger ; waehle .kf-lt-akt .jw-knopf wert=$eingabe.zustand ; fuelle .kf-lt-akt input[placeholder=\"Grund (Pflicht)\"] = $eingabe.grund ; klick .kf-lt-akt button.btn-prim:has-text(\"Transferieren\") — manque : une clef lisible donnant le NOM de l'article (K4), ou un data-artikel sur la ligne (app)."
+ },
+ "dateienRepository.fotoVerschieben": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "Inchangé depuis le registre (train 65) : eingabe.fotoId vaut « foto-{fileId du fichier téléversé} » (valeur de remplacement) et vonKey/nachKey sont des clefs composites opaques (« 23.11-29.11.26|0 »). CET compte 0 valeur(s) interpolée(s) parce qu'aucune recette n'est écrite dans le registre pour la forme réparée (le compteur est vide par absence, pas par résolution) : vérifié, rien n'a changé dans src/modules/.../BaustellenPostfach.jsx depuis la note du 14.10 matin. Les ancres data-testid={\"foto-verschieben-\"+f.id} (:1330), \"foto-ziel-\" (:1337), \"foto-umzug-ok-\" (:1345) existent, mais ${eingabe.fotoId} ne désignerait rien de réel. Pas de recette exacte tant que K4 ne porte pas le fileId réel ou un id de foto lisible."
+ },
+ "materialRepository.qrEinzelKategorieSetzen": {
+  "etat": "non",
+  "cause": "i",
+  "note": "La recette du registre écrit ${eingabe.aktiv ? ':not(.on)' : '.on'} (ternaire) et ${matKategorieLabel(eingabe.kategorie)} (appel de fonction) : AUCUNE des deux formes n'est valide dans le DSL (schritte.mjs : seule ${eingabe.<chemin-pointé>} existe, sans ternaire ni fonction). Un clic inverse la case (MaterialVerfolgung.jsx:1548-1551) ; sans pas conditionnel, un gabarit fixe ne peut écrire aktiv=true ET aktiv=false selon la variante sans deviner l'état de départ. CET n'a rien à vérifier ici (0 $eingabe.* réel dans cette recette), donc son « toutes réelles » est vide par construction, pas par résolution."
+ },
+ "notationRepository.regelnSpeichern": {
+  "etat": "non",
+  "cause": "i",
+  "note": "La recette du registre fait « pour chaque [q,v] de ${eingabe.deltas} » (boucle) et ${quelleLabel(q)} (fonction) : le DSL n'a ni boucle ni fonction (schritte est une liste FIXE de pas). Le champ à remplir est désigné par la CLEF de eingabe.deltas (ln_verspaetung, tankbeleg_fehlt, …), pas par une valeur fixe ($eingabe.deltas.<clef> figerait une seule source et casserait les autres variantes). Cause (i) structurelle, inchangée depuis le registre."
+ },
+ "zeitbefundRepository.korrekturAlsGelesen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "Même obstacle que zeitbefundRepository.abrechnungZuruecknehmen (même famille Zeiterfassung) : eingabe.korrekturId vaut littéralement « <id du décompte abrechnungSetzen> » (remplacement), eingabe.id (« t:2026-11-26|p:jonas-weber ») est un identifiant interne non affiché, non filtrable via ze-filter-person (qui attend le NOM exact). Le bouton data-anker=\"ze-abr-gesehen\" existe (Zeiterfassung.jsx:1413-1415) mais « une fois la bonne ligne trouvée » (note du registre) reste sans solution : aucun levier pour viser la ligne sans deviner. CET a vérifié seulement le kommentar (1 valeur, facultative, omise) : la vraie clef de sélection n'est pas interpolée par la recette stockée donc jamais testée."
+ },
+ "materialRepository.verbrauchBuchen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "eingabe.name (« VT2609 Verbrauchsmaterial ») et eingabe.schicht.baustelle/.tag SONT réels aujourd'hui (progrès réel depuis le registre, qui disait « eingabe ne porte que baustelle+tag »), MAIS eingabe.schicht.sid reste un remplacement (« {sid de la Schicht de M04 sur B01 le 27.11} ») et la Schicht se choisit à l'écran par un libellé COMPOSÉ « VT2609-B01 Frankfurt · Fr 27.11.26 » (App.jsx:15125-15130) : le jour de semaine abrégé et le format JJ.MM.AA ne se dérivent pas de schicht.tag (ISO « 2026-11-27 ») sans une transformation de date que le DSL n'a pas. Cause (ii) persistante sur le libellé de Schicht, malgré le nom d'article désormais réel. Recette qui marcherait si un libellé exact ou un data-schicht=\"${eingabe.schicht.baustelle}|${eingabe.schicht.tag}\" existait : klick mat-volet-verbrauch nav ; waehle mlv-schicht-wahl wert=<sid réel> ; waehle mlv-neu-artikel text=$eingabe.name ; fuelle mlv-neu-menge-f $eingabe.menge ; klick mlv-neu-buchen."
+ },
+ "zeitbefundRepository.abrechnungZuruecknehmen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "Inchangé depuis le registre : eingabe.abrechnungId vaut littéralement « <id du décompte posé par abrechnungSetzen> » (remplacement), eingabe.id (« t:2026-11-26|p:jonas-weber ») est un identifiant interne, pas le nom affiché (« Jonas Weber »), et ze-filter-person attend le nom exact, pas ce slug. Bouton data-anker=\"ze-abr-zurueck\" clair (Zeiterfassung.jsx:1505-1509) une fois la ligne trouvée — mais aucun levier pour la trouver sans deviner."
+ },
+ "materialRepository.rueckgabeNeuEntscheiden": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "eingabe.id = « {id de la Rückgabe décidée akzeptiert} » — valeur de remplacement, inchangée. Toutes les lignes de ce Journal sont key={b.id} data-material-key={b.id} depuis peu (MaterialVerfolgung.jsx:1210) — un progrès RÉEL de sélection par id — mais eingabe.id reste un texte de remplacement, donc ${eingabe.id} ne désignerait rien de réel : la clef « wer » que CET cite comme visible aujourd'hui (ex. « Tim Reuter ») n'est PAS une colonne affichée du Journal (colonnes : Wann, Aktion, Material, Menge, Baustelle, Empfänger, Zustand) et ne lève donc rien ; « datum » et « baustelle » cités par CET pour ce lot de 7 portes n'existent pas dans ces eingabe (vérifiés un par un, kontrollen.mjs) — la description de CET semble répétée pour tout le lot sans être vérifiée porte par porte."
+ },
+ "materialRepository.bewegungLoeschen": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "eingabe.id = « {id d'une Ausgabe saisie à tort le 26.11} » — valeur de remplacement, inchangée. Toutes les lignes de ce Journal sont key={b.id} data-material-key={b.id} depuis peu (MaterialVerfolgung.jsx:1210) — un progrès RÉEL de sélection par id — mais eingabe.id reste un texte de remplacement, donc ${eingabe.id} ne désignerait rien de réel : la clef « wer » que CET cite comme visible aujourd'hui (ex. « Tim Reuter ») n'est PAS une colonne affichée du Journal (colonnes : Wann, Aktion, Material, Menge, Baustelle, Empfänger, Zustand) et ne lève donc rien ; « datum » et « baustelle » cités par CET pour ce lot de 7 portes n'existent pas dans ces eingabe (vérifiés un par un, kontrollen.mjs) — la description de CET semble répétée pour tout le lot sans être vérifiée porte par porte."
+ },
+ "materialRepository.bewegungMengeKorrigieren": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "eingabe.id = « {id de l'Ausgabe a01 …} » — valeur de remplacement, inchangée. Toutes les lignes de ce Journal sont key={b.id} data-material-key={b.id} depuis peu (MaterialVerfolgung.jsx:1210) — un progrès RÉEL de sélection par id — mais eingabe.id reste un texte de remplacement, donc ${eingabe.id} ne désignerait rien de réel : la clef « wer » que CET cite comme visible aujourd'hui (ex. « Tim Reuter ») n'est PAS une colonne affichée du Journal (colonnes : Wann, Aktion, Material, Menge, Baustelle, Empfänger, Zustand) et ne lève donc rien ; « datum » et « baustelle » cités par CET pour ce lot de 7 portes n'existent pas dans ces eingabe (vérifiés un par un, kontrollen.mjs) — la description de CET semble répétée pour tout le lot sans être vérifiée porte par porte."
+ },
+ "materialRepository.fehlschlagAufheben": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "eingabe.id = « {id de l'Ausgabe a12 marquée fehlgeschlagen …} » — valeur de remplacement, inchangée. Toutes les lignes de ce Journal sont key={b.id} data-material-key={b.id} depuis peu (MaterialVerfolgung.jsx:1210) — un progrès RÉEL de sélection par id — mais eingabe.id reste un texte de remplacement, donc ${eingabe.id} ne désignerait rien de réel : la clef « wer » que CET cite comme visible aujourd'hui (ex. « Tim Reuter ») n'est PAS une colonne affichée du Journal (colonnes : Wann, Aktion, Material, Menge, Baustelle, Empfänger, Zustand) et ne lève donc rien ; « datum » et « baustelle » cités par CET pour ce lot de 7 portes n'existent pas dans ces eingabe (vérifiés un par un, kontrollen.mjs) — la description de CET semble répétée pour tout le lot sans être vérifiée porte par porte."
+ },
+ "materialRepository.fehlschlagVerbuchen": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "eingabe.id = « {id de l'Ausgabe a12 …} » — valeur de remplacement, inchangée. Toutes les lignes de ce Journal sont key={b.id} data-material-key={b.id} depuis peu (MaterialVerfolgung.jsx:1210) — un progrès RÉEL de sélection par id — mais eingabe.id reste un texte de remplacement, donc ${eingabe.id} ne désignerait rien de réel : la clef « wer » que CET cite comme visible aujourd'hui (ex. « Tim Reuter ») n'est PAS une colonne affichée du Journal (colonnes : Wann, Aktion, Material, Menge, Baustelle, Empfänger, Zustand) et ne lève donc rien ; « datum » et « baustelle » cités par CET pour ce lot de 7 portes n'existent pas dans ces eingabe (vérifiés un par un, kontrollen.mjs) — la description de CET semble répétée pour tout le lot sans être vérifiée porte par porte."
+ },
+ "materialRepository.stornoAufheben": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "eingabe.id = « {id de l'Ausgabe stornée (a08…)} » — valeur de remplacement, inchangée. Toutes les lignes de ce Journal sont key={b.id} data-material-key={b.id} depuis peu (MaterialVerfolgung.jsx:1210) — un progrès RÉEL de sélection par id — mais eingabe.id reste un texte de remplacement, donc ${eingabe.id} ne désignerait rien de réel : la clef « wer » que CET cite comme visible aujourd'hui (ex. « Tim Reuter ») n'est PAS une colonne affichée du Journal (colonnes : Wann, Aktion, Material, Menge, Baustelle, Empfänger, Zustand) et ne lève donc rien ; « datum » et « baustelle » cités par CET pour ce lot de 7 portes n'existent pas dans ces eingabe (vérifiés un par un, kontrollen.mjs) — la description de CET semble répétée pour tout le lot sans être vérifiée porte par porte."
+ },
+ "materialRepository.inventarLoeschen": {
+  "etat": "non",
+  "cause": "i+ii+iv",
+  "note": "eingabe.id = « {id de l'article de test créé par inventarSpeichern…} » (remplacement, inchangé) et eingabe ne porte pas le nom affiché (App.jsx:15526,15556 : <tr key={a.id}> sans attribut, 🗑 2e button.linkbtn sans ancre). CET cite « wer,datum,baustelle,text » comme clefs visibles : AUCUNE n'existe dans cette eingabe (seuls id, grund, wer) et wer n'est pas une colonne de ce tableau."
+ },
+ "materialRepository.verbrauchZuruecknehmen": {
+  "etat": "non",
+  "cause": "i+ii",
+  "note": "eingabe.id = « {id du Verbrauch confirmé par verbrauchBuchen} » (remplacement, inchangé). CET cite « wer » comme seule clef visible : wer (« Tim Reuter ») n'est affiché nulle part sur mlv-storno-${'{'}id{'}'} (MaterialLageVerbrauch.jsx:421-437), qui a besoin de l'id réel, pas d'un nom."
+ },
+ "notationRepository.bewertungLoeschen": {
+  "etat": "non",
+  "cause": "i+iv",
+  "note": "eingabe.bewertungId = « bw-vt2609-m05-ln-verspaetung-2026-11-28 » EST réel aujourd'hui (progrès), et encode le mitarbeiter (« m05 ») — mais la carte de l'homme à ouvrir (StellungnahmeBereich.jsx:831-832) se trouve par son NOM affiché, qu'eingabe ne porte PAS (ni mitarbeiterId, ni nom). La ligne elle-même (div.noten-posten-z, key=e.id, :452) n'a pas d'attribut data-id vérifié non plus. Donc toujours bloquée, malgré un bewertungId désormais réel : il manque le nom ou un id de mitarbeiter affiché pour ouvrir la bonne carte."
+ },
+ "notationRepository.ereignisEntscheiden": {
+  "etat": "non",
+  "cause": "i+ii+iv",
+  "note": "eingabe.id = « {id de la proposition rendue par puenktlichkeitBuchen} » (remplacement, inchangé). CET cite « wer » (« einsatzleiter », un RÔLE, pas un nom) comme clef visible : ce n'est pas une valeur affichée sur la VorschlagZeile (StellungnahmeBereich.jsx:805, div.kf-item-z.st-schuld :543, sans id, key=v.id)."
+ },
+ "notationRepository.schuldEntscheiden": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "PROGRÈS NOTABLE depuis le registre, à signaler à CET : eingabe.id = « st-vt2609-b05-2026-11-28 » est désormais RÉEL (plus un remplacement), et la carte de la Stellungnahme porte maintenant data-notation-key={s.id} (StellungnahmeBereich.jsx:750, absent au train 65) ; les boutons de décision portent data-anker=\"notation.notation.schuld-entscheiden\" data-wert=\"verschuldet\"|\"kein_verschulden\" (:375,377, clairs). MAIS : une Stellungnahme peut nommer PLUSIEURS verursacher (:757-758, s.verursacher.map) et le SchuldZeile de chacun (:312) ne porte ni data-ma ni le mitarbeiterId dans le DOM (seul le nom littéral s'affiche, « 👤 {name} », et eingabe.mitarbeiterId=« m01 » ne résout vers aucun nom affiché) : si le dossier visé a plus d'un verursacher, aucun sélecteur ne distingue le bon sans deviner. Cause (iv) ne porte plus que sur CETTE désambiguïsation ponctuelle. Recette qui marcherait si un verursacher unique est garanti ou si data-ma apparaissait : klick .kf-item.rot[data-notation-key=\"${eingabe.id}\"] .st-schuld-akt button:has-text(\"Schuldfrage entscheiden\") ; fuelle .kf-item.rot[data-notation-key=\"${eingabe.id}\"] input.inp.sm.w-kurz = $eingabe.begruendung ; klick .kf-item.rot[data-notation-key=\"${eingabe.id}\"] button[data-anker=\"notation.notation.schuld-entscheiden\"][data-wert=\"$eingabe.entscheidung\"]."
+ },
+ "sonstigeAntraegeRepository.checkinBuchen": {
+  "etat": "non",
+  "cause": "i+iv",
+  "note": "eingabe.zuweisungRef = « 23.11-29.11.26:0:3:m01 » est réel (confirme le format attendu par le registre), MAIS data-ref n'est TOUJOURS PAS posé sur la carte (MaSonstigeAntraege.jsx:26-67, CheckinBlock, vérifié : aucun data-ref dans le fichier). Le premier button.checkin-btn visible n'est pas garanti être celui de eingabe.zuweisungRef. Inchangé : cause (iv), à l'app (K16/ANC)."
+ },
+ "materialRepository.inventarFeld": {
+  "etat": "non",
+  "cause": "v",
+  "note": "Aucun appelant d'écran : la coordination tranche (porte retirée de la mesure, ou l'app lui donne un chemin)."
+ },
+ "sonstigeAntraegeRepository.antragLoeschen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "Aucun appelant d'écran : la coordination tranche (porte retirée de la mesure, ou l'app lui donne un chemin)."
+ },
+ "dossierRepository.abgleichen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "Aucun appelant d'écran : la coordination tranche (porte retirée de la mesure, ou l'app lui donne un chemin)."
+ },
+ "unterkunftZahlungRepository.planen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "Aucun appelant d'écran : la coordination tranche (porte retirée de la mesure, ou l'app lui donne un chemin)."
+ },
+ "planungRepository.vormerkenWeek": {
+  "etat": "non",
+  "cause": "v",
+  "note": "Aucun appelant d'écran : la coordination tranche (porte retirée de la mesure, ou l'app lui donne un chemin)."
+ },
+ "dossierRepository.anlegen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "Aucun appelant d'écran : la coordination tranche (porte retirée de la mesure, ou l'app lui donne un chemin)."
+ },
+ "notationRepository.puenktlichkeitBuchen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "Aucun appelant d'écran : la coordination tranche (porte retirée de la mesure, ou l'app lui donne un chemin)."
+ },
+ "befundRepository.aufgabeTrennen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "Aucun appelant d'écran : la coordination tranche (porte retirée de la mesure, ou l'app lui donne un chemin)."
+ },
+ "befundRepository.befundWiedereroeffnen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "Aucun appelant d'écran : la coordination tranche (porte retirée de la mesure, ou l'app lui donne un chemin)."
+ },
+ "kettenRepository.abbrechen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "Aucun appelant d'écran : la coordination tranche (porte retirée de la mesure, ou l'app lui donne un chemin)."
+ },
+ "aktenRepository.setzen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "Aucun appelant d'écran : la coordination tranche (porte retirée de la mesure, ou l'app lui donne un chemin)."
+ },
+ "materialRepository.nichtErhaltenZuruecknehmen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "Aucun appelant d'écran : la coordination tranche (porte retirée de la mesure, ou l'app lui donne un chemin)."
+ },
+ "notationRepository.bewertungEinmalig": {
+  "etat": "non",
+  "cause": "v",
+  "note": "Aucun appelant d'écran : la coordination tranche (porte retirée de la mesure, ou l'app lui donne un chemin)."
+ },
+ "befundRepository.befundZuruecknehmen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "Aucun appelant d'écran : la coordination tranche (porte retirée de la mesure, ou l'app lui donne un chemin)."
+ },
+ "kettenRepository.schrittWiederholen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "Aucun appelant d'écran : la coordination tranche (porte retirée de la mesure, ou l'app lui donne un chemin)."
+ },
+ "woerterbuchRepository.vorschlagen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "Aucun appelant d'écran : la coordination tranche (porte retirée de la mesure, ou l'app lui donne un chemin)."
+ },
+ "planungRepository.writeWeek": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "K4 doit rendre la famille par variante (mesuré par CET le 14.10 : 0 rendue)."
+ },
+ "materialRepository.verbrauchsartSetzen": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "K4 doit rendre la famille par variante (mesuré par CET le 14.10 : 0 rendue)."
+ },
+ "sonstigeAntraegeRepository.antragBearbeiten": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "K4 doit rendre la famille par variante (mesuré par CET le 14.10 : 0 rendue)."
+ },
+ "materialRepository.verlustBuchen": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "K4 doit rendre la famille par variante (mesuré par CET le 14.10 : 0 rendue)."
+ },
+ "materialRepository.vorschlagEntscheiden": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "K4 doit rendre la famille par variante (mesuré par CET le 14.10 : 0 rendue)."
+ },
+ "sonstigeAntraegeRepository.tauschKollegeAntwort": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "K4 doit rendre la famille par variante (mesuré par CET le 14.10 : 0 rendue)."
+ },
+ "sonstigeAntraegeRepository.tauschZurueckziehen": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "K4 doit rendre la famille par variante (mesuré par CET le 14.10 : 0 rendue)."
+ },
+ "planungRepository.writeIndex": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "K4 doit rendre la famille par variante (mesuré par CET le 14.10 : 0 rendue)."
+ },
+ "materialRepository.bewegungBuchen": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "K4 doit rendre la famille par variante (mesuré par CET le 14.10 : 0 rendue)."
+ },
+ "dossierRepository.wiederOeffnen": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "K4 doit rendre la famille par variante (mesuré par CET le 14.10 : 0 rendue)."
+ },
+ "zeitbefundRepository.durchfuehrungSetzen": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "K4 doit rendre la famille par variante (mesuré par CET le 14.10 : 0 rendue)."
+ },
+ "zeitbefundRepository.istSetzen": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "K4 doit rendre la famille par variante (mesuré par CET le 14.10 : 0 rendue)."
+ },
+ "nichtkonformitaetenRepository.massnahmeZurueckziehen": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "K4 doit rendre la famille par variante (mesuré par CET le 14.10 : 0 rendue)."
+ },
+ "zeitbefundRepository.qualifizieren": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "K4 doit rendre la famille par variante (mesuré par CET le 14.10 : 0 rendue)."
+ },
+ "materialRepository.rueckgabeEinreichen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "À instruire porte par porte (CET.md, PAQUET CET-S1)."
+ },
+ "notationRepository.stellungnahmeSpeichern": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "À instruire porte par porte (CET.md, PAQUET CET-S1)."
+ },
+ "funktionenRepository.funktionenBestaetigen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "À instruire porte par porte (CET.md, PAQUET CET-S1)."
+ },
+ "nichtkonformitaetenRepository.bewerten": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "À instruire porte par porte (CET.md, PAQUET CET-S1)."
+ },
+ "nichtkonformitaetenRepository.sofortmassnahme": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "À instruire porte par porte (CET.md, PAQUET CET-S1)."
+ },
+ "nichtkonformitaetenRepository.wirksamkeitPruefen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "À instruire porte par porte (CET.md, PAQUET CET-S1)."
+ },
+ "nichtkonformitaetenRepository.massnahmeHinzufuegen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "À instruire porte par porte (CET.md, PAQUET CET-S1)."
+ },
+ "zeitbefundRepository.kastenNachPlanZuruecknehmen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "À instruire porte par porte (CET.md, PAQUET CET-S1)."
+ },
+ "zeitbefundRepository.qualifizierungZuruecknehmen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "À instruire porte par porte (CET.md, PAQUET CET-S1)."
+ },
+ "nichtkonformitaetenRepository.erklaerungAbgeben": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "À instruire porte par porte (CET.md, PAQUET CET-S1)."
+ },
+ "nichtkonformitaetenRepository.schliessen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "À instruire porte par porte (CET.md, PAQUET CET-S1)."
+ },
+ "zeitbefundRepository.abwesenheitZuruecknehmen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "À instruire porte par porte (CET.md, PAQUET CET-S1)."
+ },
+ "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "L'app doit poser l'ancre ou l'id lisible sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+ },
+ "notationRepository.stellungnahmeLoeschen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "L'app doit poser l'ancre ou l'id lisible sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+ },
+ "sonstigeAntraegeRepository.antragWiederherstellen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "L'app doit poser l'ancre ou l'id lisible sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+ },
+ "dateienRepository.fotoLoeschen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "L'app doit poser l'ancre ou l'id lisible sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+ },
+ "dateienRepository.statusSetzen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "L'app doit poser l'ancre ou l'id lisible sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+ },
+ "dateienRepository.fotoHinzufuegen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "L'app doit poser l'ancre ou l'id lisible sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+ },
+ "entscheidungRepository.wirkungErfassen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "L'app doit poser l'ancre ou l'id lisible sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+ },
+ "lnRepository.einreichen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "L'app doit poser l'ancre ou l'id lisible sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+ },
+ "dokumentkatalogRepository.katalogBeobachten": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "L'app doit poser l'ancre ou l'id lisible sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+ },
+ "zeitbefundRepository.kastenNachPlan": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "L'app doit poser l'ancre ou l'id lisible sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+ },
+ "notationRepository.puenktlichkeitStornieren": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "L'app doit poser l'ancre ou l'id lisible sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+ },
+ "planungRepository.writeWeekZusammengefuehrt": {
+  "etat": "non",
+  "cause": "iii+iv",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id lisible (0 gagnée sur 116 lignes)."
+ },
+ "materialRepository.ausgabeStornieren": {
+  "etat": "non",
+  "cause": "iii+iv",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id lisible (0 gagnée sur 116 lignes)."
+ },
+ "materialRepository.uebergabeBestaetigen": {
+  "etat": "non",
+  "cause": "iii+iv",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id lisible (0 gagnée sur 116 lignes)."
+ },
+ "notationRepository.bewertungHinzufuegen": {
+  "etat": "non",
+  "cause": "iii+iv",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id lisible (0 gagnée sur 116 lignes)."
+ },
+ "notationRepository.stellungnahmeAntworten": {
+  "etat": "non",
+  "cause": "iii+iv",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id lisible (0 gagnée sur 116 lignes)."
+ },
+ "notationRepository.stellungnahmeStatus": {
+  "etat": "non",
+  "cause": "iii+iv",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id lisible (0 gagnée sur 116 lignes)."
+ },
+ "materialRepository.annahmeKorrigieren": {
+  "etat": "non",
+  "cause": "iii+iv",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id lisible (0 gagnée sur 116 lignes)."
+ },
+ "dateienRepository.fotoWiederherstellen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "(iv) était faux (relevé plus aveugle que le joueur : ancre réelle, mesuré par la fenêtre « Ancres d'app ») mais la porte reste bloquée par ailleurs (id/clef de remplacement) — cf. ANCRES-APP/00-LE-RELEVE-EST-PLUS-AVEUGLE-QUE-LE-JOUEUR.md."
+ },
+ "dateienRepository.statusEntfernen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "(iv) était faux (relevé plus aveugle que le joueur : ancre réelle, mesuré par la fenêtre « Ancres d'app ») mais la porte reste bloquée par ailleurs (id/clef de remplacement) — cf. ANCRES-APP/00-LE-RELEVE-EST-PLUS-AVEUGLE-QUE-LE-JOUEUR.md."
+ },
+ "entscheidungRepository.statusSetzen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "(iv) était faux (relevé plus aveugle que le joueur : ancre réelle, mesuré par la fenêtre « Ancres d'app ») mais la porte reste bloquée par ailleurs (id/clef de remplacement) — cf. ANCRES-APP/00-LE-RELEVE-EST-PLUS-AVEUGLE-QUE-LE-JOUEUR.md."
+ },
+ "datencenterRepository.unterlageAnfordern": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "(iv) était faux (relevé plus aveugle que le joueur : ancre réelle, mesuré par la fenêtre « Ancres d'app ») mais la porte reste bloquée par ailleurs (id/clef de remplacement) — cf. ANCRES-APP/00-LE-RELEVE-EST-PLUS-AVEUGLE-QUE-LE-JOUEUR.md."
+ },
+ "sonstigeAntraegeRepository.checkinKorrigieren": {
+  "etat": "non",
+  "cause": "iii+iv+vi",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée) ; à instruire porte par porte."
+ },
+ "sonstigeAntraegeRepository.vorschussAbziehen": {
+  "etat": "non",
+  "cause": "iii+iv+vi",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée) ; à instruire porte par porte."
+ },
+ "materialRepository.rueckgabeEntscheiden": {
+  "etat": "non",
+  "cause": "iii+iv+v",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée) ; aucun appelant d'écran : la coordination tranche."
+ },
+ "notationRepository.bewertungZuruecknehmen": {
+  "etat": "non",
+  "cause": "iii+v",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; aucun appelant d'écran : la coordination tranche."
+ },
+ "sonstigeAntraegeRepository.abzugStornieren": {
+  "etat": "non",
+  "cause": "iv+vi",
+  "note": "L'app doit poser l'ancre/id (0 gagnée) ; à instruire porte par porte."
+ },
+ "nichtkonformitaetenRepository.erfassen": {
+  "etat": "non",
+  "cause": "iii+vi",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; à instruire porte par porte."
+ },
+ "befundRepository.aufgabeVerknuepfen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "eingabe.id = « {id du Befund posé par befundAnlegen} » — valeur de remplacement (règle 4). src/modules/statistik/components/Wirtschaft.jsx."
+ },
+ "befundRepository.befundAbschliessen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "eingabe.id = « {id du Befund posé par befundAnlegen} » — valeur de remplacement. Wirtschaft.jsx:621 (bouton, onClick ruf befundRepository.befund...)."
+ },
+ "befundRepository.befundAnlegen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "Formulaire de création trouvé et praticable pour titel/besitzerRolle/frist/nachweis/belege/betrag (Wirtschaft.jsx:248+) — aucune recette encore écrite au registre."
+ },
+ "kettenRepository.freigeben": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "eingabe={ketteId:\"abwesenheit:2026-W49_0_2_0:jonas weber\",schritte:[...],von,drole,basis}. Bouton « Ja geben » trouvé et praticable — aucune recette encore écrite."
+ },
+ "kettenRepository.schrittAusfuehren": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "eingabe={ketteId:\"abwesenheit:2026-W49_0_2_0:jonas weber\",schritt,von,drole,woche,darfEingeplant,...,basis}. Même obstacle que freigeben — aucune recette encore écrite."
+ },
+ "kettenRepository.schrittZurueckziehen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "Même obstacle d'ouverture que starten/freigeben/schrittAusfuehren (ketteId composite indécomposable), PLUS un second obstacle indépendant et suffisant (non détaillé au registre)."
+ },
+ "kettenRepository.starten": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "eingabe={ketteId:\"abwesenheit:2026-W49_0_2_0:jonas weber\",von,drole,basis} — contrairement à vorbereiten (eingabe.kontext donne baustelle/abwesender), ketteId reste composite indécomposable."
+ },
+ "unterkunftZahlungRepository.erfassen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "DANGER DE FAUX VERT relevé par S2 et vérifié : l'id est composite et porte un remplacement, « uz:<id du contrat de vt2609-uk-03>:2026-11 »."
+ },
+ "unterkunftZahlungRepository.klaerung": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "eingabe.id = « uz:<id du contrat de vt2609-uk-03>:2026-12 » — composite dont la partie « <id du contrat…> » est une valeur de remplacement."
+ },
+ "unterkunftZahlungRepository.korrigieren": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "eingabe.id = « uz:<id du contrat de vt2609-uk-03>:2026-11 » — même obstacle que klaerung. UnterkunftVertraege.jsx:148-166 (korrigieren(z)) agit sur z."
+ },
+ "unterkunftZahlungRepository.loeschen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "eingabe.id = « uz:<id du contrat de vt2609-uk-03>:2026-12 » — même obstacle que klaerung. UnterkunftVertraege.jsx:167-176 (zahlungLoeschen(z))."
+ },
+ "unterkunftZahlungRepository.planErzeugen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "eingabe.vertragId = « <id du contrat de vt2609-uk-03> » — valeur de remplacement. UnterkunftVertraege.jsx:69-77 (planErzeugen(v)) appelle avec v.id réel."
+ },
+ "entscheidungRepository.korrigieren": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "eingabe.id = « {id de la proposition posée par vorschlagen} » — id de remplacement ; felder.massnahme est le texte CORRIGÉ, pas l'original."
+ },
+ "unterkunftVertragRepository.aendern": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "eingabe.id = « <id du contrat de vt2609-uk-03> » — valeur de remplacement, même obstacle que beenden."
+ },
+ "unterkunftVertragRepository.beenden": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "eingabe.id = « <id du contrat de vt2609-uk-03> » — valeur de remplacement (règle 4). vt2609-uk-03 nomme l'Unterkunft, pas le contrat."
+ },
+ "unterkunftVertragRepository.wiederOeffnen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "eingabe.id = « <id du contrat de vt2609-uk-03 clos par beenden> » — valeur de remplacement, même obstacle que beenden."
+ },
+ "datencenterRepository.einstellungenSpeichern": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "Deux appelants réels trouvés (hooks.js:178-179) mais AUCUN ne correspond à la forme mesurée : eingabe.patch imbriqué."
+ },
+ "klaerungRepository.abschliessen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "Deux écrans réels trouvés (LnManagementView.jsx:710-720 bouton « Abschließen » ; DurchfuehrungBoard cloche ln_klaerung) — aucune recette unique encore écrite."
+ },
+ "klaerungRepository.antworten": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "DurchfuehrungBoard.jsx:410 (rôle einsatzleiter) : bouton réel « Antworten » sur le fil ouvert par klaerungRepository.fragen — aucune recette encore écrite."
+ },
+ "lnRepository.entfernen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "hooks.js:89-96 (écran ma:plan) : lnRepository.entfernen({key:eintrag.key, grund}) — eingabe={key,grund} seul, contrairement à einreichen."
+ },
+ "lnAnfrageRepository.erledigen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "hooks.js:691/733 : SEUL appelant, grund TOUJOURS littéral (\"aus_datencenter\" ou \"hochgeladen\"), jamais saisi. eingabe={key,grund:\"hochgeladen\"}."
+ }
+}
