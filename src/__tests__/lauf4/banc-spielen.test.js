@@ -354,7 +354,12 @@ describe("LAUF 4 · banc · le Drehbuch RÉEL du 26.11, joué depuis le J0", () 
       // avec ses mots à elle : un geste de couverture qui ne porte que son
       // essai de base ne nomme aucun objet, et c'est au geste que ça manque,
       // pas au monde.
-      { re: /ne nomme pas|ne nomme ni|ne nomme aucun|n'invente pas|ne dit pas/, tor: false },
+      // 14.10.2026 (classes I et M) — « le geste ne DÉSIGNE aucun Mitarbeiter,
+      // et la session n'en porte pas » rejoint la même cause. Elle rendait
+      // MONDE jusqu'ici : 105 des 286 verdicts MONDE de porte, sur les 28
+      // jours, disaient en clair que c'était le GESTE qui se taisait. Le
+      // monde ne manquait de rien ; la classe M en était gonflée d'un tiers.
+      { re: /ne nomme pas|ne nomme ni|ne nomme aucun|ne désigne aucun|n'invente pas|ne dit pas/, tor: false },
     ];
     const schirm = ns.filter((z) => !deklariert.includes(z.id));
     for (const z of schirm) {
@@ -583,12 +588,17 @@ describe("LAUF 4 · banc · l'homme que le geste désigne", () => {
     expect((await essai({ id: "vt2609-av-m01-vorschuss" })).objekt.maId).toBe("m01");
   });
 
-  it("③ un geste qui ne désigne personne rend MONDE : l'acteur ne se substitue pas", async () => {
+  it("③ un geste qui ne désigne personne est INJOUABLE : l'acteur ne se substitue pas", async () => {
     // L'acteur de la session est la GF, qui n'est pas un Mitarbeiter : un geste
     // qui ne nomme personne ne doit pas se faire jouer « sur la GF » faute de
-    // mieux. Inventer l'homme serait pire que refuser le geste.
+    // mieux. Inventer l'homme serait pire que refuser le geste. CELA N'A PAS
+    // CHANGÉ — seule la CLASSE a changé, le 14.10.2026 : ce refus disait MONDE,
+    // et c'était mettre au compte du monde ce qui est au compte de l'auteur du
+    // geste. Le monde ne manque de rien quand personne n'a rien demandé.
     const r = await essai({ basis: { art: "rest", tabelle: "app_state" } });
-    expect(r.monde).toMatch(/aucun Mitarbeiter désigné/);
+    expect(r.monde).toBeUndefined();
+    expect(r.unspielbar).toMatch(/ne désigne aucun Mitarbeiter/);
+    expect(r.args).toBeUndefined();
   });
 });
 
@@ -1809,6 +1819,67 @@ describe("LAUF 4 · banc · les huit dernières familles du relevé", () => {
     const manquantes = M7.filter((t) => !AUFRUFER[t] && !SANS_MESURE.includes(t));
     expect(manquantes).toEqual([]);
     expect(M7).toHaveLength(52);
+  });
+});
+
+// ------------------------------------------------------------
+//  DEUX CAUSES QUE L'OUTIL CONFONDAIT SOUS « MONDE » (classes I et M)
+// ------------------------------------------------------------
+//  « le geste ne désigne personne » et « le monde ne porte pas celui qu'il
+//  désigne » sont DEUX causes, deux propriétaires et deux corrections. La
+//  première revient à l'auteur du geste, la seconde au monde. Les ranger
+//  toutes deux sous MONDE met au compte du monde ce qui est au compte du
+//  Drehbuch — et c'est ce que mon propre outil faisait.
+//
+//  MESURÉ SUR LES 28 JOURS : des 286 verdicts MONDE prononcés par une porte,
+//  105 disaient en clair « le geste ne nomme pas » (40 pour la pose d'une
+//  Schicht, 29 pour une position de coûts, 18 pour un véhicule, 18 pour un
+//  Mitarbeiter). LA CLASSE M EN ÉTAIT GONFLÉE D'UN TIERS, et K3 aurait
+//  cherché dans le monde des objets que personne n'avait demandés.
+describe("LAUF 4 · banc · le geste muet n'est pas un monde qui manque", () => {
+  const sansHomme = () => ({ tag: "2026-11-27", geste: { id: "essai-cause", uhr: "2026-11-27T09:00" },
+    akteur: { profil: "einsatzleiter", konto: "p-rolle-einsatzleiter", name: "Rita Falk",
+      drole: "einsatzleiter", maId: null } });
+
+  it("① le geste qui ne désigne personne est INJOUABLE, pas un monde qui manque", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    for (const tor of ["planungRepository.writeWeek", "bueroRepository.eintragen",
+      "abwesenheitTor.erfassen"]) {
+      const r = await argumenteBauen(tor, { datum: "2026-11-27", von: "06:00" }, sansHomme());
+      expect(r.monde, tor).toBeUndefined();
+      expect(r.unspielbar, tor).toMatch(/ne désigne aucun Mitarbeiter/);
+    }
+  });
+
+  it("② le geste qui désigne QUELQU'UN que le monde ne porte pas reste un MONDE", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("planungRepository.writeWeek",
+      { maId: "m99", datum: "2026-11-27", baustelle: "VT2609-B01 Frankfurt" }, sansHomme());
+    expect(r.unspielbar).toBeUndefined();
+    expect(r.monde).toMatch(/m99/);
+    expect(r.monde).toMatch(/dans le monde/);
+  });
+
+  it("③ le véhicule, la position de coûts et l'Aufgabe suivent la même règle", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const sansCout = await argumenteBauen("statistikRepository.zuordnungSetzen",
+      { art: "manuell" }, sansHomme());
+    expect(sansCout.unspielbar).toMatch(/ni id ni désignation/);
+    expect(sansCout.monde).toBeUndefined();
+    const sansAufgabe = await argumenteBauen("koordinationRepository.todoStatus",
+      { status: "erledigt" }, sansHomme());
+    expect(sansAufgabe.unspielbar).toMatch(/ni id ni titre/);
+    expect(sansAufgabe.monde).toBeUndefined();
+  });
+
+  it("④ témoin : plus aucun motif de MONDE ne dit « le geste ne nomme pas »", async () => {
+    const src = readFileSync("scripts/v10/lauf4/banc/aufrufer.mjs", "utf8");
+    // On ne lit que les RETOURS, pas les commentaires qui racontent l'histoire.
+    const retours = src.split("\n").filter((l) => /return\s*\{?\s*(monde|.*monde):/.test(l)
+      && /monde:\s*[`"]/.test(l));
+    const fautifs = retours.filter((l) => /ne nomme (pas|ni|aucun)|désigné"|absent du geste/.test(l));
+    expect(fautifs).toEqual([]);
+    expect(retours.length).toBeGreaterThan(10);
   });
 });
 

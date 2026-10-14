@@ -128,6 +128,37 @@ function maDes(eingabe, ctx) {
 }
 const datumDes = (eingabe, ctx) => (eingabe && eingabe.datum) || ctx.tag;
 
+// ------------------------------------------------------------
+//  DEUX CAUSES QUE JE CONFONDAIS SOUS « MONDE » (14.10.2026, classes I et M)
+// ------------------------------------------------------------
+//  « le geste ne désigne personne » et « le monde ne porte pas celui qu'il
+//  désigne » sont DEUX causes, deux propriétaires et deux corrections. La
+//  première revient à l'auteur du geste, la seconde au monde. Les ranger
+//  toutes deux sous MONDE met au compte du monde ce qui est au compte du
+//  Drehbuch — et c'est ce que mon propre outil faisait.
+//
+//  MESURÉ SUR LES 28 JOURS : des 286 verdicts MONDE prononcés par une porte,
+//  **105 disaient en clair « le geste ne nomme pas »** (40 pour la pose d'une
+//  Schicht, 29 pour une position de coûts, 18 pour un véhicule, 18 pour un
+//  Mitarbeiter). La classe M en était gonflée d'un tiers, et K3 aurait
+//  cherché dans le monde des objets que personne n'avait demandés.
+//
+//  Le fichier le disait déjà, pour les entrées qui DÉCRIVENT leur donnée :
+//  « le geste devient NICHT_SPIELBAR avec sa phrase en motif, jamais MONDE.
+//  Le monde ne manque de rien ici ; c'est le GESTE qui ne nomme pas sa
+//  donnée. » La règle était écrite ; elle n'était pas tenue partout.
+function maFehltMotif(eingabe, ctx, sache) {
+  const e = eingabe || {};
+  const nomme = [...MA_FELDER, "konto"]
+    .map((f) => e[f])
+    .find((v) => typeof v === "string" ? v.trim() !== "" : (v && typeof v === "object"));
+  if (!nomme)
+    return { unspielbar: `${sache} : le geste ne désigne aucun Mitarbeiter, et la session n'en porte pas` };
+  const mot = typeof nomme === "string" ? nomme : JSON.stringify(nomme);
+  return { monde: `${sache} : aucun Mitarbeiter « ${String(mot).slice(0, 40)} » dans le monde` };
+}
+
+
 /** L'Anfrage de carburant qu'un geste nomme par son NUMÉRO (« nr 7 », ou le
  *  champ `nr`), avec l'homme qu'il nomme. Rend { a, nr, ma } ou { monde }. */
 async function anfrageVonNummer(eingabe, ctx) {
@@ -192,7 +223,7 @@ export function personVon(x) {
 /** Le véhicule qu'un Kennzeichen nomme, ou { monde }. */
 async function fahrzeugFinden(kennzeichen) {
   const k = String(kennzeichen || "").trim();
-  if (!k) return { monde: "Fuhrpark : le geste ne nomme pas le véhicule" };
+  if (!k) return { unspielbar: "Fuhrpark : le geste ne nomme pas le véhicule, et la porte ne le devine pas" };
   const nackt = (x) => String(x || "").replace(/[\s-]/g, "").toLowerCase();
   const { fahrzeuge = [] } = await fuhrparkRepository.uebersicht();
   const f = fahrzeuge.find((x) => x.kennzeichen === k)
@@ -883,9 +914,7 @@ export function argumenteNachSignatur(fn, eingabe, ctx) {
 // ------------------------------------------------------------
 async function schichtSetzen(eingabe, ctx) {
   const ma = maDes(eingabe, ctx);
-  if (!ma) return { monde: !eingabe || eingabe.maId === undefined || eingabe.maId === null || eingabe.maId === ""
-    ? "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
-    : `Schicht setzen : aucun Mitarbeiter « ${eingabe.maId} »` };
+  if (!ma) return maFehltMotif(eingabe, ctx, "Schicht setzen");
   const datum = datumDes(eingabe, ctx);
   const s = { datum, maId: ma.id, baustelle: eingabe.baustelle, von: eingabe.von, bis: eingabe.bis, funktion: eingabe.funktion };
   // Le Kasten du monde : wochenBauen (kalender.js) le bâtit pour UNE Schicht.
@@ -927,7 +956,7 @@ async function schichtSetzen(eingabe, ctx) {
 
 async function antwort(eingabe, ctx) {
   const ma = maDes(eingabe, ctx);
-  if (!ma) return { monde: "Bestätigung : aucun Mitarbeiter désigné" };
+  if (!ma) return maFehltMotif(eingabe, ctx, "Bestätigung");
   const f = await einsatzFinden({ maId: ma.id, baustelle: eingabe.baustelle, datum: datumDes(eingabe, ctx), schicht: eingabe.schicht || null });
   if (f.monde) return f;
   const status = eingabe.antwort || eingabe.status;
@@ -943,13 +972,13 @@ async function antwort(eingabe, ctx) {
 
 async function zuruecknehmen(eingabe, ctx) {
   const ma = maDes(eingabe, ctx);
-  if (!ma) return { monde: "Rücknahme : aucun Mitarbeiter désigné" };
+  if (!ma) return maFehltMotif(eingabe, ctx, "Rücknahme");
   return { args: [wocheVon(datumDes(eingabe, ctx)), ma.name, eingabe.grund], objekt: { name: ma.name } };
 }
 
 async function durchfuehrung(eingabe, ctx) {
   const ma = maDes(eingabe, ctx);
-  if (!ma) return { monde: "Durchführung : aucun Mitarbeiter désigné" };
+  if (!ma) return maFehltMotif(eingabe, ctx, "Durchführung");
   const datum = datumDes(eingabe, ctx);
   const f = await einsatzFinden({ maId: ma.id, baustelle: eingabe.baustelle, datum, schicht: eingabe.schicht || null });
   if (f.monde) return f;
@@ -965,7 +994,7 @@ async function durchfuehrung(eingabe, ctx) {
 
 async function bueroEintrag(eingabe, ctx) {
   const ma = maDes(eingabe, ctx);
-  if (!ma) return { monde: "Büro : aucun Mitarbeiter désigné" };
+  if (!ma) return maFehltMotif(eingabe, ctx, "Büro");
   const datum = datumDes(eingabe, ctx);
   const e = (await bueroRepository.liste()).find((x) => x.maId === ma.id && x.datum === datum
     && (!eingabe.von || x.von === eingabe.von));
@@ -1012,7 +1041,7 @@ export const AUFRUFER = {
       objekt: { zuweisungRef: eingabe.zuweisungRef }, aufgeloest: "le geste porte sa clef" };
     }
     const ma = maDes(eingabe, ctx);
-    if (!ma) return { monde: "Check-in : aucun Mitarbeiter désigné" };
+    if (!ma) return maFehltMotif(eingabe, ctx, "Check-in");
     const f = await einsatzFinden({ maId: ma.id, baustelle: eingabe.baustelle,
       datum: datumDes(eingabe, ctx), schicht: eingabe.schicht || null });
     if (f.monde) return f;
@@ -1361,7 +1390,7 @@ export const AUFRUFER = {
   "durchfuehrungRepository.setzen": durchfuehrung,
   "bueroRepository.eintragen": async (eingabe, ctx) => {
     const ma = maDes(eingabe, ctx);
-    if (!ma) return { monde: "Büro : aucun Mitarbeiter désigné" };
+    if (!ma) return maFehltMotif(eingabe, ctx, "Büro");
     return {
       args: [{ maId: ma.id, datum: datumDes(eingabe, ctx), von: eingabe.von, bis: eingabe.bis,
         stunden: eingabe.stunden ?? null, notiz: eingabe.notiz ?? "", akteur: ctx.akteur.name }],
@@ -1382,7 +1411,7 @@ export const AUFRUFER = {
   },
   "sonstigeAntraegeRepository.antragLoeschen": async (eingabe, ctx) => {
     const ma = maDes(eingabe, ctx);
-    if (!ma) return { monde: "Antrag : aucun Mitarbeiter désigné" };
+    if (!ma) return maFehltMotif(eingabe, ctx, "Antrag");
     const { antraege = [] } = await sonstigeAntraegeRepository.uebersicht();
     const seine = antraege.filter((a) => a.mitarbeiterId === ma.id && a.typ === eingabe.typ);
     if (!seine.length) return { monde: `aucune demande « ${eingabe.typ} » de ${ma.name}` };
@@ -1400,7 +1429,8 @@ export const AUFRUFER = {
       return m ? { maId: m.id, name: m.name } : { maId: null, name: String(x || "") };
     };
     const fahrer = eingabe.fahrer ? personne(eingabe.fahrer) : null;
-    if (!fahrer || (!fahrer.maId && !fahrer.name)) return { monde: "Fahrgemeinschaft : aucun conducteur nommé par le geste" };
+    if (!fahrer || (!fahrer.maId && !fahrer.name))
+      return { unspielbar: "Fahrgemeinschaft : le geste ne nomme aucun conducteur, et la porte ne le devine pas" };
     const mit = [].concat(eingabe.mitfahrer || []).map(personne);
     if (!mit.length) return { monde: "Fahrgemeinschaft : aucun Mitfahrer nommé par le geste" };
     const daten = {
@@ -1484,7 +1514,7 @@ export const AUFRUFER = {
   //    rejeu — c'est ce que le pouce de l'utilisateur présente deux fois.
   "kraftstoffRepository.einreichen": async (eingabe, ctx) => {
     const ma = maDes(eingabe, ctx);
-    if (!ma) return { monde: "Kraftstoff : aucun Mitarbeiter désigné" };
+    if (!ma) return maFehltMotif(eingabe, ctx, "Kraftstoff");
     const b = (eingabe.schicht && eingabe.schicht.baustelle) || eingabe.baustelle || null;
     return { args: [{
       ...eingabe, maId: ma.id, maName: ma.name, name: ma.name,
@@ -1500,7 +1530,7 @@ export const AUFRUFER = {
   //    rejeu retombe sur `doppelt` au lieu de fabriquer une seconde absence.
   "abwesenheitTor.erfassen": async (eingabe, ctx) => {
     const ma = maDes(eingabe, ctx);
-    if (!ma) return { monde: "Abwesenheit : aucun Mitarbeiter désigné" };
+    if (!ma) return maFehltMotif(eingabe, ctx, "Abwesenheit");
     const von = eingabe.von || eingabe.datum || ctx.tag;
     const bis = eingabe.bis || von;
     const neu = { id: `banc-${ctx.geste.id}`, typ: eingabe.typ, name: ma.name,
@@ -1700,7 +1730,7 @@ export const AUFRUFER = {
   //    L'adaptateur appelle les deux fonctions de la maison, et rien d'autre.
   "bestaetigungRepository.wocheBestaetigen": async (eingabe, ctx) => {
     const ma = maDes(eingabe, ctx);
-    if (!ma) return { monde: "Ganze Woche : aucun Mitarbeiter désigné" };
+    if (!ma) return maFehltMotif(eingabe, ctx, "Ganze Woche");
     const tag = wocheVon(datumDes(eingabe, ctx));
     const week = await wocheLesen(tag);
     if (!week) return { monde: `la semaine ${tag} n'existe pas au plan` };
@@ -1740,7 +1770,7 @@ export const AUFRUFER = {
     }
     const p = eingabe.person || {};
     const ma = p.maId || p.name ? maVon(p.maId || p.name) : maDes(eingabe, ctx);
-    if (!ma) return { monde: "Fahrgemeinschaft : aucun Mitarbeiter désigné pour la réception" };
+    if (!ma) return maFehltMotif(eingabe, ctx, "Fahrgemeinschaft");
     return { args: [fg.id, { maId: ma.id, name: ma.name }, eingabe.akteur || ctx.akteur.name],
       objekt: { id: fg.id, maId: ma.id } };
   },
@@ -1755,9 +1785,10 @@ export const AUFRUFER = {
       : titre ? todos.find((x) => String(x.titel || "") === titre)
         || todos.find((x) => String(x.titel || "").includes(String(titre).slice(0, 40)))
       : null;
+    if (!t && !eingabe.id && !titre)
+      return { unspielbar: "Koordination : le geste ne nomme ni id ni titre d'Aufgabe" };
     if (!t) return { monde: eingabe.id ? `aucune Aufgabe « ${eingabe.id} » au monde (${todos.length} au registre)`
-      : titre ? `aucune Aufgabe « ${String(titre).slice(0, 50)} » au monde (${todos.length} au registre)`
-        : "le geste ne nomme ni id ni titre d'Aufgabe" };
+      : `aucune Aufgabe « ${String(titre).slice(0, 50)} » au monde (${todos.length} au registre)` };
     return { args: [{ id: t.id, status: eingabe.status, wer: ctx.akteur.name, rolle: ctx.akteur.drole,
       nachbesserung: eingabe.nachbesserung, blockGrund: eingabe.blockGrund, nachweis: eingabe.nachweis }],
       objekt: { id: t.id, status: eingabe.status } };
@@ -1837,7 +1868,7 @@ export const AUFRUFER = {
   //    donne un seul jour là où elle veut une période (schulungFehler).
   "verwaltungRepository.schulungSpeichern": async (eingabe, ctx) => {
     const ma = personVon(eingabe.maId || eingabe.mitarbeiter || eingabe.name) || maDes(eingabe, ctx);
-    if (!ma) return { monde: "Schulung : aucun Mitarbeiter désigné" };
+    if (!ma) return maFehltMotif(eingabe, ctx, "Schulung");
     const von = eingabe.von || datumDes(eingabe, ctx);
     const thema = eingabe.thema || eingabe.art || eingabe.titel || null;
     if (!thema) return { unspielbar: "Schulung : le geste ne nomme pas le thème" };
@@ -1854,7 +1885,7 @@ export const AUFRUFER = {
     const a = await artikelVonNamen(eingabe);
     if (a.monde || a.unspielbar) return a;
     const ma = personVon(eingabe.maId || eingabe.maName || eingabe.mitarbeiter) || maDes(eingabe, ctx);
-    if (!ma) return { monde: "Rückgabe : aucun Mitarbeiter désigné" };
+    if (!ma) return maFehltMotif(eingabe, ctx, "Rückgabe");
     return { args: [{ artikelId: a.artikel.id, baustelle: baustelleName(eingabe.baustelle),
       menge: eingabe.menge, maId: ma.id, maName: ma.name,
       fotoId: eingabe.fotoId || (eingabe.foto ? `banc-${ctx.geste.id}` : null),
@@ -1892,8 +1923,9 @@ export const AUFRUFER = {
       : nom ? liste.find((x) => String(x.bezeichnung || "") === nom)
         || liste.find((x) => String(x.bezeichnung || "").includes(nom.slice(0, 24)))
       : null;
-    if (!k) return { monde: nom ? `aucune position de coûts « ${nom.slice(0, 40)} » au registre (${liste.length} en tout)`
-      : "le geste ne nomme ni id ni désignation de position" };
+    if (!k && !eingabe.kostenId && !nom)
+      return { unspielbar: "Statistik : le geste ne nomme ni id ni désignation de position de coûts" };
+    if (!k) return { monde: `aucune position de coûts « ${nom.slice(0, 40)} » au registre (${liste.length} en tout)` };
     return { args: [{ kostenId: k.id, status: eingabe.art || eingabe.status || "manuell",
       baustelle: eingabe.baustelle ? baustelleName(eingabe.baustelle) : null,
       akteur: ctx.akteur.name, drole: ctx.akteur.drole, datum: datumDes(eingabe, ctx),
@@ -1934,7 +1966,7 @@ export const AUFRUFER = {
   },
   "fahrgemeinschaftRepository.einsteigen": async (eingabe, ctx) => {
     const ma = personVon(eingabe.mitfahrer || eingabe.maId) || maDes(eingabe, ctx);
-    if (!ma) return { monde: "Einsteigen : aucun Mitfahrer désigné" };
+    if (!ma) return maFehltMotif(eingabe, ctx, "Einsteigen");
     const t = String(eingabe.fahrt || "");
     const datum = (t.match(/\d{4}-\d{2}-\d{2}/) || [])[0] || eingabe.datum || ctx.tag;
     const bKurz = (t.match(/\bB\d{2}\b/) || [])[0] || eingabe.baustelle || null;
@@ -1993,7 +2025,7 @@ export const AUFRUFER = {
 
   "sonstigeAntraegeRepository.antragStellen": async (eingabe, ctx) => {
     const ma = maDes(eingabe, ctx);
-    if (!ma) return { monde: "Antrag : aucun Mitarbeiter désigné" };
+    if (!ma) return maFehltMotif(eingabe, ctx, "Antrag");
     const a = { typ: eingabe.typ, name: ma.name, mitarbeiterId: ma.id, betrag: eingabe.betrag };
     if (eingabe.id) a.id = eingabe.id;
     if (eingabe.grund !== undefined) a.grund = eingabe.grund;
@@ -2001,7 +2033,7 @@ export const AUFRUFER = {
   },
   "sonstigeAntraegeRepository.antragBearbeiten": async (eingabe, ctx) => {
     const ma = maDes(eingabe, ctx);
-    if (!ma) return { monde: "Antrag : aucun Mitarbeiter désigné" };
+    if (!ma) return maFehltMotif(eingabe, ctx, "Antrag");
     const { antraege = [] } = await sonstigeAntraegeRepository.uebersicht();
     const seine = antraege.filter((a) => a.mitarbeiterId === ma.id && a.typ === eingabe.typ);
     const offen = seine.filter((a) => ["beantragt", "pruefung", "rueckfrage"].includes(a.status));
