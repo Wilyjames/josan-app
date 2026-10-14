@@ -85,16 +85,36 @@ function befund(st) {
 }
 
 // ------------------------------------------------------------
+//  14.10.2026 · D1 A CORRIGÉ LA CAUSE (branche `l4c-d1`, correction prescrite
+//  par le champ `reparatur` de ce constat même). CE BANC RESTE LE BANC DE
+//  MESURE DE M4 : son texte, ses témoins et sa méthode ne bougent pas. Les
+//  CINQ clauses qui mesuraient le défaut PRÉSENT mesurent désormais, au même
+//  endroit et sur la même fixture, le défaut CORRIGÉ — sinon elles rougiraient
+//  en disant une chose fausse (« l'app recopie encore »), et la règle de
+//  Wilfrid ne laisse aucun rouge au-delà du train suivant. Chaque clause
+//  convertie porte, en une ligne, ce qu'elle mesurait avant.
+//  La moitié RÉFUTÉE du constat (③, la pastille) et le jeton du Cockpit (⑤,
+//  App.jsx, qui attend son jeton d'écriture) sont INCHANGÉS.
+//  Le banc de la correction, avec ses propres témoins contraires :
+//  `befunde-04-korrektur-fahrtstatus-nicht-praesenz.test.js`.
+// ------------------------------------------------------------
+// ------------------------------------------------------------
 //  ① LES LIGNES D'AUJOURD'HUI
 // ------------------------------------------------------------
 describe("① Les lignes citées, relues dans le code d'aujourd'hui", () => {
-  it("adapter.js:183-186 recopie `aw.st` tel quel dans `praesenz.status`", () => {
-    const l = ADAPTER.split("\n");
-    expect(l[182]).toContain("const aw = anwesenLesen(A[k]);");
-    expect(l[183]).toContain("if (aw && aw.st) {");
-    expect(l[184]).toContain("zb.praesenz = { status: aw.st,");
-    // Aucun filtre : la ligne ne connaît ni PRAESENZ_STATUS ni FAHRT_STATUS.
-    expect(ADAPTER).not.toMatch(/PRAESENZ_STATUS|FAHRT_STATUS/);
+  it("l'adapter FILTRE désormais `aw.st` : seule une présence entre dans `praesenz`", () => {
+    // AVANT LA CORRECTION, cette clause mesurait l'inverse : la branche ③
+    // était écrite sur place, `if (aw && aw.st) {` recopiait `aw.st` tel quel
+    // dans `praesenz.status`, et le fichier ne connaissait pas
+    // `PRAESENZ_STATUS`.
+    // La branche ③ passe maintenant par DEUX fonctions pures, une par fait.
+    expect(ADAPTER).toContain("zb.praesenz = praesenzBrancheVon(A[k]);");
+    expect(ADAPTER).toContain("zb.fahrt = fahrtBrancheVon(A[k]);");
+    // LISTE BLANCHE, et NOMMÉE : seuls les mots de `PRAESENZ_STATUS` entrent
+    // dans la présence ; la liste est importée de `logic.js`, jamais recopiée.
+    expect(ADAPTER).toMatch(/import \{[^}]*PRAESENZ_STATUS/s);
+    expect(ADAPTER).toContain("if (!PRAESENZ_STATUS.includes(st))");
+    expect(ADAPTER).toContain("if (!st || PRAESENZ_STATUS.includes(st)) return null;");
   });
 
   it("les trois états de trajet sont nommés, et exclus des présences", () => {
@@ -121,10 +141,14 @@ describe("① Les lignes citées, relues dans le code d'aujourd'hui", () => {
 //  ② L'ADAPTER JOUÉ — CE QUI ENTRE DANS LE ZEITBEFUND
 // ------------------------------------------------------------
 describe("② Le Zeitbefund d'un homme « unterwegs »", () => {
-  it("porte un statut de présence qui n'est pas une présence", () => {
+  it("ne porte PLUS un statut de présence qui n'est pas une présence", () => {
+    // AVANT LA CORRECTION : `zb.praesenz.status` valait « unterwegs », un mot
+    // absent de `PRAESENZ_STATUS`.
     const zb = befund("unterwegs");
-    expect(zb.praesenz.status).toBe("unterwegs");
-    expect(PRAESENZ_STATUS).not.toContain(zb.praesenz.status);
+    expect(zb.praesenz.status).toBe("offen");
+    expect(PRAESENZ_STATUS).toContain(zb.praesenz.status);
+    // L'état de trajet voyage sous son propre nom.
+    expect(zb.fahrt && zb.fahrt.status).toBe("unterwegs");
   });
 
   it("TÉMOIN CONTRAIRE : magasin muet ⇒ `offen`, jamais `anwesend`", () => {
@@ -152,14 +176,14 @@ describe("③ La pastille ne dit PAS « présent » (constat réfuté sur ce poi
 //  ④ LE TROU RÉEL — LA CLÔTURE CROIT LA JOURNÉE RENSEIGNÉE
 // ------------------------------------------------------------
 describe("④ « unterwegs » fait passer la journée pour renseignée", () => {
-  it("`wasFehlt` ne réclame plus la présence — ni les heures réelles", () => {
+  it("`wasFehlt` réclame de nouveau la présence", () => {
+    // AVANT LA CORRECTION : `fehlt` valait `["durchfuehrung"]` — la présence
+    // était réputée connue alors que personne ne l'avait constatée, et les
+    // heures réelles n'étaient plus réclamées.
     const zb = befund("unterwegs");
     const fehlt = wasFehlt(zb);
-    expect(fehlt).not.toContain("praesenz");
-    expect(fehlt).not.toContain("ist");
-    // Seul le constat de réalisation reste réclamé : la présence, elle, est
-    // réputée connue alors que personne ne l'a constatée.
-    expect(fehlt).toEqual(["durchfuehrung"]);
+    expect(fehlt).toContain("praesenz");
+    expect(fehlt).toEqual(["praesenz", "durchfuehrung"]);
   });
 
   it("TÉMOIN CONTRAIRE : avec « offen », la présence EST réclamée", () => {
@@ -170,7 +194,7 @@ describe("④ « unterwegs » fait passer la journée pour renseignée", () => {
     expect(wasFehlt(befund("anwesend"))).toContain("ist");
   });
 
-  it("et la clôture du mois ne voit plus d'obstacle de présence", () => {
+  it("et la clôture du mois voit de nouveau l'obstacle, et nomme l'homme", () => {
     const zbU = befund("unterwegs");
     const zbO = befund(null);
     // La durchfuehrung manque dans les deux cas : on juge donc la PRÉSENCE
@@ -178,10 +202,13 @@ describe("④ « unterwegs » fait passer la journée pour renseignée", () => {
     const posé = (zb) => ({ ...zb,
       durchfuehrung: { ...zb.durchfuehrung, status: "durchgefuehrt" } });
 
+    // AVANT LA CORRECTION : `erlaubt` valait true, `namen` était vide et
+    // `anzahl` valait 0 — le mois se clôturait sur une présence que personne
+    // n'avait constatée. Le « unterwegs » bloque désormais comme un « offen ».
     const hU = abschlussHindernis({ zeitbefunde: [posé(zbU)], monat: "2026-11" });
-    expect(hU.erlaubt).toBe(true);        // le mois se clôt
-    expect(hU.namen).toEqual([]);         // et personne n'est nommé
-    expect(hU.anzahl).toBe(0);
+    expect(hU.erlaubt).toBe(false);
+    expect(hU.namen).toEqual([NAME]);
+    expect(hU.anzahl).toBe(1);
 
     const hO = abschlussHindernis({ zeitbefunde: [posé(zbO)], monat: "2026-11" });
     expect(hO.erlaubt).toBe(false);       // tandis qu'un « offen » bloque
@@ -189,10 +216,12 @@ describe("④ « unterwegs » fait passer la journée pour renseignée", () => {
     expect(offeneNamen([posé(zbO)])).toEqual([NAME]);
   });
 
-  it("LA CONTRADICTION, en une mesure : l'écran dit « noch offen », la clôture dit « rien ne manque »", () => {
+  it("LA CONTRADICTION EST FERMÉE : l'écran dit « noch offen », la clôture aussi", () => {
+    // AVANT LA CORRECTION, c'était LA mesure du défaut : la pastille disait
+    // « noch offen » pendant que `wasFehlt` ne réclamait plus la présence.
     const zb = befund("unterwegs");
     expect(praesenzMeta(zb.praesenz.status).wort).toBe("noch offen");
-    expect(wasFehlt(zb)).not.toContain("praesenz");
+    expect(wasFehlt(zb)).toContain("praesenz");
   });
 });
 
