@@ -3288,7 +3288,7 @@ export default function App({account,onSignOut}={}){
       onExport={async()=>{const {exportWorkbook}=await import("../lib/excel.js");exportWorkbook(data);toast(tt("Excel exportiert"));}} onImport={()=>fileRef.current.click()}
       onViewAsMa={setViewAsMa}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
-    {screen==="ma"&&data&&<MA {...shared} name={session.name}
+    {screen==="ma"&&data&&<MA {...shared} name={session.name} kontoId={(account&&account.id)||null}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}
       onProfilwahl={(account&&account.role==="disposition"&&eigeneFiche)?zurProfilwahl:null}/>}
     <input ref={fileRef} type="file" accept=".xlsx" style={{display:"none"}}
@@ -19277,7 +19277,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
   durchfuehrung=null,conf2=null,
   // 13.10.2026 — la double casquette : retour à l'écran de choix du profil
   // depuis sa vue salarié (null pour un vrai compte Mitarbeiter).
-  onProfilwahl=null}){
+  onProfilwahl=null,kontoId=null}){ // n°487 : kontoId = profiles.id, pour les avis konto:<uuid> (null en vue EMPRUNTÉE : ils sont personnels)
   // 30.09.2026 · D5 (clause 219, section 5, écran 16) — LA SAKRA-MAPPE DEVIENT
   // L'ACCUEIL DU JOUR. L'onglet « Plan » ne disparaît pas et ne change pas de
   // nom (menus sacrés, n°60) : il reste à sa place, juste à côté. Ce qui
@@ -19578,7 +19578,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
             (`roles.js#maAnsichtLesequittung`). Les actes de la cloche —
             Bestätigen/Ablehnen — ne sont PAS touchés : leur droit est une
             question ouverte, la quittance de lecture n'en est pas une. */}
-        {me&&<NotificationBell who={{art:"ma",id:me.id}} toast={toast}
+        {me&&<NotificationBell who={{art:"ma",id:me.id,kontoId}} toast={toast}
           quittiert={maAnsichtLesequittung(viewAs).quittiert}
           // Audit 23.07 : Bestätigen/Ablehnen dans la cloche écrit la VRAIE
           // Bestätigung (même chemin que le tri-état du Plan) — fini la notif
