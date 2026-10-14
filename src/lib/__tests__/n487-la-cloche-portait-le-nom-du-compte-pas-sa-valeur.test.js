@@ -41,6 +41,7 @@
 //  Le détail est écrit dans `lib/profil-laden.js`, chez l'autorité.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
 import { kontoAusProfil, gemerktesProfil } from "../profil-laden.js";
 import { harnischKonto } from "../dev-harnisch.js";
 import { emLow } from "../format.js";
@@ -172,6 +173,57 @@ describe("n°487 · le compte arrive jusqu'à la cloche — par ses trois portes
       "le courriel fait foi chez les Todo").toHaveLength(1);
     expect(aufgabenFiltern(meine, wahl, { id: konto.id }),
       "l'uuid n'y désigne personne — les deux identités ne se substituent pas").toHaveLength(0);
+  });
+
+  it("⑧ la cloche du MITARBEITER porte le compte aussi — et la vue EMPRUNTÉE ne le porte pas", () => {
+    //  14.10.2026, ordre de Wilfrid. `<NotificationBell who={{art:"ma",id:me.id}}>`
+    //  n'avait AUCUN `kontoId` : `me.id` est un id de FICHE, jamais
+    //  `profiles.id`. Un compte salarié — et un compte Disposition entré dans
+    //  SA vue salarié par la double casquette du 13.10 — ne pouvait donc pas
+    //  recevoir un avis `konto:<uuid>`.
+    //
+    //  RIEN À CHANGER DANS LA LOI : `passtZuWho` teste `istKontoZiel` AVANT de
+    //  regarder `who.art`. La cinquième forme était déjà ouverte aux deux
+    //  mondes ; c'est l'écran qui ne lui donnait pas de quoi se reconnaître.
+    const salarie = { art: "ma", id: "MA-17", kontoId: UID };
+    expect(passtZuWho(AVIS, salarie), "le salarié reçoit l'avis de SON compte").toBe(true);
+    expect(wirdGeliefert(AVIS, salarie), "et il lui est livré").toBe(true);
+
+    //  L'état d'avant, gardé en négatif.
+    expect(passtZuWho(AVIS, { art: "ma", id: "MA-17" }),
+      "sans kontoId, l'avis n'atteignait personne — c'est le défaut").toBe(false);
+
+    //  LA VUE EMPRUNTÉE NE REÇOIT RIEN DE PERSONNEL. La Disposition qui
+    //  regarde la fiche d'un autre garde `kontoId` à null (App.jsx ne le passe
+    //  qu'au vrai écran salarié) : une adresse `konto:` appartient à la
+    //  personne, pas au service — même règle que le n°302.
+    expect(passtZuWho(AVIS, { art: "ma", id: "MA-17", kontoId: null }),
+      "en vue empruntée, aucun avis personnel ne s'affiche").toBe(false);
+
+    //  AUCUNE RÉGRESSION : les adresses de fiche continuent de marcher, et un
+    //  avis de compte ne fuit pas chez un autre salarié.
+    expect(passtZuWho({ an: "ma:MA-17" }, salarie), "ma:<id> marche encore").toBe(true);
+    expect(passtZuWho({ an: "ma:*" }, salarie), "ma:* aussi").toBe(true);
+    expect(passtZuWho(AVIS, { art: "ma", id: "MA-99", kontoId: "autre-uuid" }),
+      "l'avis d'un compte ne va pas chez un autre").toBe(false);
+  });
+
+  it("⑨ l'écran passe bien la valeur — les trois gestes du câblage", () => {
+    //  Ce cas lit la SOURCE, et il le dit : le reste du banc mesure la valeur,
+    //  mais la liaison React ne s'exerce pas sans rendu (le dépôt rend en
+    //  `renderToStaticMarkup`, qui ne joue aucun effet). Comme le banc 477
+    //  pour la cloche Dispo, on épingle ici les trois gestes — sans eux, ⑧
+    //  resterait vrai en théorie et faux à l'écran.
+    const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    expect(app, "la coquille MA reçoit le compte, null par défaut")
+      .toMatch(/onProfilwahl=null,kontoId=null\}\)\{/);
+    expect(app, "le VRAI écran salarié le reçoit (double casquette comprise)")
+      .toMatch(/\{screen==="ma"&&data&&<MA \{\.\.\.shared\} name=\{session\.name\} kontoId=\{\(account&&account\.id\)\|\|null\}/);
+    expect(app, "et la cloche le porte")
+      .toMatch(/<NotificationBell who=\{\{art:"ma",id:me\.id,kontoId\}\}/);
+    //  La vue empruntée, elle, n'en passe pas — c'est une absence VOULUE.
+    expect(app, "la vue empruntée ne passe pas de kontoId")
+      .toMatch(/\{screen==="dispo"&&viewAsMa&&data&&<MA \{\.\.\.shared\} name=\{viewAsMa\} viewAs\n/);
   });
 
   it("⑥ le compte sans session ne s'invente pas d'identifiant", () => {
