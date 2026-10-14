@@ -13386,7 +13386,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   return(<div>
     {limited&&<div className="hint" style={{marginBottom:12}}>{tt("Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin.")}</div>}
     {/* n°103 : la saisie BUREAU — quelqu'un appelle malade / empêché. */}
-    <Sec n="☎" t={tt("TELEFONISCH GEMELDET — ABSENZ ERFASSEN")}
+    <Sec anker="verwaltung-abwesenheit-telefonisch" n="☎" t={tt("TELEFONISCH GEMELDET — ABSENZ ERFASSEN")}
       sub={tt("Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis. Krankmeldungen gelten sofort (auch Einsatzleitung); Urlaub gilt sofort bei GF/Teamleiter — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert.")}>
       {!teOffen?<button className="btn-ghost" onClick={()=>setTeOffen(true)}>☎ {tt("Abwesenheit erfassen")}</button>
       :<div className="tel-form">
@@ -15514,7 +15514,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
       <button className="linkbtn no-print" style={{marginLeft:8}}
         onClick={()=>setSeg("bestand")}>{tt("Was mit jeder Position passiert")}</button>
     </div>}
-    {seg==="woche"&&engpass.length>0&&<section className="mat-engpass"><div className="mat-engpass-h"><span className="mat-engpass-ic">!</span><div>
+    {seg==="woche"&&engpass.length>0&&<section className="mat-engpass" data-anker="material-engpass-avant-einsatz"><div className="mat-engpass-h"><span className="mat-engpass-ic">!</span><div>
       <b>{tt("Materialprüfung vor Einsatz erforderlich")}</b><small>{tt("Der aktuelle Lagerbestand reicht für die folgenden Planungen nicht vollständig aus.")}</small></div></div>
       {/* 08.10.2026 · Wortlaut 457 : « Rien dans l app ne doit etre long a caise des donnés ». Une ligne par
           matériel (le nom, ce qui manque), le détail au dépli ; la liste défile dans sa borne

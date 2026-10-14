@@ -1265,7 +1265,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
                 vérification » — et le contrôle en un clic. Un document non
                 contrôlé/unklar/ungültig bloque planification ET salaire. */}
             {(() => { const pr = dokumentPruefung(d);
-              return (<div className="kf-item-z">
+              return (<div className="kf-item-z" data-anker="verwaltung-dokument-pruefen" data-id={d.id}>
                 <span className={"kf-chip " + (pr === "geprueft" ? "gruen" : pr === "ungeprueft" ? "orange" : "rot")}>
                   {pr === "geprueft" ? "✓ " : "⚠ "}{tt(PRUEF_LABEL[pr] || pr)}
                   {/* n°471 : « personne ayant vérifié ; DATE de vérification ».
