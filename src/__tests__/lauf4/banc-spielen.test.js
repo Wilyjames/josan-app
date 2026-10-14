@@ -760,3 +760,124 @@ describe("LAUF 4 · banc · la famille du fil de chat, en première position", (
     expect(r.monde).toBeUndefined();
   });
 });
+
+// ------------------------------------------------------------
+//  LE CHECK-IN « ICH BIN VOR ORT » : SA CLEF, COMME L'ÉCRAN LA FRAPPE
+// ------------------------------------------------------------
+//  (14.10.2026, demandé par le POSEUR sur un constat de M4.)
+//
+//  CE QUE J'AI VÉRIFIÉ AVANT D'ÉCRIRE, parce que le constat tel qu'il m'est
+//  arrivé disait « le banc ne lui donne JAMAIS sa clef » et que c'est FAUX :
+//  exécuté, le repli par objet transmet `zuweisungRef` verbatim quand le geste
+//  le porte. Le compte exact, au Drehbuch : sur 87 gestes `checkinBuchen`,
+//  SIX le portent (les `#kontrolle`) et QUATRE-VINGT-UN ne le portent pas —
+//  ils décrivent la Schicht en langue d'écran (`mitarbeiter`, `baustelle`,
+//  `schicht`, `datum`). Le constat est donc juste sur le fond et faux sur le
+//  mot : ce n'est pas « jamais », c'est « pour 81 gestes sur 87 ».
+//
+//  CE QUE ÇA FABRIQUE. La porte ne déstructure que
+//  `{ zuweisungRef, mitarbeiterId, startIso, baustelle }` : les champs d'écran
+//  tombent par terre, `zuweisungRef` vaut undefined, et la garde
+//  `if (zuweisungRef && schonEingecheckt(...))` (antraege/repository.js:1443)
+//  reste INERTE. Deux appels posent alors deux pointages — et la garde de
+//  l'app est saine, elle n'a simplement jamais été interrogée.
+//
+//  LA CLEF SE FRAPPE COMME L'ÉCRAN LA FRAPPE, et pas autrement :
+//  `${week.tag}:${e.block}:${e.tag}:${me.id}` (MaSonstigeAntraege.jsx:38), ce
+//  qui est exactement la forme que les six gestes `#kontrolle` écrivent à la
+//  main (« 23.11-29.11.26:0:3:m01 »). Aucun format inventé.
+describe("LAUF 4 · banc · le check-in reçoit la clef que l'écran frappe", () => {
+  // L'adaptateur interroge LE MONDE (il cherche la Schicht au plan) : ces
+  // témoins repartent donc de l'instantané du 27.11, comme un jour repart de
+  // la veille. Sans lui ils rendraient « aucune Schicht » et prouveraient
+  // seulement que le monde est vide — ce que personne ne demande.
+  beforeAll(async () => {
+    await zustandSetzen(TAG2.ende);
+    // On lit le plan PAR LA PORTE de l'app (`readWeek`), comme le banc le fait
+    // lui-même : lire le magasin à la main, c'est relire la forme COMPRESSÉE
+    // et conclure « absent » sur une semaine bien présente. Je m'y suis laissé
+    // prendre une fois en instruisant ce correctif ; une fois suffit.
+    const { weekEinsaetze } = await import("../../lib/woche.js");
+    const { planungRepository } = await import("../../data/repositories/planung.js");
+    const w = await planungRepository.readWeek("23.11-29.11.26");
+    const e = weekEinsaetze(w).find((x) => x.name && x.baustelle && x.von && x.bis);
+    if (!e) throw new Error("le monde de ce banc ne porte aucune Schicht : le témoin n'a rien à éprouver");
+    const { isoDay, dayDate } = await import("../../lib/dates.js");
+    REEL = { name: e.name, baustelle: e.baustelle, tag: e.tag, block: e.block,
+      weekTag: "23.11-29.11.26", datum: isoDay(dayDate(w.monday, e.tag)) };
+  }, 120000);
+
+  // LE GESTE EST RÉEL, pris au Drehbuch : `2026-11-29|mitarbeiter|checkin-spaet|
+  // B03-M10#stoerung`. C'est exactement l'un de ceux qui échouent aujourd'hui
+  // (IDEMPOTENCE, « le geste rejoué change le monde »). Un témoin bâti sur un
+  // geste inventé ne prouverait que mon imagination.
+  // Le jour du ctx est celui de la Schicht tirée, et l'acteur est SON homme :
+  // un check-in se joue sous le compte de celui qui pointe.
+  const ctx = () => ({ tag: REEL.datum, geste: { id: "essai-checkin", uhr: `${REEL.datum}T07:40` },
+    akteur: { profil: "mitarbeiter", konto: "p-essai", name: REEL.name, drole: "mitarbeiter", maId: null } });
+  // LE GESTE EST BÂTI SUR UNE SCHICHT QUE LE MONDE PORTE VRAIMENT, tirée du
+  // plan à l'exécution. Ce n'est pas circulaire : ce qu'on éprouve, c'est que
+  // l'adaptateur frappe la clef DANS LA FORME DE L'ÉCRAN à partir de ce que le
+  // monde donne. Écrire la Schicht en dur ferait d'un témoin d'adaptateur un
+  // témoin de semis, et il rougirait le jour où le semis bouge.
+  let REEL = null;
+  const gesteReel = () => ({ mitarbeiter: REEL.name, baustelle: REEL.baustelle,
+    datum: REEL.datum, geste: "📍 Ich bin vor Ort" });
+
+  it("① un geste en langue d'écran reçoit QUAND MÊME sa clef, bâtie du monde", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("sonstigeAntraegeRepository.checkinBuchen", gesteReel(), ctx());
+    // Si l'adaptateur rend MONDE, le témoin le DIT au lieu de mourir sur un
+    // `undefined[0]` illisible : un banc qui n'explique pas son rouge fait
+    // perdre la demi-heure que j'ai perdue ici.
+    if (r.monde || r.unspielbar) throw new Error(`l'adaptateur n'a pas bâti d'argument : ${JSON.stringify(r)}`);
+    expect(r.modus).toBe("adaptateur");
+    expect(r.args).toHaveLength(1);
+    const a = r.args[0];
+    // La forme de l'écran : <semaine>:<bloc>:<jour>:<maId>, quatre morceaux.
+    expect(a.zuweisungRef, "la clef doit être frappée").toBeTruthy();
+    expect(String(a.zuweisungRef).split(":")).toHaveLength(4);
+    // La clef finit par l'identifiant de l'homme, et l'objet le porte aussi.
+    expect(String(a.zuweisungRef).split(":")[3]).toBe(a.mitarbeiterId);
+    expect(a.mitarbeiterId).toBeTruthy();
+    // Et elle commence par la SEMAINE, comme l'écran la frappe.
+    expect(String(a.zuweisungRef)).toMatch(/^23\.11-29\.11\.26:/);
+    expect(a.startIso).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+    expect(a.baustelle).toBeTruthy();
+  });
+
+  it("② le même geste rejoué frappe LA MÊME clef : c'est tout l'enjeu", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const un = await argumenteBauen("sonstigeAntraegeRepository.checkinBuchen", gesteReel(), ctx());
+    const deux = await argumenteBauen("sonstigeAntraegeRepository.checkinBuchen", gesteReel(), ctx());
+    // Une clef qui change au rejeu ne garderait rien : la garde de l'app
+    // compare des `zuweisungRef`, pas des horodatages.
+    expect(deux.args[0].zuweisungRef).toBe(un.args[0].zuweisungRef);
+  });
+
+  it("③ un geste qui PORTE déjà sa clef garde la SIENNE, jamais la mienne", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("sonstigeAntraegeRepository.checkinBuchen",
+      { zuweisungRef: "23.11-29.11.26:0:3:m01", mitarbeiterId: "m01",
+        startIso: "2026-11-26T12:00:00.000Z", baustelle: "VT2609-B05 Darmstadt" },
+      { ...ctx(), tag: "2026-11-26" });
+    expect(r.args[0].zuweisungRef).toBe("23.11-29.11.26:0:3:m01");
+    expect(r.args[0].startIso).toBe("2026-11-26T12:00:00.000Z");
+  });
+
+  it("④ l'objet passé à la porte ne porte QUE ses quatre champs", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("sonstigeAntraegeRepository.checkinBuchen",
+      { ...gesteReel(), basis: { art: "rest", tabelle: "app_state", methode: "PATCH" } }, ctx());
+    // `basis` est l'essai INTERDIT PAR LA BASE, pas une donnée de la porte :
+    // le repli par objet le lui passait, et il n'avait rien à y faire.
+    expect(Object.keys(r.args[0]).sort()).toEqual(["baustelle", "mitarbeiterId", "startIso", "zuweisungRef"]);
+  });
+
+  it("⑤ un geste dont le monde ne porte pas la Schicht est MONDE, et le dit", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("sonstigeAntraegeRepository.checkinBuchen",
+      { ...gesteReel(), baustelle: "VT2609-B99 Nulle part" }, ctx());
+    expect(r.monde).toMatch(/aucune Schicht/);
+  });
+});

@@ -52,6 +52,7 @@
 // ============================================================
 import { isoDay, weekTagFor, dayDate } from "../../../../src/lib/dates.js";
 import { weekEinsaetze, schnappschuss } from "../../../../src/lib/woche.js";
+import { schichtStartIso } from "../../../../src/modules/antraege/logic.js";
 import { bestaetigungRepository } from "../../../../src/modules/bestaetigung/repository.js";
 import { wochenStatus, faelligeVon, alleSchichtenVon } from "../../../../src/modules/bestaetigung/logic.js";
 import { planungRepository } from "../../../../src/data/repositories/planung.js";
@@ -664,6 +665,54 @@ async function bueroEintrag(eingabe, ctx) {
 export const AUFRUFER = {
   "planungRepository.writeWeekZusammengefuehrt": schichtSetzen,
   "planungRepository.writeWeek": schichtSetzen,
+  // ------------------------------------------------------------
+  //  LE CHECK-IN « ICH BIN VOR ORT » : SA CLEF (14.10.2026)
+  // ------------------------------------------------------------
+  //  Demandé par le POSEUR sur un constat de M4, et VÉRIFIÉ avant d'être cru :
+  //  le constat disait « le banc ne lui donne JAMAIS sa clef ». Exécuté, le
+  //  repli par objet transmet `zuweisungRef` verbatim QUAND le geste le porte.
+  //  Le compte exact au Drehbuch : sur 87 gestes, SIX le portent (les
+  //  `#kontrolle`) et QUATRE-VINGT-UN ne le portent pas. Le constat est juste
+  //  sur le fond, faux sur le mot, et c'est « pour 81 gestes sur 87 ».
+  //
+  //  CE QUE ÇA FABRIQUE. La porte ne déstructure que ses quatre champs
+  //  (`antraege/repository.js:1427`) : les champs d'écran tombent par terre,
+  //  `zuweisungRef` vaut undefined, et la garde `if (zuweisungRef &&
+  //  schonEingecheckt(...))` (`:1443`) reste INERTE. Deux appels posent deux
+  //  pointages. LA GARDE DE L'APP EST SAINE — elle n'a jamais été interrogée.
+  //  Mesuré par M4 : avec la clef, deux appels rendent 1 pointage et 1
+  //  proposition de note ; sans, 2 et 2.
+  //
+  //  LA CLEF SE FRAPPE COMME L'ÉCRAN LA FRAPPE, et pas autrement :
+  //  `${week.tag}:${e.block}:${e.tag}:${me.id}` (MaSonstigeAntraege.jsx:38),
+  //  ce qui est exactement la forme que les six gestes `#kontrolle` écrivent à
+  //  la main (« 23.11-29.11.26:0:3:m01 »). Aucun format inventé, et
+  //  `schichtStartIso` est la fonction de la maison, pas une copie.
+  //
+  //  ET CE QUI SE DIT AVEC LE CHIFFRE : les 157 contrôles qui tomberont sont
+  //  une CORRECTION D'INSTRUMENT. L'app n'aura pas changé d'une ligne. Même
+  //  lecture que CLOSED MONTH 234 → 19.
+  "sonstigeAntraegeRepository.checkinBuchen": async (eingabe, ctx) => {
+    // Un geste qui PORTE sa clef garde LA SIENNE : le banc ne corrige pas un
+    // geste qui s'est exprimé, il complète celui qui s'est tu.
+    if (eingabe && eingabe.zuweisungRef) {
+      return { args: [{ zuweisungRef: eingabe.zuweisungRef,
+        mitarbeiterId: eingabe.mitarbeiterId || (maDes(eingabe, ctx) || {}).id || null,
+        startIso: eingabe.startIso || null, baustelle: eingabe.baustelle || null }],
+      objekt: { zuweisungRef: eingabe.zuweisungRef }, aufgeloest: "le geste porte sa clef" };
+    }
+    const ma = maDes(eingabe, ctx);
+    if (!ma) return { monde: "Check-in : aucun Mitarbeiter désigné" };
+    const f = await einsatzFinden({ maId: ma.id, baustelle: eingabe.baustelle,
+      datum: datumDes(eingabe, ctx), schicht: eingabe.schicht || null });
+    if (f.monde) return f;
+    const ref = `${f.week.tag}:${f.e.block}:${f.e.tag}:${f.ma.id}`;
+    return { args: [{ zuweisungRef: ref, mitarbeiterId: f.ma.id,
+      startIso: schichtStartIso(dayDate(f.week.monday, f.e.tag), f.e.von),
+      baustelle: f.e.baustelle }],
+    objekt: { zuweisungRef: ref, name: f.e.name },
+    aufgeloest: `clef bâtie du monde comme l'écran la frappe (${ref})` };
+  },
   "bestaetigungRepository.antwort": antwort,
   "bestaetigungRepository.zuruecknehmen": zuruecknehmen,
   "durchfuehrungRepository.setzen": durchfuehrung,
