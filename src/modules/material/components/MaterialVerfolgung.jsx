@@ -1332,9 +1332,9 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             (« 2/4 » + la phrase), comme la ligne de journal le
                             fait déjà après coup. */}
                         {uebergabeNochUnterwegs(b, bewegungen) &&
-                          <button className="linkbtn no-print" data-anker="material.material.fehlschlag-verbuchen" title={wohinStrittig(b)
+                          <button className="linkbtn no-print" title={wohinStrittig(b)
                             || tt("Ausgabe als fehlgeschlagen melden — das Material kehrt ins Lager zurück, die Buchung bleibt sichtbar und markiert")}
-                            onClick={async()=>{
+                            data-anker="material.material.fehlschlag-verbuchen" onClick={async()=>{
                               // Relu À LA SECONDE DU CLIC, pas au rendu : entre
                               // l'affichage de la liste et le geste, une remise
                               // au comptoir peut être passée.
