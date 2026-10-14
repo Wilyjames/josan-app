@@ -1530,6 +1530,149 @@ describe("LAUF 4 · banc · le sondage de droit d'un geste muet", () => {
 });
 
 // ------------------------------------------------------------
+//  LES FICHIERS D'UN CHANTIER : LA RÈGLE FAIT LA FAMILLE (14.10.2026)
+// ------------------------------------------------------------
+//  Famille 6/14 du relevé M7 : 2 portes, 18 lignes.
+//  `baustelleArchivieren(stuecke, {wer,grund,drole,am})` et
+//  `statusEntfernen(dateiIds, {wer,grund,drole})` portent EXACTEMENT la règle
+//  du registre de documents — le premier argument sous son propre nom, puis
+//  un objet d'options que la signature nomme. Même fabrique, donc, et c'est
+//  la preuve de ma propre règle : c'est la RÈGLE qui fait la famille, pas le
+//  module — ces deux portes vivent à trois modules de `registerRepository`.
+//
+//  ET `drole` N'EST PAS UN ORNEMENT ICI. `baustelleArchivieren` est HORS
+//  GARDE par décision de la maison (dateien/repository.js:662 : la cascade de
+//  fermeture d'un chantier). Son seul verrou est `darfDateien(drole)`, lu
+//  dans le SECOND argument. Un banc qui passe `drole: ""` n'éprouve aucun
+//  droit sur elle ; il le passe désormais, depuis la session, comme l'écran.
+describe("LAUF 4 · banc · les fichiers d'un chantier", () => {
+  const ctx = (drole = "verwaltung", name = "Petra Sommer") => ({ tag: "2026-11-29",
+    geste: { id: "essai-dateien", uhr: "2026-11-29T14:00" },
+    akteur: { profil: drole, konto: `p-rolle-${drole}`, name, drole, maId: null } });
+
+  it("⓪ les deux portes sont exposées, et l'une est HORS GARDE par décision", async () => {
+    const { parameterNamen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { dateienRepository } = await import("../../modules/dateien/repository.js");
+    for (const n of ["baustelleArchivieren", "statusEntfernen"]) {
+      expect(typeof dateienRepository[n], n).toBe("function");
+      expect(parameterNamen(dateienRepository[n]), n).toBeNull();
+    }
+    // Le fait qui donne son sens à `drole`, lu dans la source et vérifié ici :
+    // la cascade est hors garde, donc aucun refus de domaine ne viendra d'elle.
+    const src = readFileSync("src/modules/dateien/repository.js", "utf8");
+    expect(src).toMatch(/ohneWache:\s*\["statusSetzen",\s*"baustelleArchivieren"\]/);
+  });
+
+  it("① le premier argument sous SON nom, les options que la signature nomme", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const stuecke = [{ id: "foto:foto-1", dateiId: "foto-1", name: "Absperrung.jpg",
+      kategorie: "foto", bezug: "VT2609-B03 Karlsruhe" }];
+    const r = await argumenteBauen("dateienRepository.baustelleArchivieren",
+      { stuecke, wer: "Marek Wolf", grund: "chantier fermé", drole: "verwaltung",
+        am: "2026-11-28T18:00:00.000Z", basis: { art: "rest" } }, ctx());
+    expect(r.modus).toBe("adaptateur");
+    expect(r.args).toHaveLength(2);
+    expect(r.args[0]).toEqual(stuecke);
+    expect(r.args[1]).toEqual({ wer: "Marek Wolf", grund: "chantier fermé",
+      drole: "verwaltung", am: "2026-11-28T18:00:00.000Z" });
+    expect(r.args[1].basis).toBeUndefined();
+  });
+
+  it("② `wer` et `drole` viennent de la SESSION quand le geste se tait", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("dateienRepository.statusEntfernen",
+      { dateiIds: ["foto:f1", "f1"], grund: "" }, ctx("verwaltung", "Petra Sommer"));
+    expect(r.args[0]).toEqual(["foto:f1", "f1"]);
+    expect(r.args[1].wer).toBe("Petra Sommer");
+    expect(r.args[1].drole).toBe("verwaltung");
+    // `am` n'est PAS dans la signature de `statusEntfernen` : il n'y entre pas.
+    expect(r.args[1].am).toBeUndefined();
+  });
+
+  it("③ la même fabrique sert le registre de documents sans changer d'un mot", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // Témoin : la généralisation de la fabrique n'a pas déplacé `von`.
+    const r = await argumenteBauen("dokumentregisterRepository.ablegen",
+      { fiche: { wurzel: "dr:q:re:RE-1" } }, ctx("master", "Wilfrid Nya"));
+    expect(r.args[1].von).toBe("Wilfrid Nya");
+    expect(r.args[1].drole).toBeUndefined();
+  });
+
+  it("④ un geste sans son premier argument est INJOUABLE et le NOMME", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("dateienRepository.baustelleArchivieren",
+      { wer: "Marek Wolf", grund: "chantier fermé" }, ctx());
+    expect(r.unspielbar).toMatch(/stuecke/);
+    expect(r.unspielbar).toMatch(/^Dateien :/);
+  });
+});
+
+// ------------------------------------------------------------
+//  LA CONDUITE DES CHANTIERS (famille 7/14, 14.10.2026)
+// ------------------------------------------------------------
+//  2 portes, 10 lignes, et AUCUNE fabrique neuve — la deuxième famille de
+//  suite dans ce cas, ce qui dit que le fond du travail est fait :
+//    A  · `adresseGeaendert({ alt, neu }, akteur)` — la règle du covoiturage.
+//    D' · `antworten(fall, { bereich, wer, text, am }, akteur)` — la règle du
+//         registre, avec une TROISIÈME position pour l'acteur.
+describe("LAUF 4 · banc · la conduite des chantiers", () => {
+  const ctx = () => ({ tag: "2026-11-28", geste: { id: "essai-es", uhr: "2026-11-28T09:00" },
+    akteur: { profil: "einsatzleiter", konto: "p-rolle-einsatzleiter", name: "Rita Falk",
+      drole: "einsatzleiter", maId: null } });
+
+  it("⓪ les deux portes sont exposées : leur signature ne se lit pas", async () => {
+    const { parameterNamen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const m = await import("../../modules/einsatzsteuerung/repository.js");
+    expect(parameterNamen(m.distanzRepository.adresseGeaendert)).toBeNull();
+    expect(parameterNamen(m.faelleRepository.antworten)).toBeNull();
+  });
+
+  it("A① l'ancienne et la nouvelle adresse en UN objet, l'acteur en second", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("distanzRepository.adresseGeaendert",
+      { alt: "Im Hauptbahnhof, 60329 Frankfurt", neu: "Hauptbahnhof Süd, 60329 Frankfurt",
+        akteur: "stammdaten", basis: { art: "rest" } }, ctx());
+    expect(r.args).toHaveLength(2);
+    expect(Object.keys(r.args[0]).sort()).toEqual(["alt", "neu"]);
+    expect(r.args[1]).toBe("stammdaten");
+  });
+
+  it("D'① le cas, ses options, PUIS l'acteur — trois positions", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const fall = { schluessel: "fall:unterkunft:vt2609-b05:2026-11-26",
+      baustelle: "VT2609-B05 Darmstadt", datum: "2026-11-26", zielBereich: "unterkunft",
+      status: "offen", antwort: [] };
+    const r = await argumenteBauen("faelleRepository.antworten",
+      { fall, bereich: "unterkunft", wer: "Rita Falk", text: "Zimmer frei ab Montag",
+        am: "2026-11-26T18:00:00.000Z", akteur: "Rita Falk" }, ctx());
+    expect(r.args).toHaveLength(3);
+    expect(r.args[0]).toEqual(fall);
+    expect(r.args[1]).toEqual({ bereich: "unterkunft", wer: "Rita Falk",
+      text: "Zimmer frei ab Montag", am: "2026-11-26T18:00:00.000Z" });
+    expect(r.args[2]).toBe("Rita Falk");
+  });
+
+  it("D'② `wer` vient de la session, mais ni `am` ni `bereich` ne s'inventent", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("faelleRepository.antworten",
+      { fall: { schluessel: "fall:x" }, text: "ok" }, ctx());
+    expect(r.args[1].wer).toBe("Rita Falk");
+    // L'un date la réponse, l'autre dit À QUI elle s'adresse : le banc n'a
+    // rien à dire sur ni l'un ni l'autre.
+    expect(r.args[1].am).toBeUndefined();
+    expect(r.args[1].bereich).toBeUndefined();
+    expect(r.args[2]).toBe("Rita Falk");
+  });
+
+  it("③ un geste sans son cas est INJOUABLE et le NOMME", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("faelleRepository.antworten", { text: "ok" }, ctx());
+    expect(r.unspielbar).toMatch(/fall/);
+    expect(r.unspielbar).toMatch(/^Einsatzsteuerung :/);
+  });
+});
+
+// ------------------------------------------------------------
 //  LA CLEF DU CAHIER N'EST PAS UN IDENTIFIANT DU MONDE (14.10.2026, suite)
 // ------------------------------------------------------------
 //  LES TÉMOINS DE LA FAMILLE 4 CI-DESSUS MONTENT UN MONDE FABRIQUÉ, où les

@@ -451,17 +451,36 @@ function exportModulDes(e) {
  *     qui daterait l'acte à la place de la maison.
  *  ② `von` suit le partage de la maison : ce que l'utilisateur saisit vient de
  *     l'eingabe, « qui fait ceci » vient de la SESSION quand le geste se tait. */
-function registerTor(nom, champs) {
+//  GÉNÉRALISÉE LE 14.10.2026 (famille 6) : le sujet du motif n'est plus cuit
+//  dedans, et le PARTAGE AVEC LA SESSION se déclare au lieu d'être un cas
+//  particulier de `von`. `sitzung` dit quel champ d'options la session remplit
+//  quand le geste se tait : "name" pour qui fait l'acte, "drole" pour son
+//  profil. Chez `dateien`, `drole` n'est pas un ornement : c'est le SEUL
+//  verrou de `baustelleArchivieren`, que la maison a mise hors garde
+//  volontairement (dateien/repository.js:662).
+//  `akteur: true` ajoute la TROISIÈME position que certaines portes portent
+//  (`faelleRepository.antworten(fall, { … }, akteur)`) : l'acteur suit le
+//  partage de la maison — celui que le geste nomme, sinon celui de la session.
+function registerTor(nom, champs, { sache = "Registre de documents",
+  sitzung = { von: "name" }, akteur = false } = {}) {
   return async (eingabe, ctx) => {
     const e = eingabe || {};
     if (!Object.prototype.hasOwnProperty.call(e, nom) || e[nom] == null)
-      return { unspielbar: `Registre de documents : le geste ne nomme aucun « ${nom} », que la porte exige en première position` };
+      return { unspielbar: `${sache} : le geste ne nomme aucun « ${nom} », que la porte exige en première position` };
     const opt = {};
     for (const k of champs) {
-      if (k === "von") { opt.von = e.von || (ctx.akteur && ctx.akteur.name) || null; continue; }
+      const source = sitzung[k];
+      if (source) {
+        const dSession = source === "drole" ? (ctx.akteur && ctx.akteur.drole) : (ctx.akteur && ctx.akteur.name);
+        opt[k] = e[k] || dSession || (source === "drole" ? "" : null);
+        continue;
+      }
       if (Object.prototype.hasOwnProperty.call(e, k)) opt[k] = e[k];
     }
-    return { args: [e[nom], opt], objekt: { [nom]: typeof e[nom] === "string" ? e[nom] : undefined },
+    const args = akteur
+      ? [e[nom], opt, e.akteur || (ctx.akteur && ctx.akteur.name) || null]
+      : [e[nom], opt];
+    return { args, objekt: { [nom]: typeof e[nom] === "string" ? e[nom] : undefined },
       aufgeloest: `le geste nomme son « ${nom} »` };
   };
 }
@@ -1202,6 +1221,40 @@ export const AUFRUFER = {
     return { args: [eintrag, bei], objekt: { monat: eintrag.monat, typ: eintrag.typ },
       aufgeloest: `pièce bâtie par la fabrique de l'app (lohnExportEintrag), comme l'écran la frappe : ${a.art} · ${modul || "sans module"} · ${eintrag.monat || "sans mois"}` };
   },
+  // ------------------------------------------------------------
+  //  LES FICHIERS D'UN CHANTIER (famille 6/14, 14.10.2026)
+  // ------------------------------------------------------------
+  //  2 portes, 18 lignes. MÊME RÈGLE QUE LE REGISTRE DE DOCUMENTS — le
+  //  premier argument sous son propre nom, puis un objet d'options que la
+  //  signature nomme — donc même fabrique, et c'est la preuve que la règle,
+  //  et non le module, fait la famille : ces deux portes-là vivent à trois
+  //  modules de distance de `registerRepository`.
+  //
+  //  `wer` ET `drole` VIENNENT DE LA SESSION quand le geste se tait, et ce
+  //  n'est pas un ornement : `darfDateien(drole)` est le SEUL verrou de
+  //  `baustelleArchivieren`, que la maison a mise HORS GARDE volontairement
+  //  (dateien/repository.js:662, la cascade de fermeture d'un chantier).
+  //  Le banc qui passait `drole: ""` ne pouvait éprouver aucun droit sur
+  //  elle ; il le passe désormais, et ce que la porte en fait la regarde.
+  "dateienRepository.baustelleArchivieren": registerTor("stuecke", ["wer", "grund", "drole", "am"],
+    { sache: "Dateien", sitzung: { wer: "name", drole: "drole" } }),
+  "dateienRepository.statusEntfernen": registerTor("dateiIds", ["wer", "grund", "drole"],
+    { sache: "Dateien", sitzung: { wer: "name", drole: "drole" } }),
+  // ------------------------------------------------------------
+  //  LA CONDUITE DES CHANTIERS (famille 7/14, 14.10.2026)
+  // ------------------------------------------------------------
+  //  2 portes, 10 lignes, et DEUX règles déjà outillées — aucune fabrique
+  //  neuve, la deuxième famille de suite dans ce cas :
+  //    A · `({ alt, neu }, akteur)`               — adresseGeaendert (:299)
+  //    D' · `(fall, { … }, akteur)`               — antworten (:149), la règle
+  //        du registre avec une TROISIÈME position pour l'acteur.
+  //  `wer` suit le partage de la maison : qui répond vient de la session
+  //  quand le geste se tait ; `am` et `bereich` restent au geste, parce que
+  //  l'un date la réponse et l'autre dit à QUI elle s'adresse — le banc n'a
+  //  rien à dire sur ni l'un ni l'autre.
+  "distanzRepository.adresseGeaendert": datenTor(["alt", "neu"], { sache: "Einsatzsteuerung" }),
+  "faelleRepository.antworten": registerTor("fall", ["bereich", "wer", "text", "am"],
+    { sache: "Einsatzsteuerung", sitzung: { wer: "name" }, akteur: true }),
   "bestaetigungRepository.antwort": antwort,
   "bestaetigungRepository.zuruecknehmen": zuruecknehmen,
   "durchfuehrungRepository.setzen": durchfuehrung,
