@@ -21,7 +21,8 @@
 //  que la cible nomme elle-même.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { ankerPruefen, ankerRegister, codeAnker } from "../../../scripts/v10/lauf4/code-anker.mjs";
@@ -173,5 +174,122 @@ describe("LAUF 4 · un prop rendu en ancre par le composant qui le reçoit", () 
     expect(ankerPruefen("nk.geste.schliessen").wie).toBe("prop");     // prop, preuve dans le même fichier
     expect(ankerPruefen("durchgefuehrt").wie).toBe("geste");
     expect(ankerPruefen("foto-verschieben-").vorschlag).toBeUndefined(); // data-testid interpolé
+  });
+});
+
+// ============================================================
+//  SEPTIÈME FAÇON : UNE TABLE GELÉE **RENDUE** (14.10.2026, K7, push 29).
+//
+//  LA FAUTE, et elle est écrite en toutes lettres au bas de code-anker.mjs :
+//  « soit l'ancre vient d'une table gelée dans un autre fichier que son rendu,
+//  ce que ce relevé ne lit pas ». Au push 18 cette ignorance était une mesure
+//  de prudence : suivre les imports aurait admis `REF_TABELLEN`, dont les
+//  `anker` nomment des FICHES et que personne ne rend — onze faux positifs
+//  pour une vraie ancre.
+//
+//  CE QUI A CHANGÉ : la règle du prop (push 26) donne la frontière qui
+//  manquait. Un prop ne compte que si LE COMPOSANT AUQUEL IL EST PASSÉ le
+//  rend ; une table ne comptera que si UN RENDU DE L'ARBRE la consomme dans
+//  un `data-anker=`/`data-testid=`/`data-geste=`. Ce n'est pas l'import qui
+//  fait l'ancre, c'est le rendu. `REF_TABELLEN` reste dehors — elle n'est
+//  lue que par `refTabelleInfo`, jamais par une balise — et c'est le banc
+//  ⑮ qui le tient, avec `teamleiter-ln-anfordern` et
+//  `verwaltung-kosten-erfassen`, ses deux ancres qu'aucune balise ne porte.
+//
+//  CE QUE ÇA RÉPARE : `D4_ANKER` (src/modules/koordination/sichten.js:70-75,
+//  rendue par `data-anker={D4_ANKER.digest}` dans GfCockpit.jsx:494 et
+//  TeamleiterBereich.jsx:443) et `BEFEHLE` (src/modules/todo/aufgabe.js:391-396,
+//  rendue par `data-anker={b.anker}` dans AufgabePanel.jsx:255) sont de VRAIES
+//  ancres du DOM que ce relevé déclarait « vocabulaire des fiches ». Un geste
+//  qui les cite était poussé sous `rezept.ankerVorschlag` : jouable, déclaré
+//  injouable — le sens dangereux, le même qu'aux six façons précédentes.
+// ============================================================
+describe("LAUF 4 · une table gelée que l'arbre REND est une ancre", () => {
+  it("⑬ `BEFEHLE`, itérée par AufgabePanel, pose ses six ancres", () => {
+    const C = codeAnker();
+    for (const n of ["aufgabe-panel-zuweisen", "aufgabe-panel-starten", "aufgabe-panel-blockieren",
+      "aufgabe-panel-erledigen", "aufgabe-panel-zurueckgeben", "aufgabe-panel-pruefen"]) {
+      expect(C.has(n), `« ${n} » est posé par BEFEHLE et rendu par AufgabePanel.jsx:255`).toBe(true);
+      expect(ankerPruefen(n).wie).toBe("tabelle");
+    }
+    // la source citée est la LIGNE DE LA TABLE : c'est là que la chaîne est
+    // écrite, et c'est elle qu'un lecteur grep.
+    expect(ankerPruefen("aufgabe-panel-pruefen").quelle).toMatch(/^src\/modules\/todo\/aufgabe\.js:\d+$/);
+  });
+
+  it("⑭ `D4_ANKER`, lue membre à membre, pose ses cinq ancres", () => {
+    const C = codeAnker();
+    for (const n of ["teamleiter-koord-cockpit", "chefin-digest", "chefin-kacheln",
+      "teamleiter-ueberwachung-abteilungen", "teamleiter-ueberwachung-zugewiesen"]) {
+      expect(C.has(n), `« ${n} » est posé par D4_ANKER et rendu par GfCockpit/TeamleiterBereich`).toBe(true);
+    }
+    expect(ankerPruefen("chefin-digest").quelle).toMatch(/^src\/modules\/koordination\/sichten\.js:\d+$/);
+  });
+
+  it("⑮ la frontière tient : une table gelée que PERSONNE ne rend reste dehors", () => {
+    // `REF_TABELLEN` (aufgabe.js:102-120) n'est lue que par `refTabelleInfo` ;
+    // aucune balise ne la consomme. Ses deux ancres qui ne sont posées nulle
+    // part ailleurs doivent rester hors du relevé.
+    const C = codeAnker();
+    for (const n of ["teamleiter-ln-anfordern", "verwaltung-kosten-erfassen"]) {
+      expect(C.has(n), `« ${n} » ne vient que de REF_TABELLEN, que rien ne rend`).toBe(false);
+    }
+  });
+
+  it("⑯ sur un arbre fabriqué : la table seule ne suffit pas, le rendu décide", () => {
+    const tmp = mkdtempSync(join(tmpdir(), "lauf4-tabelle-"));
+    try {
+      writeFileSync(join(tmp, "table.js"), [
+        'export const GERENDERT = Object.freeze({ eins: "banc-tabelle-gerendert" });',
+        'export const STUMM = Object.freeze({ eins: "banc-tabelle-stumm" });',
+        "",
+      ].join("\n"));
+      // aucun rendu : ni l'une ni l'autre n'entre
+      let C = codeAnker(tmp);
+      expect(C.has("banc-tabelle-gerendert")).toBe(false);
+      expect(C.has("banc-tabelle-stumm")).toBe(false);
+      // on ajoute le rendu de la SEULE première : elle entre, l'autre non
+      writeFileSync(join(tmp, "Vue.jsx"), [
+        'import { GERENDERT, STUMM } from "./table.js";',
+        "export function Vue() {",
+        "  return <div data-anker={GERENDERT.eins}>{STUMM.eins}</div>;",
+        "}",
+        "",
+      ].join("\n"));
+      C = codeAnker(tmp);
+      expect(C.has("banc-tabelle-gerendert"), "consommée par un data-anker").toBe(true);
+      expect(C.has("banc-tabelle-stumm"), "importée, lue, JAMAIS rendue en ancre").toBe(false);
+    } finally { rmSync(tmp, { recursive: true, force: true }); }
+  });
+
+  it("⑰ un gabarit dont CHAQUE trou se résout rend une ancre connue au caractère près", () => {
+    // `data-anker={`${D4_ANKER.digest}-zuerst`}` (GfCockpit.jsx:506) : la
+    // chaîne n'existe littéralement nulle part, et le DOM la porte entière.
+    // La source citée est alors le LIEU DU RENDU — il n'y a rien d'autre à
+    // montrer à qui la cherche.
+    const C = codeAnker();
+    for (const [n, datei] of [
+      ["chefin-digest-zuerst", "src/modules/koordination/components/GfCockpit.jsx"],
+      ["chefin-digest-ausserhalb", "src/modules/koordination/components/GfCockpit.jsx"],
+      ["teamleiter-koord-cockpit-alle", "src/modules/koordination/components/TeamleiterBereich.jsx"],
+    ]) {
+      expect(C.has(n), n).toBe(true);
+      expect(C.get(n).split(":")[0]).toBe(datei);
+      const [d, z] = C.get(n).split(":");
+      expect(readFileSync(join(RACINE, d), "utf8").split("\n")[Number(z) - 1]).toMatch(/data-anker=\{`/);
+    }
+    // et un trou qui NE se résout pas ne rend rien : `${i}`, `${anker}`,
+    // `${v.schluessel}` sont partout, et aucune moitié de nom n'entre.
+    for (const faux of ["plan-praesenz-", "w4-filter-", "nwahl-"]) expect(C.has(faux), faux).toBe(false);
+  });
+
+  it("⑱ les six façons précédentes sont intactes", () => {
+    expect(ankerPruefen("akte.schirm").wie).toBeUndefined();          // attribut littéral
+    expect(ankerPruefen("tutorial.kapitel-hier").wie).toBe("ausdruck");
+    expect(ankerPruefen("nk.geste.schliessen").wie).toBe("prop");     // prop, preuve dans le même fichier
+    expect(ankerPruefen("kasten-adresse").wie).toBe("prop");          // prop rendu par le composant reçu
+    expect(ankerPruefen("durchgefuehrt").wie).toBe("geste");
+    expect(ankerPruefen("foto-verschieben-").vorschlag).toBeUndefined(); // data-testid interpolé
+    expect(ankerPruefen("lohn-monat").wie).toBe("klasse");            // cible signée du LAUF 3
   });
 });

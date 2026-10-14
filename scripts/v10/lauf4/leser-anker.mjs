@@ -302,9 +302,13 @@ export function dossier(lots = LOTS_K7) {
  * ancre SUR L'ARBRE D'AUJOURD'HUI, par l'un des trois chemins, dans cet ordre :
  *   ① le relevé du code (les trois façons de code-anker.mjs) ;
  *   ② la notation d'une cible spéciale (`classe .X`, `attribut [data-x]`) ;
- *   ③ une preuve EXPLICITE `fichier:ligne`, dont la ligne doit contenir le nom
- *      en toutes lettres — c'est le seul chemin pour une table gelée rendue
- *      ailleurs (`D4_ANKER`, `BEFEHLE`), que le relevé ne lit pas à dessein.
+ *   ③ une preuve SIGNÉE en deux moitiés, `preuve` (la ligne de la table, qui
+ *      porte le nom) et `preuveRendu` (la ligne qui le rend, qui ne le porte
+ *      pas). Depuis le push 29 `code-anker.mjs` lit lui-même les tables gelées
+ *      RENDUES, donc ce chemin n'est plus le SEUL pour `D4_ANKER` et
+ *      `BEFEHLE` — raison de plus pour le rejouer : il se vérifie AVANT les
+ *      deux autres, et ce qu'il trouve vaut quoi qu'en dise le relevé. Une
+ *      preuve signée qu'on ne rejoue plus pourrit en silence.
  * Une preuve qui ne se rejoue pas sort 1 : la table se périme toute seule
  * plutôt que de rester signée sur un arbre qui a bougé.
  */
@@ -312,6 +316,41 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
   const d = dossier(lots);
   const fehler = [], abweichungen = [], zeilen = [];
   const noms = new Set(d.out.map((x) => x.nom));
+  /** La preuve SIGNÉE en deux moitiés d'une table gelée, rejouée sur l'arbre du
+   *  jour : `preuve` est la ligne de la TABLE et doit porter le nom en toutes
+   *  lettres ; `preuveRendu` est la ligne qui le REND et ne le porte justement
+   *  pas — c'est toute la raison pour laquelle le relevé littéral ne la voyait
+   *  pas, et on exige donc d'elle qu'elle soit bien un rendu d'ancre
+   *  (`data-anker=`). Exiger le nom aux deux endroits refuserait la seule forme
+   *  que cette preuve peut prendre.
+   *  RÉGRESSION ET DÉRIVE, la distinction que le push 5 de K7 a posée dans
+   *  torort.mjs : l'écrivain n'est plus dans le fichier -> ça rougit ; il y est,
+   *  à une autre ligne -> c'est nommé avec sa correction et ça ne rougit pas.
+   *  Une table de propositions qui rougirait au premier commit qui déplace dix
+   *  lignes ne serait jamais signée.
+   *  Rend `{ ort, rendu }`, ou `null` après avoir dit la faute. */
+  function preuvePaar(nom, e, a) {
+    if (!e.preuveRendu) { fehler.push(`${nom} : une preuve de table gelée sans son lieu de rendu (preuveRendu)`); return null; }
+    const neuOrt = (ort, test) => {
+      const i = String(ort).lastIndexOf(":");
+      const datei = String(ort).slice(0, i);
+      try {
+        const Z = readFileSync(join(RACINE, datei), "utf8").split("\n");
+        const zl = Number(String(ort).slice(i + 1));
+        if (test(Z[zl - 1] || "")) return { ort, derive: null };
+        const j = Z.findIndex(test);
+        return j < 0 ? { ort: null, derive: null } : { ort: `${datei}:${j + 1}`, derive: `${ort} -> ${datei}:${j + 1}` };
+      } catch { return { ort: null, derive: null }; }
+    };
+    const T = neuOrt(e.preuve, (l) => l.includes(a));
+    if (!T.ort) { fehler.push(`${nom} : RÉGRESSION — « ${a} » n'est plus dans ${String(e.preuve).split(":")[0]}`); return null; }
+    const Rd = neuOrt(e.preuveRendu, (l) => /data-anker=/.test(l));
+    if (!Rd.ort) { fehler.push(`${nom} : RÉGRESSION — ${String(e.preuveRendu).split(":")[0]} ne rend plus aucune ancre`); return null; }
+    if (T.derive) abweichungen.push(`${nom} : dérive de la table, ${T.derive}`);
+    if (Rd.derive) abweichungen.push(`${nom} : dérive du rendu, ${Rd.derive}`);
+    return { ort: T.ort, rendu: Rd.ort };
+  }
+
   // UNE DÉCISION QUI QUITTE LE TAS N'EST PAS UNE FAUTE : C'EST LE PORT.
   //  Quand un « resolu » est porté dans le Drehbuch, son nom de fiche cesse
   //  d'être cité et le tas maigrit — c'est le but. Ce qui serait suspect, c'est
@@ -320,7 +359,16 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
   const portees = [];
   for (const n of Object.keys(entscheidungen)) {
     if (noms.has(n)) continue;
-    if (entscheidungen[n].proposition === "resolu") portees.push(n);
+    if (entscheidungen[n].proposition === "resolu") {
+      portees.push(n);
+      // UNE DÉCISION SORTIE DU TAS RESTE SIGNÉE, ET SA PREUVE SE REJOUE.
+      //  Sinon la table garde des `fichier:ligne` que plus personne ne vérifie
+      //  — le jour où l'on y revient (un port à refaire, une relecture), elle
+      //  cite un arbre d'il y a dix trains. Ce qui a quitté le TAS n'a pas
+      //  quitté la TABLE.
+      const ep = entscheidungen[n];
+      if (ep.preuve) for (const a of ep.anker || []) preuvePaar(n, ep, a);
+    }
     else {
       // UN « À POSER » QUI QUITTE LE TAS A DEUX CAUSES, et le motif doit dire
       //  laquelle, sinon on cherche du mauvais côté. Si le nom se résout
@@ -338,49 +386,25 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
     if (e.proposition === "resolu") {
       const preuves = [];
       for (const a of e.anker || []) {
+        // UNE PREUVE SIGNÉE SE REJOUE TOUJOURS, MÊME QUAND LE RELEVÉ SUFFIT.
+        //  14.10.2026 (push 29) : depuis que `code-anker.mjs` lit les tables
+        //  gelées RENDUES, les six noms de `D4_ANKER` et `BEFEHLE` passent par
+        //  le chemin ① — et la preuve en deux moitiés que la table porte sous
+        //  `preuve`/`preuveRendu` n'était plus rejouée du tout. Une preuve
+        //  signée qu'on ne rejoue plus POURRIT EN SILENCE : la ligne bouge, la
+        //  table continue de citer l'ancienne, et personne ne l'apprend. Elle
+        //  se vérifie donc AVANT les deux autres chemins, et ce qu'elle trouve
+        //  (régression, dérive) vaut quoi qu'en dise le relevé.
+        const paar = e.preuve ? preuvePaar(x.nom, e, a) : null;
+        if (e.preuve && !paar) continue;                 // la faute est déjà dite
         const r = ankerPruefen(a);
-        if (!r.vorschlag) { preuves.push({ anker: a, quelle: r.quelle, wie: r.wie || "attribut", par: "relevé" }); continue; }
-        const sz = sonderZiel(a);
-        if (sz) { preuves.push({ anker: a, quelle: sz.ort, wie: sz.wie, par: "notation" }); continue; }
-        if (e.preuve) {
-          // UNE TABLE GELÉE SE PROUVE EN DEUX MOITIÉS, et une seule porte le nom
-          // en toutes lettres. `preuve` est la ligne de la TABLE : elle doit
-          // contenir le nom. `preuveRendu` est la ligne qui le REND, et elle ne
-          // porte justement pas le nom — c'est toute la raison pour laquelle le
-          // relevé ne la voit pas ; on exige donc d'elle qu'elle soit bien un
-          // rendu d'ancre (`data-anker=`). Exiger le nom aux deux endroits
-          // refuserait la seule forme que cette preuve peut prendre.
-          const ligne = (ort) => {
-            const i = String(ort).lastIndexOf(":");
-            try { return readFileSync(join(RACINE, String(ort).slice(0, i)), "utf8").split("\n")[Number(String(ort).slice(i + 1)) - 1] || ""; }
-            catch { return null; }
-          };
-          // RÉGRESSION ET DÉRIVE, la distinction que le push 5 de K7 a posée
-          // dans torort.mjs : l'écrivain n'est plus dans le fichier -> ça rougit ;
-          // il y est, à une autre ligne -> c'est nommé avec sa correction et ça
-          // ne rougit pas. Une table de propositions qui rougirait au premier
-          // commit qui déplace dix lignes ne serait jamais signée.
-          if (!e.preuveRendu) { fehler.push(`${x.nom} : une preuve de table gelée sans son lieu de rendu (preuveRendu)`); continue; }
-          const neuOrt = (ort, test) => {
-            const i = String(ort).lastIndexOf(":");
-            const datei = String(ort).slice(0, i);
-            try {
-              const Z = readFileSync(join(RACINE, datei), "utf8").split("\n");
-              const zl = Number(String(ort).slice(i + 1));
-              if (test(Z[zl - 1] || "")) return { ort, derive: null };
-              const j = Z.findIndex(test);
-              return j < 0 ? { ort: null, derive: null } : { ort: `${datei}:${j + 1}`, derive: `${ort} -> ${datei}:${j + 1}` };
-            } catch { return { ort: null, derive: null }; }
-          };
-          const T = neuOrt(e.preuve, (l) => l.includes(a));
-          if (!T.ort) { fehler.push(`${x.nom} : RÉGRESSION — « ${a} » n'est plus dans ${String(e.preuve).split(":")[0]}`); continue; }
-          const Rd = neuOrt(e.preuveRendu, (l) => /data-anker=/.test(l));
-          if (!Rd.ort) { fehler.push(`${x.nom} : RÉGRESSION — ${String(e.preuveRendu).split(":")[0]} ne rend plus aucune ancre`); continue; }
-          if (T.derive) abweichungen.push(`${x.nom} : dérive de la table, ${T.derive}`);
-          if (Rd.derive) abweichungen.push(`${x.nom} : dérive du rendu, ${Rd.derive}`);
-          preuves.push({ anker: a, quelle: T.ort, rendu: Rd.ort, wie: "table-gelée", par: "preuve explicite (table + rendu)" });
+        if (!r.vorschlag) {
+          preuves.push({ anker: a, quelle: r.quelle, wie: r.wie || "attribut", ...(paar ? { rendu: paar.rendu, par: "relevé + preuve signée (table + rendu)" } : { par: "relevé" }) });
           continue;
         }
+        const sz = sonderZiel(a);
+        if (sz) { preuves.push({ anker: a, quelle: sz.ort, wie: sz.wie, par: "notation" }); continue; }
+        if (paar) { preuves.push({ anker: a, quelle: paar.ort, rendu: paar.rendu, wie: "table-gelée", par: "preuve signée (table + rendu)" }); continue; }
         fehler.push(`${x.nom} : « ${a} » ne se prouve par aucun des trois chemins`);
       }
       zeile.preuveVerifiee = preuves;

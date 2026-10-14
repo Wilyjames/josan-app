@@ -80,6 +80,190 @@ const RE_RENDERT_IRGENDEIN_PROP = /(?:data-anker=\{\s*|"data-anker":\s*)([A-Za-z
 const RE_PROP_ALLGEMEIN = /\b([A-Za-z_$][\w$]*)=\{?"([^"]+)"\}?/g;
 const UEBERSPRINGEN = new Set(["node_modules", "__tests__", "__snapshots__"]);
 
+// 14.10.2026 — SEPTIÈME FAÇON : UNE TABLE GELÉE **RENDUE** (push 29).
+//  Le motif de refus du bas de ce fichier disait l'ignorance en toutes lettres
+//  — « soit l'ancre vient d'une table gelée dans un autre fichier que son
+//  rendu, ce que ce relevé ne lit pas ». Au push 18 cette ignorance était une
+//  mesure : suivre les IMPORTS aurait admis `REF_TABELLEN` (aufgabe.js:102),
+//  dont les `anker` nomment des fiches et que personne ne rend — onze faux
+//  positifs pour une vraie ancre.
+//  LA RÈGLE EST CELLE DU PROP, ET ELLE DONNE LA FRONTIÈRE QUI MANQUAIT : ce
+//  n'est pas l'import qui fait l'ancre, c'est LE RENDU. Une table ne compte
+//  que si une balise de l'arbre consomme sa valeur dans un
+//  `data-anker`/`data-testid`/`data-geste`, et la preuve est lue dans le
+//  fichier qui rend :
+//    · `data-anker={D4_ANKER.digest}` (GfCockpit.jsx:494) — accès membre ;
+//    · `BEFEHLE.map((b) => … data-anker={b.anker})` (AufgabePanel.jsx:242 et
+//      :255) — itération, et la colonne entière entre.
+//  `REF_TABELLEN` reste dehors : elle n'est lue que par `refTabelleInfo`,
+//  jamais par une balise. La frontière du push 18 ne tombe pas, elle se
+//  déplace du mot « import » au mot « rendu », et c'est le banc ⑯ qui la tient
+//  sur un arbre fabriqué : deux tables importées côte à côte, une seule rendue.
+const RE_TABELLE = /(?:export\s+)?const\s+([A-Za-z_$][\w$]*)\s*=\s*Object\.freeze\s*\(/g;
+const RE_TABELLEN_EINTRAG = /([A-Za-z_$][\w$]*)\s*:\s*"([^"\\]*)"/g;
+const RE_IMPORT_BLOCK = /import\s*(?:[A-Za-z_$][\w$]*\s*,\s*)?\{([^}]*)\}\s*from/g;
+const RE_MAP_PARAM = /\b([A-Za-z_$][\w$]*)\s*\.\s*map\s*\(\s*\(?\s*([A-Za-z_$][\w$]*)/g;
+const RE_ANKER_ATTRIBUT = /data-(?:anker|testid|geste)=\{/g;
+const RE_GLIED = /^([A-Za-z_$][\w$]*)\s*\.\s*([A-Za-z_$][\w$]*)$/;
+
+/** Le même texte, commentaires blanchis (longueur conservée). Les apostrophes
+ *  des commentaires français ouvriraient sinon une chaîne qui ne se ferme
+ *  jamais, et tout le comptage de profondeur partirait de travers. */
+function ohneKommentare(text) {
+  if (!text.includes("//") && !text.includes("/*")) return text;
+  // PAR TRANCHES, JAMAIS CARACTÈRE PAR CARACTÈRE. La première écriture faisait
+  // `text.split("")` : 1,6 million de chaînes d'un caractère pour le seul
+  // `src/legacy/App.jsx`, et le relevé passait de 1,0 s à 4,6 s — assez pour
+  // faire expirer un banc de 20 s qui passait. Un instrument qui ralentit la
+  // chaîne de quatre fois pour seize noms est une faute, même quand il a raison.
+  let out = "";
+  let debut = 0;
+  let i = 0;
+  let str = null;
+  while (i < text.length) {
+    const c = text[i];
+    if (str) {
+      if (c === "\\") { i += 2; continue; }
+      if (c === str) str = null;
+      i++; continue;
+    }
+    if (c === '"' || c === "'" || c === "`") { str = c; i++; continue; }
+    if (c === "/" && (text[i + 1] === "/" || text[i + 1] === "*")) {
+      let ende;
+      if (text[i + 1] === "*") { const j = text.indexOf("*/", i + 2); ende = j < 0 ? text.length : j + 2; }
+      else { const j = text.indexOf("\n", i + 2); ende = j < 0 ? text.length : j; }
+      out += text.slice(debut, i);
+      // blanchi, SAUTS DE LIGNE CONSERVÉS : les numéros de ligne du relevé sont
+      // comptés sur ce texte, et une ligne perdue déplacerait chaque preuve.
+      out += text.slice(i, ende).replace(/[^\n]/g, " ");
+      i = ende; debut = ende; continue;
+    }
+    i++;
+  }
+  return out + text.slice(debut);
+}
+
+/** Le contenu du groupe ouvert en `start`, parenthèses, accolades et crochets
+ *  équilibrés, chaînes et gabarits compris (`${…}` rouvre du code). */
+function balanciert(text, start) {
+  const stapel = [];
+  for (let i = start; i < text.length; i++) {
+    const c = text[i];
+    const oben = stapel[stapel.length - 1];
+    if (oben === '"' || oben === "'") { if (c === "\\") i++; else if (c === oben) stapel.pop(); continue; }
+    if (oben === "`") {
+      if (c === "\\") { i++; continue; }
+      if (c === "`") { stapel.pop(); continue; }
+      if (c === "$" && text[i + 1] === "{") { stapel.push("{"); i++; }
+      continue;
+    }
+    if (c === '"' || c === "'" || c === "`") { stapel.push(c); continue; }
+    if (c === "(" || c === "{" || c === "[") { stapel.push(c); continue; }
+    if (c === ")" || c === "}" || c === "]") { stapel.pop(); if (!stapel.length) return text.slice(start + 1, i); }
+  }
+  return null;
+}
+
+/** Profondeur en accolades/crochets à chaque caractère (hors chaînes). */
+function tiefen(s) {
+  const t = new Int16Array(s.length);
+  let tiefe = 0;
+  let str = null;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (str) {
+      if (c === "\\") { t[i] = tiefe; t[i + 1] = tiefe; i++; continue; }
+      if (c === str) str = null;
+      t[i] = tiefe; continue;
+    }
+    if (c === '"' || c === "'" || c === "`") { str = c; t[i] = tiefe; continue; }
+    if (c === "{" || c === "[") { tiefe++; t[i] = tiefe; continue; }
+    if (c === "}" || c === "]") { t[i] = tiefe; tiefe--; continue; }
+    t[i] = tiefe;
+  }
+  return t;
+}
+
+/** Les tables gelées d'un fichier : `felder` pour l'accès membre
+ *  (`TABLE.cle`), `spalten` pour l'itération (`TABLE.map((v) => v.champ)`). */
+function tabellenLesen(roh, kurz) {
+  const text = ohneKommentare(roh);
+  const zeilenAnfang = [0];
+  for (let i = 0; i < text.length; i++) if (text[i] === "\n") zeilenAnfang.push(i + 1);
+  const zeileVon = (off) => {
+    let lo = 0, hi = zeilenAnfang.length - 1;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (zeilenAnfang[mid] <= off) lo = mid; else hi = mid - 1; }
+    return lo + 1;
+  };
+  const tabellen = new Map();
+  RE_TABELLE.lastIndex = 0;
+  let m;
+  while ((m = RE_TABELLE.exec(text))) {
+    const klammer = text.indexOf("(", m.index + m[0].length - 1);
+    const koerper = balanciert(text, klammer);
+    if (koerper == null) continue;
+    const ab = klammer + 1;
+    const t = tiefen(koerper);
+    const felder = new Map();
+    const spalten = new Map();
+    RE_TABELLEN_EINTRAG.lastIndex = 0;
+    let e;
+    while ((e = RE_TABELLEN_EINTRAG.exec(koerper))) {
+      const ort = `${kurz}:${zeileVon(ab + e.index)}`;
+      const tiefe = t[e.index];
+      if (tiefe === 1 && !felder.has(e[1])) felder.set(e[1], { wert: e[2], ort });
+      else if (tiefe === 2) {
+        if (!spalten.has(e[1])) spalten.set(e[1], []);
+        spalten.get(e[1]).push({ wert: e[2], ort });
+      }
+    }
+    if (felder.size || spalten.size) tabellen.set(m[1], { felder, spalten });
+  }
+  return tabellen;
+}
+
+/** Ce qu'une expression d'attribut VAUT, si et seulement si tout s'y résout
+ *  sur les tables visibles de ce fichier. Rend `[{ wert, ort }]` — `ort` nul
+ *  veut dire « la chaîne n'existe nulle part littéralement : c'est le lieu du
+ *  rendu qu'il faut citer ». */
+function ausdruckUeberTabellen(ausdruck, sichtbar, mapParam) {
+  const a = String(ausdruck).trim();
+  const glied = (x) => {
+    const g = RE_GLIED.exec(String(x).trim());
+    if (!g) return null;
+    const tab = sichtbar.get(g[1]);
+    if (tab) { const f = tab.felder.get(g[2]); return f ? [f] : null; }
+    const quellen = mapParam.get(g[1]);
+    if (!quellen) return null;
+    const raus = [];
+    for (const nom of quellen) {
+      const sp = sichtbar.get(nom);
+      if (sp) for (const v of (sp.spalten.get(g[2]) || [])) raus.push(v);
+    }
+    return raus.length ? raus : null;
+  };
+  const direkt = glied(a);
+  if (direkt) return direkt;
+  // un gabarit dont CHAQUE trou se résout : la chaîne rendue est alors connue
+  // au caractère près (`${D4_ANKER.digest}-zuerst`).
+  if (!(a.startsWith("`") && a.endsWith("`") && a.length > 1)) return [];
+  const inhalt = a.slice(1, -1);
+  let out = "";
+  let i = 0;
+  while (i < inhalt.length) {
+    const j = inhalt.indexOf("${", i);
+    if (j < 0) { out += inhalt.slice(i); break; }
+    out += inhalt.slice(i, j);
+    const loch = balanciert(inhalt, j + 1);
+    if (loch == null) return [];
+    const g = glied(loch);
+    if (!g || g.length !== 1) return [];      // un trou pluriel n'est pas une chaîne
+    out += g[0].wert;
+    i = j + 3 + loch.length;   // `${` + le trou + `}`
+  }
+  return out ? [{ wert: out, ort: null }] : [];
+}
+
 let RELEVE = null;
 let HERKUNFT = null;
 
@@ -99,7 +283,10 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
   // L'attribut littéral gagne, puis l'expression, puis le prop, puis `data-geste`
   // : un attribut se grep, un `data-geste` ne se trouve qu'en sachant que l'app
   // le pose. La façon la plus sûre nomme la provenance.
-  const RANG = { attribut: 0, ausdruck: 1, prop: 2, geste: 3 };
+  // La table gelée vient en dernier : les quatre premières façons nomment LA
+  // LIGNE DU RENDU, la table nomme une DÉFINITION. Quand une ancre se pose des
+  // deux côtés, c'est le rendu qu'un lecteur doit voir.
+  const RANG = { attribut: 0, ausdruck: 1, prop: 2, geste: 3, tabelle: 4 };
   const setze = (name, ort, wie) => {
     if (treffer.has(name) && RANG[herkunft.get(name)] <= RANG[wie]) return;
     treffer.set(name, ort);
@@ -109,12 +296,28 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
   //    COMPOSANTS qui le transforment en `data-anker`. C'est la preuve que le
   //    second passage exigera avant d'accepter un prop.
   const rendertProp = new Map();            // nom de prop -> Set de noms de composant
+  const tabellen = new Map();               // nom de table gelée -> { felder, spalten }
   const sammle = (d) => {
     for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       const p = join(d, e.name);
       if (e.isDirectory()) { if (!UEBERSPRINGEN.has(e.name)) sammle(p); continue; }
       if (!/\.(jsx?|tsx?)$/.test(e.name)) continue;
       const text = readFileSync(p, "utf8");
+      const kurz0 = (p.startsWith(RACINE) ? p.slice(RACINE.length + 1) : p).split("\\").join("/");
+      // UN TRI PAR UN `includes` AVANT LE LEXEUR. `ohneKommentare` et `tiefen`
+      // lisent caractère par caractère ; les passer sur tout `src` coûtait
+      // 3,6 s au relevé (1,0 -> 4,6), assez pour faire expirer un banc de 20 s
+      // qui passait. Un fichier sans `Object.freeze(` ne porte aucune table :
+      // il n'a pas à être lexé.
+      for (const [nom, tab] of (text.includes("Object.freeze(") ? tabellenLesen(text, kurz0) : [])) {
+        if (!tabellen.has(nom)) { tabellen.set(nom, tab); continue; }
+        // deux fichiers qui gèlent le MÊME nom : on garde la première lecture
+        // et on complète, jamais on n'écrase — une valeur déjà lue reste la
+        // sienne, et la table la plus complète sert la résolution.
+        const a = tabellen.get(nom);
+        for (const [k, v] of tab.felder) if (!a.felder.has(k)) a.felder.set(k, v);
+        for (const [k, v] of tab.spalten) if (!a.spalten.has(k)) a.spalten.set(k, v); else a.spalten.get(k).push(...v);
+      }
       RE_RENDERT_IRGENDEIN_PROP.lastIndex = 0;
       let m;
       const namen = new Set([e.name.replace(/\.(jsx?|tsx?)$/, "")]);
@@ -143,6 +346,46 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
       // hérite celui de la machine ; un train régénéré sous Windows écrivait des
       // antislash que le même banc, relu sous Linux, refusait de retrouver).
       const kurz = (p.startsWith(RACINE) ? p.slice(RACINE.length + 1) : p).split("\\").join("/");
+      // ⑦ les tables gelées que CE fichier rend. La visibilité d'abord : seule
+      //    une table qu'il définit ou qu'il importe peut se résoudre ici.
+      // MÊME TRI ICI, ET IL EST PLUS SERRÉ : il faut à la fois un attribut
+      // d'ancre en EXPRESSION et le NOM d'une table connue. Sans les deux,
+      // aucune résolution n'est possible et le lexeur ne sert à rien.
+      if (tabellen.size && RE_ANKER_ATTRIBUT.test(text) && [...tabellen.keys()].some((n) => text.includes(n))) {
+        RE_ANKER_ATTRIBUT.lastIndex = 0;
+        const rein = ohneKommentare(text);
+        const sichtbar = new Map();
+        const nimm = (nom) => { if (tabellen.has(nom) && !sichtbar.has(nom)) sichtbar.set(nom, tabellen.get(nom)); };
+        RE_IMPORT_BLOCK.lastIndex = 0;
+        let im;
+        while ((im = RE_IMPORT_BLOCK.exec(rein)))
+          for (const st of im[1].split(",")) nimm(st.trim().split(/\s+as\s+/).pop().trim());
+        RE_TABELLE.lastIndex = 0;
+        let td;
+        while ((td = RE_TABELLE.exec(rein))) nimm(td[1]);
+        if (sichtbar.size) {
+          const mapParam = new Map();
+          RE_MAP_PARAM.lastIndex = 0;
+          let mp;
+          while ((mp = RE_MAP_PARAM.exec(rein))) {
+            if (!sichtbar.has(mp[1])) continue;
+            if (!mapParam.has(mp[2])) mapParam.set(mp[2], new Set());
+            mapParam.get(mp[2]).add(mp[1]);
+          }
+          const anfang = [0];
+          for (let k = 0; k < rein.length; k++) if (rein[k] === "\n") anfang.push(k + 1);
+          const zeileVon = (off) => { let lo = 0, hi = anfang.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (anfang[mid] <= off) lo = mid; else hi = mid - 1; } return lo + 1; };
+          RE_ANKER_ATTRIBUT.lastIndex = 0;
+          let at;
+          while ((at = RE_ANKER_ATTRIBUT.exec(rein))) {
+            const start = at.index + at[0].length - 1;
+            const ausdruck = balanciert(rein, start);
+            if (ausdruck == null) continue;
+            const hier = `${kurz}:${zeileVon(start)}`;
+            for (const v of ausdruckUeberTabellen(ausdruck, sichtbar, mapParam)) setze(v.wert, v.ort || hier, "tabelle");
+          }
+        }
+      }
       for (let i = 0; i < zeilen.length; i++) {
         const ort = `${kurz}:${i + 1}`;
         RE.lastIndex = 0;
@@ -283,15 +526,19 @@ export function ankerPruefen(name, { code = null, register = null } = {}) {
   }
   // CE QU'IL NE SAIT PAS, IL NE LE DÉCLARE PAS. L'ancien motif concluait « c'est
   // le vocabulaire des fiches » : une conclusion que le relevé ne porte pas.
-  // Mesure du 13.10 : une QUATRIÈME façon de poser une ancre existe, une table
-  // gelée dans un AUTRE fichier que le rendu (`BEFEHLE`, src/modules/todo/
-  // aufgabe.js:391-396, rendue par `data-anker={b.anker}` dans src/modules/todo/
-  // components/AufgabePanel.jsx:255) : `aufgabe-panel-pruefen` est une vraie
-  // ancre que ce relevé ne voit pas. Elle n'est pas lue ici À DESSEIN : suivre
-  // les imports admettrait du même coup `REF_TABELLEN` (le même fichier,
-  // :102-120), dont les `anker` nomment les FICHES et non le DOM — onze faux
-  // positifs pour une vraie ancre. La preuve locale est donc la frontière, et
-  // le motif dit l'ignorance au lieu de la combler.
+  // La table gelée rendue, qu'il disait ne pas lire, est LUE depuis le push 29
+  // (`BEFEHLE`, src/modules/todo/aufgabe.js:391-396, rendue par
+  // `data-anker={b.anker}` dans AufgabePanel.jsx:255 ; `D4_ANKER`,
+  // sichten.js:70-74, rendue par `data-anker={D4_ANKER.digest}` dans
+  // GfCockpit.jsx:494). Ce n'est pas l'import qui l'a ouverte — suivre les
+  // imports admettrait `REF_TABELLEN` (le même fichier, :102-120), dont les
+  // `anker` nomment les FICHES et non le DOM — c'est LE RENDU : une table ne
+  // compte que si une balise de l'arbre consomme sa valeur dans l'attribut.
+  // CE QUI RESTE IGNORÉ, et le motif le dit au lieu de le combler : une ancre
+  // qui traverse une FONCTION avant d'atteindre la balise — une table lue par
+  // un helper (`ENTSCHEIDUNG_ANKER[r.regel]` rendu en ligne calculée ailleurs),
+  // une valeur que seul l'exécution connaîtrait. Ce relevé lit du texte, pas
+  // un programme ; là où il faudrait exécuter, il se tait.
   return {
     vorschlag: [n],
     // LE MOTIF NE PORTE PLUS LA TAILLE DU RELEVÉ, et c'est une réparation à
@@ -304,6 +551,6 @@ export function ankerPruefen(name, { code = null, register = null } = {}) {
     //  l'INSTRUMENT, pas un fait sur le nom refusé ; elle se lit en exécutant
     //  l'instrument, et elle n'a rien à faire dans l'artefact. Ce que le motif
     //  doit dire — les façons lues et l'ignorance assumée — y est entier.
-    grund: `« ${n} » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas`,
+    grund: `« ${n} » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas`,
   };
 }

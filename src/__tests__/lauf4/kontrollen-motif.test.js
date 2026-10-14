@@ -27,6 +27,16 @@ import { erzeugeKontrollen, kollisionMotif, KOLLISION_GABARIT } from "../../../s
 /** Ce que LE juge de cet arbre fait d'une accolade : joker, ou texte littéral. */
 const GABARIT_EST_JOKER = motifPasst("Kollision: {key}", "Kollision: state:material");
 
+// LE GÉNÉRATEUR TOURNE UNE FOIS, AU CHARGEMENT, ET PAS DANS UN ESSAI.
+//  14.10.2026 (push 29) — ④ et ⑤ l'appelaient chacun. Le PREMIER appel paie
+//  toute la chaîne d'import plus le relevé des ancres, et ce coût était
+//  imputé au budget de 20 s de ④ : sous la charge du dossier entier, l'essai
+//  expirait alors qu'il passait seul. Ce n'est pas une mesure qui a changé,
+//  c'est une seconde de chargement comptée du mauvais côté. Un essai doit
+//  être jugé sur ce qu'il vérifie, pas sur ce que son fichier a dû charger.
+const KONTROLLEN = erzeugeKontrollen();
+const GESTEN = Object.values(KONTROLLEN.tage).flat();
+
 describe("LAUF 4 · K7 · le contrat du motif de refus", () => {
   it("① un attendu vide accepte TOUT : c'est pourquoi un refus sans motif est aveugle", () => {
     for (const vide of [null, undefined, ""]) {
@@ -64,8 +74,7 @@ describe("LAUF 4 · K7 · le contrat du motif de refus", () => {
   });
 
   it("④ L'INVARIANT : le générateur ne rend aucun refus à motif vide", () => {
-    const { tage } = erzeugeKontrollen();
-    const gesten = Object.values(tage).flat();
+    const gesten = GESTEN;
     expect(gesten.length).toBeGreaterThan(3000);
     const aveugle = gesten.filter((g) => {
       const e = g.erwartet || {};
@@ -82,8 +91,7 @@ describe("LAUF 4 · K7 · le contrat du motif de refus", () => {
   });
 
   it("⑤ aucune phrase de collision ne reste à l'état de gabarit quand la clef se lit", () => {
-    const { tage } = erzeugeKontrollen();
-    const gesten = Object.values(tage).flat();
+    const gesten = GESTEN;
     const kollisionen = gesten.filter((g) => {
       const m = (g.erwartet || {}).motif;
       return typeof m === "string" && m.startsWith("Kollision:");

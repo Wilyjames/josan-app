@@ -309,7 +309,7 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
     for (const g of zitate) expect(g.erwartet.motifQuelle, g.id).toMatch(/\.js:\d+/);
   });
 
-  it("⑭ une ancre posée en prop est une ancre : le relevé lit les QUATRE façons, et refuse la suivante sans preuve", () => {
+  it("⑭ une ancre posée en prop est une ancre : le relevé dit CHAQUE provenance, et refuse la suivante sans preuve", () => {
     // 13.10.2026 — POURQUOI CE BANC EXISTE. Mon relevé ne lisait que l'attribut
     // littéral `data-anker="…"`. La maison en rend deux autres, et ce sont de
     // vraies ancres du DOM : un littéral DANS l'expression, et le prop `anker`
@@ -330,11 +330,21 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
     // SECONDE ancre à côté de celle qui marchait. Le banc fixe donc quatre
     // façons, et la frontière reste la même : ce qui n'a pas de preuve locale
     // n'entre pas.
+    //
+    // 14.10.2026 (push 29) — CINQ PROVENANCES, PARCE QU'UNE TABLE GELÉE QUE
+    // L'ARBRE REND EST UNE ANCRE. `D4_ANKER` (sichten.js:70-74) et `BEFEHLE`
+    // (aufgabe.js:391-396) posent 16 noms que ce relevé déclarait « vocabulaire
+    // des fiches » — 56 lectures du Drehbuch, et pas une seule recette : la
+    // jouabilité ne bouge pas, c'est le TAS DU LECTEUR qui maigrit. La
+    // frontière, elle, se déplace du mot « import » au mot « RENDU » :
+    // `REF_TABELLEN` reste dehors, personne ne la rend. Ce banc ne fixe donc
+    // plus un NOMBRE de façons — il fixe que chaque provenance existe et que
+    // la liste est close.
     const H = ankerHerkunft();
     const par = {};
     for (const w of H.values()) par[w] = (par[w] || 0) + 1;
-    expect(Object.keys(par).sort()).toEqual(["attribut", "ausdruck", "geste", "prop"]);
-    for (const w of ["attribut", "ausdruck", "geste", "prop"]) expect(par[w], w).toBeGreaterThan(0);
+    expect(Object.keys(par).sort()).toEqual(["attribut", "ausdruck", "geste", "prop", "tabelle"]);
+    for (const w of ["attribut", "ausdruck", "geste", "prop", "tabelle"]) expect(par[w], w).toBeGreaterThan(0);
     expect(codeAnker().size).toBe(H.size);
 
     // ① l'attribut littéral : la façon par défaut, qui ne nomme pas sa façon
@@ -361,20 +371,32 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
     expect(c.wie).toBe("prop");
     expect(c.quelle).toMatch(/NkRegister\.jsx:\d+$/);
 
-    // LA FRONTIÈRE, et c'est elle qui rend ③ sûr : une table gelée dans un AUTRE
-    // fichier que son rendu n'est pas lue. `aufgabe-panel-pruefen` est une vraie
-    // ancre (BEFEHLE, src/modules/todo/aufgabe.js, rendue par
-    // `data-anker={b.anker}` dans AufgabePanel.jsx) et le relevé ne la voit pas :
-    // suivre les imports admettrait du même coup `REF_TABELLEN`, du même
-    // fichier, dont les `anker` nomment les FICHES et non le DOM. Le motif dit
-    // donc l'ignorance au lieu de la combler, et ce banc l'exige.
+    // ④ la table gelée RENDUE (push 29) : `aufgabe-panel-pruefen` vient de
+    //    `BEFEHLE` (src/modules/todo/aufgabe.js:396) et la balise la rend —
+    //    `BEFEHLE.map((b) => … data-anker={b.anker})`, AufgabePanel.jsx:255.
+    //    La source citée est la ligne de la TABLE : c'est là que la chaîne est
+    //    écrite, et c'est elle qu'un lecteur grep.
     const d = ankerPruefen("aufgabe-panel-pruefen");
-    expect(d.anker).toBeUndefined();
-    expect(d.grund).toContain("table gelée dans un autre fichier");
-    // le motif OFFRE les deux possibilités au lieu d'en CONCLURE une : il disait
-    // « c'est le vocabulaire des fiches », une conclusion que le relevé ne porte pas.
-    expect(d.grund).toMatch(/soit c'est le vocabulaire des fiches, soit/);
-    expect(d.grund).toContain("ce que ce relevé ne lit pas");
+    expect(d.anker).toEqual(["aufgabe-panel-pruefen"]);
+    expect(d.wie).toBe("tabelle");
+    expect(d.quelle).toMatch(/aufgabe\.js:\d+$/);
+
+    // LA FRONTIÈRE N'EST PAS TOMBÉE, ELLE A CHANGÉ DE MOT. Elle disait
+    // « import » et devait pour cela refuser une vraie ancre ; elle dit
+    // maintenant « RENDU », et refuse toujours ce qu'elle refusait :
+    // `REF_TABELLEN` (aufgabe.js:102-120), dont les `anker` nomment les FICHES
+    // et non le DOM, n'est lue que par `refTabelleInfo` — aucune balise ne la
+    // consomme, et ses deux ancres que personne ne pose ailleurs restent
+    // dehors. Ce n'est plus l'ignorance que le banc exige, c'est la preuve.
+    for (const hors of ["teamleiter-ln-anfordern", "verwaltung-kosten-erfassen"]) {
+      const r = ankerPruefen(hors);
+      expect(r.anker, hors).toBeUndefined();
+      expect(r.grund).toMatch(/soit c'est le vocabulaire des fiches, soit/);
+      // le motif OFFRE les deux possibilités au lieu d'en CONCLURE une, et il
+      // dit l'ignorance QUI RESTE : la chaîne qui traverse une fonction.
+      expect(r.grund).toContain("traverse une FONCTION avant d'atteindre la balise");
+      expect(r.grund).toContain("ce que ce relevé ne suit pas");
+    }
     // et une ancre franchement inventée reste refusée
     expect(ankerPruefen("ancre-qui-n-existe-nulle-part").anker).toBeUndefined();
   });

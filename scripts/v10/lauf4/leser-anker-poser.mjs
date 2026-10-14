@@ -54,15 +54,29 @@ export function extraktion(tabelle) {
   L.push(`| **ancres d’app à poser** | **${T.parProposition["ancre-a-poser"] || 0}** | **${T.citationsParProposition["ancre-a-poser"] || 0}** |`);
   L.push(`| total du tas | ${T.noms} | ${T.citations} |`, "");
   L.push(`Les ${poser.length} poses se répartissent sur **${par.size} fichiers**.`, "");
-  L.push(`## D’abord : les ${fixes.length} dont **l’app a déjà fixé le nom**`, "");
-  L.push("Pour celles-ci il n’y a rien à choisir. Deux registres de navigation de l’app portent le nom");
-  L.push("en clair — `ENTSCHEIDUNG_ANKER` (`src/lib/entscheidungen.js:876-888`), la cible où une escalade");
-  L.push("envoie, et `REF_TABELLEN` (`src/modules/todo/aufgabe.js:102-120`), la pièce que cite une tâche —");
-  L.push("et **aucun composant ne le rend**. L’escalade ouvre donc la vue et ne trouve pas son ancre.");
-  L.push("C’est un défaut d’app à part entière, qui dépasse ce lot.", "");
-  L.push("| nom (fixé par l’app) | cit. | où l’app le nomme | écran cible | fichier de pose |", "|---|---|---|---|---|");
-  for (const z of fixes) L.push(`| \`${z.nom}\` | ${z.n} | ${z.nomDejaFixeParLApp.registres.map((r) => `\`${r}\``).join("<br>")} | \`${z.nomDejaFixeParLApp.ziel}\` | \`${z.poser.datei}\` |`);
-  L.push("", "## Ensuite : toutes les poses, par fichier source", "");
+  // LA SECTION DES « NOMS FIXÉS » SE REFERME QUAND ELLE SE VIDE. Elle disait
+  // « aucun composant ne le rend » : une fois les noms posés, ce texte est FAUX,
+  // et un titre « les 0 dont… » au-dessus d'un tableau vide est pire que rien —
+  // il laisse croire à une liste qu'on n'aurait pas su remplir.
+  if (fixes.length) {
+    L.push(`## D’abord : les ${fixes.length} dont **l’app a déjà fixé le nom**`, "");
+    L.push("Pour celles-ci il n’y a rien à choisir. Deux registres de navigation de l’app portent le nom");
+    L.push("en clair — `ENTSCHEIDUNG_ANKER` (`src/lib/entscheidungen.js:876-888`), la cible où une escalade");
+    L.push("envoie, et `REF_TABELLEN` (`src/modules/todo/aufgabe.js:102-120`), la pièce que cite une tâche —");
+    L.push("et **aucun composant ne le rend**. L’escalade ouvre donc la vue et ne trouve pas son ancre.");
+    L.push("C’est un défaut d’app à part entière, qui dépasse ce lot.", "");
+    L.push("| nom (fixé par l’app) | cit. | où l’app le nomme | écran cible | fichier de pose |", "|---|---|---|---|---|");
+    for (const z of fixes) L.push(`| \`${z.nom}\` | ${z.n} | ${z.nomDejaFixeParLApp.registres.map((r) => `\`${r}\``).join("<br>")} | \`${z.nomDejaFixeParLApp.ziel}\` | \`${z.poser.datei}\` |`);
+    L.push("");
+  } else {
+    L.push("## Les noms que l’app fixait et ne rendait pas : POSÉS", "");
+    L.push("Il n’en reste aucun dans cette liste. Les dix que `ENTSCHEIDUNG_ANKER`");
+    L.push("(`src/lib/entscheidungen.js:876-888`) et `REF_TABELLEN` (`src/modules/todo/aufgabe.js:102-120`)");
+    L.push("nommaient sans qu’aucun composant les rende sont posés dans `src/` par la fenêtre");
+    L.push("« Ancres d’app ». Chaque décision qui les portait est passée à « resolu » dans");
+    L.push("`ANKER-LECTEUR-K7.json`, avec le commit de la pose sous `poseePar`.", "");
+  }
+  L.push("## Ensuite : toutes les poses, par fichier source", "");
   for (const [f, zs] of ordre) {
     L.push(`### \`${f}\` — ${zs.length} ancre(s), ${somme(zs)} citation(s)`, "");
     L.push("| nom cité | cit. | composant / endroit | ce qu’il faut pouvoir lire |", "|---|---|---|---|");
