@@ -297,9 +297,17 @@ const LESE_NOMS = [
   /(List|Liste|Listen|Uebersicht|Von|Fuer|Status)$/,
 ];
 
-function marquesDe(corps, karte, soi = null, profondeur = 2, vus = new Set()) {
+function marquesDe(corps, karte, soi = null, profondeur = 2, vus = new Set(), chemin = [], trouvees = new Map()) {
+  // `trouvees` : marque → LE CHEMIN le plus court qui y mène. La marque seule
+  // dit qu'une écriture est atteignable ; le chemin dit PAR OÙ, et c'est lui
+  // qu'un propriétaire doit pouvoir relire. Un écart dépêché sans son chemin
+  // n'est qu'un chiffre, et un chiffre ne se corrige pas.
   const a = appels(corps);
-  const trouvees = new Set([...a.noms].filter((n) => ECRIT_NOM.has(n)));
+  const poser = (m, ch) => {
+    if (!trouvees.has(m) || trouvees.get(m).length > ch.length) trouvees.set(m, ch);
+  };
+  for (const n of a.noms) if (ECRIT_NOM.has(n)) poser(n, chemin);
+  for (const m of a.membres) { const [, meth] = m.split("."); if (ECRIT_NOM.has(meth)) poser(meth, chemin); }
   if (profondeur <= 0) return trouvees;
   // délégation à une méthode d'objet du même fichier (`kv.speichern(`)
   for (const m of a.membres) {
@@ -314,7 +322,8 @@ function marquesDe(corps, karte, soi = null, profondeur = 2, vus = new Set()) {
       const clef = obj + "." + meth + "@" + c.ligne;
       if (vus.has(clef)) continue;
       vus.add(clef);
-      for (const x of marquesDe(c.corps, karte, c.soi || soi, profondeur - 1, vus)) trouvees.add(x);
+      const pas = (obj.startsWith("@") ? obj.slice(1) + "[…]." : obj === "#" ? "this." : obj + ".") + meth + ":" + c.ligne;
+      marquesDe(c.corps, karte, c.soi || soi, profondeur - 1, vus, [...chemin, pas], trouvees);
     }
   }
   // délégation à une fonction du même fichier
@@ -324,7 +333,7 @@ function marquesDe(corps, karte, soi = null, profondeur = 2, vus = new Set()) {
     const clef = n + "@" + f.ligne;
     if (vus.has(clef)) continue;
     vus.add(clef);
-    for (const x of marquesDe(f.corps, karte, soi, profondeur - 1, vus)) trouvees.add(x);
+    marquesDe(f.corps, karte, soi, profondeur - 1, vus, [...chemin, n + "():" + f.ligne], trouvees);
   }
   return trouvees;
 }
@@ -366,7 +375,14 @@ export async function recompte() {
         const marques = marquesDe(me.corps, karte, mag.methodes);
         portes.push({
           porte: mag.nom + "." + nom, datei: r, zeile: me.ligne,
-          ecrit: ecrit(nom, marques, mag.nurLesen), marques: [...marques].sort(),
+          // LE CORPS QUE L'ARBRE CONNAÎT, en lignes. Un compteur d'accolades
+          // peut perdre le corps d'une porte dont la signature tient sur deux
+          // lignes ; l'arbre, lui, sait où la fonction finit. L'écart entre
+          // les deux est mesurable, et c'est la seule façon de voir une porte
+          // jugée sur un corps tronqué.
+          lignes: (me.corps.loc ? me.corps.loc.end.line - me.ligne + 1 : null),
+          ecrit: ecrit(nom, marques, mag.nurLesen), marques: [...marques.keys()].sort(),
+          chemins: [...marques].sort().map(([m, ch]) => m + (ch.length ? " ← " + ch.join(" ← ") : " (dans son propre corps)")),
           // La CONTRADICTION, rendue au lieu d'être tranchée : le magasin
           // déclare cette méthode en lecture seule, et son corps porte une
           // marque d'écriture. Le second chemin la compte comme le magasin
@@ -385,7 +401,8 @@ export async function recompte() {
         const marques = marquesDe(corps, karte, null);
         portes.push({
           porte: g.domaene + "." + (n.als || n.such), datei: r,
-          zeile: f.ligne, ecrit: marques.size > 0, marques: [...marques].sort(),
+          zeile: f.ligne, ecrit: marques.size > 0, marques: [...marques.keys()].sort(),
+          chemins: [...marques].sort().map(([m, ch]) => m + (ch.length ? " ← " + ch.join(" ← ") : " (dans son propre corps)")),
         });
       }
     }
@@ -395,12 +412,270 @@ export async function recompte() {
 }
 
 // ------------------------------------------------------------
+//  7. LES PORTES JUGÉES SUR UN CORPS TRONQUÉ.
+//
+//  CE SEUL DIAGNOSTIC IMPORTE `balayen`, et il faut dire pourquoi. Tout le
+//  reste de ce fichier s'en garde, par construction : un témoin qui lit le
+//  même moteur ne témoigne de rien. Mais la question posée ici n'est pas
+//  « combien de portes ? » — c'est « le balayage a-t-il LU le corps de la
+//  porte qu'il juge ? », et elle ne se répond qu'en mettant côte à côte ce que
+//  le compteur d'accolades retient et ce que l'arbre sait. Le recompte
+//  (`recompte()`) reste intact et indépendant ; ce diagnostic est à part, et
+//  il ne nourrit aucun compte.
+//
+//  CE QU'IL A TROUVÉ (15.10.2026, 672 portes) : UNE SEULE porte, et le
+//  registre la déclare « Nur Lesen » alors que son propre corps écrit —
+//  `fahrgemeinschaftenRepository.fahrerWechseln`, dont la SIGNATURE TIENT SUR
+//  DEUX LIGNES (`src/modules/fahrgemeinschaft/repository.js:915-916`). La
+//  première porte un objet de paramètres par défaut dont les accolades
+//  s'ouvrent et se ferment sur la même ligne ; le compteur voit la profondeur
+//  revenir à zéro et s'arrête AVANT l'accolade du corps, restée sur la ligne
+//  suivante. Le balayage retient 1 ligne là où l'arbre en voit 23.
+// ------------------------------------------------------------
+export async function tronquees() {
+  const { balayen } = await import("../gardes/gate-sweep.mjs");
+  const tore = new Map(balayen(join(RACINE, "src"), { mitKorpus: true }).map((t) => [t.porte, t]));
+  const { portes } = await recompte();
+  const raus = [];
+  for (const p of portes) {
+    const t = tore.get(p.porte);
+    if (!t || !p.lignes) continue;
+    // le corps PROPRE de la porte, segment 0 : les segments suivants sont ce
+    // que `korpusVon` tire de la délégation, et une façade d'une ligne a
+    // légitimement un corps d'une ligne — on ne retient donc que les portes
+    // dont l'arbre voit un corps long et dont le balayage ne garde presque rien.
+    const propre = (t.korpus || []).filter((z) => (z.seg ?? 0) === 0).length;
+    if (p.lignes >= 5 && propre < p.lignes - 2)
+      raus.push({ porte: p.porte, datei: p.datei, zeile: p.zeile, lignesArbre: p.lignes,
+        lignesBalayage: propre, korpusTotal: (t.korpus || []).length, schreibend: !!t.schreibend,
+        marques: p.marques, chemins: p.chemins });
+  }
+  return { tronquees: raus.sort((a, b) => b.lignesArbre - a.lignesArbre), portesLues: portes.length };
+}
+
+// ------------------------------------------------------------
+//  7 bis. LA DÉPÊCHE À LA COORDINATION.
+//
+//  Les écarts de verdict ne sont pas à K1 : ni `gate-sweep.mjs`, ni
+//  `g8-bildschirm-je-tuer.mjs`, ni aucun fichier de `src/` hors du banc du lot
+//  ne sont de ce lot (règle 3). Le §2 du mandat veut que chaque rouge ait UN
+//  propriétaire, écrit dans `FILE-DES-ROUGES.md`, que tient l'Assistante 2, et
+//  que ce soit elle qui classe et qui attribue. Ce document est donc ce que K1
+//  lui remet : la mesure, la cause, la chaîne qu'on peut relire, et une
+//  proposition — jamais une attribution.
+//
+//  Il est ÉCRIT PAR LA MESURE. Aucun de ses comptes n'est tapé : c'est
+//  exactement la faute que ce même lot vient de corriger deux fois, une fois
+//  dans la sentinelle (502 contre 513) et une fois dans son propre compte rendu
+//  (« seize » là où l'outil disait dix-sept).
+// ------------------------------------------------------------
+const DEPECHE_REL = "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/K1-ECARTS-VERDICT.md";
+
+/** La tête lue dans `.git`, pour que la dépêche se situe elle-même. */
+function teteVon(racine) {
+  try {
+    const h = readFileSync(join(racine, ".git", "HEAD"), "utf8").trim();
+    const m = /^ref:\s*(.+)$/.exec(h);
+    if (!m) return h.slice(0, 9);
+    const ref = readFileSync(join(racine, ".git", m[1]), "utf8").trim();
+    return ref.slice(0, 9) + " (" + m[1].replace("refs/heads/", "") + ")";
+  } catch { return "tête non lue"; }
+}
+
+export function depecheAlsText(premier, second, portes, tronq = []) {
+  const seulPremier = [...premier.keys()].filter((k) => !second.has(k)).sort();
+  const seulSecond = [...second.keys()].filter((k) => !premier.has(k)).sort();
+  const contradictions = portes.filter((x) => x.declareeLecture);
+  const jour = new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Berlin" }).format(new Date());
+  const L = [];
+  const ligne = (p) => "`" + p.porte + "` | `" + p.datei + ":" + p.zeile + "`";
+  L.push("# LAUF 4 · K1 → LA COORDINATION · LES ÉCARTS DE VERDICT DU BALAYAGE");
+  L.push("");
+  L.push("> **Pour l'Assistante 2**, qui classe chaque rouge et lui donne son propriétaire");
+  L.push("> (§2 du mandat, `FILE-DES-ROUGES.md`). K1 ne s'attribue rien et n'attribue rien.  ");
+  L.push("> Mesuré le " + jour + " (Europe/Berlin), " + teteVon(RACINE) + ".  ");
+  L.push("> **Écrit par la mesure** : `node scripts/v10/lauf4/liens-recompte.mjs --depeche`.");
+  L.push("");
+  L.push("## Ce que K1 dépêche, et ce qu'il ne dépêche pas");
+  L.push("");
+  L.push("Le rouge de K1 au §2 — la sentinelle qui attendait 502 portes d'écriture quand le code en");
+  L.push("porte 513 — est **fermé** : `node scripts/v10/lauf4/liens.mjs` sort 0, et la cause des onze");
+  L.push("portes est nommée une par une (§10 et §11 du compte rendu K1). **Ce document ne le**");
+  L.push("**rouvre pas.** Il dépêche ce que le recompte a trouvé EN CHEMIN, et qui n'est pas de K1 :");
+  L.push("");
+  L.push("Le périmètre des portes est attesté par deux familles de chemins qui ne se lisent pas l'une");
+  L.push("l'autre — `balayen`, qui balaye le texte, et un lecteur d'arbre (acorn). Les deux voient");
+  L.push("**les mêmes " + portes.length + " noms de portes, un par un, aucun d'un seul côté**. Mais elles ne");
+  L.push("donnent pas le même VERDICT d'écriture sur **" + (seulPremier.length + seulSecond.length) + " portes** :");
+  L.push("");
+  L.push("| | Portes d'écriture | D'accord | D'un seul côté |");
+  L.push("|---|---|---|---|");
+  L.push("| Chemin 1 — `balayen`, le texte (= le registre posé) | **" + premier.size + "** | " + [...premier.keys()].filter((k) => second.has(k)).length + " | " + seulPremier.length + " |");
+  L.push("| Chemin 2 — l'arbre, `liens-recompte.mjs` | **" + second.size + "** | " + [...premier.keys()].filter((k) => second.has(k)).length + " | " + seulSecond.length + " |");
+  L.push("");
+  L.push("**Aucun de ces " + (seulPremier.length + seulSecond.length) + " écarts ne touche le compte 513 ni le delta 502 → 513.** Le registre posé");
+  L.push("reste celui que les autres lots lisent, et la sentinelle de K1 reste verte. Ce sont des");
+  L.push("écarts de JUGEMENT sur « cette porte écrit-elle ? », pas de périmètre.");
+  L.push("");
+  L.push("---");
+  L.push("");
+  const tronqNoms = new Set(tronq.map((x) => x.porte));
+  const familleA = seulSecond.filter((k) => !tronqNoms.has(k));
+  const familleB = seulSecond.filter((k) => tronqNoms.has(k));
+  L.push("## FAMILLE A · " + familleA.length + " portes dont le registre dit « Nur Lesen » et dont une écriture est atteignable un cran plus loin");
+  L.push("");
+  L.push("**La cause, mesurée.** `korpusVon` (`scripts/v10/gardes/gate-sweep.mjs:365`) tire dans le");
+  L.push("corps d'une porte les méthodes d'objets du fichier qu'elle appelle, un second niveau DANS");
+  L.push("LE MÊME objet, et au plus six fonctions du fichier appelées **par la façade**. Une façade");
+  L.push("qui délègue à `kv.X`, dont le corps appelle une fonction du fichier qui écrit, s'arrête donc");
+  L.push("un cran trop tôt. La colonne « chemin » ci-dessous est ce cran, lisible ligne par ligne.");
+  L.push("");
+  L.push("Deux chaînes ont été **relues à la main**, caractère par caractère, pour que la famille ne");
+  L.push("repose pas sur le seul mot de l'outil :");
+  L.push("");
+  L.push("- `sonstigeAntraegeRepository.schichtStorniert` (`src/modules/antraege/repository.js:1636`)");
+  L.push("  → `kv.schichtStorniert` (:1329) → `antraegeEntfallenLassen` (:182) → **`sSet` (:193)**.");
+  L.push("- `notificationsRepository.markGelesen` (`src/modules/notifications/repository.js:1369`)");
+  L.push("  → le backend choisi par un index calculé (:450) → `this._setStatusErstmals` (:605) →");
+  L.push("  **`sSet(KV_STATUS_KEY, …)` (:620)**. Le cran manquant est `this.`, qu'un motif textuel");
+  L.push("  ne relie pas à son objet.");
+  L.push("");
+  L.push("| Porte | Lieu | Chemin jusqu'à l'écriture, mesuré |");
+  L.push("|---|---|---|");
+  for (const k of familleA) {
+    const p = second.get(k);
+    L.push("| `" + p.porte + "` | `" + p.datei + ":" + p.zeile + "` | " + (p.chemins || []).map((c) => "`" + c + "`").join("<br>") + " |");
+  }
+  L.push("");
+  L.push("**Ce que K1 ne conclut pas : qu'il faille les ajouter au registre.** Une porte y entre sous");
+  L.push("onze contrôles, et l'élargissement d'une présomption a déjà accusé six fonctions qui ne");
+  L.push("touchent rien (leçon du 04.09, écrite dans `g8-bildschirm-je-tuer.mjs`). Ce que la mesure");
+  L.push("soutient, et rien de plus : **une écriture est atteignable depuis ces portes, et le registre**");
+  L.push("**dit « Nur Lesen »**. Si le jugement du registre est juste, c'est sa profondeur qu'il faut");
+  L.push("écrire ; s'il ne l'est pas, ce sont " + familleA.length + " portes d'écriture qu'aucun geste ne couvre.");
+  L.push("");
+  L.push("---");
+  L.push("");
+  L.push("## FAMILLE B · " + familleB.length + " porte JUGÉE SUR UN CORPS QUE LE BALAYAGE N'A PAS LU");
+  L.push("");
+  L.push("**C'est l'écart le plus grave des " + (seulPremier.length + seulSecond.length) + ", et le plus simple.** Il ne tient ni à une");
+  L.push("profondeur de délégation ni à une déclaration : le balayage juge cette porte sans avoir lu");
+  L.push("son corps, et conclut qu'elle ne pose rien.");
+  L.push("");
+  for (const x of tronq) {
+    L.push("**`" + x.porte + "`** — `" + x.datei + ":" + x.zeile + "`. Le registre la déclare");
+    L.push("**" + (x.schreibend ? "écrivante" : "« Nur Lesen »") + "**. L'arbre voit un corps de **" + x.lignesArbre + " lignes** ; le balayage en retient");
+    // On ne dit « dans son propre corps » que des marques dont le chemin est
+    // vide : les autres arrivent par délégation, et les confondre serait
+    // forcer la preuve dans le sens de la dépêche.
+    const propres = (x.chemins || []).filter((c) => c.includes("(dans son propre corps)")).map((c) => c.split(" ")[0]);
+    const parDelegation = (x.chemins || []).filter((c) => !c.includes("(dans son propre corps)"));
+    L.push("**" + x.lignesBalayage + "**. Marques écrites DANS SON PROPRE CORPS, que le balayage n'a donc pas vues :");
+    L.push(propres.map((m) => "`" + m + "`").join(", ") + ".");
+    if (parDelegation.length) {
+      L.push("");
+      L.push("Elle en atteint d'autres par délégation, qui ne font pas la preuve ici mais la complètent :");
+      L.push(parDelegation.map((c) => "`" + c + "`").join(" · ") + ".");
+    }
+    L.push("");
+    L.push("**La cause, lue dans le fichier** : sa SIGNATURE TIENT SUR DEUX LIGNES (`:" + x.zeile + "-" + (x.zeile + 1) + "`).");
+    L.push("La première porte un objet de paramètres par défaut — `{ fahrerId = null, … } = {}` — dont");
+    L.push("les accolades s'ouvrent ET se ferment sur cette même ligne. Le compteur d'accolades voit");
+    L.push("donc la profondeur revenir à zéro et s'arrête AVANT l'accolade du corps, restée sur la");
+    L.push("ligne suivante. Rien n'avertit : le korpus fait une ligne, et le jugement se prononce.");
+    L.push("");
+  }
+  L.push("**L'ampleur est bornée, et mesurée** : `node scripts/v10/lauf4/liens-recompte.mjs");
+  L.push("--tronquees` compare, pour les " + portes.length + " portes, le corps que l'arbre connaît au korpus que le");
+  L.push("balayage retient. Il en trouve **" + tronq.length + "**. Ce n'est donc pas une plaie ouverte dans le registre :");
+  L.push("c'est une porte, et une seule, qu'une forme d'écriture rare fait disparaître — mais elle");
+  L.push("disparaît entièrement, et le jour où une autre porte prend cette forme, elle disparaîtra");
+  L.push("aussi sans que personne ne le voie. C'est la ligne que K1 dépêche en premier.");
+  L.push("");
+  L.push("---");
+  L.push("");
+  L.push("## FAMILLE C · " + seulPremier.length + " porte que le registre compte, et par un chemin faux");
+  L.push("");
+  for (const k of seulPremier) {
+    const p = premier.get(k);
+    L.push("**`" + p.porte + "`** — `" + p.datei + ":" + p.zeile + "`.");
+  }
+  L.push("");
+  L.push("Son magasin la DÉCLARE en lecture seule :");
+  L.push("`nurLesen: [\"nachrichten\", \"bilanz\", \"meineAbteilungsFaeden\", \"abteilungPosteingang\"]`");
+  L.push("(`src/modules/chat/repository.js:1141`). Le motif de `repositoriesVon`");
+  L.push("(`g8-bildschirm-je-tuer.mjs:200`) exige `{` immédiatement suivi de `nurLesen` — or");
+  L.push("l'accolade des options est suivie de **neuf lignes de commentaire**. Le motif ne mord pas,");
+  L.push("la déclaration tombe **en silence**, et les quatre méthodes déclarées lectures sont jugées");
+  L.push("par présomption.");
+  L.push("");
+  L.push("**Deux choses sont vraies à la fois**, et c'est pourquoi cet écart se dépêche au lieu de se");
+  L.push("corriger : le registre a raison sur le fond — cette porte écrit, elle répare l'index du");
+  L.push("backup (`chatIndexEintragen` → `sSet`, et son `logEreignis` à `:1016`, posés le 23.09 sous");
+  L.push("Gate Sweep ⑨) — et il a tort sur la voie, puisqu'une déclaration signée se perd sans un mot.");
+  L.push("La déclaration, elle, est périmée depuis le 23.09. Les deux se règlent chez le propriétaire");
+  L.push("du balayage et chez celui du module, jamais ici.");
+  L.push("");
+  L.push("**Ce qui compte au delà de cette porte** : le motif perd la déclaration de TOUT magasin qui");
+  L.push("écrit un commentaire entre l'accolade et `nurLesen`. Trois des quatre méthodes de ce");
+  L.push("magasin n'ont pas de marque et restent lectures par chance, non par règle.");
+  L.push("");
+  L.push("---");
+  L.push("");
+  L.push("## ANNEXE · " + contradictions.length + " portes déclarées `nurLesen` dont le corps porte une marque d'écriture");
+  L.push("");
+  L.push("**Ce ne sont PAS des écarts entre les deux chemins** : les deux s'accordent à ne pas les");
+  L.push("compter, puisque tous deux respectent la déclaration. Elles sont rendues parce qu'une");
+  L.push("contradiction entre une déclaration et un code se règle chez son auteur, et parce que la");
+  L.push("famille C montre ce qu'il arrive quand une déclaration se perd.");
+  L.push("");
+  L.push("| Porte | Lieu | Marques trouvées dans son corps |");
+  L.push("|---|---|---|");
+  for (const p of contradictions) L.push("| " + ligne(p) + " | " + p.marques.map((m) => "`" + m + "`").join(", ") + " |");
+  L.push("");
+  L.push("Pour `planungRepository.readWeek` et `listWeeks`, la marque arrive par deux crans de");
+  L.push("délégation et peut être une borne haute de l'instrument : K1 le dit plutôt que de le taire.");
+  L.push("");
+  L.push("---");
+  L.push("");
+  L.push("## Ce que K1 propose, et ce qui n'est pas à lui");
+  L.push("");
+  L.push("| | Proposition de K1 | Qui tranche |");
+  L.push("|---|---|---|");
+  L.push("| Classe | **instrument** pour les " + (seulPremier.length + seulSecond.length) + " — aucune n'accuse l'app d'un défaut, toutes accusent la lecture du code | A2 (§2) |");
+  L.push("| Propriétaire | le lot qui tient le Gate Sweep et ses registres ; K1 ne se le donne pas et ne le donne à personne | A2 (§2) |");
+  L.push("| Urgence | **après** la porte B, non avant : la porte de phase B ne les compte pas, le registre posé est cohérent, et aucun lot n'attend ces portes | COORD |");
+  L.push("| Correction | **famille B d'abord** : le compteur d'accolades doit trouver l'accolade du corps quand la signature tient sur plusieurs lignes. Famille A : écrire la profondeur de `korpusVon`, ou motiver son arrêt. Famille C : faire mordre le motif de `nurLesen` à travers un commentaire, puis relire la déclaration du chat, périmée depuis le 23.09 | le propriétaire |");
+  L.push("");
+  L.push("**Ce que K1 a vérifié avant de dépêcher**, pour qu'aucune de ces lignes ne coûte une fausse");
+  L.push("piste : le périmètre des " + portes.length + " noms de portes s'accorde entre les deux familles de chemins ;");
+  L.push("les " + (seulPremier.length + seulSecond.length) + " écarts sont tous des verdicts et aucun ne touche le delta 502 → 513 ; deux chaînes");
+  L.push("de la famille A sont relues à la main ; et l'angle mort de l'instrument de K1 lui-même");
+  L.push("(`ln.sakraAnschreiben`, fléchée dans un hook, d'abord déclarée absente à tort) est écrit au");
+  L.push("§11 du compte rendu plutôt qu'effacé.");
+  L.push("");
+  L.push("**La seule chose que K1 demande** : que la classe et le propriétaire soient écrits, pour que");
+  L.push("ces " + (seulPremier.length + seulSecond.length) + " lignes ne restent pas « connues » au delà du train suivant (règle de Wilfrid, §2).");
+  L.push("");
+  return L.join("\n");
+}
+
+// ------------------------------------------------------------
 //  8. LA LIGNE DE COMMANDE
 // ------------------------------------------------------------
 if (process.argv[1] && process.argv[1].endsWith("liens-recompte.mjs")) {
   const argv = process.argv.slice(2);
   const { portes, illisibles } = await recompte();
   const ecrivent = portes.filter((p) => p.ecrit);
+  if (argv.includes("--tronquees")) {
+    const t = await tronquees();
+    console.log(`LAUF 4 · portes jugées sur un corps tronqué : ${t.tronquees.length} sur ${t.portesLues}`);
+    for (const x of t.tronquees)
+      console.log(`  ${x.schreibend ? "ÉCRIT  " : "NUR LESEN"} ${x.porte} (${x.datei}:${x.zeile})`
+        + ` — l'arbre voit ${x.lignesArbre} lignes, le balayage en retient ${x.lignesBalayage}`
+        + ` ; marques de son corps : ${x.marques.join(", ") || "aucune"}`);
+    process.exit(t.tronquees.length ? 1 : 0);
+  }
   if (argv.includes("--noms")) {
     for (const p of ecrivent) console.log(`${p.porte}\t${p.datei}:${p.zeile}\t${p.marques.join(",")}`);
     process.exit(0);
@@ -411,7 +686,7 @@ if (process.argv[1] && process.argv[1].endsWith("liens-recompte.mjs")) {
   for (const p of portes.filter((x) => x.declareeLecture))
     console.log(`  déclarée nurLesen ET marque d'écriture : ${p.porte} (${p.datei}:${p.zeile} · ${p.marques.join(",")})`);
   const iC = argv.indexOf("--contre");
-  if (iC < 0) process.exit(0);
+  if (iC < 0 && !argv.includes("--depeche")) process.exit(0);
   const chemin = argv[iC + 1] || join(RACINE, "src", "diagnose", "gate-sweep.json");
   const gs = JSON.parse(readFileSync(chemin, "utf8"));
   const premier = new Map(gs.tore.filter((t) => t.schreibend).map((t) => [t.porte, t]));
@@ -424,5 +699,11 @@ if (process.argv[1] && process.argv[1].endsWith("liens-recompte.mjs")) {
     + ` ${seulPremier.length} au premier seul, ${seulSecond.length} au second seul`);
   for (const k of seulPremier) console.log("  chemin 1 seul : " + k + " (" + premier.get(k).datei + ":" + premier.get(k).zeile + ")");
   for (const k of seulSecond) console.log("  chemin 2 seul : " + k + " (" + second.get(k).datei + ":" + second.get(k).zeile + ")");
+  if (argv.includes("--depeche")) {
+    const { writeFileSync } = await import("node:fs");
+    const t = await tronquees();
+    writeFileSync(join(RACINE, DEPECHE_REL), depecheAlsText(premier, second, portes, t.tronquees));
+    console.log(`  écrit ${DEPECHE_REL} — ${seulPremier.length + seulSecond.length} écarts dépêchés à la coordination`);
+  }
   process.exit(premier.size === second.size ? 0 : 1);
 }
