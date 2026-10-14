@@ -13,7 +13,7 @@ import { tt, LANGS, setActiveLang } from "./i18n.js";
 // S57 (05.09.2026) — les deux règles du démarrage hors ligne vivent au même
 // endroit que leurs sœurs, pour la même raison : un test doit les lire sans DOM.
 import { profilLadeErgebnis, authAnzeige, zustandBeiNeuerSitzung, abmeldungAnzeige,
-  merkbaresProfil, gemerktesProfil, profilWartefrist, profilNotausgang } from "./lib/profil-laden.js";
+  merkbaresProfil, gemerktesProfil, profilWartefrist, profilNotausgang, kontoAusProfil } from "./lib/profil-laden.js";
 import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js";
 import { LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY } from "./lib/geraete-schluessel.js";
 // L6 · 01.10.2026 — module léger, sans portes ni PDF : la déconnexion efface la
@@ -480,7 +480,7 @@ export default function AuthGate() {
         } catch { /* colonne absente : profil mono-rôle */ }
         fertig();
         if (!cancel) {
-          const voll = droles ? { ...data, droles } : data;
+          const voll = kontoAusProfil(session.user.id, droles ? { ...data, droles } : data); // n°487 — le compte porte son id ; le pourquoi est chez `kontoAusProfil`
           // S57 : c'est ICI, et seulement ici, que l'appareil apprend le rôle —
           // sur une lecture RÉUSSIE, sous le `user.id` qui l'a obtenue.
           profilMerken(session.user.id, voll);
