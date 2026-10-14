@@ -25004,6 +25004,7 @@
    "torOrt": "src/modules/anschlaege/repository.js:252",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
+    "titel": "LAUF 4, essai M2 : Weihnachtsfeier am 11.12.",
     "grund": "LAUF 4, essai M2 : Aushang abgelaufen",
     "von": "Ruben Alt",
     "vonRolle": "projektmanager"

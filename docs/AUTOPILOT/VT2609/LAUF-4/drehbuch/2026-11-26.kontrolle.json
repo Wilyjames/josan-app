@@ -34401,6 +34401,7 @@
    "torOrt": "src/modules/anschlaege/repository.js:252",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
+    "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
     "grund": "LAUF 4, essai : Aushang abgelaufen",
     "von": "Ruben Alt",
     "vonRolle": "projektmanager"
@@ -36669,6 +36670,7 @@
    "torOrt": "src/modules/anschlaege/repository.js:252",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
+    "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
     "grund": "",
     "von": "Ruben Alt",
     "vonRolle": "projektmanager"
@@ -36738,6 +36740,7 @@
    "torOrt": "src/modules/anschlaege/repository.js:252",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
+    "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
     "grund": "LAUF 4, essai : Aushang abgelaufen",
     "von": "Ruben Alt",
     "vonRolle": "projektmanager"
@@ -36887,6 +36890,7 @@
    "torOrt": "src/modules/anschlaege/repository.js:252",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
+    "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
     "grund": "LAUF 4, essai : Aushang abgelaufen",
     "von": "Jonas Reuter",
     "vonRolle": "statistiker"
@@ -36961,6 +36965,7 @@
    "torOrt": "src/modules/anschlaege/repository.js:252",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
+    "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
     "grund": "LAUF 4, essai : second onglet, même retrait",
     "von": "Bettina Rau",
     "vonRolle": "chefin",
