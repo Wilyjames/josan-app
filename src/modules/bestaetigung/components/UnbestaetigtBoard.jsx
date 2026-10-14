@@ -442,7 +442,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
 
   return (<div className="ub">
     {/* ---------- 1) Wer hat nicht bestätigt ---------- */}
-    <section className="sec">
+    <section className="sec" data-anker="einsatzleiter-unbest-board-lecture">
       <div className="sec-h"><span className="sec-n">!</span>
         <span className="sec-t">{tt("WER HAT NICHT BESTÄTIGT")} ({ub.zeilen.length})</span>
         {/* Un refus ne se relance pas : il se remplace (versionierung.js:80).

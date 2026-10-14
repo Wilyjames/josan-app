@@ -2101,10 +2101,10 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
                 onChange={(e) => vmaSetzen({ schwelle: e.target.value })} /> h
             </label>
             <label>{tt("gültig ab")}
-              <DatumFeld className="inp" data-anker="lohn.vma.gueltigAb" value={vmaFeld("gueltigAb") || ""}
+              <DatumFeld className="inp" value={vmaFeld("gueltigAb") || ""}
                 aria-label={tt("gültig ab")}
                 title={tt("Leer = seit jeher. Eine Schicht wird nach der Regel bewertet, die an ihrem Tag gilt.")}
-                onChange={(e) => vmaSetzen({ gueltigAb: e.target.value })} />
+                onChange={(e) => vmaSetzen({ gueltigAb: e.target.value })} data-anker="lohn.vma.gueltigAb" />
             </label>
           </div>
           <div className="hint" style={{ marginTop: 6 }}>

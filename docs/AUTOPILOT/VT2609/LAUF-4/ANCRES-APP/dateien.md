@@ -1,5 +1,10 @@
 # Paquet « dateien » — les photos du Baustellen-Postfach
 
+> **CORRIGÉ le 14.10** — les recettes de cette page qui s'arrêtent au clic sont
+> incomplètes : plusieurs boutons ouvrent une boîte `frage` et n'appellent la porte
+> qu'après. Les recettes à jour, porte par porte, et la règle des boîtes :
+> **`01-CORRECTIF-LES-RECETTES-VONT-JUSQU-A-L-ECRITURE.md`**.
+
 Fenêtre « Ancres d'app » (LAUF 4), branche `lauf4-ancres-app`, base `v2-socle` 93e776a0f.
 Posé le 14.10.2026. Fichier : `src/modules/dateien/components/BaustellenPostfach.jsx`.
 Diff : 5 lignes ajoutées, 5 retirées — aucun décalage de ligne.

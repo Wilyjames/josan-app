@@ -27,14 +27,24 @@ Appui, pour les `warte`/`lies` : `bestaetigung.rueckmeldung` (:690),
 `bestaetigung.entschieden` (:662), `bestaetigung.fall` (:714), tous avec leur `data-id`.
 Nommage : famille `bestaetigung.` déjà dans la maison (`bestaetigung.ja`, `.nein`, `.zeile`).
 
-## Recettes qui s'appliquent désormais
+## Recettes — CORRIGÉES le 14.10 (mesure de CET, elle était juste)
 
-- **validieren** — `[{"klick":"[data-anker=\"bestaetigung.rueck-validieren\"][data-id=\"${eingabe.id}\"]"}]`
-- **verwerfen** — `[{"klick":"[data-anker=\"bestaetigung.rueck-verwerfen\"][data-id=\"${eingabe.id}\"]"},{"bestaetige":true}]`
-  (la boîte exige un motif, `eingabe.grund` — l.368-379)
-- **zuruecknehmen** — `[{"klick":"[data-anker=\"bestaetigung.rueck-zuruecknehmen\"][data-id=\"${eingabe.id}\"]"}]`
-- **fallErledigt** — `[{"klick":"[data-anker=\"bestaetigung.fall-erledigt\"][data-id=\"${eingabe.id}\"]"}]`
-  (sans boîte : l'écriture part au clic, l.717-718)
+**Ce que j'avais écrit était faux et produisait un VERT :** trois de ces quatre boutons
+n'écrivent rien au clic — ils ouvrent une boîte, et la porte n'est appelée qu'après.
+Le détail de la règle est dans `01-CORRECTIF-LES-RECETTES-VONT-JUSQU-A-L-ECRITURE.md`.
+
+- **validieren** — la boîte (`:334`) n'a PAS de motif :
+  `[{"klick":"[data-anker=\"bestaetigung.rueck-validieren\"][data-id=\"${eingabe.id}\"]"},{"bestaetige":true}]`
+- **verwerfen** — la boîte (`:367`) exige un motif (`eingabe: {pflicht: true, mehrzeilig: true}`),
+  et `bestaetige` NE LE REMPLIT PAS (il ne remplit que le mot à recopier, `spielen.mjs:272`) :
+  `[{"klick":"[…rueck-verwerfen…]"},{"fuelle":".frage-box .frage-voll","wert":"$eingabe.grund"},{"bestaetige":true}]`
+- **zuruecknehmen** — la boîte (`:395`) n'a PAS de motif :
+  `[{"klick":"[…rueck-zuruecknehmen…]"},{"bestaetige":true}]`
+- **fallErledigt** — **celle-ci était juste** : aucune boîte, l'écriture part au clic (l.717-718) :
+  `[{"klick":"[data-anker=\"bestaetigung.fall-erledigt\"][data-id=\"${eingabe.id}\"]"}]`
+
+Les quatre portes portent une valeur RÉELLE dans `eingabe` (pas un remplacement) :
+elles sont écrivables dès ces ancres.
 
 ## Preuves
 
