@@ -283,7 +283,9 @@ describe("LAUF 4 · la règle de l'affichage, en un seul endroit (registerSpalte
     expect(staendeFuer("code")).toEqual(["gruen", "rot", "ohne"]);
     // Le filtre des colonnes jouées offre le quatrième état : sans lui, le
     // master ne pourrait pas demander « montre-moi ce que le monde a bloqué ».
-    expect(staendeFuer("ecran")).toEqual(["gruen", "rot", "blockiert", "offen"]);
+    // 14.10.2026 (K12) : et le CINQUIÈME, « ohne Objekt », que la cellule rend
+    // depuis le 13.10 et que le filtre ne savait pas demander (garde ㉑).
+    expect(staendeFuer("ecran")).toEqual(["gruen", "rot", "blockiert", "ohne", "offen"]);
     expect(toreFiltern(BEISPIEL_GATE.tore, K, { modul: "nackt" }).map((t) => t.porte)).toEqual([C]);
     expect(funktionenFiltern(BEISPIEL_ABDECKUNG.zeilen, { profil: "lohn" }).length).toBe(1);
     expect(beweisLang({ tor: A, kontrolle: "AUDIT", geste: G1, datei: "f", zeile: 2 })).toBe(`${A} · AUDIT · ${G1} · f:2`);
@@ -339,6 +341,36 @@ describe("LAUF 4 · ce que la relecture du 11.10 a corrigé, vu de l'écran", ()
     const zeile = zeilenVon(html(createElement(SeitenAbdeckung, { abdeckung: a, start: { spalte: "banc" } })))[0];
     expect(zeile).toMatch(/data-folge="verlauf" data-stand="ohne"[^>]*nur lesende Tore/);
     expect(zeile).toContain("ohne Objekt");
+  });
+
+  it("㉑ le CINQUIÈME état se compte et se demande AUSSI aux colonnes banc et écran", () => {
+    // 14.10.2026, K12 — DEUX DÉFAUTS MESURÉS DE L'ÉCRAN DE MES REGISTRES,
+    // nés du cinquième état posé le 13.10 (« ohne Objekt », la case d'une
+    // porte ou d'une fonction de LECTURE touchée : rien ne lui est demandé).
+    // La cellule le rend déjà (`registerSpalten.js` l. 71 et 110) et l'écran
+    // le peint ⚪, mais :
+    //   ① `zaehleFunktionen` ne POSAIT PAS la clef `ohne` dans son compteur :
+    //      `s["ohne"]++` sur `undefined` rendait NaN, et la fonction
+    //      disparaissait de TOUS les comptes de l'écran — mesuré :
+    //      { gruen: 0, rot: 0, offen: 0, blockiert: 0, ohne: NaN }. Une ligne
+    //      qui existe et qui n'est comptée nulle part est exactement le
+    //      défaut que ces registres existent pour empêcher.
+    //   ② `staendeFuer` ne l'offrait pas au FILTRE des colonnes banc et
+    //      écran : les 175 cellules « ohne Objekt » de la colonne banc du
+    //      Gate Sweep se voyaient, mais ne se demandaient pas, et les états
+    //      du filtre ne sommaient plus la surface.
+    const zeilen = [{
+      anker: "temoin-lecture", banc: { stand: "ohne Objekt" }, ecran: { stand: "nicht gespielt" }, folgen: {},
+    }];
+    const s = zaehleFunktionen(zeilen, "banc");
+    expect(Number.isFinite(s.ohne), "le compteur du cinquième état rend NaN").toBe(true);
+    expect(s.ohne).toBe(1);
+    // et la somme des états rend bien la surface : aucune ligne ne s'évapore.
+    expect(Object.values(s).reduce((a, b) => a + b, 0), "une ligne n'est comptée dans aucun état").toBe(zeilen.length);
+
+    // Le filtre peut demander chacun des états que la colonne peut rendre.
+    for (const spalte of ["banc", "ecran"])
+      expect(staendeFuer(spalte), `${spalte} : un état qui se voit mais ne se demande pas`).toContain("ohne");
   });
 
   it("⑳ un contrôle de code absent empêche le vert de la porte entière : un inconnu n'est jamais vert", () => {
