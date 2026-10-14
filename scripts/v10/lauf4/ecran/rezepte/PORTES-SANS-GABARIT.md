@@ -7,8 +7,8 @@ dont `tor` vaut cette porte (`rezeptFuerGeste`, `../rezepte.mjs`). Ce fichier n'
 pour écrire un gabarit qui ne clique pas à côté. « Fautes » = « aucune recette » + « essai interdit sans
 ancre » sur la fenêtre, au juge, à la mesure du relevé.
 
-**REDATÉ LE 14.10.2026 SUR LA TÊTE `271759dd9` (train 62, le rendu de K4 posé), LE JUGE EXÉCUTÉ.** Portes de la fenêtre : 560 ;
-gabarit écrit : 122 ; non jouables par dessein : 21 ; sans gabarit, à combler : 374.
+**REDATÉ LE 14.10.2026 SUR LA TÊTE `560baa328` (train 63, les premières ancres d'app posées), LE JUGE EXÉCUTÉ.** Portes de la fenêtre : 560 ;
+gabarit écrit : 126 ; non jouables par dessein : 21 ; sans gabarit, à combler : 370.
 
 Les trois comptes ci-dessus sont ceux du juge d'aujourd'hui, pas ceux d'hier, et quatre choses ont bougé depuis
 l'écriture du 13.10 — elles sont nommées ici plutôt que fondues dans les chiffres :
@@ -59,7 +59,7 @@ L'instrument de ce recompte est `docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/
 `pruefen.mjs`, ne lit aucun chiffre écrit, et rend le partage par prérequis ci-dessous.
 
 **L'UNITÉ DE CE FICHIER EST LA PORTE, ET ELLE NE SE COMPARE PAS AU COMPTEUR DU TABLEAU.** Ici, des PORTES :
-560 dans la fenêtre, dont 373 restent à combler. Le compteur « à couvrir » de `TABLEAU/CET.md` (220 sur cette
+560 dans la fenêtre, dont 369 restent à combler. Le compteur « à couvrir » de `TABLEAU/CET.md` (220 sur cette
 tête) compte des GESTES : ceux que le juge dit jouables à blanc seulement,
 recette à écrire (`nurTrocken`, `pruefen.mjs`), sur les 7 281 gestes de la fenêtre. Une porte porte plusieurs
 gestes, et tout geste n'est pas de ce compte-là (un refus n'y entre jamais) : un seul gabarit décompte donc
@@ -72,17 +72,17 @@ un instrument (ancre, clef, interpolation, appelant) ; c'est là que se comble l
 ## Le partage par prérequis, mesuré sur cette tête
 
 Ordre de rangement (celui du PLAN-COMBLEMENT) : **V > IV > II > III > I > VI** — une porte qui cumule deux
-obstacles est rangée au plus LOURD des deux, jamais au plus léger. Les 373 portes à combler de la fenêtre :
+obstacles est rangée au plus LOURD des deux, jamais au plus léger. Les 369 portes à combler de la fenêtre :
 
 | Prérequis | Qui le lève | Portes | Fautes | Au plan du 13.10 |
 |---|---|---|---|---|
 | V | l'app, ou la coordination tranche | 47 | 143 | 48 portes, 267 fautes |
-| IV | l'app (une ancre) | 146 | 839 | 150 portes, 986 fautes |
+| IV | l'app (une ancre) | 142 | 816 | 150 portes, 986 fautes |
 | II | K4 (FAKTEN) | 107 | 588 | 102 portes, 635 fautes |
 | III | K4 (famille par valeur) | 30 | 151 | 30 portes, 196 fautes |
 | I | K4 ou K9 | 38 | 152 | 38 portes, 215 fautes |
 | VI | à instruire | 5 | 21 | 15 portes, 81 fautes |
-| **total** | | **373** | **1894** | 383 portes, 2 380 fautes |
+| **total** | | **369** | **1871** | 383 portes, 2 380 fautes |
 
 **LES HUIT PORTES QUI QUITTENT LE COMPTE DE 383 NE SONT PAS HUIT TROUS COMBLÉS, ET LE PARTAGE LE DIT.** Quatre
 sont les gabarits de K6A, posés au socle au train 56 (IV −1, V −2, I −1). Une est `logEreignis`, qu'aucun geste de
@@ -114,7 +114,7 @@ hérités d'un relevé antérieur au train 53, et c'est précisément ce que ce 
 | (i) | 125 | 25 | 650 |
 | (ii) | 188 | 77 | 1055 |
 | (iii) | 82 | 14 | 473 |
-| (iv) | 147 | 35 | 845 |
+| (iv) | 143 | 31 | 822 |
 | (v) | 47 | 39 | 143 |
 | (vi) | 54 | 5 | 257 |
 
@@ -122,6 +122,85 @@ hérités d'un relevé antérieur au train 53, et c'est précisément ce que ce 
 
 Pour (i) à (iv), la colonne « recette » donne les pas qui marcheraient une fois l'obstacle levé, `${eingabe.x}`
 marquant la valeur à interpoler.
+
+## L'AUDIT DU `bestaetige` — tout le catalogue relu, et il est sain (14.10)
+
+La fenêtre « Ancres d'app » a trouvé **neuf** de ses trente-et-une recettes qui s'arrêtaient trop tôt
+(cinq `bestaetige` manquants, quatre motifs non remplis) — plus large que les trois que j'avais
+relevées dans son seul paquet « bestaetigung ». Le mécanisme, vérifié dans la source :
+**`bestaetigen()` (`ecran/spielen.mjs:268-281`) ne remplit QUE le champ du MOT à recopier**, qu'il vise
+par son placeholder ; **il ne remplit JAMAIS le motif**, et sur un OK éteint il rend « bouton de
+validation fermé ». Un gabarit qui s'arrête au `bestaetige` devant une boîte à motif obligatoire est
+donc compté VERT par le juge sans jamais toucher la porte.
+
+**J'AI DONC RELU TOUT LE CATALOGUE SUR CET AXE, ET IL EST SAIN.** 26 gabarits jouent un `bestaetige` :
+**21 remplissent la boîte avant**, et les **5 autres n'ont rien à y mettre** — vérifié une par une dans
+la source, leur `frage()` ne passe aucun `eingabe` :
+
+- `rueckRepository.validieren` (`UnbestaetigtBoard.jsx:332-340`) et `rueckRepository.zuruecknehmen`
+  (`:393-401`) : boîtes sans champ ;
+- `durchfuehrungRepository.alleDurchgefuehrt` (`DurchfuehrungBoard.jsx:284-291`) : idem ;
+- `bueroRepository.monatSchliessen` (`BueroTab.jsx:849`) : `titel` et `text` seuls ;
+- `lnManagementRepository.ablehnen` : **le cas le plus fin, et il est juste**. Sa boîte porte un motif
+  obligatoire **seulement si la note du panneau est vide** (`LnManagementView.jsx:380,391-392` :
+  `const schon = note.trim()` puis `...(schon ? {} : { eingabe: {…pflicht: true} })`). Or le gabarit
+  REMPLIT cette note dans le panneau avant de cliquer — `schon` est donc vrai, la boîte n'a pas de
+  champ, et le `bestaetige` seul suffit. Le gabarit est sophistiqué, pas incomplet.
+
+Il n'y avait donc rien à corriger ici, et c'est un résultat qu'il fallait mesurer pour pouvoir le dire :
+le défaut qui a coûté neuf recettes à la fenêtre d'ancres et cinq au drehbuch du 09.12 n'a pas d'autre
+occurrence au catalogue.
+
+## La famille `abschluss`, corrigée en un mouvement (14.10)
+
+Sur décision de la coordination, et parce qu'une correction de famille ne se fait pas en deux décisions qui
+pourraient diverger. `rz-abschluss-oeffnen` (adopté de K6A) et `rz-abschluss-schliessen` (au catalogue depuis
+le 12.10, **pas** de K6A) avaient le MÊME manque : l'écran `lohnmonat` porte un mois, les gestes portent
+`eingabe.monat`, et ni l'un ni l'autre ne s'en occupait — un geste de novembre pouvait fermer ou rouvrir
+octobre. **Le manque n'était donc pas importé avec les gabarits adoptés : il était déjà chez nous.**
+
+**CE QUE JE NE PEUX PAS FAIRE, ET QUE JE DIS AU LIEU DE L'INVENTER : RÉGLER LE MOIS.** Le sélecteur de
+`lohnmonat` est un PAGER — deux boutons `‹` et `›` qui avancent d'un mois (`src/legacy/App.jsx:16537-16540`),
+sans champ ni saut direct. L'atteindre demanderait de COMPTER des clics, et le DSL interpole, il ne transforme
+pas : c'est la définition même de la cause (i).
+
+**CE QUE JE PEUX FAIRE, ET QUI VAUT MIEUX QUE RIEN : REFUSER LE MAUVAIS MOIS.** Le pager rend
+`<span className="mp-l" title={mk}>` (`:16538`) où `mk` est la clef brute « YYYY-MM » (`:16167`) — exactement la
+forme d'`eingabe.monat`. Les deux gabarits commencent désormais par une LECTURE de présence sur un sélecteur qui
+porte le mois du geste : si l'écran est sur un autre mois, l'élément n'existe pas et le geste échoue
+FRANCHEMENT, au lieu d'écrire en silence sur le mauvais mois. **Ce n'est pas la règle 5 quater satisfaite,
+c'est son garde-fou : un rouge honnête à la place d'un faux vert.** Mesuré : **3 874 → 3 874 jouables,
+0 DEVENU FAUTIF** — la correction ne coûte aucun geste.
+
+**AU REGISTRE, EN UNE LIGNE QUI NE SE RELIT PAS DE TRAVERS : règle 5 quater — GARDE-FOU, PAS RÉGLAGE ;
+cause (i) tant que le mois ne se règle pas.** Les deux gabarits restent au catalogue avec ce statut, et la
+coordination l'a validé le 14.10 : une lecture de présence sur le `title="YYYY-MM"` du pager transforme un
+faux vert possible en rouge honnête, et c'est tout ce qu'elle prétend faire.
+
+### LE PAGER EST-IL LE SEUL OBSTACLE ? — mesuré porte par porte, à la demande de la coordination
+
+Elle pèse deux formes du levier : **(a)** côté app, un sélecteur de mois à saut direct ; **(b)** côté
+instrument, un pas du DSL « cliquer jusqu'à ce que » (cliquer `›` tant que le `title` du pager n'est pas
+`eingabe.monat`, borné) — sans toucher l'app, et qui servirait aussi les pagers de semaine. La question qui
+décide : pour chacune des cinq portes, **(b) suffirait-il** ?
+
+| Porte | (b) suffit-il ? | Ce qui reste, mesuré |
+|---|---|---|
+| `abschlussRepository.schliessen` | **OUI** | l'`eingabe` ne porte que `monat` comme valeur d'écran ; `akteur`, `rolle`, `erzwungen` et `schnappschuss` sont fabriqués par l'app. Le gabarit est déjà écrit, il ne lui manque que le réglage. |
+| `abschlussRepository.oeffnen` | **OUI** | même chose, plus `grund` que le gabarit remplit déjà dans le formulaire. |
+| `lohnRepository.freigeben` | **OUI** | et c'est la plus nette : l'autre moitié de son obstacle est TOMBÉE au train 63 — l'ancre `lohn-freigeben` porte désormais `data-id={lohnMaId(sd, A.name)}` (`LohnBereich.jsx:1197-1200`), et `lohnMaId` rend l'IDENTIFIANT du vivant (`:150`), soit exactement l'`eingabe.mitarbeiterId` (« m01 »). Il ne reste que le mois. |
+| `lohnExportRepository.hinterlegen` | **OUI** | la chaîne du bouton DATEV est complète (`lohn-export-datev` → `datev()` → `exportSpur` → la porte) et la `pruefsumme` est fabriquée par l'app, jamais saisie. Il ne reste que le mois. |
+| `befundRepository.befundAnlegen` | **OUI, avec une réserve nommée** | le formulaire est praticable pour tous ses champs (`Wirtschaft.jsx:248-274`, aucun id requis) ; `monat` ET `vorherWert` viennent tous deux de la période COURANTE (`:266-268`), mais `vorherWert` SUIT la période — il n'est pas un second réglage. La réserve : il vaut `zeile ? zeile.gewinn : null`, donc il suppose que la période réglée RENDE la ligne du chantier visé ; si elle ne la rend pas, le geste échoue franchement (valeur nulle), pas silencieusement. |
+
+**Donc (b) suffirait pour les cinq.** Et il a deux avantages que (a) n'a pas : il ne demande aucune
+décision de production, et il vaut aussi pour le PeriodSwitch de `StatistikBereich` (`:194-200`, mêmes
+flèches pas-à-pas) et pour les pagers de semaine — c'est-à-dire pour des obstacles que je n'ai pas encore
+comptés. Sa borne est son seul risque : un pas « cliquer jusqu'à » non borné tournerait sans fin sur un mois
+absent de la liste ; borné, il échoue franchement, ce qui est le comportement voulu.
+
+La levée (a) reste une demande à l'app : un SÉLECTEUR DE MOIS À SAUT DIRECT, déjà le levier le moins cher
+du groupe IV, qui débloquerait aussi `lohnRepository.freigeben`, `befundRepository.befundAnlegen` et
+`lohnExportRepository.hinterlegen`.
 
 ## Les cinq rendus de S2 qui ne sont PAS au catalogue (réglés le 14.10)
 
@@ -222,7 +301,6 @@ re-tag des destructrices de K4, et `durchfuehrungRepository.setzen` attend la fa
 | `planungRepository.writeWeekZusammengefuehrt` | 7 | iii+iv | C'est la vraie porte d'auto-save (mut→updateWeek→saveWeekDebounced→schreiben, App.jsx:2340-2341,2363,2384-2386), appelée par ≥8 familles de gestes UI incompatibles entre elles (schicht-setzen [85/107, rezeptAnker wochenplan.zeile + k2-gemeldet-feld], kasten-material-aendern [wochenplan.material], tag-dupliquer [kasten.tag-duplizieren], assistent-delegation/befehl-r1 [écran assistant], zeile-loeschen/wiederherstellen, cas-sitzung). Même la famille dominante exige de calculer l'écart jour-de-semaine depuis $eingabe.datum pour choisir la bonne cellule — $eingabe ne fait aucune arithmétique (règle 4). RÜCKWEG supplémentaire : 2026-11-26\|einsatzleiter\|ohne-s3\|planungRepository.planKonfliktWahlSetzen#kontrolle (tor=writeWeekZusammengefuehrt, vrai chemin = écran PlanKonflikte, App.jsx:11825). | `pour la seule famille dominante, SI l'interpolation de date existait : {"geh":"plan"},{"fuelle":".fsearch-bar input","wert":"$eingabe.baustelle"},{"klick":"wochenplan.zeile","nav":true},{"fuelle":"[data-tag=${jourDepuis(eingabe.datum)}] [data-anker=\"k2-gemeldet-feld\"]","wert":"$eingabe.maId"} — ${jourDepuis(...)} est l'obstacle exact, non interpolable.` |
 | `projekteRepository.varianteVerwerfen` | 7 | ii | eingabe.projektId et varianteId = valeurs de remplacement. |  |
 | `rechnungRepository.aufheben` | 7 | i | src/legacy/App.jsx:16754,16805 (auditZuordnung/auditManuellWeg) : le SEUL chemin vers cette porte écrit TOUJOURS grund="In der Statistik manuell entfernt" (littéral fixe côté écran, jamais lu d'un champ) — ne peut jamais écrire le texte du geste ("Falsche Rechnung zugeordnet : Zuordnung aufgehoben"). Même famille que kettenRepository.schrittZurueckziehen (W28). |  |
-| `rueckRepository.verwerfen` | 7 | iv | eingabe = {id:"wr-vt2609-k4-verwerfen-1", entschiedenVon, grund, basis} — PAS une valeur de remplacement entre < > ou { } (règle 4), mais un id réel SANS aucune ancre : src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:690 (<div key={r.id} className="ub-rk">, key React, jamais un attribut DOM) et :702 (bouton ✕ Verwerfen, sans data-testid ni data-anker portant r.id). Le nom du Mitarbeiter (r.name) EST affiché à l'écran (:692) mais n'existe dans l'eingabe d'AUCUN champ de cette porte (seulement id/entschiedenVon/grund/basis) : rien à substituer pour viser la bonne ligne par texte non plus. |  |
 | `sonstigeAntraegeRepository.antragBearbeiten` | 7 | i+iii+iv | La carte AntragKarte (src/modules/antraege/components/SonstigeAntraegeBereich.jsx:164) n'a ni id ni ancre ; eingabe.id (vt2609-av-m01-vorschuss…) est réel mais pas affiché, et eingabe ne porte ni nom ni montant pour un :has-text ; le bouton dépend de status : genehmigt → ✓ Genehmigen (l.213-215) + frage (l.64-78), pruefung depuis beantragt → 👁 In Prüfung nehmen (l.205-206), pruefung depuis abgelehnt (variante ok gf\|ohne-r2) → ↩ Entscheidung zurücknehmen (l.242-244, appel l.116). | `[{"geh": "antr"}, {"fuelle": ".kf-item[data-antrag-id=\"${eingabe.id}\"] .kf-lt-akt textarea.inp.ta", "wert": "$eingabe.notiz"}, {"klick": ".kf-item[data-antrag-id=\"${eingabe.id}\"] button.btn-ghost.sm:has-text(\"${Genehmigen\|Ablehnen\|In Prüfung nehmen selon eingabe.status}\")"}, {"bestaetige": true}]  (data-antrag-id à poser sur le div src/modules/antraege/components/SonstigeAntraegeBereich.jsx:164 ; bestaetige seulement pour genehmigt/abgelehnt ; une pièce jointe (a.dateiId) exige d'abord 📎 l.182)` |
 | `sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen` | 7 | iv |  | `.kf-item:has-text("Schicht-Tausch — ${eingabe.antragstellerName}") .antrag-kollege-antwort textarea = $eingabe.grund ; button:has-text("Antwort des Kollegen zurücknehmen") (SonstigeAntraegeBereich.jsx:164-170, 279-285)` |
 | `statistikRepository.kostenmodellSetzen` | 7 | i+ii+iii | Statistik › Kosten-Zuordnung (vue statzuord, StatistikBereich.jsx:1872-1889) › Kosten-Inventar : une ligne .ki-zeile par catégorie, sans attribut de clef (KostenInventar.jsx:138), nommée par son LIBELLÉ (b, l.140 ; KAT_LABEL : leasing → « Leasing & Miete », kostenKategorien.js:23) alors que eingabe porte la clef (« leasing », et « Lohn/Gehalt » pour monat-zu) ; JosanWahl .ki-wahl (l.165-170) puis boîte frage « Kostenmodell ändern? » (l.74-81). La variante ok ohne-d2 (même Wirkung reposée) n'atteint jamais la porte : l'écran rend la main si wirkung === gestellt (l.73). Et le mois passé à la porte est la période affichée (l.228), pas eingabe.monat. | `geh statzuord ; waehle .ki-zeile:has(.ki-kat > b:text-is("${KAT_LABEL[eingabe.kategorie]}")) .ki-wahl .jw-knopf wert $eingabe.wirkung (KostenInventar.jsx:138-140, 165-170 ; option value=w) ; bestaetige (frage gefahr sans eingabe, l.74-81) — ou data-kategorie={z.kategorie} à poser sur .ki-zeile (l.138)` |
@@ -375,7 +453,6 @@ re-tag des destructrices de K4, et `durchfuehrungRepository.setzen` attend la fa
 | `projekteRepository.varianteSpeichern` | 3 | ii | eingabe.projektId = « <id du projet VT2609-B03 Karlsruhe> » — valeur de remplacement, même obstacle que nachtragErfassen malgré l'absence d'un second id (porte de création mais sur un projet déjà existant, pas retrouvable). |  |
 | `rechnungRepository.bestaetigen` | 6 | iii | src/legacy/App.jsx:16796,16832,17036 : au moins deux chemins mesurés pour auditZuordnung/propagateNr — la saisie manuelle par ligne (BstManuell, Baustelle trouvée par r.title en clair) ET la PROPAGATION automatique du même numéro de facture à d'AUTRES Kästen partageant la même Auftragsnummer (propagateNr, qui écrit potentiellement plusieurs entrées rechnungRepository.bestaetigen au-delà de la seule clef key visée par le geste). Risque d'écrire davantage que ce que le geste demande (parenté avec la règle 5 ter) : pas assez mesuré pour garantir qu'un seul clic ne produirait QUE l'écriture exacte de key="23.11-29.11.26\|0". |  |
 | `rueckRepository.erfassen` | 6 | i | Chemin trouvé et praticable pour viser la bonne ligne : .ub-row:has-text("${eingabe.rueck.name}") (UnbestaetigtBoard.jsx:471-473, rueck.name EST lisible, contrairement à verwerfen) puis bouton 💬 Rückmeldung erfassen (:552-555) puis, dans le panneau .ub-erf qui s'ouvre (:567-631, même rangée), le bouton « Ganze Woche bestätigt » (umfang=woche, antwort=bestaetigt — seule forme mesurée dans les 3 variantes ok du dossier). BLOCAGE réel : erfasse() lit le motif depuis l'ÉTAT RÉACT `grund` (:297, grund:grund.trim()\|\|null), pas depuis un paramètre du clic. Deux des trois variantes ok portent eingabe.rueck.grund=null (le panneau doit rester VIDE, :554 setGrund("") au clic d'ouverture) et une porte un texte réel qui DOIT être saisi (:582-587, textarea) — remplir systématiquement avec ${eingabe.rueck.grund} écrirait le texte littéral « null » (String(null), seite.mjs:530 el.fill(String(wert))) pour les deux premières, et l'omettre systématiquement laisserait la troisième écrire grund=null au lieu du motif demandé. Le DSL n'a pas de pas conditionnel pour choisir entre remplir et ne pas remplir selon que la valeur est présente ou absente. |  |
-| `rueckRepository.fallErledigt` | 6 | iv | eingabe={id:"pf-vt2609-k4-01",entschiedenVon,basis} — id réel (pas une valeur de remplacement) mais sans ancre DOM. src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:714-719 (.ub-fall, key=f.id — key React, jamais un attribut DOM) : f.name et f.beschreibung sont affichés (:715-716) mais n'existent dans AUCUN champ de l'eingabe de cette porte pour viser la bonne carte par texte. |  |
 | `sonstigeAntraegeRepository.abzugStornieren` | 6 | iv+vi | Les lignes du tableau VORSCHÜSSE (src/modules/lohn/components/LohnabzuegeTab.jsx:460-461) n'ont pas d'id ; eingabe ne porte pas le nom du Mitarbeiter qui permettrait le filtre « Mitarbeiter suchen … » (src/modules/lohn/components/LohnBereich.jsx:2317-2319, appliqué l.238) ; abzugIndex désigne le i-ème bouton ↩ <montant> · <mois> de la ligne (l.564-570) ; et six refus #deckung jouables (basis seule, 30.11-15.12) tomberaient en « exige des valeurs » avec un braucht. | `[{"geh": "lohnauto"}, {"klick": ".seg2 button:has-text(\"Abzüge\")", "nav": true}, {"klick": "tr[data-antrag-id=\"${eingabe.id}\"] button[title=\"Der Abzug wird zurückgenommen — die Schuld steht wieder offen.\"] >> nth=${eingabe.abzugIndex}", "nav": true}, {"fuelle": "tr[data-antrag-id=\"${eingabe.id}\"] textarea.inp.ta", "wert": "$eingabe.grund"}, {"klick": "tr[data-antrag-id=\"${eingabe.id}\"] button.btn-ghost.sm:has-text(\"Zurücknehmen\")"}]  (data-antrag-id à poser sur le <tr> src/modules/lohn/components/LohnabzuegeTab.jsx:460 ; seg Abzüge LohnBereich.jsx:2312 ; ↩ l.566-570, Grund l.575-576, Zurücknehmen l.577-579, sans frage ; braucht id, abzugIndex, grund)` |
 | `sonstigeAntraegeRepository.antragLoeschen` | 6 | v | Aucun composant n'appelle sa.antragLoeschen : seul le hook src/modules/antraege/hooks.js:45 l'expose (grep src : aucune autre occurrence hors repository.js:1155/1602 et des commentaires) ; le PAPIERKORB (src/modules/antraege/components/SonstigeAntraegeBereich.jsx:477-489) ne fait que lister et restaurer. Les schirmHints le disent aussi (« aucun bouton ne supprime »). |  |
 | `sonstigeAntraegeRepository.antragWiederherstellen` | 6 | i+iv | PapierkorbKarte (src/modules/antraege/components/SonstigeAntraegeBereich.jsx:328) sans id ni ancre, le PAPIERKORB peut en lister plusieurs (l.483-486) ; eingabe.id non affiché, pas de nom dans eingabe. | `[{"geh": "antr"}, {"fuelle": ".kf-item.grau[data-antrag-id=\"${eingabe.id}\"] textarea.inp.ta", "wert": "$eingabe.grund"}, {"klick": ".kf-item.grau[data-antrag-id=\"${eingabe.id}\"] button.btn-ghost.sm:has-text(\"Wiederherstellen\")"}]  (data-antrag-id à poser sur src/modules/antraege/components/SonstigeAntraegeBereich.jsx:328 ; textarea l.340, bouton l.342-344, sans frage ; braucht id, grund)` |
@@ -495,8 +572,6 @@ re-tag des destructrices de K4, et `durchfuehrungRepository.setzen` attend la fa
 | `notificationsRepository.zurueckziehenAlle` | 0 | v | Même constat que sendeAlle : appelée par des modules émetteurs (material/verwaltung/chat/diagnose repositories) en réaction à leurs propres écritures, jamais par un clic direct. grep -rn "notificationsRepository.zurueckziehenAlle(" src confirme ; schirmHints K4 : "aucun écran". |  |
 | `planungRepository.vormerkenWeek` | 5 | v | App.jsx:2356-2379 : vormerkenWeek n'est appelée QUE par 'pagehide' et 'visibilitychange'(hidden) — au démontage (navigation interne), c'est l'écriture ordinaire (writeWeekZusammengefuehrt) qui part, explicitement PAS vormerken (commentaire ligne 2367 : "Au démontage, la page vit encore : l'écriture ordinaire suffit"). Aucun pas du vocabulaire (geh/klick/…) ne simule la fermeture ou le rechargement réel de la page. |  |
 | `rueckRepository.abwesenheitAbgleichen` | 0 | v | src/legacy/App.jsx:7552-7566 : useEffect (dépendances week.tag/best.statusMap/abs/verf/nurLesen), déclenché à la LECTURE du planning (ouverture/rafraîchissement de l'écran plan), jamais par un clic. Aucun bouton n'existe. schreibt() (schritte.mjs:118-122) exige un pas klick-sans-nav/fuelle/waehle/lade/zeichne/taste/bestaetige pour qu'un geste soit jouable : « arriver sur l'écran » n'en est pas un, et il n'y en a pas d'autre à poser. |  |
-| `rueckRepository.validieren` | 5 | iv | eingabe={id:"wr-vt2609-k4-erfassen-1",week,entschiedenVon} — même rangée .ub-rk que rueckRepository.verwerfen (W27, déjà en cause iv pour le même motif) : UnbestaetigtBoard.jsx:690-701, r.name affiché mais absent de l'eingabe de validieren, et key=r.id n'est pas un attribut DOM. |  |
-| `rueckRepository.zuruecknehmen` | 5 | iv | eingabe={id:"wr-vt2609-k4-erfassen-1",week,entschiedenVon,hinweis} — bouton ↩ Rückgängig de la section « Entschieden » (UnbestaetigtBoard.jsx:662-674, .ub-hist-i, key=r.id). r.name affiché (:666) mais absent de l'eingabe de zuruecknehmen ; même obstacle que validieren/verwerfen. RELU sous l'angle « dessein » (demande de CET, 13.10) : nimmZurueck(r) (:393-413) n'appelle QUE rueckmeldungZuruecknehmen avec exactement ce que le geste demande (id, entschiedenVon) — aucune écriture supplémentaire, aucune cascade ; la précondition « entrée déjà validiert » (hinweis du dossier) est un état de monde préparé par le banc, pas une écriture que CE clic ajouterait. Pas de dessein ici, cause (iv) confirmée. |  |
 | `sonstigeAntraegeRepository.vorschussAbziehen` | 5 | iii+iv+vi | Lignes VORSCHÜSSE (src/modules/lohn/components/LohnabzuegeTab.jsx:460-461) sans id, eingabe sans nom pour le filtre (LohnBereich.jsx:2317) ; betrag null → ✂ am 15. abgezogen (l.511-513) + frage (l.340-352), betrag chiffré → Teilbetrag (l.516-518) puis Betrag / Grund der Abweichung / ✂ abziehen (l.524-535). NB : 5 des 6 « aucune recette » de la porte (2026-12-09\|lohn\|vorschuss-abziehen\|M0x#v3) nomment la famille rz-lohn-vorschuss-abziehen : un gabarit de porte ne les touche pas (src : scripts/v10/lauf4/ecran/rezepte.mjs:94). | `[{"geh": "lohnauto"}, {"klick": ".seg2 button:has-text(\"Abzüge\")", "nav": true}, {"klick": "tr[data-antrag-id=\"${eingabe.id}\"] button.btn-prim.sm:has-text(\"am 15. abgezogen\")"}, {"bestaetige": true}]  (betrag null ; betrag chiffré : klick tr[…] button.linkbtn:has-text("Teilbetrag") nav, fuelle tr[…] input.kf-betrag = $eingabe.betrag, fuelle tr[…] textarea.inp.ta = $eingabe.aenderungsGrund, klick tr[…] button.btn-prim.sm:has-text("abziehen"), bestaetige)` |
 | `todoRepository.aufgabeErinnerungenSenden` | 5 | v | Alias vérifié : AUCUN appelant .jsx nulle part dans src/, seulement la définition dans todo/repository.js — confirme le schirmHint. |  |
 | `unterkunftEntscheidungRepository.entscheidungFesthalten` | 2 | i (gabarit écarté) | FAUX VERT évité, jamais posé : la porte écrit von/bis depuis la fiche affichée (UnterkunftEntscheidung.jsx:368, d.tageInFolge), et aucun champ d'écran ne les règle (contrairement à kandidatHinzufuegen, qui a ses propres DatumFeld). La variante monat-zu attend un refus pour mois clos avec le même mitarbeiterName et la même Baustelle que la variante ok, mais un von/bis exprès dans le mois clos : le gabarit aurait soumis les dates de la fiche et obtenu « ok » au lieu du refus — invisible en rouge, invisible au compte. Relevé par CET à la relecture, vérifié indépendamment par S2 (kontrollen.mjs:1240), gabarit retiré par S2. Escaladé comme BEFUND potentiel par l'adjointe 2 |  |
@@ -662,6 +737,10 @@ pour qu'on cesse de les lire comme un reste de mon travail.
 - `rechnungRepository.zeitraumZuordnen` (0 fautes)
 - `rechte.schreibrechtSetzen` (0 fautes) †
 - `rueckRepository.erinnern` (0 fautes)
+- `rueckRepository.fallErledigt` (0 fautes) ‡
+- `rueckRepository.validieren` (0 fautes) ‡
+- `rueckRepository.verwerfen` (0 fautes) ‡
+- `rueckRepository.zuruecknehmen` (0 fautes) ‡
 - `sonstigeAntraegeRepository.antragStellen` (0 fautes)
 - `sonstigeAntraegeRepository.genehmigungZuruecknehmen` (0 fautes)
 - `sonstigeAntraegeRepository.tauschUmsetzen` (0 fautes)
