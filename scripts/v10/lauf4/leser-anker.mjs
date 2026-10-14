@@ -54,6 +54,11 @@ const INVENTAR = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "APP-STRU
 const FICHEN = join(RACINE, "src", "diagnose", "seiten-abdeckung.json");
 const LEGACY = "src/legacy/App.jsx";
 const UEBERSPRINGEN = new Set(["node_modules", "__tests__", "__snapshots__"]);
+// Les mots par lesquels le Drehbuch dit LUI-MÊME qu'un geste n'a pas d'écran.
+//  On ne les devine pas : ils sont dans la colonne `schirm` du lecteur, écrits
+//  par qui a monté le lot (« aucun écran : la porte n'a pas d'appelant dans
+//  l'app », « porte sans bouton », « migration automatique, PAS un bouton »).
+const RE_KEIN_SCHIRM_WORT = /aucun écran|sans écran|aucun bouton|sans bouton|n'a pas d'appelant|jamais appelée|pas un bouton|migration automatique/i;
 
 const RE_DEF = /^(?:export\s+)?(?:default\s+)?function\s+([A-Z][A-Za-z0-9_]*)\s*\(|^(?:export\s+)?const\s+([A-Z][A-Za-z0-9_]*)\s*=\s*(?:React\.)?(?:memo\(|forwardRef\(|faul\(|lazy\(|\(|function\b|async\b)/;
 const RE_IMPORT = /^import\s+(?:([A-Z][A-Za-z0-9_]*)\s*,?\s*)?(?:\{([^}]*)\})?\s*from\s*["']([^"']+)["']/;
@@ -162,7 +167,19 @@ export function legacyVues(baum) {
   if (!f) return karte;
   for (let i = 0; i < f.zeilen.length; i++) {
     for (const m of f.zeilen[i].matchAll(/view\s*===\s*"([a-zA-Z0-9_-]+)"/g)) {
-      const bloc = f.zeilen.slice(i, i + 12).join("\n");
+      // JUSQU'AU DISPATCH SUIVANT, PAS JUSQU'A UN NOMBRE CHOISI AU HASARD.
+      //  14.10.2026 (push 34) — la fenetre etait de douze lignes, et une vue
+      //  sur 68 tombait a cote : `abwesenheiten` s'ouvre sur un fragment `<>`
+      //  suivi d'un commentaire de huit lignes, et son premier composant
+      //  arrive DIX-SEPT lignes plus bas (App.jsx:5859 -> :5876). L'ecran ne
+      //  resolvait alors aucune racine, donc aucun de ses noms de lecteur ne
+      //  pouvait etre confronte a son arbre de rendu — la garde qui dit « ce
+      //  fichier de pose n'est pas dans l'arbre » restait muette pour eux.
+      //  Tout ce qui separe deux dispatchs appartient au premier : la borne
+      //  est donc la STRUCTURE, et le plafond ne sert que pour le dernier.
+      let fin = Math.min(f.zeilen.length, i + 120);
+      for (let k = i + 1; k < fin; k++) if (/view\s*===\s*"/.test(f.zeilen[k])) { fin = k; break; }
+      const bloc = f.zeilen.slice(i, fin).join("\n");
       const comps = [...bloc.matchAll(/<([A-Z][A-Za-z0-9_]*)[\s/>]/g)].map((x) => x[1]);
       if (!comps.length) continue;
       if (!karte.has(m[1])) karte.set(m[1], new Set());
@@ -309,13 +326,50 @@ export function dossier(lots = LOTS_K7) {
  *      `BEFEHLE` — raison de plus pour le rejouer : il se vérifie AVANT les
  *      deux autres, et ce qu'il trouve vaut quoi qu'en dise le relevé. Une
  *      preuve signée qu'on ne rejoue plus pourrit en silence.
+ *   ④ une ancre que l'APP CONSTRUIT (`preuveGebaut`), dont on rejoue LE LIEU
+ *      ET L'ÉCRITURE — la ligne pose-t-elle encore une ancre sur ce préfixe —
+ *      et rien de plus : que la variable prenne cette valeur-là se lit à la
+ *      main et se dit au motif.
  * Une preuve qui ne se rejoue pas sort 1 : la table se périme toute seule
  * plutôt que de rester signée sur un arbre qui a bougé.
  */
 export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
   const d = dossier(lots);
+  // L'arbre et le contexte d'écran, lus une seule fois et seulement si une
+  // décision en a besoin (`poserFuerSchirm`) : les deux coûtent une seconde.
+  let _baum = null, _ctx = null;
+  const zielBaum = () => (_baum || (_baum = leseBaum()));
+  const zielKontext = () => (_ctx || (_ctx = schirmKontext()));
   const fehler = [], abweichungen = [], zeilen = [];
   const noms = new Set(d.out.map((x) => x.nom));
+  // UNE ANCRE QUE L'APP CONSTRUIT SE PROUVE AUTREMENT, ET ELLE SE PROUVE QUAND
+  //  MÊME. `data-anker={"kette.schritt-" + s.code}` : le nom n'existe nulle
+  //  part en toutes lettres, donc ni le relevé ni la preuve en deux moitiés ne
+  //  peuvent le porter. Ce qui se rejoue est LE LIEU ET L'ÉCRITURE : la ligne
+  //  citée doit encore poser une ancre et porter le préfixe littéral. Ce que
+  //  cela prouve est exactement cela — que l'app construit des noms de cette
+  //  famille à cet endroit — et PAS que la variable prend cette valeur-là ;
+  //  cette dernière est lue à la main et dite dans le motif. Une table qui
+  //  porterait un `preuveGebaut` que personne ne rejoue pourrirait en silence,
+  //  comme la preuve en deux moitiés avant le push 29.
+  /** Le lieu d'une ancre construite, rejoué. Rend `{ ort }` ou `null`. */
+  function preuveGebautPruefen(nom, e) {
+    const g = e.preuveGebaut || {};
+    if (!g.ort || !g.praefix) { fehler.push(`${nom} : une ancre construite sans son lieu ou son préfixe (preuveGebaut)`); return null; }
+    const i = String(g.ort).lastIndexOf(":");
+    const datei = String(g.ort).slice(0, i);
+    let Z;
+    try { Z = readFileSync(join(RACINE, datei), "utf8").split("\n"); }
+    catch { fehler.push(`${nom} : RÉGRESSION — ${datei} n'existe plus`); return null; }
+    const passt = (l) => l.includes(g.praefix) && /data-(?:anker|testid|geste)=\{/.test(l);
+    const zl = Number(String(g.ort).slice(i + 1));
+    if (passt(Z[zl - 1] || "")) return { ort: g.ort };
+    const j = Z.findIndex(passt);
+    if (j < 0) { fehler.push(`${nom} : RÉGRESSION — ${datei} ne construit plus d'ancre sur « ${g.praefix} »`); return null; }
+    abweichungen.push(`${nom} : dérive de l'ancre construite, ${g.ort} -> ${datei}:${j + 1}`);
+    return { ort: `${datei}:${j + 1}` };
+  }
+
   /** La preuve SIGNÉE en deux moitiés d'une table gelée, rejouée sur l'arbre du
    *  jour : `preuve` est la ligne de la TABLE et doit porter le nom en toutes
    *  lettres ; `preuveRendu` est la ligne qui le REND et ne le porte justement
@@ -344,7 +398,12 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
     };
     const T = neuOrt(e.preuve, (l) => l.includes(a));
     if (!T.ort) { fehler.push(`${nom} : RÉGRESSION — « ${a} » n'est plus dans ${String(e.preuve).split(":")[0]}`); return null; }
-    const Rd = neuOrt(e.preuveRendu, (l) => /data-anker=/.test(l));
+    // LES QUATRE ECRITURES, PAS UNE SEULE. Le joueur resout `data-anker`,
+    //  `data-testid` et `data-geste` (ecran/seite.mjs:5 et :52) ; exiger
+    //  `data-anker` ici refusait la moitie rendue d'une preuve parfaitement
+    //  valable — `RueckwegKnopf.jsx:72` rend `data-testid={testId}`, et c'est
+    //  par la que passe le nom pose en toutes lettres a l'appel.
+    const Rd = neuOrt(e.preuveRendu, (l) => /data-(?:anker|testid|geste)=/.test(l));
     if (!Rd.ort) { fehler.push(`${nom} : RÉGRESSION — ${String(e.preuveRendu).split(":")[0]} ne rend plus aucune ancre`); return null; }
     if (T.derive) abweichungen.push(`${nom} : dérive de la table, ${T.derive}`);
     if (Rd.derive) abweichungen.push(`${nom} : dérive du rendu, ${Rd.derive}`);
@@ -395,6 +454,11 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
         //  table continue de citer l'ancienne, et personne ne l'apprend. Elle
         //  se vérifie donc AVANT les deux autres chemins, et ce qu'elle trouve
         //  (régression, dérive) vaut quoi qu'en dise le relevé.
+        if (e.preuveGebaut) {
+          const g = preuveGebautPruefen(x.nom, e);
+          if (g) preuves.push({ anker: a, quelle: g.ort, wie: "construite", par: "preuve signée (lieu + préfixe), la valeur de la variable lue à la main et dite au motif" });
+          continue;
+        }
         const paar = e.preuve ? preuvePaar(x.nom, e, a) : null;
         if (e.preuve && !paar) continue;                 // la faute est déjà dite
         const r = ankerPruefen(a);
@@ -434,10 +498,62 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
         //  lecture. (Le guetteur par « racine d'écran » a été essayé et retiré :
         //  il criait 72 fois, presque toujours à juste titre — une racine EST
         //  souvent le bon endroit. Un garde qui crie toujours n'avertit plus.)
-        const dateien = new Set(x.ecrans.flatMap((s2) => s2.fichiers || []));
+        // UNE POSE PEUT VISER UN AUTRE ECRAN QUE CELUI DU LECTEUR, A CONDITION
+        //  DE LE DIRE. Une recette d'ecran P5 est LUE sur l'ecran de la recette
+        //  et VISE l'ecran que son nom designe (`hoch474-<ecran>` : le prefixe
+        //  nomme la recette, le suffixe l'ecran). Confronter sa pose a l'arbre
+        //  du lecteur faisait crier la garde 28 fois pour une raison qui n'en
+        //  etait pas une. Quand la decision ecrit `poserFuerSchirm`, c'est
+        //  CET ecran-la qu'on confronte — et la garde reste entiere : elle
+        //  compare toujours a un arbre, simplement au bon.
+        let dateien = new Set(x.ecrans.flatMap((s2) => s2.fichiers || []));
+        let wo = x.ecrans.map((s2) => s2.schirm).join(" / ");
+        if (e.poserFuerSchirm) {
+          const prof = (x.citations && x.citations[0] && x.citations[0].profil) || "master";
+          let w2 = null;
+          try { w2 = schirmWurzeln(e.poserFuerSchirm, prof, zielKontext()); } catch { /* */ }
+          if (w2 && w2.wurzeln && w2.wurzeln.length) {
+            dateien = new Set(portee(zielBaum(), w2.wurzeln).map((pt) => pt.datei));
+            wo = `${e.poserFuerSchirm} (l'écran VISÉ, nommé par la décision)`;
+          } else {
+            abweichungen.push(`${x.nom} : la décision vise l'écran « ${e.poserFuerSchirm} », qui ne résout aucune racine`);
+            dateien = new Set();
+          }
+        }
         if (dateien.size && !dateien.has(f))
-          abweichungen.push(`${x.nom} : le fichier de pose « ${f} » n'est pas dans l'arbre de rendu de ${x.ecrans.map((s2) => s2.schirm).join(" / ")} — ou la pose nomme le mauvais fichier, ou le lecteur nomme un écran qui ne rend pas ce qu'il lit`);
+          abweichungen.push(`${x.nom} : le fichier de pose « ${f} » n'est pas dans l'arbre de rendu de ${wo} — ou la pose nomme le mauvais fichier, ou le lecteur nomme un écran qui ne rend pas ce qu'il lit`);
       }
+    } else if (e.proposition === "ohne-schirm") {
+      // « SANS ÉCRAN PAR DESSEIN » (décision de la coordination, 14.10.2026).
+      //  Un geste que le Drehbuch déclare lui-même sans écran se joue AU BANC
+      //  SEUL : il ne porte aucun `lesen[].anker`, parce que le joueur d'écran
+      //  n'a rien à lire là où il n'y a pas d'écran. CE QUI SERAIT DANGEREUX
+      //  SANS GARDE : « sans écran » deviendrait la sortie par le haut de tout
+      //  nom qu'on ne sait pas trancher. La proposition se PROUVE donc comme
+      //  les deux autres, et par la mesure : ou l'écran ne résout AUCUNE
+      //  racine, ou son libellé dit lui-même qu'il n'y en a pas. Un nom dont
+      //  la plupart des citations tombent sur un écran RÉEL qui ne dit rien de
+      //  tel est une faute — on ne déclare pas sans écran un écran qui existe.
+      const preuves = [];
+      let sans = 0, reel = 0;
+      const reels = [];
+      for (const s2 of x.ecrans) {
+        if (!(s2.fichiers || []).length) { sans += s2.n; preuves.push({ schirm: s2.schirm, n: s2.n, par: "aucune racine" }); continue; }
+        if (RE_KEIN_SCHIRM_WORT.test(s2.schirm)) { sans += s2.n; preuves.push({ schirm: s2.schirm, n: s2.n, par: "le Drehbuch le dit" }); continue; }
+        reel += s2.n;
+        reels.push(`${s2.schirm} (${s2.n})`);
+      }
+      if (!sans) fehler.push(`${x.nom} : « sans écran » déclaré alors que TOUS ses écrans se résolvent et qu'aucun ne le dit — ${reels.join(" ; ")}`);
+      else if (reel > sans) fehler.push(`${x.nom} : « sans écran » déclaré alors que la plupart de ses citations tombent sur un écran réel (${reel} contre ${sans}) — ${reels.join(" ; ")}`);
+      else if (reel) {
+        // LA PART QUI RESTE SUR UN ÉCRAN RÉEL NE DISPARAÎT PAS EN SILENCE : le
+        //  retrait des citations, chez qui écrit le Drehbuch, doit se faire PAR
+        //  CITATION et non par nom, sinon il emporte des lectures légitimes.
+        abweichungen.push(`${x.nom} : « sans écran » pour ${sans} citation(s), mais ${reel} tombent sur un écran RÉEL qui ne dit rien de tel — ${reels.join(" ; ")} ; le retrait doit se faire PAR CITATION, pas par nom`);
+      }
+      zeile.preuveVerifiee = preuves;
+      zeile.sansEcran = sans;
+      zeile.surEcranReel = reel;
     } else fehler.push(`${x.nom} : proposition inconnue « ${e.proposition} »`);
     zeilen.push(zeile);
   }
