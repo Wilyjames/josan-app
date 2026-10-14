@@ -83,6 +83,24 @@ describe("LAUF 4 · l'extraction par fichier, les trois lots", () => {
     expect(U.streit).toHaveLength(0);
   });
 
+  it("⓪ les citations que le Drehbuch déclare sans écran se comptent À PART, jamais en silence", () => {
+    // `objekt` : 265 citations, 30 sur un vrai chemin. Une fenêtre qui lirait
+    //  265 travaillerait sur un compte que le retrait de K4 va vider ; une qui
+    //  ne lirait que 30 perdrait de vue ce qui reste à retirer. Les deux.
+    const U = vereinen([tab("K7", [
+      { ...zeile("a", "ancre-a-poser", 10, POSER("src/X.jsx", "X")), surEcranReel: 3 },
+      zeile("b", "ancre-a-poser", 5, POSER("src/X.jsx", "X")),
+    ])]);
+    expect(U.poses.find((p) => p.nom === "a").reel).toBe(3);
+    expect(U.poses.find((p) => p.nom === "b").reel, "sans mesure, la part réelle est le compte entier").toBe(5);
+    const r = extraktion([tab("K7", [
+      { ...zeile("a", "ancre-a-poser", 10, POSER("src/X.jsx", "X")), surEcranReel: 3 },
+    ])], new Map([["src/X.jsx", "function X(){}"]]));
+    expect(r.citations).toBe(10);
+    expect(r.reelles).toBe(3);
+    expect(r.markdown).toContain("10 (dont **3** sur écran)");
+  });
+
   it("⑥ `aufrufe` trouve les appels HORS du fichier qui définit, et voit l'identité cuite", () => {
     const baum = new Map([
       ["src/K.jsx", "export default function K(){ return <button data-testid={testId} />; }"],

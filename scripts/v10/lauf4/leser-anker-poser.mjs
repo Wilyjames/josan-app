@@ -78,6 +78,14 @@ export function vereinen(tabellen) {
     poses.push({
       nom,
       n: p.reduce((s, v) => s + v.z.n, 0),
+      // CE QUE LE DREHBUCH DÉCLARE LUI-MÊME SANS ÉCRAN NE SE POSE PAS, ET NE SE
+      //  SOUSTRAIT PAS EN SILENCE NON PLUS. `objekt` est cité 265 fois et n'en
+      //  a que 30 sur un vrai chemin ; une fenêtre qui lirait 265 travaillerait
+      //  sur un compte que le retrait de K4 va vider. Les deux chiffres sont
+      //  donc portés ensemble, jamais l'un à la place de l'autre : la
+      //  différence peut aussi venir d'un écran qui ne se résout pas, et c'est
+      //  au lecteur de le voir, pas au générateur de le décider.
+      reel: p.reduce((s, v) => s + (typeof v.z.surEcranReel === "number" ? v.z.surEcranReel : v.z.n), 0),
       lots: p.map((v) => v.lot),
       poser: p[0].z.poser,
       // Les tables sont indépendantes : si deux lots ne nomment pas le même
@@ -218,6 +226,9 @@ export function extraktion(tabellen, baum) {
   const fixes = U.poses.filter((p) => p.nomDejaFixeParLApp);
   const geteiltLieux = new Set(part.map((g) => `${g.datei}#${g.komponente}`));
   const citations = U.poses.reduce((s, p) => s + p.n, 0);
+  const reelles = U.poses.reduce((s, p) => s + p.reel, 0);
+  /** Le compte d'une pose : ses citations, et la part réelle quand elle diffère. */
+  const cit = (p) => (p.reel < p.n ? `${p.n} (dont **${p.reel}** sur écran)` : String(p.n));
   const dateien = new Set(U.poses.map((p) => p.poser.datei));
   const L = [];
 
@@ -263,6 +274,7 @@ export function extraktion(tabellen, baum) {
   L.push(`| noms distincts | ${nz(U.noms)} |`);
   L.push(`| dont cités dans plus d’un lot | ${nz(U.mehrLots)} |`);
   L.push(`| **ancres d’app à poser** | **${nz(U.poses.length)} noms, ${nz(citations)} citations** |`);
+  if (reelles < citations) L.push(`| dont sur un écran que le Drehbuch ne déclare pas sans écran | **${nz(reelles)}** |`);
   L.push(`| sur | ${nz(dateien.size)} fichiers, **${nz(lieux.size)} endroits** |`);
   L.push("");
   L.push(`Un nom cité dans deux lots est **une seule pose**. Les ${nz(U.poses.length)} noms à poser ne font que`);
@@ -319,7 +331,7 @@ export function extraktion(tabellen, baum) {
     }
     L.push("| nom cité | cit. | lots |", "|---|---|---|");
     for (const p of [...g.poses].sort((a, b) => b.n - a.n || a.nom.localeCompare(b.nom))) {
-      L.push(`| \`${p.nom}\` | ${p.n} | ${p.lots.join(", ")} |`);
+      L.push(`| \`${p.nom}\` | ${cit(p)} | ${p.lots.join(", ")} |`);
     }
     L.push("", "Appels :", "");
     for (const a of g.appels) L.push(`- \`${a.ort}\`${a.gebacken ? " — **identité cuite dans la prise**" : ""}`);
@@ -367,13 +379,13 @@ export function extraktion(tabellen, baum) {
       // peuvent valoir ensemble, et alors les deux se lisent.
       const marque = `${geteiltLieux.has(k) ? " ①" : ""}${p.racine ? " ②" : ""}`;
       const ort = p.poser.komponente + (p.poser.von ? ` (${p.poser.von}${p.poser.bis ? `-${p.poser.bis}` : "+"})` : "");
-      L.push(`| \`${p.nom}\`${marque} | ${p.n} | ${p.lots.join(", ")} | ${ort} | ${p.poser.quoi} |`);
+      L.push(`| \`${p.nom}\`${marque} | ${cit(p)} | ${p.lots.join(", ")} | ${ort} | ${p.poser.quoi} |`);
     }
     L.push("");
   }
   return {
     markdown: `${L.join("\n")}\n`,
-    poses: U.poses.length, lignes: U.lignes, noms: U.noms, citations,
+    poses: U.poses.length, lignes: U.lignes, noms: U.noms, citations, reelles,
     dateien: dateien.size, lieux: lieux.size,
     geteilte: part.length, racines: racines.length, racineLieux: racineLieux.size,
     streit: U.streit.length, fixes: fixes.length, form,
