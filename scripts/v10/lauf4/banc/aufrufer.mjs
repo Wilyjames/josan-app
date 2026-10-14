@@ -71,7 +71,7 @@ import { unterkunftRepository, unterkunftZahlungRepository } from "../../../../s
 import { statistikRepository } from "../../../../src/modules/statistik/repository.js";
 import { lohnExportEintrag } from "../../../../src/modules/dateien/lohnexport.js";
 import { sSet, MEM } from "../../../../src/lib/storage.js";
-import { baustelleName, maVon } from "../../../../src/__tests__/vt2609/welt/welt.js";
+import { baustelleName, maVon, DATENSATZ } from "../../../../src/__tests__/vt2609/welt/welt.js";
 import { wochenBauen } from "../../../../src/__tests__/vt2609/welt/kalender.js";
 
 const D = (iso) => new Date(`${iso}T00:00:00`);
@@ -288,19 +288,62 @@ function idPersonTor(champs) {
  *  en nomme un que le parc ne porte pas : c'est le MONDE qui manque. Les
  *  confondre rendrait un seul chiffre pour deux causes qui n'ont pas le même
  *  propriétaire. */
+// ------------------------------------------------------------
+//  LA CLEF DU CAHIER N'EST PAS UN IDENTIFIANT DU MONDE (14.10.2026, suite)
+// ------------------------------------------------------------
+//  Mesuré après la pose de cette famille : les gestes nomment les maisons par
+//  « vt2609-uk-01 … 04 » — 58 fois dans tout le domaine Unterkunft — et
+//  AUCUNE de ces clefs n'existe au monde du banc. Le monde ne recopie pas ses
+//  maisons : il les fait naître PAR LA PORTE (`welt.js:260`,
+//  `unterkunftRepository.anlegen`), qui frappe son propre identifiant
+//  (`rid()`, repository.js:96). Les quatre maisons portent donc des uuid, et
+//  `hausDes`, qui n'acceptait qu'un identifiant vivant, rendait MONDE sur une
+//  maison bien présente : un rouge de classe M que le banc fabriquait.
+//
+//  CE N'EST PAS RÉSOLU PAR UNE DEVINETTE : LE MONDE ÉCRIT LA PAIRE LUI-MÊME.
+//  `welt.js:265` garde `ids.unterkuenfte["vt2609-uk-01"] = <uuid>` en
+//  bâtissant, et le jeu de données déclare clef → nom (`entfalten.js` :
+//  « vt2609-uk-01 · VT2609-U01 Mannheim »). On lit cette DÉCLARATION et on
+//  cherche la maison vivante par son NOM. Aucun ordinal deviné, aucune
+//  expression régulière sur la clef, et la déduction part dans `aufgeloest`.
+//
+//  LA CORRECTION PLUS PROPRE N'EST PAS DE CE LOT, et elle est nommée dans ma
+//  page : que `welt.js` fasse naître les maisons avec la clef du cahier. Elle
+//  vaudrait pour les 58 citations, pas pour mes 28 lignes. Le monde est lu par
+//  TOUS les lots : on n'y touche pas sans le POSEUR.
+const SCHLUESSEL_HAUS = new Map((DATENSATZ && DATENSATZ.unterkuenfte ? DATENSATZ.unterkuenfte : [])
+  .filter((u) => u && u.id && u.name).map((u) => [u.id, u.name]));
+
 async function hausDes(eingabe, sache) {
   const e = eingabe || {};
   const haeuser = await unterkunftRepository.liste();
-  const id = typeof e.id === "string" && e.id.trim() ? e.id.trim() : null;
+  const parNom = (cherche) => haeuser.find((x) => x.name === cherche)
+    || haeuser.find((x) => x.name && String(x.name).includes(cherche))
+    // La phrase NOMME la maison (« l'id de VT2609-U01 Mannheim, résolu … »).
+    || haeuser.find((x) => x.name && cherche.includes(String(x.name)));
+  const brut = [e.id, e.unterkunftId].find((x) => typeof x === "string" && x.trim());
+  const id = brut ? brut.trim() : null;
   if (id) {
     const u = haeuser.find((x) => x.id === id);
-    return u ? { u } : { monde: `${sache} : aucun logement « ${id} » au parc (${haeuser.length} en tout)` };
+    if (u) return { u };
+    const erklaert = SCHLUESSEL_HAUS.get(id);
+    if (erklaert) {
+      const v = parNom(erklaert);
+      return v ? { u: v, aufgeloest: `la clef du cahier « ${id} » nomme « ${erklaert} », et le monde la porte sous son propre identifiant` }
+        : { monde: `${sache} : le cahier nomme « ${id} » (« ${erklaert} »), et le parc ne porte pas cette maison (${haeuser.length} en tout)` };
+    }
+    // Une entrée qui DÉCRIT la maison au lieu de porter son identifiant : six
+    // gestes de `problemMelden` écrivent « l'id de VT2609-U01 Mannheim, résolu
+    // par l'écran (uh.unterkunft.id, App.jsx:19637) ». `beschreibungenAufloesen`
+    // ne prend que ce qui est ENTIÈREMENT entre chevrons ou accolades : cette
+    // prose nue arrive ici intacte.
+    const v = parNom(id);
+    if (v) return { u: v, aufgeloest: `le geste décrit le logement, et sa phrase nomme « ${v.name} »` };
+    return { monde: `${sache} : aucun logement « ${id} » au parc (${haeuser.length} en tout)` };
   }
   const nom = String(e.unterkunft || e.haus || "").trim();
   if (!nom) return { unspielbar: `${sache} : le geste ne nomme pas le logement, que la porte exige en première position` };
-  const u = haeuser.find((x) => x.name === nom)
-    || haeuser.find((x) => x.name && String(x.name).includes(nom))
-    || haeuser.find((x) => x.name && nom.includes(String(x.name)));
+  const u = parNom(nom);
   return u ? { u, aufgeloest: `le geste nomme le logement « ${nom} »` }
     : { monde: `${sache} : aucun logement « ${nom} » au parc (${haeuser.length} en tout)` };
 }
@@ -1070,11 +1113,72 @@ export const AUFRUFER = {
   "unterkunftRepository.zahlungErfassen": hausTor({ sache: "Unterkunft",
     huelle: "zahlung", champs: ["monat", "betrag", "bezahltAm", "notiz"],
     pflicht: ["monat", "betrag"] }),
-  //  `tagSetzen` prend l'objet en PREMIER : c'est la règle A, déjà outillée.
-  //  `datum` est le seul champ que la porte exige (repository.js:429) ; le
-  //  logement peut être `null`, et c'est alors le RETRAIT du jour.
-  "unterkunftRepository.tagSetzen": datenTor(["maId", "name", "datum", "unterkunftId"],
-    { sache: "Unterkunft", pflicht: ["datum"] }),
+  //  `tagSetzen` prend l'objet en PREMIER : c'est la règle A. `datum` est le
+  //  seul champ que la porte exige (repository.js:429) ; le logement peut être
+  //  `null`, et c'est alors le RETRAIT du jour.
+  //  MAIS LA RÈGLE A NE SUFFIT PAS ICI, et c'est la porte où l'erreur coûtait
+  //  le plus cher : `tagSetzen` retire la journée de TOUTES les maisons SAUF
+  //  celle de `unterkunftId` (repository.js:443). Les six gestes nomment la
+  //  maison par la clef du cahier, qui ne désigne rien au monde : la porte
+  //  sortait l'homme de partout, VERS RIEN, et sans lever — ni rouge, ni vert
+  //  qui vaille. La maison se résout donc avant, et `null` reste `null`.
+  "unterkunftRepository.tagSetzen": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    if (!e.datum) return { unspielbar: "Unterkunft : le geste ne nomme pas « datum », que la porte exige" };
+    let ziel = null; let aufgeloest = null;
+    if (e.unterkunftId != null && String(e.unterkunftId).trim()) {
+      const h = await hausDes({ unterkunftId: e.unterkunftId }, "Unterkunft");
+      if (h.monde || h.unspielbar) return h;
+      ziel = h.u.id; aufgeloest = h.aufgeloest;
+    }
+    // `maId: null` avec un nom est ce que la porte ATTEND : elle apparie par
+    // `gleicherName` (repository.js:430). Le banc ne remplit pas l'identifiant
+    // que le geste a laissé vide.
+    const ma = e.maId ? personVon(e.maId) : null;
+    return { args: [{ maId: ma ? ma.id : (e.maId ?? null), name: e.name ?? (ma ? ma.name : ""),
+      datum: e.datum, unterkunftId: ziel }, e.akteur || (ctx.akteur && ctx.akteur.name) || null],
+    objekt: { unterkunftId: ziel }, aufgeloest };
+  },
+  // ------------------------------------------------------------
+  //  LA QUATRIÈME PORTE DE CETTE FAMILLE, QUE LE JOUEUR NE TROUVAIT MÊME PAS
+  // ------------------------------------------------------------
+  //  Le relevé M7 nomme QUATRE portes pour `unterkunft/repository.js` ; la
+  //  quatrième est une fonction nue du même fichier, et ses 8 gestes ne
+  //  mouraient pas dans le repli « objet fusionné » : ils mouraient AVANT,
+  //  à la résolution de la porte. Le Drehbuch écrit
+  //  « unterkunft.problemMelden » ; la maison l'exporte sous
+  //  « unterkunftProblemMelden », son module cuit dans le nom (:2040). Le
+  //  joueur levait « ce fichier n'exporte pas unterkunft » sur une porte
+  //  présente. C'est `tore.mjs` qui les rapproche désormais ; ici, seuls ses
+  //  arguments — règle A, `({ unterkunftId, text }, akteur)`.
+  "unterkunft.problemMelden": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    if (!String(e.text == null ? "" : e.text).trim())
+      return { unspielbar: "Unterkunft : le geste ne nomme aucun texte de signalement, que la porte exige" };
+    const akteur = e.akteur || (ctx.akteur && ctx.akteur.name) || null;
+    if ((e.unterkunftId != null && String(e.unterkunftId).trim())
+      || String(e.unterkunft || e.haus || "").trim()) {
+      const h = await hausDes(e, "Unterkunft");
+      if (h.monde || h.unspielbar) return h;
+      return { args: [{ unterkunftId: h.u.id, text: e.text }, akteur],
+        objekt: { unterkunftId: h.u.id, haus: h.u.name }, aufgeloest: h.aufgeloest };
+    }
+    // LE GESTE DU PROFIL (« Meine Unterkunft ») ne nomme pas la maison : c'est
+    // CELLE OÙ L'HOMME DORT, et l'écran la tient de son propre logement. Le
+    // banc la demande donc au monde, par les occupations du parc
+    // (`welt.js:291` loge chaque homme dans le logement de sa ville).
+    const ma = personVon(e.mitarbeiter ?? e.maId)
+      || (ctx.akteur && ctx.akteur.maId ? personVon(ctx.akteur.maId) : null);
+    const haeuser = await unterkunftRepository.liste();
+    const u = ma ? haeuser.find((x) => (x.belegungen || []).some((b) => b
+      && (b.maId === ma.id || (b.name && ma.name && b.name === ma.name)))) : null;
+    if (u) return { args: [{ unterkunftId: u.id, text: e.text }, akteur],
+      objekt: { unterkunftId: u.id, haus: u.name },
+      aufgeloest: `le geste ne nomme pas la maison : c'est celle où ${ma.name} dort (${u.name})` };
+    return { monde: ma
+      ? `Unterkunft : le parc ne loge pas ${ma.name} — aucune des ${haeuser.length} maisons ne porte son occupation, et le geste ne nomme pas la maison`
+      : "Unterkunft : le geste ne nomme ni la maison ni l'homme, et la session n'en désigne aucun" };
+  },
   // Famille 5/14 du relevé M7 — une porte, 18 lignes. Voir la note au-dessus
   //  des fabriques : la porte ne lève jamais, donc un repli muet s'y lisait
   //  « ok ». Trois formes, dont un sondage de droit qui est muet par dessein.

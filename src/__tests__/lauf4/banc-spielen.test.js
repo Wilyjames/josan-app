@@ -1528,3 +1528,163 @@ describe("LAUF 4 · banc · le sondage de droit d'un geste muet", () => {
     expect(perdus).toEqual([]);
   }, 120000);
 });
+
+// ------------------------------------------------------------
+//  LA CLEF DU CAHIER N'EST PAS UN IDENTIFIANT DU MONDE (14.10.2026, suite)
+// ------------------------------------------------------------
+//  LES TÉMOINS DE LA FAMILLE 4 CI-DESSUS MONTENT UN MONDE FABRIQUÉ, où les
+//  maisons portent les clefs du cahier (`vt2609-uk-01`). Le monde du BANC ne
+//  les porte pas : il fait naître ses maisons PAR LA PORTE (`welt.js:260`),
+//  qui frappe son propre identifiant. Les quatre maisons ont donc des uuid, et
+//  les 58 citations du domaine qui nomment la clef tombaient en MONDE sur des
+//  maisons bien présentes — un rouge de classe M que le banc fabriquait.
+//
+//  CES TÉMOINS JOUENT SUR LE MONDE RÉEL, celui de l'instantané du 27.11, et
+//  c'est tout leur objet : un monde fabriqué ne peut pas montrer ce défaut.
+//
+//  ILS COUVRENT AUSSI LA QUATRIÈME PORTE DU RELEVÉ M7,
+//  `unterkunftProblemMelden`, dont les 8 gestes ne mouraient pas dans le repli
+//  « objet fusionné » : ils mouraient AVANT, à la résolution de la porte.
+describe("LAUF 4 · banc · le logement sur le monde RÉEL, et sa quatrième porte", () => {
+  let PARC = null;
+  const hausNomme = (nom) => {
+    const u = PARC.find((h) => h.name === nom);
+    if (!u) throw new Error(`le parc du banc ne porte pas « ${nom} »`);
+    return u;
+  };
+  const ctx = () => ({ tag: "2026-11-28", geste: { id: "essai-uk-reel", uhr: "2026-11-28T10:00" },
+    akteur: { profil: "unterkunft", konto: "p-rolle-unterkunft", name: "Rita Falk",
+      drole: "unterkunft", maId: null } });
+
+  beforeAll(async () => {
+    await zustandSetzen(TAG2.ende);
+    const { unterkunftRepository } = await import("../../modules/unterkunft/repository.js");
+    PARC = await unterkunftRepository.liste();
+    if (!PARC.length) throw new Error("le monde de ce banc ne porte aucun logement : le témoin n'a rien à éprouver");
+  }, 120000);
+
+  it("① la clef du cahier n'existe PAS au monde, et le monde déclare lui-même la paire", async () => {
+    expect(PARC.some((h) => h.id === "vt2609-uk-01")).toBe(false);
+    const { DATENSATZ } = await import("../vt2609/welt/welt.js");
+    expect(DATENSATZ.unterkuenfte.find((u) => u.id === "vt2609-uk-01").name)
+      .toBe("VT2609-U01 Mannheim");
+    expect(PARC.some((h) => h.name === "VT2609-U01 Mannheim")).toBe(true);
+  });
+
+  it("② la clef se résout sur la maison VIVANTE, et la déduction s'écrit dans la preuve", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const belegung = { maId: "m05", name: "Lukas Brandt", von: "2026-11-30", bis: "2026-12-04", bett: "B7" };
+    const r = await argumenteBauen("unterkunftRepository.belegen",
+      { id: "vt2609-uk-02", belegung, akteur: "Rita Falk" }, ctx());
+    expect(r.monde).toBeUndefined();
+    expect(r.args[0]).toBe(hausNomme("VT2609-U02 Karlsruhe").id);
+    expect(r.args[0]).not.toBe("vt2609-uk-02");
+    // La trace de l'adaptateur vit dans `aufgeloest` à côté de celle des
+    // phrases (une liste de { feld, phrase, gewaehlt }), et elle dit sur quoi
+    // la maison a été choisie.
+    const trace = r.aufgeloest.map((x) => x.phrase).join(" · ");
+    expect(trace).toMatch(/vt2609-uk-02/);
+    expect(trace).toMatch(/VT2609-U02 Karlsruhe/);
+  });
+
+  it("③ `tagSetzen` est la porte où l'erreur coûtait le plus cher", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // Elle retire la journée de TOUTES les maisons sauf `unterkunftId`
+    // (repository.js:443). Avec une clef qui ne désigne rien, elle sortait
+    // l'homme de partout, vers rien, et sans lever.
+    const r = await argumenteBauen("unterkunftRepository.tagSetzen",
+      { maId: null, name: "Tobias Reim", datum: "2026-11-27", unterkunftId: "vt2609-uk-02",
+        akteur: "Einsatzleitung" }, ctx());
+    expect(r.args[0].unterkunftId).toBe(hausNomme("VT2609-U02 Karlsruhe").id);
+    // Et `null` reste `null` : le retrait du jour n'est pas une maison à chercher.
+    const retrait = await argumenteBauen("unterkunftRepository.tagSetzen",
+      { maId: "m07", name: "Kamil Nowak", datum: "2026-12-02", unterkunftId: null }, ctx());
+    expect(retrait.args[0].unterkunftId).toBeNull();
+  });
+
+  it("④ la quatrième porte du relevé M7 se TROUVE, préfixe fondu dans son nom", async () => {
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    const t = await torAufloesen("unterkunft.problemMelden");
+    expect(t.datei).toBe("src/modules/unterkunft/repository.js");
+    expect(t.methode).toBe("unterkunftProblemMelden");
+    expect(typeof t.fn).toBe("function");
+    expect(t.verschmolzen).toMatch(/unterkunftProblemMelden/);
+  });
+
+  it("⑤ la maison DÉCRITE en prose se résout sur son nom, et la phrase ne part jamais", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("unterkunft.problemMelden",
+      { unterkunftId: "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
+        text: "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
+        akteur: "Camille Perrin", mitarbeiter: "M03", monat: "2026-11" }, ctx());
+    expect(r.unspielbar).toBeUndefined();
+    expect(r.args).toHaveLength(2);
+    expect(r.args[0].unterkunftId).toBe(hausNomme("VT2609-U01 Mannheim").id);
+    expect(r.args[0].unterkunftId).not.toMatch(/résolu par l'écran/);
+    expect(r.args[0].text).toMatch(/Heizung/);
+    expect(r.args[1]).toBe("Camille Perrin");
+    expect(r.aufgeloest.map((x) => x.phrase).join(" · ")).toMatch(/VT2609-U01 Mannheim/);
+  });
+
+  it("⑥ le geste du profil ne nomme pas sa maison : c'est CELLE OÙ L'HOMME DORT", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // Le geste réel : 2026-12-01|mitarbeiter|unterkunft-problem|M09#v3, joué
+    // sous p-vt2609-m09. À l'écran c'est « Profil › Meine Unterkunft » : la
+    // maison vient de SON logement, et le monde la porte (welt.js:291).
+    const sien = { tag: "2026-12-01", geste: { id: "essai-uk-profil", uhr: "2026-12-01T19:00" },
+      akteur: { profil: "mitarbeiter", konto: "p-vt2609-m09", name: "Jonas Keller",
+        drole: "mitarbeiter", maId: "m09" } };
+    const r = await argumenteBauen("unterkunft.problemMelden",
+      { text: "VT2609 · Heizung im Zimmer" }, sien);
+    expect(r.monde).toBeUndefined();
+    expect(r.args[0].unterkunftId).toBe(hausNomme("VT2609-U01 Mannheim").id);
+    expect(r.aufgeloest.map((x) => x.phrase).join(" · ")).toMatch(/dort/);
+  });
+
+  it("⑦ sans texte c'est injouable ; sans maison ni homme, le manque se NOMME", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const sansTexte = await argumenteBauen("unterkunft.problemMelden",
+      { unterkunft: "VT2609-U01 Mannheim" }, ctx());
+    expect(sansTexte.unspielbar).toMatch(/texte/);
+    // Sous un compte de RÔLE, aucun Mitarbeiter derrière : le banc ne signale
+    // pas un problème sans maison, il dit ce qui manque.
+    const sansPersonne = await argumenteBauen("unterkunft.problemMelden",
+      { text: "VT2609 · Heizung im Zimmer" }, ctx());
+    expect(sansPersonne.monde).toMatch(/ni la maison ni l'homme/);
+    expect(sansPersonne.args).toBeUndefined();
+  });
+
+  it("LA MESURE · les 28 gestes réels des quatre portes, sur le monde réel", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const PORTES = ["unterkunftRepository.belegen", "unterkunftRepository.tagSetzen",
+      "unterkunftRepository.zahlungErfassen", "unterkunft.problemMelden"];
+    const dreh = liesDrehbuch(DREHBUCH_DIR);
+    const miens = dreh.gesten.filter((g) => PORTES.includes(g.tor)
+      && !(g.banc && g.banc.spielbar === false) && !Array.isArray((g.eingabe || {}).aufruf));
+    expect(miens).toHaveLength(28);
+    const compte = { adaptateur: 0, objet: 0, injouable: [], monde: [] };
+    for (const g of miens) {
+      const c = { tag: g.tag || "2026-11-28", geste: g,
+        akteur: { profil: "unterkunft", konto: "p-rolle-unterkunft", name: "Rita Falk",
+          drole: "unterkunft", maId: null, ...(g.akteur || {}) } };
+      const m = /^p-vt2609-(m\d+)$/.exec(c.akteur.konto || "");
+      if (m) c.akteur.maId = m[1];
+      const r = await argumenteBauen(g.tor, g.eingabe || {}, c);
+      if (r.modus === "objet") compte.objet++; else compte.adaptateur++;
+      if (r.unspielbar) compte.injouable.push(g.id);
+      if (r.monde) compte.monde.push(`${g.id} · ${r.monde}`);
+    }
+    // Aucun ne tombe plus dans le repli qui passe tout en un seul argument,
+    // et AUCUN ne manque plus au monde : les maisons sont toutes là.
+    expect(compte.objet).toBe(0);
+    expect(compte.adaptateur).toBe(28);
+    expect(compte.monde).toEqual([]);
+    // Les injouables sont ceux dont l'auteur n'a nommé ni la date ni le
+    // montant : ce n'est pas au banc de les inventer. Toute autre valeur ici
+    // veut dire que quelque chose a changé et doit être relu, pas remonté.
+    expect(compte.injouable.sort()).toEqual([
+      "2026-12-01|einsatzleiter|bett-doppelt|U01#v3",
+      "2026-12-02|einsatzleiter|bett-konflikt|U03#v3",
+    ]);
+  }, 60000);
+});
