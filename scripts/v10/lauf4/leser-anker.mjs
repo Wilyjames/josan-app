@@ -36,7 +36,7 @@
 //  bougé.
 // ============================================================
 import { readdirSync, readFileSync, existsSync, writeFileSync } from "node:fs";
-import { join, dirname, resolve } from "node:path";
+import { join, dirname, posix, basename } from "node:path";
 import { RACINE, liesDrehbuch } from "./geste-schema.mjs";
 import { ankerPruefen, codeAnker, ankerHerkunft, sonderZiel } from "./code-anker.mjs";
 import { kopfAufloesen } from "./ecran/schirmnamen.mjs";
@@ -59,6 +59,18 @@ const UEBERSPRINGEN = new Set(["node_modules", "__tests__", "__snapshots__"]);
 //  par qui a monté le lot (« aucun écran : la porte n'a pas d'appelant dans
 //  l'app », « porte sans bouton », « migration automatique, PAS un bouton »).
 const RE_KEIN_SCHIRM_WORT = /aucun écran|sans écran|aucun bouton|sans bouton|n'a pas d'appelant|jamais appelée|pas un bouton|migration automatique/i;
+// LE MÊME REFUS S'ÉCRIT DANS `lesen[].ort`, ET IL S'Y LIT PLUS SERRÉ.
+//  Le libellé d'écran (`schirm`) ne porte une glose que pour dire qu'il n'y a
+//  pas d'écran ; le chemin (`ort`) décrit un parcours, et il y écrit
+//  « sans bouton » pour dire tout autre chose — que l'effet se produit À
+//  L'OUVERTURE de l'écran, ou en cascade d'une action visible. MESURE SUR LES
+//  16 `ort` du Drehbuch qui parlent de bouton ou d'écran : avec le motif large,
+//  quatorze d'entre eux auraient déclaré « sans écran » des lectures que le
+//  lot décrit comme lisibles — « Urlaub-Verwaltung (à l'ouverture de l'écran,
+//  sans bouton) », « Anträge (aucun bouton ne supprime … la corbeille SE LIT
+//  dans Anträge › Papierkorb) ». Le motif étroit ne retient que l'absence
+//  d'APPELANT ou d'ÉCRAN, jamais l'absence de bouton seule.
+const RE_ORT_OHNE_SCHIRM = /aucun écran|sans écran|n'appelle (?:cette porte|pas)|n'a pas d'appelant|jamais appelée|migration automatique/i;
 
 const RE_DEF = /^(?:export\s+)?(?:default\s+)?function\s+([A-Z][A-Za-z0-9_]*)\s*\(|^(?:export\s+)?const\s+([A-Z][A-Za-z0-9_]*)\s*=\s*(?:React\.)?(?:memo\(|forwardRef\(|faul\(|lazy\(|\(|function\b|async\b)/;
 const RE_IMPORT = /^import\s+(?:([A-Z][A-Za-z0-9_]*)\s*,?\s*)?(?:\{([^}]*)\})?\s*from\s*["']([^"']+)["']/;
@@ -99,7 +111,13 @@ export function leseBaum(racine = RACINE) {
   if (existsSync(join(racine, "src"))) gehe(join(racine, "src"));
   const aufl = (von, spec) => {
     if (!spec.startsWith(".") || !dateien.has(von)) return null;
-    const base = resolve("/" + dateien.get(von).dir, spec).slice(1);
+    // POSIX, PAS `resolve()` PLATEFORME : `dir` est un chemin au format
+    //  posix (`kurz` est déjà passé par `.split("\\").join("/")` plus haut).
+    //  Sous Windows, `resolve()` natif rend un chemin à base de `\` et de
+    //  lettre de lecteur — « /src/modules/… » devenait « :\src\modules\… »
+    //  après le `.slice(1)`, et plus aucun import relatif ne se résolvait :
+    //  tout retombait sur le composant du dispatch, sous-couvrant l'arbre.
+    const base = posix.resolve("/" + dateien.get(von).dir, spec).slice(1);
     for (const c of [base, `${base}.jsx`, `${base}.js`, `${base}/index.jsx`, `${base}/index.js`]) if (dateien.has(c)) return c;
     return null;
   };
@@ -200,9 +218,17 @@ export function tas(lots = LOTS_K7) {
       for (const a of [].concat(l.anker)) {
         if (!ankerPruefen(a).vorschlag) continue;
         const e = M.get(a) || { nom: a, citations: [], schirme: new Map() };
-        e.citations.push({ geste: g.id, tag: g.tag, lot: g.quelle, modul: g.modul, profil: l.profil, schirm: l.schirm, wert: l.wert, zustand: l.zustand });
-        const sc = e.schirme.get(l.schirm) || { n: 0, profils: new Set() };
-        sc.n++; sc.profils.add(l.profil); e.schirme.set(l.schirm, sc);
+        // LE DREHBUCH ÉCRIT LE MÊME REFUS DANS DEUX CHAMPS. « aucun bouton ne
+        //  supprime » se lit tantôt dans `schirm`, derrière une glose
+        //  (« Datencenter (porte de retour sans bouton) »), tantôt dans `ort`,
+        //  sous un `schirm` tout propre (« Anträge » + « aucun bouton ne
+        //  supprime : seul le hook … »). Ne lire que le premier a compté
+        //  14 citations d'`objekt` « sur écran réel » alors que le lot avait pris
+        //  la peine de dire le contraire. Le `ort` voyage donc avec la citation.
+        e.citations.push({ geste: g.id, tag: g.tag, lot: g.quelle, modul: g.modul, profil: l.profil, schirm: l.schirm, ort: l.ort, wert: l.wert, zustand: l.zustand });
+        const sc = e.schirme.get(l.schirm) || { n: 0, ohneOrt: 0, profils: new Set() };
+        sc.n++; if (RE_ORT_OHNE_SCHIRM.test(l.ort || "")) sc.ohneOrt++;
+        sc.profils.add(l.profil); e.schirme.set(l.schirm, sc);
         M.set(a, e);
       }
     }
@@ -269,7 +295,11 @@ export function schirmKontext() {
   const INV = JSON.parse(readFileSync(INVENTAR, "utf8")).elemente;
   const parId = new Map(INV.map((e) => [`${e.art}:${e.id}`, e]));
   const compDatei = new Map();
-  for (const e of INV) if (e.art === "komponente") { const b = e.id.split("/").pop().replace(/\.jsx?$/, ""); if (!compDatei.has(b)) compDatei.set(b, e.id); }
+  // `basename()`, pas `.split("/").pop()` : `e.id` vient d'un JSON écrit à la
+  //  main (`APP-STRUKTUR-LAUF-4.json`) et porte déjà le `/` littéral — vérifié
+  //  qu'aucun `id` n'y porte de `\` — mais `basename()` ne coûte rien et
+  //  s'accorde avec la règle du module (jamais de `/` cru sur un chemin).
+  for (const e of INV) if (e.art === "komponente") { const b = basename(e.id).replace(/\.jsx?$/, ""); if (!compDatei.has(b)) compDatei.set(b, e.id); }
   KONTEXT = { INV, parId, compDatei, vues: legacyVues(leseBaum()) };
   return KONTEXT;
 }
@@ -281,7 +311,7 @@ export function dossier(lots = LOTS_K7) {
   const INV = JSON.parse(readFileSync(INVENTAR, "utf8")).elemente;
   const parId = new Map(INV.map((e) => [`${e.art}:${e.id}`, e]));
   const compDatei = new Map();
-  for (const e of INV) if (e.art === "komponente") { const b = e.id.split("/").pop().replace(/\.jsx?$/, ""); if (!compDatei.has(b)) compDatei.set(b, e.id); }
+  for (const e of INV) if (e.art === "komponente") { const b = basename(e.id).replace(/\.jsx?$/, ""); if (!compDatei.has(b)) compDatei.set(b, e.id); }
   const SA = JSON.parse(readFileSync(FICHEN, "utf8"));
   const fiches = new Map();
   for (const z of SA.zeilen || []) if (z.anker) { if (!fiches.has(z.anker)) fiches.set(z.anker, []); fiches.get(z.anker).push(z); }
@@ -298,7 +328,7 @@ export function dossier(lots = LOTS_K7) {
       const w = wurzelnVon(s, [...sc.profils][0]);
       const pts = portee(baum, w.wurzeln);
       const dedans = ancres.filter((x) => pts.some((p) => x.datei === p.datei && x.zeile >= p.von && x.zeile <= p.bis));
-      ecrans.push({ schirm: s, n: sc.n, art: w.art, id: w.id,
+      ecrans.push({ schirm: s, n: sc.n, ohneOrt: sc.ohneOrt || 0, art: w.art, id: w.id,
         wurzeln: w.wurzeln.map(([d, k]) => (k ? `${d}#${k}` : d)),
         fichiers: [...new Set(pts.map((p) => p.datei))],
         ancres: dedans.map((x) => `${x.a}@${x.datei}:${x.zeile}${x.wie !== "attribut" ? `[${x.wie}]` : ""}`).sort() });
@@ -415,6 +445,33 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
   //  d'être cité et le tas maigrit — c'est le but. Ce qui serait suspect, c'est
   //  qu'un « ancre à poser » disparaisse : rien ne l'a résolu, donc son geste a
   //  bougé, et il faut le dire.
+  // COMBIEN DES CITATIONS D'UN NOM LE DREHBUCH DÉCLARE-T-IL LUI-MÊME SANS
+  //  ÉCRAN. C'est une MESURE, pas un verdict : elle vaut pour les trois
+  //  propositions, et elle se fait PAR CITATION. `objekt` l'a enseigné — 265
+  //  citations dont 242 sans écran et 23 sur un vrai chemin — et tant qu'elle
+  //  ne vivait que dans la branche « sans écran », un nom « à poser » dont la
+  //  moitié des citations part au retrait affichait quand même son compte
+  //  entier, et une fenêtre de pose aurait travaillé sur ce compte-là.
+  const schirmLage = (x) => {
+    const preuves = [], reels = [];
+    let sans = 0, reel = 0;
+    for (const s2 of x.ecrans) {
+      if (!(s2.fichiers || []).length) { sans += s2.n; preuves.push({ schirm: s2.schirm, n: s2.n, par: "aucune racine" }); continue; }
+      if (RE_KEIN_SCHIRM_WORT.test(s2.schirm)) { sans += s2.n; preuves.push({ schirm: s2.schirm, n: s2.n, par: "le Drehbuch le dit" }); continue; }
+      // L'ÉCRAN SE RÉSOUT ET SON LIBELLÉ NE DIT RIEN : IL RESTE LE `ort`.
+      //  Et il se compte PAR CITATION, pas par écran : sous « Unterkunft »,
+      //  sept citations disent « porte interne, aucun bouton » et sept autres
+      //  nomment un vrai chemin (Verträge & Zahlungen › Zahlungsplan
+      //  erzeugen). Trancher l'écran entier d'un côté ou de l'autre aurait
+      //  menti dans les deux sens — c'est la leçon d'`objekt`, appliquée à
+      //  l'instrument qui l'avait tirée.
+      if (s2.ohneOrt) { sans += s2.ohneOrt; preuves.push({ schirm: s2.schirm, n: s2.ohneOrt, par: "le Drehbuch le dit dans le `ort` de la citation" }); }
+      const bleibt = s2.n - (s2.ohneOrt || 0);
+      if (bleibt > 0) { reel += bleibt; reels.push(`${s2.schirm} (${bleibt})`); }
+    }
+    return { preuves, reels, sans, reel };
+  };
+
   const portees = [];
   for (const n of Object.keys(entscheidungen)) {
     if (noms.has(n)) continue;
@@ -427,6 +484,19 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
       //  quitté la TABLE.
       const ep = entscheidungen[n];
       if (ep.preuve) for (const a of ep.anker || []) preuvePaar(n, ep, a);
+    }
+    else if (entscheidungen[n].proposition === "ohne-schirm") {
+      // UN « SANS ÉCRAN » QUI QUITTE LE TAS A RÉUSSI, ET IL DOIT LE DIRE.
+      //  Ses citations ont été retirées du Drehbuch : c'est exactement ce que
+      //  la proposition demandait, et ce n'est donc pas une faute. Mais *ce qui
+      //  a quitté le TAS n'a pas quitté la TABLE* : sans marque, un retrait
+      //  fait ne se distingue plus d'un geste qui a bougé, et la table perdrait
+      //  la seule trace de ce qui a été enlevé, par qui et à quelle tête. La
+      //  preuve du « sans écran » ne peut plus se rejouer une fois les
+      //  citations parties : la marque est ce qui la remplace.
+      const m = entscheidungen[n].retire;
+      if (!m || !m.par || !m.tete) fehler.push(`décision « sans écran » dont les citations ont été retirées sans que la table le dise : écrire « retire: { par, tete } » dans la décision — ${n}`);
+      else portees.push(n);
     }
     else {
       // UN « À POSER » QUI QUITTE LE TAS A DEUX CAUSES, et le motif doit dire
@@ -442,6 +512,9 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
     const e = entscheidungen[x.nom];
     if (!e) { if (!encours) fehler.push(`nom sans décision : ${x.nom}`); continue; }
     const zeile = { ...x, ...e };
+    const lage = schirmLage(x);
+    zeile.sansEcran = lage.sans;
+    zeile.surEcranReel = lage.reel;
     if (e.proposition === "resolu") {
       const preuves = [];
       for (const a of e.anker || []) {
@@ -534,15 +607,7 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
       //  racine, ou son libellé dit lui-même qu'il n'y en a pas. Un nom dont
       //  la plupart des citations tombent sur un écran RÉEL qui ne dit rien de
       //  tel est une faute — on ne déclare pas sans écran un écran qui existe.
-      const preuves = [];
-      let sans = 0, reel = 0;
-      const reels = [];
-      for (const s2 of x.ecrans) {
-        if (!(s2.fichiers || []).length) { sans += s2.n; preuves.push({ schirm: s2.schirm, n: s2.n, par: "aucune racine" }); continue; }
-        if (RE_KEIN_SCHIRM_WORT.test(s2.schirm)) { sans += s2.n; preuves.push({ schirm: s2.schirm, n: s2.n, par: "le Drehbuch le dit" }); continue; }
-        reel += s2.n;
-        reels.push(`${s2.schirm} (${s2.n})`);
-      }
+      const { preuves, reels, sans, reel } = lage;
       if (!sans) fehler.push(`${x.nom} : « sans écran » déclaré alors que TOUS ses écrans se résolvent et qu'aucun ne le dit — ${reels.join(" ; ")}`);
       else if (reel > sans) fehler.push(`${x.nom} : « sans écran » déclaré alors que la plupart de ses citations tombent sur un écran réel (${reel} contre ${sans}) — ${reels.join(" ; ")}`);
       else if (reel) {
@@ -551,9 +616,12 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
         //  CITATION et non par nom, sinon il emporte des lectures légitimes.
         abweichungen.push(`${x.nom} : « sans écran » pour ${sans} citation(s), mais ${reel} tombent sur un écran RÉEL qui ne dit rien de tel — ${reels.join(" ; ")} ; le retrait doit se faire PAR CITATION, pas par nom`);
       }
+      // LA MARQUE POSÉE D'AVANCE N'EST PAS UNE FAUTE, mais elle ne doit pas se
+      //  taire : les deux branches (celle qui retire, celle qui décide) ne
+      //  fusionnent pas au même instant, et annoncer un retrait déjà fait quand
+      //  il ne l'est pas encore est exactement ce qu'il faut pouvoir lire.
+      if (e.retire) abweichungen.push(`${x.nom} : le retrait est annoncé (retire, ${e.retire.par || "?"} à ${e.retire.tete || "?"}) mais le nom est encore cité ${x.n} fois`);
       zeile.preuveVerifiee = preuves;
-      zeile.sansEcran = sans;
-      zeile.surEcranReel = reel;
     } else fehler.push(`${x.nom} : proposition inconnue « ${e.proposition} »`);
     zeilen.push(zeile);
   }

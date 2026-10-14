@@ -224,10 +224,18 @@ describe("LAUF 4 · le dispatch du monolithe se lit jusqu'au dispatch suivant", 
 describe("LAUF 4 · « sans écran par dessein » se prouve comme les deux autres", () => {
   const T = () => JSON.parse(readFileSync(join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "ANKER-LECTEUR-KONTROLLE.json"), "utf8"));
 
-  it("⑪ les trois noms sans écran sont décidés, et `kontrolle` est à 100 %", () => {
+  // REDATÉ LE 14.10 AU SOIR, ET C'EST UNE MESURE QUI L'A DÉPLACÉ. Ils étaient
+  //  TROIS ; `objekt` est passé à « ancre à poser » quand l'instrument a appris
+  //  à lire aussi le `ort` de chaque citation : 235 des 265 sont sans écran, et
+  //  les 30 qui restent nomment un vrai chemin, bouton compris. Le banc ne
+  //  recopie donc plus la liste des trois — il garde que `objekt` N'Y EST PLUS
+  //  et pour quelle raison, sinon le jour où quelqu'un l'y remettrait, rien
+  //  ne le dirait.
+  it("⑪ les noms sans écran sont décidés, `objekt` n'en est plus, et `kontrolle` est à 100 %", () => {
     const t = T();
     const sans = Object.entries(t.decisions).filter(([, e]) => e.proposition === "ohne-schirm");
-    expect(sans.map(([n]) => n).sort()).toEqual(["master-personalakte-trennen", "material-mitarbeiter-entfernt", "objekt"]);
+    expect(sans.map(([n]) => n).sort()).toEqual(["master-personalakte-trennen", "material-mitarbeiter-entfernt"]);
+    expect(t.decisions.objekt.proposition, "`objekt` est redevenu « sans écran » : il a 30 citations sur un vrai chemin").toBe("ancre-a-poser");
     const d = dossier(["kontrolle"]);
     const sansDecision = d.out.filter((x) => !t.decisions[x.nom]);
     expect(sansDecision.map((x) => x.nom), "le lot n'est pas à 100 % de décidé").toEqual([]);
@@ -239,7 +247,9 @@ describe("LAUF 4 · « sans écran par dessein » se prouve comme les deux autre
     expect(r.fehler, r.fehler.join(" ; ")).toEqual([]);
     for (const z of r.zeilen.filter((x) => x.proposition === "ohne-schirm")) {
       expect(z.preuveVerifiee.length, `${z.nom} : aucune preuve de « sans écran »`).toBeGreaterThan(0);
-      for (const p of z.preuveVerifiee) expect(["aucune racine", "le Drehbuch le dit"]).toContain(p.par);
+      // TROIS PREUVES, parce que le Drehbuch écrit le refus à trois endroits :
+      //  l'écran ne résout rien, son libellé le dit, ou le `ort` de la citation le dit.
+      for (const p of z.preuveVerifiee) expect(["aucune racine", "le Drehbuch le dit", "le Drehbuch le dit dans le `ort` de la citation"]).toContain(p.par);
     }
   });
 

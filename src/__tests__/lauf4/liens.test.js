@@ -31,7 +31,8 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
+import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, sentinelleEcarts, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
+import { balayen } from "../../../scripts/v10/gardes/gate-sweep.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const ZIEL = join(RACINE, ZIEL_REL);
@@ -158,12 +159,22 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
   it("④ aucune porte d'écriture du Gate Sweep n'est oubliée", () => {
     const gs = lies("src/diagnose/gate-sweep.json");
     const schreibend = gs.tore.filter((t) => t.schreibend).map((t) => t.porte).sort();
-    // 12.10 soir : 513 portes d'écriture, la 513e étant
-    // verwaltungRepository.dokumentAnfordern (n483) au registre. Le compte ne
-    // s'écrit pas en dur, il croît à chaque train : la ligne suivante est la
-    // vraie règle, la carte couvre EXACTEMENT les portes du Gate Sweep.
-    expect(schreibend.length).toBeGreaterThanOrEqual(513);
+    // LE PLANCHER EN DUR EST RETIRÉ (14.10.2026). Il disait « au moins 513
+    // portes », chiffre du 12.10 au soir. Un plancher daté ne garde rien le
+    // jour où le code en porte davantage, et il faut le recalibrer à chaque
+    // train : c'est le même défaut que la sentinelle du relevé, qui attendait
+    // 502 quand le code en avait 513 (rapport K1, §10).
+    //
+    // CE QUE LE PLANCHER COUVRAIT VRAIMENT : un registre posé qui RÉTRÉCIT
+    // sans que personne le voie, le relevé rétrécissant avec lui et l'égalité
+    // ci-dessous restant vraie. La garde à la mesure contre ce cas ne lit pas
+    // un nombre, elle lit le CODE D'AUJOURD'HUI : le moteur du balayage,
+    // appelé ici directement, doit voir exactement les portes d'écriture que
+    // le registre posé porte. Trois chemins, un seul verdict — le relevé, le
+    // registre, le moteur.
     expect(Object.keys(erste.portes).sort()).toEqual(schreibend);
+    const duMoteur = balayen().filter((t) => t.schreibend).map((t) => t.porte).sort();
+    expect(duMoteur, "le registre posé et le code d'aujourd'hui ne portent pas les mêmes portes d'écriture : le registre est périmé").toEqual(schreibend);
     const fehler = [];
     for (const p of schreibend) {
       const e = erste.portes[p];
@@ -319,5 +330,61 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     ];
     expect(manque.slice(0, 20)).toEqual([]);
     expect(pruefeLiens(registre).slice(0, 20), "registre en retard sur le code : relancer node scripts/v10/lauf4/liens.mjs").toEqual([]);
+  });
+
+  /** ⑩ LE CODE DE SORTIE DU RELEVÉ, SOUS BANC (14.10.2026). Le rouge corrigé
+   *  ce jour était celui de la SENTINELLE et non du relevé : `liens.mjs`
+   *  rendait 1 parce qu'elle attendait 502 portes quand le code en portait
+   *  513, et aucun banc ne tenait cette ligne. Celui-ci la tient : il exige
+   *  qu'elle soit muette, et qu'elle ne puisse pas redevenir un nombre figé —
+   *  la seule forme de ce rouge qui revienne. */
+  /** ⑪ LA PORTE B : ZÉRO FONCTION SANS SES LIENS, OU UNE LIGNE MOTIVÉE
+   *  (15.10.2026). La porte de sortie de la phase B exige « zéro fonction sans
+   *  ses liens d'amont et d'aval » (concept, §8). 370 des 765 fonctions ont un
+   *  côté vide, et un côté vide n'est pas un défaut en soi : une fonction qui
+   *  ne pousse aucune porte d'écriture ne PEUT pas avoir d'aval, une fonction
+   *  qui ne lit aucun fait ne PEUT pas avoir d'amont. Ce banc n'exige donc pas
+   *  que les deux côtés soient pleins — il exige que CHAQUE côté vide soit
+   *  CLASSÉ, avec sa preuve, et qu'aucun ne reste ouvert. Le compte des classes
+   *  n'est pas écrit ici : il bouge à chaque train, et c'est le ZÉRO OUVERT qui
+   *  est la règle. */
+  it("⑪ la porte B : chaque côté vide est classé avec sa preuve, et rien n'est ouvert", () => {
+    const b = erste.summe.porteB;
+    const aUnCoteVide = Object.values(erste.fonctions).filter((f) => !f.amont.length || !f.aval.length);
+    expect(b.fonctionsAUnCoteVide).toBe(aUnCoteVide.length);
+    // Rien hors classe, et aucun trou du relevé : les deux faces du « 0 ouvert ».
+    expect(b.horsClasse, "des fonctions à un côté vide ne sont pas classées : la porte B ne peut pas se fermer").toBe(0);
+    expect(b.parClasse["trou-du-releve"] || 0, "un lien existe et le relevé ne le rattache pas : à corriger ici, jamais à exclure").toBe(0);
+    expect(b.ouvert).toBe(0);
+    // CHAQUE côté vide porte sa classe, son motif et sa preuve — une exclusion
+    // se signe sur une preuve qu'on peut aller voir, jamais sur une phrase.
+    const fehler = [];
+    for (const [nom, f] of Object.entries(erste.fonctions)) {
+      const vides = [...(!f.aval.length ? ["aval"] : []), ...(!f.amont.length ? ["amont"] : [])];
+      if (!vides.length) { if (f.porteB) fehler.push(`${nom} : classée alors que ses deux côtés sont pleins`); continue; }
+      const cotes = (f.porteB || []).map((e) => e.cote).sort();
+      if (String(cotes) !== String(vides.sort())) { fehler.push(`${nom} : côtés vides ${vides} contre classés ${cotes}`); continue; }
+      for (const e of f.porteB) {
+        if (!e.classe || !e.motif) fehler.push(`${nom} (${e.cote}) : sans classe ou sans motif`);
+        if (!e.preuve || typeof e.preuve !== "object") fehler.push(`${nom} (${e.cote}) : sans preuve`);
+        // la preuve doit ÊTRE la cause : une exclusion de lecture seule ne se
+        // signe que si l'ensemble des portes poussées est vraiment vide
+        if (e.classe === "exclusion-lecture-seule" && (e.preuve.pousse || []).length)
+          fehler.push(`${nom} : exclue comme lecture seule alors qu'elle pousse ${e.preuve.pousse.length} porte(s)`);
+        if (e.classe === "exclusion-presentation" && (e.preuve.lit || []).length)
+          fehler.push(`${nom} : exclue comme présentation alors que ses unités lisent ${e.preuve.lit.length} fait(s)`);
+      }
+    }
+    expect(fehler.slice(0, 20)).toEqual([]);
+    console.log(`⑪ porte B : ${b.fonctionsAUnCoteVide} fonctions à un côté vide sur ${erste.summe.fonctions} `
+      + `(sans amont ${erste.summe.fonctionsSansAmont}, sans aval ${erste.summe.fonctionsSansAval}) ; `
+      + `${Object.entries(b.parClasse).map(([k, n]) => `${k} ${n}`).join(", ")} ; hors classe ${b.horsClasse} ; OUVERT ${b.ouvert}.`);
+  });
+
+  it("⑩ la sentinelle du relevé ne tient qu'à ses sources, et ne porte aucun compte en dur", () => {
+    expect(sentinelleEcarts(erste, RACINE)).toEqual([]);
+    const src = readFileSync(join(RACINE, "scripts/v10/lauf4/liens.mjs"), "utf8");
+    const enDur = src.match(/summe\.(portesEcriture|fonctions)\s*!==\s*\d+/g) || [];
+    expect(enDur, "la sentinelle compare de nouveau un compte à une constante : elle se périmera au prochain train").toEqual([]);
   });
 });
