@@ -383,3 +383,61 @@ Les deux lectures ne désignent donc pas le même ensemble de gestes. **A2 ne tr
 elle signale que le jour où les classes du bilan seront comptées avec celles de cette
 file, les deux nomenclatures devront être réconciliées, sous peine d'un chiffre qui ne
 veut rien dire.
+
+---
+
+## Ajout du 15.10.2026, 02 h 15 — socle neuf `352cd8aa4` (train 78)
+
+### CE QUI EST FERMÉ, MESURÉ
+
+- **R1 · `liens.mjs` (K1) : FERMÉ.** La chaîne rend **0** sur le socle `352cd8aa4`.
+  La sentinelle 502/513 est tombée avec le train 78.
+- **R3 · `ecran/leseplan.mjs` (K9) : FERMÉ** par `l4c-k9`. Mesuré : **1 477 lectures
+  d'écran P5 en 1 295 passages sur 22 jours, 0 sans porte, 0 sans compte** (210 écartées
+  par le Drehbuch, dont 10 sans compte). Les chiffres annoncés par K9 se reproduisent à
+  l'unité.
+- **R10 · `ecran-schirmnamen.test.js` ④ (K9) : FERMÉ.** Ne rougit plus, ni seul ni avec
+  K4. K9 a refusé un littéral neuf et posé un **invariant**, vert dans les deux états.
+- **R11 · `leser-anker.test.js` ⑯ (K7) : FERMÉ** par `586fdab98`. Correction vérifiée :
+  le **sujet** du cas change, aucun seuil ne bouge, et le nom choisi a bien 6 lectures
+  toutes sans écran.
+
+**LA CHAÎNE ENTIÈRE EST À ZÉRO — les douze commandes, pour la première fois** (mesuré sur
+`352cd8aa4` + `l4c-k9`). Il ne reste plus un seul rouge dans la chaîne.
+
+### CE QUI RESTE, ET CE QUI S'OUVRE
+
+### R14 · `leser-anker.test.js:237` ⑫ — classe **I** — **K7** — OUVERT
+
+Le **dernier** des trois témoins asséchés par le retrait de K4. Vert au socle, vert sur
+K7 seul, vert sur K9+K7 ; **rouge seulement quand K4 est là** :
+
+```
+⑫ une citation dont le `ort` dit qu'il n'y a pas d'écran est comptée SANS,
+   même sous un `schirm` propre
+AssertionError: aucune citation reconnue par son `ort` : l'instrument relit le
+seul `schirm`: expected 0 to be greater than 0
+```
+
+Le retrait de K4 a enlevé toutes les lectures dont la prose dit « sans écran » : **le
+témoin n'a plus de matière** et compte 0 là où il exige plus de 0. **C'est le seul essai
+rouge sur 1 209** quand K9, K7 et K4 sont réunis. **Il retient K4, et il n'est pas à K4.**
+La méthode de correction est établie deux fois (K7 sur ⑯, K9 sur ④) : un sujet qui
+survit au retrait, ou un invariant vert dans les deux états.
+
+### R15 · le banc accorde le VERT SANS LIRE L'ÉCRITURE — classe **I** — **K2** — OUVERT
+
+**Rapporté par la coordinatrice, trouvé par K2 et D2 par deux chemins indépendants.**
+Les contrôles qui affirment un **refus** vérifient toujours que rien n'a bougé ; ceux qui
+affirment que **l'écriture passe** ne consultent **jamais** `geschrieben`, alors que
+`mesure.geschrieben` est écrit sur les quatre lignes de preuve. Borne resserrée par K2 :
+**62 verts sur 61 portes d'état où rien n'a bougé**. Le verdict juste serait
+`NICHT_SPIELBAR`.
+
+**Ce que ce rouge change, et il faut le dire en clair : un vert de passage ne prouve pas
+une écriture.** Il ne touche aucun verdict d'A2 — A2 juge des codes de sortie, des
+conflits et des affirmations contre mesure, jamais la valeur d'un vert du banc — mais il
+touche **le thermomètre et toute porte de phase**. C'est le « faux vert » que la doctrine
+interdit : personne ne vérifie un vert, et un thermomètre qui surestime est plus dangereux
+qu'un pessimiste. **Aucune porte de phase ne devrait se déclarer verte avant correction.**
+Correctif d'instrument chez K2, après sa course.
