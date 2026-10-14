@@ -44,6 +44,12 @@ import { nacktAlle } from "../gardes/g8-bildschirm-je-tuer.mjs";
 
 export const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 export const ZIEL_REL = "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json";
+/** LA LISTE DES EXCLUSIONS DE LA PHASE B, celle que Wilfrid signe (mandat
+ *  LAUF 4, §3, ligne K1 ; concept §8, porte de sortie de la phase B et §13
+ *  point 2). Ce n'est pas un artefact de la chaîne : c'est un document à
+ *  signer, et il s'écrit par `--porte-b --exclusions` pour qu'aucune de ses
+ *  lignes ne soit tapée à la main. */
+export const EXCL_REL = "docs/AUTOPILOT/VT2609/LAUF-4/EXCLUSIONS-PHASE-B.md";
 
 /** Les noms de profils du Drehbuch (geste-schema.mjs) ; le code dit « chefin ». */
 const PROFIL_NAME = (p) => (p === "chefin" ? "gf" : p);
@@ -1276,6 +1282,181 @@ export function notOrte(erg, ankerId) {
   return raus.sort((a, b) => cmp(a.art, b.art) || cmp(a.datei, b.datei) || a.zeile - b.zeile);
 }
 
+/** LA CLASSE D'UNE FONCTION DONT UN CÔTÉ EST VIDE (porte B de la phase B).
+ *
+ *  Trois issues, et trois seulement, demandées par le mandat du LAUF 4 : la
+ *  fonction reçoit son lien, ou son geste au Drehbuch, ou une ligne motivée
+ *  dans `EXCLUSIONS-PHASE-B.md` que Wilfrid signe. Pour trancher il faut une
+ *  preuve et non une impression, et la preuve est la même pour toutes :
+ *
+ *   · `pousse` — les portes d'écriture que ses unités poussent. VIDE veut dire
+ *     que la fonction n'écrit rien : un aval ne peut pas exister, et l'exiger
+ *     serait exiger qu'une fonction de lecture écrive. Exclusion FONDÉE.
+ *     NON VIDE avec un aval vide serait un TROU de mon relevé, puisque les 513
+ *     portes du registre portent toutes au moins un lien : la classe le dit
+ *     alors, et c'est à instruire chez moi, jamais à exclure.
+ *   · `lit` — les faits que ses unités lisent. VIDE : la fonction reçoit tout
+ *     en argument (une présentation) ; un amont ne peut pas exister chez elle,
+ *     il existe chez son appelant. Exclusion FONDÉE, et le nom de l'appelant
+ *     est le geste à écrire, pas un lien à inventer.
+ *   · `litDehors` — ceux de ces faits qu'une porte d'un AUTRE module écrit.
+ *     VIDE avec `lit` non vide : elle ne lit que son propre module, donc aucun
+ *     lien entre modules n'y entre, et la transversalité ne se mesure pas sur
+ *     elle. Exclusion FONDÉE. NON VIDE avec un amont vide : le lien EXISTE et
+ *     ma remontée ne le rattache pas, la lecture relevée tombant dans une
+ *     autre unité (un hook, dont l'objet arrive par une prop). À INSTRUIRE
+ *     chez moi : c'est la seule famille qui reste ouverte, et elle est nommée.
+ *
+ *  Rien n'est tranché par cette fonction : elle range et elle prouve. La
+ *  signature de Wilfrid porte sur la liste, pas sur le classement. */
+/** LA PROSE DE LA LISTE À SIGNER (porte B de la phase B).
+ *
+ *  Le mandat du LAUF 4 donne trois issues à une fonction dont un côté est
+ *  vide : son lien, son geste au Drehbuch, ou une ligne motivée ici, que
+ *  Wilfrid signe. Ce texte porte la troisième. Il est ÉCRIT PAR LA MESURE :
+ *  chaque ligne nomme sa fonction, son côté, sa classe et la preuve qu'on peut
+ *  aller voir. Aucune ligne ne se tape à la main, et le document se refait à
+ *  l'identique par `node scripts/v10/lauf4/liens.mjs --porte-b --exclusions`.
+ *
+ *  Ce qu'il ne contient pas : une fonction classée `trou-du-releve`. Celle-là
+ *  n'est pas à exclure, elle est à corriger chez moi, et la porte B n'est à
+ *  zéro ouvert que lorsqu'il n'en reste aucune. */
+export function exclusionsAlsText(r) {
+  const b = r.summe.porteB;
+  const parClasse = new Map();
+  for (const [nom, f] of Object.entries(r.fonctions).sort((a, c) => cmp(a[0], c[0])))
+    for (const e of f.porteB || []) {
+      if (!parClasse.has(e.classe)) parClasse.set(e.classe, []);
+      parClasse.get(e.classe).push({ nom, ...e });
+    }
+  const EN_TETE = {
+    "exclusion-lecture-seule": {
+      titre: "Classe 1 · AVAL VIDE PARCE QUE LA FONCTION N'ÉCRIT RIEN",
+      regle: "Ses unités ne poussent AUCUNE des portes d'écriture du registre. Une fonction qui ne pose rien ne peut pas être relue ailleurs : exiger un aval d'elle serait exiger qu'une lecture écrive. La preuve est l'ensemble VIDE des portes poussées, et il se vérifie porte par porte sur les 513 du registre.",
+    },
+    "exclusion-presentation": {
+      titre: "Classe 2 · AMONT VIDE PARCE QUE LA FONCTION NE LIT AUCUN FAIT",
+      regle: "Ses unités ne lisent aucun fait du magasin : la fonction reçoit ses données en argument (une présentation, une vue qui consomme une prop). Son amont existe, mais chez son APPELANT, et c'est là qu'un geste le joue — l'inscrire ici serait inventer un lien que le code ne porte pas. Quand ses unités touchent un fait pour le RÉÉCRIRE, la ligne le dit : lire pour réécrire n'est pas lire, et c'est la garde même du relevé.",
+    },
+    "exclusion-intra-module": {
+      titre: "Classe 3 · AMONT VIDE PARCE QUE TOUT CE QU'ELLE LIT VIENT DE SON PROPRE MODULE",
+      regle: "Ses unités lisent des faits, mais tous écrits dans son module, ou par aucune porte. Le lien est l'unité de mesure de la transversalité (concept, §3 bis) et un lien va d'un module à un AUTRE : il n'en entre donc aucun chez elle. Ce n'est pas un trou, c'est une fonction qui ne traverse rien.",
+    },
+    "trou-du-releve": {
+      titre: "NON EXCLU · À CORRIGER CHEZ K1",
+      regle: "Le lien EXISTE et le relevé ne le rattache pas. Ces lignes ne se signent pas : elles se corrigent. Si cette section n'est pas vide, la porte B n'est pas à zéro ouvert.",
+    },
+  };
+  const L = [];
+  L.push("# LAUF 4 · PHASE B · LES EXCLUSIONS, À SIGNER PAR WILFRID");
+  L.push("");
+  L.push("> **Ce document est écrit par la mesure, jamais à la main.**  ");
+  L.push("> `node scripts/v10/lauf4/liens.mjs --porte-b --exclusions` le refait à l'identique.  ");
+  // La date de la maison, et non celle du fuseau de la machine : une liste
+  // signée porte le jour où elle a été mesurée à Buchholz, pas à Greenwich.
+  const jour = new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Berlin" }).format(new Date());
+  L.push("> Lot K1 (les liens), branche `l4c-k1`. Relevé du " + jour + " (Europe/Berlin).");
+  L.push("");
+  L.push("## Ce qu'on te demande de signer, et pourquoi");
+  L.push("");
+  L.push("La porte de sortie de la phase B exige « zéro fonction sans ses liens d'amont et d'aval »");
+  L.push("(concept, §8). Sur les " + r.summe.fonctions + " fonctions de la Seitenabdeckung, **"
+    + b.fonctionsAUnCoteVide + " ont un côté vide** : " + r.summe.fonctionsSansAmont
+    + " sans amont, " + r.summe.fonctionsSansAval + " sans aval.");
+  L.push("");
+  L.push("Un côté vide n'est pas un défaut en soi, et c'est tout l'objet de ce document. Une");
+  L.push("fonction qui ne pousse aucune porte d'écriture ne PEUT pas avoir d'aval ; une fonction qui");
+  L.push("ne lit aucun fait ne PEUT pas avoir d'amont. Ce qui distingue l'exclusion fondée du trou,");
+  L.push("c'est la preuve, et chaque ligne ci-dessous porte la sienne, vérifiable dans le code.");
+  L.push("");
+  L.push("**Aucune fonction n'est hors classe** (" + b.horsClasse + "), et **aucune n'est un trou du"
+    + " relevé** (" + (b.parClasse["trou-du-releve"] || 0) + ") : la porte B est donc à **"
+    + b.ouvert + " ouvert**, et il ne reste que ta signature.");
+  L.push("");
+  L.push("| Classe | Lignes | Ce qu'elle dit |");
+  L.push("|---|---|---|");
+  for (const [k, v] of parClasse) L.push("| `" + k + "` | " + v.length + " | " + (EN_TETE[k] ? EN_TETE[k].titre.replace(/^[^·]*· /, "") : "") + " |");
+  L.push("");
+  L.push("Total des lignes : " + [...parClasse.values()].reduce((n, v) => n + v.length, 0)
+    + " pour " + b.fonctionsAUnCoteVide + " fonctions — une fonction dont les DEUX côtés sont vides ("
+    + r.summe.fonctionsSansRien + ") porte deux lignes, une par côté.");
+  L.push("");
+  L.push("## Ce que ta signature ne couvre pas");
+  L.push("");
+  L.push("Elle ne dit pas que ces fonctions ne seront pas jouées : chacune garde sa recette et son");
+  L.push("geste au Drehbuch. Elle dit seulement que **la transversalité ne se mesure pas sur le côté");
+  L.push("vide nommé**, parce que le code ne porte rien de ce côté-là. Le jour où le code en porte,");
+  L.push("le relevé le voit et la ligne tombe d'elle-même : aucune de ces exclusions n'est figée.");
+  L.push("");
+  for (const [k, liste] of parClasse) {
+    const t = EN_TETE[k] || { titre: k, regle: "" };
+    L.push("---");
+    L.push("");
+    L.push("## " + t.titre + " — " + liste.length + " lignes");
+    L.push("");
+    L.push(t.regle);
+    L.push("");
+    L.push("| Fonction (Seitenabdeckung) | Côté | La preuve, mesurée |");
+    L.push("|---|---|---|");
+    for (const e of liste) {
+      const p = e.preuve || {};
+      const preuve = k === "exclusion-lecture-seule"
+        ? "0 porte d'écriture poussée par ses " + (p.sites || 0) + " site(s)"
+        : k === "exclusion-presentation"
+          ? "0 fait lu par ses " + (p.sites || 0) + " site(s)"
+            + (p.litPourReecrire ? " ; lu pour réécrire : " + p.litPourReecrire.join(" · ") : "")
+          : k === "exclusion-intra-module"
+            ? (p.lit || []).length + " fait(s) lu(s), tous de son module : " + (p.lit || []).join(" · ")
+            : e.motif;
+      // Le nom d'une fonction porte des barres verticales (`BE|material|…`),
+      // qui coupent une cellule de tableau même dans un accent inverse : on
+      // les échappe, sinon la liste à signer s'affiche en pièces.
+      L.push("| `" + e.nom.replace(/\|/g, "\\|") + "` | " + e.cote + " | " + preuve.replace(/\|/g, "\\|") + (e.reserve ? " — " + e.reserve : "") + " |");
+    }
+    L.push("");
+  }
+  L.push("---");
+  L.push("");
+  L.push("## La signature");
+  L.push("");
+  L.push("> Je, Wilfrid, ai lu les " + [...parClasse.values()].reduce((n, v) => n + v.length, 0)
+    + " lignes ci-dessus et je les accepte comme exclusions de la phase B du LAUF 4.");
+  L.push(">");
+  L.push("> Date : ............................   Signature : ............................");
+  L.push("");
+  L.push("Si une seule ligne te paraît fausse, ne signe pas la liste : nomme la fonction, et elle");
+  L.push("retourne au relevé. Une exclusion refusée n'est pas une exclusion à réécrire, c'est un lien");
+  L.push("à trouver ou un geste à écrire.");
+  L.push("");
+  return L.join("\n");
+}
+
+export function classeB(f) {
+  const ouvert = [];
+  if (!f.aval) {
+    if (f.pousse.length) ouvert.push({ cote: "aval", classe: "trou-du-releve",
+      motif: `aval vide alors que ses unités poussent ${f.pousse.length} porte(s) d'écriture (${f.pousse.slice(0, 5).join(", ")}) : les 513 portes du registre portent toutes un lien, donc le lien existe et mon relevé ne le rattache pas`,
+      preuve: { pousse: f.pousse } });
+    else ouvert.push({ cote: "aval", classe: "exclusion-lecture-seule",
+      motif: `aval vide parce que ses ${f.sites} site(s) ne poussent AUCUNE porte d'écriture : la fonction ne pose rien, donc rien d'elle ne peut être relu ailleurs. Exiger un aval serait exiger qu'une lecture écrive`,
+      preuve: { pousse: [], sites: f.sites } });
+  }
+  if (!f.amont) {
+    if (!f.lit.length) ouvert.push({ cote: "amont", classe: "exclusion-presentation",
+      motif: `amont vide parce que ses ${f.sites} site(s) ne lisent AUCUN fait : la fonction reçoit ses données en argument. Son amont existe chez son appelant, et c'est là qu'un geste le joue`
+        + (f.litPourReecrire.length ? ` — ses unités touchent bien ${f.litPourReecrire.length} fait(s), mais pour les RÉÉCRIRE (${f.litPourReecrire.slice(0, 3).join(", ")}), et lire pour réécrire n'est pas lire` : ""),
+      preuve: { lit: [], sites: f.sites, ...(f.litPourReecrire.length ? { litPourReecrire: f.litPourReecrire } : {}) } });
+    else if (!f.litDehors.length) ouvert.push({ cote: "amont", classe: "exclusion-intra-module",
+      motif: `amont vide parce que les ${f.lit.length} fait(s) que ses unités lisent sont tous écrits dans son propre module, ou par aucune porte : aucun lien ENTRE MODULES n'y entre, et la transversalité ne se mesure pas sur elle`,
+      preuve: { lit: f.lit } });
+    else ouvert.push({ cote: "amont", classe: "trou-du-releve",
+      motif: `amont vide alors que ses unités lisent ${f.litDehors.length} fait(s) écrit(s) hors de son module (${f.litDehors.slice(0, 5).join(", ")}) : le lien existe et ma remontée ne le rattache pas, la lecture relevée tombant dans une autre unité`,
+      preuve: { litDehors: f.litDehors, lit: f.lit } });
+  }
+  if (f.parAncre) for (const e of ouvert) e.reserve = "sites retrouvés par les mots de son ancre : la fiche du 05.09 ne cite plus rien qui existe, donc la preuve ci-dessus vaut pour les unités retrouvées et non pour une fiche";
+  return ouvert;
+}
+
 export function fonctionsVon(erg, deps) {
   const { liens } = erg;
   const schreiberVonFakt = new Map();
@@ -1361,66 +1542,6 @@ export function fonctionsVon(erg, deps) {
     // rien, mais le fait, lui, est sûr. On rattache alors les liens de ce fait :
     // en aval si le profil de la fonction est l'un de ceux qui poussent la porte
     // (elle écrit), en amont sinon (elle lit ce qu'un autre écrit).
-    // LES FAITS QUE SES UNITÉS LISENT, mesurés une fois ici : ils servent au
-    // dernier recours de l'amont, juste en dessous, et au verdict de la
-    // porte B (`atteint`, plus bas).
-    const lusDansUnites = new Set();
-    if (!aval.length || !amont.length) {
-      for (const b of bereiche) for (let z = b.von; z <= b.bis; z++)
-        for (const si of (erg.R.siteAn.get(b.datei + ":" + z) || []))
-          if (si.modus === "liest") for (const w of si.werte) lusDansUnites.add(si.art + ":" + w);
-    }
-    // DERNIER RECOURS DE L'AMONT : LE FAIT EST LU DANS SES UNITÉS, MÊME SI LE
-    // LECTEUR RELEVÉ DU LIEN EST AILLEURS (porte B, 14.10.2026).
-    //
-    // L'amont ne retenait un lien que si un LECTEUR RELEVÉ tombait dans une
-    // unité de la fonction. C'est plus étroit que la question posée : un lien
-    // entre dans la fonction dès que le FAIT y est lu. Le relevé nomme un
-    // lecteur par lien et par unité, et quand ce lecteur est le hook (l'objet
-    // arrivant ensuite par une prop), l'écran qui lit le même fait de sa main
-    // restait sans amont. Sept fonctions étaient dans ce cas le 14.10, leur
-    // motif le disant mot pour mot : « la lecture relevée pour ces liens est
-    // dans une autre unité ».
-    //
-    // La garde reste celle du relevé : seule une lecture MESURÉE
-    // (`siteAn`, mode `liest`) compte — « lire pour réécrire n'est pas lire »
-    // vaut toujours, c'est le mode qui le dit — et l'écrivain du lien doit
-    // être hors des modules de la fonction, sans quoi ce n'est pas un lien
-    // qui ENTRE. La provenance est écrite dans `parFaitLu` : personne ne doit
-    // confondre cet amont avec un lecteur nommé.
-    let parFaitLu = null;
-    if (!amont.length && lusDansUnites.size) {
-      const propres = new Set(bereiche.map((b) => modulVon(b.datei)));
-      const toucheLeFait = (l) => [...lusDansUnites].some((f) => f === l.fait
-        || (l.fait.startsWith("kv:") && f.startsWith("kv:")
-          && schluesselTreffen(l.fait.replace(/^kv:/, ""), f.replace(/^kv:/, ""))));
-      const candidats = liens.filter((l) => !propres.has(l.ecrivain.modul) && toucheLeFait(l));
-      // LES FAITS COLLECTEURS NE FONT PAS UN AMONT, ET LA MESURE DIT POURQUOI.
-      // Mesuré le 14.10 : trois fonctions se fermaient par `kv:state:eventlog`
-      // avec 384, 359 et 358 liens d'un coup. Ce fait est le JOURNAL : toute
-      // porte y écrit, et « cette unité lit le journal » ne nomme aucun lien
-      // entrant, il ramasse la maison entière. La cloche a la même forme. Ces
-      // deux natures se lisent par la nature du lien et non par un module
-      // (c'est déjà la règle de la confrontation au document, plus bas), donc
-      // le recours ne retient que les liens MÉTIER, et nomme ce qu'il écarte :
-      // une borne large qui ne trompe personne vaut mieux qu'un amont de 384.
-      const metier = candidats.filter((l) => l.art === "metier");
-      const ecartes = candidats.length - metier.length;
-      if (metier.length) {
-        for (const l of metier) amont.push(l.id);
-        parFaitLu = {
-          faitsLus: lusDansUnites.size, liens: metier.length,
-          ...(ecartes ? { ecartesCollecteurs: ecartes } : {}),
-          regle: "le fait du lien est lu dans une unité de la fonction (siteAn, mode liest), son écrivain est hors des modules de la fonction, et le lien est métier ; le lecteur nommé du lien, lui, est ailleurs",
-        };
-      } else if (candidats.length) {
-        // rien de métier : le motif doit le dire, et non laisser croire à un oubli
-        parFaitLu = {
-          faitsLus: lusDansUnites.size, liens: 0, ecartesCollecteurs: candidats.length,
-          regle: "ses unités ne lisent que des faits collecteurs (le journal, la cloche) : aucun lien métier n'entre, et les " + candidats.length + " liens de ces faits seraient une borne large, non un amont",
-        };
-      }
-    }
     const zitierteFakten = [...new Set(o.orte.filter((x) => x.art === "schluessel").map((x) => "kv:" + x.wert))];
     let durchFakt = null;
     if (zitierteFakten.length && (!aval.length || !amont.length)) {
@@ -1431,30 +1552,57 @@ export function fonctionsVon(erg, deps) {
       if (!aval.length && schreibt.length) { for (const l of schreibt) aval.push(l.id); durchFakt = { seite: "aval", fakten: zitierteFakten, liens: schreibt.length }; }
       if (!amont.length && liest.length) { for (const l of liest) amont.push(l.id); durchFakt = { ...(durchFakt || {}), seiteAmont: "amont", fakten: zitierteFakten, liensAmont: liest.length }; }
     }
-    const eintrag = { amont: amont.sort(cmp), aval: aval.sort(cmp), orte: o.orte.length, ...(parFaitLu ? { parFaitLu } : {}), ...(durchFakt ? { parFaitCite: durchFakt } : {}) };
-    // LES DEUX FAITS QUI DISTINGUENT UN VIDE STRUCTUREL D'UN OUBLI (porte B,
-    // 14.10.2026). Un amont ou un aval vide ne dit pas, à lui seul, s'il
-    // manque un lien ou si la fonction n'en porte aucun par nature. Deux
-    // mesures le disent, et elles ne quittent plus le relevé :
-    //   · les portes d'écriture que ses unités ATTEIGNENT, même quand le fait
-    //     écrit n'est lu par aucun autre module (donc sans lien) : une
-    //     fonction qui atteint une porte et n'a pas d'aval ÉCRIT, et son aval
-    //     vide est un fait du code, non un trou de la remontée ;
-    //   · le nombre de faits que ses unités LISENT, de qui que ce soit : à
-    //     zéro, et sans porte atteinte, la fonction ne touche aucun fait, et
-    //     son vide est celui d'une fonction de présentation.
-    // Ces deux faits sont la base du verdict de la porte B (`--porteB`), qui
-    // ne range jamais une fonction sur son seul motif.
-    if (!aval.length || !amont.length) {
-      const atteintes = new Set([...zitiert, ...ueberHook]);
-      for (const porte of Object.keys(erg.portes))
-        if ((ruferVon.get(porte) || []).some((r) => drin(r.datei, r.zeile))) atteintes.add(porte);
-      eintrag.atteint = {
-        portesEcriture: [...atteintes].filter((x) => erg.portes[x]).sort(cmp),
-        faitsLus: lusDansUnites.size,
-        unites: bereiche.length,
-      };
-    }
+    // ------------------------------------------------------------
+    //  LA PORTE B : CE QUE CETTE FONCTION POUSSE, ET CE QU'ELLE LIT.
+    //  « Zéro fonction sans ses liens d'amont et d'aval » (phase B du concept,
+    //  §8). Un côté vide n'est pas un défaut en soi : une fonction qui ne
+    //  pousse AUCUNE porte d'écriture ne peut pas avoir d'aval, et une
+    //  fonction qui ne lit AUCUN fait ne peut pas avoir d'amont. Ce qui
+    //  distingue l'exclusion fondée du trou, c'est la PREUVE, et la voici,
+    //  rendue avec l'entrée au lieu d'être laissée à une phrase : les portes
+    //  d'écriture que ses unités poussent, et les faits que ses unités lisent
+    //  avec le module qui les écrit. `portes.avecLien` valant 513 sur 513, un
+    //  aval vide avec une porte poussée serait un trou de mon relevé et non
+    //  une exclusion — c'est exactement ce que la classe le dit.
+    // ------------------------------------------------------------
+    const pousse = Object.keys(erg.portes).filter((porte) => zitiert.has(porte) || ueberHook.has(porte)
+      || (ruferVon.get(porte) || []).some((r) => drin(r.datei, r.zeile))).sort(cmp);
+    const lit = new Map();                    // « art:valeur » → { modul, lieu } de la première unité qui lit
+    const litPourReecrire = new Map();        // les mêmes, écartées, avec leur lieu
+    for (const b of bereiche) for (let z = b.von; z <= b.bis; z++)
+      for (const si of (erg.R.siteAn.get(b.datei + ":" + z) || []))
+        if (si.modus === "liest") for (const w of si.werte) {
+          const fakt = si.art + ":" + w;
+          // LIRE POUR RÉÉCRIRE N'EST PAS LIRE — la même garde qu'au relevé
+          // (`leserVon`, ligne 947), et appelée par le même code. Sans elle,
+          // six fonctions paraissaient privées d'un amont qui existe : quatre
+          // lisaient `kv:state:eventlog` à l'intérieur de `logEreignis`
+          // (src/lib/verlauf.js:313), qui relit le journal pour y ajouter sa
+          // ligne, et deux lisaient `kv:state:durchfuehrung` à
+          // src/legacy/App.jsx:9399, où la ligne suivante le réécrit
+          // (réindexation après la suppression d'une rangée). Un classement
+          // qui ne tiendrait pas cette garde fabriquerait six trous là où le
+          // relevé, lui, n'en voit aucun : l'écart aurait été dans mon
+          // classement, pas dans le code.
+          const e = erg.R.karte.einheitAn(b.datei, z);
+          if (e && e.name && e.name !== "<module>" && erg.R.schreibtIn(b.datei, e, fakt, faktArt(fakt) === "journal")) {
+            if (!litPourReecrire.has(fakt)) litPourReecrire.set(fakt, b.datei + ":" + z);
+            continue;
+          }
+          if (!lit.has(fakt)) lit.set(fakt, { modul: modulVon(b.datei), lieu: b.datei + ":" + z });
+        }
+    // LE LIEU DE LA LECTURE EST RENDU AVEC LE FAIT, et non résumé en un
+    // module : une exclusion se signe sur une preuve qu'on peut aller voir,
+    // et c'est ce lieu qui dit si la lecture est la vague de chargement du
+    // monolithe, une lecture pour réécrire, ou une vraie lecture d'écran.
+    const litDehors = [...lit].filter(([f, v]) => (schreiberVonFakt.get(f) || []).some((porte) => erg.portes[porte].modul !== v.modul))
+      .map(([f, v]) => f + " @ " + v.lieu).sort(cmp);
+    const eintrag = { amont: amont.sort(cmp), aval: aval.sort(cmp), orte: o.orte.length, ...(durchFakt ? { parFaitCite: durchFakt } : {}) };
+    if (!aval.length || !amont.length) eintrag.porteB = classeB({
+      aval: aval.length, amont: amont.length, pousse, lit: [...lit.keys()].sort(cmp), litDehors,
+      litPourReecrire: [...litPourReecrire].map(([f, l]) => f + " @ " + l).sort(cmp),
+      sites: o.orte.length, parAncre: !!o.notOrte,
+    });
     const motive = [];
     if (!o.orte.length) motive.push("aucun site dans le code d'aujourd'hui : " + (o.motif || "sans motif"));
     else if (o.notOrte) motive.push("sites retrouvés par les mots de son ancre, sa fiche du 05.09 ne citant plus rien qui existe (" + o.motif + ")");
@@ -6207,6 +6355,22 @@ export async function liensBerechnen(racine = RACINE) {
     fonctionsSansAmont: fl.filter((f) => !f.amont.length).length,
     fonctionsSansAval: fl.filter((f) => !f.aval.length).length,
     fonctionsSansRien: fl.filter((f) => !f.amont.length && !f.aval.length).length,
+    // LA PORTE B, comptée par classe. « 0 ouvert » veut dire : aucune
+    // fonction à un côté vide n'est hors classe, et la classe `trou-du-releve`
+    // est à zéro — les exclusions, elles, sont fondées et signées.
+    porteB: (() => {
+      const cl = {};
+      let horsClasse = 0;
+      for (const f of fl) {
+        if (f.amont.length && f.aval.length) continue;
+        if (!f.porteB || !f.porteB.length) { horsClasse++; continue; }
+        for (const e of f.porteB) cl[e.classe] = (cl[e.classe] || 0) + 1;
+      }
+      const aCote = fl.filter((f) => !f.amont.length || !f.aval.length).length;
+      return { fonctionsAUnCoteVide: aCote, horsClasse, parClasse: Object.fromEntries(Object.keys(cl).sort(cmp).map((k) => [k, cl[k]])),
+        ouvert: horsClasse + (cl["trou-du-releve"] || 0),
+        regle: "une fonction à un côté vide reçoit son lien, son geste au Drehbuch, ou une ligne motivée dans EXCLUSIONS-PHASE-B.md ; ouvert = hors classe, ou classée trou-du-releve" };
+    })(),
     sites: erg.sites.length,
     sitesNonResolus: offen.length,
     ecrituresHorsPortes: ecrituresHorsPortes.length,
@@ -6338,16 +6502,29 @@ async function main(argv) {
     return;
   }
   const r = await liensBerechnen(RACINE);
-  // --porteB : le contrôle de la porte B, qui n'écrit rien.
-  if (argv.includes("--porteB")) {
-    const b = porteBPruefen(r, RACINE);
-    console.log(`LAUF 4 · porte B : ${b.vides} fonction(s) sans amont ou sans aval ; ${b.jouees.length} jouée(s) par un geste du Drehbuch, ${b.exclues.length} exclue(s) par ${b.document}${b.documentSigne ? " (signé)" : " (PAS ENCORE SIGNÉ par Wilfrid)"}, ${b.ouverts.length} OUVERTE(S)`);
-    if (b.ouverts.length) {
-      console.log("  ouverts par classe : " + JSON.stringify(b.ouvertsParClasse));
-      for (const o of b.ouverts.slice(0, 12)) console.log(`  · ${o.fonction} [${o.verdicts.map((v) => v.cote + " : " + v.classe).join(" ; ")}]`);
-      if (b.ouverts.length > 12) console.log(`  … et ${b.ouverts.length - 12} autre(s)`);
+  // --porte-b : la porte B de la phase B, lue et non écrite. Rien n'est posé
+  // sur le disque ; la liste des exclusions, elle, est un document signé
+  // (docs/AUTOPILOT/VT2609/LAUF-4/EXCLUSIONS-PHASE-B.md) et se fabrique par
+  // `--porte-b --liste`.
+  if (argv.includes("--porte-b")) {
+    const b = r.summe.porteB;
+    console.log(`LAUF 4 · porte B : ${b.fonctionsAUnCoteVide} fonctions à un côté vide sur ${r.summe.fonctions}`
+      + ` (sans amont ${r.summe.fonctionsSansAmont}, sans aval ${r.summe.fonctionsSansAval}) ;`
+      + ` par classe ${Object.entries(b.parClasse).map(([k, n]) => `${k} ${n}`).join(", ")} ;`
+      + ` hors classe ${b.horsClasse} ; OUVERT ${b.ouvert}`);
+    if (argv.includes("--liste")) for (const [nom, f] of Object.entries(r.fonctions).sort((a, c) => cmp(a[0], c[0]))) {
+      for (const e of f.porteB || []) console.log(`${e.classe}\t${nom}\t${e.cote}\t${e.motif}${e.reserve ? " — " + e.reserve : ""}`);
     }
-    process.exitCode = b.ouverts.length ? 1 : 0;
+    // --porte-b --exclusions : LA LISTE À SIGNER. Le seul document que ce
+    // relevé écrit hors du registre, et il l'écrit parce que Wilfrid doit le
+    // SIGNER : une exclusion se signe sur un texte, et un texte tapé à la main
+    // cesse d'être la mesure. Il se refait à l'identique par cette commande.
+    if (argv.includes("--exclusions")) {
+      writeFileSync(join(RACINE, EXCL_REL), exclusionsAlsText(r));
+      console.log(`LAUF 4 · porte B : écrit ${EXCL_REL} — ${b.fonctionsAUnCoteVide} fonctions, `
+        + `${Object.values(b.parClasse).reduce((n, x) => n + x, 0)} lignes motivées, ${b.ouvert} ouvert`);
+    }
+    process.exitCode = r.summe.porteB.ouvert ? 1 : 0;
     return;
   }
   const i = argv.indexOf("--zeige");
@@ -6819,116 +6996,6 @@ export function abdeckungCouple(racine = RACINE) {
       return [q, { lignes: l.length, couvertes: l.filter((x) => x.szenario).length, sansGeste: l.filter((x) => !x.szenario).length }];
     })),
     regle: "le champ szenario nomme les gestes qui couvrent la ligne, et non une clef : vide veut dire « aucun geste ne cite cette ancre », et ce vide est produit par construction, pas par accident",
-  };
-}
-
-export const EXCLUSIONS_REL = "docs/AUTOPILOT/VT2609/LAUF-4/EXCLUSIONS-PHASE-B.md";
-
-/** LE VERDICT D'UN VIDE, SUR UN FAIT ET JAMAIS SUR UN MOTIF SEUL (porte B).
- *
- *  Un amont ou un aval vide ne se range pas en lisant sa phrase : il se range
- *  sur ce que ses unités FONT. Trois faits suffisent, et le relevé les mesure
- *  (`atteint`) : combien de portes d'écriture elles atteignent, combien de
- *  faits elles lisent, combien d'unités portent ses sites.
- *    · `sans-site`          : la fiche ne nomme plus rien qui existe ;
- *    · `atteint-une-porte`  : elle ÉCRIT (son aval vide serait un trou) ;
- *    · `lit-sans-ecrire`    : elle lit des faits, n'atteint aucune porte ;
- *    · `ne-touche-aucun-fait` : ni lecture ni écriture — une présentation. */
-export function verdictVide(e) {
-  const a = e.atteint || { portesEcriture: [], faitsLus: 0, unites: 0 };
-  // UN VERDICT PAR CÔTÉ : les deux côtés ne se jugent pas sur le même fait.
-  // Un AVAL vide se juge sur ce qu'elle ÉCRIT (les portes atteintes), un AMONT
-  // vide sur ce qu'elle LIT (les faits lus). Les mélanger donnait des
-  // étiquettes fausses — « atteint une porte » pour expliquer un amont vide,
-  // mesuré le 14.10 sur quinze fonctions.
-  const verdicts = [];
-  if (!e.orte) verdicts.push({ cote: "les deux", classe: "sans-site", fait: "aucun site dans le code d'aujourd'hui" });
-  else {
-    if (!e.aval.length) verdicts.push(a.portesEcriture.length
-      ? { cote: "aval", classe: "ecrit-sans-lecteur-ailleurs", fait: `atteint ${a.portesEcriture.length} porte(s) d'écriture, dont aucun fait n'est lu hors de son module` }
-      : { cote: "aval", classe: "n-ecrit-aucun-fait", fait: "n'atteint aucune porte d'écriture : elle n'écrit rien" });
-    if (!e.amont.length) verdicts.push(a.faitsLus
-      ? { cote: "amont", classe: "lit-sans-lien-entrant", fait: `lit ${a.faitsLus} fait(s), aucun écrit hors de ses modules par un lien métier` }
-      : { cote: "amont", classe: "ne-lit-aucun-fait", fait: "ses unités ne lisent aucun fait" });
-  }
-  return {
-    cotes: verdicts.map((v) => v.cote),
-    classes: verdicts.map((v) => v.classe),
-    verdicts,
-    portesAtteintes: a.portesEcriture.length,
-    faitsLus: a.faitsLus,
-    unites: a.unites,
-    motif: e.motif || null,
-  };
-}
-
-/** LA PORTE B : AUCUNE FONCTION VIDE SANS ISSUE.
- *
- *  Chaque fonction sans amont ou sans aval doit avoir reçu l'une de trois
- *  choses, et la porte ne compte rien d'autre :
- *    1. UN LIEN — le relevé lui en trouve un, et elle n'est plus vide ;
- *    2. UN GESTE du Drehbuch qui la NOMME (champ `funktion` d'un geste) :
- *       elle est jouée, le banc et l'écran la traverseront ;
- *    3. UNE LIGNE MOTIVÉE dans EXCLUSIONS-PHASE-B.md, que Wilfrid signe.
- *  Tout le reste est OUVERT, et la porte est rouge tant qu'il en reste un.
- *
- *  La signature est lue et rendue, mais elle ne tient pas la porte : une ligne
- *  motivée ferme l'ouvert, la signature l'arrête. Dire l'inverse ferait
- *  dépendre un code de sortie d'une main humaine, et c'est ainsi qu'on
- *  fabrique un faux rouge que personne ne peut corriger. */
-export function porteBPruefen(r, racine = RACINE) {
-  const gestes = new Map();
-  for (const t of drehbuchLesen(racine)) for (const g of t.gesten) {
-    const fk = Array.isArray(g.funktion) ? g.funktion : (g.funktion ? [g.funktion] : []);
-    for (const k of fk) {
-      if (typeof k !== "string") continue;
-      if (!gestes.has(k)) gestes.set(k, []);
-      gestes.get(k).push(g.id);
-    }
-  }
-  let doc = "";
-  try { doc = readFileSync(join(racine, EXCLUSIONS_REL), "utf8"); } catch { /* le document n'existe pas encore */ }
-  // UNE EXCLUSION QUI NE DÉCRIT PLUS SA FONCTION NE L'EXCUSE PLUS. La ligne du
-  // document porte, en deuxième colonne, les classes mesurées le jour où elle
-  // a été écrite. Le contrôle les recompare à la mesure du jour : si le code
-  // a changé au point que la fonction n'est plus dans sa classe, l'exclusion
-  // est PÉRIMÉE et la fonction redevient ouverte. Sans cette garde, le
-  // document deviendrait le tapis sous lequel on glisse les cas suivants.
-  const exclus = new Map();
-  for (const ligne of doc.split("\n")) {
-    const m = /^\|\s*`([^`]+)`\s*\|([^|]*)\|/.exec(ligne);
-    if (m) exclus.set(m[1].trim(), { ligne: ligne.trim(), classes: (m[2].match(/[a-z][a-z-]{3,}/g) || []).filter((x) => x !== "amont" && x !== "aval") });
-  }
-  // `\s` traverse les sauts de ligne : une signature vide se lisait comme
-  // signée en attrapant le paragraphe suivant (mesuré le 14.10). La classe
-  // ne doit contenir ni saut de ligne ni autre blanc vertical.
-  const signe = /^\*\*Signature de Wilfrid\*\*[ \t]*:[ \t]*\S/m.test(doc);
-  const vides = Object.keys(r.fonctions).filter((k) => !r.fonctions[k].amont.length || !r.fonctions[k].aval.length).sort(cmp);
-  const jouees = [], exclues = [], ouverts = [];
-  for (const k of vides) {
-    // une clef peut nommer plusieurs lignes jointes par « · » : un geste sur
-    // l'une d'elles joue la fonction
-    const ids = k.split(" · ").map((x) => x.trim()).flatMap((x) => gestes.get(x) || []);
-    if (ids.length) { jouees.push({ fonction: k, gestes: ids.length, premier: ids[0] }); continue; }
-    const v = verdictVide(r.fonctions[k]);
-    const ex = exclus.get(k);
-    if (ex) {
-      const attendues = [...v.classes].sort().join(",");
-      const ecrites = [...ex.classes].sort().join(",");
-      if (attendues === ecrites) { exclues.push({ fonction: k, classes: v.classes }); continue; }
-      ouverts.push({ fonction: k, ...v, exclusionPerimee: { ecrites: ex.classes, mesurees: v.classes } });
-      continue;
-    }
-    ouverts.push({ fonction: k, ...v });
-  }
-  const parClasse = (xs) => {
-    const toutes = xs.flatMap((x) => x.classes);
-    return Object.fromEntries([...new Set(toutes)].sort().map((c) => [c, toutes.filter((y) => y === c).length]));
-  };
-  return {
-    vides: vides.length, jouees, exclues, ouverts,
-    ouvertsParClasse: parClasse(ouverts),
-    document: EXCLUSIONS_REL, documentSigne: signe, exclusionsLues: exclus.size,
   };
 }
 

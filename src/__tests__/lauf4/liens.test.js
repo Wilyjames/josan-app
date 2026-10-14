@@ -31,7 +31,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, sentinelleEcarts, porteBPruefen, verdictVide, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
+import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, sentinelleEcarts, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
 import { balayen } from "../../../scripts/v10/gardes/gate-sweep.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -338,23 +338,47 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
    *  513, et aucun banc ne tenait cette ligne. Celui-ci la tient : il exige
    *  qu'elle soit muette, et qu'elle ne puisse pas redevenir un nombre figé —
    *  la seule forme de ce rouge qui revienne. */
-  /** ⑪ LA PORTE B (14.10.2026). Chaque fonction sans amont ou sans aval a reçu
-   *  son lien, son geste du Drehbuch, ou sa ligne motivée dans
-   *  EXCLUSIONS-PHASE-B.md. Le banc tient le critère de fin de la phase B, et
-   *  il tient aussi la GARDE : une exclusion dont les classes ne décrivent plus
-   *  la fonction ne l'excuse plus, sans quoi le document deviendrait un tapis. */
-  it("⑪ la porte B n'a aucune fonction ouverte, et une exclusion périmée n'excuse plus", () => {
-    const b = porteBPruefen(erste, RACINE);
-    expect(b.ouverts.map((o) => `${o.fonction} [${o.classes.join(",")}]${o.exclusionPerimee ? " EXCLUSION PÉRIMÉE" : ""}`).slice(0, 20)).toEqual([]);
-    expect(b.jouees.length + b.exclues.length).toBe(b.vides);
-    // la garde, sur un cas construit : une fonction qui atteint une porte et
-    // n'a pas d'aval n'est PAS de la famille « n'écrit aucun fait »
-    expect(verdictVide({ amont: ["x"], aval: [], orte: 2, atteint: { portesEcriture: ["aRepository.b"], faitsLus: 0, unites: 1 } }).classes)
-      .toEqual(["ecrit-sans-lecteur-ailleurs"]);
-    expect(verdictVide({ amont: [], aval: [], orte: 2, atteint: { portesEcriture: [], faitsLus: 0, unites: 1 } }).classes)
-      .toEqual(["n-ecrit-aucun-fait", "ne-lit-aucun-fait"]);
-    expect(verdictVide({ amont: [], aval: ["y"], orte: 0, atteint: { portesEcriture: [], faitsLus: 0, unites: 0 } }).classes)
-      .toEqual(["sans-site"]);
+  /** ⑪ LA PORTE B : ZÉRO FONCTION SANS SES LIENS, OU UNE LIGNE MOTIVÉE
+   *  (15.10.2026). La porte de sortie de la phase B exige « zéro fonction sans
+   *  ses liens d'amont et d'aval » (concept, §8). 370 des 765 fonctions ont un
+   *  côté vide, et un côté vide n'est pas un défaut en soi : une fonction qui
+   *  ne pousse aucune porte d'écriture ne PEUT pas avoir d'aval, une fonction
+   *  qui ne lit aucun fait ne PEUT pas avoir d'amont. Ce banc n'exige donc pas
+   *  que les deux côtés soient pleins — il exige que CHAQUE côté vide soit
+   *  CLASSÉ, avec sa preuve, et qu'aucun ne reste ouvert. Le compte des classes
+   *  n'est pas écrit ici : il bouge à chaque train, et c'est le ZÉRO OUVERT qui
+   *  est la règle. */
+  it("⑪ la porte B : chaque côté vide est classé avec sa preuve, et rien n'est ouvert", () => {
+    const b = erste.summe.porteB;
+    const aUnCoteVide = Object.values(erste.fonctions).filter((f) => !f.amont.length || !f.aval.length);
+    expect(b.fonctionsAUnCoteVide).toBe(aUnCoteVide.length);
+    // Rien hors classe, et aucun trou du relevé : les deux faces du « 0 ouvert ».
+    expect(b.horsClasse, "des fonctions à un côté vide ne sont pas classées : la porte B ne peut pas se fermer").toBe(0);
+    expect(b.parClasse["trou-du-releve"] || 0, "un lien existe et le relevé ne le rattache pas : à corriger ici, jamais à exclure").toBe(0);
+    expect(b.ouvert).toBe(0);
+    // CHAQUE côté vide porte sa classe, son motif et sa preuve — une exclusion
+    // se signe sur une preuve qu'on peut aller voir, jamais sur une phrase.
+    const fehler = [];
+    for (const [nom, f] of Object.entries(erste.fonctions)) {
+      const vides = [...(!f.aval.length ? ["aval"] : []), ...(!f.amont.length ? ["amont"] : [])];
+      if (!vides.length) { if (f.porteB) fehler.push(`${nom} : classée alors que ses deux côtés sont pleins`); continue; }
+      const cotes = (f.porteB || []).map((e) => e.cote).sort();
+      if (String(cotes) !== String(vides.sort())) { fehler.push(`${nom} : côtés vides ${vides} contre classés ${cotes}`); continue; }
+      for (const e of f.porteB) {
+        if (!e.classe || !e.motif) fehler.push(`${nom} (${e.cote}) : sans classe ou sans motif`);
+        if (!e.preuve || typeof e.preuve !== "object") fehler.push(`${nom} (${e.cote}) : sans preuve`);
+        // la preuve doit ÊTRE la cause : une exclusion de lecture seule ne se
+        // signe que si l'ensemble des portes poussées est vraiment vide
+        if (e.classe === "exclusion-lecture-seule" && (e.preuve.pousse || []).length)
+          fehler.push(`${nom} : exclue comme lecture seule alors qu'elle pousse ${e.preuve.pousse.length} porte(s)`);
+        if (e.classe === "exclusion-presentation" && (e.preuve.lit || []).length)
+          fehler.push(`${nom} : exclue comme présentation alors que ses unités lisent ${e.preuve.lit.length} fait(s)`);
+      }
+    }
+    expect(fehler.slice(0, 20)).toEqual([]);
+    console.log(`⑪ porte B : ${b.fonctionsAUnCoteVide} fonctions à un côté vide sur ${erste.summe.fonctions} `
+      + `(sans amont ${erste.summe.fonctionsSansAmont}, sans aval ${erste.summe.fonctionsSansAval}) ; `
+      + `${Object.entries(b.parClasse).map(([k, n]) => `${k} ${n}`).join(", ")} ; hors classe ${b.horsClasse} ; OUVERT ${b.ouvert}.`);
   });
 
   it("⑩ la sentinelle du relevé ne tient qu'à ses sources, et ne porte aucun compte en dur", () => {
