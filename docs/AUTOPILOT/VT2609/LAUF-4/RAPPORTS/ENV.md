@@ -274,6 +274,32 @@ pas le mien).
 trois suppriment un travail redondant (relecture d'un fichier déjà lu),
 jamais une exigence du banc.
 
+**LE REMÈDE N'EST PAS NOUVEAU DANS CETTE MAISON, ET LA PORTÉE DÉPASSE LE
+BANC DE 12.** `scripts/v10/lauf4/liens.mjs:67-73` porte déjà exactement ce
+mécanisme, en production, pour la même raison (« la source, lue une fois
+par racine — le relevé la demande des dizaines de fois ») :
+```js
+const QUELLE_CACHE = new Map();
+export function quelleLesen(racine = RACINE) {
+  if (QUELLE_CACHE.has(racine)) return QUELLE_CACHE.get(racine);
+  const q = quelleLesenFrisch(racine);
+  QUELLE_CACHE.set(racine, q);
+  return q;
+}
+```
+Les diffs ② et ③ ci-dessus copient ce patron, rien d'inventé. Et la portée
+réelle dépasse de loin `ecran-befehle.test.js` : balayage de
+`src/__tests__/lauf4/` seul, `liesDrehbuch(` apparaît **33 fois dans 17
+fichiers de test**, et `geste-schema.mjs` l'exporte vers **17 scripts de
+la chaîne elle-même** (`profil-tage.mjs`, `joubar.mjs`,
+`ecran/leseplan.mjs`, `torort.mjs`, `bilan.mjs`… — des noms de LA CHAÎNE du
+train, étape 4 du skill `lauf4-train`). Un seul mémoïsation à la source
+profite à tout ce qui l'appelle dans le même processus — tests ET scripts
+de chaîne — sans qu'aucun appelant n'ait à changer une ligne. C'est la
+raison pour laquelle je le remonte à la coordinatrice plutôt que de le
+laisser dormir faute de propriétaire nommé : le gain n'est pas local à un
+lot, il est à l'échelle du train.
+
 ---
 
 ## ÉTAT
