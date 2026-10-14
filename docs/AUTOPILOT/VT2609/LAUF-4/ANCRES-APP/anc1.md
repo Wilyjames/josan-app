@@ -113,3 +113,92 @@ Les 13 noms ci-dessus ne prendront leur valeur qu'à l'appel :
 `RevisionKnopf`) et `LeitstandRueckzahlungen.jsx` (1 appel). Ces trois fichiers sont des
 **endroits à part** dans l'extraction de K7 (§ ③ : 17, 4 et 3 ancres), donc peut-être du
 paquet d'ANC2 ou d'ANC3. Je ne les touche pas sans attribution.
+
+## (c) Les trois fichiers d'appel — les 13 noms prennent leur valeur
+
+Attribution donnée par Wilfrid. C'est le **second temps** de la pose décrite par K7
+(« …PUIS `anker="…"` à l'appel »). Chaque appel reçoit son nom stable et l'identité de
+sa ligne, sur la ligne de l'appel : **13 + / 13 −**, aucune ligne n'entre ni ne sort des
+trois fichiers.
+
+### `LeitstandBelege.jsx` et `LeitstandRueckzahlungen.jsx` — 5 appels, 5 noms, 1 pour 1
+
+| fichier:ligne | `anker=` | `datenId=` | la porte du Drehbuch |
+|---|---|---|---|
+| `LeitstandBelege.jsx:290` | `kraftstoff-belegverlust-zuruecknehmen` | `verlust.id` | `belegverlustZuruecknehmen` |
+| `LeitstandBelege.jsx:307` | `kraftstoff-buchung-zuruecknehmen` | `fehlBuchung.id` | `bewegungStornieren` |
+| `LeitstandBelege.jsx:355` | `kraftstoff-pruefung-wieder-oeffnen` | `a.beleg.id` | `pruefungWiederOeffnen` |
+| `LeitstandBelege.jsx:439` | `kraftstoff-tankbeleg-papierkorb` | `b.id` | `tankbelegWiederherstellen` |
+| `LeitstandRueckzahlungen.jsx:227` | `kraftstoff-rueckzahlung-wieder-oeffnen` | `r.id` | `rueckzahlungWiederOeffnen` |
+
+### `VerwaltungBereich.jsx` — 11 appels, mais 8 noms : la paire se tranche
+
+Les 11 appels ne sont pas 11 gestes. **Quatre d'entre eux vont par paires** — le retour et
+la suppression définitive, côte à côte dans le même panneau de corbeille :
+
+| ligne | ce que l'appel appelle vraiment | nom ? |
+|---|---|---|
+| `:840` | `dokumentTypWiederherstellen` | **oui** — c'est le RÜCKWEG de `dokumentTypLoeschen` |
+| `:849` | `dokumentTypEndgueltigLoeschen` | non — autre porte, aucun nom chez K7 |
+| `:1316` | `dokumentWiederherstellen` | **oui** — RÜCKWEG de `dokumentLoeschen` |
+| `:1334` | `dokumentEndgueltigLoeschen` | non — autre porte, aucun nom chez K7 |
+| `:1761` | le retrait de la Vorlage d'Urlaubsantrag | non — aucun nom chez K7 |
+
+**Comment la paire s'est tranchée, et pourquoi pas par le nom.** Un nom en
+`…-loeschen-retour` tenté sur les DEUX boutons d'une paire donnerait une cible ambiguë :
+contrairement à `RevisionKnopf`, les deux boutons d'une corbeille coexistent dans le DOM.
+Le juge est la kontrolle, pas le nom : `kontrollen.mjs` nomme pour chaque porte UNE ancre
+et l'écran qui la porte (`verwaltungRepository.dokumentTypLoeschen` → ancre
+`verwaltung-dokumenttyp-loeschen-retour`), et l'`onGrund` de chaque appel dit quelle
+porte il appelle vraiment. Le nom va donc sur le bouton de RETOUR, celui que la kontrolle
+rejoue — exactement la logique de la décision ⑤.
+
+Les trois appels sans nom restent nus. Aucun des 17 noms du § ③ de K7 pour ce fichier ne
+les couvre, et je n'invente pas de nom.
+
+| fichier:ligne | `anker=` | `datenId=` | la porte du Drehbuch |
+|---|---|---|---|
+| `:840` | `verwaltung-dokumenttyp-loeschen-retour` | `t.id` | `dokumentTypLoeschen` |
+| `:1316` | `verwaltung-dokument-entfernen-retour` | `d.id` | `dokumentLoeschen` |
+| `:1548` | `verwaltung-schulung-loeschen-retour` | `s.id` | `schulungLoeschen` |
+| `:1986` | `verwaltung-verfall-aufheben` | `now.getFullYear()` | `uebertragVerfallAufheben` |
+| `:2257` | `verwaltung-kosten-loeschen-retour` | `p.id` | `kostenLoeschen` |
+| `:2709` | `verwaltung-psa-livraison` | `b.id` | `psaBestellungLiefern` |
+| `:2737` | `verwaltung-psa-artikel` | `a.id` | `psaArtikelSpeichern` |
+| `:2761` | `verwaltung-psa-bestellung-loeschen-retour` | `b.id` | `psaBestellungLoeschen` |
+
+`:1986` est le seul dont l'identité n'est pas une ligne : le Verfall porte sur TOUS les
+comptes de congés d'une année, donc son identité est l'année, comme son `testId` le
+disait déjà.
+
+## Preuves de (c)
+
+- Diff : **13 + / 13 −** sur les trois fichiers. Aucune ligne décalée.
+- `npx vitest run src/modules/verwaltung/ src/modules/kraftstoff/` → **EXIT 0**,
+  139 fichiers, 1 692 essais.
+- `npm run build` → **EXIT 0**.
+- `leser-anker --lots kontrolle --pruefen` → **EXIT 0**, 0 faute, 3 dérives
+  pré-existantes. `--lots v3 --pruefen` → **EXIT 0**, **0 faute, 0 dérive**.
+- **La mesure qui prouve que les 13 ancres sont réelles** : `liens.mjs --plan` fait
+  tomber `ancresIntrouvables` de **754 à 740**. Les 14 noms qui sortent de la liste des
+  introuvables sont mes 13, plus `kraftstoff-belegverlust` qui se résout sur le même
+  endroit.
+
+## Un angle mort d'INSTRUMENT, à dire à K7 — ce n'est pas un rouge
+
+`code-anker.mjs` ne comptera PAS ces 13 noms, et ce n'est pas un défaut de la pose. Sa
+troisième voie lit bien `anker="…"` passé en prop, mais elle exige la preuve
+`data-anker={anker…}` **dans le même fichier** (`RE_RENDERT_PROP`, l.67). Ici la preuve
+est dans le composant (`RueckwegKnopf.jsx:72`, `RevisionKnopf.jsx:43` et `:55`) et le nom
+à l'appel, dans un autre fichier : c'est la nature même d'un composant partagé.
+
+Mesuré : les trois noms cherchés (`verwaltung-psa-artikel`,
+`kraftstoff-tankbeleg-papierkorb`, `verwaltung-verfall-aufheben`) sont **absents** du
+relevé, tandis que `liens.mjs` les trouve tous. **Le joueur et le juge les jouent ; seul
+le relevé est aveugle** — c'est la SIXIÈME écriture de la famille déjà documentée au
+`00-LE-RELEVE-EST-PLUS-AVEUGLE-QUE-LE-JOUEUR.md` (après `ankerName` de
+`GeduldigesFeld`), et la plus importante, puisqu'elle porte sur les 7 composants partagés.
+
+La règle qui manque, pour K7 ou qui tient `code-anker.mjs` : quand un fichier rend
+`data-anker={anker}`, les `anker="…"` de **ses appelants** comptent pour lui. Je ne touche
+pas l'instrument : ce n'est pas mon fichier.
