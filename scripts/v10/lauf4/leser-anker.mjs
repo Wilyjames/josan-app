@@ -36,7 +36,7 @@
 //  bougé.
 // ============================================================
 import { readdirSync, readFileSync, existsSync, writeFileSync } from "node:fs";
-import { join, dirname, posix } from "node:path";
+import { join, dirname, posix, basename } from "node:path";
 import { RACINE, liesDrehbuch } from "./geste-schema.mjs";
 import { ankerPruefen, codeAnker, ankerHerkunft, sonderZiel } from "./code-anker.mjs";
 import { kopfAufloesen } from "./ecran/schirmnamen.mjs";
@@ -295,7 +295,11 @@ export function schirmKontext() {
   const INV = JSON.parse(readFileSync(INVENTAR, "utf8")).elemente;
   const parId = new Map(INV.map((e) => [`${e.art}:${e.id}`, e]));
   const compDatei = new Map();
-  for (const e of INV) if (e.art === "komponente") { const b = e.id.split("/").pop().replace(/\.jsx?$/, ""); if (!compDatei.has(b)) compDatei.set(b, e.id); }
+  // `basename()`, pas `.split("/").pop()` : `e.id` vient d'un JSON écrit à la
+  //  main (`APP-STRUKTUR-LAUF-4.json`) et porte déjà le `/` littéral — vérifié
+  //  qu'aucun `id` n'y porte de `\` — mais `basename()` ne coûte rien et
+  //  s'accorde avec la règle du module (jamais de `/` cru sur un chemin).
+  for (const e of INV) if (e.art === "komponente") { const b = basename(e.id).replace(/\.jsx?$/, ""); if (!compDatei.has(b)) compDatei.set(b, e.id); }
   KONTEXT = { INV, parId, compDatei, vues: legacyVues(leseBaum()) };
   return KONTEXT;
 }
@@ -307,7 +311,7 @@ export function dossier(lots = LOTS_K7) {
   const INV = JSON.parse(readFileSync(INVENTAR, "utf8")).elemente;
   const parId = new Map(INV.map((e) => [`${e.art}:${e.id}`, e]));
   const compDatei = new Map();
-  for (const e of INV) if (e.art === "komponente") { const b = e.id.split("/").pop().replace(/\.jsx?$/, ""); if (!compDatei.has(b)) compDatei.set(b, e.id); }
+  for (const e of INV) if (e.art === "komponente") { const b = basename(e.id).replace(/\.jsx?$/, ""); if (!compDatei.has(b)) compDatei.set(b, e.id); }
   const SA = JSON.parse(readFileSync(FICHEN, "utf8"));
   const fiches = new Map();
   for (const z of SA.zeilen || []) if (z.anker) { if (!fiches.has(z.anker)) fiches.set(z.anker, []); fiches.get(z.anker).push(z); }
