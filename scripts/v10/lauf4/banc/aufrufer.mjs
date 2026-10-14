@@ -230,6 +230,32 @@ async function gruppenFaden({ maId, baustelle = null, datum, schicht = null }) {
   return { konvId: schichtKonvId(week.tag, r.e.block, r.e.tag), einsatz: r.e };
 }
 
+/** LA FABRIQUE DE LA FAMILLE DU REGISTRE. `nom` est le champ sous lequel le
+ *  geste écrit le premier argument — c'est le nom même du paramètre de la
+ *  porte — et `champs` dit quels champs SON objet d'options nomme.
+ *
+ *  DEUX PRUDENCES, et elles valent pour toute la famille.
+ *  ① `jetzt` n'est JAMAIS fabriqué : il ne part que si le geste le nomme.
+ *     Sans lui la porte garde son défaut, qui lit l'horloge que le joueur a
+ *     posée à l'heure du geste ; lui inventer un horodatage, ce serait le banc
+ *     qui daterait l'acte à la place de la maison.
+ *  ② `von` suit le partage de la maison : ce que l'utilisateur saisit vient de
+ *     l'eingabe, « qui fait ceci » vient de la SESSION quand le geste se tait. */
+function registerTor(nom, champs) {
+  return async (eingabe, ctx) => {
+    const e = eingabe || {};
+    if (!Object.prototype.hasOwnProperty.call(e, nom) || e[nom] == null)
+      return { unspielbar: `Registre de documents : le geste ne nomme aucun « ${nom} », que la porte exige en première position` };
+    const opt = {};
+    for (const k of champs) {
+      if (k === "von") { opt.von = e.von || (ctx.akteur && ctx.akteur.name) || null; continue; }
+      if (Object.prototype.hasOwnProperty.call(e, k)) opt[k] = e[k];
+    }
+    return { args: [e[nom], opt], objekt: { [nom]: typeof e[nom] === "string" ? e[nom] : undefined },
+      aufgeloest: `le geste nomme son « ${nom} »` };
+  };
+}
+
 /** LA FICHE QUE LE GESTE VISE, pour la famille de l'Ablage. Le geste nomme
  *  presque toujours son identifiant en clair (`id: "dok-vt2609-ln-b01-kw48"`) ;
  *  quand il la DÉCRIT en prose, on la résout sur la liste que la porte tient
@@ -794,6 +820,29 @@ export const AUFRUFER = {
   // `speichern(dokument, { von })` : la MÊME place, une autre nature — le
   // premier argument est la FICHE entière, pas un identifiant.
   "dokumentAblage.speichern": ablageTor(["von"], { fiche: true }),
+  // ------------------------------------------------------------
+  //  LA FAMILLE DU REGISTRE DE DOCUMENTS : NEUF PORTES (14.10.2026)
+  // ------------------------------------------------------------
+  //  Famille 2/14 du relevé M7, 54 lignes de preuve sur 9 portes, toutes de la
+  //  forme `(premier, { von, jetzt, grund } = {})` — vérifié en exécutant
+  //  `parameterNamen`, qui décline sur les neuf.
+  //
+  //  CE QUI REND CETTE FAMILLE PLUS SÛRE QUE LES AUTRES, et c'est mesuré :
+  //  CHAQUE geste nomme son premier argument SOUS LE NOM MÊME DU PARAMÈTRE de
+  //  la porte (`fiche`, `fichen`, `wurzel`, `id`, `eingabe`, `liste`). Rien à
+  //  deviner, rien à chercher dans le monde : la fabrique lit le champ que la
+  //  signature nomme, et c'est tout. Quand le geste se tait, le geste est
+  //  INJOUABLE et le motif NOMME le champ qui manque — on n'invente pas une
+  //  fiche de registre, et son auteur doit savoir laquelle écrire.
+  "dokumentregisterRepository.ablegen": registerTor("fiche", ["von", "jetzt", "grund"]),
+  "dokumentregisterRepository.ablegenViele": registerTor("fichen", ["von", "jetzt"]),
+  "dokumentregisterRepository.ficheZuruecknehmen": registerTor("wurzel", ["von", "jetzt", "grund"]),
+  "dokumentregisterZeigerRepository.zeigerSetzen": registerTor("eingabe", ["von", "jetzt", "grund"]),
+  "dokumentregisterZeigerRepository.zeigerSetzenViele": registerTor("liste", ["von", "jetzt"]),
+  "dokumentregisterZeigerRepository.zeigerSchliessen": registerTor("id", ["von", "jetzt", "grund"]),
+  "dokumentregisterZeigerRepository.zeigerWiederOeffnen": registerTor("id", ["von", "jetzt", "grund"]),
+  "dokumentregisterZeigerRepository.vorschlagBestaetigen": registerTor("id", ["von", "jetzt"]),
+  "dokumentregisterZeigerRepository.vorschlagVerwerfen": registerTor("id", ["von", "jetzt", "grund"]),
   "bestaetigungRepository.antwort": antwort,
   "bestaetigungRepository.zuruecknehmen": zuruecknehmen,
   "durchfuehrungRepository.setzen": durchfuehrung,
