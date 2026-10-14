@@ -3075,7 +3075,7 @@
    "tor": "fgProblemRepository.geklaert",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1471",
    "eingabe": {
-    "id": "{id du cas « sonstiges » ouvert, signalé par m15 sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
+    "id": "{id du cas « sonstiges » ouvert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26 (signalement de m15), rendu par fgProblemRepository.melden}",
     "akteur": "Nils Broder",
     "grund": null
    },
@@ -3124,6 +3124,9 @@
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-problem-klaeren"
+   ],
+   "nach": [
+    "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle"
    ]
   },
   {
@@ -3139,7 +3142,7 @@
    "tor": "fgProblemRepository.geklaert",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1471",
    "eingabe": {
-    "id": "{id du cas « sonstiges » ouvert, signalé par m15 sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
+    "id": "{id du cas « sonstiges » ouvert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26 (signalement de m15), rendu par fgProblemRepository.melden}",
     "akteur": "Nils Broder",
     "grund": "Treffpunkt corrigé, Burak Şahin a été prévenu",
     "basis": {
@@ -3266,7 +3269,8 @@
     "BE|fahrgemeinschaft|fg-problem-klaeren"
    ],
    "nach": [
-    "2026-11-28|fahrgemeinschaft|ohne-g0|fgProblemRepository.geklaert#kontrolle"
+    "2026-11-28|fahrgemeinschaft|ohne-g0|fgProblemRepository.geklaert#kontrolle",
+    "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle"
    ]
   },
   {
@@ -3282,7 +3286,7 @@
    "tor": "fgProblemRepository.geklaert",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1471",
    "eingabe": {
-    "id": "{id du cas « sonstiges » ouvert, signalé par m15 sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
+    "id": "{id du cas « sonstiges » ouvert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26 (signalement de m15), rendu par fgProblemRepository.melden}",
     "akteur": "Qualitätsmanagement",
     "grund": "Treffpunkt corrigé, Burak Şahin a été prévenu",
     "basis": {
@@ -3346,7 +3350,8 @@
     "BE|fahrgemeinschaft|fg-problem-klaeren"
    ],
    "nach": [
-    "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.geklaert#kontrolle"
+    "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.geklaert#kontrolle",
+    "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle"
    ]
   },
   {
@@ -3362,7 +3367,7 @@
    "tor": "fgProblemRepository.geklaert",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1471",
    "eingabe": {
-    "id": "{id d'un second cas ouvert sur la Fahrgemeinschaft VT2609-B04 Saarbrücken du 2026-11-30}",
+    "id": "{id d'un second cas ouvert sur la Fahrgemeinschaft VT2609-B04 Saarbrücken du 2026-11-30, rendu par fgProblemRepository.melden}",
     "akteur": "Bettina Rau",
     "grund": "second onglet, autre cas clarifié",
     "_zweitesOnglet": {
@@ -3440,7 +3445,8 @@
     "BE|fahrgemeinschaft|fg-problem-klaeren"
    ],
    "nach": [
-    "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.geklaert#kontrolle"
+    "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.geklaert#kontrolle",
+    "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle"
    ]
   },
   {
@@ -16374,9 +16380,109 @@
    ]
   },
   {
+   "id": "2026-11-28|projektmanager|ohne-g0|projekteRepository.varianteSpeichern#kontrolle",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T19:18",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteSpeichern (src/modules/projekte/repository.js:315)",
+   "tor": "projekteRepository.varianteSpeichern",
+   "torOrt": "src/modules/projekte/repository.js:315",
+   "eingabe": {
+    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "felder": {
+     "option": "plan",
+     "grund": "",
+     "ergebnis": {
+      "stand": {
+       "gelesenAm": "2026-11-28T10:00:00.000Z",
+       "zeitraum": {
+        "von": "2026-12-07",
+        "bis": "2026-12-11"
+       },
+       "fehlendeQuellen": [],
+       "grenzen": []
+      },
+      "zeilen": [
+       {
+        "art": "naechte",
+        "label": "Nächte Karlsruhe",
+        "status": "gedeckt",
+        "text": "Alle Nächte gedeckt",
+        "luecken": []
+       }
+      ],
+      "optionen": null,
+      "wirtschaft": null
+     },
+     "anfrage": {
+      "zeitraum": {
+       "von": "2026-12-07",
+       "bis": "2026-12-11"
+      },
+      "baustelle": "VT2609-B03 Karlsruhe"
+     }
+    },
+    "akteur": "Ruben Alt"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Grund ist Pflicht",
+    "quelle": "src/lib/zwilling/variante.js:44"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "projekte",
+     "anker": "machbarkeit.variante.speichern",
+     "ort": "Projekte › fiche du projet › Machbarkeit prüfen › Variante speichern"
+    }
+   ],
+   "kontrollen": [
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "projekteRepository.varianteSpeichern",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "ergebnis": "refus",
+     "motif": "Grund ist Pflicht",
+     "quelle": "src/lib/zwilling/variante.js:44",
+     "erwartung": "G0 dit qu'aucun motif n'est dû ; la source l'exige pourtant : sans motif, la variante est refusée"
+    }
+   ],
+   "deckt": [
+    "kontrolle:projekteRepository.varianteSpeichern|MISSING REASON",
+    "tor:projekteRepository.varianteSpeichern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "MISSING REASON (G0) de projekteRepository.varianteSpeichern : G0 dit qu'aucun motif n'est dû ; la source l'exige pourtant : sans motif, la variante est refusée",
+   "rezept": {
+    "schirm": "projekte",
+    "anker": [
+     "machbarkeit.variante.speichern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/MachbarkeitPanel.jsx:273 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.varianteSpeichern : ansicht « projekte », chemin « Projekte › fiche du projet › Machbarkeit prüfen › Variante speichern »"
+   },
+   "funktion": [
+    "U|machbarkeit|mb-r3"
+   ]
+  },
+  {
    "id": "2026-11-28|gf|ohne-g0|projekteRepository.varianteAnnehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:16",
+   "uhr": "2026-11-28T19:19",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -16387,7 +16493,7 @@
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "felder": {
      "bedingungen": [
       "Zusatzfahrzeug ab 07.12. bestätigt"
@@ -16448,12 +16554,15 @@
    },
    "funktion": [
     "U|machbarkeit|mb-r3"
+   ],
+   "nach": [
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {
    "id": "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:17",
+   "uhr": "2026-11-28T19:19",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -16464,7 +16573,7 @@
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "felder": {
      "bedingungen": [
       "Zusatzfahrzeug ab 07.12. bestätigt",
@@ -16607,13 +16716,14 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
-    "2026-11-28|gf|ohne-g0|projekteRepository.varianteAnnehmen#kontrolle"
+    "2026-11-28|gf|ohne-g0|projekteRepository.varianteAnnehmen#kontrolle",
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {
    "id": "2026-11-28|projektmanager|falscher-akteur|projekteRepository.varianteAnnehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:17",
+   "uhr": "2026-11-28T19:19",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -16624,7 +16734,7 @@
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "felder": {
      "bedingungen": [
       "Zusatzfahrzeug ab 07.12. bestätigt",
@@ -16697,13 +16807,14 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
-    "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle"
+    "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle",
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {
    "id": "2026-11-28|gf|veraltet|projekteRepository.varianteAnnehmen#kontrolle",
    "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:18",
+   "uhr": "2026-11-28T19:19",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -16714,7 +16825,7 @@
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "felder": {
      "bedingungen": [
       "Bedingung des zweiten Onglets"
@@ -16804,107 +16915,8 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
-    "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle"
-   ]
-  },
-  {
-   "id": "2026-11-28|projektmanager|ohne-g0|projekteRepository.varianteSpeichern#kontrolle",
-   "tag": "2026-11-28",
-   "uhr": "2026-11-28T19:18",
-   "akteur": {
-    "profil": "projektmanager",
-    "konto": "p-rolle-projektmanager"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteSpeichern (src/modules/projekte/repository.js:315)",
-   "tor": "projekteRepository.varianteSpeichern",
-   "torOrt": "src/modules/projekte/repository.js:315",
-   "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "felder": {
-     "option": "plan",
-     "grund": "",
-     "ergebnis": {
-      "stand": {
-       "gelesenAm": "2026-11-28T10:00:00.000Z",
-       "zeitraum": {
-        "von": "2026-12-07",
-        "bis": "2026-12-11"
-       },
-       "fehlendeQuellen": [],
-       "grenzen": []
-      },
-      "zeilen": [
-       {
-        "art": "naechte",
-        "label": "Nächte Karlsruhe",
-        "status": "gedeckt",
-        "text": "Alle Nächte gedeckt",
-        "luecken": []
-       }
-      ],
-      "optionen": null,
-      "wirtschaft": null
-     },
-     "anfrage": {
-      "zeitraum": {
-       "von": "2026-12-07",
-       "bis": "2026-12-11"
-      },
-      "baustelle": "VT2609-B03 Karlsruhe"
-     }
-    },
-    "akteur": "Ruben Alt"
-   },
-   "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Grund ist Pflicht",
-    "quelle": "src/lib/zwilling/variante.js:44"
-   },
-   "lesen": [
-    {
-     "profil": "projektmanager",
-     "schirm": "projekte",
-     "anker": "machbarkeit.variante.speichern",
-     "ort": "Projekte › fiche du projet › Machbarkeit prüfen › Variante speichern"
-    }
-   ],
-   "kontrollen": [
-    "MISSING REASON"
-   ],
-   "pruefungen": [
-    {
-     "porte": "projekteRepository.varianteSpeichern",
-     "kontrolle": "MISSING REASON",
-     "stand": "ohne",
-     "grund": "G0",
-     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
-     "ergebnis": "refus",
-     "motif": "Grund ist Pflicht",
-     "quelle": "src/lib/zwilling/variante.js:44",
-     "erwartung": "G0 dit qu'aucun motif n'est dû ; la source l'exige pourtant : sans motif, la variante est refusée"
-    }
-   ],
-   "deckt": [
-    "kontrolle:projekteRepository.varianteSpeichern|MISSING REASON",
-    "tor:projekteRepository.varianteSpeichern"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "MISSING REASON (G0) de projekteRepository.varianteSpeichern : G0 dit qu'aucun motif n'est dû ; la source l'exige pourtant : sans motif, la variante est refusée",
-   "rezept": {
-    "schirm": "projekte",
-    "anker": [
-     "machbarkeit.variante.speichern"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/MachbarkeitPanel.jsx:273 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.varianteSpeichern : ansicht « projekte », chemin « Projekte › fiche du projet › Machbarkeit prüfen › Variante speichern »"
-   },
-   "funktion": [
-    "U|machbarkeit|mb-r3"
+    "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle",
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {
@@ -26929,7 +26941,7 @@
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "felder": {
      "bedingungen": [
       "Zusatzfahrzeug ab 07.12. bestätigt",
@@ -27002,7 +27014,8 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
-    "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle"
+    "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle",
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {
@@ -27131,7 +27144,7 @@
    "torOrt": "src/modules/projekte/repository.js:386",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "LAUF 4, essai : Option nicht mehr nötig",
     "akteur": "Ruben Alt",
     "optionen": {
@@ -27198,7 +27211,8 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
-    "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle"
+    "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle",
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {
@@ -37635,7 +37649,7 @@
    "torOrt": "src/modules/projekte/repository.js:386",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "",
     "akteur": "Ruben Alt",
     "optionen": {
@@ -37698,6 +37712,9 @@
    },
    "funktion": [
     "U|machbarkeit|mb-r3"
+   ],
+   "nach": [
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {
@@ -37714,7 +37731,7 @@
    "torOrt": "src/modules/projekte/repository.js:386",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "LAUF 4, essai : Option nicht mehr nötig",
     "akteur": "Ruben Alt",
     "optionen": {
@@ -37883,7 +37900,7 @@
    "torOrt": "src/modules/projekte/repository.js:386",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "LAUF 4, essai : Option nicht mehr nötig",
     "akteur": "Qualitätsmanagement",
     "optionen": {
@@ -37950,7 +37967,8 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
-    "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle"
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle",
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {
@@ -37967,7 +37985,7 @@
    "torOrt": "src/modules/projekte/repository.js:386",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "second onglet, même rejet",
     "akteur": "Bettina Rau",
     "optionen": {
@@ -38048,7 +38066,8 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
-    "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle"
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle",
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {
@@ -40811,7 +40830,7 @@
    "tor": "fgProblemRepository.wiederOeffnen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1471",
    "eingabe": {
-    "id": "{id du cas « sonstiges » clarifié sur B06}",
+    "id": "{id du cas « sonstiges » clarifié sur B06, rendu par fgProblemRepository.geklaert}",
     "grund": "LAUF 4, essai R2 : le cas revient",
     "akteur": "Nils Broder"
    },
@@ -43091,7 +43110,7 @@
    "tor": "unterkunftZuordnungRepository.wiederOeffnen",
    "torOrt": "src/modules/unterkunft/repository.js:1101",
    "eingabe": {
-    "id": "<id de la Zuordnung B07 close>",
+    "id": "<id de la Zuordnung B07 close par unterkunftZuordnungRepository.beenden>",
     "grund": "LAUF 4, essai : Zuordnung irrtümlich beendet",
     "akteur": "Rita Falk"
    },
@@ -44532,7 +44551,7 @@
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "LAUF 4, essai : acceptation retirée",
     "akteur": "Bettina Rau",
     "optionen": {
@@ -44587,7 +44606,8 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
-    "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle"
+    "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle",
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {

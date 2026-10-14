@@ -15419,7 +15419,7 @@
    "tor": "fgProblemRepository.geklaert",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1471",
    "eingabe": {
-    "id": "{id du cas « sonstiges » ouvert, signalé par m15 sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
+    "id": "{id du cas « sonstiges » ouvert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26 (signalement de m15), rendu par fgProblemRepository.melden}",
     "akteur": "Nils Broder",
     "grund": "Treffpunkt corrigé, Burak Şahin a été prévenu",
     "basis": {
@@ -15483,7 +15483,8 @@
     "BE|fahrgemeinschaft|fg-problem-klaeren"
    ],
    "nach": [
-    "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
+    "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle",
+    "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle"
    ]
   },
   {
@@ -22304,7 +22305,7 @@
    "tor": "materialRepository.bewegungLoeschen",
    "torOrt": "src/modules/material/repository.js:2285",
    "eingabe": {
-    "id": "{id d'une Ausgabe saisie à tort le 26.11}",
+    "id": "{id d'une Ausgabe saisie à tort le 26.11, rendue par materialRepository.bewegungBuchen}",
     "wer": "Tim Reuter",
     "grund": "LAUF 4, essai : ligne saisie à tort",
     "basis": {
@@ -22369,7 +22370,8 @@
     "BE|gf|chefin-material-admin"
    ],
    "nach": [
-    "2026-11-30|master|rechte-entzug|material|material#kontrolle"
+    "2026-11-30|master|rechte-entzug|material|material#kontrolle",
+    "2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle"
    ]
   },
   {

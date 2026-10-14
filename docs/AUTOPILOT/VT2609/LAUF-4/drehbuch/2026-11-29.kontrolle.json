@@ -12200,7 +12200,7 @@
    "tor": "klaerungRepository.antworten",
    "torOrt": "src/modules/ln/klaerung.js:106",
    "eingabe": {
-    "id": "{id d'une seconde Klärung ouverte}",
+    "id": "{id d'une seconde Klärung ouverte, rendue par klaerungRepository.fragen}",
     "antwort": "Die Unterschrift des Kunden wird am Freitag nachgereicht.",
     "akteur": "Bettina Rau",
     "_zweitesOnglet": {
@@ -12278,7 +12278,8 @@
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln"
    ],
    "nach": [
-    "2026-11-29|einsatzleiter|passage|klaerungRepository.antworten#kontrolle"
+    "2026-11-29|einsatzleiter|passage|klaerungRepository.antworten#kontrolle",
+    "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
    ]
   },
   {
@@ -31847,7 +31848,7 @@
    "tor": "lohnKlaerungRepository.fallVerwerfen",
    "torOrt": "src/modules/lohn/klaerung.js:655",
    "eingabe": {
-    "id": "<id d'un cas ouvert au statut « Klärung erforderlich »>",
+    "id": "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>",
     "grund": "",
     "akteur": "Sabine Krug",
     "rolle": "lohn",
@@ -31908,6 +31909,9 @@
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
+   ],
+   "nach": [
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -31923,7 +31927,7 @@
    "tor": "lohnKlaerungRepository.fallVerwerfen",
    "torOrt": "src/modules/lohn/klaerung.js:655",
    "eingabe": {
-    "id": "<id d'un cas ouvert au statut « Klärung erforderlich »>",
+    "id": "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>",
     "grund": "LAUF 4, essai : cas ouvert sur le mauvais homme",
     "akteur": "Sabine Krug",
     "rolle": "lohn",
@@ -32104,7 +32108,7 @@
    "tor": "lohnKlaerungRepository.fallVerwerfen",
    "torOrt": "src/modules/lohn/klaerung.js:655",
    "eingabe": {
-    "id": "<id d'un cas ouvert au statut « Klärung erforderlich »>",
+    "id": "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>",
     "grund": "LAUF 4, essai : cas ouvert sur le mauvais homme",
     "akteur": "Qualitätsmanagement",
     "rolle": "qm",
@@ -32169,7 +32173,8 @@
     "BE|lohn|lohn-klaerung-verwerfen"
    ],
    "nach": [
-    "2026-11-29|lohn|passage|lohnKlaerungRepository.fallVerwerfen#kontrolle"
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.fallVerwerfen#kontrolle",
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -32185,7 +32190,7 @@
    "tor": "lohnKlaerungRepository.fallVerwerfen",
    "torOrt": "src/modules/lohn/klaerung.js:655",
    "eingabe": {
-    "id": "<id d'un cas ouvert au statut « Klärung erforderlich »>",
+    "id": "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>",
     "grund": "LAUF 4, essai : second onglet, même cas",
     "akteur": "Bettina Rau",
     "rolle": "chefin",
@@ -32268,7 +32273,8 @@
     "BE|lohn|lohn-klaerung-verwerfen"
    ],
    "nach": [
-    "2026-11-29|lohn|passage|lohnKlaerungRepository.fallVerwerfen#kontrolle"
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.fallVerwerfen#kontrolle",
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {

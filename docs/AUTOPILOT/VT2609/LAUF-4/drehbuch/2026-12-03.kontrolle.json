@@ -4268,7 +4268,7 @@
    "tor": "lohnKlaerungRepository.fallVerwerfen",
    "torOrt": "src/modules/lohn/klaerung.js:655",
    "eingabe": {
-    "id": "<id d'un cas ouvert au statut « Klärung erforderlich »>",
+    "id": "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>",
     "grund": "LAUF 4, essai : cas ouvert sur le mauvais homme",
     "akteur": "Sabine Krug",
     "rolle": "lohn",
@@ -4333,7 +4333,8 @@
     "BE|lohn|lohn-klaerung-verwerfen"
    ],
    "nach": [
-    "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
+    "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle",
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -13012,7 +13013,7 @@
    "tor": "bueroRepository.pruefungAufheben",
    "torOrt": "src/modules/lohn/buero.js:477",
    "eingabe": {
-    "id": "<id d'une ligne Büro validée de m01 datée du 27.11>",
+    "id": "<id d'une ligne Büro validée de m01 datée du 27.11, rendue par bueroRepository.pruefen>",
     "grund": "LAUF 4, essai : reprise tentée après la clôture de novembre",
     "akteur": "Sabine Krug",
     "rolle": "lohn"
@@ -13065,6 +13066,9 @@
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefung-aufheben"
+   ],
+   "nach": [
+    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
    ]
   },
   {
@@ -13080,7 +13084,7 @@
    "tor": "lohnKlaerungRepository.fallVerwerfen",
    "torOrt": "src/modules/lohn/klaerung.js:655",
    "eingabe": {
-    "id": "<id d'un cas ouvert de novembre>",
+    "id": "<id d'un cas ouvert de novembre, rendu par lohnKlaerungRepository.anlegen>",
     "grund": "LAUF 4, essai : cas écarté après la clôture de novembre",
     "akteur": "Sabine Krug",
     "rolle": "lohn"
@@ -13133,6 +13137,9 @@
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
+   ],
+   "nach": [
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -14209,7 +14216,7 @@
    "torOrt": "src/modules/unterkunft/repository.js:580",
    "eingabe": {
     "id": "vt2609-uk-02",
-    "belegungId": "<id de la Belegung de m11 close le 2026-11-28>",
+    "belegungId": "<id de la Belegung de m11 close le 2026-11-28, rendue par unterkunftRepository.freigeben>",
     "grund": "LAUF 4, essai : Auszug nach Abschluss zurücknehmen",
     "akteur": "Rita Falk"
    },
@@ -14261,6 +14268,9 @@
    },
    "funktion": [
     "BE|unterkunft|unterkunft-auszug-zuruecknehmen"
+   ],
+   "nach": [
+    "2026-11-28|unterkunft|passage|unterkunftRepository.freigeben#kontrolle"
    ]
   },
   {
@@ -14548,7 +14558,7 @@
    "tor": "unterkunftZuordnungRepository.wiederOeffnen",
    "torOrt": "src/modules/unterkunft/repository.js:1155",
    "eingabe": {
-    "id": "<id d'une Zuordnung close dont le bis tombe en novembre>",
+    "id": "<id d'une Zuordnung close dont le bis tombe en novembre, rendue par unterkunftZuordnungRepository.beenden>",
     "grund": "LAUF 4, essai : Wiedereröffnung nach Abschluss",
     "akteur": "Rita Falk"
    },
@@ -14600,6 +14610,9 @@
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen"
+   ],
+   "nach": [
+    "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle"
    ]
   },
   {

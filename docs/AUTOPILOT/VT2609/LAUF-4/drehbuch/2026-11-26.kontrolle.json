@@ -35338,7 +35338,7 @@
    "tor": "bueroRepository.pruefungAufheben",
    "torOrt": "src/modules/lohn/buero.js:477",
    "eingabe": {
-    "id": "<id de la ligne Büro validée de m01 du 26.11>",
+    "id": "<id de la ligne Büro validée de m01 du 26.11, rendue par bueroRepository.pruefen>",
     "grund": "LAUF 4, essai : validation posée sur la mauvaise ligne",
     "akteur": "Sabine Krug",
     "rolle": "lohn",
@@ -35403,7 +35403,8 @@
     "BE|lohn|lohn-buero-pruefung-aufheben"
    ],
    "nach": [
-    "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle"
+    "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle",
+    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
    ]
   },
   {
@@ -45547,7 +45548,7 @@
    "tor": "bueroRepository.pruefungAufheben",
    "torOrt": "src/modules/lohn/buero.js:477",
    "eingabe": {
-    "id": "<id de la ligne Büro validée de m01 du 26.11>",
+    "id": "<id de la ligne Büro validée de m01 du 26.11, rendue par bueroRepository.pruefen>",
     "grund": "",
     "akteur": "Sabine Krug",
     "rolle": "lohn",
@@ -45608,6 +45609,9 @@
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefung-aufheben"
+   ],
+   "nach": [
+    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
    ]
   },
   {
@@ -45623,7 +45627,7 @@
    "tor": "bueroRepository.pruefungAufheben",
    "torOrt": "src/modules/lohn/buero.js:477",
    "eingabe": {
-    "id": "<id de la ligne Büro validée de m01 du 26.11>",
+    "id": "<id de la ligne Büro validée de m01 du 26.11, rendue par bueroRepository.pruefen>",
     "grund": "LAUF 4, essai : validation posée sur la mauvaise ligne",
     "akteur": "Sabine Krug",
     "rolle": "lohn",
@@ -45787,7 +45791,7 @@
    "tor": "bueroRepository.pruefungAufheben",
    "torOrt": "src/modules/lohn/buero.js:477",
    "eingabe": {
-    "id": "<id de la ligne Büro validée de m01 du 26.11>",
+    "id": "<id de la ligne Büro validée de m01 du 26.11, rendue par bueroRepository.pruefen>",
     "grund": "LAUF 4, essai : validation posée sur la mauvaise ligne",
     "akteur": "Qualitätsmanagement",
     "rolle": "qm",
@@ -45852,7 +45856,8 @@
     "BE|lohn|lohn-buero-pruefung-aufheben"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.pruefungAufheben#kontrolle"
+    "2026-11-26|lohn|passage|bueroRepository.pruefungAufheben#kontrolle",
+    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
    ]
   },
   {
@@ -45868,7 +45873,7 @@
    "tor": "bueroRepository.pruefungAufheben",
    "torOrt": "src/modules/lohn/buero.js:477",
    "eingabe": {
-    "id": "<id de la ligne Büro validée de m01 du 26.11>",
+    "id": "<id de la ligne Büro validée de m01 du 26.11, rendue par bueroRepository.pruefen>",
     "grund": "LAUF 4, essai : second onglet, même ligne",
     "akteur": "Bettina Rau",
     "rolle": "chefin",
@@ -45951,7 +45956,8 @@
     "BE|lohn|lohn-buero-pruefung-aufheben"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.pruefungAufheben#kontrolle"
+    "2026-11-26|lohn|passage|bueroRepository.pruefungAufheben#kontrolle",
+    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
    ]
   },
   {
@@ -46955,7 +46961,7 @@
    "tor": "materialRepository.bewegungLoeschen",
    "torOrt": "src/modules/material/repository.js:2285",
    "eingabe": {
-    "id": "{id d'une Ausgabe saisie à tort le 26.11}",
+    "id": "{id d'une Ausgabe saisie à tort le 26.11, rendue par materialRepository.bewegungBuchen}",
     "wer": "Tim Reuter",
     "grund": "",
     "basis": {
@@ -47016,6 +47022,9 @@
    "funktion": [
     "BE|material|material-journal-supprimer-ligne",
     "BE|gf|chefin-material-admin"
+   ],
+   "nach": [
+    "2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle"
    ]
   },
   {
@@ -47031,7 +47040,7 @@
    "tor": "materialRepository.bewegungLoeschen",
    "torOrt": "src/modules/material/repository.js:2285",
    "eingabe": {
-    "id": "{id d'une Ausgabe saisie à tort le 26.11}",
+    "id": "{id d'une Ausgabe saisie à tort le 26.11, rendue par materialRepository.bewegungBuchen}",
     "wer": "Tim Reuter",
     "grund": "LAUF 4, essai : ligne saisie à tort",
     "basis": {
@@ -47197,7 +47206,7 @@
    "tor": "materialRepository.bewegungLoeschen",
    "torOrt": "src/modules/material/repository.js:2285",
    "eingabe": {
-    "id": "{id d'une Ausgabe saisie à tort le 26.11}",
+    "id": "{id d'une Ausgabe saisie à tort le 26.11, rendue par materialRepository.bewegungBuchen}",
     "wer": "Jonas Reuter",
     "grund": "LAUF 4, essai : ligne saisie à tort",
     "basis": {
@@ -47262,7 +47271,8 @@
     "BE|gf|chefin-material-admin"
    ],
    "nach": [
-    "2026-11-26|material|passage|materialRepository.bewegungLoeschen#kontrolle"
+    "2026-11-26|material|passage|materialRepository.bewegungLoeschen#kontrolle",
+    "2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle"
    ]
   },
   {
@@ -47278,7 +47288,7 @@
    "tor": "materialRepository.bewegungLoeschen",
    "torOrt": "src/modules/material/repository.js:2285",
    "eingabe": {
-    "id": "{id d'une seconde Ausgabe saisie à tort}",
+    "id": "{id d'une seconde Ausgabe saisie à tort, rendue par materialRepository.bewegungBuchen}",
     "wer": "Bettina Rau",
     "grund": "LAUF 4, essai : second onglet, seconde ligne",
     "_zweitesOnglet": {
@@ -47357,7 +47367,8 @@
     "BE|gf|chefin-material-admin"
    ],
    "nach": [
-    "2026-11-26|material|passage|materialRepository.bewegungLoeschen#kontrolle"
+    "2026-11-26|material|passage|materialRepository.bewegungLoeschen#kontrolle",
+    "2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle"
    ]
   },
   {

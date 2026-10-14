@@ -11993,7 +11993,7 @@
    "tor": "fgProblemRepository.geklaert",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1471",
    "eingabe": {
-    "id": "{id du cas « sonstiges » ouvert, signalé par m15 sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
+    "id": "{id du cas « sonstiges » ouvert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26 (signalement de m15), rendu par fgProblemRepository.melden}",
     "akteur": "Nils Broder",
     "grund": "Treffpunkt corrigé, Burak Şahin a été prévenu",
     "basis": {
@@ -12050,6 +12050,9 @@
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-problem-klaeren"
+   ],
+   "nach": [
+    "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle"
    ]
   },
   {
@@ -21246,7 +21249,7 @@
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "felder": {
      "bedingungen": [
       "Zusatzfahrzeug ab 07.12. bestätigt",
@@ -21312,6 +21315,9 @@
    },
    "funktion": [
     "U|machbarkeit|mb-r3"
+   ],
+   "nach": [
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {
@@ -28523,7 +28529,7 @@
    "tor": "materialRepository.bewegungLoeschen",
    "torOrt": "src/modules/material/repository.js:2285",
    "eingabe": {
-    "id": "{id d'une Ausgabe saisie à tort le 26.11}",
+    "id": "{id d'une Ausgabe saisie à tort le 26.11, rendue par materialRepository.bewegungBuchen}",
     "wer": "Tim Reuter",
     "grund": "LAUF 4, essai : ligne saisie à tort",
     "basis": {
@@ -28581,6 +28587,9 @@
    "funktion": [
     "BE|material|material-journal-supprimer-ligne",
     "BE|gf|chefin-material-admin"
+   ],
+   "nach": [
+    "2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle"
    ]
   },
   {
@@ -29182,7 +29191,7 @@
    "torOrt": "src/modules/projekte/repository.js:386",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
-    "varianteId": "<id de la variante enregistrée>",
+    "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "LAUF 4, essai : Option nicht mehr nötig",
     "akteur": "Ruben Alt",
     "optionen": {
@@ -29242,6 +29251,9 @@
    },
    "funktion": [
     "U|machbarkeit|mb-r3"
+   ],
+   "nach": [
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
   {
