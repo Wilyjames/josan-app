@@ -165,3 +165,51 @@ rejouent, pour ne pas faire rougir les suivants.
 **Bancs** : `src/__tests__/vt2609/` EXIT=0, 224 verts, 2 sautés ; dérivation
 `ORAKEL_ABLEITEN=orakel` EXIT=0 ; lint EXIT=0 ; `_orakel-28-abende.mjs` EXIT=1, toujours 3 fermés
 sur 28 — les comparateurs sont figés à la pose, et ces corrections valent pour le prochain rejeu.
+
+## 7. Correction de ma propre conclusion du §3 : l'adaptateur ne suffit pas pour six des sept
+
+J'ai écrit au §3 que les sept gestes « objet introuvable » ont une seule cause et une seule
+correction, un adaptateur chez K2. **C'est faux pour six d'entre eux, et c'est mon oracle qui le
+dit.** Résoudre l'identifiant ne suffira pas, parce que LE SOL A DÉJÀ FAIT L'ACTE que le geste veut
+jouer.
+
+**① Les cinq avances du 09.12.** L'identifiant est pourtant le cas le plus facile : il est
+DÉTERMINISTE, `vt2609-vorschuss-<maId>-<monat>` (`kalender.js:366`), donc l'appelant peut le
+calculer sans rien chercher — pour M01 au 09.12, `vt2609-vorschuss-m01-2026-12`. Mais
+`tagesJalon.tage["2026-12-09"].vorschuesse` vaut `{beantragt: 5, abgezogen: 5}` contre
+`{beantragt: 5, abgezogen: 0}` la veille : le calendrier retient les cinq avances le 09.12, le jour
+même où le Drehbuch veut les retenir à 09:00. Avec le bon identifiant, le geste trouverait donc un
+Antrag déjà `abgezogen`, et le refus changerait de motif sans que le geste passe.
+
+**② Le Lohnabzug de M02, le 03.12.** Même situation, et elle se lit au centime dans la série :
+`lohnabzuege` passe de `{anzahl: 5, summe: 260}` au 02.12 à `{anzahl: 6, summe: 290}` au 03.12,
+soit l'ajout d'un abzug de 30 € ce jour-là — exactement le montant et le mois que le geste
+`lohnabzug-bestaetigen M02` porte (`{maId: "m02", betrag: 30, monat: "2026-12"}`). Le calendrier
+appelle `lohnabzugBestaetigen` lui-même (`kalender.js:345`), et son identifiant est TIRÉ, donc
+l'appelant devra de toute façon le résoudre par attributs ; mais là encore l'acte est déjà fait.
+
+**③ La commande PSA du 08.12 est le seul des sept qui reste une affaire d'outil.** Mon monde ne
+pose aucune `psaBestellung` : les quatre occurrences de « PSA » dans `datensatz.json` sont des
+libellés de coûts, pas des commandes. L'objet naît du DREHBUCH, qui porte six gestes
+`psaBestellungSpeichern`, et `psaBestellungLiefern(id)` prend un identifiant NU connu seulement à
+l'exécution. C'est une cascade : l'appelant doit retenir l'identifiant rendu par le geste qui crée
+la commande et le passer à celui qui la livre. Rien à mettre dans le monde.
+
+**Ce que je NE conclus pas, pour ne pas refaire la faute.** Le recouvrement des portes est large —
+29 portes sont jouées à la fois par le calendrier et par le Drehbuch, sur 931 gestes — mais **ce
+chiffre n'est pas un verdict de double exécution** : la même porte sur des objets différents n'est
+pas un conflit, et c'est précisément ce qui rend les deux cas ci-dessus démontrables (l'objet et
+l'acte y sont identiques) et les 29 portes seulement un PÉRIMÈTRE à examiner. Je ne l'ai pas
+examiné.
+
+**La question, et son prix.** Pour que les six gestes passent, le calendrier doit cesser de faire
+l'acte que le Drehbuch joue, c'est-à-dire ne plus retenir les cinq avances ni confirmer cet abzug —
+et c'est `kalender.js`, mon fichier, donc à ma main dès que la décision est prise. Le prix est
+borné et il ne touche pas les cibles du cahier : les retenues n'entrent ni dans `lohnTotal`
+(91 500 €) ni dans `kosten` (130 830 €), qui sont des bruts ; ce qui bougerait au sol est le NET de
+six hommes, 1 300 € d'avances plus 30 €, et le banc est censé le rejouer puisque c'est son rôle.
+Je peux chiffrer l'effet exact sur `auszahlung` en une dérivation si la coordination le demande.
+
+**Ordre de grandeur pour décider** : ces six gestes tiennent deux des quatre soirs ouverts (le
+03.12 et le 09.12). Le 06.12 et le 08.12 dépendent, eux, de l'ordre de la chaîne et de la cascade
+PSA.
