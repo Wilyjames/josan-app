@@ -373,7 +373,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
         const st = statusInfo(a.status);
         const fehlt = belegFehlt(a);
         return (
-          <div key={a.id} className={"kf-item " + st.farbe}>
+          <div key={a.id} className={"kf-item " + st.farbe} data-anker="mitarbeiter-kraftstoff-beleg" data-id={a.id}>
             <div className="kf-item-h">
               <b className="kf-item-t">
                 {a.besonderheit

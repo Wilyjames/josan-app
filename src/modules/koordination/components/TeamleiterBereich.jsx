@@ -944,7 +944,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
   };
   return (
     <div className="kf-lt">
-      <section className="sec">
+      <section className="sec" data-anker="teamleiter-aufgabe-statut">
         {/* 04.09.2026 (18 h 15), WILFRID — « ALLE AUFGABEN : redesign, c'est
             grossier ». L'en-tête de la maison : l'icône, le titre, UN jeton de
             compte, puis les actions dans `.sec-act` (jamais une marge écrite à

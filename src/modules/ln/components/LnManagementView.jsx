@@ -1403,7 +1403,7 @@ export default function LnManagementView(props) {
                   if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
                   downloadDataUrl("Tankbeleg", f.data);
                 }}>⬇ {tt("öffnen")}</button>
-                <button className="linkbtn del" onClick={() => mgmt.tankbelegDateiLoeschen(b)}>🗑 {tt("löschen")}</button>
+                <button className="linkbtn del" data-anker="ln.tankbeleg-datei-loeschen" data-id={b.id} onClick={() => mgmt.tankbelegDateiLoeschen(b)}>🗑 {tt("löschen")}</button>
               </div>))
             : <div className="empty">{tt("Keine Tankbelege mit Datei.")}</div>}
         </Sec>}
@@ -1629,11 +1629,11 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
           {b.ziele.map((z) => <span key={z.baustelleKey} className="wchip blue">🛠 {z.baustelle}</span>)}
         </div>}
       {b.zugeordnet && b.note && <div className="ln-card-z">📝 „{b.note}“</div>}
-      <div className="ln-card-actions no-print">
+      <div className="ln-card-actions no-print" data-anker="ln.tankbeleg-karte" data-id={b.id}>
         <button className="btn-mini" onClick={() => start(b)}>{b.zugeordnet ? "✎ " + tt("Zuordnung ändern") : "🛠 " + tt("Baustellenkasten zuordnen")}</button>
         {b.zugeordnet && <button className="linkbtn del" onClick={() => mgmt.tankbelegAufheben(b)}>✕ {tt("Zuordnung aufheben")}</button>}
         <button className="linkbtn" onClick={() => oeffnen(b)}>⬇ {tt("öffnen")}</button>
-        <button className="linkbtn del" onClick={() => mgmt.tankbelegDateiLoeschen(b)}>🗑 {tt("Datei löschen")}</button>
+        <button className="linkbtn del" data-anker="ln.tankbeleg-datei-loeschen" data-id={b.id} onClick={() => mgmt.tankbelegDateiLoeschen(b)}>🗑 {tt("Datei löschen")}</button>
       </div>
       {PickPanel(b)}
     </div>);

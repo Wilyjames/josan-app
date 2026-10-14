@@ -558,10 +558,10 @@ export default function LnPostfach({
               ? <span className="fns">{tt("Vom Manager gesetzt")}: {a.prioritaet.grund}{a.prioritaet.von ? ` · ${a.prioritaet.von}` : ""}</span>
               : a.prioritaet.gruende.map((g) => <span key={a.id + g.code} className="wchip slate">{tt(g.text)}</span>)}
             <span className="fns">{tt(KEINE_FRIST)}</span>
-            <button type="button" className="btn-ghost" data-anker="ln-postfach.prio" data-id={a.id}
+            <button type="button" className="btn-ghost" data-anker="ln-postfach.prio"
               disabled={!rechte.prioritaet.darf || laeuft}
               title={rechte.prioritaet.darf ? tt("Die Priorität mit Grund ändern") : rechtGrund("prioritaet")}
-              onClick={() => { setPrioFuer(prioFuer === a.id ? "" : a.id); setPrioGrund(""); }}>
+              onClick={() => { setPrioFuer(prioFuer === a.id ? "" : a.id); setPrioGrund(""); }} data-id={a.id}>
               ⇅ {tt("Priorität ändern")}
             </button>
             {prioFuer === a.id && (

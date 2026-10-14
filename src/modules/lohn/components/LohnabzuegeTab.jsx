@@ -564,9 +564,9 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                       {darfAbzug && (Array.isArray(a.abzuege) ? a.abzuege : []).map((z, i) => (
                         <span key={i} style={{ display: "block", marginTop: 4 }}>
                           {stoFuer !== a.id || stoIndex !== i
-                            ? <button className="btn-ghost sm" data-anker={"lohn-abzuege.storno-oeffnen." + a.id + "." + i} disabled={busyId === a.id}
+                            ? <button className="btn-ghost sm" disabled={busyId === a.id}
                                 title={tt("Der Abzug wird zurückgenommen — die Schuld steht wieder offen.")}
-                                onClick={() => { setStoFuer(a.id); setStoIndex(i); setStoGrund(""); }}>
+                                onClick={() => { setStoFuer(a.id); setStoIndex(i); setStoGrund(""); }} data-anker={"lohn-abzuege.storno-oeffnen." + a.id + "." + i}>
                                 ↩ {euro(z.betrag)}{z.monat ? " · " + z.monat : ""}</button>
                             : <span style={{ display: "flex", gap: 4, flexWrap: "wrap", alignItems: "center" }}>
                                 {/* 04.09 — RÈGLE (3) : label + trois lignes. */}
@@ -590,7 +590,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
           </div>}
       </div>
     </section>
-    <section className="sec">
+    <section className="sec" data-anker="lohn-abzuege-kraftstoff-decide">
       <div className="sec-h"><span className="sec-n">💶</span>
         <span className="sec-t">{tt("KRAFTSTOFF-ABZÜGE")} ({az.liste.length})</span>
         <span className="grow" />
