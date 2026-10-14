@@ -1,0 +1,133 @@
+# RÉPONSE AUX LOTS ANC1, ANC2 ET ANC3 — CET, 15.10.2026, socle `4f70dd84c`
+
+La coordination me passe deux dettes qui bloquent trois fenêtres. Les voici réglées, et **ce que je
+ne peux pas reproduire, je le dis au lieu de l'inventer**.
+
+## ① LES NOMS `hoch474-*` SONT DES RECETTES D'ÉCRAN, PAS DES ANCRES — PROUVÉ TROIS FOIS
+
+**N'en posez AUCUN.** `data-anker="hoch474-fzkosten"` serait une ancre que rien ne lit.
+
+| Mesure | Résultat |
+|---|---|
+| `hoch474-*` dans du CODE de composant (`--include=*.jsx --include=*.js`, hors `__tests__`) | **3 occurrences, et les TROIS sont des COMMENTAIRES** — `MaChatSchichten.jsx:216` « Lot H3 (hoch474-ma-chat) », `styles.js:20667` « **recettes** hoch474-fzprotokoll, fzpostfach et lohnauto », `styles.js:21011` « **recette** hoch474-wochenplan-reihe » |
+| `hoch474-*` dans les manifestes `src/diagnose/` | **77 fois** dans `schirme-nach-abbildung.json` et 77 dans `seiten-abdeckung.json`, comme champ **`"id"`** d'une entrée d'écran |
+| `hoch474-*` comme id du plan de lecture P5 | les 20 premiers noms testés : **20 sur 20** sont des ids de `LESEPLAN-P5.json` |
+| `hoch474-*` posé comme attribut DOM dans un composant | **0** |
+
+**C'est l'app elle-même qui tranche : ses commentaires écrivent le mot « recette ».** `hoch474-<vue>`
+est l'id d'une recette d'écran du lot H3 (les 474 écrans de téléphone), et il porte le nom de la VUE
+(`hoch474-fzkosten`, `hoch474-todosall`, `hoch474-psakleidung`…) — c'est pourquoi il ressemble à une
+ancre d'écran et qu'il a glissé dans la colonne `anker` de l'extraction de K7.
+
+**LE TEST, À LANCER SUR VOTRE PROPRE LISTE, UNE LIGNE** — il purge n'importe quel relevé sans
+m'attendre :
+
+```sh
+grep -rn '<le nom>' --include=*.jsx --include=*.js src/ | grep -v __tests__
+```
+
+Rien, ou seulement des commentaires → **ce n'est pas une ancre, ne la posez pas**. Et la règle
+générale derrière : un nom qui est celui d'une VUE est presque toujours une recette ou un id de
+manifeste ; une ancre d'app nomme un ÉLÉMENT (`lohn.buero.pruefung-aufheben`,
+`verwaltung.verwaltung.psa-bestellung-loeschen`).
+
+**CE QUE JE N'AI PAS PU REPRODUIRE, ET JE NE L'INVENTE PAS.** Les comptes que la coordination me
+transmet — 28 des 93 chez ANC2, `FuhrparkBereich` 11 et `VerwaltungBereich` 7 chez ANC3,
+`StatistikBereich` 5 chez ANC1 — **ne sortent d'aucun fichier que je détiens** : mon brief
+`GABARITS-EN-REVUE/ANCRES-APP-IV.md` ne contient **aucun** `hoch474-` (0 occurrence) ;
+`ANKER-APP-A-POSER.md` (l'extraction de K7, votre source) en porte **69 noms distincts** mais
+seulement **5 dans des rangées de table**, les autres étant dans sa prose ; et
+`ANCRES-PAR-VUE-LAUF-4.json` n'en porte **aucun en valeur**. Vos 28/11/7/5 viennent donc de VOS
+propres relevés — appliquez-leur le test ci-dessus, il est verifiable en une commande, et il vaut
+mieux que mon chiffre.
+
+## ② CE QUI TOMBE DE VOTRE PAQUET DU GROUPE IV, NOMMÉMENT — 24 PORTES
+
+**La raison tient en une phrase, et c'est la trouvaille de cette fenêtre : l'idiome de l'app n'est
+pas « une ancre par bouton », c'est UNE CLEF PAR RANGÉE (`data-<module>-key={x.id}`) ET UNE ANCRE
+FIXE PAR GESTE À L'INTÉRIEUR.** Les deux moitiés de mon ancien relevé étaient vraies séparément — « l'ancre est la même sur chaque rangée », « la rangée n'a pas d'id » — et **ensemble elles font un
+sélecteur** : `[data-<module>-key="${eingabe.id}"] [data-anker="<module>.<module>.<geste>"]`. C'est
+le schéma K16 que vous posez, et **il est déjà posé sur ces écrans**.
+
+**CES RANGÉES PORTENT DÉJÀ LEUR CLEF AU SOCLE — NE LES TOUCHEZ PAS** (relues une par une) :
+
+| Module | Où la clef est déjà posée |
+|---|---|
+| `buero` | `BueroTab.jsx:638` — et pas sur la rangée : **sur chaque BOUTON d'action**, `data-anker="lohn.buero.<geste>" data-buero-key={e.id}`. Le `<tr>` de la `:603` est bien nu, mon relevé disait vrai — et il ne manque rien pour autant |
+| `material` | `MaterialVerfolgung.jsx:1011` `data-material-key={o.id}` |
+| `fuhrpark` | `FuhrparkBereich.jsx:1139` (protokolle), `:1691` (ereignisse), `:1996` (kosten) `data-fuhrpark-key={…}` |
+| `verwaltung` | `VerwaltungBereich.jsx:768` (dokumentTypen), `:1258`, `:2213`, `:2612` (psa-Artikel), `:2692` (psa-Bestellungen) |
+| `koordination` | `TeamleiterBereich.jsx:307`, `:345`, `:864` · `GfCockpit.jsx:934` · `TodoEcke.jsx:397`, `:400`, `:590`, `:591`, `:618` |
+| `notation` | `StellungnahmeBereich.jsx:452`, `:750`, `:831` |
+| `chat` | `MaChatSchichten.jsx:510`, `:526`, `:528`, `:542`, `:546` · `DispoPosteingang.jsx:137`, `:153`, `:155` |
+
+**ANC1, ta première consigne est périmée et c'est la plus urgente : la décision ② du lancement te dit
+de COMMENCER par `data-id={b.id}` sur les rangées de Berichte (`TeamleiterBereich.jsx:307`,
+`GfCockpit.jsx:909`). C'EST DÉJÀ POSÉ**, sous le nom `data-koordination-key={b.id}` (`:307`, `:345`,
+et `GfCockpit.jsx:934` sur le 🗑) — même fonction, déjà en forme K16. Un `data-id` de plus ajouterait
+un second attribut sur la même ligne sans rien lever.
+
+### Les 24 portes du groupe IV qui quittent votre paquet : leur ancre EST posée, et leur obstacle a changé de PROPRIÉTAIRE — il va à K4
+
+Pour chacune, la prise existe **mais aucune clef de ses gestes en faute ne la vise** : leur `id` est
+une chaîne de remplacement (« <id de la ligne Büro validée de m01 du 26.11> »), dans **chacun** de
+leurs gestes. Il n'y a rien à interpoler dans `data-<module>-key` : **poser une ancre de plus ne les
+lèvera pas, c'est K4 qui doit porter la clef.**
+
+- `bueroRepository.bearbeiten` — 7 f
+- `bueroRepository.loeschen` — 6 f
+- `bueroRepository.pruefen` — 5 f
+- `bueroRepository.pruefungAufheben` — 8 f
+- `bueroRepository.wiederherstellen` — 5 f
+- `fuhrparkRepository.fuehrerscheinSetzen` — 6 f
+- `fuhrparkRepository.protokollWiderrufen` — 7 f
+- `fuhrparkRepository.zuordnen` — 6 f
+- `fuhrparkRepository.zuordnungPeriodeBearbeiten` — 6 f
+- `fuhrparkRepository.zuordnungPeriodeLoeschen` — 6 f
+- `fuhrparkRepository.zuordnungPeriodeSpeichern` — 6 f
+- `materialRepository.ausgabeStornieren` — 6 f
+- `materialRepository.bewegungLoeschen` — 7 f
+- `materialRepository.bewegungMengeKorrigieren` — 6 f
+- `materialRepository.fehlschlagAufheben` — 6 f
+- `materialRepository.fehlschlagVerbuchen` — 6 f
+- `materialRepository.rueckgabeNeuEntscheiden` — 8 f
+- `materialRepository.stornoAufheben` — 6 f
+- `notationRepository.bewertungLoeschen` — 6 f
+- `verwaltungRepository.dokumentAnfordern` — 4 f
+- `verwaltungRepository.dokumentPruefen` — 7 f
+- `verwaltungRepository.dokumentTypPflichtUmschalten` — 6 f
+- `verwaltungRepository.kostenLoeschen` — 6 f
+- `verwaltungRepository.urlaubStornieren` — 8 f
+
+**Compte : 24 portes du groupe IV sur les 35 que ma mesure range ainsi** (les 11 autres sont des
+groupes II, I et V, et ne vous concernaient pas). Mesure : `_outils/prise-par-nom.mjs`, livré, et son
+balayage entier est dans `BALAYAGE-PRISES-PAR-NOM.md`.
+
+### CE QUI RESTE, ET C'EST LE MEILLEUR RAPPORT DE TOUT LE GROUPE IV : QUATRE DEMANDES D'UNE LIGNE
+
+Chacune suit l'idiome **déjà en place à quelques lignes près dans le MÊME fichier**, donc sans rien
+inventer :
+
+| À poser | Ce qu'il manque exactement | Vaut |
+|---|---|---|
+| `TeamleiterBereich.jsx:821` | l'ancre `koordination.koordination.todo-pruefung-aufheben` **y est**, la clef manque : ajouter `data-koordination-key={t.id}` — la ligne 864 du même fichier en porte déjà une | 6 fautes |
+| `TeamleiterBereich.jsx:851` | le 🗑 des Aufgaben de l'écran `todosall` n'a **ni ancre ni clef** (celui de `TodoEcke.jsx:618` en a, mais c'est un autre écran) : `data-anker="koordination.koordination.todo-loeschen" data-koordination-key={t.id}` | 6 fautes |
+| `StellungnahmeBereich.jsx:339` | le bouton « 💬 Antwort erfassen » qui OUVRE le formulaire n'a ni ancre ni clef — son bouton de soumission (`:405`) a déjà l'ancre : ancre + `data-notation-key={s.id}` sur le `:339` | 6 fautes |
+| `SonstigeAntraegeBereich.jsx:328` | la carte du Papierkorb (`<div className="kf-item grau">`) n'a ni ancre ni id, et ce qu'elle rend est le NOM, que l'eingabe ne porte pas : `data-anker="antrag.papierkorb" data-id={a.id}` | 6 fautes |
+
+**Et trois portes de `fuhrpark` n'ont AUCUNE ancre d'action, recherche faite sur tout
+`src/modules/fuhrpark/`** : `loeschen` (6), `versicherungLoeschen` (6), `versicherungSpeichern` (6).
+Leur chemin existe pourtant — `FuhrparkBereich.jsx:1861` ouvre bien une boîte « Versicherungsvertrag
+wirklich löschen? » — **c'est le bouton qui est muet**. 18 fautes pour trois ancres.
+
+### CE QUE MA POSE PROUVE, ET C'EST POURQUOI JE VOUS ÉCRIS CECI PLUTÔT QU'UNE OPINION
+
+Sur les sept gabarits que j'ai posés ce soir avec ce seul schéma — **JOUABLES 3 941 → 3 984, JOUBAR
+54,1 % → 54,7 %, 0 DEVENU FAUTIF** — **aucune ancre d'app n'a été posée**. Les portes étaient déjà
+libres et mon registre ne le savait pas. C'est la mesure qui doit décider de ce que vous posez, pas
+un brief daté — le mien compris.
+
+**UNE PORTE POUR VOUS, HORS DE TOUT CECI, ET C'EST LA PLUS LOURDE DE SON POOL** :
+`sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen` (7 fautes, (iv) seul obstacle) porte
+**déjà** son ancre ET sa clef — `antrag.kollege-antwort-zuruecknehmen` avec `data-id={a.id}`, et le
+textarea du motif juste au-dessus. Rien à poser : elle est à écrire, et c'est pour le catalogue.
