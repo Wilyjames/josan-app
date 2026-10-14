@@ -228,6 +228,50 @@ async function gruppenFaden({ maId, baustelle = null, datum, schicht = null }) {
   return { konvId: schichtKonvId(week.tag, r.e.block, r.e.tag), einsatz: r.e };
 }
 
+/** LE FIL QUE LE GESTE VISE, pour la famille des portes de fil. Le Drehbuch
+ *  l'écrit presque toujours en clair (`konvId: "a_lohn_jonas-weber"`) ; quand
+ *  il le DÉCRIT en prose, on le résout comme les autres adaptateurs le font,
+ *  et le choix est écrit dans la preuve par `objekt`. Rien n'est inventé : un
+ *  geste qui ne nomme aucun fil est INJOUABLE, jamais MONDE — le monde ne
+ *  manque de rien, c'est le geste qui ne dit pas sur quoi il porte. */
+async function fadenAufloesen(eingabe, ctx) {
+  const e = eingabe || {};
+  const direkt = typeof e.konvId === "string" ? e.konvId.trim() : "";
+  if (direkt && !beschreibungVon(direkt)) return { konvId: direkt, quelle: "le geste nomme le fil" };
+  const prose = e.fil || e.faden || e.konversation || (direkt || null);
+  if (!prose) return { unspielbar: "Chat : le geste ne nomme aucun fil (ni konvId ni description)" };
+  const k = await konversationFinden(prose, ctx);
+  if (k.monde || k.unspielbar) return k;
+  return { konvId: k.konvId, quelle: `fil résolu depuis « ${prose} »` };
+}
+
+/** L'homme dont la lecture est en jeu : celui que le geste nomme, et seulement
+ *  à défaut celui de la session (à l'écran, on solde SA propre lecture). */
+const michIdVon = (e, ctx) => (e && (e.michId || e.mitarbeiterId)) || (ctx.akteur && ctx.akteur.maId) || null;
+
+/** Les champs que la SESSION fournit quand le geste ne les écrit pas — même
+ *  partage que les crochets de l'app : ce que l'utilisateur saisit vient de
+ *  l'eingabe, « qui fait ceci » et « avec quel droit » viennent de la session.
+ *  Un geste qui écrit son acteur ou son rôle GARDE le sien : c'est ainsi que
+ *  le témoin du mauvais acteur mesure le refus de la porte au lieu que le banc
+ *  le fabrique lui-même. */
+const sitzungsFeldern = (e, ctx, suite = {}) => ({
+  akteur: (e && e.akteur) || (ctx.akteur && ctx.akteur.name) || null,
+  drole: (e && e.drole) || (ctx.akteur && ctx.akteur.drole) || null,
+  ...suite,
+});
+
+/** LA FABRIQUE DE LA FAMILLE. `suite` dit ce qui vient APRÈS le fil, et c'est
+ *  la seule chose qui distingue les quatre portes. */
+function fadenTor(suite) {
+  return async (eingabe, ctx) => {
+    const f = await fadenAufloesen(eingabe, ctx);
+    if (f.monde || f.unspielbar) return f;
+    return { args: [f.konvId, ...suite(eingabe || {}, ctx)],
+      objekt: { konvId: f.konvId }, aufgeloest: f.quelle };
+  };
+}
+
 /** LE message de l'acteur dans le fil que le geste nomme par son genre
  *  (« gruppe », « privat ») — ce que l'écran a sous le pouce. */
 async function meineNachricht(genre, ctx) {
@@ -881,6 +925,41 @@ export const AUFRUFER = {
     { drole: ctx.akteur.drole, schreibRechte: null, empfaenger: ma.id }],
     objekt: { konvId, abteilung: abt.id, person: ma.name } };
   },
+  // ------------------------------------------------------------
+  //  LA FAMILLE DU FIL : LE FIL EST EN PREMIÈRE POSITION (14.10.2026)
+  // ------------------------------------------------------------
+  //  Ce que la fenêtre précédente avait nommé d'avance comme HORS de sa passe,
+  //  et qui se pose ici. `dispoSenden` avait reçu SON entrée ; ses sœurs sont
+  //  restées dans le repli par objet, et ma page avait trouvé la troisième
+  //  (`alsGelesen`). L'instrument de K8, exécuté sur les portes elles-mêmes,
+  //  en donne QUATRE : `alsGelesen`, `archivieren`, `reaktivieren`,
+  //  `lesungZuruecknehmen`. Toutes quatre sont des ENVELOPPES que `mitWache`
+  //  rend sous la forme `(...a) => …` : `parameterNamen` rend null, donc
+  //  `argumenteNachSignatur` décline, donc le joueur passait UN SEUL OBJET.
+  //
+  //  CE QUE LE REPLI FABRIQUAIT, et ce n'est pas un refus mais un FAUX VERT :
+  //  `konvId` devenait l'objet entier. `archivieren` teste `if (!konvId)` — un
+  //  objet est vrai — puis écrit sous `CHAT_KONV_KEY(objet)`, soit la clef
+  //  `chat:konv:[object Object]`. La porte rend `{ archiviertAm }`, le banc lit
+  //  « ok », et le fil visé n'a jamais été archivé.
+  //
+  //  POURQUOI UNE FABRIQUE ET NON QUATRE ENTRÉES. Les quatre portes partagent
+  //  UNE règle — le fil en première position — et ne diffèrent que par ce qui
+  //  suit. Vingt entrées identiques sont vingt occasions de divergence ; une
+  //  fabrique n'en est qu'une, et la règle est alors dans une GARDE : le jour
+  //  où la maison ajoute une cinquième porte de fil, elle se déclare par sa
+  //  suite et hérite de la résolution.
+  //
+  //  CE QUE CETTE FAMILLE NE COUVRE PAS, nommé pour ne pas le reperdre : les
+  //  portes exposées dont le premier argument n'est PAS un fil
+  //  (`bloeckeVerschieben(weekTag, abBi)` est de la maison du plan, pas de
+  //  celle-ci). Une famille se déclare par sa règle, jamais par son module.
+  "chatRepository.archivieren": fadenTor((e, ctx) => [sitzungsFeldern(e, ctx, { grund: e.grund || "" })]),
+  "chatRepository.reaktivieren": fadenTor((e, ctx) => [sitzungsFeldern(e, ctx, { automatisch: e.automatisch === true })]),
+  // Le `michId` est une POSITION, pas un champ d'objet : le passer dans
+  // l'objet d'options laissait la porte marquer la lecture de PERSONNE.
+  "chatRepository.alsGelesen": fadenTor((e, ctx) => [michIdVon(e, ctx), { kanal: e.kanal || e.onglet || null }]),
+  "chatRepository.lesungZuruecknehmen": fadenTor((e, ctx) => [michIdVon(e, ctx)]),
   "chatRepository.nachrichtBearbeiten": async (eingabe, ctx) => {
     const m = await meineNachricht(eingabe.nachricht, ctx);
     if (m.monde || m.unspielbar) return m;
