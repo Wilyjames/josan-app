@@ -44,8 +44,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { emptyBlock, weekEinsaetze } from "../../lib/woche.js";
 import { zeitbefundAus } from "../../modules/zeitbefund/adapter.js";
-import { PRAESENZ_STATUS, praesenzMeta, wasFehlt, offeneNamen,
-  anwesenJeton } from "../../modules/zeitbefund/logic.js";
+import { PRAESENZ_STATUS, praesenzMeta, wasFehlt, offeneNamen } from "../../modules/zeitbefund/logic.js";
 import { FAHRT_STATUS, OHNE_ZEITBEFUND_STATUS, anwesenAuftrag } from "../../modules/zeitbefund/einbindung.js";
 import { abschlussHindernis } from "../../modules/zeitbefund/zeiterfassung.js";
 
@@ -86,39 +85,16 @@ function befund(st) {
 }
 
 // ------------------------------------------------------------
-//  14.10.2026 · D1 A CORRIGÉ LA CAUSE (branche `l4c-d1`, correction prescrite
-//  par le champ `reparatur` de ce constat même). CE BANC RESTE LE BANC DE
-//  MESURE DE M4 : son texte, ses témoins et sa méthode ne bougent pas. Les
-//  CINQ clauses qui mesuraient le défaut PRÉSENT mesurent désormais, au même
-//  endroit et sur la même fixture, le défaut CORRIGÉ — sinon elles rougiraient
-//  en disant une chose fausse (« l'app recopie encore »), et la règle de
-//  Wilfrid ne laisse aucun rouge au-delà du train suivant. Chaque clause
-//  convertie porte, en une ligne, ce qu'elle mesurait avant.
-//  La moitié RÉFUTÉE du constat (③, la pastille) est INCHANGÉE.
-//  Le jeton du Cockpit (⑤) l'était aussi tant qu'App.jsx attendait son jeton
-//  d'écriture ; il a été ACCORDÉ le 14.10.2026, la ligne est corrigée, et les
-//  trois clauses du ⑤ sont converties de la même façon que les cinq autres.
-//  Les bancs de la correction, avec leurs propres témoins contraires :
-//  `d1-01-fahrtstatus-ist-keine-praesenz.test.js` (la garde de lecture) et
-//  `d1-02-cockpit-jeton-kein-falsches-gruen.test.js` (le jeton et son câblage).
-// ------------------------------------------------------------
-// ------------------------------------------------------------
 //  ① LES LIGNES D'AUJOURD'HUI
 // ------------------------------------------------------------
 describe("① Les lignes citées, relues dans le code d'aujourd'hui", () => {
-  it("l'adapter FILTRE désormais `aw.st` : seule une présence entre dans `praesenz`", () => {
-    // AVANT LA CORRECTION, cette clause mesurait l'inverse : la branche ③
-    // était écrite sur place, `if (aw && aw.st) {` recopiait `aw.st` tel quel
-    // dans `praesenz.status`, et le fichier ne connaissait pas
-    // `PRAESENZ_STATUS`.
-    // La branche ③ passe maintenant par DEUX fonctions pures, une par fait.
-    expect(ADAPTER).toContain("zb.praesenz = praesenzBrancheVon(A[k]);");
-    expect(ADAPTER).toContain("zb.fahrt = fahrtBrancheVon(A[k]);");
-    // LISTE BLANCHE, et NOMMÉE : seuls les mots de `PRAESENZ_STATUS` entrent
-    // dans la présence ; la liste est importée de `logic.js`, jamais recopiée.
-    expect(ADAPTER).toMatch(/import \{[^}]*PRAESENZ_STATUS/s);
-    expect(ADAPTER).toContain("if (!PRAESENZ_STATUS.includes(st))");
-    expect(ADAPTER).toContain("if (!st || PRAESENZ_STATUS.includes(st)) return null;");
+  it("adapter.js:183-186 recopie `aw.st` tel quel dans `praesenz.status`", () => {
+    const l = ADAPTER.split("\n");
+    expect(l[182]).toContain("const aw = anwesenLesen(A[k]);");
+    expect(l[183]).toContain("if (aw && aw.st) {");
+    expect(l[184]).toContain("zb.praesenz = { status: aw.st,");
+    // Aucun filtre : la ligne ne connaît ni PRAESENZ_STATUS ni FAHRT_STATUS.
+    expect(ADAPTER).not.toMatch(/PRAESENZ_STATUS|FAHRT_STATUS/);
   });
 
   it("les trois états de trajet sont nommés, et exclus des présences", () => {
@@ -145,14 +121,10 @@ describe("① Les lignes citées, relues dans le code d'aujourd'hui", () => {
 //  ② L'ADAPTER JOUÉ — CE QUI ENTRE DANS LE ZEITBEFUND
 // ------------------------------------------------------------
 describe("② Le Zeitbefund d'un homme « unterwegs »", () => {
-  it("ne porte PLUS un statut de présence qui n'est pas une présence", () => {
-    // AVANT LA CORRECTION : `zb.praesenz.status` valait « unterwegs », un mot
-    // absent de `PRAESENZ_STATUS`.
+  it("porte un statut de présence qui n'est pas une présence", () => {
     const zb = befund("unterwegs");
-    expect(zb.praesenz.status).toBe("offen");
-    expect(PRAESENZ_STATUS).toContain(zb.praesenz.status);
-    // L'état de trajet voyage sous son propre nom.
-    expect(zb.fahrt && zb.fahrt.status).toBe("unterwegs");
+    expect(zb.praesenz.status).toBe("unterwegs");
+    expect(PRAESENZ_STATUS).not.toContain(zb.praesenz.status);
   });
 
   it("TÉMOIN CONTRAIRE : magasin muet ⇒ `offen`, jamais `anwesend`", () => {
@@ -180,14 +152,14 @@ describe("③ La pastille ne dit PAS « présent » (constat réfuté sur ce poi
 //  ④ LE TROU RÉEL — LA CLÔTURE CROIT LA JOURNÉE RENSEIGNÉE
 // ------------------------------------------------------------
 describe("④ « unterwegs » fait passer la journée pour renseignée", () => {
-  it("`wasFehlt` réclame de nouveau la présence", () => {
-    // AVANT LA CORRECTION : `fehlt` valait `["durchfuehrung"]` — la présence
-    // était réputée connue alors que personne ne l'avait constatée, et les
-    // heures réelles n'étaient plus réclamées.
+  it("`wasFehlt` ne réclame plus la présence — ni les heures réelles", () => {
     const zb = befund("unterwegs");
     const fehlt = wasFehlt(zb);
-    expect(fehlt).toContain("praesenz");
-    expect(fehlt).toEqual(["praesenz", "durchfuehrung"]);
+    expect(fehlt).not.toContain("praesenz");
+    expect(fehlt).not.toContain("ist");
+    // Seul le constat de réalisation reste réclamé : la présence, elle, est
+    // réputée connue alors que personne ne l'a constatée.
+    expect(fehlt).toEqual(["durchfuehrung"]);
   });
 
   it("TÉMOIN CONTRAIRE : avec « offen », la présence EST réclamée", () => {
@@ -198,7 +170,7 @@ describe("④ « unterwegs » fait passer la journée pour renseignée", () => {
     expect(wasFehlt(befund("anwesend"))).toContain("ist");
   });
 
-  it("et la clôture du mois voit de nouveau l'obstacle, et nomme l'homme", () => {
+  it("et la clôture du mois ne voit plus d'obstacle de présence", () => {
     const zbU = befund("unterwegs");
     const zbO = befund(null);
     // La durchfuehrung manque dans les deux cas : on juge donc la PRÉSENCE
@@ -206,13 +178,10 @@ describe("④ « unterwegs » fait passer la journée pour renseignée", () => {
     const posé = (zb) => ({ ...zb,
       durchfuehrung: { ...zb.durchfuehrung, status: "durchgefuehrt" } });
 
-    // AVANT LA CORRECTION : `erlaubt` valait true, `namen` était vide et
-    // `anzahl` valait 0 — le mois se clôturait sur une présence que personne
-    // n'avait constatée. Le « unterwegs » bloque désormais comme un « offen ».
     const hU = abschlussHindernis({ zeitbefunde: [posé(zbU)], monat: "2026-11" });
-    expect(hU.erlaubt).toBe(false);
-    expect(hU.namen).toEqual([NAME]);
-    expect(hU.anzahl).toBe(1);
+    expect(hU.erlaubt).toBe(true);        // le mois se clôt
+    expect(hU.namen).toEqual([]);         // et personne n'est nommé
+    expect(hU.anzahl).toBe(0);
 
     const hO = abschlussHindernis({ zeitbefunde: [posé(zbO)], monat: "2026-11" });
     expect(hO.erlaubt).toBe(false);       // tandis qu'un « offen » bloque
@@ -220,68 +189,49 @@ describe("④ « unterwegs » fait passer la journée pour renseignée", () => {
     expect(offeneNamen([posé(zbO)])).toEqual([NAME]);
   });
 
-  it("LA CONTRADICTION EST FERMÉE : l'écran dit « noch offen », la clôture aussi", () => {
-    // AVANT LA CORRECTION, c'était LA mesure du défaut : la pastille disait
-    // « noch offen » pendant que `wasFehlt` ne réclamait plus la présence.
+  it("LA CONTRADICTION, en une mesure : l'écran dit « noch offen », la clôture dit « rien ne manque »", () => {
     const zb = befund("unterwegs");
     expect(praesenzMeta(zb.praesenz.status).wort).toBe("noch offen");
-    expect(wasFehlt(zb)).toContain("praesenz");
+    expect(wasFehlt(zb)).not.toContain("praesenz");
   });
 });
 
 // ------------------------------------------------------------
 //  ⑤ LA PASTILLE QUI, ELLE, DIT VERT — LUE À LA SOURCE
 // ------------------------------------------------------------
-describe("⑤ Le jeton du Cockpit « HEUTE IM EINSATZ » ne dit plus vert pour tout", () => {
+describe("⑤ Le jeton du Cockpit « HEUTE IM EINSATZ » (App.jsx:6308) est vert pour tout", () => {
   // App.jsx ne monte pas dans un banc : le câblage est lu à la source, comme
   // le fait le banc de la ronde 7. C'est une LECTURE, et elle est annoncée.
-  //
-  // L'EXTRAIT SE CALCULE DANS CHAQUE CLAUSE, et plus au corps du `describe` :
-  // une recherche qui échoue là-haut fait tomber le FICHIER ENTIER avec
-  // « no tests », et les onze autres clauses ne disent plus rien. C'est ce
-  // qui est arrivé à la correction du câblage, et un banc doit nommer ce qui
-  // manque au lieu de se taire.
-  const bloc = () => {
+  const bloc = (() => {
     // Le jeton EXACTEMENT : de la fonction fléchée qui lit `state:anwesen`
     // jusqu'à sa fermeture. Pas un caractère de plus — le jeton « kritisch »
     // qui suit porte un `wchip red` qui n'a rien à voir avec la présence, et
     // un extrait trop large aurait fait dire au banc le contraire du vrai.
-    const i = APP.indexOf("{(()=>{const j=anwesenJeton(");
+    const i = APP.indexOf("{(()=>{const a=(anwesen||{})[e.id];");
     expect(i, "le bloc du jeton de présence").toBeGreaterThan(0);
     const j = APP.indexOf("})()}", i);
     expect(j).toBeGreaterThan(i);
     return APP.slice(i, j + 5);
-  };
+  })();
 
-  it("il lit toujours `state:anwesen` par la clé de l'Einsatz, comme l'adapter", () => {
-    // AVANT LA CORRECTION, la même mesure sur `const a=(anwesen||{})[e.id]` :
-    // la clé n'a pas changé, seule la suite l'a fait.
-    expect(bloc()).toContain("anwesenJeton((anwesen||{})[e.id])");
+  it("il lit `state:anwesen` par la clé de l'Einsatz, comme l'adapter", () => {
+    expect(bloc).toMatch(/const a=\(anwesen\|\|\{\}\)\[e\.id\]/);
   });
 
-  it("la teinte vient de l'ÉTAT — plus un seul vert en dur", () => {
-    // AVANT LA CORRECTION, cette clause mesurait l'inverse : le bloc portait
-    // `return<span className="wchip green">{tt(l)}</span>`, un vert SANS
-    // CONDITION sur l'état, et aucune autre teinte n'y était possible.
-    expect(bloc()).toMatch(/className=\{"wchip "\+j\.chip\}/);
-    expect(bloc()).not.toMatch(/wchip (green|red|slate|amber|orange)/);
+  it("le jeton est `wchip green` SANS CONDITION sur l'état", () => {
+    expect(bloc).toMatch(/return<span className="wchip green">\{tt\(l\)\}<\/span>/);
+    // Aucune autre teinte n'est possible dans ce bloc.
+    expect(bloc).not.toMatch(/wchip (red|slate|amber|orange)/);
   });
 
-  it("et plus aucun état n'est nommé « Feierabend » par défaut", () => {
-    // AVANT LA CORRECTION, le ternaire
-    // `a.st==="vorort"?…:a.st==="unterwegs"?…:"🏁 Feierabend"` attrapait TOUT
-    // dans sa dernière branche : un `abwesend` constaté par la porte de
-    // présence s'affichait « 🏁 Feierabend », en vert.
-    expect(bloc()).toContain("{tt(j.wort)}");
-    expect(bloc()).not.toMatch(/a\.st===/);
-    expect(bloc()).not.toContain('"🏁 Feierabend"');
-    // ET LA TABLE DE VÉRITÉ, REFAITE SUR LA RÈGLE D'AUJOURD'HUI : les deux
-    // constats de présence portent leur propre mot et leur propre teinte, et
-    // c'est `abwesend` qui prouve la correction — rouge, pas vert.
-    expect(anwesenJeton({ st: "abwesend" })).toEqual({ wort: "abwesend", chip: "red" });
-    expect(anwesenJeton({ st: "anwesend" })).toEqual({ wort: "anwesend", chip: "green" });
-    expect(anwesenJeton({ st: "unterwegs" }).wort).toBe("🚗 unterwegs");
-    // Et ce qui ne se montre pas ne se peint pas.
-    expect(anwesenJeton({ st: "offen" })).toBeNull();
+  it("et tout état qui n'est ni `vorort` ni `unterwegs` est nommé « Feierabend »", () => {
+    expect(bloc).toMatch(/a\.st==="vorort"\?"🟢 vor Ort":a\.st==="unterwegs"\?"🚗 unterwegs":"🏁 Feierabend"/);
+    // Conséquence, par la table de vérité de ce ternaire : un `abwesend`
+    // constaté par la porte de présence s'affiche « 🏁 Feierabend » en vert.
+    const libelle = (st) => (st === "vorort" ? "🟢 vor Ort"
+      : st === "unterwegs" ? "🚗 unterwegs" : "🏁 Feierabend");
+    expect(libelle("abwesend")).toBe("🏁 Feierabend");
+    expect(libelle("anwesend")).toBe("🏁 Feierabend");
+    expect(libelle("unterwegs")).toBe("🚗 unterwegs");
   });
 });

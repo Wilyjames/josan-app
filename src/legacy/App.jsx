@@ -6386,34 +6386,11 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
           <span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span><span className="grow fns">{e.baustelle}</span>
           {isSakraEinsatz(e)&&<span className="sakra-chip">{tt("⭐ Sakra")}</span>}
           {(()=>{const j=anwesenJeton((anwesen||{})[e.id]);if(!j)return null;
-            // 14.10.2026 · LAUF 4 · D1 — LE MOT ET LA TEINTE VIENNENT DE
-            // L'ÉTAT, et plus d'un ternaire doublé d'un vert fixe.
-            //
-            // CE QUE CE JETON DISAIT. Il rendait un vert fixe SANS CONDITION
-            // sur l'état, et nommait « Feierabend » tout ce qui n'était ni
-            // `vorort` ni `unterwegs`. Par la table de vérité de ce ternaire,
-            // une ABSENCE CONSTATée — qualifiée, avec son motif — s'affichait
-            // en vert sous ce mot ; et une entrée de l'ancienne forme nue y
-            // tombait aussi, le `.st` d'une chaîne valant `undefined`.
-            // [[faux-vert-picto-du-bouton]], et le pire des faux verts : celui
-            // qui dit qu'un homme est là quand on sait qu'il n'y est pas.
-            //
-            // OÙ VIT LA RÈGLE MAINTENANT. Dans `anwesenJeton`
-            // (`modules/zeitbefund/logic.js`), avec son banc
-            // (`d1-02-cockpit-jeton-kein-falsches-gruen`) : une règle écrite
-            // dans ce fichier-ci n'aurait pas de banc, donc pas de preuve.
-            // Ici il ne reste que le CÂBLAGE. Elle rend `null` quand la case
-            // ne porte rien qui se montre — muette, `offen`, ou un mot
-            // qu'aucune des deux listes ne connaît : pour un coup d'œil,
-            // montrer rien est le seul choix honnête, et la case reste
-            // lisible en entier dans la Zeiterfassung.
-            //
-            // 05.09 (design premium), toujours vrai : `.wchip` est le jeton de
-            // statut de la maison et CHACUNE de ses teintes a ses deux thèmes.
-            // Ce jeton portait son vert EN LIGNE : #E9F3EA —
-            // un vert cousu à la main, absent de la palette,
-            // donc sans pendant sombre, crème sur charbon. Il ne revient pas,
-            // et la teinte se lit désormais sur l'état.
+            // 14.10.2026 · D1 — LE MOT ET LA TEINTE VIENNENT DE L'ÉTAT. Ce jeton
+            // rendait un vert fixe SANS CONDITION et nommait « Feierabend » tout ce
+            // qui n'était ni vorort ni unterwegs : une absence CONSTATÉE s affichait
+            // donc en vert. La règle et son banc vivent dans `anwesenJeton`
+            // (modules/zeitbefund/logic.js). 05.09 : #E9F3EA, un vert cousu à la main, absent de la palette, sans pendant sombre, ne revient pas.
             return<span className={"wchip "+j.chip}>{tt(j.wort)}</span>;})()}
           {e.auto&&<span title={tt("Fahrzeug")}>🚗</span>}{e.kritisch&&<span className="wchip red">{tt("kritisch")}</span>}
         </div>)):<Empty><span className="empty-ic" aria-hidden="true">☀</span>
