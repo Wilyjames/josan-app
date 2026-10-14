@@ -69,6 +69,7 @@ import { fahrgemeinschaftRepository, fahrgemeinschaftenRepository } from "../../
 import { koordinationRepository } from "../../../../src/modules/koordination/repository.js";
 import { unterkunftRepository, unterkunftZahlungRepository } from "../../../../src/modules/unterkunft/repository.js";
 import { statistikRepository } from "../../../../src/modules/statistik/repository.js";
+import { lohnExportEintrag } from "../../../../src/modules/dateien/lohnexport.js";
 import { sSet, MEM } from "../../../../src/lib/storage.js";
 import { baustelleName, maVon } from "../../../../src/__tests__/vt2609/welt/welt.js";
 import { wochenBauen } from "../../../../src/__tests__/vt2609/welt/kalender.js";
@@ -340,6 +341,60 @@ function hausTor({ sache, huelle, champs, pflicht = [], person = false }) {
     return { args: [h.u.id, chose, e.akteur || (ctx.akteur && ctx.akteur.name) || null],
       objekt: { id: h.u.id }, aufgeloest: h.aufgeloest };
   };
+}
+
+// ------------------------------------------------------------
+//  LE DÉPÔT D'UN EXPORT DE PAIE (famille 5/14, 14.10.2026)
+// ------------------------------------------------------------
+//  UNE SEULE PORTE, ET LA PLUS EXPOSÉE DE TOUT LE PÉRIMÈTRE RESTANT :
+//  `lohnExportRepository.hinterlegen(eintrag, { akteur, drole } = {})`,
+//  18 lignes de preuve en repli « objet fusionné » sur les 28 jours.
+//
+//  CE QUE LA SOURCE DIT, ET QUI CHANGE TOUT : cette porte NE LÈVE JAMAIS.
+//  Sans `eintrag.typ`, elle rend `null` et n'écrit rien (lohnexport.js:345).
+//  Le repli lui passait l'eingabe entière comme pièce ; `typ` était absent,
+//  donc la porte se taisait — et le banc, ne voyant aucune exception, écrivait
+//  « ok ». **Six verts du corpus de contrôle étaient des verts où RIEN n'avait
+//  été déposé.** C'est le pire des cas : pas un rouge faux, un VERT faux.
+//
+//  TROIS FORMES, ET LA TROISIÈME N'EST PAS UN MANQUE.
+//  ① Le geste PORTE la pièce (`eintrag`) : elle part telle quelle.
+//  ② Le geste NOMME l'export (un format, un mois, parfois un module) : la
+//     pièce se bâtit par LA FABRIQUE DE L'APP, `lohnExportEintrag(art, ref)`,
+//     celle-là même que l'écran appelle (`LohnBereich.jsx#exportSpur`, l.238).
+//     Le banc ne compose rien : il passe à la maison ce que le geste nomme et
+//     la maison fait sa pièce. Le choix est écrit dans la preuve.
+//  ③ Le geste ne nomme RIEN (corpus `deckung`) : « Einsatzleitung essaie
+//     lohnExportRepository.hinterlegen : refusé ». Ce n'est pas une donnée qui
+//     manque, c'est un SONDAGE DE DROIT, et il est muet par dessein. La garde
+//     (`torWache("lohn_export")`) juge le rôle AVANT le corps, donc le banc
+//     passe ce que le geste porte : RIEN, `null`. Le déclarer injouable
+//     perdrait neuf épreuves de droit qui passent, et pour rien.
+//
+//  ET UN GESTE QUI NOMME PLUSIEURS FORMATS À LA FOIS (« Export (CSV / DATEV /
+//  PDF / Excel) ») EST INJOUABLE : un geste, un bouton. Le banc ne choisit pas
+//  à la place de l'auteur laquelle des quatre pièces il voulait déposer.
+const LOHN_EXPORT_ARTEN = Object.freeze(["datev", "excel", "gesamt", "csv", "pdf"]);
+const LOHN_EXPORT_MODULE = Object.freeze(["Nachweis-Vorlage", "Mitarbeiter-Verlauf", "Lohn-Monat"]);
+
+/** Le format que le geste nomme : son champ `format`, sinon le DERNIER pas du
+ *  chemin d'écran qu'il décrit (« … › Export DATEV »). Rend { art },
+ *  { aucun } ou { mehrere } — et les trois se traitent différemment. */
+function exportArtDes(e) {
+  const direkt = String((e && e.format) || "").trim().toLowerCase();
+  if (direkt) return { art: direkt };
+  const texte = [e && e.knopf, e && e.text].filter(Boolean).join(" ");
+  if (!texte) return { aucun: true };
+  const dernier = texte.split("›").pop();
+  const trouves = LOHN_EXPORT_ARTEN.filter((a) => new RegExp(`\\b${a}\\b`, "i").test(dernier));
+  if (trouves.length > 1) return { mehrere: trouves };
+  return trouves.length ? { art: trouves[0] } : { aucun: true };
+}
+
+/** Le module de paie que le geste nomme, tel que l'écran le passe en `ref`. */
+function exportModulDes(e) {
+  const texte = [e && e.schirm, e && e.text].filter(Boolean).join(" ");
+  return LOHN_EXPORT_MODULE.find((m) => texte.includes(m)) || "";
 }
 
 /** LA FABRIQUE DE LA FAMILLE DU REGISTRE. `nom` est le champ sous lequel le
@@ -1020,6 +1075,31 @@ export const AUFRUFER = {
   //  logement peut être `null`, et c'est alors le RETRAIT du jour.
   "unterkunftRepository.tagSetzen": datenTor(["maId", "name", "datum", "unterkunftId"],
     { sache: "Unterkunft", pflicht: ["datum"] }),
+  // Famille 5/14 du relevé M7 — une porte, 18 lignes. Voir la note au-dessus
+  //  des fabriques : la porte ne lève jamais, donc un repli muet s'y lisait
+  //  « ok ». Trois formes, dont un sondage de droit qui est muet par dessein.
+  "lohnExportRepository.hinterlegen": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const bei = { akteur: e.akteur || (ctx.akteur && ctx.akteur.name) || "",
+      drole: e.drole || (ctx.akteur && ctx.akteur.drole) || "" };
+    if (e.eintrag && typeof e.eintrag === "object")
+      return { args: [e.eintrag, bei], objekt: { monat: e.eintrag.monat || null, typ: e.eintrag.typ || null } };
+    const a = exportArtDes(e);
+    if (a.mehrere)
+      return { unspielbar: `Lohn-Export : le geste nomme ${a.mehrere.length} formats à la fois (${a.mehrere.join(", ")}) ; un geste, un bouton — au banc comme à l'écran` };
+    if (a.aucun) {
+      // LE SONDAGE DE DROIT : muet par dessein, la garde juge avant le corps.
+      if (!e.monat && !e.zeitraum && !e.datei)
+        return { args: [null, bei], objekt: null,
+          aufgeloest: "sondage de droit : le geste ne porte aucune pièce, la garde du domaine juge le rôle avant le corps" };
+      return { unspielbar: `Lohn-Export : le geste nomme un mois mais aucun format (${LOHN_EXPORT_ARTEN.join(", ")}) ; sans « typ » la porte ne dépose rien et se tait` };
+    }
+    const modul = exportModulDes(e);
+    const eintrag = lohnExportEintrag(a.art, { modul, monat: e.monat || e.zeitraum || "",
+      mitarbeiter: e.mitarbeiter || "", datei: e.datei || "" }, null);
+    return { args: [eintrag, bei], objekt: { monat: eintrag.monat, typ: eintrag.typ },
+      aufgeloest: `pièce bâtie par la fabrique de l'app (lohnExportEintrag), comme l'écran la frappe : ${a.art} · ${modul || "sans module"} · ${eintrag.monat || "sans mois"}` };
+  },
   "bestaetigungRepository.antwort": antwort,
   "bestaetigungRepository.zuruecknehmen": zuruecknehmen,
   "durchfuehrungRepository.setzen": durchfuehrung,

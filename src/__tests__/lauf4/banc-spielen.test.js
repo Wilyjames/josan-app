@@ -1339,3 +1339,119 @@ describe("LAUF 4 · banc · le logement, un module et deux règles", () => {
     expect(muette.monde).toBeUndefined();
   });
 });
+
+// ------------------------------------------------------------
+//  LE DÉPÔT D'UN EXPORT DE PAIE : UNE PORTE, TROIS FORMES (14.10.2026)
+// ------------------------------------------------------------
+//  Famille 5/14 du relevé M7, et la porte la plus exposée de tout le
+//  périmètre restant : `lohnExportRepository.hinterlegen`, 18 lignes de preuve
+//  en repli « objet fusionné » sur les 28 jours.
+//
+//  CE QUE LA SOURCE DIT, ET QUI CHANGE TOUT : cette porte NE LÈVE JAMAIS.
+//  Sans `eintrag.typ` elle rend `null` et n'écrit rien (lohnexport.js:345).
+//  Le repli lui passait l'eingabe entière comme pièce ; `typ` était absent,
+//  donc la porte se taisait — et le banc, ne voyant aucune exception, écrivait
+//  « ok ». SIX VERTS DU CORPUS DE CONTRÔLE ÉTAIENT DES VERTS OÙ RIEN N'AVAIT
+//  ÉTÉ DÉPOSÉ. Pas un rouge faux : un VERT faux, le pire des deux.
+//
+//  Les neuf épreuves de droit du corpus `deckung` ne nomment aucune donnée, et
+//  ce n'est pas un manque : « Einsatzleitung essaie la porte : refusé » est un
+//  SONDAGE, muet par dessein. Les déclarer injouables perdrait neuf épreuves
+//  qui passent, et pour rien : la garde juge le rôle avant le corps.
+describe("LAUF 4 · banc · le dépôt d'un export de paie", () => {
+  const ctx = (drole = "lohn") => ({ tag: "2026-12-04",
+    geste: { id: "essai-lohnexport", uhr: "2026-12-04T11:00" },
+    akteur: { profil: drole, konto: `p-rolle-${drole}`, name: "Nadia Keller", drole, maId: null } });
+
+  it("⓪ la porte est exposée, et elle ne lève jamais : sans `typ` elle se tait", async () => {
+    const { parameterNamen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const m = await import("../../modules/dateien/lohnexport.js");
+    expect(typeof m.lohnExportRepository.hinterlegen).toBe("function");
+    expect(parameterNamen(m.lohnExportRepository.hinterlegen)).toBeNull();
+    // Le fait qui rendait le repli silencieux, vérifié EN L'EXÉCUTANT.
+    await expect(m.lohnExportRepository.hinterlegen({ monat: "2026-11" },
+      { akteur: "Nadia Keller", drole: "lohn" })).resolves.toBeNull();
+  });
+
+  it("① le geste qui PORTE sa pièce la passe telle quelle, l'acteur et le rôle à côté", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const eintrag = { monat: "2026-10", typ: "DATEV", art: "datev", modul: "Lohn-Monat",
+      datei: "DATEV_Lohn_monat_2026-10.csv", personen: 15 };
+    const r = await argumenteBauen("lohnExportRepository.hinterlegen",
+      { eintrag, akteur: "Nadia Keller", drole: "lohn",
+        basis: { art: "rest", tabelle: "app_state" } }, ctx());
+    expect(r.modus).toBe("adaptateur");
+    expect(r.args).toHaveLength(2);
+    expect(r.args[0]).toEqual(eintrag);
+    expect(r.args[1]).toEqual({ akteur: "Nadia Keller", drole: "lohn" });
+  });
+
+  it("② le geste qui NOMME l'export fait bâtir sa pièce par la fabrique de l'app", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { lohnExportEintrag } = await import("../../modules/dateien/lohnexport.js");
+    const r = await argumenteBauen("lohnExportRepository.hinterlegen",
+      { format: "DATEV", monat: "2026-11" }, ctx());
+    // Le banc ne compose RIEN : la pièce est celle que la maison fabrique.
+    expect(r.args[0]).toEqual(lohnExportEintrag("datev", { modul: "", monat: "2026-11",
+      mitarbeiter: "", datei: "" }, null));
+    expect(r.args[0].typ).toBe("DATEV");
+    expect(r.args[1]).toEqual({ akteur: "Nadia Keller", drole: "lohn" });
+    expect(r.aufgeloest.at(-1).phrase).toMatch(/lohnExportEintrag/);
+  });
+
+  it("③ le format et le module se lisent dans le chemin d'écran que la recette décrit", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("lohnExportRepository.hinterlegen",
+      { datum: "2026-11-26", monat: "2026-11", mitarbeiter: "M01",
+        baustelle: "VT2609-B05 Darmstadt",
+        text: "VT2609 · Lohn-Monat › Export PDF (Premium)" }, ctx());
+    expect(r.args[0].typ).toBe("PDF");
+    expect(r.args[0].modul).toBe("Lohn-Monat");
+    expect(r.args[0].monat).toBe("2026-11");
+    // Le bouton d'un écran de semaine 3 se lit de la même façon.
+    const w3 = await argumenteBauen("lohnExportRepository.hinterlegen",
+      { knopf: "Export DATEV", schirm: "Lohn-Monat Dezember 2026", monat: "2026-12",
+        umfang: "décembre partiel" }, ctx());
+    expect(w3.args[0].typ).toBe("DATEV");
+    expect(w3.args[0].modul).toBe("Lohn-Monat");
+  });
+
+  it("④ un geste qui nomme PLUSIEURS formats est injouable : un geste, un bouton", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("lohnExportRepository.hinterlegen",
+      { monat: "2026-11", mitarbeiter: "M07",
+        text: "VT2609 · Lohn-Monat › Export (CSV / DATEV / PDF / Excel)" }, ctx());
+    expect(r.unspielbar).toMatch(/formats à la fois/);
+    expect(r.args).toBeUndefined();
+    // Le banc ne choisit PAS laquelle des quatre pièces l'auteur voulait.
+    for (const f of ["csv", "datev", "pdf", "excel"]) expect(r.unspielbar).toContain(f);
+  });
+
+  it("⑤ le SONDAGE DE DROIT est muet par dessein : il passe `null`, la garde juge", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("lohnExportRepository.hinterlegen",
+      { basis: { art: "rest", tabelle: "app_state", filter: { key: "eq.state:lohnexporte" } } },
+      ctx("einsatzleiter"));
+    expect(r.unspielbar).toBeUndefined();
+    expect(r.args[0]).toBeNull();
+    expect(r.args[1]).toEqual({ akteur: "Nadia Keller", drole: "einsatzleiter" });
+    // Et la garde prononce bien le refus de droit, pièce ou pas : vérifié en
+    // l'exécutant, parce que c'est de cela que dépendent neuf épreuves.
+    const { lohnExportRepository } = await import("../../modules/dateien/lohnexport.js");
+    const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
+    try {
+      // La garde lit la SESSION (torwache.js:68), pas le second argument :
+      // c'est pour cela qu'une pièce nulle ne lui enlève rien.
+      setVerlaufAkteur({ name: "Rita Falk", drole: "einsatzleiter" });
+      await expect(lohnExportRepository.hinterlegen(null,
+        { akteur: "Rita Falk", drole: "einsatzleiter" })).rejects.toThrow(/Keine Berechtigung/);
+    } finally { setVerlaufAkteur(null); }
+  });
+
+  it("⑥ un mois sans format est injouable, et le motif NOMME les formats connus", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("lohnExportRepository.hinterlegen", { monat: "2026-11" }, ctx());
+    expect(r.unspielbar).toMatch(/datev/);
+    expect(r.unspielbar).toMatch(/aucun format/);
+  });
+});
