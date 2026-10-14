@@ -146,8 +146,26 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     // ce qui reste à reprendre est donc une liste courte, pas un brouillard.
     // 13.10 train 8 : l'échelle éteint debut-de-titre, titre-ambigu et
     // onglet-sous-un-autre-profil ; restent 190 inconnus de l'app et 7 sections.
-    expect([...warum.keys()].sort()).toEqual(["inconnu de l'app", "section-du-menu"]);
-    expect(warum.get("inconnu de l'app")).toBeGreaterThan(warum.get("section-du-menu"));
+    //
+    // 15.10 train 76 : `section-du-menu` n'a PLUS AUCUNE OCCURRENCE, et ce
+    // n'est pas l'échelle qui l'a éteinte — c'est que sa CAUSE n'existe plus.
+    // K4 a retiré du lot `kontrolle` les 243 citations « sans écran », et
+    // c'étaient elles qui portaient ce motif. Recompté sur le Drehbuch de la
+    // fonte (socle + l4c-k4, mesuré ici et non recopié) : 17 382 noms,
+    // 17 374 résolus, 8 refusés, 99,95 % ; les 8 tiennent dans la SEULE raison
+    // « inconnu de l'app » ; 3 noms refusés distincts, dont les deux mêmes
+    // vrais identifiants (`anmeldung`, `session`). Avant la fonte : 17 632
+    // noms, 197 refusés, 190 + 7. Un banc qui garde un chiffre périmé ne
+    // dénonce pas un défaut, il bloque un train.
+    //
+    // ET LA LEÇON DE LA BANNIÈRE CI-DESSUS EST APPLIQUÉE PLUTÔT QUE RÉPÉTÉE :
+    // le second essai ne recopie plus un nombre que le travail d'un autre lot
+    // déplacera encore. Il tient l'INVARIANT qui a du sens — tout refus tombe
+    // dans la seule raison nommée — et il rougira fort si une raison neuve
+    // apparaît ou si `section-du-menu` revient.
+    expect([...warum.keys()].sort()).toEqual(["inconnu de l'app"]);
+    expect(warum.get("section-du-menu")).toBeUndefined();
+    expect(warum.get("inconnu de l'app")).toBe(refus);
   });
 
   it("⑤ le refus nommé arrive jusqu'au lot de gestes : le juge le dit, et plus « écran illisible »", () => {
