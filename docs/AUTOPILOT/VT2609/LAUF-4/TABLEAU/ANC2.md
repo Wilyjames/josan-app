@@ -48,7 +48,7 @@ posée **sur la même ligne**, sans jamais décaler une ligne. Je ne l'ouvre pas
    est le compte réel des surfaces ; la colonne « endroits » du §④ ne sert qu'à l'équilibre
    des trois paquets.
 
-## 14.10.2026, push 2 : RENDU `<tête>` — 2 fichiers, 3 ancres. HORS MONOLITHE : TOUT POSÉ
+## 14.10.2026, push 2 : RENDU `7fade25c7` — 2 fichiers, 3 ancres. HORS MONOLITHE : TOUT POSÉ
 
 `MaterialLage.jsx` 2 (`material-lage-reutilisation`, `material-lage-cout-pour-rien`),
 `KraftstoffAbweichungen.jsx` 1 (`kraftstoff-abweichungen`). Forme K16.
