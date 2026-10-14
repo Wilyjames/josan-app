@@ -68,18 +68,6 @@ async function monatSperrePruefen(monat, was) {
   }
 }
 
-/** 14.10.2026, lot D3 (FILE-DES-DEFAUTS §A, `D-MOIS-CLOS-SANS-GARDE`) — LE
- *  MOIS QU'UNE ÉCHÉANCE DE LOGEMENT PORTE : son `monat` s'il est là, sinon
- *  celui de son échéance (`faelligAm`). Le motif complet est sur `planen`.
- *
- *  Déclaré ICI, APRÈS `monatSperrePruefen` et jamais avant : la LIGNE 56 est
- *  la définition de ce garde, citée telle quelle par le registre du Gate
- *  Sweep, par les rapports de M4 et par deux bancs. Elle ne se décale pas
- *  pour un confort de rangement. */
-const zahlungMonat = (z) =>
-  String((z && z.monat) || "").slice(0, 7)
-  || String((z && z.faelligAm) || "").slice(0, 7);
-
 const rid = () =>
   (typeof crypto !== "undefined" && crypto.randomUUID)
     ? crypto.randomUUID()
@@ -1482,33 +1470,6 @@ const _zahlungenNeu = {
     return Array.isArray(s.zahlungen) ? s.zahlungen : [];
   },
 
-  /** 14.10.2026, lot D3 (FILE-DES-DEFAUTS §A, `D-MOIS-CLOS-SANS-GARDE`, porte
-   *  `unterkunftZahlungRepository.loeschen` ; banc
-   *  `d3-02-echeance-mois-clos`) — LE GARDE REGARDAIT LE MAUVAIS CHAMP.
-   *
-   *  M4 range cette porte en « (A) CANDIDAT » avec une hypothèse qu'elle dit
-   *  ne PAS avoir prouvée : « le garde interroge un AUTRE champ de date que
-   *  celui qui porte le geste ». Jouée, l'hypothèse est la bonne.
-   *
-   *  Une échéance peut naître SANS `monat` : la ligne ci-dessous écrit
-   *  `monat: daten.monat || ""`, et `zahlungFehler` ne l'exige pas — mesuré,
-   *  `__tests__/konzept-logik` l.302 rend `null` sur `{betragSoll, faelligAm}`
-   *  seuls. Les gardes de cet objet interrogeaient `z.monat`, et
-   *  `monatSperrePruefen` rend la main EN SILENCE sur un mois illisible, PAR
-   *  DESSEIN (« une date inconnue ne se transforme jamais en refus »,
-   *  l.52-55). Résultat mesuré : un Soll daté d'un mois CLOS se supprimait
-   *  sans un mot. Un Soll qui disparaît est une dette qui disparaît.
-   *
-   *  Le mois était pourtant connaissable : l'échéance porte `faelligAm`. Les
-   *  trois gardes de cet objet lisent maintenant `zahlungMonat(z)` — les deux
-   *  champs, dans l'ordre où ils font foi. Le repli silencieux ne reste que
-   *  pour une échéance qui ne porte NI l'un NI l'autre : là, l'absence de
-   *  donnée n'est toujours pas une preuve de faute.
-   *
-   *  Corrigé aux TROIS endroits (`erfassen`, `korrigieren`, `loeschen`) et pas
-   *  seulement sur la porte que la file nomme : c'est la MÊME ligne, trouée de
-   *  la même façon, dans le même objet. N'en corriger qu'une laisserait la
-   *  cause en place pour le prochain banc. */
   async planen(daten, akteur) {
     const fehler = zahlungFehler(daten);
     if (fehler) throw new Error(fehler);
@@ -1573,7 +1534,7 @@ const _zahlungenNeu = {
     // 17.09.2026 (Gate Sweep ④) — l'acompte s'ajoute au mois DE L'ECHEANCE
     // (`z.monat`, que la ligne de Verlauf nomme plus bas) : ses deux voisines,
     // `korrigieren` et `loeschen`, refusent deja sur un mois clos.
-    await monatSperrePruefen(zahlungMonat(z), "Zahlung erfassen");
+    await monatSperrePruefen(z.monat || String(z.faelligAm || "").slice(0, 7), "Zahlung erfassen");
     const nz = { ...z, betragIst: Math.round(((+z.betragIst || 0) + +betrag) * 100) / 100,
       bezahltAm: bezahltAm || heuteIso(),
       notiz: notiz || z.notiz };
@@ -1632,7 +1593,7 @@ const _zahlungenNeu = {
       korrigiertTs: new Date().toISOString() };
     if (betragIst === (+z.betragIst || 0) && monat === (z.monat || "")
       && bezahltAm === (z.bezahltAm || "")) return z; // non-geste : aucune trace
-    await monatSperrePruefen(zahlungMonat(z), "Zahlung korrigieren");
+    await monatSperrePruefen(z.monat || String(z.faelligAm || "").slice(0, 7), "Zahlung korrigieren");
     if (monat !== z.monat) await monatSperrePruefen(monat, "Zahlung korrigieren");
     const fehler = zahlungFehler({ ...nz, betragSoll: nz.betragSoll, faelligAm: nz.faelligAm });
     if (fehler) throw new Error(fehler);
@@ -1658,7 +1619,7 @@ const _zahlungenNeu = {
     const z = alt.find((x) => x.id === id);
     if (!z) return false;
     if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht — eine Forderung verschwindet nie stumm.");
-    await monatSperrePruefen(zahlungMonat(z), "Zahlung löschen");
+    await monatSperrePruefen(z.monat || String(z.faelligAm || "").slice(0, 7), "Zahlung löschen");
     await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: alt.filter((x) => x.id !== id) });
     await logEreignis({ domaene: "unterkunft", aktion: "zahlung_geloescht", akteur,
       grund: clean(grund), ref: id,
@@ -2306,3 +2267,38 @@ export async function unterkunftProblemMelden({ unterkunftId, text }, akteur) {
 //  Il vit maintenant dans le cache de React Query (`UNTERKUNFT_LAUF_QK`,
 //  pruefung.js), posé par le veilleur et lu par l'écran.
 // ============================================================
+
+/* ============================================================
+ *  14.10.2026, lot D3 — NOTE DE FIN : LE MOIS D'UNE ÉCHÉANCE, ET POURQUOI CE
+ *  MOTIF EST ÉCRIT ICI ET NON À CÔTÉ DE SON CODE.
+ *
+ *  LE DÉFAUT (FILE-DES-DEFAUTS §A, `D-MOIS-CLOS-SANS-GARDE`, porte
+ *  `unterkunftZahlungRepository.loeschen` ; banc
+ *  `src/__tests__/lauf4/d3-02-echeance-mois-clos.test.js`, qui porte la
+ *  démonstration complète). M4 rangeait cette porte en « (A) CANDIDAT » avec
+ *  une hypothèse qu'elle disait ne PAS avoir prouvée : « le garde interroge un
+ *  AUTRE champ de date que celui qui porte le geste ». Jouée, l'hypothèse est
+ *  la bonne. Une échéance peut naître SANS `monat` (`planen` écrit
+ *  `monat: daten.monat || ""`, et `zahlungFehler` ne l'exige pas), et
+ *  `monatSperrePruefen` rend la main EN SILENCE sur un mois illisible, PAR
+ *  DESSEIN. Les trois gardes de l'objet des échéances lisaient `z.monat`,
+ *  vide : un Soll daté d'un mois CLOS se supprimait sans un mot. Le mois était
+ *  pourtant connaissable — l'échéance porte `faelligAm`.
+ *
+ *  LA CORRECTION, aux TROIS endroits du même objet (`erfassen`, `korrigieren`,
+ *  `loeschen`) et pas seulement sur la porte que la file nomme : c'est la même
+ *  ligne, trouée de la même façon ; n'en corriger qu'une laisserait la cause
+ *  en place. Le garde est NOURRI, jamais réécrit : son silence sur un mois
+ *  illisible reste, et il a un sens là où une échéance ne porte ni mois ni
+ *  échéance — mais `faelligAm` étant obligatoire à la création, ce cas n'est
+ *  plus atteignable par ces portes.
+ *
+ *  POURQUOI ICI. `docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/<jour>.kontrolle.json`
+ *  cite 79 lignes de CE fichier, jusqu'à la l.2046, et la clause ⑦ de
+ *  `kontrollen.test.js` relit chaque motif dans une fenêtre de sept lignes
+ *  autour de sa citation. Toute ligne ajoutée AVANT une porte citée périme des
+ *  citations. Mesuré : le même correctif écrit avec une fonction d'aide en
+ *  tête de fichier en périmait une de plus (13 au lieu de 12). L'expression
+ *  est donc posée EN LIGNE aux trois gardes — zéro ligne ajoutée — et son
+ *  motif vit ici, après la dernière ligne citée, où il ne décale rien.
+ * ============================================================ */
