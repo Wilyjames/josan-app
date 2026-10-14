@@ -56,8 +56,9 @@ pas levée.
   (`origin/l4c-m4`), banc rouge, correction, vert.
 - **D3** — les défauts de ton domaine dans la file de M4. Les 12 portes d'idempotence ne
   sont pas à toi.
-- **D-IDEM** — continuer les bancs ROUGES jusqu'à 13/13 (tu es à 5). N'applique AUCUNE
-  forme avant la décision de Wilfrid, que je te transmettrai.
+- **D-IDEM** — ⭐ WILFRID A TRANCHÉ le 15.10 : forme (a), un `clientRequestId` par envoi,
+  le second IGNORÉ. Finis tes 8 bancs rouges restants, puis corrige les 13 portes, les
+  quatre d'argent en premier. `berichtAnlageNachreichen` « même dateiId » reste au banc.
 - **CET** — relire les gabarits de S1/S2/S3 à mesure qu'ils arrivent (`origin/l4c-cets1`,
   `-cets2`, `-cets3`) et les inscrire au catalogue. En attendant : le groupe III (31) va
   à K4, le groupe IV (135) aux lots ANC, le groupe V (47) est à trancher et je le prends.
@@ -80,8 +81,8 @@ pas levée.
 
 ## À la main de Wilfrid, et de personne d'autre
 
-1. **La forme de l'idempotence** (D-IDEM, 13 portes dont 4 d'argent). Recommandation :
-   un `clientRequestId` par envoi, le second ignoré. DEMANDÉE, pas encore tranchée.
+1. **La forme de l'idempotence** — ✔ TRANCHÉE le 15.10 : forme (a), un `clientRequestId`
+   par envoi, le second ignoré. Transmise à D-IDEM.
 2. **Les trois variables de staging** et le réseau. Réseau : fait. Variables : en cours.
 3. **La production** : au guichet, sur son ordre seul. Aucun lot n'y touche, jamais.
 4. Signer `EXCLUSIONS-PHASE-B.md` quand K1 l'aura écrite.
