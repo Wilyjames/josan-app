@@ -48,6 +48,12 @@ export async function journal(domaene, aktion) {
   return (await verlaufListe(domaene)).filter((e) => e.aktion === aktion);
 }
 
+/** Les lignes du Verlauf d'une action, TOUS domaines confondus — pour les
+ *  portes dont la trace ne nomme pas son domaine à l'appel. */
+export async function journalTous(aktion) {
+  return (await verlaufListe(null)).filter((e) => e.aktion === aktion);
+}
+
 /** La somme d'un champ sur une table — le chiffre que la maison lit. */
 export const somme = (liste, champ) =>
   (liste || []).reduce((s, x) => s + (+(x && x[champ]) || 0), 0);
