@@ -1,5 +1,10 @@
 # REPRISE DE LA COORDINATION LAUF 4 — version du 14.10, après le train 56
 
+> **14.10 au soir, train 73 (`b49e2f53e`) : la suite se lance depuis un autre compte,
+> dans le cloud, par `LANCEMENT-CLOUD-LAUF-4.md`** (le stand à jour, les agents, les
+> vagues, l'économie de tokens, « tous les rouges se corrigent »). Ce document-ci
+> reste la loi du train et de la doctrine ; son stand ci-dessous date du train 56.
+
 Tu es la nouvelle fenêtre de coordination du LAUF 4 (Vollunternehmenstest
 26.11–16.12.2026, Wilyjames/josan-app, branche `v2-socle`). La coordination
 peut être tenue depuis N'IMPORTE QUEL compte Claude Code : tout l'état est
