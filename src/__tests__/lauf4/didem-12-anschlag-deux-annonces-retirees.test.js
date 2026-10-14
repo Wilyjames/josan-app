@@ -27,8 +27,23 @@
 //  (forme (c)) ne le fermerait PAS : les deux retraits sont légitimes, chacun
 //  pris seul.
 //
-//  CE BANC EST **ROUGE PAR DESSEIN** ; il passe au vert avec la forme
-//  d'idempotence retenue par Wilfrid (§6 point 2 ; recommandation (a)).
+//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Wilfrid a tranché la FORME
+//  (a) le 14.10.2026 : « un `clientRequestId` par envoi, le second ignoré ».
+//  C'était LE CAS QUI TRANCHAIT entre les trois formes, et la correction le
+//  montre : la clef porte sur l'ENVOI, donc le second envoi est ignoré quelle
+//  que soit la cible qu'il a résolue. La garde par la cible est GARDÉE ENTIÈRE.
+//
+//  OÙ VIT LA CLEF, ICI, ET POURQUOI C'EST L'EXCEPTION DES TREIZE : les douze
+//  autres portes rangent la clef SUR L'ENREGISTREMENT qu'elle a créé. Celle-ci
+//  RETIRE un enregistrement — il n'y a rien sur quoi la poser. La clef vit donc
+//  sur le Brett, dans un anneau borné à la même rétention que les annonces
+//  elles-mêmes (`MAX`, l.26). Ce n'est PAS une fenêtre de temps (ce serait la
+//  forme (b), que Wilfrid n'a pas retenue) : c'est une liste de clefs
+//  explicites, et seule une clef DÉJÀ VUE est ignorée.
+//
+//  ET CE QUE LA FORME (a) N'ÉTEINT PAS TOUTE SEULE : elle est pilotée par
+//  l'ÉMETTEUR, donc un envoi sans clef retire encore une seconde annonce. La
+//  clause ⑤ le MESURE au lieu de le taire.
 //
 //  À blanc : MEM, mode démo, aucun réseau, aucune base.
 // ============================================================
@@ -38,9 +53,14 @@ import { anschlaegeRepository, ANSCHLAEGE_KEY } from "../../modules/anschlaege/r
 import { monde, registreDitVert, journal } from "./_didem-banc.js";
 
 const PORTE = "anschlaegeRepository.loeschen";
-const LIGNE = "src/modules/anschlaege/repository.js:258";
+const LIGNE = "src/modules/anschlaege/repository.js:275";
 const QUI = { von: "VT2609 Projektmanager · Ruben Alt", vonRolle: "master" };
 const GRUND = "LAUF 4, essai : Aushang abgelaufen";
+
+/** LA CLEF DE L'ENVOI, frappée par l'émetteur. Elle ne se dérive JAMAIS d'une
+ *  horloge ni d'un contenu qui peut se répéter (garde ④ de la coordination) :
+ *  c'est une valeur opaque, propre à cet envoi-là. */
+const RUF = "ruf-anschlag-2026-11-26-retrait-01";
 
 /** Deux annonces au Brett : celle qu'on retire, et celle qu'on ne retire pas. */
 async function brettDeDeux() {
@@ -72,29 +92,56 @@ describe(`LAUF 4 · D-IDEM ⑫ · ${PORTE} — un retrait rejoué retire une sec
     expect(j.length, `${LIGNE} : et il n'écrit pas une seconde ligne au Verlauf`).toBe(1);
   });
 
-  it("③ LE COMPORTEMENT VOULU : le même retrait rejoué ne retire QU'UNE annonce", async () => {
+  it("③ LA CORRECTION : le MÊME ENVOI rejoué ne retire QU'UNE annonce", async () => {
     await brettDeDeux();
     // Le geste nomme sa cible comme l'écran la lui donne : « le premier du
-    // Brett ». Les deux envois sont le MÊME geste ; seule la cible résolue
-    // change, parce que le premier envoi a déjà bougé le Brett.
+    // Brett ». Les deux envois sont le MÊME geste — même clef — et seule la
+    // cible résolue change, parce que le premier envoi a déjà bougé le Brett.
+    // C'est exactement ce que la clef de l'envoi voit et que la garde par la
+    // cible ne pouvait pas voir.
     const premier = async () => (await items())[0];
     const un = await premier();
-    await anschlaegeRepository.loeschen({ id: un.id, grund: GRUND, ...QUI });
+    await anschlaegeRepository.loeschen({ id: un.id, grund: GRUND, clientRequestId: RUF, ...QUI });
     const deux = await premier();
-    await anschlaegeRepository.loeschen({ id: deux && deux.id, grund: GRUND, ...QUI });
+    await anschlaegeRepository.loeschen({ id: deux && deux.id, grund: GRUND, clientRequestId: RUF, ...QUI });
     const restants = await items();
     expect(restants.length, `${PORTE} (${LIGNE}) : le retrait rejoué a vidé le Brett — ${2 - restants.length} annonces retirées pour un seul geste`).toBe(1);
     expect(restants[0] && restants[0].titel, `${PORTE} : « Aushang B » a été retiré sans que personne le demande`).toContain("Aushang B");
   });
 
-  it("④ ET LE JOURNAL PORTE LE DOUBLON : deux « geloescht » pour un geste", async () => {
+  it("④ ET LA TRACE NE DOUBLE PAS : un seul « geloescht » pour un geste", async () => {
+    await brettDeDeux();
+    const premier = async () => (await items())[0];
+    const un = await premier();
+    await anschlaegeRepository.loeschen({ id: un.id, grund: GRUND, clientRequestId: RUF, ...QUI });
+    const deux = await premier();
+    await anschlaegeRepository.loeschen({ id: deux && deux.id, grund: GRUND, clientRequestId: RUF, ...QUI });
+    const j = await journal("anschlaege", "geloescht");
+    expect(j.length, `${PORTE} : ${j.length} lignes « geloescht » pour un seul retrait demandé`).toBe(1);
+  });
+
+  it("⑤ ET DEUX RETRAITS VOULUS RESTENT DEUX RETRAITS — rien de légitime n'est refusé", async () => {
+    // Retirer deux annonces périmées à la suite est un geste courant : deux
+    // envois, deux clefs, deux retraits.
+    await brettDeDeux();
+    const premier = async () => (await items())[0];
+    const a = await premier();
+    await anschlaegeRepository.loeschen({ id: a.id, grund: GRUND, clientRequestId: `${RUF}-a`, ...QUI });
+    const b = await premier();
+    await anschlaegeRepository.loeschen({ id: b && b.id, grund: GRUND, clientRequestId: `${RUF}-b`, ...QUI });
+    expect((await items()).length, `${PORTE} : deux retraits voulus doivent vider le Brett`).toBe(0);
+    expect((await journal("anschlaege", "geloescht")).length, `${PORTE} : et chacun laisse sa ligne`).toBe(2);
+  });
+
+  it("⑥ L'AVANT SUBSISTE TANT QUE L'ÉMETTEUR NE FRAPPE PAS SA CLEF — mesuré, pas supposé", async () => {
+    // L'émetteur de cette porte est sur la liste des lots ANC (jeton attendu —
+    // voir `TABLEAU/D-IDEM.md`).
     await brettDeDeux();
     const premier = async () => (await items())[0];
     const un = await premier();
     await anschlaegeRepository.loeschen({ id: un.id, grund: GRUND, ...QUI });
     const deux = await premier();
     await anschlaegeRepository.loeschen({ id: deux && deux.id, grund: GRUND, ...QUI });
-    const j = await journal("anschlaege", "geloescht");
-    expect(j.length, `${PORTE} : ${j.length} lignes « geloescht » pour un seul retrait demandé`).toBe(1);
+    expect((await items()).length, `${PORTE} : sans clef d'émetteur, le retrait rejoué vide encore le Brett`).toBe(0);
   });
 });

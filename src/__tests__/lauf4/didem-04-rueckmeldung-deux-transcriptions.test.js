@@ -23,8 +23,19 @@
 //  la même parole, et chacune se laisse valider — la maison croit avoir reçu
 //  deux réponses d'un homme qui n'a parlé qu'une fois.
 //
-//  CE BANC EST **ROUGE PAR DESSEIN** ; il passe au vert avec la forme
-//  d'idempotence retenue par Wilfrid (§6 point 2 ; recommandation (a)).
+//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Wilfrid a tranché la FORME
+//  (a) le 14.10.2026 : « un `clientRequestId` par envoi, le second ignoré ».
+//  La porte prend la clef de l'envoi (`src/modules/bestaetigung/repository.js:514`) et rend
+//  ce qui est déjà fait quand la clef a déjà été vue — sans erreur rendue à
+//  l'appelant, sans second effet. Le premier envoi fait foi.
+//
+//  LA CLEF VIT SUR LE RETOUR RANGÉ, et elle n'entre que si elle a été DITE :
+//  une transcription sans clef garde la forme exacte qu'elle avait hier.
+//
+//  ET CE QUE LA FORME (a) N'ÉTEINT PAS TOUTE SEULE : elle est pilotée par
+//  l'ÉMETTEUR, donc un envoi sans clef double encore. La dernière clause le
+//  MESURE au lieu de le taire ; elle tombera quand l'écran frappera sa clef,
+//  et devra alors être relue, pas supprimée.
 //
 //  À blanc : MEM, mode démo, aucun réseau, aucune base.
 // ============================================================
@@ -34,11 +45,16 @@ import { rueckRepository, RUECK_KEY } from "../../modules/bestaetigung/repositor
 import { monde, registreDitVert, journalTous, deuxFois } from "./_didem-banc.js";
 
 const PORTE = "rueckRepository.erfassen";
-const LIGNE = "src/modules/bestaetigung/repository.js:502";
+const LIGNE = "src/modules/bestaetigung/repository.js:514";
 
 /** La parole de Jonas Weber, transcrite par l'Einsatzleitung. Aucun `id`. */
 const RETOUR = { tag: "2026-11-26", name: "Jonas Weber", antwort: "bestaetigt",
   quelle: "whatsapp", schichtKey: "b0:t3:0", erfasst_von: "VT2609 Einsatzleitung · Marek Wolf" };
+
+/** LA CLEF DE L'ENVOI, frappée par l'émetteur. Elle ne se dérive JAMAIS d'une
+ *  horloge ni d'un contenu qui peut se répéter (garde ④ de la coordination) :
+ *  c'est une valeur opaque, propre à cet envoi-là. */
+const RUF = "ruf-rueck-2026-11-26-jonas-b05";
 
 const file = async () => (await sGet(RUECK_KEY, [])) || [];
 
@@ -58,15 +74,34 @@ describe(`LAUF 4 · D-IDEM ④ · ${PORTE} — une parole transcrite deux fois f
     expect(await file(), `${LIGNE} : avec son id, le même retour ne se transcrit qu'une fois`).toHaveLength(1);
   });
 
-  it("③ LE COMPORTEMENT VOULU : la même parole transcrite deux fois n'est QU'UN retour", async () => {
-    await deuxFois(rueckRepository.erfassen, RETOUR);
+  it("③ LA CORRECTION : le MÊME ENVOI livré deux fois n'est QU'UN retour", async () => {
+    await deuxFois(rueckRepository.erfassen, { ...RETOUR, clientRequestId: RUF });
     const l = await file();
     expect(l.length, `${PORTE} (${LIGNE}) : deux transcriptions de la même parole de Jonas Weber ont posé ${l.length} retour(s) dans la file de l'Einsatzleitung`).toBe(1);
   });
 
-  it("④ ET LE JOURNAL PORTE LE DOUBLON, ce que la l.494-501 promet d'éviter", async () => {
-    await deuxFois(rueckRepository.erfassen, RETOUR);
+  it("④ ET LA TRACE NE DOUBLE PAS, ce que la l.494-501 promettait", async () => {
+    await deuxFois(rueckRepository.erfassen, { ...RETOUR, clientRequestId: RUF });
     const j = await journalTous("whatsapp_rueckmeldung_erfasst");
     expect(j.length, `${PORTE} : ${j.length} lignes « whatsapp_rueckmeldung_erfasst » pour un seul appel reçu`).toBe(1);
+  });
+
+  it("⑤ ET RIEN DE LÉGITIME N'EST REFUSÉ : deux transcriptions DISTINCTES restent deux retours", async () => {
+    // Un homme peut parler deux fois le même jour — se corriger, par exemple.
+    await rueckRepository.erfassen({ ...RETOUR, clientRequestId: `${RUF}-a` });
+    await rueckRepository.erfassen({ ...RETOUR, clientRequestId: `${RUF}-b` });
+    expect((await file()).length, `${PORTE} : deux transcriptions distinctes doivent rester deux retours`).toBe(2);
+  });
+
+  it("⑥ ET LA CLEF N'ENTRE QUE SI ELLE A ÉTÉ DITE : un retour sans clef garde sa forme", async () => {
+    // La porte ne range pas un « on ne sait pas » déguisé en valeur.
+    await rueckRepository.erfassen({ ...RETOUR });
+    const l = await file();
+    expect(Object.prototype.hasOwnProperty.call(l[0], "clientRequestId"),
+      `${PORTE} : un retour sans clef ne doit pas porter un champ vide`).toBe(false);
+    // Et le reste de l'AVANT subsiste tant que l'émetteur ne frappe pas : un
+    // second envoi sans clef transcrit encore une seconde fois.
+    await rueckRepository.erfassen({ ...RETOUR });
+    expect((await file()).length, `${PORTE} : sans clef d'émetteur, deux envois transcrivent encore deux fois`).toBe(2);
   });
 });

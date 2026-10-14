@@ -22,15 +22,22 @@
 //  banc avait bâti un argument complet et correct, l'instrument est hors de
 //  cause (`M4-IDEMPOTENCE.md` ④, 15 cas).
 //
-//  CE BANC N'EST PAS LE PREMIER À VOIR LE FAIT. `banc-doublon.test.js` le
-//  tient depuis le 12.10 et le mesure jusqu'à la paie — mais il le mesure en
-//  l'ATTESTANT (il est VERT quand le doublon existe, et c'est ce que son
-//  en-tête annonce : « il tombe le jour où la maison le ferme »). Celui-ci
-//  est l'autre banc, celui que la doctrine réclame avant une correction : il
-//  énonce le comportement VOULU — une saisie, une ligne, 4 heures — et il est
-//  donc **ROUGE PAR DESSEIN**. Il passe au vert avec la forme d'idempotence
-//  retenue par Wilfrid (§6 point 2 ; recommandation (a), une clef d'appelant
-//  `clientRequestId` que cette signature devra prendre).
+//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Wilfrid a tranché la FORME
+//  (a) le 14.10.2026 : « un `clientRequestId` par envoi, le second ignoré ».
+//  **SA SIGNATURE PREND DÉSORMAIS LA CLEF** (`src/modules/lohn/buero.js:208`)
+//  et la relit avant d'écrire (`:249`) : c'était la seule des treize à n'avoir
+//  AUCUN chemin par lequel un appelant puisse se nommer, et c'est le coût de
+//  la forme (a) que D-IDEM avait annoncé d'avance.
+//
+//  ⚠ `banc-doublon.test.js` MESURE LE MÊME FAIT EN L'ATTESTANT — il est VERT
+//  quand le doublon existe, et son propre en-tête l'annonce : « il tombe le
+//  jour où la maison le ferme — c'est alors qu'il faudra le relire ». Ce jour
+//  est arrivé pour son constat ①. **Ce fichier appartient au lot qui l'a
+//  écrit, pas à D-IDEM : il n'y a pas été touché**, et sa relecture est
+//  signalée à la coordination dans `TABLEAU/D-IDEM.md`.
+//
+//  ET CE QUE LA FORME (a) N'ÉTEINT PAS TOUTE SEULE : elle est pilotée par
+//  l'ÉMETTEUR, donc un envoi sans clef double encore. La clause ⑥ le MESURE.
 //
 //  À blanc : MEM, mode démo, aucun réseau, aucune base.
 // ============================================================
@@ -40,7 +47,7 @@ import { bueroRepository, BUERO_KEY } from "../../modules/lohn/buero.js";
 import { monde, registreDitVert, journal, somme, deuxFois } from "./_didem-banc.js";
 
 const PORTE = "bueroRepository.eintragen";
-const LIGNE = "src/modules/lohn/buero.js:227";
+const LIGNE = "src/modules/lohn/buero.js:249";
 const AKTEUR = "VT2609 Lohn · Sabine Krug";
 
 /** La matinée de bureau de m04, le 26.11 : 08:00-12:00. La porte ne prend
@@ -48,6 +55,11 @@ const AKTEUR = "VT2609 Lohn · Sabine Krug";
  *  reconnaisse le second envoi. */
 const SAISIE = { maId: "m04", datum: "2026-11-26", von: "08:00", bis: "12:00",
   notiz: "Büro · Lohnabrechnung vorbereiten", akteur: AKTEUR };
+
+/** LA CLEF DE L'ENVOI, frappée par l'émetteur. Elle ne se dérive JAMAIS d'une
+ *  horloge ni d'un contenu qui peut se répéter (garde ④ de la coordination) :
+ *  c'est une valeur opaque, propre à cet envoi-là. */
+const RUF = "ruf-buero-2026-11-26-m04-vormittag";
 
 const lignes = async () => ((await sGet(BUERO_KEY, [])) || []).filter((e) => !e.geloescht);
 
@@ -60,27 +72,28 @@ describe(`LAUF 4 · D-IDEM ⑬ · ${PORTE} — une matinée saisie deux fois fai
     expect(r.idempotence, "IDEMPOTENCE au registre").toBe("gruen");
   });
 
-  it("② LA PORTE NE PREND AUCUNE CLEF D'APPELANT — il n'y a pas de témoin contraire à donner", async () => {
-    // Les douze autres portes de ce lot ont au moins un chemin gardé (celui
-    // qui porte un `id`). Celle-ci n'en a aucun : même en lui renvoyant l'`id`
-    // qu'elle vient de rendre, elle pose une seconde ligne. C'est la mesure,
-    // et c'est pourquoi elle est la treizième et non la douzième.
+  it("② L'ID RENDU NE GARDE TOUJOURS RIEN — et c'est voulu : la clef est celle de l'ENVOI", async () => {
+    // Cette porte n'a jamais eu de chemin « modification par id » : elle
+    // frappe `id: rid()` à chaque appel. La correction ne lui en invente pas
+    // un — elle lui donne la clef de l'ENVOI, qui est la seule chose que
+    // l'émetteur peut nommer. Renvoyer l'`id` rendu ne dédoublonne donc pas,
+    // et ce n'est pas le chemin qu'un double clic emprunte.
     const un = await bueroRepository.eintragen({ ...SAISIE });
     await bueroRepository.eintragen({ ...SAISIE, id: un.id });
     const l = await lignes();
-    expect(l.length, `${LIGNE} : la porte frappe id: rid() et ne relit rien — ${l.length} lignes même avec l'id rendu`).toBe(2);
+    expect(l.length, `${LIGNE} : l'id rendu n'est pas la clef de l'envoi`).toBe(2);
     expect(l[0].id).not.toBe(l[1].id);
   });
 
-  it("③ LE COMPORTEMENT VOULU : la même matinée saisie deux fois n'est QU'UNE ligne de 4 heures", async () => {
-    await deuxFois(bueroRepository.eintragen, SAISIE);
+  it("③ LA CORRECTION : le MÊME ENVOI livré deux fois n'est QU'UNE ligne de 4 heures", async () => {
+    await deuxFois(bueroRepository.eintragen, { ...SAISIE, clientRequestId: RUF });
     const l = await lignes();
     expect(somme(l, "stunden"), `${PORTE} (${LIGNE}) : deux saisies de la matinée 08:00-12:00 de m04 font ${somme(l, "stunden")} heures sur ${l.length} ligne(s)`).toBe(4);
     expect(l.length, `${PORTE} (${LIGNE}) : ${l.length} ligne(s) de Bürotag pour une seule matinée`).toBe(1);
   });
 
-  it("④ ET LA MESURE VA JUSQU'À LA PAIE : les deux lignes se laissent contrôler", async () => {
-    await deuxFois(bueroRepository.eintragen, SAISIE);
+  it("④ ET LA MESURE VA JUSQU'À LA PAIE : la matinée n'est payable qu'une fois", async () => {
+    await deuxFois(bueroRepository.eintragen, { ...SAISIE, clientRequestId: RUF });
     const l = await lignes();
     for (const e of l) await bueroRepository.pruefen(e.id, AKTEUR);
     const controlees = (await lignes()).filter((e) => e.geprueft);
@@ -89,9 +102,27 @@ describe(`LAUF 4 · D-IDEM ⑬ · ${PORTE} — une matinée saisie deux fois fai
     expect(somme(controlees, "stunden"), `${PORTE} : ${somme(controlees, "stunden")} heures CONTRÔLÉES — donc payables — pour une matinée de 4 heures`).toBe(4);
   });
 
-  it("⑤ ET LE JOURNAL PORTE LE DOUBLON : deux « buero_erfasst » pour une matinée", async () => {
-    await deuxFois(bueroRepository.eintragen, SAISIE);
+  it("⑤ ET LA TRACE NE DOUBLE PAS : un seul « buero_erfasst » pour une matinée", async () => {
+    await deuxFois(bueroRepository.eintragen, { ...SAISIE, clientRequestId: RUF });
     const j = await journal("lohn", "buero_erfasst");
     expect(j.length, `${PORTE} : ${j.length} lignes « buero_erfasst » pour une seule matinée saisie`).toBe(1);
+  });
+
+  it("⑥ ET RIEN DE LÉGITIME N'EST REFUSÉ : deux saisies DISTINCTES restent deux lignes", async () => {
+    // Un homme peut faire deux créneaux de bureau le même jour. La forme (a)
+    // ne refuse jamais rien : deux envois = deux clefs = deux lignes.
+    await bueroRepository.eintragen({ ...SAISIE, clientRequestId: `${RUF}-a` });
+    await bueroRepository.eintragen({ ...SAISIE, clientRequestId: `${RUF}-b` });
+    const l = await lignes();
+    expect(l.length, `${PORTE} : deux saisies distinctes doivent rester deux lignes`).toBe(2);
+    expect(somme(l, "stunden"), `${PORTE} : ${somme(l, "stunden")} heures pour deux créneaux de 4 h`).toBe(8);
+  });
+
+  it("⑦ L'AVANT SUBSISTE TANT QUE L'ÉMETTEUR NE FRAPPE PAS SA CLEF — mesuré, pas supposé", async () => {
+    // Les deux écrans émetteurs de cette porte : `BueroKalender.jsx` (libre) et
+    // `BueroTab.jsx` (liste ANC, jeton attendu). Voir `TABLEAU/D-IDEM.md`.
+    await deuxFois(bueroRepository.eintragen, SAISIE);
+    const l = await lignes();
+    expect(somme(l, "stunden"), `${PORTE} : sans clef d'émetteur, deux saisies font encore ${somme(l, "stunden")} heures`).toBe(8);
   });
 });

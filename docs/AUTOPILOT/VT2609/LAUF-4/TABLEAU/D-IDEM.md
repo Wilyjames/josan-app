@@ -13,8 +13,51 @@ Branche : `l4c-didem`, partie de `origin/v2-socle` = `4f70dd84c` (train 74),
 
 ## LA LIGNE D'ÉTAT
 
-**9/13 VERTES** — les quatre portes qui portent de l'argent d'abord (chacune
-avec son banc qui prouve le montant AVANT et APRÈS), puis ② ③ ⑥ ⑧ ⑪.
+**13/13 VERTES** — les treize portes sont corrigées, chacune avec son banc.
+`npx vitest run src/__tests__/lauf4/didem-` : **13 fichiers, 77 clauses, code
+de sortie nu 0.** Les quatre portes qui portent de l'argent d'abord, chacune
+avec son banc qui prouve le montant AVANT et APRÈS.
+
+**CONTRE-ÉPREUVE, jouée et verte** : les neuf modules dont D-IDEM a touché une
+source — `fuhrpark`, `statistik`, `verwaltung`, `koordination`, `material`,
+`notation`, `anschlaege`, `lohn`, `bestaetigung`, `ln` —
+**595 fichiers, 7 735 essais, code de sortie nu 0.** Aucune garde existante
+n'a bougé : droit, mois clos, `freigabeSperre` et validateurs passent toujours
+AVANT la clef, et aucun plafond n'a été relevé ni aucun seuil déplacé.
+
+### ⚠ TROIS REGISTRES SONT EN RETARD SUR LE CODE — POUR LA COORDINATION
+`src/` a bougé : **+173 lignes dans 10 fichiers de source**, donc des citations
+`fichier:ligne` ont glissé. **Vérifié, c'est un GLISSEMENT, pas une promesse
+rompue** : le motif « Keine Berechtigung » de `berichtAlsGelesen`, cité par
+`kontrollen.mjs` à `koordination/repository.js:1349`, se lit intact à **1361 —
+soit 1349 + les 12 lignes insérées à la l.835**. Rien n'a été perdu.
+
+| banc | ce qu'il dit | propriétaire |
+|---|---|---|
+| `lauf4/kontrollen` ① et ⑦ | 2 rouges : fichiers de jour et un motif cité | **K4** (seul écrivain de `kontrollen.mjs`) |
+| `lauf4/liens` ⑦ | « registre en retard sur le code », 20 entrées | **COORD** (`node scripts/v10/lauf4/liens.mjs`) |
+| `lauf4/invarianten-register` | 4 ancres dont la ligne citée a glissé | **COORD** (§5.3 : « vérifie à la main `INVARIANTEN-LAUF-4.json` ») |
+
+**D-IDEM N'Y A PAS TOUCHÉ, par règle** : `kontrollen.mjs` est le fichier de K4,
+et les tables fabriquées naissent à la pose, chez la coordinatrice. C'est la
+chaîne du **§5 point 3** du lancement : `recale-un-passage.mjs`, UN passage par
+(fichier, base `4f70dd84c`). Lignes ajoutées par fichier, pour que le recalage
+soit prévisible :
+
+```
++28 fuhrpark/repository.js      (126 citations)   +26 verwaltung/repository.js  (241)
++23 anschlaege/repository.js    ( 26)             +17 bestaetigung/repository.js ( 52)
++15 lohn/buero.js               ( 69)             +14 notation/repository.js     ( 57)
++13 koordination/repository.js  (149)             +13 material/repository.js     (136)
++13 statistik/repository.js     ( 48)             +11 ln/managementRepository.js (100)
+```
+
+### ⚠ UN BANC D'UN AUTRE LOT EST À RELIRE
+`src/__tests__/lauf4/banc-doublon.test.js` mesure le Bürotag doublé **en
+l'attestant** : il est VERT quand le doublon existe. Son propre en-tête
+l'annonce — « il tombe le jour où la maison le ferme : c'est alors qu'il faudra
+le relire ». Ce jour est arrivé pour son constat ①. **Ce fichier appartient au
+lot qui l'a écrit ; D-IDEM n'y a pas touché.**
 
 > **② `berichtSpeichern` N'A RIEN EU À CHANGER, et c'est le fait le plus utile
 > de ce lot** : elle PORTAIT DÉJÀ la forme (a) depuis le 23.09.2026 (Gate
@@ -117,21 +160,21 @@ socle `4f70dd84c`. Les treize portes sont déclarées **VERTES** sur
 `DOUBLE CLICK` **et** sur `IDEMPOTENCE` par le registre du Gate Sweep — c'est
 ce que ces bancs contredisent.
 
-| # | porte | garde inerte, `fichier:ligne` | ce que le second geste double | banc |
+| # | porte | où vit la clef de l'envoi | ce que le second geste doublait | banc |
 |---|---|---|---|---|
-| ① | `fuhrparkRepository.kfzKostenSpeichern` | `src/modules/fuhrpark/repository.js:686` | **2 lignes de coût, 600 € au lieu de 300 €** 💰 | `didem-01-kfzkosten-300-devient-600` ROUGE |
-| ② | `koordinationRepository.berichtSpeichern` | `src/modules/koordination/repository.js:1090` | 2 rapports au lieu d'un | `didem-02-bericht-deux-rapports` ROUGE |
-| ③ | `koordinationRepository.zielSpeichern` | `src/modules/koordination/repository.js:795` | 2 objectifs au lieu d'un | `didem-03-ziel-deux-objectifs` ROUGE |
-| ④ | `rueckRepository.erfassen` | `src/modules/bestaetigung/repository.js:502` | 2 retours transcrits au lieu d'un | `didem-04-rueckmeldung-deux-transcriptions` ROUGE |
-| ⑤ | `statistikRepository.eigeneKostenSpeichern` | `src/modules/statistik/repository.js:597` | **2 lignes, 500 € au lieu de 250 €** 💰 | `didem-05-eigenekosten-250-devient-500` ROUGE |
-| ⑥ | `verwaltungRepository.dokumentSpeichern` | `src/modules/verwaltung/repository.js:754` | 2 documents au dossier au lieu d'un | `didem-06-dokument-deux-pieces-au-dossier` ROUGE |
-| ⑦ | `verwaltungRepository.kostenSpeichern` | `src/modules/verwaltung/repository.js:2615` | **2 lignes, 240 € au lieu de 120 €** 💰 | `didem-07-verwaltungskosten-120-devient-240` ROUGE |
-| ⑧ | `materialRepository.inventarSpeichern` | `src/modules/material/repository.js:602` | 2 articles, **Bestand 20 au lieu de 10** | `didem-08-inventar-bestand-10-devient-20` ROUGE |
-| ⑨ | `fuhrparkRepository.ereignisSpeichern` | `src/modules/fuhrpark/repository.js:592` | **2 événements, 900 € au lieu de 450 €** 💰 | `didem-09-fahrzeugereignis-450-devient-900` ROUGE |
-| ⑩ | `lnManagementRepository.lnHochladen` | `src/modules/ln/managementRepository.js:742` | 2 lignes `ln_hochgeladen`, et un `ersetzt` né de rien | `didem-10-lnhochladen-deux-depots` ROUGE |
-| ⑪ | `notationRepository.bewertungHinzufuegen` | `src/modules/notation/repository.js:239` | 2 écritures, **−6 points au lieu de −3** | `didem-11-bewertung-moins3-devient-moins6` ROUGE |
-| ⑫ | `anschlaegeRepository.loeschen` | `src/modules/anschlaege/repository.js:258` | **2 annonces retirées au lieu d'une**, 2 lignes `geloescht` | `didem-12-anschlag-deux-annonces-retirees` ROUGE |
-| ⑬ | `bueroRepository.eintragen` | `src/modules/lohn/buero.js:227` | 2 lignes, **8 h payables au lieu de 4 h** | `didem-13-buerotag-4h-devient-8h` ROUGE |
+| ① | `fuhrparkRepository.kfzKostenSpeichern` | clef `…/fuhrpark/repository.js:700` | **2 lignes de coût, 600 € au lieu de 300 €** 💰 | `didem-01-kfzkosten-300-devient-600` VERT |
+| ② | `koordinationRepository.berichtSpeichern` | clef `…/koordination/repository.js:1164` (DÉJÀ LÀ) | 2 rapports au lieu d'un | `didem-02-bericht-deux-rapports` VERT |
+| ③ | `koordinationRepository.zielSpeichern` | clef `…/koordination/repository.js:835` | 2 objectifs au lieu d'un | `didem-03-ziel-deux-objectifs` VERT |
+| ④ | `rueckRepository.erfassen` | clef `…/bestaetigung/repository.js:514` | 2 retours transcrits au lieu d'un | `didem-04-rueckmeldung-deux-transcriptions` VERT |
+| ⑤ | `statistikRepository.eigeneKostenSpeichern` | clef `…/statistik/repository.js:606` | **2 lignes, 500 € au lieu de 250 €** 💰 | `didem-05-eigenekosten-250-devient-500` VERT |
+| ⑥ | `verwaltungRepository.dokumentSpeichern` | clef `…/verwaltung/repository.js:782` | 2 documents au dossier au lieu d'un | `didem-06-dokument-deux-pieces-au-dossier` VERT |
+| ⑦ | `verwaltungRepository.kostenSpeichern` | clef `…/verwaltung/repository.js:2624` | **2 lignes, 240 € au lieu de 120 €** 💰 | `didem-07-verwaltungskosten-120-devient-240` VERT |
+| ⑧ | `materialRepository.inventarSpeichern` | clef `…/material/repository.js:611` | 2 articles, **Bestand 20 au lieu de 10** | `didem-08-inventar-bestand-10-devient-20` VERT |
+| ⑨ | `fuhrparkRepository.ereignisSpeichern` | clef `…/fuhrpark/repository.js:627` | **2 événements, 900 € au lieu de 450 €** 💰 | `didem-09-fahrzeugereignis-450-devient-900` VERT |
+| ⑩ | `lnManagementRepository.lnHochladen` | clef `…/ln/managementRepository.js:751` | 2 lignes `ln_hochgeladen`, et un `ersetzt` né de rien | `didem-10-lnhochladen-deux-depots` VERT |
+| ⑪ | `notationRepository.bewertungHinzufuegen` | clef `…/notation/repository.js:250` | 2 écritures, **−6 points au lieu de −3** | `didem-11-bewertung-moins3-devient-moins6` VERT |
+| ⑫ | `anschlaegeRepository.loeschen` | clef `…/anschlaege/repository.js:275` (anneau) | **2 annonces retirées au lieu d'une**, 2 lignes `geloescht` | `didem-12-anschlag-deux-annonces-retirees` VERT |
+| ⑬ | `bueroRepository.eintragen` | clef `…/lohn/buero.js:249` (+ signature :208) | 2 lignes, **8 h payables au lieu de 4 h** | `didem-13-buerotag-4h-devient-8h` VERT |
 
 **Quatre portes portent de l'argent** : ①, ⑤, ⑦, ⑨.
 
