@@ -268,8 +268,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:dokumentregister_zeiger",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:459"
      },
      {
       "was": "état final",
@@ -303,9 +304,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:dokumentregister_zeiger",
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:459"
      },
      "endzustand": "la porte relit les Zeiger après la collision et confirme le second : les deux Zeiger sont confirmés, rien de perdu"
     }
@@ -650,8 +652,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:dokumentregister_zeiger",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:398"
      },
      {
       "was": "état final",
@@ -685,9 +688,10 @@
      "motif": "zeiger_geschlossen",
      "quelle": "src/lib/dokument/register.js:505",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:dokumentregister_zeiger",
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:398"
      },
      "endzustand": "le Zeiger est clos une seule fois, avec le motif du premier onglet ; le second, rejoué sur l'état frais, le trouve déjà clos"
     }
@@ -1003,8 +1007,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:dokumentregister_zeiger",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:371"
      },
      {
       "was": "état final",
@@ -1038,9 +1043,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:dokumentregister_zeiger",
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:371"
      },
      "endzustand": "la porte relit les Zeiger après la collision et ajoute le second : deux Zeiger proposés, deux cloches distinctes, rien de perdu"
     }
@@ -1359,7 +1365,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -1395,9 +1402,10 @@
      "motif": "Diese Frage ist bereits beantwortet.",
      "quelle": "src/lib/audit/nichtkonformitaeten.js:127",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "le dossier ne porte qu'une réponse (celle du premier onglet) ; le rejeu du second après la collision trouve antwortAm déjà posé et refuse"
     }
@@ -1710,7 +1718,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -1744,9 +1753,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "sSeriell rejoue l'écriture du second onglet sur le registre relu : comme la porte ACCUMULE, les deux mesures (M01 du premier onglet, M02 du second) survivent toutes les deux, mais rien n'empêcherait non plus un doublon si les deux onglets proposaient la même mesure"
     }
@@ -2166,7 +2176,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -2200,9 +2211,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "les deux onglets posent chacun leur Nachtrag ; après la collision et la reprise sur l'état frais, LES DEUX versions survivent (append-only), la DERNIÈRE rejouée commande la paie, le mois reste clos et sa photo ne bouge pas"
     }
@@ -2497,7 +2509,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -2531,9 +2544,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "les deux onglets marquent la même korrektur comme vue par teamleiter ; après la collision et la reprise sur l'état frais, seule la DERNIÈRE marque (ts, kommentar) reste sous gesehenVon.teamleiter, les deux autres rôles restent inchangés"
     }
@@ -6157,6 +6171,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:330",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Carla Ihde",
     "grund": "Die Leistung hat nicht stattgefunden : Bestätigung zurückgenommen",
     "basis": {
@@ -11465,11 +11481,7 @@
    },
    "text": "CLOSED MONTH (M2) de durchfuehrungRepository.setzen : M2 selon le code, mais la source le contredit : après la clôture de novembre du 03.12, un constat daté de novembre est une correction (korrekturKontext, repository.js:247) ; posé par Sabine Krug (lohn, que la matrice durchfuehrung admet) il est refusé, car lohn n'est pas dans erlaubteRollen. Daté du 04.12 (décembre ouvert) le même constat passe",
    "rezept": {
-    "schirm": "durchfuehrung",
-    "ankerVorschlag": [
-     "teamleiter-durchfuehrung-abschluss"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › BEENDETE SCHICHTEN › Nicht durchgeführt » ; ancre non trouvée dans le code : « teamleiter-durchfuehrung-abschluss » n'est dans aucun des trois relevés du code (2286 ancres : attribut littéral, littéral dans l'expression, prop rendu dans le même fichier) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "familie": "durchfuehrung-setzen-durchgefuehrt"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-durchfuehrung-abschluss",
@@ -24733,7 +24745,9 @@
      "stand": "gruen",
      "zeile": "src/modules/zeitbefund/repository.js:152",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus"
+     "ergebnis": "refus",
+     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+     "quelle": null
     }
    ],
    "deckt": [
@@ -28053,6 +28067,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:330",
    "eingabe": {
     "sid": "{sid de la Schicht du 03.12. à VT2609-B01 Frankfurt}",
+    "datum": "2026-12-03",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Carla Ihde",
     "grund": "Die Nachtschicht hat nicht stattgefunden"
    },
@@ -30956,7 +30972,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/modules/datencenter/registerRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -30992,9 +31009,10 @@
      "motif": "zeiger_geschlossen",
      "quelle": "src/lib/dokument/register.js:505",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/datencenter/registerRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "le Zeiger reste clos une seule fois avec le motif du premier onglet ; le second, rejoué sur l'état frais, le trouve déjà clos"
     }
@@ -31354,8 +31372,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:dokumentregister_zeiger",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:432"
      },
      {
       "was": "état final",
@@ -31387,9 +31406,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:dokumentregister_zeiger",
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:432"
      },
      "endzustand": "le Zeiger est rouvert une seule fois, avec le motif du premier onglet ; le second, rejoué sur l'état frais, le trouve déjà ouvert et ne change rien"
     }
@@ -31601,7 +31621,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -31637,9 +31658,10 @@
      "motif": "Diese Frage wurde zurückgezogen.",
      "quelle": "src/lib/audit/nichtkonformitaeten.js:128",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "la question n'est retirée qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve zurueckgezogenAm déjà posé et refuse"
     }
@@ -32204,7 +32226,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -32240,9 +32263,10 @@
      "motif": "Diese Abrechnung gibt es nicht oder sie ist bereits zurückgenommen",
      "quelle": "src/modules/zeitbefund/repository.js:1076",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "le premier onglet marque le décompte zurueckgenommen ; le second, rejoué sur l'état frais après la collision, ne retrouve plus de cible non reprise et échoue, le décompte n'est repris qu'une seule fois"
     }

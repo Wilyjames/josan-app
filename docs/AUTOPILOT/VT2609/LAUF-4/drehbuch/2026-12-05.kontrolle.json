@@ -256,7 +256,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/modules/chat/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -290,9 +291,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/chat/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "le fil figure une seule fois dans state:chatindex (écriture du premier onglet) et une seule ligne chatindex_repariert ; l'écriture d'index du second onglet, refusée en Kollision, est avalée par chatIndexEintragen (l.129-132) et la porte rend quand même sa liste, car les candidats se calculent sans l'index ; le passage suivant répare ce qui manquerait encore"
     }
@@ -610,7 +612,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
      {
       "was": "état final",
@@ -644,9 +647,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
      "endzustand": "le fil est archivé une seule fois, par Sabine Krug (archiviertVon et archivGrund du premier onglet) ; la reprise du second onglet relit le fil frais, voit archiviertAm et rend { schon: true } sans écraser ; une seule ligne faden_archiviert"
     }
@@ -955,7 +959,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -991,9 +996,10 @@
      "motif": "Diese Maßnahme ist bereits als erledigt gemeldet.",
      "quelle": "src/lib/audit/nichtkonformitaeten.js:106",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "le registre ne porte qu'une déclaration (celle du premier onglet) ; le rejeu du second après la collision trouve gemeldetAm déjà posé et refuse"
     }
@@ -2449,7 +2455,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
      {
       "was": "état final",
@@ -2483,9 +2490,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "la clef se calcule à l'appel (CHAT_KONV_KEY) : la requête ne se construit pas sans la valeur du geste"
      },
      "endzustand": "le fil est rouvert une seule fois, par Sabine Krug ; la réouverture automatique du second onglet (l'homme réécrit) relit le fil frais, ne trouve plus archiviertAm et rend { schon: true } ; son message n'est pas perdu, une seule ligne faden_wieder_geoeffnet"
     }
@@ -2697,7 +2705,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -2733,9 +2742,10 @@
      "motif": "Diese Maßnahme ist bereits zurückgezogen.",
      "quelle": "src/lib/audit/nichtkonformitaeten.js:97",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "la mesure n'est retirée qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve zurueckgezogenAm déjà posé et refuse"
     }

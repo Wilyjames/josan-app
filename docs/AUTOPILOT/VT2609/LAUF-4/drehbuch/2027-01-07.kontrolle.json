@@ -6,7 +6,7 @@
   {
    "id": "2027-01-07|master|passage-ecran-final|backup.dashboardsZuruecksetzen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:47",
+   "uhr": "2027-01-07T23:46",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -82,7 +82,7 @@
   {
    "id": "2027-01-07|master|passage-ecran-final|backup.adminProtokolleLoeschen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:48",
+   "uhr": "2027-01-07T23:47",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -158,7 +158,7 @@
   {
    "id": "2027-01-07|master|passage-ecran-final|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:49",
+   "uhr": "2027-01-07T23:48",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -234,7 +234,7 @@
   {
    "id": "2027-01-07|gf|passage-ecran-final|materialRepository.bewegungenLeeren#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:50",
+   "uhr": "2027-01-07T23:49",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -319,7 +319,7 @@
   {
    "id": "2027-01-07|gf|passage-ecran-final|notationRepository.regelnZuruecksetzen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:51",
+   "uhr": "2027-01-07T23:50",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -392,7 +392,7 @@
   {
    "id": "2027-01-07|verwaltung|passage-ecran-final|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:52",
+   "uhr": "2027-01-07T23:51",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -457,7 +457,7 @@
   {
    "id": "2027-01-07|verwaltung|passage-ecran-final|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:53",
+   "uhr": "2027-01-07T23:52",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -518,7 +518,7 @@
   {
    "id": "2027-01-07|verwaltung|passage-ecran-final|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:54",
+   "uhr": "2027-01-07T23:53",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -590,7 +590,7 @@
   {
    "id": "2027-01-07|verwaltung|passage-ecran-final|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:55",
+   "uhr": "2027-01-07T23:54",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -665,7 +665,7 @@
   {
    "id": "2027-01-07|verwaltung|passage-ecran-final|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:56",
+   "uhr": "2027-01-07T23:55",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -743,7 +743,7 @@
   {
    "id": "2027-01-07|verwaltung|passage-ecran-final|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:57",
+   "uhr": "2027-01-07T23:56",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -817,7 +817,7 @@
   {
    "id": "2027-01-07|einsatzleiter|passage-ecran-final|dateienRepository.baustelleArchivieren#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:58",
+   "uhr": "2027-01-07T23:57",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -904,6 +904,73 @@
    ],
    "nach": [
     "2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle"
+   ]
+  },
+  {
+   "id": "2027-01-07|master|passage-ecran-final|dokumentationRepository.monatArchivieren#kontrolle",
+   "tag": "2027-01-07",
+   "uhr": "2027-01-07T23:58",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1104)",
+   "tor": "dokumentationRepository.monatArchivieren",
+   "torOrt": "src/modules/dokumentation/repository.js:1104",
+   "eingabe": {
+    "monat": "2026-11",
+    "akteur": "Wilfrid Nya",
+    "drole": "master"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "dokumentation",
+     "anker": "dokumentation",
+     "ort": "Dokumentation (cascade interne à abschlussRepository.schliessen, aucun bouton dédié)"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "dokumentation_monat_archiviert"
+    },
+    {
+     "profil": "master",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "aucun avis de ce geste"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:dokumentationRepository.monatArchivieren"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "déjà joué au banc le 2026-12-06 (monde jetable) ; voir 2026-12-06|master|passage|dokumentationRepository.monatArchivieren#kontrolle"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Wilfrid Nya : l'archivage du mois pour TOUTES les Abteilungen (chaque livre produit et archivé pour lui-même), nommant celles qui échouent (dokumentationRepository.monatArchivieren), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-12-06, monde jetable)",
+   "rezept": {
+    "schirm": "dokumentation",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentationRepository.monatArchivieren : ansicht « dokumentation », chemin « Dokumentation (cascade interne à abschlussRepository.schliessen, aucun bouton dédié) »"
+   },
+   "nach": [
+    "2026-12-06|master|passage|dokumentationRepository.monatArchivieren#kontrolle"
    ]
   },
   {

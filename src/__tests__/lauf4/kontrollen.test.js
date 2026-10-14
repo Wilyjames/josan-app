@@ -28,7 +28,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { DREHBUCH_DIR, RACINE, FENSTER, WINTERTAGE, KONTROLLEN, pruefeGeste } from "../../../scripts/v10/lauf4/geste-schema.mjs";
-import { erzeugeKontrollen, tagesDatei, QUELLE, TAGE, wacheMotif, bereichVon, drole, FAKTEN, DESTRUKTIV_ECRAN_FINAL_TAG } from "../../../scripts/v10/lauf4/kontrollen.mjs";
+import { erzeugeKontrollen, tagesDatei, QUELLE, TAGE, wacheMotif, bereichVon, drole, FAKTEN, DESTRUKTIV_ECRAN_FINAL_TAG, DESTRUKTIV_ECRAN_FINAL_REIHE, KOLLISION_QUELLE, KOLLISION_GABARIT } from "../../../scripts/v10/lauf4/kontrollen.mjs";
 import { darfSchreiben, ALLE_PROFILE } from "../../lib/roles.js";
 
 const SWEEP = JSON.parse(readFileSync(join(RACINE, "src", "diagnose", "gate-sweep.json"), "utf8"));
@@ -47,7 +47,14 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
 
   it("① les fichiers de jour sont exactement ce que le générateur rend", () => {
     expect(ERZ.bericht.fehlendeFakten).toEqual([]);
-    expect(Object.keys(FAKTEN).sort()).toEqual(SCHREIB.map((t) => t.porte).sort());
+    // FAKTEN ⊇ SCHREIB, pas une égalité : depuis le 13.10 (demande coordination,
+    // priorité ②), la table porte aussi des portes hors du registre signé
+    // (gate-sweep schreibend:false, ou absentes du registre), pour que la passe
+    // de droits d'autres lots ne dise plus « porte absente de FAKTEN ». Ce
+    // générateur n'en engendre aucun geste (fehlendeFakten suffit déjà à garantir
+    // qu'aucune porte SCHREIBEND ne manque).
+    const schreibPortes = new Set(SCHREIB.map((t) => t.porte));
+    for (const p of schreibPortes) expect(p in FAKTEN, p).toBe(true);
     const soll = Object.keys(ERZ.tage).map((t) => `${t}.${QUELLE}.json`).sort();
     expect(DATEIEN).toEqual(soll);
     for (const [tag, gesten] of Object.entries(ERZ.tage))
@@ -185,8 +192,13 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       expect(L, `${wo} : fichier ${m[1]}`).toBeTruthy();
       const n = Number(m[2]);
       const fenster = norm(L.slice(Math.max(0, n - 4), n + 3).join("\n"));
-      // un motif de la garde se lit sur son gabarit (src/lib/torwache.js:80-81)
-      const teile = quelle === "src/lib/torwache.js:80" ? ["Keine Berechtigung: Rolle „", "darf im Bereich „", "nicht schreiben"] : motif.split(/\{[^}]*\}/).map(norm).filter((x) => x.length >= 3);
+      // un motif de la garde se lit sur son gabarit (src/lib/torwache.js:80-81) ;
+      // la phrase de collision aussi (K7, RAPPORTS/K7-SPEC-KONTROLLEN-MOTIF.md) —
+      // la clef mesurée (« Kollision: state:material ») est une valeur d'essai,
+      // jamais littérale à src/supabase.js:314, qui n'écrit que « Kollision: " + k ».
+      const teile = quelle === "src/lib/torwache.js:80" ? ["Keine Berechtigung: Rolle „", "darf im Bereich „", "nicht schreiben"]
+        : quelle === KOLLISION_QUELLE ? KOLLISION_GABARIT.split(/\{[^}]*\}/).map(norm).filter((x) => x.length >= 3)
+        : motif.split(/\{[^}]*\}/).map(norm).filter((x) => x.length >= 3);
       for (const t of teile) expect(fenster.includes(t), `${wo} : « ${t} » absent de ${quelle}`).toBe(true);
     };
     let geprueft = 0;
@@ -198,5 +210,29 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     // les refus sans ligne de source sont nommés au compte rendu
     const ohne = GESTEN.filter((g) => g.erwartet.ergebnis === "refus" && !g.erwartet.quelle).map((g) => g.id);
     expect(ohne.length).toBe(ERZ.bericht.refusOhneMotif.length + ERZ.bericht.ohneFalschen.length);
+  });
+  it("⑧ la séance finale des portes destructrices : chaque fiche annonce le rang et l'heure que le générateur calcule", () => {
+    const finale = GESTEN.filter((g) => g.tag === DESTRUKTIV_ECRAN_FINAL_TAG).sort((a, b) => a.uhr.localeCompare(b.uhr));
+    // l'ordre joué EST la chaîne déclarée, et la plus destructrice ferme la marche
+    expect(finale.map((g) => g.tor)).toEqual([...DESTRUKTIV_ECRAN_FINAL_REIHE]);
+    expect(finale[finale.length - 1].tor).toBe("backup.backupWiederherstellen");
+    // L'heure est ANCRÉE À 23:59 et recule d'une minute par rang : ajouter une
+    // porte à la chaîne décale donc TOUTES les précédentes. La prose de chaque
+    // fiche répète ce rang et cette heure — elle doit être redérivée, jamais
+    // recopiée. Mesuré à la reprise du 14.10 : après l'ajout de la 8e porte
+    // (monatArchivieren, 13 → 14), les 12 premières fiches annonçaient encore
+    // l'heure de la chaîne à 13, une minute trop tard, et une fiche
+    // (regelnZuruecksetzen) traînait en plus le paragraphe d'un ordre à 5
+    // portes. Aucun banc ne le voyait : la sortie était juste, seule la phrase
+    // qui la décrit mentait. D'où ce contrôle.
+    finale.forEach((g, i) => {
+      const z = FAKTEN[g.tor].zweifel || "";
+      const rangs = [...z.matchAll(/rang (\d+)\/(\d+)/g)];
+      const uhrs = [...z.matchAll(/uhr (\d{2}:\d{2})/g)];
+      expect(rangs.length, `${g.tor} : une seule mention de rang dans la fiche`).toBe(1);
+      expect(uhrs.length, `${g.tor} : une seule mention d'heure dans la fiche`).toBe(1);
+      expect(`${rangs[0][1]}/${rangs[0][2]}`, `${g.tor} : rang annoncé`).toBe(`${i + 1}/${DESTRUKTIV_ECRAN_FINAL_REIHE.length}`);
+      expect(uhrs[0][1], `${g.tor} : heure annoncée`).toBe(g.uhr.slice(11));
+    });
   });
 });
