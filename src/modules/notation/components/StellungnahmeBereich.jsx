@@ -374,9 +374,9 @@ function SchuldZeile({ stand, name, antwort, onEntscheiden, onAntwort }) {
               innocence — sinon la sortie clémente coûterait plus cher. */}
           <button className="btn-ghost sm" disabled={!clean(grund)}
             title={clean(grund) ? "" : tt("Ohne Begründung kann kein Verschulden festgestellt werden")}
-            onClick={() => { onEntscheiden("verschuldet", grund); setOffenForm(false); }}>
+            onClick={() => { onEntscheiden("verschuldet", grund); setOffenForm(false); }} data-anker="notation.notation.schuld-entscheiden" data-wert="verschuldet">
             ⚠ {tt("Verschulden festgestellt")}</button>
-          <button className="btn-ghost sm" onClick={() => { onEntscheiden("kein_verschulden", grund); setOffenForm(false); }}>
+          <button className="btn-ghost sm" onClick={() => { onEntscheiden("kein_verschulden", grund); setOffenForm(false); }} data-anker="notation.notation.schuld-entscheiden" data-wert="kein_verschulden">
             ✓ {tt("kein Verschulden")}</button>
           <button className="linkbtn" onClick={() => setOffenForm(false)}>{tt("Abbrechen")}</button>
         </>}
@@ -402,7 +402,7 @@ function SchuldZeile({ stand, name, antwort, onEntscheiden, onAntwort }) {
           <DatumFeld className="inp sm" value={antwortAm}
             onChange={(e) => setAntwortAm(e.target.value)} /></label>
         <button className="btn-ghost sm" disabled={!clean(antwortText)}
-          title={clean(antwortText) ? "" : tt("Antworttext ist Pflicht")}
+          title={clean(antwortText) ? "" : tt("Antworttext ist Pflicht")} data-anker="notation.notation.stellungnahme-antworten"
           onClick={() => {
             onAntwort(antwortText, antwortAm);
             setAntwortForm(false); setAntwortText(""); setAntwortAm("");
@@ -449,7 +449,7 @@ export function NotenPosten({ ereignisse, drole, onLoeschen }) {
             <button className="linkbtn" onClick={() => setOffen(false)}>{tt("Abbrechen")}</button>
           </div>
           {ereignisse.map((e) => (
-            <div key={e.id} className="noten-posten-z">
+            <div key={e.id} className="noten-posten-z" data-notation-key={e.id}>
               <span className={"kf-chip " + ((+e.delta || 0) > 0 ? "gruen" : "rot")}>
                 {(+e.delta || 0) > 0 ? "+" + e.delta : e.delta}</span>
               <span className="fns">{tt(quelleLabel(e.quelle))}</span>
@@ -464,7 +464,7 @@ export function NotenPosten({ ereignisse, drole, onLoeschen }) {
                   question : ce geste efface une SANCTION posée sur la note d'un
                   homme, et la ligne de points ne revient pas. Le point est
                   NOMMÉ dans `text` (valeur + source). */}
-              <button className="btn-ghost sm" disabled={!clean(grund[e.id])}
+              <button className="btn-ghost sm" data-anker="notation.notation.bewertung-loeschen" disabled={!clean(grund[e.id])}
                 title={tt("Zurücknehmen")}
                 onClick={async () => {
                   if (!await frage({
@@ -558,10 +558,10 @@ export function VorschlagZeile({ v, name, onEntscheiden }) {
           onChange={(e) => setGrund(e.target.value)} />
         <button className="btn-ghost sm" disabled={!clean(grund)}
           title={clean(grund) ? "" : tt("Grund ist Pflicht")}
-          onClick={() => { onEntscheiden("angenommen", grund); setGrund(""); }}>
+          onClick={() => { onEntscheiden("angenommen", grund); setGrund(""); }} data-anker="notation.notation.ereignis-entscheiden" data-wert="angenommen">
           ✓ {tt("Annehmen")}</button>
         <button className="btn-ghost sm"
-          onClick={() => { onEntscheiden("abgelehnt", grund); setGrund(""); }}>
+          onClick={() => { onEntscheiden("abgelehnt", grund); setGrund(""); }} data-anker="notation.notation.ereignis-entscheiden" data-wert="abgelehnt">
           ✕ {tt("Ablehnen")}</button>
       </span>
     </div>
@@ -747,7 +747,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
             </div>}
           <div className="kf-liste ganz st-liste">
             {offen.map((s) => (
-              <div key={s.id} className="kf-item rot">
+              <div key={s.id} className="kf-item rot" data-notation-key={s.id}>
                 <div className="kf-item-h"><b className="kf-item-t">📝 {s.betreff}</b>
                   <span className="grow" /><span className="kf-chip grau">{s.baustelle}</span>
                   <span className="kf-chip orange">{tt("offen")}</span></div>
@@ -763,8 +763,8 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                 ))}
                 <div className="kf-item-z"><span>📅 {tagLbl(s.createdAt)}</span></div>
                 <div className="kf-lt-akt no-print">
-                  <button className="btn-ghost sm" onClick={() => erledigen(s.id)}>✓ {tt("Erledigt")}</button>
-                  <button className="linkbtn" title={tt("Löschen")}
+                  <button className="btn-ghost sm" onClick={() => erledigen(s.id)} data-anker="notation.notation.stellungnahme-status" data-wert="erledigt">✓ {tt("Erledigt")}</button>
+                  <button className="linkbtn" title={tt("Löschen")} data-anker="notation.notation.stellungnahme-loeschen"
                     onClick={() => stellungnahmeLoeschenMitFrage(s, async (grund) => {
                       try { await no.stellungnahmeLoeschen(s.id, grund); toast && toast("✓ " + tt("Gelöscht")); }
                       catch (e) { toast && toast(tt(e.message), "err"); }
@@ -828,7 +828,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
               // total se refasse a la main.
               const gruende = Object.entries(n.posten || {}).filter(([, d]) => d !== 0);
               return (
-              <div key={m.id} className={"kf-item " + (NOTE_FARBE[noteStufe100(n.gesamt, regeln)] || "grau")}>
+              <div key={m.id} className={"kf-item " + (NOTE_FARBE[noteStufe100(n.gesamt, regeln)] || "grau")} data-notation-key={m.id}>
                 <div className="kf-item-h"><b className="kf-item-t">{m.name}</b>
                   <span className="grow" />
                   {/* n°201 : la note objective CALCULÉE passe devant celle
@@ -854,7 +854,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                 <div className="kf-lt-akt no-print st-akt">
                   {aktionen.map((a) => (
                     <button key={a.quelle} className="btn-ghost sm" title={tt(quelleLabel(a.quelle)) + " (" + a.delta + ")"}
-                      onClick={() => objektivBuchen(m.id, a)}>{a.ic} {tt(a.label)} {a.delta}</button>
+                      onClick={() => objektivBuchen(m.id, a)} data-anker="notation.notation.bewertung-hinzufuegen">{a.ic} {tt(a.label)} {a.delta}</button>
                   ))}
                 </div>
               </div>

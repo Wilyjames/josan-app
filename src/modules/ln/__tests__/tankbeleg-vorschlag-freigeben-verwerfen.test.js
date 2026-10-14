@@ -181,8 +181,28 @@ describe("Vorschlag Tankbeleg · KETTE écran → porte", () => {
   });
 
   it("les trois portes de ce Vorschlag (aufheben/freigeben/verwerfen) restent visibles côte à côte — aucune n'a été retirée", () => {
+    // 14.10.2026 — LA FENÊTRE DEVIENT STRUCTURELLE (décision de la coordination,
+    // fenêtre « Ancres d'app »). Elle comptait 1 700 CARACTÈRES : les trois ancres
+    // du groupe IV que le brief de CET demande sur ces trois boutons
+    // (ln.ln-management.tankbeleg-aufheben / -zuordnung-freigeben /
+    // -zuordnung-verwerfen) poussaient le dernier appel à i+1 792 — et à i+1 757
+    // même en posant l'identité UNE SEULE FOIS sur la rangée, comme K16 l'exige.
+    // Le banc rougissait alors qu'AUCUNE porte n'avait été retirée : c'est la
+    // mesure qui mordait le code, pas le code qui glissait.
+    // Un nombre plus grand serait le même défaut un cran plus loin, et un nom
+    // raccourci casserait le schéma de K16 pour satisfaire une heuristique : la
+    // tranche suit donc les PARENTHÈSES du bloc, de l'ouverture de
+    // `g.belege.map((b) => (` jusqu'à celle qui le ferme. L'INVARIANT NE CHANGE
+    // PAS D'UN MOT — les trois portes restent exigées côte à côte dans ce bloc.
     const i = VIEW.indexOf("g.belege.map((b) => (");
-    const bloc = VIEW.slice(i, i + 1700);
+    const ouvre = VIEW.indexOf("(", i + "g.belege.map".length);
+    let profondeur = 0, ferme = ouvre;
+    for (let k = ouvre; k < VIEW.length; k++) {
+      const c = VIEW[k];
+      if (c === "(") profondeur++;
+      else if (c === ")" && --profondeur === 0) { ferme = k + 1; break; }
+    }
+    const bloc = VIEW.slice(i, ferme);
     expect(bloc).toContain("mgmt.tankbelegAufheben(b)");
     expect(bloc).toContain("mgmt.tankbelegZuordnungFreigeben(b)");
     expect(bloc).toContain("mgmt.tankbelegZuordnungVerwerfen(b)");

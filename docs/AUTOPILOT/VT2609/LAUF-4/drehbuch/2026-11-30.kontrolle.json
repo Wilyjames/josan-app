@@ -3416,6 +3416,9 @@
     "patch": {
      "ausfallBezahltZuschlaege": true
     },
+    "vorher": {
+     "ausfallBezahltZuschlaege": false
+    },
     "akteur": "Sabine Krug"
    },
    "erwartet": {
@@ -3560,6 +3563,9 @@
     "patch": {
      "ausfallBezahltZuschlaege": true
     },
+    "vorher": {
+     "ausfallBezahltZuschlaege": false
+    },
     "akteur": "Qualitätsmanagement",
     "basis": {
      "art": "rest",
@@ -3641,6 +3647,9 @@
    "eingabe": {
     "patch": {
      "rundung": "cent"
+    },
+    "vorher": {
+     "rundung": "none"
     },
     "akteur": "Bettina Rau",
     "_zweitesOnglet": {
@@ -21392,10 +21401,10 @@
    "text": "Carla Ihde, droit retiré dans la même session, tente rechnungRepository.ablehnen : refus",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen » ; ancre non trouvée dans le code : « lnb-rechnung-abgleich » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:167 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -21477,10 +21486,10 @@
    "text": "Carla Ihde, droit retiré dans la même session, tente rechnungRepository.bestaetigen : refus",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen » ; ancre non trouvée dans le code : « lnb-rechnung-abgleich » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:167 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich",
@@ -21558,10 +21567,10 @@
    "text": "Carla Ihde, droit retiré dans la même session, tente rechnungRepository.vorschlagWiederherstellen : refus",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen » ; ancre non trouvée dans le code : « lnb-rechnung-abgleich » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/RechnungAbgleich.jsx:167 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.vorschlagWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag wiederherstellen »"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -21762,10 +21771,10 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente kraftstoffRepository.lohnabzugAblehnen : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge » ; ancre non trouvée dans le code : « lohn-abzuege-kraftstoff-decide » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:593 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -21841,10 +21850,10 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente kraftstoffRepository.lohnabzugBestaetigen : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugBestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge » ; ancre non trouvée dans le code : « lohn-abzuege-kraftstoff-decide » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:593 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugBestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -26821,10 +26830,10 @@
    "text": "MISSING REASON (G5) de kraftstoffRepository.lohnabzugAblehnen : G5 : l'écran Abzüge tient le bouton « Ablehnung senden » mort tant que le champ est vide (LohnabzuegeTab.jsx:190, disabled), mais la porte écrit quand même sans motif : abgelehntGrund reste vide, les cloches partent sans le motif et l'écran relit « Abgelehnt »",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge » ; ancre non trouvée dans le code : « lohn-abzuege-kraftstoff-decide » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:593 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -26898,10 +26907,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente kraftstoffRepository.lohnabzugAblehnen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge » ; ancre non trouvée dans le code : « lohn-abzuege-kraftstoff-decide » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:593 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -26996,10 +27005,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kraftstoffRepository.lohnabzugAblehnen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge » ; ancre non trouvée dans le code : « lohn-abzuege-kraftstoff-decide » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:593 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -34072,6 +34081,9 @@
    "eingabe": {
     "patch": {
      "ausfallBezahltZuschlaege": false
+    },
+    "vorher": {
+     "ausfallBezahltZuschlaege": true
     },
     "akteur": "Sabine Krug"
    },

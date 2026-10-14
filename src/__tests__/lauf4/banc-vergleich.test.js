@@ -640,7 +640,12 @@ describe("LAUF 4 · comparateur · vergleicheGeste, une classe par cas", () => {
   });
 
   it("⑳ les classes sont celles du §4.3 et chaque résultat porte les trois témoins", () => {
-    expect(Object.keys(KLASSEN)).toEqual(["PASS", "A", "B", "C", "I", "M"]);
+    // 14.10.2026 : « K » rejoint la table sur décision du POSEUR (voir le
+    // describe de la classe K plus bas). La garde garde sa FORME — un ensemble
+    // exact, jamais un compte — parce que c'est elle qui empêche une classe de
+    // naître ou de mourir sans qu'on le remarque. Elle vient de me le prouver :
+    // elle a rougi à la seconde où j'ai posé K, et c'est ce qu'on lui demande.
+    expect(Object.keys(KLASSEN)).toEqual(["PASS", "A", "B", "C", "K", "I", "M"]);
     for (const [k, texte] of Object.entries(KLASSEN)) expect(texte.length, k).toBeGreaterThan(10);
     expect(OFFEN).toBe("OFFEN");
     expect(Object.keys(KLASSEN)).not.toContain(OFFEN);
@@ -738,10 +743,10 @@ describe("LAUF 4 · comparateur · vergleicheTag", () => {
     return { gesten, banc, ecran };
   }
 
-  it("① la somme par classe est exacte et `offen` vaut A + B + C + I + M (ni PASS ni OFFEN)", () => {
+  it("① la somme par classe est exacte et `offen` vaut A + B + C + K + I + M (ni PASS ni OFFEN)", () => {
     const { gesten, banc, ecran } = jour();
     const v = vergleicheTag({ tag: TAG, gesten, banc, ecran, orakel: null });
-    expect(v.summe).toEqual({ PASS: 2, A: 1, B: 1, C: 1, I: 1, M: 1, OFFEN: 3 });
+    expect(v.summe).toEqual({ PASS: 2, A: 1, B: 1, C: 1, K: 0, I: 1, M: 1, OFFEN: 3 });
     // L'ENSEMBLE des états attendus, écrit UNE fois, et tous les comptes en
     // découlent : un ensemble ne périme que quand la chose change, là où un
     // littéral « 5 » périme dès que la fixture grandit, et il NOMME ce qui a
@@ -764,13 +769,13 @@ describe("LAUF 4 · comparateur · vergleicheTag", () => {
     const banc = new Map([[gid(1), bancOk(1)], [gid(2), bancOk(2)]]);
     const ecran = new Map([[gid(1), ecranOk(1)]]);
     const v = vergleicheTag({ tag: TAG, gesten, banc, ecran, orakel: null });
-    expect(v.summe).toEqual({ PASS: 1, A: 0, B: 0, C: 0, I: 0, M: 0, OFFEN: 2 });
+    expect(v.summe).toEqual({ PASS: 1, A: 0, B: 0, C: 0, K: 0, I: 0, M: 0, OFFEN: 2 });
     // `offen` se DÉDUIT de la somme déjà comparée ci-dessus : le littéral était
     // en double, et deux littéraux pour une seule vérité en périment deux.
     expect(v.offen).toBe(v.summe.A + v.summe.B + v.summe.C + v.summe.I + v.summe.M);
     expect(v.ohneGeste).toEqual([]);
     const vide = vergleicheTag({ tag: TAG, gesten: [], banc: new Map(), ecran: new Map(), orakel: null });
-    expect(vide.summe).toEqual({ PASS: 0, A: 0, B: 0, C: 0, I: 0, M: 0, OFFEN: 0 });
+    expect(vide.summe).toEqual({ PASS: 0, A: 0, B: 0, C: 0, K: 0, I: 0, M: 0, OFFEN: 0 });
     expect(vide.gesten).toEqual([]);
   });
 
@@ -942,7 +947,7 @@ describe("LAUF 4 · comparateur · la ligne de commande", () => {
     expect(readdirSync(s.aus)).toEqual([`VERGLEICH-${TAG}.json`]);
     const v = lies(s.vergleich);
     expect(v.tag).toBe(TAG);
-    expect(v.summe).toEqual({ PASS: 3, A: 0, B: 0, C: 0, I: 0, M: 0, OFFEN: 0 });
+    expect(v.summe).toEqual({ PASS: 3, A: 0, B: 0, C: 0, K: 0, I: 0, M: 0, OFFEN: 0 });
     expect(v.offen).toBe(v.summe.A + v.summe.B + v.summe.C + v.summe.I + v.summe.M);
     expect(v.gesten.map((z) => z.stand)).toEqual(["PASS", "PASS", "PASS"]);
     expect(v.gesten.map((z) => z.id)).toEqual([ID, ID_R, ID_L]);
@@ -961,7 +966,7 @@ describe("LAUF 4 · comparateur · la ligne de commande", () => {
     expect(r.stdout).toContain("A 1");
     expect(r.stdout).toContain(`  A  ${ID} : `);
     const v = lies(s.vergleich);
-    expect(v.summe).toEqual({ PASS: 2, A: 1, B: 0, C: 0, I: 0, M: 0, OFFEN: 0 });
+    expect(v.summe).toEqual({ PASS: 2, A: 1, B: 0, C: 0, K: 0, I: 0, M: 0, OFFEN: 0 });
     expect(v.offen).toBe(v.summe.A + v.summe.B + v.summe.C + v.summe.I + v.summe.M);
     expect(v.gesten.find((z) => z.id === ID)).toMatchObject({ klasse: "A", stand: "A" });
   });
@@ -1105,7 +1110,7 @@ describe("LAUF 4 · comparateur · les fichiers de preuve absents", () => {
     const { v } = vergleichLaufen({ ...s.optionen, ecran: join(s.wurzel, "pas-d-ecran.jsonl") });
     expect(v.quellen.ecran).toBeNull();
     expect(v.quellen.banc).toMatch(/BEWEIS-BANC-2026-11-26\.jsonl$/);
-    expect(v.summe).toEqual({ PASS: 0, A: 0, B: 0, C: 0, I: 0, M: 0, OFFEN: 3 });
+    expect(v.summe).toEqual({ PASS: 0, A: 0, B: 0, C: 0, K: 0, I: 0, M: 0, OFFEN: 3 });
     expect(v.gesten.every((z) => z.fehlt === "ecran")).toBe(true);
     // Témoin contraire : avec le fichier d'écran, les MÊMES gestes passent au
     // vert, et on dit lesquels : un compte « 3 » ne dirait pas si c'est bien
@@ -1328,5 +1333,94 @@ describe("LAUF 4 · comparateur · une valeur fuerEcran et la colonne écran", (
     const z = vergleicheGeste(geste(), banc, ecran, null);
     expect(z.klasse).toBe("A");
     expect(z.motif).toMatch(/le banc juge le geste FAIL/);
+  });
+});
+
+// ------------------------------------------------------------
+//  LA CLASSE K · « LE CONTRÔLE SEUL » (14.10.2026, ordre de la coordination)
+// ------------------------------------------------------------
+//  Décision du POSEUR sur ma ligne BLOQUÉ : l'énoncé de la porte 1 NE CHANGE
+//  PAS, et ce sont les gestes qui sortent. Mesure qui l'a motivée : 641 des
+//  2 579 classe A de ma passe sont des gestes dont l'ISSUE et les VALEURS sont
+//  conformes à l'oracle, et que SEUL un contrôle du Gate Sweep fait basculer.
+//
+//  POURQUOI CE N'EST PAS UN ADOUCISSEMENT. Un geste K reste un TRAVAIL : un
+//  contrôle qui tombe sur des valeurs justes est soit un défaut du contrôle,
+//  soit un défaut que l'oracle ne voit pas. C'est M4 qui tranche, pas ce
+//  fichier et pas moi. K se publie À CÔTÉ de A, jamais fondue dans un total,
+//  et chaque geste garde le NOM du contrôle qui l'a fait basculer — sans quoi
+//  on remplacerait un fourre-tout par un autre.
+//
+//  LE PARTAGE, et il se lit sur la ligne du banc elle-même :
+//    · l'issue diverge de l'oracle            → A (la logique)
+//    · l'issue est un refus au MAUVAIS motif  → A (la logique)
+//    · une RELECTURE de valeur échoue         → A (la logique)
+//    · issue et valeurs justes, un contrôle tombe → K
+describe("LAUF 4 · comparateur · la classe K, le contrôle seul", () => {
+  const geste = { id: "k1", tor: "x.y", erwartet: { ergebnis: "ok" } };
+  const banc = (extra) => ({ verdict: "FAIL", ergebnis: { erwartet: "ok", erhalten: "ok" },
+    werte: [], kontrollen: [], ...extra });
+
+  it("① issue et valeurs justes, un contrôle tombe : K, et le contrôle est NOMMÉ", () => {
+    const v = vergleicheGeste(geste, banc({ motif: "contrôle en échec",
+      kontrollen: [{ kontrolle: "DOUBLE CLICK", verdict: "FAIL", motif: "deux appels en vol" },
+        { kontrolle: "AUDIT", verdict: "PASS" }] }), null, {});
+    expect(v.klasse).toBe("K");
+    expect(v.stand).toBe("K");
+    expect(v.kontrollen).toEqual(["DOUBLE CLICK"]);
+    expect(v.motif).toMatch(/DOUBLE CLICK/);
+  });
+
+  it("② l'issue qui DIVERGE reste A, même avec un contrôle en échec", () => {
+    const v = vergleicheGeste(geste, banc({ ergebnis: { erwartet: "ok", erhalten: "refus" },
+      kontrollen: [{ kontrolle: "AUDIT", verdict: "FAIL" }] }), null, {});
+    expect(v.klasse).toBe("A");
+  });
+
+  it("③ un refus au MAUVAIS motif reste A", () => {
+    const v = vergleicheGeste(geste, banc({ ergebnis: { erwartet: "refus", erhalten: "refus" },
+      motif: "refus attendu pour « Grund ist Pflicht », obtenu « Rolle fehlt »",
+      kontrollen: [{ kontrolle: "AUDIT", verdict: "FAIL" }] }), null, {});
+    expect(v.klasse).toBe("A");
+  });
+
+  it("④ une RELECTURE en échec reste A : c'est une valeur, pas un contrôle", () => {
+    const v = vergleicheGeste(geste, banc({ motif: "relecture en échec : fuel (aucune ligne « offen »)",
+      kontrollen: [{ kontrolle: "AUDIT", verdict: "FAIL" }] }), null, {});
+    expect(v.klasse).toBe("A");
+  });
+
+  it("⑤ un FAIL sans AUCUN contrôle en échec reste A : K ne ramasse pas les restes", () => {
+    const v = vergleicheGeste(geste, banc({ motif: "sans motif", kontrollen: [] }), null, {});
+    expect(v.klasse).toBe("A");
+  });
+
+  it("⑥ K est une classe à part entière, déclarée dans la table", () => {
+    expect(KLASSEN.K).toBeTruthy();
+    expect(KLASSEN.K).toMatch(/contrôle/i);
+  });
+});
+
+describe("LAUF 4 · comparateur · K se publie À CÔTÉ de A, jamais fondue", () => {
+  it("⑦ chaque jour publie K, même à zéro, et K compte dans ce qui reste à faire", () => {
+    // Un jour sans aucun K doit quand même PORTER la clef : une classe qui
+    // n'apparaît que non nulle se lit « absente » le jour où elle vaut zéro.
+    // `banc` et `ecran` sont des MAP par identifiant (ce que `liesJsonl` rend),
+    // pas des tableaux : ma première écriture de ce témoin les passait en
+    // tableaux et c'est lui qui était faux, pas le comparateur.
+    const v = vergleicheTag({ tag: "2026-11-26", gesten: [], banc: new Map(), ecran: new Map(), orakel: null });
+    expect(Object.keys(v.summe)).toEqual(["PASS", "A", "B", "C", "K", "I", "M", "OFFEN"]);
+    expect(v.summe.K).toBe(0);
+
+    // Et un K compte dans `offen` : le sortir de A ne l'absout pas.
+    const g = { id: "k-offen", tag: "2026-11-26", uhr: "2026-11-26T09:00", tor: "x.y",
+      erwartet: { ergebnis: "ok" } };
+    const b = { id: "k-offen", verdict: "FAIL", ergebnis: { erwartet: "ok", erhalten: "ok" },
+      motif: "contrôle", werte: [], kontrollen: [{ kontrolle: "AUDIT", verdict: "FAIL" }] };
+    const w = vergleicheTag({ tag: "2026-11-26", gesten: [g],
+      banc: new Map([[b.id, b]]), ecran: new Map(), orakel: null });
+    expect(w.summe.K).toBe(1);
+    expect(w.summe.A).toBe(0);
+    expect(w.offen).toBe(1);
   });
 });

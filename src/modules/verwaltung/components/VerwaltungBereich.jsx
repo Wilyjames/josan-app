@@ -765,7 +765,7 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
             <th>{tt("Pflicht (sperrt alles)")}</th><th className="no-print" />
           </tr></thead><tbody>
             {vw.dokumentTypen.map((t) => (
-              <tr key={t.id}>
+              <tr key={t.id} data-verwaltung-key={t.id}>
                 <td className="b" data-lbl={tt("Dokumenttyp")}>{istMedizinisch(t.kategorie) ? "🔒 " : "📄 "}{t.name}
                   {/* 11.09.2026 — LE TYPE DIT POUR QUELLES FONCTIONS IL VAUT.
                       Sans cette ligne, treize Prüfungsscheine se ressemblent au
@@ -803,13 +803,13 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
                   <button className={"btn-ghost sm no-print" + (pflichtFuerAlle(t) ? " fp-typ-on" : "")}
                     aria-pressed={!!pflichtFuerAlle(t)}
                     title={pflichtFuerAlle(t) ? tt("Pflicht — Klick hebt auf") : tt("Klick macht dieses Dokument zur Pflicht")}
-                    onClick={() => pflichtUmschalten(t)}>{pflichtFuerAlle(t) ? "⚠ " + tt("Pflicht") : "·"}</button>
+                    onClick={() => pflichtUmschalten(t)} data-anker="verwaltung.verwaltung.dokument-typ-pflicht-umschalten">{pflichtFuerAlle(t) ? "⚠ " + tt("Pflicht") : "·"}</button>
                   <span className="print-only">{pflichtFuerAlle(t) ? "⚠" : ""}</span>
                 </td>
                 <td className="no-print" style={{ whiteSpace: "nowrap" }}>
                   <button className="linkbtn" onClick={() => setForm({ ...t, pflicht: pflichtFuerAlle(t),
                     warnungTage: warnungTageText(t.warnungTage) })}>✎</button>
-                  <button className="linkbtn del" title={tt("Dokumenttyp löschen")} onClick={() => loeschen(t)}>🗑</button>
+                  <button className="linkbtn del" title={tt("Dokumenttyp löschen")} onClick={() => loeschen(t)} data-anker="verwaltung.verwaltung.dokument-typ-loeschen">🗑</button>
                 </td>
               </tr>))}
             {!vw.dokumentTypen.length && <tr><td colSpan={5} className="fns">{tt("Noch kein Dokumenttyp — mit ＋ Typ anlegen.")}</td></tr>}
@@ -1255,7 +1255,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
               <span data-anker="verwaltung.dokument.status"><StatusChip status={d.status} tage={d.tage} /></span>
               <span className="grow" />
               {!istMedizinisch(d.kategorie) && <button className="linkbtn no-print" onClick={() => setForm({ ...d })}>✎</button>}
-              <button className="linkbtn no-print" onClick={() => loeschen(d.id)}>🗑</button>
+              <button className="linkbtn no-print" onClick={() => loeschen(d.id)} data-anker="verwaltung.verwaltung.dokument-loeschen" data-verwaltung-key={d.id}>🗑</button>
             </div>
             <div className="kf-item-z">
               <span>📅 {tt("ausgestellt")}: {tag(d.ausgestelltAm)}</span>
@@ -2210,7 +2210,7 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
                   <td className="r b tnum" data-lbl={tt("Betrag")}>{euro(p.betrag)}</td>
                   <td className="no-print"><span className="kos-tab-akt">
                     <button className="linkbtn" title={tt("Bearbeiten")} onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button>
-                    <button className="linkbtn" title={tt("Entfernen")} onClick={() => loeschen(p.id)}>🗑</button>
+                    <button className="linkbtn" title={tt("Entfernen")} onClick={() => loeschen(p.id)} data-anker="verwaltung.verwaltung.kosten-loeschen" data-verwaltung-key={p.id}>🗑</button>
                   </span></td>
                 </tr>
               ))}
@@ -2609,12 +2609,12 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
                   const m = a.mindest == null || a.mindest === "" ? null : +a.mindest;
                   const unter = m != null && (+a.bestand || 0) < m;
                   return (
-                    <tr key={a.id}>
+                    <tr key={a.id} data-verwaltung-key={a.id}>
                       <td className="b" data-lbl={tt("Artikel")}>🦺 {a.name}{unter && <span className="kf-chip orange" style={{ marginLeft: 6 }}>{tt("nachbestellen")}</span>}</td>
                       <td className="fns" data-lbl={tt("Größe")}>{a.groesse || "—"}</td>
                       <td data-lbl={tt("Bestand")} className={"r mono b " + (unter ? "rot" : "")}>{a.bestand} {a.einheit}</td>
                       <td className="r mono" data-lbl={tt("Mindest")}>{a.mindest ?? "—"}</td>
-                      <td className="no-print"><button className="linkbtn" onClick={() => setArtForm({ ...a, bestand: a.bestand, mindest: a.mindest ?? "" })}>✎</button> <button className="linkbtn" onClick={() => artLoeschen(a.id)}>🗑</button></td>
+                      <td className="no-print"><button className="linkbtn" onClick={() => setArtForm({ ...a, bestand: a.bestand, mindest: a.mindest ?? "" })}>✎</button> <button className="linkbtn" onClick={() => artLoeschen(a.id)} data-anker="verwaltung.verwaltung.psa-artikel-loeschen">🗑</button></td>
                     </tr>
                   );
                 })}
@@ -2689,7 +2689,7 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
                   const st = psaStatusInfo(b.status);
                   const name = b.artikelName || (artById.get(b.artikelId) || {}).name || "—";
                   return (
-                    <tr key={b.id}>
+                    <tr key={b.id} data-verwaltung-key={b.id}>
                       <td className="b" data-lbl={tt("Artikel")}>🛒 {name}</td>
                       <td className="r mono" data-lbl={tt("Menge")}>{b.menge}</td>
                       <td data-lbl={tt("Lieferant")}>{b.lieferant || "—"}</td>
@@ -2697,7 +2697,7 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
                       <td className="r b tnum" data-lbl={tt("Betrag")}>{euro(b.betrag)}</td>
                       <td data-lbl={tt("Status")}><span className={"kf-chip " + st.farbe}>{tt(st.label)}</span></td>
                       <td className="no-print">
-                        {b.status !== "geliefert" && <button className="btn-ghost sm" onClick={() => bestLiefern(b)}>📦 {tt("geliefert")}</button>}
+                        {b.status !== "geliefert" && <button className="btn-ghost sm" onClick={() => bestLiefern(b)} data-anker="verwaltung.verwaltung.psa-bestellung-liefern">📦 {tt("geliefert")}</button>}
                         {b.status !== "geliefert" && <button className="linkbtn" onClick={() => setBestForm({ ...b, betrag: b.betrag })}>✎</button>}
                         {/* 04.09.2026, ronde 7 — « geliefert » n'était plus qu'un
                             texte : le seul recours contre une case cochée par
@@ -2716,7 +2716,7 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
                             toast={toast}
                             onGrund={(g) => vw.psaLieferungStornieren({ id: b.id, grund: g, akteur, drole: rolle })} />
                         )}{" "}
-                        <button className="linkbtn" onClick={() => bestLoeschen(b.id)}>🗑</button>
+                        <button className="linkbtn" onClick={() => bestLoeschen(b.id)} data-anker="verwaltung.verwaltung.psa-bestellung-loeschen">🗑</button>
                       </td>
                     </tr>
                   );

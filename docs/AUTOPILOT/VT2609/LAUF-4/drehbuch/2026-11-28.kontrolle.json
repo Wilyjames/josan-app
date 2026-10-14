@@ -16392,7 +16392,7 @@
    "tor": "projekteRepository.varianteSpeichern",
    "torOrt": "src/modules/projekte/repository.js:315",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "felder": {
      "option": "plan",
      "grund": "",
@@ -16477,6 +16477,9 @@
    },
    "funktion": [
     "U|machbarkeit|mb-r3"
+   ],
+   "nach": [
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
    ]
   },
   {
@@ -16492,7 +16495,7 @@
    "tor": "projekteRepository.varianteAnnehmen",
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "felder": {
      "bedingungen": [
@@ -16556,6 +16559,7 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle",
     "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
@@ -16572,7 +16576,7 @@
    "tor": "projekteRepository.varianteAnnehmen",
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "felder": {
      "bedingungen": [
@@ -16717,6 +16721,7 @@
    ],
    "nach": [
     "2026-11-28|gf|ohne-g0|projekteRepository.varianteAnnehmen#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle",
     "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
@@ -16733,7 +16738,7 @@
    "tor": "projekteRepository.varianteAnnehmen",
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "felder": {
      "bedingungen": [
@@ -16808,6 +16813,7 @@
    ],
    "nach": [
     "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle",
     "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
@@ -16824,7 +16830,7 @@
    "tor": "projekteRepository.varianteAnnehmen",
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "felder": {
      "bedingungen": [
@@ -16916,6 +16922,7 @@
    ],
    "nach": [
     "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle",
     "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
@@ -16932,7 +16939,7 @@
    "tor": "projekteRepository.varianteSpeichern",
    "torOrt": "src/modules/projekte/repository.js:315",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "felder": {
      "option": "plan",
      "grund": "LAUF 4, essai : Auftrag Karlsruhe, plan tel qu'il est",
@@ -17091,7 +17098,8 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
-    "2026-11-28|projektmanager|ohne-g0|projekteRepository.varianteSpeichern#kontrolle"
+    "2026-11-28|projektmanager|ohne-g0|projekteRepository.varianteSpeichern#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
    ]
   },
   {
@@ -17107,7 +17115,7 @@
    "tor": "projekteRepository.varianteSpeichern",
    "torOrt": "src/modules/projekte/repository.js:315",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "felder": {
      "option": "plan",
      "grund": "LAUF 4, essai : Auftrag Karlsruhe, plan tel qu'il est",
@@ -17203,7 +17211,8 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
-    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
    ]
   },
   {
@@ -17219,7 +17228,7 @@
    "tor": "projekteRepository.varianteSpeichern",
    "torOrt": "src/modules/projekte/repository.js:315",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "felder": {
      "option": "B",
      "grund": "second onglet : option B",
@@ -17329,7 +17338,8 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
-    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
+    "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
    ]
   },
   {
@@ -26429,7 +26439,7 @@
    "tor": "projekteRepository.aendern",
    "torOrt": "src/modules/projekte/repository.js:225",
    "eingabe": {
-    "id": "<id du projet VT2609-B03 Karlsruhe>",
+    "id": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "patch": {
      "budget": {
       "gesamt": 36000
@@ -26497,7 +26507,8 @@
     "BE|projektmanager|pm-projekt-bearbeiten"
    ],
    "nach": [
-    "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle"
+    "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
    ]
   },
   {
@@ -26764,7 +26775,7 @@
    "tor": "projekteRepository.nachtragErfassen",
    "torOrt": "src/modules/projekte/repository.js:440",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "ref": null,
     "typ": "frei",
     "betreff": "Stunden über Soll + zusätzliches Fahrzeug",
@@ -26836,7 +26847,8 @@
     "BE|teamleiter|teamleiter-nachtrag-einreichen"
    ],
    "nach": [
-    "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle"
+    "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
    ]
   },
   {
@@ -26852,7 +26864,7 @@
    "tor": "projekteRepository.nachtragStatus",
    "torOrt": "src/modules/projekte/repository.js:485",
    "eingabe": {
-    "id": "<id du Nachtrag N-001 de VT2609-B03>",
+    "id": "<id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
     "status": "eingereicht",
     "akteur": "Ruben Alt",
     "notiz": "LAUF 4, essai : zur Freigabe an die GF",
@@ -26924,7 +26936,8 @@
     "BE|teamleiter|teamleiter-nachtrag-einreichen"
    ],
    "nach": [
-    "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle"
+    "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle",
+    "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle"
    ]
   },
   {
@@ -26940,7 +26953,7 @@
    "tor": "projekteRepository.varianteAnnehmen",
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "felder": {
      "bedingungen": [
@@ -27015,6 +27028,7 @@
    ],
    "nach": [
     "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle",
     "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
@@ -27031,7 +27045,7 @@
    "tor": "projekteRepository.varianteSpeichern",
    "torOrt": "src/modules/projekte/repository.js:315",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "felder": {
      "option": "plan",
      "grund": "LAUF 4, essai : Auftrag Karlsruhe, plan tel qu'il est",
@@ -27127,7 +27141,8 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
-    "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle"
+    "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
    ]
   },
   {
@@ -27143,7 +27158,7 @@
    "tor": "projekteRepository.varianteVerwerfen",
    "torOrt": "src/modules/projekte/repository.js:386",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "LAUF 4, essai : Option nicht mehr nötig",
     "akteur": "Ruben Alt",
@@ -27212,6 +27227,7 @@
    ],
    "nach": [
     "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle",
     "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
@@ -33098,10 +33114,10 @@
    "text": "Sabine Krug : une retenue proposée (vorgeschlagen passe à abgelehnt) avec abgelehntGrund : la dette reste ouverte, rien n'est écrit au compte (kraftstoffRepository.lohnabzugAblehnen), passage du geste",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge » ; ancre non trouvée dans le code : « lohn-abzuege-kraftstoff-decide » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:593 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -37648,7 +37664,7 @@
    "tor": "projekteRepository.varianteVerwerfen",
    "torOrt": "src/modules/projekte/repository.js:386",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "",
     "akteur": "Ruben Alt",
@@ -37714,6 +37730,7 @@
     "U|machbarkeit|mb-r3"
    ],
    "nach": [
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle",
     "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
@@ -37730,7 +37747,7 @@
    "tor": "projekteRepository.varianteVerwerfen",
    "torOrt": "src/modules/projekte/repository.js:386",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "LAUF 4, essai : Option nicht mehr nötig",
     "akteur": "Ruben Alt",
@@ -37883,7 +37900,8 @@
    ],
    "nach": [
     "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle",
-    "2026-11-28|projektmanager|ohne-grund|projekteRepository.varianteVerwerfen#kontrolle"
+    "2026-11-28|projektmanager|ohne-grund|projekteRepository.varianteVerwerfen#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
    ]
   },
   {
@@ -37899,7 +37917,7 @@
    "tor": "projekteRepository.varianteVerwerfen",
    "torOrt": "src/modules/projekte/repository.js:386",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "LAUF 4, essai : Option nicht mehr nötig",
     "akteur": "Qualitätsmanagement",
@@ -37968,6 +37986,7 @@
    ],
    "nach": [
     "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle",
     "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
@@ -37984,7 +38003,7 @@
    "tor": "projekteRepository.varianteVerwerfen",
    "torOrt": "src/modules/projekte/repository.js:386",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "second onglet, même rejet",
     "akteur": "Bettina Rau",
@@ -38067,6 +38086,7 @@
    ],
    "nach": [
     "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle",
     "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },
@@ -43365,10 +43385,10 @@
    "text": "RÜCKWEG (R0) de kraftstoffRepository.lohnabzugAblehnen : R0 : lohnabzugVorschlagen pose la proposition, la porte la ferme ; l'écran Abzüge relit la ligne « Abgelehnt » et le saldo du Mitarbeiter reste négatif",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge » ; ancre non trouvée dans le code : « lohn-abzuege-kraftstoff-decide » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral dans l'expression de ces deux attributs, prop anker rendu dans le même fichier, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre vient d'une table gelée dans un autre fichier que son rendu, ce que ce relevé ne lit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:593 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -44550,7 +44570,7 @@
    "tor": "projekteRepository.varianteVerwerfen",
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
-    "projektId": "<id du projet VT2609-B03 Karlsruhe>",
+    "projektId": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "varianteId": "<id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>",
     "grund": "LAUF 4, essai : acceptation retirée",
     "akteur": "Bettina Rau",
@@ -44607,6 +44627,7 @@
    ],
    "nach": [
     "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle",
+    "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle",
     "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle"
    ]
   },

@@ -394,10 +394,10 @@ function Nachrichten({ t, wer, onSend }) {
         </div>
       ))}
       <div className="td-msg-in no-print">
-        <input className="inp" placeholder={tt("Nachricht an den/die Auftraggeber:in …")}
+        <input className="inp" data-anker="todo.koordination.todo-nachricht" data-koordination-key={t.id} placeholder={tt("Nachricht an den/die Auftraggeber:in …")}
           value={text} onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") send(); }} />
-        <button className="btn-ghost sm" onClick={send}>{tt("Senden")}</button>
+        <button className="btn-ghost sm" onClick={send} data-anker="todo.koordination.todo-nachricht-senden" data-koordination-key={t.id}>{tt("Senden")}</button>
       </div>
     </div>
   );
@@ -587,8 +587,8 @@ export function AufgabeKarte({ t, td, wer, toast }) {
       {zugewiesen && t.organisationStatus !== "akzeptiert" && (t.status === "offen" || t.status === "in_arbeit") &&
         <div className="td-org no-print">
           <span className="fns">{t.organisationStatus === "vorgeschlagen" ? tt("Organisation aktualisieren") : tt("Organisation vorschlagen")}:</span>
-          <DatumFeld className="inp" value={orgDeadline} onChange={(e) => setOrgDeadline(e.target.value)} />
-          <button className="btn-ghost sm" onClick={() => wrap(
+          <DatumFeld className="inp" value={orgDeadline} onChange={(e) => setOrgDeadline(e.target.value)} data-anker="todo.koordination.todo-organisation-frist" data-koordination-key={t.id} />
+          <button className="btn-ghost sm" data-anker="todo.koordination.todo-organisation" data-koordination-key={t.id} onClick={() => wrap(
             () => td.todoOrganisation({ id: t.id, organisationDeadline: orgDeadline ? new Date(orgDeadline).toISOString() : null }),
             "Organisation vorgeschlagen — Auftraggeber:in benachrichtigt")}>
             📤 {tt("An Auftraggeber:in melden")}</button>
@@ -615,7 +615,7 @@ export function AufgabeKarte({ t, td, wer, toast }) {
             boîte de la maison ; sans un OUI, `td.todoLoeschen` n'est jamais
             appelé — et aucun toast ne ment sur une suppression. */}
         {t.quelle === "selbst" &&
-          <button className="linkbtn" onClick={() => aufgabeLoeschenMitFrage(t, (grund) => wrap(() => td.todoLoeschen(t.id, grund), "Aufgabe gelöscht"))}>🗑</button>}
+          <button className="linkbtn" data-anker="todo.koordination.todo-loeschen" data-koordination-key={t.id} onClick={() => aufgabeLoeschenMitFrage(t, (grund) => wrap(() => td.todoLoeschen(t.id, grund), "Aufgabe gelöscht"))}>🗑</button>}
       </div>
       {/* Le fil seul, pour qui n'ouvre pas le détail — jamais deux fois. */}
       {threadOpen && !detailOffen && <Nachrichten t={t} wer={wer.rolle} onSend={(a) => wrap(() => td.todoNachricht(a), "Nachricht gesendet")} />}

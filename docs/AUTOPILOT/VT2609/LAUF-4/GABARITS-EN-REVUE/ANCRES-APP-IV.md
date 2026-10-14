@@ -68,6 +68,81 @@ avait nommées : `ankerName="…"`, un PROP rendu en `data-anker` par le composa
 transmise à K7 avec les autres. Mon outil `_outils/ancre-existe.mjs` la connaît déjà (il lit `prop anker`
 et `prop ankerName`), ce qui ne le rend pas pour autant fiable — voir la réserve ci-dessous.
 
+## LES 109 CITATIONS VIVANTES, REDATÉES SUR LE SOCLE DU TRAIN 65 (14.10)
+
+J'avais écrit en tête de ce brief : « je n'ai pas redaté les 146 une par une, et je ne le présente pas comme fait ».
+C'est fait pour les **109 citations qui montraient encore un élément** — pas sur parole, et pas avec un troisième
+instrument bricolé : `_outils/demande-fausse.mjs` **compare DEUX ARBRES à la même ligne** (`271759dd9`, la tête où ce
+brief est daté, contre `201fc8557`, le socle du train 65) et ne rend un verdict que si c'est RECONNAISSABLEMENT le même
+élément — même balise, même squelette d'attributs une fois les prises retirées. Sinon il dit « à retrouver par son nom »
+et se tait.
+
+| Verdict | Citations |
+|---|---|
+| la demande tient | 98 |
+| **SERVIE DEPUIS** (l'ancre a été posée entre les deux arbres) | **2** |
+| **FAUSSE DÈS L'ORIGINE** (l'élément portait déjà une prise au `271759dd9`) | **1** |
+| à retrouver par son nom (l'élément a bougé) | 8 |
+
+**LES TROIS, VÉRIFIÉES À LA MAIN AVANT D'ÊTRE ÉCRITES** — parce que deux instruments à moi se sont déjà trompés sur
+cette question exacte :
+
+- `lohnRepository.vmaRegelSetzen` (`LohnBereich.jsx:2089`) : **SERVIE, ET LA PORTE EST ÉCRITE DEPUIS** (+5 gestes,
+  0 devenu fautif). Les cinq prises de la section VMA sont posées.
+- `lohnRepository.konfigSetzen` (`LohnBereich.jsx:1929`) : **SERVIE, ET LA PORTE RESTE FERMÉE.** L'ancre est là ; la
+  case INVERSE l'état et l'eingabe ne donne pas l'état de départ. Elle passe en (ii) — le registre dit la levée.
+- `dokumentAblage.korrigieren` (`LnwBearbeiten.jsx:186`) : **MA DEMANDE ÉTAIT FAUSSE.** L'élément portait déjà
+  `data-anker="lnw-bearbeiten.feld"` AVANT le train 62 — à la ligne 188, pas à la 186 que je citais, ce qui est
+  précisément pourquoi mon filtre des « 48 écartées » ne l'a pas vue : **il ne lisait que la ligne citée, jamais la
+  balise ouvrante entière.** Poser le nom que je proposais aurait fait le doublon que ma propre règle interdit. Ce
+  qu'il faut ici n'est PAS une ancre mais l'IDENTITÉ À CÔTÉ (`data-feld`), au schéma K16.
+
+**CE QUE CET INSTRUMENT NE DIT PAS, ET IL FAUT LE LIRE AVANT DE S'EN SERVIR.** Il répond à une question ÉTROITE —
+« cet élément-ci porte-t-il une prise ? » — et non à la question large « cette porte a-t-elle une ancre », qui est
+celle qui a fait échouer mes deux premiers outils. Il ne sait pas davantage distinguer une demande d'ANCRE d'une
+demande d'IDENTITÉ : c'est moi qui ai dû trancher les trois à la main, et pour `dokumentAblage.korrigieren` son verdict
+« fausse » était trop fort — la demande n'est pas annulée, elle change d'objet. **Et le résultat d'ensemble confirme la
+leçon que ce brief porte déjà : des trois portes dont l'ancre existe, UNE SEULE était écrivable.** « L'ancre existe »
+ne veut pas dire « la porte est libre ».
+
+## UNE PORTE SUR TROIS EST CITÉE SOUS PLUSIEURS FICHIERS — ET UN SEUL PORTE SON GESTE (14.10)
+
+La coordination m'a signalé qu'une citation ⚠ peut se tromper de **FICHIER**, pas seulement de ligne
+(`berichtLoeschen` est dans `GfCockpit.jsx:934`, pas `TeamleiterBereich.jsx:180`) et que c'était le
+troisième cas. **Je l'ai vérifié, c'est juste — puis je l'ai COMPTÉ, parce qu'un troisième cas nommé à
+la main ne dit pas l'étendue du défaut.** `_outils/porte-multi-fichier.mjs` :
+
+    portes citées : 133 · citées dans PLUSIEURS fichiers : 42
+    couples (porte, fichier) où le nom de la méthode n'est PAS écrit dans le fichier : 48
+
+**42 portes sur 133 — près d'UNE SUR TROIS.** Mon tableau étant rangé PAR FICHIER SOURCE, la même porte y
+réapparaît sous chaque fichier où mon relevé a cru la voir ; `koordinationRepository.berichtStatusSetzen`
+y figure sous CINQ fichiers, `berichtLoeschen` sous quatre. Un seul porte le geste. **Poser à partir des
+autres ferait exactement les doublons que la règle ④ interdit** — et le compteur ne le dirait pas, puisque
+poser une ancre ne rend aucun geste jouable.
+
+**CE QUE CE CHIFFRE N'EST PAS.** « Le nom de la méthode n'est pas écrit dans ce fichier » ne veut PAS dire
+« mauvais fichier » : K7 a prouvé que l'appelant peut être un **HOOK**, et le fichier du composant ne nomme
+alors pas la méthode — c'est son angle mort (a), celui-là même qui a fait échouer mon deuxième instrument,
+qui avait conclu « aucun appelant » pour `chatRepository.nachrichtZuruecknehmen` alors que l'appelant est
+`src/modules/chat/hooks.js:62`. Les 48 couples « muets » sont donc **À VÉRIFIER, pas à retirer**, et je n'en
+ai retiré aucun sur cette seule foi : les quatre lignes corrigées aujourd'hui l'ont été en ouvrant la source.
+
+**ET UN SECOND ARTEFACT DU MÊME INSTRUMENT, MESURÉ LE MÊME JOUR.** La fenêtre d'ancres m'a signalé que mes
+CINQ citations de `BueroTab.jsx` pointent toutes la ligne 478 — le champ `<input type="month">` du sélecteur
+de mois, qui n'est aucun des cinq gestes. C'est vrai, et ce n'est pas un cas isolé : compté sur tout le
+tableau, **20 couples (fichier, ligne) portent PLUSIEURS portes, pour 38 portes au total** — jusqu'à CINQ
+portes rabattues sur une seule ligne (`LohnBereich.jsx:2303`, `BueroTab.jsx:478`, `FgVorschlaege.jsx:406`,
+`FahrgemeinschaftBereich.jsx:282`). Quand mon relevé ne trouvait pas l'élément propre à une porte, il
+retombait sur la même ligne pour toutes les portes du fichier. **Ce ne sont donc pas cinq observations, c'est
+une seule ligne répétée cinq fois** — et la colonne « ce que la ligne porte » le dit mot pour mot, ce qui rend
+l'artefact lisible pour qui regarde deux lignes voisines.
+
+**LA CONSÉQUENCE POUR QUI POSE, ET ELLE EST SIMPLE :** la colonne « fichier » de ce tableau **se vérifie,
+elle ne se suit pas**. Avant de poser, ouvrir le fichier et s'assurer que c'est bien LUI qui rend le geste —
+le relevé qui a produit cette colonne est le même qui s'est trompé trois fois de fichier et une fois de rôle
+de ligne (`urlaubSpeichern`, un `<td>` d'affichage).
+
 ## LA RÈGLE DU NOM N'EST PAS LA MIENNE, C'EST CELLE DE K16
 
 `K16-ANKER-SCHEMA.md`, en une phrase : **L'ANCRE EST STABLE, L'IDENTITÉ EST À CÔTÉ.** L'ancre nomme un
@@ -220,13 +295,13 @@ J'ai REDATÉ chaque citation de mon registre en rouvrant le fichier à la ligne 
 
 | Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
 |---|---|---|---|---|
-| 134 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `verwaltungRepository.dokumentAnfordern` (4) | `verwaltung.verwaltung.dokument-anfordern` | `data-verwaltung-id` |
+| 134 ⚠ | **RIEN À POSER — L'ANCRE EXISTE (CET, 14.10)** : `verwaltung.dokument-anfordern`, `VerwaltungBereich.jsx:127`. Mon nom `verwaltung.verwaltung.dokument-anfordern` est RETIRÉ : l'existante l'emporte (décision ④), et un second nom serait le doublon que ma règle interdit. **MAIS LA PORTE N'EST PAS LIBRE POUR AUTANT** : ce bouton est répété une fois par motif et par pièce (l.296, 331, 1285) sans attribut désignant l'homme ni le type — ce qui manque est l'IDENTITÉ À CÔTÉ, pas l'ancre ; et `typId`/`dokumentId` restent des phrases de remplacement (K4). | `verwaltungRepository.dokumentAnfordern` (4) | — *(ancre existante : `verwaltung.dokument-anfordern`)* | `data-ma-id` + `data-typ-id` à côté de l'ancre |
 | 662 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `verwaltungRepository.dokumentTypLoeschen` (6) | `verwaltung.verwaltung.dokument-typ-loeschen` | `data-verwaltung-id` |
 | 767 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `verwaltungRepository.dokumentTypLoeschen` (6) | `verwaltung.verwaltung.dokument-typ-loeschen` | `data-verwaltung-id` |
 | 768 | `<tr key={t.id}>` | `verwaltungRepository.dokumentTypPflichtUmschalten` (6) | `verwaltung.verwaltung.dokument-typ-pflicht-umschalten` | `data-verwaltung-key={t.id} (la clef React de la ligne)` |
 | 1059 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `verwaltungRepository.dokumentLoeschen` (6) | `verwaltung.verwaltung.dokument-loeschen` | `data-verwaltung-id` |
-| 1504 | `<tr key={s.id}>` | `verwaltungRepository.schulungLoeschen` (7) | `verwaltung.verwaltung.schulung-loeschen` | `data-verwaltung-key={s.id} (la clef React de la ligne)` |
-| 1924 | `<td className="b" data-lbl={tt("Mitarbeiter")}>🏖 {m.name}</td>` | `verwaltungRepository.urlaubSpeichern` (4) | `verwaltung.verwaltung.urlaub-speichern` | `data-lbl (déjà posé)` |
+| 1504 | **SERVIE — ET LA PORTE EST ÉCRITE DEPUIS (CET, 14.10, +7 gestes, 0 devenu fautif)** : la rangée porte `data-anker="verwaltung.schulung" data-id={s.id}` et le 🗑 `data-anker="verwaltung.schulung-loeschen" data-id={s.id}` (l.1520). Mes DEUX manques relevés étaient comblés. Rien à poser. | `verwaltungRepository.schulungLoeschen` (7) | — *(ancre existante : `verwaltung.schulung-loeschen`)* | `data-id` *(déjà posé)* |
+| 1924 ⚠ | **MA CITATION EST FAUSSE, ET JE LA RETIRE (CET, 14.10)** : la ligne 1924 est un `<td className="b">🏖 {m.name}</td>` — une cellule d'AFFICHAGE, pas un geste. Poser une ancre de geste dessus l'aurait mise sur du texte. L'appel réel est `vw.urlaubSpeichern(maId, …)` à `VerwaltungBereich.jsx:1733` : **l'élément est à retrouver par son nom**, dans le formulaire qui appelle cette fonction. | `verwaltungRepository.urlaubSpeichern` (4) | `app.verwaltung.urlaub-speichern` | `data-verwaltung-id` |
 | 2198 | `<tr key={p.id}>` | `verwaltungRepository.kostenLoeschen` (6) | `verwaltung.verwaltung.kosten-loeschen` | `data-verwaltung-key={p.id} (la clef React de la ligne)` |
 | 2612 | `<tr key={a.id}>` | `verwaltungRepository.psaArtikelLoeschen` (7) | `verwaltung.verwaltung.psa-artikel-loeschen` | `data-verwaltung-key={a.id} (la clef React de la ligne)` |
 | 2692 | `<tr key={b.id}>` | `verwaltungRepository.psaBestellungLoeschen` (8) | `verwaltung.verwaltung.psa-bestellung-loeschen` | `data-verwaltung-key={b.id} (la clef React de la ligne)` |
@@ -236,7 +311,7 @@ J'ai REDATÉ chaque citation de mon registre en rouvrant le fichier à la ligne 
 
 | Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
 |---|---|---|---|---|
-| 180 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `koordinationRepository.berichtLoeschen` (6) | `koordination.koordination.bericht-loeschen` | `data-koordination-id` |
+| 180 ⚠ | **MAUVAIS FICHIER, PAS SEULEMENT MAUVAISE LIGNE (CET, 14.10)** : `berichtLoeschen` n'est pas dans `TeamleiterBereich.jsx` du tout — le 🗑 qui l'appelle est `GfCockpit.jsx:934`, et il a DÉJÀ sa ligne dans ce brief. Cette ligne-ci est donc un DOUBLON à ne pas poser. | `koordinationRepository.berichtLoeschen` (6) | — *(voir `GfCockpit.jsx:934`)* | — |
 | 286 | `<button className="btn-ghost sm no-print" onClick={() => setAlle((o) => !o)}>` | `koordinationRepository.berichtStatusSetzen` (6) | `koordination.koordination.bericht-status-setzen` | `data-koordination-id` |
 | 306 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `koordinationRepository.berichtAnlageNachreichen` (3) | `koordination.koordination.bericht-anlage-nachreichen` | `data-koordination-id` |
 | 307 | `<div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))}>` | `koordinationRepository.berichtStatusSetzen` (6) | `koordination.koordination.bericht-status-setzen` | `data-koordination-key={b.id} (la clef React de la ligne)` |
@@ -253,11 +328,11 @@ J'ai REDATÉ chaque citation de mon registre en rouvrant le fichier à la ligne 
 
 | Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
 |---|---|---|---|---|
-| 478 | `<input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />` | `bueroRepository.pruefungAufheben` (8) | `lohn.buero.pruefung-aufheben` | `data-buero-id` |
-| 478 | `<input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />` | `bueroRepository.bearbeiten` (7) | `lohn.buero.bearbeiten` | `data-buero-id` |
-| 478 | `<input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />` | `bueroRepository.loeschen` (6) | `lohn.buero.loeschen` | `data-buero-id` |
-| 478 | `<input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />` | `bueroRepository.pruefen` (5) | `lohn.buero.pruefen` | `data-buero-id` |
-| 478 | `<input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />` | `bueroRepository.wiederherstellen` (5) | `lohn.buero.wiederherstellen` | `data-buero-id` |
+| 478 ⚠ | **MA CITATION EST FAUSSE — ET LES CINQ POINTENT LA MÊME LIGNE (CET, 14.10)** : la ligne 478 est le champ `<input type="month">` du sélecteur de mois, qui n'est AUCUN des cinq gestes. Mon relevé a rabattu les cinq portes de ce fichier sur une seule ligne — c'est un artefact de l'instrument, pas cinq observations. **La fenêtre d'ancres a posé les cinq (`817854fc6`), qui n'est PAS encore au socle** : à redater par le NOM du geste au socle du train 67. | `bueroRepository.pruefungAufheben` (8) | `lohn.buero.pruefung-aufheben` | `data-buero-id` |
+| 478 ⚠ | **MA CITATION EST FAUSSE — ET LES CINQ POINTENT LA MÊME LIGNE (CET, 14.10)** : la ligne 478 est le champ `<input type="month">` du sélecteur de mois, qui n'est AUCUN des cinq gestes. Mon relevé a rabattu les cinq portes de ce fichier sur une seule ligne — c'est un artefact de l'instrument, pas cinq observations. **La fenêtre d'ancres a posé les cinq (`817854fc6`), qui n'est PAS encore au socle** : à redater par le NOM du geste au socle du train 67. | `bueroRepository.bearbeiten` (7) | `lohn.buero.bearbeiten` | `data-buero-id` |
+| 478 ⚠ | **MA CITATION EST FAUSSE — ET LES CINQ POINTENT LA MÊME LIGNE (CET, 14.10)** : la ligne 478 est le champ `<input type="month">` du sélecteur de mois, qui n'est AUCUN des cinq gestes. Mon relevé a rabattu les cinq portes de ce fichier sur une seule ligne — c'est un artefact de l'instrument, pas cinq observations. **La fenêtre d'ancres a posé les cinq (`817854fc6`), qui n'est PAS encore au socle** : à redater par le NOM du geste au socle du train 67. | `bueroRepository.loeschen` (6) | `lohn.buero.loeschen` | `data-buero-id` |
+| 478 ⚠ | **MA CITATION EST FAUSSE — ET LES CINQ POINTENT LA MÊME LIGNE (CET, 14.10)** : la ligne 478 est le champ `<input type="month">` du sélecteur de mois, qui n'est AUCUN des cinq gestes. Mon relevé a rabattu les cinq portes de ce fichier sur une seule ligne — c'est un artefact de l'instrument, pas cinq observations. **La fenêtre d'ancres a posé les cinq (`817854fc6`), qui n'est PAS encore au socle** : à redater par le NOM du geste au socle du train 67. | `bueroRepository.pruefen` (5) | `lohn.buero.pruefen` | `data-buero-id` |
+| 478 ⚠ | **MA CITATION EST FAUSSE — ET LES CINQ POINTENT LA MÊME LIGNE (CET, 14.10)** : la ligne 478 est le champ `<input type="month">` du sélecteur de mois, qui n'est AUCUN des cinq gestes. Mon relevé a rabattu les cinq portes de ce fichier sur une seule ligne — c'est un artefact de l'instrument, pas cinq observations. **La fenêtre d'ancres a posé les cinq (`817854fc6`), qui n'est PAS encore au socle** : à redater par le NOM du geste au socle du train 67. | `bueroRepository.wiederherstellen` (5) | `lohn.buero.wiederherstellen` | `data-buero-id` |
 | 601 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `bueroRepository.pruefungAufheben` (8) | `lohn.buero.pruefung-aufheben` | `data-buero-id` |
 | 601 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `bueroRepository.bearbeiten` (7) | `lohn.buero.bearbeiten` | `data-buero-id` |
 | 601 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `bueroRepository.loeschen` (6) | `lohn.buero.loeschen` | `data-buero-id` |

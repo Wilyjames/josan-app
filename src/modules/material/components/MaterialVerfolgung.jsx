@@ -1008,7 +1008,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               à deux portées, dont l'un est sans retour par la
                               Prüfung, ne se distinguaient que par l'endroit du
                               clic. */}
-                          <button className="btn-ghost sm" onClick={() => ausgabeStornieren(o)}>✕ {tt("Ganze Position stornieren")}</button>
+                          <button className="btn-ghost sm" onClick={() => ausgabeStornieren(o)} data-anker="material.material.ausgabe-stornieren" data-material-key={o.id}>✕ {tt("Ganze Position stornieren")}</button>
                           {/* n°143 : le transfert est ICI, avec un LIBELLÉ — troisième
                               option naturelle d'un matériel dehors, après « le faire
                               revenir » et « annuler la sortie ». Il n'existait que dans
@@ -1139,7 +1139,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           title={frei
                             ? tt("Die Freigabe war ein Irrtum — das Material bleibt dem Mitarbeiter zugeordnet")
                             : tt("Die Ablehnung war ein Irrtum — der Mitarbeiter wird entlastet")}
-                          onClick={() => neuEntscheiden(r, frei ? "abgelehnt" : "akzeptiert")}>
+                          onClick={() => neuEntscheiden(r, frei ? "abgelehnt" : "akzeptiert")} data-anker="material.material.rueckgabe-neu-entscheiden" data-material-key={r.id}>
                           ↩ {tt("Entscheidung ändern")}</button>
                       </div>}
                   </div>;
@@ -1207,7 +1207,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                   <thead><tr><th>{tt("Wann")}</th><th>{tt("Aktion")}</th><th>{tt("Material")}</th>
                     <th className="r">{tt("Menge")}</th><th>{tt("Baustelle")}</th><th>{tt("Empfänger")}</th><th>{tt("Zustand / Dokumentation")}</th><th/></tr></thead>
                   <tbody>{journal.map((b) => (
-                    <tr key={b.id} className={[b.storniert ? "storniert" : "", b.fehlgeschlagen ? "fehlgeschlagen" : ""].filter(Boolean).join(" ") || undefined}>
+                    <tr key={b.id} className={[b.storniert ? "storniert" : "", b.fehlgeschlagen ? "fehlgeschlagen" : ""].filter(Boolean).join(" ") || undefined} data-material-key={b.id}>
                       <td className="fns" data-l={tt("Wann")} style={{ whiteSpace: "nowrap" }}>{zeitLang(b.ts)}</td>
                       {/* 04.09.2026, constructeur B — les deux types NOMMÉS de
                           la perte portent leur nom dans la colonne Aktion :
@@ -1334,7 +1334,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         {uebergabeNochUnterwegs(b, bewegungen) &&
                           <button className="linkbtn no-print" title={wohinStrittig(b)
                             || tt("Ausgabe als fehlgeschlagen melden — das Material kehrt ins Lager zurück, die Buchung bleibt sichtbar und markiert")}
-                            onClick={async()=>{
+                            data-anker="material.material.fehlschlag-verbuchen" onClick={async()=>{
                               // Relu À LA SECONDE DU CLIC, pas au rendu : entre
                               // l'affichage de la liste et le geste, une remise
                               // au comptoir peut être passée.
@@ -1396,7 +1396,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             écriture comptable), donc le même rôle.
                             ============================================================ */}
                         {(admin || darfStorno) && b.typ === "ausgabe" && b.fehlgeschlagen && !b.storniert &&
-                          <button className="linkbtn no-print" title={tt("Der Fehlschlag war ein Irrtum — die Übergabe gilt wieder als unterwegs")}
+                          <button className="linkbtn no-print" data-anker="material.material.fehlschlag-aufheben" title={tt("Der Fehlschlag war ein Irrtum — die Übergabe gilt wieder als unterwegs")}
                             onClick={async()=>{
                               // n°314 / n°148 : la boîte NOMME l'objet qu'elle
                               // engage — même autorité que les deux boîtes
@@ -1482,20 +1482,20 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             ============================================================ */}
                         {darfIchSchreiben && !b.storniert && !b.fehlgeschlagen && b.einheitNr == null &&
                           <button className="linkbtn no-print" title={tt("Die gebuchte Menge war falsch — sie lässt sich korrigieren, die Buchung bleibt stehen")}
-                            onClick={()=>mengeKorrigieren(b)}>✎ {tt("Menge")}</button>}
+                            onClick={()=>mengeKorrigieren(b)} data-anker="material.material.bewegung-menge-korrigieren">✎ {tt("Menge")}</button>}
                         {darfIchSchreiben && b.typ === "ausgabe" && b.storniert &&
                           <button className="linkbtn no-print" title={tt("Der Storno war ein Irrtum — die Ausgabe gilt wieder")}
-                            onClick={()=>stornoAufheben(b)}>↺ {tt("Storno aufheben")}</button>}
+                            onClick={()=>stornoAufheben(b)} data-anker="material.material.storno-aufheben">↺ {tt("Storno aufheben")}</button>}
                         {darfIchSchreiben && b.typ === "ausgabe" && b.annahme && !b.storniert && <>
                           {b.annahme !== "voll" && <button className="linkbtn no-print"
                             title={tt("Die Antwort des Mitarbeiters war falsch erfasst — doch vollständig angenommen")}
-                            onClick={()=>annahmeKorrigieren(b, "voll")}>✎ {tt("Doch voll erhalten")}</button>}
+                            onClick={()=>annahmeKorrigieren(b, "voll")} data-anker="material.material.annahme-korrigieren" data-wert="voll">✎ {tt("Doch voll erhalten")}</button>}
                           {b.annahme !== "abgelehnt" && <button className="linkbtn no-print"
                             title={tt("Die Antwort des Mitarbeiters war falsch erfasst — doch abgelehnt")}
-                            onClick={()=>annahmeKorrigieren(b, "abgelehnt")}>✎ {tt("Doch abgelehnt")}</button>}
+                            onClick={()=>annahmeKorrigieren(b, "abgelehnt")} data-anker="material.material.annahme-korrigieren" data-wert="abgelehnt">✎ {tt("Doch abgelehnt")}</button>}
                           <button className="linkbtn no-print"
                             title={tt("Nur ein Teil wurde angenommen — die erhaltene Menge korrigieren")}
-                            onClick={()=>annahmeKorrigieren(b, "teilweise")}>✎ {tt("Teilannahme")}</button>
+                            onClick={()=>annahmeKorrigieren(b, "teilweise")} data-anker="material.material.annahme-korrigieren" data-wert="teilweise">✎ {tt("Teilannahme")}</button>
                         </>}
                         {darfIchSchreiben && b.typ === "ausgabe" && !b.storniert && !b.fehlgeschlagen && <>
                           <button className="linkbtn no-print" title={tt("Das Material ist verschwunden — Bestand abschreiben, der Mitarbeiter ist entlastet")}
@@ -1503,7 +1503,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           <button className="linkbtn no-print" title={tt("Das Material ist auf der Baustelle zerstört worden — Bestand abschreiben")}
                             onClick={()=>verlustMelden(b, "schaden")}>💥 {tt("Schaden")}</button>
                         </>}
-                        {(admin || darfStorno) && <>{" "}<button className="linkbtn del" onClick={()=>journalLoeschen(b)}>🗑</button></>}
+                        {(admin || darfStorno) && <>{" "}<button className="linkbtn del" onClick={()=>journalLoeschen(b)} data-anker="material.material.bewegung-loeschen">🗑</button></>}
                         </div></td>
                     </tr>))}</tbody>
                 </table></div>}

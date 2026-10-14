@@ -1,19 +1,19 @@
 {
   "herkunft": {
-    "kopf": "d105fba550d28f2475a3fcb8b85f630c49d6bb8a",
-    "kopfKurz": "d105fba55",
+    "kopf": "69d24d8b57fcd1fdae76700f3b43f6cde2e07e31",
+    "kopfKurz": "69d24d8b5",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
-    "richter": "vergleich.mjs:9f1a88784055",
-    "geschrieben": "2026-12-16T22:59:00.000Z"
+    "richter": "vergleich.mjs:db65399cc3df",
+    "geschrieben": "2026-10-14T09:45:35.176Z"
   },
   "tag": "2026-12-16",
-  "erzeugt": "2026-12-16T22:59:00.000Z",
+  "erzeugt": "2026-10-14T09:45:35.138Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-16.jsonl",
-    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
+    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-2026-12-16.jsonl",
     "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
   "klassen": {
@@ -21,6 +21,7 @@
     "A": "La logique : le banc diffère de l'oracle (moteur de l'app, ou monde qui ne porte pas ce que l'oracle croit)",
     "B": "L'affichage ou le chemin des tables : le banc égale l'oracle, l'écran lit autre chose",
     "C": "Le serveur : refusé au banc et accepté par la base, ou accepté au banc et refusé par la base",
+    "K": "Le contrôle seul : l'issue et les valeurs sont conformes à l'oracle, et SEUL un contrôle du Gate Sweep tombe",
     "I": "L'outil : la recette n'a pas pu lire, cause nommée",
     "M": "Le monde : il ne porte pas l'objet du geste"
   },
@@ -29,12 +30,16 @@
     "A": 27,
     "B": 0,
     "C": 0,
+    "K": 0,
     "I": 1,
     "M": 66,
     "OFFEN": 39
   },
   "offen": 94,
-  "ohneGeste": [],
+  "ohneGeste": [
+    "2026-12-16|master|datencenter-fiche|dcf-r1",
+    "2026-12-16|master|datencenter-nachweis-paket|dcnp-r2"
+  ],
   "gesten": [
     {
       "id": "2026-12-16|einsatzleiter|unbestaetigt|B08-KW01-2027#woche3",
