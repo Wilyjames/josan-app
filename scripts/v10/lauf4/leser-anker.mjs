@@ -43,6 +43,13 @@ import { kopfAufloesen } from "./ecran/schirmnamen.mjs";
 
 export const LOTS_K7 = Object.freeze(["woche3", "stoerung"]);
 export const TABELLE_DATEI = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "ANKER-LECTEUR-K7.json");
+
+/** Les fichiers d'un jeu de lots : la table est par LOT, l'instrument est commun. */
+export function dateienFuer(lots) {
+  const d = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4");
+  const nom = lots.join("+") === LOTS_K7.join("+") ? "K7" : lots.join("-").toUpperCase();
+  return { signe: join(d, `ANKER-LECTEUR-${nom}.json`), preuves: join(d, `ANKER-LECTEUR-${nom}-PREUVES.json`), tabelle: join(d, `ANKER-LECTEUR-${nom}-TABLE.json`) };
+}
 const INVENTAR = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "APP-STRUKTUR-LAUF-4.json");
 const FICHEN = join(RACINE, "src", "diagnose", "seiten-abdeckung.json");
 const LEGACY = "src/legacy/App.jsx";
@@ -309,14 +316,14 @@ export function dossier(lots = LOTS_K7) {
  * Une preuve qui ne se rejoue pas sort 1 : la table se périme toute seule
  * plutôt que de rester signée sur un arbre qui a bougé.
  */
-export function pruefeTabelle(entscheidungen, lots = LOTS_K7) {
+export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
   const d = dossier(lots);
   const fehler = [], abweichungen = [], zeilen = [];
   const noms = new Set(d.out.map((x) => x.nom));
   for (const n of Object.keys(entscheidungen)) if (!noms.has(n)) fehler.push(`décision sans nom dans le tas : ${n}`);
   for (const x of d.out) {
     const e = entscheidungen[x.nom];
-    if (!e) { fehler.push(`nom sans décision : ${x.nom}`); continue; }
+    if (!e) { if (!encours) fehler.push(`nom sans décision : ${x.nom}`); continue; }
     const zeile = { ...x, ...e };
     if (e.proposition === "resolu") {
       const preuves = [];
@@ -378,15 +385,18 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7) {
 }
 
 if (process.argv[1] && process.argv[1].endsWith("leser-anker.mjs")) {
+  const iL = process.argv.indexOf("--lots");
+  const LOTS = iL >= 0 && process.argv[iL + 1] ? process.argv[iL + 1].split(",") : LOTS_K7;
+  const DATEIEN = dateienFuer(LOTS);
   if (process.argv.includes("--pruefen") || process.argv.includes("--tabelle")) {
-    const signe = JSON.parse(readFileSync(TABELLE_DATEI, "utf8"));
-    const { zeilen, fehler, abweichungen, gesten, releve } = pruefeTabelle(signe.decisions || {});
+    const signe = JSON.parse(readFileSync(DATEIEN.signe, "utf8"));
+    const { zeilen, fehler, abweichungen, gesten, releve } = pruefeTabelle(signe.decisions || {}, LOTS, signe.encours === true);
     const par = {};
     for (const z of zeilen) par[z.proposition] = (par[z.proposition] || 0) + 1;
     const cit = {};
     for (const z of zeilen) cit[z.proposition] = (cit[z.proposition] || 0) + z.n;
     if (process.argv.includes("--tabelle")) {
-      const ziel = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "ANKER-LECTEUR-K7-TABLE.json");
+      const ziel = DATEIEN.tabelle;
       writeFileSync(ziel, `${JSON.stringify({ ...signe, erzeugtAm: new Date().toISOString(), gesten, releve,
         noms: zeilen.length, citations: zeilen.reduce((s, z) => s + z.n, 0), parProposition: par, citationsParProposition: cit,
         zeilen }, null, 1)}\n`);
@@ -397,13 +407,13 @@ if (process.argv[1] && process.argv[1].endsWith("leser-anker.mjs")) {
     console.log(`LAUF 4 · table du lecteur : ${zeilen.length} noms, ${zeilen.reduce((s, z) => s + z.n, 0)} citations ; ${JSON.stringify(par)} ; citations ${JSON.stringify(cit)} ; ${fehler.length} faute(s), ${abweichungen.length} dérive(s).`);
     process.exit(fehler.length ? 1 : 0);
   }
-  const d = dossier();
+  const d = dossier(LOTS);
   const total = d.out.reduce((s, x) => s + x.n, 0);
   if (process.argv.includes("--dossier")) {
-    const ziel = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "ANKER-LECTEUR-K7-PREUVES.json");
-    writeFileSync(ziel, `${JSON.stringify({ erzeugtAm: new Date().toISOString(), lots: LOTS_K7, gesten: d.gesten, releve: d.releve, noms: d.out.length, citations: total, dossier: d.out }, null, 1)}\n`);
+    const ziel = DATEIEN.preuves;
+    writeFileSync(ziel, `${JSON.stringify({ erzeugtAm: new Date().toISOString(), lots: LOTS, gesten: d.gesten, releve: d.releve, noms: d.out.length, citations: total, dossier: d.out }, null, 1)}\n`);
     console.log(`dossier écrit : ${ziel}`);
   }
-  console.log(`LAUF 4 · lecteur : ${d.gesten} gestes, relevé ${d.releve} ancres, ${d.out.length} noms non résolus, ${total} citations (lots ${LOTS_K7.join("+")}), ${d.fehler.length} faute(s) de schéma.`);
+  console.log(`LAUF 4 · lecteur : ${d.gesten} gestes, relevé ${d.releve} ancres, ${d.out.length} noms non résolus, ${total} citations (lots ${LOTS.join("+")}), ${d.fehler.length} faute(s) de schéma.`);
   process.exit(d.fehler.length ? 1 : 0);
 }
