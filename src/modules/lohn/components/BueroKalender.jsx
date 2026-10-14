@@ -56,7 +56,7 @@
 //  Le banc de cet écran les compte, zone par zone et geste par geste — sans
 //  lui, une ancre retirée par distraction ne se verrait nulle part.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -84,6 +84,13 @@ const TON = {
 export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
   geschlossen = false, darfBuchen = true, wer = "Lohnbüro", toast }) {
   const [maWahl, setMaWahl] = useState("");
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DU LOT « Monat
+  // uebernehmen ». Elle est frappée au premier appui et gardée tant que la
+  // reprise n'a pas abouti ; chaque journée écrite en dérive la sienne (voir
+  // `uebernehmen`). Un second appui, un F5 pendant l'écriture ou un rejeu de la
+  // file hors-ligne repart avec la MÊME clef de lot : la porte rend alors
+  // chaque journée déjà écrite, au lieu de doubler le mois.
+  const uebernahmeRufRef = useRef(null);
   // Les clics de la session : `{ [datum]: { art, halb, grund } }`. Une case
   // absente de cet objet vaut sa PROPOSITION — retirer une exception, c'est
   // retirer sa clé, et c'est l'annulation dans la session.
@@ -226,16 +233,29 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
       okLabel: tt("Monat übernehmen"),
     });
     if (!ja) return;
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI, ET POURQUOI
+    // ELLE PORTE LE JOUR. « Monat uebernehmen » est UN envoi qui ecrit N
+    // journees. Une seule clef pour tout le lot ferait passer les journees 2..N
+    // pour des doublons de la premiere : le mois entier tomberait a UNE ligne.
+    // Chaque journee recoit donc la clef du LOT plus son jour — stable au
+    // rejeu (meme lot, memes jours), distincte dans le lot. L'identite reste la
+    // part aleatoire ; le jour ne fait que distinguer les lignes d'UN envoi.
+    const lotRuf = uebernahmeRufRef.current
+      || (uebernahmeRufRef.current = "r-" + Math.random().toString(36).slice(2, 12)
+        + "-" + Date.now().toString(36));
     let ok = 0; const schlecht = []; const geschrieben = new Set();
     for (const e of neue) {
       try {
         await bueroRepository.eintragen({ maId: e.maId, datum: e.datum, von: e.von, bis: e.bis,
-          stunden: e.stunden, notiz: e.notiz, akteur: wer, quelle: e.quelle });
+          stunden: e.stunden, notiz: e.notiz, akteur: wer, quelle: e.quelle,
+          clientRequestId: `${lotRuf}-${e.maId}-${e.datum}` });
         ok++; geschrieben.add(e.datum);
       } catch (err) { schlecht.push(`${berlinDatum(e.datum)}: ${err.message}`); }
     }
     // CE QUI RESTE APRÈS LA REPRISE. La règle vit dans le module pur, avec
     // son motif et son banc — `klicksNachUebernahme` ; l'écran s'y range.
+    // La clef du lot retombe : la PROCHAINE reprise est un envoi neuf.
+    uebernahmeRufRef.current = null;
     setKlicks(klicksNachUebernahme(klicks, geschrieben));
     // Un échec partiel ne se tait jamais : il nomme le premier jour tombé et
     // combien d'autres ont suivi. Un « ✓ » sur une moitié de mois serait le

@@ -1226,6 +1226,15 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
 }
 
 function ZieleTab({ ko, toast, akteur = "teamleiter" }) {
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI, l'idiome
+  // que ce fichier tient deja pour les taches (l.934). Frappee au premier clic
+  // et gardee tant que l'envoi n'a pas reussi : un double clic, un F5 pendant
+  // l'envoi ou un rejeu de la file hors-ligne repart avec la MEME clef, et la
+  // porte rend l'objectif deja pose — au lieu d'en poser un second qui
+  // pesait deux fois dans le taux d'atteinte de la semaine.
+  const zielRufRef = useRef(null);
+  const zielRuf = () => (zielRufRef.current = zielRufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const [form, setForm] = useState(null);
   const heute = new Date().toISOString();
   const tagZiele = zieleDerPeriode(ko.ziele, "tag", heute);
@@ -1239,7 +1248,8 @@ function ZieleTab({ ko, toast, akteur = "teamleiter" }) {
       // de la Rückmeldung que l'Abteilung fera. `akteur` est le rôle de la
       // session (App.jsx passe `drole`), jamais une personne : une cloche se
       // poste à un métier, pas à un nom.
-      await ko.zielSpeichern({ ...form, titel: clean(form.titel), beschreibung: clean(form.beschreibung) || null, rolle: form.rolle || null, gesetztVon: akteur });
+      await ko.zielSpeichern({ ...form, titel: clean(form.titel), beschreibung: clean(form.beschreibung) || null, rolle: form.rolle || null, gesetztVon: akteur, clientRequestId: zielRuf() });
+      zielRufRef.current = null;
       toast && toast("✓ " + tt("Ziel gespeichert")); setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };

@@ -15432,7 +15432,15 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     return bedarfPrognose({baustelleTyp:titel,teamGroesse:team,tage},historie,{});};
   const[invForm,setInvForm]=useState(null); // null | {id?,name,kategorie,gruppe,einheit,bestand,mindest,preis,standort,notiz,lager,qrAnzahl}
   const[invLager,setInvLager]=useState("alle"); // filtre 2-Lager : alle | baustelle | buero
-  const invSpeichern=async()=>{try{await mat.inventarSpeichern(invForm);toast("✓ "+tt("Artikel gespeichert"));setInvForm(null);}catch(e){toast(tt(e.message),"err");}};
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
+  // premier clic, gardee tant que l'envoi n'a pas reussi : un double clic, un
+  // F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec la MEME
+  // clef, et la porte rend l'article deja pose. Dix pieces posees deux fois
+  // annoncaient un Bestand de 20 — et c'est sur l'inventaire qu'on decide
+  // d'acheter. Apres un succes la clef retombe.
+  const invRufRef=useRef(null);
+  const invRuf=()=>(invRufRef.current=invRufRef.current||("r-"+Math.random().toString(36).slice(2,12)+"-"+Date.now().toString(36)));
+  const invSpeichern=async()=>{try{await mat.inventarSpeichern({...invForm,clientRequestId:invRuf()});toast("✓ "+tt("Artikel gespeichert"));invRufRef.current=null;setInvForm(null);}catch(e){toast(tt(e.message),"err");}};
   // n°391 (29.08) — LA BOÎTE NOMME SA CIBLE ET CE QU'ELLE EMPORTE.
   // Elle ne disait que « Artikel wirklich aus dem Inventar entfernen? » dans
   // un tableau de 25 corbeilles identiques. La portée se calcule AVANT la

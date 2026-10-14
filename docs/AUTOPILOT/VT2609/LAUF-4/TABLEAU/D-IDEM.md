@@ -1,6 +1,24 @@
 MODÈLE EXIGÉ : claude-opus-5
 
+ADRESSE : `session_019VhQA8s5CXuwfRr4c2eGQN`
+
 # D-IDEM · LE PATRON D'IDEMPOTENCE · page d'état
+
+## LA DÉCISION DE WILFRID — TRANCHÉE, À NE PLUS REDISCUTER
+
+**Wilfrid, le 15.10.2026, mot pour mot** (relayé par COORD) :
+
+> « **Forme (a) : un `clientRequestId` par envoi, le second ignoré.**
+> Transmets-le à D-IDEM pour les 12 + 1 portes. »
+
+C'est donc la **forme (a)** pour les treize : un identifiant de demande par
+**ENVOI**, et le second envoi porteur du même identifiant est **IGNORÉ** — pas
+rejoué, pas refusé, aucune erreur rendue à l'appelant. Le premier envoi fait foi.
+
+*Note de datation, pour qu'aucune relecture ne trébuche* : les commentaires
+posés dans le code portent `14.10.2026`, qui est le jour de la POSE dans cette
+fenêtre ; la date ci-dessus est celle de la DÉCISION telle que COORD la relaie.
+Les deux sont justes et ne disent pas la même chose.
 
 Modèle vérifié par `get_session` au premier tour : `session_context.model` =
 `claude-opus-5`, `external_metadata.last_served_model` = `claude-opus-5`.
@@ -53,6 +71,17 @@ soit prévisible :
 +13 statistik/repository.js     ( 48)             +11 ln/managementRepository.js (100)
 ```
 
+### LES DEUX FAITS D'ÉTABLI DE COORD, PRIS EN COMPTE
+1. **`npm run build` avant la suite entière** : fait, code de sortie nu 0
+   (8,20 s, `dist/` + OCR + Service Worker `DfQ7AzS6`). Sans lui, trois essais
+   de `v10.oeil-sol-propre-port-libre.test.js` sont de faux rouges.
+2. **Le train tourne sous Windows** : relu pour cela. Rien de ce que D-IDEM a
+   posé ne dépend de la plate-forme — ni chemin de fichier, ni séparateur, ni
+   appel shell, ni horloge locale. Les clefs sont des chaînes opaques
+   (`Math.random` + suffixe), les gardes de simples `find` sur une table en
+   mémoire, et les treize bancs n'ouvrent aucun fichier. Un vert ici est un
+   vert là.
+
 ### CE QUE LA BRANCHE PORTE, ET RIEN D'AUTRE
 25 fichiers : les 10 sources de `src/modules`, les 13 bancs, leur socle commun
 `_didem-banc.js`, et cette page. **Aucun artefact fabriqué.** Jouer
@@ -97,6 +126,49 @@ La clef est frappée par l'**ÉMETTEUR**, à chaque envoi, et ne se dérive jama
 d'une horloge ni d'un contenu qui peut se répéter (garde ④). Aucun plafond n'a
 été relevé, aucun seuil déplacé : les gardes existantes (droit, mois clos,
 `freigabeSperre`, validateurs) sont intactes et passent toujours **avant**.
+
+### LES ÉMETTEURS SONT POSÉS — 10 FICHIERS SUR 11, LE JETON AYANT ÉTÉ ACCORDÉ
+
+La chaîne est donc fermée de bout en bout sur douze des treize portes : l'écran
+frappe la clef, la porte la relit. Idiome de la maison (`GfCockpit.jsx:336-342`)
+— frappée au premier clic, **gardée tant que l'envoi n'a pas réussi**, elle
+retombe après un succès ; un double clic, un F5 pendant l'envoi et un rejeu de
+la file hors-ligne repartent donc avec la MÊME clef.
+
+| écran émetteur | porte(s) | forme de la clef |
+|---|---|---|
+| `fuhrpark/…/FuhrparkBereich.jsx` | ① ⑨ | une par formulaire |
+| `statistik/…/StatistikBereich.jsx` | ⑤ | une par formulaire |
+| `verwaltung/…/VerwaltungBereich.jsx` | ⑥ ⑦ | formulaire + **une par Baustelle** (Verpflegung) + médical |
+| `koordination/…/TeamleiterBereich.jsx` | ③ | une par formulaire |
+| `todo/…/TodoEcke.jsx` | ② | **déjà posée depuis le 23.09** |
+| `notation/…/StellungnahmeBereich.jsx` | ⑪ | **une par (homme, motif)** |
+| `dateien/…/BaustellenPostfach.jsx` | ⑩ | **clef de lot + clef de case** |
+| `anschlaege/…/SchwarzesBrett.jsx` (+ `hooks.js`) | ⑫ | **une par annonce**, portée par l'adaptateur |
+| `lohn/…/BueroTab.jsx` | ⑬ | une par formulaire |
+| `lohn/…/BueroKalender.jsx` | ⑬ | **clef de lot + (homme, jour)** |
+| `src/legacy/App.jsx` | ⑧ | une par formulaire |
+
+**Les deux pièges annoncés sont traités, pas contournés** : les boucles en lot
+(`BueroKalender`, `BaustellenPostfach`) dérivent une clef PAR LIGNE de la clef
+du lot — une clef unique aurait réduit un mois, ou N cases, à une seule
+écriture. Et `anschlaege/hooks.js` **transporte** la clef sans la fabriquer :
+c'est un passe-plat, une clef frappée là serait neuve à chaque livraison.
+
+Deux repères de `S21` pinglaient le TEXTE d'un site d'appel pour vérifier un
+ORDRE (le refus précède l'écriture) : le repère suit le site d'appel, l'intention
+ne change pas.
+
+### ⚠ LE ONZIÈME ÉMETTEUR — ④ — EST À INSTRUIRE, PAS À IMPROVISER
+`bestaetigung/components/UnbestaetigtBoard.jsx:293` bâtit la Rückmeldung par
+`neueRueckmeldung` **puis la VALIDE aussitôt** avec `rueckmeldung.id`. Or
+`neueRueckmeldung` frappe un id neuf à chaque appel : sur un rejeu dédoublonné,
+la porte rend le PREMIER retour (premier id), et la validation qui suit viserait
+un id jamais rangé. **Poser la clef ici sans trancher d'abord « quel id la
+validation reprend » casserait la chaîne erfasse → validiere, dans un flux qui
+écrit de la présence.** La porte ④ est verte et a son banc ; c'est l'émetteur
+seul qui attend. Question à instruire, une seule : *la validation doit-elle
+reprendre l'id rendu par `erfassen` plutôt que celui de l'objet local ?*
 
 ### ⚠ CE QUE LA FORME (a) N'ÉTEINT PAS TOUTE SEULE — À LA COORDINATION
 La forme (a) est **pilotée par l'émetteur** : une porte ne dédoublonne que ce

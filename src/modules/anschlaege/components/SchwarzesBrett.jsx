@@ -32,6 +32,15 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   // n°52 : l'écran qui publie fournit QUI existe (Mitarbeiter, profils de
   // bureau) — la règle du « qui est visé » reste, elle, dans la logique pure.
   const an = useAnschlaege(leser, { verwalten: darfVerwalten, empfaengerQuellen });
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CE RETRAIT, UNE PAR
+  // ANNONCE. Frappée au premier clic et gardée tant que le retrait n'a pas
+  // abouti. Ce qui doublait ici n'était pas la cible mais l'ENVOI : le geste
+  // nomme « le premier du Brett », donc un second envoi résolvait une AUTRE
+  // annonce et en retirait une que personne n'avait demandé de retirer. La
+  // clef porte sur l'envoi, donc le second est ignoré quelle que soit la cible.
+  const delRufRef = useRef({});
+  const delRuf = (id) => (delRufRef.current[id] = delRufRef.current[id]
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const [titel, setTitel] = useState("");
   const [text, setText] = useState("");
   const [zielgruppe, setZielgruppe] = useState("alle");
@@ -168,7 +177,8 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
     //  restait au Brett et AUCUN mot ne l'expliquait — le pire des silences,
     //  celui qui suit une confirmation donnée.
     try {
-      await an.loeschen(a.id, r.text);
+      await an.loeschen(a.id, r.text, delRuf(a.id));
+      delete delRufRef.current[a.id];
       toast && toast(tt("Anschlag gelöscht"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
