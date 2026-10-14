@@ -19,7 +19,18 @@ compte, et ce document donne le stand exact et tous les outils.
   (rendu déclaré, les six pièces) ; K2 = `session_018d8Zvsh8rbaLXYNSqSts1A` →
   `lauf4-k2-reprise` (instruments, puis rejeu UNIQUE sur la tête fusionnée).
   L'ancienne course de K2 sur `1b082ede4` est tenue pour MORTE. Les deux restent
-  HORS TRAINS jusqu'à leur rendu. ③ LE RÉSEAU EST OUVERT (14.10) :
+  HORS TRAINS jusqu'à leur rendu. Puis, toujours sur l'ordre de Wilfrid :
+  K7 = `session_01D8bFZCE2U7M2tJyBBWMXK2` → `lauf4-k7-reprise` (les 163 noms
+  de lecteur, en TABLE DE PROPOSITIONS À SIGNER, rien d'appliqué) ;
+  CET = `session_01KBPDPaVYmrB2zDsCjsdnLi` → `lauf4-cet-reprise` (seule
+  écrivaine du catalogue : LOTS.md à jour, les 5 restes de S2, le groupe VI,
+  le paquet II/III/I prêt pour le rendu de K4) ; ANCRES D'APP =
+  `session_01EjVon9i1fpGfvhBRvzBdSM` → `lauf4-ancres-app` (le groupe IV : les
+  ancres que l'app n'a pas, les 40 portes à seul obstacle d'abord ; livre par
+  PAQUETS verts, qui se posent au fil des trains). AUCUN producteur de
+  gabarits relancé : aucune des 383 portes n'est produisible avant la levée
+  de son prérequis (PLAN-COMBLEMENT.md). Les fenêtres Sonnet S1, S3–S7
+  restent à la main de Wilfrid. ③ LE RÉSEAU EST OUVERT (14.10) :
   `cdn.sheetjs.com` répond, la vraie `xlsx` est installée, la SUITE COMPLÈTE se
   joue enfin ici (après `npm run build`). ④ Clause 549 posée (« ⇄ Übertragen »).
 - Tête : voir `origin/v2-socle` (56 trains posés ; dernier connu ici :
