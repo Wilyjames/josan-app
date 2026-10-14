@@ -323,11 +323,50 @@ export function baustelleGeloeschtNotif(maId, baustelle, wochen = "") {
 // ============================================================
 const ANTWORT_LABEL = { bestaetigt: "bestätigt", abgelehnt: "abgesagt", pendeln: "noch unsicher" };
 
+/** Préfixe de la clé stable d'une réponse du Mitarbeiter, par Schicht. */
+export const ZUWEISUNG_STATUS_PRAEFIX = "zuweisung-status:";
+
+// ============================================================
+//  14.10.2026 · LAUF 4 · CONSTAT M4 ⑧ — LA RÉPONSE REJOUÉE DOUBLAIT LA CLOCHE.
+//
+//  Ce que cela remplace : un avis SANS `id`. `antwort` (bestaetigung/
+//  repository.js:315-317) appelle `melde` dès que le statut est posé, et le
+//  magasin, lui, est idempotent : la même réponse réécrit la même entrée. Deux
+//  clics, ou un rejeu de la file hors-ligne, laissaient donc l'état identique
+//  et posaient DEUX lignes identiques sur la cloche de l'Einsatzplanung. Le
+//  rejeu unique de K2 l'a mesuré 163 fois en DOUBLE CLICK et 163 fois en
+//  IDEMPOTENCE, avec pour seul écart `<meldungen> : n → n+1`.
+//
+//  La règle existait déjà, écrite et mesurée en production le 08.08 :
+//  « RÉÉMETTRE À L'IDENTIQUE N'EST PAS ÉMETTRE » (notifications/
+//  repository.js, en-tête du backend KV). Elle est ARMÉE PAR L'ID : `sende`
+//  rend l'entrée d'origine quand l'id ET le contenu ne bougent pas, remplace
+//  la ligne quand le contenu change, et empile quand il n'y a pas d'id. La
+//  cloche voisine `schichtZuweisungNotif` (plus bas) la tient déjà par
+//  `schichtZuweisungId` ; la réponse du Mitarbeiter ne la tenait pas.
+//
+//  Le ciblage exact est la SCHICHT : (homme, semaine, schichtKey, statut).
+//  · même réponse rejouée → même id, même contenu → rien n'est écrit ;
+//  · même statut, motif neuf → même id, contenu neuf → la ligne est REMPLACÉE
+//    (la cloche dit le motif d'aujourd'hui, pas deux motifs côte à côte) ;
+//  · statut qui change → id différent → une seconde ligne, comme avant.
+//  Sans schichtKey ni tag, aucune clef n'est inventée : l'avis garde son
+//  identifiant libre et le comportement d'avant (même règle que sa voisine,
+//  qui rend `null` sur un ciblage incomplet).
+// ============================================================
+export function zuweisungStatusId({ name, tag, schichtKey, status }) {
+  const n = clean(name); const t = clean(tag); const k = clean(schichtKey); const s = clean(status);
+  if (!n || !t || !k || !s) return null;
+  return `${ZUWEISUNG_STATUS_PRAEFIX}${n}:${t}:${k}:${s}`;
+}
+
 /** Réponse d'un Mitarbeiter → Einsatzplanung (Einsatzleitung). bestätigt = info,
  *  absage/pendeln = wichtig (section « Zu erledigen » de la cloche). */
-export function zuweisungStatusNotif({ name, status, baustelle, tag = "", grund = null, ziel = {} }) {
+export function zuweisungStatusNotif({ name, status, baustelle, tag = "", schichtKey = null, grund = null, ziel = {} }) {
   const lbl = ANTWORT_LABEL[status] || status;
+  const id = zuweisungStatusId({ name, tag, schichtKey, status });
   return {
+    ...(id ? { id } : {}),
     an: "dispo:einsatzleiter",
     typ: "zuweisung_status",
     prioritaet: status === "bestaetigt" ? "info" : "wichtig",

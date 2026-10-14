@@ -314,7 +314,7 @@ const _bestaetigungRepositoryRoh = {
     // PRIORITÉ à l'Einsatzplanung ; le ziel ouvre le Kasten concerné.
     if (args && args.status)
       melde(zuweisungStatusNotif({ name: args.name, status: args.status, baustelle: args.baustelle,
-        tag: args.tag, grund: args.grund, ziel: args.ziel || {} }));
+        tag: args.tag, schichtKey: args.schichtKey, grund: args.grund, ziel: args.ziel || {} }));
     // 477 : la réponse donnée solde la cloche qui la demandait, quel que soit
     // le chemin (carte du plan, cloche, procuration). Best-effort.
     if (args && args.status && args.maId && args.ziel)
