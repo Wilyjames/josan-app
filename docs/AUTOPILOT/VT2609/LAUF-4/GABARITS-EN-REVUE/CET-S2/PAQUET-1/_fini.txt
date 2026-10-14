@@ -1,0 +1,44 @@
+CET-S2 · PAQUET-1 · fini (les 24 portes « à travailler » du paquet S2 : 8 LEVÉE + 16 CANDIDATES)
+
+4 gabarits écrits, 20 portes motivées (non écrites). Les 90 NON ATTRIBUÉES de mon paquet (prérequis
+non levé, selon TABLEAU/CET.md du 14.10 23:50) ne sont pas dans ce dossier : je ne les ai pas rouvertes,
+leur motif est déjà écrit par CET dans TABLEAU/CET.md.
+
+Chiffres (_outils/regress.mjs, avant=catalogue seul, après=catalogue + mes 4 gabarits) :
+jouables 3941 -> 3963 ; devenus jouables 22 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà
+fautifs 1 (koordinationRepository.todoSpeichern#kontrolle|gf|veraltet, beschreibung vaut null dans
+cette variante : reclassement attendu d'« aucune recette » à « exige des valeurs », pas un faux vert,
+signalé dans l'anmerkung du gabarit).
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot. Aucune porte destructrice/irréversible
+de masse rencontrée.
+
+DÉSACCORD DOCUMENTÉ AVEC TABLEAU/CET.md DE CE SOIR, sur 8 des 24 portes : classées LEVÉE (4) ou
+CANDIDATE MESURÉE (4, dont 1 où le registre lui-même documente déjà un essai de CET mesuré à +0) par
+le relevé du 14.10 23:50, je ne les ai pas écrites parce qu'en ouvrant le fichier cité au registre et
+le dossier FAKTEN du soir (_outils/dossier.mjs) j'ai trouvé l'obstacle encore debout :
+- koordinationRepository.todoOrganisationZurueckziehen, .todoOrganisationAkzeptieren,
+  .zielLoeschen, .zielRueckmelden, berichtAnlageNachreichen (et, hors mon périmètre à écrire,
+  todoLoeschen/todoNachricht/todoPruefungAufheben) : titel absent de eingabe, carte sans data-id ni
+  id rendu (TeamleiterBereich.jsx:1599,1619-1622 ; MeineZiele.jsx:174) — la forme « ${titel de
+  ${eingabe.id}} » du registre n'est pas une recette $eingabe.x valide, c'est une note en prose ;
+- lnManagementRepository.zeitraumAlleZuordnen : la fonction `wochentagIndex` citée par le registre
+  n'existe dans aucun fichier de l'exécuteur (schritte.mjs/spielen.mjs/seite.mjs) — le DSL ne
+  transforme pas une date ISO en index de semaine ;
+- unterkunftRepository.nachfassBestaetigen, .belegungWiederOeffnen, .belegen,
+  statistikRepository.eigeneKostenLoeschen, fahrgemeinschaftenRepository.{ablehnungAufheben,aendern,
+  bestaetigungAufheben} : la clef manquante (hausName, belegungId réel, data-id, bezeichnung, datum)
+  est TOUJOURS absente ou TOUJOURS un remplacement dans l'eingabe d'aujourd'hui, vérifié par
+  _outils/dossier.mjs sur la tête courante ;
+- koordinationRepository.entscheidungZuruecknehmen : eingabe.id est l'id du FAIT (confirmé,
+  dossierRepository.js:224), pas du DOSSIER qu'il faut cliquer (DossierListe.jsx:29) ;
+- statistikRepository.kostenmodellZuruecksetzen : le libellé affiché est traduit par katLabel(), une
+  fonction JS, pas un chemin eingabe — pas de data-kategorie sur la ligne (KostenInventar.jsx:138) ;
+- verwaltung.dokumentRegelSetzen : un gabarit antérieur a déjà été ÉCARTÉ pour cette porte
+  (PORTES-SANS-GABARIT.md:527, radio sans value côté app) — je n'ai pas rouvert cette décision ;
+- unterkunftRepository.tagSetzen : la ligne à viser dépend d'une RECHERCHE (la Baustelle où la
+  personne est planifiée ce jour-là), pas d'un chemin eingabe direct.
+
+Chaque porte porte sa cause, sa note (fichier:ligne) et sa recette conditionnelle dans _registre.txt,
+pour que CET tranche si j'ai mal lu quelque chose ou si son instrument de ce soir mesure autre chose
+que ce que je crois.

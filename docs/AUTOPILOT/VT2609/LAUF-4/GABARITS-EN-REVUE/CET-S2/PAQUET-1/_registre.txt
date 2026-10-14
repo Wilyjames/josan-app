@@ -35,5 +35,101 @@
     "cause": "ii",
     "note": "DÉSACCORD AVEC LA CLASSIFICATION DE CE SOIR (CET.md la dit LEVÉE) : eingabe={id:\"beleg_fehlt:VT2609-B03\",grund,wer,basis} — id est l'id du FAIT (confirmé : src/modules/smart/dossierRepository.js:224, wiederOeffnen appelle entscheidungZuruecknehmen({id:d.faktId,...})), PAS l'id du DOSSIER. Or la liste des dossiers clos se parcourt par [data-anker=\"dossiers.zeile\"][data-dossier=\"<id du DOSSIER>\"] (DossierListe.jsx:29), une clef que eingabe ne porte pas et qui n'est dérivable de faktId par aucun chemin visible à l'écran (plusieurs dossiers peuvent clore le même fait au fil du temps).",
     "recette": "klick « Alle Dossiers » (App.jsx:5623) nav ; klick [data-anker=\"dossiers.reiter\"][data-stapel=\"erledigt\"] nav ; klick [data-anker=\"dossiers.zeile\"][data-dossier=\"${eingabe.dossierId}\"] nav ; klick [data-anker=\"dossier.geste\"][data-geste=\"wieder\"] nav ; fuelle [data-anker=\"dossier.bestaetigung\"] textarea $eingabe.grund ; klick dossier.ja — à écrire le jour où K4 ajoute eingabe.dossierId (DossierListe.jsx:29, 79 ; DossierSchirm.jsx:208, 233, 240)"
+  },
+  "koordinationRepository.todoLoeschen": {
+    "etat": "non",
+    "cause": "ii+iv",
+    "note": "Ouvert le fichier cité au registre (PORTES-SANS-GABARIT.md:433) et vérifié contre l'eingabe d'aujourd'hui : eingabe={id,grund,basis}, pas de titel. Les lignes .taa-zeile (TeamleiterBereich.jsx:711,715) n'ont pas d'id, seul b.taa-t (le titre) les distingue ; eingabe ne porte que l'id (vt2609-aufg-lohn-01).",
+    "recette": "geh todosall ; fuelle .taa-filter input[aria-label=\"Suche\"] $eingabe.titel ; klick .taa-zeile:has(b.taa-t:has-text(\"${eingabe.titel}\")) .taa-akt button.linkbtn:has-text(\"🗑\") ; fuelle .frage-box input.frage-voll $eingabe.grund ; bestaetige — dès que K4 ajoute eingabe.titel"
+  },
+  "koordinationRepository.todoNachricht": {
+    "etat": "non",
+    "cause": "ii+iv",
+    "note": "Ouvert PORTES-SANS-GABARIT.md:434. eingabe={id,von,text,basis} : text EST présent et réel (contenu du message, pas l'objet du problème), mais aucune clef ne vise la bonne ligne .taa-zeile (sans id, TeamleiterBereich.jsx:711) ni la bonne carte Meine Aufgaben (TodoEcke.jsx:546) : titel manque toujours.",
+    "recette": "geh todosall ; fuelle .taa-filter input[aria-label=\"Suche\"] $eingabe.titel ; klick .taa-zeile:has(b.taa-t:has-text(\"${eingabe.titel}\")) .taa-akt button.btn-ghost.sm:has-text(\"Kommentare\") nav ; fuelle .taa-zeile:has(b.taa-t:has-text(\"${eingabe.titel}\")) .td-msg-in input $eingabe.text ; taste Enter — dès que K4 ajoute eingabe.titel"
+  },
+  "koordinationRepository.todoPruefungAufheben": {
+    "etat": "non",
+    "cause": "ii+iv",
+    "note": "Ouvert PORTES-SANS-GABARIT.md:436. eingabe={id,wer,grund,basis} : wer n'est même pas lu par l'écran (akteur=profil de session, TeamleiterBereich.jsx:645) ; titel, seul distinguant de la ligne, manque toujours.",
+    "recette": "geh todosall ; fuelle .taa-filter input[aria-label=\"Suche\"] $eingabe.titel ; klick .taa-zeile:has(b.taa-t:has-text(\"${eingabe.titel}\")) .taa-akt button.btn-ghost.sm:has-text(\"Prüfung\") nav ; fuelle .taa-zeile:has(b.taa-t:has-text(\"${eingabe.titel}\")) input[aria-label=\"Begründung\"] $eingabe.grund ; klick … button.btn-ghost.sm:has-text(\"Prüfung\") ; bestaetige — dès que K4 ajoute eingabe.titel"
+  },
+  "fahrgemeinschaftenRepository.ablehnungAufheben": {
+    "etat": "non",
+    "cause": "i+ii+iv",
+    "note": "Ouvert PORTES-SANS-GABARIT.md:403. eingabe={id,grund,akteur,basis} : ni datum ni data-id. La carte .uk-karte décidée (FgVorschlaege.jsx:406, bouton l.474) n'a toujours pas d'attribut d'id — double obstacle (clef ET ancre d'app).",
+    "recette": "schirm fahrgemeinschaft ; klick fg.reiter-vorschlaege nav ; fuelle .fg-bereich > .kf-lt-akt input[type=date] ${eingabe.datum} ; klick [data-anker=\"fg.entschieden\"] .uk-karte[data-id=\"${eingabe.id}\"] [data-geste=\"ablehnung-aufheben\"] ; fuelle .frage-box input.frage-voll $eingabe.grund ; bestaetige — dès que K4 ajoute eingabe.datum ET que l'app pose data-id sur .uk-karte (FgVorschlaege.jsx:406)"
+  },
+  "fahrgemeinschaftenRepository.aendern": {
+    "etat": "non",
+    "cause": "i+ii+iv",
+    "note": "Ouvert PORTES-SANS-GABARIT.md:404. eingabe={id,patch,akteur,basis} : patch est réel mais ni datum ni data-id sur la carte (même obstacle que ablehnungAufheben, FgVorschlaege.jsx:406, data-anker fg.treffpunkt-aendern existe mais sur CHAQUE carte Bestätigt du jour).",
+    "recette": "schirm fahrgemeinschaft ; klick fg.reiter-vorschlaege nav ; fuelle .fg-bereich > .kf-lt-akt input[type=date] ${eingabe.datum} ; klick [data-anker=\"fg.entschieden\"] .uk-karte[data-id=\"${eingabe.id}\"] [data-anker=\"fg.treffpunkt-aendern\"] ; fuelle .frage-box input.frage-voll $eingabe.patch.treffpunkt ; bestaetige ; fuelle .frage-box input.frage-voll $eingabe.patch.abfahrtZeit ; bestaetige — dès que K4 ajoute eingabe.datum ET que l'app pose data-id (FgVorschlaege.jsx:406)"
+  },
+  "fahrgemeinschaftenRepository.bestaetigungAufheben": {
+    "etat": "non",
+    "cause": "i+ii+iv",
+    "note": "Ouvert PORTES-SANS-GABARIT.md:405. eingabe={id,grund,akteur,basis} : même double obstacle (datum absent, data-id absent de .uk-karte, FgVorschlaege.jsx:406, plusieurs cartes Bestätigt du jour partagent le même data-geste l.465).",
+    "recette": "schirm fahrgemeinschaft ; klick fg.reiter-vorschlaege nav ; fuelle .fg-bereich > .kf-lt-akt input[type=date] ${eingabe.datum} ; klick [data-anker=\"fg.entschieden\"] .uk-karte[data-id=\"${eingabe.id}\"] [data-geste=\"bestaetigung-zuruecknehmen\"] ; fuelle .frage-box input.frage-voll $eingabe.grund ; bestaetige — dès que K4 ajoute eingabe.datum ET que l'app pose data-id (FgVorschlaege.jsx:406)"
+  },
+  "unterkunftRepository.belegungWiederOeffnen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "Ouvert PORTES-SANS-GABARIT.md:521, vérifié ce soir : eingabe.belegungId vaut toujours « <id de la Belegung de m11 close par freigeben> » — une valeur de remplacement, inchangée. Le sélecteur data-testid=\"uk-haus-zeile-<belegungId>\" existe déjà côté app (UnterkunftHaeuser.jsx:482) mais interpoler un remplacement cliquerait une ligne qui n'existe pas.",
+    "recette": "geh unterkunft ; klick unterkunft.seg-haeuser nav ; klick tr:has([data-testid=\"uk-haus-zeile-${eingabe.belegungId}\"]) button.linkbtn:has-text(\"Auszug zurücknehmen\") ; fuelle .modal-bg .frage-box input.frage-voll $eingabe.grund ; bestaetige — dès que K4 remplace le remplacement par le vrai belegungId"
+  },
+  "unterkunftRepository.tagSetzen": {
+    "etat": "non",
+    "cause": "i",
+    "note": "Ouvert PORTES-SANS-GABARIT.md:524. eingabe={maId,name,datum,unterkunftId,akteur,basis} : name et datum sont réels, mais la ligne à viser vit dans UN Kasten (Baustelle × jour, App.jsx:8024) que l'eingabe ne nomme pas — « la Baustelle où ${eingabe.name} est planifié le ${eingabe.datum} » est une RECHERCHE, pas un chemin eingabe ; le DSL ne résout que des chemins lus tels quels (schritte.mjs:216-225), jamais une requête.",
+    "recette": "geh plan ; klick <le Kasten de la Baustelle où ${eingabe.name} est planifié le ${eingabe.datum}> nav (App.jsx:8024, à ancrer par Baustelle+jour) ; waehle table.k2-team tr:has(input[data-anker=\"k2-abgerechnet-feld\"][value=\"${eingabe.name}\"]) .k2-in-uk wert $eingabe.unterkunftId — dès qu'un chemin direct (Baustelle) existe dans eingabe, ou qu'un index Baustelle×jour×nom est posé côté outil"
+  },
+  "statistikRepository.eigeneKostenLoeschen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "Ouvert PORTES-SANS-GABARIT.md:511. eingabe={id,akteur,drole,grund,basis} : id interne (« st-eigen-fremdleistung-2611-01 ») toujours seul, bezeichnung (le libellé affiché, StatistikBereich.jsx:1518) absent. Le bouton 🗑 existe sur CHAQUE carte EIGENE KOSTEN : sans bezeichnung, le premier visible n'est pas garanti bon.",
+    "recette": "geh statkosten ; klick .kf-item.blau:has(.kf-item-t:has-text(\"${eingabe.bezeichnung}\")) .st-actions button.btn.ghost.sm ; fuelle .frage-box input.frage-voll $eingabe.grund ; bestaetige — dès que K4 ajoute eingabe.bezeichnung (ou que l'app pose data-id)"
+  },
+  "statistikRepository.kostenmodellZuruecksetzen": {
+    "etat": "non",
+    "cause": "i",
+    "note": "Ouvert PORTES-SANS-GABARIT.md:514. eingabe.kategorie est la clef brute réelle (« leasing »), mais la ligne .ki-zeile (KostenInventar.jsx:138-140) ne montre que le libellé TRADUIT tt(katLabel(z.kategorie)) ; aucun attribut data-kategorie sur la ligne (vérifié : KostenInventar.jsx:137-181 ne porte que data-lbl sur des sous-blocs sans rapport). katLabel() est une fonction JS, pas un chemin eingabe : le DSL ne peut pas l'appliquer (schritte.mjs:216-225, chemins lus tels quels seulement). DESTRUCTRICE (réinitialise une règle de catégorie) : à écrire avec soin le jour où l'obstacle tombe.",
+    "recette": "geh statzuord ; klick .ki-zeile:has(.ki-kat b:text-is(\"<libellé traduit de ${eingabe.kategorie}>\")) button.ki-reset ; fuelle .frage-box input.frage-voll $eingabe.grund ; bestaetige — dès que la ligne porte data-kategorie, ou qu'une table de libellés devient lisible par le DSL"
+  },
+  "verwaltung.dokumentRegelSetzen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "PORTES-SANS-GABARIT.md:527 dit explicitement « gabarit écarté » : un essai antérieur avait figé la valeur « auch_fehlend » en dur (App.jsx:18870-18872, le radio n'a ni value ni ancre lisible), ce qui violait la règle 4 (aucun objet écrit en dur). Je ne rouvre pas une décision déjà prise : le radio attend toujours value={r} côté app.",
+    "recette": "geh stamm ; klick input[name=\"dokregel\"][value=\"${eingabe.regel}\"] ; bestaetige — dès que l'app pose value={r} sur chaque option du radio (App.jsx:18870-18872)"
+  },
+  "koordinationRepository.todoOrganisationAkzeptieren": {
+    "etat": "non",
+    "cause": "ii+iv",
+    "note": "Ouvert PORTES-SANS-GABARIT.md:596, vérifié ce soir : eingabe={id,basis} SEULEMENT — encore moins que la description du registre (pas même wer). Même obstacle que sa sœur todoOrganisationZurueckziehen (mon paquet, cause ii) : la carte .kf-item (TeamleiterBereich.jsx:1583-1622) ne montre que le titre, jamais l'id.",
+    "recette": "geh ueberwachung ; klick [data-anker=\"teamleiter-ueberwachung-zugewiesen\"] .kf-item:has(b.kf-item-t:has-text(\"${eingabe.titel}\")) .kf-lt-akt button.btn-prim — dès que K4 ajoute eingabe.titel (ou que l'app pose data-id)"
+  },
+  "koordinationRepository.zielLoeschen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "Ouvert PORTES-SANS-GABARIT.md:598. eingabe={id,grund,basis} : les tuiles de MeineZiele.jsx:174 n'ont pas d'id, titel manque toujours à eingabe.",
+    "recette": "geh ziele ; klick .kf-item:has(b.kf-item-t:has-text(\"${eingabe.titel}\")) .kf-lt-akt button.linkbtn[title=\"Löschen\"] ; fuelle .frage-box input.frage-voll $eingabe.grund ; bestaetige — dès que K4 ajoute eingabe.titel"
+  },
+  "koordinationRepository.zielRueckmelden": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "Ouvert PORTES-SANS-GABARIT.md:599. eingabe={id,wer,notiz,basis} : notiz est réel (le texte à écrire) mais titel, seul distinguant des tuiles MeineZiele.jsx:174, manque toujours.",
+    "recette": "geh todos ; klick .kf-item:has(b.kf-item-t:has-text(\"${eingabe.titel}\")) .kf-lt-akt button.btn-ghost.sm ; fuelle .frage-box textarea.frage-voll $eingabe.notiz ; bestaetige — dès que K4 ajoute eingabe.titel"
+  },
+  "unterkunftRepository.belegen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "Ouvert PORTES-SANS-GABARIT.md:624. eingabe={id,belegung{name,von,bis,bett},akteur,basis} : belegung.name/von/bis sont réels (un AUTRE variant, {datum,unterkunft,mitarbeiter,monat,text}, joue par son propre rezeptAnker et n'a pas besoin de ce gabarit). La carte .uk-karke (UnterkunftHaeuser.jsx:382) n'a toujours pas de data-id — l'id n'apparaît qu'APRÈS avoir cliqué la bonne carte (uk-bett-<id>), donc ne peut pas servir à la trouver EN AMONT.",
+    "recette": "geh unterkunft ; klick unterkunft.seg-haeuser nav ; klick .uk-karte[data-id=\"${eingabe.id}\"] [data-anker=\"unterkunft.haeuser.karte.einquartieren\"] nav ; fuelle .uk-karte[data-id=\"${eingabe.id}\"] .fgrid input[list=\"uk-manames\"] $eingabe.belegung.name ; fuelle … input[type=date] (von) $eingabe.belegung.von ; fuelle … input[type=date] (bis) $eingabe.belegung.bis ; waehle [data-testid=\"uk-bett-${eingabe.id}\"] wert $eingabe.belegung.bett ; klick .uk-karte[data-id=\"${eingabe.id}\"] [data-anker=\"unterkunft.haeuser.belegen.speichern\"] — dès que l'app pose data-id sur .uk-karte (UnterkunftHaeuser.jsx:382)"
+  },
+  "koordinationRepository.berichtAnlageNachreichen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "Ouvert PORTES-SANS-GABARIT.md:593, qui documente un ESSAI DÉJÀ MESURÉ PAR CET le 14.10 (`:has-text(\"${eingabe.titel}\")`, jouables 3920→3920, +0, fehlendeWerte retient les 6 gestes) : eingabe={id,anlage{name,type,...},akteur,rolle,basis} ne porte toujours pas titel, vérifié ce soir à l'identique. anlage.name/anlage.type sont réels mais ne servent à rien sans pouvoir d'abord ouvrir le bon Bericht (TeamleiterBereich.jsx:307, GfCockpit.jsx:909, rangées key={b.id} jamais rendu). Question ④ de CET (dateiId fabriqué par l'écran vs eingabe.anlage.dateiId) reste ouverte, hors de mon rôle.",
+    "recette": "geh koord ; klick .koo-liste .kf-item:has(b.kf-item-t:has-text(\"${eingabe.titel}\")) nav ; klick bericht-leser-anlage-waehlen ; lade #blr-datei $eingabe.anlage.name ; klick bericht-leser-anlage-senden — dès que K4 ajoute eingabe.titel OU que l'app pose data-id={b.id} (même levier que berichtAnlageEntfernen)"
   }
 }
