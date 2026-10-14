@@ -466,7 +466,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
         <div className="sec-h"><span className="sec-n">🚙</span>
           <span className="sec-t">{tt("FUHRPARK — FAHRZEUGE")} ({fp.fahrzeuge.length})</span>
           <span className="grow" />
-          {!form && <button className="btn-ghost sm no-print" data-anker="fuhrpark-fahrzeug-anlegen"
+          {!form && <button className="btn-ghost sm no-print"
             onClick={() => setForm({ ...LEERES_FORMULAR })}>＋ {tt("Fahrzeug hinzufügen")}</button>}
         </div>
         <div className="sec-b">
@@ -1370,14 +1370,14 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRecht
                 zuordnenPeriode={fp.zuordnenPeriode} periodeBearbeiten={fp.periodeBearbeiten}
                 periodeLoeschen={fp.periodeLoeschen} toast={toast} akteur={akteur} />
               <div className="kf-lt-akt no-print" style={{ margin: "4px 0 10px", flexWrap: "wrap", gap: 6 }}>
-                <button className="btn-ghost sm" data-anker="fuhrpark-protokoll-unterschreiben" data-id={f.id} onClick={() => setProtFz(f)}>📝 {tt("Übergabe / Rückgabe-Protokoll (unterschreiben)")}</button>
+                <button className="btn-ghost sm" onClick={() => setProtFz(f)}>📝 {tt("Übergabe / Rückgabe-Protokoll (unterschreiben)")}</button>
                 {/* Wortlaut 23.07 (6) : le Protokoll signé sur PAPIER s'uploade
                     ICI, à la Zuordnung — directement dans le Fahrzeugpostfach. */}
-                <button className="btn-ghost sm" data-anker="fuhrpark-protokoll-papier-hochladen" data-id={f.id} onClick={() => setPostfach({ f, artStart: "uebergabeprotokoll" })}>📥 {tt("Übergabeprotokoll hochladen")}</button>
+                <button className="btn-ghost sm" onClick={() => setPostfach({ f, artStart: "uebergabeprotokoll" })}>📥 {tt("Übergabeprotokoll hochladen")}</button>
                 <button className="btn-ghost sm" onClick={() => setPostfach({ f, artStart: null })}>📮 {tt("Fahrzeugpostfach")} ({(fp.dokumente || []).filter((d) => d.fahrzeugId === f.id).length})</button>
                 {/* n°289 : même porte, même motif montré (vérifié à l'écran). */}
                 <button className="btn-ghost sm" onClick={() => { const fe = druckeQrEtiketten([{ value: fzDeepLink(f.id), name: f.kennzeichen, code: f.name || "Fahrzeug", sub: tt("Scannen: Übernahme / Rückgabe in der App"), badge: "🚗" }], { titel: `Fahrzeug-QR · ${f.kennzeichen}` });
-                  if (fe) toast && toast(tt(fe), "warn"); }} data-anker="fuhrpark-qr-drucken" data-id={f.id}>🖨 {tt("Fahrzeug-QR drucken")}</button>
+                  if (fe) toast && toast(tt(fe), "warn"); }}>🖨 {tt("Fahrzeug-QR drucken")}</button>
               </div>
             </div>
           ))}
@@ -1945,7 +1945,7 @@ function KfzKostenTab({ fp, toast }) {
             imputait en silence une dépense de flotte à une plaque qui n'avait
             rien demandé, et ce montant remonte tel quel au Statistiker et à la
             Verwaltung. Le vide d'abord, comme la boîte Fahrzeug anfragen. */}
-        {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} data-anker="fuhrpark-kfzkosten-erfassen"
+        {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
           onClick={() => setForm({ art: "kfz_steuer", fahrzeugId: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()) })}>＋ {tt("Kfz-Kosten")}</button>}
       </div>
       <div className="sec-b">
@@ -2009,23 +2009,6 @@ function KfzKostenTab({ fp, toast }) {
     </section>
   );
 }
-
-// 06.09.2026 · K035 — les cartes appellent `fp.xLoeschen(id)` avec un id NU
-// (quatre bancs voisins lisent ce texte-là et ne doivent pas bouger). Le droit
-// s'ajoute ICI, au point d'injection unique : l'id devient un objet, la porte
-// le reconnaît (`repository.js#idUndRecht`), l'appel court survit.
-// 14.10.2026, ANC3 — LA RACINE D'UN ÉCRAN PORTE LE NOM DE L'ÉCRAN (décision
-//  ④ du 14.10, forme K16), comme BilanzSchirm.jsx:39. Cinq des onze écrans du
-//  Fuhrpark n'ont PAS de racine à eux où le poser :
-//    · `fzzuord`, `fzprotokoll`, `fzpostfach`, `fzadac` rendent un FRAGMENT
-//      (`<>`), qui n'est pas un élément du document ;
-//    · `fzfuehrerschein` rend `FuehrerscheinPanel`, que `ZuordnungTab` rend
-//      AUSSI — l'ancre y serait en double dès qu'on est sur `fzzuord`.
-//  La racine se pose donc au DISPATCH, le seul endroit qui sait quel écran est
-//  à l'écran. `display:contents` (déjà dans la maison, `.jt-tor`) fait que
-//  cette enveloppe ne produit AUCUNE boîte : le document gagne un nom, la
-//  mise en page ne bouge pas d'un pixel.
-const SCHIRM_WURZEL = { display: "contents" };
 
 const mitRecht = (a, recht) =>
   (a && typeof a === "object") ? { ...a, ...recht } : { id: a, ...recht };
@@ -2121,14 +2104,31 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
   // une personne dans chaque écriture ; la personne de la session d'abord, le
   // rôle en dernier recours (patron de la maison, App.jsx l.2530).
   const akteur = akteurPerson(verlaufAkteur()) || DROLE_LABEL[drole] || tt("Fuhrpark");
+  // ============================================================
+  //  14.10.2026, ANC3 — LA RACINE D'UN ÉCRAN PORTE LE NOM DE L'ÉCRAN (décision
+  //  ④ du 14.10, forme K16), comme `BilanzSchirm.jsx:39`. Six des onze écrans du
+  //  Fuhrpark ont une racine à eux où le poser (`fzliste`, `fzwartung`,
+  //  `fzereignis`, `fzfahrten`, `fzkosten`, `fzversicherung`). Les CINQ autres
+  //  n'en ont pas :
+  //    · `fzzuord`, `fzprotokoll`, `fzpostfach`, `fzadac` rendent un FRAGMENT
+  //      (`<>`), qui n'est pas un élément du document ;
+  //    · `fzfuehrerschein` rend `FuehrerscheinPanel`, que `ZuordnungTab` rend
+  //      AUSSI — l'ancre y serait en double dès qu'on est sur `fzzuord`, et une
+  //      ancre nomme UN élément (banc n°467 ④).
+  //  Elles se posent donc ICI, au dispatch, le seul endroit qui sait quel écran
+  //  est à l'écran. L'enveloppe porte `.jt-tor`, la classe `display:contents` de
+  //  la maison (`styles.js:20207`), déjà employée avec une ancre à
+  //  `App.jsx:6174` : aucune boîte produite, aucun pixel déplacé, et aucun style
+  //  en ligne — la maison nomme ses graphies en CSS, pas dans le JSX.
+  // ============================================================
   const inhalt = (() => {
     switch (view) {
-    case "fzzuord":    return <div data-anker="fzzuord" style={SCHIRM_WURZEL}><ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} /></div>;
+    case "fzzuord":    return <div className="jt-tor" data-anker="fzzuord"><ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} /></div>;
     // Wortlaut 23.07 (9) : le paquet Fuhrpark en MENUS PRINCIPAUX.
-    case "fzprotokoll": return <div data-anker="fzprotokoll" style={SCHIRM_WURZEL}><ProtokollTab fp={fp} mitarbeiter={ma} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} /></div>;
-    case "fzpostfach":  return <div data-anker="fzpostfach" style={SCHIRM_WURZEL}><PostfachTab fp={fp} toast={toast} drole={drole} /></div>;
-    case "fzfuehrerschein": return <div data-anker="fzfuehrerschein" style={SCHIRM_WURZEL}><FuehrerscheinPanel fp={fp} mitarbeiter={ma} toast={toast} /></div>;
-    case "fzadac":     return <div data-anker="fzadac" style={SCHIRM_WURZEL}><AdacTab fp={fp} toast={toast} drole={drole} /></div>;
+    case "fzprotokoll": return <div className="jt-tor" data-anker="fzprotokoll"><ProtokollTab fp={fp} mitarbeiter={ma} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} /></div>;
+    case "fzpostfach":  return <div className="jt-tor" data-anker="fzpostfach"><PostfachTab fp={fp} toast={toast} drole={drole} /></div>;
+    case "fzfuehrerschein": return <div className="jt-tor" data-anker="fzfuehrerschein"><FuehrerscheinPanel fp={fp} mitarbeiter={ma} toast={toast} /></div>;
+    case "fzadac":     return <div className="jt-tor" data-anker="fzadac"><AdacTab fp={fp} toast={toast} drole={drole} /></div>;
     case "fzwartung":  return <WartungTab fp={fp} />;
     case "fzereignis": return <EreignisseTab fp={fp} toast={toast} />;
     case "fzfahrten":  return <FahrtenTab fp={fp} mitarbeiter={ma} data={data} />;

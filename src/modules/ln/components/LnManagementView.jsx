@@ -107,11 +107,6 @@ function ContactActions({ tel, mail }) {
   </span>);
 }
 
-// 14.10.2026, ANC3 — l'enveloppe qui nomme un fil sans produire de boîte :
-//  `display:contents` est déjà la graphie de la maison pour cela (`.jt-tor`,
-//  styles.js:20207). Le document gagne un nom, la mise en page ne bouge pas.
-const FIL_WURZEL = { display: "contents" };
-
 export default function LnManagementView(props) {
   const { data, week, wi, updateWeek, lnState = {}, setLnState, msgs, setMsgs, toast,
     akteur = "LN-Management", klassisch, rechnreg = null, drole, lnZiel = null,
@@ -731,7 +726,7 @@ export default function LnManagementView(props) {
                       <button className="linkbtn" onClick={() => setKorrKlaer(null)}>{tt("Abbrechen")}</button>}
                   </div>}
                 {k.status === "abgeschlossen" && darfEntscheidungZurueck && korrKlaer !== k.id &&
-                  <button className="linkbtn no-print" data-anker="lnb-klaerung-reponse-cloture" data-id={k.id} onClick={() => { setKorrKlaer(k.id); setEntschTxt(k.entscheidung || ""); }}>
+                  <button className="linkbtn no-print" onClick={() => { setKorrKlaer(k.id); setEntschTxt(k.entscheidung || ""); }}>
                     ↩ {tt("Korrigieren")}</button>}
                 {k.status === "offen" && <span className="wchip amber">{tt("wartet auf die Einsatzleitung")}</span>}
               </div>))}
@@ -888,10 +883,10 @@ export default function LnManagementView(props) {
               <button className="btn-mini" data-anker="lnb-box-manuell" data-id={box.key} onClick={() => zeitraumManuellStart(box)}>🗓 {tt("Manuell zuordnen")}</button>
               <button className="btn-mini" data-anker="lnb-zeitraum-multi" data-id={box.key} onClick={() => alleStart(box)}>🗓 {tt("Zeitraum auf alle Baustellen")}</button>
               <button className="btn-mini" onClick={() => anrStart(box)}>🔑 {tt("Nach A-Nummer")}</button>
-              <button className="linkbtn" data-anker="lnb-ln-hochladen" data-id={box.key} onClick={() => lnUploadStart(box)}>🗂 {tt("LN selbst hochladen")}</button>
+              <button className="linkbtn" onClick={() => lnUploadStart(box)}>🗂 {tt("LN selbst hochladen")}</button>
               {/* Wortlaut 24.07 (14) : depuis la BOX, trois voies —
                   réclamer · piocher dans le Datencenter · déposer soi-même. */}
-              <button className="btn-mini" data-anker="lnb-ln-anfordern" data-id={box.key} onClick={() => mgmt.lnAnfordern(box)}>
+              <button className="btn-mini" onClick={() => mgmt.lnAnfordern(box)}>
                 📨 {offeneAnfrage(box) ? tt("Erneut erinnern") : tt("LN anfordern")}</button>
               <button className="btn-mini" onClick={() => setDcBox(box)}>
                 🗄 {tt("Aus Datencenter zuordnen")}</button>
@@ -1326,7 +1321,7 @@ export default function LnManagementView(props) {
           trois paquets ne porte. Question à la coordinatrice (TABLEAU/ANC3.md).
           Depuis cette racine, le lecteur atteint les lignes en descendant. */}
       {seg === "kanal" &&
-        <div data-anker={(drole || "lnb") === "teamleiter" ? "teamleiter-sakra-kanal" : "lnb-sakra-kanal"} style={FIL_WURZEL}>
+        <div className="jt-tor" data-anker={(drole || "lnb") === "teamleiter" ? "teamleiter-sakra-kanal" : "lnb-sakra-kanal"}>
           <SakraKanal data={data} mich={mich} toast={toast} />
         </div>}
 

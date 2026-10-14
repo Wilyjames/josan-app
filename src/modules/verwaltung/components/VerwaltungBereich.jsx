@@ -153,9 +153,6 @@ function AnfordernKnopf({ vw, toast, maId, typId, typName, dokumentId = null, ak
       }}>📨 {tt("Dokument anfordern")}</button>);
 }
 
-// ============================================================
-//  1) DOKUMENTE / SCHEINE — registre + blocage planbar
-// ============================================================
 function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "", darfRueckweg = false,
   // n°471 (Wortlaut 260) : le NOM ENTIER de qui signe le contrôle d'un
   // document, bâti par l'hôte avec `unterzeichnerName`. `akteur` reste ce
@@ -236,7 +233,13 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
   return (
     <div className="kf-lt">
       {/* --- Deux radars : non planbar / läuft demnächst ab --- */}
-      <div className="vw-grid2">
+      {/* 14.10.2026, ANC3 — `verwaltung-radare-dokumente` (27 citations) nomme
+          « LE RADAR nicht planbar ET LE RADAR laeuft demnaechst ab, chacun avec
+          sa ligne de personne » : les DEUX à la fois. C'est donc la grille qui
+          les tient qui porte le nom — un seul porteur, comme l'exige le banc
+          n°467 ④ (une ancre nomme UN élément) — et chaque ligne de personne se
+          lit en descendant. */}
+      <div className="vw-grid2" data-anker="verwaltung-radare-dokumente">
         <section className="sec">
           <div className="sec-h"><span className="sec-n">🚫</span>
             <span className="sec-t">{tt("WER IST NICHT PLANBAR")} ({gesperrt.length})</span></div>
@@ -1108,6 +1111,13 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
 
   return (
     <div>
+      {/* 14.10.2026, ANC3 — `verwaltung-funktionen` nomme « le bouton bearbeiten
+          des Funktionen ET le Speichern du panneau » : les deux, et un seul
+          porteur (banc n°467 ④). L'enveloppe tient la ligne des Funktionen avec
+          son bouton et le panneau qu'il ouvre ; `display:contents`, donc aucune
+          boîte produite. Le formulaire de TYPE a déjà son ancre par fonction ;
+          celui du KASTEN n'en avait aucune. */}
+      <div className="jt-tor" data-anker="verwaltung-funktionen">
       <div className="kf-item-z" style={{ marginBottom: 8 }}>
         <span>🧩 {tt("Funktionen")}: {fn.length ? fn.join(" · ") : tt("keine")}</span>
         {!fnEdit && <button className="linkbtn no-print" onClick={() => { setFnText(fn.join(", ")); setFnEdit(true); }}>✎ {tt("bearbeiten")}</button>}
@@ -1122,6 +1132,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
           </div>
         </div>
       )}
+      </div>
 
       {/* ============================================================
           11.09.2026 — L'ÉTAT, FONCTION PAR FONCTION.
@@ -1482,7 +1493,7 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
             </div>
           </div>
         )}
-        {!list.length && <div className="empty vw-leer"><span className="empty-ic">🎓</span>{tt("Noch keine Schulungen erfasst.")}</div>}
+        {!list.length && <div className="empty vw-leer" data-anker="hoch474-schulungen"><span className="empty-ic">🎓</span>{tt("Noch keine Schulungen erfasst.")}</div>}
         {/* 05.09.2026, premium — SEPT COLONNES NE TIENNENT PAS DANS 360 px.
             Sous 620 px chaque formation devient une carte nommee (`tbl-karten`
             + `data-lbl` par cellule) ; au poste de travail, rien ne bouge. */}
@@ -1501,7 +1512,7 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
                   : heute > String(bis).slice(0, 10) ? tt("vorbei")
                   : tt("läuft — MA nicht planbar");
                 return (
-                <tr key={s.id} data-anker="verwaltung.schulung" data-id={s.id}>
+                <tr key={s.id} data-anker="verwaltung-schulung-anlegen" data-id={s.id}>
                   <td className="b" data-lbl={tt("Thema")}>🎓 {s.thema}{s.notiz ? <span className="kf-item-g"> · {s.notiz}</span> : ""}</td>
                   {/* n°218 : un id sans nom se dit — comme la Baustelle disparue. */}
                   <td data-lbl={tt("Mitarbeiter")}>{s.maName ? s.maName + (s.maFehlt ? " · " + tt("nicht mehr vorhanden") : "") : tt("alle")}</td>
@@ -2126,7 +2137,7 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
         )}
 
         {form && (
-          <div className="kf-item blau">
+          <div className="kf-item blau" data-anker="verwaltung-kosten-erfassen">
             <div className="kf-item-h"><b className="kf-item-t">💶 {tt("Kostenposition")}</b>
               <span className="grow" /><span className="fns">* {tt("Pflicht")}</span></div>
             <div className="fp-form">
@@ -2366,7 +2377,7 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
         <div className="sec-h"><span className="sec-n">🔒</span>
           <span className="sec-t">{tt("MEDIZINISCHE UNTERLAGEN")} ({docs.length})</span>
           <span className="grow" />
-          {!form && medTypen.length > 0 && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
+          {!form && medTypen.length > 0 && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} data-anker="verwaltung-medizinisch-hochladen"
             onClick={() => setForm({ mitarbeiterId: "", typId: "", ausgestelltAm: "", ablaufAm: "", dateiId: null, fname: null, notiz: "" })}>＋ {tt("Hochladen")}</button>}
         </div>
         <div className="sec-b">
@@ -2417,13 +2428,21 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                    cartes-ci ne portaient rien. Deux pièces du même type, sur
                    le même homme, avec la même échéance étaient indiscernables
                    — et c'est sur elles qu'on clique « löschen ». */
-                <div key={d.id} className={"kf-item"} data-dokument={d.id}>
+                /* 14.10.2026, ANC3 — `master-personalakte-trennen` : l'état de
+                   la pièce médicale APRÈS une séparation de Personalakte se lit
+                   ici, sur la carte (`nicht mehr vorhanden` à côté du nom).
+                   ⚠ Ce nom est l'un des DEUX à deux verdicts du §« À trancher
+                   d'abord » de l'extraction : KONTROLLE le dit `ohne-schirm`
+                   (7 cit.), V3 `ancre-a-poser` (1 cit.). Je pose pour la
+                   citation V3, qui a bien un écran ; le verdict KONTROLLE ne
+                   dépend pas de cette pose et reste à trancher. */
+                <div key={d.id} className={"kf-item"} data-dokument={d.id} data-anker="master-personalakte-trennen" data-id={d.id}>
                   <div className="kf-item-h">
                     <b className="kf-item-t">🔒 {d.typName}</b>
                     <span className="kf-chip grau">👤 {d.maName}{d.maFehlt ? " · " + tt("nicht mehr vorhanden") : ""}</span>
                     {d.ablaufAm && <span className="kf-chip blau">⏳ {tag(d.ablaufAm)}</span>}
                     <span className="grow" />
-                    <button className="btn-ghost sm no-print" onClick={() => oeffnen(d)}>🔓 {tt("Öffnen (protokolliert)")}</button>
+                    <button className="btn-ghost sm no-print" data-anker="verwaltung-medizinisch-oeffnen" data-id={d.id} onClick={() => oeffnen(d)}>🔓 {tt("Öffnen (protokolliert)")}</button>
                     {/* n°74 : « meme dans medezinische unterlagen tout doit
                          pouvoir etre löschbar » — suppression confirmée, tracée. */}
                     <button className="linkbtn del no-print" title={tt("Dokument löschen")}
@@ -2636,7 +2655,7 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
               article qui vient de l'ordre du catalogue n'est pas un article
               choisi. Ouvert à vide, la porte refuse en nommant ce qui manque
               (« Artikel wählen oder benennen »). */}
-          {!bestForm && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
+          {!bestForm && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} data-anker="verwaltung-psa-bestellung-anlegen"
             onClick={() => setBestForm({ artikelId: "", menge: "", lieferant: "", betrag: "", datum: "", status: "offen", notiz: "" })}>＋ {tt("Bestellung")}</button>}
         </div>
         <div className="sec-b">
@@ -2868,18 +2887,30 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
     </div>
   );
 
+  // 14.10.2026, ANC3 — LES SIX RACINES D'ÉCRAN DE LA VERWALTUNG, au DISPATCH.
+  //  Chaque écran porte le nom de la vue lui-même (décision ④, forme K16), comme
+  //  `BilanzSchirm.jsx:39`. Elles se posent ici et non dans chaque onglet pour
+  //  une raison mesurée : quatre des six onglets ont pour racine un
+  //  `<section className="sec">`, la balise la plus banale du fichier (35
+  //  occurrences) — une pose là-bas serait illisible et se déplacerait au
+  //  premier remaniement ; et `bestaetigungen` rend `BestaetigungenTab`, un
+  //  fichier d'un AUTRE paquet, où je n'écris pas. Le `switch` est le seul
+  //  endroit qui sait quel écran est à l'écran. `display:contents`
+  //  (la classe `.jt-tor` de la maison, `styles.js:20207`, comme
+  //  `App.jsx:6174` le fait déjà) : aucune boîte produite, aucun pixel
+  //  déplacé, et aucun style en ligne — la maison nomme ses graphies en CSS.
   switch (view) {
     case "schulungen":   return <SchulungenTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} baustellen={baustellen} rolle={rolle} darfRueckweg={darfRueckweg} />;
-    case "urlaubverw":   return <UrlaubTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;
-    case "kosten":       return <KostenTab vw={vw} mitarbeiter={ma} toast={toast} baustellen={baustellen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;
-    case "psakleidung":  return <PsaKleidungTab vw={vw} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;
-    case "medizinisch":  return <MedizinischTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} />;
+    case "urlaubverw":   return <div className="jt-tor" data-anker="urlaubverw"><UrlaubTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /></div>;
+    case "kosten":       return <div className="jt-tor" data-anker="kosten"><KostenTab vw={vw} mitarbeiter={ma} toast={toast} baustellen={baustellen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /></div>;
+    case "psakleidung":  return <div className="jt-tor" data-anker="psakleidung"><PsaKleidungTab vw={vw} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /></div>;
+    case "medizinisch":  return <div className="jt-tor" data-anker="medizinisch"><MedizinischTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} /></div>;
     // 04.09.2026, ronde ABC (liste A n°4) — la confirmation par procuration
     // dans la Personalakte. Lecture seule : aucune porte, donc aucune garde
     // ici ; c'est le menu qui décide qui atteint la Personalakte.
-    case "bestaetigungen": return <BestaetigungenTab mitarbeiter={ma} maId={akteMaId} setMaId={setAkteMaId} />;
+    case "bestaetigungen": return <div className="jt-tor" data-anker="bestaetigungen"><BestaetigungenTab mitarbeiter={ma} maId={akteMaId} setMaId={setAkteMaId} /></div>;
     case "dokumente":
-    default:             return <DokumenteTab vw={vw} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg}
-      unterzeichner={unterzeichner} weeks={weeks} qualis={qualis} onVorschauAktion={onVorschauAktion} />;
+    default:             return <div className="jt-tor" data-anker="dokumente"><DokumenteTab vw={vw} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg}
+      unterzeichner={unterzeichner} weeks={weeks} qualis={qualis} onVorschauAktion={onVorschauAktion} /></div>;
   }
 }

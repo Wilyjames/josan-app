@@ -73,7 +73,7 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
             </div>);
         })}
         {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
-        {!offen.length && <div className="empty fg-empty" data-anker="einsatzleiter-fg-fahrer-fehlt">
+        {!offen.length && <div className="empty fg-empty">
           <span className="empty-ic" aria-hidden="true">✓</span>
           {tt("Kein offenes Problem.")}</div>}
         {geklaert.length > 0 && <>

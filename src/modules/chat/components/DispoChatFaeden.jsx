@@ -101,16 +101,28 @@ export default function DispoChatFaeden({ data, week, drole = null, schreibRecht
     if (fokusKonvId && onFokusVerbraucht) onFokusVerbraucht();
   }, [fokusKonvId, onFokusVerbraucht]);
 
-  if (aktiv) {
-    return (
-      <DispoFaden key={aktiv.id} faden={aktiv} data={data} me={me} tt={tt} toast={toast}
-        drole={drole} schreibRechte={schreibRechte} nurLesen={nurLesen}
-        onZurueck={() => setAktiv(null)} />
-    );
-  }
-
+  // 14.10.2026, ANC3 — LA RACINE DE L'ÉCRAN « msgs » (20 citations KONTROLLE +
+  //  `hoch474-msgs` V3 : les deux demandent la MÊME valeur, le nom de la vue,
+  //  comme `BilanzSchirm.jsx:39`). Cet écran a DEUX états — la liste des fils,
+  //  et un fil ouvert — et l'ancre doit être là dans les deux ; mais une ancre
+  //  nomme UN élément, et elle ne peut donc pas être écrite deux fois (banc
+  //  n°467 ④). Elle se pose une seule fois, au-dessus des deux états, en
+  //  `display:contents` : aucune boîte produite, la mise en page ne bouge pas.
   return (
-    <section className="sec chatwrap dispo-chat" data-anker="msgs">
+    <div className="jt-tor" data-anker="msgs">
+      {aktiv
+        ? <DispoFaden key={aktiv.id} faden={aktiv} data={data} me={me} tt={tt} toast={toast}
+            drole={drole} schreibRechte={schreibRechte} nurLesen={nurLesen}
+            onZurueck={() => setAktiv(null)} />
+        : <Fadenliste faeden={faeden} unread={unread} darf={darf} tt={tt} oeffnen={oeffnen} />}
+    </div>
+  );
+}
+
+/** La liste des fils de la semaine — un par Baustelle. */
+function Fadenliste({ faeden, unread, darf, tt, oeffnen }) {
+  return (
+    <section className="sec chatwrap dispo-chat">
       <div className="sec-h"><span className="sec-n">💬</span>
         <span className="sec-t">{tt("BAUSTELLEN-CHAT")}</span></div>
       <div className="sec-sub">
@@ -286,7 +298,7 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
   };
 
   return (
-    <section className="sec chatwrap dispo-chat" data-anker="msgs">
+    <section className="sec chatwrap dispo-chat">
       <div className="sec-h">
         <button className="btn-ghost sm" onClick={onZurueck}>‹ {tt("Zurück")}</button>
         <span className="sec-n" aria-hidden>💬</span>

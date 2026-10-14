@@ -198,3 +198,123 @@ TZ=Europe/Berlin npx vitest run i2-das-kabel-in-app-jsx-e3-f1-w7
   · c5-die-kette-der-integration · z4-alte-federn · z311-die-tuer-sagt-wo
                                                    EXIT=0  196 essais
 ```
+
+## UN BANC ROUGE A CORRIGÉ MA FORME DE POSE — et il avait raison deux fois
+
+À la pose de `VerwaltungBereich.jsx`, **deux digues de la maison sont passées au rouge**.
+Aucun chiffre n'a été remonté : c'est la POSE qui a changé.
+
+### ① `n467-die-lohnschirme-trugen-keine-anker` ④ — « aucune ancre en double »
+
+```
+AssertionError: expected [ 'verwaltung-radare-dokumente', …(2) ] to deeply equal []
+```
+
+Le banc lit le SOURCE des écrans de la paie et de la Verwaltung et compte chaque
+`data-anker` littéral : **deux porteurs du même nom, et ce que la recette lit dépend de
+l'ordre du rendu.** Je posais le même nom à deux endroits chaque fois qu'une fiche nommait
+deux choses (le bouton ET le formulaire, la ligne ET l'état vide), en me fiant à ce qu'ils
+s'excluent au rendu. **Le banc ne peut pas le savoir, et il a raison de ne pas le
+supposer** : rien dans le source ne garantit l'exclusion, et un remaniement la défait sans
+bruit. Un `.map()` ne compte que pour UNE occurrence : N lignes à l'écran, un seul nom dans
+le source, chacune désignée par son `data-id` — c'est exactement le schéma K16.
+
+**Un nom, un porteur.** Les douze doubles que j'avais posés sont devenus simples :
+
+| nom | ce que je posais | ce qui est posé |
+|---|---|---|
+| `verwaltung-radare-dokumente` | les deux `<section>` de radar | la grille `.vw-grid2` qui tient les DEUX, comme la fiche le dit (« le radar X **et** le radar Y ») |
+| `verwaltung-funktionen` | le bouton + le panneau | une enveloppe `.jt-tor` autour des deux |
+| `verwaltung-kosten-erfassen` | le bouton + le formulaire | le FORMULAIRE seul : c'est lui que la fiche décrit (Bezeichnung, Betrag, Datum, Verteilung) |
+| `fuhrpark-fahrzeug-anlegen` | le bouton + le formulaire | le formulaire : la fiche énumère ses champs, « tous nus » |
+| `fuhrpark-kfzkosten-erfassen` | le bouton + le formulaire | le formulaire : le geste consommé est `kfzKostenSpeichern`, la saisie |
+| `fuhrpark-protokoll-unterschreiben` | les deux onglets | l.1237, celui que la fiche nomme en premier (« le même couple est rendu une seconde fois ») |
+| `fuhrpark-protokoll-papier-hochladen` | les deux onglets | l.1238, idem |
+| `fuhrpark-qr-drucken` | les deux onglets | l.1241, idem |
+| `lnb-ln-anfordern` | les deux panneaux de box | le premier, celui que la fiche nomme (« rendu une seconde fois l.887 ») |
+| `lnb-ln-hochladen` | les deux panneaux de box | le premier, idem |
+| `lnb-klaerung-reponse-cloture` | le champ + « Korrigieren » | le champ « Finale Entscheidung … », nommé en premier par la fiche |
+| `einsatzleiter-fg-fahrer-fehlt` | la ligne + l'état vide | la LIGNE. L'état vide se lit par l'ABSENCE de la ligne — c'est la même information, et elle ne coûte pas un second porteur |
+| `msgs` | les deux retours du composant | une enveloppe `.jt-tor` AU-DESSUS des deux états (la liste des fils, le fil ouvert) : l'ancre est là dans les deux cas, écrite une seule fois |
+
+### ② `agenten-format-baustellen-chat` — « aucun style en ligne dans la liste »
+
+```
+AssertionError: aucun style en ligne dans la liste:
+  expected '<div data-anker="msgs" style="display…' not to contain 'style="'
+```
+
+Mes quatorze enveloppes portaient `style={{ display: "contents" }}`. La maison nomme ses
+graphies en CSS, jamais dans le JSX — et elle a **déjà** la classe qu'il fallait :
+`.jt-tor{display:contents}` (`styles.js:20207`), employée pour exactement cela, avec une
+ancre, à `App.jsx:6174` :
+
+```jsx
+<div className="jt-tor" data-anker="josan-tiroir.tor">
+```
+
+Les quatorze enveloppes portent donc `className="jt-tor"`. **Aucune ligne de CSS n'a été
+ajoutée** : la classe existait, et `src/styles.js` n'appartient à aucun paquet — je n'y
+écris pas.
+
+### Les deux bancs, après correction
+
+```
+TZ=Europe/Berlin npx vitest run n467-die-lohnschirme-trugen-keine-anker
+  · src/modules/{chat,verwaltung,ln,fuhrpark,fahrgemeinschaft,antraege}
+                                        EXIT=0   291 fichiers, 3 792 essais
+```
+
+## `src/modules/verwaltung/components/VerwaltungBereich.jsx` — 3 endroits, 17 noms, 130 citations
+
+| ancre posée | cit. | lots | où |
+|---|---|---|---|
+| `verwaltung-schulung-anlegen` | 31 | K7, KONTROLLE, V3 | la ligne d'une Schulung (intitulé, dates, participant, statut), `data-id={s.id}`. **REPRISE** : cette ligne portait `verwaltung.schulung`, déjà au schéma K16 (`data-id` à côté) mais sous un nom que **rien ne cite** (0 occurrence dans `drehbuch/`, et les quatre autres fichiers où la chaîne apparaît sont des accès JS `verwaltung.schulungen`, pas des ancres). Elle prend le nom qui est lu. |
+| `verwaltung-radare-dokumente` | 27 | K7, KONTROLLE, V3 | la grille `.vw-grid2` qui tient LES DEUX radars (« nicht planbar » et « läuft demnächst ab ») : la fiche les nomme ensemble, et chaque ligne de personne se lit en descendant. |
+| `urlaubverw` (racine) | 13 (KONTROLLE) + 4 (V3, `hoch474-urlaubverw`) | KONTROLLE, V3 | au dispatch. |
+| `verwaltung-funktionen` | 10 | KONTROLLE, V3 | l'enveloppe `.jt-tor` qui tient la ligne des Funktionen de l'Unterlagenkasten, son « ✎ bearbeiten » et le panneau avec son « Speichern » — la fiche nomme le bouton ET le Speichern. Le formulaire de TYPE avait déjà son ancre par fonction ; celui du KASTEN n'en avait aucune. |
+| `verwaltung-kosten-erfassen` | 10 | KONTROLLE, V3 | le formulaire d'une Kostenposition (Bezeichnung, Betrag, Datum, Verteilung) et son « Speichern ». |
+| `verwaltung-medizinisch-oeffnen` | 8 | KONTROLLE, V3 | le bouton « 🔓 Öffnen (protokolliert) », `data-id={d.id}`. |
+| `verwaltung-psa-bestellung-anlegen` | 7 | KONTROLLE, V3 | le bouton « ＋ Bestellung » de PSA & Kleidung — toute la section était nue. |
+| `dokumente` (racine) | 4 | V3 | au dispatch. |
+| `medizinisch` (racine) | 4 | V3 | au dispatch. |
+| `hoch474-schulungen` | 5 | K7, V3 | l'état vide de la liste des Schulungen. **Ce nom-là n'est PAS une racine d'écran** (la fiche ne dit pas « l'élément racine » mais « l'état vide … de la liste ») : il se pose donc tel qu'il est cité, préfixe compris, et non raccourci en `schulungen`. |
+| `verwaltung-medizinisch-hochladen` | 2 | V3 | le bouton « ＋ Hochladen » des Unterlagen médicales. |
+| `bestaetigungen` (racine) | 1 | V3 | au dispatch. |
+| `kosten` (racine) | 1 | V3 | au dispatch. |
+| `psakleidung` (racine) | 1 | V3 | au dispatch. |
+| `master-personalakte-trennen` | 1 | V3 | la carte d'une pièce médicale, où se lit l'état après une séparation de Personalakte (« nicht mehr vorhanden » à côté du nom), `data-id={d.id}`. ⚠ **L'un des deux noms à DEUX VERDICTS** du § « À trancher d'abord » de l'extraction : KONTROLLE le dit `ohne-schirm` (7 cit.), V3 `ancre-a-poser` (1 cit.). Je pose pour la citation V3, qui a bien un écran — une pose ne tranche pas le verdict KONTROLLE, et ne lui nuit pas : le retrait des « sans écran » se fait PAR CITATION (décision ③ du 14.10), dans le lot `kontrolle`, chez K4. |
+
+**Les six racines au dispatch, et pourquoi pas dans chaque onglet.** Quatre des six
+onglets ont pour racine un `<section className="sec">`, la balise la plus banale du fichier
+(35 occurrences) : une pose là-bas serait illisible et se déplacerait au premier
+remaniement. Et `bestaetigungen` rend `BestaetigungenTab`, un fichier du paquet d'ANC1, où
+je n'écris pas. Le `switch` est le seul endroit qui sache quel écran est à l'écran.
+
+### ⚠ Un nom de mon paquet que je ne peux pas poser
+
+`chefin-bestaetigung-stellvertretend` (1 cit., V3) — « la réponse *stellvertretend* (à la
+place d'un autre) dans les Bestätigungen ». L'extraction range ce nom sous
+`VerwaltungBereich.jsx` parce que l'écran s'y résout, mais l'élément est rendu par
+`src/modules/verwaltung/components/BestaetigungenTab.jsx` — **le paquet d'ANC1**, où ANC1
+pose justement `verwaltung-bestaetigungen` (94 cit.) sur « la ligne *wer hat für wen
+bestätigt* : personne, nombre de Schichten, source, **procuration** », c'est-à-dire sur la
+même rangée. Je n'écris pas dans son fichier. Recommandation : qu'ANC1 porte ce nom-là en
+même temps que le sien, sur la procuration de cette rangée. Porté dans `TABLEAU/ANC3.md`.
+
+### Les bancs, au code de sortie nu
+
+```
+npx eslint src/modules/verwaltung/components/VerwaltungBereich.jsx       EXIT=0
+TZ=Europe/Berlin npx vitest run src/modules/verwaltung  EXIT=0  75 fichiers, 946 essais
+```
+
+Les 23 bancs hors module qui lisent le TEXTE de ce fichier, joués avec leurs modules
+entiers (`bestaetigung`, `einsatzsteuerung`, `ketten`, `koordination`, `lohn`,
+`pflichten`, `statistik`, `abwesenheit`, `material`, `notifications`, `datencenter`,
+`zeitbefund`, `phasec`) :
+
+```
+TZ=Europe/Berlin npx vitest run (les 9 bancs + les 13 modules)
+                                        EXIT=0   573 fichiers, 7 402 essais
+```

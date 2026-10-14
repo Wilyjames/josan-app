@@ -36,11 +36,12 @@ Reste à ma main : **19 fichiers, 33 endroits**.
 | 14.10, ouverture | OUVERT — paquet remesuré (21/36/1368/139), page posée, pose commencée. |
 | 14.10, pose 1 | RENDU `FuhrparkBereich.jsx` — 8 endroits, 39 noms (28 gestes + 11 racines d'écran), 275 citations. eslint 0, `src/modules/fuhrpark` 0 (595 essais), les 6 bancs qui lisent le texte du fichier 0 (167 essais). Reste : 18 fichiers, 25 endroits. |
 | 14.10, pose 2 | RENDU `MaChatSchichten.jsx`, `DispoChatFaeden.jsx`, `MaSonstigeAntraege.jsx`, `FgProbleme.jsx` — 4 endroits, 9 noms, 325 citations. eslint 0 ; chat+antraege+fahrgemeinschaft 0 (1 262 essais) ; les 9 bancs hors module 0. |
-| 14.10, pose 3 | RENDU `LnManagementView.jsx` — 2 endroits, 18 noms, 141 citations. eslint 0 ; `src/modules/ln` 0 (985 essais) ; les 10 bancs hors module 0. Reste : 14 fichiers, 15 endroits. |
+| 14.10, pose 3 | RENDU `LnManagementView.jsx` — 2 endroits, 18 noms, 141 citations. eslint 0 ; `src/modules/ln` 0 (985 essais) ; les 10 bancs hors module 0. |
+| 14.10, pose 4 | RENDU `VerwaltungBereich.jsx` — 3 endroits, 16 noms sur 17, 130 citations. **DEUX BANCS ROUGES corrigés, pas remontés** : `n467` ④ (aucune ancre en double) et `agenten-format-baustellen-chat` (aucun style en ligne) — la FORME de pose a changé partout : un nom, un porteur, et les 14 enveloppes portent la classe `.jt-tor` de la maison au lieu d'un style de ligne. Détail dans `RAPPORTS/ANC3.md`. eslint 0 ; les 6 modules touchés 0 (3 792 essais) ; les 13 modules voisins + 9 bancs 0 (7 402 essais). Reste : 14 fichiers, 15 endroits. |
 
-## BLOQUÉ — une question, exacte
+## BLOQUÉ — deux questions, exactes
 
-**`src/modules/ln/components/SakraKanal.jsx` n'est dans AUCUN des trois paquets. À qui ?**
+**① `src/modules/ln/components/SakraKanal.jsx` n'est dans AUCUN des trois paquets. À qui ?**
 
 Les deux fiches du Sakra-Kanal (`teamleiter-sakra-kanal`, 18 cit. ; `lnb-sakra-kanal`,
 12 cit.) sont rangées par l'extraction sous l'endroit
@@ -50,3 +51,14 @@ d'un message », « son état lu / non lu » et « l'annonce épinglée », que 
 nomment aussi, sont rendues par `SakraKanal.jsx` — un fichier qui n'apparaît ni dans la
 liste d'ANC1, ni dans celle d'ANC2, ni dans la mienne au §④. Je n'écris pas un fichier
 hors paquet. **Me l'attribues-tu, ou va-t-il à un autre lot ?**
+
+**② `chefin-bestaetigung-stellvertretend` (1 cit., V3) est un nom de MON paquet dont
+l'élément est dans le fichier d'ANC1. Qui le pose ?**
+
+L'extraction range ce nom sous `VerwaltungBereich.jsx` (mon paquet) parce que l'écran s'y
+résout, mais la réponse « stellvertretend » est rendue par
+`src/modules/verwaltung/components/BestaetigungenTab.jsx` — le paquet d'ANC1, où ANC1 pose
+`verwaltung-bestaetigungen` (94 cit.) sur la rangée « wer hat für wen bestätigt », qui
+porte justement la procuration. Je n'écris pas son fichier. **Recommandation : qu'ANC1
+porte ce nom en même temps que le sien, sur la procuration de cette rangée.** C'est le
+seul des 139 noms de mon paquet que je ne peux pas poser moi-même.
