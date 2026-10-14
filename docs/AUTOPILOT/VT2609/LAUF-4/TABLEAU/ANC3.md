@@ -27,7 +27,8 @@ C'est cette liste de 21 fichiers que je pose, et elle seule.
 | `src/modules/material/components/MaterialVerfolgung.jsx` (2 endroits, 65 cit.) | Le glouton du §④ le met dans ANC3, mais c'est l'un des **7 composants partagés** du §①, et mon brief les donne tous à ANC1 (« ni les 7 composants partagés »). Deux lots n'écrivent jamais le même fichier : je m'abstiens plutôt que de risquer la double pose. **Question à la coordinatrice ci-dessous.** |
 | `docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json` (1 endroit, 1 cit.) | Artefact fabriqué (`scripts/v10/lauf4/app-struktur-4.mjs`), pas une source : il naît à la pose, chez la coordinatrice. Il n'y a pas d'ancre à y poser. |
 
-Reste à ma main : **19 fichiers, 33 endroits**.
+Reste à ma main : **19 fichiers, 33 endroits** (les 36 moins les 2 de `MaterialVerfolgung.jsx`
+et l'artefact JSON).
 
 ## État
 
@@ -38,19 +39,30 @@ Reste à ma main : **19 fichiers, 33 endroits**.
 | 14.10, pose 2 | RENDU `MaChatSchichten.jsx`, `DispoChatFaeden.jsx`, `MaSonstigeAntraege.jsx`, `FgProbleme.jsx` — 4 endroits, 9 noms, 325 citations. eslint 0 ; chat+antraege+fahrgemeinschaft 0 (1 262 essais) ; les 9 bancs hors module 0. |
 | 14.10, pose 3 | RENDU `LnManagementView.jsx` — 2 endroits, 18 noms, 141 citations. eslint 0 ; `src/modules/ln` 0 (985 essais) ; les 10 bancs hors module 0. |
 | 14.10, pose 4 | RENDU `VerwaltungBereich.jsx` — 3 endroits, 16 noms sur 17, 130 citations. **DEUX BANCS ROUGES corrigés, pas remontés** : `n467` ④ (aucune ancre en double) et `agenten-format-baustellen-chat` (aucun style en ligne) — la FORME de pose a changé partout : un nom, un porteur, et les 14 enveloppes portent la classe `.jt-tor` de la maison au lieu d'un style de ligne. Détail dans `RAPPORTS/ANC3.md`. eslint 0 ; les 6 modules touchés 0 (3 792 essais) ; les 13 modules voisins + 9 bancs 0 (7 402 essais). Reste : 14 fichiers, 15 endroits. |
-
 | 14.10, pose 5 | RENDU — les douze derniers fichiers : 12 endroits, 38 noms. eslint 0 ; les 11 modules touchés 0 (5 872 essais) ; les 46 bancs hors module qui lisent leur texte 0. |
 | 14.10, mesure | **7 bancs du LAUF 4 passent au rouge par ma pose, et le socle était VERT sur les 96.** Mesuré en worktree détaché sur `origin/v2-socle`, puis avec mes sources, puis après l'étape 4 de la chaîne du train : **3 s'effacent à la chaîne** (`kontrollen` ①, `liens` ⑦/⑨, `leser-anker-poser` ⑬), **4 attendent K7** — 68 décisions `ancre-a-poser` à porter à `resolu` (`leser-anker` ①/③, `leser-anker-uebertragen` ⑤/⑨/⑫), et deux sentinelles gelées qui nomment `verwaltung-kosten-erfassen` (`code-anker-register` ⑮, `woche3` ⑭). Détail et remède d'une ligne dans `RAPPORTS/ANC3.md`. |
 | 14.10, ménage | Retrait de `scripts/v10/lauf4/.tmp-anc3-poser.mjs` — une copie de mesure de l'extracteur de K7 qu'un `git add -A` du push 2 avait emportée. Elle ne modifiait aucun fichier de K7 et n'était importée par rien. |
+| 14.10, chiffres | RENDU — la COUVERTURE du paquet recomptée nom par nom sur le code posé : **119 noms sur 139, 36 endroits = 28 entiers + 3 partiels + 5 sans pose**. Le bloc ci-dessous annonçait 129 / 33 / 10 : faux, corrigé ici. Aucune source touchée par ce push. |
+| 14.10, build | RENDU — `TZ=Europe/Berlin npm run build` **0** sur ma branche (`✓ built in 5.63s`, moteur OCR posé, Service Worker étampé). `src/` a bougé de 19 fichiers : la production se construit. Les seuls avertissements sont les `INEFFECTIVE_DYNAMIC_IMPORT` du socle, sur des imports d'`App.jsx` que je ne touche pas. |
 
-## PAQUET POSÉ — 19 fichiers sur 21, 33 endroits sur 36
+## PAQUET POSÉ — 19 fichiers sur 21, 119 noms sur 139
 
 | | |
 |---|---|
 | fichiers posés | **19** (les 21 du §④ moins `MaterialVerfolgung.jsx`, moins l'artefact JSON) |
-| endroits posés | **33** sur 36 |
-| noms posés | **129** sur 139 |
-| noms non posés, chacun avec son motif mesuré | **10** (voir `RAPPORTS/ANC3.md`) |
+| noms posés | **119** sur 139 |
+| endroits | **36** au total : **28** entièrement posés, **3** partiels (un seul nom manque à chacun), **5** sans aucune pose — dont 2 dans `MaterialVerfolgung.jsx` et l'artefact JSON, qui ne sont pas à ma main |
+| noms non posés, chacun avec son motif mesuré | **20** : 11 dans `MaterialVerfolgung.jsx` ; 4 `lohn-klaerung-*`, `einsatzleiter-lohn-suivi-lecture` et `chefin-bestaetigung-stellvertretend` dans des fichiers d'ANC1 ; `einsatzleiter-plan-stellungnahme-banner` dans un fichier d'aucun paquet ; `teamleiter-entscheidung-umsetzen`, dont l'extraction dit elle-même que le geste n'existe pas encore ; `jg-root`, l'artefact JSON. Chacun avec sa mesure dans `RAPPORTS/ANC3.md`. |
+
+**La version précédente de ce bloc annonçait 33 endroits posés, 129 noms posés et 10 non
+posés : c'était faux, et c'est corrigé ici plutôt que laissé.** Elle comptait les LIGNES du
+tableau des motifs (10 lignes, dont une pour les 11 noms de `MaterialVerfolgung.jsx`) au
+lieu des NOMS, et comptait « posé » un endroit dont il manquait un nom. Le compte ci-dessus
+est mesuré sur le code posé, nom par nom, par les trois formes d'ancre que lit
+`scripts/v10/lauf4/code-anker.mjs` — l'attribut littéral, le littéral DANS une expression
+(`data-anker={role === "teamleiter" ? "a" : "b"}`) et le `anker="…"` d'un composant — et une
+recette d'écran `hoch474-<ecran>` y est comptée par l'ancre que SA décision demande
+(`data-anker="<ecran>"` sur la racine, comme `BilanzSchirm.jsx:39`), non par son propre nom.
 
 Chaque pose nomme, dans `RAPPORTS/ANC3.md`, la citation du Drehbuch qui la consomme :
 son nom de lecteur, son compte de citations, les lots qui le lisent, et l'élément exact.

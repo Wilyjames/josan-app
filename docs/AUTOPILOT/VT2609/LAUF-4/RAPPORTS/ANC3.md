@@ -451,3 +451,48 @@ sur 45 fichiers et 88 endroits
 
 contre **378 poses sur 53 fichiers et 108 endroits** avant. **Vingt endroits fermés**,
 96 poses sorties du tas. C'est la mesure de ce que cette fenêtre a posé.
+
+## LA COUVERTURE DU PAQUET, RECOMPTÉE NOM PAR NOM SUR LE CODE POSÉ
+
+Le premier compte que j'avais écrit dans `TABLEAU/ANC3.md` (129 posés / 10 non posés,
+33 endroits posés) était **faux** : il comptait les lignes du tableau des motifs ci-dessus
+au lieu des noms — une de ces lignes porte à elle seule les 11 noms de
+`MaterialVerfolgung.jsx` —, et il appelait « posé » un endroit dont il manquait un nom.
+Recompté sur le code, nom par nom :
+
+```
+noms du paquet : 139  posés : 119  non posés : 20
+endroits : total 36 | entièrement posés 28 | partiels 3 | aucun 5
+--- endroits sans aucune pose :
+   material/components/MaterialVerfolgung.jsx # MaterialVerfolgung
+   lohn/components/LohnBereich.jsx # onglet Lohn automatisch / bloc Klaerung
+   lohn/components/LohnBereich.jsx # onglet Lohn automatisch / table Baustelle
+   material/components/MaterialVerfolgung.jsx # MaterialVerfolgung / Pruefung
+   docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json # null
+--- endroits partiels :
+   notation/components/StellungnahmeBereich.jsx # StellungnahmeBereich  (4 posés, 1 non)
+   verwaltung/components/VerwaltungBereich.jsx # VerwaltungBereich  (13 posés, 1 non)
+   statistik/components/WirtschaftCockpit.jsx # WirtschaftCockpit  (5 posés, 1 non)
+```
+
+**Comment un nom est déclaré posé.** Le compteur lit les mêmes formes d'ancre de code que
+`scripts/v10/lauf4/code-anker.mjs` : l'attribut littéral `data-anker="…"` / `data-testid="…"`,
+le littéral DANS une expression (`data-anker={art === "abteilung" ? "a" : "b"}`), et le
+`anker="…"` qu'un composant rend. Un nom de **recette d'écran P5** (`hoch474-<ecran>`) n'est
+PAS cherché sous son propre nom : sa décision écrit « l'ÉLÉMENT RACINE de l'écran, avec le
+nom de la vue lui-même (`data-anker="<ecran>"`), comme `BilanzSchirm.jsx:39` », et c'est cette
+ancre-là que le compteur exige — mon premier compteur, qui cherchait le nom du lecteur, s'était
+trompé dans les deux sens.
+
+**Les cinq endroits sans pose et les trois partiels sont tous dans le tableau des motifs
+ci-dessus**, aucun n'est un oubli :
+
+| endroit | le nom qui manque | motif |
+|---|---|---|
+| `MaterialVerfolgung.jsx` (2 endroits, 11 noms) | les 10 `material-*` + `chefin-material-admin` | l'un des 7 composants partagés — ANC1. |
+| `LohnBereich.jsx # bloc Klaerung` | les 4 `lohn-klaerung-*` | rendus par `KlaerungTab.jsx` — ANC1. |
+| `LohnBereich.jsx # table Baustelle` | `einsatzleiter-lohn-suivi-lecture` | rendu par `BueroTab.jsx` — ANC1. |
+| `APP-STRUKTUR-LAUF-4.json` | `jg-root` | artefact fabriqué, il naît à la pose. |
+| `VerwaltungBereich.jsx` (13 / 14) | `chefin-bestaetigung-stellvertretend` | rendu par `BestaetigungenTab.jsx` — ANC1. |
+| `StellungnahmeBereich.jsx` (4 / 5) | `einsatzleiter-plan-stellungnahme-banner` | rendu par `StellungnahmeBanner.jsx` — aucun paquet. |
+| `WirtschaftCockpit.jsx` (5 / 6) | `teamleiter-entscheidung-umsetzen` | le geste n'existe pas encore dans l'écran, l'extraction le dit. |
