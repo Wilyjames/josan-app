@@ -166,8 +166,21 @@ const _rechnungRepositoryRoh = {
     const ts = new Date().toISOString();
     const perAnr = !!clean(anr);
     for (const key of keys) {
+      // 14.10.2026 · LAUF 4 · D2 (BEFUNDE-M7, ligne 2, classe B) — LA PÉRIODE
+      // QUE CE LOT VIENT D'UTILISER S'ÉCRIT, comme `bestaetigen` l'écrit
+      // (l.129). Elle était seulement ANNONCÉE (`zeitraum: true`) et jamais
+      // inscrite : la borne qui avait servi à interroger le verrou du mois
+      // (l.163) était perdue à la seconde où elle servait. Le rapprochement
+      // facture du dossier LN prend le Leistungszeitraum DANS ce sidecar —
+      // « le registre ne le porte pas » (App.jsx, « LE RAPPROCHEMENT FACTURE,
+      // BRANCHÉ ») — et une facture rattachée par lot lui arrivait sans
+      // période ; aucune relecture ne pouvait plus rejuger le mois concerné.
+      // `von` garde sa place APRÈS : c'est l'acteur, champ historique du
+      // sidecar, jamais le début de la période. Rien n'est refusé de plus :
+      // le verrou n'est pas touché (constat n°466, décision de Wilfrid).
       neu[key] = { nr, betrag: betrag == null ? null : betrag, bestaetigt: true,
         manuell: true, ...(perAnr ? { anr: clean(anr) } : { zeitraum: true }),
+        ...(von || bis ? { zr_von: von || null, zr_bis: bis || null } : {}),
         von: akteur || "LN-Management", ts };
     }
     await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
