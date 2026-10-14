@@ -11921,7 +11921,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 onClick={()=>setPosten(bg.zuletzt)}>✎ {tt("Zuletzt geändert")} ({bg.zuletzt.length})</button>
               <button type="button" className="pa2-chip" disabled={!unterschiede.length} title={!unterschiede.length?tt("Keine Unterschiede: die gewählten Tage haben das schon."):""} onClick={()=>setPosten(unterschiede)}>≠ {tt("Nur Unterschiede")} ({unterschiede.length})</button>
               <button type="button" className="pa2-chip" onClick={()=>setPosten(alle)}>{tt("Alles")}</button>
-              <button type="button" className="pa2-chip" disabled={!n} title={!n?tt("Es ist noch nichts angehakt."):""} onClick={()=>setPosten([])}>{tt("Nichts")}</button>
+              <button type="button" className="pa2-chip" onClick={()=>setPosten([])}>{tt("Nichts")}</button>
             </div>
             {gruppen.map(([k,l,liste])=>{if(!liste.length)return null;
               const gesperrt=k==="material"&&!kannMaterial;
