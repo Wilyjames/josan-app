@@ -128,6 +128,16 @@ qui avait conclu « aucun appelant » pour `chatRepository.nachrichtZuruecknehme
 `src/modules/chat/hooks.js:62`. Les 48 couples « muets » sont donc **À VÉRIFIER, pas à retirer**, et je n'en
 ai retiré aucun sur cette seule foi : les quatre lignes corrigées aujourd'hui l'ont été en ouvrant la source.
 
+**ET UN SECOND ARTEFACT DU MÊME INSTRUMENT, MESURÉ LE MÊME JOUR.** La fenêtre d'ancres m'a signalé que mes
+CINQ citations de `BueroTab.jsx` pointent toutes la ligne 478 — le champ `<input type="month">` du sélecteur
+de mois, qui n'est aucun des cinq gestes. C'est vrai, et ce n'est pas un cas isolé : compté sur tout le
+tableau, **20 couples (fichier, ligne) portent PLUSIEURS portes, pour 38 portes au total** — jusqu'à CINQ
+portes rabattues sur une seule ligne (`LohnBereich.jsx:2303`, `BueroTab.jsx:478`, `FgVorschlaege.jsx:406`,
+`FahrgemeinschaftBereich.jsx:282`). Quand mon relevé ne trouvait pas l'élément propre à une porte, il
+retombait sur la même ligne pour toutes les portes du fichier. **Ce ne sont donc pas cinq observations, c'est
+une seule ligne répétée cinq fois** — et la colonne « ce que la ligne porte » le dit mot pour mot, ce qui rend
+l'artefact lisible pour qui regarde deux lignes voisines.
+
 **LA CONSÉQUENCE POUR QUI POSE, ET ELLE EST SIMPLE :** la colonne « fichier » de ce tableau **se vérifie,
 elle ne se suit pas**. Avant de poser, ouvrir le fichier et s'assurer que c'est bien LUI qui rend le geste —
 le relevé qui a produit cette colonne est le même qui s'est trompé trois fois de fichier et une fois de rôle
@@ -318,11 +328,11 @@ J'ai REDATÉ chaque citation de mon registre en rouvrant le fichier à la ligne 
 
 | Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
 |---|---|---|---|---|
-| 478 | `<input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />` | `bueroRepository.pruefungAufheben` (8) | `lohn.buero.pruefung-aufheben` | `data-buero-id` |
-| 478 | `<input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />` | `bueroRepository.bearbeiten` (7) | `lohn.buero.bearbeiten` | `data-buero-id` |
-| 478 | `<input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />` | `bueroRepository.loeschen` (6) | `lohn.buero.loeschen` | `data-buero-id` |
-| 478 | `<input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />` | `bueroRepository.pruefen` (5) | `lohn.buero.pruefen` | `data-buero-id` |
-| 478 | `<input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />` | `bueroRepository.wiederherstellen` (5) | `lohn.buero.wiederherstellen` | `data-buero-id` |
+| 478 ⚠ | **MA CITATION EST FAUSSE — ET LES CINQ POINTENT LA MÊME LIGNE (CET, 14.10)** : la ligne 478 est le champ `<input type="month">` du sélecteur de mois, qui n'est AUCUN des cinq gestes. Mon relevé a rabattu les cinq portes de ce fichier sur une seule ligne — c'est un artefact de l'instrument, pas cinq observations. **La fenêtre d'ancres a posé les cinq (`817854fc6`), qui n'est PAS encore au socle** : à redater par le NOM du geste au socle du train 67. | `bueroRepository.pruefungAufheben` (8) | `lohn.buero.pruefung-aufheben` | `data-buero-id` |
+| 478 ⚠ | **MA CITATION EST FAUSSE — ET LES CINQ POINTENT LA MÊME LIGNE (CET, 14.10)** : la ligne 478 est le champ `<input type="month">` du sélecteur de mois, qui n'est AUCUN des cinq gestes. Mon relevé a rabattu les cinq portes de ce fichier sur une seule ligne — c'est un artefact de l'instrument, pas cinq observations. **La fenêtre d'ancres a posé les cinq (`817854fc6`), qui n'est PAS encore au socle** : à redater par le NOM du geste au socle du train 67. | `bueroRepository.bearbeiten` (7) | `lohn.buero.bearbeiten` | `data-buero-id` |
+| 478 ⚠ | **MA CITATION EST FAUSSE — ET LES CINQ POINTENT LA MÊME LIGNE (CET, 14.10)** : la ligne 478 est le champ `<input type="month">` du sélecteur de mois, qui n'est AUCUN des cinq gestes. Mon relevé a rabattu les cinq portes de ce fichier sur une seule ligne — c'est un artefact de l'instrument, pas cinq observations. **La fenêtre d'ancres a posé les cinq (`817854fc6`), qui n'est PAS encore au socle** : à redater par le NOM du geste au socle du train 67. | `bueroRepository.loeschen` (6) | `lohn.buero.loeschen` | `data-buero-id` |
+| 478 ⚠ | **MA CITATION EST FAUSSE — ET LES CINQ POINTENT LA MÊME LIGNE (CET, 14.10)** : la ligne 478 est le champ `<input type="month">` du sélecteur de mois, qui n'est AUCUN des cinq gestes. Mon relevé a rabattu les cinq portes de ce fichier sur une seule ligne — c'est un artefact de l'instrument, pas cinq observations. **La fenêtre d'ancres a posé les cinq (`817854fc6`), qui n'est PAS encore au socle** : à redater par le NOM du geste au socle du train 67. | `bueroRepository.pruefen` (5) | `lohn.buero.pruefen` | `data-buero-id` |
+| 478 ⚠ | **MA CITATION EST FAUSSE — ET LES CINQ POINTENT LA MÊME LIGNE (CET, 14.10)** : la ligne 478 est le champ `<input type="month">` du sélecteur de mois, qui n'est AUCUN des cinq gestes. Mon relevé a rabattu les cinq portes de ce fichier sur une seule ligne — c'est un artefact de l'instrument, pas cinq observations. **La fenêtre d'ancres a posé les cinq (`817854fc6`), qui n'est PAS encore au socle** : à redater par le NOM du geste au socle du train 67. | `bueroRepository.wiederherstellen` (5) | `lohn.buero.wiederherstellen` | `data-buero-id` |
 | 601 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `bueroRepository.pruefungAufheben` (8) | `lohn.buero.pruefung-aufheben` | `data-buero-id` |
 | 601 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `bueroRepository.bearbeiten` (7) | `lohn.buero.bearbeiten` | `data-buero-id` |
 | 601 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `bueroRepository.loeschen` (6) | `lohn.buero.loeschen` | `data-buero-id` |
