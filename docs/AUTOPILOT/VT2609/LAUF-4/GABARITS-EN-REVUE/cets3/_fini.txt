@@ -1,0 +1,73 @@
+CET-S3 · paquet rendu (130 portes : verwaltungRepository, kraftstoffRepository, bueroRepository,
+dokumentAblage, lohnKlaerungRepository, lohnRepository, chatRepository, fahrgemeinschaftRepository,
+dokumentregisterZeigerRepository, projekteRepository, anschlaegeRepository, dokumentregisterRepository,
+lehrenRepository, unterkunftZuordnungRepository, lnDossierRepository, rueckRepository,
+bestaetigungRepository, fgVorschlagRepository, kontrolleRepository, lohnExportRepository)
+
+CHIFFRES (essai-pose.mjs, catalogue réel + mes 2 candidats, socle 4f70dd84c = train 75, ma branche) :
+jouables 3941 -> 3952 ; devenus jouables 11 ; DEVENUS FAUTIFS 0.
+pruefen.mjs --rezepte cets3 : aucune ligne « gabarit refusé ».
+
+2 GABARITS ÉCRITS (candidates, pas les 2 levées annoncées — voir plus bas) :
+- verwaltungRepository.dokumentEndgueltigLoeschen — VerwaltungBereich.jsx:467-469 (JosanWahl
+  verwaltung.ma-wahl, option texte = m.name) + :1305-1341 (details.vw-archiv replié, carte
+  .kf-item.grau scopée par son typName visible, RueckwegKnopf testId="dok-endgueltig-"+d.id) +
+  RueckwegKnopf.jsx (frage mehrzeilig pflicht → .frage-box .frage-voll → bestaetige). K4 a posé
+  mitarbeiterName ET typName (réels sur les 6 gestes #kontrolle) depuis le relevé du 14.10 de
+  PORTES-SANS-GABARIT.md:529 — la levée qu'il annonçait est bien tombée.
+- verwaltungRepository.dokumentWiederherstellen — même famille exacte (même carte, testId
+  "dok-zurueck-"+d.id, label "↩ Wiederherstellen").
+Les 7 gestes gagnés qui attendent un refus (falscher-akteur, ohne-grund/ohne-g0, veraltet,
+monat-zu, recht-entzogen) suivent EXACTEMENT le même schéma que les 4 gabarits déjà posés au
+catalogue pour le même composant RueckwegKnopf (funktionenZuruecknehmen, schulungWiederherstellen,
+psaArtikelWiederherstellen, psaLieferungStornieren) : bouton absent si !darf (role refusé, l.46
+RueckwegKnopf.jsx), confirme disabled si grund vide (Bestaetigen.jsx:151, disabled={!frei}) —
+aucun des deux n'appelle jamais onGrund, donc jamais la porte, pour ces variantes. Pas un faux
+vert nouveau : précédent déjà posé et relu quatre fois par CET sur le même composant partagé.
+
+DÉFAUT D'APP CROISÉ, SANS RAPPORT AVEC MON PAQUET (signalé, pas corrigé — interdit de toucher à
+production/app) : le geste 2026-11-27|qm|falscher-akteur|verwaltungRepository.dokumentEndgueltigLoeschen
+porte eingabe SANS `basis`, alors que son jumeau exact côté dokumentWiederherstellen (même jour,
+même acteur, même cause) EN porte un. pruefen.mjs lève « WRONG ACTOR : la base doit être essayée
+aussi (eingabe.basis absent) » — pré-existant, inchangé par mon gabarit (vérifié par essai-pose.mjs :
+ce geste n'est ni gagné ni perdu). Probablement un oubli du Drehbuch, pas à moi de corriger.
+
+LES DEUX « LEVÉES » DU PAQUET NE L'ÉTAIENT PAS — VÉRIFIÉES, PAS ÉCRITES, MOTIF DÉTAILLÉ AU
+REGISTRE (règle BRIEF 2 : un gabarit faux est pire qu'un gabarit absent) :
+- lohnKlaerungRepository.fragen (cause ii) : eingabe.id reste une valeur de remplacement sur les
+  10 gestes mesurés, aucune autre clef ne vise la bonne carte, et plusieurs cas coexistent le même
+  jour (2026-11-29 : 3 anlegen). Le classement du paquet CET.md venait de fakten-manque.mjs, qui ne
+  vérifie que les valeurs de remplacement — pas si une clef restante suffit RÉELLEMENT à viser
+  l'objet. Ici, aucune ne suffit.
+- lohnRepository.konfigSetzen (cause i) : K4 A bien posé eingabe.vorher (la levée nommée par
+  PORTES-SANS-GABARIT.md:26 est tombée, vérifié sur les 7 gestes) — mais eingabe.patch porte une
+  CLEF DYNAMIQUE (ausfallBezahltZuschlaege = case à cocher avec inversion gardée ; rundung = liste
+  à choix direct, 1 geste #ok le patche) que le DSL ne peut pas résoudre sans pas conditionnel ni
+  lecture dynamique de clef (vérifié dans schritte.mjs : pfadLesen ne lit que des chemins statiques).
+  Même famille que notationRepository.regelnSpeichern / datencenterRepository.einstellungenSpeichern.
+
+LES 20 CANDIDATES MESURÉES : 2 écrites (ci-dessus), 18 motivées au registre, CHACUNE VÉRIFIÉE
+PORTE PAR PORTE (pas de promesse). DÉCOUVERTE SYSTÉMATIQUE, NOMMÉE POUR CET : sur 14 des 18 non
+écrites, la « clef visible » que CET.md annonçait (datum/monat/baustelle/text, parfois name/typId)
+ne vient JAMAIS des gestes #kontrolle réels — elle ne vient QUE d'un geste #v3 « funktion »
+(fiche narrative isolée, sans rapport avec le recipe réellement joué) présent sous le même tor.
+fakten-manque.mjs ne filtre pas par `quelle`, et relève donc ces clefs comme si elles étaient
+utilisables pour TOUTES les gestes de la porte, candidates fausses. Vérifié porte par porte :
+bueroRepository.pruefungAufheben/bearbeiten/loeschen/pruefen, verwaltungRepository.dokumentLoeschen/
+dokumentTypPflichtUmschalten/medizinischOeffnen/dokumentPruefen, kraftstoffRepository.
+lohnabzugBestaetigen (9 portes) — keys réelles des gestes #kontrolle confirmées au Drehbuch, aucune
+ne porte la clef annoncée. Deux candidates sur les 20 avaient une clef RÉELLEMENT utile mais un
+second obstacle structurel propre les bloque quand même : dokumentAblage.korrigieren (id réel, mais
+schéma K16 non posé — une seule ancre pour tous les champs, aucun data-feld — PLUS un tableau
+`aenderungen` de longueur variable que le DSL sans boucle ne peut pas couvrir) et
+verwaltungRepository.urlaubSpeichern (maId réel, mais résoudre maId→nom affiché est un LOOKUP, pas
+un chemin eingabe — même famille que rz-lohn-vorschuss-abziehen, S2/FAM). Les 7 restantes
+(einsatzFreigabeEntscheiden, et les 6 kraftstoffRepository de cartes sans id) confirment simplement
+la cause déjà notée par PORTES-SANS-GABARIT.md, sans changement depuis sa dernière date.
+
+LES 108 PORTES NON ATTRIBUÉES : transcrites au registre depuis le classement de CET (CET.md
+§PAQUET CET-S3, 14.10 23:50), PAS réouvertes — c'est la règle du paquet (« elle reçoit son motif et
+personne ne l'ouvre »). Aucune de mes 130 portes n'a été laissée sans gabarit NI sans motif.
+
+Aucune porte des paquets S1/S2 touchée. Aucun fichier hors docs/AUTOPILOT/VT2609/LAUF-4/
+GABARITS-EN-REVUE/cets3/ modifié. scripts/v10/lauf4/ecran/rezepte/ (le catalogue) intact.

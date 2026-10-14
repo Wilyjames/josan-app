@@ -1,0 +1,668 @@
+{
+ "chatRepository.nachrichtZuruecknehmen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "verwaltungRepository.einsatzFreigabeZurueckziehen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "verwaltungRepository.kostenLoeschen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "chatRepository.archivieren": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "chatRepository.bloeckeVerschieben": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "chatRepository.nachrichtBearbeiten": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "chatRepository.reaktivieren": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "fahrgemeinschaftRepository.fahrerAusgefallen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "fahrgemeinschaftRepository.fahrerZurueck": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "bueroRepository.wiederherstellen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "chatRepository.alsGelesen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "chatRepository.lesungZuruecknehmen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "lehrenRepository.lehreSchreiben": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "bestaetigungRepository.zeileEntfernt": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.belegErgaenzen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.belegEinreichen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "lohnRepository.freigabeZuruecknehmen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentregisterZeigerRepository.zeigerSchliessen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucun appelant d'écran : la coordination tranche — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentregisterRepository.ficheZuruecknehmen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucun appelant d'écran : la coordination tranche — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "verwaltungRepository.einsatzFreigabeAnfordern": {
+  "etat": "non",
+  "cause": "v",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucun appelant d'écran : la coordination tranche — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentregisterZeigerRepository.zeigerWiederOeffnen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucun appelant d'écran : la coordination tranche — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "verwaltungRepository.uebertragVerfallBuchen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucun appelant d'écran : la coordination tranche — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.tuevAbweisen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucun appelant d'écran : la coordination tranche — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentAblage.heruntergeladen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucun appelant d'écran : la coordination tranche — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentregisterRepository.ablegen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucun appelant d'écran : la coordination tranche — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentAblage.exportieren": {
+  "etat": "non",
+  "cause": "v",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucun appelant d'écran : la coordination tranche — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "verwaltungRepository.dokumentAblaufMelden": {
+  "etat": "non",
+  "cause": "v",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucun appelant d'écran : la coordination tranche — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentAblage.entwurfAnlegen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucun appelant d'écran : la coordination tranche — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentAblage.speichern": {
+  "etat": "non",
+  "cause": "v",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucun appelant d'écran : la coordination tranche — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentregisterZeigerRepository.zeigerSetzenViele": {
+  "etat": "non",
+  "cause": "v",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucun appelant d'écran : la coordination tranche — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "anschlaegeRepository.migriereVomLegacy": {
+  "etat": "non",
+  "cause": "v",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucun appelant d'écran : la coordination tranche — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentregisterRepository.ablegenViele": {
+  "etat": "non",
+  "cause": "v",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucun appelant d'écran : la coordination tranche — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "rueckRepository.abwesenheitAbgleichen": {
+  "etat": "non",
+  "cause": "v",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucun appelant d'écran : la coordination tranche — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.belegverlustZuruecknehmen": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (mesuré ce jour : 0 rendue) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kontrolleRepository.setzen": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (mesuré ce jour : 0 rendue) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "verwaltungRepository.dokumentSpeichern": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (mesuré ce jour : 0 rendue) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "verwaltungRepository.psaArtikelSpeichern": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (mesuré ce jour : 0 rendue) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "verwaltungRepository.psaBestellungSpeichern": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (mesuré ce jour : 0 rendue) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "chatRepository.senden": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (mesuré ce jour : 0 rendue) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentAblage.korrekturAnfordern": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (mesuré ce jour : 0 rendue) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentAblage.zustand": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (mesuré ce jour : 0 rendue) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentAblage.versenden": {
+  "etat": "non",
+  "cause": "iii",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (mesuré ce jour : 0 rendue) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "verwaltungRepository.psaBestellungLoeschen": {
+  "etat": "non",
+  "cause": "iii+iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id (0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "verwaltungRepository.urlaubStornieren": {
+  "etat": "non",
+  "cause": "iii+iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id (0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "verwaltungRepository.psaArtikelLoeschen": {
+  "etat": "non",
+  "cause": "iii+iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id (0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.ablehnen": {
+  "etat": "non",
+  "cause": "iii+iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id (0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.annehmen": {
+  "etat": "non",
+  "cause": "iii+iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id (0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.belegverlustErfassen": {
+  "etat": "non",
+  "cause": "iii+iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id (0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "verwaltungRepository.psaBestellungLiefern": {
+  "etat": "non",
+  "cause": "iii+iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id (0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "verwaltungRepository.urlaubVerbuchen": {
+  "etat": "non",
+  "cause": "iii+iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id (0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.einreichen": {
+  "etat": "non",
+  "cause": "iii+iv",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id (0 gagnée sur 116 lignes) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "bueroRepository.konditionSetzen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — à instruire porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "verwaltungRepository.schulungSpeichern": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — à instruire porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.tankbelegDirektAnlegen": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — à instruire porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentAblage.rueckgabe": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — à instruire porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentAblage.geteilt": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — à instruire porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentAblage.unterschreiben": {
+  "etat": "non",
+  "cause": "vi",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — à instruire porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentAblage.akzeptieren": {
+  "etat": "non",
+  "cause": "iii+vi",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (0 rendue) ; à instruire porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentAblage.freigeben": {
+  "etat": "non",
+  "cause": "iii+vi",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (0 rendue) ; à instruire porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentAblage.zuordnen": {
+  "etat": "non",
+  "cause": "iii+vi",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — K4 doit rendre la famille par variante (0 rendue) ; à instruire porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "anschlaegeRepository.lesungZuruecknehmen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre (eingabe.id = valeur de remplacement, « <id de l'Aushang rendu par erstellen> »), la productrice n'aurait rien à écrire — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "anschlaegeRepository.alsGelesen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre (eingabe.id = valeur de remplacement, « <id de l'Aushang rendu par erstellen> »), la productrice n'aurait rien à écrire — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "verwaltungRepository.urlaubJahrUebernehmen": {
+  "etat": "non",
+  "cause": "v+vi",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucun appelant d'écran : la coordination tranche ; à instruire porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.anfrageWiederOeffnen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.aufrechnungFreischalten": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.belegPruefen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.chatSenden": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.erinnern": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.freigabeKorrigieren": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.lohnabzugAblehnen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.lohnabzugVorschlagen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.rueckzahlungAnfordern": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.rueckzahlungErledigen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.tankbelegDirektLoeschen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "kraftstoffRepository.vorschussFehlend": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "lohnKlaerungRepository.antworten": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "lohnKlaerungRepository.fallVerwerfen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "lohnKlaerungRepository.freigabeZuruecknehmen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "lohnKlaerungRepository.freigeben": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "lohnKlaerungRepository.geklaert": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "lohnKlaerungRepository.verwerfenZuruecknehmen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "lohnRepository.freigeben": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "lohnRepository.konditionenZuruecknehmen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "fahrgemeinschaftRepository.aendern": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "fahrgemeinschaftRepository.aussteigen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "fahrgemeinschaftRepository.einsteigen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "fahrgemeinschaftRepository.loeschen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "fahrgemeinschaftRepository.wiederherstellen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentregisterZeigerRepository.vorschlagBestaetigen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentregisterZeigerRepository.vorschlagVerwerfen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "dokumentregisterZeigerRepository.zeigerSetzen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "projekteRepository.aendern": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "projekteRepository.nachtragErfassen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "projekteRepository.nachtragStatus": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "projekteRepository.varianteAnnehmen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "projekteRepository.varianteSpeichern": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "projekteRepository.varianteVerwerfen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "anschlaegeRepository.aendern": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "lehrenRepository.lehreSchliessen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "lehrenRepository.lehreWiederoeffnen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "unterkunftZuordnungRepository.aendern": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "unterkunftZuordnungRepository.beenden": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "unterkunftZuordnungRepository.wiederOeffnen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "lnDossierRepository.phaseSetzen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "lnDossierRepository.phaseZuruecknehmen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "rueckRepository.erfassen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "fgVorschlagRepository.entfernen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "lohnExportRepository.hinterlegen": {
+  "etat": "non",
+  "cause": "divers (ii/iii/iv/v/vi, un par un)",
+  "note": "NON ATTRIBUÉE (CET, 14.10, PAQUET CET-S3) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+ },
+ "lohnKlaerungRepository.fragen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "CLASSÉE LEVÉE PAR CET (14.10, socle 4f70dd84c), MAIS VÉRIFIÉE NON ÉCRIVABLE À LA LECTURE DE LA SOURCE. eingabe.id = « <id du cas ouvert par anlegen (K-2026-11-001)> » — valeur de remplacement, confirmé sur les 10 gestes du Drehbuch (geste-schema.mjs), aucun autre champ (frage, akteur) ne vise le cas. La carte KlaerungTab.jsx:269 (<div key={f.id} className=\"uk-karte klr-fall\">) ne porte AUCUN data-id/data-anker ; seul le texte visible (f.nummer, f.name) pourrait viser la bonne carte, mais aucun des deux n'est dans eingabe. Et viser est nécessaire : au moins trois cas coexistent le même jour (2026-11-29, anlegen de Lukas Brandt ×2 variantes + Kamil Nowak), donc aucun sélecteur générique (le seul bouton visible) ne suffit. PORTES-SANS-GABARIT.md:348 (cause ii) reste exact ; le classement « levée » du paquet est une erreur de mesure (fakten-manque.mjs ne vérifie que les valeurs de remplacement, pas si une clef RESTANTE suffit à viser l'objet — ici aucune ne le fait).",
+  "recette": "une fois eingabe.id réel (ou une clef visible ajoutée, ex. eingabe.nummer) : klick .klr-fall:has(.klr-nr:text-is(\"${eingabe.nummer}\")) button:has-text(\"📨\") ; fuelle .klr-fall:has(.klr-nr:text-is(\"${eingabe.nummer}\")) textarea.inp = $eingabe.frage ; klick .klr-fall:has(.klr-nr:text-is(\"${eingabe.nummer}\")) button:has-text(\"Senden\")"
+ },
+ "lohnRepository.konfigSetzen": {
+  "etat": "non",
+  "cause": "i",
+  "note": "CLASSÉE LEVÉE PAR CET (14.10), MAIS VÉRIFIÉE NON ÉCRIVABLE : OBSTACLE STRUCTUREL, PAS UNE VALEUR DE REMPLACEMENT. K4 a bien posé eingabe.vorher (confirmé sur les 7 gestes du Drehbuch, PORTES-SANS-GABARIT.md:467 est donc PÉRIMÉE sur ce point) — le checkbox ausfallBezahltZuschlaege (LohnBereich.jsx:1929-1930) EST maintenant écrivable seul (lies+zustand+klick). Mais eingabe.patch porte une CLEF DYNAMIQUE : 6 gestes patchent ausfallBezahltZuschlaege (checkbox, data-anker=\"lohn.konfig.ausfallBezahltZuschlaege\"), 1 geste jouable (2026-11-30|gf|veraltet, erwartet=ok) patche rundung (JosanWahl select, data-anker=\"lohn.konfig.rundung\", LohnBereich.jsx:1936, valeur directe sans inversion). Le DSL (schritte.mjs:165-172, pfadLesen) ne lit que des chemins statiques, jamais Object.keys(eingabe.patch) ni de pas conditionnel (confirmé : aucun pas conditionnel dans schritte.mjs) : un seul gabarit ne peut pas, selon la porte, cliquer la case OU choisir la liste. Un gabarit couvrant seulement la case ferait tomber le geste rundung#ok (seul déjà hors catalogue aujourd'hui) d'« aucune recette » à une faute d'exécution différente sans le rendre jouable — aucun vrai gain, et possible régression de type de faute sur une porte qui doit disparaître ENTIÈREMENT. Même famille structurelle que notationRepository.regelnSpeichern et datencenterRepository.einstellungenSpeichern (W36, citées par PORTES-SANS-GABARIT.md).",
+  "recette": "si le DSL gagnait un pas conditionnel, ou si K4 séparait les deux variantes par une porte/famille distincte : case — lies lohn.konfig.ausfallBezahltZuschlaege zustand $eingabe.vorher.ausfallBezahltZuschlaege ; klick lohn.konfig.ausfallBezahltZuschlaege. liste — waehle lohn.konfig.rundung wert $eingabe.patch.rundung."
+ },
+ "bueroRepository.pruefungAufheben": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "CANDIDATE FAUSSE (fakten-manque.mjs a mesuré datum/monat/baustelle/text, mais ces clefs n'existent QUE sur le geste #v3 \"funktion\" lohn-buero-pruefung-aufheben — une fiche narrative, pas un geste #kontrolle : vérifié, aucune des 8 gestes #kontrolle réelles ne les porte). eingabe.id reste « <id de la ligne Büro validée de m01 du 26.11, rendue par …> ». DÉCOUVERTE À LA LECTURE : le bouton PORTE DÉSORMAIS une ancre réelle, data-anker=\"lohn.buero.pruefung-aufheben\" data-buero-key={e.id} (BueroTab.jsx:638) — contrairement à la note de PORTES-SANS-GABARIT.md:290 (« ni id ni ancre »), qui est donc partiellement périmée. Mais data-buero-key={e.id} attend le VRAI id, qu'eingabe ne porte pas (sa valeur de remplacement ne se parse pas, pfadLesen ne fait aucune extraction de sous-chaîne) ; la seule information visible utile serait le nom du Mitarbeiter (BueroTab.jsx:610, m.name) ou la date (e.datum), mais ni l'un ni l'autre n'est dans eingabe des gestes #kontrolle. Non écrivable.",
+  "recette": "schirm lohnauto ; klick .lohn-bar .seg2 button:has-text(\"Büro\") nav ; fuelle .kf-lt .sec-h input[type=\"month\"] = $eingabe.monat ; klick tr:has-text(\"${eingabe.maName}\"):has(td[data-lbl=\"Datum\"]:has-text(\"${eingabe.datumAffiche}\")) [data-anker=\"lohn.buero.pruefung-aufheben\"] ; fuelle .frage-box textarea = $eingabe.grund ; bestaetige — IL FAUT que K4 ajoute maName et datumAffiche (forme visible) à eingabe"
+ },
+ "verwaltungRepository.einsatzFreigabeEntscheiden": {
+  "etat": "non",
+  "cause": "i+ii+iv",
+  "note": "PORTES-SANS-GABARIT.md:374 (non redaté depuis, toujours d'actualité à la lecture d'AbwesenheitenView.jsx:190,225,229,232) : eingabe.antragId est un remplacement, les entrées .kf-item.orange n'ont ni id ni filtre à l'écran, et le bouton dépend de eingabe.status (bst-ok/bst-nein) — le brouillon citait déjà cette dépendance mais aucune clef visible de remplacement n'est apparue depuis. Non écrivable.",
+  "recette": "geh abwesenheiten ; fuelle .kf-item.orange[data-id=\"${eingabe.antragId}\"] textarea.inp.ta = $eingabe.grund ; klick .kf-item.orange[data-id=\"${eingabe.antragId}\"] button.${eingabe.status === \"freigegeben\" ? \"bst-ok\" : \"bst-nein\"} ; bestaetige — IL FAUT un id réel ou une clef visible (nom, date) à la place de antragId"
+ },
+ "kraftstoffRepository.bewegungStornieren": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "PORTES-SANS-GABARIT.md:441, confirmé : eingabe.bewegungId = « {bewegungId} » (remplacement, vérifié sur le Drehbuch), la carte [data-anker=\"kraftstoff.beleg\"] (LeitstandBelege.jsx:239,299-311) ne porte aucun id, aucun filtre. Non écrivable.",
+  "recette": "schirm fuel ; klick kraftstoff.leitstand nav ; klick kraftstoff.reiter-belege nav ; warte kraftstoff.belege-phase ; klick [data-anker=\"kraftstoff.beleg\"] .kf-belegok[data-bewegung-id=\"${eingabe.bewegungId}\"] button.btn-ghost.sm:has-text(\"Buchung zurücknehmen\") ; fuelle .kf-revision textarea = $eingabe.grund ; klick .kf-revision button.bst-ok — IL FAUT data-bewegung-id posé ET un id réel"
+ },
+ "kraftstoffRepository.lohnabzugStornieren": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "PORTES-SANS-GABARIT.md:446, confirmé : eingabe.id = « {lohnabzugId} » (remplacement), ligne .kf-saldozeile (LohnabzuegeTab.jsx:127) sans id. Non écrivable.",
+  "recette": "schirm lohnauto ; klick .lohn-bar .seg2 button:has-text(\"Abzüge\") nav ; klick .kf-saldozeile[data-id=\"${eingabe.id}\"] button.btn-ghost.sm:has-text(\"Entscheidung zurücknehmen\") ; fuelle .kf-saldozeile[data-id=\"${eingabe.id}\"] .kf-beleg-row textarea = $eingabe.grund ; klick .kf-beleg-row button.btn-ghost.sm — IL FAUT un id réel"
+ },
+ "kraftstoffRepository.pruefungWiederOeffnen": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "PORTES-SANS-GABARIT.md:447, confirmé : eingabe.belegId = « {belegId} » (remplacement), carte [data-anker=\"kraftstoff.beleg\"] (LeitstandBelege.jsx:339-358) sans id. Non écrivable.",
+  "recette": "schirm fuel ; klick kraftstoff.leitstand nav ; klick kraftstoff.reiter-belege nav ; warte kraftstoff.belege-phase ; klick [data-anker=\"kraftstoff.beleg\"][data-beleg-id=\"${eingabe.belegId}\"] button.btn-ghost.sm:has-text(\"Prüfung wieder öffnen\") ; fuelle .kf-revision textarea = $eingabe.grund ; klick .kf-revision button.bst-ok — IL FAUT un id réel"
+ },
+ "kraftstoffRepository.rueckzahlungWiederOeffnen": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "PORTES-SANS-GABARIT.md:449, confirmé : eingabe.id = « {rueckzahlungId} » (remplacement), ligne .kf-item (LeitstandRueckzahlungen.jsx:210) sans id. Non écrivable.",
+  "recette": "schirm fuel ; klick kraftstoff.leitstand nav ; klick kraftstoff.reiter-rueck nav ; klick .kf-item[data-id=\"${eingabe.id}\"] button.btn-ghost.sm:has-text(\"Rückzahlung wieder öffnen\") ; fuelle .kf-revision textarea = $eingabe.grund ; klick .kf-revision button.bst-ok — IL FAUT un id réel"
+ },
+ "kraftstoffRepository.tankbelegWiederherstellen": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "PORTES-SANS-GABARIT.md:451, confirmé : eingabe.belegId = « {belegId} » (remplacement), ligne .kf-papierkorb (LeitstandBelege.jsx:414-448) sans id. Non écrivable.",
+  "recette": "schirm fuel ; klick kraftstoff.leitstand nav ; klick kraftstoff.reiter-belege nav ; klick .kf-papierkorb[data-id=\"${eingabe.belegId}\"] button.btn-ghost.sm ; fuelle .kf-revision textarea = $eingabe.grund ; klick .kf-revision button.bst-ok — IL FAUT un id réel"
+ },
+ "bueroRepository.bearbeiten": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "CANDIDATE FAUSSE (même mécanisme que pruefungAufheben) : datum/monat/baustelle/text mesurés par fakten-manque.mjs ne viennent QUE du geste #v3 \"funktion\" ; les 19 gestes #kontrolle réelles ne portent ni l'un ni l'autre (keys réelles : id,stunden,grund,akteur,rolle,basis,notiz). eingabe.id reste un texte de remplacement (« <id de la ligne Büro de m01 …> »), <tr> sans id (BueroTab.jsx:601-603). Non écrivable. Observation de régression à éviter (règle 5 bis, déjà notée par PORTES-SANS-GABARIT.md:305) : 9 refus #deckung existent sur cette porte — tout braucht non vide doit les laisser passer (confirmé : le juge ne compte plus \"\" comme absent depuis K9 a964b4128, donc pas de risque si un gabarit était un jour écrit).",
+  "recette": "schirm lohnauto ; klick .lohn-bar .seg2 button:has-text(\"Büro\") nav ; fuelle .kf-lt .sec-h input[type=\"month\"] = $eingabe.monat ; klick tr[data-id=\"${eingabe.id}\"] td.lohn-zeile-akt button.linkbtn (l.665-669) ; … — IL FAUT un id réel ou une clef visible (nom + date) à la place de l'id de remplacement"
+ },
+ "verwaltungRepository.dokumentEndgueltigLoeschen": {
+  "etat": "ecrit"
+ },
+ "verwaltungRepository.dokumentLoeschen": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "CANDIDATE FAUSSE : CET.md donnait « datum, name, text » mais ces clefs n'existent QUE sur le geste #v3 \"funktion\" verwaltung-dokument-loeschen ; les 6 gestes #kontrolle réelles ne portent que {id,akteur,grund,basis} — PAS de mitarbeiterId/mitarbeiterName/typName, contrairement à dokumentEndgueltigLoeschen/dokumentWiederherstellen (même module, mais K4 n'a corrigé QUE ces deux-là). eingabe.id = « {dokument:m15/Aufenthaltstitel und Arbeitserlaubnis} » (remplacement) ; [data-anker=verwaltung.dokument] (VerwaltungBereich.jsx:1240) sans id, 🗑 (l.1258) sans ancre. Non écrivable en l'état — la levée exacte qui a marché pour dokumentEndgueltigLoeschen/dokumentWiederherstellen (mitarbeiterName+typName posés par K4) n'a PAS encore été portée sur cette porte-sœur.",
+  "recette": "une fois mitarbeiterName/typName posés (même correctif que dokumentEndgueltigLoeschen) : waehle verwaltung.ma-wahl text $eingabe.mitarbeiterName ; klick [data-anker=\"verwaltung.unterlagenkasten\"] [data-anker=\"verwaltung.dokument\"]:has(.kf-item-t:has-text(\"${eingabe.typName}\")) button.linkbtn:has-text(\"🗑\") ; fuelle .frage-box .frage-voll = $eingabe.grund ; bestaetige"
+ },
+ "verwaltungRepository.dokumentTypPflichtUmschalten": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "CANDIDATE FAUSSE (même mécanisme : datum/name/text viennent du seul geste #v3, absents des 6 gestes #kontrolle réelles = {id,akteur,basis}). eingabe.id = « {typ:…} » (remplacement) ; <tr key={t.id}> du registre (VerwaltungBereich.jsx:768) sans id ni filtre. DE PLUS, cause structurelle propre : c'est une bascule (aria-pressed, l.803-806) dont l'état de départ n'est pas garanti — aucune clef « pflichtVorher » dans eingabe (contrairement à lohnRepository.konfigSetzen, qui a désormais eingabe.vorher). Doublement bloquée. Non écrivable.",
+  "recette": "une fois id réel/typName visible ET une clef d'état de départ posée : geh dokumente ; klick tr:has-text(\"${eingabe.typName}\") td[data-lbl=\"Pflicht (sperrt alles)\"] button[aria-pressed=\"${eingabe.pflichtVorher}\"]"
+ },
+ "verwaltungRepository.dokumentWiederherstellen": {
+  "etat": "ecrit"
+ },
+ "bueroRepository.loeschen": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "CANDIDATE FAUSSE (même mécanisme que pruefungAufheben/bearbeiten : datum/monat/baustelle/text du seul geste #v3 ; les 6 #kontrolle réelles = {id,akteur,grund,rolle,basis}). eingabe.id reste « <id d'une ligne Büro de m05 …> » (remplacement), <tr> sans id (BueroTab.jsx:601-603). Non écrivable.",
+  "recette": "schirm lohnauto ; klick .lohn-bar .seg2 button:has-text(\"Büro\") nav ; fuelle .kf-lt .sec-h input[type=\"month\"] = $eingabe.monat ; klick tr[data-id=\"${eingabe.id}\"] button.edp-del ; fuelle .frage-box input.frage-voll = $eingabe.grund ; bestaetige — IL FAUT un id réel ou une clef visible (nom + date)"
+ },
+ "verwaltungRepository.medizinischOeffnen": {
+  "etat": "non",
+  "cause": "i+ii",
+  "note": "CANDIDATE FAUSSE (datum/name/text du seul geste #v3 ; les 5 #kontrolle réelles = {dokumentId,akteur,basis}, jamais maId/name malgré ce que la table laissait croire). eingabe.dokumentId = « {dokument:m12/Bahnarzt-Untersuchung} » (remplacement, confirmé). Carte data-dokument (VerwaltungBereich.jsx:2420,2426) existe mais attend le VRAI id. Non écrivable.",
+  "recette": "une fois dokumentId réel ou une clef visible (maName + typName) posée par K4 : schirm medizinisch ; klick [data-dokument=\"${eingabe.dokumentId}\"] button.btn-ghost.no-print"
+ },
+ "bueroRepository.pruefen": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "CANDIDATE FAUSSE (même mécanisme, 36 gestes au total mais les #kontrolle réelles = {id,akteur,basis} seulement ; datum/monat/baustelle/text/maId/von/bis viennent des gestes #v3 et #funktion annexes). eingabe.id reste « <id de la ligne Büro de m01 …> ». <tr> sans id (BueroTab.jsx:601-603). Non écrivable. (Effet de bord à noter le jour où elle s'écrira, PORTES-SANS-GABARIT.md:555 : pruefen vide aussi la corbeille, buero.js:374-379.)",
+  "recette": "schirm lohnauto ; klick .lohn-bar .seg2 button:has-text(\"Büro\") nav ; fuelle .kf-lt .sec-h input[type=\"month\"] = $eingabe.monat ; klick tr[data-id=\"${eingabe.id}\"] td[data-lbl=\"Validiert\"] button.btn-mini — IL FAUT un id réel ou une clef visible"
+ },
+ "dokumentAblage.korrigieren": {
+  "etat": "non",
+  "cause": "i+iv",
+  "note": "PORTES-SANS-GABARIT.md:313 (note CET du 14.10, confirmée à la lecture) : l'ancre EXISTE depuis toujours (LnwBearbeiten.jsx:188, data-anker=\"lnw-bearbeiten.feld\"), donc PAS cause iv au sens ancre absente — mais elle est LA MÊME sur tous les champs (schéma K16 non respecté : pas de data-feld, ni de name=f.feld, seul aria-label={tt(f.label)} porte un texte TRADUIT que le DSL ne peut pas déduire de la clef brute eingabe.aenderungen[].feld sans lookup — pfadLesen ne fait que de la lecture de chemin statique, jamais de traduction). DE PLUS eingabe.aenderungen est un TABLEAU DE LONGUEUR VARIABLE (1 ou 2 entrées selon le geste, vérifié sur les 8 gestes #kontrolle) : le DSL n'a pas de boucle, donc même l'ordre d'indexation ($eingabe.aenderungen.0.feld) ne couvrirait pas les gestes à 2 entrées sans faire échouer ceux à 1 (indice hors bornes = « valeur introuvable »). eingabe.id, lui, EST réel (« dok-vt2609-ln-b01-kw48 », pas un remplacement) — ce n'est donc ni cause (ii) ni candidate au sens de CET.md (qui citait à tort wert/datum/name/text, venus du seul geste #v3 annexe). Double obstacle structurel, non écrivable.",
+  "recette": "si K16 était respecté (data-feld à côté de l'ancre) ET si le DSL gagnait une boucle sur un tableau : klick dokument.bearbeiten ; pour chaque entrée de $eingabe.aenderungen : fuelle input[data-anker=\"lnw-bearbeiten.feld\"][data-feld=\"${aenderung.feld}\"] = aenderung.wert ; klick lnw-bearbeiten.speichern"
+ },
+ "verwaltungRepository.dokumentAnfordern": {
+  "etat": "non",
+  "cause": "i+ii+iv",
+  "note": "PORTES-SANS-GABARIT.md:528, confirmé sur les 6 gestes #kontrolle (keys identiques, pas de funktion annexe pour cette porte) : eingabe.typId et eingabe.dokumentId sont des PHRASES DE REMPLACEMENT littérales (« l'id du Dokumenttyp (jamais son nom…) », « null sur le radar … »), pas des valeurs réelles ni des placeholders courts — le candidate « typId » du paquet (CET.md) ne tient pas : ce n'est toujours qu'un texte explicatif. mitarbeiterId est réel (« m01 ») mais seul, il ne vise pas le bon TYPE de document. Le bouton verwaltung.dokument-anfordern (VerwaltungBereich.jsx:127, répété aux lignes 296/331/1285) ne porte aucun attribut qui désigne la personne OU le type. Le brouillon du registre citait déjà des clefs ${eingabe.maName}/${eingabe.typName} qui n'existent pas dans le schéma actuel. Non écrivable.",
+  "recette": "une fois maName et typName réels posés par K4 : schirm dokumente ; klick .kf-item:has-text(\"${eingabe.maName}\"):has-text(\"${eingabe.typName}\") [data-anker=\"verwaltung.dokument-anfordern\"] ; bestaetige"
+ },
+ "verwaltungRepository.dokumentPruefen": {
+  "etat": "non",
+  "cause": "i+ii+iv",
+  "note": "PORTES-SANS-GABARIT.md:373, confirmé : eingabe.id = « {dokument:m13/…} » (remplacement, 8 gestes #kontrolle réelles vérifiées = {id,status,akteur,notiz}, datum/name/text ne viennent QUE du geste #v3 annexe — candidate fausse). [data-anker=verwaltung.dokument] (VerwaltungBereich.jsx:1240) sans id ; le bouton dépend de eingabe.status. Non écrivable.",
+  "recette": "une fois mitarbeiterName/typName posés (même correctif que dokumentEndgueltigLoeschen) : geh dokumente ; waehle verwaltung.ma-wahl text $eingabe.mitarbeiterName ; klick [data-anker=\"verwaltung.dokument\"]:has-text(\"${eingabe.typName}\") [data-anker=\"verwaltung.dokument-${eingabe.status}\"] ; si status≠geprueft : fuelle .frage-box textarea.frage-voll = $eingabe.notiz ; bestaetige"
+ },
+ "verwaltungRepository.urlaubSpeichern": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "CANDIDATE FAUSSE au sens du nom (CET.md citait datum/name/text, venus du seul geste #v3 verwaltung-urlaub-speichern) MAIS eingabe.maId EST réel sur les 6 gestes #kontrolle (« m15 », « m14 ») — PAS un remplacement. L'obstacle réel est différent de celui mesuré : la ligne du tableau Urlaub-Verwaltung (<tr key={m.id}>, VerwaltungBereich.jsx:1923-1924) affiche 🏖 {m.name} mais ne porte NI data-id NI aucun autre attribut, et eingabe ne porte PAS le nom (seulement l'id). Résoudre maId→m.name est un LOOKUP, pas un chemin de propriété eingabe — exactement l'obstacle déjà nommé par S2 pour rz-lohn-vorschuss-abziehen (FAM, LOTS.md:28) : « pas de gabarit générique possible ». Non écrivable.",
+  "recette": "si eingabe portait le nom (ou si l'app posait data-id={m.id} sur la ligne, VerwaltungBereich.jsx:1923) : klick .vw-tbl tr:has-text(\"${eingabe.maName}\") [data-anker=\"verwaltung-urlaubskonto-bearbeiten\"] ; fuelle input (Anspruch) = $eingabe.konto.anspruch ; fuelle input (Genommen) = $eingabe.konto.genommen ; fuelle input (Übertrag) = $eingabe.konto.uebertrag ; fuelle input (Übertrag verfällt) = $eingabe.konto.jahr ; klick button:has-text(\"Speichern\")"
+ },
+ "kraftstoffRepository.lohnabzugBestaetigen": {
+  "etat": "non",
+  "cause": "ii+iv",
+  "note": "PORTES-SANS-GABARIT.md:445, confirmé sur les 5 gestes #kontrolle (keys = {id,bearbeiter,basis,monat sur 1 seul geste refus « monat-zu »}) : eingabe.id = « {lohnabzugId} » (remplacement) sur TOUS les gestes, y compris celui qui porte monat (qui ne sert qu'à tester le mois clos, pas à viser la ligne). Ligne .kf-saldozeile (LohnabzuegeTab.jsx:127) sans id ; eingabe ne porte pas le nom du Mitarbeiter (sinon la recherche LohnBereich.jsx:2317 pourrait filtrer, comme déjà noté par le registre). CANDIDATE FAUSSE au sens du paquet (monat/datum/baustelle/text venaient du seul geste #v3 annexe). Non écrivable.",
+  "recette": "une fois eingabe.maName posé : schirm lohnauto ; klick .lohn-bar .seg2 button:has-text(\"Abzüge\") nav ; fuelle input.inp.search[placeholder=\"Mitarbeiter suchen …\"] = $eingabe.maName ; klick .kf-saldozeile[data-id=\"${eingabe.id}\"] button.btn-prim.sm ; bestaetige"
+ }
+}
