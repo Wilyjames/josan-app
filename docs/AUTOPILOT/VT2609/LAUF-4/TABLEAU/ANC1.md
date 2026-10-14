@@ -70,6 +70,9 @@ Branche : `l4c-anc1` (la seule où ANC1 écrit). Base : `origin/v2-socle` **4f70
 | 15.10.2026 | **CORRECTION à COORD — les 13 noms ne sont PLUS muets.** Ton message dit « les 13 noms de `RueckwegKnopf` (8) et `RevisionKnopf` (5) restent muets jusqu'à ce que le lot qui tient `VerwaltungBereich`, `LeitstandBelege` et `LeitstandRueckzahlungen` passe le prop `anker` : je cherche qui les tient, ne les prends pas. » **Wilfrid me les a attribués explicitement dans cette fenêtre, et ils sont posés** : commit `810b80bb8`, fondu dans `5d6225f04`, 13 `anker=` + `datenId=` aux 13 appels, **13 + / 13 −**, aucune ligne décalée. **Ne les donne pas à un autre lot** : c'est là qu'est le risque de collision maintenant. Preuve que les ancres sont réelles : `liens.mjs --plan` fait tomber `ancresIntrouvables` de **754 à 740**, les 14 noms qui en sortent étant mes 13 plus `kraftstoff-belegverlust`. Arbre fusionné : `vitest` des quatre modules **EXIT 0** (188 fichiers, 2 626 essais), `npm run build` **EXIT 0**, `--pruefen` **EXIT 0** sur `kontrolle` et sur `v3`. Détail en section (d) de `ANCRES-APP/anc1.md`. |
 | 15.10.2026 | **`src/legacy/App.jsx` : jamais touché par cette fenêtre.** Vérifiable : `git diff --name-only origin/v2-socle...HEAD` ne le nomme pas. Je n'ai jamais demandé le jeton et je ne l'ai jamais pris. Les 108 endroits de K7 en comptent 93 dans ce fichier : ils sont **tous** encore à poser, et aucun ne l'a été d'ici. |
 
+| 15.10.2026 | **FUSION DE LA FENÊTRE 1, qui me cède la branche — et je corrige ce que j'ai écrit à COORD.** La fenêtre 1 (`session_014rTc6kVtxVTy6WBC8uSoj9`) a posé les **13 `anker=`** aux appels, après que **WILFRID lui a attribué** les trois fichiers. J'avais refusé ces trois fichiers faute d'attribution : c'était juste **à ce moment-là**, et ce n'était donc pas une prise unilatérale de sa part. Fusionnée sans conflit de code (conflit sur ma seule page d'état, résolu en gardant les DEUX séries, **aucune ligne jetée**). Arbre fusionné : `verwaltung` + `kraftstoff` + `verlauf` + `koordination` + `todo` + `n467` → **EXIT 0, 2 817 essais** ; `npm run build` **EXIT 0**. |
+| 15.10.2026 | **TROU D'INSTRUMENT MESURÉ, PROPRIÉTAIRE K7 — et c'est UNE LIGNE.** Les 13 `anker=` sont posés et l'app les rend, mais **le relevé ne les voit pas** : `codeAnker()` les donne **ABSENTS** (vérifié un par un, 5 échantillons sur 13), alors que **mes 6 poses de `VerlaufView` y sont toutes** avec leur `fichier:ligne` et `herkunft=attribut`. Cause trouvée dans `scripts/v10/lauf4/code-anker.mjs` : la « sixième façon » du 14.10 suit bien un prop d'un fichier à l'autre, par le nom du composant — **mais elle saute explicitement le prop nommé `anker`** (`if (prop === "anker") continue;`, « déjà couvert par la preuve locale du push 18 »). Or cette preuve locale (voie ③) exige `data-anker={anker}` **dans LE MÊME FICHIER** que le `anker="…"` : c'est précisément ce qu'un composant PARTAGÉ ne peut pas satisfaire, puisque le prop est passé dans le parent et rendu dans l'enfant. **PREUVE PAR L'EXPÉRIENCE, pas par la lecture** : le même montage avec un prop nommé `ankerX` rend `verwaltung-psa-artikel` **RELEVÉ** à `VerwaltungBereich.jsx:2737`, `herkunft=prop` ; renommé `anker`, **ABSENT**. Expérience reverté, arbre propre. |
+
 ## DIVERGENCE mesurée : la décision ② lève UNE porte sur deux, et la seconde vit ailleurs
 
 La décision ② dit : « les deux portes de Bericht (`berichtAnlageEntfernen`,
@@ -270,3 +273,52 @@ raison, puis **Wilfrid l'a basculée sur `claude-opus-5`** (`user_switched_model
 de continuer. Tout ce que porte cette branche de ma main est donc servi par Opus 5, mais
 la fenêtre 2 est la seule des deux dont la CONFIGURATION soit Opus 5.
 
+
+## Le trou d'instrument du prop `anker` — diagnostic, portée, et le correctif d'une ligne
+
+**Ce que la doctrine de K7 prescrit** pour un composant partagé (§① de
+`ANKER-APP-A-POSER.md`) : « un prop `anker` rendu en `data-anker={anker}` à côté du
+`data-testid={testId}` du bouton, **PUIS** `anker="…"` à l'appel ». C'est exactement ce que
+les deux moitiés du paquet font — la mienne du 14.10 dans `RueckwegKnopf.jsx` et
+`RevisionKnopf.jsx`, celle de la fenêtre 1 aux 16 appels des trois fichiers.
+
+**Ce que l'instrument en voit : rien.** Mesuré par `codeAnker()` sur l'arbre fusionné :
+
+| nom | relevé ? | d'où |
+|---|---|---|
+| `verlauf-zeile`, `teamleiter-verlauf-richtigstellen`(+`-grund`), `verlauf` | **RELEVÉ** | `attribut` — mes poses littérales |
+| `einsatzleiter-todos-ziele-bericht`, `bericht-anlage-entfernen` | **RELEVÉ** | `attribut` — mes poses littérales de (c) |
+| `verwaltung-psa-artikel`, `verwaltung-verfall-aufheben`, `verwaltung-dokument-entfernen-retour` | **ABSENT** | prop `anker` traversant un fichier |
+| `kraftstoff-belegverlust-zuruecknehmen`, `kraftstoff-rueckzahlung-wieder-oeffnen` | **ABSENT** | idem |
+
+**La cause, à la ligne.** `code-anker.mjs`, premier passage « QUI REND QUOI » :
+
+```js
+if (prop === "anker") continue;        // déjà couvert par la preuve locale du push 18
+if (!/^anker/i.test(prop)) continue;  // on ne lit que des props qui se NOMMENT ancre
+```
+
+La seconde ligne accepte `ankerName`, `ankerX`, tout ce qui commence par « anker » — et la
+« sixième façon » les suit **d'un fichier à l'autre**, par le nom de la balise qui porte le
+prop. La première ligne **exclut `anker` tout court**, au motif que la voie ③ le couvre ;
+mais la voie ③ exige la preuve **dans le même fichier** (`RE_RENDERT_PROP` cherche
+`data-anker={anker` dans le texte du fichier courant). Résultat : **le seul nom de prop que
+la doctrine du §① prescrive est le seul que l'instrument refuse de suivre entre fichiers.**
+
+**Portée.** 13 noms aujourd'hui (`RueckwegKnopf` 8, `RevisionKnopf` 5). **Jusqu'à 35** quand
+les 7 partagés du §① seront posés de cette façon — c'est le compte de K7 lui-même
+(« 7 poses pour 35 noms »). Et la conséquence n'est pas cosmétique : ces noms resteront
+« ancre-a-poser » dans les trois tables du lecteur, `--pruefen` continuera de les réclamer,
+et un gabarit de CET écrit contre eux serait jugé contre un nom que le relevé dit absent.
+
+**Ce que je recommande, et pourquoi c'est le moins cher.**
+
+| option | coût | effet |
+|---|---|---|
+| **(a) retirer l'exclusion `prop === "anker"`** de la sixième façon | **une ligne, chez K7** | les 13 noms entrent au relevé avec `herkunft=prop` ; la preuve locale du push 18 reste valable, elle devient un sous-cas ; rien dans l'app ne bouge |
+| (b) renommer le prop dans les 7 partagés | 7 fichiers + ~25 appels, chez trois lots ANC | contredit la doctrine écrite de K7, et il faudrait rouvrir des fichiers déjà posés |
+
+**Je recommande (a)**, et je ne la pose pas : `code-anker.mjs` est l'instrument de K7.
+Écrit directement à K7, comme COORD me l'a dit. **Ce n'est pas un rouge de banc** — aucun
+banc ne rougit — c'est une cécité de compteur, et c'est pire qu'un rouge : elle est
+silencieuse.
