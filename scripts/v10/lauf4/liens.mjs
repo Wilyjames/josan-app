@@ -1309,6 +1309,33 @@ export function notOrte(erg, ankerId) {
  *
  *  Rien n'est tranché par cette fonction : elle range et elle prouve. La
  *  signature de Wilfrid porte sur la liste, pas sur le classement. */
+/** LA SIGNATURE DE WILFRID, PORTÉE PAR LA SOURCE ET NON PAR LE DOCUMENT.
+ *
+ *  La liste des exclusions se refait à l'identique par
+ *  `--porte-b --exclusions`. Une signature écrite DANS ce fichier serait donc
+ *  effacée à la première course, et personne ne saurait, en relisant le
+ *  document, si elle a été donnée puis perdue ou jamais donnée. Elle vit ici,
+ *  avec son jour, ses mots et le nombre de lignes qu'elle a lues — même patron
+ *  que les radiations signées (`RAYES_SIGNES`) : la décision vit dans la
+ *  source, le mécanisme l'applique, et le document la porte.
+ *
+ *  LA GARDE : `lignesSignees`. Une signature ne couvre que la liste qu'elle a
+ *  lue. Si la mesure rend un autre nombre de lignes — une classe qui bouge, une
+ *  fonction qui entre ou sort — la signature est PÉRIMÉE, le document le dit en
+ *  tête de son bloc, et il faut la redemander. Elle n'arrête aucun code de
+ *  sortie : `--porte-b` rend 0 dès qu'aucune fonction n'est ouverte, parce
+ *  qu'un code de sortie qui dépendrait d'une main humaine serait un rouge que
+ *  personne ne peut corriger.
+ *
+ *  À null, la liste est simplement « à signer », et le document le dit. */
+export const SIGNATURE_PHASE_B = {
+  qui: "Wilfrid",
+  jour: "2026-10-15",
+  mots: "je siigne sur exclusion-phase",
+  canal: "à la fenêtre K1 des liens (Claude Code), sur la liste mesurée le 15.10.2026",
+  lignesSignees: 590,
+};
+
 /** LA PROSE DE LA LISTE À SIGNER (porte B de la phase B).
  *
  *  Le mandat du LAUF 4 donne trois issues à une fonction dont un côté est
@@ -1419,10 +1446,33 @@ export function exclusionsAlsText(r) {
   L.push("");
   L.push("## La signature");
   L.push("");
-  L.push("> Je, Wilfrid, ai lu les " + [...parClasse.values()].reduce((n, v) => n + v.length, 0)
-    + " lignes ci-dessus et je les accepte comme exclusions de la phase B du LAUF 4.");
-  L.push(">");
-  L.push("> Date : ............................   Signature : ............................");
+  const lignesMesurees = [...parClasse.values()].reduce((n, v) => n + v.length, 0);
+  const sig = SIGNATURE_PHASE_B;
+  if (sig && sig.lignesSignees === lignesMesurees) {
+    L.push("> **SIGNÉE.** Je, " + sig.qui + ", ai lu les " + lignesMesurees
+      + " lignes ci-dessus et je les accepte comme exclusions de la phase B du LAUF 4.");
+    L.push(">");
+    L.push("> Date : " + sig.jour + " · Signature : **" + sig.qui + "**, mot pour mot : « "
+      + sig.mots + " » (" + sig.canal + ").");
+    L.push(">");
+    L.push("> La signature vit dans `SIGNATURE_PHASE_B` (`scripts/v10/lauf4/liens.mjs`) et non");
+    L.push("> dans ce fichier, qui se régénère : écrite ici, elle serait effacée à la première");
+    L.push("> course. Elle ne couvre que **" + sig.lignesSignees + "** lignes : si la mesure en");
+    L.push("> rend un autre nombre, ce bloc le dit et la signature est à redemander.");
+  } else if (sig) {
+    L.push("> **SIGNATURE PÉRIMÉE — À REDEMANDER.** " + sig.qui + " a signé une liste de "
+      + sig.lignesSignees + " lignes le " + sig.jour + " ; celle-ci en porte " + lignesMesurees
+      + ". Une signature ne couvre que la liste qu'elle a lue.");
+    L.push(">");
+    L.push("> Ce qui a bougé depuis se lit au relevé, fonction par fonction. Tant que la");
+    L.push("> signature n'est pas redonnée, la liste est **à signer** ; la porte B, elle, reste");
+    L.push("> fermée tant qu'aucune fonction n'est ouverte.");
+  } else {
+    L.push("> Je, Wilfrid, ai lu les " + lignesMesurees
+      + " lignes ci-dessus et je les accepte comme exclusions de la phase B du LAUF 4.");
+    L.push(">");
+    L.push("> Date : ............................   Signature : ............................");
+  }
   L.push("");
   L.push("Si une seule ligne te paraît fausse, ne signe pas la liste : nomme la fonction, et elle");
   L.push("retourne au relevé. Une exclusion refusée n'est pas une exclusion à réécrire, c'est un lien");
@@ -6511,7 +6561,10 @@ async function main(argv) {
     console.log(`LAUF 4 · porte B : ${b.fonctionsAUnCoteVide} fonctions à un côté vide sur ${r.summe.fonctions}`
       + ` (sans amont ${r.summe.fonctionsSansAmont}, sans aval ${r.summe.fonctionsSansAval}) ;`
       + ` par classe ${Object.entries(b.parClasse).map(([k, n]) => `${k} ${n}`).join(", ")} ;`
-      + ` hors classe ${b.horsClasse} ; OUVERT ${b.ouvert}`);
+      + ` hors classe ${b.horsClasse} ; OUVERT ${b.ouvert}`
+      + ` ; liste ${SIGNATURE_PHASE_B ? (SIGNATURE_PHASE_B.lignesSignees === Object.values(b.parClasse).reduce((n, x) => n + x, 0)
+        ? `signée par ${SIGNATURE_PHASE_B.qui} le ${SIGNATURE_PHASE_B.jour}`
+        : `SIGNATURE PÉRIMÉE (${SIGNATURE_PHASE_B.lignesSignees} lignes signées, ${Object.values(b.parClasse).reduce((n, x) => n + x, 0)} mesurées)`) : "à signer"}`);
     if (argv.includes("--liste")) for (const [nom, f] of Object.entries(r.fonctions).sort((a, c) => cmp(a[0], c[0]))) {
       for (const e of f.porteB || []) console.log(`${e.classe}\t${nom}\t${e.cote}\t${e.motif}${e.reserve ? " — " + e.reserve : ""}`);
     }

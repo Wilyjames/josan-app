@@ -652,9 +652,14 @@ Ses unités lisent des faits, mais tous écrits dans son module, ou par aucune p
 
 ## La signature
 
-> Je, Wilfrid, ai lu les 590 lignes ci-dessus et je les accepte comme exclusions de la phase B du LAUF 4.
+> **SIGNÉE.** Je, Wilfrid, ai lu les 590 lignes ci-dessus et je les accepte comme exclusions de la phase B du LAUF 4.
 >
-> Date : ............................   Signature : ............................
+> Date : 2026-10-15 · Signature : **Wilfrid**, mot pour mot : « je siigne sur exclusion-phase » (à la fenêtre K1 des liens (Claude Code), sur la liste mesurée le 15.10.2026).
+>
+> La signature vit dans `SIGNATURE_PHASE_B` (`scripts/v10/lauf4/liens.mjs`) et non
+> dans ce fichier, qui se régénère : écrite ici, elle serait effacée à la première
+> course. Elle ne couvre que **590** lignes : si la mesure en
+> rend un autre nombre, ce bloc le dit et la signature est à redemander.
 
 Si une seule ligne te paraît fausse, ne signe pas la liste : nomme la fonction, et elle
 retourne au relevé. Une exclusion refusée n'est pas une exclusion à réécrire, c'est un lien
