@@ -1299,6 +1299,14 @@ export async function adminProtokolleLoeschen({ wer, grund } = {}) {
   // fait survivre au vidage dans `dashboardsZuruecksetzen` (l.245-248), et
   // RESET-SEPTEMBER.md le dit : « un journal qu'on efface ne prouve plus rien ».
   const auditVorher = await dashboardResetAudit();
+  // 14.10.2026 · LAUF 4, Befund 09 — LE NOMBRE D'ENTRÉES EFFACÉES SE COMPTE
+  // AVANT LE VIDAGE, par les mêmes portes que l'app (fenêtre vive et archive,
+  // tranches et anciennes clefs uniques). Après, il n'y a plus rien à compter.
+  // C'est ce chiffre que porte la cloche de la chefin, tout en bas : ce qui a
+  // DISPARU, jamais un plafond ni un arrondi.
+  const zaehleEintraege = (v) => (Array.isArray(v) ? v.length : 0);
+  let geloeschteEintraege = zaehleEintraege(await sGet("state:eventlog", []))
+    + zaehleEintraege(await sGet("state:eventlog_archiv", []));
   await sSet("state:eventlog", []);
   await sSet("state:eventlog_archiv", []);
   // 08.10.2026 · clause 480 — ET LES TRANCHES DE JOUR, SINON L'EFFACEMENT
@@ -1317,6 +1325,7 @@ export async function adminProtokolleLoeschen({ wer, grund } = {}) {
         + "dépassent le plafond de lecture du serveur (" + zeilen.length + " lues) ; "
         + "en effacer une partie laisserait un journal à moitié vide sans le dire");
     }
+    geloeschteEintraege += zeilen.reduce((n, z) => n + zaehleEintraege(z.wert), 0);
     for (const z of zeilen) await sSet(z.key, []);
     await sSet(EVENTLOG_ARCHIV_STAND_KEY, { anzahl: 0, stand: new Date().toISOString() });
     // n°484 — ET LES TRANCHES DE LA FENÊTRE VIVE, sinon l'effacement ment de
@@ -1329,6 +1338,7 @@ export async function adminProtokolleLoeschen({ wer, grund } = {}) {
         + live.zeilen.length + " lues) ; en effacer une partie laisserait un "
         + "journal à moitié vide sans le dire");
     }
+    geloeschteEintraege += live.zeilen.reduce((n, z) => n + zaehleEintraege(z.wert), 0);
     for (const z of live.zeilen) await sSet(z.key, []);
     await sSet(EVENTLOG_STAND_KEY, { anzahl: 0, stand: new Date().toISOString() });
   }
@@ -1352,6 +1362,35 @@ export async function adminProtokolleLoeschen({ wer, grund } = {}) {
       grund: eintrag.grund, ref: ADMIN_RESET_AUDIT_KEY,
       details: { backup: AUTO_RESET_BACKUP_KEY, backupAm: backup.erstelltAm, backupBehalten: !!behalten } });
   } catch { /* best effort — l'entrée d'audit ci-dessus reste la preuve */ }
+  // 14.10.2026 · LAUF 4, Befund 09 (K4 → M4, klasse A, « silence ») —
+  //  L'EFFACEMENT DES JOURNAUX NE SONNAIT CHEZ PERSONNE.
+  //  LA CARTE VOISINE SONNAIT, CELLE-CI RESTAIT MUETTE : les deux boutons de la
+  //  même carte Diagnose (ADMINISTRATOR-WERKZEUGE) effacent la même mémoire
+  //  opérationnelle — `dashboardsZuruecksetzen` vide les tableaux, celui-ci
+  //  vide les journaux — et un seul le disait à celle qui répond de
+  //  l'entreprise (l.1151-1159, `dispo:chefin`). Jusqu'au simple
+  //  téléchargement d'une photo (`backupHerunterladen`) sonne.
+  //  CE QUE ÇA COÛTAIT : la chefin apprenait la disparition du journal en
+  //  ouvrant un écran d'historique VIDE ET INNOCENT, ou jamais. L'entrée
+  //  d'audit juste au-dessus vit sur `state:admin_reset_audit`, rendu par
+  //  `DiagnoseView` — écran EXCLUSIF du master (roles.js : « diagnose » est
+  //  absent de `chefin`) — et le Verlauf ne se lit que si on pense à l'ouvrir.
+  //  Code N1 du catalogue : « le tore décide et ne prévient personne ».
+  //  ÉCRIT APRÈS LE VIDAGE, pour la raison déjà écrite chez le voisin :
+  //  `state:notifv2` est dans `STATE_KEYS` — une cloche posée avant serait
+  //  partie avec le reste.
+  //  L'ID EST DÉRIVÉ de l'entrée d'audit (règle de la maison, la cloche du
+  //  Postfach : « une cloche par pièce, jamais deux »).
+  //  Best effort — une cloche cassée ne défait pas un effacement déjà fait.
+  try {
+    const { notificationsRepository } = await import("../modules/notifications/repository.js");
+    await notificationsRepository.sende({
+      id: "protokolle:" + eintrag.id,
+      an: "dispo:chefin", typ: "protokolle_geloescht", prioritaet: "hoch",
+      titel: "Protokolle gelöscht",
+      text: `${eintrag.wer} — ${eintrag.grund} · ${geloeschteEintraege} Einträge`,
+      ziel: { view: "verlauf" } });
+  } catch (e) { console.warn("[protokolle] Glocke", e); }
   return { geloescht: true, eintrag };
 }
 
