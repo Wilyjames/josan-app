@@ -46,10 +46,41 @@ import {
  * registre existe pour empêcher.
  */
 export const PARTAGE_S3 = Object.freeze({
+  // Les neuf modules que le §3 nomme lui-même.
   kraftstoff: "D1", notifications: "D1",
   lohn: "D2", ln: "D2",
   koordination: "D3", verwaltung: "D3", material: "D3", fuhrpark: "D3", unterkunft: "D3",
+
+  // LES 21 MODULES QUE LE §3 NE NOMMAIT PAS — signé par COORD le 15.10.2026,
+  // sur la recommandation de K12 : partage par VOLUME, aucun module coupé en
+  // deux. Mesuré avant de recommander : D1 ne portait que 9 FAIL, D2 93 et
+  // D3 141, pendant que 223 n'avaient aucun propriétaire. Le partage posé
+  // rend 81 / 147 / 238.
+  //
+  // DEUX RÉSERVES DITES À LA SIGNATURE, et tranchées par COORD :
+  //  · `lib` (50) est transversal et pourrait se découper par sous-chemin
+  //    réel. NE PAS le découper maintenant : le partage d'abord, pour que
+  //    trois fenêtres travaillent ; le découpage se fera si D1 bute dessus,
+  //    et ce sera alors une mesure, pas une prévision.
+  //  · ce partage équilibre le NOMBRE, pas la DIFFICULTÉ, que K12 ne sait pas
+  //    mesurer d'où il est. Si elle se révèle disproportionnée, D1, D2 ou D3
+  //    le dira par la mesure et COORD rééquilibrera à ce moment-là.
+  // D1 — les transversaux et le socle (+81)
+  lib: "D1", notation: "D1", data: "D1", dateien: "D1", verlauf: "D1",
+  // D2 — ce qui compte, clôt et décompte, près de ses Finanzen (+147)
+  zeitbefund: "D2", statistik: "D2", antraege: "D2", abschluss: "D2",
+  // D3 — l'exploitation et ses annexes (+238)
+  smart: "D3", datencenter: "D3", fahrgemeinschaft: "D3", projekte: "D3",
+  dokumentation: "D3", durchfuehrung: "D3", einsatzsteuerung: "D3",
+  anschlaege: "D3", bestaetigung: "D3", chat: "D3", demo: "D3", todo: "D3",
 });
+
+/** Qui a signé quelle part : une ligne de la table doit pouvoir le dire. */
+export const PARTAGE_QUELLE = Object.freeze({
+  kraftstoff: "§3", notifications: "§3", lohn: "§3", ln: "§3", koordination: "§3",
+  verwaltung: "§3", material: "§3", fuhrpark: "§3", unterkunft: "§3",
+});
+const SIGNATUR = "signé par COORD le 15.10, recommandation de K12, partage par volume";
 
 const SANS_LOT = "module absent du partage du §3 — propriétaire à signer par la coordination";
 
@@ -72,7 +103,8 @@ export function failBancVon({ tore = null, beweise = null } = {}) {
       schreibend: !!p.schreibend,
       quelle: p.datei && p.zeile ? `${p.datei}:${p.zeile}` : "",
       // LE PROPRIÉTAIRE PROPOSÉ, jamais décidé ici.
-      lotEmpfohlen: PARTAGE_S3[p.modul] || "",
+      lot: PARTAGE_S3[p.modul] || "",
+      lotQuelle: PARTAGE_S3[p.modul] ? (PARTAGE_QUELLE[p.modul] || SIGNATUR) : "",
       lotGrund: PARTAGE_S3[p.modul] ? "" : SANS_LOT,
       // LA PREUVE QUI L'A FAIT ROUGIR, telle que la recette l'a écrite.
       geste: b.geste || "",
@@ -102,8 +134,8 @@ export function summeVon(zeilen) {
     portes: new Set(zeilen.map((z) => z.porte)).size,
     mitBeweis: zeilen.filter((z) => z.geste && z.beweis).length,
     mitGrund: zeilen.filter((z) => z.grund).length,
-    ohneLot: zeilen.filter((z) => !z.lotEmpfohlen).length,
-    jeLot: compte((z) => z.lotEmpfohlen),
+    ohneLot: zeilen.filter((z) => !z.lot).length,
+    jeLot: compte((z) => z.lot),
     jeModul: compte((z) => z.modul),
     jeKontrolle: compte((z) => z.kontrolle),
   };
@@ -130,7 +162,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     // D'OÙ VIENT CETTE TABLE : sans ce bloc, personne ne peut savoir si elle
     // parle de sa propre tête ou d'une plus vieille.
     herkunft: { ...herkunftVon(beweise), kopf: kopfHash(), erzeugtVon: "scripts/v10/lauf4/k12-fail-banc-fuer-m4.mjs" },
-    regel: "Chaque ligne est UNE cellule FAIL de la colonne BANC du Gate Sweep. `lotEmpfohlen` est une RECOMMANDATION tirée du §3, jamais une décision ; un module que le §3 ne nomme pas reçoit un vide et son motif. Le classement (défaut d'app, bruit d'instrument, défaut du Drehbuch) est à M4 : cette table RANGE, elle ne juge pas.",
+    regel: "Chaque ligne est UNE cellule FAIL de la colonne BANC du Gate Sweep. `lot` dit qui corrige, et `lotQuelle` dit QUI L'A DÉCIDÉ : « §3 » pour les neuf modules que le concept nomme, et la signature de COORD du 15.10 pour les 21 autres, posés sur la recommandation de K12 (partage par volume, aucun module coupé). Un module qu'aucun des deux ne nomme recevrait un vide et son motif. Le classement (défaut d'app, bruit d'instrument, défaut du Drehbuch) est à M4 : cette table RANGE, elle ne juge pas.",
     summe,
     zeilen,
   }), "utf8");
