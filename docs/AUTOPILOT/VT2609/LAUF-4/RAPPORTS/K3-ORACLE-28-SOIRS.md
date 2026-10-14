@@ -213,3 +213,21 @@ Je peux chiffrer l'effet exact sur `auszahlung` en une dérivation si la coordin
 **Ordre de grandeur pour décider** : ces six gestes tiennent deux des quatre soirs ouverts (le
 03.12 et le 09.12). Le 06.12 et le 08.12 dépendent, eux, de l'ordre de la chaîne et de la cascade
 PSA.
+
+## 8. Les 28 soirs jugés un par un : fermés, sur le monde du sol
+
+`_orakel-soir-28.test.js` (`ORAKEL_SOIR=28`, 42 s mesurées) joue `abendUrteilMessen` sur les 28
+jours — lus à l'oracle lui-même, jamais écrits en dur — contre le monde du sol rejoué jusqu'à
+chacun. **EXIT=0 : les 28 soirs sont fermés, chacun jugeant ses compteurs, zéro écart.** Si un soir
+ouvrait, le message nommerait le compteur, son soll et son ist, au lieu de dire « 27 sur 28 ».
+
+Ce que cela établit : l'oracle du soir est complet et juste pour les 28 soirs, et **rien du côté de
+l'oracle ne retient plus la fermeture**. Ce que cela n'établit pas, et le fichier le dit en tête :
+rien du banc. Un soir n'est « fermé » au sens du concept que lorsque le monde JOUÉ est jugé, et
+c'est la voie du §5 qui reste à trancher. L'instrument ne tourne pas dans la suite — sans sa
+variable il se saute, parce que 28 mondes rejoués n'ont pas à être payés par tous les lots.
+
+**Où en est donc la mission.** Du côté de K3, prêt : l'oracle porte les 28 soirs, ils sont justes
+palier par palier, le jugement du soir existe dans la forme que `bilan.mjs` lit, et sa garde est
+verte sur les 28. Du côté du concept, toujours 3 fermés sur 28, et les deux décisions du §5 et du
+§7 sont ce qui manque — l'une pour les 21 muets, l'autre pour deux des quatre soirs ouverts.
