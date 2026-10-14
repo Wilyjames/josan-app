@@ -21,16 +21,49 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { execFileSync } from "node:child_process";
-import { join } from "node:path";
+import { join, dirname, resolve } from "node:path";
+import { mkdtempSync, mkdirSync, writeFileSync, symlinkSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { balayer, importsCasses, RACINE } from "../../../scripts/v10/lauf4/imports-pass.mjs";
 
 const FICHIER_K7 = join(RACINE, "src", "__tests__", "lauf4", "kontrollen-motif.test.js");
 
 describe("LAUF 4 · la garde d'imports pour la porte du push", () => {
+  // 14.10.2026 (pose du train 62) : LA PAIRE, PAS LE TEXTE SEUL. Ce témoin
+  // rejouait le texte d'ab3ce97d6 contre le générateur VIVANT. Le jour où le
+  // rendu de K4 a remis à kontrollen.mjs les deux noms qui lui manquaient,
+  // la garde a cessé de mordre — non parce qu'elle avait faibli, mais parce
+  // que son témoin mesurait le présent. Il rejoue désormais le texte ET le
+  // générateur du même commit, ce dernier RÉELLEMENT importé : matérialisé
+  // hors du dépôt, ses voisins reliés aux fichiers d'aujourd'hui pour que ses
+  // propres imports se résolvent. Stable quel que soit le fichier vivant.
+  function paire(rev) {
+    const tmp = mkdtempSync(join(tmpdir(), `imports-paire-${rev}-`));
+    const dir = join(tmp, "scripts", "v10", "lauf4");
+    mkdirSync(dir, { recursive: true });
+    let quelle;
+    try { quelle = execFileSync("git", ["show", `${rev}:scripts/v10/lauf4/kontrollen.mjs`], { cwd: RACINE, encoding: "utf8", maxBuffer: 1 << 26 }); }
+    catch (e) { rmSync(tmp, { recursive: true, force: true }); throw e; } // rien ne reste derrière un échec
+    const gen = join(dir, "kontrollen.mjs");
+    writeFileSync(gen, quelle);
+    const vrai = join(RACINE, "scripts", "v10", "lauf4");
+    for (const m of quelle.matchAll(/^import[^"\n]*"(\.{1,2}\/[^"]+)";/gm)) {
+      const lien = resolve(dir, m[1]);
+      mkdirSync(dirname(lien), { recursive: true });
+      try { symlinkSync(resolve(vrai, m[1]), lien); } catch { /* déjà relié */ }
+    }
+    return { gen, fin: () => rmSync(tmp, { recursive: true, force: true }) };
+  }
+
   it("CAS CONNU VRAI : le texte réel d'ab3ce97d6 mord sur les deux noms absents, et seulement eux", async () => {
     const texte = execFileSync("git", ["show", "ab3ce97d6:src/__tests__/lauf4/kontrollen-motif.test.js"],
       { cwd: RACINE, encoding: "utf8" });
-    const casses = await importsCasses(FICHIER_K7, { texte });
+    const p = paire("ab3ce97d6");
+    let casses;
+    try {
+      casses = await importsCasses(FICHIER_K7, { texte,
+        resoudreVers: (q) => (/kontrollen\.mjs$/.test(q) ? p.gen : null) });
+    } finally { p.fin(); }
     expect(casses.map((c) => c.name).sort(), "le cas connu vrai doit mordre").toEqual(["KOLLISION_GABARIT", "kollisionMotif"]);
     expect(casses.every((c) => /kontrollen\.mjs$/.test(c.quelle)), "les deux viennent de kontrollen.mjs").toBe(true);
     // et le nom RÉEL du même import (erzeugeKontrollen) ne mord pas : la
