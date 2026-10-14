@@ -1,13 +1,15 @@
 {
   "herkunft": {
-    "kopf": "638ef90962e25ae96f3a3dbf58f15b2296555a2a",
-    "kopfKurz": "638ef9096",
-    "sauber": false,
-    "richter": "vergleich.mjs:cf13efe17645",
-    "geschrieben": "2026-10-13T04:38:27.037Z"
+    "kopf": "4feadb189be5745dcdd4782b6c4e247ff5fdec64",
+    "kopfKurz": "4feadb189",
+    "quellenSauber": true,
+    "quellenUnrein": [],
+    "arbeitsbaumSauber": false,
+    "richter": "vergleich.mjs:9f1a88784055",
+    "geschrieben": "2026-12-09T22:59:00.000Z"
   },
   "tag": "2026-12-09",
-  "erzeugt": "2026-10-13T04:38:26.976Z",
+  "erzeugt": "2026-12-09T22:59:00.000Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-09.jsonl",
@@ -24,14 +26,14 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 87,
+    "A": 81,
     "B": 0,
     "C": 0,
     "I": 0,
     "M": 9,
-    "OFFEN": 139
+    "OFFEN": 145
   },
-  "offen": 96,
+  "offen": 90,
   "ohneGeste": [],
   "gesten": [
     {
@@ -350,11 +352,11 @@
       "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M01#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1092 → 1093 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1092 → 1093 avis)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1093 → 1094 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1093 → 1094 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1092 → 1093 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1092 → 1093 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1093 → 1094 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1093 → 1094 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -398,11 +400,11 @@
       "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M02#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1093 → 1094 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1093 → 1094 avis)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1094 → 1095 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1094 → 1095 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1093 → 1094 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1093 → 1094 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1094 → 1095 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1094 → 1095 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -422,11 +424,11 @@
       "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M03#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1094 → 1095 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1094 → 1095 avis)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1095 → 1096 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1095 → 1096 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1094 → 1095 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1094 → 1095 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1095 → 1096 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1095 → 1096 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -446,11 +448,11 @@
       "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M04#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1095 → 1096 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1095 → 1096 avis)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1096 → 1097 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1096 → 1097 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1095 → 1096 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1095 → 1096 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1096 → 1097 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1096 → 1097 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -470,11 +472,11 @@
       "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M05#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1096 → 1097 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1096 → 1097 avis)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1097 → 1098 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1097 → 1098 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1096 → 1097 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1096 → 1097 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1097 → 1098 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1097 → 1098 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -494,11 +496,11 @@
       "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M06#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1097 → 1098 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1097 → 1098 avis)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1098 → 1099 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1098 → 1099 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1097 → 1098 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1097 → 1098 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1098 → 1099 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1098 → 1099 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -518,11 +520,11 @@
       "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M07#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1098 → 1099 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1098 → 1099 avis)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1099 → 1100 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1099 → 1100 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1098 → 1099 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1098 → 1099 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1099 → 1100 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1099 → 1100 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -542,11 +544,11 @@
       "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M08#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1099 → 1100 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1099 → 1100 avis)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1100 → 1101 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1100 → 1101 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1099 → 1100 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1099 → 1100 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1100 → 1101 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1100 → 1101 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -566,11 +568,11 @@
       "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M09#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1100 → 1101 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1100 → 1101 avis)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1101 → 1102 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1101 → 1102 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1100 → 1101 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1100 → 1101 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1101 → 1102 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1101 → 1102 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -590,11 +592,11 @@
       "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M10#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1101 → 1102 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1101 → 1102 avis)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1102 → 1103 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1102 → 1103 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1101 → 1102 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1101 → 1102 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1102 → 1103 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1102 → 1103 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -614,11 +616,11 @@
       "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M11#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1102 → 1103 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1102 → 1103 avis)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1103 → 1104 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1103 → 1104 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1102 → 1103 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1102 → 1103 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1103 → 1104 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1103 → 1104 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -638,11 +640,11 @@
       "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M12#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1103 → 1104 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1103 → 1104 avis)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1104 → 1105 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1104 → 1105 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1103 → 1104 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1103 → 1104 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1104 → 1105 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1104 → 1105 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -662,11 +664,11 @@
       "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M13#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1104 → 1105 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1104 → 1105 avis)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1105 → 1106 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1105 → 1106 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1104 → 1105 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1104 → 1105 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1105 → 1106 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1105 → 1106 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -686,11 +688,11 @@
       "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M14#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1105 → 1106 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1105 → 1106 avis)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1106 → 1107 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1106 → 1107 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1105 → 1106 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1105 → 1106 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1106 → 1107 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1106 → 1107 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -1162,11 +1164,11 @@
       "id": "2026-12-09|mitarbeiter|check-in|M01#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1134 → 1135 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1134 → 1135 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1135 → 1136 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1135 → 1136 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1134 → 1135 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1134 → 1135 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1135 → 1136 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1135 → 1136 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1186,11 +1188,11 @@
       "id": "2026-12-09|mitarbeiter|check-in|M02#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1135 → 1136 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1135 → 1136 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1136 → 1137 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1136 → 1137 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1135 → 1136 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1135 → 1136 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1136 → 1137 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1136 → 1137 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1210,11 +1212,11 @@
       "id": "2026-12-09|mitarbeiter|check-in|M03#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1136 → 1137 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1136 → 1137 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1137 → 1138 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1137 → 1138 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1136 → 1137 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1136 → 1137 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1137 → 1138 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1137 → 1138 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1234,11 +1236,11 @@
       "id": "2026-12-09|mitarbeiter|check-in|M04#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1137 → 1138 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1137 → 1138 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1138 → 1139 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1138 → 1139 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1137 → 1138 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1137 → 1138 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1138 → 1139 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1138 → 1139 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1258,11 +1260,11 @@
       "id": "2026-12-09|mitarbeiter|check-in|M05#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1138 → 1139 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1138 → 1139 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1139 → 1140 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1139 → 1140 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1138 → 1139 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1138 → 1139 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1139 → 1140 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1139 → 1140 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1282,11 +1284,11 @@
       "id": "2026-12-09|mitarbeiter|check-in|M06#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1139 → 1140 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1139 → 1140 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1140 → 1141 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1140 → 1141 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1139 → 1140 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1139 → 1140 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1140 → 1141 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1140 → 1141 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1306,11 +1308,11 @@
       "id": "2026-12-09|mitarbeiter|check-in|M07#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1140 → 1141 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1140 → 1141 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1141 → 1142 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1141 → 1142 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1140 → 1141 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1140 → 1141 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1141 → 1142 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1141 → 1142 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1330,11 +1332,11 @@
       "id": "2026-12-09|mitarbeiter|check-in|M08#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1141 → 1142 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1141 → 1142 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1142 → 1143 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1142 → 1143 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1141 → 1142 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1141 → 1142 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1142 → 1143 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1142 → 1143 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1354,11 +1356,11 @@
       "id": "2026-12-09|mitarbeiter|check-in|M09#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1142 → 1143 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1142 → 1143 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1143 → 1144 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1143 → 1144 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1142 → 1143 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1142 → 1143 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1143 → 1144 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1143 → 1144 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1378,11 +1380,11 @@
       "id": "2026-12-09|mitarbeiter|check-in|M10#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1143 → 1144 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1143 → 1144 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1144 → 1145 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1144 → 1145 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1143 → 1144 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1143 → 1144 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1144 → 1145 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1144 → 1145 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1402,11 +1404,11 @@
       "id": "2026-12-09|mitarbeiter|check-in|M11#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1144 → 1145 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1144 → 1145 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1145 → 1146 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1145 → 1146 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1144 → 1145 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1144 → 1145 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1145 → 1146 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1145 → 1146 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1426,11 +1428,11 @@
       "id": "2026-12-09|mitarbeiter|check-in|M12#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1145 → 1146 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1145 → 1146 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1146 → 1147 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1146 → 1147 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1145 → 1146 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1145 → 1146 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1146 → 1147 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1146 → 1147 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1450,11 +1452,11 @@
       "id": "2026-12-09|mitarbeiter|check-in|M13#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1146 → 1147 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1146 → 1147 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1147 → 1148 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1147 → 1148 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1146 → 1147 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1146 → 1147 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1147 → 1148 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1147 → 1148 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1474,11 +1476,11 @@
       "id": "2026-12-09|mitarbeiter|check-in|M14#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1147 → 1148 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1147 → 1148 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1148 → 1149 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1148 → 1149 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1147 → 1148 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1147 → 1148 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1148 → 1149 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1148 → 1149 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1600,19 +1602,20 @@
     },
     {
       "id": "2026-12-09|k10-fahrgemeinschaft-refus-projekte#deckung",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-09|lohn|vorschuss-abziehen|M01#v3",
@@ -5503,13 +5506,13 @@
     },
     {
       "id": "2026-12-09|gf|veraltet|auditMappeRepository.befundSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)"
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
       },
       "ecran": null,
       "orakel": {
@@ -5530,7 +5533,12 @@
             "soll": "la Mappe porte la seule écriture du premier onglet (version 3) ; la seconde, qui avait lu la version 2, est refusée « veraltet » : rien n'est écrasé en silence, l'écran recharge"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle",
@@ -5582,13 +5590,13 @@
     },
     {
       "id": "2026-12-09|gf|veraltet|auditMappeRepository.gleisSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)"
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
       },
       "ecran": null,
       "orakel": {
@@ -5609,7 +5617,12 @@
             "soll": "la Mappe porte la seule fiche du premier onglet (version 4) ; la seconde, qui avait lu la version 3, est refusée « veraltet » : rien n'est écrasé en silence"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle",
@@ -5661,13 +5674,13 @@
     },
     {
       "id": "2026-12-09|gf|veraltet|auditMappeRepository.umfangSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)"
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
       },
       "ecran": null,
       "orakel": {
@@ -5688,7 +5701,12 @@
             "soll": "la Mappe porte le seul périmètre du premier onglet (version 2) ; le second, qui avait lu la version 1, est refusé « veraltet » : rien n'est écrasé en silence"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle",
@@ -5983,13 +6001,13 @@
     },
     {
       "id": "2026-12-09|gf|veraltet|auditMappeRepository.zurueckziehen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)"
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
       },
       "ecran": null,
       "orakel": {
@@ -6010,7 +6028,12 @@
             "soll": "la Mappe est retirée une seule fois (version 5, le motif du premier onglet) ; le second onglet, qui avait lu la version 4, est refusé « veraltet »"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-12-09|qm|passage|auditMappeRepository.wiederherstellen#kontrolle",
@@ -6062,13 +6085,13 @@
     },
     {
       "id": "2026-12-09|gf|veraltet|auditMappeRepository.wiederherstellen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)"
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
       },
       "ecran": null,
       "orakel": {
@@ -6089,7 +6112,12 @@
             "soll": "la Mappe est rétablie une seule fois (version 6, zurueckgezogen vide) ; le second onglet, qui avait lu la version 5, est refusé « veraltet »"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-12-09|qm|ohne-r2|auditMappeRepository.befundSetzen#kontrolle",

@@ -1,13 +1,15 @@
 {
   "herkunft": {
-    "kopf": "638ef90962e25ae96f3a3dbf58f15b2296555a2a",
-    "kopfKurz": "638ef9096",
-    "sauber": false,
-    "richter": "vergleich.mjs:cf13efe17645",
-    "geschrieben": "2026-10-13T04:38:28.454Z"
+    "kopf": "d105fba550d28f2475a3fcb8b85f630c49d6bb8a",
+    "kopfKurz": "d105fba55",
+    "quellenSauber": true,
+    "quellenUnrein": [],
+    "arbeitsbaumSauber": false,
+    "richter": "vergleich.mjs:9f1a88784055",
+    "geschrieben": "2026-12-13T22:59:00.000Z"
   },
   "tag": "2026-12-13",
-  "erzeugt": "2026-10-13T04:38:28.395Z",
+  "erzeugt": "2026-12-13T22:59:00.000Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-13.jsonl",
@@ -28,10 +30,10 @@
     "B": 0,
     "C": 0,
     "I": 0,
-    "M": 26,
-    "OFFEN": 37
+    "M": 25,
+    "OFFEN": 38
   },
-  "offen": 37,
+  "offen": 36,
   "ohneGeste": [],
   "gesten": [
     {
@@ -1421,11 +1423,11 @@
       "id": "2026-12-13|einsatzleiter|chat-antwort|B08-anfahrt-M10#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (keinRecht)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » ((empfaenger || []).map is not a function)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : keinRecht"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : (empfaenger || []).map is not a function"
       },
       "ecran": null,
       "orakel": {
@@ -1573,11 +1575,11 @@
       "id": "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma:chat (14 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (459 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (464 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma:chat (14 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (459 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen))"
+        "motif": "relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (464 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt))"
       },
       "ecran": null,
       "orakel": {
@@ -1686,11 +1688,11 @@
       "id": "2026-12-13|verwaltung|akte-lesen|M16#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au centre des documents, aucune ne porte « Nadia Schäfer · 3 Dokumente » ; 0 ligne(s) au registre des formations, aucune ne porte « keine Unterweisung »",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au centre des documents, aucune ne porte « Nadia Schäfer · 3 Dokumente » ; 1 ligne(s) au registre des formations, aucune ne porte « keine Unterweisung » (états vus : geplant)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au centre des documents, aucune ne porte « Nadia Schäfer · 3 Dokumente » ; 0 ligne(s) au registre des formations, aucune ne porte « keine Unterweisung »"
+        "motif": "0 ligne(s) au centre des documents, aucune ne porte « Nadia Schäfer · 3 Dokumente » ; 1 ligne(s) au registre des formations, aucune ne porte « keine Unterweisung » (états vus : geplant)"
       },
       "ecran": null,
       "orakel": {
@@ -1862,13 +1864,12 @@
     },
     {
       "id": "2026-12-13|mitarbeiter|chat-antwort-lesen|B08-anfahrt-M10#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma:chat (14 ligne(s) au fils de chat, aucune ne porte « 0 non lu » (états vus : gesendet)) ; ma:chat (14 ligne(s) au fils de chat, aucune ne porte « cloche du fil soldée » (états vus : gesendet)) ; msgs (14 ligne(s) au fils de chat, aucune ne porte « fil Tobias Reim répondu » (états vus : gesendet))",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : Chat : « Einsatzleitung » ne nomme ni un chantier ni deux hommes",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "relecture en échec : ma:chat (14 ligne(s) au fils de chat, aucune ne porte « 0 non lu » (états vus : gesendet)) ; ma:chat (14 ligne(s) au fils de chat, aucune ne porte « cloche du fil soldée » (états vus : gesendet)) ; msgs (14 ligne(s) au fils de chat, aucune ne porte « fil Tobias Reim répondu » (états vus : gesendet))"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "Chat : « Einsatzleitung » ne nomme ni un chantier ni deux hommes"
       },
       "ecran": null,
       "orakel": {
@@ -1896,16 +1897,18 @@
             "soll": "la relance de 17:30 se lit"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M10#woche3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Tobias Reim à confirmer dans la semaine 07.12-13.12.26 (2 au plan)",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; plan (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; plan (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; plan › baustellen-checkliste (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; bestaetigungen (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; ma:antr (1 ligne(s) au écran des Anträge, aucune ne porte « la Schicht du Mo 04.01 se choisit sans refus (T3, demande prévue le 14.12 à 06:10) » (états vus : beantragt)) ; gfcockpit (5 ligne(s) au cockpit de la GF, aucune ne porte « le fait « Schicht nicht bestätigt » de la semaine 04.01-10.01.27 a disparu » (états vus : neu, offen))",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "aucune Schicht de Tobias Reim à confirmer dans la semaine 07.12-13.12.26 (2 au plan)"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "relecture en échec : unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; plan (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; plan (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; plan › baustellen-checkliste (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; bestaetigungen (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; ma:antr (1 ligne(s) au écran des Anträge, aucune ne porte « la Schicht du Mo 04.01 se choisit sans refus (T3, demande prévue le 14.12 à 06:10) » (états vus : beantragt)) ; gfcockpit (5 ligne(s) au cockpit de la GF, aucune ne porte « le fait « Schicht nicht bestätigt » de la semaine 04.01-10.01.27 a disparu » (états vus : neu, offen))"
       },
       "ecran": null,
       "orakel": {
@@ -2182,11 +2185,11 @@
       "id": "2026-12-13|master|verlauf-sonntag|2026-12-13#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 460 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen) ; 460 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen)",
+      "motif": "le monde ne porte pas l'objet du geste : 466 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 466 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "460 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen) ; 460 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen)"
+        "motif": "466 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 466 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)"
       },
       "ecran": null,
       "orakel": {

@@ -1,36 +1,36 @@
 {
   "tag": "2026-12-14",
-  "kopf": "72fb3858a",
+  "kopf": null,
   "gemessenAm": "2026-12-14T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-13.json",
   "banc": {
-    "gesamt": 111,
-    "spielbar": 111,
+    "gesamt": 112,
+    "spielbar": 112,
     "ausgeschlossen": 0,
     "ordnung": 0
   },
   "schirm": {
     "spielbar": 111,
-    "ausgeschlossen": 0,
+    "ausgeschlossen": 1,
     "fehlerhaft": 0,
     "ursachen": {}
   },
-  "gespielt": 111,
+  "gespielt": 112,
   "summe": {
     "FAIL": 17,
-    "MONDE": 49,
-    "PASS": 40,
-    "NICHT_SPIELBAR": 5
+    "MONDE": 50,
+    "PASS": 41,
+    "NICHT_SPIELBAR": 4
   },
   "dauer": {
-    "aufbau_ms": 610,
-    "gesten_ms": 77799,
-    "gesamt_ms": 78410
+    "aufbau_ms": 644,
+    "gesten_ms": 75232,
+    "gesamt_ms": 75877
   },
   "klassen": {
     "FAIL": 17,
-    "MONDE": 49,
-    "NICHT_SPIELBAR": 5
+    "MONDE": 50,
+    "NICHT_SPIELBAR": 4
   },
   "ecarts": [
     {
@@ -73,7 +73,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "648 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : ungelesen, gelesen)"
+      "zitat": "652 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-14|material|woche-lesen|B08#woche3",
@@ -300,6 +300,13 @@
       "zitat": "« stammdaten.mitarbeiterEntfernen » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
+      "id": "2026-12-14|verwaltung|austritt-kaskade|U310-B#woche3",
+      "tor": "verwaltungRepository.mitarbeiterEntfernt",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
+    },
+    {
       "id": "2026-12-14|lohn|austritt-refus|U310-A#woche3",
       "tor": "lohnsaetze.stammdatenSchreiben",
       "verdict": "FAIL",
@@ -312,13 +319,6 @@
       "verdict": "MONDE",
       "klasse": null,
       "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)"
-    },
-    {
-      "id": "2026-12-14|k10-mitarbeiter-refus-antr-lnrepository-entfernen#deckung",
-      "tor": "lnRepository.entfernen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Grund ist Pflicht (src/modules/ln/repository.js:294) », obtenu « Grund ist Pflicht »"
     },
     {
       "id": "2026-12-14|gf|rentabilitaet|B03#woche3",
@@ -339,7 +339,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 465 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen)"
+      "zitat": "120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 471 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)"
     },
     {
       "id": "2026-12-14|k10-lohn-refus-assistent-planungrepository-writeweek#deckung",
@@ -353,7 +353,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "465 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen)"
+      "zitat": "471 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)"
     },
     {
       "id": "2026-12-14|lnb|sakra-kanal|B08-KW01-2027#woche3",
@@ -427,10 +427,10 @@
     },
     {
       "id": "2026-12-14|mitarbeiter|verfuegbarkeit|M07#woche3",
-      "tor": "App.cycVerf",
-      "verdict": "NICHT_SPIELBAR",
+      "tor": null,
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "« App.cycVerf » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
+      "zitat": "la semaine 14.12-20.12.26 n'existe pas au plan ; 1 ligne(s) au registre des projets, aucune ne porte « réserve » (états vus : offen)"
     },
     {
       "id": "2026-12-14|verwaltung|radar-nicht-planbar|M16-U310-B#woche3",
@@ -541,7 +541,7 @@
     "B": 0,
     "C": 0,
     "I": 0,
-    "M": 49,
+    "M": 50,
     "OFFEN": 45
   }
 }
