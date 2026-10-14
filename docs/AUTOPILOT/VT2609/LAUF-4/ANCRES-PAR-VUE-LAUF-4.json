@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-14T05:54:09.099Z",
+ "erzeugtAm": "2026-10-14T06:15:07.808Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,11 +13,11 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 2140,
+  "ancresDansLeCode": 2161,
   "vues": 69,
   "ancresIntrouvables": 762,
-  "avecCandidate": 340,
-  "sansCandidate": 422,
+  "avecCandidate": 342,
+  "sansCandidate": 420,
   "lecturesConcernees": 2562,
   "lecturesTotales": 13593
  },
@@ -1279,9 +1279,34 @@
     "zeile": 29
    },
    {
+    "anker": "glocke.ablehnung-grund-korrigieren",
+    "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "glocke.aktion-",
+    "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+    "zeile": 256
+   },
+   {
+    "anker": "glocke.aktion-snooze-24",
+    "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+    "zeile": 268
+   },
+   {
+    "anker": "glocke.entscheidung-aendern",
+    "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+    "zeile": 80
+   },
+   {
     "anker": "glocke.infos-mehr",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
     "zeile": 496
+   },
+   {
+    "anker": "glocke.korrektur-grund",
+    "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+    "zeile": 88
    },
    {
     "anker": "import-vorschau",
@@ -2301,9 +2326,34 @@
   ],
   "*ma": [
    {
+    "anker": "glocke.ablehnung-grund-korrigieren",
+    "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "glocke.aktion-",
+    "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+    "zeile": 256
+   },
+   {
+    "anker": "glocke.aktion-snooze-24",
+    "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+    "zeile": 268
+   },
+   {
+    "anker": "glocke.entscheidung-aendern",
+    "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+    "zeile": 80
+   },
+   {
     "anker": "glocke.infos-mehr",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
     "zeile": 496
+   },
+   {
+    "anker": "glocke.korrektur-grund",
+    "datei": "src/modules/notifications/components/NotificationCenter.jsx",
+    "zeile": 88
    },
    {
     "anker": "import-vorschau",
@@ -3605,6 +3655,16 @@
     "anker": "antrag.",
     "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
     "zeile": 164
+   },
+   {
+    "anker": "antrag.kollege-antwort-grund",
+    "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+    "zeile": 280
+   },
+   {
+    "anker": "antrag.kollege-antwort-zuruecknehmen",
+    "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+    "zeile": 282
    }
   ],
   "assistent": [
@@ -4895,6 +4955,21 @@
     "zeile": 467
    },
    {
+    "anker": "verwaltung.schulung",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1504
+   },
+   {
+    "anker": "verwaltung.schulung-bearbeiten",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1520
+   },
+   {
+    "anker": "verwaltung.schulung-loeschen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1520
+   },
+   {
     "anker": "verwaltung.uebersicht",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 538
@@ -5810,6 +5885,21 @@
     "anker": "verwaltung.ma-wahl",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 467
+   },
+   {
+    "anker": "verwaltung.schulung",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1504
+   },
+   {
+    "anker": "verwaltung.schulung-bearbeiten",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1520
+   },
+   {
+    "anker": "verwaltung.schulung-loeschen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1520
    },
    {
     "anker": "verwaltung.uebersicht",
@@ -8435,6 +8525,21 @@
     "zeile": 467
    },
    {
+    "anker": "verwaltung.schulung",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1504
+   },
+   {
+    "anker": "verwaltung.schulung-bearbeiten",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1520
+   },
+   {
+    "anker": "verwaltung.schulung-loeschen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1520
+   },
+   {
     "anker": "verwaltung.uebersicht",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 538
@@ -9492,6 +9597,16 @@
     "anker": "ln.postfach",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
     "zeile": 1201
+   },
+   {
+    "anker": "ln.tankbeleg-datei-loeschen",
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "zeile": 1406
+   },
+   {
+    "anker": "ln.tankbeleg-karte",
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "zeile": 1632
    },
    {
     "anker": "ln.zurueckgemeldet",
@@ -14290,6 +14405,21 @@
     "zeile": 467
    },
    {
+    "anker": "verwaltung.schulung",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1504
+   },
+   {
+    "anker": "verwaltung.schulung-bearbeiten",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1520
+   },
+   {
+    "anker": "verwaltung.schulung-loeschen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1520
+   },
+   {
     "anker": "verwaltung.uebersicht",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 538
@@ -14891,6 +15021,41 @@
     "zeile": 58
    },
    {
+    "anker": "distanz.grund",
+    "datei": "src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx",
+    "zeile": 100
+   },
+   {
+    "anker": "distanz.km",
+    "datei": "src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "distanz.korrektur-auf",
+    "datei": "src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx",
+    "zeile": 76
+   },
+   {
+    "anker": "distanz.speichern",
+    "datei": "src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx",
+    "zeile": 105
+   },
+   {
+    "anker": "distanz.strecke",
+    "datei": "src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx",
+    "zeile": 86
+   },
+   {
+    "anker": "distanz.strecke-korrigieren",
+    "datei": "src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx",
+    "zeile": 111
+   },
+   {
+    "anker": "distanz.suche",
+    "datei": "src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx",
+    "zeile": 82
+   },
+   {
     "anker": "herkunft.blatt",
     "datei": "src/modules/smart/components/Herkunft.jsx",
     "zeile": 47
@@ -15114,6 +15279,11 @@
     "anker": "kasten.baustelle-loeschen",
     "datei": "src/legacy/App.jsx",
     "zeile": 9875
+   },
+   {
+    "anker": "kasten.duplizieren",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 9868
    },
    {
     "anker": "kasten.leistungsnachweise",
@@ -17717,6 +17887,21 @@
     "zeile": 467
    },
    {
+    "anker": "verwaltung.schulung",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1504
+   },
+   {
+    "anker": "verwaltung.schulung-bearbeiten",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1520
+   },
+   {
+    "anker": "verwaltung.schulung-loeschen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1520
+   },
+   {
     "anker": "verwaltung.uebersicht",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 538
@@ -18483,6 +18668,21 @@
     "zeile": 467
    },
    {
+    "anker": "verwaltung.schulung",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1504
+   },
+   {
+    "anker": "verwaltung.schulung-bearbeiten",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1520
+   },
+   {
+    "anker": "verwaltung.schulung-loeschen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1520
+   },
+   {
     "anker": "verwaltung.uebersicht",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 538
@@ -18923,6 +19123,11 @@
     "anker": "verlauf.suche",
     "datei": "src/modules/verlauf/components/VerlaufView.jsx",
     "zeile": 482
+   },
+   {
+    "anker": "verwaltung.dokumentregel.",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 19092
    }
   ],
   "statkosten": [
@@ -21121,6 +21326,21 @@
     "zeile": 467
    },
    {
+    "anker": "verwaltung.schulung",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1504
+   },
+   {
+    "anker": "verwaltung.schulung-bearbeiten",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1520
+   },
+   {
+    "anker": "verwaltung.schulung-loeschen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 1520
+   },
+   {
     "anker": "verwaltung.uebersicht",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 538
@@ -21551,7 +21771,7 @@
     "gestes": [
      "2026-11-26|master|konten-pruefen|30#v3"
     ],
-    "ancresDeLaVue": 81,
+    "ancresDeLaVue": 82,
     "candidates": [
      {
       "anker": "stammdaten.schreibrechte",
@@ -21877,7 +22097,7 @@
      "2026-11-29|k10-gf-bestaetigungen#deckung",
      "2026-12-15|k10-verwaltung-bestaetigungen#deckung"
     ],
-    "ancresDeLaVue": 48
+    "ancresDeLaVue": 51
    }
   },
   "bl-r1": {
@@ -22271,7 +22491,7 @@
     "gestes": [
      "2026-11-28|verwaltung|funktion|verwaltung-bestaetigungen#v3"
     ],
-    "ancresDeLaVue": 48
+    "ancresDeLaVue": 51
    }
   },
   "chefin-digest": {
@@ -22316,7 +22536,7 @@
      "2026-11-29|einsatzleiter|funktion|einsatzleiter-freigabe-decider#v3",
      "2026-11-29|einsatzleiter|funktion|einsatzleiter-freigabe-zuruecknehmen#v3"
     ],
-    "ancresDeLaVue": 48
+    "ancresDeLaVue": 51
    }
   },
   "chefin-fuel-annehmen": {
@@ -22751,7 +22971,7 @@
      "2026-11-28|teamleiter|funktion|teamleiter-schreibrechte#v3",
      "2026-12-01|gf|recht-entziehen|kraftstoff#v3"
     ],
-    "ancresDeLaVue": 81,
+    "ancresDeLaVue": 82,
     "candidates": [
      {
       "anker": "schreibrecht.",
@@ -22797,7 +23017,7 @@
      "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
      "2026-11-26|teamleiter|veraltet|sonstigeAntraegeRepository.antragBearbeiten#kontrolle"
     ],
-    "ancresDeLaVue": 1
+    "ancresDeLaVue": 3
    },
    "ma-tab:antr": {
     "gestes": [
@@ -23287,12 +23507,22 @@
      "2026-12-15|mitarbeiter|krankmeldung|1415-M02#stoerung",
      "2026-12-15|einsatzleiter|keine-schicht-betroffen|M02-1415#stoerung"
     ],
-    "ancresDeLaVue": 1,
+    "ancresDeLaVue": 3,
     "candidates": [
      {
       "anker": "antrag.",
       "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
       "zeile": 164
+     },
+     {
+      "anker": "antrag.kollege-antwort-grund",
+      "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+      "zeile": 280
+     },
+     {
+      "anker": "antrag.kollege-antwort-zuruecknehmen",
+      "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+      "zeile": 282
      }
     ]
    },
@@ -23324,12 +23554,22 @@
      "2026-12-12|mitarbeiter|urlaub-antrag|M04#woche3",
      "2026-12-14|mitarbeiter|urlaub-antrag|M06#woche3"
     ],
-    "ancresDeLaVue": 1,
+    "ancresDeLaVue": 3,
     "candidates": [
      {
       "anker": "antrag.",
       "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
       "zeile": 164
+     },
+     {
+      "anker": "antrag.kollege-antwort-grund",
+      "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+      "zeile": 280
+     },
+     {
+      "anker": "antrag.kollege-antwort-zuruecknehmen",
+      "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+      "zeile": 282
      }
     ]
    },
@@ -23855,7 +24095,7 @@
      "2026-12-14|verwaltung|austritt|U310-B#woche3",
      "2026-12-14|mitarbeiter|verfuegbarkeit|M07#woche3"
     ],
-    "ancresDeLaVue": 511,
+    "ancresDeLaVue": 519,
     "candidates": [
      {
       "anker": "assistent.plan-satz",
@@ -23946,7 +24186,7 @@
      "2026-11-28|gf|veraltet|bestaetigungRepository.bloeckeVerschieben#kontrolle",
      "2026-11-28|gf|veraltet|bestaetigungRepository.bloeckeVerschieben#kontrolle"
     ],
-    "ancresDeLaVue": 511,
+    "ancresDeLaVue": 519,
     "candidates": [
      {
       "anker": "assistent.plan-satz",
@@ -23999,7 +24239,7 @@
      "2026-11-28|gf|veraltet|distanzRepository.adresseGeaendert#kontrolle",
      "2026-11-28|gf|veraltet|distanzRepository.adresseGeaendert#kontrolle"
     ],
-    "ancresDeLaVue": 511,
+    "ancresDeLaVue": 519,
     "candidates": [
      {
       "anker": "assistent.plan-satz",
@@ -24059,7 +24299,7 @@
      "2026-11-26|einsatzleiter|ohne-s3|planungRepository.writeWeekZusammengefuehrt#kontrolle",
      "2026-11-26|einsatzleiter|ohne-r2|planungRepository.writeWeekZusammengefuehrt#kontrolle"
     ],
-    "ancresDeLaVue": 511,
+    "ancresDeLaVue": 519,
     "candidates": [
      {
       "anker": "assistent.plan-satz",
@@ -24140,7 +24380,7 @@
     "gestes": [
      "2026-12-16|einsatzleiter|unbestaetigt|B08-KW01-2027#woche3"
     ],
-    "ancresDeLaVue": 511,
+    "ancresDeLaVue": 519,
     "candidates": [
      {
       "anker": "assistent.plan-satz",
@@ -24523,7 +24763,7 @@
     "gestes": [
      "2026-12-08|lnb|erfahrung-karte|erf-r1#v3"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
      {
       "anker": "erfahrung.festhalten",
@@ -24573,7 +24813,7 @@
     "gestes": [
      "2026-12-08|lnb|erfahrung-karte|erf-r2#v3"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
      {
       "anker": "erfahrung.festhalten",
@@ -24623,7 +24863,7 @@
     "gestes": [
      "2026-12-08|lnb|erfahrung-karte|erf-r3#v3"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
      {
       "anker": "erfahrung.festhalten",
@@ -24673,7 +24913,7 @@
     "gestes": [
      "2026-12-08|lnb|erfahrung-karte|erf-r4#v3"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
      {
       "anker": "erfahrung.festhalten",
@@ -24723,7 +24963,7 @@
     "gestes": [
      "2026-12-08|lnb|erfahrung-karte|erf-r5#v3"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
      {
       "anker": "erfahrung.festhalten",
@@ -25701,7 +25941,7 @@
     "gestes": [
      "2026-11-29|verwaltung|pruefungsschein-lesen|M10#v3"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung.unterlagenkasten",
@@ -26264,7 +26504,7 @@
      "2026-12-07|verwaltung|erfahrung-dunkel|verwaltung#v3",
      "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung.dokument",
@@ -26637,7 +26877,7 @@
      "2026-12-06|lnb|erfahrung-dunkel|lnb#v3",
      "2026-12-06|lnb|erfahrung-140|lnb#v3"
     ],
-    "ancresDeLaVue": 258
+    "ancresDeLaVue": 260
    },
    "telefon-hochformat-474": {
     "gestes": [
@@ -26942,7 +27182,7 @@
      "2026-12-07|verwaltung|erfahrung-dunkel|verwaltung#v3",
      "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3"
     ],
-    "ancresDeLaVue": 48
+    "ancresDeLaVue": 51
    },
    "telefon-hochformat-474": {
     "gestes": [
@@ -26996,7 +27236,7 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 511,
+    "ancresDeLaVue": 519,
     "candidates": [
      {
       "anker": "wochenplan.zeile-hoch",
@@ -27234,7 +27474,24 @@
      "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3",
      "2026-12-13|verwaltung|akte-lesen|M16#stoerung"
     ],
-    "ancresDeLaVue": 48
+    "ancresDeLaVue": 51,
+    "candidates": [
+     {
+      "anker": "verwaltung.schulung",
+      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+      "zeile": 1504
+     },
+     {
+      "anker": "verwaltung.schulung-bearbeiten",
+      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+      "zeile": 1520
+     },
+     {
+      "anker": "verwaltung.schulung-loeschen",
+      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+      "zeile": 1520
+     }
+    ]
    },
    "telefon-hochformat-474": {
     "gestes": [
@@ -27458,7 +27715,7 @@
      "2026-12-07|verwaltung|erfahrung-dunkel|verwaltung#v3",
      "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung-urlaub-dossier-wahl",
@@ -27618,7 +27875,7 @@
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle"
     ],
-    "ancresDeLaVue": 511,
+    "ancresDeLaVue": 519,
     "candidates": [
      {
       "anker": "kette.kandidaten",
@@ -29625,7 +29882,7 @@
      "2026-11-28|qm|falscher-akteur|lnManagementRepository.ablehnen#kontrolle",
      "2026-11-28|gf|veraltet|lnManagementRepository.ablehnen#kontrolle"
     ],
-    "ancresDeLaVue": 258
+    "ancresDeLaVue": 260
    }
   },
   "lnb-akzeptanz-zurueck": {
@@ -29636,7 +29893,7 @@
      "2026-11-28|qm|falscher-akteur|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle",
      "2026-11-28|gf|veraltet|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
      {
       "anker": "ln-postfach.ausnahme-zuruecknehmen",
@@ -29679,7 +29936,7 @@
      "2026-11-28|gf|veraltet|lnManagementRepository.akzeptieren#kontrolle",
      "2026-11-28|gf|veraltet|lnManagementRepository.akzeptieren#kontrolle"
     ],
-    "ancresDeLaVue": 258
+    "ancresDeLaVue": 260
    }
   },
   "lnb-als-erhalten": {
@@ -29690,7 +29947,7 @@
      "2026-11-29|gf|veraltet|lnManagementRepository.alsErhalten#kontrolle",
      "2026-11-29|gf|veraltet|lnManagementRepository.alsErhalten#kontrolle"
     ],
-    "ancresDeLaVue": 258
+    "ancresDeLaVue": 260
    }
   },
   "lnb-box-akzeptieren": {
@@ -29701,7 +29958,7 @@
      "2026-11-28|gf|veraltet|lnManagementRepository.boxAkzeptieren#kontrolle",
      "2026-11-28|gf|veraltet|lnManagementRepository.boxAkzeptieren#kontrolle"
     ],
-    "ancresDeLaVue": 258
+    "ancresDeLaVue": 260
    }
   },
   "lnb-box-manuell": {
@@ -29712,7 +29969,7 @@
      "2026-11-29|gf|veraltet|lnManagementRepository.boxManuellZuordnen#kontrolle",
      "2026-11-29|gf|veraltet|lnManagementRepository.boxManuellZuordnen#kontrolle"
     ],
-    "ancresDeLaVue": 258
+    "ancresDeLaVue": 260
    }
   },
   "lnb-box-neu-zuordnen": {
@@ -29723,7 +29980,7 @@
      "2026-11-29|gf|veraltet|lnManagementRepository.boxNeuZuordnen#kontrolle",
      "2026-11-29|gf|veraltet|lnManagementRepository.boxNeuZuordnen#kontrolle"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
      {
       "anker": "ln-postfach.neu",
@@ -29751,7 +30008,7 @@
      "2026-11-29|qm|falscher-akteur|lnManagementRepository.boxZuordnungAufheben#kontrolle",
      "2026-11-29|gf|veraltet|lnManagementRepository.boxZuordnungAufheben#kontrolle"
     ],
-    "ancresDeLaVue": 258
+    "ancresDeLaVue": 260
    }
   },
   "lnb-datei-loeschen": {
@@ -29762,8 +30019,13 @@
      "2026-11-29|lnb|ohne-r0|lnManagementRepository.dateiLoeschen#kontrolle",
      "2026-11-29|lnb|ohne-r0|lnManagementRepository.dateiWiederherstellen#kontrolle"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
+     {
+      "anker": "ln.tankbeleg-datei-loeschen",
+      "datei": "src/modules/ln/components/LnManagementView.jsx",
+      "zeile": 1406
+     },
      {
       "anker": "ln-postfach.papier-datei",
       "datei": "src/modules/ln/components/LnPostfach.jsx",
@@ -29790,7 +30052,7 @@
      "2026-11-28|qm|falscher-akteur|lnManagementRepository.entkoppeln#kontrolle",
      "2026-11-28|gf|veraltet|lnManagementRepository.entkoppeln#kontrolle"
     ],
-    "ancresDeLaVue": 258
+    "ancresDeLaVue": 260
    }
   },
   "lnb-klaerung-fragen": {
@@ -29801,7 +30063,7 @@
      "2026-11-26|gf|veraltet|klaerungRepository.fragen#kontrolle",
      "2026-11-26|gf|veraltet|klaerungRepository.fragen#kontrolle"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
      {
       "anker": "ze-klaerung",
@@ -29834,7 +30096,7 @@
      "2026-11-26|gf|veraltet|klaerungRepository.abschliessen#kontrolle",
      "2026-11-26|gf|veraltet|klaerungRepository.abschliessen#kontrolle"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
      {
       "anker": "ze-klaerung",
@@ -29874,7 +30136,7 @@
      "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r8#v3",
      "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r12#v3"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
      {
       "anker": "erfahrung.lehre-quelle-liste",
@@ -29922,7 +30184,7 @@
      "2026-11-29|gf|veraltet|lnAnfrageRepository.anfordern#kontrolle",
      "2026-11-29|gf|veraltet|lnAnfrageRepository.anfordern#kontrolle"
     ],
-    "ancresDeLaVue": 258
+    "ancresDeLaVue": 260
    }
   },
   "lnb-ln-hochladen": {
@@ -29933,7 +30195,7 @@
      "2026-11-29|gf|veraltet|lnManagementRepository.lnHochladen#kontrolle",
      "2026-11-29|gf|veraltet|lnManagementRepository.lnHochladen#kontrolle"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
      {
       "anker": "ln-postfach.vorschau-laden",
@@ -29951,7 +30213,7 @@
      "2026-11-28|gf|veraltet|lnManagementRepository.neuZuordnen#kontrolle",
      "2026-11-28|gf|veraltet|lnManagementRepository.neuZuordnen#kontrolle"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
      {
       "anker": "ln-postfach.neu",
@@ -29976,7 +30238,7 @@
     "gestes": [
      "2026-11-28|lnb|funktion|lnb-ouvrir-avant-decider#v3"
     ],
-    "ancresDeLaVue": 258
+    "ancresDeLaVue": 260
    }
   },
   "lnb-postfach-dokument": {
@@ -29984,7 +30246,7 @@
     "gestes": [
      "2026-11-30|projektmanager|funktion|pm-postfach-lecture#v3"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
      {
       "anker": "ln-postfach",
@@ -30037,7 +30299,7 @@
      "2026-11-26|gf|veraltet|rechnungRepository.bestaetigen#kontrolle",
      "2026-11-26|gf|veraltet|rechnungRepository.bestaetigen#kontrolle"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
      {
       "anker": "ze-kopf-abrechnung",
@@ -30071,7 +30333,7 @@
      "2026-11-26|gf|veraltet|rechnungRepository.zeitraumZuordnen#kontrolle",
      "2026-11-26|gf|veraltet|rechnungRepository.zeitraumZuordnen#kontrolle"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
      {
       "anker": "ln-postfach.ohne-zeitraum",
@@ -30116,7 +30378,7 @@
      "2026-11-29|lnb|ohne-v1|ln.sakraAnschreiben#kontrolle",
      "2026-11-29|lnb|ohne-r2|ln.sakraAnschreiben#kontrolle"
     ],
-    "ancresDeLaVue": 258
+    "ancresDeLaVue": 260
    }
   },
   "lnb-sakra-kanal": {
@@ -30127,7 +30389,7 @@
      "2026-11-26|gf|veraltet|kanalRepository.pinnen#kontrolle",
      "2026-11-26|gf|veraltet|kanalRepository.pinnen#kontrolle"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
      {
       "anker": "ze-filter-kanal",
@@ -30147,7 +30409,7 @@
     "gestes": [
      "2026-11-30|lnb|funktion|lnb-sakra-qualitaet#v3"
     ],
-    "ancresDeLaVue": 258
+    "ancresDeLaVue": 260
    }
   },
   "lnb-tankbeleg": {
@@ -30158,8 +30420,18 @@
      "2026-11-27|mitarbeiter|funktion|mitarbeiter-kraftstoff-beleg#v3",
      "2026-11-28|lnb|passage|lnManagementRepository.tankbelegZuordnungVerwerfen#kontrolle"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
+     {
+      "anker": "ln.tankbeleg-datei-loeschen",
+      "datei": "src/modules/ln/components/LnManagementView.jsx",
+      "zeile": 1406
+     },
+     {
+      "anker": "ln.tankbeleg-karte",
+      "datei": "src/modules/ln/components/LnManagementView.jsx",
+      "zeile": 1632
+     },
      {
       "anker": "ze-abr-beleg",
       "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
@@ -30181,7 +30453,7 @@
      "2026-11-29|gf|veraltet|lnManagementRepository.zeitraumAlleZuordnen#kontrolle",
      "2026-11-29|gf|veraltet|lnManagementRepository.zeitraumAlleZuordnen#kontrolle"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
      {
       "anker": "ln-postfach.ohne-zeitraum",
@@ -30253,7 +30525,7 @@
      "2026-11-28|qm|falscher-akteur|lnPostfachRepository.kwSchliessen#kontrolle",
      "2026-11-28|gf|veraltet|lnPostfachRepository.kwSchliessen#kontrolle"
     ],
-    "ancresDeLaVue": 258
+    "ancresDeLaVue": 260
    },
    "ln-postfach": {
     "gestes": [
@@ -30280,7 +30552,7 @@
      "2026-11-28|qm|falscher-akteur|lnPostfachRepository.erwartungBestaetigen#kontrolle",
      "2026-11-28|gf|veraltet|lnPostfachRepository.erwartungBestaetigen#kontrolle"
     ],
-    "ancresDeLaVue": 258
+    "ancresDeLaVue": 260
    },
    "ln-postfach": {
     "gestes": [
@@ -30300,7 +30572,7 @@
      "2026-11-28|qm|falscher-akteur|lnPostfachRepository.prioritaetSetzen#kontrolle",
      "2026-11-28|gf|veraltet|lnPostfachRepository.prioritaetSetzen#kontrolle"
     ],
-    "ancresDeLaVue": 258
+    "ancresDeLaVue": 260
    },
    "ln-postfach": {
     "gestes": [
@@ -30354,7 +30626,7 @@
      "2026-11-28|gf|veraltet|aktenRepository.konsolidieren#kontrolle",
      "2026-11-28|gf|veraltet|aktenRepository.konsolidieren#kontrolle"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
      {
       "anker": "ln.lnw-vorbereitung",
@@ -30778,7 +31050,7 @@
      "2026-12-10|mitarbeiter|vorschuss-antrag|M09#woche3",
      "2026-12-14|mitarbeiter|vorschuss-lesen|M09#woche3"
     ],
-    "ancresDeLaVue": 1
+    "ancresDeLaVue": 3
    },
    "loehne": {
     "gestes": [
@@ -32695,7 +32967,7 @@
      "2026-11-27|verwaltung|telefon-setzen|M13#stoerung",
      "2026-11-28|mitarbeiter|funktion|mitarbeiter-erstlogin#v3"
     ],
-    "ancresDeLaVue": 81,
+    "ancresDeLaVue": 82,
     "candidates": [
      {
       "anker": "stammdaten.mitarbeiter",
@@ -32743,7 +33015,7 @@
     "gestes": [
      "2026-12-04|verwaltung|personalakte-trennen|M06#v3"
     ],
-    "ancresDeLaVue": 48
+    "ancresDeLaVue": 51
    }
   },
   "master-protokolle-leeren": {
@@ -32772,7 +33044,7 @@
      "2026-11-28|teamleiter|funktion|teamleiter-schreibrechte#v3",
      "2026-11-28|gf|funktion|chefin-schreibrechte#v3"
     ],
-    "ancresDeLaVue": 81,
+    "ancresDeLaVue": 82,
     "candidates": [
      {
       "anker": "schreibrecht.",
@@ -34069,7 +34341,7 @@
      "2026-12-02|k10-gf-medizinisch#deckung",
      "2026-12-12|k10-master-medizinisch#deckung"
     ],
-    "ancresDeLaVue": 48
+    "ancresDeLaVue": 51
    }
   },
   "menue-r1": {
@@ -34270,7 +34542,7 @@
      "2026-11-29|verwaltung|checkin-korrigieren-falscher-akteur|B03-M10#stoerung",
      "2026-11-29|einsatzleiter|checkin-korrigieren-ohne-grund|B03-M10#stoerung"
     ],
-    "ancresDeLaVue": 1
+    "ancresDeLaVue": 3
    },
    "ma-tab:antr › Check-in": {
     "gestes": [
@@ -35225,7 +35497,7 @@
      "2026-11-26|statistiker|falscher-akteur|planungRepository.planKonfliktWahlSetzen#kontrolle",
      "2026-11-26|einsatzleiter|ohne-s3|planungRepository.planKonfliktWahlSetzen#kontrolle"
     ],
-    "ancresDeLaVue": 511,
+    "ancresDeLaVue": 519,
     "candidates": [
      {
       "anker": "plan-konflikte",
@@ -35668,7 +35940,7 @@
      "2026-12-01|k10-gf-psakleidung#deckung",
      "2026-12-11|k10-master-psakleidung#deckung"
     ],
-    "ancresDeLaVue": 48
+    "ancresDeLaVue": 51
    }
   },
   "qm-ue-r1": {
@@ -35784,7 +36056,24 @@
      "2026-12-09|k10-master-schulungen#deckung",
      "2026-12-13|k10-verwaltung-schulungen#deckung"
     ],
-    "ancresDeLaVue": 48
+    "ancresDeLaVue": 51,
+    "candidates": [
+     {
+      "anker": "verwaltung.schulung",
+      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+      "zeile": 1504
+     },
+     {
+      "anker": "verwaltung.schulung-bearbeiten",
+      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+      "zeile": 1520
+     },
+     {
+      "anker": "verwaltung.schulung-loeschen",
+      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+      "zeile": 1520
+     }
+    ]
    }
   },
   "sd-r1": {
@@ -36876,12 +37165,22 @@
      "2026-11-26|gf|veraltet|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle"
     ],
-    "ancresDeLaVue": 1,
+    "ancresDeLaVue": 3,
     "candidates": [
      {
       "anker": "antrag.",
       "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
       "zeile": 164
+     },
+     {
+      "anker": "antrag.kollege-antwort-grund",
+      "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+      "zeile": 280
+     },
+     {
+      "anker": "antrag.kollege-antwort-zuruecknehmen",
+      "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+      "zeile": 282
      }
     ]
    },
@@ -37741,7 +38040,7 @@
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle",
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 258,
+    "ancresDeLaVue": 260,
     "candidates": [
      {
       "anker": "ze-filter-kanal",
@@ -37772,7 +38071,7 @@
      "2026-11-28|gf|funktion|chefin-schreibrechte#v3",
      "2026-12-05|master|schreibrecht-entziehen|kraftstoff#stoerung"
     ],
-    "ancresDeLaVue": 81,
+    "ancresDeLaVue": 82,
     "candidates": [
      {
       "anker": "schreibrecht.",
@@ -39083,7 +39382,7 @@
      "2026-11-26|gf|veraltet|verwaltungRepository.uebertragVerfallBuchen#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.uebertragVerfallBuchen#kontrolle"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung-urlaub-dossier-wahl",
@@ -39294,7 +39593,7 @@
      "2026-12-15|einsatzleiter|keine-schicht-betroffen|M02-1415#stoerung",
      "2026-12-15|verwaltung|unterweisung-team|B08#woche3"
     ],
-    "ancresDeLaVue": 1
+    "ancresDeLaVue": 3
    },
    "ma-tab:antr": {
     "gestes": [
@@ -39315,7 +39614,7 @@
      "2026-11-26|mitarbeiter|schicht-bestaetigen|M03-B01-1300#v3",
      "2026-11-26|mitarbeiter|schicht-bestaetigen|M04-B01-0600#v3"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung-urlaub-dossier-wahl",
@@ -39474,7 +39773,7 @@
      "2026-11-27|qm|falscher-akteur|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
      "2026-11-27|gf|veraltet|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung.dokument",
@@ -39527,7 +39826,7 @@
      "2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentLoeschen#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentLoeschen#kontrolle"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung.dokument",
@@ -39580,7 +39879,7 @@
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentSpeichern#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentSpeichern#kontrolle"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung.dokument",
@@ -39628,8 +39927,13 @@
     "gestes": [
      "2026-11-28|master|funktion|master-personalakte-trennen#v3"
     ],
-    "ancresDeLaVue": 81,
+    "ancresDeLaVue": 82,
     "candidates": [
+     {
+      "anker": "verwaltung.dokumentregel.",
+      "datei": "src/legacy/App.jsx",
+      "zeile": 19092
+     },
      {
       "anker": "stammdaten.kombinationen.hinzufuegen",
       "datei": "src/legacy/App.jsx",
@@ -39646,7 +39950,7 @@
      "2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentPruefen#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentPruefen#kontrolle"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung.dokument",
@@ -39699,7 +40003,7 @@
      "2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentTypLoeschen#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypLoeschen#kontrolle"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung.dokument",
@@ -39752,7 +40056,7 @@
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung.dokument",
@@ -39805,7 +40109,7 @@
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung.dokument",
@@ -39857,7 +40161,7 @@
      "2026-11-29|verwaltung|funktion|verwaltung-medizinisch-oeffnen#v3",
      "2026-12-15|master|verlauf-lesen|U310-B-M16#woche3"
     ],
-    "ancresDeLaVue": 81,
+    "ancresDeLaVue": 82,
     "candidates": [
      {
       "anker": "funktionsliste.rueckweg-auf",
@@ -39893,6 +40197,11 @@
       "anker": "verlauf.suche",
       "datei": "src/modules/verlauf/components/VerlaufView.jsx",
       "zeile": 482
+     },
+     {
+      "anker": "verwaltung.dokumentregel.",
+      "datei": "src/legacy/App.jsx",
+      "zeile": 19092
      }
     ]
    }
@@ -39905,7 +40214,7 @@
      "2026-11-26|gf|veraltet|verwaltungRepository.funktionenSetzen#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.funktionenSetzen#kontrolle"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung-urlaub-dossier-wahl",
@@ -39958,7 +40267,7 @@
      "2026-11-27|gf|veraltet|verwaltungRepository.kostenSpeichern#kontrolle",
      "2026-11-27|gf|veraltet|verwaltungRepository.kostenSpeichern#kontrolle"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung-urlaub-dossier-wahl",
@@ -40011,8 +40320,13 @@
      "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.kostenLoeschen#kontrolle",
      "2026-11-27|gf|veraltet|verwaltungRepository.kostenLoeschen#kontrolle"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
+     {
+      "anker": "verwaltung.schulung-loeschen",
+      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+      "zeile": 1520
+     },
      {
       "anker": "verwaltung-urlaub-dossier-wahl",
       "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
@@ -40047,11 +40361,6 @@
       "anker": "verwaltung.dokument-anfordern",
       "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
       "zeile": 127
-     },
-     {
-      "anker": "verwaltung.dokument-form",
-      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-      "zeile": 1206
      }
     ]
    }
@@ -40062,7 +40371,7 @@
      "2026-11-29|verwaltung|funktion|verwaltung-medizinisch-loeschen#v3",
      "2026-11-30|verwaltung|funktion|verwaltung-dokumenttyp-anlegen#v3"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung-urlaub-dossier-wahl",
@@ -40115,7 +40424,7 @@
      "2026-11-29|statistiker|falscher-akteur|verwaltungRepository.medizinischOeffnen#kontrolle",
      "2026-11-29|gf|veraltet|verwaltungRepository.medizinischOeffnen#kontrolle"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "kette.dossier-oeffnen",
@@ -40168,7 +40477,7 @@
      "2026-11-26|gf|veraltet|verwaltungRepository.psaArtikelSpeichern#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.psaArtikelSpeichern#kontrolle"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung-urlaub-dossier-wahl",
@@ -40221,7 +40530,7 @@
      "2026-11-26|gf|veraltet|verwaltungRepository.psaBestellungSpeichern#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.psaBestellungSpeichern#kontrolle"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung-urlaub-dossier-wahl",
@@ -40274,8 +40583,13 @@
      "2026-11-26|qm|falscher-akteur|verwaltungRepository.psaBestellungLoeschen#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.psaBestellungLoeschen#kontrolle"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
+     {
+      "anker": "verwaltung.schulung-loeschen",
+      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+      "zeile": 1520
+     },
      {
       "anker": "verwaltung-urlaub-dossier-wahl",
       "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
@@ -40310,11 +40624,6 @@
       "anker": "verwaltung.dokument-anfordern",
       "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
       "zeile": 127
-     },
-     {
-      "anker": "verwaltung.dokument-form",
-      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-      "zeile": 1206
      }
     ]
    }
@@ -40327,7 +40636,7 @@
      "2026-11-26|gf|veraltet|verwaltungRepository.psaBestellungLiefern#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.psaBestellungLiefern#kontrolle"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung-urlaub-dossier-wahl",
@@ -40390,7 +40699,7 @@
      "2026-11-26|verwaltung|funktion|verwaltung-dokumenttyp-warnung#v3",
      "2026-11-26|verwaltung|funktion|verwaltung-funktionen#v3"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung.dokument",
@@ -40443,8 +40752,23 @@
      "2026-11-27|qm|falscher-akteur|verwaltungRepository.schulungSpeichern#kontrolle",
      "2026-11-27|gf|veraltet|verwaltungRepository.schulungSpeichern#kontrolle"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
+     {
+      "anker": "verwaltung.schulung",
+      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+      "zeile": 1504
+     },
+     {
+      "anker": "verwaltung.schulung-bearbeiten",
+      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+      "zeile": 1520
+     },
+     {
+      "anker": "verwaltung.schulung-loeschen",
+      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+      "zeile": 1520
+     },
      {
       "anker": "verwaltung-urlaub-dossier-wahl",
       "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
@@ -40469,21 +40793,6 @@
       "anker": "verwaltung.aufnahme-schirm",
       "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
       "zeile": 1158
-     },
-     {
-      "anker": "verwaltung.dokument",
-      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-      "zeile": 1240
-     },
-     {
-      "anker": "verwaltung.dokument-anfordern",
-      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-      "zeile": 127
-     },
-     {
-      "anker": "verwaltung.dokument-form",
-      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-      "zeile": 1206
      }
     ]
    }
@@ -40496,8 +40805,23 @@
      "2026-11-27|qm|falscher-akteur|verwaltungRepository.schulungLoeschen#kontrolle",
      "2026-11-27|gf|veraltet|verwaltungRepository.schulungLoeschen#kontrolle"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
+     {
+      "anker": "verwaltung.schulung-loeschen",
+      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+      "zeile": 1520
+     },
+     {
+      "anker": "verwaltung.schulung",
+      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+      "zeile": 1504
+     },
+     {
+      "anker": "verwaltung.schulung-bearbeiten",
+      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+      "zeile": 1520
+     },
      {
       "anker": "verwaltung-urlaub-dossier-wahl",
       "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
@@ -40522,21 +40846,6 @@
       "anker": "verwaltung.aufnahme-schirm",
       "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
       "zeile": 1158
-     },
-     {
-      "anker": "verwaltung.dokument",
-      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-      "zeile": 1240
-     },
-     {
-      "anker": "verwaltung.dokument-anfordern",
-      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-      "zeile": 127
-     },
-     {
-      "anker": "verwaltung.dokument-form",
-      "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-      "zeile": 1206
      }
     ]
    }
@@ -40559,7 +40868,7 @@
      "2026-12-07|teamleiter|falscher-akteur|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
      "2026-12-07|gf|veraltet|verwaltungRepository.mitarbeiterEntfernt#kontrolle"
     ],
-    "ancresDeLaVue": 81,
+    "ancresDeLaVue": 82,
     "candidates": [
      {
       "anker": "stammdaten.kombinationen.entfernen",
@@ -40611,7 +40920,7 @@
      "2026-11-27|master|funktion|master-mitarbeiter-crud#v3",
      "2026-11-28|gf|funktion|chefin-mitarbeiter-dashboard#v3"
     ],
-    "ancresDeLaVue": 81,
+    "ancresDeLaVue": 82,
     "candidates": [
      {
       "anker": "stammdaten.mitarbeiter",
@@ -40717,7 +41026,7 @@
      "2026-11-27|gf|veraltet|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
      "2026-11-27|gf|veraltet|verwaltungRepository.urlaubVorlageSetzen#kontrolle"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung-urlaub-dossier-wahl",
@@ -40770,7 +41079,7 @@
      "2026-11-27|verwaltung|ohne-grund|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
      "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.uebertragVerfallAufheben#kontrolle"
     ],
-    "ancresDeLaVue": 48,
+    "ancresDeLaVue": 51,
     "candidates": [
      {
       "anker": "verwaltung-urlaub-dossier-wahl",
