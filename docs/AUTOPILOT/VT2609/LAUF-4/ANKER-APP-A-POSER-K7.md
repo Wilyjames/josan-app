@@ -18,22 +18,19 @@ Drehbuch, ni dans `kontrollen.mjs`.
 
 | | noms | citations |
 |---|---|---|
-| résolus vers une ancre réelle | 14 | 64 |
+| résolus vers une ancre réelle | 8 | 35 |
 | **ancres d’app à poser** | **81** | **379** |
-| total du tas | 95 | 443 |
+| total du tas | 89 | 414 |
 
 Les 81 poses se répartissent sur **26 fichiers**.
 
-## D’abord : les 0 dont **l’app a déjà fixé le nom**
+## Les noms que l’app fixait et ne rendait pas : POSÉS
 
-Pour celles-ci il n’y a rien à choisir. Deux registres de navigation de l’app portent le nom
-en clair — `ENTSCHEIDUNG_ANKER` (`src/lib/entscheidungen.js:876-888`), la cible où une escalade
-envoie, et `REF_TABELLEN` (`src/modules/todo/aufgabe.js:102-120`), la pièce que cite une tâche —
-et **aucun composant ne le rend**. L’escalade ouvre donc la vue et ne trouve pas son ancre.
-C’est un défaut d’app à part entière, qui dépasse ce lot.
-
-| nom (fixé par l’app) | cit. | où l’app le nomme | écran cible | fichier de pose |
-|---|---|---|---|---|
+Il n’en reste aucun dans cette liste. Les dix que `ENTSCHEIDUNG_ANKER`
+(`src/lib/entscheidungen.js:876-888`) et `REF_TABELLEN` (`src/modules/todo/aufgabe.js:102-120`)
+nommaient sans qu’aucun composant les rende sont posés dans `src/` par la fenêtre
+« Ancres d’app ». Chaque décision qui les portait est passée à « resolu » dans
+`ANKER-LECTEUR-K7.json`, avec le commit de la pose sous `poseePar`.
 
 ## Ensuite : toutes les poses, par fichier source
 
