@@ -1,0 +1,84 @@
+{"chez":"D1","defaut":"D-AVIS-SANS-IDENTITE","tor":"bestaetigungRepository.antwort","ort":"src/modules/bestaetigung/repository.js:303","gestes":163}
+{"chez":"D1","defaut":"D-ANCRE-ABSENTE","tor":"bestaetigungRepository.antwort","ort":"src/modules/bestaetigung/repository.js:303","gestes":27}
+{"chez":"D-IDEM","defaut":"D-IDEM-PATRON","tor":"fuhrparkRepository.kfzKostenSpeichern","ort":"src/modules/fuhrpark/repository.js:1482","gestes":24}
+{"chez":"(à attribuer)","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"fahrgemeinschaftenRepository.empfangBestaetigen","ort":"src/modules/fahrgemeinschaft/repository.js:1141","gestes":19}
+{"chez":"D-IDEM","defaut":"D-IDEM-SANS-GARDE","tor":"bueroRepository.eintragen","ort":"src/modules/lohn/buero.js:208","gestes":15}
+{"chez":"(à attribuer)","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"chatRepository.senden","ort":"src/modules/chat/repository.js:705","gestes":5}
+{"chez":"D-IDEM","defaut":"D-IDEM-PATRON","tor":"koordinationRepository.berichtSpeichern","ort":"src/modules/koordination/repository.js:1757","gestes":5}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"anschlaegeRepository.erstellen","ort":"src/modules/anschlaege/repository.js:72","gestes":5}
+{"chez":"(à attribuer)","defaut":"D-JOURNAL-MUET","tor":"anschlaegeRepository.erstellen","ort":"src/modules/anschlaege/repository.js:72","gestes":5}
+{"chez":"D3","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"koordinationRepository.todoSpeichern","ort":"src/modules/koordination/repository.js:1743","gestes":4}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"fuhrparkRepository.fahrzeugAnfrageStellen","ort":"src/modules/fuhrpark/repository.js:1490","gestes":3}
+{"chez":"D1","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"kraftstoffRepository.belegPruefen","ort":"src/modules/kraftstoff/repository.js:2534","gestes":3}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"abschlussRepository.schliessen","ort":"src/modules/abschluss/repository.js:197","gestes":3}
+{"chez":"D-IDEM","defaut":"D-IDEM-PATRON","tor":"koordinationRepository.zielSpeichern","ort":"src/modules/koordination/repository.js:1752","gestes":2}
+{"chez":"D-IDEM","defaut":"D-IDEM-PATRON","tor":"rueckRepository.erfassen","ort":"src/modules/bestaetigung/repository.js:487","gestes":2}
+{"chez":"D2","defaut":"D-MOIS-CLOS-SANS-GARDE","tor":"rechnungRepository.zeitraumZuordnen","ort":"src/modules/ln/rechnungRepository.js:149","gestes":2}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"global.globalDemoAktivieren","ort":"src/modules/demo/global.js:68","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"fgProblemRepository.melden","ort":"src/modules/fahrgemeinschaft/repository.js:1447","gestes":1}
+{"chez":"D1","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"durchfuehrungRepository.setzen","ort":"src/modules/durchfuehrung/repository.js:232","gestes":1}
+{"chez":"D1","defaut":"D-JOURNAL-MUET","tor":"durchfuehrungRepository.setzen","ort":"src/modules/durchfuehrung/repository.js:232","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"materialRepository.qrEinzelKategorieSetzen","ort":"src/modules/material/repository.js:2295","gestes":1}
+{"chez":"D1","defaut":"D-AVIS-SANS-IDENTITE-AUTRES","tor":"notificationsRepository.sende","ort":"src/modules/notifications/repository.js:1477","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-PATRON","tor":"statistikRepository.eigeneKostenSpeichern","ort":"src/modules/statistik/repository.js:849","gestes":1}
+{"chez":"D3","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"unterkunftRepository.tagSetzen","ort":"src/modules/unterkunft/repository.js:428","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-PATRON","tor":"verwaltungRepository.dokumentSpeichern","ort":"src/modules/verwaltung/repository.js:3162","gestes":1}
+{"chez":"D3","defaut":"D-JOURNAL-MUET","tor":"verwaltungRepository.dokumentTypenDublettenZusammenfuehren","ort":"src/modules/verwaltung/repository.js:3184","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-PATRON","tor":"anschlaegeRepository.loeschen","ort":"src/modules/anschlaege/repository.js:252","gestes":1}
+{"chez":"D2","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"lnDossierRepository.phaseZuruecknehmen","ort":"src/modules/ln/dossierRepository.js:164","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"zeitbefundRepository.korrigieren","ort":"src/modules/zeitbefund/repository.js:522","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"fuhrparkRepository.panneMelden","ort":"src/modules/fuhrpark/repository.js:1497","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"backup.adminProtokolleLoeschen","ort":"src/lib/backup.js:1267","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"backup.dashboardsZuruecksetzen","ort":"src/lib/backup.js:1017","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-PATRON","tor":"verwaltungRepository.kostenSpeichern","ort":"src/modules/verwaltung/repository.js:3222","gestes":1}
+{"chez":"(à attribuer)","defaut":"D-JOURNAL-MUET","tor":"datencenterRepository.einstellungenSpeichern","ort":"src/modules/datencenter/repository.js:102","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"fuhrparkRepository.fahrzeugDokumentAnlegen","ort":"src/modules/fuhrpark/repository.js:1489","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"dokumentAblage.papierLnAnlegen","ort":"src/lib/dokument/ablage.js:1287","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"dossierRepository.ketteVermerken","ort":"src/modules/smart/dossierRepository.js:258","gestes":1}
+{"chez":"D3","defaut":"D-JOURNAL-MUET","tor":"fuhrparkRepository.ereignisLoeschen","ort":"src/modules/fuhrpark/repository.js:1481","gestes":1}
+{"chez":"D2","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"lnManagementRepository.ablehnen","ort":"src/modules/ln/managementRepository.js:412","gestes":1}
+{"chez":"D2","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"lnPostfachRepository.erwartungZuruecknehmen","ort":"src/modules/ln/postfachRepository.js:330","gestes":1}
+{"chez":"D2","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"lnPostfachRepository.kwOeffnen","ort":"src/modules/ln/postfachRepository.js:240","gestes":1}
+{"chez":"D1","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"durchfuehrungRepository.alleDurchgefuehrt","ort":"src/modules/durchfuehrung/repository.js:484","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"lnAnfrageRepository.anfordern","ort":"src/modules/ln/anfrageRepository.js:57","gestes":1}
+{"chez":"D3","defaut":"D-JOURNAL-MUET","tor":"fuhrparkRepository.kfzKostenLoeschen","ort":"src/modules/fuhrpark/repository.js:1483","gestes":1}
+{"chez":"D3","defaut":"D-JOURNAL-MUET","tor":"fuhrparkRepository.versicherungLoeschen","ort":"src/modules/fuhrpark/repository.js:1485","gestes":1}
+{"chez":"D2","defaut":"D-AVIS-SANS-IDENTITE-AUTRES","tor":"statistikRepository.rechnungZeitraumZuruecksetzen","ort":"src/modules/statistik/repository.js:895","gestes":1}
+{"chez":"D2","defaut":"D-RUECKWEG-INCOMPLET","tor":"lnAnfrageRepository.anfordern","ort":"src/modules/ln/anfrageRepository.js:57","gestes":1}
+{"chez":"D2","defaut":"D-AVIS-SANS-IDENTITE-AUTRES","tor":"lohnRepository.vmaRegelSetzen","ort":"src/modules/lohn/repository.js:693","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-PATRON","tor":"materialRepository.inventarSpeichern","ort":"src/modules/material/repository.js:2263","gestes":1}
+{"chez":"D3","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"verwaltungRepository.urlaubStornieren","ort":"src/modules/verwaltung/repository.js:3205","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-PATRON","tor":"fuhrparkRepository.ereignisSpeichern","ort":"src/modules/fuhrpark/repository.js:1480","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"zeitbefundRepository.abwesenheitEintragen","ort":"src/modules/zeitbefund/repository.js:420","gestes":1}
+{"chez":"(à attribuer)","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"nichtkonformitaetenRepository.sofortmassnahme","ort":"src/lib/audit/nichtkonformitaeten.js:518","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"nichtkonformitaetenRepository.erklaerungAnfordern","ort":"src/lib/audit/nichtkonformitaeten.js:716","gestes":1}
+{"chez":"(à attribuer)","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"nichtkonformitaetenRepository.ursacheFesthalten","ort":"src/lib/audit/nichtkonformitaeten.js:531","gestes":1}
+{"chez":"D1","defaut":"D-MOIS-CLOS-SANS-GARDE","tor":"durchfuehrungRepository.alleDurchgefuehrt","ort":"src/modules/durchfuehrung/repository.js:484","gestes":1}
+{"chez":"(à attribuer)","defaut":"D-MOIS-CLOS-SANS-GARDE","tor":"fahrgemeinschaftenRepository.aktualitaetPruefen","ort":"src/modules/fahrgemeinschaft/repository.js:1297","gestes":1}
+{"chez":"D2","defaut":"D-MOIS-CLOS-SANS-GARDE","tor":"rechnungRepository.bestaetigen","ort":"src/modules/ln/rechnungRepository.js:102","gestes":1}
+{"chez":"D2","defaut":"D-MOIS-CLOS-SANS-GARDE","tor":"bueroRepository.monatPruefen","ort":"src/modules/lohn/buero.js:414","gestes":1}
+{"chez":"D2","defaut":"D-MOIS-CLOS-SANS-GARDE","tor":"statistikRepository.zuordnungenEntscheiden","ort":"src/modules/statistik/repository.js:880","gestes":1}
+{"chez":"(à attribuer)","defaut":"D-MOIS-CLOS-SANS-GARDE","tor":"zeitbefundRepository.kastenNachPlan","ort":"src/modules/zeitbefund/repository.js:878","gestes":1}
+{"chez":"D3","defaut":"D-MOIS-CLOS-SANS-GARDE","tor":"fuhrparkRepository.ereignisLoeschen","ort":"src/modules/fuhrpark/repository.js:1481","gestes":1}
+{"chez":"D3","defaut":"D-MOIS-CLOS-SANS-GARDE","tor":"fuhrparkRepository.kfzKostenLoeschen","ort":"src/modules/fuhrpark/repository.js:1483","gestes":1}
+{"chez":"D2","defaut":"D-MOIS-CLOS-SANS-GARDE","tor":"statistikRepository.zuordnungenZuruecksetzen","ort":"src/modules/statistik/repository.js:863","gestes":1}
+{"chez":"D3","defaut":"D-MOIS-CLOS-SANS-GARDE","tor":"unterkunftRepository.zahlungLoeschen","ort":"src/modules/unterkunft/repository.js:507","gestes":1}
+{"chez":"D3","defaut":"D-MOIS-CLOS-SANS-GARDE","tor":"unterkunftZahlungRepository.loeschen","ort":"src/modules/unterkunft/repository.js:1486","gestes":1}
+{"chez":"(à attribuer)","defaut":"D-MOIS-CLOS-SANS-GARDE","tor":"zeitbefundRepository.kastenNachPlanZuruecknehmen","ort":"src/modules/zeitbefund/repository.js:1008","gestes":1}
+{"chez":"(à attribuer)","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"nichtkonformitaetenRepository.erklaerungZurueckziehen","ort":"src/lib/audit/nichtkonformitaeten.js:755","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"kraftstoffRepository.tankbelegDirektAnlegen","ort":"src/modules/kraftstoff/repository.js:2416","gestes":1}
+{"chez":"(à attribuer)","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"nichtkonformitaetenRepository.massnahmeHinzufuegen","ort":"src/lib/audit/nichtkonformitaeten.js:548","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"nichtkonformitaetenRepository.massnahmeHinzufuegen","ort":"src/lib/audit/nichtkonformitaeten.js:548","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"zeitbefundRepository.abrechnungNachtragen","ort":"src/modules/zeitbefund/repository.js:787","gestes":1}
+{"chez":"(à attribuer)","defaut":"D-MOIS-CLOS-SANS-GARDE","tor":"zeitbefundRepository.abrechnungNachtragen","ort":"src/modules/zeitbefund/repository.js:787","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-PATRON","tor":"lnManagementRepository.lnHochladen","ort":"src/modules/ln/managementRepository.js:723","gestes":1}
+{"chez":"D2","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"abschlussRepository.oeffnen","ort":"src/modules/abschluss/repository.js:302","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-PATRON","tor":"notationRepository.bewertungHinzufuegen","ort":"src/modules/notation/repository.js:988","gestes":1}
+{"chez":"D2","defaut":"D-AVIS-QUI-NE-PART-PAS","tor":"abschlussRepository.schliessen","ort":"src/modules/abschluss/repository.js:197","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"dokumentationRepository.archivieren","ort":"src/modules/dokumentation/repository.js:1031","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"dokumentationRepository.erstellen","ort":"src/modules/dokumentation/repository.js:1135","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"dokumentationRepository.senden","ort":"src/modules/dokumentation/repository.js:1185","gestes":1}
+{"chez":"D3","defaut":"D-MOIS-CLOS-SANS-GARDE","tor":"unterkunftRepository.mitarbeiterEntfernt","ort":"src/modules/unterkunft/repository.js:684","gestes":1}
+{"chez":"D2","defaut":"D-MOIS-CLOS-SANS-GARDE","tor":"lnManagementRepository.neuZuordnen","ort":"src/modules/ln/managementRepository.js:542","gestes":1}
+{"chez":"D1","defaut":"D-MOTIF-NON-EXIGE","tor":"bestaetigungRepository.zeileEntfernt","ort":"src/modules/bestaetigung/repository.js:436","gestes":1}
+{"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"dokumentAblage.nachfuehren","ort":"src/lib/dokument/ablage.js:516","gestes":1}
