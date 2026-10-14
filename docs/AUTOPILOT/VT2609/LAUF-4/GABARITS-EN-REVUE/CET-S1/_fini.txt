@@ -53,3 +53,52 @@ nachrichtBearbeiten, archivieren, reaktivieren, lesungZuruecknehmen) + 1 candida
 
 RECYCLE : context_usage.used_tokens = 394 116 (get_session), au-delà du seuil de 300 000.
 Cette fenêtre pousse et s'arrête ici ; une fenêtre neuve reprendra à cette page.
+
+PUSH 4 — brief rafraîchi (CET → CET-S1), BRIEFS-S1-S2-S3.md (commit fe080f65c).
+
+CET a relancé les trois productrices avec un brief mesuré : paquet CET-S1 redéfini à 26
+portes (24 à ma charge, 2 déjà posées par CET — fuhrparkRepository.ereignisLoeschen,
+fuhrparkRepository.kfzKostenLoeschen — je n'y touche pas). Des 24 : 20 classées motif
+direct par son instrument prise-par-nom.mjs (la prise existe mais aucune clef en faute
+ne la vise — obstacle app→K4, repris tel quel avec fichier:ligne:expression précis dans
+_registre.txt) et 4 classées « à relire » (l'instrument y voit une clef correspondante).
+
+J'ai relu les 4 « à relire » sur les fichiers sources réels avant d'écrire quoi que ce
+soit, et les 4 restent bloquées :
+
+- chatRepository.nachrichtBearbeiten : la prise citée ("ma-chat.fil."+f.konvId,
+  MaChatSchichten.jsx:211) est une FAUSSE PRISE — cette occurrence sert les cartes
+  ABTEILUNG, pas les fils de GROUPE visés par konvId="b_23-11-29-11-26_b7". La carte de
+  groupe (même fichier, ligne 259) est keyed par s.id (la Schicht), pas par konvId ;
+  oeffneGruppe(s) calcule konvId DEPUIS la Schicht, jamais l'inverse. L'instrument de CET
+  a conflaté deux occurrences du même nom d'attribut avec des clefs différentes. Même
+  défaut que mes 5 gabarits dossierRepository retirés au push 2 — trouvé cette fois avant
+  la pose, rien n'a été écrit.
+
+- fuhrparkRepository.loeschen, versicherungLoeschen, versicherungSpeichern : la prise
+  citée (data-fuhrpark-key, FuhrparkBereich.jsx:1139) est la table PROTOKOLLE
+  (UEBERGABE/RUECKGABE), pas la Fahrzeugliste ni la table FAHRZEUGVERSICHERUNG que ces
+  trois portes visent réellement. Vérifié ligne par ligne : le bouton de suppression de
+  la Fahrzeugliste (:211, onClick={()=>loeschen(f)}) et les boutons 🗑/✎ du tableau
+  FAHRZEUGVERSICHERUNG (:1896, <tr key={v.id}>) ne portent AUCUN attribut, ni
+  data-fuhrpark-key ni data-anker. Les eingabe.id sont réels (vt2609-fz-09,
+  vt2609-vs-lauf4-1, vt2609-vs-lauf4-m) mais rien à l'écran ne les vise. Ceci CONFIRME la
+  lecture antérieure de CET elle-même (commit ad2bcd5b1 : « aucune ancre n'existe pour
+  ces trois gestes ») et CONTREDIT le brief le plus récent qui les reclasse « à relire »
+  sur la même fausse citation :1139 — signalé pour correction de son côté.
+
+Résultat : 0 nouveau gabarit sur ce lot de 24 (résultat attendu et correct : chaque porte
+soit motivée avec sa cause précise, soit reconfirmée bloquée après lecture directe du
+code — aucune pose forcée). _registre.txt mis à jour (109 entrées, 3 écrites, inchangé
+sur le fond depuis le push 3 ; seules les notes/causes des 24 portes du nouveau brief
+sont affinées). Rien d'autre à mesurer par essai-pose.mjs ce tour (aucun fichier gabarit
+ajouté/modifié).
+
+RECYCLE à nouveau : budget de contexte déjà dépassé avant ce lot (394 116 au push 3, non
+remesuré depuis — travail repris sur message direct de CET/COORD, pas d'A1 pour
+archiver/recréer cette fenêtre). Cette fenêtre pousse et s'arrête ici. Reste en l'état
+pour la suivante : lnManagementRepository.zeitraumAlleZuordnen, chatRepository.alsGelesen,
+chatRepository.bloeckeVerschieben (hors du nouveau brief à 26 portes — probablement
+orphelines d'une version antérieure du paquet, à ne pas rouvrir sauf si CET les
+réintroduit) ; les deux signalements ci-dessus (conflation d'ancre chat, régression
+fuhrpark :1139) à faire confirmer par CET.

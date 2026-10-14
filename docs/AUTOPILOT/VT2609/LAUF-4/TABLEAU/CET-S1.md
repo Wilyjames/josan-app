@@ -50,3 +50,29 @@ pousse et s'arrête ici. Reste à faire pour la suivante : `lnManagementReposito
 (ré-essayer une approche sans conversion de date), `chatRepository.alsGelesen` et
 `bloeckeVerschieben` (non ouvertes), puis les 96 portes non attribuées restantes à relire si leur
 motif change (groupe IV du balayage `prise-par-nom.mjs`, `BALAYAGE-PRISES-PAR-NOM.md` sur `l4c-cet`).
+
+## 14.10.2026, push 4 — brief rafraîchi, module fuhrpark/chat/material/buero/datencenter
+
+RECYCLE 0e3cdce19
+
+CET a relancé les 3 productrices avec `BRIEFS-S1-S2-S3.md` (commit `fe080f65c`) : paquet
+CET-S1 redéfini à 26 portes (24 à moi, 2 déjà posées par CET — `ereignisLoeschen`,
+`kfzKostenLoeschen` — pas touchées). Des 24 : 20 motivées directement (prise existe,
+aucune clef en faute ne la vise — obstacle app→K4, cité fichier:ligne:expression) ; les
+4 « à relire » relues sur le code réel avant toute pose, restent bloquées :
+- `chatRepository.nachrichtBearbeiten` : prise citée fausse (conflation de deux
+  occurrences du même attribut, Abteilung vs Gruppe, `MaChatSchichten.jsx:211` vs `:259`).
+- `fuhrparkRepository.loeschen`/`versicherungLoeschen`/`versicherungSpeichern` : prise
+  citée (`:1139`) est la table PROTOKOLLE, pas Fahrzeugliste/Versicherung — confirme
+  la lecture antérieure de CET (`ad2bcd5b1`), contredit le brief le plus récent, signalé.
+
+RENDU : 0 nouveau gabarit (résultat attendu, aucune pose forcée). `_registre.txt` mis à
+jour (109 entrées, 3 écrites, notes affinées sur les 24 portes). Détail complet dans
+`CET-S1/_fini.txt`.
+
+**RECYCLE** : budget déjà dépassé avant ce lot, non remesuré (travail repris sur message
+direct, pas d'A1 disponible). Cette fenêtre pousse et s'arrête ici de nouveau. Reste en
+l'état pour la suivante : les trois portes orphelines (`lnManagementRepository.zeitraumAlleZuordnen`,
+`chatRepository.alsGelesen`, `bloeckeVerschieben`, hors du nouveau brief à 26 portes — à
+ne pas rouvrir sauf réintroduction par CET), et faire confirmer par CET les deux
+signalements ci-dessus.

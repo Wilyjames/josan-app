@@ -5,33 +5,33 @@
  },
  "materialRepository.rueckgabeNeuEntscheiden": {
   "etat": "non",
-  "cause": "ii",
-  "note": "eingabe.id = « {id de la Rückgabe décidée akzeptiert} » (remplacement, inchangé). « wer » (cité par CET comme clef visible) n'est affiché sur AUCUNE des colonnes de cet écran (Journal : Wann, Aktion, Material, Menge, Baustelle, Empfänger, Zustand ; ou tableau d'inventaire App.jsx) : il ne peut pas servir à distinguer une ligne. Les <tr> du Journal portent désormais data-material-key={b.id} (MaterialVerfolgung.jsx:1210, posé depuis le dernier relevé) mais eingabe.id reste un texte de remplacement, donc ${eingabe.id} ne désignerait rien de réel."
+  "cause": "iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
  },
  "materialRepository.bewegungLoeschen": {
   "etat": "non",
-  "cause": "ii",
-  "note": "eingabe.id = « {id d'une Ausgabe saisie à tort le 26.11} » (remplacement, inchangé). « wer » (cité par CET comme clef visible) n'est affiché sur AUCUNE des colonnes de cet écran (Journal : Wann, Aktion, Material, Menge, Baustelle, Empfänger, Zustand ; ou tableau d'inventaire App.jsx) : il ne peut pas servir à distinguer une ligne. Les <tr> du Journal portent désormais data-material-key={b.id} (MaterialVerfolgung.jsx:1210, posé depuis le dernier relevé) mais eingabe.id reste un texte de remplacement, donc ${eingabe.id} ne désignerait rien de réel."
+  "cause": "iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
  },
  "materialRepository.bewegungMengeKorrigieren": {
   "etat": "non",
-  "cause": "ii",
-  "note": "eingabe.id = « {id de l'Ausgabe a01 …} » (remplacement, inchangé). « wer » (cité par CET comme clef visible) n'est affiché sur AUCUNE des colonnes de cet écran (Journal : Wann, Aktion, Material, Menge, Baustelle, Empfänger, Zustand ; ou tableau d'inventaire App.jsx) : il ne peut pas servir à distinguer une ligne. Les <tr> du Journal portent désormais data-material-key={b.id} (MaterialVerfolgung.jsx:1210, posé depuis le dernier relevé) mais eingabe.id reste un texte de remplacement, donc ${eingabe.id} ne désignerait rien de réel."
+  "cause": "iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
  },
  "materialRepository.fehlschlagAufheben": {
   "etat": "non",
-  "cause": "ii",
-  "note": "eingabe.id = « {id de l'Ausgabe a12 marquée fehlgeschlagen …} » (remplacement, inchangé). « wer » (cité par CET comme clef visible) n'est affiché sur AUCUNE des colonnes de cet écran (Journal : Wann, Aktion, Material, Menge, Baustelle, Empfänger, Zustand ; ou tableau d'inventaire App.jsx) : il ne peut pas servir à distinguer une ligne. Les <tr> du Journal portent désormais data-material-key={b.id} (MaterialVerfolgung.jsx:1210, posé depuis le dernier relevé) mais eingabe.id reste un texte de remplacement, donc ${eingabe.id} ne désignerait rien de réel."
+  "cause": "iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
  },
  "materialRepository.fehlschlagVerbuchen": {
   "etat": "non",
-  "cause": "ii",
-  "note": "eingabe.id = « {id de l'Ausgabe a12 …} » (remplacement, inchangé). « wer » (cité par CET comme clef visible) n'est affiché sur AUCUNE des colonnes de cet écran (Journal : Wann, Aktion, Material, Menge, Baustelle, Empfänger, Zustand ; ou tableau d'inventaire App.jsx) : il ne peut pas servir à distinguer une ligne. Les <tr> du Journal portent désormais data-material-key={b.id} (MaterialVerfolgung.jsx:1210, posé depuis le dernier relevé) mais eingabe.id reste un texte de remplacement, donc ${eingabe.id} ne désignerait rien de réel."
+  "cause": "iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
  },
  "materialRepository.stornoAufheben": {
   "etat": "non",
-  "cause": "ii",
-  "note": "eingabe.id = « {id de l'Ausgabe stornée (a08…)} » (remplacement, inchangé). « wer » (cité par CET comme clef visible) n'est affiché sur AUCUNE des colonnes de cet écran (Journal : Wann, Aktion, Material, Menge, Baustelle, Empfänger, Zustand ; ou tableau d'inventaire App.jsx) : il ne peut pas servir à distinguer une ligne. Les <tr> du Journal portent désormais data-material-key={b.id} (MaterialVerfolgung.jsx:1210, posé depuis le dernier relevé) mais eingabe.id reste un texte de remplacement, donc ${eingabe.id} ne désignerait rien de réel."
+  "cause": "iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
  },
  "materialRepository.verbrauchZuruecknehmen": {
   "etat": "non",
@@ -45,8 +45,8 @@
  },
  "materialRepository.transferBuchen": {
   "etat": "non",
-  "cause": "ii",
-  "note": "eingabe.vonBaustelle/nachBaustelle/wer SONT réels, mais le sélecteur de ligne a besoin du NOM de l'article affiché (MaterialVerfolgung.jsx:959, « 📦 {o.name} ») et eingabe ne porte que artikelId (« vt2609-art-absperr »), pas le nom. Le bouton ⇄ Transferieren (l.1016-1021) et son .kf-item (l.957) ne portent aucun data-* exploitable (o.id est undefined dans offeneRueckgaben, logic.js:1904). Filtrer par seule vonBaustelle ne garantit pas l'article si plusieurs articles sont dehors sur la même Baustelle. Recette qui marcherait avec le nom réel : geh matverfolgung ; klick .kf-item:has(.kf-chip.blau:has-text(\"${eingabe.vonBaustelle}\")):has(b.kf-item-t:has-text(\"<nom de l'article>\")) button[title=\"Auf eine andere Baustelle transferieren\"] nav ; fuelle .kf-lt-akt input[list=\"mat-transfer-ziele\"] = $eingabe.nachBaustelle ; fuelle .kf-lt-akt input.w-menge[type=number] = $eingabe.menge ; waehle .kf-lt-akt select.inp wert=$eingabe.empfaenger ; waehle .kf-lt-akt .jw-knopf wert=$eingabe.zustand ; fuelle .kf-lt-akt input[placeholder=\"Grund (Pflicht)\"] = $eingabe.grund ; klick .kf-lt-akt button.btn-prim:has-text(\"Transferieren\") — manque : le nom de l'article (K4) ou un data-artikel sur la ligne (app)."
+  "cause": "iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
  },
  "dateienRepository.fotoVerschieben": {
   "etat": "non",
@@ -55,8 +55,8 @@
  },
  "materialRepository.qrEinzelKategorieSetzen": {
   "etat": "non",
-  "cause": "i",
-  "note": "Un clic INVERSE la case (MaterialVerfolgung.jsx:1548-1551) sans ancre par catégorie ; l'état visé (aktiv) dépend du sens du clic, que le DSL ne sait pas conditionner (pas de pas conditionnel, pas de ternaire). « wer » n'aide pas à viser la bonne case."
+  "cause": "iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
  },
  "lnManagementRepository.zeitraumAlleZuordnen": {
   "etat": "non",
@@ -66,7 +66,7 @@
  "bueroRepository.pruefungAufheben": {
   "etat": "non",
   "cause": "iv",
-  "note": "L'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/lohn/components/BueroTab.jsx -> data-buero-key x5 (e.id), ligne 638) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
  },
  "lnManagementRepository.tankbelegDateiLoeschen": {
   "etat": "non",
@@ -86,7 +86,7 @@
  "bueroRepository.bearbeiten": {
   "etat": "non",
   "cause": "iv",
-  "note": "L'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/lohn/components/BueroTab.jsx -> data-buero-key x5 (e.id), ligne 638) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
  },
  "lnPostfachRepository.prioritaetSetzen": {
   "etat": "non",
@@ -115,7 +115,7 @@
  "chatRepository.nachrichtBearbeiten": {
   "etat": "non",
   "cause": "i",
-  "note": "CET la dit LEVÉE (konvId/nachrichtId réels, ancre ma-chat.nachricht-bearbeiten.<nachrichtId> existe, MaChatSchichten.jsx:526) et l'action elle-même l'est. MAIS j'ai vérifié la NAVIGATION, exactement l'erreur que j'ai faite sur dossierRepository : le fil de groupe (konvId=\"b_23-11-29-11-26_b7\") s'ouvre par oeffneGruppe(s) (:133-146), qui calcule konvId À PARTIR d'une Schicht s (chatRepository.schichtKonvId(s)) — aucune carte cliquable ne porte déjà ce konvId comme attribut, le sens est inverse (Schicht -> konvId, pas konvId -> Schicht). konvId encode une plage de semaine + un index de bloc (\"b7\") que le DSL ne décode pas. À VÉRIFIER AU NAVIGATEUR avant de poser quoi que ce soit ici : je n'écris pas sans cette garantie."
+  "note": "BRIEFS-S1-S2-S3.md cite \"ma-chat.fil.\"+f.konvId (MaChatSchichten.jsx:211) comme prise -- mais CETTE occurrence sert les cartes ABTEILUNG (art:\"abteilung\"), pas les fils de GROUPE (art:\"gruppe\", prefixe konvId \"b_...\"). La carte de groupe (meme fichier, ligne 259) porte data-anker=\"ma-chat.fil.\"+s.id, OU s EST LA SCHICHT, PAS LE konvId -- l'instrument de CET a conflate deux occurrences du meme nom d'attribut avec des clefs differentes. Confirme : konvId=\"b_23-11-29-11-26_b7\" (kontrollen.mjs) ne se retrouve nulle part comme attribut cliquable ; oeffneGruppe(s) calcule konvId DEPUIS s, jamais l'inverse. Meme defaut que le push precedent (dossierRepository), trouve cette fois avant de poser."
  },
  "chatRepository.reaktivieren": {
   "etat": "ecrit",
@@ -134,7 +134,7 @@
  "bueroRepository.loeschen": {
   "etat": "non",
   "cause": "iv",
-  "note": "L'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/lohn/components/BueroTab.jsx -> data-buero-key x5 (e.id), ligne 638) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
  },
  "lnManagementRepository.tankbelegZuordnungFreigeben": {
   "etat": "non",
@@ -253,8 +253,8 @@
  },
  "fuhrparkRepository.fuehrerscheinSetzen": {
   "etat": "non",
-  "cause": "iv+vi",
-  "note": "L'app doit poser l'ancre ou l'id (0 gagnée sur 116 lignes) ; à instruire porte par porte."
+  "cause": "iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/fuhrpark/components/FuhrparkBereich.jsx -> data-fuhrpark-key x3 (p.id) -- table PROTOKOLLE, ligne 1139) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
  },
  "fuhrparkRepository.kfzKostenLoeschen": {
   "etat": "non",
@@ -263,33 +263,33 @@
  },
  "fuhrparkRepository.loeschen": {
   "etat": "non",
-  "cause": "iv+vi",
-  "note": "L'app doit poser l'ancre ou l'id (0 gagnée sur 116 lignes) ; à instruire porte par porte."
+  "cause": "ii+iv",
+  "note": "BRIEFS-S1-S2-S3.md cite data-fuhrpark-key (FuhrparkBereich.jsx:1139) -- VERIFIE : cette ligne est la table PROTOKOLLE (UEBERGABE/RUECKGABE), pas la Fahrzeugliste. eingabe.id (\"vt2609-fz-09\") EST reel, mais le bouton reel (ligne 211, onClick=()=>loeschen(f)) ne porte AUCUN attribut : ni data-fuhrpark-key, ni data-anker. Confirme la lecture anterieure de CET (commit ad2bcd5b1 : \"AUCUNE ancre n'existe pour ces trois gestes\"), contredite a tort par le brief le plus recent -- a signaler."
  },
  "fuhrparkRepository.versicherungLoeschen": {
   "etat": "non",
-  "cause": "iv+vi",
-  "note": "L'app doit poser l'ancre ou l'id (0 gagnée sur 116 lignes) ; à instruire porte par porte."
+  "cause": "ii+iv",
+  "note": "Meme fausse prise que fuhrparkRepository.loeschen (:1139, table PROTOKOLLE). VERIFIE : le tableau FAHRZEUGVERSICHERUNG (FuhrparkBereich.jsx:1896) n'a NI data-fuhrpark-key NI data-anker sur <tr key={v.id}> ni sur le bouton 🗑 (onClick=()=>loeschen(v)). eingabe.id (\"vt2609-vs-lauf4-1\") est reel mais rien ne le vise a l'ecran."
  },
  "fuhrparkRepository.zuordnen": {
   "etat": "non",
-  "cause": "iv+vi",
-  "note": "L'app doit poser l'ancre ou l'id (0 gagnée sur 116 lignes) ; à instruire porte par porte."
+  "cause": "iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/fuhrpark/components/FuhrparkBereich.jsx -> data-fuhrpark-key x3 (p.id) -- table PROTOKOLLE, ligne 1139) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
  },
  "fuhrparkRepository.zuordnungPeriodeBearbeiten": {
   "etat": "non",
-  "cause": "iv+vi",
-  "note": "L'app doit poser l'ancre ou l'id (0 gagnée sur 116 lignes) ; à instruire porte par porte."
+  "cause": "iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/fuhrpark/components/FuhrparkBereich.jsx -> data-fuhrpark-key x3 (p.id) -- table PROTOKOLLE, ligne 1139) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
  },
  "fuhrparkRepository.zuordnungPeriodeLoeschen": {
   "etat": "non",
-  "cause": "iv+vi",
-  "note": "L'app doit poser l'ancre ou l'id (0 gagnée sur 116 lignes) ; à instruire porte par porte."
+  "cause": "iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/fuhrpark/components/FuhrparkBereich.jsx -> data-fuhrpark-key x3 (p.id) -- table PROTOKOLLE, ligne 1139) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
  },
  "fuhrparkRepository.zuordnungPeriodeSpeichern": {
   "etat": "non",
-  "cause": "iv+vi",
-  "note": "L'app doit poser l'ancre ou l'id (0 gagnée sur 116 lignes) ; à instruire porte par porte."
+  "cause": "iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/fuhrpark/components/FuhrparkBereich.jsx -> data-fuhrpark-key x3 (p.id) -- table PROTOKOLLE, ligne 1139) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
  },
  "fuhrparkRepository.protokollAnlegen": {
   "etat": "non",
@@ -323,8 +323,8 @@
  },
  "materialRepository.ausgabeStornieren": {
   "etat": "non",
-  "cause": "iii+iv",
-  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée)."
+  "cause": "iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
  },
  "materialRepository.uebergabeBestaetigen": {
   "etat": "non",
@@ -383,8 +383,8 @@
  },
  "fuhrparkRepository.versicherungSpeichern": {
   "etat": "non",
-  "cause": "vi",
-  "note": "À instruire porte par porte (CET.md, PAQUET CET-S1)."
+  "cause": "ii+iv",
+  "note": "Meme fausse prise. Le bouton ✎ du meme tableau (FuhrparkBereich.jsx:1896) n'a aucun attribut non plus ; le formulaire d'edition (fahrzeugId, versicherungsnummer, von, bis, beitrag) est bien rempli par eingabe mais ne s'ouvre que depuis cette ligne sans selecteur."
  },
  "bueroRepository.konditionSetzen": {
   "etat": "non",
@@ -419,7 +419,7 @@
  "datencenterRepository.unterlageAnfordern": {
   "etat": "non",
   "cause": "iv",
-  "note": "(iv) était faux (relevé plus aveugle que le joueur : ancre réelle posée) mais la porte reste bloquée par ailleurs (id/clef de remplacement) — cf. ANCRES-APP/."
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/datencenter/components/DatencenterView.jsx -> data-anker x2 (\"datencenter.dokument.\"+d.id), ligne 586) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
  },
  "fuhrparkRepository.fahrzeugDokumentLoeschen": {
   "etat": "non",
@@ -428,13 +428,13 @@
  },
  "fuhrparkRepository.protokollWiderrufen": {
   "etat": "non",
-  "cause": "iii+iv+vi",
-  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée) ; à instruire porte par porte."
+  "cause": "iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/fuhrpark/components/FuhrparkBereich.jsx -> data-fuhrpark-key x3 (p.id) -- table PROTOKOLLE, verifiee, ligne 1139) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
  },
  "materialRepository.rueckgabeEntscheiden": {
   "etat": "non",
-  "cause": "iii+iv+v",
-  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée) ; aucun appelant d'écran : la coordination tranche."
+  "cause": "iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
  },
  "materialRepository.verbrauchBuchen": {
   "etat": "non",
