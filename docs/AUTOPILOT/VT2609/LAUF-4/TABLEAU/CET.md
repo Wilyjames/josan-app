@@ -1,3 +1,5 @@
+MODÈLE EXIGÉ : claude-opus-5
+
 # CET — ligne d'état
 
 **REPRISE DU 14.10.2026 (Opus 5, clause 548).** La fenêtre d'origine — « Active CET environment », branche
@@ -171,3 +173,246 @@ Le registre de chaque porte relevée est dans `scripts/v10/lauf4/ecran/rezepte/P
 | 14.10.2026 13:05 | CE QUE LE BALAYAGE ENSEIGNE, ET QUI VAUT MIEUX QU'UNE PORTE | Au-delà des ancres, ce qui lie désormais est **(i) et (iii)** : une valeur que l'ÉCRAN CALCULE (`korrekturAnfordern` : le motif est fabriqué par `LnPostfach.jsx:631-641`, `eingabe.grund` inutilisable) ou un bouton qui CHANGE AVEC LA VARIANTE (`todoStatus`, `antragBearbeiten`, `vorschussAbziehen`). **Poser des ancres ne lèvera pas ces deux-là.** Les deux leviers les plus rentables qui restent sont donc des FAMILLES PAR VARIANTE (K4), pas des poses d'app — et je note au passage que `todoStatus` a perdu son (i) : sa ligne se vise par son TEXTE (`.aufg-z-titel`), que `eingabe.aufgabe` porte. |
 | 14.10.2026 13:05 | UNE RÉSERVE DE FORME QUE JE NOMME POUR LES POSES À VENIR | L'ancre `antrag.<id>` CUIT L'IDENTITÉ DANS SON NOM au lieu de la poser à côté : c'est l'inverse du schéma K16 (« l'ancre est stable, l'identité est à côté »), et le nom change donc à chaque Antrag. Utilisable, et je l'utilise — mais pas exemplaire : pour une pose NEUVE, `data-anker="antrag" data-id={a.id}` est la bonne forme. |
 | 14.10.2026 13:05 | BANC | `npx vitest run src/__tests__/lauf4/` → **code de sortie nu 1**, 91 fichiers verts, 1 ignoré, 1 rouge (`joubar.test.js ④`, péremption d'artefact). Juge : **3 920 jouables**, **0 faute de schéma**, catalogue 136 familles — inchangé, et c'est voulu : ce push ne pose aucun gabarit. 560 portes · 136 écrites · 20 par dessein · **359 à combler** : V 47/143 · **IV 135/778** · II 103/563 · **III 31/158** · I 38/152 · VI 5/21. `src/` : **0 fichier modifié**. |
+
+## ARRÊT DE LA FENÊTRE CET — 14.10.2026, sur ordre de Wilfrid relayé par la coordination
+
+| Date | État | Quoi |
+|---|---|---|
+| 14.10.2026 23:25 | **RENDU — FENÊTRE CLOSE** | **STOP reçu : la suite du LAUF 4 passe sur un autre compte.** Rien n'était en cours : l'arbre est propre et tout est poussé à **`c507dbaca`**, qui est donc ma tête finale. Je n'ouvre aucun chantier neuf. Ce qui suit est le PASSAGE DE MAIN, écrit pour que mon successeur n'ait rien à redécouvrir. |
+| 14.10.2026 23:25 | MES TROIS QUESTIONS SONT TRANCHÉES, ET J'AI VÉRIFIÉ LES DEUX QUI SE VÉRIFIENT | ① **`dateiId` de `berichtAnlageNachreichen`** : la kontrolle juge LA PIÈCE AJOUTÉE, pas l'id — mon BLOQUÉ du 14.10 12:40 est donc levé, et la porte n'est PAS injouable par dessein ; l'idempotence « même dateiId » reste au banc. ② **Les rangées de Berichte recevront `data-id={b.id}`** (et non `titel` chez K4) : c'est la levée côté app, et elle sert **DEUX** portes — `berichtAnlageNachreichen` ET `berichtAnlageEntfernen`. ③ **`mitarbeiterName` et `vorher` sont au socle — VÉRIFIÉ, pas cru** : socle `4f70dd84c`, `mitarbeiterName` présent (10 occurrences dans `2026-11-26.kontrolle.json`), et `konfigSetzen` porte bien `"vorher": {"ausfallBezahltZuschlaege": false}`. |
+| 14.10.2026 23:25 | **CE QUI EST MÛR ET N'ATTEND PLUS QUE D'ÊTRE ÉCRIT — TROIS PORTES, RECETTES DÉJÀ AU REGISTRE** | ① **`lohnRepository.konfigSetzen`** : `vorher` est arrivé. **ATTENTION À LA FORME, c'est le seul piège** : la clef est NICHÉE PAR CHAMP — `vorher.ausfallBezahltZuschlaege`, et `vorher.rundung` pour la variante `gf|veraltet` — donc le garde-fou s'écrit `{"lies": "lohn.konfig.<champ>", "zustand": "$eingabe.vorher.<champ>"}`, PAS `$eingabe.vorher`. ② et ③ **`verwaltungRepository.dokumentWiederherstellen` et `dokumentEndgueltigLoeschen`** : `mitarbeiterName` est au socle, leurs recettes sont écrites à leurs lignes du registre. **Les trois se mesurent à `_outils/essai-pose.mjs` AVANT d'être posées, comme les dix de ce jour.** |
+| 14.10.2026 23:25 | CE QUI RESTE OUVERT ET N'EST À PERSONNE POUR L'INSTANT | ① Les **cinq citations `BueroTab.jsx`** marquées ⚠ : les cinq ancres sont posées sur `817854fc6`, à redater PAR LE NOM au socle qui le portera (train 67 annoncé). ② Les **8 citations « à retrouver par leur nom »** de la redatation. ③ Le **groupe VI, 5 portes**, jamais instruites une par une (étape ③ de mon mandat, la seule que je laisse inachevée). ④ `berichtAnlageNachreichen` / `berichtAnlageEntfernen` : à écrire le jour où `data-id` est posé sur les rangées. |
+| 14.10.2026 23:25 | **CE QUE JE LÈGUE DE PLUS UTILE, ET CE N'EST PAS UN CHIFFRE** | **Les deux colonnes de mon brief `ANCRES-APP-IV.md` SE VÉRIFIENT, ELLES NE SE SUIVENT PAS**, et c'est mesuré : **42 portes sur 133 sont citées sous PLUSIEURS fichiers** (une seule porte le geste) et **20 couples (fichier, ligne) portent plusieurs portes**, jusqu'à CINQ rabattues sur une ligne. Mon relevé retombait sur la même ligne quand il ne trouvait pas l'élément propre à une porte. Qui pose à partir de ce brief doit ouvrir le fichier d'abord. Et la leçon qui a servi dix fois aujourd'hui : **« l'ancre existe » ne veut jamais dire « la porte est libre »** — sur les quatre portes dont l'ancre est apparue, UNE SEULE était écrivable. |
+| 14.10.2026 23:25 | BILAN DE LA FENÊTRE | Du train 60 (`93e776a0f`) à ma tête finale `c507dbaca` : catalogue **117 → 136 gabarits**, jouables **3 853 → 3 920** sur la seule journée du 14.10 (**+67** : +34 le sas de K4, +21 les ancres de `rueckRepository`, +7 `schulungLoeschen`, +5 `vmaRegelSetzen`), portes à combler **383 → 359**, **0 faute de schéma** et **0 fichier de `src/` modifié** du premier au dernier push. Banc à la tête finale : **code de sortie nu 1**, 91 fichiers verts, 1 ignoré, 1 rouge (`joubar.test.js ④`, péremption d'artefact, prouvée six fois — `JOUBAR-TABELLE.json` n'est toujours pas commis, et ne doit pas l'être). |
+
+## PAQUETS POUR S1/S2/S3 — écrits le 14.10.2026 par la fenêtre CET du LAUF 4 (Opus 5), socle `4f70dd84c` (train 74)
+
+**CE QUE J'AI MESURÉ AVANT D'ATTRIBUER, ET POURQUOI C'ÉTAIT LE TRAVAIL.** Mon registre
+(`PORTES-SANS-GABARIT.md`) est daté du train 65 (`201fc8557`) ; le socle est au train 74. Entre les deux,
+**39 fichiers du Drehbuch et 75 fichiers de `src/` ont bougé** : chaque ligne du registre qui dit « sans ancre »
+ou « valeur de remplacement » est donc une affirmation à re-mesurer, pas un fait. Les trois paquets ci-dessous
+sortent de cette re-mesure, pas d'un découpage du reste en trois.
+
+Trois mesures, dans l'ordre où je les ai faites :
+
+1. **Côté FAKTEN, deux arbres comparés à la même ligne** (`_outils/fakten-manque.mjs --contre`, arbre du
+   train 65 contre le socle, les 359 portes en entrée) : **UNE SEULE porte gagne une clef sur cet écart**,
+   `lohnRepository.konfigSetzen` (`vorher.ausfallBezahltZuschlaege`, `vorher.rundung`). C'est exactement ce que
+   le passage de main annonçait — **vérifié, pas cru** — et cela dit aussi l'autre moitié : **le groupe II n'a
+   pas bougé**, ses 103 portes attendent toujours K4.
+2. **Un croisement « quelles portes citent un fichier de `src/` qui a bougé »** : **jeté**. Il apparie par nom de
+   fichier, et `hooks.js`, `repository.js`, `logic.js`, `App.jsx` existent dans dix modules : il rendait
+   `distanzRepository.setzen` contre `kraftstoff/logic.js`, qui n'a rien à voir. Un instrument qui apparie du
+   bruit se jette, comme le 85/85 du 14.10 — je ne publie pas son tableau.
+3. **La mesure qui a tout décidé : les DEUX côtés d'une même porte, à la main, sur le module le plus dense.**
+   Les 26 portes dont (iv) est le SEUL obstacle comptent **sept portes de `chat`** — un module, un écran, et la
+   leçon n°1 du plan (« grouper par MODULE »). J'ai relu l'écran au socle ET l'eingabe au Drehbuch. Résultat
+   ci-dessous : l'obstacle est tombé sur six d'entre elles, et mon registre l'ignore.
+
+**LA DÉRIVE DE DEUX LIGNES QUI CACHAIT SIX PORTES.** Mon registre écrit, pour
+`chatRepository.nachrichtZuruecknehmen` : « Chaque bulle (`<div key={m.id} className="bub">`, **ligne 508**) ne
+porte AUCUN attribut DOM réel (ni data-anker ni data-id) ». Au socle, la **ligne 510** de
+`src/modules/chat/components/MaChatSchichten.jsx` est
+`<div key={m.id} data-anker={"ma-chat.nachricht." + m.id} className={"bub" + …}>`. L'ancre est posée, et le 🗑 a
+la sienne. Le balayage du 14.10 ne l'a pas vue parce qu'il relisait une **fenêtre de lignes autour du numéro
+cité** (`slice(L-2, L+1)` = 507-509) : deux lignes de dérive suffisent à rendre un balayage aveugle. **C'est un
+défaut d'instrument, pas un défaut de relevé** — et il vaut pour les 116 lignes de cette forme, donc pour le
+paquet S3.
+
+### Le compte, et comment il se ferme
+
+| | Portes | Fautes |
+|---|---|---|
+| **S1** — le module `chat`, prérequis LEVÉ et mesuré des deux côtés | 6 | 35 |
+| **S2** — les portes mûres, prérequis LEVÉ et mesuré | 5 | 28 |
+| **S3** — la re-mesure des (iv) et l'instruction du groupe VI (paquet de MESURE, voir sa règle) | 22 | 104 |
+| **attribuées** | **33** | **167** |
+| **non attribuées, chacune avec son motif écrit** | **326** | **1 648** |
+| **total de la fenêtre** | **359** | **1 815** |
+
+Les trois paquets sont **DISJOINTS** : aucune porte n'apparaît dans deux paquets, et les deux portes (iv) que S2
+prend (`dateienRepository.fotoHinzufuegen`, `lnRepository.einreichen`) sont **retirées nommément** du pool de S3.
+
+---
+
+### PAQUET S1 · `l4c-cets1` — LE MODULE `chat` : 6 portes, 35 fautes, prérequis LEVÉ
+
+**Pourquoi ce paquet est le plus sûr de la campagne, et ce n'est pas une opinion.** Une porte n'est libre que si
+l'ancre existe À L'ÉCRAN **et** si l'eingabe porte la valeur qui s'y interpole. C'est la leçon la plus chère de la
+fenêtre (« l'ancre existe » n'a jamais voulu dire « la porte est libre » : sur quatre portes dont l'ancre est
+apparue le 14.10, **une seule** était écrivable). Ici j'ai mesuré **les deux côtés**, et les deux tiennent :
+
+- **Côté écran, au socle** (`src/modules/chat/components/MaChatSchichten.jsx`, `DispoPosteingang.jsx`) — ancres
+  relues une par une : `ma-chat.nachricht.<m.id>` (:510) · `ma-chat.nachricht-zurueckziehen.<m.id>` (:528) ·
+  `ma-chat.nachricht-bearbeiten.<m.id>` (:526) · `ma-chat.nachricht-text.<m.id>` (:542) ·
+  `ma-chat.nachricht-speichern.<m.id>` (:546) · `ma-chat.lesung-zuruecknehmen` (:466, ancre FIXE) ·
+  `ma-chat.fil.<konvId>` (:211, :232) · `postfach.fil.<konvId>` (:137) ·
+  `postfach.fil-archivieren.<konvId>` (:155) · `postfach.fil-reaktivieren.<konvId>` (:153).
+- **Côté Drehbuch, au socle** — l'eingabe porte des ids **RÉELS**, pas des valeurs de remplacement :
+  `nachrichtId` = `c-lauf4-k4-m07-01`, `-02`, `-03`, `-11`, `-12` ; `konvId` = `b_23-11-29-11-26_b7`,
+  `b_30-11-06-12-26_b18`, `a_lohn_jonas-weber`. **Aucune chaîne entre chevrons sur ces six portes.**
+- **Et l'interpolation dans une ancre est acquise** : `${eingabe.x}` s'interpole dans une ancre depuis K9
+  `24b210fd1` (12.10), vérifié en pratique par S2 le 13.10. C'est la troisième condition, et elle tient.
+
+| Porte | Fautes | Prérequis | Levé ? | Le chemin que j'ai relu |
+|---|---|---|---|---|
+| `chatRepository.nachrichtZuruecknehmen` | 7 | (iv) ancre par message | **LEVÉ** | ouvrir le fil `ma-chat.fil.${eingabe.konvId}` → `ma-chat.nachricht-zurueckziehen.${eingabe.nachrichtId}` → `grund` obligatoire (une variante `ohne-grund` attend le refus) |
+| `chatRepository.nachrichtBearbeiten` | 6 | (iv) ancre par message | **LEVÉ** | `ma-chat.nachricht-bearbeiten.${eingabe.nachrichtId}` → `ma-chat.nachricht-text.${eingabe.nachrichtId}` = `${eingabe.text}` → `ma-chat.nachricht-speichern.${eingabe.nachrichtId}` |
+| `chatRepository.archivieren` | 6 | (iv) ancre par conversation | **LEVÉ** | `postfach.fil-archivieren.${eingabe.konvId}` ; `grund` sur la variante `passage`, absent sur `ohne-g0` (qui attend `ok`) |
+| `chatRepository.reaktivieren` | 6 | (iv) ancre par conversation | **LEVÉ** | `postfach.zeige-archiv` (:110) puis `postfach.fil-reaktivieren.${eingabe.konvId}` |
+| `chatRepository.lesungZuruecknehmen` | 5 | (iv) ancre du bouton | **LEVÉ** | ouvrir le fil puis `ma-chat.lesung-zuruecknehmen` — ancre FIXE, donc le fil doit être le bon AVANT le clic |
+| `chatRepository.alsGelesen` | 5 | (iv) | **LEVÉ côté clef, CHEMIN À ÉTABLIR** | `konvId` est réel, mais je n'ai **pas** trouvé d'ancre propre à « marquer lu » : la lecture est probablement un effet de l'OUVERTURE du fil (`ma-chat.fil.${eingabe.konvId}`). **C'est la seule des six dont le chemin reste à prouver** — si aucun geste d'écran ne la déclenche seule, elle n'est pas (iv) mais (v), et tu l'écris en motif au lieu d'un gabarit. |
+
+**Hors paquet, et je dis pourquoi : `chatRepository.bloeckeVerschieben` (6 fautes, (iv), `src/legacy/App.jsx`).**
+Elle est dans le pool (iv) mais une autre note de mon registre (lot W32) la donne **bloquée PAR DESSEIN**. Deux de
+mes propres lignes se contredisent : je ne l'attribue pas sur une contradiction non tranchée. Je la tranche
+moi-même à la relecture des rendus de S1 ; si elle est libre, elle part au paquet suivant.
+
+**Ce que S1 doit livrer, et dans quel ordre** — un commit par porte, le registre écrit AU FIL et non à la fin
+(forme W21→R2, qui a tenu 18 lots). Avant de rendre, **mesurer chaque gabarit à `_outils/essai-pose.mjs`** :
+il dit qui devient jouable, qui devient FAUTIF, et surtout ce que chaque geste gagné ATTEND. **Un geste qui
+attend `refus` et qui devient jouable est un FAUX VERT** (règle 3 du plan) : on ne pose pas, on nomme le trou.
+Les six portes ont des variantes `falscher-akteur`, `recht-entzogen` et `ohne-grund` qui attendent `refus` — le
+piège est donc réel sur ce paquet, pas théorique.
+
+---
+
+### PAQUET S2 · `l4c-cets2` — LES PORTES MÛRES : 5 portes, 28 fautes, prérequis LEVÉ
+
+**① `lohnRepository.konfigSetzen` — 6 fautes — (ii) K4 : LEVÉ, et c'est la seule des 359 sur cet écart.**
+Mesuré par comparaison des deux arbres : `vorher.ausfallBezahltZuschlaege` et `vorher.rundung` sont arrivés
+entre le train 65 et le socle. **LE PIÈGE EST LA FORME, et il est le seul :** la clef est **NICHÉE PAR CHAMP**.
+Le garde-fou s'écrit `{"lies": "lohn.konfig.<champ>", "zustand": "$eingabe.vorher.<champ>"}` —
+`vorher.ausfallBezahltZuschlaege`, et `vorher.rundung` pour la variante `gf|veraltet` — **jamais**
+`$eingabe.vorher`, qui est un objet et ne se compare pas.
+
+**② `verwaltungRepository.dokumentWiederherstellen` — 6 fautes — ③ `verwaltungRepository.dokumentEndgueltigLoeschen` — 6 fautes — (ii) LEVÉ, et le `id` de remplacement N'EST PAS NÉCESSAIRE.**
+Ma ligne au registre dit ces deux portes « PAS ENCORE ÉCRIVABLES », et **cette ligne est datée** : elle visait le
+`testId` `dok-zurueck-<id>`, donc elle avait besoin de l'`id`. Relu au socle, le chemin n'en a pas besoin :
+
+- la rangée qui choisit l'homme (`VerwaltungBereich.jsx:560`) porte `data-anker="verwaltung.uebersicht.zeile"`
+  — la même sur chaque rangée — mais elle **rend le NOM** (`👤 {ma.name}`, :569), et l'eingabe porte
+  **`mitarbeiterName`** (« Burak Şahin », « Stefan Huber ») : `:has-text("${eingabe.mitarbeiterName}")` la vise ;
+- la pièce archivée (`:1313-1316`) est un `.kf-item` dont le titre est **`🗃 {d.typName}`**, et l'eingabe porte
+  **`typName`** (« Aufenthaltstitel und Arbeitserlaubnis ») : la rangée se vise par son texte, le bouton par son
+  libellé (`↩ Wiederherstellen`, `🗑 Endgültig löschen`), tous deux des `RueckwegKnopf` à motif obligatoire ;
+- le volet `details.vw-archiv` (`:1306`) est **fermé par défaut** : son `summary` se clique d'abord.
+
+**LA RÉSERVE, ET ELLE EST PRÉCISE — deux gestes sur les treize.** Les variantes `monat-zu` (03.12) nomment une
+pièce « archivée le **2026-11-27** » quand les autres nomment celle du **26.11**. Si les deux rangées sont dans
+l'archive au même instant, `:has-text("${eingabe.typName}")` en vise **deux**. La date de retrait est bien à
+l'écran (le chip `entfernt · {berlinZeit(d.deletedAt)}`, :1318) mais **elle n'est pas une clef propre de
+l'eingabe** : elle n'existe que dans la chaîne de remplacement, donc l'extraire est une (i). **Prouve-le à
+`essai-pose.mjs` avant de poser** : si le gabarit rend ces deux gestes jouables, vérifie qu'il clique la bonne
+rangée ; s'il est ambigu, pose le gabarit pour les onze autres gestes et **laisse les deux `monat-zu` avec leur
+motif (i)** — c'est un bon rendu, pas un rendu partiel.
+
+**④ `dateienRepository.fotoHinzufuegen` — 5 fautes — ⑤ `lnRepository.einreichen` — 5 fautes — (iv) sur le CHAMP DE FICHIER : levé par une méthode déjà prouvée DEUX FOIS au catalogue.**
+
+`PLAN-COMBLEMENT.md` présente le dépôt de fichier comme « le levier le moins cher : UNE expérience », et dit
+« zéro gabarit du catalogue ne l'utilise encore ». **Cette section est DATÉE : l'expérience a eu lieu, deux fois,
+et elle est au catalogue.** `tor-dokumentAblage-papierLnAnlegen.json` et
+`tor-verwaltungRepository-urlaubVorlageSetzen.json` posent tous deux un pas `lade`, mesurés à la pose
+(+3 et +6 gestes jouables, 0 devenu fautif). La question « `setInputFiles` survit-il à la boîte native ? » **ne se
+pose pas** : `laden()` (`scripts/v10/lauf4/ecran/seite.mjs:619-627`) attend l'état **`attached`, pas `visible`**,
+et pose les fichiers **directement sur l'input** — il ne clique jamais le bouton qui ouvrirait la boîte du
+système. Je l'ai lu dans le code et les deux `anmerkung` du catalogue le disent déjà.
+
+**Et le second enseignement vaut plus que le premier : un champ de fichier n'a PAS besoin d'une ancre d'app.**
+`urlaubVorlageSetzen` vise son input **caché** par son attribut :
+`input[type="file"][accept="application/pdf,image/*"]`, parce que son composant n'en porte que deux et que leurs
+`accept` diffèrent à la lettre. **Mesuré sur tout `src/` : 50 `input[type=file]`, dont UN SEUL porte une ancre.**
+La méthode à appliquer, porte par porte : compter les `input[type=file]` du composant monté, comparer leurs
+attributs, et si un sélecteur d'attribut les sépare sans ambiguïté, **la (iv) du champ de fichier tombe sans
+que l'app pose quoi que ce soit**. `LnManagementView.jsx` n'en porte qu'**un seul** ;
+`BaustellenPostfach.jsx` en porte **trois** et `src/legacy/App.jsx` **douze** — c'est là que la mesure décide, et
+là seulement. Si aucun sélecteur ne sépare, **écris la demande d'ancre exacte** (forme K16 : `data-anker` stable,
+l'identité à côté) au lieu d'un gabarit qui clique à côté.
+
+---
+
+### PAQUET S3 · `l4c-cets3` — LA RE-MESURE DES (iv) ET L'INSTRUCTION DU GROUPE VI : 22 portes, 104 fautes
+
+**CE PAQUET EST UN PAQUET DE MESURE, ET LA RÈGLE DES PRÉREQUIS EST RESPECTÉE, PAS CONTOURNÉE.** Je n'affirme
+d'aucune de ces 22 portes que son prérequis est levé — je ne l'ai pas mesuré. J'affirme l'inverse de ce que dit
+mon registre : son « non levé » **n'est plus un fait**, parce que l'instrument qui l'a établi relisait une fenêtre
+de lignes autour d'un numéro cité, et que la dérive de deux lignes vient de cacher six portes de `chat`. Le
+travail attribué ici est donc **la mesure qui tranche**, porte par porte, et elle ne dépend de personne :
+
+1. **Côté écran, au socle** : ouvrir le composant, chercher l'attribut **par élément** (`data-anker={"x." + id}`,
+   `data-id={…}`, `testId={"x-" + id}`, `data-geste`) — **par le NOM, jamais par le numéro de ligne cité**, qui
+   appartient à l'arbre où il a été écrit.
+2. **Côté Drehbuch** : `_outils/fakten-manque.mjs` sur la porte, ou l'eingabe lue directement. Une valeur entre
+   chevrons ou accolades (`<id du …>`, `{belegId}`) est une valeur de remplacement : la clef manque.
+3. **Les deux tiennent → écris le gabarit**, mesure-le à `essai-pose.mjs`, commit par porte.
+   **Un seul côté tient → n'écris PAS de gabarit** : écris le motif, nommé (« ancre posée, clef absente : K4 doit
+   porter `x` » ou « clef réelle, aucune ancre : l'app doit poser `data-anker="…"` »). **Un lot qui rend zéro
+   gabarit avec ses causes vérifiées est un bon lot** (W30) ; le mesurer comme un échec pousse à écrire des
+   gabarits qui cliquent à côté.
+
+**Les 17 portes dont (iv) est le SEUL obstacle, groupées par module** (le pool des 26, moins les 7 de `chat`
+— 6 à S1, `bloeckeVerschieben` écartée — moins `fotoHinzufuegen` et `lnRepository.einreichen`, qui sont à S2) :
+
+| Module | Portes | Fautes |
+|---|---|---|
+| `dateien` | `fotoLoeschen` (6), `statusSetzen` (6) | 12 |
+| `distanz` | `setzen` (7), `adresseGeaendert` (5) | 12 |
+| `fahrgemeinschaft` | `fahrerAusgefallen` (6), `fahrerZurueck` (6) | 12 |
+| `ln` | `lnPostfachRepository.prioritaetSetzen` (7), `lnManagementRepository.tankbelegDateiLoeschen` (7) | 14 |
+| `notifications` | `ablehnungGrundKorrigieren` (3), `erinnern` (2) | 5 |
+| isolées | `sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen` (7), `verwaltung.dokumentRegelSetzen` (6), `entscheidungRepository.wirkungErfassen` (5), `bestaetigungRepository.zeileEntfernt` (3), `dokumentkatalogRepository.katalogBeobachten` (3), `lehrenRepository.lehreSchreiben` (3), `lohnRepository.freigabeZuruecknehmen` (1) | 28 |
+| **total (iv)** | **17** | **83** |
+
+**Les 5 portes du groupe VI, à instruire une par une** — c'est l'étape ③ que la fenêtre précédente a laissée
+inachevée, et c'est le seul travail du reste qui **n'attend personne** : « autre » n'est pas une cause, c'est une
+attente d'instruction. La fois précédente, instruire 10 portes de ce groupe a rendu **2 portes écrites (+9 gestes
+jouables)**, 1 « par dessein », 1 hors fenêtre et **6 reclassées dans le prérequis qui les tient vraiment**.
+Chacune reçoit donc l'un de ces quatre verdicts, avec sa preuve :
+
+| Porte | Fautes | Ce que mon registre dit aujourd'hui |
+|---|---|---|
+| `bueroRepository.konditionSetzen` | 6 | `eingabe.patch` est imbriqué et ses sous-clefs varient d'une variante `ok` à l'autre (`passage` : modus, fixgehalt, stundenTag, notiz ; `veraltet` : modus, st…) — **même forme de piège que `konfigSetzen` (S2 ①)** : lis sa résolution d'abord |
+| `fuhrparkRepository.versicherungSpeichern` | 6 | « le chemin est complet et toutes ses valeurs sont dans l'eingabe, MAIS le geste `2026-12-04\|k10-kraftstoff-refus-fzversicherung-…` » — un chemin complet et un obstacle de mesure : à relire en entier |
+| `verwaltungRepository.schulungSpeichern` | 5 | le formulaire ne pose pas d'id (`VerwaltungBereich.jsx:1414` ; `repository.js:1704 uid()`) : la variante de mise à jour créerait un doublon |
+| `zeitbefundRepository.kastenNachPlanZuruecknehmen` | 2 | pile d'annulation de la session (`ze-ruecknahme`, `Zeiterfassung.jsx:930-934`) : n'annule que la DERNIÈRE entrée |
+| `zeitbefundRepository.qualifizierungZuruecknehmen` | 2 | même pile d'annulation de session (`Zeiterfassung.jsx:560-575`) |
+
+---
+
+### LES 326 PORTES NON ATTRIBUÉES, ET LE MOTIF DE CHACUNE
+
+**Aucune de ces portes ne s'attribue, et le motif n'est pas « plus tard » : c'est le nom de qui doit lever le
+prérequis.** Le registre porte le relevé de chaque porte une par une, avec sa recette pour le jour où l'obstacle
+tombe ; ce tableau dit à qui elle est adressée. **Une porte qui cumule deux obstacles est rangée au plus LOURD
+des deux** (ordre V > IV > II > III > I > VI) : promettre le contraire ferait rendre un lot à zéro gabarit.
+
+| Groupe | Portes | Fautes | Motif écrit — qui doit lever, et quoi |
+|---|---|---|---|
+| **II** | 100 | 545 | **K4 doit faire porter au geste la clef que l'écran montre** (un nom, un libellé, une date) au lieu d'un id de remplacement entre chevrons. **MESURÉ ce jour : aucune de ces 100 clefs n'est arrivée entre le train 65 et le socle.** C'est le plus gros groupe et le moins cher à lever : chaque clef posée rend une porte écrivable **sans toucher à l'app**. `konfigSetzen` est sortie du groupe, elle est au paquet S2. |
+| **IV** | 110 | 650 | **L'app doit poser une ancre (ou un id lisible) sur l'objet** — forme K16, décision ④ : `data-anker` stable, l'identité à côté (`data-anker="antrag" data-id={a.id}`), jamais cuite dans le nom. C'est le travail des lots ANC1 à ANC3, sur l'extraction de K7. **ATTENTION, ET C'EST MESURÉ : les deux colonnes de `ANCRES-APP-IV.md` SE VÉRIFIENT, ELLES NE SE SUIVENT PAS** — 42 portes sur 133 sont citées sous PLUSIEURS fichiers, et 20 couples (fichier, ligne) portent plusieurs portes, jusqu'à CINQ rabattues sur une ligne. Qui pose à partir de ce brief **ouvre le fichier d'abord**. |
+| **V** | 47 | 143 | **Ce groupe ne se comble pas, il se tranche, et c'est une décision de la coordination, pas d'une fenêtre.** Une porte sans appelant d'écran n'est pas un trou de gabarit : soit l'app lui donne un chemin, soit elle sort de la mesure. **Et le chiffre qui doit décider : 16 des 39 portes à obstacle unique de ce groupe sont à ZÉRO faute** — leur écrire un gabarit ne monterait le JOUBAR d'aucun geste. Les 23 autres (106 fautes) sont la seule part qui vaut une mesure, et S3 ne les prend pas : elles attendent la décision. |
+| **III** | 31 | 158 | **K4 doit choisir la famille par la VALEUR du geste** (une famille par variante), parce que la porte a plusieurs chemins d'écran selon la variante. Trois portes mesurées l'attendent nommément : `durchfuehrungRepository.setzen`, `durchfuehrungRepository.sakraMeldung`, `kontrolleRepository.setzen` ; la convention de nommage est déjà rendue, avec la preuve que l'axe « rôle de mesure » ne peut pas la porter. **Mesuré ce jour : K4 n'a rendu AUCUNE famille neuve sur ces 31 portes entre le train 65 et le socle.** |
+| **I** | 38 | 152 | **La valeur qui désignerait l'objet ne se CONSTRUIT pas** : sous-chaîne d'un id composite, date calculée, clics d'un pager — le DSL interpole, il ne transforme pas. K4 (la donnée toute faite) ou K9 (un pas qui transforme). **Et la moitié de ces notes est à re-mesurer** : la cause (i) disait « on ne peut pas interpoler au milieu d'une ancre », et cet obstacle est TOMBÉ le 12.10 (K9 `24b210fd1`) — c'est très exactement ce qui a rendu les six portes de `chat` libres sans que personne ne pose rien. |
+| **VI** | 0 | 0 | Les 5 portes du groupe sont attribuées à S3. |
+| **total** | **326** | **1 648** | |
+
+**LES DEUX PORTES QUE JE RÉCLAME NOMMÉMENT, ET LA LEVÉE EST UNE SEULE LIGNE D'APP.**
+`koordinationRepository.berichtAnlageNachreichen` et `berichtAnlageEntfernen` (groupe II, 3 et 5 fautes) se lèvent
+**toutes les deux** par `data-id={b.id}` sur les rangées de Berichte (`TeamleiterBereich.jsx:307`,
+`GfCockpit.jsx:909`), sur la même ligne, sans décaler de ligne — c'est la décision ② du lancement, et ANC1 commence
+par là. Le jour où elle est au socle, ces deux portes s'écrivent dans la journée : **je les tiens prêtes**, elles
+ne sont pas dans un paquet parce que leur prérequis n'est pas levé.
+
+### Ce que chaque productrice doit lire, et rien de plus
+
+`.claude/skills/lauf4-lot/SKILL.md` (les règles du lot) · `GABARITS-EN-REVUE/BRIEF.md` (la forme d'un gabarit) ·
+sa ligne au registre `scripts/v10/lauf4/ecran/rezepte/PORTES-SANS-GABARIT.md` (le relevé et la recette) ·
+`_outils/essai-pose.mjs` (mesurer AVANT de poser) · et, pour la forme d'un dépôt de fichier,
+`tor-verwaltungRepository-urlaubVorlageSetzen.json` et `tor-dokumentAblage-papierLnAnlegen.json`, dont les
+`anmerkung` sont écrites pour être copiées. **Elles n'écrivent PAS dans le catalogue** (`rezepte/*.json`) :
+j'en suis la seule écrivaine. Elles livrent sous `GABARITS-EN-REVUE/<fenêtre>/<lot>/` sur **leur** branche, un
+commit par porte, avec `_registre.txt` écrit au fil du travail — je relis, je mesure, je pose.
+
+| Date | État | Quoi |
+|---|---|---|
+| 14.10.2026 23:59 | **PAQUETS PRÊTS** | Les trois paquets sont écrits et DISJOINTS : **S1** 6 portes / 35 fautes (module `chat`, prérequis levé, mesuré des DEUX côtés) · **S2** 5 portes / 28 fautes (les mûres : `konfigSetzen` mesurée seule gagnante de l'écart train 65 → socle, les deux `dokument*` dont le `id` s'avère inutile, et deux dépôts de fichier par une méthode déjà prouvée deux fois au catalogue) · **S3** 22 portes / 104 fautes (paquet de MESURE : 17 portes (iv) à re-mesurer après le défaut d'instrument que j'ai trouvé, et les 5 du groupe VI à instruire). **326 portes non attribuées, chacune avec son motif nommé.** 33 + 326 = 359, 167 + 1 648 = 1 815 : le compte ferme, et il ferme par une vérification MACHINE (recompte depuis le registre, portes nommées une par une, disjonction prouvée) — mes cinq premiers chiffres à la main étaient faux, je ne publie que les recomptés. `npm ci` **code nu 0**. `src/` : **0 fichier modifié**. Le catalogue : **0 gabarit posé par ce push** — il n'attribue que du travail. |
