@@ -42,7 +42,9 @@ export function extraktion(tabelle) {
   L.push("La table complète, avec les noms qui se résolvent et le motif de chaque ligne, est dans");
   L.push("`ANKER-LECTEUR-K7.json` (les décisions, écrites à la main) et `ANKER-LECTEUR-K7-TABLE.json`");
   L.push("(décisions + preuves rejouées sur l’arbre).", "");
-  L.push(`**Tête : \`${String(T.tete).slice(0, 9)}\` (v2-socle, train 60).** Verdict :`);
+  // La tête et son périmètre viennent de la TABLE, jamais d'ici : un numéro de
+  // train écrit en dur dans un générateur ment au premier train suivant.
+  L.push(`**Tête : \`${String(T.tete).slice(0, 9)}\`** — ${T.tetePortee}`, "", "Verdict :");
   L.push("`node scripts/v10/lauf4/leser-anker.mjs --pruefen`, au code de sortie nu.", "");
   L.push("**C’est une LISTE DE PROPOSITIONS À SIGNER.** Rien n’est posé : ni dans `src/`, ni dans le");
   L.push("Drehbuch, ni dans `kontrollen.mjs`.", "");

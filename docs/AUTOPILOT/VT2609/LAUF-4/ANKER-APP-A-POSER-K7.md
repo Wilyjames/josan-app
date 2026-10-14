@@ -6,7 +6,9 @@ La table complète, avec les noms qui se résolvent et le motif de chaque ligne,
 `ANKER-LECTEUR-K7.json` (les décisions, écrites à la main) et `ANKER-LECTEUR-K7-TABLE.json`
 (décisions + preuves rejouées sur l’arbre).
 
-**Tête : `93e776a0f` (v2-socle, train 60).** Verdict :
+**Tête : `aae91088a`** — v2-socle, train 61, redate le 14.10.2026 apres la fusion du socle. La table a d'abord ete ecrite sur 93e776a0f (train 60) ; le train 61 touche douze fichiers de src/ et aucun du Drehbuch, et le verdict rejoue a la nouvelle tete rend les MEMES 159 noms, 642 citations, 68 resolus / 91 a poser, 0 faute et 0 derive, sur un releve inchange a 2 286 ancres.
+
+Verdict :
 `node scripts/v10/lauf4/leser-anker.mjs --pruefen`, au code de sortie nu.
 
 **C’est une LISTE DE PROPOSITIONS À SIGNER.** Rien n’est posé : ni dans `src/`, ni dans le

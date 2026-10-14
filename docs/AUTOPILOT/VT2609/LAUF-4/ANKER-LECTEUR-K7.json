@@ -1,7 +1,7 @@
 {
  "_": "LAUF 4 · K7 · TABLE DE PROPOSITIONS A SIGNER : les 159 noms d'ancre de LECTEUR (`lesen[].anker`) des lots woche3 et stoerung que le relevé du code ne résout pas, un par un, comme docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json l'a fait pour 29. CECI N'EST PAS UNE APPLICATION : rien n'est écrit dans le Drehbuch, dans kontrollen.mjs ni dans src/. Chaque ligne porte UNE proposition et son motif ; les preuves ne sont pas recopiées à la main, elles sont rejouées par le générateur.",
- "tete": "93e776a0f75120457a1c8533aee2cc23ae635060",
- "tetePortee": "v2-socle, train 60, lue au premier fetch du 14.10.2026",
+ "tete": "aae91088ae022859a908310d27ed2d5998f19799",
+ "tetePortee": "v2-socle, train 61, redate le 14.10.2026 apres la fusion du socle. La table a d'abord ete ecrite sur 93e776a0f (train 60) ; le train 61 touche douze fichiers de src/ et aucun du Drehbuch, et le verdict rejoue a la nouvelle tete rend les MEMES 159 noms, 642 citations, 68 resolus / 91 a poser, 0 faute et 0 derive, sur un releve inchange a 2 286 ancres.",
  "lots": [
   "woche3",
   "stoerung"
