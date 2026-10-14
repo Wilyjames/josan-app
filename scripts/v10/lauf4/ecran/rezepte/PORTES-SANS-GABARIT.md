@@ -91,6 +91,25 @@ hérités d'un relevé antérieur au train 53, et c'est précisément ce que ce 
 Pour (i) à (iv), la colonne « recette » donne les pas qui marcheraient une fois l'obstacle levé, `${eingabe.x}`
 marquant la valeur à interpoler.
 
+## Les cinq rendus de S2 qui ne sont PAS au catalogue (réglés le 14.10)
+
+S2 a produit 59 gabarits de W33 à W38, R1, R2 et FAM ; **54 sont au catalogue, 5 n'y sont pas**, et chacun des cinq
+est réglé ici — posé, renvoyé, ou écarté — avec sa mesure refaite sur la tête du jour et non recopiée du 13.10.
+L'instrument : `_outils/essai-pose.mjs`, qui ajoute le candidat à une copie du catalogue, rejoue le juge, et dit
+geste par geste qui devient jouable ET CE QUE CE GESTE ATTEND (`erwartet.ergebnis`) — c'est la seule façon de voir
+un faux vert avant de le poser.
+
+| Rendu de S2 | Sort | La mesure qui le décide |
+|---|---|---|
+| `W33/tor-durchfuehrungRepository-setzen.json` | **RENVOYÉ** (cause iii) | Posé, il ferait +7 gestes jouables, **dont 3 à tort**, et c'est mesuré geste par geste sur cette tête : ses pas cliquent `df.nicht-durchgefuehrt`, or `2026-11-26\|gf\|veraltet` porte `status: durchgefuehrt` et `2026-11-26\|teamleiter\|ohne-r2` porte `status: offen` — deux variantes « ok » où le clic viserait le mauvais des trois boutons (DurchfuehrungBoard.jsx:530, 538, 543, rendus exclusivement selon l'état courant). Pire, `2026-12-04\|teamleiter\|ohne-m2` (`durchgefuehrt`, mois clos) attend **refus** : il serait obtenu parce que Speichern reste désactivé faute de `grundId`, et NON parce que la porte refuse — un faux vert. Les 4 gains sains (tous `nicht_durchgefuehrt`) ne valent pas ce faux vert. Le gabarit devient celui de `nicht_durchgefuehrt` SANS CHANGER UNE LIGNE le jour où K4 pose une famille par variante. |
+| `W35/tor-wirtschaftRegelnRepository-zuruecksetzen.json` | **ÉCARTÉ** par dessein | Destructrice : elle écrase les quatre seuils de toute la maison par le standard, et l'app le dit elle-même dans sa boîte — « Das Überschreiben ist endgültig: der alte Stand steht nur noch im Verlauf » (vérifié sur cette tête, `WirtschaftCockpit.jsx:278`). Cohérent avec `notationRepository.regelnZuruecksetzen`, déjà écartée. Le gabarit est gardé, identique à l'octet, dans `GABARITS-EN-REVUE/RETENUS/`. |
+| `W37/tor-global-globalDemoAktivieren.json` | **ÉCARTÉ** par dessein | La plus grave de la colonne : elle appelle `demoWeltFotografieren` (`src/modules/demo/global.js:100, 128`) qui commence par `demoRaumLeeren()` (:143, défini :496) — lequel met à NULL toutes les clefs « demo: ». Vérifié sur cette tête. Gardé dans `RETENUS/`. |
+| `W37/tor-global-globalDemoDeaktivieren.json` | **ÉCARTÉ** par dessein | Le motif n'est pas la destruction mais le PÉRIMÈTRE, et il est pire : le geste n'efface rien (`src/modules/demo/global.js:244`) mais fait SORTIR toute l'app du monde de démo — chaque geste joué après lui viserait les données RÉELLES. Gardé dans `RETENUS/`. |
+| `FAM/rz-lohn-vorschuss-abziehen.json` | **CE N'EST PAS UN GABARIT**, et sa charge utile est POSÉE | Le fichier porte `toren: null` et aucun `schritte` : `pruefeRezept` (`../rezepte.mjs`) le refuserait. C'est une SOURCE — le constat « pas de gabarit de famille générique possible » (l'`eingabe` ne porte que `maId`, l'écran rend le NOM, et le DSL interpole sans faire de lookup) plus cinq corrections à porter au drehbuch, où `rezept.schritte` prime toujours sur un gabarit de catalogue. Les corrections principales sont posées depuis `77f67aaca` (13.10) : les cinq gestes du 09.12 portent leur `bestaetige` et le montant dans la ligne scopante. **Ce qui restait, et que je pose aujourd'hui** : l'onglet était visé par `button:nth-of-type(5)`, un rang — or la barre est CONDITIONNELLE (`LohnBereich.jsx:2305-2316` : quatre des sept onglets ne sont rendus que si `!nurSuivi`), donc le rang désigne silencieusement un autre onglet dès que la condition change. Remplacé par `button:has-text("Abzüge")`, qui est exactement ce que fait la recette de la maison (`scripts/v10/schirm/proben/rz-lohn-vorschuss-abziehen.schirm.mjs:148`), et le bouton de la ligne précisé par son libellé (`:has-text("am 15. abgezogen")`, `LohnabzuegeTab.jsx:511-513`). Mesuré après : juge inchangé (3 828 jouables, 0 faute de schéma), aucune des cinq lignes citée en faute. |
+
+**Les quatre écartés ne sont pas perdus** : les trois « par dessein » attendent la séance finale du 07.01 avec le
+re-tag des destructrices de K4, et `durchfuehrungRepository.setzen` attend la famille par variante de K4 (groupe III).
+
 ## Les portes sans gabarit
 
 | Porte | Fautes | Cause | Relevé | Recette si l'obstacle tombe |
