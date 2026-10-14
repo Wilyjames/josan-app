@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-14T02:56:36.385Z",
+ "erzeugtAm": "2026-10-14T03:24:55.718Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -66618,7 +66618,7 @@
     "kv:state:lohnsaetze"
    ],
    "orte": [
-    "src/lib/lohnsaetze.js:503"
+    "src/lib/lohnsaetze.js:521"
    ],
    "liensDuMemeFait": [
     "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",

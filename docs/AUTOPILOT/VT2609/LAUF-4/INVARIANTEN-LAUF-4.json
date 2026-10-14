@@ -433,7 +433,7 @@
           "modul": "legacy",
           "was": "PlanEdit — der Plan selbst",
           "datei": "src/legacy/App.jsx",
-          "zeile": 7521,
+          "zeile": 7559,
           "anker": "istGeschlossen"
         }
       ],
@@ -566,7 +566,7 @@
           "modul": "lohn",
           "was": "lohnsaetze — verwaiste Saetze gegen das Register",
           "datei": "src/lib/lohnsaetze.js",
-          "zeile": 411
+          "zeile": 466
         }
       ],
       "pruefung": "Fuer jeden Eintrag in `app:stammdaten.austritte`: (1) `datum` muss da und ein Tag sein (YYYY-MM-DD); (2) kein lebender `mitarbeiter` darf dieselbe Id tragen — traegt einer denselben NAMEN, ist das kein Fehler, sondern eine Wiedereinstellung (die lebende Karte gilt, stammdaten.js Z. 199-207), und `austrittsDatum` muss dann `null` ergeben; (3) `loehne[<id>]` darf nicht mehr existieren, aber `austritte[<id>].satz` haelt den Satz, falls einer da war. Rot traegt das Paar (lebende Liste gegen Register). Kein Register => `ohne_gegenstand`.",
