@@ -496,3 +496,85 @@ ci-dessus**, aucun n'est un oubli :
 | `VerwaltungBereich.jsx` (13 / 14) | `chefin-bestaetigung-stellvertretend` | rendu par `BestaetigungenTab.jsx` — ANC1. |
 | `StellungnahmeBereich.jsx` (4 / 5) | `einsatzleiter-plan-stellungnahme-banner` | rendu par `StellungnahmeBanner.jsx` — aucun paquet. |
 | `WirtschaftCockpit.jsx` (5 / 6) | `teamleiter-entscheidung-umsetzen` | le geste n'existe pas encore dans l'écran, l'extraction le dit. |
+
+## CE QU'ANC1 M'A SIGNALÉ, ET CE QUE LA MESURE EN DIT CHEZ MOI
+
+ANC1 m'a écrit quatre points (14.10, 23:35). Trois sont vrais, un ne s'applique pas à ma
+branche. Je n'ai rien défait : voici les mesures.
+
+### ① « Ton `VerwaltungBereich.jsx` pose 15 `anker="…"` en prop, et aucun n'entre au relevé » — FAUX pour ma branche
+
+Le défaut d'instrument qu'ANC1 décrit **existe** : `scripts/v10/lauf4/code-anker.mjs:327`
+porte bien `if (prop === "anker") continue;` — l'extracteur suit `ankerName`, `ankerX`, tout
+prop qui commence par « anker », et saute celui qui s'appelle exactement `anker`.
+
+Mais il ne touche **aucune** de mes poses, parce que je n'en ai posé aucune sous cette forme :
+
+```
+git diff origin/v2-socle...HEAD -- src/ | grep '^+' | grep -c '[^-a-zA-Z]anker="'   →  0
+```
+
+Mes 15 poses de `VerwaltungBereich.jsx` sont des **attributs littéraux `data-anker="…"` dans
+le fichier même** (`urlaubverw`, `dokumente`, `medizinisch`, `verwaltung-funktionen`, …), et
+l'instrument les voit : c'est précisément parce qu'il voit `verwaltung-kosten-erfassen` que
+la sentinelle gelée `code-anker-register` ⑮ est passée au rouge sur ma branche. Les 8
+`anker="…"` en prop de ce fichier sont ceux qu'ANC1 y a posés (`RueckwegKnopf`), sur sa
+branche `l4c-anc1` — le défaut est réel, et il est sur ses poses, pas sur les miennes.
+
+### ② « Les `hoch474-*` ne résolvent pas, même posés comme K7 le demande » — VRAI, et ça coupe mon compte en deux
+
+Mesuré sur ma branche, verdict nu :
+
+```
+node scripts/v10/lauf4/leser-anker.mjs --lots v3 --pruefen
+→ 68 faute(s), 0 dérive(s) ; {"resolu":309,"ancre-a-poser":225}
+   toutes de la forme : décision « ancre à poser » que L'APP POSE DÉSORMAIS … la passer à « resolu »
+```
+
+**Les 68 fautes sont TOUTES des noms de mon paquet** (0 d'un autre lot) — l'instrument
+constate donc bien mes poses. Mais parmi ces 68, deux seuls `hoch474-*` apparaissent :
+`hoch474-notation` et `hoch474-schulungen`, les deux que j'ai posés **sous leur propre nom**
+parce que leurs fiches ne sont pas des recettes d'écran. **Les 24 recettes d'écran P5 de mon
+paquet n'y sont pas.** Mon compte se lit donc ainsi :
+
+| | |
+|---|---|
+| posés sous leur propre nom, et l'instrument les constate | **95** |
+| recettes d'écran `hoch474-<ecran>`, posées par l'ancre de racine que leur décision EXIGE (`data-anker="<ecran>"`), que **aucun instrument ne crédite aujourd'hui** | **24** |
+| non posés, chacun avec son motif | **20** |
+
+La pose, elle, est la bonne : la décision de `hoch474-fzkosten` écrit mot pour mot
+« l'ÉLÉMENT RACINE de l'écran « fzkosten », avec le nom de la vue lui-même
+(`data-anker="fzkosten"`), comme `BilanzSchirm.jsx:39` et les 16 écrans P5 le font déjà », et
+son `poserFuerSchirm` nomme l'écran visé. Ce qui manque n'est pas une ancre, c'est le
+chaînon de LECTURE : `hoch474-X` est un ID DE RECETTE, pas un nom d'ancre (sa propre décision
+le dit : « CE NOM N'EST PAS UNE ANCRE »), donc il ne résoudra jamais sous son nom. **Question
+⑤ ci-dessous**, et elle n'est pas à ma main.
+
+### ③ « 48 fautes en `--lots kontrolle`, c'est la table qui périme, pas tes poses » — VRAI, et déjà mesuré ici
+
+C'est le même fait que ma section « ce que ma pose rend rouge » : poser un nom périme la
+décision qui le disait « à poser », et `--tabelle` régénère la table dérivée mais **ne porte
+pas** les décisions signées (« 0 décision(s) PORTÉE(S) »). Sur v3 le compte nu est 68, tous
+de mon paquet. Le remède est dans les trois `ANKER-LECTEUR-*.json`, chez K7.
+
+### ④ « Deux lots ont écrit ton `VerwaltungBereich.jsx` — fusionne tôt » — VRAI, et la fusion est PROPRE
+
+Mesuré sans écrire sur aucune branche, à ma tête et à `origin/l4c-anc1` `024dcc906` :
+
+```
+git merge-tree --write-tree --name-only HEAD origin/l4c-anc1
+→ code 0, un arbre (fb1db6566…), AUCUN conflit
+```
+
+Et le fichier fusionné ne déclenche pas le banc `n467` ④ (« aucune ancre en double ») :
+
+```
+VerwaltungBereich.jsx fusionné : 62 ancres, 62 noms distincts — aucun doublon
+```
+
+Les 8 noms d'ANC1 (`verwaltung-*-retour`, `verwaltung-psa-artikel`, `verwaltung-psa-livraison`,
+`verwaltung-verfall-aufheben`) et mes 15 ne se croisent pas : ils ne portent ni le même nom,
+ni le même élément. Je ne fusionne pas moi-même — je n'écris que `l4c-anc3` —, mais la
+coordinatrice peut fusionner les deux dans l'ordre qu'elle veut : à ces deux têtes, il n'y a
+rien à arbitrer.

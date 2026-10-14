@@ -45,13 +45,14 @@ et l'artefact JSON).
 | 14.10, chiffres | RENDU — la COUVERTURE du paquet recomptée nom par nom sur le code posé : **119 noms sur 139, 36 endroits = 28 entiers + 3 partiels + 5 sans pose**. Le bloc ci-dessous annonçait 129 / 33 / 10 : faux, corrigé ici. Aucune source touchée par ce push. |
 | 14.10, build | RENDU — `TZ=Europe/Berlin npm run build` **0** sur ma branche (`✓ built in 5.63s`, moteur OCR posé, Service Worker étampé). `src/` a bougé de 19 fichiers : la production se construit. Les seuls avertissements sont les `INEFFECTIVE_DYNAMIC_IMPORT` du socle, sur des imports d'`App.jsx` que je ne touche pas. |
 | 14.10, clôture | **RENDU `5b594ff93` — 19 sources, le paquet d'ANC3 posé en entier** : 119 noms sur 139, les 20 autres chacun avec sa mesure (aucun n'est à ma main). Aucun fichier d'ANC1 ni d'ANC2, aucun des 7 composants partagés, aucune ligne de `src/legacy/App.jsx` : le jeton n'a pas été demandé, mon paquet n'en contient aucun endroit. Restent ouvertes les quatre questions BLOQUÉ ci-dessous et les 4 bancs du LAUF 4 qui attendent K7 — ni l'un ni l'autre n'est une pose. |
+| 14.10, ANC1 | RENDU — les quatre points qu'ANC1 m'a écrits, mesurés chez moi. ① « tes 15 poses de `VerwaltungBereich.jsx` sont des props `anker=` que l'instrument saute » : **faux pour ma branche** — mon diff ajoute **0** prop `anker=`, mes 15 poses y sont des `data-anker="…"` littéraux du fichier même, et l'instrument les voit (c'est lui qui a mis `code-anker-register` ⑮ au rouge) ; le défaut qu'il décrit (`code-anker.mjs:327`) est réel mais porte sur SES 8 props. ② « les `hoch474-*` ne résolvent pas » : **vrai, mesuré** — les 68 fautes du verdict v3 sont toutes de mon paquet, et aucune des 24 recettes n'y figure. ③ déjà mesuré ici. ④ **la fusion avec `l4c-anc1` `024dcc906` est propre** : `git merge-tree --write-tree` code 0, aucun conflit, et le `VerwaltungBereich.jsx` fusionné porte 62 ancres / 62 noms distincts — `n467` ④ reste vert. Détail dans `RAPPORTS/ANC3.md`. Aucune source touchée. |
 
 ## PAQUET POSÉ — 19 fichiers sur 21, 119 noms sur 139
 
 | | |
 |---|---|
 | fichiers posés | **19** (les 21 du §④ moins `MaterialVerfolgung.jsx`, moins l'artefact JSON) |
-| noms posés | **119** sur 139 |
+| noms posés | **119** sur 139, et il faut les lire en deux : **95** sous leur propre nom, que l'instrument constate (`leser-anker --lots v3 --pruefen` les lui fait dire : « l'app pose désormais… »), et **24** recettes d'écran `hoch474-<ecran>` posées par l'ancre de racine que leur décision EXIGE, que **aucun instrument ne crédite aujourd'hui** — question ⑤ |
 | endroits | **36** au total : **28** entièrement posés, **3** partiels (un seul nom manque à chacun), **5** sans aucune pose — dont 2 dans `MaterialVerfolgung.jsx` et l'artefact JSON, qui ne sont pas à ma main |
 | noms non posés, chacun avec son motif mesuré | **20** : 11 dans `MaterialVerfolgung.jsx` ; 4 `lohn-klaerung-*`, `einsatzleiter-lohn-suivi-lecture` et `chefin-bestaetigung-stellvertretend` dans des fichiers d'ANC1 ; `einsatzleiter-plan-stellungnahme-banner` dans un fichier d'aucun paquet ; `teamleiter-entscheidung-umsetzen`, dont l'extraction dit elle-même que le geste n'existe pas encore ; `jg-root`, l'artefact JSON. Chacun avec sa mesure dans `RAPPORTS/ANC3.md`. |
 
@@ -68,7 +69,7 @@ recette d'écran `hoch474-<ecran>` y est comptée par l'ancre que SA décision d
 Chaque pose nomme, dans `RAPPORTS/ANC3.md`, la citation du Drehbuch qui la consomme :
 son nom de lecteur, son compte de citations, les lots qui le lisent, et l'élément exact.
 
-## BLOQUÉ — quatre questions, exactes
+## BLOQUÉ — cinq questions, exactes
 
 **① `src/modules/ln/components/SakraKanal.jsx` n'est dans AUCUN des trois paquets. À qui ?**
 
@@ -113,3 +114,20 @@ ni bouton, ni appel de porte. Je n'ai rien posé : une ancre sur un geste absent
 passer la recette au juge et échouer devant Chrome, le « vert qui ne veut rien dire » que
 le LAUF 4 chasse. **C'est un manque d'app (un propriétaire D1/D2/D3) ou un geste de
 Drehbuch à retirer — pas une pose.** Dis-moi lequel.
+
+**⑤ Les 24 recettes d'écran `hoch474-<ecran>` de mon paquet sont posées comme leur décision
+l'exige, et AUCUN instrument ne les crédite. Qui construit le chaînon : le verdict, ou la table ?**
+
+La décision de chacune écrit mot pour mot l'élément et l'ancre : « l'ÉLÉMENT RACINE de l'écran
+« fzkosten », avec le nom de la vue lui-même (`data-anker="fzkosten"`), comme `BilanzSchirm.jsx:39`
+et les 16 écrans P5 le font déjà », et son champ `poserFuerSchirm` nomme l'écran visé. C'est posé,
+aux 24. Mais `leser-anker --lots v3 --pruefen` ne les voit pas : sur ses 68 fautes « l'app pose
+désormais », les seuls `hoch474-*` sont les deux que j'ai posés sous leur PROPRE nom
+(`hoch474-notation`, `hoch474-schulungen` — leurs fiches ne sont pas des recettes). Et un nom de
+recette ne résoudra jamais sous son nom : sa décision le dit elle-même, « CE NOM N'EST PAS UNE
+ANCRE : c'est l'ID D'UNE RECETTE ». Deux remèdes, et le choix n'est pas à ma main : **ou** le
+verdict apprend à lire une recette par l'ancre de l'écran que `poserFuerSchirm` nomme déjà — il a
+tout ce qu'il faut, c'est le champ qu'il utilise déjà pour sa garde de dérive —, **ou** les 24
+décisions passent à `resolu` avec la preuve explicite que leur vocabulaire prévoit pour une table
+gelée. **Lequel des deux, et chez qui ?** (ANC1 mesure la même chose de son côté : « 0 des 69 noms
+de l'extraction ne résout ».)
