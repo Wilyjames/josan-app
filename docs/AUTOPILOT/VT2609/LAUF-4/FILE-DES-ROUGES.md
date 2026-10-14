@@ -42,6 +42,8 @@ n'est **jamais** un progrès de l'app ; en I c'est le chiffre lui-même qui éta
 | R8 | oracle : 3 soirs fermés sur 28 | — (à requalifier) | K3 + dépendance de phase D | cause citée au §2 **non mesurable** aujourd'hui | voir R8 : une question pour COORD |
 | R9 | la phrase orpheline « Es ist noch nichts angehakt. » | A | D2 | **5 entrées** mesurées (ouvert) | la retirer du dictionnaire, 5 langues |
 | R10 | `ecran-schirmnamen.test.js` ④ : l'ensemble figé des raisons | I | K9 | socle **vert** ; **avec K4 : rouge** (mesuré 15.10) | remesurer l'ensemble, motif daté |
+| R12 | portabilité : le banc du train rougit sous Windows, pas sous Linux | I | K7 (deux lignes), K12 (le délai) | socle **137/144 chez COORD**, 144/144 chez moi | découper le chemin sans supposer `/` ; un `testTimeout` explicite |
+| R13 | trois invariants dont la ligne citée a bougé (D1) | I | D1 + le gardien d'`INVARIANTEN-LAUF-4.json` | **rouge** sur socle+D1 après chaîne complète | recaler les 3 citations à la main (étape 3 de la loi) |
 
 ---
 
@@ -247,6 +249,49 @@ que le retrait, comme le correctif de K7 (R4).
   dépendance de la porte D, pas un rouge de K3.
 - **R1 n'a qu'une moitié fausse** : `fonctions=765` tombe juste, seule la borne des portes
   (502 contre 513) est périmée.
+
+### R12 · le banc du train rougit sous Windows et pas sous Linux — classe I — K7 et K12 — OUVERT
+
+La coordinatrice lit **137/144** sur le socle `4f70dd84c` sous Windows là où je lis
+**144/144** sous Linux. Ce ne sont pas des défauts de lots : trois causes de plate-forme et
+de temps, qu'elle a routées à K7 (deux lignes) et à K12 (le délai).
+
+Ce que j'ai pu mesurer d'ici, et ce que je ne peux pas : je n'ai pas de Windows, donc je
+vérifie les **constructions**, pas le verdict. Mesuré : la construction non portable est
+`e.id.split("/").pop()`, **deux fois**, et elle **survit sur la tête de K7** que je juge —
+`leser-anker.mjs:292` et `:304` (c'était `:272` et `:284` au socle). Un `id` écrit sur une
+machine Windows porte `\`, pas `/` : le découpage rend alors le chemin entier au lieu du
+nom de composant, et le lecteur ne retrouve pas son fichier. Ce n'est pas une hypothèse :
+le dépôt porte déjà le cas, relevé par CET — un fichier de jour régénéré sous Windows
+citait `src\modules\lohn\components\LohnBereich.jsx:963`. Je n'ai **pas** trouvé de
+`path.resolve` dans cette famille : la référence de la coordinatrice est approximative sur
+ce point, la substance tient sur le `split("/")`.
+
+Le délai : `src/__tests__/gate-sweep.test.js:362` ouvre une triple boucle
+(`tore × kontrollen × seiten`) sans `testTimeout` propre. Mesuré ici, **fichier seul et
+machine libre : 21,88 s de durée dont 12,04 s d'essais** — donc bien au-delà des 5 s par
+défaut de vitest dès que la machine est chargée. La correction n'est pas de rendre la
+mesure plus rapide mais de lui **écrire son délai**, sinon le rouge revient au prochain
+train chargé. Propriétaire K12, comme la coordinatrice l'a rangé.
+
+**CE QUE CE ROUGE IMPOSE À TOUS MES VERDICTS** : je mesure sous Linux. Un vert d'ici n'est
+un vert de là que si la branche ne touche ni un instrument qui découpe un chemin, ni le
+temps du banc. Je le dis désormais branche par branche.
+
+### R13 · trois invariants dont la ligne citée a bougé — classe I — D1 et le gardien des invariants — OUVERT
+
+Mesuré sur socle+`l4c-d1`, **après** le recalage ET la chaîne complète, dans l'ordre de la
+loi : `invarianten-register.test.js` reste rouge sur trois lignes, toutes dans
+`src/modules/zeitbefund/adapter.js` — `IST-HAT-QUELLE` (:140, « durchfuehrung = null, conf »),
+`BESTAETIGUNG-FINGERPRINT` et `BESTAETIGUNG-HAT-SUBJEKT` (:166, « Elle voyage »).
+
+Cause mesurée : D1 insère **+54 lignes à la ligne 62** de ce fichier, et
+`recale-un-passage.mjs` n'y voit **aucune citation** à remapper (0 sur 0) — l'outil ne lit
+pas `INVARIANTEN-LAUF-4.json`. C'est exactement le « puis compare à la main
+`INVARIANTEN-LAUF-4.json` » de l'étape 3 de la loi du train, que personne n'a fait.
+
+Correction : recaler les trois citations sur les nouvelles lignes, avec motif daté. Rien à
+inventer : les trois textes cités existent toujours dans le fichier, plus bas.
 
 ## Comment une ligne se ferme
 
