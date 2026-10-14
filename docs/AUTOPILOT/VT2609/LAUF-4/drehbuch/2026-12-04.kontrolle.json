@@ -18715,6 +18715,9 @@
     "patch": {
      "ausfallBezahltZuschlaege": true
     },
+    "vorher": {
+     "ausfallBezahltZuschlaege": false
+    },
     "akteur": "Sabine Krug"
    },
    "erwartet": {
