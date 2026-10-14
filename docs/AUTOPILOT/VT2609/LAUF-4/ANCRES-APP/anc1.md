@@ -36,3 +36,80 @@ nommées de la même façon.
 - `node scripts/v10/lauf4/leser-anker.mjs --lots kontrolle --pruefen` → **EXIT 0**,
   **0 faute**, 3 dérives non bloquantes — les trois pré-existantes et chez d'autres lots
   (`objekt` chez K7, `einsatzleiter-fg-fahrer-fehlt`, `master-mois-reouvrir`).
+
+## (b) Les deux composants partagés — la MOITIÉ qui vit dans le composant
+
+K7 décrit la pose d'un composant partagé en deux temps : « un prop `anker` rendu en
+`data-anker={anker}` à côté du `data-testid={testId}` du bouton, **PUIS** `anker="…"` à
+l'appel ». Le premier temps est dans mon paquet ; le second est à l'appel, dans trois
+fichiers que l'extraction de K7 compte comme des **endroits à part**
+(`VerwaltungBereich.jsx`, `LeitstandBelege.jsx`, `LeitstandRueckzahlungen.jsx`) — voir la
+question ouverte en bas de page.
+
+### `RueckwegKnopf` — la REPRISE : l'identité sort de `testId`
+
+`src/modules/verwaltung/components/RueckwegKnopf.jsx` : deux props neufs, `anker` et
+`datenId`, rendus l.72 **à côté** de `data-testid={testId}`, jamais à sa place.
+
+```jsx
+data-testid={testId} data-anker={anker} data-id={datenId}
+```
+
+**Pourquoi `testId` reste.** Dix de ses onze appels cuisent l'identité dans `testId`
+(`testId={"verfall-zurueck-" + …}`) — la forme que K16 écarte. Mais `data-testid` est ce
+que lisent les bancs de la maison, et trois d'entre eux l'exigent
+(`agenten-bau7-die-rueckwege-am-schirm`, `agenten-bauB-papierkorb-und-freigabe-garde`,
+`bau-die-urlaubsvorlage-hat-einen-rueckweg`). Doctrine K7 : « l'existant gagne là où il
+est, il ne s'étend pas. » `testId` garde donc sa valeur cuite pour les bancs, et l'ancre
+neuve naît **propre à côté** : `data-anker` stable, `data-id` séparé. Rien n'est défait.
+
+Les 8 noms que cette seule ligne servira, et le geste du Drehbuch qui consomme chacun :
+
+| nom cité (K7) | cit. | la porte que le Drehbuch joue |
+|---|---|---|
+| `verwaltung-psa-artikel` | 23 | `2026-11-26\|verwaltung\|passage\|verwaltungRepository.psaArtikelSpeichern#kontrolle` |
+| `verwaltung-dokumenttyp-loeschen-retour` | 22 | `2026-11-26\|verwaltung\|passage\|verwaltungRepository.dokumentTypLoeschen#kontrolle` |
+| `verwaltung-psa-livraison` | 19 | `2026-11-26\|verwaltung\|passage\|verwaltungRepository.psaBestellungLiefern#kontrolle` |
+| `verwaltung-psa-bestellung-loeschen-retour` | 17 | `2026-11-26\|verwaltung\|passage\|verwaltungRepository.psaBestellungLoeschen#kontrolle` |
+| `verwaltung-dokument-entfernen-retour` | 16 | `2026-11-26\|verwaltung\|passage\|verwaltungRepository.dokumentLoeschen#kontrolle` |
+| `verwaltung-schulung-loeschen-retour` | 16 | `2026-11-27\|verwaltung\|passage\|verwaltungRepository.schulungLoeschen#kontrolle` |
+| `verwaltung-kosten-loeschen-retour` | 14 | `2026-11-27\|verwaltung\|passage\|verwaltungRepository.kostenLoeschen#kontrolle` |
+| `verwaltung-verfall-aufheben` | 8 | `2026-11-26\|verwaltung\|passage\|verwaltungRepository.uebertragVerfallAufheben#kontrolle` |
+
+### `RevisionKnopf` — l'ancre sur les DEUX boutons, qui ne coexistent jamais
+
+`src/modules/kraftstoff/components/RevisionKnopf.jsx` : mêmes deux props, rendus **deux
+fois** — sur le bouton qui ouvre (l.43) et sur le `bst-ok` qui confirme (l.55).
+
+Ce n'est pas une ancre en double : le composant rend `if (!offen) return <button …>`,
+sinon le formulaire. **Les deux boutons sont exclusifs dans le DOM** — jamais présents
+ensemble. Une recette joue donc le geste entier par un seul nom : cliquer l'ancre (le
+formulaire s'ouvre), remplir le motif, cliquer l'ancre (elle désigne maintenant le
+`bst-ok`). Le `textarea` du motif ne reçoit rien : lui donner le même nom rendrait la
+cible ambiguë tant que le formulaire est ouvert.
+
+| nom cité (K7) | cit. | la porte que le Drehbuch joue |
+|---|---|---|
+| `kraftstoff-belegverlust-zuruecknehmen` | 9 | `2026-11-26\|kraftstoff\|passage\|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle` |
+| `kraftstoff-rueckzahlung-wieder-oeffnen` | 9 | `2026-11-28\|kraftstoff\|passage\|kraftstoffRepository.rueckzahlungWiederOeffnen#kontrolle` |
+| `kraftstoff-tankbeleg-papierkorb` | 9 | `2026-11-30\|kraftstoff\|passage\|kraftstoffRepository.tankbelegWiederherstellen#kontrolle` |
+| `kraftstoff-buchung-zuruecknehmen` | 8 | `2026-11-28\|kraftstoff\|passage\|kraftstoffRepository.bewegungStornieren#kontrolle` |
+| `kraftstoff-pruefung-wieder-oeffnen` | 8 | `2026-11-28\|kraftstoff\|passage\|kraftstoffRepository.pruefungWiederOeffnen#kontrolle` |
+
+## Preuves de (b)
+
+- Diff : `git diff -U0` → **5 lignes +, 5 lignes −** sur les deux fichiers. Aucune ligne
+  n'entre ni ne sort : les citations `RueckwegKnopf (70-74)` et `RevisionKnopf (21-48)`
+  de K7 restent exactes.
+- `npx vitest run src/modules/verwaltung/ src/modules/kraftstoff/` → **EXIT 0**,
+  139 fichiers, 1 692 essais — les quatre bancs qui lisent ces deux composants compris.
+- Sans prop à l'appel, `anker` et `datenId` valent `undefined` et React n'écrit **aucun**
+  attribut : la moitié posée ne change rien à l'écran d'aujourd'hui, elle l'ouvre.
+
+## QUESTION OUVERTE — les 13 noms restent muets sans leurs appels
+
+Les 13 noms ci-dessus ne prendront leur valeur qu'à l'appel :
+`VerwaltungBereich.jsx` (11 appels de `RueckwegKnopf`), `LeitstandBelege.jsx` (4 appels de
+`RevisionKnopf`) et `LeitstandRueckzahlungen.jsx` (1 appel). Ces trois fichiers sont des
+**endroits à part** dans l'extraction de K7 (§ ③ : 17, 4 et 3 ancres), donc peut-être du
+paquet d'ANC2 ou d'ANC3. Je ne les touche pas sans attribution.
