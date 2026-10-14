@@ -5384,13 +5384,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "Démarrage de l'app (legacy/App.jsx:1573), sans écran",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -8717,13 +8711,7 @@
     "motif": "dieses Profil darf eine abgeschlossene Schicht nicht ändern",
     "quelle": "src/modules/durchfuehrung/abschluss.js:135"
    },
-   "lesen": [
-    {
-     "profil": "lohn",
-     "schirm": "aucun écran : cascade de Durchführung › « Nicht durchgeführt » (durchfuehrungRepository.setzen, l.403)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -9911,13 +9899,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine (chargement de VerwaltungBereich, aucun bouton)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -10314,13 +10296,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine (montage de l'écran Verwaltung, semis du catalogue sans bouton)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -11355,13 +11331,7 @@
     "motif": "Monat abgeschlossen: keine Änderung mehr möglich.",
     "quelle": "src/legacy/App.jsx:7593"
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "aucun écran propre : cascade du statut « Storniert » de la Einsatztabelle (Status de la Schicht)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -13580,13 +13550,7 @@
     "motif": "Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar",
     "quelle": "src/modules/durchfuehrung/abschluss.js:137"
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "aucun écran : cascade de Durchführung › « Feststellung zurücknehmen » (durchfuehrungRepository.setzen, l.470)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -13644,13 +13608,7 @@
     "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
     "quelle": "src/modules/antraege/repository.js:1530"
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "aucun écran propre : cascade de Anträge › Check-ins › ↩ Check-in korrigieren (checkinKorrigieren, antraege/repository.js:1558)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -13703,13 +13661,7 @@
     "motif": "Monat {monat} ist abgeschlossen — {was} (zuerst den Monat wieder öffnen)",
     "quelle": "src/modules/statistik/befunde.js:82"
    },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "aucun écran : la porte n'a pas d'appelant dans l'app (Wirtschaft.jsx ne propose pas ce bouton)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -13760,13 +13712,7 @@
     "motif": "Monat {monat} ist abgeschlossen — {was} (zuerst den Monat wieder öffnen)",
     "quelle": "src/modules/statistik/befunde.js:82"
    },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "aucun écran : la porte n'a pas d'appelant dans l'app (Wirtschaft.jsx ne propose pas ce bouton)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -13817,13 +13763,7 @@
     "motif": "Monat {monat} ist abgeschlossen — {was} (zuerst den Monat wieder öffnen)",
     "quelle": "src/modules/statistik/befunde.js:82"
    },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "aucun écran : la porte n'a pas d'appelant dans l'app (Wirtschaft.jsx ne propose pas ce bouton)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -14770,13 +14710,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "Verwaltung (montage de l'écran, migration sans bouton)",
-     "anker": "master-personalakte-trennen"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],

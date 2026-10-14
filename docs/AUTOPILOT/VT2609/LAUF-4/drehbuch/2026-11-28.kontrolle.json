@@ -1453,11 +1453,6 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Datencenter (porte sans bouton : aucun écran ne l'appelle, seul le semis passe par ablegenViele)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "master",
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "dokumentregister_angelegt"
@@ -1602,13 +1597,7 @@
     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "Datencenter (porte sans bouton : aucun écran ne l'appelle, seul le semis passe par ablegenViele)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -1695,18 +1684,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "Datencenter (porte sans bouton : aucun écran ne l'appelle, seul le semis passe par ablegenViele)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "gf",
-     "schirm": "Datencenter (porte sans bouton : aucun écran ne l'appelle, seul le semis passe par ablegenViele)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -1802,11 +1780,6 @@
     ]
    },
    "lesen": [
-    {
-     "profil": "master",
-     "schirm": "aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)",
-     "anker": "objekt"
-    },
     {
      "profil": "master",
      "schirm": "verlauf",
@@ -1951,13 +1924,7 @@
     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -2043,18 +2010,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "gf",
-     "schirm": "aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -2140,11 +2096,6 @@
     ]
    },
    "lesen": [
-    {
-     "profil": "master",
-     "schirm": "aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)",
-     "anker": "objekt"
-    },
     {
      "profil": "master",
      "schirm": "verlauf",
@@ -2282,13 +2233,7 @@
     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -2367,18 +2312,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "gf",
-     "schirm": "aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -16092,11 +16026,6 @@
    },
    "lesen": [
     {
-     "profil": "projektmanager",
-     "schirm": "aucun écran : aucun appelant dans l'app hors tests (le registre s'ouvre par konsolidieren)",
-     "anker": "objekt"
-    },
-    {
      "profil": "master",
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
@@ -16236,13 +16165,7 @@
     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Projekte & Kataloge“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "qm",
-     "schirm": "aucun écran : aucun appelant dans l'app hors tests (le registre s'ouvre par konsolidieren)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -16331,18 +16254,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "projektmanager",
-     "schirm": "aucun écran : aucun appelant dans l'app hors tests (le registre s'ouvre par konsolidieren)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "gf",
-     "schirm": "aucun écran : aucun appelant dans l'app hors tests (le registre s'ouvre par konsolidieren)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -26386,13 +26298,7 @@
     "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Projekte & Kataloge“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "projektmanager",
-     "schirm": "aucun écran : aucun appelant dans l'app hors tests (le registre s'ouvre par konsolidieren)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "LIVE RIGHT REMOVED"
    ],
@@ -27309,13 +27215,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "Verwaltung (montage de l'écran, migration sans bouton)",
-     "anker": "master-personalakte-trennen"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "LIVE RIGHT REMOVED"
    ],
@@ -27875,13 +27775,7 @@
     "motif": "ohne_grund",
     "quelle": "src/modules/datencenter/registerRepository.js:271"
    },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "MISSING REASON"
    ],
@@ -27949,11 +27843,6 @@
     ]
    },
    "lesen": [
-    {
-     "profil": "master",
-     "schirm": "Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
-     "anker": "objekt"
-    },
     {
      "profil": "master",
      "schirm": "verlauf",
@@ -28092,13 +27981,7 @@
     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -28171,18 +28054,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "gf",
-     "schirm": "Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -28253,13 +28125,7 @@
     "motif": "ohne_wurzel",
     "quelle": "src/modules/datencenter/registerRepository.js:274"
    },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "Datencenter (porte de retour sans bouton : aucun écran ne l'appelle)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "IDEMPOTENCE"
    ],
@@ -30455,13 +30321,7 @@
     "motif": "Ohne Grund wird nichts abgelehnt",
     "quelle": "src/modules/koordination/repository.js:1637"
    },
-   "lesen": [
-    {
-     "profil": "material",
-     "schirm": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "MISSING REASON"
    ],
@@ -30534,11 +30394,6 @@
     ]
    },
    "lesen": [
-    {
-     "profil": "material",
-     "schirm": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)",
-     "anker": "objekt"
-    },
     {
      "profil": "master",
      "schirm": "verlauf",
@@ -30665,13 +30520,7 @@
     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
     "quelle": null
    },
-   "lesen": [
-    {
-     "profil": "mitarbeiter",
-     "schirm": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -30746,18 +30595,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "material",
-     "schirm": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "gf",
-     "schirm": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -40050,18 +39888,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "Verwaltung (montage de l'écran, migration sans bouton)",
-     "anker": "master-personalakte-trennen"
-    },
-    {
-     "profil": "gf",
-     "schirm": "Verwaltung (montage de l'écran, migration sans bouton)",
-     "anker": "master-personalakte-trennen"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -40123,13 +39950,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "kraftstoff",
-     "schirm": "Verwaltung (montage de l'écran, migration sans bouton)",
-     "anker": "master-personalakte-trennen"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -40664,13 +40485,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "RÜCKWEG"
    ],
@@ -42114,13 +41929,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "projektmanager",
-     "schirm": "aucun écran : aucun appelant dans l'app hors tests (le registre s'ouvre par konsolidieren)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "RÜCKWEG"
    ],
@@ -43205,13 +43014,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "material",
-     "schirm": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "RÜCKWEG"
    ],
@@ -43901,14 +43704,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)",
-     "anker": "objekt",
-     "zustand": "l'état d'avant le passage"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "RÜCKWEG"
    ],

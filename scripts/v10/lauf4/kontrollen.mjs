@@ -287,6 +287,20 @@ export function falscherAkteur(b, ansicht) {
   return ohne.find((p) => sieht(p, ansicht)) || ohne[0] || null;
 }
 
+// Les trois noms d'ancre qu'AUCUN écran ne montre : le repli de ce générateur
+// et deux noms de fiche. Relevés par K7 (ANKER-LECTEUR-KONTROLLE-TABLE.json,
+// propositions « ohne-schirm ») ; le retrait se fait citation par citation,
+// voir objektLesen.
+const OHNE_SCHIRM_ANKER = new Set(["objekt", "material-mitarbeiter-entfernt", "master-personalakte-trennen"]);
+// Les mots par lesquels le Drehbuch dit LUI-MÊME qu'un geste n'a pas d'écran.
+// LE MOTIF EST CELUI DE L'INSTRUMENT QUI JUGE, PAS UNE PARAPHRASE : copié mot
+// pour mot de scripts/v10/lauf4/leser-anker.mjs:61 (RE_KEIN_SCHIRM_WORT, K7),
+// qui est ce qui prouve la proposition « ohne-schirm » et ce qui vérifiera le
+// retrait. Une mesure plus large ou plus étroite que l'instrument mesuré fait
+// un chiffre qui ne veut rien dire — et ici, mesuré, une paraphrase plus large
+// emportait 14 lectures vraies.
+const SAGT_OHNE_SCHIRM = /aucun écran|sans écran|aucun bouton|sans bouton|n'a pas d'appelant|jamais appelée|pas un bouton|migration automatique/i;
+
 const STRICH = /\s*[—–]\s*/g;
 const glatt = (s) => (typeof s === "string" ? s.replace(STRICH, ", ") : s);
 
@@ -351,7 +365,7 @@ const ERWARTUNG_GRUEN = {
 export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, "utf8")), fakten = FAKTEN } = {}) {
   const tore = sweep.tore.filter((t) => t.schreibend);
   const schreibTore = new Map(tore.map((t) => [t.porte, t]));
-  const bericht = { fehlendeFakten: [], ankerNichtImCode: [], ohneBasis: [], ohneFalschen: [], rechtNichtEntziehbar: [], refusOhneMotif: [], codeWiderspruch: [], sweepIrrtum: [], rueckwegAbweichung: [], zweifel: [], verschmolzen: [], nachErgaenzt: [], uhrNachProduzent: [] };
+  const bericht = { fehlendeFakten: [], ankerNichtImCode: [], ohneBasis: [], ohneFalschen: [], rechtNichtEntziehbar: [], refusOhneMotif: [], codeWiderspruch: [], sweepIrrtum: [], rueckwegAbweichung: [], zweifel: [], verschmolzen: [], nachErgaenzt: [], uhrNachProduzent: [], ohneSchirmLesen: [] };
   const F = (p) => fakten[p];
   for (const t of tore) if (!F(t.porte)) bericht.fehlendeFakten.push(t.porte);
   if (bericht.fehlendeFakten.length) return { tage: {}, bericht };
@@ -471,10 +485,47 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
   //  le chemin du menu en prose reste à côté, sous `ort`, quand il dit plus.
   const objektLesen = (f, p) => {
     const schirm = schirmFuer(f, p);
-    const l = { profil: p, schirm: schirm || glatt(f.schirm), anker: f.anker || f.ansicht || "objekt" };
+    const anker = f.anker || f.ansicht || "objekt";
+    const l = { profil: p, schirm: schirm || glatt(f.schirm), anker };
+    // 14.10.2026, K7 — LE RETRAIT DES « SANS ÉCRAN » SE FAIT PAR CITATION,
+    // PAS PAR NOM. Trois noms d'ancre ne sont montrés par AUCUN écran : le
+    // repli `objekt` de ce générateur (un mot du code, jamais un mot de
+    // l'écran) et les deux noms de fiche `material-mitarbeiter-entfernt` et
+    // `master-personalakte-trennen`. Mais le NOM ne tranche pas la citation :
+    // 37 des 265 citations de `objekt` tombent sur un écran RÉEL (Unterkunft
+    // 14, Wochenplan 8, Leistungsnachweise 8, Anträge 7) et s'y relisent —
+    // les retirer aveuglément retirerait 37 lectures vraies.
+    // Ce qui disqualifie une citation, c'est l'ÉCRAN, et par deux chemins :
+    //   ① la fiche ne nomme aucune adresse que l'app sache ouvrir
+    //      (schirmFuer rend null) — K7 : « aucune racine » ;
+    //   ② l'adresse s'ouvre, mais la prose de la fiche dit ELLE-MÊME qu'aucun
+    //      bouton, aucun écran, aucune interface n'atteint la porte — K7 :
+    //      « le Drehbuch le dit ».
+    // La phrase se lit sur l'ADRESSE RETENUE, jamais sur la prose entière :
+    // deux fiches dont l'écran est réel (`Anträge`, `Unterkunft`) portent
+    // « aucun bouton » ailleurs dans leur chemin, et l'élargissement retirait
+    // 14 lectures vraies — mesuré, puis retiré.
+    // ① et la mesure de K7 (« l'écran ne résout aucune racine de l'arbre de
+    // rendu ») ne sont pas la même phrase : l'une lit la fiche, l'autre lit
+    // l'app. Elles tombent d'accord sur les 189 citations concernées de ce
+    // lot — vérifié, pas supposé — et c'est K7 qui tranche en cas d'écart.
+    // Dans les deux cas le lecteur n'a rien à ouvrir ni rien à pointer : la
+    // lecture est RETIRÉE plutôt que posée sur un écran absent. Un vert qui
+    // se lit sur rien est un faux vert, et le thermomètre qui surestime est
+    // plus dangereux que le pessimiste : personne ne vérifie un vert.
+    // Mesuré contre docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-KONTROLLE-TABLE.json
+    // (K7, tête 12066134d8) : 243 citations retirées, 37 gardées, zéro
+    // désaccord sur les 280 du lot `kontrolle`. Le lot `v3` n'est pas écrit
+    // par ce fichier : les mêmes noms y restent « ancre à poser », intacts.
+    if (OHNE_SCHIRM_ANKER.has(anker) && (!schirm || SAGT_OHNE_SCHIRM.test(l.schirm))) {
+      bericht.ohneSchirmLesen.push({ profil: p, anker, schirm: l.schirm, grund: schirm ? "le Drehbuch le dit" : "aucune adresse dans la fiche" });
+      return null;
+    }
     if (schirm && glatt(f.schirm) && glatt(f.schirm) !== schirm) l.ort = glatt(f.schirm);
     return l;
   };
+  /** Les lecteurs d'objet d'un geste, le retrait des « sans écran » déjà fait. */
+  const objektLeser = (f, ...profile) => profile.map((p) => objektLesen(f, p)).filter(Boolean);
   const verlaufLeser = (p) => (sieht(p, "verlauf") ? p : "master");
   // `{xxx}` dans un motif n'est JAMAIS résolu ici : c'est un joker pour le
   // juge (motifPasst, scripts/v10/lauf4/banc/ergebnis.mjs:135-147, 12.10.2026
@@ -643,7 +694,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       vorher.push(ablage(eigenTag, ph, geste({
         tag: eigenTag, profil: a, k: ak, familie: "ohne-grund", t, tor: t.porte,
         eingabe: ohneGrund(f.eingabe), erwartet: refus(f.grund, `${t.porte}#MISSING REASON`),
-        lesen: [objektLesen(f, a)],
+        lesen: objektLeser(f, a),
         pruefungen: [pruefung(t, "MISSING REASON", { ergebnis: "refus", ...motifVon(f.grund, `${t.porte}#MISSING REASON`) })],
         text: `${NAMEN[a] || a} tente ${t.porte} sans motif : refus (${f.objekt})`,
         extra: { funktion: f.funktion },
@@ -654,7 +705,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     const im = [];
     im.push(pruefung(t, "GOOD ACTOR", { ergebnis: "ok" }));
     const werte = [];
-    const lesen = [objektLesen(f, a)];
+    const lesen = objektLeser(f, a);
     // Un contrôle vert s'essaie sur ce qu'il affirme ; ce que la lecture de la source en dit reste à côté (`gelesen`).
     if (K["DOUBLE CLICK"].stand === "gruen") {
       im.push(pruefung(t, "DOUBLE CLICK", { ergebnis: "ok", zaehlt: "une seule écriture", ...(f.doppel.ergebnis === "refus" ? { zweiterAufruf: { ergebnis: "refus", ...motifVon(f.doppel, `${t.porte}#DOUBLE CLICK`) } } : {}), gelesen: glatt(f.doppel.zaehlt) }));
@@ -754,7 +805,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       const wk = w === "mitarbeiter" ? (r.konto || (a === "mitarbeiter" ? andererMA(ak) : "p-vt2609-m01")) : undefined;
       ablage(eigenTag, ph, geste({
         tag: eigenTag, profil: w, k: wk, familie: "falscher-akteur", t, tor: t.porte, eingabe: mitAkteur(f.eingabe, a, w), erwartet: erw,
-        lesen: [objektLesen(f, w)], banc, ecran,
+        lesen: objektLeser(f, w), banc, ecran,
         pruefungen: [pruefung(t, "WRONG ACTOR", { ergebnis: "refus", motif: erw.motif, quelle: erw.quelle, sieht: sieht(w, f.ansicht), ...(r.art === "eigen" ? { garde: "eigen" } : { bereich: (bereichDer(f) || {}).bereich || null }) })],
         nach: [pass.id],
         text: `${NAMEN[w] || w} (sans le droit) tente ${t.porte} : refus${sieht(w, f.ansicht) ? ", l'action est visible et refusée" : ", l'action est absente de son écran"}`,
@@ -782,7 +833,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       ablage(eigenTag, ph, geste({
         tag: eigenTag, profil: zweiter, k: zweiter === "mitarbeiter" ? ak : undefined, familie: "veraltet", t, tor: t.porte,
         eingabe: { ...mitAkteur(c.zweite, a, zweiter), _zweitesOnglet: { gelesenVor: pass.id } }, erwartet: erw,
-        lesen: [objektLesen(f, a), objektLesen(f, zweiter)],
+        lesen: objektLeser(f, a, zweiter),
         pruefungen: [pruefung(t, "STALE VERSION/CAS", { ergebnis: erw.ergebnis, ...(c.ergebnis === "refus" ? motifVon(c, `${t.porte}#STALE`) : {}), kollision: { ...KOLLISION, motif: kMotif, ...(kClef ? { clefQuelle: kb.basis.quelle } : { lacune: kb.grund }) }, endzustand: glatt(c.endzustand) })],
         nach: [pass.id],
         text: `${NAMEN[zweiter] || zweiter}, second onglet ouvert avant le passage, écrit ${t.porte} depuis sa lecture périmée : collision, reprise sur l'état frais`,
@@ -821,7 +872,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
         tag: ftag, profil: p2, k: k2, familie: `ohne-${code.toLowerCase()}`, t, tor: tor2,
         eingabe: o.eingabe ? o.eingabe : (k === "MISSING REASON" ? ohneGrund(f.eingabe) : mitAkteur(f.eingabe, a, p2)),
         erwartet: erw,
-        lesen: [objektLesen(f, p2)],
+        lesen: objektLeser(f, p2),
         pruefungen: [pruefung(t, k, { ergebnis: erw.ergebnis, ...(o.ergebnis === "refus" ? motifVon(o, `${t.porte}#${k}`) : {}), erwartung: glatt(o.essai), ...(o.tor ? { ueber: o.tor } : {}) })],
         nach: ftag === basis && pass && PHASEN.indexOf(fph) >= PHASEN.indexOf(ph) ? [pass.id] : [],
         text: `${k} (${code}) de ${t.porte} : ${glatt(o.essai)}`,
@@ -833,7 +884,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       const ctag = max(eigenTag, TAGE.monatZu);
       ablage(ctag, "C", geste({
         tag: ctag, profil: a, k: ak, familie: "monat-zu", t, tor: t.porte, eingabe: f.monat.eingabe,
-        erwartet: refus(f.monat, `${t.porte}#CLOSED MONTH`), lesen: [objektLesen(f, a)],
+        erwartet: refus(f.monat, `${t.porte}#CLOSED MONTH`), lesen: objektLeser(f, a),
         pruefungen: [pruefung(t, "CLOSED MONTH", { ergebnis: "refus", ...motifVon(f.monat, `${t.porte}#CLOSED MONTH`) })],
         nach: ctag === eigenTag && PHASEN.indexOf("C") >= PHASEN.indexOf(ph) ? [pass.id] : [],
         text: `${NAMEN[a] || a} écrit ${t.porte} daté de novembre après la clôture : refus`,
@@ -850,7 +901,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       const rw = f.rueckweg;
       ablage(tag, "D", geste({
         tag, profil: a, k: ak, familie: "rueckweg", t, tor: rw.tor, eingabe: rw.eingabe,
-        erwartet: { ergebnis: "ok" }, lesen: [{ ...objektLesen(f, a), zustand: "l'état d'avant le passage" }],
+        erwartet: { ergebnis: "ok" }, lesen: objektLeser(f, a).map((l) => ({ ...l, zustand: "l'état d'avant le passage" })),
         pruefungen: [pruefung(t, "RÜCKWEG", { ergebnis: "ok", ueber: rw.tor })],
         nach: [pass.id],
         text: `${NAMEN[a] || a} défait ${t.porte} par ${rw.tor} : l'état d'avant revient`,
@@ -886,7 +937,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       const erw = motif ? { ergebnis: "refus", motif, quelle: eigen ? f.recht.quelle : WACHE_QUELLE } : refus(null, `${t.porte}#LIVE RIGHT REMOVED`);
       const g = ablage(tag, "B", geste({
         tag, profil: halter, k: halter === "mitarbeiter" ? f.konto : undefined, familie: "recht-entzogen", t, tor: t.porte,
-        eingabe: mitAkteur(f.eingabe, f.akteur, halter), erwartet: erw, lesen: [objektLesen(f, halter)],
+        eingabe: mitAkteur(f.eingabe, f.akteur, halter), erwartet: erw, lesen: objektLeser(f, halter),
         pruefungen: [pruefung(t, "LIVE RIGHT REMOVED", { ergebnis: "refus", motif: erw.motif, quelle: erw.quelle, halter, ...(eigen ? { garde: "eigen" } : { bereich: schluessel }) })],
         nach: entzug ? [entzug.id] : [passageId.get(t.porte)].filter((x) => x && tag === passTag.get(t.porte) && phase(t) === "A"),
         banc, ecran,

@@ -7268,13 +7268,7 @@
     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material",
-     "anker": "material-mitarbeiter-entfernt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "LIVE RIGHT REMOVED"
    ],
@@ -7690,13 +7684,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material",
-     "anker": "material-mitarbeiter-entfernt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -8308,13 +8296,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material",
-     "anker": "material-mitarbeiter-entfernt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "MISSING REASON"
    ],
@@ -8387,18 +8369,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material",
-     "anker": "material-mitarbeiter-entfernt"
-    },
-    {
-     "profil": "gf",
-     "schirm": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material",
-     "anker": "material-mitarbeiter-entfernt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -8476,13 +8447,7 @@
     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material",
-     "anker": "material-mitarbeiter-entfernt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
