@@ -9,14 +9,11 @@
 //  ternaire, un `abwesend` CONSTATÉ — une absence qualifiée, avec son motif —
 //  s'affiche en VERT sous le mot « Feierabend ».
 //
-//  POURQUOI CE BANC NE TOUCHE PAS ENCORE À App.jsx. `src/legacy/App.jsx` ne se
-//  prend qu'avec le JETON que la coordinatrice donne à UN SEUL lot à la fois,
-//  et D1 ne l'a pas. Ce banc couvre donc la MOITIÉ QUI SE CORRIGE DEHORS : la
-//  logique pure du jeton, dans `modules/zeitbefund/logic.js`, prête à être
-//  appelée. La clause qui épinglera le CÂBLAGE dans App.jsx — lue à la source,
-//  comme le fait le bloc ⑤ de M4 — arrivera avec le jeton, ROUGE d'abord, dans
-//  la même poussée que la ligne corrigée. D1 ne pousse pas un rouge qu'il n'a
-//  pas le droit de fermer.
+//  LE JETON App.jsx A ÉTÉ ACCORDÉ (14.10.2026). Le banc couvre donc les DEUX
+//  moitiés : la logique pure du jeton (`modules/zeitbefund/logic.js`, blocs ①
+//  à ⑥), posée d'abord parce qu'elle se corrige dehors, et le CÂBLAGE dans
+//  `src/legacy/App.jsx` (bloc ⑦), lu à la source comme le fait le bloc ⑤ de
+//  M4 — App.jsx ne monte pas dans un banc, et c'est dit.
 //
 //  CE QUE LE BANC EXIGE DE LA LOGIQUE PURE :
 //   ① aucun mot ne devient vert par défaut — le vert se mérite ;
@@ -31,7 +28,9 @@
 //   ⑤ la table couvre EXACTEMENT les deux listes, et pas un mot de plus :
 //      elle est DÉRIVÉE d'elles, et un quatrième état de trajet ajouté demain
 //      fera rougir ce banc au lieu de passer sans pastille ;
-//   ⑥ aucune chaîne neuve au dictionnaire, et aucune teinte inventée.
+//   ⑥ aucune chaîne neuve au dictionnaire, et aucune teinte inventée ;
+//   ⑦ et le jeton du Cockpit APPELLE cette logique au lieu d'en tenir une
+//      seconde en ligne : c'est le câblage, et c'est lui que le défaut portait.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -41,6 +40,7 @@ import { ANWESEN_JETON, anwesenJeton, praesenzMeta,
 import AUTO from "../../i18n.auto.js";
 
 const STYLES = readFileSync(new URL("../../styles.js", import.meta.url), "utf8");
+const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
 
 // ------------------------------------------------------------
 //  ① LE VERT SE MÉRITE
@@ -188,5 +188,62 @@ describe("⑥ Aucune teinte et aucune chaîne inventées", () => {
         expect(String(AUTO[l][mot] || "").length, l + " · " + mot).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑦ LE CÂBLAGE DU COCKPIT — LU À LA SOURCE
+//
+//  App.jsx fait plus de 20 000 lignes et ne monte pas dans un banc : ce bloc
+//  LIT le fichier, comme le bloc ⑤ du banc de constat de M4. L'extrait est
+//  borné au jeton EXACTEMENT — le jeton « kritisch » qui suit porte un
+//  `wchip red` qui n'a rien à voir avec la présence, et un extrait trop large
+//  ferait dire au banc le contraire du vrai.
+// ------------------------------------------------------------
+describe("⑦ Le jeton du Cockpit appelle la logique au lieu de la refaire", () => {
+  // L'extrait se calcule DANS chaque clause, pas à la collecte : une
+  // recherche qui échoue au corps du `describe` ferait tomber le fichier
+  // entier avec « no tests », et les quinze autres clauses ne diraient plus
+  // rien. Un banc doit nommer ce qui manque, pas se taire.
+  const bloc = () => {
+    const i = APP.indexOf("{(()=>{const j=anwesenJeton(");
+    expect(i, "le bloc du jeton de présence, câblé sur `anwesenJeton`").toBeGreaterThan(0);
+    const j = APP.indexOf("})()}", i);
+    expect(j).toBeGreaterThan(i);
+    return APP.slice(i, j + 5);
+  };
+
+  it("`anwesenJeton` est importée du module, pas recopiée dans le fichier", () => {
+    expect(APP).toMatch(/import \{[^}]*anwesenJeton[^}]*\} from "\.\.\/modules\/zeitbefund\/logic\.js"/s);
+  });
+
+  it("il lit `state:anwesen` par la clé de l'Einsatz, comme l'adapter", () => {
+    expect(bloc()).toContain("anwesenJeton((anwesen||{})[e.id])");
+  });
+
+  it("LA TEINTE VIENT DE L'ÉTAT : plus un seul `wchip green` en dur", () => {
+    expect(bloc()).toMatch(/className=\{"wchip "\+j\.chip\}/);
+    // AVANT LA CORRECTION, cette clause mesurait l'inverse : le bloc portait
+    // `return<span className="wchip green">{tt(l)}</span>` — un vert SANS
+    // CONDITION sur l'état.
+    expect(bloc(), "aucune teinte en dur dans le jeton").not.toMatch(/wchip (green|red|slate|amber|gold|blue)/);
+  });
+
+  it("LE MOT VIENT DE L'ÉTAT : plus de ternaire qui nomme « Feierabend » par défaut", () => {
+    expect(bloc()).toContain("{tt(j.wort)}");
+    // Le ternaire d'hier, dont la dernière branche attrapait tout.
+    expect(bloc()).not.toContain('"🏁 Feierabend"');
+    expect(bloc()).not.toMatch(/a\.st===/);
+  });
+
+  it("une case muette ne montre toujours RIEN — le garde-fou d'hier est gardé", () => {
+    expect(bloc()).toContain("if(!j)return null;");
+  });
+
+  it("et la logique appelée est bien celle que les blocs ① à ⑥ mesurent", () => {
+    // Le câblage ne vaut que si les deux bouts sont le même : la fonction que
+    // le bloc nomme est celle que ce banc a jouée, pas une homonyme.
+    expect(typeof anwesenJeton).toBe("function");
+    expect(anwesenJeton({ st: "abwesend" })).toEqual({ wort: "abwesend", chip: "red" });
   });
 });

@@ -219,7 +219,19 @@ export function praesenzVergleich(week, { ist = {}, anwesen = {},
     // écran a toujours rendu `null` dans ce cas, et il continue : sa bilan
     // compte les `"abwesend"`, et un « offen » compté comme statut aurait
     // fabriqué une absence que personne n'a constatée.
-    const anwSt = p && p.status !== "offen" ? p.status : null;
+    //
+    //  14.10.2026 · LAUF 4 · D1 — ET L'ÉTAT DE TRAJET REVIENT PAR SA PORTE.
+    //  `state:anwesen` porte deux faits dans une seule case, et l'adaptateur
+    //  les sépare désormais : un « unterwegs » recopié dans
+    //  `praesenz.status` faisait passer la journée pour renseignée devant la
+    //  clôture du mois. Cet écran-ci, lui, veut VRAIMENT les deux : son champ
+    //  `anwesend` a toujours rendu ce que la case portait, sauf le silence, et
+    //  son bilan compte les `"abwesend"`. Il relit donc la branche `fahrt`
+    //  quand la présence se tait — son contrat ne change pas d'un iota, et
+    //  c'est la séparation qui le lui aurait pris en silence.
+    const f = karte.fahrtFuer(eZb);
+    const anwSt = (p && p.status !== "offen" ? p.status : null)
+      || (f && clean(f.status)) || null;
     const zbIst = karte.istFuer(eZb);
     // `abgleich` est le `st` du magasin sous son nom de Zeitbefund
     // (adapter.js ④). L'écran garde `st` : c'est ce que son composant lit, et

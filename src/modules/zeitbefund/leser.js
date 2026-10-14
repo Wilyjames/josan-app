@@ -167,6 +167,24 @@ export function befundKarte({ anwesen = null, ist = null, durchfuehrung = null,
     return { ...zb.praesenz, gemessen: magazine.anwesen };
   }
 
+  /** L'ÉTAT DE TRAJET DU TÉLÉPHONE — `null` quand la case n'en porte pas.
+   *  14.10.2026 · LAUF 4 · D1.
+   *
+   *  POURQUOI IL A SA PORTE. `state:anwesen` porte DEUX faits dans une seule
+   *  case : la présence constatée et l'état de déplacement du téléphone
+   *  (`FAHRT_STATUS`). L'adaptateur les sépare depuis la correction du constat
+   *  ④ — un « unterwegs » recopié dans `praesenz.status` faisait passer la
+   *  journée pour renseignée devant la clôture du mois. Mais un écran qui
+   *  voulait VRAIMENT l'état de trajet le lisait, lui, dans `praesenz` : sans
+   *  cette porte, séparer les deux faits le lui aurait pris en silence.
+   *  `gemessen` suit la même règle que la présence : sans le magasin, `null`
+   *  veut dire « je n'ai pas regardé ». */
+  function fahrtFuer(e) {
+    const zb = fuerEinsatz(e);
+    if (!zb || !zb.fahrt) return null;
+    return { ...zb.fahrt, gemessen: magazine.anwesen };
+  }
+
   /** Le constat de Durchführung — même règle que la présence. */
   function durchfuehrungFuer(e) {
     const zb = fuerEinsatz(e);
@@ -214,7 +232,7 @@ export function befundKarte({ anwesen = null, ist = null, durchfuehrung = null,
     return statusWirkung(zb.plan ? zb.plan.status : "");
   }
 
-  return { fuerEinsatz, istFuer, praesenzFuer, durchfuehrungFuer,
+  return { fuerEinsatz, istFuer, praesenzFuer, fahrtFuer, durchfuehrungFuer,
     abwesenheitFuer, abwesenheitAmTag, wirkungFuer, magazine };
 }
 
