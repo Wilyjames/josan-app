@@ -319,7 +319,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/modules/unterkunft/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -353,9 +354,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/unterkunft/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "dernier écrit gagne : la seconde relit la décision fraîche et remplace le rueckblick par le sien (nicht wieder, 560 €) ; les deux lignes restent au Verlauf avec leur vorher chaîné"
     }
@@ -701,8 +703,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:verwaltung",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/verwaltung/repository.js:1024"
      },
      {
       "was": "état final",
@@ -736,9 +739,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:verwaltung",
+      "clefQuelle": "src/modules/verwaltung/repository.js:1024"
      },
      "endzustand": "les documents de m15 sont archivés une seule fois ; la seconde, rejouée sur l'état frais, ne trouve plus de pièce vivante (archiviert 0), aucune seconde ligne dokument_archiviert"
     }
@@ -7245,7 +7249,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „{Rolle}“",
+    "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
@@ -7266,7 +7270,7 @@
      "grund": "V1",
      "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „{Rolle}“",
+     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
      "erwartung": "V1 : la porte ne juge pas le droit, retirer le droit `material` ne change rien ici ; le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt : après avoir retiré le droit `verwaltung` au profil Verwaltung, la cascade est refusée avant le Material",
      "ueber": "verwaltungRepository.mitarbeiterEntfernt"
@@ -7323,7 +7327,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „{Rolle}“",
+    "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
@@ -7345,7 +7349,7 @@
      "grund": "V1",
      "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „{Rolle}“",
+     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
      "erwartung": "V1 : la porte ne juge pas le droit ; retirer le droit « Personalakte & Verwaltung » au profil verwaltung ne change rien ici, le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt (Keine Berechtigung ...)",
      "ueber": "verwaltungRepository.mitarbeiterEntfernt"
@@ -7754,7 +7758,9 @@
      "stand": "gruen",
      "zeile": "src/modules/unterkunft/repository.js:56",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus"
+     "ergebnis": "refus",
+     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+     "quelle": null
     }
    ],
    "deckt": [
@@ -7870,8 +7876,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:fuhrpark",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/fuhrpark/repository.js:893"
      },
      {
       "was": "état final",
@@ -7905,9 +7912,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:fuhrpark",
+      "clefQuelle": "src/modules/fuhrpark/repository.js:893"
      },
      "endzustand": "les périodes de m15 sont closes une seule fois, ses véhicules sont libres ; la seconde écriture, rejouée sur l'état frais, ne trouve plus rien et rend { perioden: 0, fahrzeuge: 0 }"
     }
@@ -7966,7 +7974,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „{Rolle}“",
+    "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
@@ -7988,7 +7996,7 @@
      "grund": "W0",
      "bedeutung": "Kaskade: dieses Tor wird von einem anderen Tor gerufen, das das Recht bereits geprüft hat — der Ruf ist geprüft, nicht behauptet",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „{Rolle}“",
+     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
      "erwartung": "W0 : la porte appelante verwaltungRepository.mitarbeiterEntfernt refuse un profil réel sans le droit verwaltung (le Fuhrpark) avant toute écriture ; relire : le véhicule de m15 est resté chez lui",
      "ueber": "verwaltungRepository.mitarbeiterEntfernt"
@@ -8196,7 +8204,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -8232,9 +8241,10 @@
      "motif": "Diese Nichtkonformität steht nicht im Register.",
      "quelle": "src/lib/audit/nichtkonformitaeten.js:95",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "le dossier n'est rouvert qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve abschluss déjà null et refuse"
     }
@@ -8351,8 +8361,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:material",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/material/repository.js:2219"
      },
      {
       "was": "état final",
@@ -8384,9 +8395,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:material",
+      "clefQuelle": "src/modules/material/repository.js:2219"
      },
      "endzustand": "les positions des deux hommes sont marquées austrittOffen, une cloche par homme (ids mat-austritt:m15 et mat-austritt:m05) ; la seconde écriture, rejouée sur l'état frais, marque les positions du second sans toucher à celles du premier"
     }
@@ -8445,7 +8457,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „{Rolle}“",
+    "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
@@ -8466,7 +8478,7 @@
      "grund": "W0",
      "bedeutung": "Kaskade: dieses Tor wird von einem anderen Tor gerufen, das das Recht bereits geprüft hat — der Ruf ist geprüft, nicht behauptet",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „{Rolle}“",
+     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
      "erwartung": "W0 : la porte n'est jamais appelée seule ; le départ est décidé par verwaltungRepository.mitarbeiterEntfernt (domaine verwaltung : master, gf, verwaltung), qui refuse l'Einsatzleitung avant d'atteindre le Material et laisse les positions de M15 non marquées",
      "ueber": "verwaltungRepository.mitarbeiterEntfernt"
@@ -8522,8 +8534,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:unterkunft",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/unterkunft/repository.js:695"
      },
      {
       "was": "état final",
@@ -8557,9 +8570,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:unterkunft",
+      "clefQuelle": "src/modules/unterkunft/repository.js:695"
      },
      "endzustand": "les Belegungen de m15 sont closes une seule fois au 2026-12-07 ; la seconde, rejouée sur l'état frais, ne trouve plus rien d'ouvert et n'écrit rien"
     }
@@ -8619,7 +8633,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „{Rolle}“",
+    "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
@@ -8641,7 +8655,7 @@
      "grund": "W0",
      "bedeutung": "Kaskade: dieses Tor wird von einem anderen Tor gerufen, das das Recht bereits geprüft hat — der Ruf ist geprüft, nicht behauptet",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „{Rolle}“",
+     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
      "erwartung": "W0 : le mauvais acteur est refusé par la porte appelante : Marek Wolf (einsatzleiter, qui écrit l'Unterkunft mais pas le domaine verwaltung) lance verwaltungRepository.mitarbeiterEntfernt pour m15 et se fait refuser, rien n'est fermé côté Unterkunft",
      "ueber": "verwaltungRepository.mitarbeiterEntfernt"

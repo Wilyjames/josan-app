@@ -93,10 +93,17 @@ function resoudre(von, quelle) {
  *  connu vrai du banc rejoue un texte d'une autre tête que celle du
  *  disque) ; `fichier` reste le chemin réel, pour que les imports relatifs
  *  se résolvent comme ils le feraient vraiment. */
-export async function importsCasses(fichier, { texte = readFileSync(fichier, "utf8") } = {}) {
+// `resoudreVers` (14.10.2026, à la pose du train 62) : rejouer une PAIRE
+// historique — le texte d'un commit contre le module de CE MÊME commit —
+// au lieu du texte d'hier contre le module vivant. Sans elle, le cas connu
+// vrai d'ab3ce97d6 cessait de mordre le jour où un rendu (K4) remettait au
+// générateur les deux noms qu'il lui manquait : la garde n'avait pas
+// faibli, c'est son témoin qui mesurait le présent. Le module désigné est
+// toujours RÉELLEMENT importé ; seule l'adresse change.
+export async function importsCasses(fichier, { texte = readFileSync(fichier, "utf8"), resoudreVers = null } = {}) {
   const casses = [];
   for (const { name, quelle } of importsNommes(texte)) {
-    const cible = resoudre(fichier, quelle);
+    const cible = (resoudreVers && resoudreVers(quelle)) || resoudre(fichier, quelle);
     if (!cible) continue;
     let mod;
     try { mod = await import(pathToFileURL(cible).href); }

@@ -23,7 +23,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „{Rolle}“",
+    "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
@@ -44,7 +44,7 @@
      "grund": "V1",
      "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „{Rolle}“",
+     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
      "erwartung": "V1 : la porte ne juge pas le droit ; on retire à verwaltung le droit « Personalakte & Verwaltung » dans la Rechte-Matrix, puis Petra Sommer tente l'Austritt : le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt, la cascade ne change pas",
      "ueber": "verwaltungRepository.mitarbeiterEntfernt"
@@ -83,7 +83,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „{Rolle}“",
+    "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
@@ -104,7 +104,7 @@
      "grund": "V1",
      "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „{Rolle}“",
+     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
      "erwartung": "V1 : la porte ne juge pas le droit ; on retire à verwaltung le droit « Personalakte & Verwaltung » dans la Rechte-Matrix, puis Petra Sommer tente l'Austritt : le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt, la cascade ne change pas",
      "ueber": "verwaltungRepository.mitarbeiterEntfernt"
@@ -260,7 +260,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
       "was": "état final",
@@ -292,9 +293,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      "endzustand": "les deux personnes sont retirées de leurs trajets : la seconde écriture relit la liste fraîche avant de couper son lien, rien n'est perdu"
     }
@@ -335,7 +337,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „{Rolle}“",
+    "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
@@ -356,7 +358,7 @@
      "grund": "W0",
      "bedeutung": "Kaskade: dieses Tor wird von einem anderen Tor gerufen, das das Recht bereits geprüft hat — der Ruf ist geprüft, nicht behauptet",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „{Rolle}“",
+     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
      "erwartung": "W0 : un profil réel sans le droit du domaine « Personalakte & Verwaltung » (einsatzleiter, qui écrit pourtant dans fahrgemeinschaft) tente l'Austritt par l'appelante : refusé par verwaltungRepository.mitarbeiterEntfernt avant toute cascade ; relire : les Fahrgemeinschaften de la personne sont intactes",
      "ueber": "verwaltungRepository.mitarbeiterEntfernt"
@@ -403,7 +405,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
       "was": "état final",
@@ -435,9 +438,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      "endzustand": "les deux personnes sont retirées de leurs Fahrten : la seconde écriture relit la liste fraîche avant de couper son lien, rien n'est perdu"
     }
@@ -478,7 +482,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „{Rolle}“",
+    "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
@@ -499,7 +503,7 @@
      "grund": "W0",
      "bedeutung": "Kaskade: dieses Tor wird von einem anderen Tor gerufen, das das Recht bereits geprüft hat — der Ruf ist geprüft, nicht behauptet",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „{Rolle}“",
+     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
      "erwartung": "W0 : un profil réel sans le droit du domaine « Personalakte & Verwaltung » (einsatzleiter, qui écrit pourtant dans fahrgemeinschaft) tente l'Austritt par l'appelante : refusé par verwaltungRepository.mitarbeiterEntfernt avant toute cascade ; relire : les Fahrten de la personne sont intactes",
      "ueber": "verwaltungRepository.mitarbeiterEntfernt"

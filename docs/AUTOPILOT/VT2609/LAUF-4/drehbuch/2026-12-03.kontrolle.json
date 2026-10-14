@@ -296,8 +296,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:monatsabschluss",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/abschluss/repository.js:237"
      },
      {
       "was": "état final",
@@ -333,9 +334,10 @@
      "motif": "Monat ist bereits geschlossen",
      "quelle": "src/modules/abschluss/repository.js:204",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:monatsabschluss",
+      "clefQuelle": "src/modules/abschluss/repository.js:237"
      },
      "endzustand": "novembre est clos une seule fois, par la première écriture (Sabine Krug, non forcé) ; la seconde, rejouée sur l'état frais après la collision, voit le mois déjà clos"
     }
@@ -635,7 +637,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -669,9 +672,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "les deux questions (E01 du premier onglet à Camille Perrin, E02 du second à Oliver Grant) survivent toutes les deux après le rejeu sur l'état frais, la porte accumule, elle ne refuse ni ne fusionne"
     }
@@ -989,7 +993,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -1023,9 +1028,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "le second onglet remplace l'analyse du premier sans refus (une seule ursache à la fois) et fait retomber vollstaendig à false (une seule ligne, moins de cinq warum)"
     }
@@ -1321,8 +1327,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:lohnkonditionen",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/lohn/repository.js:815"
      },
      {
       "was": "état final",
@@ -1356,9 +1363,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:lohnkonditionen",
+      "clefQuelle": "src/modules/lohn/repository.js:815"
      },
      "endzustand": "les deux versions (m03 à 48,00 et m08 à 44,40) sont là : la porte relit la liste fraîche avant d'écrire, rien de perdu"
     }
@@ -1774,7 +1782,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -1808,9 +1817,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "les deux onglets posent chacun leur décompte ; après la collision et la reprise sur l'état frais, LES DEUX versions survivent dans korrekturen (append-only), c'est la DERNIÈRE rejouée (version la plus haute) qui commande la paie"
     }
@@ -5523,7 +5533,9 @@
      "stand": "gruen",
      "zeile": "src/modules/durchfuehrung/repository.js:515",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus"
+     "ergebnis": "refus",
+     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+     "quelle": null
     }
    ],
    "deckt": [
@@ -5671,7 +5683,9 @@
      "stand": "gruen",
      "zeile": "src/modules/fahrgemeinschaft/repository.js:1309",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus"
+     "ergebnis": "refus",
+     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+     "quelle": null
     }
    ],
    "deckt": [
@@ -6344,7 +6358,9 @@
      "stand": "gruen",
      "zeile": "src/modules/fahrgemeinschaft/repository.js:661",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus"
+     "ergebnis": "refus",
+     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+     "quelle": null
     }
    ],
    "deckt": [
@@ -7612,7 +7628,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Der Monat {monat} ist geschlossen.",
+    "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
     "quelle": "src/modules/ln/managementRepository.js:174"
    },
    "lesen": [
@@ -7634,7 +7650,7 @@
      "zeile": "src/modules/ln/managementRepository.js:173",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Der Monat {monat} ist geschlossen.",
+     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
      "quelle": "src/modules/ln/managementRepository.js:174"
     }
    ],
@@ -7690,7 +7706,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Der Monat {monat} ist geschlossen.",
+    "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
     "quelle": "src/modules/ln/managementRepository.js:174"
    },
    "lesen": [
@@ -7712,7 +7728,7 @@
      "zeile": "src/modules/ln/managementRepository.js:173",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Der Monat {monat} ist geschlossen.",
+     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
      "quelle": "src/modules/ln/managementRepository.js:174"
     }
    ],
@@ -8402,7 +8418,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Der Monat {monat} ist geschlossen.",
+    "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
     "quelle": "src/modules/lohn/repository.js:441"
    },
    "lesen": [
@@ -8424,7 +8440,7 @@
      "zeile": "src/modules/lohn/repository.js:556",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Der Monat {monat} ist geschlossen.",
+     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
      "quelle": "src/modules/lohn/repository.js:441"
     }
    ],
@@ -8476,7 +8492,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Der Monat {monat} ist geschlossen.",
+    "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
     "quelle": "src/modules/lohn/repository.js:441"
    },
    "lesen": [
@@ -8498,7 +8514,7 @@
      "zeile": "src/modules/lohn/repository.js:429",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Der Monat {monat} ist geschlossen.",
+     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
      "quelle": "src/modules/lohn/repository.js:441"
     }
    ],
@@ -8548,7 +8564,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Der Monat {monat} ist geschlossen.",
+    "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
     "quelle": "src/modules/lohn/repository.js:441"
    },
    "lesen": [
@@ -8570,7 +8586,7 @@
      "zeile": "src/modules/lohn/repository.js:439",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Der Monat {monat} ist geschlossen.",
+     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
      "quelle": "src/modules/lohn/repository.js:441"
     }
    ],
@@ -8731,7 +8747,10 @@
     "spielbar": false,
     "motif": "aucun écran : cascade de Durchführung › « Nicht durchgeführt » (durchfuehrungRepository.setzen, l.403)"
    },
-   "text": "CLOSED MONTH (M3) de notationRepository.bewertungEinmalig : M3 : après la clôture de novembre (03.12), la Lohnbuchhaltung tente le constat « nicht durchgeführt » daté du 26.11 par la porte appelante : durchfuehrungRepository.setzen le refuse (korrekturKontext) et aucun -5 n'est écrit"
+   "text": "CLOSED MONTH (M3) de notationRepository.bewertungEinmalig : M3 : après la clôture de novembre (03.12), la Lohnbuchhaltung tente le constat « nicht durchgeführt » daté du 26.11 par la porte appelante : durchfuehrungRepository.setzen le refuse (korrekturKontext) et aucun -5 n'est écrit",
+   "rezept": {
+    "familie": "durchfuehrung-setzen-nicht-durchgefuehrt"
+   }
   },
   {
    "id": "2026-12-03|mitarbeiter|ohne-m3|notationRepository.puenktlichkeitBuchen#kontrolle",
@@ -9040,7 +9059,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt",
+    "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
     "quelle": "src/modules/statistik/repository.js:132"
    },
    "lesen": [
@@ -9062,7 +9081,7 @@
      "zeile": "src/modules/statistik/repository.js:532",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt",
+     "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
      "quelle": "src/modules/statistik/repository.js:132"
     }
    ],
@@ -9110,7 +9129,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt",
+    "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
     "quelle": "src/modules/statistik/repository.js:132"
    },
    "lesen": [
@@ -9132,7 +9151,7 @@
      "zeile": "src/modules/statistik/repository.js:186",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt",
+     "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
      "quelle": "src/modules/statistik/repository.js:132"
     }
    ],
@@ -9181,7 +9200,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt",
+    "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
     "quelle": "src/modules/statistik/repository.js:132"
    },
    "lesen": [
@@ -9203,7 +9222,7 @@
      "zeile": "src/modules/statistik/repository.js:452",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt",
+     "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
      "quelle": "src/modules/statistik/repository.js:132"
     }
    ],
@@ -9257,7 +9276,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt",
+    "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
     "quelle": "src/modules/statistik/repository.js:132"
    },
    "lesen": [
@@ -9279,7 +9298,7 @@
      "zeile": "src/modules/statistik/repository.js:400",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt",
+     "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
      "quelle": "src/modules/statistik/repository.js:132"
     }
    ],
@@ -9328,7 +9347,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt",
+    "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
     "quelle": "src/modules/statistik/repository.js:132"
    },
    "lesen": [
@@ -9350,7 +9369,7 @@
      "zeile": "src/modules/statistik/repository.js:257",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt",
+     "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
      "quelle": "src/modules/statistik/repository.js:132"
     }
    ],
@@ -9564,7 +9583,9 @@
      "stand": "gruen",
      "zeile": "src/modules/unterkunft/repository.js:56",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus"
+     "ergebnis": "refus",
+     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+     "quelle": null
     }
    ],
    "deckt": [
@@ -12414,7 +12435,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Der Monat {monat} ist geschlossen.",
+    "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
     "quelle": "src/modules/ln/managementRepository.js:174"
    },
    "lesen": [
@@ -12436,7 +12457,7 @@
      "zeile": "src/modules/ln/managementRepository.js:173",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Der Monat {monat} ist geschlossen.",
+     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
      "quelle": "src/modules/ln/managementRepository.js:174"
     }
    ],
@@ -12497,7 +12518,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Der Monat {monat} ist geschlossen.",
+    "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
     "quelle": "src/modules/ln/managementRepository.js:174"
    },
    "lesen": [
@@ -12519,7 +12540,7 @@
      "zeile": "src/modules/ln/managementRepository.js:173",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Der Monat {monat} ist geschlossen.",
+     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
      "quelle": "src/modules/ln/managementRepository.js:174"
     }
    ],
@@ -12569,7 +12590,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Der Monat {monat} ist geschlossen.",
+    "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
     "quelle": "src/modules/ln/managementRepository.js:174"
    },
    "lesen": [
@@ -12591,7 +12612,7 @@
      "zeile": "src/modules/ln/managementRepository.js:173",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Der Monat {monat} ist geschlossen.",
+     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
      "quelle": "src/modules/ln/managementRepository.js:174"
     }
    ],
@@ -12652,7 +12673,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Der Monat {monat} ist geschlossen.",
+    "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
     "quelle": "src/modules/ln/managementRepository.js:174"
    },
    "lesen": [
@@ -12674,7 +12695,7 @@
      "zeile": "src/modules/ln/managementRepository.js:173",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Der Monat {monat} ist geschlossen.",
+     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
      "quelle": "src/modules/ln/managementRepository.js:174"
     }
    ],
@@ -13062,7 +13083,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Der Monat {monat} ist geschlossen.",
+    "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
     "quelle": "src/modules/lohn/klaerung.js:458"
    },
    "lesen": [
@@ -13084,7 +13105,7 @@
      "zeile": "src/modules/lohn/klaerung.js:457",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Der Monat {monat} ist geschlossen.",
+     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
      "quelle": "src/modules/lohn/klaerung.js:458"
     }
    ],
@@ -13130,7 +13151,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Der Monat {monat} ist geschlossen.",
+    "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
     "quelle": "src/modules/lohn/klaerung.js:458"
    },
    "lesen": [
@@ -13152,7 +13173,7 @@
      "zeile": "src/modules/lohn/klaerung.js:457",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Der Monat {monat} ist geschlossen.",
+     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
      "quelle": "src/modules/lohn/klaerung.js:458"
     }
    ],
@@ -13199,7 +13220,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Der Monat {monat} ist geschlossen.",
+    "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
     "quelle": "src/modules/lohn/repository.js:441"
    },
    "lesen": [
@@ -13221,7 +13242,7 @@
      "zeile": "src/modules/lohn/repository.js:439",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Der Monat {monat} ist geschlossen.",
+     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
      "quelle": "src/modules/lohn/repository.js:441"
     }
    ],
@@ -13268,7 +13289,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Der Monat {monat} ist geschlossen.",
+    "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
     "quelle": "src/modules/lohn/repository.js:441"
    },
    "lesen": [
@@ -13290,7 +13311,7 @@
      "zeile": "src/modules/lohn/repository.js:429",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Der Monat {monat} ist geschlossen.",
+     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
      "quelle": "src/modules/lohn/repository.js:441"
     }
    ],
@@ -13580,7 +13601,10 @@
     "spielbar": false,
     "motif": "aucun écran : cascade de Durchführung › « Feststellung zurücknehmen » (durchfuehrungRepository.setzen, l.470)"
    },
-   "text": "CLOSED MONTH (M3) de notationRepository.bewertungZuruecknehmen : M3 : après la clôture de novembre (03.12), l'Einsatzleitung tente par la porte appelante de retirer le constat du 26.11 sans motif : durchfuehrungRepository.setzen le refuse (korrekturKontext) et le -5 reste"
+   "text": "CLOSED MONTH (M3) de notationRepository.bewertungZuruecknehmen : M3 : après la clôture de novembre (03.12), l'Einsatzleitung tente par la porte appelante de retirer le constat du 26.11 sans motif : durchfuehrungRepository.setzen le refuse (korrekturKontext) et le -5 reste",
+   "rezept": {
+    "familie": "durchfuehrung-setzen-zuruecknehmen"
+   }
   },
   {
    "id": "2026-12-03|einsatzleiter|ohne-m3|notationRepository.puenktlichkeitStornieren#kontrolle",
@@ -13834,7 +13858,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt",
+    "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
     "quelle": "src/modules/statistik/repository.js:132"
    },
    "lesen": [
@@ -13856,7 +13880,7 @@
      "zeile": "src/modules/statistik/repository.js:630",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt",
+     "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
      "quelle": "src/modules/statistik/repository.js:132"
     }
    ],
@@ -13903,7 +13927,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt",
+    "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
     "quelle": "src/modules/statistik/repository.js:132"
    },
    "lesen": [
@@ -13925,7 +13949,7 @@
      "zeile": "src/modules/statistik/repository.js:229",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt",
+     "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
      "quelle": "src/modules/statistik/repository.js:132"
     }
    ],
@@ -13976,7 +14000,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt",
+    "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
     "quelle": "src/modules/statistik/repository.js:132"
    },
    "lesen": [
@@ -13998,7 +14022,7 @@
      "zeile": "src/modules/statistik/repository.js:499",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt",
+     "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
      "quelle": "src/modules/statistik/repository.js:132"
     }
    ],
@@ -14052,7 +14076,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt",
+    "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
     "quelle": "src/modules/statistik/repository.js:132"
    },
    "lesen": [
@@ -14074,7 +14098,7 @@
      "zeile": "src/modules/statistik/repository.js:320",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt",
+     "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
      "quelle": "src/modules/statistik/repository.js:132"
     }
    ],
@@ -15697,7 +15721,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Der Monat {monat} ist geschlossen.",
+    "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
     "quelle": "src/modules/lohn/klaerung.js:458"
    },
    "lesen": [
@@ -15719,7 +15743,7 @@
      "zeile": "src/modules/lohn/klaerung.js:457",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Der Monat {monat} ist geschlossen.",
+     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
      "quelle": "src/modules/lohn/klaerung.js:458"
     }
    ],
@@ -15834,7 +15858,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt",
+    "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
     "quelle": "src/modules/statistik/repository.js:132"
    },
    "lesen": [
@@ -15856,7 +15880,7 @@
      "zeile": "src/modules/statistik/repository.js:673",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
-     "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt",
+     "motif": "Monat {monat} ist abgeschlossen — dieser Betrag ist bezahlt{} und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
      "quelle": "src/modules/statistik/repository.js:132"
     }
    ],
@@ -16578,8 +16602,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:monatsabschluss",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/abschluss/repository.js:361"
      },
      {
       "was": "état final",
@@ -16615,9 +16640,10 @@
      "motif": "Monat ist nicht geschlossen",
      "quelle": "src/modules/abschluss/repository.js:307",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:monatsabschluss",
+      "clefQuelle": "src/modules/abschluss/repository.js:361"
      },
      "endzustand": "le mois est rouvert une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit le mois déjà ouvert"
     }
@@ -17323,8 +17349,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:lohnkonditionen",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/lohn/repository.js:860"
      },
      {
       "was": "état final",
@@ -17360,9 +17387,10 @@
      "motif": "Diese Kondition ist bereits zurückgenommen",
      "quelle": "src/modules/lohn/repository.js:849",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:lohnkonditionen",
+      "clefQuelle": "src/modules/lohn/repository.js:860"
      },
      "endzustand": "la version est reprise une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit la version déjà reprise"
     }

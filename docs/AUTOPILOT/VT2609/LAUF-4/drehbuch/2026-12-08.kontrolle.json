@@ -332,8 +332,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:lehren",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/erfahrung/repository.js:180"
      },
      {
       "was": "état final",
@@ -369,9 +370,10 @@
      "motif": "Diese Lehre ist schon geschlossen.",
      "quelle": "src/lib/erfahrung/lehren.js:101",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:lehren",
+      "clefQuelle": "src/lib/erfahrung/repository.js:180"
      },
      "endzustand": "la leçon porte un seul événement geschlossen, celui du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la leçon déjà close et refuse"
     }
@@ -687,8 +689,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:lehren",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/erfahrung/repository.js:154"
      },
      {
       "was": "état final",
@@ -722,9 +725,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:lehren",
+      "clefQuelle": "src/lib/erfahrung/repository.js:154"
      },
      "endzustand": "state:lehren porte les deux leçons, celle du premier onglet et celle du second : la porte relit la liste fraîche à la reprise et y ajoute sa leçon, rien n'est perdu"
     }
@@ -994,13 +998,14 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Kollision: {k}",
+    "motif": "Kollision: state:aufgabenerinnerung",
     "quelle": "src/supabase.js:314",
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:aufgabenerinnerung",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/todo/repository.js:117"
      },
      {
       "was": "état final",
@@ -1031,12 +1036,13 @@
      "zeile": "src/modules/todo/repository.js:117",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
-     "motif": "Kollision: {k}",
+     "motif": "Kollision: state:aufgabenerinnerung",
      "quelle": "src/supabase.js:314",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:aufgabenerinnerung",
+      "clefQuelle": "src/modules/todo/repository.js:117"
      },
      "endzustand": "le registre porte l'écriture de la première porte ; la seconde est refusée par le serveur et NON rejouée, parce que todoRepository n'est pas sérialisé (aucun seriellesRepository, repository.js:40) : l'erreur Kollision remonte à l'appelant"
     }
@@ -4161,8 +4167,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:lehren",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/erfahrung/repository.js:204"
      },
      {
       "was": "état final",
@@ -4198,9 +4205,10 @@
      "motif": "Diese Lehre ist nicht geschlossen — es gibt nichts wieder zu öffnen.",
      "quelle": "src/lib/erfahrung/lehren.js:102",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:lehren",
+      "clefQuelle": "src/lib/erfahrung/repository.js:204"
      },
      "endzustand": "la leçon porte un seul événement wiedergeoeffnet, celui du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la leçon déjà active et refuse"
     }
@@ -4555,13 +4563,14 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Kollision: {k}",
+    "motif": "Kollision: state:aufgabenerinnerung",
     "quelle": "src/supabase.js:314",
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:aufgabenerinnerung",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/todo/repository.js:147"
      },
      {
       "was": "état final",
@@ -4592,12 +4601,13 @@
      "zeile": "src/modules/todo/repository.js:147",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
-     "motif": "Kollision: {k}",
+     "motif": "Kollision: state:aufgabenerinnerung",
      "quelle": "src/supabase.js:314",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:aufgabenerinnerung",
+      "clefQuelle": "src/modules/todo/repository.js:147"
      },
      "endzustand": "le registre porte le seul retrait de la première porte ; la seconde est refusée par le serveur et NON rejouée, parce que todoRepository n'est pas sérialisé (aucun seriellesRepository, repository.js:40) : l'erreur Kollision remonte à l'appelant"
     }
