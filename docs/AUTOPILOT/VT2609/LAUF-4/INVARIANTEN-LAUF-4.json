@@ -287,7 +287,7 @@
         {
           "tor": "planungRepository.writeWeek",
           "datei": "src/data/repositories/planung.js",
-          "zeile": 787,
+          "zeile": 811,
           "schreibt": "plan:week:<tag> — die geplante Spanne (uhrzeit)",
           "anker": "async writeWeek"
         }
@@ -616,7 +616,7 @@
         {
           "tor": "planungRepository.writeWeek",
           "datei": "src/data/repositories/planung.js",
-          "zeile": 787,
+          "zeile": 811,
           "schreibt": "plan:week:<tag>.blocks[].pers[].perDay[] = { funktion, gemeldet, abgerechnet, auto, maId, abMaId, ... }",
           "anker": "async writeWeek"
         },
@@ -1176,7 +1176,7 @@
         {
           "tor": "planungRepository.writeWeek / writeWeekZusammengefuehrt",
           "datei": "src/data/repositories/planung.js",
-          "zeile": 787,
+          "zeile": 811,
           "schreibt": "plan:week:<tag> — Kaesten, Tage, Zuweisungen",
           "anker": "async writeWeek"
         }
@@ -1227,7 +1227,7 @@
         {
           "tor": "planungRepository.writeWeek (Backend `dual`/`tables`)",
           "datei": "src/data/repositories/planung.js",
-          "zeile": 787,
+          "zeile": 811,
           "schreibt": "plan:week:<tag> UND plan_wochen/plan_bloecke/schichten/schicht_zeilen ueber `weekToRows` (Z. 157)",
           "anker": "async writeWeek"
         }
@@ -1244,7 +1244,7 @@
           "modul": "data",
           "was": "tabellenAbgleichen — die Regel der App fuer den Vergleich (`gleichwertig(ohneStand(.))`)",
           "datei": "src/data/repositories/planung.js",
-          "zeile": 486,
+          "zeile": 510,
           "anker": "tabellenAbgleichen"
         }
       ],

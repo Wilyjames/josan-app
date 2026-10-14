@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-14T11:53:55.763Z",
+ "erzeugtAm": "2026-10-14T14:29:48.589Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -1589,14 +1589,14 @@
      "ecrit": "src/data/repositories/planung.js:107",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:1834",
-      "src/data/repositories/planung.js#logSyncFehler@src/data/repositories/planung.js:747"
+      "src/data/repositories/planung.js#logSyncFehler@src/data/repositories/planung.js:771"
      ]
     },
     "tabelle:agg_ma_stunden": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:1834",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
@@ -1634,10 +1634,10 @@
      "definieEn": "supabase/migrations/20260912320000_k4b_die_gesten_erreichen_den_browser.sql:131"
     },
     "tabelle:erinnerungen": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:1834",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
@@ -1659,10 +1659,10 @@
      "definieEn": "supabase/migrations/20260912390000_k6b_die_kaskade_sucht_wo_die_daten_wirklich_sind.sql:44"
     },
     "tabelle:konversationen": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:1834",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
@@ -1677,55 +1677,55 @@
      "definieEn": "supabase/migrations/20261010110000_w532_glocke_tabellen.sql:128"
     },
     "tabelle:plan_bloecke": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:1834",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
     },
     "tabelle:plan_wochen": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:1834",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
     },
     "tabelle:schicht_zeilen": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:1834",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
     },
     "tabelle:schichten": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:1834",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
     },
     "tabelle:tankbelege": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:1834",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
     },
     "tabelle:zuweisungen": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
       "planungRepository.writeWeek@src/lib/baustelleCascade.js:1834",
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
@@ -23382,7 +23382,7 @@
   "planungRepository.planKonfliktWahlSetzen": {
    "modul": "data",
    "datei": "src/data/repositories/planung.js",
-   "zeile": 876,
+   "zeile": 900,
    "art": "service",
    "kvDeService": [
     "state:eventlog",
@@ -23396,25 +23396,25 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:367",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:888"
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:912"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:494",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:888"
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:912"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:556",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:888"
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:912"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:304",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:888",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:912",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:495"
      ]
     }
@@ -23423,7 +23423,7 @@
   "planungRepository.praesenzSetzen": {
    "modul": "data",
    "datei": "src/data/repositories/planung.js",
-   "zeile": 931,
+   "zeile": 955,
    "art": "kv",
    "kv": [
     "plan:praesenz:*"
@@ -23440,28 +23440,28 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:367",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:958"
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:982"
      ]
     },
     "kv:plan:praesenz:*": {
-     "ecrit": "src/data/repositories/planung.js:951"
+     "ecrit": "src/data/repositories/planung.js:975"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:494",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:958"
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:982"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:556",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:958"
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:982"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:304",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:958",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:982",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:495"
      ]
     }
@@ -23470,7 +23470,7 @@
   "planungRepository.praesenzVerlassen": {
    "modul": "data",
    "datei": "src/data/repositories/planung.js",
-   "zeile": 967,
+   "zeile": 991,
    "art": "kv",
    "kv": [
     "plan:praesenz:*"
@@ -23487,28 +23487,28 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:367",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:977"
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1001"
      ]
     },
     "kv:plan:praesenz:*": {
-     "ecrit": "src/data/repositories/planung.js:974"
+     "ecrit": "src/data/repositories/planung.js:998"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:494",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:977"
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1001"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:556",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:977"
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1001"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:304",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:977",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:1001",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:495"
      ]
     }
@@ -23517,7 +23517,7 @@
   "planungRepository.vormerkenWeek": {
    "modul": "data",
    "datei": "src/data/repositories/planung.js",
-   "zeile": 1008,
+   "zeile": 1032,
    "art": "kv",
    "kv": [
     "plan:week:*"
@@ -23527,14 +23527,14 @@
    ],
    "preuves": {
     "kv:plan:week:*": {
-     "ecrit": "src/data/repositories/planung.js:1009"
+     "ecrit": "src/data/repositories/planung.js:1033"
     }
    }
   },
   "planungRepository.writeIndex": {
    "modul": "data",
    "datei": "src/data/repositories/planung.js",
-   "zeile": 1033,
+   "zeile": 1057,
    "art": "kv",
    "kv": [
     "plan:index"
@@ -23551,7 +23551,7 @@
   "planungRepository.writeWeek": {
    "modul": "data",
    "datei": "src/data/repositories/planung.js",
-   "zeile": 787,
+   "zeile": 811,
    "art": "rpc",
    "tablesParRpc": {
     "plan_woche_schreiben": [
@@ -23597,109 +23597,109 @@
     "lokal:v2:planung:sync_fehler": {
      "ecrit": "src/data/repositories/planung.js:107",
      "par": [
-      "src/data/repositories/planung.js#logSyncFehler@src/data/repositories/planung.js:747"
+      "src/data/repositories/planung.js#logSyncFehler@src/data/repositories/planung.js:771"
      ]
     },
     "tabelle:agg_ma_stunden": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
     },
     "tabelle:baustellen": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
     },
     "tabelle:erinnerungen": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
     },
     "tabelle:event_idempotenz": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
     },
     "tabelle:event_log": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
     },
     "tabelle:konversationen": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
     },
     "tabelle:notifications": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
     },
     "tabelle:plan_bloecke": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
     },
     "tabelle:plan_wochen": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
     },
     "tabelle:schicht_zeilen": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
     },
     "tabelle:schichten": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
     },
     "tabelle:tankbelege": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
     },
     "tabelle:zuweisungen": {
-     "ecrit": "src/data/repositories/planung.js:436",
+     "ecrit": "src/data/repositories/planung.js:460",
      "par": [
-      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:741"
+      "src/data/repositories/planung.js#tabellenSchreiben@src/data/repositories/planung.js:765"
      ],
      "fonctionServeur": "plan_woche_schreiben",
      "definieEn": "supabase/migrations/20261011140000_w532_k14_plan_montag_in_berlin.sql:100"
@@ -23709,7 +23709,7 @@
   "planungRepository.writeWeekZusammengefuehrt": {
    "modul": "data",
    "datei": "src/data/repositories/planung.js",
-   "zeile": 812,
+   "zeile": 836,
    "art": "service",
    "kvDeService": [
     "state:eventlog",
@@ -23723,25 +23723,25 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:367",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:850"
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:874"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:494",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:850"
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:874"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:556",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:850"
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:874"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:304",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:850",
+      "src/lib/verlauf.js#logEreignis@src/data/repositories/planung.js:874",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:495"
      ]
     }
