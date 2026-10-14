@@ -7,7 +7,9 @@
 //  lui seul (clause 546 : « les test passé ne doivent pas trop influencer
 //  puisque le code a tellement évolué ») :
 //
-//    1. pour chacune des 502 portes d'écriture du Gate Sweep, ce qu'elle
+//    1. pour chacune des portes d'écriture du Gate Sweep (513 le 14.10.2026 ;
+//       le compte n'est pas une constante de ce relevé, il se lit dans
+//       `src/diagnose/gate-sweep.json`, champ `schreibend`), ce qu'elle
 //       écrit : une clef KV (sSet, schreibungVormerken), une table (from()
 //       suivi d'insert, update, upsert ou delete), une fonction serveur
 //       (rpc), une clef du navigateur (localStorage), ou ce qu'écrit une
@@ -6265,8 +6267,29 @@ async function main(argv) {
   mkdirSync(dirname(ziel), { recursive: true });
   writeFileSync(ziel, alsText(r));
   console.log(`LAUF 4 · liens : ${r.summe.liens} liens (${r.summe.parArt.metier} métier, ${r.summe.parArt.journal} journal, ${r.summe.parArt.cloche} cloche), ${r.summe.lecteurs} lecteurs ; ${r.summe.portesAvecLien} portes sur ${r.summe.portesEcriture} ; fonctions sans amont ${r.summe.fonctionsSansAmont}, sans aval ${r.summe.fonctionsSansAval} ; rayés ${r.summe.rayes} ; écrit ${ZIEL_REL}`);
-  const fehlt = r.summe.portesEcriture !== 502 || r.summe.fonctions !== 765;
-  process.exitCode = fehlt ? 1 : 0;
+  // LA SENTINELLE, MISE A LA MESURE (13.10.2026, corrigee le 14.10.2026).
+  //
+  // Elle a porte deux nombres ECRITS EN DUR, « 502 portes d'ecriture et 765
+  // fonctions », poses le 11.10.2026 a 21 h 55 (`dffbcf419`). Ce jour-la le
+  // compte etait juste. Il a cesse de l'etre le 12.10, et pour DEUX causes
+  // qu'un nombre figé confond (rapport K1, §10) :
+  //   1. DEUX portes de code neuf : `rueckRepository.zuruecknehmen`
+  //      (code `da9b21f70`, registre `3cca2c4f5`) et
+  //      `verwaltungRepository.dokumentAnfordern` (code `8fb088e45`, n483,
+  //      registre `98883b129`) ;
+  //   2. NEUF portes de domaine, dont le code est anterieur au 11.10 et que
+  //      le balayage ne VOYAIT pas : l'extraction de `portenAusRepo`
+  //      (`a6af4e7ae`, constat K5 du 12.10) leur a donne le meme calcul
+  //      qu'aux methodes de repository.
+  // Un nombre figé accuse donc le CODE d'une derive qui est dans la REGLE, et
+  // c'est le faux rouge que la maison paie deux fois : une fois pour le lire,
+  // une fois pour le recalibrer. La sentinelle lit desormais ses deux attendus
+  // dans leurs SOURCES, comme les bancs ③ et ④, et compare des ENSEMBLES DE
+  // NOMS et non des comptes : elle nomme ce qui manque et ce qui est en trop,
+  // et elle ne se perime plus a chaque train.
+  const ecarts = sentinelleEcarts(r, RACINE);
+  for (const l of ecarts) console.log("  ROUGE · " + l);
+  process.exitCode = ecarts.length ? 1 : 0;
 }
 
 
@@ -6702,6 +6725,55 @@ export function abdeckungCouple(racine = RACINE) {
     })),
     regle: "le champ szenario nomme les gestes qui couvrent la ligne, et non une clef : vide veut dire « aucun geste ne cite cette ancre », et ce vide est produit par construction, pas par accident",
   };
+}
+
+/** LES DEUX ATTENDUS DE LA SENTINELLE, LUS DANS LEURS SOURCES.
+ *
+ *  Le relevé tire ses portes du MOTEUR du balayage (`balayen`) et ses
+ *  fonctions des lignes du Seitenabdeckung. La sentinelle confronte donc
+ *  chacune de ces deux familles a la source qui en fait foi :
+ *    - les portes d'ecriture du Gate Sweep posé (`src/diagnose/gate-sweep.json`,
+ *      champ `schreibend`) : l'ensemble des NOMS, comme le banc ④ ;
+ *    - les `szenario` non vides du Seitenabdeckung
+ *      (`src/diagnose/seiten-abdeckung.json`) : l'ensemble des NOMS, comme le
+ *      banc ③. Une ligne sans `szenario` n'est pas une fonction : elle est
+ *      rendue dans `lignesSansId` pour son producteur, et n'entre dans aucun
+ *      attendu.
+ *  Une source illisible est elle-meme un ecart nommé, jamais un vert par
+ *  defaut : sans attendu, la sentinelle ne garde plus rien. */
+export function sentinelleEcarts(r, racine = RACINE) {
+  const ecarts = [];
+  const liste = (xs, n = 5) => xs.slice(0, n).join(", ") + (xs.length > n ? ` … (+${xs.length - n})` : "");
+
+  let attendues = null;
+  try {
+    attendues = JSON.parse(readFileSync(join(racine, "src/diagnose/gate-sweep.json"), "utf8"))
+      .tore.filter((t) => t.schreibend).map((t) => t.porte).sort();
+  } catch {
+    ecarts.push("src/diagnose/gate-sweep.json illisible : la sentinelle n'a plus d'attendu pour les portes d'ecriture");
+  }
+  if (attendues) {
+    const vues = Object.keys(r.portes).sort();
+    const manquent = attendues.filter((p) => !(p in r.portes));
+    const enTrop = vues.filter((p) => !attendues.includes(p));
+    if (manquent.length) ecarts.push(`${manquent.length} porte(s) d'ecriture du Gate Sweep absente(s) du releve : ${liste(manquent)}`);
+    if (enTrop.length) ecarts.push(`${enTrop.length} porte(s) du releve que le Gate Sweep posé ne porte pas : ${liste(enTrop)} (le registre est perimé, ou le decoupage a change)`);
+  }
+
+  let szenarien = null;
+  try {
+    szenarien = [...new Set(abdeckungZeilen(racine).map((z) => z.szenario).filter(Boolean))].sort();
+  } catch {
+    ecarts.push("src/diagnose/seiten-abdeckung.json illisible : la sentinelle n'a plus d'attendu pour les fonctions");
+  }
+  if (szenarien) {
+    const vues = Object.keys(r.fonctions).sort();
+    const manquent = szenarien.filter((f) => !(f in r.fonctions));
+    const enTrop = vues.filter((f) => !szenarien.includes(f));
+    if (manquent.length) ecarts.push(`${manquent.length} fonction(s) du Seitenabdeckung absente(s) du releve : ${liste(manquent)}`);
+    if (enTrop.length) ecarts.push(`${enTrop.length} fonction(s) du releve que le Seitenabdeckung ne porte pas : ${liste(enTrop)}`);
+  }
+  return ecarts;
 }
 
 export function lignesSansId(racine = RACINE) {
