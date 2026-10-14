@@ -172,7 +172,33 @@ FRANCHEMENT, au lieu d'écrire en silence sur le mauvais mois. **Ce n'est pas la
 c'est son garde-fou : un rouge honnête à la place d'un faux vert.** Mesuré : **3 874 → 3 874 jouables,
 0 DEVENU FAUTIF** — la correction ne coûte aucun geste.
 
-La levée complète reste une demande à l'app : un SÉLECTEUR DE MOIS À SAUT DIRECT, déjà le levier le moins cher
+**AU REGISTRE, EN UNE LIGNE QUI NE SE RELIT PAS DE TRAVERS : règle 5 quater — GARDE-FOU, PAS RÉGLAGE ;
+cause (i) tant que le mois ne se règle pas.** Les deux gabarits restent au catalogue avec ce statut, et la
+coordination l'a validé le 14.10 : une lecture de présence sur le `title="YYYY-MM"` du pager transforme un
+faux vert possible en rouge honnête, et c'est tout ce qu'elle prétend faire.
+
+### LE PAGER EST-IL LE SEUL OBSTACLE ? — mesuré porte par porte, à la demande de la coordination
+
+Elle pèse deux formes du levier : **(a)** côté app, un sélecteur de mois à saut direct ; **(b)** côté
+instrument, un pas du DSL « cliquer jusqu'à ce que » (cliquer `›` tant que le `title` du pager n'est pas
+`eingabe.monat`, borné) — sans toucher l'app, et qui servirait aussi les pagers de semaine. La question qui
+décide : pour chacune des cinq portes, **(b) suffirait-il** ?
+
+| Porte | (b) suffit-il ? | Ce qui reste, mesuré |
+|---|---|---|
+| `abschlussRepository.schliessen` | **OUI** | l'`eingabe` ne porte que `monat` comme valeur d'écran ; `akteur`, `rolle`, `erzwungen` et `schnappschuss` sont fabriqués par l'app. Le gabarit est déjà écrit, il ne lui manque que le réglage. |
+| `abschlussRepository.oeffnen` | **OUI** | même chose, plus `grund` que le gabarit remplit déjà dans le formulaire. |
+| `lohnRepository.freigeben` | **OUI** | et c'est la plus nette : l'autre moitié de son obstacle est TOMBÉE au train 63 — l'ancre `lohn-freigeben` porte désormais `data-id={lohnMaId(sd, A.name)}` (`LohnBereich.jsx:1197-1200`), et `lohnMaId` rend l'IDENTIFIANT du vivant (`:150`), soit exactement l'`eingabe.mitarbeiterId` (« m01 »). Il ne reste que le mois. |
+| `lohnExportRepository.hinterlegen` | **OUI** | la chaîne du bouton DATEV est complète (`lohn-export-datev` → `datev()` → `exportSpur` → la porte) et la `pruefsumme` est fabriquée par l'app, jamais saisie. Il ne reste que le mois. |
+| `befundRepository.befundAnlegen` | **OUI, avec une réserve nommée** | le formulaire est praticable pour tous ses champs (`Wirtschaft.jsx:248-274`, aucun id requis) ; `monat` ET `vorherWert` viennent tous deux de la période COURANTE (`:266-268`), mais `vorherWert` SUIT la période — il n'est pas un second réglage. La réserve : il vaut `zeile ? zeile.gewinn : null`, donc il suppose que la période réglée RENDE la ligne du chantier visé ; si elle ne la rend pas, le geste échoue franchement (valeur nulle), pas silencieusement. |
+
+**Donc (b) suffirait pour les cinq.** Et il a deux avantages que (a) n'a pas : il ne demande aucune
+décision de production, et il vaut aussi pour le PeriodSwitch de `StatistikBereich` (`:194-200`, mêmes
+flèches pas-à-pas) et pour les pagers de semaine — c'est-à-dire pour des obstacles que je n'ai pas encore
+comptés. Sa borne est son seul risque : un pas « cliquer jusqu'à » non borné tournerait sans fin sur un mois
+absent de la liste ; borné, il échoue franchement, ce qui est le comportement voulu.
+
+La levée (a) reste une demande à l'app : un SÉLECTEUR DE MOIS À SAUT DIRECT, déjà le levier le moins cher
 du groupe IV, qui débloquerait aussi `lohnRepository.freigeben`, `befundRepository.befundAnlegen` et
 `lohnExportRepository.hinterlegen`.
 
