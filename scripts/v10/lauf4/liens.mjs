@@ -1361,6 +1361,66 @@ export function fonctionsVon(erg, deps) {
     // rien, mais le fait, lui, est sûr. On rattache alors les liens de ce fait :
     // en aval si le profil de la fonction est l'un de ceux qui poussent la porte
     // (elle écrit), en amont sinon (elle lit ce qu'un autre écrit).
+    // LES FAITS QUE SES UNITÉS LISENT, mesurés une fois ici : ils servent au
+    // dernier recours de l'amont, juste en dessous, et au verdict de la
+    // porte B (`atteint`, plus bas).
+    const lusDansUnites = new Set();
+    if (!aval.length || !amont.length) {
+      for (const b of bereiche) for (let z = b.von; z <= b.bis; z++)
+        for (const si of (erg.R.siteAn.get(b.datei + ":" + z) || []))
+          if (si.modus === "liest") for (const w of si.werte) lusDansUnites.add(si.art + ":" + w);
+    }
+    // DERNIER RECOURS DE L'AMONT : LE FAIT EST LU DANS SES UNITÉS, MÊME SI LE
+    // LECTEUR RELEVÉ DU LIEN EST AILLEURS (porte B, 14.10.2026).
+    //
+    // L'amont ne retenait un lien que si un LECTEUR RELEVÉ tombait dans une
+    // unité de la fonction. C'est plus étroit que la question posée : un lien
+    // entre dans la fonction dès que le FAIT y est lu. Le relevé nomme un
+    // lecteur par lien et par unité, et quand ce lecteur est le hook (l'objet
+    // arrivant ensuite par une prop), l'écran qui lit le même fait de sa main
+    // restait sans amont. Sept fonctions étaient dans ce cas le 14.10, leur
+    // motif le disant mot pour mot : « la lecture relevée pour ces liens est
+    // dans une autre unité ».
+    //
+    // La garde reste celle du relevé : seule une lecture MESURÉE
+    // (`siteAn`, mode `liest`) compte — « lire pour réécrire n'est pas lire »
+    // vaut toujours, c'est le mode qui le dit — et l'écrivain du lien doit
+    // être hors des modules de la fonction, sans quoi ce n'est pas un lien
+    // qui ENTRE. La provenance est écrite dans `parFaitLu` : personne ne doit
+    // confondre cet amont avec un lecteur nommé.
+    let parFaitLu = null;
+    if (!amont.length && lusDansUnites.size) {
+      const propres = new Set(bereiche.map((b) => modulVon(b.datei)));
+      const toucheLeFait = (l) => [...lusDansUnites].some((f) => f === l.fait
+        || (l.fait.startsWith("kv:") && f.startsWith("kv:")
+          && schluesselTreffen(l.fait.replace(/^kv:/, ""), f.replace(/^kv:/, ""))));
+      const candidats = liens.filter((l) => !propres.has(l.ecrivain.modul) && toucheLeFait(l));
+      // LES FAITS COLLECTEURS NE FONT PAS UN AMONT, ET LA MESURE DIT POURQUOI.
+      // Mesuré le 14.10 : trois fonctions se fermaient par `kv:state:eventlog`
+      // avec 384, 359 et 358 liens d'un coup. Ce fait est le JOURNAL : toute
+      // porte y écrit, et « cette unité lit le journal » ne nomme aucun lien
+      // entrant, il ramasse la maison entière. La cloche a la même forme. Ces
+      // deux natures se lisent par la nature du lien et non par un module
+      // (c'est déjà la règle de la confrontation au document, plus bas), donc
+      // le recours ne retient que les liens MÉTIER, et nomme ce qu'il écarte :
+      // une borne large qui ne trompe personne vaut mieux qu'un amont de 384.
+      const metier = candidats.filter((l) => l.art === "metier");
+      const ecartes = candidats.length - metier.length;
+      if (metier.length) {
+        for (const l of metier) amont.push(l.id);
+        parFaitLu = {
+          faitsLus: lusDansUnites.size, liens: metier.length,
+          ...(ecartes ? { ecartesCollecteurs: ecartes } : {}),
+          regle: "le fait du lien est lu dans une unité de la fonction (siteAn, mode liest), son écrivain est hors des modules de la fonction, et le lien est métier ; le lecteur nommé du lien, lui, est ailleurs",
+        };
+      } else if (candidats.length) {
+        // rien de métier : le motif doit le dire, et non laisser croire à un oubli
+        parFaitLu = {
+          faitsLus: lusDansUnites.size, liens: 0, ecartesCollecteurs: candidats.length,
+          regle: "ses unités ne lisent que des faits collecteurs (le journal, la cloche) : aucun lien métier n'entre, et les " + candidats.length + " liens de ces faits seraient une borne large, non un amont",
+        };
+      }
+    }
     const zitierteFakten = [...new Set(o.orte.filter((x) => x.art === "schluessel").map((x) => "kv:" + x.wert))];
     let durchFakt = null;
     if (zitierteFakten.length && (!aval.length || !amont.length)) {
@@ -1371,7 +1431,30 @@ export function fonctionsVon(erg, deps) {
       if (!aval.length && schreibt.length) { for (const l of schreibt) aval.push(l.id); durchFakt = { seite: "aval", fakten: zitierteFakten, liens: schreibt.length }; }
       if (!amont.length && liest.length) { for (const l of liest) amont.push(l.id); durchFakt = { ...(durchFakt || {}), seiteAmont: "amont", fakten: zitierteFakten, liensAmont: liest.length }; }
     }
-    const eintrag = { amont: amont.sort(cmp), aval: aval.sort(cmp), orte: o.orte.length, ...(durchFakt ? { parFaitCite: durchFakt } : {}) };
+    const eintrag = { amont: amont.sort(cmp), aval: aval.sort(cmp), orte: o.orte.length, ...(parFaitLu ? { parFaitLu } : {}), ...(durchFakt ? { parFaitCite: durchFakt } : {}) };
+    // LES DEUX FAITS QUI DISTINGUENT UN VIDE STRUCTUREL D'UN OUBLI (porte B,
+    // 14.10.2026). Un amont ou un aval vide ne dit pas, à lui seul, s'il
+    // manque un lien ou si la fonction n'en porte aucun par nature. Deux
+    // mesures le disent, et elles ne quittent plus le relevé :
+    //   · les portes d'écriture que ses unités ATTEIGNENT, même quand le fait
+    //     écrit n'est lu par aucun autre module (donc sans lien) : une
+    //     fonction qui atteint une porte et n'a pas d'aval ÉCRIT, et son aval
+    //     vide est un fait du code, non un trou de la remontée ;
+    //   · le nombre de faits que ses unités LISENT, de qui que ce soit : à
+    //     zéro, et sans porte atteinte, la fonction ne touche aucun fait, et
+    //     son vide est celui d'une fonction de présentation.
+    // Ces deux faits sont la base du verdict de la porte B (`--porteB`), qui
+    // ne range jamais une fonction sur son seul motif.
+    if (!aval.length || !amont.length) {
+      const atteintes = new Set([...zitiert, ...ueberHook]);
+      for (const porte of Object.keys(erg.portes))
+        if ((ruferVon.get(porte) || []).some((r) => drin(r.datei, r.zeile))) atteintes.add(porte);
+      eintrag.atteint = {
+        portesEcriture: [...atteintes].filter((x) => erg.portes[x]).sort(cmp),
+        faitsLus: lusDansUnites.size,
+        unites: bereiche.length,
+      };
+    }
     const motive = [];
     if (!o.orte.length) motive.push("aucun site dans le code d'aujourd'hui : " + (o.motif || "sans motif"));
     else if (o.notOrte) motive.push("sites retrouvés par les mots de son ancre, sa fiche du 05.09 ne citant plus rien qui existe (" + o.motif + ")");
@@ -6255,6 +6338,18 @@ async function main(argv) {
     return;
   }
   const r = await liensBerechnen(RACINE);
+  // --porteB : le contrôle de la porte B, qui n'écrit rien.
+  if (argv.includes("--porteB")) {
+    const b = porteBPruefen(r, RACINE);
+    console.log(`LAUF 4 · porte B : ${b.vides} fonction(s) sans amont ou sans aval ; ${b.jouees.length} jouée(s) par un geste du Drehbuch, ${b.exclues.length} exclue(s) par ${b.document}${b.documentSigne ? " (signé)" : " (PAS ENCORE SIGNÉ par Wilfrid)"}, ${b.ouverts.length} OUVERTE(S)`);
+    if (b.ouverts.length) {
+      console.log("  ouverts par classe : " + JSON.stringify(b.ouvertsParClasse));
+      for (const o of b.ouverts.slice(0, 12)) console.log(`  · ${o.fonction} [${o.verdicts.map((v) => v.cote + " : " + v.classe).join(" ; ")}]`);
+      if (b.ouverts.length > 12) console.log(`  … et ${b.ouverts.length - 12} autre(s)`);
+    }
+    process.exitCode = b.ouverts.length ? 1 : 0;
+    return;
+  }
   const i = argv.indexOf("--zeige");
   if (i >= 0) {
     const was = argv[i + 1] || "";
@@ -6724,6 +6819,116 @@ export function abdeckungCouple(racine = RACINE) {
       return [q, { lignes: l.length, couvertes: l.filter((x) => x.szenario).length, sansGeste: l.filter((x) => !x.szenario).length }];
     })),
     regle: "le champ szenario nomme les gestes qui couvrent la ligne, et non une clef : vide veut dire « aucun geste ne cite cette ancre », et ce vide est produit par construction, pas par accident",
+  };
+}
+
+export const EXCLUSIONS_REL = "docs/AUTOPILOT/VT2609/LAUF-4/EXCLUSIONS-PHASE-B.md";
+
+/** LE VERDICT D'UN VIDE, SUR UN FAIT ET JAMAIS SUR UN MOTIF SEUL (porte B).
+ *
+ *  Un amont ou un aval vide ne se range pas en lisant sa phrase : il se range
+ *  sur ce que ses unités FONT. Trois faits suffisent, et le relevé les mesure
+ *  (`atteint`) : combien de portes d'écriture elles atteignent, combien de
+ *  faits elles lisent, combien d'unités portent ses sites.
+ *    · `sans-site`          : la fiche ne nomme plus rien qui existe ;
+ *    · `atteint-une-porte`  : elle ÉCRIT (son aval vide serait un trou) ;
+ *    · `lit-sans-ecrire`    : elle lit des faits, n'atteint aucune porte ;
+ *    · `ne-touche-aucun-fait` : ni lecture ni écriture — une présentation. */
+export function verdictVide(e) {
+  const a = e.atteint || { portesEcriture: [], faitsLus: 0, unites: 0 };
+  // UN VERDICT PAR CÔTÉ : les deux côtés ne se jugent pas sur le même fait.
+  // Un AVAL vide se juge sur ce qu'elle ÉCRIT (les portes atteintes), un AMONT
+  // vide sur ce qu'elle LIT (les faits lus). Les mélanger donnait des
+  // étiquettes fausses — « atteint une porte » pour expliquer un amont vide,
+  // mesuré le 14.10 sur quinze fonctions.
+  const verdicts = [];
+  if (!e.orte) verdicts.push({ cote: "les deux", classe: "sans-site", fait: "aucun site dans le code d'aujourd'hui" });
+  else {
+    if (!e.aval.length) verdicts.push(a.portesEcriture.length
+      ? { cote: "aval", classe: "ecrit-sans-lecteur-ailleurs", fait: `atteint ${a.portesEcriture.length} porte(s) d'écriture, dont aucun fait n'est lu hors de son module` }
+      : { cote: "aval", classe: "n-ecrit-aucun-fait", fait: "n'atteint aucune porte d'écriture : elle n'écrit rien" });
+    if (!e.amont.length) verdicts.push(a.faitsLus
+      ? { cote: "amont", classe: "lit-sans-lien-entrant", fait: `lit ${a.faitsLus} fait(s), aucun écrit hors de ses modules par un lien métier` }
+      : { cote: "amont", classe: "ne-lit-aucun-fait", fait: "ses unités ne lisent aucun fait" });
+  }
+  return {
+    cotes: verdicts.map((v) => v.cote),
+    classes: verdicts.map((v) => v.classe),
+    verdicts,
+    portesAtteintes: a.portesEcriture.length,
+    faitsLus: a.faitsLus,
+    unites: a.unites,
+    motif: e.motif || null,
+  };
+}
+
+/** LA PORTE B : AUCUNE FONCTION VIDE SANS ISSUE.
+ *
+ *  Chaque fonction sans amont ou sans aval doit avoir reçu l'une de trois
+ *  choses, et la porte ne compte rien d'autre :
+ *    1. UN LIEN — le relevé lui en trouve un, et elle n'est plus vide ;
+ *    2. UN GESTE du Drehbuch qui la NOMME (champ `funktion` d'un geste) :
+ *       elle est jouée, le banc et l'écran la traverseront ;
+ *    3. UNE LIGNE MOTIVÉE dans EXCLUSIONS-PHASE-B.md, que Wilfrid signe.
+ *  Tout le reste est OUVERT, et la porte est rouge tant qu'il en reste un.
+ *
+ *  La signature est lue et rendue, mais elle ne tient pas la porte : une ligne
+ *  motivée ferme l'ouvert, la signature l'arrête. Dire l'inverse ferait
+ *  dépendre un code de sortie d'une main humaine, et c'est ainsi qu'on
+ *  fabrique un faux rouge que personne ne peut corriger. */
+export function porteBPruefen(r, racine = RACINE) {
+  const gestes = new Map();
+  for (const t of drehbuchLesen(racine)) for (const g of t.gesten) {
+    const fk = Array.isArray(g.funktion) ? g.funktion : (g.funktion ? [g.funktion] : []);
+    for (const k of fk) {
+      if (typeof k !== "string") continue;
+      if (!gestes.has(k)) gestes.set(k, []);
+      gestes.get(k).push(g.id);
+    }
+  }
+  let doc = "";
+  try { doc = readFileSync(join(racine, EXCLUSIONS_REL), "utf8"); } catch { /* le document n'existe pas encore */ }
+  // UNE EXCLUSION QUI NE DÉCRIT PLUS SA FONCTION NE L'EXCUSE PLUS. La ligne du
+  // document porte, en deuxième colonne, les classes mesurées le jour où elle
+  // a été écrite. Le contrôle les recompare à la mesure du jour : si le code
+  // a changé au point que la fonction n'est plus dans sa classe, l'exclusion
+  // est PÉRIMÉE et la fonction redevient ouverte. Sans cette garde, le
+  // document deviendrait le tapis sous lequel on glisse les cas suivants.
+  const exclus = new Map();
+  for (const ligne of doc.split("\n")) {
+    const m = /^\|\s*`([^`]+)`\s*\|([^|]*)\|/.exec(ligne);
+    if (m) exclus.set(m[1].trim(), { ligne: ligne.trim(), classes: (m[2].match(/[a-z][a-z-]{3,}/g) || []).filter((x) => x !== "amont" && x !== "aval") });
+  }
+  // `\s` traverse les sauts de ligne : une signature vide se lisait comme
+  // signée en attrapant le paragraphe suivant (mesuré le 14.10). La classe
+  // ne doit contenir ni saut de ligne ni autre blanc vertical.
+  const signe = /^\*\*Signature de Wilfrid\*\*[ \t]*:[ \t]*\S/m.test(doc);
+  const vides = Object.keys(r.fonctions).filter((k) => !r.fonctions[k].amont.length || !r.fonctions[k].aval.length).sort(cmp);
+  const jouees = [], exclues = [], ouverts = [];
+  for (const k of vides) {
+    // une clef peut nommer plusieurs lignes jointes par « · » : un geste sur
+    // l'une d'elles joue la fonction
+    const ids = k.split(" · ").map((x) => x.trim()).flatMap((x) => gestes.get(x) || []);
+    if (ids.length) { jouees.push({ fonction: k, gestes: ids.length, premier: ids[0] }); continue; }
+    const v = verdictVide(r.fonctions[k]);
+    const ex = exclus.get(k);
+    if (ex) {
+      const attendues = [...v.classes].sort().join(",");
+      const ecrites = [...ex.classes].sort().join(",");
+      if (attendues === ecrites) { exclues.push({ fonction: k, classes: v.classes }); continue; }
+      ouverts.push({ fonction: k, ...v, exclusionPerimee: { ecrites: ex.classes, mesurees: v.classes } });
+      continue;
+    }
+    ouverts.push({ fonction: k, ...v });
+  }
+  const parClasse = (xs) => {
+    const toutes = xs.flatMap((x) => x.classes);
+    return Object.fromEntries([...new Set(toutes)].sort().map((c) => [c, toutes.filter((y) => y === c).length]));
+  };
+  return {
+    vides: vides.length, jouees, exclues, ouverts,
+    ouvertsParClasse: parClasse(ouverts),
+    document: EXCLUSIONS_REL, documentSigne: signe, exclusionsLues: exclus.size,
   };
 }
 

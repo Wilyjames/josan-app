@@ -31,7 +31,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, sentinelleEcarts, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
+import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, sentinelleEcarts, porteBPruefen, verdictVide, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
 import { balayen } from "../../../scripts/v10/gardes/gate-sweep.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -338,6 +338,25 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
    *  513, et aucun banc ne tenait cette ligne. Celui-ci la tient : il exige
    *  qu'elle soit muette, et qu'elle ne puisse pas redevenir un nombre figé —
    *  la seule forme de ce rouge qui revienne. */
+  /** ⑪ LA PORTE B (14.10.2026). Chaque fonction sans amont ou sans aval a reçu
+   *  son lien, son geste du Drehbuch, ou sa ligne motivée dans
+   *  EXCLUSIONS-PHASE-B.md. Le banc tient le critère de fin de la phase B, et
+   *  il tient aussi la GARDE : une exclusion dont les classes ne décrivent plus
+   *  la fonction ne l'excuse plus, sans quoi le document deviendrait un tapis. */
+  it("⑪ la porte B n'a aucune fonction ouverte, et une exclusion périmée n'excuse plus", () => {
+    const b = porteBPruefen(erste, RACINE);
+    expect(b.ouverts.map((o) => `${o.fonction} [${o.classes.join(",")}]${o.exclusionPerimee ? " EXCLUSION PÉRIMÉE" : ""}`).slice(0, 20)).toEqual([]);
+    expect(b.jouees.length + b.exclues.length).toBe(b.vides);
+    // la garde, sur un cas construit : une fonction qui atteint une porte et
+    // n'a pas d'aval n'est PAS de la famille « n'écrit aucun fait »
+    expect(verdictVide({ amont: ["x"], aval: [], orte: 2, atteint: { portesEcriture: ["aRepository.b"], faitsLus: 0, unites: 1 } }).classes)
+      .toEqual(["ecrit-sans-lecteur-ailleurs"]);
+    expect(verdictVide({ amont: [], aval: [], orte: 2, atteint: { portesEcriture: [], faitsLus: 0, unites: 1 } }).classes)
+      .toEqual(["n-ecrit-aucun-fait", "ne-lit-aucun-fait"]);
+    expect(verdictVide({ amont: [], aval: ["y"], orte: 0, atteint: { portesEcriture: [], faitsLus: 0, unites: 0 } }).classes)
+      .toEqual(["sans-site"]);
+  });
+
   it("⑩ la sentinelle du relevé ne tient qu'à ses sources, et ne porte aucun compte en dur", () => {
     expect(sentinelleEcarts(erste, RACINE)).toEqual([]);
     const src = readFileSync(join(RACINE, "scripts/v10/lauf4/liens.mjs"), "utf8");
