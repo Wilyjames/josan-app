@@ -1121,7 +1121,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
   dokSperre = null, onFreigeben = null, onFreigabeZurueck = null }) {
   return (
     <>
-      <tr className="lm-row" style={{ cursor: "pointer" }} onClick={onToggle}>
+      <tr className="lm-row" data-anker="lohn.monat-zeile" data-id={lohnMaId(sd, A.name)} style={{ cursor: "pointer" }} onClick={onToggle}>
         <td className="b">{A.name}
           {/* 04.09.2026, S34 — le marqueur est DISCRET, pas une alarme : la
               ligne se lit, s'exporte et se paie une dernière fois. Ce qu'il
@@ -1197,11 +1197,11 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
               <button className="btn-prim sm no-print lohn-zeile-freigeben" data-anker="lohn-freigeben"
                 disabled={gesperrt} aria-disabled={gesperrt || undefined}
                 title={gesperrt ? lohnDokumentSperrText(A.name, dokSperre) : ""}
-                onClick={onFreigeben}>
+                onClick={onFreigeben} data-id={lohnMaId(sd, A.name)}>
                 💶 {tt("Lohn freigeben")}</button>);
           })()}
           {darfFreigeben && frei &&
-            <button className="btn-ghost sm no-print" data-anker="lohn-freigabe-zurueck" onClick={onFreigabeZurueck}>
+            <button className="btn-ghost sm no-print" data-anker="lohn-freigabe-zurueck" data-id={lohnMaId(sd, A.name)} onClick={onFreigabeZurueck}>
               ↩ {tt("Freigabe zurücknehmen")}</button>}
           {" "}{offen ? "▴" : "▾"}
         </td>
@@ -1926,14 +1926,14 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
           <span className="sec-t">{tt("AUTOMATISCHER LOHN — REGELN")}</span></div>
         <div className="sec-b">
           <div className="st-form">
-            <label className="chk"><input type="checkbox" checked={!!konfig.ausfallBezahltZuschlaege}
+            <label className="chk"><input type="checkbox" data-anker="lohn.konfig.ausfallBezahltZuschlaege" checked={!!konfig.ausfallBezahltZuschlaege}
               onChange={(e) => setKonfig({ ausfallBezahltZuschlaege: e.target.checked })} />
               {tt("Ausfall (bezahlt): Zuschläge einrechnen")}</label>
-            <label className="chk"><input type="checkbox" checked={!!konfig.nurBestaetigt}
+            <label className="chk"><input type="checkbox" data-anker="lohn.konfig.nurBestaetigt" checked={!!konfig.nurBestaetigt}
               onChange={(e) => setKonfig({ nurBestaetigt: e.target.checked })} />
               {tt("Nur bestätigte Stunden zählen (grün)")}</label>
             <label>{tt("Brutto-Rundung")}
-              <JosanWahl className="inp" value={konfig.rundung} onChange={(e) => setKonfig({ rundung: e.target.value })}>
+              <JosanWahl className="inp" data-anker="lohn.konfig.rundung" value={konfig.rundung} onChange={(e) => setKonfig({ rundung: e.target.value })}>
                 <option value="none">{tt("keine")}</option>
                 <option value="cent">{tt("auf Cent")}</option>
                 <option value="euro">{tt("auf Euro")}</option>
@@ -2086,22 +2086,22 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
           <div className="hint">{tt("Der VMA wird pro Tag ab der eingestellten Schwelle NETTO-Stunden fällig. Zwei Möglichkeiten, und das Haus entscheidet: als eigene Lohnart auszahlen (steuerfrei, ohne Zuschlag, ohne AZK — er erscheint in Auszahlung, DATEV, CSV und in den Lohnkosten der Baustelle), oder nur als Hinweis auf dem Nachweis drucken (dann zählt er NICHT in Lohnkosten-Gesamt). Voreinstellung: nur Hinweis — kein Euro bewegt sich ohne diese Entscheidung.")}</div>
           <div className="st-form" style={{ marginTop: 6 }}>
             <label>{tt("Regelung")}
-              <JosanWahl className="inp" value={vmaFeld("modus")}
+              <JosanWahl className="inp" data-anker="lohn.vma.modus" value={vmaFeld("modus")}
                 onChange={(e) => vmaSetzen({ modus: e.target.value })}>
                 <option value="auszahlung">{tt("als Lohnart auszahlen")}</option>
                 <option value="hinweis">{tt("nur als Hinweis auf dem Nachweis")}</option>
               </JosanWahl>
             </label>
             <label>{tt("Satz")}
-              <input className="inp" type="number" step="0.5" min="0" value={vmaFeld("satz")}
+              <input className="inp" type="number" step="0.5" min="0" data-anker="lohn.vma.satz" value={vmaFeld("satz")}
                 onChange={(e) => vmaSetzen({ satz: e.target.value })} /> €
             </label>
             <label>{tt("Schwelle")}
-              <input className="inp" type="number" step="0.5" min="0" value={vmaFeld("schwelle")}
+              <input className="inp" type="number" step="0.5" min="0" data-anker="lohn.vma.schwelle" value={vmaFeld("schwelle")}
                 onChange={(e) => vmaSetzen({ schwelle: e.target.value })} /> h
             </label>
             <label>{tt("gültig ab")}
-              <DatumFeld className="inp" value={vmaFeld("gueltigAb") || ""}
+              <DatumFeld className="inp" data-anker="lohn.vma.gueltigAb" value={vmaFeld("gueltigAb") || ""}
                 aria-label={tt("gültig ab")}
                 title={tt("Leer = seit jeher. Eine Schicht wird nach der Regel bewertet, die an ihrem Tag gilt.")}
                 onChange={(e) => vmaSetzen({ gueltigAb: e.target.value })} />
@@ -2115,7 +2115,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
           {/* S38 (11.09.2026) — le bouton gris ne disait pas s'il manquait un
               droit ou une modification. Il n'en manque aucun : il n'y a
               simplement rien de changé à enregistrer. */}
-          <button className="btn" style={{ marginTop: 8 }} disabled={!vmaEntwurf}
+          <button className="btn" data-anker="lohn.vma.speichern" style={{ marginTop: 8 }} disabled={!vmaEntwurf}
             title={vmaEntwurf ? "" : tt("Keine Änderung zu speichern")}
             onClick={vmaSpeichern}>{tt("VMA-Regel speichern")}</button>
         </div>

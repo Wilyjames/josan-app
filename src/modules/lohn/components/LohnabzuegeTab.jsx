@@ -457,7 +457,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
               {vorschuesse.map((a) => {
                 const st = a.stand || {};
                 return (
-                  <tr key={a.id}>
+                  <tr key={a.id} data-anker={"lohn-abzuege.vorschuss." + a.id} data-antrag-id={a.id}>
                     <td className="b" data-lbl={tt("Mitarbeiter")}>{a.name || "—"}</td>
                     <td className={"r tnum b" + (a.status === "genehmigt" ? " red" : "")} data-lbl={tt("Betrag")}>{a.betrag != null ? euro(a.betrag) : "—"}</td>
                     <td className="tnum fns" data-lbl={tt("Beantragt am")}>{tsLabel(a.createdAt)}</td>
@@ -564,7 +564,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                       {darfAbzug && (Array.isArray(a.abzuege) ? a.abzuege : []).map((z, i) => (
                         <span key={i} style={{ display: "block", marginTop: 4 }}>
                           {stoFuer !== a.id || stoIndex !== i
-                            ? <button className="btn-ghost sm" disabled={busyId === a.id}
+                            ? <button className="btn-ghost sm" data-anker={"lohn-abzuege.storno-oeffnen." + a.id + "." + i} disabled={busyId === a.id}
                                 title={tt("Der Abzug wird zurückgenommen — die Schuld steht wieder offen.")}
                                 onClick={() => { setStoFuer(a.id); setStoIndex(i); setStoGrund(""); }}>
                                 ↩ {euro(z.betrag)}{z.monat ? " · " + z.monat : ""}</button>
@@ -572,9 +572,9 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                                 {/* 04.09 — RÈGLE (3) : label + trois lignes. */}
                                 <label className="lbl grow" style={{ minWidth: 0 }}>
                                   {tt("Grund (Pflicht)")}
-                                  <textarea className="inp ta" rows={3} value={stoGrund}
+                                  <textarea className="inp ta" rows={3} data-anker="lohn-abzuege.storno-grund" value={stoGrund}
                                     onChange={(e) => setStoGrund(e.target.value)} /></label>
-                                <button className="btn-ghost sm" disabled={busyId === a.id || !clean(stoGrund)}
+                                <button className="btn-ghost sm" data-anker="lohn-abzuege.storno-bestaetigen" disabled={busyId === a.id || !clean(stoGrund)}
                                   title={clean(stoGrund) ? "" : tt("Grund ist Pflicht")}
                                   onClick={() => stornieren(a, i)}>{tt("Zurücknehmen")}</button>
                                 <button className="linkbtn" onClick={() => setStoFuer(null)}>{tt("Abbrechen")}</button>

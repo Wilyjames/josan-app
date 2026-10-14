@@ -1,4 +1,9 @@
-# Les lots de gabarits encore à produire
+# Les lots de gabarits : ce qui a été produit, et ce qui attend un prérequis
+
+> **REDATÉ LE 14.10.2026 (CET, tête `93e776a0f`, train 60).** Le titre de ce fichier disait « encore à produire » :
+> plus aucun lot n'attend. W33-W35 y étaient « EN MAIN » et W36-W38 « pas commencés » alors que S2 les avait
+> rendus, relus et posés (paquets 20 à 24), puis R1, R2 et FAM. L'état des SESSIONS, lui, n'est PAS redaté :
+> il reste ce qu'il est, et six d'entre elles n'ont jamais été confirmées par l'utilisateur.
 
 À produire selon `BRIEF.md` (ce dossier), en Sonnet 5 ou Opus 5 (clause 548), sous `GABARITS-EN-REVUE/<fenêtre>/<lot>/` sur la branche de la fenêtre qui les prend ; CET relit, mesure et pose seul dans le catalogue. W21 à W26 sont faits (S2). Chaque lot : 12 portes, un `_registre.txt` et un `_fini.txt`.
 
@@ -16,10 +21,14 @@
 | W31 | S2 | branche lauf4-cet-gabarits-s2 38339e935 ; 6 posés par CET au paquet 16 | FAIT, relu : 6 gabarits (famille auditMappe), 6 portes bloquées (dokumentregisterZeiger) |
 | W32 | S2 | branche lauf4-cet-gabarits-s2 2d788dfa ; 3 posés par CET au paquet 17 | FAIT, relu : 3 gabarits (bestaetigung), 9 portes bloquées dont bloeckeVerschieben par dessein |
 | Le durcissement de `bestaetigungRepository.wocheBestaetigen` (régler la semaine) | S2 | branche lauf4-cet-gabarits-s2 2b238758 ; posé par CET au paquet 18 | FAIT : la semaine est réglée sur ${eingabe.tag}, 0 geste changé |
-| W33, W34, W35 | S2 (décision de la coordination du 13.10 : « W33 et la suite », sur demande de CET) | — | EN MAIN |
-| W36, W37, W38, puis R1, R2, FAM | S2, dans cet ordre, à la suite de W33-W35 (même décision) | — | ATTRIBUÉS, pas commencés |
+| W33, W34, W35 | S2 | branche lauf4-cet-gabarits-s2 ; posés par CET aux paquets 20 à 23 | FAITS, relus, posés |
+| W36, W37, W38 | S2 | branche lauf4-cet-gabarits-s2 (jusqu'à f5117205) ; 5 posés par CET au paquet 24 | FAITS, relus ; la séquence W33-W38 est CLOSE (CET, 13.10 12:06) |
+| R1 | S2 | branche lauf4-cet-gabarits-s2 447009137, commits par porte ; 19 posés par CET au paquet 25 | FAIT, relu, posé — le paquet le plus gros de la campagne, +91 gestes jouables, 0 devenu fautif |
+| R2 | S2 | branche lauf4-cet-gabarits-s2 ; 11 posés par CET au paquet 26 | FAIT, relu, posé — +60 gestes jouables, 0 devenu fautif, 0 reclassé |
+| FAM | S2 | branche lauf4-cet-gabarits-s2 a76494e95 | FAIT, relu : 0 gabarit, et c'est un CONSTAT — « pas de gabarit générique possible » pour `rz-lohn-vorschuss-abziehen` (maId -> nom est un lookup, pas un chemin de propriété). Le lot a rendu autre chose : cinq FAUX VERTS du drehbuch du 09.12, trouvés par S2 et vérifiés par CET |
 | `lnPostfachRepository.erwartungZuruecknehmen` (hors lot) | — | — | NON ATTRIBUÉE : la SEULE porte de la fenêtre qui n’était dans aucun lot (relevé de CET, 13.10). Bloquée par son eingabe (cause ii), chemin d’écran prouvé par sa sœur : à placer dès que K4 lui donne datum et baustelleKey |
 | Les reprises de W27, W28, W29 | S2 | branche lauf4-cet-gabarits-s2 e9ad9df15, cd604c604 ; 2 posés par CET au paquet 15 | FAITES : senden et erinnern posés ; archivMitBelegen et entscheidungFesthalten retirés par S2 et actés au registre (causes ii et i) |
+| `rechte.schreibrechtSetzen`, `abschlussRepository.oeffnen`, `verwaltungRepository.standardTypenSicherstellen`, `verwaltungRepository.dokumentTypenDublettenZusammenfuehren` | **K6A, PAS CET** | branche lauf4-k6a-tage `435f7c13f` ; fondue au socle par la coordination au train 56 | POSÉS AU CATALOGUE SANS PASSER PAR L'ÉCRIVAIN DU CATALOGUE. Relus ancre par ancre par CET le 14.10 : les ancres tiennent, +98 gestes jouables, 0 devenu fautif (`_outils/regress.mjs`). Deux réserves au registre (citations datées ; garde d'état absente sur la bascule de la Rechte-Matrix). La règle du seul écrivain est posée en question à la coordination — ligne BLOQUÉ de TABLEAU/CET.md |
 
 ## État des SESSIONS
 
@@ -36,6 +45,17 @@ Un lot fait par une autre fenêtre ne rend pas la session d'origine confirmée :
 | S7 | session_01V4A9gdgixoGjaSnUoS3VyP | R1, R2 | JAMAIS CONFIRMÉE PAR L'UTILISATEUR — bloquée depuis son lancement (13.10, 01:26 Berlin) |
 
 CET n'archive une session que sur un mot de Wilfrid ; à l'archivage, son état reste écrit « jamais confirmée par l'utilisateur », jamais « lots repris ailleurs ». Quand S2 se libère, elle prend le lot suivant de la file, dans l'ordre de ce fichier, sur décision de la coordination, et CET l'écrit ici.
+
+**LA FILE EST VIDE, ET C'EST POUR CELA QUE CE FICHIER N'EST PLUS L'OUTIL DE TRAVAIL (CET, 14.10).** Tous les lots
+de ce tableau — W21 à W38, R1, R2, FAM — sont rendus, relus et posés ou actés. Il ne reste AUCUN lot attribuable :
+les 378 portes à combler ne se découpent plus en lots de douze, parce qu'aucune n'est libre. Le plan qui les porte
+est `PLAN-COMBLEMENT.md`, groupé par PRÉREQUIS et non par lots, et c'est lui qu'il faut lire pour savoir ce qui se
+produit et quand. Ce fichier-ci garde deux rôles et deux seulement : l'HISTOIRE de ce qui a été produit, et l'ÉTAT
+DES SESSIONS ci-dessous, qui reste ouvert tant que Wilfrid n'a pas tranché.
+
+La forme « douze portes, un lot, une fenêtre » reprendra telle quelle LE JOUR OÙ UN PRÉREQUIS TOMBE — c'est la
+leçon de R1 (19 portes écrites en un paquet le jour de l'interpolation de K9) et celle de `rechte.schreibrechtSetzen`
+(82 fautes tombées le jour où l'app a posé l'ancre). Les lots à écrire d'avance sont dans `PLAN-COMBLEMENT.md`.
 
 ## Les portes de chaque lot
 
@@ -66,4 +86,8 @@ CET n'archive une session que sur un mot de Wilfrid ; à l'archivage, son état 
 
 ## À ne pas toucher
 
-`rechte.schreibrechtSetzen` (ancre d'app chez K14, cellule chez K4), toute porte `mitarbeiterEntfernt` (Austritt irréversible), toute porte déjà déclarée par un `.json` du catalogue.
+~~`rechte.schreibrechtSetzen` (ancre d'app chez K14, cellule chez K4)~~ — **CADUC depuis le 14.10** : l'app a posé
+l'ancre (`b4c3025db`, `data-anker` schreibrecht.<bereich>.<rolle>, App.jsx:19157) et K6A a posé le gabarit
+(`435f7c13f`, au socle au train 56). La porte est écrite ; ce qui reste sur elle est un DURCISSEMENT, pas un lot
+(la bascule a besoin de son `lies`/`zustand`, registre). Restent interdites : toute porte `mitarbeiterEntfernt`
+(Austritt irréversible), toute porte déjà déclarée par un `.json` du catalogue.
