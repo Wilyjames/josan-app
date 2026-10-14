@@ -1,0 +1,155 @@
+{
+ "tor": "statistikRepository.eigeneKostenLoeschen",
+ "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenLoeschen (src/modules/statistik/repository.js:897)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "akteur": 6,
+  "drole": 6,
+  "grund": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "statistiker: statkosten",
+  "master: verlauf",
+  "statistiker: glocke",
+  "qm: statkosten",
+  "gf: statkosten"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|statistiker|passage|statistikRepository.eigeneKostenLoeschen#kontrolle",
+  "akteur": {
+   "profil": "statistiker",
+   "konto": "p-rolle-statistiker"
+  },
+  "eingabe": {
+   "id": "st-eigen-fremdleistung-2611-01",
+   "akteur": "Jonas Reuter",
+   "drole": "statistiker",
+   "grund": "LAUF 4, essai : doublon détecté sur une Fremdleistung déjà saisie",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:statistik"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Jonas Reuter : Suppression (vers la corbeille) d'une position Eigene Kosten du Statistiker (statistikRepository.eigeneKostenLoeschen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|statistiker|ohne-grund|statistikRepository.eigeneKostenLoeschen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "drole",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|passage|statistikRepository.eigeneKostenLoeschen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "drole",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|statistikRepository.eigeneKostenLoeschen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "drole",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|statistikRepository.eigeneKostenLoeschen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "drole",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.eigeneKostenLoeschen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "drole",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-03|statistiker|monat-zu|statistikRepository.eigeneKostenLoeschen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "drole",
+    "grund"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-loeschen#v3",
+   "rezept": {
+    "familie": "be/statistiker-3.mjs",
+    "anker": [
+     "statistiker-eigene-kosten-loeschen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "monat": "2026-11",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "text": "VT2609 · Kostenmodell › Eigene Kosten löschen (→ Papierkorb)"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "statistiker",
+   "funktion": "Kostenmodell › Eigene Kosten löschen (→ Papierkorb)",
+   "input": "Bouton « Löschen » sur une carte → question frage() , gefahr:true , nomme le libellé/montant/date exacts, précise « bleibt im Papierkorb und kann mit…",
+   "anker": "statistiker-eigene-kosten-loeschen",
+   "szenario": "BE|statistiker|statistiker-eigene-kosten-loeschen"
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "tor": "koordinationRepository.todoLoeschen",
+ "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoLoeschen (src/modules/koordination/repository.js:1751)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "grund": 6,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "teamleiter: todosall",
+  "teamleiter: verlauf",
+  "gf: glocke",
+  "mitarbeiter: todosall",
+  "gf: todosall",
+  "einsatzleiter: todosall"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|teamleiter|passage|koordinationRepository.todoLoeschen#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "id": "vt2609-aufg-lohn-01",
+   "grund": "LAUF 4, essai : Aufgabe doppelt zugewiesen, die zweite wird gelöscht",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:koordination"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : la suppression d'une Aufgabe (irréversible, avec motif), son fil et ses cloches avec elle. Suppose l'Aufgabe vt2609-aufg-lohn-01 (posée avant par la GF via todoSpeichern avec zugewiesenVon chefin et besitzerRolle lohn). Arguments positionnels (id, grund) écrits en objet (koordinationRepository.todoLoeschen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|teamleiter|passage|koordinationRepository.todoLoeschen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|teamleiter|ohne-grund|koordinationRepository.todoLoeschen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|mitarbeiter|falscher-akteur|koordinationRepository.todoLoeschen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|koordinationRepository.todoLoeschen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|teamleiter|ohne-m2|koordinationRepository.todoLoeschen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-loeschen#v3",
+   "rezept": {
+    "familie": "be/teamleiter-1.mjs",
+    "anker": [
+     "teamleiter-aufgabe-loeschen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Alle Aufgaben › 🗑 (corbeille d'une tâche)"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "teamleiter",
+   "funktion": "Alle Aufgaben › 🗑 (corbeille d'une tâche)",
+   "input": "« 🗑 » sur la ligne → question de danger nommant la tâche. ko.todoLoeschen(id) → porte todoLoeschen (repository.js:514-561) : refuse « Aufgabe nicht g…",
+   "anker": "teamleiter-aufgabe-loeschen",
+   "szenario": "BE|teamleiter|teamleiter-aufgabe-loeschen"
+  }
+ ]
+}

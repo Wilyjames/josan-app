@@ -1,0 +1,233 @@
+{
+ "tor": "unterkunftRepository.nachfassBestaetigen",
+ "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:637)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "belegungId": 6,
+  "akteur": 6,
+  "rolle": 6,
+  "basis": 5,
+  "_zweitesOnglet": 1,
+  "datum": 1,
+  "unterkunft": 1,
+  "mitarbeiter": 1,
+  "monat": 1,
+  "text": 1
+ },
+ "schirmHints": [
+  "unterkunft: unterkunft",
+  "master: verlauf",
+  "unterkunft: glocke",
+  "qm: unterkunft",
+  "gf: unterkunft",
+  "unterkunft: unterkunft-uebersicht",
+  "unterkunft: unterkunft-haeuser"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-27|unterkunft|passage|unterkunftRepository.nachfassBestaetigen#kontrolle",
+  "akteur": {
+   "profil": "unterkunft",
+   "konto": "p-rolle-unterkunft"
+  },
+  "eingabe": {
+   "id": "vt2609-uk-01",
+   "belegungId": "<id d'une Belegung fällig dans vt2609-uk-01>",
+   "akteur": "Rita Falk",
+   "rolle": "unterkunft",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:unterkunft"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Rita Falk : la date de regard (nachgefasstAm) d'une Belegung : la question « Noch aktuell ? » reçoit sa réponse (unterkunftRepository.nachfassBestaetigen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-27|unterkunft|passage|unterkunftRepository.nachfassBestaetigen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "belegungId",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft.uebersicht.nachfassen.geste"
+   ]
+  },
+  {
+   "id": "2026-11-27|qm|falscher-akteur|unterkunftRepository.nachfassBestaetigen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "belegungId",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft.uebersicht.nachfassen.geste"
+   ]
+  },
+  {
+   "id": "2026-11-27|gf|veraltet|unterkunftRepository.nachfassBestaetigen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "belegungId",
+    "akteur",
+    "rolle",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "unterkunft.uebersicht.nachfassen.geste"
+   ]
+  },
+  {
+   "id": "2026-11-27|unterkunft|ohne-r2|unterkunftRepository.nachfassBestaetigen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "belegungId",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft.uebersicht.nachfassen.geste"
+   ]
+  },
+  {
+   "id": "2026-11-27|unterkunft|funktion|uu-r4#v3",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "unterkunft",
+    "mitarbeiter",
+    "monat",
+    "text"
+   ],
+   "rezeptAnker": [
+    "uu-r4"
+   ]
+  },
+  {
+   "id": "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.nachfassBestaetigen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "belegungId",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft.uebersicht.nachfassen.geste"
+   ]
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.nachfassBestaetigen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "belegungId",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft.uebersicht.nachfassen.geste"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-12-16|teamleiter|nachfass-refus|U01-M16#woche3",
+   "rezept": {
+    "familie": "nachfass-refus",
+    "anker": [
+     "unterkunft.uebersicht.alarm"
+    ]
+   },
+   "eingabe": {
+    "unterkunft": "VT2609-U01 Mannheim",
+    "belegung": "lit « M16 », 14.12 au 18.12",
+    "rolle": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:unterkunft"
+     },
+     "hinweis": "la porte écrit la clef « state:unterkunft » du magasin : l'essai la vise, et la base doit refuser"
+    }
+   }
+  },
+  {
+   "id": "2026-12-16|unterkunft|nachfass|U01-M16#woche3",
+   "rezept": {
+    "familie": "nachfass",
+    "schirm": "unterkunft › unterkunft-uebersicht",
+    "schritte": [
+     {
+      "klick": "unterkunft.uebersicht.nachfassen",
+      "nav": true
+     },
+     {
+      "klick": "unterkunft.uebersicht.nachfassen.geste"
+     }
+    ],
+    "quelle": "les deux ancres « unterkunft.uebersicht.nachfassen » et « .geste » de l ecran Unterkunft-Uebersicht, que la vue unterkunft porte"
+   },
+   "eingabe": {
+    "unterkunft": "VT2609-U01 Mannheim (Käfertaler Str. 190, 68167 Mannheim)",
+    "belegung": "lit « M16 », Nadia Schäfer, 14.12 au 18.12",
+    "antwort": "weiterhin aktuell",
+    "rolle": "unterkunft"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "unterkunft",
+   "funktion": "Unterkunft-Übersicht — les quatre chiffres qui commandent, ce qui coûte pour rien, et les occupations à relancer › Un parc vide le DIT, et les trois panneaux n'apparaissent que s'ils ont un objet",
+   "input": "Ouvrir l'écran sur un monde sans aucun logement, puis sur la démo.",
+   "anker": "uu-r2",
+   "szenario": "U|unterkunft-uebersicht|uu-r2"
+  },
+  {
+   "profil": "unterkunft",
+   "funktion": "Unterkunft-Übersicht — les quatre chiffres qui commandent, ce qui coûte pour rien, et les occupations à relancer › « Noch aktuell » est une QUESTION, pas une résiliation, et un lit libre ne demande rien",
+   "input": "Dans unterkunft.uebersicht.nachfassen, presser unterkunft.uebersicht.nachfassen.geste sur une ligne « fällig ».",
+   "anker": "uu-r4",
+   "szenario": "U|unterkunft-uebersicht|uu-r4"
+  }
+ ]
+}

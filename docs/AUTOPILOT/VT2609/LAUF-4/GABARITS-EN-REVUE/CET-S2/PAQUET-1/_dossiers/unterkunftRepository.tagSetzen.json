@@ -1,0 +1,140 @@
+{
+ "tor": "unterkunftRepository.tagSetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.tagSetzen (src/modules/unterkunft/repository.js:428)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "maId": 6,
+  "name": 6,
+  "datum": 6,
+  "unterkunftId": 6,
+  "akteur": 6,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: plan",
+  "master: verlauf",
+  "unterkunft: glocke",
+  "verwaltung: glocke",
+  "einsatzleiter: glocke",
+  "statistiker: plan",
+  "gf: plan",
+  "unterkunft: plan"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|einsatzleiter|passage|unterkunftRepository.tagSetzen#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "maId": null,
+   "name": "Tobias Reim",
+   "datum": "2026-11-27",
+   "unterkunftId": "vt2609-uk-02",
+   "akteur": "Einsatzleitung",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:unterkunft"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : la présence d'un homme dans un logement pour un jour (déménage la période couvrante d'un autre logement, ou retire le jour) (unterkunftRepository.tagSetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|einsatzleiter|passage|unterkunftRepository.tagSetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "maId",
+    "name",
+    "datum",
+    "unterkunftId",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|unterkunftRepository.tagSetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "maId",
+    "name",
+    "datum",
+    "unterkunftId",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|unterkunftRepository.tagSetzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "maId",
+    "name",
+    "datum",
+    "unterkunftId",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|ohne-r2|unterkunftRepository.tagSetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "maId",
+    "name",
+    "datum",
+    "unterkunftId",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|unterkunftRepository.tagSetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "maId",
+    "name",
+    "datum",
+    "unterkunftId",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.tagSetzen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "maId",
+    "name",
+    "datum",
+    "unterkunftId",
+    "akteur",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

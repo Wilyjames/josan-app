@@ -1,0 +1,273 @@
+{
+ "tor": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
+ "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitfahrtAbsagen (src/modules/fahrgemeinschaft/repository.js:1225)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "person": 6,
+  "grund": 7,
+  "akteur": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1,
+  "fahrgemeinschaft": 1,
+  "treffpunkt": 1,
+  "geste": 1
+ },
+ "schirmHints": [
+  "mitarbeiter: ma:profil",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "fahrgemeinschaft: glocke",
+  "einsatzleiter: glocke",
+  "fuhrpark: glocke",
+  "statistiker: ma:profil",
+  "fahrgemeinschaft: ma:profil",
+  "mitarbeiter: ma:plan"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-27|mitarbeiter|passage|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle",
+  "akteur": {
+   "profil": "mitarbeiter",
+   "konto": "p-vt2609-m15"
+  },
+  "eingabe": {
+   "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)}",
+   "person": {
+    "maId": "m15",
+    "name": "Burak Şahin"
+   },
+   "grund": "LAUF 4, essai : je ne peux pas mitfahren, rendez-vous médical",
+   "akteur": "Burak Şahin",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:fahrgemeinschaften"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "mitarbeiter : l'absence d'un passager : la Fahrgemeinschaft passe en Problem, sa Zusage est retirée, son motif est rangé dans absagen, l'équipage est prévenu (fahrgemeinschaftenRepository.mitfahrtAbsagen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-27|mitarbeiter|ohne-grund|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "person",
+    "grund",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-27|mitarbeiter|passage|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "person",
+    "grund",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-27|statistiker|falscher-akteur|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "person",
+    "grund",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-27|mitarbeiter|veraltet|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "person",
+    "grund",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "person",
+    "grund",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-03|mitarbeiter|monat-zu|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "person",
+    "grund",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-06|mitarbeiter|mitfahrt-absagen-ohne-grund|B05-M02#stoerung",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "fahrgemeinschaft",
+    "treffpunkt",
+    "geste",
+    "grund"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-12-03|mitarbeiter|fg-antworten|M15#v3",
+   "rezept": {
+    "familie": "rz-ma-fahrgemeinschaft",
+    "schirm": "ma:heute",
+    "schritte": [
+     {
+      "geh": "ma:heute"
+     },
+     {
+      "klick": ".btn-ghost.sm"
+     },
+     {
+      "bestaetige": true
+     }
+    ]
+   },
+   "eingabe": {
+    "maId": "m15",
+    "baustelle": "B06",
+    "uhrzeit": "13:00",
+    "motif": "kann heute nicht mitfahren"
+   }
+  },
+  {
+   "id": "2026-12-05|mitarbeiter|fg-antworten|M15#v3",
+   "rezept": {
+    "familie": "rz-ma-fahrgemeinschaft",
+    "anker": [
+     "fg.reiter-probleme",
+     "wochenplan.besetzung"
+    ],
+    "schirm": "ma-tab:heute",
+    "schritte": [
+     {
+      "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm:last-child",
+      "nav": true
+     },
+     {
+      "fuelle": ".frage-box .frage-voll",
+      "wert": "$eingabe.motif"
+     },
+     {
+      "bestaetige": true
+     }
+    ]
+   },
+   "eingabe": {
+    "maId": "m15",
+    "baustelle": "B06",
+    "uhrzeit": "06:00",
+    "motif": "kann heute nicht mitfahren"
+   }
+  },
+  {
+   "id": "2026-12-06|mitarbeiter|mitfahrt-absagen|B05-M02#stoerung",
+   "rezept": {
+    "familie": "mitfahrt-absagen",
+    "schirm": "ma:profil",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-fahrgemeinschaft"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-fahrgemeinschaft de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-fahrgemeinschaft"
+    ]
+   },
+   "eingabe": {
+    "fahrgemeinschaft": "VT2609-B05 Darmstadt · 06.12.2026 06:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02",
+    "treffpunkt": "Sammelplatz VT2609 Darmstadt",
+    "geste": "✗ Kann nicht mitfahren",
+    "grund": "Übernachte bei Familie in Frankfurt, komme mit der S-Bahn direkt zur Baustelle"
+   }
+  },
+  {
+   "id": "2026-12-06|mitarbeiter|fg-antworten|M15#v3",
+   "rezept": {
+    "familie": "rz-ma-fahrgemeinschaft",
+    "anker": [
+     "fg.reiter-probleme",
+     "wochenplan.besetzung"
+    ],
+    "schirm": "ma-tab:heute",
+    "schritte": [
+     {
+      "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm:last-child",
+      "nav": true
+     },
+     {
+      "fuelle": ".frage-box .frage-voll",
+      "wert": "$eingabe.motif"
+     },
+     {
+      "bestaetige": true
+     }
+    ]
+   },
+   "eingabe": {
+    "maId": "m15",
+    "baustelle": "B06",
+    "uhrzeit": "06:00",
+    "motif": "kann heute nicht mitfahren"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "mitarbeiter",
+   "funktion": "Profil › Meine Fahrgemeinschaft — Ich komme / Doch nicht / Kann nicht / Problem",
+   "input": "« ✓ Ich komme » → fahrgemeinschaftenRepository.empfangBestaetigen() (§22, l.12066-12071). « ↩ Doch nicht mitfahren » → motif Pflicht → empfangZurueck…",
+   "anker": "mitarbeiter-fahrgemeinschaft",
+   "szenario": "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
+  },
+  {
+   "profil": "fahrgemeinschaft",
+   "funktion": "Probleme › Klären",
+   "input": "Boîte frage() — titre « Wie wurde es gelöst? (bleibt im Verlauf) » ( FgProbleme.jsx:28 ). Porte fgProblemRepository.geklaert(id, akteur, grund) ( rep…",
+   "anker": "fg-problem-klaeren",
+   "szenario": "BE|fahrgemeinschaft|fg-problem-klaeren"
+  }
+ ]
+}

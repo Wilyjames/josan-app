@@ -1,0 +1,165 @@
+{
+ "tor": "koordinationRepository.berichtAnlageNachreichen",
+ "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAnlageNachreichen (src/modules/koordination/repository.js:1769)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "id": 5,
+  "anlage": 5,
+  "akteur": 5,
+  "rolle": 5,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "teamleiter: koord",
+  "teamleiter: verlauf",
+  "master: glocke",
+  "gf: glocke",
+  "teamleiter: glocke",
+  "qm: glocke",
+  "statistiker: koord",
+  "gf: koord",
+  "qm: koord"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|teamleiter|passage|koordinationRepository.berichtAnlageNachreichen#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "id": "vt2609-bericht-kraftstoff-01",
+   "anlage": {
+    "dateiId": "file-vt2609-tankbelege-kw48",
+    "name": "Tankbelege-KW48.pdf",
+    "size": 248000,
+    "type": "application/pdf"
+   },
+   "akteur": "Marco Lenz",
+   "rolle": "teamleiter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:koordination"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : une pièce jointe ajoutée à un Bericht APRÈS le dépôt, datée et signée (nachgereicht), avec une cloche par lecteur. Suppose le Bericht vt2609-bericht-kraftstoff-01 (abteilung kraftstoff, autor Hakan Öz, status neu, jamais ouvert) (koordinationRepository.berichtAnlageNachreichen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|teamleiter|passage|koordinationRepository.berichtAnlageNachreichen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "anlage",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "bericht-leser-anlage-senden"
+   ]
+  },
+  {
+   "id": "2026-11-29|statistiker|falscher-akteur|koordinationRepository.berichtAnlageNachreichen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "anlage",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "bericht-leser-anlage-senden"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|koordinationRepository.berichtAnlageNachreichen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "anlage",
+    "akteur",
+    "rolle",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "bericht-leser-anlage-senden"
+   ]
+  },
+  {
+   "id": "2026-11-29|qm|recht-entzogen|koordinationRepository.berichtAnlageNachreichen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "anlage",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "bericht-leser-anlage-senden"
+   ]
+  },
+  {
+   "id": "2026-12-04|teamleiter|ohne-m2|koordinationRepository.berichtAnlageNachreichen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "anlage",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "bericht-leser-anlage-senden"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|teamleiter|funktion|bl-r2#v3",
+   "rezept": {
+    "familie": "u-bericht-leser.schirm.mjs",
+    "anker": [
+     "bl-r2"
+    ]
+   },
+   "eingabe": {
+    "akteur": "p-rolle-teamleiter",
+    "rolle": "teamleiter"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "teamleiter",
+   "funktion": "Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches › Une pièce se joint, se relit et se retire — et l'état le dit",
+   "input": "Dans bericht-leser-anlagen, viser bericht-leser-anlage-neu, choisir un fichier par bericht-leser-anlage-waehlen, envoyer par bericht-leser-anlage-sen…",
+   "anker": "bl-r2",
+   "szenario": "U|bericht-leser|bl-r2"
+  }
+ ]
+}

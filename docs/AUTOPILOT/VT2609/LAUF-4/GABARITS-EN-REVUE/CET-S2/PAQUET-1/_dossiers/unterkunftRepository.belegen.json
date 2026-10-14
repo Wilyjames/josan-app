@@ -1,0 +1,247 @@
+{
+ "tor": "unterkunftRepository.belegen",
+ "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.belegen (src/modules/unterkunft/repository.js:253)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "datum": 1,
+  "unterkunft": 2,
+  "mitarbeiter": 2,
+  "monat": 1,
+  "text": 1,
+  "id": 5,
+  "belegung": 5,
+  "akteur": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1,
+  "bett": 1
+ },
+ "schirmHints": [
+  "mitarbeiter: ma-tab:profil",
+  "fahrgemeinschaft: fahrgemeinschaft",
+  "einsatzleiter: schicht-detail",
+  "unterkunft: unterkunft",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "qm: unterkunft",
+  "gf: unterkunft"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|unterkunft|passage|unterkunftRepository.belegen#kontrolle",
+  "akteur": {
+   "profil": "unterkunft",
+   "konto": "p-rolle-unterkunft"
+  },
+  "eingabe": {
+   "id": "vt2609-uk-02",
+   "belegung": {
+    "maId": "m05",
+    "name": "Lukas Brandt",
+    "von": "2026-11-30",
+    "bis": "2026-12-04",
+    "bett": "B7"
+   },
+   "akteur": "Rita Falk",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:unterkunft"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Rita Falk : une Belegung (séjour d'un homme, avec lit) ajoutée à un logement (unterkunftRepository.belegen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|unterkunft|funktion|uh-r4#v3",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "unterkunft",
+    "mitarbeiter",
+    "monat",
+    "text"
+   ],
+   "rezeptAnker": [
+    "uh-r4"
+   ]
+  },
+  {
+   "id": "2026-11-28|unterkunft|passage|unterkunftRepository.belegen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "belegung",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|qm|falscher-akteur|unterkunftRepository.belegen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "belegung",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|unterkunftRepository.belegen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "belegung",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-01|einsatzleiter|bett-doppelt|U01#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "unterkunft",
+    "bett",
+    "mitarbeiter"
+   ]
+  },
+  {
+   "id": "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.belegen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "belegung",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.belegen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "belegung",
+    "akteur",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-28|unterkunft|funktion|unterkunft-einquartieren#v3",
+   "rezept": {
+    "familie": "be/unterkunft-1.mjs",
+    "anker": [
+     "unterkunft-einquartieren"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-28",
+    "unterkunft": "VT2609-U01 Mannheim",
+    "mitarbeiter": "M05",
+    "monat": "2026-11",
+    "text": "VT2609 · Unterkünfte › + einquartieren (loger une équipe)"
+   }
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|funktion|einsatzleiter-uk-bett-zuweisen#v3",
+   "rezept": {
+    "familie": "be/einsatzleiter-4.mjs",
+    "anker": [
+     "einsatzleiter-uk-bett-zuweisen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "unterkunft": "VT2609-U01 Mannheim",
+    "mitarbeiter": "M07",
+    "monat": "2026-11",
+    "text": "VT2609 · Unterkunft — assigner un lit pour une période (belegen)"
+   }
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|bett-konflikt|U03#v3",
+   "rezept": {
+    "familie": "be/unterkunft-1.mjs",
+    "anker": [
+     "unterkunft-einquartieren"
+    ]
+   },
+   "eingabe": {
+    "unterkunft": "VT2609-U03 Saarbrücken",
+    "bett": "un lit occupé",
+    "mitarbeiter": "M12"
+   }
+  },
+  {
+   "id": "2026-12-11|unterkunft|bett-doppelt|U01-M16-fuer-M10#stoerung",
+   "rezept": {
+    "familie": "bett-doppelt",
+    "schirm": "unterkunft › unterkunft-haeuser",
+    "schritte": [
+     {
+      "klick": "unterkunft.seg-haeuser",
+      "nav": true
+     },
+     {
+      "klick": "unterkunft-einquartieren"
+     }
+    ],
+    "quelle": "fiche BE|unterkunft|unterkunft-einquartieren de src/diagnose/seiten-abdeckung.json ; ecran : la vue qui porte l ecran P5 que la fiche nomme",
+    "ankerVorschlag": [
+     "unterkunft-einquartieren"
+    ]
+   },
+   "eingabe": {
+    "unterkunft": "VT2609-U01 Mannheim",
+    "bett": "M16",
+    "mitarbeiter": "M10 Tobias Reim",
+    "von": "2026-12-14",
+    "bis": "2026-12-18"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Unterkunft — assigner un lit pour une période (belegen)",
+   "input": "Unterkunft › Unterkünfte → fiche d'une maison → poser une occupation → unterkunftRepository.belegen(id,{maId,name,von,bis,bett},akteur) ( modules/unt…",
+   "anker": "einsatzleiter-uk-bett-zuweisen",
+   "szenario": "BE|einsatzleiter|einsatzleiter-uk-bett-zuweisen"
+  },
+  {
+   "profil": "unterkunft",
+   "funktion": "Unterkünfte › + einquartieren (loger une équipe)",
+   "input": "Écran Unterkünfte, carte de la maison, + einquartieren — nom (libre, matché à un Mitarbeiter connu par gleicherName ), von/bis, lit (select parmi bet…",
+   "anker": "unterkunft-einquartieren",
+   "szenario": "BE|unterkunft|unterkunft-einquartieren"
+  },
+  {
+   "profil": "unterkunft",
+   "funktion": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Loger quelqu'un : le nom s'écrit librement, le double lit AVERTIT et ne refuse pas",
+   "input": "Presser unterkunft.haeuser.karte.einquartieren, écrire un nom de Mitarbeiter connu AVEC un espace en trop, choisir un lit déjà occupé sur la même pér…",
+   "anker": "uh-r4",
+   "szenario": "U|unterkunft-haeuser|uh-r4"
+  }
+ ]
+}

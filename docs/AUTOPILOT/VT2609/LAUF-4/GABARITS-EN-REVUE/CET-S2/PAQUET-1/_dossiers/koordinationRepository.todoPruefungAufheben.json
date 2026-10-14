@@ -1,0 +1,184 @@
+{
+ "tor": "koordinationRepository.todoPruefungAufheben",
+ "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoPruefungAufheben (src/modules/koordination/repository.js:1749)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "wer": 6,
+  "grund": 6,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "gf: todosall",
+  "gf: verlauf",
+  "einsatzleiter: glocke",
+  "einsatzleiter: todosall"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|gf|passage|koordinationRepository.todoPruefungAufheben#kontrolle",
+  "akteur": {
+   "profil": "gf",
+   "konto": "p-rolle-chefin"
+  },
+  "eingabe": {
+   "id": "vt2609-aufg-einsatzleiter-02",
+   "wer": "chefin",
+   "grund": "Endabnahme zu früh : die Bestätigung von M04 fehlt noch",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:koordination"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Bettina Rau : la levée d'une Endabnahme (status geprueft → erledigt, geprueftVon/geprueftAm archivés dans pruefungVerlauf), avec motif. Suppose l'Aufgabe vt2609-aufg-einsatzleiter-02 geprueft (erledigt par l'Einsatzleitung, puis todoStatus geprueft par le Teamleiter) (koordinationRepository.todoPruefungAufheben), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|gf|ohne-grund|koordinationRepository.todoPruefungAufheben#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|passage|koordinationRepository.todoPruefungAufheben#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|falscher-akteur|koordinationRepository.todoPruefungAufheben#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|koordinationRepository.todoPruefungAufheben#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|gf|ohne-m2|koordinationRepository.todoPruefungAufheben#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoPruefungAufheben#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-28|gf|funktion|chefin-pruefung-aufheben#v3",
+   "rezept": {
+    "familie": "be/gf-1.mjs",
+    "anker": [
+     "chefin-pruefung-aufheben"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-28",
+    "mitarbeiter": "M05",
+    "baustelle": "VT2609-B01 Frankfurt",
+    "anr": "A9001001",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Koordination › Prüfung d'une tâche — l'annuler"
+   }
+  },
+  {
+   "id": "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-pruefung-aufheben#v3",
+   "rezept": {
+    "familie": "be/teamleiter-1.mjs",
+    "anker": [
+     "teamleiter-aufgabe-pruefung-aufheben"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Alle Aufgaben › Prüfung aufheben"
+   }
+  },
+  {
+   "id": "2026-12-01|teamleiter|pruefung-aufheben|einsatzleiter#v3",
+   "rezept": {
+    "familie": "be/teamleiter-1.mjs",
+    "anker": [
+     "teamleiter-aufgabe-pruefung-aufheben"
+    ]
+   },
+   "eingabe": {
+    "aufgabe": "keine kritische Schicht unbestätigt"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "gf",
+   "funktion": "Koordination › Prüfung d'une tâche — l'annuler",
+   "input": "Vue Überwachung ou Koordination → « Prüfung aufheben ». darfPruefungAufheben laisse passer la GF systématiquement. Trace : aufgabe_pruefung_aufgehobe…",
+   "anker": "chefin-pruefung-aufheben",
+   "szenario": "BE|gf|chefin-pruefung-aufheben"
+  },
+  {
+   "profil": "teamleiter",
+   "funktion": "Alle Aufgaben › Prüfung aufheben",
+   "input": "« ↺ Prüfung » sur une tâche « geprueft » → champ « Begründung » puis ko.todoPruefungAufheben({id, wer, grund}) . Porte todoPruefungAufheben (reposito…",
+   "anker": "teamleiter-aufgabe-pruefung-aufheben",
+   "szenario": "BE|teamleiter|teamleiter-aufgabe-pruefung-aufheben"
+  }
+ ]
+}

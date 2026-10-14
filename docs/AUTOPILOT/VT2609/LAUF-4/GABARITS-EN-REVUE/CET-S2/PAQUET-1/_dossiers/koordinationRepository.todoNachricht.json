@@ -1,0 +1,149 @@
+{
+ "tor": "koordinationRepository.todoNachricht",
+ "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoNachricht (src/modules/koordination/repository.js:1750)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "von": 6,
+  "text": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "teamleiter: todosall",
+  "teamleiter: verlauf",
+  "teamleiter: glocke",
+  "mitarbeiter: todosall",
+  "gf: todosall",
+  "einsatzleiter: todosall"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|teamleiter|passage|koordinationRepository.todoNachricht#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "id": "vt2609-aufg-einsatzleiter-01",
+   "von": "teamleiter",
+   "text": "Bitte die Bestätigung von M04 bis Montag nachreichen.",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:koordination"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : un message ajouté au fil (nachrichten) d'une Aufgabe, entre le poseur et le porteur. Suppose l'Aufgabe vt2609-aufg-einsatzleiter-01 (koordinationRepository.todoNachricht), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|teamleiter|passage|koordinationRepository.todoNachricht#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "text",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|mitarbeiter|falscher-akteur|koordinationRepository.todoNachricht#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "text",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|koordinationRepository.todoNachricht#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "text",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|teamleiter|ohne-r2|koordinationRepository.todoNachricht#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "text"
+   ]
+  },
+  {
+   "id": "2026-12-04|teamleiter|ohne-m2|koordinationRepository.todoNachricht#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "text",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoNachricht#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "text",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-kommentare#v3",
+   "rezept": {
+    "familie": "be/teamleiter-1.mjs",
+    "anker": [
+     "teamleiter-aufgabe-kommentare"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Alle Aufgaben › 💬 Kommentare"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "teamleiter",
+   "funktion": "Alle Aufgaben › 💬 Kommentare",
+   "input": "« 💬 Kommentare » déplie le fil ; champ texte, Entrée pour envoyer. ko.todoNachricht({id, von:akteur, text}) → porte todoNachricht (repository.js:486-…",
+   "anker": "teamleiter-aufgabe-kommentare",
+   "szenario": "BE|teamleiter|teamleiter-aufgabe-kommentare"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+  "fahrgemeinschaftenRepository.empfangZurueckziehen": {
+    "etat": "ecrit"
+  },
+  "fahrgemeinschaftenRepository.mitfahrtAbsagen": {
+    "etat": "ecrit"
+  },
+  "fahrgemeinschaftenRepository.empfangBestaetigen": {
+    "etat": "ecrit"
+  },
+  "koordinationRepository.todoSpeichern": {
+    "etat": "ecrit",
+    "note": "deadline non rempli (champ non obligatoire, le DSL ne tronque pas l'ISO complet en AAAA-MM-JJ) ; 1 geste déjà fautif (gf|veraltet, beschreibung null) reste fautif sous un motif différent, 0 régression"
+  },
+  "koordinationRepository.todoOrganisationZurueckziehen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "DÉSACCORD AVEC LA CLASSIFICATION DE CE SOIR (CET.md la dit LEVÉE) : eingabe={id,wer,grund,basis} ne porte PAS titel, et la carte .kf-item (TeamleiterBereich.jsx:1597-1622, ÜBERWACHUNG — ZUGEWIESENE AUFGABEN) ne rend NULLE PART t.id, seulement t.titel en clair (:1599) — aucune ancre ni data-id sur la ligne. Le registre (PORTES-SANS-GABARIT.md:327) cite lui-même « ${titel de ${eingabe.id}} », qui n'est pas une forme $eingabe.x valide : c'est une note en prose, pas une recette exécutable.",
+    "recette": "klick [data-anker=\"teamleiter-ueberwachung-zugewiesen\"] .kf-item:has(b.kf-item-t:has-text(\"${eingabe.titel}\")) .kf-lt-akt button:has-text(\"Organisation\") ; fuelle .kf-lt-akt input.inp[aria-label=\"Begründung\"] $eingabe.grund ; klick .kf-lt-akt button:has-text(\"Zurücknehmen\") ; bestaetige — à écrire le jour où K4 ajoute eingabe.titel (ou un autre champ que la carte montre)"
+  },
+  "lnManagementRepository.zeitraumAlleZuordnen": {
+    "etat": "non",
+    "cause": "i+vi",
+    "note": "DÉSACCORD AVEC LA CLASSIFICATION DE CE SOIR (CET.md la dit LEVÉE, 0 valeur interpolée) : la recette déjà au registre (PORTES-SANS-GABARIT.md:604) cite `${wochentagIndex(eingabe.von)}` — cette fonction n'existe NULLE PART dans schritte.mjs/spielen.mjs/seite.mjs : le DSL ne sait résoudre qu'un CHEMIN eingabe lu tel quel (schritte.mjs:216-225), jamais une transformation. Le panneau Von/Bis (LnManagementView.jsx:952-957) choisit un INDEX de jour (option value={t.d}), pas une date ISO. Piste alternative possible et non vérifiée à fond : box.vonD/box.bisD (les défauts du panneau) COÏNCIDENT avec eingabe.von/bis dans les variantes mesurées (la note de CET le dit elle-même, 'rien ne le garantit') — un gabarit qui clique « Auf alle anwenden » SANS toucher Von/Bis marcherait alors SANS interpoler de date, mais il faut encore choisir la bonne box parmi plusieurs possibles (eingabe.boxRecs porte 2 entrées, eingabe.baustellen un tableau, aucune clef unique de 'box.key' à l'écran) : je n'ai pas pu vérifier qu'une seule box porte le bouton « Zeitraum auf alle Baustellen » le même jour.",
+    "recette": "schirm ln ; klick '.ln-reiter button:has-text(\"Ohne LN (Zeitraum)\")' nav ; klick la bonne '.ln-card button.btn-mini:has-text(\"Zeitraum auf alle Baustellen\")' (reste à trouver la clef qui distingue LA box visée parmi plusieurs) ; klick '.ln-panel button.btn-mini.green:has-text(\"Auf alle anwenden\")' SANS toucher Von/Bis, si box.vonD/bisD égalent eingabe.von/bis — à vérifier par CET sur tous les gestes ok"
+  },
+  "unterkunftRepository.nachfassBestaetigen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "DÉSACCORD AVEC LA CLASSIFICATION DE CE SOIR (CET.md la dit LEVÉE, reclassée VI→II) : eingabe={id:\"vt2609-uk-01\",belegungId:<remplacement>,akteur,rolle,basis} — id est réel (pas un remplacement) mais la ligne .drow.nachfass (UnterkunftUebersicht.jsx:762-774) ne rend NULLE PART u.id : ni en texte (seul u.name, le nom de la maison, est visible, :768), ni en attribut (le bouton ne porte que data-anker=\"unterkunft.uebersicht.nachfassen.geste\", LE MÊME sur toutes les lignes, :773). Sans eingabe.hausName (ce que demande justement la note du registre, PORTES-SANS-GABARIT.md:523), aucun sélecteur ne vise la bonne ligne parmi plusieurs maisons en relance.",
+    "recette": "klick .drow.nachfass:has(.wchip.amber):has-text(\"${eingabe.hausName}\") [data-anker=\"unterkunft.uebersicht.nachfassen.geste\"] — à écrire le jour où K4 ajoute eingabe.hausName (le NOM de la maison, pas son id vt2609-uk-01, UnterkunftUebersicht.jsx:768)"
+  },
+  "koordinationRepository.entscheidungZuruecknehmen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "DÉSACCORD AVEC LA CLASSIFICATION DE CE SOIR (CET.md la dit LEVÉE) : eingabe={id:\"beleg_fehlt:VT2609-B03\",grund,wer,basis} — id est l'id du FAIT (confirmé : src/modules/smart/dossierRepository.js:224, wiederOeffnen appelle entscheidungZuruecknehmen({id:d.faktId,...})), PAS l'id du DOSSIER. Or la liste des dossiers clos se parcourt par [data-anker=\"dossiers.zeile\"][data-dossier=\"<id du DOSSIER>\"] (DossierListe.jsx:29), une clef que eingabe ne porte pas et qui n'est dérivable de faktId par aucun chemin visible à l'écran (plusieurs dossiers peuvent clore le même fait au fil du temps).",
+    "recette": "klick « Alle Dossiers » (App.jsx:5623) nav ; klick [data-anker=\"dossiers.reiter\"][data-stapel=\"erledigt\"] nav ; klick [data-anker=\"dossiers.zeile\"][data-dossier=\"${eingabe.dossierId}\"] nav ; klick [data-anker=\"dossier.geste\"][data-geste=\"wieder\"] nav ; fuelle [data-anker=\"dossier.bestaetigung\"] textarea $eingabe.grund ; klick dossier.ja — à écrire le jour où K4 ajoute eingabe.dossierId (DossierListe.jsx:29, 79 ; DossierSchirm.jsx:208, 233, 240)"
+  }
+}

@@ -1,0 +1,142 @@
+{
+ "tor": "koordinationRepository.entscheidungZuruecknehmen",
+ "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungZuruecknehmen (src/modules/koordination/repository.js:1776)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "grund": 6,
+  "wer": 6,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: entscheidungen",
+  "master: verlauf",
+  "kraftstoff: glocke",
+  "mitarbeiter: entscheidungen",
+  "gf: entscheidungen",
+  "einsatzleiter: entscheidungen"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|master|passage|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "id": "beleg_fehlt:VT2609-B03",
+   "grund": "der Beleg gehört zu einer anderen Betankung, Fall wieder offen",
+   "wer": "Wilfrid Nya",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:koordination"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : le retour d'une décision nommée : le fait clos quitte le registre entscheidungen et redevient ouvert, avec motif. Suppose la décision beleg_fehlt:VT2609-B03 fermée avant par entscheidungSchliessen (koordinationRepository.entscheidungZuruecknehmen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|master|ohne-grund|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "wer",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dossier.tor"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|passage|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "wer",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dossier.tor"
+   ]
+  },
+  {
+   "id": "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "wer",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dossier.tor"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "wer",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "dossier.tor"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "wer",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dossier.tor"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "wer",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dossier.tor"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

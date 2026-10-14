@@ -1,0 +1,195 @@
+{
+ "tor": "koordinationRepository.todoOrganisationZurueckziehen",
+ "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationZurueckziehen (src/modules/koordination/repository.js:1748)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "id": 7,
+  "wer": 7,
+  "grund": 7,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "gf: ueberwachung",
+  "gf: verlauf",
+  "einsatzleiter: glocke",
+  "teamleiter: ueberwachung",
+  "einsatzleiter: ueberwachung"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|gf|passage|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
+  "akteur": {
+   "profil": "gf",
+   "konto": "p-rolle-chefin"
+  },
+  "eingabe": {
+   "id": "vt2609-aufg-einsatzleiter-01",
+   "wer": "chefin",
+   "grund": "Frist vom 30.11. war mit dem Wochenplan nicht abgestimmt",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:koordination"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Bettina Rau : le retrait de l'acceptation d'une organisation (organisationStatus akzeptiert → vorgeschlagen, organisationAkzeptiertAm effacée), avec motif. Suppose l'Aufgabe vt2609-aufg-einsatzleiter-01 avec organisation akzeptiert (koordinationRepository.todoOrganisationZurueckziehen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|gf|passage|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|teamleiter|ohne-r2|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|ohne-grund|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|falscher-akteur|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|gf|ohne-m2|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-28|gf|funktion|chefin-organisation-zuruecknehmen#v3",
+   "rezept": {
+    "familie": "be/gf-1.mjs",
+    "anker": [
+     "chefin-organisation-zuruecknehmen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-28",
+    "mitarbeiter": "M05",
+    "baustelle": "VT2609-B01 Frankfurt",
+    "anr": "A9001001",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Koordination › Organisation d'une tâche — la retirer"
+   }
+  },
+  {
+   "id": "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-organisation-zurueck#v3",
+   "rezept": {
+    "familie": "be/teamleiter-1.mjs",
+    "anker": [
+     "teamleiter-aufgabe-organisation-zurueck"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Überwachung › Organisation zurücknehmen"
+   }
+  },
+  {
+   "id": "2026-12-01|teamleiter|organisation-zuruecknehmen|einsatzleiter#v3",
+   "rezept": {
+    "familie": "be/einsatzleiter-5.mjs",
+    "anker": [
+     "einsatzleiter-todos-meine-aufgaben"
+    ]
+   },
+   "eingabe": {
+    "aufgabe": "keine kritische Schicht unbestätigt"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "gf",
+   "funktion": "Koordination › Organisation d'une tâche — la retirer",
+   "input": "Écran Koordination (vue koord ) → tâche à Organisation acceptée → « Organisation zurücknehmen ». La garde darfOrganisationZuruecknehmen laisse passer…",
+   "anker": "chefin-organisation-zuruecknehmen",
+   "szenario": "BE|gf|chefin-organisation-zuruecknehmen"
+  },
+  {
+   "profil": "teamleiter",
+   "funktion": "Überwachung › Organisation zurücknehmen",
+   "input": "Composant OrganisationRuecknahme (TeamleiterBereich.jsx:1117-1153), visible sous une tâche « akzeptiert ». « ↺ Organisation » → champ Begründung → qu…",
+   "anker": "teamleiter-aufgabe-organisation-zurueck",
+   "szenario": "BE|teamleiter|teamleiter-aufgabe-organisation-zurueck"
+  }
+ ]
+}

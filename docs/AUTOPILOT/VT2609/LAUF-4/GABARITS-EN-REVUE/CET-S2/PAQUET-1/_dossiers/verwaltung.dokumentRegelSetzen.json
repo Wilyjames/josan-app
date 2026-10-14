@@ -1,0 +1,177 @@
+{
+ "tor": "verwaltung.dokumentRegelSetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#verwaltung.dokumentRegelSetzen (src/modules/verwaltung/repository.js:3417)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "regel": 6,
+  "drole": 6,
+  "akteur": 6,
+  "mitarbeiter": 6,
+  "name": 6,
+  "vorher": 6
+ },
+ "schirmHints": [
+  "master: Stammdaten",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "einsatzleiter: Stammdaten",
+  "verwaltung: Stammdaten"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-27|master|passage|verwaltung.dokumentRegelSetzen#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "regel": "auch_fehlend",
+   "drole": "master",
+   "akteur": "Wilfrid Jamesson",
+   "mitarbeiter": "M03",
+   "name": "Camille Perrin",
+   "vorher": "nur_abgelaufen"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : le régime documentaire de la planification : deux valeurs seulement (nur_abgelaufen, auch_fehlend) ; le changer rend non planables ceux auxquels il manque un Nachweis, leur envoie une cloche nommée par fonction, et retire les cloches de ceux qui ne sont plus bloqués (verwaltung.dokumentRegelSetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-27|master|passage|verwaltung.dokumentRegelSetzen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "regel",
+    "drole",
+    "akteur",
+    "mitarbeiter",
+    "name",
+    "vorher"
+   ]
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|falscher-akteur|verwaltung.dokumentRegelSetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "regel",
+    "drole",
+    "akteur",
+    "mitarbeiter",
+    "name",
+    "vorher"
+   ]
+  },
+  {
+   "id": "2026-11-27|master|ohne-s3|verwaltung.dokumentRegelSetzen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "regel",
+    "drole",
+    "akteur",
+    "mitarbeiter",
+    "name",
+    "vorher"
+   ]
+  },
+  {
+   "id": "2026-11-27|master|ohne-r2|verwaltung.dokumentRegelSetzen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "regel",
+    "drole",
+    "akteur",
+    "mitarbeiter",
+    "name",
+    "vorher"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|verwaltung.dokumentRegelSetzen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "regel",
+    "drole",
+    "akteur",
+    "mitarbeiter",
+    "name",
+    "vorher"
+   ]
+  },
+  {
+   "id": "2026-12-07|verwaltung|recht-entzogen|verwaltung.dokumentRegelSetzen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "regel",
+    "drole",
+    "akteur",
+    "mitarbeiter",
+    "name",
+    "vorher"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-27|master|funktion|master-sperrregel#v3",
+   "rezept": {
+    "familie": "be/master-3.mjs",
+    "anker": [
+     "master-sperrregel"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-27",
+    "mitarbeiter": "M03",
+    "name": "Camille Perrin",
+    "text": "VT2609 · Stammdaten › Nachweise › Sperrregel für die Planung"
+   }
+  },
+  {
+   "id": "2026-11-28|verwaltung|funktion|verwaltung-sperrregel#v3",
+   "rezept": {
+    "familie": "be/verwaltung-1.mjs",
+    "anker": [
+     "verwaltung-sperrregel"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-28",
+    "mitarbeiter": "M05",
+    "name": "Lukas Brandt",
+    "text": "VT2609 · Stammdaten › « Sperrregel für die Planung ändern? » — le régime documentaire"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "verwaltung",
+   "funktion": "Stammdaten › « Sperrregel für die Planung ändern? » — le régime documentaire",
+   "input": "Stammdaten → section « NACHWEISE — SPERRREGEL FÜR DIE PLANUNG » → choix radio entre « Nur abgelaufene Nachweise sperren » et « Fehlende UND abgelaufe…",
+   "anker": "verwaltung-sperrregel",
+   "szenario": "BE|verwaltung|verwaltung-sperrregel · H2|verwaltung|verwaltung-sperrregel"
+  },
+  {
+   "profil": "master",
+   "funktion": "Stammdaten › Nachweise › Sperrregel für die Planung",
+   "input": "Question frage() , gefahr:true si passage au régime strict, détail explicite sur ce que chaque régime bloque (src/legacy/App.jsx:11106-11111). Porte …",
+   "anker": "master-sperrregel",
+   "szenario": "BE|master|master-sperrregel · H2|master|master-sperrregel"
+  }
+ ]
+}

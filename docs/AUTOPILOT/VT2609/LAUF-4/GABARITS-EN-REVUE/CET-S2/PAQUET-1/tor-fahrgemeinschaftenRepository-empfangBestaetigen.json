@@ -1,0 +1,10 @@
+{
+  "familie": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+  "schirm": "ma/profil",
+  "braucht": [],
+  "toren": ["fahrgemeinschaftenRepository.empfangBestaetigen"],
+  "schritte": [
+    { "klick": "section.sec:has(.sec-t:has-text(\"MEINE FAHRGEMEINSCHAFT\")) .kf-item:has(button:has-text(\"Ich komme\")) button:has-text(\"Ich komme\")" }
+  ],
+  "anmerkung": "App.jsx:20193-20196 (MaFahrgemeinschaftPanel) : bouton ✓ Ich komme (visible si !(f.empfangen)[maId] && lebt) appelle DIRECTEMENT empfangBestaetigen(f.id,{maId,name},name) au clic, SANS frage() ni confirmation — un seul pas qui agit, braucht=[] (aucun $eingabe lu par les pas). Même doute de carte que les deux portes sœurs (empfangZurueckziehen, mitfahrtAbsagen) : première carte offrant le bouton, sans clef eingabe pour en distinguer plusieurs — exact pour le monde mesuré ce soir (eingabe={id, person:{maId:\"m07\",name:\"Kamil Nowak\"}, akteur, basis}, même Fahrgemeinschaft que ses sœurs)."
+}

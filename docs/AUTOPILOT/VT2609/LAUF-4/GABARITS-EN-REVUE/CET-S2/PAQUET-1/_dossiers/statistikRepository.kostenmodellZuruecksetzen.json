@@ -1,0 +1,180 @@
+{
+ "tor": "statistikRepository.kostenmodellZuruecksetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellZuruecksetzen (src/modules/statistik/repository.js:901)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "kategorie": 6,
+  "grund": 6,
+  "monat": 6,
+  "akteur": 6,
+  "drole": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "statistiker: statzuord",
+  "master: verlauf",
+  "statistiker: glocke",
+  "qm: statzuord",
+  "gf: statzuord"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|statistiker|passage|statistikRepository.kostenmodellZuruecksetzen#kontrolle",
+  "akteur": {
+   "profil": "statistiker",
+   "konto": "p-rolle-statistiker"
+  },
+  "eingabe": {
+   "kategorie": "leasing",
+   "grund": "LAUF 4, essai : retour au standard de répartition du leasing",
+   "monat": "2026-11",
+   "akteur": "Jonas Reuter",
+   "drole": "statistiker",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:statistik"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Jonas Reuter : Retour au standard de la maison pour la Wirkung d'une catégorie de coûts (statistikRepository.kostenmodellZuruecksetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|statistiker|ohne-grund|statistikRepository.kostenmodellZuruecksetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "kategorie",
+    "grund",
+    "monat",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|statistiker|passage|statistikRepository.kostenmodellZuruecksetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "kategorie",
+    "grund",
+    "monat",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|qm|falscher-akteur|statistikRepository.kostenmodellZuruecksetzen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "kategorie",
+    "grund",
+    "monat",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|statistikRepository.kostenmodellZuruecksetzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "kategorie",
+    "grund",
+    "monat",
+    "akteur",
+    "drole",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.kostenmodellZuruecksetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "kategorie",
+    "grund",
+    "monat",
+    "akteur",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-03|statistiker|monat-zu|statistikRepository.kostenmodellZuruecksetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "kategorie",
+    "grund",
+    "monat",
+    "akteur",
+    "drole"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|statistiker|funktion|statistiker-kostenmodell-standard#v3",
+   "rezept": {
+    "familie": "be/statistiker-1.mjs",
+    "anker": [
+     "statistiker-kostenmodell-standard"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "monat": "2026-11",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "text": "VT2609 · Kosten-Inventar › Auf Standard zurücksetzen"
+   }
+  },
+  {
+   "id": "2026-12-07|statistiker|kostenmodell-standard|modell#v3",
+   "rezept": {
+    "anker": [
+     "statistiker-kostenmodell-standard",
+     "wirtschaft.kosten"
+    ],
+    "schirm": "statkosten",
+    "schritte": [
+     {
+      "geh": "statkosten"
+     },
+     {
+      "klick": ".sec button.btn-ghost.sm"
+     }
+    ]
+   },
+   "eingabe": {
+    "modell": "standard"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "statistiker",
+   "funktion": "Kosten-Inventar › Auf Standard zurücksetzen",
+   "input": "Écran Kosten-Zuordnung → bouton « ↺ Standard » sur la ligne de la catégorie. Question frage() « Auf Standard zurücksetzen? » — nomme la catégorie, la…",
+   "anker": "statistiker-kostenmodell-standard",
+   "szenario": "BE|statistiker|statistiker-kostenmodell-standard"
+  }
+ ]
+}

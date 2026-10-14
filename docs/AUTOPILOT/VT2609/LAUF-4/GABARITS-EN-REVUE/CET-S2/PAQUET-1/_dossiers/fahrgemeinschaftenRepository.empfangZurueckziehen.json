@@ -1,0 +1,158 @@
+{
+ "tor": "fahrgemeinschaftenRepository.empfangZurueckziehen",
+ "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangZurueckziehen (src/modules/fahrgemeinschaft/repository.js:1186)",
+ "gestenSansRecette": 8,
+ "eingabeKeysFrequence": {
+  "id": 7,
+  "person": 7,
+  "grund": 7,
+  "akteur": 7,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "mitarbeiter: ma:profil",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "fahrgemeinschaft: glocke",
+  "einsatzleiter: glocke",
+  "fuhrpark: glocke",
+  "statistiker: ma:profil",
+  "fahrgemeinschaft: ma:profil"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-27|mitarbeiter|passage|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle",
+  "akteur": {
+   "profil": "mitarbeiter",
+   "konto": "p-vt2609-m07"
+  },
+  "eingabe": {
+   "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15), m07 a dit « Ich komme »}",
+   "person": {
+    "maId": "m07",
+    "name": "Kamil Nowak"
+   },
+   "grund": "LAUF 4, essai : mon enfant est malade, je ne peux plus venir",
+   "akteur": "Kamil Nowak",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:fahrgemeinschaften"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "mitarbeiter : le retrait de la Zusage d'une personne (rangé dans empfangZurueckgezogen avec son horodatage d'origine, son motif et son auteur) (fahrgemeinschaftenRepository.empfangZurueckziehen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-27|mitarbeiter|ohne-grund|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "person",
+    "grund",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-27|mitarbeiter|passage|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "person",
+    "grund",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-27|statistiker|falscher-akteur|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "person",
+    "grund",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-27|mitarbeiter|veraltet|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "person",
+    "grund",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-27|mitarbeiter|ohne-r2|fahrgemeinschaftenRepository.empfangBestaetigen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "person",
+    "grund",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-29|k10-mitarbeiter-refus-profil-fahrgemeinschaftenrepository-empfangzuru#deckung",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "person",
+    "grund",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-03|mitarbeiter|monat-zu|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "person",
+    "grund",
+    "akteur"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

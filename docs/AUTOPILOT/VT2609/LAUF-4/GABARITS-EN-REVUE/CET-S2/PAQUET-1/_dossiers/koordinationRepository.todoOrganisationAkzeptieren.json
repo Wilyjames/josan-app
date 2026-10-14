@@ -1,0 +1,137 @@
+{
+ "tor": "koordinationRepository.todoOrganisationAkzeptieren",
+ "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1746)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "id": 5,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "teamleiter: ueberwachung",
+  "teamleiter: verlauf",
+  "einsatzleiter: glocke",
+  "mitarbeiter: ueberwachung",
+  "gf: ueberwachung",
+  "einsatzleiter: ueberwachung"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|teamleiter|passage|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "id": "vt2609-aufg-einsatzleiter-01",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:koordination"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : l'acceptation (organisationStatus akzeptiert + organisationAkzeptiertAm) de l'organisation proposée par le porteur. Suppose l'Aufgabe vt2609-aufg-einsatzleiter-01 avec organisation vorgeschlagen (todoOrganisation) (koordinationRepository.todoOrganisationAkzeptieren), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|teamleiter|passage|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|falscher-akteur|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|teamleiter|ohne-m2|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|teamleiter|organisation-akzeptieren|einsatzleiter#v3",
+   "rezept": {
+    "familie": "be/einsatzleiter-5.mjs",
+    "anker": [
+     "einsatzleiter-todos-meine-aufgaben"
+    ]
+   },
+   "eingabe": {
+    "aufgabe": "keine kritische Schicht unbestätigt"
+   }
+  },
+  {
+   "id": "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-organisation#v3",
+   "rezept": {
+    "familie": "be/teamleiter-1.mjs",
+    "anker": [
+     "teamleiter-aufgabe-organisation"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Überwachung › Organisation akzeptieren"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "teamleiter",
+   "funktion": "Überwachung › Organisation akzeptieren",
+   "input": "Écran Überwachung — zugewiesene Aufgaben : chaque tâche assignée affiche son organisationStatus (« vorgeschlagen » ou « akzeptiert ») et sa date prop…",
+   "anker": "teamleiter-aufgabe-organisation",
+   "szenario": "BE|teamleiter|teamleiter-aufgabe-organisation"
+  }
+ ]
+}

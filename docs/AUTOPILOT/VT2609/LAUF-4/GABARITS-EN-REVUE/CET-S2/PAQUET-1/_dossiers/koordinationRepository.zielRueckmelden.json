@@ -1,0 +1,137 @@
+{
+ "tor": "koordinationRepository.zielRueckmelden",
+ "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1754)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "id": 5,
+  "wer": 5,
+  "notiz": 5,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: todos",
+  "master: verlauf",
+  "teamleiter: glocke",
+  "lohn: todos"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-27|einsatzleiter|passage|koordinationRepository.zielRueckmelden#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "id": "vt2609-ziel-einsatzleiter-01",
+   "wer": "einsatzleiter",
+   "notiz": "Alle kritischen Schichten der Woche sind bestätigt.",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:koordination"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : la Rückmeldung de l'Abteilung visée (status gemeldet, gemeldetAm/Von/Notiz) sur un Ziel. Suppose le Ziel vt2609-ziel-einsatzleiter-01 (rolle einsatzleiter, gesetztVon teamleiter, status offen, posé avant par zielSpeichern avec cet id) (koordinationRepository.zielRueckmelden), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-27|einsatzleiter|passage|koordinationRepository.zielRueckmelden#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "notiz",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-27|lohn|falscher-akteur|koordinationRepository.zielRueckmelden#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "notiz",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|veraltet|koordinationRepository.zielRueckmelden#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "notiz",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|koordinationRepository.zielRueckmelden#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "notiz",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.zielRueckmelden#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "notiz",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|einsatzleiter|funktion|einsatzleiter-todos-ziele-bericht#v3",
+   "rezept": {
+    "familie": "be/einsatzleiter-5.mjs",
+    "anker": [
+     "einsatzleiter-todos-ziele-bericht"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Meine Aufgaben › Ziele & Bericht — lire ses objectifs, signaler un fait accompli, rendre compte"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Meine Aufgaben › Ziele & Bericht — lire ses objectifs, signaler un fait accompli, rendre compte",
+   "input": "Lecture du Ziel qui lui est fixé, avec sa progression ( zielFortschritt ) — tuile entière cliquable/clavier ( klickbar() ). « Rückmeldung » (une seul…",
+   "anker": "einsatzleiter-todos-ziele-bericht",
+   "szenario": "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht"
+  }
+ ]
+}

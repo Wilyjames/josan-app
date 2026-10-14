@@ -1,0 +1,236 @@
+{
+ "tor": "koordinationRepository.zielLoeschen",
+ "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1756)",
+ "gestenSansRecette": 14,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "grund": 6,
+  "basis": 13,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "teamleiter: ziele",
+  "teamleiter: verlauf",
+  "teamleiter: glocke",
+  "gf: ziele",
+  "statistiker: ziele",
+  "unterkunft: lage",
+  "einsatzleiter: lage",
+  "lnb: lage",
+  "verwaltung: lage",
+  "statistiker: lage",
+  "qm: lage",
+  "fahrgemeinschaft: lage"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|teamleiter|passage|koordinationRepository.zielLoeschen#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "id": "vt2609-ziel-fuhrpark-01",
+   "grund": "LAUF 4, essai : Ziel für die falsche Woche gesetzt",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:koordination"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : la suppression d'un Ziel (avec motif) et le retrait de ses trois cloches. Suppose le Ziel vt2609-ziel-fuhrpark-01 (rolle fuhrpark, posé avant par le Teamleiter via zielSpeichern avec cet id). Arguments positionnels (id, grund) écrits en objet (koordinationRepository.zielLoeschen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|teamleiter|passage|koordinationRepository.zielLoeschen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-27|gf|recht-entzogen|koordinationRepository.zielLoeschen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-27|teamleiter|ohne-grund|koordinationRepository.zielLoeschen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-27|statistiker|falscher-akteur|koordinationRepository.zielLoeschen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-27|gf|veraltet|koordinationRepository.zielLoeschen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|k10-unterkunft-refus-ziele#deckung",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-ziel-loeschen"
+   ]
+  },
+  {
+   "id": "2026-11-29|k10-einsatzleiter-refus-ziele#deckung",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-ziel-loeschen"
+   ]
+  },
+  {
+   "id": "2026-12-03|k10-lnb-refus-ziele#deckung",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-ziel-loeschen"
+   ]
+  },
+  {
+   "id": "2026-12-04|teamleiter|ohne-m2|koordinationRepository.zielLoeschen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-06|k10-verwaltung-refus-ziele#deckung",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-ziel-loeschen"
+   ]
+  },
+  {
+   "id": "2026-12-10|k10-statistiker-refus-ziele#deckung",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-ziel-loeschen"
+   ]
+  },
+  {
+   "id": "2026-12-10|k10-qm-refus-ziele#deckung",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-ziel-loeschen"
+   ]
+  },
+  {
+   "id": "2026-12-14|k10-fahrgemeinschaft-refus-ziele#deckung",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-ziel-loeschen"
+   ]
+  },
+  {
+   "id": "2026-12-16|k10-projektmanager-refus-ziele#deckung",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "teamleiter-ziel-loeschen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-27|teamleiter|funktion|teamleiter-ziel-loeschen#v3",
+   "rezept": {
+    "familie": "be/teamleiter-2.mjs",
+    "anker": [
+     "teamleiter-ziel-loeschen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-27",
+    "mitarbeiter": "M03",
+    "baustelle": "VT2609-B01 Frankfurt",
+    "anr": "A9001001",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Ziele › 🗑 Ziel löschen"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "teamleiter",
+   "funktion": "Ziele › 🗑 Ziel löschen",
+   "input": "« 🗑 » → question de danger (« Das Ziel wird endgültig entfernt — auch das, was daran schon erreicht war »). ko.zielLoeschen(id) → porte (repository.j…",
+   "anker": "teamleiter-ziel-loeschen",
+   "szenario": "BE|teamleiter|teamleiter-ziel-loeschen"
+  }
+ ]
+}

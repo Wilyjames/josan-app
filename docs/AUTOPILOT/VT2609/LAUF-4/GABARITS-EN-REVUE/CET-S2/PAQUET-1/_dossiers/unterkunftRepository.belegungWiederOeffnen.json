@@ -1,0 +1,198 @@
+{
+ "tor": "unterkunftRepository.belegungWiederOeffnen",
+ "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.belegungWiederOeffnen (src/modules/unterkunft/repository.js:580)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "belegungId": 6,
+  "grund": 6,
+  "akteur": 6,
+  "basis": 3,
+  "_zweitesOnglet": 1,
+  "unterkunft": 1,
+  "mitarbeiter": 1
+ },
+ "schirmHints": [
+  "unterkunft: unterkunft",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "qm: unterkunft",
+  "gf: unterkunft",
+  "unterkunft: unterkunft-haeuser"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|unterkunft|passage|unterkunftRepository.belegungWiederOeffnen#kontrolle",
+  "akteur": {
+   "profil": "unterkunft",
+   "konto": "p-rolle-unterkunft"
+  },
+  "eingabe": {
+   "id": "vt2609-uk-02",
+   "belegungId": "<id de la Belegung de m11 close par freigeben>",
+   "grund": "LAUF 4, essai : Auszug irrtümlich gesetzt",
+   "akteur": "Rita Falk",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:unterkunft"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Rita Falk : une Belegung close rouverte (bis effacé), motif obligatoire (unterkunftRepository.belegungWiederOeffnen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|unterkunft|ohne-g0|unterkunftRepository.belegungWiederOeffnen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "belegungId",
+    "grund",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-28|unterkunft|passage|unterkunftRepository.belegungWiederOeffnen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "belegungId",
+    "grund",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|qm|falscher-akteur|unterkunftRepository.belegungWiederOeffnen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "belegungId",
+    "grund",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|unterkunftRepository.belegungWiederOeffnen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "belegungId",
+    "grund",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-02|unterkunft|auszug-zuruecknehmen|U03#v3",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "unterkunft",
+    "mitarbeiter"
+   ],
+   "rezeptAnker": [
+    "uh-r1"
+   ]
+  },
+  {
+   "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.belegungWiederOeffnen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "belegungId",
+    "grund",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.belegungWiederOeffnen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "belegungId",
+    "grund",
+    "akteur",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-28|unterkunft|funktion|unterkunft-auszug-zuruecknehmen#v3",
+   "rezept": {
+    "familie": "be/unterkunft-1.mjs",
+    "anker": [
+     "unterkunft-auszug-zuruecknehmen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-28",
+    "unterkunft": "VT2609-U01 Mannheim",
+    "mitarbeiter": "M05",
+    "monat": "2026-11",
+    "text": "VT2609 · Unterkünfte › ↺ Auszug zurücknehmen"
+   }
+  },
+  {
+   "id": "2026-12-07|unterkunft|t9-8-auszug-zuruecknehmen|M14#v3",
+   "rezept": {
+    "anker": [
+     "unterkunft.seg-vertraege",
+     "verlauf.liste"
+    ],
+    "schirm": "unterkunft",
+    "schritte": [
+     {
+      "geh": "unterkunft"
+     },
+     {
+      "klick": "unterkunft.seg-vertraege",
+      "nav": true
+     },
+     {
+      "klick": ".uk-bett-zeile .linkbtn, td .linkbtn"
+     },
+     {
+      "bestaetige": true
+     }
+    ]
+   },
+   "eingabe": {
+    "maId": "m14",
+    "unterkunft": "VT2609-U04 Nürnberg"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "unterkunft",
+   "funktion": "Unterkünfte › ↺ Auszug zurücknehmen",
+   "input": "Écran Unterkünfte, ligne de la Belegung close, bouton ↺. Boîte frage() — titre exact « Auszug zurücknehmen — warum? (Pflicht) » ( UnterkunftHaeuser.j…",
+   "anker": "unterkunft-auszug-zuruecknehmen",
+   "szenario": "BE|unterkunft|unterkunft-auszug-zuruecknehmen"
+  }
+ ]
+}

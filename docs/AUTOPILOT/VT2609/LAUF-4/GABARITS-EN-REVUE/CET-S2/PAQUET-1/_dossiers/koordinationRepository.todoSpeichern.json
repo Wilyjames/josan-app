@@ -1,0 +1,275 @@
+{
+ "tor": "koordinationRepository.todoSpeichern",
+ "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1743)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "clientRequestId": 5,
+  "besitzerRolle": 5,
+  "besitzerName": 5,
+  "titel": 5,
+  "beschreibung": 5,
+  "prioritaet": 5,
+  "deadline": 5,
+  "mitwirkende": 5,
+  "dateien": 5,
+  "quelle": 5,
+  "zugewiesenVon": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "teamleiter: todosall",
+  "teamleiter: verlauf",
+  "einsatzleiter: glocke",
+  "mitarbeiter: todosall",
+  "gf: todosall",
+  "einsatzleiter: todosall"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|teamleiter|passage|koordinationRepository.todoSpeichern#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "clientRequestId": "r-vt2609-aufg-einsatzleiter-01",
+   "besitzerRolle": "einsatzleiter",
+   "besitzerName": null,
+   "titel": "Keine kritische Schicht unbestätigt",
+   "beschreibung": "Ziel vom 26.11. : jede kritische Schicht der Woche ist bestätigt.",
+   "prioritaet": "wichtig",
+   "deadline": "2026-12-01T00:00:00.000Z",
+   "mitwirkende": [],
+   "dateien": [],
+   "quelle": "zugewiesen",
+   "zugewiesenVon": "teamleiter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:koordination"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : une Aufgabe (todo) dans state:koordination : création d'une tâche déléguée (zugewiesen) ou correction d'une tâche existante (koordinationRepository.todoSpeichern), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|teamleiter|passage|koordinationRepository.todoSpeichern#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "clientRequestId",
+    "besitzerRolle",
+    "besitzerName",
+    "titel",
+    "beschreibung",
+    "prioritaet",
+    "deadline",
+    "mitwirkende",
+    "dateien",
+    "quelle",
+    "zugewiesenVon",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|falscher-akteur|koordinationRepository.todoSpeichern#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "clientRequestId",
+    "besitzerRolle",
+    "besitzerName",
+    "titel",
+    "beschreibung",
+    "prioritaet",
+    "deadline",
+    "mitwirkende",
+    "dateien",
+    "quelle",
+    "zugewiesenVon",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|koordinationRepository.todoSpeichern#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "clientRequestId",
+    "besitzerRolle",
+    "besitzerName",
+    "titel",
+    "beschreibung",
+    "prioritaet",
+    "deadline",
+    "mitwirkende",
+    "dateien",
+    "quelle",
+    "zugewiesenVon",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|teamleiter|ohne-m2|koordinationRepository.todoSpeichern#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "clientRequestId",
+    "besitzerRolle",
+    "besitzerName",
+    "titel",
+    "beschreibung",
+    "prioritaet",
+    "deadline",
+    "mitwirkende",
+    "dateien",
+    "quelle",
+    "zugewiesenVon"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoSpeichern#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "clientRequestId",
+    "besitzerRolle",
+    "besitzerName",
+    "titel",
+    "beschreibung",
+    "prioritaet",
+    "deadline",
+    "mitwirkende",
+    "dateien",
+    "quelle",
+    "zugewiesenVon",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|teamleiter|aufgaben-zuweisen|15-konten#v3",
+   "rezept": {
+    "familie": "be/teamleiter-2.mjs",
+    "anker": [
+     "teamleiter-ueberwachung-zugewiesen"
+    ]
+   },
+   "eingabe": {
+    "empfaenger": [
+     "gf",
+     "einsatzleiter",
+     "lohn",
+     "verwaltung",
+     "material",
+     "fuhrpark",
+     "kraftstoff",
+     "unterkunft",
+     "fahrgemeinschaft",
+     "statistiker",
+     "lnb",
+     "projektmanager",
+     "qm",
+     "master"
+    ],
+    "arten": [
+     "zugewiesen",
+     "System",
+     "Selbst"
+    ],
+    "aus": "die 20 Ziele"
+   }
+  },
+  {
+   "id": "2026-11-28|gf|funktion|chefin-zuweisen#v3",
+   "rezept": {
+    "familie": "be/gf-1.mjs",
+    "anker": [
+     "chefin-zuweisen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-28",
+    "mitarbeiter": "M05",
+    "baustelle": "VT2609-B01 Frankfurt",
+    "anr": "A9001001",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Zahlen-Cockpit › Aufgabe zuweisen"
+   }
+  },
+  {
+   "id": "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-zuweisen#v3",
+   "rezept": {
+    "familie": "be/teamleiter-1.mjs",
+    "anker": [
+     "teamleiter-aufgabe-zuweisen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Alle Aufgaben › ＋ Aufgabe zuweisen"
+   }
+  },
+  {
+   "id": "2026-11-29|teamleiter|funktion|bl-r3#v3",
+   "rezept": {
+    "familie": "u-bericht-leser.schirm.mjs",
+    "anker": [
+     "bl-r3"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches › Une tâche née du rapport garde son lien, et un lien mort le DIT"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "gf",
+   "funktion": "Zahlen-Cockpit › Aufgabe zuweisen",
+   "input": "« ＋ Neue Aufgabe » ouvre le formulaire compact (Abteilung, Priorité info/wichtig/kritisch, Deadline, Titre, Description). « Zuweisen » appelle ko.tod…",
+   "anker": "chefin-zuweisen",
+   "szenario": "BE|gf|chefin-zuweisen"
+  },
+  {
+   "profil": "teamleiter",
+   "funktion": "Alle Aufgaben › ＋ Aufgabe zuweisen",
+   "input": "Bouton « ＋ Aufgabe zuweisen » (TeamleiterBereich.jsx:760-761) → formulaire AufgabeFormular (TeamleiterBereich.jsx:378-447) : Abteilung, priorité, Dea…",
+   "anker": "teamleiter-aufgabe-zuweisen",
+   "szenario": "BE|teamleiter|teamleiter-aufgabe-zuweisen"
+  },
+  {
+   "profil": "teamleiter",
+   "funktion": "Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches › Une tâche née du rapport garde son lien, et un lien mort le DIT",
+   "input": "Viser bericht-leser-aufgabe-neu, puis ouvrir bericht-leser-aufgabe-verweis d'une tâche dont la référence n'existe plus.",
+   "anker": "bl-r3",
+   "szenario": "U|bericht-leser|bl-r3"
+  }
+ ]
+}
