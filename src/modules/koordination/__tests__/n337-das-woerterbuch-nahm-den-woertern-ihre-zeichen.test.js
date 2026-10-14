@@ -869,6 +869,10 @@ const INTACTS_L209 = [
   ["tr", "Fristen", "Son teslim tarihleri"], // NEUF — `tarihleri` est juste ; `TARİHLERİ` est sa majuscule
   ["tr", "PLANUNGS-FÄLLE", "PLANLAMA VAKALARI"], // NEUF — majuscule EXACTE de `vakaları`
   ["pl", "Infos", "Informacje"], // NEUF — nominatif pluriel sans signe ; `informację` est l'accusatif
+  // 14.10.2026 (Wortlaut 549, « ⇄ Übertragen ») : NEUF — le même nominatif
+  // pluriel, en titre de groupe (« Informacje o firmie » se dit ainsi). Juste
+  // sans signe ; lui ajouter un ogonek le rendrait FAUX.
+  ["pl", "Infos der Baustelle", "Informacje o budowie"],
   ["tr", "Erlöse", "Gelirler"], // pinne au lot L208
   ["tr", "Zu prüfen", "Kontrol edilmeli"], // pinne au lot L208
   ["fr", "Pflicht — Klick hebt auf", "Obligatoire — le clic annule"], // pinne au lot L208
@@ -1103,7 +1107,13 @@ const PORTEURS_L209 = [
 // digue réécrite par scripts/reprise/n337-plafond.mjs le 2026-10-07
 // La digue baisse : pl 9 → 8. La cause n'est pas devinée ici : les clés et
 // les mots encore en cause sont nommés par le journal de ce script.
-const PLAFOND = { fr: 9, tr: 13, pl: 8, ro: 6 };
+// 14.10.2026 (train 61, lot w-uebertragen, Wortlaut 549) : pl 8 → 9, ADMISE EN
+// LE DISANT. La valeur neuve « Infos der Baustelle » → « Informacje o budowie »
+// est le nominatif pluriel, comme « Infos » → « Informacje » déjà épinglée :
+// le détecteur la rapproche de l'accusatif « informację » qu'emploient
+// d'autres phrases. Rien n'a perdu ses signes ; elle est épinglée intacte
+// dans INTACTS_L209. Mesuré sur l'arbre du socle fusionné, pas sur une branche.
+const PLAFOND = { fr: 9, tr: 13, pl: 9, ro: 6 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");
