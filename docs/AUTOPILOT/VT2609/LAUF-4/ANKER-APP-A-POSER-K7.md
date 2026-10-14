@@ -18,11 +18,11 @@ Drehbuch, ni dans `kontrollen.mjs`.
 
 | | noms | citations |
 |---|---|---|
-| résolus vers une ancre réelle | 68 | 216 |
+| résolus vers une ancre réelle | 14 | 64 |
 | **ancres d’app à poser** | **91** | **426** |
-| total du tas | 159 | 642 |
+| total du tas | 105 | 490 |
 
-Les 91 poses se répartissent sur **29 fichiers**.
+Les 91 poses se répartissent sur **30 fichiers**.
 
 ## D’abord : les 10 dont **l’app a déjà fixé le nom**
 
@@ -35,10 +35,10 @@ C’est un défaut d’app à part entière, qui dépasse ce lot.
 | nom (fixé par l’app) | cit. | où l’app le nomme | écran cible | fichier de pose |
 |---|---|---|---|---|
 | `einsatzleiter-unbest-board-lecture` | 17 | `src/lib/entscheidungen.js:877`<br>`src/modules/todo/aufgabe.js:117` | `unbest` | `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` |
-| `lnb-rechnung-abgleich` | 11 | `src/modules/todo/aufgabe.js:114` | `ln` | `src/modules/ln/components/LnPostfach.jsx` |
+| `lnb-rechnung-abgleich` | 11 | `src/modules/todo/aufgabe.js:114` | `ln` | `src/modules/ln/components/RechnungAbgleich.jsx` |
 | `verwaltung-abwesenheit-telefonisch` | 4 | `src/lib/entscheidungen.js:886` | `antr` | `src/legacy/App.jsx` |
 | `verwaltung-unterkunft-vertrag` | 4 | `src/lib/entscheidungen.js:887`<br>`src/modules/todo/aufgabe.js:109` | `unterkunft` | `src/modules/unterkunft/components/UnterkunftBereich.jsx` |
-| `mitarbeiter-kraftstoff-beleg` | 3 | `src/lib/entscheidungen.js:881`<br>`src/modules/todo/aufgabe.js:116` | `fuel` | `src/legacy/App.jsx` |
+| `mitarbeiter-kraftstoff-beleg` | 3 | `src/lib/entscheidungen.js:881`<br>`src/modules/todo/aufgabe.js:116` | `fuel` | `src/modules/kraftstoff/components/MeineAnfragen.jsx` |
 | `teamleiter-aufgabe-statut` | 3 | `src/lib/entscheidungen.js:884` | `todos` | `src/modules/koordination/components/TeamleiterBereich.jsx` |
 | `chefin-bericht-lesen` | 2 | `src/lib/entscheidungen.js:883`<br>`src/modules/koordination/sichten.js:86`<br>`src/modules/todo/aufgabe.js:104` | `berichte` | `src/modules/koordination/components/GfCockpit.jsx` |
 | `lohn-abzuege-kraftstoff-decide` | 1 | `src/lib/entscheidungen.js:880` | `lohn` | `src/modules/lohn/components/LohnabzuegeTab.jsx` |
@@ -47,7 +47,7 @@ C’est un défaut d’app à part entière, qui dépasse ce lot.
 
 ## Ensuite : toutes les poses, par fichier source
 
-### `src/legacy/App.jsx` — 24 ancre(s), 103 citation(s)
+### `src/legacy/App.jsx` — 23 ancre(s), 100 citation(s)
 
 | nom cité | cit. | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|
@@ -62,7 +62,6 @@ C’est un défaut d’app à part entière, qui dépasse ce lot.
 | `statistiker-finanzen-rechnung` | 4 | FinanzenView | la ligne d'un Kasten avec sa Rechnungs-Nr. et son montant |
 | `verwaltung-abwesenheit-telefonisch` **(nom fixé)** | 4 | Antraege (13049-13534) | le bouton « Abwesenheit erfassen », la ligne creee et le compte par type |
 | `einsatzleiter-msgs-envoyer` | 3 | MsgsView | le fil d'un destinataire et la ligne d'un message envoye |
-| `mitarbeiter-kraftstoff-beleg` **(nom fixé)** | 3 | MaAntraege / bloc Kraftstoff | la ligne du Tankbeleg du salarie : etat (fehlt / eingereicht / geprueft) et montant |
 | `teamleiter-schwarzes-brett` | 3 | MsgsView | la carte d'un Aushang publie et son compteur de lectures |
 | `einsatzleiter-antr-krank-decider` | 2 | Antraege (13049-13534) | la carte d'une Krankmeldung et son compte de Schichten touchees |
 | `einsatzleiter-cockpit-accueil` | 2 | Cockpit | le bloc « Heute im Einsatz » avec son compte, et le bloc Warnungen avec son etat vide |
@@ -137,11 +136,11 @@ C’est un défaut d’app à part entière, qui dépasse ce lot.
 | `fg-einsteigen` | 6 | onglet Fahrten (308+) | la liste des passagers d'une Fahrt et le geste « Einsteigen » |
 | `fg-fahrt-wiederherstellen` | 1 | onglet Fahrten / Papierkorb (495+) | le bloc Papierkorb, ses lignes et le bouton « Wiederherstellen » |
 
-### `src/modules/ln/components/LnPostfach.jsx` — 1 ancre(s), 11 citation(s)
+### `src/modules/ln/components/RechnungAbgleich.jsx` — 1 ancre(s), 11 citation(s)
 
 | nom cité | cit. | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|
-| `lnb-rechnung-abgleich` **(nom fixé)** | 11 | LnPostfach | la ligne de rapprochement d'une Rechnung : numero, montant, etat de la Zuordnung |
+| `lnb-rechnung-abgleich` **(nom fixé)** | 11 | RechnungAbgleich (167+) | la ligne de rapprochement d'une Rechnung : numero, montant, etat de la Zuordnung |
 
 ### `src/modules/verwaltung/components/VerwaltungBereich.jsx` — 4 ancre(s), 11 citation(s)
 
@@ -240,6 +239,12 @@ C’est un défaut d’app à part entière, qui dépasse ce lot.
 | nom cité | cit. | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|
 | `fg-nicht-optimiert` | 3 | FgNichtOptimiert | la ligne d'un doublon / voiture vide / conflit Kraftstoff |
+
+### `src/modules/kraftstoff/components/MeineAnfragen.jsx` — 1 ancre(s), 3 citation(s)
+
+| nom cité | cit. | composant / endroit | ce qu’il faut pouvoir lire |
+|---|---|---|---|
+| `mitarbeiter-kraftstoff-beleg` **(nom fixé)** | 3 | MeineAnfragen (376+) | la ligne du Tankbeleg du salarie : etat (fehlt / eingereicht / geprueft) et montant |
 
 ### `src/modules/fahrgemeinschaft/components/FgProbleme.jsx` — 1 ancre(s), 2 citation(s)
 

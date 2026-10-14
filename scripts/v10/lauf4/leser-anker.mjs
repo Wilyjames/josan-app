@@ -380,6 +380,32 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
       const f = (e.poser || {}).datei;
       if (!f) fehler.push(`${x.nom} : une pose sans fichier`);
       else if (!existsSync(join(RACINE, f))) fehler.push(`${x.nom} : le fichier de pose « ${f} » n'existe plus`);
+      else {
+        // LE FICHIER DE POSE DOIT ÊTRE DANS L'ARBRE DE RENDU DE SON ÉCRAN, et
+        //  s'il n'y est pas c'est une FAUTE : on demanderait de poser une ancre
+        //  là où l'écran ne passe jamais. Deux de mes 91 poses nommaient la
+        //  RACINE de l'écran quand l'élément est rendu trois composants plus
+        //  bas (`LnPostfach` au lieu de `RechnungAbgleich`, `legacy/App.jsx` au
+        //  lieu de `MeineAnfragen`) — l'arbre les portait, c'est la main qui
+        //  s'est arrêtée à l'entrée. L'instrument le NOMME désormais au lieu de
+        //  l'accepter en silence : une racine d'écran qui sert de lieu de pose
+        //  alors que l'arbre offre des composants de module est une dérive à
+        //  relire, pas une faute (parfois la racine EST le bon endroit).
+        // LE FICHIER DE POSE DOIT ÊTRE DANS L'ARBRE DE RENDU DE SON ÉCRAN.
+        //  Quand il n'y est pas, l'instrument ne sait pas lequel des deux a
+        //  tort, et il ne le devine pas : OU la pose nomme le mauvais fichier
+        //  (deux cas trouvés par la fenêtre des ancres, corrigés), OU LE LECTEUR
+        //  NOMME UN ÉCRAN QUI NE REND PAS CE QU'IL LIT — trouvé trois fois ici,
+        //  et c'est une question de Drehbuch, pas de pose. C'est donc une DÉRIVE
+        //  NOMMÉE et non une faute : le fichier existe et rend bien l'élément ;
+        //  ce qui cloche est l'accord entre les deux, et il se tranche à la
+        //  lecture. (Le guetteur par « racine d'écran » a été essayé et retiré :
+        //  il criait 72 fois, presque toujours à juste titre — une racine EST
+        //  souvent le bon endroit. Un garde qui crie toujours n'avertit plus.)
+        const dateien = new Set(x.ecrans.flatMap((s2) => s2.fichiers || []));
+        if (dateien.size && !dateien.has(f))
+          abweichungen.push(`${x.nom} : le fichier de pose « ${f} » n'est pas dans l'arbre de rendu de ${x.ecrans.map((s2) => s2.schirm).join(" / ")} — ou la pose nomme le mauvais fichier, ou le lecteur nomme un écran qui ne rend pas ce qu'il lit`);
+      }
     } else fehler.push(`${x.nom} : proposition inconnue « ${e.proposition} »`);
     zeilen.push(zeile);
   }
