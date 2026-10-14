@@ -76,8 +76,8 @@
  },
  "verwaltungRepository.dokumentPruefen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10, réserve : l'instrument qui l'a mesuré avait un défaut de 2 lignes, réparé depuis par CET sur `chat`/`buero`/Bericht — hors mon paquet actuel) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "cause": "i+ii+iv",
+  "note": "CONFIRMÉ PAR CET (BRIEFS-S1-S2-S3.md, instrument prise-par-nom.mjs, 15.10) : la prise existe (VerwaltungBereich.jsx:384 data-anker vorschau.verwaltung.dossier.${d.id} ; :724 data-testid dokumenttyp-*) mais AUCUNE clef en faute ne la vise — l'obstacle change de propriétaire, app → K4. Motif, pas gabarit. (Remplace ma note précédente, moins précise, sur la même conclusion.)"
  },
  "verwaltungRepository.urlaubSpeichern": {
   "etat": "non",
@@ -187,17 +187,17 @@
  "verwaltungRepository.psaBestellungLoeschen": {
   "etat": "non",
   "cause": "iii+iv",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id (balayage à réserve, cf. iv ci-dessus) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "note": "POSÉE AU CATALOGUE PAR CET (BRIEFS-S1-S2-S3.md, 15.10, instrument prise-par-nom.mjs) — NE PAS RÉÉCRIRE (deux gabarits sur une même porte s'annulent, rezepte.mjs:123). Citée ici pour mémoire seulement : VerwaltungBereich.jsx data-verwaltung-key×5 (l.768, t.id) + data-anker fixe à l'intérieur — c'est le modèle de l'idiome (clef par rangée + ancre fixe par geste) pour tout mon paquet."
  },
  "verwaltungRepository.urlaubStornieren": {
   "etat": "non",
   "cause": "iii+iv",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id (balayage à réserve, cf. iv ci-dessus) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "note": "CONFIRMÉ PAR CET (BRIEFS-S1-S2-S3.md, instrument prise-par-nom.mjs, 15.10) : la prise existe (legacy/App.jsx:19245, data-lbl=tt(\"Urlaub/J.\")) mais AUCUNE clef en faute ne la vise — l'obstacle change de propriétaire, app → K4. Mon rendu est un motif, pas un gabarit (règle CET.md:243 n°4) : forcer un gabarit ici cliquerait au hasard."
  },
  "verwaltungRepository.psaArtikelLoeschen": {
   "etat": "non",
   "cause": "iii+iv",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id (balayage à réserve, cf. iv ci-dessus) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "note": "POSÉE AU CATALOGUE PAR CET (BRIEFS-S1-S2-S3.md, 15.10) — NE PAS RÉÉCRIRE. Même famille et même modèle que psaBestellungLoeschen (VerwaltungBereich.jsx, data-verwaltung-key)."
  },
  "kraftstoffRepository.ablehnen": {
   "etat": "non",
@@ -371,8 +371,8 @@
  },
  "kraftstoffRepository.anfrageWiederOeffnen": {
   "etat": "non",
-  "cause": "ii/divers",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, 15.10 00:20, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "cause": "ii",
+  "note": "CONFIRMÉ PAR CET (BRIEFS-S1-S2-S3.md, instrument prise-par-nom.mjs, 15.10) : la prise existe (LeitstandAnfragen.jsx:229, data-anfrage={a.id}) mais AUCUNE clef en faute ne la vise (eingabe reste sur un id de remplacement, confirmé au registre) — l'obstacle change de propriétaire, app → K4. Motif, pas gabarit."
  },
  "kraftstoffRepository.aufrechnungFreischalten": {
   "etat": "non",

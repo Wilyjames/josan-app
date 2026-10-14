@@ -1,3 +1,20 @@
+CET-S3 · AFFINAGE SUR BRIEFS-S1-S2-S3.md (CET, 15.10, message direct) — 5 PORTES IMPRIMÉES PAR LE
+NOUVEL INSTRUMENT prise-par-nom.mjs, DONT 3 MIENNES. Les paquets/modules de CET.md:186 ne bougent
+pas (confirmé par CET elle-même) ; ce message affine seulement le verdict de 5 portes précises.
+2 DÉJÀ POSÉES PAR CET AU CATALOGUE, N'Y PLUS TOUCHER : verwaltungRepository.psaBestellungLoeschen,
+verwaltungRepository.psaArtikelLoeschen (retirées de mon registre comme non-attribuées génériques,
+notées « posée, ne pas réécrire »). Leur idiome (une clef par RANGÉE `data-<module>-key={x.id}` +
+une ancre FIXE par geste à l'intérieur, sélecteur composé `[data-x-key="${eingabe.id}"]
+[data-anker="..."]`) EST exactement celui que j'ai utilisé moi-même pour mes 2 gabarits écrits
+(dokumentEndgueltigLoeschen/dokumentWiederherstellen, via waehle+ancre fixe) — confirmation
+indépendante que l'approche était la bonne.
+3 CONFIRMÉES MOTIF (pas gabarit), avec citation plus précise que ma note précédente — verdict
+inchangé, note enrichie dans `_registre.txt` : verwaltungRepository.urlaubStornieren (App.jsx:19245,
+data-lbl, prise sans clef en faute), kraftstoffRepository.anfrageWiederOeffnen
+(LeitstandAnfragen.jsx:229, data-anfrage, prise sans clef en faute), verwaltungRepository.
+dokumentPruefen (VerwaltungBereich.jsx:384/724, prise sans clef en faute). Dans les trois cas :
+l'obstacle change de propriétaire (app → K4), mon rendu reste un motif par construction.
+
 CET-S3 · ÉTAT APRÈS RE-PARTAGE DE CET (15.10.2026 00:20) — REGISTRE RECONSTRUIT SUR LE NOUVEAU PAQUET
 
 LE PAQUET A CHANGÉ DE MODULES ENTRE MON PREMIER RENDU (14.10 23:50, 130 portes) ET CETTE RELECTURE
