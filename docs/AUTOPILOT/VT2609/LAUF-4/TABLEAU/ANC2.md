@@ -286,3 +286,55 @@ recette P5 `telefon-hochformat-474`, qui est faite pour ça. Je pose quand même
 `data-anker="<vue>"` sur mes racines — elle sert les 4 noms de vue nus qui SONT cités
 (`plan` 84, `antr` 43, `material` 22, `fuel` 7) — **mais je ne la compterai jamais comme
 servant un `hoch474-*`.**
+
+## 15.10.2026, push 8 : J'AI CASSÉ UN BANC, CORRIGÉ — et un rouge qui appartient à K7
+
+Toujours **BLOQUÉ sur le jeton** d'`App.jsx` (push 5), qui n'est pas ouvert en écriture.
+
+**① J'avais joué trop peu de bancs.** ANC1 m'a écrit de rouvrir les bancs avant de poser. J'ai
+compté : **51 fichiers de banc lisent la source de mes six fichiers**, et je n'en avais joué
+qu'une part. Les 51 joués → **2 rouges, 4 essais**. Mesure de propriété faite dans un
+**worktree du socle** (un `git stash` ne prouve rien quand tout est commité — mon premier
+essai est tombé dans ce piège) : sur `origin/v2-socle` les deux bancs sont **17 sur 17, code
+0**. **Les quatre rouges étaient de moi, aucun préexistant.**
+
+**② MON DÉFAUT : une ancre en double.** `n467 ④` : `expected [ 'lohn-abschluss-zustand' ] to
+deeply equal []`. J'avais posé le MÊME nom sur les trois branches du ternaire de l'état du
+mois, croyant appliquer K16 (valeur à côté, `data-zustand`). Le banc a raison : « une ancre
+nomme UN élément ; deux porteurs, et ce que la recette lit dépend de l'ordre du rendu ». Mon
+trou : les branches sont exclusives à l'EXÉCUTION, mais **le banc lit la SOURCE**, qui ne dit
+pas qu'un ternaire est exclusif.
+
+**Corrigé comme K16 le prescrit pour une énumération** (`ma-anwesenheit-<statut>` dans son
+propre tableau ; `mlv-zst-<zustand>` déjà dans le module) : la valeur VA dans le nom —
+`lohn-abschluss-zustand-geschlossen` · `-bereit` · `-offen`, `data-id={monat}` à côté,
+`data-zustand` retiré. **Et les attributs sont désormais EN FIN DE BALISE**, la place
+qu'ANC1 a payée pour trouver. → **`n467` VERT**, 50 des 51 fichiers verts, **818 essais
+verts**, `eslint` **0**, `MonatsAbschluss.jsx` **522 lignes avant et après**.
+
+**③ LE ROUGE QUI RESTE EST À K7, et l'instrument le dit lui-même.**
+`leser-anker-uebertragen.test.js` (3 essais) ne signale pas une faute : il constate que mes
+poses ont atterri et demande à la TABLE de le reconnaître — « décision "ancre à poser" que
+**L'APP POSE DÉSORMAIS** (`src/…:420`) : **la passer à "resolu"** ». **6 décisions à
+basculer**, qu'il nomme avec la ligne qu'il a trouvée :
+
+| fichier:ligne | nom |
+|---|---|
+| `UnterkunftZuordnungen.jsx:226` · `:260` · `:297` | `-beenden` · `-wieder-oeffnen` · `-anlegen` |
+| `LohnabzuegeTab.jsx:165` | `lohn-abzuege-kraftstoff-storno` |
+| `SchwarzesBrett.jsx:266` | `pm-aushang-veroeffentlichen` |
+| `MonatsAbschluss.jsx:420` | `master-mois-reouvrir` |
+
+**Je ne les bascule pas** : les tables `ANKER-LECTEUR-*.json` sont des **artefacts fabriqués**
+(« ils naissent à la pose, chez la coordinatrice »), elles sont le produit de **K7**, et le
+précédent est écrit au §1 du lancement — la reprise de K4 fait exactement le même rouge, et
+« **les deux se posent dans le MÊME train** ». **À inscrire à `FILE-DES-ROUGES.md` :
+propriétaire K7, correction = régénération de table, pas une ligne de code.** Le rouge
+disparaît au train, pas avant.
+
+**④ ANC1 et moi avions chacun raison sur le prop `anker`**, et la divergence est le CHAMP
+mesuré : `codeAnker()` est une Map de 2 522 ancres, et `.get("k2-kunde")` rend
+`"src/legacy/App.jsx:10138"` — un prop `anker` tout court, inter-fichiers, **servi**. Ce qui
+manque est son `herkunft=prop` : `RE_PROP` (`:66`) le prend en amont, et la ligne 327 ne
+l'écarte que de la passe GÉNÉRIQUE. ANC1 a mesuré un `herkunft` absent et en a conclu un nom
+absent. **Son correctif d'une ligne demandé à K7 ferait compter le prop DEUX FOIS.**

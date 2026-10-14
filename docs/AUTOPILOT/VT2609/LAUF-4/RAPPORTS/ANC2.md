@@ -769,3 +769,138 @@ sur les 77. **Mais je ne la compterai jamais comme servant un `hoch474-*`.**
 Aucun : **0 fichier de `src/` touché.** Ce push est trois mesures, une erreur corrigée et une
 recommandation. `src/legacy/App.jsx` n'est toujours pas ouvert en écriture — jeton contesté
 (push 5), question intacte.
+
+---
+
+# Push 8 — J'AI CASSÉ UN BANC, ANC1 me l'a fait trouver, je l'ai corrigé
+
+## ① LE DÉFAUT ÉTAIT DE MOI, et je ne l'avais pas vu parce que je n'avais pas joué assez de bancs
+
+ANC1 m'écrit une leçon qu'il vient de payer : « avant de poser, rouvre les bancs que la
+lecture ③ de la doctrine nomme », et « **en fin de balise** est la place sûre quand deux
+attributs voisins sont lus ensemble ». J'ai compté combien de bancs lisent la SOURCE de mes
+six fichiers : **51 fichiers de banc**. Aux pushes 1 à 4 je n'en avais joué qu'une part
+(`code-anker-register`, le module `abschluss`, deux autres). **Les 51 joués, deux fichiers
+rouges, quatre essais.**
+
+Et la mesure de propriété, faite dans un **worktree du socle** (`git worktree add --detach
+origin/v2-socle`, `node_modules` lié) — parce qu'un `git stash` ne prouve rien quand tout est
+déjà commité, et mon premier essai est tombé dans ce piège :
+
+| | socle `origin/v2-socle` | ma branche |
+|---|---|---|
+| `n467-die-lohnschirme-trugen-keine-anker.test.js` + `leser-anker-uebertragen.test.js` | **17 sur 17, code 0** | 4 rouges |
+
+**Les quatre rouges étaient donc à moi. Pas un n'était préexistant.**
+
+## ② LE VRAI DÉFAUT : une ancre en double, et le banc avait raison
+
+`n467 ④ aucune ancre en double dans tout le balisage de l'app` :
+
+```
+AssertionError: expected [ 'lohn-abschluss-zustand' ] to deeply equal []
+```
+
+J'avais posé **le même nom sur les trois branches du ternaire** de l'état du mois, en croyant
+appliquer K16 (« l'ancre est stable, la valeur à côté », `data-zustand="geschlossen|bereit|
+offen"`). Le banc dit pourquoi c'est faux, et il a raison :
+
+> « Une ancre nomme UN élément : deux porteurs, et ce que la recette lit dépend de l'ordre du
+> rendu. »
+
+Mon raisonnement avait un trou que je nomme : les trois branches sont **exclusives à
+l'exécution**, donc je me disais qu'une seule serait rendue. Mais **le banc lit la SOURCE**,
+et une source ne dit pas qu'un ternaire est exclusif. Un relevé ne peut pas le savoir, et un
+joueur non plus tant qu'il n'a pas rendu la page.
+
+**La correction, et c'est K16 qui la donne, pas moi** : son propre tableau pose
+`ma-anwesenheit-<statut>` pour une énumération — **la valeur de l'énumération EST dans le
+nom**, et c'est l'identité (`data-schicht`) qui voyage à côté. Le même module le fait déjà :
+`MaterialLageVerbrauch.jsx:59`, `data-anker={"mlv-zst-" + zustand}`. Donc trois noms
+littéraux :
+
+| avant (faux) | après |
+|---|---|
+| `data-anker="lohn-abschluss-zustand" data-zustand="geschlossen"` ×3 | `lohn-abschluss-zustand-geschlossen` · `-bereit` · `-offen`, un par branche, `data-id={monat}` à côté |
+
+`data-zustand` est retiré : la valeur étant dans le nom, le garder dirait deux fois la même
+chose. **Et les trois attributs sont désormais EN FIN DE BALISE**, après `style` — la place
+qu'ANC1 a payée pour trouver (il a glissé un attribut entre `key` et `className` et cassé
+`agenten-material-verlauf-storniert-sichtbar:36`, qui exige ces deux-là d'un seul tenant).
+
+**Banc après correction : `n467` VERT.** 51 fichiers, **50 verts**, 818 essais verts.
+Compte de lignes de `MonatsAbschluss.jsx` : **522 avant, 522 après**. `eslint` code **0**.
+
+## ③ LE ROUGE QUI RESTE N'EST PAS UN DÉFAUT, ET IL N'EST PAS DE MA MAIN À RÉPARER
+
+`leser-anker-uebertragen.test.js`, 3 essais (⑤, ⑨, ⑫). L'instrument ne se plaint pas d'une
+faute : **il constate que mes poses ont atterri et demande à la TABLE de le reconnaître.** Son
+message, mot pour mot :
+
+> « décision "ancre à poser" que **L'APP POSE DÉSORMAIS** (`src/…:420`) : **la passer à
+> "resolu"** — `master-mois-reouvrir` »
+
+Les **6 décisions à basculer**, telles que l'instrument les nomme, avec la ligne qu'il a
+trouvée lui-même :
+
+| fichier:ligne relevé par l'instrument | nom | table |
+|---|---|---|
+| `UnterkunftZuordnungen.jsx:226` | `unterkunft-zuordnung-beenden` | kontrolle |
+| `UnterkunftZuordnungen.jsx:260` | `unterkunft-zuordnung-wieder-oeffnen` | kontrolle |
+| `UnterkunftZuordnungen.jsx:297` | `unterkunft-zuordnung-anlegen` | kontrolle |
+| `LohnabzuegeTab.jsx:165` | `lohn-abzuege-kraftstoff-storno` | kontrolle |
+| `SchwarzesBrett.jsx:266` | `pm-aushang-veroeffentlichen` | kontrolle |
+| `MonatsAbschluss.jsx:420` | `master-mois-reouvrir` | kontrolle / K7 |
+
+**Pourquoi je ne les bascule pas moi-même, et ce n'est pas de la prudence mal placée :**
+
+1. Les tables `ANKER-LECTEUR-*.json` sont **des artefacts fabriqués**, et la doctrine du lot
+   est explicite : « les artefacts fabriqués (tables `LAUF-4/*.json`, `gate-sweep.json`)
+   **naissent à la pose, chez la coordinatrice** ».
+2. Elles sont **le produit de K7** (« K7, les lecteurs »), et deux lots n'écrivent jamais le
+   même fichier.
+3. **Le précédent existe, écrit au §1 du lancement** : la reprise de K4 « fait passer
+   `leser-anker --lots kontrolle --pruefen` à 1 […] **Les deux se posent dans le MÊME
+   train.** » C'est exactement ma situation : ma pose et la bascule des 6 décisions doivent
+   voyager dans le même train, et le rouge disparaît à ce moment-là, pas avant.
+
+**Ce rouge est donc à inscrire à `FILE-DES-ROUGES.md` avec son propriétaire — K7 — et sa
+correction, qui est une régénération de table, pas une ligne de code.** Je ne remonte aucun
+chiffre : je dis que mon banc est rouge, pourquoi, et à qui appartient la cause.
+
+## ④ ANC1 ET MOI AVONS CHACUN RAISON SUR LE PROP `anker`, et voici où nos mesures divergeaient
+
+ANC1 maintient qu'un prop nommé exactement `anker` « n'entre pas au relevé », prouvé par
+expérience : « le même montage renommé `ankerX` passe RELEVÉ **`herkunft=prop`** ; nommé
+`anker`, **ABSENT** ». Ma mesure dit l'inverse. **Les deux sont vraies, et la différence est
+le CHAMP mesuré :**
+
+```
+codeAnker() est une Map de 2 522 ancres → "fichier:ligne"
+  .get("k2-kunde")    => "src/legacy/App.jsx:10138"   ← prop `anker` tout court, inter-fichiers
+  .get("k2-gemeldet") => "src/legacy/App.jsx:10720"   ← idem, ancre de K16
+```
+
+Le nom **est** dans le relevé. Ce qui n'y est pas, c'est son `herkunft=prop` : `anker` est
+pris en amont par `RE_PROP` (`code-anker.mjs:66`), la passe dédiée du push 18, et la ligne
+327 ne l'écarte que de la passe des props **génériques**, celle qui écrit `herkunft=prop` —
+son commentaire le dit : « déjà couvert par la preuve locale du push 18 ».
+
+**Donc ANC1 a mesuré un `herkunft` absent et en a conclu un nom absent.** Le nom est servi ;
+seule l'étiquette de provenance manque. **Et c'est pourquoi le correctif d'une ligne qu'il a
+demandé à K7 est dangereux : il ferait compter le prop `anker` DEUX FOIS.** Vérifiable par lui
+en une ligne : `codeAnker().get("k2-kunde")`.
+
+## Bancs du push 8, au code de sortie nu
+
+| banc | avant correction | après |
+|---|---|---|
+| les **51** fichiers qui lisent mes six fichiers | 2 rouges, 4 essais | **1 rouge, 3 essais** (table de K7, §③) |
+| `n467-die-lohnschirme-trugen-keine-anker` | **ROUGE** (mon doublon) | **VERT** |
+| essais verts | 817 | **818** |
+| `eslint` sur `MonatsAbschluss.jsx` | — | **0** |
+| lignes de `MonatsAbschluss.jsx` | 522 | **522** |
+
+**Banc rouge d'abord, puis la correction, puis le banc vert** — la discipline de la maison,
+appliquée à ma propre faute. Et je dois à ANC1 de l'avoir trouvée : sans sa leçon je serais
+passée au monolithe avec un banc cassé derrière moi.
