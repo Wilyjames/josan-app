@@ -68,6 +68,43 @@ avait nommées : `ankerName="…"`, un PROP rendu en `data-anker` par le composa
 transmise à K7 avec les autres. Mon outil `_outils/ancre-existe.mjs` la connaît déjà (il lit `prop anker`
 et `prop ankerName`), ce qui ne le rend pas pour autant fiable — voir la réserve ci-dessous.
 
+## LES 109 CITATIONS VIVANTES, REDATÉES SUR LE SOCLE DU TRAIN 65 (14.10)
+
+J'avais écrit en tête de ce brief : « je n'ai pas redaté les 146 une par une, et je ne le présente pas comme fait ».
+C'est fait pour les **109 citations qui montraient encore un élément** — pas sur parole, et pas avec un troisième
+instrument bricolé : `_outils/demande-fausse.mjs` **compare DEUX ARBRES à la même ligne** (`271759dd9`, la tête où ce
+brief est daté, contre `201fc8557`, le socle du train 65) et ne rend un verdict que si c'est RECONNAISSABLEMENT le même
+élément — même balise, même squelette d'attributs une fois les prises retirées. Sinon il dit « à retrouver par son nom »
+et se tait.
+
+| Verdict | Citations |
+|---|---|
+| la demande tient | 98 |
+| **SERVIE DEPUIS** (l'ancre a été posée entre les deux arbres) | **2** |
+| **FAUSSE DÈS L'ORIGINE** (l'élément portait déjà une prise au `271759dd9`) | **1** |
+| à retrouver par son nom (l'élément a bougé) | 8 |
+
+**LES TROIS, VÉRIFIÉES À LA MAIN AVANT D'ÊTRE ÉCRITES** — parce que deux instruments à moi se sont déjà trompés sur
+cette question exacte :
+
+- `lohnRepository.vmaRegelSetzen` (`LohnBereich.jsx:2089`) : **SERVIE, ET LA PORTE EST ÉCRITE DEPUIS** (+5 gestes,
+  0 devenu fautif). Les cinq prises de la section VMA sont posées.
+- `lohnRepository.konfigSetzen` (`LohnBereich.jsx:1929`) : **SERVIE, ET LA PORTE RESTE FERMÉE.** L'ancre est là ; la
+  case INVERSE l'état et l'eingabe ne donne pas l'état de départ. Elle passe en (ii) — le registre dit la levée.
+- `dokumentAblage.korrigieren` (`LnwBearbeiten.jsx:186`) : **MA DEMANDE ÉTAIT FAUSSE.** L'élément portait déjà
+  `data-anker="lnw-bearbeiten.feld"` AVANT le train 62 — à la ligne 188, pas à la 186 que je citais, ce qui est
+  précisément pourquoi mon filtre des « 48 écartées » ne l'a pas vue : **il ne lisait que la ligne citée, jamais la
+  balise ouvrante entière.** Poser le nom que je proposais aurait fait le doublon que ma propre règle interdit. Ce
+  qu'il faut ici n'est PAS une ancre mais l'IDENTITÉ À CÔTÉ (`data-feld`), au schéma K16.
+
+**CE QUE CET INSTRUMENT NE DIT PAS, ET IL FAUT LE LIRE AVANT DE S'EN SERVIR.** Il répond à une question ÉTROITE —
+« cet élément-ci porte-t-il une prise ? » — et non à la question large « cette porte a-t-elle une ancre », qui est
+celle qui a fait échouer mes deux premiers outils. Il ne sait pas davantage distinguer une demande d'ANCRE d'une
+demande d'IDENTITÉ : c'est moi qui ai dû trancher les trois à la main, et pour `dokumentAblage.korrigieren` son verdict
+« fausse » était trop fort — la demande n'est pas annulée, elle change d'objet. **Et le résultat d'ensemble confirme la
+leçon que ce brief porte déjà : des trois portes dont l'ancre existe, UNE SEULE était écrivable.** « L'ancre existe »
+ne veut pas dire « la porte est libre ».
+
 ## LA RÈGLE DU NOM N'EST PAS LA MIENNE, C'EST CELLE DE K16
 
 `K16-ANKER-SCHEMA.md`, en une phrase : **L'ANCRE EST STABLE, L'IDENTITÉ EST À CÔTÉ.** L'ancre nomme un
