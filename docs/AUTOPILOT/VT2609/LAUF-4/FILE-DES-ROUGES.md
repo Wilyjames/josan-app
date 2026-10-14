@@ -1,0 +1,203 @@
+# LA FILE DES ROUGES — LAUF 4
+
+Tenue par **A2**, l'assistante de contrôle d'avant-fonte, sur sa seule branche `l4c-a2`.
+Loi : `LANCEMENT-CLOUD-LAUF-4.md` §2 — « aucun rouge ne reste *connu* au-delà du train
+suivant ; chaque rouge a UN propriétaire et une correction ; **jamais un chiffre remonté :
+on corrige la cause.** »
+
+**Mesuré le 14.10.2026** sur `origin/v2-socle` **`4f70dd84c`** (train 74), `npm ci` à EXIT=0.
+Chaque ligne porte la commande qui la mesure et son **code de sortie nu**. Ce qui n'a pas
+été remesuré aujourd'hui le dit, avec la date et l'instrument dont le chiffre vient.
+
+Une porte de phase n'est verte qu'à **zéro rouge ouvert dans son périmètre**.
+
+## Les cinq classes
+
+| Classe | Ce qu'elle veut dire | Qui corrige |
+|---|---|---|
+| **A** | **défaut d'app** : le code de l'application se trompe | D1, D2, D3 (après tri de M4) |
+| **B** | **Drehbuch** : le scénario, le plan de lecture ou le lien manquent | K1 (liens), K9 (écran) |
+| **C** | **bruit d'instrument** : l'app est juste, c'est l'appel du banc qui est incomplet — le geste s'est tu, l'adaptateur le complète | K2 |
+| **I** | **outil** : l'instrument de mesure lui-même se trompe (sentinelle figée, table qui ignore un cas) | K1, K2, K7 selon l'outil |
+| **M** | **monde sans l'objet** : le geste veut toucher un objet que le monde rejoué ne porte pas | K3 (monde), K2 (banc) |
+
+**C et I ne se confondent pas** : en C l'app n'a rien à corriger et la baisse du rouge
+n'est **jamais** un progrès de l'app ; en I c'est le chiffre lui-même qui était faux.
+
+## La file
+
+| # | Rouge | Classe | Propriétaire | État mesuré le 14.10 | Correction attendue |
+|---|---|---|---|---|---|
+| R1 | `liens.mjs` sort 1 | I | K1 | **EXIT=1** (ouvert) | sentinelle remise à la mesure, 11 portes nommées |
+| R2 | porte B : 318 sans amont, 272 sans aval | B | K1 | 318 / 272 (ouvert) | un lien, un geste, ou une exclusion motivée |
+| R3 | `ecran/leseplan.mjs` sort 1 | B | K9 | **EXIT=1** (ouvert) : 2 sans porte, 18 sans compte | chaque lecture reçoit sa porte et son compte |
+| R4 | `leser-anker --lots kontrolle --pruefen` | I | K7 | **EXIT=0** aujourd'hui — rouge **conditionnel** | l'outil range `ohne-schirm` consommé comme porté |
+| R5 | gestes FAIL du banc, classe A | A | M4 trie, D1/D2/D3 corrigent | **non remesuré** (bilan 13.10 : A 2632) | banc rouge, puis correction, puis vert |
+| R6 | bruit C : `checkinBuchen` sans sa clef (157 contrôles) | C | K2 | **correction posée** sur le socle, **à prouver** | le rejeu unique de K2 fait tomber les 157 |
+| R7 | gestes FAIL, classes I et M | I, M | K2 (I), K3 (M) | **non remesuré** (bilan 13.10 : I 27, M 652) | l'objet est mis dans le monde ou dans l'outil |
+| R8 | oracle : 3 soirs fermés sur 28 | — (à requalifier) | K3 + dépendance de phase D | cause citée au §2 **non mesurable** aujourd'hui | voir R8 : une question pour COORD |
+| R9 | la phrase orpheline « Es ist noch nichts angehakt. » | A | D2 | **5 entrées** mesurées (ouvert) | la retirer du dictionnaire, 5 langues |
+
+---
+
+### R1 · `liens.mjs` sort 1 — classe I — K1 — OUVERT
+
+`node scripts/v10/lauf4/liens.mjs` → **EXIT=1**.
+
+Cause lue dans le code, pas devinée : `scripts/v10/lauf4/liens.mjs:6268` tient une
+sentinelle figée, `r.summe.portesEcriture !== 502 || r.summe.fonctions !== 765`.
+
+Mesure du jour (`LIENS-LAUF-4.json`, lue par `node -e`, jamais affichée en entier) :
+`portesEcriture=513`, `fonctions=765`, `sansAmont=318`, `sansAval=272`, `rayés 1`.
+
+**Donc une seule moitié de la sentinelle est fausse** : `fonctions` tombe juste à 765 ;
+seule la borne des portes est périmée (502 attendu, **513** mesuré, **11 portes nées
+depuis**). La correction de K1 ne touche qu'à cette borne : recompte indépendant, les
+11 portes nommées **une par une**, sentinelle et `liens.test.js` remis à la mesure avec
+motif daté. Les 318 / 272 ne sont pas ce rouge-ci : c'est R2.
+
+### R2 · porte B : 318 fonctions sans amont, 272 sans aval — classe B — K1 — OUVERT
+
+Même mesure que R1. Chaque fonction reçoit son lien ou son geste, ou une ligne motivée
+dans `EXCLUSIONS-PHASE-B.md` que Wilfrid signera. La porte B ne se ferme pas tant qu'il
+reste une fonction sans l'un des trois.
+
+### R3 · `ecran/leseplan.mjs` sort 1 — classe B — K9 — OUVERT
+
+`node scripts/v10/lauf4/ecran/leseplan.mjs` → **EXIT=1**.
+Mesuré : 1 284 lectures d'écran P5 en 1 139 passages sur 15 jours — 298 par une vue hôte,
+839 sans arrivée, **2 sans porte**, **18 sans compte**. Le code sort 1 dès que l'un des
+deux derniers compteurs n'est pas nul (`leseplan.mjs:135`).
+
+**Les 2 sans porte, nommés** (compteur `ohne_tuer`, par passage, `leseplan.mjs:115`) :
+26.11.2026 passages **nr14** et **nr18**, une seule et même cause —
+« la porte de `buero-kalender` nomme `kalender`, qui n'est ni une vue ni un onglet : le
+lecteur doit nommer sa vue hôte (`<vue> › buero-kalender`) ».
+
+**Les 18 sans compte** (compteur `ohne_konto`, par lecture, `leseplan.mjs:116`), une seule
+et même cause — « lecteur `mitarbeiter` sans konto : le geste doit nommer le compte de
+l'homme qui lit (`eingabe.maId`, ou l'id du geste `…|M03`) ». Elles tiennent dans
+**15 passages**, tous de profil `mitarbeiter`, presque tous sur `/ma/heute`, du 26.11 au
+01.12 : 26.11 nr5 ; 27.11 nr75 ; 29.11 nr32, 34, 37, 40, 42, 45, 48 ; 30.11 nr8, 12, 17 et
+nr37 (`/ma/plan`) ; 01.12 nr8, 11. Les 18 se comptent par lecture, les 15 par passage :
+le même passage peut porter deux lectures sans compte.
+
+Deux causes, pas vingt : une graphie de vue hôte, et un compte de lecteur à nommer.
+
+### R4 · `leser-anker --lots kontrolle --pruefen` — classe I — K7 — **PAS ENCORE OUVERT**
+
+Mesuré aujourd'hui sur le socle frais, les trois à **EXIT=0** :
+`leser-anker.mjs --pruefen`, `--lots v3 --pruefen`, `--lots kontrolle --pruefen`.
+
+Ce rouge est **conditionnel** : le §1 dit qu'il s'ouvre quand le retrait des « sans écran »
+de `lauf4-k4-reprise` est posé, parce que l'outil de K7 ne connaît pas encore un
+`ohne-schirm` **consommé**. Il n'est donc pas ouvert sur le socle, et il ne faut pas le
+compter comme tel.
+
+**Ce qu'il impose au train** : le retrait de K4 et le correctif de K7 se posent dans le
+**MÊME train**, sans quoi le socle passe à 1. A2 le vérifie au RENDU de K4 (`merge-tree`
+puis les trois `--pruefen` sur l'arbre fusionné, code nu), et non avant.
+
+### R5 · gestes FAIL du banc, classe A — classe A — M4 trie, D1/D2/D3 corrigent
+
+**Non remesuré le 14.10** : la suite complète (31 878 essais) n'est jouée par A2 qu'aux
+jalons (avant une demande de déploiement, à chaque porte de phase, tous les 5 trains).
+Chiffre et instrument de la dernière mesure entière : `scripts/v10/lauf4/bilan.mjs`, le
+13.10.2026 06:49 UTC, `BILAN-LAUF-4.md` — 7 281 gestes au Drehbuch, **5 909 joués au banc,
+2 598 verts (35,7 %), 2 632 rouges** ; par classe du comparateur : **PASS 0, A 2 632, B 0,
+C 0, I 27, M 652, OFFEN 3 970**.
+
+**Deux pièges de chiffre, à ne pas répéter** :
+
+1. Les **649** contrôles DOUBLE CLICK + IDEMPOTENCE ne sont pas 649 défauts : ce sont
+   **332 gestes distincts et 5 causes** (326 en DOUBLE CLICK, 323 en IDEMPOTENCE, **317
+   communs** — `RAPPORTS/M4-IDEMPOTENCE.md`). « 326 » est la **taille de la famille**
+   DOUBLE CLICK, pas un nombre de corrections ; le §1 du LANCEMENT écrit « 326 corrigés
+   dans l'app », ce que la mesure de M4 ne dit pas. À reprendre par COORD au prochain
+   bilan, pour que le chiffre remonté soit celui que l'instrument rend.
+2. Le comparateur rend **C = 0** alors que M4 a trié **157** contrôles de bruit
+   d'instrument : ces 157 sont aujourd'hui comptés **dans les 2 632 de classe A**. Le A du
+   bilan majore donc les défauts d'app d'au moins ces 157 tant que le rejeu de K2 (R6)
+   n'a pas eu lieu. Ce n'est pas une correction à faire : c'est une lecture à tenir.
+
+### R6 · bruit d'instrument : `checkinBuchen` sans sa clef — classe C — K2 — **CORRIGÉ, À PROUVER**
+
+Mesuré dans le code du socle : l'adaptateur **est posé**,
+`scripts/v10/lauf4/banc/aufrufer.mjs:813`, daté du 14.10.2026 — un geste qui **porte** sa
+clef garde la sienne, celui qui **s'est tu** reçoit la clef bâtie du monde
+(`${week.tag}:${block}:${tag}:${maId}`, la forme même que l'écran frappe), par
+`einsatzFinden` et `schichtStartIso`, sans format inventé.
+
+Il reste donc à **prouver**, pas à corriger : les 157 contrôles tombent au **rejeu unique**
+de K2 (décision ① du 14.10 : un seul rejeu, à la fin de ses familles, instrument figé).
+Le commentaire du code le dit lui-même et A2 le redit ici : **l'app n'aura pas changé d'une
+ligne**. Quiconque citera cette baisse comme un progrès de l'app la citera à faux — même
+lecture que CLOSED MONTH 234 → 19.
+
+### R7 · gestes FAIL, classes I et M — K2 (I) et K3 (M)
+
+**Non remesuré le 14.10** (même raison que R5). Dernière mesure entière, `bilan.mjs` du
+13.10 : **I 27** (échec de l'outil) et **M 652** (sans l'objet du monde). L'objet est mis
+dans le monde (K3) ou dans l'outil (K2) ; aucune de ces deux classes ne se ferme par un
+chiffre, seulement par l'objet posé. A2 les remesure au prochain jalon.
+
+### R8 · oracle : « 3 soirs fermés sur 28 » — **cause requalifiée par la mesure** — K3 + porte D
+
+Le §2 donne ce rouge à K3 avec pour correction « 28 sur 28 ». **Mesuré, ce n'est pas
+atteignable par K3 seul, et la cause citée n'est plus la cause.**
+
+1. **PASS = 0 est structurel, pas un échec de l'oracle.** `scripts/v10/lauf4/vergleich.mjs`
+   ne rend PASS que si l'oracle, le banc **et l'écran** sont égaux (`:358`), et refuse un
+   statut d'écran inconnu (`:357`). Avec **0 geste joué à l'écran** (bilan 13.10, point 3),
+   PASS ne peut pas dépasser zéro, quoi que porte l'oracle. Les **545** gestes dont il ne
+   manque que l'écran deviendront PASS à la première passe d'écran sans que K3 touche à
+   quoi que ce soit (`RAPPORTS/K3.md`).
+2. **Le défaut que K3 avait consigné le 12.10 est corrigé sur le socle.** K3 avait relevé
+   que `pfadLesen` recevait la citation entière `orakel.json#lohnJeMonat.2026-11` et ne
+   retirait pas le préfixe. Le socle porte désormais `zitatLesen` (`vergleich.mjs:113`),
+   appelée avant la lecture (`:164`). Mesuré ici :
+   `zitatLesen("orakel.json#lohnJeMonat.2026-11")` → `{dokument:"orakel.json",
+   pfad:"lohnJeMonat.2026-11", imOrakel:true}`, puis `pfadLesen` → `{gefunden:true,
+   wert:43605.48}`. Les 31 ou 32 lignes qui accusaient l'oracle tombent avec lui.
+   **Ce rouge-là est fermé** (classe I, fermé).
+3. Reste donc, après mesure : **rien d'ouvert qui appartienne à l'oracle**. Les 28
+   VERGLEICH attendent le joueur du banc et la **première passe d'écran** (porte D, K9).
+
+**QUESTION POUR COORD (une seule, A2 ne tranche pas sur le fond)** : requalifier R8 en
+**dépendance de la porte D** — K3 ferme ses soirs à mesure que l'écran se joue — et le
+retirer de la liste des rouges à propriétaire unique ? Si COORD veut le garder à K3, il
+faut lui écrire une correction atteignable sans écran ; « 28 sur 28 » n'en est pas une
+aujourd'hui.
+
+### R9 · la phrase orpheline « Es ist noch nichts angehakt. » — classe A — D2 — OUVERT
+
+Mesuré : **5 entrées**, toutes dans `src/i18n.auto.js`, aux lignes **15** (fr, « Rien n'est
+encore coché. »), **13674** (en), **27312** (tr), **40950** (pl), **54594** (ro).
+
+**Orpheline, vérifié** : hors de ce dictionnaire, aucun code n'emploie cette phrase ; le
+seul autre `angehakt` de `src/` est une **autre** phrase, plus longue, bien vivante
+(`src/legacy/App.jsx:11969`, « Nur die angehakten Änderungen gehen mit… »). La retirer ne
+touche donc à aucun écran.
+
+Correction : retirer la clef et ses 5 traductions. `src/i18n.auto.js` est un fichier
+unique : **D2 en est le seul écrivain** pendant ce travail (deux lots n'écrivent jamais le
+même fichier). `src/legacy/App.jsx` n'est pas concerné et reste pris par jeton.
+
+---
+
+## Ce que la mesure corrige au §2, en quatre lignes
+
+- **R4 n'est pas ouvert** aujourd'hui (0 mesuré) : il s'ouvrira au train qui pose K4 — les
+  deux dans le même train.
+- **R6 est déjà corrigé** dans l'instrument (`aufrufer.mjs:813`) : il reste à prouver au
+  rejeu de K2, pas à corriger.
+- **R8 a changé de cause** : la part « outil » est fermée, mesurée ; le reste est une
+  dépendance de la porte D, pas un rouge de K3.
+- **R1 n'a qu'une moitié fausse** : `fonctions=765` tombe juste, seule la borne des portes
+  (502 contre 513) est périmée.
+
+## Comment une ligne se ferme
+
+Un rouge ne se ferme ici que sur une **mesure**, jamais sur une annonce : la commande, son
+**code de sortie nu**, la tête du commit où elle a été jouée. A2 remesure R1, R2, R3, R4 et
+R9 à chaque RENDU qu'elle vérifie, et R5, R6, R7 aux jalons avec la suite complète.
