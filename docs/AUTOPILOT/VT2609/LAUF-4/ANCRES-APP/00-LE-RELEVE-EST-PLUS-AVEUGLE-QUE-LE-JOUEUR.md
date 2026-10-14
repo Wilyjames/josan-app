@@ -62,10 +62,14 @@ Verdict :
 | `entscheidungRepository.statusSetzen` | **partiellement faux** | la carte porte `data-anker={"entscheidung." + e.id}` WirtschaftCockpit.jsx:718, là où le registre écrit « carte sans ancre ni id (:718) ». Ses BOUTONS manquaient : posés. |
 | `distanzRepository.adresseGeaendert` | **FAUX (iv)** | `ankerName="kasten-adresse"` src/legacy/App.jsx:9884, rendu en `data-anker` par `GeduldigesFeld.jsx:114` |
 | `lehrenRepository.lehreSchreiben` | **FAUX (iv)** | formulaire entier ancré : `erfahrung.festhalten`, `-text`, `-geltung`, `-aktion`, `-quelle`, `-speichern` (ErfahrungAbschnitt.jsx:243-277) |
+| `dokumentkatalogRepository.katalogBeobachten` | **FAUX (iv)** — l'obstacle est (ii) | l'écran est ancré de bout en bout : `datencenter.nachweis-paket.kasten`, `.von`, `.bis`, `.vorbereiten` (DatencenterNachweisPaket.jsx:66, 73, 77, 79). Le relevé du registre le dit lui-même : ce qui manque est que `eingabe` ne porte « ni Kasten ni zeitraum » — c'est la cause (ii), à K4 |
 | `fahrgemeinschaftRepository.fahrerAusgefallen` / `fahrerZurueck` | **cause (v), pas (iv)** | aucun appelant d'écran : cascades pures de `durchfuehrung/repository.js:99-108`, aucun `.jsx` ne les appelle. L'écran déclencheur est déjà ancré (`df.durchgefuehrt`, `df.nicht-durchgefuehrt`, `df.zuruecknehmen`, `df.zeile`). Il n'y a pas d'élément à ancrer : il n'y a pas de geste |
 | `rechte.schreibrechtSetzen` (hors groupe) | **FAUX (iv)**, déjà su | `data-anker={"schreibrecht."+b+"."+r}` src/legacy/App.jsx:19157 (K14) — la note du registre cite App.jsx:18935, décalée de ~220 lignes |
 
-**Huit portes pleinement fausses**, plus une partiellement — et deux de plus qui relèvent de la cause (v) et non de (iv). Aucune ancre n'a
+**Les 41 portes du groupe sont désormais toutes redatées.** Verdict :
+**31 ancrées** (l'app en avait bien besoin), **8 pleinement de FAUX (iv)**, une
+partiellement fausse, et **2 qui relèvent de la cause (v)** et non de (iv) — soit
+**11 portes sur 41, 27 %, qui n'étaient pas du travail d'app.** Aucune ancre n'a
 été posée sur elles : dupliquer l'attribut aurait dit faussement qu'elles manquaient.
 
 ## Le second motif, qui n'est pas de l'aveuglement

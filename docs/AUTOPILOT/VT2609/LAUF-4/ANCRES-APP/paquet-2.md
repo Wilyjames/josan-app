@@ -52,6 +52,8 @@ Toutes les ancres de rangée portent leur `data-id` (idiome `ecran/schritte.mjs:
 | `fahrgemeinschaftRepository.fahrerAusgefallen` | **cause (v), pas (iv)** | aucun appelant d'écran : `fahrerAusfall` n'est appelé par AUCUN `.jsx` — c'est une cascade pure de `durchfuehrung/repository.js:99-103`. L'écran qui la déclenche est déjà ancré (`df.durchgefuehrt`, `df.nicht-durchgefuehrt`, `df.zuruecknehmen`, `df.zeile`). Il n'y a pas d'élément à ancrer : il n'y a pas de geste |
 | `fahrgemeinschaftRepository.fahrerZurueck` | **cause (v), pas (iv)** | idem, `fahrerWiederDa`, `repository.js:105-108` |
 
+| `dokumentkatalogRepository.katalogBeobachten` | **FAUX (iv)**, l'obstacle est (ii) | écran ancré de bout en bout : `datencenter.nachweis-paket.kasten` (:66), `.von` (:73), `.bis` (:77), `.vorbereiten` (:79). Le relevé du registre dit lui-même que ce qui manque est que `eingabe` ne porte « ni Kasten ni zeitraum » — cause (ii), à K4 |
+
 ## UNE CINQUIÈME ÉCRITURE D'ANCRE, que le relevé ne voit pas non plus
 
 À ajouter à la mesure de `00-LE-RELEVE-EST-PLUS-AVEUGLE-QUE-LE-JOUEUR.md` :
