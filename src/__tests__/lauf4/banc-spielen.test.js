@@ -62,9 +62,19 @@ const BEFUNDE = {
   // Deux saisies du même Bürotag, en vol ou rejouées, font deux lignes payables :
   // la porte n'a aucune garde de doublon (src/modules/lohn/buero.js:226-229).
   "2026-11-26|lohn|buero-eintragen|M01": ["DOUBLE CLICK", "IDEMPOTENCE"],
-  // La confirmation rejouée renvoie une seconde cloche à l'Einsatzleitung : l'avis
-  // part sans id stable (src/modules/bestaetigung/repository.js:316).
-  "2026-11-26|mitarbeiter|schicht-bestaetigen-essai|M01": ["DOUBLE CLICK", "IDEMPOTENCE"],
+  // 14.10.2026 — CE CONSTAT EST FERMÉ (constat M4 ⑧), et il quitte donc la
+  // liste par le haut : la confirmation rejouée renvoyait une seconde cloche à
+  // l'Einsatzleitung parce que l'avis partait SANS id stable. Il en porte un
+  // désormais (`zuweisungStatusId`, notifications/ereignisse.js), et la règle
+  // que la maison tenait déjà — « réémettre à l'identique n'est pas émettre »,
+  // mesurée en production le 08.08 — s'arme enfin pour lui. Les deux contrôles
+  // de ce geste sont VERTS, donc il n'a plus d'écart à déclarer ici : c'est
+  // exactement le « il faut alors le retirer de la liste et le dire au compte
+  // rendu » de l'en-tête. Le banc qui porte la fermeture et ses témoins :
+  // `befunde-08-die-glocke-der-antwort-ohne-identitaet`, et la relecture du
+  // constat ② de `banc-doublon`.
+  // (l'entrée est RETIRÉE de la liste, pas mise à vide : un écart nommé est un
+  //  écart qui existe, et celui-ci n'existe plus.)
   // Le registre dit M2 (« n'écrit ni date ni montant ») ; la porte exige un motif
   // pour une Schicht d'un mois clos : c'est le registre qui se trompe.
   "2026-11-26|einsatzleiter|durchfuehrung|M01": ["CLOSED MONTH"],
@@ -142,7 +152,10 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
         expect(fehlKontrollen(z), z.id).toEqual([...bekannt].sort());
       } else expect(z.verdict, `${z.id} : ${z.motif}`).toBe("PASS");
     }
-    expect(TAG1.summe).toEqual({ PASS: 10, FAIL: 4 });
+    // 14.10.2026 : 10 → 11 PASS, 4 → 3 FAIL. UN geste a changé de couleur, et
+    // un seul : `schicht-bestaetigen-essai|M01`, dont la cloche a reçu son id
+    // stable (constat M4 ⑧). Les trois autres écarts n'ont pas bougé.
+    expect(TAG1.summe).toEqual({ PASS: 11, FAIL: 3 });
   });
 
   it("③ l'Einsatzleitung pose, le Mitarbeiter confirme, la Lohn relit : le même fait se lit chez les trois", () => {
