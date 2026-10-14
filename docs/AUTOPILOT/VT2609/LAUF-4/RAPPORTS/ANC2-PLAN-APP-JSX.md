@@ -17,7 +17,25 @@ qu'elle nomme : un attribut ajouté dans une balise existante, jamais un retour 
 jamais une ligne de commentaire, jamais un reformatage. Le compte de lignes du fichier sera
 vérifié **avant et après** chaque pose, et il sera le même, sinon la pose est annulée.
 
-## Le compte, recompté et non recopié
+## ⚠ CE COMPTE EST CORRIGÉ AU PUSH 5 : 65 ANCRES, PAS 93
+
+**28 des 93 noms ci-dessous ne sont pas des ancres** : `hoch474-<ecran>` est l'id d'une
+RECETTE de l'écran P5 « telefon-hochformat-474 », écrit par erreur dans la colonne `anker` du
+lecteur — la table de K7 l'écrit elle-même sur les cinq qu'elle a déjà rangés en `resolu`.
+Ils visent **19 racines d'écran**, qui se posent avec le NOM DE LA VUE
+(`data-anker="cockpit"`), jamais avec le `hoch474-*` ; leur couverture est une **résolution
+de K7**, pas une pose. Les tableaux ci-dessous les gardent, marqués par leur préfixe, pour
+qu'une racine ouverte une fois le soit pour tout ce qu'elle porte.
+
+| | |
+|---|---|
+| `hoch474-*` (recettes P5) | 28 noms, 73 citations, 19 racines |
+| **ancres véritables à poser** | **65 noms, 892 citations** |
+
+Le même écart charge les paquets voisins : `FuhrparkBereich.jsx` 11 (ANC3),
+`VerwaltungBereich.jsx` 7 (ANC3), `StatistikBereich.jsx` 5 (ANC1).
+
+## Le compte de l'extraction, recompté et non recopié
 
 | | extraction de K7 | mon recompte |
 |---|---|---|

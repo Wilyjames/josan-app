@@ -402,3 +402,131 @@ ancre posée dans un fichier que dix bancs relisent se vérifie sur les dix.
 
 **Compte de lignes du fichier vérifié : 522 avant, 522 après.** Aucune ligne insérée, donc
 aucune citation `MonatsAbschluss.jsx:<ligne>` déplacée.
+
+---
+
+# Push 5 — le jeton d'`App.jsx` est contesté : JE N'AI RIEN ÉCRIT DANS LE MONOLITHE
+
+**La coordinatrice m'a donné le jeton d'`App.jsx` par message. COORD m'écrit, par une autre
+voix, que le jeton est chez D1. J'ai mesuré avant d'écrire une seule ligne, et la mesure
+tranche contre moi.**
+
+## La mesure, en trois chiffres
+
+| | |
+|---|---|
+| commit de D1 touchant `App.jsx` | `8007211e9` « LAUF 4 D1 · defaut 2b : le cablage du jeton du Cockpit, **jeton App.jsx accorde** » |
+| `App.jsx` sur `origin/v2-socle` | **21 986 lignes** |
+| `App.jsx` sur `origin/l4c-d1` | **22 009 lignes** — soit **+23 lignes insérées**, +31/−8 au diff |
+| ancres posées par D1 | **0** — c'est une correction de défaut, pas une pose |
+
+D1 écrit le jeton dans son propre message de commit. Son travail n'est pas encore sur le
+socle. **Et mon premier endroit est `Cockpit`** — exactement le composant que D1 vient de
+recâbler (« le cablage du jeton du Cockpit »), et mon ancre la plus lourde
+(`einsatzleiter-cockpit-accueil`, **170 citations**) vit dans ses deux blocs « Heute im
+Einsatz » et « Warnungen ».
+
+Deux lots sur le même fichier est l'interdit absolu du lancement (§3), et `App.jsx` est le
+fichier où un conflit ne se rattrape pas. **Je me suis arrêtée avant la première pose, pas
+après : `git status` ne porte aucune modification de `src/legacy/App.jsx`.**
+
+## L'ALARME, et elle ne m'appartient pas mais elle me regarde
+
+**D1 a inséré 23 lignes dans `src/legacy/App.jsx`.** La règle que COORD me redonne ce soir
+est « on n'y insère JAMAIS une ligne, toute pose se fait sur la MÊME ligne, sinon toutes les
+citations du LAUF 4 se décalent et le train entier tombe ». Je ne juge pas le travail de D1
+— une correction de défaut n'a peut-être pas le choix, là où une pose d'ancre l'a toujours.
+Mais deux choses doivent être dites avant le train :
+
+1. **Toute citation `App.jsx:<ligne>` au-delà des points d'insertion de D1 est décalée**, de
+   1 à 23 lignes. Mes propres numéros résolus au push 3 (`MA` → 19439, `Cockpit` → 6243…)
+   sont à re-résoudre après D1, et ils le seront : **mes poses se font par correspondance de
+   TEXTE, jamais par numéro de ligne** — c'est ce qui les rend insensibles au décalage.
+2. **Si la règle est absolue, le commit de D1 la casse ; si elle souffre une exception pour
+   une correction de défaut, alors elle n'est pas absolue et je dois le savoir avant de
+   poser 65 ancres.** Je ne peux pas poser sous une règle dont je ne sais pas si elle tient.
+
+## LE CHIFFRE DE MON PAQUET EST FAUX, ET VOICI LE VRAI : 65, PAS 93
+
+Trouvé en préparant la pose, et c'est la découverte la plus utile de ce push.
+**28 des 93 noms de mon paquet dans `App.jsx` ne sont pas des ancres.** La table de K7 le
+dit elle-même, mot pour mot, sur les cinq qu'elle a déjà rangés en `resolu` :
+
+> « CE NOM N'EST PAS UNE ANCRE : c'est l'ID D'UNE RECETTE de l'ecran P5
+> "telefon-hochformat-474" […] La forme est `hoch474-<ecran>` : le PREFIXE nomme la recette,
+> le SUFFIXE nomme L'ECRAN VISE. Ce que le geste affirme est une propriete de MISE EN PAGE —
+> cet ecran-la tient dans la largeur du telephone — et non la presence d'un element. »
+
+| | |
+|---|---|
+| noms `hoch474-*` dans mon paquet `App.jsx` | **28 noms, 73 citations** |
+| ancres véritables | **65 noms, 892 citations** |
+| racines d'écran que ces 28 visent | **19** |
+| dont le nom de vue est AUSSI cité, donc couvert par la pose | **4** (`plan` 84, `antr` 43, `material` 22, `fuel` 7) |
+| dont SEUL un `hoch474-*` est cité : pose + résolution de K7 | **15** |
+
+**Ce que cela change à la pose :** une racine d'écran se pose avec le NOM DE LA VUE
+(`data-anker="cockpit"`), jamais avec le `hoch474-*`, exactement comme `BilanzSchirm.jsx:39`
+et les 16 écrans P5 le font déjà — et comme K7 l'écrit dans son `quoi`. Poser
+`hoch474-cockpit` dans un `data-anker` serait écrire un **identifiant de recette** à la place
+d'une ancre : un faux couvert, et le relevé compterait 28 ancres qui ne nomment aucun
+élément. Les 28 se couvrent par la résolution de K7 (`lesen[].anker`,
+`leser-anker-tragen.mjs`), qui l'a déjà faite cinq fois (`hoch474-berichte`, `-abweichungen`,
+`-auditmappe`, `-entscheidungen`, `-gfcockpit`).
+
+**Cette correction ne vaut pas que pour moi.** Les mêmes noms chargent les paquets des deux
+autres lots : `FuhrparkBereich.jsx` **11** `hoch474-*` (ANC3), `VerwaltungBereich.jsx` **7**
+(ANC3), `StatistikBereich.jsx` **5** (ANC1). Leurs comptes d'ancres sont donc faux du même
+écart, et à leur avantage : il y a moins à poser qu'annoncé.
+
+## L'AVERTISSEMENT DE CET : il ne touche pas mon paquet, et voici la preuve
+
+COORD me dit de lire CET avant de poser, parce que CET retirerait la motivation de 135
+portes du groupe IV. Lu sur `origin/l4c-cet` (tête `be0c21bbd`). **Il ne retire rien de mon
+paquet, et il le CONFIRME :**
+
+1. **CET ne touche pas `src/` :** ses deux lignes de rendu disent « `src/` **0 fichier
+   modifié** » et « catalogue 0 gabarit posé ». Le motif de chacune de mes ancres est une
+   mesure contre `src/` (« L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE ») :
+   rien de ce que CET a fait ne la déplace.
+2. **Sa trouvaille structurelle est exactement ma forme de pose.** Elle écrit que ce qui
+   débloque tout le groupe IV est « **clef par RANGÉE + ancre FIXE par GESTE**, un sélecteur
+   descendant que six gabarits déjà posés utilisent ». C'est mot pour mot le schéma K16 et
+   la décision ④ : `data-anker` stable, `data-id` à côté. Ses 135 portes ont besoin de mes
+   ancres, elles ne les annulent pas.
+3. **Ses trois demandes à l'app d'une ligne ne sont pas dans mes fichiers** :
+   `TeamleiterBereich.jsx:821` (ANC1), `StellungnahmeBereich.jsx:339` (ANC3),
+   `SonstigeAntraegeBereich.jsx:328` (aucun paquet). Ses 11 portes levées sont des portes de
+   `fuhrpark` et d'`antraege`, et sur trois d'entre elles elle dit elle-même « **aucune**
+   ancre n'existe pour ces trois gestes ».
+
+**Donc : rien à retirer, et je n'ai pas posé 100 ancres dont 40 tombent demain.** Ce qui
+tombe est ailleurs, et c'est le point précédent : 28 des 93.
+
+## MA RECOMMANDATION, sous la règle nouvelle de Wilfrid
+
+**Je recommande : NE PAS me donner le jeton maintenant. Que D1 finisse et que son
+`App.jsx` entre dans un train. Je pose après, dans la fenêtre suivante.**
+
+Les raisons, dans l'ordre de leur poids :
+
+1. **Mon premier endroit est le composant que D1 est en train de recâbler.** Le conflit ne
+   serait pas théorique, il serait sur les mêmes lignes.
+2. **Mes poses ne perdent rien à attendre.** Elles se font par correspondance de texte : les
+   23 lignes de D1 ne les cassent pas, elles ne décalent que les numéros de mon plan, que je
+   re-résoudrai en une commande.
+3. **L'inverse coûte cher.** D1 corrige un défaut d'app avec un banc rouge puis vert ; une
+   pose d'ancre ne rend aucun banc vert à elle seule. Si l'un des deux doit attendre, c'est
+   moi.
+4. **Il reste une question de règle à trancher avant que je pose** (les 23 lignes
+   insérées) : poser 65 ancres sous une règle incertaine, dans ce fichier-là, est le seul
+   geste de cette fenêtre qui pourrait coûter le train.
+
+**Ce que je fais sans le jeton, et qui est déjà fait :** le plan des poses est écrit
+(`ANC2-PLAN-APP-JSX.md`), le compte est corrigé de 93 à 65, les 19 racines d'écran sont
+séparées des 46 autres ancres, et l'avertissement de CET est levé avec sa preuve. La fenêtre
+du jeton, quand elle viendra, sera de la pose et rien d'autre.
+
+## Bancs du push 5
+
+Aucun : **aucun fichier de `src/` n'a été touché par ce push.** `git diff` sur `src/` est nu.

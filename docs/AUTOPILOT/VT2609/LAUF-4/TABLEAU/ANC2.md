@@ -2,6 +2,8 @@ MODÈLE EXIGÉ : claude-opus-5
 
 # ANC2, ligne d'état pour le tableau des trente fenêtres
 
+**ADRESSE :** `session_01XzmRL3BCQvRzCLtqFsLotu`
+
 Les ancres d'app, paquet 2 (§④ de `ANKER-APP-A-POSER.md`, branche `l4c-k7`, tête
 `0297ccb19`). Branche d'écriture : `l4c-anc2`, partie de `origin/v2-socle`. Une ligne par
 push, lue par fetch. Le détail de chaque pose, avec la citation du Drehbuch qui la
@@ -144,3 +146,56 @@ fichier, c'est la règle du §①.
 Bancs : **tout le module `src/modules/abschluss`** + `code-anker-register` → code **0**,
 **339 sur 339** sur 29 fichiers (dix de ces bancs relisent ce fichier) · `eslint` → **0**.
 Compte de lignes du fichier : **522 avant, 522 après** — aucune citation déplacée.
+
+## 15.10.2026, push 5 : BLOQUÉ — le jeton d'`App.jsx` est contesté, rien n'est écrit
+
+**Ma question, une seule :** le jeton d'`App.jsx` est-il à moi ou à D1 ? La coordinatrice me
+l'a donné par message ; le commit `8007211e9` de D1 porte « **jeton App.jsx accorde** » et
+D1 a 31 insertions en vol dans ce fichier, dont mon premier endroit (`Cockpit`, 170
+citations) est exactement le composant recâblé. **Je me suis arrêtée avant la première pose :
+`src/legacy/App.jsx` n'est pas touché.**
+
+**MA RECOMMANDATION (règle nouvelle de Wilfrid : je recommande, tu signes) : NE PAS me donner
+le jeton maintenant.** Que D1 finisse et entre dans un train ; je pose dans la fenêtre
+suivante. Mes poses se font par correspondance de TEXTE, jamais par numéro de ligne : les
+lignes de D1 ne les cassent pas, elles ne décalent que les numéros de mon plan, que je
+re-résous en une commande. D1 rend un banc rouge puis vert ; une pose d'ancre ne rend aucun
+banc vert à elle seule. Si l'un des deux doit attendre, c'est moi.
+
+### ALARME pour le train, et elle n'est pas de mon paquet
+
+**D1 a inséré 23 lignes dans `App.jsx`** : 21 986 → 22 009. La règle que tu me redonnes dit
+« on n'y insère JAMAIS une ligne […] sinon toutes les citations du LAUF 4 se décalent et le
+train entier tombe ». Toute citation `App.jsx:<ligne>` au-delà de ses points d'insertion est
+décalée de 1 à 23 lignes. Soit la règle souffre une exception pour une correction de défaut
+— et je dois le savoir avant de poser 65 ancres —, soit ce commit est à reprendre.
+
+### MON COMPTE ÉTAIT FAUX : 65 ancres, pas 93
+
+**28 des 93 noms ne sont pas des ancres.** La table de K7 l'écrit elle-même sur les cinq
+qu'elle a déjà rangés en `resolu` : `hoch474-<ecran>` est **l'id d'une RECETTE** de l'écran
+P5 « telefon-hochformat-474 », écrit par erreur dans la colonne `anker` ; ce qu'il affirme est
+une propriété de mise en page, pas la présence d'un élément.
+
+| | |
+|---|---|
+| `hoch474-*` (recettes P5, pas des ancres) | **28 noms, 73 citations**, 19 racines d'écran |
+| ancres véritables à poser | **65 noms, 892 citations** |
+
+Une racine se pose avec le NOM DE LA VUE (`data-anker="cockpit"`), comme `BilanzSchirm.jsx:39`
+et les 16 écrans P5 ; les 28 se couvrent par la **résolution de K7**, qui l'a déjà faite cinq
+fois. **Et ce n'est pas que mon paquet : `FuhrparkBereich.jsx` en porte 11 (ANC3),
+`VerwaltungBereich.jsx` 7 (ANC3), `StatistikBereich.jsx` 5 (ANC1).** Leurs comptes sont faux
+du même écart, à leur avantage.
+
+### L'avertissement de CET est levé, preuve faite
+
+Lu sur `origin/l4c-cet` (`be0c21bbd`). **Il ne retire rien de mon paquet et il le confirme :**
+CET dit elle-même « `src/` 0 fichier modifié » (or le motif de chacune de mes ancres est une
+mesure contre `src/`) ; sa trouvaille structurelle est **exactement ma forme de pose**
+(« clef par RANGÉE + ancre FIXE par GESTE » = schéma K16, décision ④) ; et ses trois demandes
+d'une ligne visent `TeamleiterBereich.jsx:821` (ANC1), `StellungnahmeBereich.jsx:339` (ANC3),
+`SonstigeAntraegeBereich.jsx:328` (aucun paquet) — aucune chez moi. Sur trois de ses portes
+de `fuhrpark` elle écrit même « **aucune** ancre n'existe pour ces trois gestes ».
+
+Bancs du push 5 : **aucun**, aucun fichier de `src/` touché.
