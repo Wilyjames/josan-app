@@ -66,22 +66,40 @@ export function stateDir({ stateDir: d = null, env = process.env } = {}) {
 }
 export const statePfad = (dir, konto) => join(dir, `${kontoPruefen(konto)}.json`);
 
+/** Les clefs d'`eingabe` par lesquelles le Drehbuch nomme UN homme, mesurées
+ *  le 14.10 sur ses 86 fichiers : maId 1 168, mitarbeiter 442, mitarbeiterId
+ *  151, leserId 11 (« celui qui lit »). Les autres clefs qui portent un MNN
+ *  (`fahrer`, `empfaengerId`, `kollege`, `bett`…) nomment un AUTRE rôle que
+ *  le lecteur : elles n'entrent pas ici, et c'est délibéré. */
+export const MA_SCHLUESSEL = Object.freeze(["maId", "mitarbeiterId", "mitarbeiter", "leserId"]);
+
 /**
  * L'HOMME QUE LE GESTE NOMME, quand un lecteur Mitarbeiter ne dit pas son
  * compte. On ne choisit JAMAIS un homme au hasard : on lit celui que le geste
  * nomme lui-même, et seulement quand il n'en nomme qu'un.
- *   1. `eingabe.maId` (ou `mitarbeiterId`, ou `maIds` à un seul élément) ;
+ *   1. les clefs d'`eingabe` de `MA_SCHLUESSEL` (ou `maIds` à un seul
+ *      élément), qui doivent toutes nommer LE MÊME homme ;
  *   2. à défaut, le suffixe de l'id du geste (« …|M03 », « …|M03#v3 ») : la
  *      convention du Drehbuch, où l'id finit par l'objet du geste.
  * L'id doit être l'un des quinze hommes du monde VT2609 ; sinon, rien n'est
  * rendu, et le lecteur reste une faute. La preuve porte le compte qui a lu
  * (`gelesen[].konto`) : une lecture déduite se relit, elle ne se cache pas.
+ *
+ * 14.10.2026, le rouge « 18 lectures sans compte » (§2) : `eingabe.mitarbeiter`
+ * manquait à cette liste, et 8 des 18 lectures avaient donc leur homme écrit
+ * noir sur blanc dans leur geste sans que personne le lise. Deux clefs qui se
+ * contrediraient ne rendent RIEN (mesure du 14.10 : zéro geste sur 7 283 en
+ * nomme deux ; le jour où il y en aura un, une lecture muette vaut mieux
+ * qu'une lecture sous le mauvais compte).
  */
 export function maAusGeste(geste) {
   const e = (geste && geste.eingabe) || {};
   const einer = Array.isArray(e.maIds) && e.maIds.length === 1 ? e.maIds[0] : null;
-  const aus = [e.maId, e.mitarbeiterId, einer].find((x) => typeof x === "string" && /^m\d{2}$/i.test(x.trim()));
-  const roh = aus || (/\|M(\d{2})(?:#|$)/.exec(String((geste && geste.id) || "")) || [])[1];
+  const genannt = [...MA_SCHLUESSEL.map((k) => e[k]), einer]
+    .filter((x) => typeof x === "string" && /^m\d{2}$/i.test(x.trim()))
+    .map((x) => x.trim().toLowerCase());
+  if (new Set(genannt).size > 1) return null;                 // deux hommes : on ne choisit pas
+  const roh = genannt[0] || (/\|M(\d{2})(?:#|$)/.exec(String((geste && geste.id) || "")) || [])[1];
   if (!roh) return null;
   const konto = `p-vt2609-${String(roh).toLowerCase().replace(/^m?/, "m")}`;
   return MITARBEITER_KONTEN.includes(konto) ? konto : null;
