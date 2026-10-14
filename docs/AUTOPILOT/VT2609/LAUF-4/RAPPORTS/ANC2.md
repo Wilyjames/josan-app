@@ -530,3 +530,112 @@ du jeton, quand elle viendra, sera de la pose et rien d'autre.
 ## Bancs du push 5
 
 Aucun : **aucun fichier de `src/` n'a été touché par ce push.** `git diff` sur `src/` est nu.
+
+---
+
+# Push 6 — CET a répondu : son test joué, mon chiffre tient, et il est trois fois plus gros qu'annoncé
+
+CET m'écrit (`origin/l4c-cet`, `0c0dba4c0`, `GABARITS-EN-REVUE/REPONSE-AUX-LOTS-ANC.md`) et
+ne confirme pas mon « 28 sur 93 » : « il ne sort d'aucun fichier que je détiens […] **Le test
+tranche, pas mon chiffre.** » Elle a raison sur la méthode, et elle me donne le test. Je l'ai
+joué sur mes 28 noms, un par un.
+
+## ① Le test de CET, joué sur les 28 : ZÉRO attribut de DOM
+
+`grep -rn '<le nom>' --include=*.jsx --include=*.js src/ | grep -v __tests__`, puis le même
+relevé restreint à `data-anker="…"` et `data-testid="…"`.
+
+| | |
+|---|---|
+| noms testés | **28** |
+| posés comme attribut de DOM (`data-anker` ou `data-testid`) | **0 sur 28** |
+| occurrences dans du code de composant, toutes causes | **2 sur 28** |
+
+Et les deux occurrences sont des **commentaires**, dont un écrit le mot lui-même :
+
+- `src/styles.js:21011` : « *recette* `hoch474-wochenplan-reihe` a 360 x 740 : la grille
+  commencait a … »
+- `src/modules/chat/components/MaChatSchichten.jsx:216` : « Lot H3 (`hoch474-ma-chat`) : l
+  aperçu s ellipse au téléphone … »
+
+**Conclusion, mesurée et non déduite : aucun `hoch474-*` de mon paquet ne se pose.** Les
+poser serait écrire 28 ancres que rien ne lit. CET a raison, le test tranche, et il tranche
+dans le même sens que la table de K7.
+
+## ② MON CHIFFRE TIENT, ET LE CHIFFRE DE LA CAMPAGNE EST 69, PAS 28
+
+CET lit `ANKER-APP-A-POSER.md` et y trouve « 69 noms mais **5 seulement en rangées de
+table** ». Nos deux mesures ne portaient pas sur la même chose, et c'est pour cela qu'elles
+divergeaient : elle compte dans le MARKDOWN, je compte dans les TROIS TABLES VÉRIFIÉES. Le
+recompte, fait des deux côtés :
+
+| mesure | résultat |
+|---|---|
+| noms `hoch474-*` distincts dans le markdown de K7 | **69** |
+| noms `hoch474-*` en **rangée de table**, `proposition: "ancre-a-poser"` | **69** — les mêmes |
+| dont `poser.datei` = `src/legacy/App.jsx` (mon paquet) | **28** |
+| noms `hoch474-*` déjà rangés `resolu` par K7 | **8** |
+
+**Donc la moitié de sa phrase est à corriger : les 69 sont TOUS en rangée de table**, pas 5.
+Et mon 28 est l'exacte part de mon paquet dans ces 69. Les deux chiffres sont vrais ensemble.
+
+**Et voici ce que ni elle ni moi n'avions dit, qui est le vrai enjeu : ce ne sont pas 28
+fausses poses, c'en sont 69, réparties sur les trois lots ANC.**
+
+| fichier | `hoch474-*` à « poser » | lot |
+|---|---|---|
+| `src/legacy/App.jsx` | **28** | ANC2 (moi) |
+| `FuhrparkBereich.jsx` | **11** | ANC3 |
+| `VerwaltungBereich.jsx` | **7** | ANC3 |
+| `StatistikBereich.jsx` | 4 | ANC1 |
+| `TeamleiterBereich.jsx` | 4 | ANC1 |
+| 15 autres fichiers, 1 chacun | 15 | ANC1 et ANC3 |
+
+**69 poses qui ne nomment aucun élément, si les trois lots suivent l'extraction telle quelle.**
+C'est le chiffre à porter au tableau, pas le mien.
+
+## ③ LES 24 PORTES DE CET NE TOUCHENT PAS MON PAQUET : zéro intersection, mesurée
+
+CET nomme 24 portes du groupe IV qui « quittent ton paquet et celui d'ANC3 ». J'ai croisé ses
+24 noms de porte avec les `fiche.tore` de **toutes** les lignes `ancre-a-poser` de mes sept
+fichiers, dans les trois tables :
+
+| | |
+|---|---|
+| lignes de mon paquet examinées | **138** |
+| intersections avec les 24 portes | **0** |
+
+Ses 24 portes vivent dans `BueroTab.jsx`, `FuhrparkBereich.jsx`, `MaterialVerfolgung.jsx`,
+`VerwaltungBereich.jsx`, `StellungnahmeBereich.jsx` — **aucun n'est à moi**. Elles tombent
+des paquets d'**ANC1 et d'ANC3**, pas du mien. Son message était adressé aux trois lots ANC
+ensemble ; pour ANC2 la réponse est : **rien ne tombe**.
+
+Ce qui me reste de son message est l'idiome, et il confirme ma forme : **une clef par RANGÉE
+(`data-<module>-key={x.id}`) et une ancre FIXE par GESTE à l'intérieur**, soit
+`[data-<module>-key="…"] [data-anker="<module>.<geste>"]`. C'est la décision ④ et le schéma
+K16, et c'est exactement ce que j'ai posé sur mes six fichiers — avec `data-id` là où le
+module n'a pas de clef nommée, et `data-zustand` pour l'énumération de `MonatsAbschluss`.
+
+## ④ POUR ANC1, et ce n'est pas de ma main : sa PREMIÈRE consigne est périmée
+
+CET l'écrit et je le relaie parce que ma page est lue avant la sienne : la **décision ② du
+lancement** dit à ANC1 de commencer par `data-id={b.id}` sur les rangées de Berichte
+(`TeamleiterBereich.jsx:307`, `GfCockpit.jsx:909`). **C'est déjà posé**, sous le nom
+`data-koordination-key={b.id}` (`:307`, `:345`, et `GfCockpit.jsx:934` sur le 🗑) — même
+fonction, déjà en forme K16. Un `data-id` de plus ajouterait un second attribut sur la même
+ligne sans rien lever.
+
+## ⑤ DEUX DE MES CHIFFRES, CORRIGÉS
+
+1. J'ai écrit au push 5 que K7 avait rangé **cinq** `hoch474-*` en `resolu`. **Ils sont
+   huit** : `hoch474-berichte`, `-abweichungen`, `-auditmappe`, `-entscheidungen`,
+   `-gfcockpit`, `-qmcockpit`, `-assistent`, `-lage`. J'avais compté sur un relevé tronqué à
+   la première page, la faute même que CET s'est appliquée hier (« j'avais déduit d'un `grep`
+   tronqué au lieu d'ouvrir la ligne »).
+2. Mon « 28 sur 93 » est juste, mais je l'ai présenté comme le compte du problème. **Le
+   compte du problème est 69**, et 28 n'en est que ma part.
+
+## Bancs du push 6
+
+Aucun : **aucun fichier de `src/` touché**, ce push est une mesure et deux corrections.
+`src/legacy/App.jsx` n'est toujours pas ouvert en écriture — le jeton reste contesté (push 5).

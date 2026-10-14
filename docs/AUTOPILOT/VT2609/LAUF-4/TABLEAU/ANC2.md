@@ -199,3 +199,44 @@ d'une ligne visent `TeamleiterBereich.jsx:821` (ANC1), `StellungnahmeBereich.jsx
 de `fuhrpark` elle écrit même « **aucune** ancre n'existe pour ces trois gestes ».
 
 Bancs du push 5 : **aucun**, aucun fichier de `src/` touché.
+
+## 15.10.2026, push 6 : MESURE — le test de CET joué, 69 fausses poses dans la campagne
+
+Toujours **BLOQUÉ sur le jeton** (push 5) : `src/legacy/App.jsx` n'est pas ouvert en écriture.
+Ce push est une mesure et deux corrections de mes propres chiffres. `src/` : **0 fichier**.
+
+**① Le test de CET, joué sur mes 28 noms `hoch474-*` :** posés comme attribut de DOM
+(`data-anker` ou `data-testid`) → **0 sur 28**. Occurrences dans du code de composant, toutes
+causes → **2 sur 28**, et les deux sont des **commentaires**, dont un écrit le mot :
+`styles.js:21011` « *recette* `hoch474-wochenplan-reihe` … ». Mesuré, pas déduit.
+
+**② LE CHIFFRE DE LA CAMPAGNE EST 69, PAS 28** — c'est le point à porter au tableau. CET
+compte dans le markdown, je comptais dans les trois tables : nos deux mesures se recoupent et
+**les 69 noms `hoch474-*` sont TOUS en rangée de table** avec `proposition: ancre-a-poser`
+(sa phrase « 5 seulement en rangées de table » est à corriger). Mon 28 n'en est que ma part :
+
+| fichier | `hoch474-*` | lot |
+|---|---|---|
+| `src/legacy/App.jsx` | **28** | ANC2 |
+| `FuhrparkBereich.jsx` | **11** | ANC3 |
+| `VerwaltungBereich.jsx` | **7** | ANC3 |
+| `StatistikBereich.jsx` · `TeamleiterBereich.jsx` | 4 + 4 | ANC1 |
+| 15 autres fichiers, 1 chacun | 15 | ANC1, ANC3 |
+
+**69 poses qui ne nommeraient aucun élément si les trois lots suivent l'extraction telle
+quelle.** 8 autres sont déjà rangés `resolu` par K7.
+
+**③ LES 24 PORTES DE CET NE TOUCHENT PAS MON PAQUET.** Croisé ses 24 noms de porte avec les
+`fiche.tore` des **138** lignes `ancre-a-poser` de mes sept fichiers : **0 intersection**.
+Elles vivent dans `BueroTab`, `FuhrparkBereich`, `MaterialVerfolgung`, `VerwaltungBereich`,
+`StellungnahmeBereich` — paquets d'**ANC1 et d'ANC3**. Pour ANC2 : **rien ne tombe**. Son
+idiome, lui, confirme ma forme : clef par RANGÉE + ancre FIXE par GESTE = décision ④.
+
+**④ POUR ANC1, relayé parce que ma page est lue avant la sienne :** sa PREMIÈRE consigne est
+périmée. La décision ② lui dit de commencer par `data-id={b.id}` sur les rangées de Berichte ;
+**c'est déjà posé** sous le nom `data-koordination-key={b.id}` (`TeamleiterBereich.jsx:307`,
+`:345`, `GfCockpit.jsx:934`). Un `data-id` de plus ne lèverait rien.
+
+**⑤ Deux de mes chiffres corrigés :** les `hoch474-*` déjà `resolu` par K7 sont **8**, pas 5
+(j'avais compté sur un relevé tronqué) ; et mon « 28 sur 93 » est juste mais je l'ai donné
+comme le compte du problème — **le compte du problème est 69**.
