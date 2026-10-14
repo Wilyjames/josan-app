@@ -1571,10 +1571,36 @@ const kv = {
             refId: belegId, notiz: `Prüfung: Beleg ${euro(final)}`, createdAt: jetzt }]
         : S.bewegungen,
     });
+    // 14.10.2026 · LAUF 4 · D1 — LA PRÜFUNG SONNE TOUJOURS, ET PAS SEULEMENT
+    //  QUAND L'ARGENT BOUGE (`D-AVIS-QUI-NE-PART-PAS`, 3 gestes :
+    //  `2026-12-03|kraftstoff|beleg-pruefen|nr7#v3`, `nr11#v3`, `nr26#v3`).
+    //
+    //  L'avis était sous condition d'argent : `if (delta !== 0)`. Quand le
+    //  montant contrôlé ÉGALE ce qui avait été versé, rien ne partait — alors
+    //  que la porte vient de mettre le ticket à `geprueft`, de FERMER la
+    //  demande, de fixer le montant qui compte et de classer le justificatif.
+    //  Le Mitarbeiter ne l'apprenait jamais : LA BONNE NOUVELLE ÉTAIT MUETTE,
+    //  et seule la correction sonnait. Code N1 du catalogue, « le tore décide
+    //  et ne prévient personne ».
+    //
+    //  L'asymétrie était interne au module, et c'est elle qui tranche : les
+    //  trois autres décisions sur une demande sonnent SANS condition —
+    //  `annehmen`, `ablehnen`, `revisionAnfordern`. La Prüfung est une
+    //  décision comme elles.
+    //
+    //  DEUX AVIS DISTINCTS, JAMAIS DEUX À LA FOIS, et le second ne MENT pas :
+    //  sans correction il ne parle pas de correction, il dit le montant
+    //  retenu. Un avis qui annoncerait un ajustement de compte inexistant
+    //  serait pire que le silence qu'il remplace.
     if (delta !== 0)
       await melde({ an: "ma:" + a.maId, typ: "tankbeleg_korrektur", prioritaet: "info",
         titel: "Tankbeleg korrigiert",
         text: `Geprüfter Betrag: ${euro(final)} — Konto um ${euro(delta)} angepasst.`,
+        ziel: { tab: "antr" } });
+    else
+      await melde({ an: "ma:" + a.maId, typ: "tankbeleg_geprueft", prioritaet: "info",
+        titel: "Tankbeleg geprüft",
+        text: `Geprüfter Betrag: ${euro(final)} — keine Korrektur, Anfrage abgeschlossen.`,
         ziel: { tab: "antr" } });
     // Wortlaut 25.07 (31) : « si ses documets sont approuver (tankbeleg par le
     // kraftstop) … le document par directement etre zugeordnet au baustelle
