@@ -321,7 +321,15 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
   for (const n of Object.keys(entscheidungen)) {
     if (noms.has(n)) continue;
     if (entscheidungen[n].proposition === "resolu") portees.push(n);
-    else fehler.push(`décision « ancre à poser » dont le nom a quitté le tas sans être résolu : ${n}`);
+    else {
+      // UN « À POSER » QUI QUITTE LE TAS A DEUX CAUSES, et le motif doit dire
+      //  laquelle, sinon on cherche du mauvais côté. Si le nom se résout
+      //  maintenant, c'est que L'APP L'A POSÉ : la décision a gagné, il ne reste
+      //  qu'à la passer à « resolu ». Sinon le geste a bougé, et c'est autre chose.
+      const r = ankerPruefen(n);
+      if (!r.vorschlag) fehler.push(`décision « ancre à poser » que L'APP POSE DÉSORMAIS (${r.quelle}) : la passer à « resolu » — ${n}`);
+      else fehler.push(`décision « ancre à poser » dont le nom a quitté le tas sans être résolu : ${n}`);
+    }
   }
   for (const x of d.out) {
     const e = entscheidungen[x.nom];
