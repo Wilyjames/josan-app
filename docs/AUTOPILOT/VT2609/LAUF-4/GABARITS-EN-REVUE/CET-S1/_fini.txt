@@ -1,24 +1,34 @@
-RENDU — PAQUET CET-S1, 115 portes (branche l4c-cets1), socle v2-socle 4f70dd84c (train 75).
+RETRACTATION PUIS RENDU — PAQUET CET-S1, 109 portes (branche l4c-cets1).
 
-5 gabarits écrits (famille dossierRepository, un seul chemin d'écran partagé : Lage →
-« Deine Dossiers » (stapel offen) → DossierListe (data-dossier) → DossierSchirm) :
-  dossierRepository.aufschieben, .entscheiden, .weitergeben, .loesungBestaetigen,
-  .ketteVermerken.
-Mesurés par _outils/essai-pose.mjs : jouables 3941 -> 3956 (+15), DEVENUS FAUTIFS 0,
-0 geste gagné qui n'attend pas « ok ».
+RETRACTÉ : les 5 gabarits dossierRepository (aufschieben, entscheiden, weitergeben,
+loesungBestaetigen, ketteVermerken) du premier push. CET a montré (CET.md, « LE CHIFFRE
+QUE JE RENDS EST ZÉRO ») qu'ils partent du milieu d'un écran sans pas de navigation
+valide : DossierSchirm se monte sur dossierFaktId/smartDossier (App.jsx:4907, 5682), et
+le seul « id » que ces gestes portent est « <id du dossier du fait beleg_fehlt:VT2609-B04> »
+— une description en prose, pas une clef. J'avais utilisé ${eingabe.id} dans un sélecteur
+data-dossier sans vérifier que cette valeur était réelle ; essai-pose.mjs (une mesure
+STATIQUE, pas un vrai navigateur) ne pouvait pas le voir, parce qu'il ne contrôle que la
+présence des clefs, pas la correspondance réelle en DOM. Erreur reconnue, fichiers retirés.
+En outre, ces 5 portes n'appartiennent même plus au paquet CET-S1 dans la nouvelle
+répartition de CET (modules désormais : materialRepository, lnManagementRepository,
+dateienRepository, verwaltung, fuhrparkRepository, chatRepository, fahrgemeinschaftRepository,
+bueroRepository, notificationsRepository, unterkunftEntscheidungRepository, planungRepository,
+lnPostfachRepository, datencenterRepository, dokumentationRepository, lnDossierRepository,
+rueckRepository, dokumentkatalogRepository, kanalRepository, lnAnfrageRepository).
 
-110 portes motivées dans _registre.txt (12 levées mesurées par CET mais encore
-bloquées à l'examen, 12 candidates ouvertes et encore bloquées, 91 non attribuées —
-motif de CET repris et sourcé).
+RENDU sur le paquet corrigé (109 portes, 0 levée, 13 candidates, 96 motivées) :
+- 1 gabarit écrit et vérifié : verwaltung.dokumentRegelSetzen (radio
+  data-anker="verwaltung.dokumentregel.<regel>", porte globale, pas de sélection
+  d'objet). essai-pose.mjs : +4 jouables, 0 fautif, 1 refus gagné classe WRONG ACTOR
+  (recht-entzogen), hors ressort par le brief.
+- 12 des 13 candidates ouvertes et vérifiées restent bloquées (détail porte par porte
+  dans _registre.txt) : la clef « wer » que CET cite comme visible n'est affichée sur
+  AUCUN écran concerné (vérifié colonne par colonne) ; materialRepository.transferBuchen
+  et lnManagementRepository.zeitraumAlleZuordnen ont des obstacles structurels propres
+  (nom d'article non porté par eingabe ; conversion date→indice de jour que le DSL ne
+  sait pas faire).
+- 96 portes non attribuées motivées, reprenant le motif déjà mesuré par CET, sourcé.
 
-POINT POUR CET : sur les 12 « levées » et les 12 « candidates » que le brief désignait,
-SEULES les 5 portes dossierRepository tiennent à la vérification (essai-pose.mjs +
-lecture src). Les 19 autres citent soit une forme non exécutable par le DSL
-(${artikelName}, ${f(x)}, une boucle sur eingabe.deltas — schritte.mjs n'interpole que
-${eingabe.<chemin>}), soit un eingabe.id resté un texte de remplacement malgré la classe
-« levée » (le compteur « valeur(s) interpolée(s), toutes réelles » de CET ne voit que ce
-que la recette stockée interpole : une recette vide ou invalide passe le test sans rien
-résoudre). Détail porte par porte dans _registre.txt. Un progrès réel et notable à signaler :
-notationRepository.schuldEntscheiden a maintenant un id réel ET des ancres propres
-(data-notation-key, data-anker+data-wert) — ne manque plus que la désambiguïsation entre
-plusieurs verursacher d'une même Stellungnahme (pas de data-ma).
+Leçon tirée et appliquée dès ce rendu : ne jamais interpoler ${eingabe.x} dans un
+sélecteur sans avoir vérifié CETTE valeur précise dans kontrollen.mjs/le Drehbuch
+(pas seulement les autres valeurs de la même recette).
