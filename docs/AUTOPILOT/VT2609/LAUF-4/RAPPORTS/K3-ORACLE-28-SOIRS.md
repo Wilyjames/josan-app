@@ -108,3 +108,60 @@ et la coordination tranche laquelle :
 Ce que K3 peut livrer sans attendre, et qui sert les trois voies : la dérivation du
 jugement du soir, soir par soir, depuis les 16 compteurs du jalon — à faire ensuite dans
 `src/__tests__/vt2609/welt/`.
+
+## 6. Suite du 14.10 : un défaut de l'oracle corrigé, et le chaînon du soir livré
+
+**① Une valeur de l'oracle était fausse sur treize soirs, et ma propre assertion la gardait en
+vie.** En cherchant la cause des cinq « Antrag nicht gefunden » du 09.12, le défaut s'est révélé
+une couche plus bas, dans `kalender.js` : le bloc des avances portait une seule garde,
+`if (!bis(abz.abgezogenAm)) continue`, et c'est la date de la RETENUE ; elle gardait donc aussi la
+DEMANDE. Un monde rejoué jusqu'au 27.11 ne contenait aucune demande d'avance là où le sol en pose
+quatre (`generieren.mjs#VORSCHUESSE` : m01 et m14 le 26.11, m04 et m07 le 27.11, m12 le 30.11,
+toutes retenues le 09.12). Mesuré : `tagesJalon.tage.*.vorschuesse.beantragt` valait 0 du 26.11 au
+08.12 puis 5, et `ersterTag` l'annonçait déjà, « 2026-12-09 » pour un acte du 26.11.
+
+L'invariant des jalons ne pouvait pas le voir, et c'est la leçon à garder : il interdit à un
+compteur de DÉCROÎTRE, pas d'ARRIVER EN RETARD. Les trois gardes de la cascade du Kraftstoff juste
+au-dessus (`belegTag`, `pruefTag`, `folgeTag`) montrent le motif juste — une garde par acte — donc
+l'oubli était isolé, pas une doctrine.
+
+Pire que le défaut : `_orakel-ableiten.test.js` affirmait en dur « les avances ne bougent qu'au
+09.12 », une date lue dans ma propre sortie au lieu du sol. L'attendu se lit désormais au sol (le
+plus petit `beantragtAm`, le plus petit `abgezogenAm`) et ne peut plus canoniser ce qu'il surveille.
+
+Effet mesuré clef par clef, oracle avant contre oracle après : **13 compteurs-jours changent, tous
+`vorschuesse.beantragt`** (2, 4, 4, 4 puis 5, ce que le sol dit jour pour jour) ; `summe` est
+IDENTIQUE, donc le dernier jour ne bouge pas et pas un euro du cahier n'est touché ; `ruecklaeufig`
+reste vide ; les deux seuls changements des quatre jalons sont ce compteur au 30.11 et au 05.12.
+
+**② Les vingt-trois compteurs balayés, parce qu'un compteur juste au dernier jour peut être faux au
+milieu.** La série des 21 jours de chacun est confrontée au sol, et toutes tiennent :
+`rechnungen` passe de 5 à 6 le 07.12 et à 8 le 08.12, exactement aux `gestelltAm` du sol, et
+`rechnungenSumme` de 147 000 à 168 000 puis 189 300 au centime ; `material.verluste` au 03.12 ;
+`abwesenheiten.urlaub` au 30.11 ; les cinq factures de l'acte 1 font bien les 147 000 € du premier
+soir. Les quatre compteurs de la paie à zéro partout restent le dessein du sol déjà documenté.
+`vorschuesse.beantragt` était le SEUL à sauter d'un coup à son maximum au mauvais jour.
+
+Les huit soirs d'hiver tiennent aussi : les quatre jours de décembre sont identiques au 16.12, les
+trois de janvier ne bougent qu'un compteur (`schichten` 166, 174, 178 — les Schichten PLANIFIÉES de
+B08), et `geldUnberuehrt` reste vrai. **L'oracle du soir est donc juste aux 28 soirs, vérifié palier
+par palier et non supposé.** Treize futurs rouges retirés avant que les soirs ne soient jugés.
+
+**③ Le chaînon du soir est livré** : `abendUrteilMessen(tag, orakel, { W })` dans `messung.js`.
+Elle confronte les compteurs du monde TEL QU'IL EST au jalon que l'oracle porte pour ce jour, et
+rend la ligne que `orakelNorm` de `bilan.mjs` lit déjà : `art: "orakel"`, `geprueft`, `gleich`,
+`geschlossen`, plus `abweichungen` qui nomme chaque compteur en désaccord avec son soll et son ist
+— un soir ouvert doit dire POURQUOI, sinon il n'est pas corrigible. La définition des compteurs
+n'est pas redite : `weltZaehlerMessen` sert les quatre jalons, la table quotidienne et ce jugement,
+et comme elle lit les dépôts, elle mesure le monde du BANC quand c'est le banc qui l'appelle.
+
+C'est la voie ② du §5 rendue immédiate : le joueur du banc appelle cette fonction en fin de journée
+et écrit la ligne, et les 28 soirs se jugent sur l'oracle du soir au lieu de ce qu'un geste cite par
+hasard. Sa garde est dans `vt2609-welt.test.js` : sur le monde du sol, les quatre soirs testés
+rendent fermé sans un écart, et un jour que l'oracle ne porte pas rend `geschlossen: null` avec son
+motif, au lieu de se taire. Le cas remet le monde complet à la fin, comme ses deux voisins qui
+rejouent, pour ne pas faire rougir les suivants.
+
+**Bancs** : `src/__tests__/vt2609/` EXIT=0, 224 verts, 2 sautés ; dérivation
+`ORAKEL_ABLEITEN=orakel` EXIT=0 ; lint EXIT=0 ; `_orakel-28-abende.mjs` EXIT=1, toujours 3 fermés
+sur 28 — les comparateurs sont figés à la pose, et ces corrections valent pour le prochain rejeu.
