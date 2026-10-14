@@ -107,12 +107,15 @@ autre lot ; `src/legacy/App.jsx` n'est pas pris (aucun jeton demandé).
 npx vitest run src/__tests__/lauf4/didem-
 ```
 
-**Code de sortie nu attendu AUJOURD'HUI : 1.** 13 fichiers, 30 clauses rouges
-sur 73 — une par chiffre doublé, plus la trace doublée au Verlauf. Les
-43 clauses vertes sont les témoins : le registre qui déclare la porte verte, et
-le chemin GARDÉ de chaque porte (celui qui porte un `id`), qui prouve que la
-règle de la maison est juste et que c'est son ARMEMENT qui manque au chemin de
-la création.
+**Code de sortie nu attendu AUJOURD'HUI : 1.** Mesuré sur le socle
+`4f70dd84c` : 13 fichiers, **52 clauses, 26 ROUGES et 26 vertes**.
+
+Les 26 rouges sont les chiffres doublés et les traces doublées — une par porte
+pour le chiffre, une par porte pour le Verlauf (⑤ n'a pas de clause de trace,
+⑬ en a une de plus, celle qui mène jusqu'à la paie). Les 26 vertes sont les
+témoins : le registre qui déclare chaque porte verte, et le chemin GARDÉ de
+chaque porte (celui qui porte un `id`), qui prouve que la règle de la maison est
+juste et que c'est son ARMEMENT qui manque au chemin de la création.
 
 ### CHAQUE BANC PORTE LES MÊMES QUATRE CLAUSES
 1. **le registre** déclare la porte verte sur `DOUBLE CLICK` et `IDEMPOTENCE`
