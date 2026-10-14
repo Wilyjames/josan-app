@@ -817,6 +817,27 @@ describe("SEITEN-ABDECKUNG · les colonnes banc et écran du LAUF 4 (Wortlaut 54
     for (const z of alte) expect(z.ecran.stand, `${z.anker} vert en septembre, jamais rejoué`).toBe(OFFEN);
   });
 
+  it("PHASE G — une couverture se compte PAR ANCRE, jamais par mot : le canal du mot est clos", () => {
+    // 14.10.2026, K12 — LE REGISTRE A ATTEINT SA VOCATION, ON LA FERME. Le
+    // calcul de `kanal` retombe sur un MOT PARTAGÉ quand aucune ancre de
+    // recette ne nomme la fonction (l. 313 : `nachAnker.length ? … : pool
+    // .filter(mot)`). Cette colonne « a vocation à tomber à zéro », dit le
+    // registre lui-même ; elle y est : durchWort = 0, durchAnker = 765.
+    //
+    // Sans garde, une recette qui PERD son ancre glisserait en silence sur le
+    // canal du mot, et la ligne resterait comptée couverte : le total ne
+    // bougerait pas d'une unité, et le registre dirait « couvert » pour un
+    // indice. Ce qui dérive est donc NOMMÉ, jamais avalé.
+    const parMot = ZEILEN.filter((z) => z.kanal === "wort");
+    expect(parMot.map((z) => z.anker), "ces lignes tiennent leur couleur d'un mot partagé, pas d'une ancre")
+      .toEqual([]);
+    expect(SUMME.durchWort).toBe(0);
+    // Et le compte se recoupe : tout ce qui est touché l'est PAR UNE ANCRE.
+    const beruehrt = ZEILEN.filter((z) => z.kanal !== "");
+    expect(SUMME.durchAnker).toBe(beruehrt.length);
+    expect(SUMME.durchAnker + ZEILEN.filter((z) => z.kanal === "").length).toBe(SUMME.funktionen);
+  });
+
   it("un vert du banc ou de l'écran cite son geste, son fichier et sa ligne, et la ligne porte bien ce geste", () => {
     const faux = [];
     const pruefe = (wo, c, s) => {

@@ -534,6 +534,54 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     expect(SPALTEN.quellen.banc.dateien.filter((d) => SPALTEN.quellen.ecran.dateien.includes(d)), "un fichier compté des deux côtés").toEqual([]);
   });
 
+  it("PHASE G — la colonne ÉCRAN se remplit PAR LE JEU : zéro est un état, pas un câblage mort", () => {
+    // 14.10.2026, K12 — POURQUOI CE TÉMOIN EXISTE. La colonne écran du Gate
+    // Sweep vaut « nicht gespielt » sur ses 7 392 cellules, et c'est l'état
+    // NORMAL de la préparation : aucun geste d'écran n'a encore nommé une
+    // porte et un contrôle. Mais rien ne distinguait ce zéro honnête d'un
+    // CÂBLAGE MORT — l'essai voisin ne garde que la moitié « rien de vert
+    // sans preuve », et il ne se déclenche même plus, puisqu'un fichier
+    // d'écran existe (2 lignes, 2 PASS, qui nomment des ancres et vont donc
+    // à la Seitenabdeckung, où elles comptent : `summeLauf4.ecran.pass = 2`).
+    // Un registre qui ne peut pas prouver qu'il se remplirait est un registre
+    // qu'on croit. Celui-ci le MONTRE, sur une preuve d'écran témoin, de la
+    // forme exacte que lit l'instrument (`statut`, `tor`, `kontrollen`).
+    const porte = TORE.find((t) => t.schreibend).porte;
+    const kontrolle = KONTROLLEN[0];
+    const geste = "2026-12-15|master|k12-temoin-colonne-ecran|tce-r1";
+    const bac = mkdtempSync(join(tmpdir(), "k12-ecran-"));
+    const nom = "BEWEIS-2026-12-15.jsonl";
+    writeFileSync(join(bac, nom), JSON.stringify({
+      id: geste, tag: "2026-12-15", spieler: "master", rezept: "tce-r1",
+      statut: "PASS", tor: porte,
+      kontrollen: [{ kontrolle, verdict: "PASS", stand: "gruen", motif: "témoin du câblage", mesure: null }],
+    }) + "\n");
+
+    const temoin = spaltenFuerTore(TORE, beweiseLaden({ dir: bac, gesten: [] }));
+    const c = temoin.tore.find((t) => t.porte === porte).kontrollen[kontrolle].ecran;
+
+    // ① la cellule est devenue verte, PAR LA PREUVE et nulle part ailleurs.
+    expect(c.stand, "une preuve d'écran ne colore pas la colonne écran : le câblage est mort").toBe(PASS);
+    expect(gruenMitBeweis(c), "la cellule est verte sans porter sa preuve entière").toBe(true);
+    expect(c.beweis.datei).toBe(nom);
+    expect(c.beweis.geste).toBe(geste);
+    // ② et la preuve citée porte BIEN ce geste, vérifié sur l'octet du fichier.
+    expect(beweisTraegtSeinGeste(c.beweis, { dir: bac }), "la ligne citée ne porte pas le geste cité").toBe(true);
+    // ③ UNE SEULE cellule bouge : une preuve ne peint pas la surface.
+    expect(temoin.summe.ecran.pass, "une seule preuve a verdi plus d'une cellule").toBe(1);
+    expect(temoin.summe.ecran.nichtGespielt).toBe(TORE.length * KONTROLLEN.length - 1);
+    // ④ et le banc, qu'aucune preuve ne touche ici, reste entier à « non joué ».
+    expect(temoin.summe.banc.nichtGespielt, "une preuve d'écran a coloré le banc").toBe(TORE.length * KONTROLLEN.length);
+    rmSync(bac, { recursive: true, force: true });
+
+    // ⑤ L'ÉTAT DU SOCLE, DIT COMME IL EST : zéro vert à l'écran, et aucune
+    // ligne d'écran perdue en silence (celles qui existent nomment des ancres,
+    // pas des portes — elles comptent dans l'autre registre).
+    expect(SPALTEN.summe.ecran.pass, "la colonne écran est verte sans que le jeu l'ait remplie").toBe(0);
+    expect(SPALTEN.quellen.ecran.nichtZuordenbar, "une ligne d'écran ne se range nulle part").toBe(0);
+    expect(SPALTEN.quellen.ecran.unlesbar).toBe(0);
+  });
+
   it("tant qu'un contrôle n'est pas joué, il vaut « nicht gespielt », et rien n'est vert sans une ligne de preuve", () => {
     for (const s of SEITEN) {
       const zeilen = SPALTEN.quellen[s].zeilen;
