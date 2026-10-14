@@ -1428,6 +1428,778 @@
     "ort": "src/modules/einsatzsteuerung/components/PlanKonflikte.jsx:161",
     "praefix": "plan-konflikt-"
    }
+  },
+  "lnb-akzeptieren": {
+   "proposition": "resolu",
+   "anker": [
+    "ln.ln-management.akzeptieren"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le bouton « ✓ Akzeptieren » de la carte de prüfung porte deja son ancre (src/modules/ln/components/LnManagementView.jsx:564). La fiche du lecteur (« Leistungsnachweise › ✓ Akzeptieren ») nomme exactement ce geste. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "vocabulaire": "fiche"
+  },
+  "lnb-datei-loeschen": {
+   "proposition": "resolu",
+   "anker": [
+    "ln.ln-management.datei-loeschen"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : « 🗑 Datei löschen » porte deja son ancre (et la corbeille du Tankbeleg a la sienne, `.tankbeleg-datei-loeschen`, l.1406 et l.1636) (src/modules/ln/components/LnManagementView.jsx:571). La fiche du lecteur (« Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) ») nomme exactement ce geste. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "vocabulaire": "fiche"
+  },
+  "lnb-tankbeleg": {
+   "proposition": "resolu",
+   "anker": [
+    "ln.ln-management.tankbeleg-karte"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : la CARTE du Tankbeleg porte son ancre, et les quatre gestes que la fiche nomme sont ancres autour d'elle : `.tankbeleg-aufheben` (l.1634), `.tankbeleg-datei-loeschen` (l.1636), `.tankbeleg-zuordnung-freigeben` (l.1683), `.tankbeleg-zuordnung-verwerfen` (l.1685). 45 citations, rien a poser (src/modules/ln/components/LnManagementView.jsx:1632). La fiche du lecteur (« Tankbelege › Zuordnen (manuell / Zeitraum / A-Nr), freigeben / verwerfen, löschen ») nomme exactement ce geste. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "vocabulaire": "fiche"
+  },
+  "lnb-ablehnen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ✕ Ablehnen » de la carte de prüfung, et le panneau de motif + note qu'il ouvre (l.656-667) — src/modules/ln/components/LnManagementView.jsx:567, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "poser": {
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "komponente": "LnManagementView",
+    "von": 567,
+    "quoi": "le bouton « ✕ Ablehnen » de la carte de prüfung, et le panneau de motif + note qu'il ouvre (l.656-667)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "lnb-box-neu-zuordnen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Neu zuordnen » (reassignation d'une Baustellenbox a une AUTRE box) et le panneau « Verschieben » qu'il ouvre (l.685) — src/modules/ln/components/LnManagementView.jsx:570, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "poser": {
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "komponente": "LnManagementView",
+    "von": 570,
+    "quoi": "le bouton « Neu zuordnen » (reassignation d'une Baustellenbox a une AUTRE box) et le panneau « Verschieben » qu'il ouvre (l.685)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "lnb-sakra-anschreiben": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Team anschreiben / Sakra anschreiben », et le texte standard « LN fehlt — bitte hochladen. » qu'il propose (l.755) — src/modules/ln/components/LnManagementView.jsx:576, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "poser": {
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "komponente": "LnManagementView",
+    "von": 576,
+    "quoi": "le bouton « Team anschreiben / Sakra anschreiben », et le texte standard « LN fehlt — bitte hochladen. » qu'il propose (l.755)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "lnb-als-erhalten": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « per WhatsApp erhalten ✓ », la troisieme source de reception — src/modules/ln/components/LnManagementView.jsx:582, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "poser": {
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "komponente": "LnManagementView",
+    "von": 582,
+    "quoi": "le bouton « per WhatsApp erhalten ✓ », la troisieme source de reception"
+   },
+   "vocabulaire": "fiche"
+  },
+  "lnb-akzeptanz-zurueck": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Entscheidung zurücknehmen » (l'acceptation retiree) — src/modules/ln/components/LnManagementView.jsx:599, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "poser": {
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "komponente": "LnManagementView",
+    "von": 599,
+    "quoi": "le bouton « Entscheidung zurücknehmen » (l'acceptation retiree)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "lnb-klaerung-fragen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Einsatzleitung fragen » et le champ « Grund (Pflicht) » de la question (l.623) — src/modules/ln/components/LnManagementView.jsx:615, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "poser": {
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "komponente": "LnManagementView",
+    "von": 615,
+    "quoi": "le bouton « Einsatzleitung fragen » et le champ « Grund (Pflicht) » de la question (l.623)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "lnb-klaerung-reponse-cloture": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le champ « Finale Entscheidung … » et le bouton « Korrigieren » (l.727) qui clot le fil de Klaerung — src/modules/ln/components/LnManagementView.jsx:712, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "poser": {
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "komponente": "LnManagementView",
+    "von": 712,
+    "quoi": "le champ « Finale Entscheidung … » et le bouton « Korrigieren » (l.727) qui clot le fil de Klaerung"
+   },
+   "vocabulaire": "fiche"
+  },
+  "lnb-ln-anfordern": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Erneut erinnern / LN anfordern » (reclamation formelle, avec suivi ; le meme bouton est rendu une seconde fois l.887) — src/modules/ln/components/LnManagementView.jsx:870, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "poser": {
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "komponente": "LnManagementView",
+    "von": 870,
+    "quoi": "le bouton « Erneut erinnern / LN anfordern » (reclamation formelle, avec suivi ; le meme bouton est rendu une seconde fois l.887)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "lnb-ln-hochladen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « LN selbst hochladen » (la troisieme source, le LN-Manager televerse lui-meme ; rendu une seconde fois l.884) — src/modules/ln/components/LnManagementView.jsx:872, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "poser": {
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "komponente": "LnManagementView",
+    "von": 872,
+    "quoi": "le bouton « LN selbst hochladen » (la troisieme source, le LN-Manager televerse lui-meme ; rendu une seconde fois l.884)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "lnb-box-akzeptieren": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Vorschlag akzeptieren » (le Leistungszeitraum propose pour une Baustellenbox) — src/modules/ln/components/LnManagementView.jsx:880, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "poser": {
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "komponente": "LnManagementView",
+    "von": 880,
+    "quoi": "le bouton « Vorschlag akzeptieren » (le Leistungszeitraum propose pour une Baustellenbox)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "lnb-box-manuell": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Manuell zuordnen » et les champs « Von » / « Nur im Einsatzzeitraum » du panneau qu'il ouvre (l.910) — src/modules/ln/components/LnManagementView.jsx:881, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "poser": {
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "komponente": "LnManagementView",
+    "von": 881,
+    "quoi": "le bouton « Manuell zuordnen » et les champs « Von » / « Nur im Einsatzzeitraum » du panneau qu'il ouvre (l.910)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "lnb-zeitraum-multi": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Zeitraum auf alle Baustellen » (un LN sur PLUSIEURS chantiers) et « Auf alle anwenden » (l.971) — src/modules/ln/components/LnManagementView.jsx:882, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "poser": {
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "komponente": "LnManagementView",
+    "von": 882,
+    "quoi": "le bouton « Zeitraum auf alle Baustellen » (un LN sur PLUSIEURS chantiers) et « Auf alle anwenden » (l.971)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "lnb-box-zuordnung-aufheben": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ↩ Zeitraum-Zuordnung aufheben » et le panneau de confirmation qu'il ouvre (l.1021) — src/modules/ln/components/LnManagementView.jsx:1015, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "poser": {
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "komponente": "LnManagementView",
+    "von": 1015,
+    "quoi": "le bouton « ↩ Zeitraum-Zuordnung aufheben » et le panneau de confirmation qu'il ouvre (l.1021)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "unterkunft-aendern": {
+   "proposition": "resolu",
+   "anker": [
+    "unterkunft.haeuser.karte.aendern"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le bouton « Ändern » de la carte (« Adresse, Baustelle, Plätze, Miete … korrigieren ») (src/modules/unterkunft/components/UnterkunftHaeuser.jsx:581). La fiche du lecteur (« Unterkünfte › ✏️ Ändern ») nomme exactement ce geste. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "vocabulaire": "fiche"
+  },
+  "unterkunft-einquartieren": {
+   "proposition": "resolu",
+   "anker": [
+    "unterkunft.haeuser.karte.einquartieren"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le bouton « einquartieren » de la carte, et le panneau qu'il ouvre dont le « Einquartieren » final est ancre lui aussi (`unterkunft.haeuser.belegen.speichern`, l.707) (src/modules/unterkunft/components/UnterkunftHaeuser.jsx:585). La fiche du lecteur (« Unterkünfte › + einquartieren (loger une équipe) ») nomme exactement ce geste. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "vocabulaire": "fiche"
+  },
+  "unterkunft-loeschen": {
+   "proposition": "resolu",
+   "anker": [
+    "unterkunft.haeuser.karte.loeschen"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le bouton de suppression de la carte (src/modules/unterkunft/components/UnterkunftHaeuser.jsx:629). La fiche du lecteur (« Unterkünfte › 🗑 Löschen ») nomme exactement ce geste. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "vocabulaire": "fiche"
+  },
+  "unterkunft-anlegen": {
+   "proposition": "resolu",
+   "anker": [
+    "unterkunft.haeuser.neu.anlegen"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le bouton « Anlegen » du formulaire de creation (src/modules/unterkunft/components/UnterkunftHaeuser.jsx:746). La fiche du lecteur (« Unterkünfte › + (Unterkunft anlegen) ») nomme exactement ce geste. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "vocabulaire": "fiche"
+  },
+  "unterkunft-zahlung-erfassen-legacy": {
+   "proposition": "resolu",
+   "anker": [
+    "unterkunft.haeuser.karte.zahlung"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le bouton d'encaissement de la carte (« Vorgeschlagen wird der Rest des Monats — nie die ganze Miete »), dont le « Erfassen » du panneau est ancre lui aussi (`unterkunft.haeuser.zahlung.speichern`, l.724) (src/modules/unterkunft/components/UnterkunftHaeuser.jsx:595). La fiche du lecteur (« Unterkünfte › 💶 Zahlung erfassen (encaissement rapide) ») nomme exactement ce geste. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "vocabulaire": "fiche"
+  },
+  "unterkunft-auszieht-heute": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ↩ auszieht heute » / « Freigegeben ✓ » de la ligne de Belegung — src/modules/unterkunft/components/UnterkunftHaeuser.jsx:516, sans aucun attribut d'ancre. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+    "komponente": "UnterkunftHaeuser",
+    "von": 516,
+    "quoi": "le bouton « ↩ auszieht heute » / « Freigegeben ✓ » de la ligne de Belegung"
+   },
+   "vocabulaire": "fiche"
+  },
+  "unterkunft-auszug-zuruecknehmen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ↺ Auszug zurücknehmen » (« Der Auszug war ein Irrtum — die Belegung läuft weiter ») — src/modules/unterkunft/components/UnterkunftHaeuser.jsx:523, sans aucun attribut d'ancre. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+    "komponente": "UnterkunftHaeuser",
+    "von": 523,
+    "quoi": "le bouton « ↺ Auszug zurücknehmen » (« Der Auszug war ein Irrtum — die Belegung läuft weiter »)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "unterkunft-belegung-datum": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. les deux champs « von » / « bis » du panneau de Belegung, par lesquels un sejour se deplace — src/modules/unterkunft/components/UnterkunftHaeuser.jsx:683, sans aucun attribut d'ancre. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+    "komponente": "UnterkunftHaeuser",
+    "von": 683,
+    "quoi": "les deux champs « von » / « bis » du panneau de Belegung, par lesquels un sejour se deplace"
+   },
+   "vocabulaire": "fiche"
+  },
+  "unterkunft-zahlung-loeschen-legacy": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « × » de suppression d'une Zahlung, et le motif obligatoire qu'il demande (« Zahlung löschen — Grund ist Pflicht ») — src/modules/unterkunft/components/UnterkunftHaeuser.jsx:565, sans aucun attribut d'ancre. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+    "komponente": "UnterkunftHaeuser",
+    "von": 565,
+    "quoi": "le bouton « × » de suppression d'une Zahlung, et le motif obligatoire qu'il demande (« Zahlung löschen — Grund ist Pflicht »)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "unterkunft-vertrag-beenden": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ⏹ Vertrag beenden » — src/modules/unterkunft/components/UnterkunftVertraege.jsx:300, sans aucun attribut d'ancre. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+    "komponente": "UnterkunftVertraege",
+    "von": 300,
+    "quoi": "le bouton « ⏹ Vertrag beenden »"
+   },
+   "vocabulaire": "fiche"
+  },
+  "unterkunft-vertrag-wieder-oeffnen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ↺ Vertrag wieder öffnen » (« Der Vertrag wurde irrtümlich beendet — die Miete läuft weiter ») — src/modules/unterkunft/components/UnterkunftVertraege.jsx:306, sans aucun attribut d'ancre. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+    "komponente": "UnterkunftVertraege",
+    "von": 306,
+    "quoi": "le bouton « ↺ Vertrag wieder öffnen » (« Der Vertrag wurde irrtümlich beendet — die Miete läuft weiter »)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "unterkunft-vertrag-anlegen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Anlegen » du formulaire de contrat, et les champs qu'il valide (« von / bis », « Miete €/Monat », « Nebenkosten », « Kaution », « Zyklus », « Kündigungsfrist », l.327-337) — src/modules/unterkunft/components/UnterkunftVertraege.jsx:343, sans aucun attribut d'ancre. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+    "komponente": "UnterkunftVertraege",
+    "von": 343,
+    "quoi": "le bouton « Anlegen » du formulaire de contrat, et les champs qu'il valide (« von / bis », « Miete €/Monat », « Nebenkosten », « Kaution », « Zyklus », « Kündigungsfrist », l.327-337)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "unterkunft-faelligkeit-loeschen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 🗑 löschen » d'une Fälligkeit (« Diese Fälligkeit wurde versehentlich angelegt ») — src/modules/unterkunft/components/UnterkunftVertraege.jsx:288, sans aucun attribut d'ancre. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+    "komponente": "UnterkunftVertraege",
+    "von": 288,
+    "quoi": "le bouton « 🗑 löschen » d'une Fälligkeit (« Diese Fälligkeit wurde versehentlich angelegt »)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "unterkunft-zahlung-korrigieren": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton de correction du montant paye (« Der eingetragene Ist-Betrag war falsch — Soll und Verlauf bleiben ») — src/modules/unterkunft/components/UnterkunftVertraege.jsx:283, sans aucun attribut d'ancre. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+    "komponente": "UnterkunftVertraege",
+    "von": 283,
+    "quoi": "le bouton de correction du montant paye (« Der eingetragene Ist-Betrag war falsch — Soll und Verlauf bleiben »)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "unterkunft-regeln": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Regeln ändern », le champ « Vertragswarnung Tage vorher » (l.377) et le « Speichern » du panneau (l.384) — src/modules/unterkunft/components/UnterkunftVertraege.jsx:367, sans aucun attribut d'ancre. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+    "komponente": "UnterkunftVertraege",
+    "von": 367,
+    "quoi": "le bouton « Regeln ändern », le champ « Vertragswarnung Tage vorher » (l.377) et le « Speichern » du panneau (l.384)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "unterkunft-zuordnung-beenden": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ⏹ beenden » d'une Zuordnung — src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:226, sans aucun attribut d'ancre. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx",
+    "komponente": "UnterkunftZuordnungen",
+    "von": 226,
+    "quoi": "le bouton « ⏹ beenden » d'une Zuordnung"
+   },
+   "vocabulaire": "fiche"
+  },
+  "unterkunft-zuordnung-anlegen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Anlegen » du formulaire de Zuordnung, et ses champs « von / bis (leer = offen) » (l.283) et « tatsächlich untergebracht » (l.291) — src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:294, sans aucun attribut d'ancre. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx",
+    "komponente": "UnterkunftZuordnungen",
+    "von": 294,
+    "quoi": "le bouton « Anlegen » du formulaire de Zuordnung, et ses champs « von / bis (leer = offen) » (l.283) et « tatsächlich untergebracht » (l.291)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "unterkunft-zuordnung-wieder-oeffnen": {
+   "proposition": "ancre-a-poser",
+   "motif": "UNE ANCRE EXISTE ET NE PORTE PAS LE NOM DU LECTEUR, ce qui n'est pas la meme chose qu'une ancre manquante — et le joueur ne trouvera NI L'UNE NI L'AUTRE. Le bouton « ↺ wieder öffnen » (src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:260) rend `data-testid={\"zuordnung-wieder-\" + z.id}` : une ancre CLEE PAR LA LIGNE, construite a l'execution, et dont le nom n'a rien a voir avec `unterkunft-zuordnung-wieder-oeffnen`. Un joueur qui cherche le nom du lecteur ne trouve rien ; un joueur qui cherche `zuordnung-wieder-` trouve autant d'elements qu'il y a de lignes. C'est le seul `data-testid` des deux fichiers (zero `data-anker` sur les deux). PROPOSITION : poser un `data-anker` STABLE a cote du `data-testid` clee, sur le meme bouton — l'un nomme le geste, l'autre nomme la ligne, et la maison fait deja ce couple ailleurs (`data-anker=\"bestaetigung.entschieden\" data-id={r.id}`, UnbestaetigtBoard.jsx:662). CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx",
+    "komponente": "UnterkunftZuordnungen",
+    "von": 260,
+    "quoi": "le bouton « ↺ wieder öffnen » d'une Zuordnung beendete : un `data-anker` stable a cote du `data-testid={\"zuordnung-wieder-\" + z.id}` deja present"
+   },
+   "vocabulaire": "fiche"
+  },
+  "kraftstoff-annehmen": {
+   "proposition": "resolu",
+   "anker": [
+    "kraftstoff.anfrage.annehmen"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le bouton « Annehmen » de la carte d'Anfrage (« Bitte zuerst den hochgeladenen Beleg öffnen » quand il est gris) (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:441). La fiche du lecteur (« Leitstand › Anfragen › ✓ Annehmen ») nomme exactement ce geste. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "vocabulaire": "fiche"
+  },
+  "kraftstoff-ablehnen": {
+   "proposition": "resolu",
+   "anker": [
+    "kraftstoff.anfrage.ablehnen"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le bouton « Ablehnen » de la carte d'Anfrage (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:444). La fiche du lecteur (« Leitstand › Anfragen › ✕ Ablehnen ») nomme exactement ce geste. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "vocabulaire": "fiche"
+  },
+  "kraftstoff-erinnern": {
+   "proposition": "resolu",
+   "anker": [
+    "kraftstoff.beleg-erinnern"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le bouton « Erinnern » de la ligne de Beleg (src/modules/kraftstoff/components/LeitstandBelege.jsx:317). La fiche du lecteur (« Leitstand › Belege › 🔔 Erinnern ») nomme exactement ce geste. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "vocabulaire": "fiche"
+  },
+  "kraftstoff-wieder-oeffnen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ↩ Entscheidung zurücknehmen » qui rouvre un refus, et le « Wieder öffnen » du panneau de motif (l.410) — src/modules/kraftstoff/components/LeitstandAnfragen.jsx:392, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "poser": {
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+    "komponente": "LeitstandAnfragen",
+    "von": 392,
+    "quoi": "le bouton « ↩ Entscheidung zurücknehmen » qui rouvre un refus, et le « Wieder öffnen » du panneau de motif (l.410)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "kraftstoff-freigabe-korrigieren": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ✎ Korrigieren » d'une Anfrage deja freigegeben, et les champs « Betrag € » / « Grund (Pflicht) » du panneau (l.401) — src/modules/kraftstoff/components/LeitstandAnfragen.jsx:395, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "poser": {
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+    "komponente": "LeitstandAnfragen",
+    "von": 395,
+    "quoi": "le bouton « ✎ Korrigieren » d'une Anfrage deja freigegeben, et les champs « Betrag € » / « Grund (Pflicht) » du panneau (l.401)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "kraftstoff-belegverlust": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 🚫 Beleg verloren » et le « Verlust erfassen » du panneau qu'il ouvre (l.329) — src/modules/kraftstoff/components/LeitstandBelege.jsx:321, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "poser": {
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+    "komponente": "LeitstandBelege",
+    "von": 321,
+    "quoi": "le bouton « 🚫 Beleg verloren » et le « Verlust erfassen » du panneau qu'il ouvre (l.329)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "kraftstoff-aufrechnung": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la case « Aufrechnung freigeschaltet », cochee par le Mitarbeiter — src/modules/kraftstoff/components/LeitstandBelege.jsx:510, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "poser": {
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+    "komponente": "LeitstandBelege",
+    "von": 510,
+    "quoi": "la case « Aufrechnung freigeschaltet », cochee par le Mitarbeiter"
+   },
+   "vocabulaire": "fiche"
+  },
+  "kraftstoff-lohnabzug-vorschlagen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 💶 Vom Lohn abziehen » (« An die Lohnbuchhaltung gemeldet » une fois fait) — src/modules/kraftstoff/components/LeitstandBelege.jsx:529, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "poser": {
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+    "komponente": "LeitstandBelege",
+    "von": 529,
+    "quoi": "le bouton « 💶 Vom Lohn abziehen » (« An die Lohnbuchhaltung gemeldet » une fois fait)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "kraftstoff-tankbeleg-pruefen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. LE BLOC DE PRUEFUNG ENTIER (l.165-178) : la fiche en nomme trois branches — « Eingabe behalten », « OCR übernehmen », « Korrigieren » — et SEULE LA PREMIERE est ancree (`kraftstoff.beleg-uebernehmen`, l.165). Resoudre vers elle serait un faux couvert : le lecteur qui demande la Pruefung ne pourrait designer ni l'OCR (l.169) ni la correction (l.173) — src/modules/kraftstoff/components/LeitstandBelege.jsx:165, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "poser": {
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+    "komponente": "LeitstandBelege",
+    "von": 165,
+    "quoi": "LE BLOC DE PRUEFUNG ENTIER (l.165-178) : la fiche en nomme trois branches — « Eingabe behalten », « OCR übernehmen », « Korrigieren » — et SEULE LA PREMIERE est ancree (`kraftstoff.beleg-uebernehmen`, l.165). Resoudre vers elle serait un faux couvert : le lecteur qui demande la Pruefung ne pourrait designer ni l'OCR (l.169) ni la correction (l.173)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "kraftstoff-rueckzahlung-anfordern": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ↩ Rückzahlung anfordern » — src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:116, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "poser": {
+    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+    "komponente": "LeitstandRueckzahlungen",
+    "von": 116,
+    "quoi": "le bouton « ↩ Rückzahlung anfordern »"
+   },
+   "vocabulaire": "fiche"
+  },
+  "kraftstoff-rueckzahlung-erledigen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. les deux boutons de solde, « ✓ Zurückgezahlt » (l.193) et « ⚖ Mit Lohn aufgerechnet » (l.194) — la fiche les nomme ensemble — src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:193, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "poser": {
+    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+    "komponente": "LeitstandRueckzahlungen",
+    "von": 193,
+    "quoi": "les deux boutons de solde, « ✓ Zurückgezahlt » (l.193) et « ⚖ Mit Lohn aufgerechnet » (l.194) — la fiche les nomme ensemble"
+   },
+   "vocabulaire": "fiche"
+  },
+  "kraftstoff-nicht-zurueckgezahlt": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ✗ Nicht zurückgezahlt → fehlendes Geld » — src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:196, sans aucun attribut d'ancre. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "poser": {
+    "datei": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+    "komponente": "LeitstandRueckzahlungen",
+    "von": 196,
+    "quoi": "le bouton « ✗ Nicht zurückgezahlt → fehlendes Geld »"
+   },
+   "vocabulaire": "fiche"
+  },
+  "kraftstoff-belegverlust-zuruecknehmen": {
+   "proposition": "ancre-a-poser",
+   "motif": "CINQ NOMS DE LECTEUR, UN SEUL COMPOSANT, UNE SEULE POSE. Ce geste est rendu par `<RevisionKnopf label=\"Belegverlust zurücknehmen\" …>` (src/modules/kraftstoff/components/LeitstandBelege.jsx:291), et `RevisionKnopf` (src/modules/kraftstoff/components/RevisionKnopf.jsx) NE REND AUCUNE ANCRE et n'accepte aucun prop qui en soit une — sa signature est `{ darf, label, titel, platzhalter, bestaetigen, tun, toast, erfolg, zeichen }` (l.21-24). Mesure : le composant a EXACTEMENT CINQ usages dans toute l'app, et chacun porte un nom de lecteur du lot — « Belegverlust zurücknehmen », « Buchung zurücknehmen », « Prüfung wieder öffnen », « Tankbeleg wiederherstellen », « Rückzahlung wieder öffnen ». Trente-neuf citations, cinq boutons, UN fichier a toucher. PROPOSITION : un prop `anker` sur `RevisionKnopf`, rendu en `data-anker={anker}` sur son bouton, puis le nom passe aux cinq appels. LA MAISON FAIT DEJA EXACTEMENT CELA — `<Geste anker=\"nk.geste.schliessen\">` rendu par `data-anker={anker}` (NkRegister.jsx:115), et `<GeduldigesFeld ankerName=\"…\">` rendu par `\"data-anker\": ankerName` (GeduldigesFeld.jsx:114) ; le releve lit cette ecriture depuis les pushes 18 et 26. Poser cinq ancres a la main sur cinq appels d'un composant qui pourrait la porter une fois serait ecrire cinq fois la meme chose. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "poser": {
+    "datei": "src/modules/kraftstoff/components/RevisionKnopf.jsx",
+    "komponente": "RevisionKnopf",
+    "von": 21,
+    "bis": 48,
+    "quoi": "un prop `anker` rendu en `data-anker={anker}` sur le bouton de RevisionKnopf, PUIS `anker=\"kraftstoff-belegverlust-zuruecknehmen\"` a l'appel « Belegverlust zurücknehmen » (src/modules/kraftstoff/components/LeitstandBelege.jsx:291)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "kraftstoff-buchung-zuruecknehmen": {
+   "proposition": "ancre-a-poser",
+   "motif": "CINQ NOMS DE LECTEUR, UN SEUL COMPOSANT, UNE SEULE POSE. Ce geste est rendu par `<RevisionKnopf label=\"Buchung zurücknehmen\" …>` (src/modules/kraftstoff/components/LeitstandBelege.jsx:308), et `RevisionKnopf` (src/modules/kraftstoff/components/RevisionKnopf.jsx) NE REND AUCUNE ANCRE et n'accepte aucun prop qui en soit une — sa signature est `{ darf, label, titel, platzhalter, bestaetigen, tun, toast, erfolg, zeichen }` (l.21-24). Mesure : le composant a EXACTEMENT CINQ usages dans toute l'app, et chacun porte un nom de lecteur du lot — « Belegverlust zurücknehmen », « Buchung zurücknehmen », « Prüfung wieder öffnen », « Tankbeleg wiederherstellen », « Rückzahlung wieder öffnen ». Trente-neuf citations, cinq boutons, UN fichier a toucher. PROPOSITION : un prop `anker` sur `RevisionKnopf`, rendu en `data-anker={anker}` sur son bouton, puis le nom passe aux cinq appels. LA MAISON FAIT DEJA EXACTEMENT CELA — `<Geste anker=\"nk.geste.schliessen\">` rendu par `data-anker={anker}` (NkRegister.jsx:115), et `<GeduldigesFeld ankerName=\"…\">` rendu par `\"data-anker\": ankerName` (GeduldigesFeld.jsx:114) ; le releve lit cette ecriture depuis les pushes 18 et 26. Poser cinq ancres a la main sur cinq appels d'un composant qui pourrait la porter une fois serait ecrire cinq fois la meme chose. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "poser": {
+    "datei": "src/modules/kraftstoff/components/RevisionKnopf.jsx",
+    "komponente": "RevisionKnopf",
+    "von": 21,
+    "bis": 48,
+    "quoi": "un prop `anker` rendu en `data-anker={anker}` sur le bouton de RevisionKnopf, PUIS `anker=\"kraftstoff-buchung-zuruecknehmen\"` a l'appel « Buchung zurücknehmen » (src/modules/kraftstoff/components/LeitstandBelege.jsx:308)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "kraftstoff-pruefung-wieder-oeffnen": {
+   "proposition": "ancre-a-poser",
+   "motif": "CINQ NOMS DE LECTEUR, UN SEUL COMPOSANT, UNE SEULE POSE. Ce geste est rendu par `<RevisionKnopf label=\"Prüfung wieder öffnen\" …>` (src/modules/kraftstoff/components/LeitstandBelege.jsx:356), et `RevisionKnopf` (src/modules/kraftstoff/components/RevisionKnopf.jsx) NE REND AUCUNE ANCRE et n'accepte aucun prop qui en soit une — sa signature est `{ darf, label, titel, platzhalter, bestaetigen, tun, toast, erfolg, zeichen }` (l.21-24). Mesure : le composant a EXACTEMENT CINQ usages dans toute l'app, et chacun porte un nom de lecteur du lot — « Belegverlust zurücknehmen », « Buchung zurücknehmen », « Prüfung wieder öffnen », « Tankbeleg wiederherstellen », « Rückzahlung wieder öffnen ». Trente-neuf citations, cinq boutons, UN fichier a toucher. PROPOSITION : un prop `anker` sur `RevisionKnopf`, rendu en `data-anker={anker}` sur son bouton, puis le nom passe aux cinq appels. LA MAISON FAIT DEJA EXACTEMENT CELA — `<Geste anker=\"nk.geste.schliessen\">` rendu par `data-anker={anker}` (NkRegister.jsx:115), et `<GeduldigesFeld ankerName=\"…\">` rendu par `\"data-anker\": ankerName` (GeduldigesFeld.jsx:114) ; le releve lit cette ecriture depuis les pushes 18 et 26. Poser cinq ancres a la main sur cinq appels d'un composant qui pourrait la porter une fois serait ecrire cinq fois la meme chose. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "poser": {
+    "datei": "src/modules/kraftstoff/components/RevisionKnopf.jsx",
+    "komponente": "RevisionKnopf",
+    "von": 21,
+    "bis": 48,
+    "quoi": "un prop `anker` rendu en `data-anker={anker}` sur le bouton de RevisionKnopf, PUIS `anker=\"kraftstoff-pruefung-wieder-oeffnen\"` a l'appel « Prüfung wieder öffnen » (src/modules/kraftstoff/components/LeitstandBelege.jsx:356)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "kraftstoff-tankbeleg-papierkorb": {
+   "proposition": "ancre-a-poser",
+   "motif": "CINQ NOMS DE LECTEUR, UN SEUL COMPOSANT, UNE SEULE POSE. Ce geste est rendu par `<RevisionKnopf label=\"Tankbeleg wiederherstellen\" …>` (src/modules/kraftstoff/components/LeitstandBelege.jsx:440), et `RevisionKnopf` (src/modules/kraftstoff/components/RevisionKnopf.jsx) NE REND AUCUNE ANCRE et n'accepte aucun prop qui en soit une — sa signature est `{ darf, label, titel, platzhalter, bestaetigen, tun, toast, erfolg, zeichen }` (l.21-24). Mesure : le composant a EXACTEMENT CINQ usages dans toute l'app, et chacun porte un nom de lecteur du lot — « Belegverlust zurücknehmen », « Buchung zurücknehmen », « Prüfung wieder öffnen », « Tankbeleg wiederherstellen », « Rückzahlung wieder öffnen ». Trente-neuf citations, cinq boutons, UN fichier a toucher. PROPOSITION : un prop `anker` sur `RevisionKnopf`, rendu en `data-anker={anker}` sur son bouton, puis le nom passe aux cinq appels. LA MAISON FAIT DEJA EXACTEMENT CELA — `<Geste anker=\"nk.geste.schliessen\">` rendu par `data-anker={anker}` (NkRegister.jsx:115), et `<GeduldigesFeld ankerName=\"…\">` rendu par `\"data-anker\": ankerName` (GeduldigesFeld.jsx:114) ; le releve lit cette ecriture depuis les pushes 18 et 26. Poser cinq ancres a la main sur cinq appels d'un composant qui pourrait la porter une fois serait ecrire cinq fois la meme chose. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "poser": {
+    "datei": "src/modules/kraftstoff/components/RevisionKnopf.jsx",
+    "komponente": "RevisionKnopf",
+    "von": 21,
+    "bis": 48,
+    "quoi": "un prop `anker` rendu en `data-anker={anker}` sur le bouton de RevisionKnopf, PUIS `anker=\"kraftstoff-tankbeleg-papierkorb\"` a l'appel « Tankbeleg wiederherstellen » (src/modules/kraftstoff/components/LeitstandBelege.jsx:440)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "kraftstoff-rueckzahlung-wieder-oeffnen": {
+   "proposition": "ancre-a-poser",
+   "motif": "CINQ NOMS DE LECTEUR, UN SEUL COMPOSANT, UNE SEULE POSE. Ce geste est rendu par `<RevisionKnopf label=\"Rückzahlung wieder öffnen\" …>` (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:228), et `RevisionKnopf` (src/modules/kraftstoff/components/RevisionKnopf.jsx) NE REND AUCUNE ANCRE et n'accepte aucun prop qui en soit une — sa signature est `{ darf, label, titel, platzhalter, bestaetigen, tun, toast, erfolg, zeichen }` (l.21-24). Mesure : le composant a EXACTEMENT CINQ usages dans toute l'app, et chacun porte un nom de lecteur du lot — « Belegverlust zurücknehmen », « Buchung zurücknehmen », « Prüfung wieder öffnen », « Tankbeleg wiederherstellen », « Rückzahlung wieder öffnen ». Trente-neuf citations, cinq boutons, UN fichier a toucher. PROPOSITION : un prop `anker` sur `RevisionKnopf`, rendu en `data-anker={anker}` sur son bouton, puis le nom passe aux cinq appels. LA MAISON FAIT DEJA EXACTEMENT CELA — `<Geste anker=\"nk.geste.schliessen\">` rendu par `data-anker={anker}` (NkRegister.jsx:115), et `<GeduldigesFeld ankerName=\"…\">` rendu par `\"data-anker\": ankerName` (GeduldigesFeld.jsx:114) ; le releve lit cette ecriture depuis les pushes 18 et 26. Poser cinq ancres a la main sur cinq appels d'un composant qui pourrait la porter une fois serait ecrire cinq fois la meme chose. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "poser": {
+    "datei": "src/modules/kraftstoff/components/RevisionKnopf.jsx",
+    "komponente": "RevisionKnopf",
+    "von": 21,
+    "bis": 48,
+    "quoi": "un prop `anker` rendu en `data-anker={anker}` sur le bouton de RevisionKnopf, PUIS `anker=\"kraftstoff-rueckzahlung-wieder-oeffnen\"` a l'appel « Rückzahlung wieder öffnen » (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:228)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "lohn-buero-pruefung-aufheben": {
+   "proposition": "resolu",
+   "anker": [
+    "lohn.buero.pruefung-aufheben"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le panneau « Entscheidung zurücknehmen » et son bouton de confirmation (src/modules/lohn/components/BueroTab.jsx:636). La fiche du lecteur (« Büro › reprendre une validation (pruefungAufheben) ») nomme exactement ce geste. CONSTAT DU MODULE LOHN, mesure faite en relevant tous les `<button>/<input>` de ses huit composants : `BueroTab.jsx` ancre 9 de ses 36 commandes, `LohnabzuegeTab.jsx` 5 sur 18, et `KlaerungTab.jsx` ZERO sur 23 — pas un seul `data-anker` dans tout le fichier, alors que la Klaerung porte 21 citations de lecteur.",
+   "vocabulaire": "fiche"
+  },
+  "lohn-buero-bearbeiten": {
+   "proposition": "resolu",
+   "anker": [
+    "lohn.buero.bearbeiten"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le bouton de correction et son champ « Grund der Korrektur (Pflicht) » (l.709) (src/modules/lohn/components/BueroTab.jsx:714). La fiche du lecteur (« Büro › corriger une écriture (bearbeiten) ») nomme exactement ce geste. CONSTAT DU MODULE LOHN, mesure faite en relevant tous les `<button>/<input>` de ses huit composants : `BueroTab.jsx` ancre 9 de ses 36 commandes, `LohnabzuegeTab.jsx` 5 sur 18, et `KlaerungTab.jsx` ZERO sur 23 — pas un seul `data-anker` dans tout le fichier, alors que la Klaerung porte 21 citations de lecteur.",
+   "vocabulaire": "fiche"
+  },
+  "lohn-buero-corbeille": {
+   "proposition": "resolu",
+   "anker": [
+    "lohn.buero.loeschen"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : LES DEUX MOITIES SONT ANCREES : « In den Papierkorb » (`lohn.buero.loeschen`, l.670) et « Wiederherstellen » (`lohn.buero.wiederherstellen`, l.759). Le lecteur peut designer l'aller comme le retour (src/modules/lohn/components/BueroTab.jsx:670). La fiche du lecteur (« Büro › supprimer / restaurer une écriture (corbeille) ») nomme exactement ce geste. CONSTAT DU MODULE LOHN, mesure faite en relevant tous les `<button>/<input>` de ses huit composants : `BueroTab.jsx` ancre 9 de ses 36 commandes, `LohnabzuegeTab.jsx` 5 sur 18, et `KlaerungTab.jsx` ZERO sur 23 — pas un seul `data-anker` dans tout le fichier, alors que la Klaerung porte 21 citations de lecteur.",
+   "vocabulaire": "fiche"
+  },
+  "lohn-abzuege-vorschuss-storno": {
+   "proposition": "resolu",
+   "anker": [
+    "lohn-abzuege.storno-bestaetigen"
+   ],
+   "motif": "L'APP PORTE DEJA CETTE ANCRE : le bouton « Zurücknehmen » du panneau de storno, dont le champ de motif (`lohn-abzuege.storno-grund`, l.575) et l'ouverture (`lohn-abzuege.storno-oeffnen.`, l.567) sont ancres aussi (src/modules/lohn/components/LohnabzuegeTab.jsx:577). La fiche du lecteur (« Abzüge › reprendre une coupe de Vorschuss (abzugStornieren) ») nomme exactement ce geste. CONSTAT DU MODULE LOHN, mesure faite en relevant tous les `<button>/<input>` de ses huit composants : `BueroTab.jsx` ancre 9 de ses 36 commandes, `LohnabzuegeTab.jsx` 5 sur 18, et `KlaerungTab.jsx` ZERO sur 23 — pas un seul `data-anker` dans tout le fichier, alors que la Klaerung porte 21 citations de lecteur.",
+   "vocabulaire": "fiche"
+  },
+  "lohn-buero-pruefen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. LE « VALIDER TOUT LE MOIS » : la fiche nomme DEUX gestes — valider une ligne (`pruefen`) et valider le mois (`monatPruefen`) — et seul le premier est ancre (`lohn.buero.pruefen`, l.649). Le bouton « Alle Einträge des Monats validieren » (l.829) est nu : resoudre ce nom vers l'ancre de la ligne serait un faux couvert, le lecteur ne pourrait pas designer le mois — src/modules/lohn/components/BueroTab.jsx:829. CONSTAT DU MODULE LOHN, mesure faite en relevant tous les `<button>/<input>` de ses huit composants : `BueroTab.jsx` ancre 9 de ses 36 commandes, `LohnabzuegeTab.jsx` 5 sur 18, et `KlaerungTab.jsx` ZERO sur 23 — pas un seul `data-anker` dans tout le fichier, alors que la Klaerung porte 21 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/lohn/components/BueroTab.jsx",
+    "komponente": "BueroTab",
+    "von": 829,
+    "quoi": "LE « VALIDER TOUT LE MOIS » : la fiche nomme DEUX gestes — valider une ligne (`pruefen`) et valider le mois (`monatPruefen`) — et seul le premier est ancre (`lohn.buero.pruefen`, l.649). Le bouton « Alle Einträge des Monats validieren » (l.829) est nu : resoudre ce nom vers l'ancre de la ligne serait un faux couvert, le lecteur ne pourrait pas designer le mois"
+   },
+   "vocabulaire": "fiche"
+  },
+  "lohn-buero-konditionen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. LE FORMULAIRE DE CONDITION : « Soll/Tag », « Soll/Woche », « Soll/Monat », « Zahlungskonditionen », « Notiz » et son « Speichern » (l.499-513), tous nus. Seul le RETRAIT est ancre (`buero-kondition-entfernen`, l.518) : on peut enlever une condition sans pouvoir designer celle qu'on regle — src/modules/lohn/components/BueroTab.jsx:499. CONSTAT DU MODULE LOHN, mesure faite en relevant tous les `<button>/<input>` de ses huit composants : `BueroTab.jsx` ancre 9 de ses 36 commandes, `LohnabzuegeTab.jsx` 5 sur 18, et `KlaerungTab.jsx` ZERO sur 23 — pas un seul `data-anker` dans tout le fichier, alors que la Klaerung porte 21 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/lohn/components/BueroTab.jsx",
+    "komponente": "BueroTab",
+    "von": 499,
+    "quoi": "LE FORMULAIRE DE CONDITION : « Soll/Tag », « Soll/Woche », « Soll/Monat », « Zahlungskonditionen », « Notiz » et son « Speichern » (l.499-513), tous nus. Seul le RETRAIT est ancre (`buero-kondition-entfernen`, l.518) : on peut enlever une condition sans pouvoir designer celle qu'on regle"
+   },
+   "vocabulaire": "fiche"
+  },
+  "lohn-buero-eintragen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le formulaire de saisie d'une heure — « bis », « oder Std. », « Notiz » et son « Erfassen » (l.574-586) — src/modules/lohn/components/BueroTab.jsx:574. CONSTAT DU MODULE LOHN, mesure faite en relevant tous les `<button>/<input>` de ses huit composants : `BueroTab.jsx` ancre 9 de ses 36 commandes, `LohnabzuegeTab.jsx` 5 sur 18, et `KlaerungTab.jsx` ZERO sur 23 — pas un seul `data-anker` dans tout le fichier, alors que la Klaerung porte 21 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/lohn/components/BueroTab.jsx",
+    "komponente": "BueroTab",
+    "von": 574,
+    "quoi": "le formulaire de saisie d'une heure — « bis », « oder Std. », « Notiz » et son « Erfassen » (l.574-586)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "lohn-buero-abschluss": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Monat wieder öffnen » (l.800) et la ligne « Monat wieder geöffnet » qui le suit (l.810) : la fermeture et la reouverture du mois, avec sa photo et son DATEV Büro — src/modules/lohn/components/BueroTab.jsx:800. CONSTAT DU MODULE LOHN, mesure faite en relevant tous les `<button>/<input>` de ses huit composants : `BueroTab.jsx` ancre 9 de ses 36 commandes, `LohnabzuegeTab.jsx` 5 sur 18, et `KlaerungTab.jsx` ZERO sur 23 — pas un seul `data-anker` dans tout le fichier, alors que la Klaerung porte 21 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/lohn/components/BueroTab.jsx",
+    "komponente": "BueroTab",
+    "von": 800,
+    "quoi": "le bouton « Monat wieder öffnen » (l.800) et la ligne « Monat wieder geöffnet » qui le suit (l.810) : la fermeture et la reouverture du mois, avec sa photo et son DATEV Büro"
+   },
+   "vocabulaire": "fiche"
+  },
+  "lohn-klaerung-verwerfen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Fall verwerfen » (l.445), sa confirmation « Fall verworfen » (l.455) et le « Fall wieder öffnen » qui le reprend (l.482) — la corbeille de la Klaerung, dans un fichier qui ne porte AUCUN `data-anker` — src/modules/lohn/components/KlaerungTab.jsx:445. CONSTAT DU MODULE LOHN, mesure faite en relevant tous les `<button>/<input>` de ses huit composants : `BueroTab.jsx` ancre 9 de ses 36 commandes, `LohnabzuegeTab.jsx` 5 sur 18, et `KlaerungTab.jsx` ZERO sur 23 — pas un seul `data-anker` dans tout le fichier, alors que la Klaerung porte 21 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/lohn/components/KlaerungTab.jsx",
+    "komponente": "KlaerungTab",
+    "von": 445,
+    "quoi": "le bouton « Fall verwerfen » (l.445), sa confirmation « Fall verworfen » (l.455) et le « Fall wieder öffnen » qui le reprend (l.482) — la corbeille de la Klaerung, dans un fichier qui ne porte AUCUN `data-anker`"
+   },
+   "vocabulaire": "fiche"
+  },
+  "lohn-klaerung-freigabe-zurueck": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Entscheidung zurücknehmen » qui reprend une liberation (« für Lohn freigegeben » → « geklärt »), et sa confirmation (l.521) — src/modules/lohn/components/KlaerungTab.jsx:512. CONSTAT DU MODULE LOHN, mesure faite en relevant tous les `<button>/<input>` de ses huit composants : `BueroTab.jsx` ancre 9 de ses 36 commandes, `LohnabzuegeTab.jsx` 5 sur 18, et `KlaerungTab.jsx` ZERO sur 23 — pas un seul `data-anker` dans tout le fichier, alors que la Klaerung porte 21 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/lohn/components/KlaerungTab.jsx",
+    "komponente": "KlaerungTab",
+    "von": 512,
+    "quoi": "le bouton « Entscheidung zurücknehmen » qui reprend une liberation (« für Lohn freigegeben » → « geklärt »), et sa confirmation (l.521)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "lohn-abzuege-kraftstoff-storno": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Entscheidung zurücknehmen » d'une retenue carburant confirmee et son panneau « Grund ist Pflicht / Zurücknehmen » (l.171-173). Le storno du VORSCHUSS, lui, est ancre (`lohn-abzuege.storno-*`, l.567-577) : deux stornos cote a cote, un seul nomme — src/modules/lohn/components/LohnabzuegeTab.jsx:164. CONSTAT DU MODULE LOHN, mesure faite en relevant tous les `<button>/<input>` de ses huit composants : `BueroTab.jsx` ancre 9 de ses 36 commandes, `LohnabzuegeTab.jsx` 5 sur 18, et `KlaerungTab.jsx` ZERO sur 23 — pas un seul `data-anker` dans tout le fichier, alors que la Klaerung porte 21 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
+    "komponente": "LohnabzuegeTab",
+    "von": 164,
+    "quoi": "le bouton « Entscheidung zurücknehmen » d'une retenue carburant confirmee et son panneau « Grund ist Pflicht / Zurücknehmen » (l.171-173). Le storno du VORSCHUSS, lui, est ancre (`lohn-abzuege.storno-*`, l.567-577) : deux stornos cote a cote, un seul nomme"
+   },
+   "vocabulaire": "fiche"
+  },
+  "lohn-konfig-auto": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. LE BLOC DE REGLAGE DU LOHN AUTOMATIQUE (v2) : les Zuschläge (« Aktiv », « Bezeichnung », « Prozent », « Typ », « Nacht (Zeitfenster) », « Feiertage », l.2024-2043), la « Lohnart » (l.2069) et les paliers de pause (« ab Std. », « Pause (Min.) », « + Stufe hinzufügen », l.2136-2148), tous nus. Seule la regle VMA au milieu est ancree (`lohn.vma.satz`, `.schwelle`, `.speichern`, l.2096-2118) — src/modules/lohn/components/LohnBereich.jsx:2002. CONSTAT DU MODULE LOHN, mesure faite en relevant tous les `<button>/<input>` de ses huit composants : `BueroTab.jsx` ancre 9 de ses 36 commandes, `LohnabzuegeTab.jsx` 5 sur 18, et `KlaerungTab.jsx` ZERO sur 23 — pas un seul `data-anker` dans tout le fichier, alors que la Klaerung porte 21 citations de lecteur.",
+   "poser": {
+    "datei": "src/modules/lohn/components/LohnBereich.jsx",
+    "komponente": "LohnBereich",
+    "von": 2002,
+    "quoi": "LE BLOC DE REGLAGE DU LOHN AUTOMATIQUE (v2) : les Zuschläge (« Aktiv », « Bezeichnung », « Prozent », « Typ », « Nacht (Zeitfenster) », « Feiertage », l.2024-2043), la « Lohnart » (l.2069) et les paliers de pause (« ab Std. », « Pause (Min.) », « + Stufe hinzufügen », l.2136-2148), tous nus. Seule la regle VMA au milieu est ancree (`lohn.vma.satz`, `.schwelle`, `.speichern`, l.2096-2118)"
+   },
+   "vocabulaire": "fiche"
+  },
+  "fg-analyse": {
+   "proposition": "resolu",
+   "anker": [
+    "fg.analyse"
+   ],
+   "motif": "L'APP PORTE DEJA CET ELEMENT : le bouton « Analyse aktualisieren » (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:232). La fiche du lecteur (« Vorschläge › Analyse aktualisieren (calcul des propositions) ») nomme exactement ce geste. CONSTAT DU MODULE, et il est particulier : `FgVorschlaege.jsx` porte NEUF `data-geste` sur une meme rangee de boutons (l.454-588) — `durchfuehrung-zuruecknehmen`, `bestaetigung-zuruecknehmen`, `ablehnung-aufheben`, `wieder-aktivieren`, `fahrer-wechseln`, `durchgefuehrt`, `treffpunkt-aendern`, `problem-melden`, `beenden` — poses le 17.09 pour porter la garde de droit d'ecriture, et le releve les lit depuis le push 25 (le joueur les resout, `ecran/seite.mjs:52`). En face, `FgProbleme.jsx` et `FgStatistik.jsx` ne portent AUCUNE ancre.",
+   "vocabulaire": "fiche"
+  },
+  "fg-bestaetigen": {
+   "proposition": "resolu",
+   "anker": [
+    "fg.vorschlag-bestaetigen"
+   ],
+   "motif": "L'APP PORTE DEJA CET ELEMENT : le bouton « Bestätigen » du vorschlag (le panneau de saisie du Treffpunkt a sa propre ancre, `fg.bestaetigen`, l.334-339) (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:343). La fiche du lecteur (« Vorschläge › ✓ Bestätigen ») nomme exactement ce geste. CONSTAT DU MODULE, et il est particulier : `FgVorschlaege.jsx` porte NEUF `data-geste` sur une meme rangee de boutons (l.454-588) — `durchfuehrung-zuruecknehmen`, `bestaetigung-zuruecknehmen`, `ablehnung-aufheben`, `wieder-aktivieren`, `fahrer-wechseln`, `durchgefuehrt`, `treffpunkt-aendern`, `problem-melden`, `beenden` — poses le 17.09 pour porter la garde de droit d'ecriture, et le releve les lit depuis le push 25 (le joueur les resout, `ecran/seite.mjs:52`). En face, `FgProbleme.jsx` et `FgStatistik.jsx` ne portent AUCUNE ancre.",
+   "vocabulaire": "fiche"
+  },
+  "fg-ablehnen": {
+   "proposition": "resolu",
+   "anker": [
+    "fg.vorschlag-ablehnen"
+   ],
+   "motif": "L'APP PORTE DEJA CET ELEMENT : le bouton « Ablehnen (mit Grund) » (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:348). La fiche du lecteur (« Vorschläge › ✗ Ablehnen ») nomme exactement ce geste. CONSTAT DU MODULE, et il est particulier : `FgVorschlaege.jsx` porte NEUF `data-geste` sur une meme rangee de boutons (l.454-588) — `durchfuehrung-zuruecknehmen`, `bestaetigung-zuruecknehmen`, `ablehnung-aufheben`, `wieder-aktivieren`, `fahrer-wechseln`, `durchgefuehrt`, `treffpunkt-aendern`, `problem-melden`, `beenden` — poses le 17.09 pour porter la garde de droit d'ecriture, et le releve les lit depuis le push 25 (le joueur les resout, `ecran/seite.mjs:52`). En face, `FgProbleme.jsx` et `FgStatistik.jsx` ne portent AUCUNE ancre.",
+   "vocabulaire": "fiche"
+  },
+  "fg-treffpunkt-aendern": {
+   "proposition": "resolu",
+   "anker": [
+    "fg.treffpunkt-aendern"
+   ],
+   "motif": "L'APP PORTE DEJA CET ELEMENT : le bouton de changement de Treffpunkt, QUI PORTE LES DEUX ECRITURES — `data-geste=\"treffpunkt-aendern\"` et `data-anker=\"fg.treffpunkt-aendern\"` sur la meme balise (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:539). La fiche du lecteur (« Vorschläge › ✏ ändern (Treffpunkt / Abfahrtszeit) ») nomme exactement ce geste. CONSTAT DU MODULE, et il est particulier : `FgVorschlaege.jsx` porte NEUF `data-geste` sur une meme rangee de boutons (l.454-588) — `durchfuehrung-zuruecknehmen`, `bestaetigung-zuruecknehmen`, `ablehnung-aufheben`, `wieder-aktivieren`, `fahrer-wechseln`, `durchgefuehrt`, `treffpunkt-aendern`, `problem-melden`, `beenden` — poses le 17.09 pour porter la garde de droit d'ecriture, et le releve les lit depuis le push 25 (le joueur les resout, `ecran/seite.mjs:52`). En face, `FgProbleme.jsx` et `FgStatistik.jsx` ne portent AUCUNE ancre.",
+   "vocabulaire": "fiche"
+  },
+  "fg-durchgefuehrt": {
+   "proposition": "resolu",
+   "anker": [
+    "durchgefuehrt"
+   ],
+   "motif": "L'APP PORTE DEJA CET ELEMENT : le bouton « durchgeführt » porte `data-geste=\"durchgefuehrt\"`, et son retour `data-geste=\"durchfuehrung-zuruecknehmen\"` (l.454) (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:528). La fiche du lecteur (« Vorschläge › ✓ durchgeführt / ↩ Durchführung zurücknehmen ») nomme exactement ce geste. LE NOM DE LA FICHE ET LE NOM DU CODE NE SONT PAS LE MEME MOT, et c'est une passerelle, pas une absence. L'app pose l'element ; la fiche le nomme avec son prefixe `fg-`. Un joueur qui cherche le nom de la fiche ne trouve rien ; le meme joueur, avec le nom du code, le trouve du premier coup. C'est exactement ce que les tables de K7 et de v3 font deja pour les recettes P5 (`lnwb-r1` -> `lnw-bearbeiten`) : on nomme la cible reelle, on ne fabrique rien. CONSTAT DU MODULE, et il est particulier : `FgVorschlaege.jsx` porte NEUF `data-geste` sur une meme rangee de boutons (l.454-588) — `durchfuehrung-zuruecknehmen`, `bestaetigung-zuruecknehmen`, `ablehnung-aufheben`, `wieder-aktivieren`, `fahrer-wechseln`, `durchgefuehrt`, `treffpunkt-aendern`, `problem-melden`, `beenden` — poses le 17.09 pour porter la garde de droit d'ecriture, et le releve les lit depuis le push 25 (le joueur les resout, `ecran/seite.mjs:52`). En face, `FgProbleme.jsx` et `FgStatistik.jsx` ne portent AUCUNE ancre.",
+   "vocabulaire": "fiche"
+  },
+  "fg-bestaetigung-aufheben": {
+   "proposition": "resolu",
+   "anker": [
+    "bestaetigung-zuruecknehmen"
+   ],
+   "motif": "L'APP PORTE DEJA CET ELEMENT : le bouton « ↩ Bestätigung zurücknehmen » porte `data-geste=\"bestaetigung-zuruecknehmen\"` (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:465). La fiche du lecteur (« Vorschläge › ↩ Bestätigung zurücknehmen ») nomme exactement ce geste. LE NOM DE LA FICHE ET LE NOM DU CODE NE SONT PAS LE MEME MOT, et c'est une passerelle, pas une absence. L'app pose l'element ; la fiche le nomme avec son prefixe `fg-`. Un joueur qui cherche le nom de la fiche ne trouve rien ; le meme joueur, avec le nom du code, le trouve du premier coup. C'est exactement ce que les tables de K7 et de v3 font deja pour les recettes P5 (`lnwb-r1` -> `lnw-bearbeiten`) : on nomme la cible reelle, on ne fabrique rien. CONSTAT DU MODULE, et il est particulier : `FgVorschlaege.jsx` porte NEUF `data-geste` sur une meme rangee de boutons (l.454-588) — `durchfuehrung-zuruecknehmen`, `bestaetigung-zuruecknehmen`, `ablehnung-aufheben`, `wieder-aktivieren`, `fahrer-wechseln`, `durchgefuehrt`, `treffpunkt-aendern`, `problem-melden`, `beenden` — poses le 17.09 pour porter la garde de droit d'ecriture, et le releve les lit depuis le push 25 (le joueur les resout, `ecran/seite.mjs:52`). En face, `FgProbleme.jsx` et `FgStatistik.jsx` ne portent AUCUNE ancre.",
+   "vocabulaire": "fiche"
+  },
+  "fg-ablehnung-aufheben": {
+   "proposition": "resolu",
+   "anker": [
+    "ablehnung-aufheben"
+   ],
+   "motif": "L'APP PORTE DEJA CET ELEMENT : le bouton « ↩ Ablehnung aufheben (mit Grund) » porte `data-geste=\"ablehnung-aufheben\"` (« Die Ablehnung war ein Irrtum — die Fahrgemeinschaft gilt wieder ») (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:474). La fiche du lecteur (« Vorschläge › ↩ Ablehnung aufheben ») nomme exactement ce geste. LE NOM DE LA FICHE ET LE NOM DU CODE NE SONT PAS LE MEME MOT, et c'est une passerelle, pas une absence. L'app pose l'element ; la fiche le nomme avec son prefixe `fg-`. Un joueur qui cherche le nom de la fiche ne trouve rien ; le meme joueur, avec le nom du code, le trouve du premier coup. C'est exactement ce que les tables de K7 et de v3 font deja pour les recettes P5 (`lnwb-r1` -> `lnw-bearbeiten`) : on nomme la cible reelle, on ne fabrique rien. CONSTAT DU MODULE, et il est particulier : `FgVorschlaege.jsx` porte NEUF `data-geste` sur une meme rangee de boutons (l.454-588) — `durchfuehrung-zuruecknehmen`, `bestaetigung-zuruecknehmen`, `ablehnung-aufheben`, `wieder-aktivieren`, `fahrer-wechseln`, `durchgefuehrt`, `treffpunkt-aendern`, `problem-melden`, `beenden` — poses le 17.09 pour porter la garde de droit d'ecriture, et le releve les lit depuis le push 25 (le joueur les resout, `ecran/seite.mjs:52`). En face, `FgProbleme.jsx` et `FgStatistik.jsx` ne portent AUCUNE ancre.",
+   "vocabulaire": "fiche"
+  },
+  "fg-problem-melden-vorschlaege": {
+   "proposition": "resolu",
+   "anker": [
+    "problem-melden"
+   ],
+   "motif": "L'APP PORTE DEJA CET ELEMENT : le bouton de signalement porte `data-geste=\"problem-melden\"` — et le commentaire du fichier (l.519-521) cite CETTE FICHE par son nom pour justifier la garde de droit posee le 17.09 (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:556). La fiche du lecteur (« Vorschläge › ⚠ Problem melden ») nomme exactement ce geste. LE NOM DE LA FICHE ET LE NOM DU CODE NE SONT PAS LE MEME MOT, et c'est une passerelle, pas une absence. L'app pose l'element ; la fiche le nomme avec son prefixe `fg-`. Un joueur qui cherche le nom de la fiche ne trouve rien ; le meme joueur, avec le nom du code, le trouve du premier coup. C'est exactement ce que les tables de K7 et de v3 font deja pour les recettes P5 (`lnwb-r1` -> `lnw-bearbeiten`) : on nomme la cible reelle, on ne fabrique rien. CONSTAT DU MODULE, et il est particulier : `FgVorschlaege.jsx` porte NEUF `data-geste` sur une meme rangee de boutons (l.454-588) — `durchfuehrung-zuruecknehmen`, `bestaetigung-zuruecknehmen`, `ablehnung-aufheben`, `wieder-aktivieren`, `fahrer-wechseln`, `durchgefuehrt`, `treffpunkt-aendern`, `problem-melden`, `beenden` — poses le 17.09 pour porter la garde de droit d'ecriture, et le releve les lit depuis le push 25 (le joueur les resout, `ecran/seite.mjs:52`). En face, `FgProbleme.jsx` et `FgStatistik.jsx` ne portent AUCUNE ancre.",
+   "vocabulaire": "fiche"
+  },
+  "fg-problem-klaeren": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « klären » d'un probleme — `FgProbleme.jsx` ne porte AUCUNE ancre — src/modules/fahrgemeinschaft/components/FgProbleme.jsx:72. CONSTAT DU MODULE, et il est particulier : `FgVorschlaege.jsx` porte NEUF `data-geste` sur une meme rangee de boutons (l.454-588) — `durchfuehrung-zuruecknehmen`, `bestaetigung-zuruecknehmen`, `ablehnung-aufheben`, `wieder-aktivieren`, `fahrer-wechseln`, `durchgefuehrt`, `treffpunkt-aendern`, `problem-melden`, `beenden` — poses le 17.09 pour porter la garde de droit d'ecriture, et le releve les lit depuis le push 25 (le joueur les resout, `ecran/seite.mjs:52`). En face, `FgProbleme.jsx` et `FgStatistik.jsx` ne portent AUCUNE ancre.",
+   "poser": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx",
+    "komponente": "FgProbleme",
+    "von": 72,
+    "quoi": "le bouton « klären » d'un probleme — `FgProbleme.jsx` ne porte AUCUNE ancre"
+   },
+   "vocabulaire": "fiche"
+  },
+  "fg-problem-wieder-oeffnen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton de reouverture (« Der Fall ist doch nicht erledigt — er kommt zurück in die Liste ») — meme fichier, aucune ancre — src/modules/fahrgemeinschaft/components/FgProbleme.jsx:97. CONSTAT DU MODULE, et il est particulier : `FgVorschlaege.jsx` porte NEUF `data-geste` sur une meme rangee de boutons (l.454-588) — `durchfuehrung-zuruecknehmen`, `bestaetigung-zuruecknehmen`, `ablehnung-aufheben`, `wieder-aktivieren`, `fahrer-wechseln`, `durchgefuehrt`, `treffpunkt-aendern`, `problem-melden`, `beenden` — poses le 17.09 pour porter la garde de droit d'ecriture, et le releve les lit depuis le push 25 (le joueur les resout, `ecran/seite.mjs:52`). En face, `FgProbleme.jsx` et `FgStatistik.jsx` ne portent AUCUNE ancre.",
+   "poser": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx",
+    "komponente": "FgProbleme",
+    "von": 97,
+    "quoi": "le bouton de reouverture (« Der Fall ist doch nicht erledigt — er kommt zurück in die Liste ») — meme fichier, aucune ancre"
+   },
+   "vocabulaire": "fiche"
+  },
+  "fg-regeln": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Regeln ändern » et les sept champs du panneau qu'il ouvre — « Umweg-Grenze (km) », « Start-Distanz max. », « Verbrauch (L/100 km) », « Kraftstoffpreis (€/L) », « Mindest-Mitfahrer », « Dienstwagen zuerst » — plus son « Speichern » (l.175-204). `FgStatistik.jsx` ne porte aucune ancre — src/modules/fahrgemeinschaft/components/FgStatistik.jsx:170. CONSTAT DU MODULE, et il est particulier : `FgVorschlaege.jsx` porte NEUF `data-geste` sur une meme rangee de boutons (l.454-588) — `durchfuehrung-zuruecknehmen`, `bestaetigung-zuruecknehmen`, `ablehnung-aufheben`, `wieder-aktivieren`, `fahrer-wechseln`, `durchgefuehrt`, `treffpunkt-aendern`, `problem-melden`, `beenden` — poses le 17.09 pour porter la garde de droit d'ecriture, et le releve les lit depuis le push 25 (le joueur les resout, `ecran/seite.mjs:52`). En face, `FgProbleme.jsx` et `FgStatistik.jsx` ne portent AUCUNE ancre.",
+   "poser": {
+    "datei": "src/modules/fahrgemeinschaft/components/FgStatistik.jsx",
+    "komponente": "FgStatistik",
+    "von": 170,
+    "quoi": "le bouton « Regeln ändern » et les sept champs du panneau qu'il ouvre — « Umweg-Grenze (km) », « Start-Distanz max. », « Verbrauch (L/100 km) », « Kraftstoffpreis (€/L) », « Mindest-Mitfahrer », « Dienstwagen zuerst » — plus son « Speichern » (l.175-204). `FgStatistik.jsx` ne porte aucune ancre"
+   },
+   "vocabulaire": "fiche"
+  },
+  "fg-fahrt-loeschen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton de suppression d'une Fahrt et sa confirmation « Fahrt wirklich löschen? ». Les cinq ancres du fichier nomment les ONGLETS (`fg.reiter-*`, l.264-269), aucune ne nomme une commande — src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:397. CONSTAT DU MODULE, et il est particulier : `FgVorschlaege.jsx` porte NEUF `data-geste` sur une meme rangee de boutons (l.454-588) — `durchfuehrung-zuruecknehmen`, `bestaetigung-zuruecknehmen`, `ablehnung-aufheben`, `wieder-aktivieren`, `fahrer-wechseln`, `durchgefuehrt`, `treffpunkt-aendern`, `problem-melden`, `beenden` — poses le 17.09 pour porter la garde de droit d'ecriture, et le releve les lit depuis le push 25 (le joueur les resout, `ecran/seite.mjs:52`). En face, `FgProbleme.jsx` et `FgStatistik.jsx` ne portent AUCUNE ancre.",
+   "poser": {
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+    "komponente": "FahrgemeinschaftBereich",
+    "von": 397,
+    "quoi": "le bouton de suppression d'une Fahrt et sa confirmation « Fahrt wirklich löschen? ». Les cinq ancres du fichier nomment les ONGLETS (`fg.reiter-*`, l.264-269), aucune ne nomme une commande"
+   },
+   "vocabulaire": "fiche"
+  },
+  "fg-aussteigen": {
+   "proposition": "ancre-a-poser",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « aussteigen » de la liste des Mitfahrer (son pendant « Einsteigen » est nu lui aussi, l.375) — src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:385. CONSTAT DU MODULE, et il est particulier : `FgVorschlaege.jsx` porte NEUF `data-geste` sur une meme rangee de boutons (l.454-588) — `durchfuehrung-zuruecknehmen`, `bestaetigung-zuruecknehmen`, `ablehnung-aufheben`, `wieder-aktivieren`, `fahrer-wechseln`, `durchgefuehrt`, `treffpunkt-aendern`, `problem-melden`, `beenden` — poses le 17.09 pour porter la garde de droit d'ecriture, et le releve les lit depuis le push 25 (le joueur les resout, `ecran/seite.mjs:52`). En face, `FgProbleme.jsx` et `FgStatistik.jsx` ne portent AUCUNE ancre.",
+   "poser": {
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+    "komponente": "FahrgemeinschaftBereich",
+    "von": 385,
+    "quoi": "le bouton « aussteigen » de la liste des Mitfahrer (son pendant « Einsteigen » est nu lui aussi, l.375)"
+   },
+   "vocabulaire": "fiche"
   }
  },
  "ce_qui_reste": {
