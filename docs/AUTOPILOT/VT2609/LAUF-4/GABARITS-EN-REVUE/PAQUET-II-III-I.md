@@ -1,74 +1,76 @@
-# LE PAQUET II / III / I — écrit d'avance, prêt à partir EN UNE FOIS
+# LE PAQUET II / III / I — ce que le rendu de K4 a débloqué, et ce qui reste
 
-Écrit par CET le 14.10.2026, tête `93e776a0f` (train 60). Ce fichier est la commande exacte que les
-groupes II, III et I passent à K4, **porte par porte**, pour que le jour où son rendu est au socle le
-paquet parte d'un coup — comme R1 est parti d'un coup le jour de l'interpolation de K9 (19 gabarits),
-et comme `rechte.schreibrechtSetzen` est tombée le jour où l'app a posé son ancre (82 fautes).
+Écrit par CET le 14.10.2026. **REDATÉ SUR `271759dd9` (train 62) : LE RENDU DE K4 EST POSÉ.**
+La première version de ce fichier a été écrite le matin sur `93e776a0f`, quand le rendu n'était
+encore que DÉCLARÉ sur `lauf4-k4-reprise` ; il est au socle depuis le train 62, et tout ce qui suit
+est mesuré sur cette tête, pas sur la déclaration.
 
-**171 portes, 870 fautes** : II 103, III 30, I 38. C'est le deuxième bloc du reste après le groupe IV,
-et c'est le moins cher à lever — il ne demande rien à l'app, seulement que le GESTE porte ce que
-l'écran montre déjà.
+**170 portes, 860 fautes** : II 102, III 30, I 38. C'est le deuxième bloc du reste après le groupe IV,
+et le moins cher à lever : il ne demande rien à l'app, seulement que le GESTE porte ce que l'écran
+montre déjà.
 
-## L'ÉTAT DU RENDU DE K4, MESURÉ ET NON SUPPOSÉ
+## CE QUE LA POSE DE K4 A RÉELLEMENT DÉBLOQUÉ : DEUX PORTES, ET ELLES SONT ÉCRITES
 
-K4 a DÉCLARÉ son rendu : branche `lauf4-k4-reprise`, tête **`0f234a4bf`** (14.10 06:41, « les six
-pièces, ligne d'état et rapport §24 »). Je ne me fie pas à la déclaration : j'ai monté sa branche à
-côté de la mienne et rejoué le relevé dessus. Le verdict est net, et il est en deux moitiés.
+Mesuré geste par geste entre `aae91088a` (avant) et `271759dd9` (après), jamais supposé.
 
-**CE QUE SON RENDU APPORTE — une porte sur 171, et c'est une vraie.** `durchfuehrungRepository.setzen`
-reçoit sa FAMILLE PAR VARIANTE, exactement les trois noms que j'avais rendus le 13.10 :
-`durchfuehrung-setzen-nicht-durchgefuehrt` (6 gestes), `durchfuehrung-setzen-durchgefuehrt` (2) et
-`durchfuehrung-setzen-zuruecknehmen` (4), assignées par `eingabe.status`. C'est le seul ajout de
-familles de tout son rendu (316 familles au socle, 319 chez lui).
+**① `lnPostfachRepository.erwartungZuruecknehmen` — ÉCRITE AUJOURD'HUI (+6 gestes jouables).**
+C'était LA SEULE PORTE DE LA FENÊTRE QUI N'ÉTAIT DANS AUCUN LOT, relevée le 13.10, bloquée parce que
+son eingabe ne portait ni `datum` ni `baustelleKey` — rien qu'un `sid` de remplacement en prose
+(« {sid de la Schicht du 26.11. à VT2609-B01 Frankfurt} »), où la date et le chantier sont lisibles
+par un humain mais fondus dans la chaîne, et le DSL n'extrait pas de sous-chaîne. **K4 a posé les
+deux clefs**, et le gabarit est la variante à un pas près de sa sœur `erwartungBestaetigen`, déjà au
+catalogue. Posé, mesuré : **+6, 0 devenu fautif.**
 
-**CE QUE SON RENDU N'APPORTE PAS — les clefs.** Le Drehbuch porte **1 070 valeurs de remplacement**
-(« `<id du dossier …>` », « `{belegId}` ») au socle. Sur sa branche : **1 070 aussi. Aucune ne tombe.**
-Mesuré par `_outils/fakten-manque.mjs`, qui lit les deux arbres et ne garde que la différence :
-**0 des 171 portes voit une seule de ses valeurs de remplacement remplacée.** Son rendu régénère la
-sortie du générateur, re-tague les destructrices et complète la prose des fiches — il ne fait pas
-encore porter au geste la clef que l'écran montre.
+**② `durchfuehrungRepository.setzen` — SA FAMILLE PAR VARIANTE EST ARRIVÉE, et son gabarit l'attendait.**
+K4 a rendu les trois familles que j'avais nommées le 13.10 (`durchfuehrung-setzen-nicht-durchgefuehrt`
+6 gestes, `-durchgefuehrt` 2, `-zuruecknehmen` 4), assignées par `eingabe.status`. Mon gabarit était
+**PRÉ-POSÉ ET INERTE** depuis ce matin ; la pose du train 62 l'a allumé exactement comme mesuré :
+**+4 gestes, 0 devenu fautif**, et les 3 gestes qu'il aurait cliqués de travers s'il avait été posé
+sur la PORTE sont partis aux deux autres familles. La prédiction du matin s'est vérifiée au chiffre près.
 
-**CONSÉQUENCE, ET C'EST LA RAISON D'ÊTRE DE CE FICHIER : LE PAQUET NE PEUT PAS PARTIR AUJOURD'HUI, ET
-CE N'EST PAS UN RETARD DE MA PART.** 170 des 171 portes attendent une levée qui n'est pas dans le
-rendu déclaré. La 171e est servie, et je ne l'ai pas laissée attendre : son gabarit est PRÉ-POSÉ
-(ci-dessous).
+**Thermomètre : 3 828 → 3 847 sur `271759dd9`**, dont +10 par ces deux portes et +9 par les gabarits
+des étapes ③ à ⑤ qui n'étaient pas encore au socle.
 
-## CE QUI EST DÉJÀ POSÉ POUR LE JOUR J
+## CE QUE LA POSE DE K4 N'A PAS DÉBLOQUÉ : LES 170 AUTRES, ET LE CHIFFRE EST SEC
 
-`scripts/v10/lauf4/ecran/rezepte/durchfuehrung-setzen-nicht-durchgefuehrt.json` est **au catalogue
-depuis aujourd'hui, et il est INERTE**. Il ne déclare AUCUNE porte (`toren` retiré) et porte le nom
-d'une famille qu'aucun geste du socle ne nomme : mesuré, **0 geste changé au socle**. Le jour où le
-rendu de K4 arrive, les 6 gestes de sa famille le prennent et EUX SEULS : mesuré sur sa branche,
-**+4 gestes jouables, 0 devenu fautif**. Les 3 gestes que ce gabarit aurait cliqués de travers s'il
-avait été posé sur la PORTE (ce pour quoi je l'avais renvoyé à S2) partent aux deux autres familles.
+Le Drehbuch porte **1 070 valeurs de remplacement** avant la pose. Après : **1 070 aussi. Aucune ne
+tombe.** Sur les 170 portes restantes, **zéro** en voit une seule remplacée. Le rendu de K4 a
+régénéré la sortie du générateur, re-tagué les destructrices, complété la prose des fiches et posé
+les deux clefs d'`erwartungZuruecknehmen` — **il n'a pas commencé le gros du travail du groupe II**,
+qui est de remplacer les ids de remplacement par la valeur que l'écran montre.
 
-C'est la forme que doit prendre tout le paquet : **écrire les gabarits d'avance et les poser INERTES**,
-nommés par la famille que K4 rendra, plutôt que de les poser sur la porte et d'espérer.
+## UNE LEÇON D'INSTRUMENT, PARCE QU'ELLE A FAILLI ME COÛTER UNE PORTE
+
+Ma première version de `_outils/fakten-manque.mjs` cherchait deux choses : les VALEURS DE REMPLACEMENT
+et les CLEFS ABSENTES D'UNE VARIANTE « ok » par rapport à ses sœurs. Elle a donc rendu « 0 porte
+débloquée » — et elle avait tort : `erwartungZuruecknehmen` attendait `datum` et `baustelleKey`, qui
+n'étaient sur **AUCUNE** variante. **Un obstacle qui n'est sur aucune variante ne se voit pas en
+comparant les variantes entre elles.** Je l'ai trouvé par un relevé plus large (le diff de l'eingabe
+de chaque geste entre les deux arbres), puis j'ai appris à l'outil à le voir : il rend désormais
+« CLEF(S) AJOUTÉE(S) PAR LE RENDU COMPARÉ », et sur cette mesure il retrouve la porte tout seul.
 
 ## CE QUI MANQUE, PORTE PAR PORTE
 
 Trois formes d'obstacle, et elles ne se demandent pas à la même personne :
 
-| Forme | Portes | Ce que K4 doit faire |
-|---|---|---|
-| **valeur de remplacement** | 93 | remplacer la chaîne « `<…>` » ou « `{…}` » par la valeur RÉELLE que l'écran rend (un nom, un libellé, une date) |
-| **clef absente d'une variante « ok »** | 39 | poser sur CETTE variante la clef que ses sœurs portent — sinon le gabarit la refuse en « exige des valeurs » et on perd un geste jouable |
-| **rien de lisible dans l'eingabe** | 40 | l'obstacle n'est PAS côté FAKTEN : il est à l'écran (ancre, appelant). La ligne de la porte au registre le dit ; ces 40 ne sont pas à demander à K4 |
+| Forme | Ce que K4 doit faire |
+|---|---|
+| **valeur de remplacement** | remplacer la chaîne « `<…>` » ou « `{…}` » par la valeur RÉELLE que l'écran rend (un nom, un libellé, une date) |
+| **clef absente d'une variante « ok »** | poser sur CETTE variante la clef que ses sœurs portent — sinon le gabarit la refuse en « exige des valeurs » et on PERD un geste jouable |
+| **clef absente de TOUTES les variantes** | la porte attend une clef que personne ne porte : c'est le cas d'`erwartungZuruecknehmen`, et il ne se voit qu'en comparant deux arbres |
+| **rien de lisible dans l'eingabe** (40 portes) | l'obstacle n'est PAS côté FAKTEN : il est à l'écran (ancre, appelant). Ces 40 ne sont pas à demander à K4 — leur ligne au registre dit leur vrai obstacle |
 
-Une porte peut porter deux formes. Les 40 « rien de lisible » restent dans ce tableau pour qu'on voie
-le paquet entier d'un coup, mais **c'est au registre qu'on lit leur vrai obstacle** — les ranger ici
-sans le dire ferait croire à K4 qu'elles sont à lui.
-
-## COMMENT SAVOIR QUE LE JOUR J EST ARRIVÉ (et ne pas le demander)
+## COMMENT SAVOIR QUE LE PROCHAIN PAQUET EST MÛR
 
 ```
 git fetch origin lauf4-k4-reprise
-node docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/_outils/fakten-manque.mjs <liste.json> --contre <arbre de K4>
+node docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/_outils/fakten-manque.mjs \
+     docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/_outils/paquet-ii-iii-i.json --contre <arbre de K4>
 ```
 
-La ligne de compte rendu dit combien de portes voient une valeur de remplacement tomber. Tant qu'elle
-dit 0, il n'y a rien à poser et le dire autrement serait une promesse. Dès qu'elle dit autre chose,
-les portes nommées « ✅ réglé par K4 » sont celles dont le gabarit s'écrit le jour même.
+La ligne de compte rendu dit combien de portes voient une valeur de remplacement tomber ET combien
+voient une clef s'ajouter. Tant qu'elle dit 0 et 0, il n'y a rien à poser, et le dire autrement
+serait une promesse.
 
 ## LE TABLEAU
 
@@ -119,7 +121,6 @@ les portes nommées « ✅ réglé par K4 » sont celles dont le gabarit s'écri
 | `kraftstoffRepository.rueckzahlungAnfordern` | II | 6 | **valeur(s) de remplacement** : `anfrageId` = « {anfrageId} » | — rien |
 | `kraftstoffRepository.rueckzahlungErledigen` | II | 6 | **valeur(s) de remplacement** : `id` = « {rueckzahlungId} » | — rien |
 | `kraftstoffRepository.vorschussFehlend` | II | 6 | **valeur(s) de remplacement** : `transaktionId` = « {transaktionId} » | — rien |
-| `lnPostfachRepository.erwartungZuruecknehmen` | II | 6 | **valeur(s) de remplacement** : `sid` = « {sid de la Schicht du 03.12. à VT2609-B01 Frankfurt} » | — rien |
 | `lohnKlaerungRepository.fallVerwerfen` | II | 6 | **valeur(s) de remplacement** : `id` = « <id d'un cas ouvert de novembre> » | — rien |
 | `lohnKlaerungRepository.geklaert` | II | 6 | **valeur(s) de remplacement** : `id` = « <id du cas au statut « Antwort erhalten »> » | — rien |
 | `lohnKlaerungRepository.verwerfenZuruecknehmen` | II | 6 | **valeur(s) de remplacement** : `id` = « <id d'un cas de novembre écarté avant la clôture du 03.12> » | — rien |
@@ -178,7 +179,6 @@ les portes nommées « ✅ réglé par K4 » sont celles dont le gabarit s'écri
 | `zeitbefundRepository.abrechnungZuruecknehmen` | II | 1 | **valeur(s) de remplacement** : `abrechnungId` = « <même décompte> » | — rien |
 | `zeitbefundRepository.abwesenheitZuruecknehmen` | II | 1 | **valeur(s) de remplacement** : `antragId` = « <id de l'Antrag posé par abwesenheitEintragen> » | — rien |
 | `dokumentationRepository.archivieren` | III | 9 | **clef absente d'une variante ok** : `fokus, variante` manque à 2026-12-06|gf|veraltet|dokumentationRepository.archivieren ; `spanne, dok, fokus, stand` manque à 2026-12-06|einsatzleiter|ohne-s3|dokumentationRepository.e ; `abteilungId, spanne, dok, fokus, variante, stand` manque à 2026-12-06|master|ohne-s3|dokumentationRepository.monatArc ; `dok, fokus, variante, stand` manque à 2026-12-06|kraftstoff|ohne-s3|dokumentationRepository.send<br>**aucune `rezept.familie` sur les gestes, ni au socle ni chez K4** : rien ne distingue les chemins d'écran des variantes — c'est la demande du groupe III, non servie | — rien |
-| `durchfuehrungRepository.setzen` | III | 8 | **clef absente d'une variante ok** : `grundId` manque à 2026-11-29|einsatzleiter|rueckweg|durchfuehrungRepository.<br>**FAMILLES NEUVES RENDUES PAR K4** : durchfuehrung-setzen-nicht-durchgefuehrt, durchfuehrung-setzen-durchgefuehrt, durchfuehrung-setzen-zuruecknehmen — la porte est PRÊTE le jour où son rendu est au socle | — rien |
 | `planungRepository.writeWeek` | III | 8 | **valeur(s) de remplacement** : `tag` = « {tag de la semaine du 2026-11-29} » ; `week` = « {semaine dépliée avec la Schicht VT2609-B06 du 29.11 en statut Storniert} »<br>**familles déjà posées, aucune neuve chez K4** : zeile-hinzufuegen, planen-vor-unterweisung, zeile-zuruecknehmen, erste-schicht-setzen (+1) | — rien |
 | `kontrolleRepository.setzen` | III | 7 | **familles déjà posées, aucune neuve chez K4** : be/teamleiter-2.mjs, praesenz-kontrolle-refus, praesenz-abschluss | — rien |
 | `materialRepository.verbrauchsartSetzen` | III | 7 | **aucune `rezept.familie` sur les gestes, ni au socle ni chez K4** : rien ne distingue les chemins d'écran des variantes — c'est la demande du groupe III, non servie | — rien |
@@ -201,6 +201,7 @@ les portes nommées « ✅ réglé par K4 » sont celles dont le gabarit s'écri
 | `dokumentAblage.freigeben` | III | 4 | **clef absente d'une variante ok** : `grund` manque à 2026-11-29|lnb|ohne-g0|dokumentAblage.freigeben#kontrolle<br>**familles déjà posées, aucune neuve chez K4** : u-dokument-ansicht.schirm.mjs | — rien |
 | `dokumentAblage.korrekturAnfordern` | III | 4 | **valeur(s) de remplacement** : `gabarit` = « <gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document> »<br>**clef absente d'une variante ok** : `art, gabarit` manque à 2026-11-28|lnb|rueckweg|dokumentAblage.akzeptieren#kontrol<br>**familles déjà posées, aucune neuve chez K4** : u-dokument-ansicht.schirm.mjs | — rien |
 | `dokumentAblage.zustand` | III | 4 | **clef absente d'une variante ok** : `grund` manque à 2026-11-29|einsatzleiter|ohne-g0|dokumentAblage.zustand#ko<br>**aucune `rezept.familie` sur les gestes, ni au socle ni chez K4** : rien ne distingue les chemins d'écran des variantes — c'est la demande du groupe III, non servie | — rien |
+| `durchfuehrungRepository.setzen` | III | 4 | **clef absente d'une variante ok** : `grundId` manque à 2026-11-29|einsatzleiter|rueckweg|durchfuehrungRepository.<br>**FAMILLES NEUVES RENDUES PAR K4** : durchfuehrung-setzen-nicht-durchgefuehrt, durchfuehrung-setzen-durchgefuehrt, durchfuehrung-setzen-zuruecknehmen — la porte est PRÊTE le jour où son rendu est au socle | — rien |
 | `zeitbefundRepository.durchfuehrungSetzen` | III | 4 | **clef absente d'une variante ok** : `grundId, notiz, datumLabel` manque à 2026-12-04|einsatzleiter|ohne-m2|zeitbefundRepository.durc<br>**aucune `rezept.familie` sur les gestes, ni au socle ni chez K4** : rien ne distingue les chemins d'écran des variantes — c'est la demande du groupe III, non servie | — rien |
 | `dokumentAblage.versenden` | III | 3 | **valeur(s) de remplacement** : `gabarit` = « <gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document> »<br>**clef absente d'une variante ok** : `id, gabarit, von, sammelverantwortlicher` manque à 2026-11-28|lnb|ln-geplant-senden|B05#v3<br>**familles déjà posées, aucune neuve chez K4** : u-dokument-ansicht.schirm.mjs, lnw-versenden, kontrollbogen-senden | — rien |
 | `notificationsRepository.sende` | III | 3 | **valeur(s) de remplacement** : `mitarbeiter` = « {les quinze Mitarbeiter des Stammdaten, m01 à m15} »<br>**clef absente d'une variante ok** : `akteur, name` manque à 2026-11-26|einsatzleiter|passage|notificationsRepository.s ; `n, akteur, name` manque à 2026-11-26|verwaltung|ohne-s3|verwaltungRepository.dokumen ; `n, name` manque à 2026-11-29|verwaltung|ohne-s3|datencenterRepository.unterl ; `n` manque à 2026-11-30|lohn|ohne-s3|lohnRepository.nachweisErzeugt#kon ; `n, akteur` manque à 2026-12-03|mitarbeiter|ohne-s3|kraftstoffRepository.tuevAb ; `akteur, name` manque à 2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.s<br>**familles déjà posées, aucune neuve chez K4** : be/master-2.mjs | — rien |

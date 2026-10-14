@@ -1,85 +1,112 @@
-# LE BRIEF DES ANCRES D'APP — groupe IV, 152 portes
+# LE BRIEF DES ANCRES D'APP — groupe IV, 146 portes
 
-Écrit par CET le 14.10.2026, tête `93e776a0f` (train 60). **CE FICHIER EST UN BRIEF, PAS UNE POSE :
-je ne touche pas `src/`.** Il s'adresse à la fenêtre d'ancres d'app qui prendra ce travail, et il lui
-donne les trois choses dont elle a besoin pour ne pas refaire mon relevé : LE FICHIER, L'ÉLÉMENT,
-LE NOM.
+Écrit par CET le 14.10.2026, tête `271759dd9` (train 62). **CE FICHIER EST UN BRIEF, PAS UNE POSE :
+je ne touche pas `src/`.** Il s'adresse à la fenêtre « Ancres d'app » (`lauf4-ancres-app`), qui le lit
+par fetch, et il lui donne les trois choses dont elle a besoin pour ne pas refaire mon relevé :
+LE FICHIER, L'ÉLÉMENT, LE NOM.
 
-**152 portes, 876 fautes, 62 fichiers source.** C'est le plus gros bloc du reste, et le seul qui ne
-se lève ni par une clef de K4 ni par un pas de K9 : il faut toucher des composants.
+**146 portes, 839 fautes, 60 fichiers source** — dont **35 portes (182 fautes) n'ont QUE (iv) pour
+obstacle** : ce sont elles qui s'écrivent le jour même où leur ancre est posée.
+
+## D'ABORD : LA FENÊTRE D'ANCRES A CORRIGÉ MON REGISTRE, ET J'AI VÉRIFIÉ SA PREUVE
+
+Son relevé `ANCRES-APP/00-LE-RELEVE-EST-PLUS-AVEUGLE-QUE-LE-JOUEUR.md` montre que ma cause (iv) était
+bâtie sur un instrument plus aveugle que le joueur : `scripts/v10/lauf4/code-anker.mjs` ne lit pas
+`data-testid={…}` interpolé (52 occurrences dans `src/`) ni `data-geste` (10), alors que `selektorVon`
+les vise. **J'ai rouvert la source sur chacune de ses sept preuves, et elles tiennent toutes.**
+Conséquences, déjà portées au registre :
+
+- **`projekteRepository.katalogSetzen` EST ÉCRITE depuis aujourd'hui** (+6 gestes jouables, 0 devenu
+  fautif). Son ancre existait : `data-anker={"projekte.preiskatalog." + katalogKunde.trim() + "." + c}`
+  (`ProjekteBereich.jsx:627`), visable par `${eingabe.kunde}` et `${eingabe.code}`, qui sont des valeurs
+  réelles. J'écrivais « cellule de code sans ancre ». C'était faux.
+- **Quatre portes changent de cause, (iv) → (ii), et SORTENT de ce brief** : `dateienRepository.fotoVerschieben`,
+  `fotoWiederherstellen`, `statusEntfernen`, `datencenterRepository.unterlageAnfordern`. Leur ancre existe
+  bel et bien — mais j'ai mesuré avant de les déclarer libres, et **elles restent bloquées par une valeur
+  de remplacement** (`« foto-{fileId du fichier téléversé} »`, `« md:<id du Dokument Typ 0 de m06> »`).
+  L'ancre n'était pas le vrai obstacle ; ce n'est plus du travail d'app, c'est du travail de K4.
+  `entscheidungRepository.statusSetzen` suit le même chemin.
+- **Une porte était déjà connue** : `rechte.schreibrechtSetzen`, ancrée par K14 le 13.10, écrite depuis.
+
+**La leçon que j'en tire pour ce brief, et qui vaut pour ses 146 lignes :** une porte classée (iv) doit
+être REDATÉE sur le code du jour avant qu'on y touche. Cinq des sept qu'elle a vérifiées étaient
+fausses. Je n'ai pas redaté les 146 une par une — c'est un travail que je n'ai pas fait et je ne le
+présente pas comme fait.
+
+## RÉSERVE EN TÊTE : JE NE PEUX PAS CERTIFIER CES 146 (iv), ET JE NE LE PRÉTENDS PAS
+
+K7 a nommé trois façons dont une lecture de l'app déclare « sans ancre » un écran qui EN PORTE une :
+un baril de ré-exports qui arrête l'arbre de rendu ; les onglets du salarié (`ma/plan`, `ma/antr`,
+`ma/material`) rabattus sur les vues de la Disposition ; et `const X = faul(() => import(…))` pris
+pour une définition locale, qui rend aveugle à TOUT écran chargé en paresseux (67 noms, 36 fichiers).
+La fenêtre « Ancres d'app » en a nommé une quatrième et l'a prouvée cinq fois : le relevé ne lit ni
+`data-testid={…}` interpolé ni `data-geste`.
+
+**J'ai essayé d'en faire une mesure sur ces 146 portes, et j'ai échoué deux fois** — le détail est
+dans `ANCRES-APP-REPONSE.md`. Mon premier outil comptait les ancres de sections voisines dans
+`App.jsx` et manquait les appelants qui sont des HOOKS, c'est-à-dire qu'il reproduisait l'angle mort
+(a) de K7 dans l'instrument censé le mesurer ; publié, il aurait fait SAUTER des trous réels. Le
+second, plus étroit (`_outils/ancre-existe.mjs`), rend 10 portes à re-mesurer, et les deux que j'ai
+vérifiées sont des faux positifs.
+
+**Donc, pour quiconque pose à partir de ce brief :** vérifie le composant RÉELLEMENT RENDU avant de
+poser une ancre sur une porte de ce tableau. Cinq des sept portes que la fenêtre d'ancres a vérifiées
+avec sa méthode étaient de fausses (iv). Je n'ai pas redaté les 146 une par une, et une seconde ancre
+posée à côté d'une ancre existante dirait faussement que la première manquait.
 
 ## LA RÈGLE DU NOM N'EST PAS LA MIENNE, C'EST CELLE DE K16
 
-`docs/AUTOPILOT/VT2609/LAUF-4/K16-ANKER-SCHEMA.md`, en une phrase : **L'ANCRE EST STABLE, L'IDENTITÉ
-EST À CÔTÉ.** L'ancre nomme un CHAMP ou un GESTE ; elle ne porte jamais un indice, un chiffre, une
-date, un nom propre ni un mot traduit. Ce qui désigne l'OBJET vit dans un attribut de donnée voisin.
-Le joueur vise les deux ensemble, et `selektorVon` le sait déjà faire :
+`K16-ANKER-SCHEMA.md`, en une phrase : **L'ANCRE EST STABLE, L'IDENTITÉ EST À CÔTÉ.** L'ancre nomme un
+CHAMP ou un GESTE ; jamais un indice, un chiffre, une date, un nom propre ni un mot traduit. Ce qui
+désigne l'OBJET vit dans un attribut de donnée voisin, et le joueur vise les deux ensemble :
 
     [data-anker="<geste>"][data-<objet>-key="<identité>"]
 
-C'est pour cela que la colonne « Identité à côté » ne propose PAS un `data-…-id` au hasard quand le
-code donne déjà sa clef : React exige une `key` sur toute liste, et `key={box.key}` dit noir sur blanc
-par quoi la maison distingue ses cartes. Inventer une seconde identité à côté de celle qui existe est
-exactement ce que le schéma de K16 interdit.
+La colonne « Identité à côté » ne propose donc PAS un `data-…-id` au hasard quand le code donne déjà sa
+clef : React exige une `key` sur toute liste, et `key={box.key}` dit noir sur blanc par quoi la maison
+distingue ses cartes. C'est aussi l'idiome que la fenêtre d'ancres a retenu pour les sept portes dont
+l'ancre est la même sur chaque rangée : **un `data-id` à côté de l'ancre existante**, qui ne bouge pas.
 
 ## LES NUMÉROS DE LIGNE SONT DATÉS, ET JE LE DIS AU LIEU DE LES RECOPIER
 
-PLAN_TAG a eu raison contre K16 sur ce point : **un numéro appartient à un arbre et se périme à chaque
-train**. J'ai donc REDATÉ chacune des citations de mon registre sur la tête d'aujourd'hui — l'outil
-rouvre le fichier à la ligne et rend ce qu'elle porte MAINTENANT. Le résultat est sévère et il faut le
-lire avant le tableau :
+PLAN_TAG a eu raison contre K16 : **un numéro appartient à un arbre et se périme à chaque train.**
+J'ai REDATÉ chaque citation de mon registre en rouvrant le fichier à la ligne :
 
-- **111 citations montrent encore un élément** : la ligne est bonne, la colonne la cite mot pour mot.
-- **127 citations ne montrent plus d'élément** (marquées ⚠) : la ligne a bougé sous elles. Elles ne
-  sont pas effacées, parce que le FICHIER et la PORTE restent justes ; mais l'élément s'y retrouve par
-  son nom, pas par son rang. **44 % de mes propres citations étaient périmées en un jour** — c'est la
-  quatrième fois en deux jours qu'une de mes notes est démentie par la mesure, et c'est la raison
-  d'être de ce redatage.
-- **49 citations écartées** : elles ne sont pas des demandes d'ancre. Soit elles visent la BOÎTE DE
-  QUESTION partagée de la maison (`src/components/Bestaetigen.jsx`, `.frage-box` / `.frage-voll`) que
-  les recettes visent déjà par sa classe — elle est citée comme ÉTAPE du chemin, jamais comme trou —
-  soit la ligne porte DÉJÀ un `data-anker` ou un `data-testid`. Les laisser aurait envoyé la fenêtre
-  d'ancres poser ce qui est là.
-- **4 portes n'ont aucune citation** dans leur note : elles ne sont pas dans ce tableau, et leur ligne
-  au registre dit ce qu'on sait d'elles.
+- **109 citations montrent encore un élément** : la colonne le cite mot pour mot.
+- **122 ne montrent plus rien** (⚠) : le FICHIER et la PORTE restent justes, l'élément se retrouve par
+  son NOM. C'est 53 % de mes citations, périmées en un jour.
+- **48 écartées** : elles ne sont pas des demandes — la boîte de question partagée (`Bestaetigen.jsx`,
+  `.frage-box`/`.frage-voll`, que les recettes visent déjà par sa classe) ou une ligne qui porte DÉJÀ un
+  `data-anker`. Les laisser aurait envoyé la fenêtre poser ce qui est là.
+- **4 portes sans aucune citation** : hors de ce tableau, leur ligne au registre dit ce qu'on sait d'elles.
 
-## CE QUE LA FENÊTRE D'ANCRES DOIT SAVOIR AVANT DE POSER
+## CE QU'IL FAUT SAVOIR AVANT DE POSER
 
-1. **Une ancre posée ne se mesure pas toute seule.** Le juge d'écran (`pruefen.mjs`) ne sait PAS si une
-   ancre existe dans l'app — il le dit lui-même. Une pose se prouve par un banc qui lit la source,
-   à la discipline de M7, et le chiffre qui bouge est celui du CATALOGUE, après que j'aie écrit le
-   gabarit. **Poser l'ancre ne rend aucun geste jouable ; c'est le gabarit qui le fait, et il est à
-   moi.** Qu'on ne mesure donc pas ce travail au thermomètre : il le fait monter au coup d'après.
-2. **La preuve que ça marche existe déjà** : `rechte.schreibrechtSetzen`, la porte la plus lourde de ce
-   groupe (82 fautes), est tombée le 13.10 parce que l'app a posé `data-anker={"schreibrecht."+b+"."+r}`
-   sur chaque case (`b4c3025db`). Une ancre, six gestes d'un coup.
-3. **Trois endroits où K16 dit de ne rien poser**, et je les répète : les panneaux du Wochenplan
-   (`plan.import-vorschau`, `plan.schicht-detail`, les bogen) n'ont ni croix ni Échap ; `KontrolleVorbereiten`
-   écrit au montage sans clic ; `aufgabe-panel-starten` et `aufgabe-panel-pruefen` écrivent au clic
-   sans champ.
-4. **L'ordre à suivre est celui du tableau** : les fichiers sont triés par POIDS (la somme des fautes
-   des portes qu'ils tiennent), parce qu'un fichier ouvert une fois coûte moins que dix fichiers
-   ouverts une fois chacun — c'est la leçon des six ancres d'`auditMappe` écrites ensemble.
-5. **Le levier le moins cher du groupe, nommé par le plan et toujours vrai** : un SÉLECTEUR DE MOIS À
-   SAUT DIRECT. Aujourd'hui le Lohn-Monat ne se règle que par un pager `‹` / `›` (`LohnBereich.jsx`,
-   deux boutons qui avancent d'un mois). Il tient `lohnRepository.freigeben`, `befundRepository.befundAnlegen`
-   et — mesuré aujourd'hui — `lohnExportRepository.hinterlegen`. Une seule forme répétée, trois portes.
+1. **Poser une ancre ne rend AUCUN geste jouable.** Le juge d'écran ne sait pas si une ancre existe dans
+   l'app — il le dit lui-même. C'est le GABARIT qui fait monter le thermomètre, et il est à moi. La
+   fenêtre d'ancres verra donc zéro au compteur le jour de sa pose ; le gain tombe au coup d'après.
+   **Qu'on ne mesure pas ce travail au thermomètre.** La preuve que la chaîne marche existe :
+   `rechte.schreibrechtSetzen`, 82 fautes, tombée parce que l'app a posé une ancre et que le gabarit a suivi.
+2. **Ne pas dupliquer un attribut qui existe** : cela dirait faussement que la porte manquait d'ancre.
+   C'est la règle que la fenêtre d'ancres s'est donnée, et elle est juste.
+3. **Trois endroits où K16 dit de NE RIEN poser** : les panneaux du Wochenplan (`plan.import-vorschau`,
+   `plan.schicht-detail`, les bogen) n'ont ni croix ni Échap ; `KontrolleVorbereiten` écrit au montage ;
+   `aufgabe-panel-starten` et `aufgabe-panel-pruefen` écrivent au clic sans champ.
+4. **L'ordre du tableau est celui du POIDS** (somme des fautes des portes que le fichier tient) : un
+   fichier ouvert une fois coûte moins que dix fichiers ouverts une fois chacun.
+5. **Le levier le moins cher du groupe** : un SÉLECTEUR DE MOIS À SAUT DIRECT. Le Lohn-Monat ne se règle
+   aujourd'hui que par un pager `‹`/`›` (`LohnBereich.jsx`). Il tient `lohnRepository.freigeben`,
+   `befundRepository.befundAnlegen` et — mesuré — `lohnExportRepository.hinterlegen`.
 
 ## LE TABLEAU, PAR FICHIER SOURCE
 
-Lecture : « Ligne (au 14.10) » est le rang CE JOUR ; un ⚠ dit que la ligne a bougé et que l'élément se
-retrouve par son nom. « Ancre proposée » suit le schéma de K16 (`<module>.<objet>.<geste>`).
-« Identité à côté » est l'attribut de donnée à poser AVEC l'ancre — quand le code donne déjà sa clef
-React, c'est elle qu'il faut porter, pas une nouvelle.
-
-### `src/legacy/App.jsx` — 15 porte(s), 146 fautes
+### `src/legacy/App.jsx` — 14 porte(s), 132 fautes
 
 | Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
 |---|---|---|---|---|
 | 2340 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `planungRepository.writeWeekZusammengefuehrt` (7) | `app.planung.write-week-zusammengefuehrt` | `data-planung-id` |
 | 5790 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `sonstigeAntraegeRepository.checkinKorrigieren` (7) | `app.sonstige-antraege.checkin-korrigieren` | `data-sonstige-antraege-id` |
 | 5888 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `lnManagementRepository.dateiLoeschen` (7) | `app.ln-management.datei-loeschen` | `data-ln-management-id` |
-| 5900 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `dateienRepository.fotoVerschieben` (7) | `app.dateien.foto-verschieben` | `data-dateien-id` |
 | 8024 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `unterkunftRepository.tagSetzen` (6) | `app.unterkunft.tag-setzen` | `data-unterkunft-id` |
 | 8405 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `chatRepository.bloeckeVerschieben` (6) | `app.chat.bloecke-verschieben` | `data-chat-id` |
 | 8622 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `distanzRepository.adresseGeaendert` (5) | `app.distanz.adresse-geaendert` | `data-distanz-id` |
@@ -88,7 +115,6 @@ React, c'est elle qu'il faut porter, pas une nouvelle.
 | 10628 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `unterkunftRepository.tagSetzen` (6) | `app.unterkunft.tag-setzen` | `data-unterkunft-id` |
 | 10628 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `unterkunftRepository.tagSetzen` (6) | `app.unterkunft.tag-setzen` | `data-unterkunft-id` |
 | 11825 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `planungRepository.writeWeekZusammengefuehrt` (7) | `app.planung.write-week-zusammengefuehrt` | `data-planung-id` |
-| 11845 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `dateienRepository.fotoVerschieben` (7) | `app.dateien.foto-verschieben` | `data-dateien-id` |
 | 12880 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `verwaltungRepository.urlaubVerbuchen` (5) | `app.verwaltung.urlaub-verbuchen` | `data-verwaltung-id` |
 | 13104 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `verwaltungRepository.urlaubStornieren` (8) | `app.verwaltung.urlaub-stornieren` | `data-verwaltung-id` |
 | 13200 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `verwaltungRepository.urlaubStornieren` (8) | `app.verwaltung.urlaub-stornieren` | `data-verwaltung-id` |
@@ -299,15 +325,6 @@ React, c'est elle qu'il faut porter, pas une nouvelle.
 | 929 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `koordinationRepository.berichtStatusSetzen` (6) | `koordination.koordination.bericht-status-setzen` | `data-koordination-id` |
 | 934 | `<button className="linkbtn" onClick={(e) => { e.stopPropagation(); loeschenFragen(b); }}>🗑</button>` | `koordinationRepository.berichtLoeschen` (6) | `koordination.koordination.bericht-loeschen` | `data-koordination-id` |
 
-### `src/modules/dateien/components/BaustellenPostfach.jsx` — 4 porte(s), 24 fautes
-
-| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
-|---|---|---|---|---|
-| 381 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `dateienRepository.fotoHinzufuegen` (5) | `dateien.dateien.foto-hinzufuegen` | `data-dateien-id` |
-| 811 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `dateienRepository.fotoLoeschen` (6) | `dateien.dateien.foto-loeschen` | `data-dateien-id` |
-| 846 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `dateienRepository.fotoWiederherstellen` (6) | `dateien.dateien.foto-wiederherstellen` | `data-dateien-id` |
-| 886 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `dateienRepository.fotoVerschieben` (7) | `dateien.dateien.foto-verschieben` | `data-dateien-id` |
-
 ### `src/modules/statistik/components/StatistikBereich.jsx` — 4 porte(s), 24 fautes
 
 | Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
@@ -407,13 +424,6 @@ React, c'est elle qu'il faut porter, pas une nouvelle.
 | 80 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `chatRepository.archivieren` (6) | `chat.chat.archivieren` | `data-chat-id` |
 | 87 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `chatRepository.reaktivieren` (6) | `chat.chat.reaktivieren` | `data-chat-id` |
 
-### `src/modules/datencenter/components/DatencenterView.jsx` — 2 porte(s), 12 fautes
-
-| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
-|---|---|---|---|---|
-| 308 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `dateienRepository.statusEntfernen` (6) | `datencenter.dateien.status-entfernen` | `data-dateien-id` |
-| 653 | `onClick={() => setPruefen(d)}>🔍 {tt("Prüfen")}</button>` | `datencenterRepository.unterlageAnfordern` (6) | `datencenter.datencenter.unterlage-anfordern` | `data-datencenter-id` |
-
 ### `src/modules/antraege/components/MaSonstigeAntraege.jsx` — 1 porte(s), 12 fautes
 
 | Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
@@ -427,6 +437,13 @@ React, c'est elle qu'il faut porter, pas une nouvelle.
 |---|---|---|---|---|
 | 117 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `statistikRepository.kostenmodellZuruecksetzen` (6) | `statistik.statistik.kostenmodell-zuruecksetzen` | `data-statistik-id` |
 | 138 | `<div className="ki-zeile">` | `statistikRepository.kostenmodellZuruecksetzen` (6) | `statistik.statistik.kostenmodell-zuruecksetzen` | `data-statistik-id` |
+
+### `src/modules/dateien/components/BaustellenPostfach.jsx` — 2 porte(s), 11 fautes
+
+| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
+|---|---|---|---|---|
+| 381 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `dateienRepository.fotoHinzufuegen` (5) | `dateien.dateien.foto-hinzufuegen` | `data-dateien-id` |
+| 811 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `dateienRepository.fotoLoeschen` (6) | `dateien.dateien.foto-loeschen` | `data-dateien-id` |
 
 ### `src/lib/befehle.metier.js` — 2 porte(s), 11 fautes
 
@@ -520,12 +537,6 @@ React, c'est elle qu'il faut porter, pas une nouvelle.
 | Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
 |---|---|---|---|---|
 | 316 ⚠ | **ne montre plus d'élément — à retrouver par son nom** | `notationRepository.stellungnahmeLoeschen` (6) | `notation.notation.stellungnahme-loeschen` | `data-notation-id` |
-
-### `src/modules/projekte/components/ProjekteBereich.jsx` — 1 porte(s), 6 fautes
-
-| Ligne (au 14.10) | Ce que la ligne porte aujourd'hui | Porte | Ancre proposée | Identité à côté |
-|---|---|---|---|---|
-| 626 | `<tbody><tr>{CODES.map((c) => (` | `projekteRepository.katalogSetzen` (6) | `projekte.projekte.katalog-setzen` | `data-projekte-id` |
 
 ### `src/modules/einsatzsteuerung/components/NamensWahl.jsx` — 1 porte(s), 6 fautes
 

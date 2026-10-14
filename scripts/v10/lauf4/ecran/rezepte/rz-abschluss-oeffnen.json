@@ -1,13 +1,26 @@
 {
   "familie": "rz-abschluss-oeffnen",
   "schirm": "lohnmonat",
-  "braucht": ["grund"],
-  "toren": ["abschlussRepository.oeffnen"],
-  "schritte": [
-    { "warte": "lohn-abschluss-schliessen" },
-    { "klick": "button:has-text(\"Monat wieder öffnen\")" },
-    { "fuelle": ".kf-beleg-row textarea.ta", "wert": "$eingabe.grund" },
-    { "klick": ".kf-beleg-row button:has-text(\"Öffnen\")" }
+  "braucht": [
+    "grund"
   ],
-  "anmerkung": "src/modules/abschluss/components/MonatsAbschluss.jsx:419-433 : bouton « Monat wieder öffnen » (ligne 420-421, sans data-anker, ciblé par son texte — ancre FAKTEN « master-mois-reouvrir » confirmée fausse : ce n'est pas une ancre du code) ouvre un formulaire (textarea `grund`, ligne 429-430) puis le bouton « Öffnen » (ligne 432-433, disabled tant que grund est vide). Même écran et même ancre d'attente que rz-abschluss-schliessen (même composant, panneau Lohn-Monat)."
+  "toren": [
+    "abschlussRepository.oeffnen"
+  ],
+  "schritte": [
+    {
+      "warte": "button:has-text(\"Monat wieder öffnen\")"
+    },
+    {
+      "klick": "button:has-text(\"Monat wieder öffnen\")"
+    },
+    {
+      "fuelle": ".kf-beleg-row textarea.inp.ta",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "klick": ".kf-beleg-row button.btn-ghost.sm:has-text(\"Öffnen\")"
+    }
+  ],
+  "anmerkung": "DURCISSEMENT POSÉ PAR CET : LE PREMIER PAS ATTENDAIT LA MAUVAISE ANCRE. K6A faisait `{\"warte\": \"lohn-abschluss-schliessen\"}` — l'ancre du bouton qui FERME le mois (`src/modules/abschluss/components/MonatsAbschluss.jsx:313`), et qui n'est rendue que si `pruefung.bereit` (sinon c'est `lohn-abschluss-erzwungen`, :315). Or on ne ROUVRE que ce qui est CLOS : attendre l'ancre de la fermeture au moment où l'on rouvre, c'est attendre un élément dont rien ne garantit la présence dans l'état même où le geste se joue. L'attente porte désormais sur le bouton qu'il faut : « Monat wieder öffnen » (:420-421), qui doit être là pour que le chemin existe. ANCRES RELUES ET REDATÉES SUR CETTE TÊTE : le bouton « Monat wieder öffnen » (:420-421, sans `data-anker`, visé par son texte — l'ancre FAKTEN « master-mois-reouvrir » reste confirmée FAUSSE, elle n'est pas dans le code) ouvre `oeffnenOffen` ; le formulaire est le `.kf-beleg-row` de :423 ; le motif est l'UNIQUE `textarea.inp.ta` du fichier (:429, vérifié : une seule occurrence, donc le sélecteur ne peut pas viser ailleurs) ; le bouton « Öffnen » est à :432-433. PRÉCISIONS QUE J'AJOUTE AUX SÉLECTEURS : `button.btn-ghost.sm` sur le dernier pas, parce que `:has-text(\"Öffnen\")` est une sous-chaîne INSENSIBLE À LA CASSE et attraperait aussi « Monat wieder öffnen » — la portée `.kf-beleg-row` l'évitait déjà (le bouton de réouverture est hors de ce div), la classe le dit en plus ; et `textarea.inp.ta` au lieu de `textarea.ta`, la forme réelle du code. DEUX DOUTES NOMMÉS, QUI NE SONT PAS DES REFUS. ① Le bouton « Öffnen » est `disabled={busy || !grund.trim()}` (:432) : la variante qui attend un refus avec `grund: \"\"` l'obtiendrait par le bouton ÉTEINT, donc par l'ÉCRAN et non par la garde de la porte — c'est le cas MISSING REASON que la maison a tranché dans `fehlendeWerte` (« une chaîne vide n'est pas une absence »), et je l'écris pour qu'un vert sur ce geste se lise contre la bonne preuve. ② Les gestes portent `monat` (2026-10 ou 2026-11) et le gabarit ne RÈGLE PAS le mois : la règle 5 quater le demanderait. Je ne l'ajoute pas seul, parce que sa sœur déjà au catalogue depuis le 12.10 (`rz-abschluss-schliessen`) ne le fait pas non plus et que changer les deux est une décision de famille, pas un durcissement d'un gabarit ; c'est relevé au registre comme un durcissement à instruire. ADOPTÉ PAR CET LE 14.10, SUR DÉCISION DE LA COORDINATION. Provenance : écrit par la fenêtre K6A, commit `435f7c13f` (branche `lauf4-k6a-tage`, 13.10 08:21 Berlin), fondu au socle par la coordination au train 56. Il a donc été posé au catalogue SANS passer par son seul écrivain, ce que la décision du 13.10 interdit. La coordination a tranché le 14.10 : la règle du seul écrivain TIENT — elle existe pour garantir une relecture ancre par ancre et une mesure au juge — mais comme cette relecture a été faite et que les gabarits tiennent, les retirer détruirait exactement ce que la règle protège. Ils sont donc ADOPTÉS, durcis et portés sous ma signature. Relu ancre par ancre par CET sur la tête `271759dd9` (train 62) ; les citations de K6A ont été REDATÉES ici, parce qu'un numéro de ligne appartient à un arbre et se périme à chaque train (PLAN_TAG, et vérifié : elles avaient toutes bougé en un jour)."
 }
