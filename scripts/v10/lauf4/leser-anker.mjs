@@ -36,7 +36,7 @@
 //  bougé.
 // ============================================================
 import { readdirSync, readFileSync, existsSync, writeFileSync } from "node:fs";
-import { join, dirname, resolve } from "node:path";
+import { join, dirname, posix } from "node:path";
 import { RACINE, liesDrehbuch } from "./geste-schema.mjs";
 import { ankerPruefen, codeAnker, ankerHerkunft, sonderZiel } from "./code-anker.mjs";
 import { kopfAufloesen } from "./ecran/schirmnamen.mjs";
@@ -111,7 +111,13 @@ export function leseBaum(racine = RACINE) {
   if (existsSync(join(racine, "src"))) gehe(join(racine, "src"));
   const aufl = (von, spec) => {
     if (!spec.startsWith(".") || !dateien.has(von)) return null;
-    const base = resolve("/" + dateien.get(von).dir, spec).slice(1);
+    // POSIX, PAS `resolve()` PLATEFORME : `dir` est un chemin au format
+    //  posix (`kurz` est déjà passé par `.split("\\").join("/")` plus haut).
+    //  Sous Windows, `resolve()` natif rend un chemin à base de `\` et de
+    //  lettre de lecteur — « /src/modules/… » devenait « :\src\modules\… »
+    //  après le `.slice(1)`, et plus aucun import relatif ne se résolvait :
+    //  tout retombait sur le composant du dispatch, sous-couvrant l'arbre.
+    const base = posix.resolve("/" + dateien.get(von).dir, spec).slice(1);
     for (const c of [base, `${base}.jsx`, `${base}.js`, `${base}/index.jsx`, `${base}/index.js`]) if (dateien.has(c)) return c;
     return null;
   };
