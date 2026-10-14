@@ -168,7 +168,7 @@ const _rechnungRepositoryRoh = {
     for (const key of keys) {
       neu[key] = { nr, betrag: betrag == null ? null : betrag, bestaetigt: true,
         manuell: true, ...(perAnr ? { anr: clean(anr) } : { zeitraum: true }),
-        von: akteur || "LN-Management", ts };
+        ...(von || bis ? { zr_von: von || null, zr_bis: bis || null } : {}), von: akteur || "LN-Management", ts };
     }
     await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
     await logEreignis({ aktion: perAnr ? "rechnung_anr_zugeordnet" : "rechnung_zeitraum_zugeordnet",
