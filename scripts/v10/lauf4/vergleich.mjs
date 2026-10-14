@@ -49,6 +49,7 @@ export const KLASSEN = Object.freeze({
   A: "La logique : le banc diffère de l'oracle (moteur de l'app, ou monde qui ne porte pas ce que l'oracle croit)",
   B: "L'affichage ou le chemin des tables : le banc égale l'oracle, l'écran lit autre chose",
   C: "Le serveur : refusé au banc et accepté par la base, ou accepté au banc et refusé par la base",
+  K: "Le contrôle seul : l'issue et les valeurs sont conformes à l'oracle, et SEUL un contrôle du Gate Sweep tombe",
   I: "L'outil : la recette n'a pas pu lire, cause nommée",
   M: "Le monde : il ne porte pas l'objet du geste",
 });
@@ -284,8 +285,43 @@ export function vergleicheGeste(geste, banc, ecran, orakel, schirme = null) {
   if (nochOffen.length && banc.verdict === "PASS")
     return r(null, `le banc n'a rien à chiffrer pour ${nochOffen.map((x) => `« ${x} »`).join(", ")} : ces valeurs se relisent à l'écran`,
       { fehlt: "ecran", fuerEcran: nochOffen });
-  if (banc.verdict && banc.verdict !== "PASS")
+  if (banc.verdict && banc.verdict !== "PASS") {
+    // ------------------------------------------------------------
+    //  LA CLASSE K · LE CONTRÔLE SEUL (14.10.2026, décision du POSEUR)
+    // ------------------------------------------------------------
+    //  Ma ligne BLOQUÉ demandait : les échecs de contrôle sortent-ils de la
+    //  classe A, ou l'énoncé de la porte 1 change-t-il ? Réponse : l'énoncé NE
+    //  CHANGE PAS, ce sont les gestes qui sortent. Mesure qui l'a motivée, sur
+    //  ma passe des 28 jours : 641 des 2 579 classe A sont des gestes dont
+    //  l'ISSUE et les VALEURS sont conformes à l'oracle, et que SEUL un
+    //  contrôle fait basculer. Tant qu'ils comptaient en A, « aucune classe A »
+    //  voulait dire « aucun défaut d'app », ce qu'aucun lot ne peut livrer en
+    //  jouant des gestes.
+    //
+    //  K N'EST PAS UN PARDON. Un contrôle qui tombe sur des valeurs justes est
+    //  soit un défaut du contrôle, soit un défaut que l'oracle ne voit pas.
+    //  C'est un TRAVAIL, tranché par M4 et par personne d'autre ici. K se
+    //  publie À CÔTÉ de A, jamais fondue dans un total, et le geste garde le
+    //  NOM du contrôle qui l'a fait basculer : remplacer un fourre-tout par un
+    //  fourre-tout anonyme ne vaudrait pas la peine de le déplacer.
+    //
+    //  LE PARTAGE SE LIT SUR LA LIGNE DU BANC, et il est strict — tout ce qui
+    //  n'est pas explicitement « un contrôle, et rien d'autre » reste en A :
+    //    · l'issue DIVERGE de l'oracle               → A
+    //    · l'issue est un refus au MAUVAIS motif     → A
+    //    · une RELECTURE de valeur échoue            → A
+    //    · aucun contrôle en échec                   → A
+    const e = banc.ergebnis || {};
+    const mot = String(banc.motif || "");
+    const tombes = (banc.kontrollen || []).filter((k) => k && k.verdict === "FAIL").map((k) => k.kontrolle);
+    const issueJuste = e.erhalten != null && e.erhalten === e.erwartet;
+    const motifDuRefus = /^refus attendu pour/.test(mot);
+    const relecture = /^relecture en échec/.test(mot);
+    if (issueJuste && !motifDuRefus && !relecture && tombes.length)
+      return r("K", `l'issue et les valeurs sont conformes, et seul le contrôle tombe : ${tombes.join(", ")}`,
+        { kontrollen: tombes });
     return r("A", `le banc juge le geste ${banc.verdict} : ${banc.motif || "sans motif"}`);
+  }
 
   // ③ L'ÉCRAN.
   if (!ecran) {
@@ -405,14 +441,22 @@ export function vergleicheTag({ tag, gesten, banc, ecran, orakel, quellen = {} }
     .sort((a, b) => (a.uhr < b.uhr ? -1 : a.uhr > b.uhr ? 1 : 0));
   const schirme = dossiersP3Lesen();
   const zeilen = eigene.map((g) => vergleicheGeste(g, banc.get(g.id), ecran.get(g.id), orakel, schirme));
-  const summe = { PASS: 0, A: 0, B: 0, C: 0, I: 0, M: 0, OFFEN: 0 };
+  // K est PRÉ-INITIALISÉE comme les autres : une classe qui n'apparaît que
+  // lorsqu'elle est non nulle se lirait « absente » les jours où elle vaut
+  // zéro, et c'est la première loi de cette campagne (l'absence de la FORME
+  // prise pour l'absence de la CHOSE). Chaque jour publie donc K, fût-elle à 0.
+  const summe = { PASS: 0, A: 0, B: 0, C: 0, K: 0, I: 0, M: 0, OFFEN: 0 };
   for (const z of zeilen) summe[z.stand] = (summe[z.stand] || 0) + 1;
   const ids = new Set(eigene.map((g) => g.id));
   const fremd = [...banc.keys(), ...ecran.keys()].filter((id) => !ids.has(id) && String(id).startsWith(tag + "|"));
   return {
     tag, erzeugt: new Date().toISOString(), quellen,
     klassen: KLASSEN, summe,
-    offen: summe.A + summe.B + summe.C + summe.I + summe.M,
+    // K COMPTE DANS CE QUI RESTE À FAIRE. Sortir les 641 de la classe A n'est
+    // pas les absoudre : un contrôle qui tombe sur des valeurs justes est soit
+    // un défaut du contrôle, soit un défaut que l'oracle ne voit pas. M4
+    // tranche ; en attendant, c'est du travail, et le compte le dit.
+    offen: summe.A + summe.B + summe.C + summe.K + summe.I + summe.M,
     ohneGeste: [...new Set(fremd)].sort(),
     gesten: zeilen,
   };
@@ -521,7 +565,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   try {
     const { v, datei } = vergleichLaufen(argumente(process.argv.slice(2)));
     const s = v.summe;
-    console.log(`LAUF 4 · vergleich ${v.tag} : ${v.gesten.length} gestes · PASS ${s.PASS} · A ${s.A} · B ${s.B} · C ${s.C} · I ${s.I} · M ${s.M} · OFFEN ${s.OFFEN} → ${relative(RACINE, datei)}`);
+    console.log(`LAUF 4 · vergleich ${v.tag} : ${v.gesten.length} gestes · PASS ${s.PASS} · A ${s.A} · B ${s.B} · C ${s.C} · K ${s.K} · I ${s.I} · M ${s.M} · OFFEN ${s.OFFEN} → ${relative(RACINE, datei)}`);
     for (const z of v.gesten.filter((x) => x.klasse && x.klasse !== "PASS")) console.log(`  ${z.klasse}  ${z.id} : ${z.motif}`);
     process.exit(v.offen ? 1 : 0);
   } catch (e) {
