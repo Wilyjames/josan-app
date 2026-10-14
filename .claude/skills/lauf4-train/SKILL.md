@@ -1,0 +1,64 @@
+---
+name: lauf4-train
+description: Le train du LAUF 4 (josan-app) — fusionner les lots livrés sur v2-socle, chaîne, deux portes, banc, push. À charger par la coordinatrice (et par l'assistante de contrôle pour ses essais à blanc) avant chaque train. Ne sert à aucun autre lot.
+---
+
+# Le train du LAUF 4
+
+La loi complète : `docs/AUTOPILOT/VT2609/LAUF-4/PROMPT-REPRISE-COORDINATION.md` (« LE TRAIN »)
+et `LANCEMENT-CLOUD-LAUF-4.md` §5. Ce skill en est la forme courte : ne relis pas les
+longs documents à chaque train.
+
+## Avant
+- Il n'y a qu'UNE poseuse : toi. Jamais la production (guichet, ordre de Wilfrid seul).
+- Ne fusionne que ce que l'assistante de contrôle a dit « BON POUR TRAIN ».
+- Une branche qui fait tourner un rejeu (K2) ne monte pas.
+- `w477-kontoid-wert` ne se fusionne jamais : elle est périmée.
+
+## Les gestes, dans l'ordre
+1. `git fetch origin --prune`, puis
+   `git for-each-ref --sort=-committerdate refs/remotes/origin` : juge chaque branche en
+   avance sur ce qu'elle porte, jamais sur son nom.
+2. Arbre d'intégration : `git checkout -B train-<n> origin/v2-socle`, puis `git merge` de
+   chaque lot.
+   - Conflit sur un artefact FABRIQUÉ (tables `LAUF-4/*.json`, `gate-sweep.json`,
+     `*.kontrolle.json`, `ecran-schirmnamen.test.js`) ou sur
+     `scripts/v10/lauf4/kontrollen.mjs` : `git checkout --ours`, la chaîne le refabrique.
+   - Conflit de CODE : `git merge --abort`, branche EXCLUE, avec son motif.
+3. Si `src/` a bougé :
+   `node scripts/v10/lauf4/recale-un-passage.mjs <racine> <fichier-rel> <base>`, UN
+   passage par (fichier, base). Puis compare à la main `INVARIANTEN-LAUF-4.json`.
+4. LA CHAÎNE, une fois, chaque commande `> log 2>&1; echo $?` :
+   - `node scripts/v10/lauf4/kontrollen.mjs`
+   - `liens.mjs`, `liens.mjs --plan`, `--tabellen`, `--ancres`
+   - `profil-tage.mjs`, `joubar.mjs`, `ecran/leseplan.mjs`
+   - `leser-anker.mjs --tabelle`, `--lots v3 --tabelle`, `--lots kontrolle --tabelle`
+   - `leser-anker-poser.mjs`
+
+   Un 1 de `liens.mjs` (sentinelle 502/513) ou de `leseplan` est un rouge qui a un
+   propriétaire (LANCEMENT §2). Nomme-le dans le message.
+5. LES DEUX PORTES, lues EN CLAIR, jamais à travers un tube :
+   - `node scripts/v10/lauf4/liens.mjs --plan --controle; echo $?`
+   - `node scripts/v10/lauf4/refus-motif-leer.mjs; echo $?`
+6. LE BANC, au code de sortie nu :
+   - `npx vitest run src/__tests__/lauf4/{ecran-schirmnamen,kontrollen,kontrollen-motif,liens,ecran-befehle,invarianten-register,code-anker-register,leser-anker,leser-anker-tragen,leser-anker-uebertragen,leser-anker-poser}.test.js src/__tests__/gate-sweep.test.js <bancs des lots> > log 2>&1; echo $?`
+   - puis seulement `grep -E "Test Files|Tests " log`.
+7. `npm run build` si `src/` a bougé.
+8. SEULEMENT si les deux portes ET le banc sont à 0 : `git add -A docs`, commit, puis
+   `git push origin HEAD:v2-socle`. Refais un `fetch` juste avant ; si le socle a bougé,
+   reconstruis le train sur la nouvelle tête et rejoue.
+
+## Le message du train
+Il porte, en peu de lignes :
+- les branches fusionnées et leur tête, les branches exclues et leur motif ;
+- le code de chaque étape de la chaîne, les deux portes et le banc (code nu, nombre
+  d'essais) ;
+- les rouges qui restent et leur propriétaire ;
+- le thermomètre en TRIPLET : `JOUBAR <n>/<total> (<%>) ; tête : ce commit (socle mesuré
+  <hash>) ; instrument scripts/v10/lauf4/joubar.mjs` ;
+- « PRODUCTION : au guichet, sur l'ordre de Wilfrid seul. »
+
+## Économie
+- Ne jamais afficher un JSON fabriqué entier : une ligne par `tail -1` ou `node -e`.
+- La suite complète n'est pas ton travail. C'est celui de l'assistante de contrôle, aux
+  jalons.

@@ -125,10 +125,19 @@ que COORD donne à un seul lot à la fois ; le lot le rend à son RENDU.
 
 ## 4. L'ÉCONOMIE : le moins de tokens, le plus vite
 
+0. **Ce que le dépôt porte déjà, pour chaque session** (`.claude/` sur `v2-socle`) :
+   - le hook de démarrage `.claude/hooks/session-start.sh` : en session cloud, `npm ci`
+     seulement si les dépendances manquent (17 s mesurées), `TZ=Europe/Berlin` posé pour
+     toute la session ;
+   - `.claude/settings.json` : ce hook, `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=50` (compaction
+     à mi-contexte) et une courte liste d'autorisations en lecture seule ;
+   - trois skills du projet, à charger au lieu de relire les longs documents :
+     `lauf4-train` (la coordinatrice), `lauf4-lot` (chaque lot), `lauf4-veille`
+     (l'assistante 1).
 1. **Une fenêtre au repos ne coûte rien. Une fenêtre pleine coûte à chaque tour.** Le
    coût vient des longs contextes relus à chaque message.
-   - Variable d'environnement du cloud : `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=50` (la
-     fenêtre se compacte seule à mi-contexte).
+   - Compaction automatique à mi-contexte, par le réglage du dépôt (point 0) ; la même
+     variable peut aussi se poser dans l'environnement du cloud.
    - RECYCLAGE : au-delà de **300 000 tokens** (`context_usage.used_tokens` de
      `get_session`), la fenêtre pousse, écrit sa ligne d'état et dit « RECYCLE <lot>
      <tête> » à A1. A1 l'archive et la recrée neuve avec le brief d'une ligne (§7). Une
@@ -189,7 +198,12 @@ que COORD donne à un seul lot à la fois ; le lot le rend à son RENDU.
    PC). COORD prépare une note de déploiement par lot d'app vert.
 2. **La forme de l'idempotence** (D-IDEM) : la recommandation est (a), un
    `clientRequestId` par envoi.
-3. **Les phases E et F dans le cloud** (concept §12, décision 9) :
+3. **Les phases E et F dans le cloud** (concept §12, décision 9). Le mot de passe de
+   campagne est celui, partagé, des comptes de test du STAGING : les 14 comptes de rôle
+   `p-rolle-*` et les 15 Mitarbeiter `p-vt2609-m01` à `m15`. Il est rangé sur le PC de
+   Wilfrid, dans le coffre DPAPI `%USERPROFILE%\JosanV10\rollen-konten.credential.xml`
+   (`scripts/v10/oeil/vt2609-profile.mjs`, `geheimnisLesen`). Si ce coffre manque, on
+   pose un mot de passe neuf à ces comptes du staging, jamais à la production. Il faut :
    - dans l'environnement cloud, l'accès réseau Custom avec `cdn.sheetjs.com`,
      `*.supabase.co` et `*.workers.dev` ;
    - le secret de staging `JOSAN_V10_KAMPAGNE_PASSWORT`, que lui seul range.
@@ -210,7 +224,7 @@ Paramètres :
 Le prompt :
 
 > Tu es <LOT> du LAUF 4 (josan-app), modèle <MODÈLE>. Tu CONTINUES, tu ne recommences
-> pas. Lis d'abord `docs/AUTOPILOT/VT2609/LAUF-4/LANCEMENT-CLOUD-LAUF-4.md` (§2, §4 et ta
+> pas. Charge d'abord le skill `lauf4-lot`. Lis ensuite `docs/AUTOPILOT/VT2609/LAUF-4/LANCEMENT-CLOUD-LAUF-4.md` (§2, §4 et ta
 > ligne du §3), puis ta page `TABLEAU/<LOT>.md` et ton rapport `RAPPORTS/<LOT>*.md` sur le
 > socle ou sur ton ancienne branche `<ANCIENNE>`. Reprends à leur dernière ligne d'état.
 > Base : `origin/v2-socle` à `<HASH lu à l'instant>`. Tu n'écris que sur `<BRANCHE>`.
@@ -223,7 +237,9 @@ Le prompt :
 
 ## 8. LE PREMIER TOUR DE COORD, dans l'ordre
 
-1. `get_session` (sans id) : ton modèle est Opus 5 ; note ton id de session.
+1. `get_session` (sans id) : ton modèle est Opus 5 ; note ton id de session. Avant chaque
+   train, charge le skill `lauf4-train` ; l'assistante 1 charge `lauf4-veille` à chaque
+   battement.
 2. `git fetch` ; redate le §1 ; lis `FILE-DES-ETAPES.md` s'il existe, sinon écris-le
    depuis le §3.
 3. Lance la vague 1 (les briefs du §7), puis le premier train dès le premier « BON POUR
