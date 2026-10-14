@@ -107,7 +107,7 @@ Ce que ce push a fait sans le jeton, pour que la fenêtre du jeton soit courte :
 | dû par K7 | 2 fichiers mal rangés (§4, §5) et 1 résolution : `chefin-monat-oeffnen` → `lohn-abschluss-oeffnen` (§6) |
 | à savoir pour ANC3 | le même arbitrage lui donne `MaterialVerfolgung.jsx`, partagé du §① rangé dans son paquet |
 
-## 14.10.2026, push 4 : RENDU `<tête>` — `MonatsAbschluss.jsx`, 7 ancres, 17 citations sur 19
+## 14.10.2026, push 4 : RENDU `be5cc1850` — `MonatsAbschluss.jsx`, 7 ancres, 17 citations sur 19
 
 **Arbitrage de la coordinatrice reçu et appliqué : le §④ gagne sur §①.** Un composant
 partagé rangé dans un paquet appartient au lot de ce paquet. **ANC3 doit le lire : le même
