@@ -1999,7 +1999,7 @@ function KfzKostenTab({ fp, toast }) {
                   <td data-l={tt("Bezeichnung")}>{p.bezeichnung || "—"}</td>
                   <td data-l={tt("Datum")}>{tagLbl(p.datum)}</td>
                   <td className="r b" data-l={tt("Betrag")}>{euro(p.betrag)}</td>
-                  <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button> <button className="linkbtn" data-anker="fuhrpark-kfzkosten-loeschen" data-id={p.id} onClick={() => loeschen(p)}>🗑</button></td>
+                  <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button> <button className="linkbtn" data-anker="fuhrpark.fuhrpark.kfz-kosten-loeschen" data-testid="fuhrpark-kfzkosten-loeschen" data-id={p.id} onClick={() => loeschen(p)}>🗑</button></td>
                 </tr>
               ))}
             </tbody>

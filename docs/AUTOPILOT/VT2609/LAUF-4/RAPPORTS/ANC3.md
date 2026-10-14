@@ -639,3 +639,75 @@ Mes 8 lignes de rangée sont ou des `<tr key={…} data-anker="…">` **sans `cl
 balise » qu'il recommande. Et les 46 bancs hors module qui lisent le texte de mes fichiers
 sont au vert (seules restent les deux sentinelles gelées déjà analysées), ce qui est la preuve
 plus forte que la relecture.
+
+## UNE REPRISE DE MA POSE AVAIT CASSÉ UN GABARIT DE CET — mesuré, et réparé
+
+CET m'a écrit (23:48) pour les 24 portes du groupe IV qui quittent mon paquet et pour
+l'idiome de la maison : **une clef par rangée (`data-<module>-key={x.id}`) et une ancre FIXE
+par geste à l'intérieur**, que ses gabarits visent par un sélecteur CSS déjà écrit. Ce détail
+m'a fait vérifier une chose que je ne mesurais pas : **mes reprises de nom ont-elles retiré
+une ancre que quelqu'un consomme ?** Mon diff en supprime cinq :
+
+| nom retiré | encore dans `src/` ? | un gabarit le vise ? |
+|---|---|---|
+| `fuhrpark.fuhrpark.kfz-kosten-loeschen` | **non** | **OUI — `tor-fuhrparkRepository-kfzKostenLoeschen.json`** |
+| `verwaltung.schulung` | non | non (le gabarit `…-schulungLoeschen.json` vise `verwaltung.schulung-loeschen`, qui est intact, `VerwaltungBereich.jsx:1531` ; le nom retiré n'apparaît que dans sa remarque) |
+| `df.zuruecknehmen` | oui (2) | — |
+| `lohn-freigabe-zurueck` | oui (1) | — |
+| `projekte.nachtrag-status` | oui (1) | — |
+
+**Une seule casse, et elle était réelle.** Son gabarit clique :
+
+```
+[data-fuhrpark-key="${eingabe.id}"] [data-anker="fuhrpark.fuhrpark.kfz-kosten-loeschen"]
+```
+
+Ma reprise du push 1 avait renommé cette ancre en `fuhrpark-kfzkosten-loeschen` au motif que
+« rien ne la consomme » — vrai dans `drehbuch/` et dans `src/`, **faux depuis qu'un gabarit de
+porte la vise**. Un gabarit est un consommateur ; je n'avais pas cherché là.
+
+Réparé avec mon propre précédent (`DurchfuehrungBoard.jsx`, trois noms pour un bouton) :
+l'ancre de la maison **revient dans `data-anker`**, parce que c'est elle que le sélecteur CSS
+vise, et mon nom de lecteur passe en `data-testid`, que `code-anker.mjs` lit comme une ancre
+de code au même titre. `FuhrparkBereich.jsx:2002` :
+
+```jsx
+<button className="linkbtn" data-anker="fuhrpark.fuhrpark.kfz-kosten-loeschen"
+        data-testid="fuhrpark-kfzkosten-loeschen" data-id={p.id} onClick={() => loeschen(p)}>🗑</button>
+```
+
+Les deux noms sont au relevé, sur la même ligne, et la rangée garde sa clef (`:1996`) :
+
+```
+ankerPruefen("fuhrpark.fuhrpark.kfz-kosten-loeschen") → {"anker":[…],"quelle":"…/FuhrparkBereich.jsx:2002"}
+ankerPruefen("fuhrpark-kfzkosten-loeschen")           → {"anker":[…],"quelle":"…/FuhrparkBereich.jsx:2002"}
+```
+
+Bancs après réparation : eslint 0 sur le fichier ; `src/modules/fuhrpark` + les 5 bancs qui
+lisent son texte + `n467` ④ (aucune ancre en double) + le banc du format : **57 fichiers, 763
+essais, EXIT=0**.
+
+### Et la même question posée en grand, puisque je ne la mesurais pas
+
+J'ai confronté **les 92 noms que visent les sélecteurs des 146 gabarits** de `l4c-cet` à ce
+que mon code porte. 13 ne s'y résolvent pas ; **aucun n'est de mon fait** : 3 sont des
+sélecteurs interpolés (`antrag.${eingabe.id}`, `${eingabe.zelle}`, `projekte.preiskatalog.…`),
+et les 10 autres (`k2-abgerechnet`, `mat.inventar`, les 4 `nk.*`, `unterkunft-parameter-editor
+.feld.kandidatAbKm`, les 2 `ze-abr-eingabe-*`) vivent dans `App.jsx`, `NkRegister.jsx`,
+`Zeiterfassung.jsx`, le tutoriel ou les JSON de `diagnose/` — **aucun dans mes 19 fichiers**,
+et ils sont dans le même état sur le socle (posés par un prop ou une table gelée que mon
+compteur d'attributs ne lit pas, ou encore à poser par leur propriétaire).
+
+### Son test « un nom de vue est un id de recette » : vrai, sauf pour mes deux `hoch474-*` posés tels quels
+
+CET conclut qu'une ancre d'app nomme un ÉLÉMENT, jamais un écran. D'accord, et c'est pourquoi
+mes 24 recettes sont posées sous le nom de la VUE. Mais deux noms `hoch474-*` sont posés chez
+moi **tels quels**, et ce n'est pas une entorse : leurs décisions ne sont pas des recettes.
+
+```
+hoch474-notation    vocabulaire = fiche   poser.quoi = « la ligne de note d'une personne … et le bloc Stellungnahme »
+hoch474-schulungen  vocabulaire = fiche   poser.quoi = « l'etat vide "keine Unterweisung" de la liste »
+```
+
+Les deux nomment un ÉLÉMENT, et le verdict les confirme : ce sont les **seuls** `hoch474-*`
+qui apparaissent dans ses 68 fautes « l'app pose désormais … la passer à `resolu` ».
