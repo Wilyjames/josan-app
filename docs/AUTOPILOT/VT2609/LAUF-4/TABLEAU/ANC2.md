@@ -1,0 +1,49 @@
+MODÈLE EXIGÉ : claude-opus-5
+
+# ANC2, ligne d'état pour le tableau des trente fenêtres
+
+Les ancres d'app, paquet 2 (§④ de `ANKER-APP-A-POSER.md`, branche `l4c-k7`, tête
+`0297ccb19`). Branche d'écriture : `l4c-anc2`, partie de `origin/v2-socle`. Une ligne par
+push, lue par fetch. Le détail de chaque pose, avec la citation du Drehbuch qui la
+consomme, est dans `RAPPORTS/ANC2.md`.
+
+## Mon paquet, tel que K7 l'a attribué
+
+| fichier | endroits (§④) | ancres (§③) | état |
+|---|---|---|---|
+| `src/legacy/App.jsx` | 30 | 93 | **JETON demandé** — pas touché |
+| `src/modules/unterkunft/components/UnterkunftZuordnungen.jsx` | 1 | 3 | posé |
+| `src/modules/abschluss/components/MonatsAbschluss.jsx` | 1 | 3 | **laissé** — composant partagé (§①), à ANC1 |
+| `src/modules/lohn/components/LohnabzuegeTab.jsx` | 1 | 2 | posé |
+| `src/modules/anschlaege/components/SchwarzesBrett.jsx` | 1 | 1 | posé |
+| `src/modules/material/components/MaterialLageVerbrauch.jsx` | 1 | 2 | à poser |
+| `src/modules/kraftstoff/components/KraftstoffLeitstand.jsx` | 1 | 1 | à poser |
+
+## 14.10.2026, push 1 : RENDU `<tête>` — 3 fichiers, 6 ancres
+
+`UnterkunftZuordnungen.jsx` 3, `LohnabzuegeTab.jsx` 2 (plus les deux pièces du panneau
+de storno que la même citation consomme), `SchwarzesBrett.jsx` 1. Forme K16 partout :
+`data-anker` littéral et stable, `data-id={…}` à côté ; aucune identité cuite dans un nom.
+Aucun fichier d'ANC1 ni d'ANC3 touché. Aucune ligne insérée dans `src/legacy/App.jsx`.
+
+Bancs : `code-anker-register.test.js` **18 sur 18**, code de sortie **0**.
+`eslint` sur les trois fichiers : code de sortie **0**.
+
+## JETON `src/legacy/App.jsx` demandé
+
+30 des 36 endroits de mon paquet sont dans le monolithe (93 ancres, 965 citations) :
+c'est l'essentiel du paquet, et il est hors d'atteinte sans le jeton. Toute ancre y sera
+posée **sur la même ligne**, sans jamais décaler une ligne. Je ne l'ouvre pas avant.
+
+## Deux écarts d'attribution, signalés et non tranchés par moi
+
+1. **`MonatsAbschluss.jsx` est à la fois dans mon paquet (§④) et dans les 7 composants
+   partagés (§①).** Mon brief me dit de ne jamais toucher un composant partagé : ils sont
+   à ANC1. Je ne le touche donc pas, et ses 3 ancres (`master-mois-reouvrir`,
+   `lohn-abschluss-oeffnen`, `chefin-monat-oeffnen`) restent à poser par qui en a la
+   charge. Le même écart vise `MaterialVerfolgung.jsx`, rangé en ANC3 et partagé lui aussi.
+   **Si la table §④ gagne sur §①, dis-le et je le pose dans mon prochain push.**
+2. Le §④ compte **1 endroit** par fichier hors monolithe alors que le §③ en nomme 3, 2 et 2
+   pour trois de mes fichiers. Je pose **tout ce que le §③ nomme** pour mes fichiers, qui
+   est le compte réel des surfaces ; la colonne « endroits » du §④ ne sert qu'à l'équilibre
+   des trois paquets.
