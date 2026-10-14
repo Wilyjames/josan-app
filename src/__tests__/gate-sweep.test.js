@@ -71,7 +71,7 @@ import {
 import {
   beweiseLaden, spaltenFuerTore, gruenMitBeweis, SPALTEN_GATE, SEITEN, STAENDE, OFFEN, PASS, FAIL, BLOCKED, herkunftVon,
   LAUF4_DIR, BEWEIS_ORDNER, DATEI_MUSTER,
-  beweisTraegtSeinGeste, beweisZeilen, beweisZeilenLesungen, beweisZeilenCacheLeeren, idDerZeile,
+  beweisTraegtSeinGeste, beweisZeilen, beweisZeilenLesungen, beweisZeilenCacheLeeren, idDerZeile, kontrollZiele,
 } from "../../scripts/v10/lauf4/register-spalten.mjs";
 
 const ZIEL = join(SRC, "diagnose", "gate-sweep.json");
@@ -517,6 +517,52 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
         expect(x.c.beweis, `${x.t.porte} · ${x.k} · ${s} : un rouge sans preuve`).toBeTruthy();
       }
     }
+  });
+
+  it("GARDE — aucun BLOCKED ne cache un FAIL : un refus du monde ne couvre jamais une réponse de l'app", () => {
+    // 15.10.2026, K12, demande de la coordination — « vérifier qu'aucun des
+    // 3 042 BLOCKED ne cache un FAIL ; c'est le genre de silence qui coûte
+    // cher au LAUF 4, et personne d'autre ne peut le lire ».
+    //
+    // MESURÉ, et la réponse est ZÉRO. Remonté non pas à la cellule (la croire
+    // serait croire ce qu'on vérifie) mais aux LIGNES BRUTES qui la visent.
+    // Sur les 3 042 cellules BLOCKED de la colonne banc, les statuts que les
+    // preuves y posent sont : NICHT_SPIELBAR 3 714, MONDE 395, FEHLER 22 —
+    // tous des refus du monde ou du banc — plus 55 « FAIL » et 66 « PASS »
+    // qui sont des verdicts EMPRUNTÉS au geste sur des portes de LECTURE, et
+    // que la loi du 13.10 range en « ohne Objekt » (nommé vaut mesuré, non
+    // nommé vaut non mesuré). Aucun n'est la mesure d'un contrôle.
+    //
+    // ET CE ZÉRO EST STRUCTUREL, pas une chance du jour : `zelle` range le
+    // FAIL AVANT le bloqué, donc un contrôle NOMMÉ en échec ne peut jamais
+    // se retrouver derrière un BLOCKED. Cette garde tient cette propriété,
+    // parce qu'un ordre de tri se change en une ligne et que le silence qui
+    // s'ensuivrait ne se verrait nulle part.
+    const index = new Map(TORE.map((t) => [t.porte, t]));
+    const parZelle = new Map();
+    for (const z of BEWEISE.banc.letzte)
+      for (const ziel of kontrollZiele(z, index).ziele) {
+        const key = `${ziel.porte}\u0000${ziel.kontrolle}`;
+        if (!parZelle.has(key)) parZelle.set(key, []);
+        parZelle.get(key).push({ ...ziel, datei: z.datei, zeile: z.zeile });
+      }
+    const verdeckt = [];
+    const ohneGrund = [];
+    let blockiert = 0;
+    for (const t of SPALTEN.tore) for (const k of KONTROLLEN) {
+      const c = t.kontrollen[k].banc;
+      if (c.stand !== BLOCKED) continue;
+      blockiert += 1;
+      // Un BLOCKED sans motif reste rouge : sans motif, rien ne distingue un
+      // blocage d'un silence.
+      if (!(c.beweis && c.beweis.grund)) ohneGrund.push(`${t.porte} · ${k}`);
+      for (const l of parZelle.get(`${t.porte}\u0000${k}`) || [])
+        if (l.verdikt === FAIL)
+          verdeckt.push(`${t.porte} · ${k} · ${l.datei}:${l.zeile} (${l.roh})`);
+    }
+    expect(blockiert, "aucune cellule BLOCKED : cette garde ne mesurerait rien").toBeGreaterThan(0);
+    expect(verdeckt, `un FAIL caché derrière un bloqué : ${verdeckt.slice(0, 5).join(" | ")}`).toEqual([]);
+    expect(ohneGrund, `un bloqué sans motif : ${ohneGrund.slice(0, 5).join(", ")}`).toEqual([]);
   });
 
   it("aucune ligne de preuve illisible, d'un autre jour que son fichier, ni de contrôle sans porte : un rouge ne se perd pas", () => {
