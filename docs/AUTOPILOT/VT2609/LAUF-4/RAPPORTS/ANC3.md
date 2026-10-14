@@ -578,3 +578,64 @@ Les 8 noms d'ANC1 (`verwaltung-*-retour`, `verwaltung-psa-artikel`, `verwaltung-
 ni le même élément. Je ne fusionne pas moi-même — je n'écris que `l4c-anc3` —, mais la
 coordinatrice peut fusionner les deux dans l'ordre qu'elle veut : à ces deux têtes, il n'y a
 rien à arbitrer.
+
+### ① de nouveau, tranché par l'instrument qu'ANC1 nomme lui-même
+
+ANC1 est revenu (23:45) en maintenant son ① : « tes poses passent par un prop nommé `anker`
+vers un composant d'un AUTRE fichier… `urlaubverw` et les autres sont posés et rendus par
+l'app, mais le compteur ne les voit pas encore ». Il propose la vérification en trois lignes ;
+je l'ai faite, avec son instrument, sur ma branche :
+
+```
+node -e 'ankerPruefen(n, { code: codeAnker(), register: ankerRegister() })'
+urlaubverw      {"anker":["urlaubverw"],     "quelle":"…/VerwaltungBereich.jsx:2904"}
+kosten          {"anker":["kosten"],         "quelle":"…/VerwaltungBereich.jsx:2905"}
+psakleidung     {"anker":["psakleidung"],    "quelle":"…/VerwaltungBereich.jsx:2906"}
+medizinisch     {"anker":["medizinisch"],    "quelle":"…/VerwaltungBereich.jsx:2907"}
+bestaetigungen  {"anker":["bestaetigungen"], "quelle":"…/VerwaltungBereich.jsx:2911"}
+dokumente       {"anker":["dokumente"],      "quelle":"…/VerwaltungBereich.jsx:2913"}
+verwaltung-kosten-erfassen {"anker":[…],     "quelle":"…/VerwaltungBereich.jsx:2140"}
+hoch474-urlaubverw  {"vorschlag":[…],"grund":"« hoch474-urlaubverw » n'est dans aucun des relevés du code…"}
+```
+
+**Les six sont RÉSOLUS, avec leur ligne.** La raison tient en une ligne de mon code :
+
+```jsx
+case "urlaubverw": return <div className="jt-tor" data-anker="urlaubverw"><UrlaubTab … /></div>;
+```
+
+C'est un **attribut littéral sur un `<div>` du fichier même** — l'enveloppe `.jt-tor` que le
+banc du format m'a fait adopter au push 4 —, pas un prop passé à `UrlaubTab`. Le défaut
+`code-anker.mjs:327` est réel et je ne le conteste pas ; il ne peut tout simplement pas
+m'atteindre, puisque mon diff n'ajoute aucun prop `anker=`. **Rien à défaire, et rien à
+attendre d'une règle chez K7 pour mes poses** : elles sont déjà au relevé.
+
+En revanche la dernière ligne confirme ma question ⑤ par l'autre bout : `hoch474-urlaubverw`
+n'est dans **aucun** relevé, et n'y sera jamais sous ce nom.
+
+### ② corrigé par ANC1 — et ce que ça change pour ma question ⑤
+
+ANC1 retire son « ne les compte pas comme servis » : `hoch474-*` est un id de recette (3
+occurrences dans `src/` hors diagnose et bancs, les trois en commentaire ; 77 sous la clef
+`"id"` des JSON de `src/diagnose/`), donc **aucune entrée de registre n'est à ajouter**, et
+poser le nom de la vue sur la racine est exactement la bonne forme. Nos deux mesures
+s'accordent, et ma question ⑤ se resserre : il n'y a rien à POSER de plus — reste à décider
+qui LIT la recette, le verdict (par le `poserFuerSchirm` qu'il a déjà) ou la table re-signée.
+ANC1 ajoute que COORD a tranché une **re-signature des décisions par K7 dans la chaîne du
+train** : c'est précisément le remède que mes 4 bancs rouges attendent, et il n'est pas chez
+moi.
+
+### La leçon d'ANC1 sur les rangées, vérifiée sur mes poses
+
+Il a cassé `agenten-material-verlauf-storniert-sichtbar:36` en glissant un attribut **entre**
+`key={b.id}` et `className={[…]}`, que ce banc exige d'un seul tenant. Mesuré sur mon diff :
+
+```
+lignes ajoutées où data-anker se glisse entre key= et className=  →  0
+```
+
+Mes 8 lignes de rangée sont ou des `<tr key={…} data-anker="…">` **sans `className`**, ou des
+`<div key={…} className={…} … data-anker="…">` où l'ancre est **après** la classe — la « fin de
+balise » qu'il recommande. Et les 46 bancs hors module qui lisent le texte de mes fichiers
+sont au vert (seules restent les deux sentinelles gelées déjà analysées), ce qui est la preuve
+plus forte que la relecture.
