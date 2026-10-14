@@ -31,8 +31,10 @@ Branche : `l4c-didem`, partie de `origin/v2-socle` = `4f70dd84c` (train 74),
 
 ## LA LIGNE D'ÉTAT
 
-**13/13 VERTES c5cb5a5e2** — les treize portes sont corrigées, chacune avec son
-banc.
+**13/13 VERTES 4ee8c6b68** — les treize portes sont corrigées, chacune avec son
+banc, **et 10 des 11 écrans émetteurs frappent leur clef** : la chaîne est
+fermée de bout en bout sur douze des treize portes. Le onzième émetteur (④) est
+une question à instruire, nommée plus bas — sa porte, elle, est verte.
 `npx vitest run src/__tests__/lauf4/didem-` : **13 fichiers, 77 clauses, code
 de sortie nu 0.** Les quatre portes qui portent de l'argent d'abord, chacune
 avec son banc qui prouve le montant AVANT et APRÈS.
