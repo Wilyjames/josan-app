@@ -1,0 +1,36 @@
+# LAUF 4 · ANC3 — LES ANCRES D'APP, PAQUET 3
+
+MODÈLE EXIGÉ : claude-opus-5
+
+Branche : `l4c-anc3`, partie d'`origin/v2-socle`. Lot ouvert le 14.10.2026.
+Paquet lu sur `origin/l4c-k7` à `0297ccb19`
+(`docs/AUTOPILOT/VT2609/LAUF-4/ANKER-APP-A-POSER.md`, §④).
+
+## Mon paquet, remesuré et non recopié
+
+Les trois tables du socle ne sont PAS celles de `l4c-k7` (trois blobs différents) : le
+glouton de `paquets()` rejoué sur les tables du socle rend ANC1 à 2 101 citations au lieu
+de 2 315, donc une autre répartition. **La répartition qui fait loi est celle que les
+trois fenêtres lisent**, c'est-à-dire celle du §④ de l'extraction, engendrée sur les
+tables de `l4c-k7`. Rejouée sur ces tables-là, elle rend exactement l'attendu :
+
+```
+ANC3 21 fichiers 36 endroits 1368 cit 139 noms
+```
+
+C'est cette liste de 21 fichiers que je pose, et elle seule.
+
+## Ce que je ne touche pas
+
+| fichier | pourquoi |
+|---|---|
+| `src/modules/material/components/MaterialVerfolgung.jsx` (2 endroits, 65 cit.) | Le glouton du §④ le met dans ANC3, mais c'est l'un des **7 composants partagés** du §①, et mon brief les donne tous à ANC1 (« ni les 7 composants partagés »). Deux lots n'écrivent jamais le même fichier : je m'abstiens plutôt que de risquer la double pose. **Question à la coordinatrice ci-dessous.** |
+| `docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json` (1 endroit, 1 cit.) | Artefact fabriqué (`scripts/v10/lauf4/app-struktur-4.mjs`), pas une source : il naît à la pose, chez la coordinatrice. Il n'y a pas d'ancre à y poser. |
+
+Reste à ma main : **19 fichiers, 33 endroits**.
+
+## État
+
+| quand | ligne |
+|---|---|
+| 14.10, ouverture | OUVERT — paquet remesuré (21/36/1368/139), page posée, pose commencée. |
