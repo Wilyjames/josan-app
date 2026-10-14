@@ -318,3 +318,136 @@ entiers (`bestaetigung`, `einsatzsteuerung`, `ketten`, `koordination`, `lohn`,
 TZ=Europe/Berlin npx vitest run (les 9 bancs + les 13 modules)
                                         EXIT=0   573 fichiers, 7 402 essais
 ```
+
+## Les douze derniers fichiers — 12 endroits, 38 noms
+
+| fichier | ancre posée | cit. | lots | où |
+|---|---|---|---|---|
+| `anschlaege/MaAnschlaege.jsx` | `mitarbeiter-schwarzes-brett` | 32 | K7, KONTROLLE, V3 | la carte d'un Anschlag (`.ma-an-item`, `data-id={a.id}`) : son titre, son texte, son état de lecture et son « gelesen & verstanden » sont dedans. Fichier sans aucune ancre avant. |
+| `fahrgemeinschaft/FgNichtOptimiert.jsx` | `fg-nicht-optimiert` | 5 | K7, V3 | la section. Les quatre listes (conflit Kraftstoff, zusammenlegen?, fährt leer, doppelt) ont chacune leur `.map()` : porter le nom sur la ligne l'écrirait quatre fois (banc n°467 ④). Les lignes se visent par `[data-anker="fg-nicht-optimiert"] .drow`, leur jeton d'état dit laquelle. Fichier sans aucune ancre avant. |
+| `datencenter/DatencenterView.jsx` | `datencenter` (racine) | 14 + 4 | KONTROLLE, V3 | `.kf-lt`. `datencenter` et `hoch474-datencenter` veulent la même valeur : une pose. |
+| `dokumentation/DokumentationBereich.jsx` | `dokumentation` (racine) | 37 + 1 | KONTROLLE, V3 | enveloppe `.jt-tor` autour du `<Sec>` rendu — PAS dans `Sec`, qui sert aussi la seconde section du fichier. |
+| `datencenter/DokumentPruefDialog.jsx` | `verwaltung-datencenter-anfordern` | 7 | KONTROLLE | le bouton « 📨 Dokument anfordern », seul bouton nu d'un dialogue dont les quatre autres commandes sont ancrées. Il portait un `data-testid` CUIT (`"pruef-anfordern-" + dok.id`) : il reste, l'ancre stable s'ajoute à côté avec `data-id`. |
+| `material/MaterialVorschlaege.jsx` | `material-vorschlaege-radar` | 14 | KONTROLLE, V3 | la rangée des trois commandes d'un Vorschlag (Übernehmen / Ablehnen / Ablehnen & korrigieren), `data-id={v.key}` : la fiche nomme les trois, un seul porteur les tient. |
+| `durchfuehrung/DurchfuehrungBoard.jsx` | `einsatzleiter-durch-klaerung-lohn` | 15 | K7, KONTROLLE, V3 | la carte d'une Klärung du Lohnbüro, `data-id={f.id}`. |
+| | `einsatzleiter-durch-klaerung-ln` | 12 | K7, KONTROLLE, V3 | la carte d'une Klärung du LN-Managements, `data-id={k.id}`. |
+| | `einsatzleiter-durch-zuruecknehmen` + `chefin-durchfuehrung` | 2 + 1 | V3 | **trois noms, un bouton, deux places.** Le bouton porte DÉJÀ `df.zuruecknehmen`, que le Drehbuch cite et que le Tutorial du Teamleiter vise : on ne la renomme pas. Le plus cité des deux noms neufs prend l'enveloppe `.jt-tor` en `data-anker` ; le second prend le `data-testid` du bouton, que `code-anker.mjs` relève aussi comme ancre du code. |
+| `abwesenheit/AbwesenheitenView.jsx` | `einsatzleiter-freigabe-decider` | 14 | KONTROLLE, V3 | la feuille `.fgrid` qui tient LES DEUX décisions (Freigeben / Ablehnen) ET leur champ de motif, `data-id={f.antragId}` : la fiche nomme les trois. |
+| | `einsatzleiter-freigabe-zuruecknehmen` + `chefin-einsatzfreigabe-zurueck` | 8 + 2 | KONTROLLE, V3 | « MÊME POSE » dit la fiche : le plus cité en `data-anker`, le second en `data-testid`, sur le même bouton. |
+| | `abwesenheiten` (racine) | 1 | V3 | `.kf-lt.stk`. Fichier sans aucune ancre avant. |
+| `notation/StellungnahmeBereich.jsx` | `notation` (racine) | 58 | KONTROLLE | `.kf-lt`. |
+| | `chefin-schuldfrage` | 12 | KONTROLLE, V3 | le bouton « ⚖ Schuldfrage entscheiden » qui OUVRE la question — celui qui TRANCHE était ancré deux lignes plus bas, pas celui qui ouvre. |
+| | `chefin-note-korrektur` | 9 | KONTROLLE, V3 | la ligne d'un point de note avec sa Begründung, `data-id={e.id}` — le bouton voisin qui efface était ancré, la correction non. |
+| | `hoch474-notation` | 7 | K7, V3 | la ligne de note d'une personne, `data-id={m.id}`. **Pas une racine** : sa fiche dit « la ligne de note », pas « l'élément racine » — le nom se pose donc tel qu'il est cité, préfixe compris. |
+| `projekte/ProjekteBereich.jsx` | `chefin-nachtrag` | 14 | V3 | la carte d'un Nachtrag, `data-id={n.id}`, ET `data-wert={s}` ajouté au bouton de transition (l'idiome de `notation.notation.schuld-entscheiden`) : la décision se vise exactement, `[data-anker="chefin-nachtrag"][data-id=…] [data-wert="genehmigt"]`. Le circuit était ancré de bout en bout sans que rien ne nomme la décision. |
+| | `pm-projekt-bearbeiten` | 12 | KONTROLLE, V3 | le bandeau de correction avec son champ « Kunde wählen/tippen … ». |
+| | `pm-projekt-anlegen` | 7 | KONTROLLE | la feuille du formulaire, qui tient les huit champs ET son « Anlegen ». |
+| | `pm-projekt-loeschen` | 7 | KONTROLLE | le « 🗑 Löschen » du bandeau. |
+| | `projekte` (racine) | 4 | V3 | `.kf-lt.stk`. |
+| | `pm-baustellen-uebernehmen` | 1 | V3 | le bouton qui reprend une Baustelle, `data-id={c.baustelle}` — la section était ancrée, le geste non. |
+| `statistik/WirtschaftCockpit.jsx` | `statistiker-entscheidung-vorschlagen` | 11 | KONTROLLE, V3 | le bouton « + Entscheidung vorschlagen ». |
+| | `statistiker-wirtschaftsregeln-reset` | 8 | KONTROLLE | « ↺ Auf Standard zurücksetzen ». |
+| | `statistiker-wirtschaftsregeln-aendern` | 7 | KONTROLLE | « ✏ Regeln ändern ». |
+| | `statistiker-simulation` | 3 | V3 | la section SIMULATION (§L). |
+| | `statistiker-alarme` | 2 | V3 | la ligne d'une alarme, `data-id={a.baustelle}` — c'est elle qui déclenche `alarmOeffnen`. |
+| `lohn/LohnBereich.jsx` | `lohn-absenzen-lohn` | 15 | K7, V3 | la rangée d'une Vertragsart dans ABSENZEN & LOHN, `data-id={v.id}` : c'est là que se lit « payé / non payé ». |
+| | `lohn-konfig-auto` | 7 | KONTROLLE | la racine de l'onglet Konditionen, qui tient les Zuschläge, la Lohnart et les paliers de pause — « tous nus » ; seule la règle VMA au milieu était ancrée. |
+| | `lohnauto` (racine) | 7 + 4 | KONTROLLE, V3 | la racine du module. |
+| | `lohn-zuschlag-saetze` | 1 | V3 | la section ZUSCHLAG-SÄTZE. |
+| | `chefin-lohn-freigabe-zurueck` | 1 | V3 | en `data-testid` sur le bouton qui porte déjà `lohn-freigabe-zurueck` — une ancre que le banc n°467 ① exige à cet endroit, une seule fois, et qu'on ne renomme donc pas. |
+
+### ⚠ Les noms de mon paquet que je ne pose PAS, et pourquoi
+
+| nom | cit. | la raison, mesurée |
+|---|---|---|
+| `teamleiter-entscheidung-umsetzen` | 8 | **L'extraction le dit elle-même : « LE GESTE LUI-MÊME N'EXISTE PAS ENCORE DANS L'ÉCRAN : à confirmer avant de poser. »** Mesuré : `WirtschaftCockpit.jsx` ne porte aucune mise en œuvre d'une Entscheidung — ni bouton, ni appel de porte. Poser une ancre sur un geste qui n'existe pas serait un faux couvert : la recette passerait le juge et échouerait devant Chrome. Rien n'est posé ; c'est une question de Drehbuch ou un manque d'app, pas une pose. |
+| `lohn-klaerung-geklaert`, `-anlegen`, `-freigeben`, `-fragen` | 14 + 11 + 9 + 8 | Les quatre gestes sont rendus par `src/modules/lohn/components/KlaerungTab.jsx` — **le paquet d'ANC1**, où ANC1 pose déjà `lohn-klaerung-verwerfen` et `lohn-klaerung-freigabe-zurueck`. `LohnBereich.jsx` n'en rend que le bandeau d'attente. Je n'écris pas le fichier d'un autre lot. |
+| `einsatzleiter-lohn-suivi-lecture` | 13 | Le suivi de l'Einsatzleiter (`NUR_SUIVI_ROLLEN`) n'ouvre qu'un onglet, « Büro », rendu par `src/modules/lohn/components/BueroTab.jsx` — **le paquet d'ANC1** (1 endroit, 105 cit.). Idem. |
+| `chefin-bestaetigung-stellvertretend` | 1 | Rendu par `BestaetigungenTab.jsx` — **le paquet d'ANC1**. |
+| `teamleiter-sakra-kanal` / `lnb-sakra-kanal`, pour la LIGNE d'un message | 18 / 12 | La racine du fil est posée ; « la ligne d'un message » et « l'annonce épinglée » sont rendues par `src/modules/ln/components/SakraKanal.jsx` — **un fichier qu'aucun des trois paquets ne porte**. |
+| `einsatzleiter-plan-stellungnahme-banner` | 2 | Le bandeau « Stellungnahme offen » du Kasten est rendu par `src/modules/notation/components/StellungnahmeBanner.jsx` — **lui non plus n'est dans aucun des trois paquets**. |
+| `src/modules/material/components/MaterialVerfolgung.jsx` | 65 (2 endroits) | L'un des **7 composants partagés**, que mon brief donne tous à ANC1. Le glouton du §④ le met dans ANC3 : contradiction entre le brief et la table. Je m'abstiens plutôt que de risquer la double pose. |
+| `docs/.../APP-STRUKTUR-LAUF-4.json` | 1 | Artefact fabriqué (`app-struktur-4.mjs`) : il naît à la pose, chez la coordinatrice. Il n'y a pas d'ancre à y poser. |
+
+## CE QUE MA POSE REND ROUGE DANS LES BANCS DU LAUF 4 — mesuré, pas supposé
+
+**Le socle est VERT sur les 96 bancs de `src/__tests__/lauf4/`** (mesure faite dans un
+`git worktree` détaché sur `origin/v2-socle`, sans mes sources :
+`TZ=Europe/Berlin npx vitest run src/__tests__/lauf4` → **EXIT 0**, 95 fichiers verts,
+1 115 essais, 1 ignoré). **Avec mes sources : EXIT 1, 7 fichiers rouges, 11 essais.**
+Ces rouges sont donc les miens, et je ne les porte pas au compte de quelqu'un d'autre.
+
+### Ce qu'ils disent, mot pour mot
+
+Soixante-huit fois, l'instrument de K7 écrit la même phrase :
+
+```
+décision « ancre à poser » que L'APP POSE DÉSORMAIS
+  (src/modules/ln/components/LnManagementView.jsx:872) : la passer à « resolu »
+  — lnb-ln-anfordern
+```
+
+**Ce n'est pas un défaut : c'est l'accusé de réception de la pose.** La table du lecteur
+porte une DÉCISION par nom (`ancre-a-poser` / `resolu` / `ohne-schirm`) ; l'app vient de
+poser l'ancre, la décision doit donc être portée à `resolu`. C'est exactement la mission
+de K7 — son banc s'appelle « K7 · le transport vers un autre lot » — et le §4 de la
+doctrine le dit dans l'autre sens : **les artefacts naissent à la pose**, pas avant.
+
+### Lequel la chaîne du train efface, lequel attend K7 — mesuré
+
+J'ai rejoué l'étape 4 de la chaîne du train (§5) dans le worktree, **avec mes sources**,
+puis les sept bancs :
+
+| banc | essai | après `kontrollen.mjs`, `liens.mjs` ×4, `leser-anker --tabelle` ×3, `leser-anker-poser.mjs` |
+|---|---|---|
+| `kontrollen` | ① les fichiers de jour | **VERT** |
+| `liens` | ⑦ le registre écrit · ⑨ la table écrite | **VERT** (le banc nommait lui-même le remède : « relancer `liens.mjs` ») |
+| `leser-anker-poser` | ⑬ l'artefact au niveau de son générateur | **VERT** |
+| `leser-anker` | ① couvre le tas · ③ un glissement | **ROUGE** — attend la décision |
+| `leser-anker-uebertragen` | ⑤ · ⑨ · ⑫ | **ROUGE** — attend la décision |
+| `code-anker-register` | ⑮ la frontière tient | **ROUGE** — sentinelle gelée |
+| `woche3` | ⑭ une ancre posée en prop | **ROUGE** — même nom |
+
+**Trois des sept s'effacent à la chaîne du train**, sans que personne décide quoi que ce
+soit : ce sont des artefacts en retard sur la source, et l'étape 4 les refait.
+(`liens.mjs` sort 1, mais c'est le rouge connu du §2 — la sentinelle 502/513 de K1 — et
+il écrit son registre quand même.)
+
+**Quatre attendent K7**, et pour deux raisons distinctes :
+
+1. `leser-anker` ① / ③ et `leser-anker-uebertragen` ⑤ / ⑨ / ⑫ : les 68 décisions
+   `ancre-a-poser` à porter à `resolu`. Rejouer `--tabelle` ne suffit PAS, et c'est
+   voulu — l'outil l'écrit : « **0 décision(s) PORTÉE(S) et sortie(s) du tas** ». La
+   décision vit dans `ANKER-LECTEUR-*.json`, la source de K7 ; la table n'en est que la
+   mesure. **Propriétaire : K7.** Chaque ligne porte déjà son `fichier:ligne` de pose.
+2. `code-anker-register` ⑮ et `woche3` ⑭ : deux sentinelles GELÉES qui nomment
+   `verwaltung-kosten-erfassen` comme exemple d'« ancre d'une table que PERSONNE ne
+   rend ». Ma pose la rend — et c'est précisément ce que l'extraction réclame (« Les noms
+   que l'app fixait et ne rendait pas : POSÉS »), avec 10 citations du Drehbuch derrière.
+   **Mesure pour K7** : des neuf ancres de `REF_TABELLEN` (`aufgabe.js:102-120`),
+   **`teamleiter-ln-anfordern` est désormais la SEULE que rien ne rend** —
+
+   ```
+   chefin-bericht-lesen 1 · verwaltung-dokument-pruefen 1 · verwaltung-unterkunft-vertrag 1
+   material-engpass-avant-einsatz 1 · teamleiter-ln-anfordern 0 · lnb-rechnung-abgleich 1
+   mitarbeiter-kraftstoff-beleg 1 · einsatzleiter-unbest-board-lecture 1
+   verwaltung-kosten-erfassen 1  ← ma pose
+   ```
+
+   Le remède est d'une ligne : retirer `verwaltung-kosten-erfassen` des deux listes
+   d'exemples, garder `teamleiter-ln-anfordern`, avec un motif daté. La RÈGLE que ces
+   bancs gardent ne bouge pas — et l'essai ⑯ la prouve déjà sur un arbre fabriqué, donc
+   la garde reste entière. **Je n'écris pas le banc d'un autre lot ; la correction est à
+   K7.**
+
+### Ce que la régénération donne comme chiffre
+
+`leser-anker-poser.mjs` rejoué sur le socle AVEC mes sources :
+
+```
+793 lignes → 633 noms distincts → 282 poses, 3282 citations,
+sur 45 fichiers et 88 endroits
+```
+
+contre **378 poses sur 53 fichiers et 108 endroits** avant. **Vingt endroits fermés**,
+96 poses sorties du tas. C'est la mesure de ce que cette fenêtre a posé.

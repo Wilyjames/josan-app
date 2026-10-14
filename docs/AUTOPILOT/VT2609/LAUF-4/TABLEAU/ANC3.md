@@ -39,7 +39,23 @@ Reste à ma main : **19 fichiers, 33 endroits**.
 | 14.10, pose 3 | RENDU `LnManagementView.jsx` — 2 endroits, 18 noms, 141 citations. eslint 0 ; `src/modules/ln` 0 (985 essais) ; les 10 bancs hors module 0. |
 | 14.10, pose 4 | RENDU `VerwaltungBereich.jsx` — 3 endroits, 16 noms sur 17, 130 citations. **DEUX BANCS ROUGES corrigés, pas remontés** : `n467` ④ (aucune ancre en double) et `agenten-format-baustellen-chat` (aucun style en ligne) — la FORME de pose a changé partout : un nom, un porteur, et les 14 enveloppes portent la classe `.jt-tor` de la maison au lieu d'un style de ligne. Détail dans `RAPPORTS/ANC3.md`. eslint 0 ; les 6 modules touchés 0 (3 792 essais) ; les 13 modules voisins + 9 bancs 0 (7 402 essais). Reste : 14 fichiers, 15 endroits. |
 
-## BLOQUÉ — deux questions, exactes
+| 14.10, pose 5 | RENDU — les douze derniers fichiers : 12 endroits, 38 noms. eslint 0 ; les 11 modules touchés 0 (5 872 essais) ; les 46 bancs hors module qui lisent leur texte 0. |
+| 14.10, mesure | **7 bancs du LAUF 4 passent au rouge par ma pose, et le socle était VERT sur les 96.** Mesuré en worktree détaché sur `origin/v2-socle`, puis avec mes sources, puis après l'étape 4 de la chaîne du train : **3 s'effacent à la chaîne** (`kontrollen` ①, `liens` ⑦/⑨, `leser-anker-poser` ⑬), **4 attendent K7** — 68 décisions `ancre-a-poser` à porter à `resolu` (`leser-anker` ①/③, `leser-anker-uebertragen` ⑤/⑨/⑫), et deux sentinelles gelées qui nomment `verwaltung-kosten-erfassen` (`code-anker-register` ⑮, `woche3` ⑭). Détail et remède d'une ligne dans `RAPPORTS/ANC3.md`. |
+| 14.10, ménage | Retrait de `scripts/v10/lauf4/.tmp-anc3-poser.mjs` — une copie de mesure de l'extracteur de K7 qu'un `git add -A` du push 2 avait emportée. Elle ne modifiait aucun fichier de K7 et n'était importée par rien. |
+
+## PAQUET POSÉ — 19 fichiers sur 21, 33 endroits sur 36
+
+| | |
+|---|---|
+| fichiers posés | **19** (les 21 du §④ moins `MaterialVerfolgung.jsx`, moins l'artefact JSON) |
+| endroits posés | **33** sur 36 |
+| noms posés | **129** sur 139 |
+| noms non posés, chacun avec son motif mesuré | **10** (voir `RAPPORTS/ANC3.md`) |
+
+Chaque pose nomme, dans `RAPPORTS/ANC3.md`, la citation du Drehbuch qui la consomme :
+son nom de lecteur, son compte de citations, les lots qui le lisent, et l'élément exact.
+
+## BLOQUÉ — quatre questions, exactes
 
 **① `src/modules/ln/components/SakraKanal.jsx` n'est dans AUCUN des trois paquets. À qui ?**
 
@@ -62,3 +78,25 @@ résout, mais la réponse « stellvertretend » est rendue par
 porte justement la procuration. Je n'écris pas son fichier. **Recommandation : qu'ANC1
 porte ce nom en même temps que le sien, sur la procuration de cette rangée.** C'est le
 seul des 139 noms de mon paquet que je ne peux pas poser moi-même.
+
+**③ Six autres noms de mon paquet sont rendus par le fichier d'un AUTRE lot, ou par un
+fichier qu'aucun paquet ne porte. Qui les pose ?**
+
+| nom(s) | cit. | le fichier qui les rend | à qui il est |
+|---|---|---|---|
+| `lohn-klaerung-geklaert`, `-anlegen`, `-freigeben`, `-fragen` | 42 | `lohn/KlaerungTab.jsx` | **ANC1** (il y pose déjà 2 noms de Klärung) |
+| `einsatzleiter-lohn-suivi-lecture` | 13 | `lohn/BueroTab.jsx` | **ANC1** |
+| `einsatzleiter-plan-stellungnahme-banner` | 2 | `notation/StellungnahmeBanner.jsx` | **aucun paquet** |
+
+Recommandation : les cinq noms de `lohn/` à ANC1, qui ouvre déjà ces deux fichiers ;
+`StellungnahmeBanner.jsx` et `SakraKanal.jsx` (question ①) à qui tu veux — mais ils ne
+sont dans aucune des trois listes du §④, donc personne ne les ouvrira sans un mot de toi.
+
+**④ `teamleiter-entscheidung-umsetzen` (8 cit.) : l'extraction dit « LE GESTE N'EXISTE PAS
+ENCORE DANS L'ÉCRAN : à confirmer avant de poser ». Confirmé : il n'existe pas.**
+
+Mesuré dans `statistik/WirtschaftCockpit.jsx` : aucune mise en œuvre d'une Entscheidung —
+ni bouton, ni appel de porte. Je n'ai rien posé : une ancre sur un geste absent ferait
+passer la recette au juge et échouer devant Chrome, le « vert qui ne veut rien dire » que
+le LAUF 4 chasse. **C'est un manque d'app (un propriétaire D1/D2/D3) ou un geste de
+Drehbuch à retirer — pas une pose.** Dis-moi lequel.

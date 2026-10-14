@@ -134,7 +134,14 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                     </div>
                   );
                 })()}
-                <div className="kf-lt-akt mat-vorschlag-actions no-print">
+                {/* 14.10.2026, ANC3 — `material-vorschlaege-radar` (14 citations)
+                    nomme LES TROIS commandes d'un Vorschlag : « Übernehmen »,
+                    « Ablehnen » et « Ablehnen & korrigieren ». Une ancre nomme
+                    UN élément (banc n°467 ④), et les trois boutons n'en font
+                    qu'un : leur rangée. Elle porte le nom, et `data-id={v.key}`
+                    dit DE QUEL Vorschlag — les boutons se visent en descendant.
+                    Ce fichier ne portait aucune ancre sur ses commandes. */}
+                <div className="kf-lt-akt mat-vorschlag-actions no-print" data-anker="material-vorschlaege-radar" data-id={v.key}>
                   <button className="bst-ok" disabled={busy} onClick={() => entscheiden(v, "akzeptiert")}>
                     ✓ {v.aktion.typ === "rueckgabe" ? tt("Rückgabe-Prozess öffnen")
                       : v.aktion.typ === "ausgabe" ? tt("Ausgabe-Prozess öffnen")

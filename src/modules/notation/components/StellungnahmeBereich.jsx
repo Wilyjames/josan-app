@@ -337,8 +337,12 @@ function SchuldZeile({ stand, name, antwort, onEntscheiden, onAntwort }) {
       <span className="no-print st-schuld-akt">
         {!antwort && !antwortForm && onAntwort &&
           <button className="btn-ghost sm" onClick={() => setAntwortForm(true)}>💬 {tt("Antwort erfassen")}</button>}
+        {/* 14.10.2026, ANC3 — `chefin-schuldfrage` (12 cit.) : le bouton qui
+            OUVRE la question de faute. Le geste qui TRANCHE est ancré deux
+            lignes plus bas (`notation.notation.schuld-entscheiden`, avec son
+            `data-wert`) ; celui qui l'ouvre ne l'était pas. */}
         {!offenForm && stand.status === "offen" &&
-          <button className="btn-ghost sm" onClick={() => setOffenForm(true)}>⚖ {tt("Schuldfrage entscheiden")}</button>}
+          <button className="btn-ghost sm" data-anker="chefin-schuldfrage" onClick={() => setOffenForm(true)}>⚖ {tt("Schuldfrage entscheiden")}</button>}
         {/* 04.09.2026 — RÈGLE (1). Rouvrir la Schuldfrage DÉFAIT une décision
             déjà tranchée sur un homme nommé (« Verschulden festgestellt » /
             « kein Verschulden ») et rend ou reprend des points de note. Ni
@@ -448,8 +452,13 @@ export function NotenPosten({ ereignisse, drole, onLoeschen }) {
             <span className="grow" />
             <button className="linkbtn" onClick={() => setOffen(false)}>{tt("Abbrechen")}</button>
           </div>
+          {/* 14.10.2026, ANC3 — `chefin-note-korrektur` (9 cit.) : la correction
+              MANUELLE d'un point de note. Le voisin qui l'efface est ancré
+              (`notation.notation.bewertung-loeschen`) ; la ligne où l'on écrit
+              la Begründung, elle, ne l'était pas. Un seul porteur : la ligne du
+              point, avec son identité à côté. */}
           {ereignisse.map((e) => (
-            <div key={e.id} className="noten-posten-z" data-notation-key={e.id}>
+            <div key={e.id} className="noten-posten-z" data-notation-key={e.id} data-anker="chefin-note-korrektur" data-id={e.id}>
               <span className={"kf-chip " + ((+e.delta || 0) > 0 ? "gruen" : "rot")}>
                 {(+e.delta || 0) > 0 ? "+" + e.delta : e.delta}</span>
               <span className="fns">{tt(quelleLabel(e.quelle))}</span>
@@ -715,8 +724,10 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
   };
   if (no.laedt) return <NotationSkelett />;
 
+  /* 14.10.2026, ANC3 — la racine de l'écran porte le nom de la vue (`notation`,
+     58 cit., KONTROLLE ; décision ④, forme K16), comme `BilanzSchirm.jsx:39`. */
   return (
-    <div className="kf-lt">
+    <div className="kf-lt" data-anker="notation">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">📝</span>
           <span className="sec-t">{tt("STELLUNGNAHMEN")} ({offen.length} {tt("offen")})</span>
@@ -828,7 +839,13 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
               // total se refasse a la main.
               const gruende = Object.entries(n.posten || {}).filter(([, d]) => d !== 0);
               return (
-              <div key={m.id} className={"kf-item " + (NOTE_FARBE[noteStufe100(n.gesamt, regeln)] || "grau")} data-notation-key={m.id}>
+              /* 14.10.2026, ANC3 — `hoch474-notation` (7 cit.) : « la ligne de
+                 note d'une personne (nom, points, motif) ». ⚠ Ce nom n'est PAS
+                 une racine d'écran — sa fiche ne dit pas « l'élément racine » —
+                 il se pose donc tel qu'il est cité, préfixe compris, et non
+                 raccourci en `notation` (qui est, lui, la racine, posée plus
+                 haut sur `.kf-lt`). */
+              <div key={m.id} className={"kf-item " + (NOTE_FARBE[noteStufe100(n.gesamt, regeln)] || "grau")} data-notation-key={m.id} data-anker="hoch474-notation" data-id={m.id}>
                 <div className="kf-item-h"><b className="kf-item-t">{m.name}</b>
                   <span className="grow" />
                   {/* n°201 : la note objective CALCULÉE passe devant celle
