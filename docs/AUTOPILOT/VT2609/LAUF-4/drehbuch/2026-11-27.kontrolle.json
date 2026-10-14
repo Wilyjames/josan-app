@@ -19989,6 +19989,7 @@
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
     "mitarbeiterId": "m15",
+    "mitarbeiterName": "Burak Şahin",
     "grund": "",
     "akteur": "Petra Sommer",
     "drole": "verwaltung"
@@ -20059,6 +20060,7 @@
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "typName": "Aufenthaltstitel und Arbeitserlaubnis",
     "mitarbeiterId": "m15",
+    "mitarbeiterName": "Burak Şahin",
     "grund": "LAUF 4, essai : purge Art. 17 DSGVO sur demande de l'intéressé",
     "akteur": "Qualitätsmanagement",
     "drole": "qm"
@@ -20132,6 +20134,9 @@
    "torOrt": "src/modules/verwaltung/repository.js:3174",
    "eingabe": {
     "id": "{dokument:m14/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
+    "typName": "Aufenthaltstitel und Arbeitserlaubnis",
+    "mitarbeiterId": "m14",
+    "mitarbeiterName": "Stefan Huber",
     "grund": "LAUF 4, second onglet : autre pièce archivée",
     "akteur": "Wilfrid Nya",
     "drole": "master",

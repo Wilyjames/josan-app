@@ -2811,6 +2811,7 @@
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
+    "fotoName": "Absperrung_montiert.jpg",
     "wer": "Carla Ihde",
     "drole": "lnb",
     "grund": "LAUF 4, essai : photo du mauvais chantier, retirée au Papierkorb"
@@ -2880,6 +2881,7 @@
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
     "fotoId": "foto-{fileId du fichier téléversé}",
+    "fotoName": "Absperrung_montiert.jpg",
     "wer": "Carla Ihde",
     "drole": "lnb",
     "grund": "LAUF 4, essai : la photo appartient au Postfach de VT2609-B02 Mannheim",
@@ -2956,6 +2958,7 @@
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
+    "fotoName": "Absperrung_montiert.jpg",
     "wer": "Carla Ihde",
     "drole": "lnb",
     "grund": "LAUF 4, essai : la photo était retirée par erreur"
@@ -10356,6 +10359,7 @@
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
     "fotoId": "foto-{fileId du fichier téléversé}",
+    "fotoName": "Absperrung_montiert.jpg",
     "wer": "Marek Wolf",
     "drole": "einsatzleiter",
     "grund": "LAUF 4, essai : la photo appartient au Postfach de VT2609-B02 Mannheim",
@@ -25728,6 +25732,7 @@
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
+    "fotoName": "Absperrung_montiert.jpg",
     "wer": "Marek Wolf",
     "drole": "einsatzleiter",
     "grund": "LAUF 4, essai : photo du mauvais chantier, retirée au Papierkorb"
@@ -30269,6 +30274,7 @@
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
+    "fotoName": "Absperrung_montiert.jpg",
     "wer": "Marek Wolf",
     "drole": "einsatzleiter",
     "grund": "LAUF 4, essai : la photo était retirée par erreur"

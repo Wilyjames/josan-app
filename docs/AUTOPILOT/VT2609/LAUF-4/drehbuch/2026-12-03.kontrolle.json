@@ -15924,6 +15924,9 @@
    "torOrt": "src/modules/verwaltung/repository.js:3174",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-27, purge tentée après la clôture du 03.12}",
+    "typName": "Aufenthaltstitel und Arbeitserlaubnis",
+    "mitarbeiterId": "m15",
+    "mitarbeiterName": "Burak Şahin",
     "grund": "LAUF 4, essai : purge d'une pièce archivée en novembre",
     "akteur": "Petra Sommer",
     "drole": "verwaltung"
@@ -15992,6 +15995,9 @@
    "torOrt": "src/modules/verwaltung/repository.js:3176",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-27, retour tenté après la clôture du 03.12}",
+    "typName": "Aufenthaltstitel und Arbeitserlaubnis",
+    "mitarbeiterId": "m15",
+    "mitarbeiterName": "Burak Şahin",
     "grund": "LAUF 4, essai : retour d'une pièce archivée en novembre",
     "akteur": "Petra Sommer",
     "drole": "verwaltung"
