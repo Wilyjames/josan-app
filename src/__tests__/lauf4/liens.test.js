@@ -338,6 +338,49 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
    *  513, et aucun banc ne tenait cette ligne. Celui-ci la tient : il exige
    *  qu'elle soit muette, et qu'elle ne puisse pas redevenir un nombre figé —
    *  la seule forme de ce rouge qui revienne. */
+  /** ⑪ LA PORTE B : ZÉRO FONCTION SANS SES LIENS, OU UNE LIGNE MOTIVÉE
+   *  (15.10.2026). La porte de sortie de la phase B exige « zéro fonction sans
+   *  ses liens d'amont et d'aval » (concept, §8). 370 des 765 fonctions ont un
+   *  côté vide, et un côté vide n'est pas un défaut en soi : une fonction qui
+   *  ne pousse aucune porte d'écriture ne PEUT pas avoir d'aval, une fonction
+   *  qui ne lit aucun fait ne PEUT pas avoir d'amont. Ce banc n'exige donc pas
+   *  que les deux côtés soient pleins — il exige que CHAQUE côté vide soit
+   *  CLASSÉ, avec sa preuve, et qu'aucun ne reste ouvert. Le compte des classes
+   *  n'est pas écrit ici : il bouge à chaque train, et c'est le ZÉRO OUVERT qui
+   *  est la règle. */
+  it("⑪ la porte B : chaque côté vide est classé avec sa preuve, et rien n'est ouvert", () => {
+    const b = erste.summe.porteB;
+    const aUnCoteVide = Object.values(erste.fonctions).filter((f) => !f.amont.length || !f.aval.length);
+    expect(b.fonctionsAUnCoteVide).toBe(aUnCoteVide.length);
+    // Rien hors classe, et aucun trou du relevé : les deux faces du « 0 ouvert ».
+    expect(b.horsClasse, "des fonctions à un côté vide ne sont pas classées : la porte B ne peut pas se fermer").toBe(0);
+    expect(b.parClasse["trou-du-releve"] || 0, "un lien existe et le relevé ne le rattache pas : à corriger ici, jamais à exclure").toBe(0);
+    expect(b.ouvert).toBe(0);
+    // CHAQUE côté vide porte sa classe, son motif et sa preuve — une exclusion
+    // se signe sur une preuve qu'on peut aller voir, jamais sur une phrase.
+    const fehler = [];
+    for (const [nom, f] of Object.entries(erste.fonctions)) {
+      const vides = [...(!f.aval.length ? ["aval"] : []), ...(!f.amont.length ? ["amont"] : [])];
+      if (!vides.length) { if (f.porteB) fehler.push(`${nom} : classée alors que ses deux côtés sont pleins`); continue; }
+      const cotes = (f.porteB || []).map((e) => e.cote).sort();
+      if (String(cotes) !== String(vides.sort())) { fehler.push(`${nom} : côtés vides ${vides} contre classés ${cotes}`); continue; }
+      for (const e of f.porteB) {
+        if (!e.classe || !e.motif) fehler.push(`${nom} (${e.cote}) : sans classe ou sans motif`);
+        if (!e.preuve || typeof e.preuve !== "object") fehler.push(`${nom} (${e.cote}) : sans preuve`);
+        // la preuve doit ÊTRE la cause : une exclusion de lecture seule ne se
+        // signe que si l'ensemble des portes poussées est vraiment vide
+        if (e.classe === "exclusion-lecture-seule" && (e.preuve.pousse || []).length)
+          fehler.push(`${nom} : exclue comme lecture seule alors qu'elle pousse ${e.preuve.pousse.length} porte(s)`);
+        if (e.classe === "exclusion-presentation" && (e.preuve.lit || []).length)
+          fehler.push(`${nom} : exclue comme présentation alors que ses unités lisent ${e.preuve.lit.length} fait(s)`);
+      }
+    }
+    expect(fehler.slice(0, 20)).toEqual([]);
+    console.log(`⑪ porte B : ${b.fonctionsAUnCoteVide} fonctions à un côté vide sur ${erste.summe.fonctions} `
+      + `(sans amont ${erste.summe.fonctionsSansAmont}, sans aval ${erste.summe.fonctionsSansAval}) ; `
+      + `${Object.entries(b.parClasse).map(([k, n]) => `${k} ${n}`).join(", ")} ; hors classe ${b.horsClasse} ; OUVERT ${b.ouvert}.`);
+  });
+
   it("⑩ la sentinelle du relevé ne tient qu'à ses sources, et ne porte aucun compte en dur", () => {
     expect(sentinelleEcarts(erste, RACINE)).toEqual([]);
     const src = readFileSync(join(RACINE, "scripts/v10/lauf4/liens.mjs"), "utf8");
