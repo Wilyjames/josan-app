@@ -1,19 +1,19 @@
 {
   "herkunft": {
-    "kopf": "4feadb189be5745dcdd4782b6c4e247ff5fdec64",
-    "kopfKurz": "4feadb189",
+    "kopf": "69d24d8b57fcd1fdae76700f3b43f6cde2e07e31",
+    "kopfKurz": "69d24d8b5",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
-    "richter": "vergleich.mjs:9f1a88784055",
-    "geschrieben": "2026-12-07T22:59:00.000Z"
+    "richter": "vergleich.mjs:db65399cc3df",
+    "geschrieben": "2026-10-14T09:45:32.880Z"
   },
   "tag": "2026-12-07",
-  "erzeugt": "2026-12-07T22:59:00.000Z",
+  "erzeugt": "2026-10-14T09:45:32.850Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-07.jsonl",
-    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
+    "ecran": null,
     "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
   "klassen": {
@@ -21,14 +21,16 @@
     "A": "La logique : le banc diffère de l'oracle (moteur de l'app, ou monde qui ne porte pas ce que l'oracle croit)",
     "B": "L'affichage ou le chemin des tables : le banc égale l'oracle, l'écran lit autre chose",
     "C": "Le serveur : refusé au banc et accepté par la base, ou accepté au banc et refusé par la base",
+    "K": "Le contrôle seul : l'issue et les valeurs sont conformes à l'oracle, et SEUL un contrôle du Gate Sweep tombe",
     "I": "L'outil : la recette n'a pas pu lire, cause nommée",
     "M": "Le monde : il ne porte pas l'objet du geste"
   },
   "summe": {
     "PASS": 0,
-    "A": 100,
+    "A": 91,
     "B": 0,
     "C": 0,
+    "K": 9,
     "I": 0,
     "M": 23,
     "OFFEN": 113
@@ -66,9 +68,9 @@
     },
     {
       "id": "2026-12-07|einsatzleiter|schicht-planen|M05#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -86,7 +88,10 @@
             "soll": "08:00-18:29"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-12-07|mitarbeiter|antrag-urlaub|M01#v3",
@@ -202,9 +207,9 @@
     },
     {
       "id": "2026-12-07|mitarbeiter|schicht-bestaetigen|M05#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1040 → 1041 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1040 → 1041 avis)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -222,7 +227,11 @@
             "soll": "bestätigt"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "DOUBLE CLICK",
+        "IDEMPOTENCE"
+      ]
     },
     {
       "id": "2026-12-07|mitarbeiter|antrag-urlaub|M08#v3",
@@ -254,9 +263,9 @@
     },
     {
       "id": "2026-12-07|einsatzleiter|schicht-planen|M03#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -274,7 +283,10 @@
             "soll": "13:00-19:00"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-12-07|mitarbeiter|antrag-urlaub|M09#v3",
@@ -446,9 +458,9 @@
     },
     {
       "id": "2026-12-07|mitarbeiter|schicht-bestaetigen|M03#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1041 → 1042 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1041 → 1042 avis)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -466,7 +478,11 @@
             "soll": "bestätigt"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "DOUBLE CLICK",
+        "IDEMPOTENCE"
+      ]
     },
     {
       "id": "2026-12-07|fuhrpark|uebergabe|KL-VT2607#v3",
@@ -525,9 +541,9 @@
     },
     {
       "id": "2026-12-07|mitarbeiter|check-in|M05#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1042 → 1043 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1042 → 1043 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -545,7 +561,11 @@
             "soll": "08:00"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "DOUBLE CLICK",
+        "IDEMPOTENCE"
+      ]
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M01-urlaub#v3",
@@ -1003,9 +1023,9 @@
     },
     {
       "id": "2026-12-07|fuhrpark|kfz-kosten|KL-VT2607#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"datum\":\"2026-12 → [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"datum\":\"2026-12) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"datum\":\"2026-12 → [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"datum\":\"2026-12)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -1023,7 +1043,11 @@
             "soll": "250 €"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "DOUBLE CLICK",
+        "IDEMPOTENCE"
+      ]
     },
     {
       "id": "2026-12-07|verwaltung|austritt-vorschau|M15#v3",
@@ -1733,9 +1757,9 @@
     },
     {
       "id": "2026-12-07|lohn|buero-erfassen|M03#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:buero : [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-12-03\",\"gepru → [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-12-03\",\"gepru) ; IDEMPOTENCE (le geste rejoué change le monde : state:buero : [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-12-03\",\"gepru → [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-12-03\",\"gepru)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -1753,7 +1777,11 @@
             "soll": "4,00 h erfasst"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "DOUBLE CLICK",
+        "IDEMPOTENCE"
+      ]
     },
     {
       "id": "2026-12-07|k10-fahrgemeinschaft-fzliste#deckung",
@@ -1870,9 +1898,9 @@
     },
     {
       "id": "2026-12-07|mitarbeiter|check-in|M03#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1044 → 1045 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1044 → 1045 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -1890,7 +1918,11 @@
             "soll": "13:00"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "DOUBLE CLICK",
+        "IDEMPOTENCE"
+      ]
     },
     {
       "id": "2026-12-07|statistiker|defizit-b04|B04#v3",
@@ -4715,9 +4747,9 @@
     },
     {
       "id": "2026-12-07|teamleiter|ohne-g0|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Ohne Grund: warum wird das Dossier wieder geöffnet? · ohne_grund)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : MISSING REASON",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
@@ -4727,7 +4759,10 @@
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "kontrollen": [
+        "MISSING REASON"
+      ]
     },
     {
       "id": "2026-12-07|statistiker|falscher-akteur|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",

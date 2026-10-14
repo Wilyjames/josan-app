@@ -1,19 +1,19 @@
 {
   "herkunft": {
-    "kopf": "b78be17615d962a6d0a1bc4ee2be0c09b392d8f9",
-    "kopfKurz": "b78be1761",
+    "kopf": "69d24d8b57fcd1fdae76700f3b43f6cde2e07e31",
+    "kopfKurz": "69d24d8b5",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
-    "richter": "vergleich.mjs:9f1a88784055",
-    "geschrieben": "2026-12-02T22:59:00.000Z"
+    "richter": "vergleich.mjs:db65399cc3df",
+    "geschrieben": "2026-10-14T09:45:31.811Z"
   },
   "tag": "2026-12-02",
-  "erzeugt": "2026-12-02T22:59:00.000Z",
+  "erzeugt": "2026-10-14T09:45:31.779Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-02.jsonl",
-    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
+    "ecran": null,
     "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
   "klassen": {
@@ -21,14 +21,16 @@
     "A": "La logique : le banc diffère de l'oracle (moteur de l'app, ou monde qui ne porte pas ce que l'oracle croit)",
     "B": "L'affichage ou le chemin des tables : le banc égale l'oracle, l'écran lit autre chose",
     "C": "Le serveur : refusé au banc et accepté par la base, ou accepté au banc et refusé par la base",
+    "K": "Le contrôle seul : l'issue et les valeurs sont conformes à l'oracle, et SEUL un contrôle du Gate Sweep tombe",
     "I": "L'outil : la recette n'a pas pu lire, cause nommée",
     "M": "Le monde : il ne porte pas l'objet du geste"
   },
   "summe": {
     "PASS": 0,
-    "A": 78,
+    "A": 66,
     "B": 0,
     "C": 0,
+    "K": 12,
     "I": 0,
     "M": 22,
     "OFFEN": 106
@@ -38,9 +40,9 @@
   "gesten": [
     {
       "id": "2026-12-02|einsatzleiter|schicht-setzen|M03-B01-0600#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -58,13 +60,16 @@
             "soll": "06:00-18:00 · 150 SA"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-12-02|einsatzleiter|schicht-setzen|M04-B07-0600#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -82,13 +87,16 @@
             "soll": "06:00-18:00 · 250 BAE"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-12-02|einsatzleiter|schicht-setzen|M05-B01-0600#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -106,13 +114,16 @@
             "soll": "06:00-18:00 · 100 SI"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-12-02|einsatzleiter|schicht-setzen|M07-B07-0600#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -130,13 +141,16 @@
             "soll": "06:00-18:00 · 100 SI"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-12-02|einsatzleiter|schicht-setzen|M10-B03-0600#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -154,7 +168,10 @@
             "soll": "06:00-18:20 · 150 SA"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-12-02|fahrgemeinschaft|fg-bestaetigen|B01-M03#v3",
@@ -186,9 +203,9 @@
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M03-B01-0600#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 677 → 678 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 677 → 678 avis)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -206,13 +223,17 @@
             "soll": "bestätigt"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "DOUBLE CLICK",
+        "IDEMPOTENCE"
+      ]
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M04-B07-0600#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 678 → 679 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 678 → 679 avis)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -230,13 +251,17 @@
             "soll": "bestätigt"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "DOUBLE CLICK",
+        "IDEMPOTENCE"
+      ]
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M05-B01-0600#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 679 → 680 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 679 → 680 avis)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -254,13 +279,17 @@
             "soll": "bestätigt"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "DOUBLE CLICK",
+        "IDEMPOTENCE"
+      ]
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M07-B07-0600#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 680 → 681 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 680 → 681 avis)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -278,13 +307,17 @@
             "soll": "bestätigt"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "DOUBLE CLICK",
+        "IDEMPOTENCE"
+      ]
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M10-B03-0600#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 681 → 682 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 681 → 682 avis)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -302,7 +335,11 @@
             "soll": "bestätigt"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "DOUBLE CLICK",
+        "IDEMPOTENCE"
+      ]
     },
     {
       "id": "2026-12-02|mitarbeiter|abwesenheit-krank|M02#v3",
@@ -1028,9 +1065,9 @@
     },
     {
       "id": "2026-12-02|mitarbeiter|chat-privat|M03-B01#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -1040,7 +1077,10 @@
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "kontrollen": [
+        "NOTIFICATION"
+      ]
     },
     {
       "id": "2026-12-02|mitarbeiter|chat-bearbeiten|M03-B01#v3",
@@ -3608,9 +3648,9 @@
     },
     {
       "id": "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -3635,7 +3675,10 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "NOTIFICATION"
+      ]
     },
     {
       "id": "2026-12-02|statistiker|falscher-akteur|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",

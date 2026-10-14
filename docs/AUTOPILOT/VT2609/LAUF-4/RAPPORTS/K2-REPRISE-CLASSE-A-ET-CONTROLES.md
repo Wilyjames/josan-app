@@ -74,3 +74,73 @@ Les 1 226 contrôles en échec se partagent en **976 portés par un geste que la
 porte a ACCEPTÉ** (les seuls candidats défaut d'app, livrés dans
 `K2-REPRISE-TRIAGE-M4.jsonl`) et **250 portés par un geste REFUSÉ**, qui
 n'écrivent rien et ne prouvent rien de l'app.
+
+---
+
+# ④ La classe K est POSÉE, et les 28 jours sont re-jugés (14.10.2026)
+
+Décision du POSEUR sur ma ligne BLOQUÉ : l'énoncé de la porte 1 ne change pas,
+ce sont les gestes qui sortent de A.
+
+## Ce que le re-jugement a fait, et ce qu'il n'a PAS fait
+
+**LE BANC N'A PAS REJOUÉ.** Les 28 `BEWEIS-BANC` de ma passe unique sont
+INTACTS, à l'octet près : c'est le juge d'aujourd'hui qui relit les preuves de
+ce matin. La passe du banc reste donc une passe unique, et la distinction est
+celle que K3 avait payée — un fichier identique à l'octet ne prouve pas qu'on
+l'a rejoué, et un fichier re-jugé ne prouve pas qu'on a rejoué le banc.
+
+**LE JUGE A CHANGÉ, ET IL LE DIT** : `richter` passe de
+`vergleich.mjs:9f1a88784055` à `vergleich.mjs:db65399cc3df` sur les 28 fichiers.
+C'est exactement à quoi ce champ sert.
+
+**ET LA TÊTE EST REDEVENUE UNIQUE : `69d24d8b5` sur 28/28.** Le défaut que
+j'avais signalé — cinq têtes de document — a disparu de lui-même, parce que j'ai
+appliqué la règle neuve du POSEUR : aucun push pendant la course, arbre propre au
+départ. Le journal de vie vit hors de l'arbre mesuré. `quellenSauber` reste vrai
+sur 28/28.
+
+## La mesure, A et K publiées côte à côte
+
+| | PASS | A | B | C | **K** | I | M | OFFEN |
+|---|---|---|---|---|---|---|---|---|
+| **28 jours, 7 281 gestes** | 0 | **1 938** | 0 | 0 | **641** | 21 | 615 | 4 066 |
+
+**LE RECOUPEMENT QUI PROUVE L'IMPLÉMENTATION** : 1 938 + 641 = **2 579**, soit
+exactement l'ancienne classe A, et 641 est exactement le nombre que mon analyse
+indépendante des `BEWEIS-BANC` avait donné AVANT que j'écrive une ligne de code.
+Deux chemins séparés, le même nombre.
+
+Tout le reste est inchangé au geste près : PASS 0, B 0, C 0, I 21, M 615,
+OFFEN 4 066, total 7 281. **Sortir K de A n'a déplacé que K.**
+
+## Chaque geste K garde le NOM de son contrôle
+
+Sans quoi on aurait remplacé un fourre-tout par un fourre-tout anonyme. Les 641
+gestes nomment 987 contrôles tombés (un geste peut en faire tomber plusieurs —
+DOUBLE CLICK et IDEMPOTENCE vont presque toujours ensemble) :
+
+| contrôle | gestes K |
+|---|---|
+| DOUBLE CLICK | 326 |
+| IDEMPOTENCE | 323 |
+| AUDIT | 234 |
+| NOTIFICATION | 49 |
+| MISSING REASON | 40 |
+| WRONG ACTOR | 12 |
+| CLOSED MONTH | 2 |
+| RÜCKWEG | 1 |
+
+**K COMPTE DANS `offen`.** Sortir ces gestes de A ne les absout pas : un contrôle
+qui tombe sur des valeurs justes est soit un défaut du contrôle, soit un défaut
+que l'oracle ne voit pas. M4 tranche ; en attendant, c'est du travail, et le
+compte le dit. K est aussi PRÉ-INITIALISÉE dans chaque somme, donc publiée même
+à zéro : une classe qui n'apparaîtrait que non nulle se lirait « absente » le
+jour où elle vaut zéro, et c'est la première loi de cette campagne.
+
+## Deux gardes ont rougi, et elles avaient raison
+
+La liste exacte des classes (`Object.keys(KLASSEN)`) et les sommes exactes ont
+rougi à la seconde où j'ai posé K. **C'est précisément leur travail** : empêcher
+une classe de naître ou de mourir sans qu'on le remarque. Je les ai mises à jour
+sans les affaiblir — elles restent des ensembles exacts, jamais des comptes.
