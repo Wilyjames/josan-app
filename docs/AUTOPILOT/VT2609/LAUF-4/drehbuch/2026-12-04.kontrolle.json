@@ -22991,14 +22991,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "unterkunft",
-     "schirm": "Unterkunft",
-     "anker": "objekt",
-     "ort": "Unterkunft › Verträge & Zahlungen (aucun bouton n'appelle cette porte)"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],

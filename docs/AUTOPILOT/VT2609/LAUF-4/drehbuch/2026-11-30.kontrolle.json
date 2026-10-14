@@ -9780,12 +9780,6 @@
    },
    "lesen": [
     {
-     "profil": "unterkunft",
-     "schirm": "Unterkunft",
-     "anker": "objekt",
-     "ort": "Unterkunft › Verträge & Zahlungen (aucun bouton n'appelle cette porte)"
-    },
-    {
      "profil": "master",
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
@@ -9917,14 +9911,7 @@
     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Unterkunft“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "Unterkunft",
-     "anker": "objekt",
-     "ort": "Unterkunft › Verträge & Zahlungen (aucun bouton n'appelle cette porte)"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -9998,20 +9985,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "unterkunft",
-     "schirm": "Unterkunft",
-     "anker": "objekt",
-     "ort": "Unterkunft › Verträge & Zahlungen (aucun bouton n'appelle cette porte)"
-    },
-    {
-     "profil": "gf",
-     "schirm": "Unterkunft",
-     "anker": "objekt",
-     "ort": "Unterkunft › Verträge & Zahlungen (aucun bouton n'appelle cette porte)"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -34631,14 +34605,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "unterkunft",
-     "schirm": "Unterkunft",
-     "anker": "objekt",
-     "ort": "Unterkunft › Verträge & Zahlungen (aucun bouton n'appelle cette porte)"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "RÜCKWEG"
    ],

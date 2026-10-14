@@ -300,6 +300,21 @@ const OHNE_SCHIRM_ANKER = new Set(["objekt", "material-mitarbeiter-entfernt", "m
 // un chiffre qui ne veut rien dire — et ici, mesuré, une paraphrase plus large
 // emportait 14 lectures vraies.
 const SAGT_OHNE_SCHIRM = /aucun écran|sans écran|aucun bouton|sans bouton|n'a pas d'appelant|jamais appelée|pas un bouton|migration automatique/i;
+// 14.10.2026, push 41 (K7) — LE MÊME REFUS S'ÉCRIT DANS LE CHEMIN ENTIER DE
+// LA FICHE, PAS SEULEMENT DANS L'ADRESSE RETENUE. `schirmFuer` s'arrête à la
+// PREMIÈRE pièce adressable (« Unterkunft › Verträge & Zahlungen (aucun
+// bouton n'appelle cette porte) » résout dès « Unterkunft ») : la citation
+// passe alors `SAGT_OHNE_SCHIRM` sur l'adresse courte, sans jamais lire
+// l'annotation qui la disqualifie. COPIÉ MOT POUR MOT de
+// scripts/v10/lauf4/leser-anker.mjs:63 (RE_ORT_OHNE_SCHIRM, K7, posé après
+// qu'une mesure sur les 16 `ort` du Drehbuch parlant de bouton ou d'écran a
+// montré que le motif large en range QUATORZE du mauvais côté — l'effet se
+// joue à l'ouverture de l'écran, en cascade d'une action visible, ou se lit
+// ailleurs (« Anträge (aucun bouton ne supprime … la corbeille SE LIT dans
+// Anträge › Papierkorb) », qui DOIT rester). Ce motif-ci ne retient QUE
+// l'absence d'APPELANT ou d'ÉCRAN, jamais l'absence de bouton seule — c'est
+// pourquoi « aucun bouton » n'y figure pas, à la différence de SAGT_OHNE_SCHIRM.
+const SAGT_OHNE_SCHIRM_ORT = /aucun écran|sans écran|n'appelle (?:cette porte|pas)|n'a pas d'appelant|jamais appelée|migration automatique/i;
 
 const STRICH = /\s*[—–]\s*/g;
 const glatt = (s) => (typeof s === "string" ? s.replace(STRICH, ", ") : s);
@@ -517,11 +532,26 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     // (K7, tête 12066134d8) : 243 citations retirées, 37 gardées, zéro
     // désaccord sur les 280 du lot `kontrolle`. Le lot `v3` n'est pas écrit
     // par ce fichier : les mêmes noms y restent « ancre à poser », intacts.
-    if (OHNE_SCHIRM_ANKER.has(anker) && (!schirm || SAGT_OHNE_SCHIRM.test(l.schirm))) {
-      bericht.ohneSchirmLesen.push({ profil: p, anker, schirm: l.schirm, grund: schirm ? "le Drehbuch le dit" : "aucune adresse dans la fiche" });
+    const ort = glatt(f.schirm);
+    // 14.10.2026, push 41 (K7) — ③ L'adresse résout (schirm truthy) mais le
+    // CHEMIN ENTIER, lui, dit encore qu'aucun appelant n'atteint CETTE porte :
+    // c'est le cas d'`unterkunftVertragRepository.aendern`, dont la fiche est
+    // « Unterkunft › Verträge & Zahlungen (aucun bouton n'appelle cette porte) » —
+    // « Unterkunft » seul s'ouvre, et le motif large ne voit plus l'annotation
+    // une fois l'adresse raccourcie. SEPT citations, mesurées. Le motif ÉTROIT
+    // (SAGT_OHNE_SCHIRM_ORT) ne touche pas la sœur « Unterkunft › Verträge &
+    // Zahlungen › Zahlungsplan erzeugen » (aucune annotation de ce genre), ni
+    // les sept d'`Anträge` (« aucun bouton ne supprime … se lit dans … »), qui
+    // RESTENT — vérifié sur chacune des 37 avant d'écrire ce motif.
+    const ortSansAppelant = Boolean(schirm) && ort && ort !== schirm && SAGT_OHNE_SCHIRM_ORT.test(ort);
+    if (OHNE_SCHIRM_ANKER.has(anker) && (!schirm || SAGT_OHNE_SCHIRM.test(l.schirm) || ortSansAppelant)) {
+      bericht.ohneSchirmLesen.push({
+        profil: p, anker, schirm: l.schirm,
+        grund: !schirm ? "aucune adresse dans la fiche" : ortSansAppelant ? "le chemin entier le dit (l'adresse resout, la porte n'a pas d'appelant)" : "le Drehbuch le dit",
+      });
       return null;
     }
-    if (schirm && glatt(f.schirm) && glatt(f.schirm) !== schirm) l.ort = glatt(f.schirm);
+    if (schirm && ort && ort !== schirm) l.ort = ort;
     return l;
   };
   /** Les lecteurs d'objet d'un geste, le retrait des « sans écran » déjà fait. */
