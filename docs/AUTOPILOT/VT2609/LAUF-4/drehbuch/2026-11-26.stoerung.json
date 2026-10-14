@@ -568,10 +568,11 @@
         {
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
-          "anker": "mitarbeiter-schicht-bestaetigen",
+          "anker": "bestaetigung.zeile",
           "wert": "B02 13:00-19:00",
           "zustand": "offen",
-          "konto": "p-vt2609-m10"
+          "konto": "p-vt2609-m10",
+          "ankerQuelle": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
         }
       ],
       "kontrollen": [],
@@ -626,8 +627,9 @@
         {
           "profil": "teamleiter",
           "schirm": "verlauf",
-          "anker": "teamleiter-verlauf-lire",
-          "wert": "schicht_abgelehnt · Arzttermin am Nachmittag"
+          "anker": "verlauf.koerper",
+          "wert": "schicht_abgelehnt · Arzttermin am Nachmittag",
+          "ankerQuelle": "src/modules/verlauf/components/VerlaufView.jsx:521"
         },
         {
           "profil": "master",

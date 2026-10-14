@@ -358,7 +358,8 @@
      "profil": "gf",
      "schirm": "gfcockpit",
      "anker": "chefin-digest",
-     "wert": "Schicht nicht bestätigt · 4"
+     "wert": "Schicht nicht bestätigt · 4",
+     "ankerQuelle": "src/modules/koordination/sichten.js:71 (rendu src/modules/koordination/components/GfCockpit.jsx:494)"
     },
     {
      "profil": "gf",
@@ -1735,8 +1736,9 @@
     {
      "profil": "einsatzleiter",
      "schirm": "fzereignis",
-     "anker": "einsatzleiter-plan-fuhrpark-lecture",
-     "zustand": "Panne KA-VT 2603 ouverte"
+     "anker": "fp.fahrzeug",
+     "zustand": "Panne KA-VT 2603 ouverte",
+     "ankerQuelle": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:186"
     },
     {
      "profil": "einsatzleiter",
@@ -2083,7 +2085,8 @@
      "profil": "gf",
      "schirm": "gfcockpit",
      "anker": "chefin-digest",
-     "zustand": "le fait « Schicht nicht bestätigt » de la semaine 04.01-10.01.27 a disparu"
+     "zustand": "le fait « Schicht nicht bestätigt » de la semaine 04.01-10.01.27 a disparu",
+     "ankerQuelle": "src/modules/koordination/sichten.js:71 (rendu src/modules/koordination/components/GfCockpit.jsx:494)"
     }
    ],
    "deckt": [

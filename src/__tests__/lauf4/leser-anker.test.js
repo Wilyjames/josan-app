@@ -90,8 +90,13 @@ describe("LAUF 4 · la table des ancres de lecteur", () => {
 
   it("① couvre le tas exactement, et chaque preuve se rejoue", () => {
     expect(r.fehler, r.fehler.join(" | ")).toEqual([]);
-    expect(r.zeilen.length).toBe(159);
-    expect(r.zeilen.reduce((s, z) => s + z.n, 0)).toBe(642);
+    // PAS DE COMPTE GELÉ : le tas MAIGRIT à mesure que les résolus sont portés
+    // dans le Drehbuch (159 noms au moment de la signature, moins après chaque
+    // port). Ce qui doit tenir est que la table couvre encore tout le tas et que
+    // chaque décision sortie du tas soit un « resolu » porté, jamais un
+    // « ancre à poser » évaporé — `pruefeTabelle` le distingue.
+    expect(r.zeilen.length + r.portees.length).toBe(Object.keys(signe.decisions).length);
+    expect(r.portees.length, "aucun résolu porté").toBeGreaterThan(0);
   });
 
   it("② chaque ligne porte UNE proposition et son motif", () => {

@@ -262,14 +262,16 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todos",
-     "anker": "teamleiter-aufgabe-zuweisen",
-     "wert": "Sicherheitsunterweisung M16"
+     "anker": "aufgabe-panel-zuweisen-form",
+     "wert": "Sicherheitsunterweisung M16",
+     "ankerQuelle": "src/modules/todo/components/AufgabePanel.jsx:274"
     },
     {
      "profil": "verwaltung",
      "schirm": "todos",
-     "anker": "teamleiter-aufgabe-zuweisen",
-     "wert": "Frist 14.12 07:30"
+     "anker": "aufgabe-panel-zuweisen-form",
+     "wert": "Frist 14.12 07:30",
+     "ankerQuelle": "src/modules/todo/components/AufgabePanel.jsx:274"
     }
    ],
    "kontrollen": [
