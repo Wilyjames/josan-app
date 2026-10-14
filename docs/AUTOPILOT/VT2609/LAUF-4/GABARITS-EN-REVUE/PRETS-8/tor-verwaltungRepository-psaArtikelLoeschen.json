@@ -1,0 +1,12 @@
+{
+  "familie": "tor-verwaltungRepository-psaArtikelLoeschen",
+  "schirm": "psakleidung",
+  "braucht": ["id", "grund"],
+  "toren": ["verwaltungRepository.psaArtikelLoeschen"],
+  "schritte": [
+    { "klick": "[data-verwaltung-key=\"${eingabe.id}\"] [data-anker=\"verwaltung.verwaltung.psa-artikel-loeschen\"]", "nav": true },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Écran psakleidung (PSA & Kleidung › Artikel), VerwaltungBereich.jsx sur le socle 4f70dd84c : rangée `:2612` <tr key={a.id} data-verwaltung-key={a.id}>, et le 🗑 de la `:2617` porte `data-anker=\"verwaltung.verwaltung.psa-artikel-loeschen\"`. J'AVAIS D'ABORD RANGÉ CETTE PORTE EN CANDIDATE EN ÉCRIVANT « le 🗑 de cette rangée n'a pas d'ancre » — déduit d'un grep tronqué au lieu d'ouvrir la ligne. Ouverte, elle la porte. La rangée contient DEUX button.linkbtn (le ✎ de la `:2617`, qui n'a pas d'ancre, et le 🗑 qui en a une) : c'est l'ancre qui les sépare, pas un :has-text, et c'est pourquoi ce gabarit ne vise pas le pictogramme. `id` réel dans chacun des 7 gestes en faute. La boîte : artLoeschen (:2502-2507) appelle frage({titel:\"PSA-Artikel entfernen — warum? (Pflicht)\", eingabe:{pflicht:true}}) → .frage-box .frage-voll puis bestaetige. Le clic d'ouverture est nav:true. RÉSERVE : cause iii de mon registre (la variante ohne-r0 de psaArtikelSpeichern porte aussi cette porte et se joue autrement) — couverture partielle assumée, mesurée avant la pose."
+}
