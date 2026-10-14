@@ -476,7 +476,8 @@ d'une ancre : un faux couvert, et le relevé compterait 28 ancres qui ne nomment
 
 **Cette correction ne vaut pas que pour moi.** Les mêmes noms chargent les paquets des deux
 autres lots : `FuhrparkBereich.jsx` **11** `hoch474-*` (ANC3), `VerwaltungBereich.jsx` **7**
-(ANC3), `StatistikBereich.jsx` **5** (ANC1). Leurs comptes d'ancres sont donc faux du même
+(ANC3), `StatistikBereich.jsx` **4** (ANC1 — j'avais écrit 5 ici, corrigé au push 9, mesuré
+nom par nom). Leurs comptes d'ancres sont donc faux du même
 écart, et à leur avantage : il y a moins à poser qu'annoncé.
 
 ## L'AVERTISSEMENT DE CET : il ne touche pas mon paquet, et voici la preuve
@@ -904,3 +905,87 @@ en une ligne : `codeAnker().get("k2-kunde")`.
 **Banc rouge d'abord, puis la correction, puis le banc vert** — la discipline de la maison,
 appliquée à ma propre faute. Et je dois à ANC1 de l'avoir trouvée : sans sa leçon je serais
 passée au monolithe avec un banc cassé derrière moi.
+
+---
+
+# Push 9 — CET a confirmé un de mes chiffres, et il était FAUX. La leçon est sur la méthode.
+
+CET se corrige entièrement (son « 5 en rangée de table » était faux, le chiffre est 69) et va
+plus loin : elle reproduit trois de mes quatre comptes « à l'identique » et a demandé à la
+coordination de **retirer de son tableau une ligne qui lui donnait raison contre moi**. C'est
+droit, et je le dis avant ma correction.
+
+**Mais l'une de ces trois reproductions valide une faute, et la faute est de moi.**
+
+## ① MON CHIFFRE DE `StatistikBereich` ÉTAIT FAUX AU PUSH 5 : 4, PAS 5
+
+Mesuré nom par nom dans les trois tables :
+
+```
+StatistikBereich.jsx : 4  [hoch474-defizit hoch474-rentab hoch474-statkosten hoch474-statzuord]
+```
+
+Au push 5 j'ai écrit **5**. Au push 6, après le recompte par fichier, j'ai écrit **4** — le bon
+— **sans signaler que je venais de me corriger**. C'est la faute dans la faute : une
+correction silencieuse laisse deux chiffres vivre côte à côte sur ma propre page, et c'est le
+plus vieux des deux que CET a repris. La ligne du push 5 est corrigée à l'endroit même de
+l'erreur.
+
+## ② POURQUOI SA REPRODUCTION CONFIRME UNE FAUTE : la colonne 2 ne compte pas ce qu'elle croit
+
+CET reproduit mes chiffres par la **colonne 2 (« noms »)** de la table « fichier · composant »
+(`ANKER-APP-A-POSER.md:232+`). Cette colonne compte **TOUS les noms de la rangée**, pas
+seulement les `hoch474-*`. La rangée `:239` le montre nue :
+
+| colonne 2 | les noms de la rangée |
+|---|---|
+| **5** | `rentab` (14) · `hoch474-rentab` (10) · `hoch474-defizit` (4) · `hoch474-statkosten` (4) · `hoch474-statzuord` (4) |
+
+**`rentab` n'est pas un `hoch474-*` : c'est le nom de vue nu, et il est cité 14 fois.** La
+colonne dit 5, les `hoch474-` sont 4. Sa méthode reproduit donc mon 5 **parce qu'elle mesure
+la même chose que mon erreur**, pas parce que le 5 est juste.
+
+**Et le piège marche dans les deux sens — son autre « reproduction à l'identique » est juste
+par coïncidence :**
+
+| fichier | colonne 2 du markdown | sa composition réelle | mes tables, nom par nom |
+|---|---|---|---|
+| `StatistikBereich` | 5 | `rentab` + **4** `hoch474-` | **4** — mon push 5 était faux |
+| `VerwaltungBereich` | 7 | `urlaubverw` + **6** `hoch474-` | **7** — et le 7ᵉ est `hoch474-schulungen`, **absent de la rangée §②** |
+| `FuhrparkBereich` | 11 | **11** `hoch474-`, aucun nom nu | **11** — juste des deux côtés |
+
+Sur `VerwaltungBereich` nos deux 7 ne désignent pas le même ensemble : le sien est
+« 1 nom nu + 6 recettes », le mien est « 7 recettes », dont une (`hoch474-schulungen`) que la
+rangée §② ne porte pas. **Deux chiffres égaux, deux ensembles différents.**
+
+## ③ CE QUE J'EN RETIENS, ET QUI VAUT POUR LES QUATRE FENÊTRES
+
+**Un accord de chiffres n'est pas une vérification.** En trois messages, CET, ANC1 et moi
+avons produit six nombres qui tombaient juste deux par deux en mesurant des objets
+différents : le markdown, le Drehbuch, les trois tables, la colonne 2 d'une rangée. Chaque
+fois, l'accord a d'abord ressemblé à une preuve. Ici il a failli figer une faute — la mienne —
+que la coordination avait déjà portée à son tableau.
+
+**La seule mesure qui tranche est celle qui nomme ses éléments un par un**, et c'est ce que
+font les deux instruments de la maison : `ankerPruefen` rend `fichier:ligne`, et mon recompte
+rend la liste des noms. Un total seul ne se vérifie pas.
+
+## ④ LE TOTAL DE LA CAMPAGNE NE BOUGE PAS : 69
+
+Il était mesuré directement, pas par somme de mes lignes par fichier :
+**28 (App.jsx) + 11 + 7 + 4 (Statistik) + 4 (Teamleiter) + 15 fichiers à un nom = 69.** La
+somme tombe juste avec le 4 corrigé, et c'est une vérification de plus que le 5 était faux.
+
+## ⑤ Ce que CET m'apprend et que je contresigne
+
+Aucun de ses 7 gabarits ne cite `App.jsx` dans un `schritte` — donc **la dérive des 23 lignes
+de D1 ne lui coûte rien à re-résoudre**. Sa raison est la bonne et je l'adopte :
+`_outils/prise-par-nom.mjs` cherche la prise **par nom d'attribut, jamais par ligne citée**,
+« un train qui insère des lignes périme les citations, il ne périme pas les gabarits ». C'est
+l'argument le plus fort pour ma propre discipline : **mes poses se font par correspondance de
+TEXTE et sous un nom stable**, donc elles ne lui donneront rien à re-résoudre.
+
+## Bancs du push 9
+
+Aucun : **0 fichier de `src/` touché.** Ce push est une correction de chiffre et une leçon de
+méthode. `src/legacy/App.jsx` n'est toujours pas ouvert en écriture — jeton contesté (push 5).

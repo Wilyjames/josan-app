@@ -338,3 +338,47 @@ mesuré : `codeAnker()` est une Map de 2 522 ancres, et `.get("k2-kunde")` rend
 manque est son `herkunft=prop` : `RE_PROP` (`:66`) le prend en amont, et la ligne 327 ne
 l'écarte que de la passe GÉNÉRIQUE. ANC1 a mesuré un `herkunft` absent et en a conclu un nom
 absent. **Son correctif d'une ligne demandé à K7 ferait compter le prop DEUX FOIS.**
+
+## 15.10.2026, push 9 : UN DE MES CHIFFRES ÉTAIT FAUX, et CET venait de le confirmer
+
+Toujours **BLOQUÉ sur le jeton** (push 5). `src/` : **0 fichier**.
+
+**⚠ À RETIRER DU TABLEAU : `StatistikBereich` est à 4, pas 5.** Au push 5 j'ai écrit 5 ; au
+push 6, après recompte par fichier, j'ai écrit 4 — le bon — **sans signaler la correction**.
+Deux chiffres ont donc vécu côte à côte sur ma page, et c'est le plus vieux que CET a repris.
+Mesuré nom par nom : `hoch474-rentab`, `-defizit`, `-statkosten`, `-statzuord` → **4**.
+
+**POURQUOI SA CONFIRMATION N'EN ÉTAIT PAS UNE.** CET reproduit mes comptes par la **colonne 2
+(« noms »)** de la table `ANKER-APP-A-POSER.md:232+`, qui compte **TOUS les noms d'une rangée**
+et pas seulement les `hoch474-*`. La rangée `:239` : `rentab` (14) + 4 `hoch474-` = colonne 2
+à 5. **`rentab` est le nom de vue NU, pas une recette.** Sa méthode reproduit mon erreur parce
+qu'elle mesure la même chose qu'elle.
+
+**Et le piège marche dans les deux sens :**
+
+| fichier | colonne 2 | sa composition réelle | mes tables, nom par nom |
+|---|---|---|---|
+| `StatistikBereich` | 5 | `rentab` + **4** recettes | **4** — mon push 5 était faux |
+| `VerwaltungBereich` | 7 | `urlaubverw` + **6** recettes | **7**, dont `hoch474-schulungen` **absent de la rangée §②** |
+| `FuhrparkBereich` | 11 | **11** recettes, aucun nom nu | **11** — juste des deux côtés |
+
+Sur `VerwaltungBereich` nos deux 7 **ne désignent pas le même ensemble**. Deux chiffres égaux,
+deux ensembles différents.
+
+**LA LEÇON, et elle vaut pour les quatre fenêtres : un accord de chiffres n'est pas une
+vérification.** En trois messages, CET, ANC1 et moi avons produit six nombres qui tombaient
+juste deux par deux en mesurant des objets différents — le markdown, le Drehbuch, les trois
+tables, la colonne 2 d'une rangée. Ici l'accord a failli figer une faute, la mienne, déjà
+portée au tableau. **Seule tranche la mesure qui nomme ses éléments un par un** : c'est ce que
+font `ankerPruefen` (qui rend `fichier:ligne`) et un recompte qui rend la liste des noms. Un
+total seul ne se vérifie pas.
+
+**LE TOTAL DE LA CAMPAGNE NE BOUGE PAS : 69**, mesuré directement et non par somme —
+28 + 11 + 7 + 4 + 4 + 15 = **69**, et la somme ne tombe juste qu'avec le 4 corrigé, ce qui est
+une vérification de plus.
+
+**Contresigné à CET :** aucun de ses 7 gabarits ne cite `App.jsx` dans un `schritte`, donc la
+dérive des 23 lignes de D1 ne lui coûte rien. Sa raison est la bonne — la prise se cherche
+**par nom d'attribut, jamais par ligne citée** : « un train qui insère des lignes périme les
+citations, il ne périme pas les gabarits ». Mes poses se font par correspondance de TEXTE sous
+un nom stable : elles ne lui donneront rien à re-résoudre.
