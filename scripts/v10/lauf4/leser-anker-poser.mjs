@@ -169,6 +169,70 @@ export function lieure(poses) {
   return par;
 }
 
+// ------------------------------------------------------------
+//  LES TROIS PAQUETS DISJOINTS, POUR ANC1, ANC2, ANC3.
+// ------------------------------------------------------------
+/** Les quatre fichiers que la coordination met en tête d'ANC1 (décision du
+ *  14.10) : les deux composants PARTAGÉS (`RueckwegKnopf` est une REPRISE —
+ *  sortir l'identité cuite — `RevisionKnopf` une pose neuve), puis les deux
+ *  portes de Bericht dont le `data-id` se lève sur la rangée, décision ②
+ *  (`TeamleiterBereich.jsx:307`, `GfCockpit.jsx:909`). L'ordre est l'ordre
+ *  d'ouverture, pas un tri. */
+export const ANC1_EN_TETE = Object.freeze([
+  "src/modules/verwaltung/components/RueckwegKnopf.jsx",
+  "src/modules/kraftstoff/components/RevisionKnopf.jsx",
+  "src/modules/koordination/components/TeamleiterBereich.jsx",
+  "src/modules/koordination/components/GfCockpit.jsx",
+]);
+
+/**
+ * LES 53 FICHIERS EN TROIS PAQUETS DISJOINTS. Jamais deux lots sur le même
+ * fichier (§3 du lancement) : le fichier entier est l'unité qui se distribue,
+ * pas l'endroit ni la citation. CE QUI S'ÉQUILIBRE, et pourquoi ce n'est pas
+ * la citation : `VerlaufView.jsx` est UN SEUL endroit pour 537 citations de
+ * Drehbuch, quand `App.jsx` en porte 30 pour 965 — la citation mesure le
+ * Drehbuch, pas l'effort de pose. Le poids qui s'équilibre est donc le nombre
+ * D'ENDROITS (une ligne de JSX par composant à toucher), et c'est lui qui
+ * sort à 36 / 36 / 36 sur l'état mesuré ici, pas le nombre de fichiers (le
+ * monolithe à lui seul en porte 30 sur 108) ni les citations.
+ * ANC1 commence par `ANC1_EN_TETE`, dans cet ordre fixe ; le reste se range
+ * par un GLOUTON déterministe — le fichier qui pèse le plus d'abord, toujours
+ * au paquet le plus léger (endroits puis citations, puis le nom pour trancher
+ * à égalité) — qui n'est pas un optimum exact mais rejoue le même résultat à
+ * chaque passage sur la même entrée, ce qu'exige une liste que trois fenêtres
+ * lisent en même temps.
+ * @param {object[]} poses
+ * @returns {{nom:string, fichiers:object[], endroits:number, citations:number, noms:number}[]}
+ */
+export function paquets(poses) {
+  const parFichier = new Map();
+  for (const L of lieure(poses).values()) {
+    if (!parFichier.has(L.datei)) parFichier.set(L.datei, { datei: L.datei, endroits: 0, citations: 0, poses: [] });
+    const f = parFichier.get(L.datei);
+    f.endroits += 1;
+    f.citations += L.n;
+    f.poses.push(...L.poses);
+  }
+  const P = ["ANC1", "ANC2", "ANC3"].map((nom) => ({ nom, fichiers: [], endroits: 0, citations: 0 }));
+  const pris = new Set();
+  for (const d of ANC1_EN_TETE) {
+    const f = parFichier.get(d);
+    if (!f) continue;                       // absent de cette extraction : rien à y mettre
+    P[0].fichiers.push(f); P[0].endroits += f.endroits; P[0].citations += f.citations;
+    pris.add(d);
+  }
+  const reste = [...parFichier.values()]
+    .filter((f) => !pris.has(f.datei))
+    .sort((a, b) => b.endroits - a.endroits || b.citations - a.citations || a.datei.localeCompare(b.datei));
+  for (const f of reste) {
+    let p = P[0];
+    for (const x of P) if (x.endroits < p.endroits || (x.endroits === p.endroits && x.citations < p.citations)) p = x;
+    p.fichiers.push(f); p.endroits += f.endroits; p.citations += f.citations;
+  }
+  for (const p of P) p.noms = p.fichiers.reduce((s, f) => s + f.poses.length, 0);
+  return P;
+}
+
 /**
  * LES COMPOSANTS PARTAGÉS. Un composant qui a son propre fichier et qui est
  * rendu depuis au moins deux endroits : la pose y est UNE SEULE LIGNE pour
@@ -383,11 +447,37 @@ export function extraktion(tabellen, baum) {
     }
     L.push("");
   }
+
+  // ---- ④ LES TROIS PAQUETS DISJOINTS, POUR ANC1, ANC2, ANC3.
+  const P = paquets(U.poses);
+  L.push("## ④ Les trois paquets, DISJOINTS — pour ANC1, ANC2, ANC3", "");
+  L.push("**Un fichier entier dans un seul paquet, jamais deux lots sur le même fichier** (§3 du");
+  L.push("lancement). Ce qui s'équilibre entre les trois est le nombre **D'ENDROITS**, pas les");
+  L.push("citations : `VerlaufView.jsx` est un seul endroit pour 537 citations de Drehbuch, et le");
+  L.push("monolithe en porte 30 à lui seul sur un total qui en fait 108 — compter en citations aurait");
+  L.push("chargé un paquet sans raison de pose. ANC1 s'ouvre par les deux composants partagés");
+  L.push("(`RueckwegKnopf`, une **reprise** — sortir l'identité cuite — et `RevisionKnopf`, une pose");
+  L.push("neuve) puis par les deux portes de Bericht dont le `data-id` se lève sur la rangée, décision");
+  L.push("② du 14.10 (`TeamleiterBereich.jsx:307`, `GfCockpit.jsx:909`). Le reste se range par un");
+  L.push("glouton déterministe : le fichier le plus lourd d'abord, toujours au paquet le plus léger.", "");
+  L.push("| paquet | fichiers | endroits | noms | citations |", "|---|---|---|---|---|");
+  for (const p of P) L.push(`| **${p.nom}** | ${p.fichiers.length} | ${p.endroits} | ${p.noms} | ${nz(p.citations)} |`);
+  L.push("");
+  for (const p of P) {
+    L.push(`### ${p.nom} — ${p.fichiers.length} fichier(s), ${p.endroits} endroit(s), ${nz(p.citations)} citation(s)`, "");
+    L.push("Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la");
+    L.push("section ③ ci-dessus.", "");
+    L.push("| fichier | endroits | citations |", "|---|---|---|");
+    for (const f of p.fichiers) L.push(`| \`${f.datei}\` | ${f.endroits} | ${nz(f.citations)} |`);
+    L.push("");
+  }
+
   return {
     markdown: `${L.join("\n")}\n`,
     poses: U.poses.length, lignes: U.lignes, noms: U.noms, citations, reelles,
     dateien: dateien.size, lieux: lieux.size,
     geteilte: part.length, racines: racines.length, racineLieux: racineLieux.size,
+    paquets: P.map((p) => ({ nom: p.nom, fichiers: p.fichiers.length, endroits: p.endroits, noms: p.noms, citations: p.citations })),
     streit: U.streit.length, fixes: fixes.length, form,
   };
 }

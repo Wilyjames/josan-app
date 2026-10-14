@@ -920,3 +920,98 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 |---|---|---|---|---|
 | `hoch474-todos` ① ② | 1 | V3 | AufgabeSchirm | l'ELEMENT RACINE de l'ecran « todos », avec le nom de la vue lui-meme (`data-anker="todos"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 
+## ④ Les trois paquets, DISJOINTS — pour ANC1, ANC2, ANC3
+
+**Un fichier entier dans un seul paquet, jamais deux lots sur le même fichier** (§3 du
+lancement). Ce qui s'équilibre entre les trois est le nombre **D'ENDROITS**, pas les
+citations : `VerlaufView.jsx` est un seul endroit pour 537 citations de Drehbuch, et le
+monolithe en porte 30 à lui seul sur un total qui en fait 108 — compter en citations aurait
+chargé un paquet sans raison de pose. ANC1 s'ouvre par les deux composants partagés
+(`RueckwegKnopf`, une **reprise** — sortir l'identité cuite — et `RevisionKnopf`, une pose
+neuve) puis par les deux portes de Bericht dont le `data-id` se lève sur la rangée, décision
+② du 14.10 (`TeamleiterBereich.jsx:307`, `GfCockpit.jsx:909`). Le reste se range par un
+glouton déterministe : le fichier le plus lourd d'abord, toujours au paquet le plus léger.
+
+| paquet | fichiers | endroits | noms | citations |
+|---|---|---|---|---|
+| **ANC1** | 25 | 36 | 134 | 2 315 |
+| **ANC2** | 7 | 36 | 105 | 1 041 |
+| **ANC3** | 21 | 36 | 139 | 1 368 |
+
+### ANC1 — 25 fichier(s), 36 endroit(s), 2 315 citation(s)
+
+Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
+section ③ ci-dessus.
+
+| fichier | endroits | citations |
+|---|---|---|
+| `src/modules/verwaltung/components/RueckwegKnopf.jsx` | 1 | 135 |
+| `src/modules/kraftstoff/components/RevisionKnopf.jsx` | 1 | 43 |
+| `src/modules/koordination/components/TeamleiterBereich.jsx` | 3 | 100 |
+| `src/modules/koordination/components/GfCockpit.jsx` | 1 | 18 |
+| `src/modules/statistik/components/StatistikBereich.jsx` | 4 | 416 |
+| `src/modules/diagnose/components/DiagnoseView.jsx` | 4 | 79 |
+| `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx` | 3 | 58 |
+| `src/modules/unterkunft/components/UnterkunftBereich.jsx` | 2 | 39 |
+| `src/modules/verlauf/components/VerlaufView.jsx` | 1 | 537 |
+| `src/modules/dateien/components/BaustellenPostfach.jsx` | 1 | 311 |
+| `src/modules/lohn/components/BueroTab.jsx` | 1 | 105 |
+| `src/modules/verwaltung/components/BestaetigungenTab.jsx` | 1 | 94 |
+| `src/modules/kraftstoff/components/LeitstandBelege.jsx` | 1 | 83 |
+| `src/modules/material/components/MaterialMaBereich.jsx` | 1 | 59 |
+| `src/modules/unterkunft/components/UnterkunftVertraege.jsx` | 1 | 44 |
+| `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` | 1 | 38 |
+| `src/modules/lohn/components/NachweisTab.jsx` | 1 | 38 |
+| `src/modules/unterkunft/components/UnterkunftHaeuser.jsx` | 1 | 29 |
+| `src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx` | 1 | 25 |
+| `src/modules/lohn/components/KlaerungTab.jsx` | 1 | 21 |
+| `src/modules/kraftstoff/components/LeitstandAnfragen.jsx` | 1 | 18 |
+| `src/modules/bestaetigung/components/GanzeWocheLeiste.jsx` | 1 | 12 |
+| `src/modules/fahrgemeinschaft/components/FgStatistik.jsx` | 1 | 7 |
+| `src/modules/kraftstoff/components/LeitstandZuordnung.jsx` | 1 | 5 |
+| `src/modules/todo/components/AufgabeSchirm.jsx` | 1 | 1 |
+
+### ANC2 — 7 fichier(s), 36 endroit(s), 1 041 citation(s)
+
+Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
+section ③ ci-dessus.
+
+| fichier | endroits | citations |
+|---|---|---|
+| `src/legacy/App.jsx` | 30 | 965 |
+| `src/modules/unterkunft/components/UnterkunftZuordnungen.jsx` | 1 | 22 |
+| `src/modules/abschluss/components/MonatsAbschluss.jsx` | 1 | 19 |
+| `src/modules/lohn/components/LohnabzuegeTab.jsx` | 1 | 16 |
+| `src/modules/anschlaege/components/SchwarzesBrett.jsx` | 1 | 9 |
+| `src/modules/material/components/MaterialLageVerbrauch.jsx` | 1 | 6 |
+| `src/modules/kraftstoff/components/KraftstoffLeitstand.jsx` | 1 | 4 |
+
+### ANC3 — 21 fichier(s), 36 endroit(s), 1 368 citation(s)
+
+Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
+section ③ ci-dessus.
+
+| fichier | endroits | citations |
+|---|---|---|
+| `src/modules/fuhrpark/components/FuhrparkBereich.jsx` | 8 | 275 |
+| `src/modules/lohn/components/LohnBereich.jsx` | 4 | 90 |
+| `src/modules/verwaltung/components/VerwaltungBereich.jsx` | 3 | 130 |
+| `src/modules/ln/components/LnManagementView.jsx` | 2 | 141 |
+| `src/modules/material/components/MaterialVerfolgung.jsx` | 2 | 65 |
+| `src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx` | 2 | 30 |
+| `src/modules/chat/components/MaChatSchichten.jsx` | 1 | 120 |
+| `src/modules/antraege/components/MaSonstigeAntraege.jsx` | 1 | 104 |
+| `src/modules/notation/components/StellungnahmeBereich.jsx` | 1 | 88 |
+| `src/modules/fahrgemeinschaft/components/FgProbleme.jsx` | 1 | 80 |
+| `src/modules/projekte/components/ProjekteBereich.jsx` | 1 | 45 |
+| `src/modules/statistik/components/WirtschaftCockpit.jsx` | 1 | 39 |
+| `src/modules/dokumentation/components/DokumentationBereich.jsx` | 1 | 38 |
+| `src/modules/anschlaege/components/MaAnschlaege.jsx` | 1 | 32 |
+| `src/modules/abwesenheit/components/AbwesenheitenView.jsx` | 1 | 25 |
+| `src/modules/chat/components/DispoChatFaeden.jsx` | 1 | 21 |
+| `src/modules/datencenter/components/DatencenterView.jsx` | 1 | 18 |
+| `src/modules/material/components/MaterialVorschlaege.jsx` | 1 | 14 |
+| `src/modules/datencenter/components/DokumentPruefDialog.jsx` | 1 | 7 |
+| `src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx` | 1 | 5 |
+| `docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json` | 1 | 1 |
+

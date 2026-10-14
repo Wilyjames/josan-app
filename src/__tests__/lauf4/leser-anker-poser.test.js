@@ -20,8 +20,8 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import {
-  LOTS, MONOLITH, ZIEL, tabellenDatei,
-  aufrufe, extraktion, formMessung, geteilte, lieure, quellenBaum, vereinen,
+  ANC1_EN_TETE, LOTS, MONOLITH, ZIEL, tabellenDatei,
+  aufrufe, extraktion, formMessung, geteilte, lieure, paquets, quellenBaum, vereinen,
 } from "../../../scripts/v10/lauf4/leser-anker-poser.mjs";
 
 const zeile = (nom, proposition, n, poser, extra = {}) => ({ nom, proposition, n, poser, ...extra });
@@ -214,5 +214,58 @@ describe("LAUF 4 · l'extraction par fichier, les trois lots", () => {
     for (const nom of ["part", "rac", "autre"]) expect(r.markdown).toContain(`\`${nom}\``);
     expect(r.markdown).toContain("`part` ①");
     expect(r.markdown).toContain("`rac` ②");
+  });
+
+  it("⑮ `paquets` range chaque fichier dans UN SEUL des trois, et aucun n'est oublié", () => {
+    const poses = [
+      zeile("n1", "ancre-a-poser", 1, POSER("src/A.jsx", "A")),
+      zeile("n2", "ancre-a-poser", 1, POSER("src/B.jsx", "B")),
+      zeile("n3", "ancre-a-poser", 1, POSER("src/B.jsx", "B2")),
+      zeile("n4", "ancre-a-poser", 1, POSER("src/C.jsx", "C")),
+    ];
+    const P = paquets(poses);
+    expect(P.map((p) => p.nom)).toEqual(["ANC1", "ANC2", "ANC3"]);
+    const tousFichiers = P.flatMap((p) => p.fichiers.map((f) => f.datei));
+    expect(new Set(tousFichiers).size, "un fichier compté deux fois").toBe(tousFichiers.length);
+    expect(tousFichiers.sort()).toEqual(["src/A.jsx", "src/B.jsx", "src/C.jsx"]);
+    expect(P.reduce((s, p) => s + p.endroits, 0), "les 4 endroits (A#A, B#B, B#B2, C#C) sont tous rangés, même groupés en 3 fichiers").toBe(4);
+    expect(P.reduce((s, p) => s + p.noms, 0)).toBe(4);
+  });
+
+  it("⑯ `paquets` est DÉTERMINISTE : la même entrée rend la même sortie", () => {
+    const poses = Array.from({ length: 20 }, (_, i) => zeile(`n${i}`, "ancre-a-poser", (i % 5) + 1, POSER(`src/F${i % 9}.jsx`, `F${i % 9}`)));
+    const a = paquets(poses);
+    const b = paquets(poses);
+    expect(a.map((p) => p.fichiers.map((f) => f.datei))).toEqual(b.map((p) => p.fichiers.map((f) => f.datei)));
+  });
+
+  it("⑰ les vraies tables : les trois paquets sont DISJOINTS et couvrent les 53 fichiers / 108 endroits", () => {
+    const tabellen = ECHTE.map(({ lot, datei }) => ({ lot, T: JSON.parse(readFileSync(datei, "utf8")) }));
+    const U = vereinen(tabellen);
+    const P = paquets(U.poses);
+    expect(P).toHaveLength(3);
+    const tousFichiers = P.flatMap((p) => p.fichiers.map((f) => f.datei));
+    expect(new Set(tousFichiers).size, "deux paquets se partagent un fichier").toBe(tousFichiers.length);
+    const fichiersAttendus = new Set([...lieure(U.poses).values()].map((L) => L.datei));
+    expect(new Set(tousFichiers)).toEqual(fichiersAttendus);
+    expect(P.reduce((s, p) => s + p.endroits, 0)).toBe(lieure(U.poses).size);
+    expect(P.reduce((s, p) => s + p.citations, 0)).toBe(U.poses.reduce((s, p) => s + p.n, 0));
+    // ANC1 s'ouvre par les quatre fichiers de la décision, dans leur ordre fixe.
+    const anc1 = P.find((p) => p.nom === "ANC1");
+    const enTete = anc1.fichiers.slice(0, ANC1_EN_TETE.length).map((f) => f.datei);
+    expect(enTete).toEqual(ANC1_EN_TETE.filter((d) => fichiersAttendus.has(d)));
+  });
+
+  it("⑱ le markdown porte la section des trois paquets, et leur somme fait le compte total", () => {
+    const tabellen = ECHTE.map(({ lot, datei }) => ({ lot, T: JSON.parse(readFileSync(datei, "utf8")) }));
+    const r = extraktion(tabellen, quellenBaum());
+    expect(r.markdown).toContain("Les trois paquets, DISJOINTS — pour ANC1, ANC2, ANC3");
+    expect(r.paquets).toHaveLength(3);
+    expect(r.paquets.map((p) => p.nom)).toEqual(["ANC1", "ANC2", "ANC3"]);
+    expect(r.paquets.reduce((s, p) => s + p.fichiers, 0)).toBe(r.dateien);
+    expect(r.paquets.reduce((s, p) => s + p.endroits, 0)).toBe(r.lieux);
+    expect(r.paquets.reduce((s, p) => s + p.noms, 0)).toBe(r.poses);
+    expect(r.paquets.reduce((s, p) => s + p.citations, 0)).toBe(r.citations);
+    for (const p of r.paquets) expect(r.markdown).toContain(`### ${p.nom} — `);
   });
 });
