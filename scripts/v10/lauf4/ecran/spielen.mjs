@@ -83,6 +83,21 @@ const warten = (ms) => new Promise((r) => setTimeout(r, ms));
  *     refus, et l'écriture qui n'a PAS eu lieu est justement ce qu'il montre ;
  *   · le jeu À BLANC (`trocken`) : il ne touche rien par construction, et son
  *     statut vert est ANKER_OK, qui ne pose aucune couverture.
+ * UNE LIMITE MESURÉE, ÉCRITE ICI PLUTÔT QUE CONTOURNÉE D'AVANCE. Une porte que
+ * l'app déclare elle-même en lecture (`nurLesen`, src/modules/chat/
+ * repository.js:1141) ne peut pas montrer d'écriture par définition. Des 34
+ * gestes que ce juge compte, trois sont dans ce cas
+ * (`chatRepository.abteilungPosteingang`) — et le relevé de K4 sur cette porte
+ * dit qu'elle ÉCRIT pourtant, au premier passage : elle répare l'index des
+ * fils (`state:chatindex`) et pose sa ligne de Verlauf, « un second passage ne
+ * répare plus ». Donc : au premier jeu réel la trace sera là et le PASS sera
+ * mérité ; sur un REJEU, index déjà réparé, cette loi rendra BLOCKED de cause
+ * `rezept`, classe I — ce qui est une phrase VRAIE sur ce qui a été mesuré, et
+ * jamais une accusation contre l'app. Si ce cas se présente au jeu, la loi doit
+ * gagner son exception dans la forme que l'app dicte (sa propre liste
+ * `nurLesen`), et la preuve devient alors la VALEUR RELUE, comme pour une
+ * lecture. On ne la bâtit pas avant de l'avoir vue : ce serait un trou ouvert
+ * sur une supposition.
  * PURE.
  */
 export function gesteBezeugt(geste, { schritte = null, schreibungen = null, trocken = false } = {}) {
