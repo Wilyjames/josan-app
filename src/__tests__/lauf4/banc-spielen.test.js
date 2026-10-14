@@ -1089,3 +1089,113 @@ describe("LAUF 4 · banc · la famille du registre de documents", () => {
     expect(r.monde).toBeUndefined();
   });
 });
+
+// ------------------------------------------------------------
+//  LE COVOITURAGE : UN MODULE, TROIS FAMILLES (14.10.2026)
+// ------------------------------------------------------------
+//  Famille 3/14 du relevé M7 — et c'est elle qui met ma propre règle à
+//  l'épreuve : « une famille se déclare par sa RÈGLE, jamais par son module ».
+//  `fahrgemeinschaft/repository.js` porte SEPT portes exposées et TROIS formes
+//  distinctes, vérifiées en lisant les signatures :
+//
+//    A · `({ … données }, akteur)` — speichern, stornoKaskade,
+//        aktualitaetPruefen. Les données en un objet, l'acteur en SECOND.
+//    B · `(id, { … } = {}, grund, akteur)` — empfangZurueckziehen,
+//        mitfahrtAbsagen, fahrerWechseln. QUATRE positions.
+//    C · `({ … }, akteur, { still } = {})` — melden. TROIS positions, dont
+//        deux déstructurées.
+//
+//  Les traiter en UNE famille parce qu'elles partagent un fichier, ce serait
+//  refaire la faute que je viens de corriger sur l'ordre des familles : le
+//  module n'est pas la règle. Trois fabriques, donc, et chacune porte la
+//  sienne.
+//
+//  ET UNE CHOSE QUI SE FAIT TOUTE SEULE, qu'il ne faut pas refaire ici : les
+//  identifiants que ces gestes DÉCRIVENT en prose (« {id de la
+//  Fahrgemeinschaft … } ») sont déjà résolus par `beschreibungenAufloesen`
+//  AVANT que l'adaptateur les voie. L'adaptateur reçoit un identifiant réel,
+//  ou le geste est injouable avant lui.
+describe("LAUF 4 · banc · le covoiturage, un module et trois règles", () => {
+  const ctx = () => ({ tag: "2026-11-27", geste: { id: "essai-fg", uhr: "2026-11-27T09:00" },
+    akteur: { profil: "mitarbeiter", konto: "p-vt2609-m07", name: "Kamil Nowak",
+      drole: "mitarbeiter", maId: "m07" } });
+
+  it("⓪ les sept portes sont exposées : leur signature ne se lit pas", async () => {
+    const { parameterNamen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const m = await import("../../modules/fahrgemeinschaft/repository.js");
+    const paires = [
+      [m.fahrgemeinschaftenRepository, ["aktualitaetPruefen", "empfangZurueckziehen", "fahrerWechseln",
+        "mitfahrtAbsagen", "stornoKaskade"]],
+      [m.fgProblemRepository, ["melden"]],
+      [m.fgVorschlagRepository, ["speichern"]],
+    ];
+    for (const [o, ms] of paires) for (const n of ms) {
+      expect(typeof o[n], n).toBe("function");
+      expect(parameterNamen(o[n]), n).toBeNull();
+    }
+  });
+
+  it("A① les données en UN objet, l'acteur en SECOND", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("fgVorschlagRepository.speichern",
+      { datum: "2026-11-26", baustelle: "VT2609-B01 Frankfurt", vorschlaege: [{ uhrzeit: "13:00" }],
+        akteur: "Camille Perrin", basis: { art: "rest" } }, ctx());
+    expect(r.modus).toBe("adaptateur");
+    expect(r.args).toHaveLength(2);
+    expect(Object.keys(r.args[0]).sort()).toEqual(["baustelle", "datum", "vorschlaege"]);
+    expect(r.args[1]).toBe("Camille Perrin");
+    // `basis` n'entre pas dans l'objet de données.
+    expect(r.args[0].basis).toBeUndefined();
+  });
+
+  it("A② `aktualitaetPruefen` reçoit son objet, que le geste emballe dans `daten`", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const daten = { datum: "2026-11-26", eintraege: [{ name: "Andrei Popescu" }], fahrzeuge: [] };
+    const r = await argumenteBauen("fahrgemeinschaftenRepository.aktualitaetPruefen",
+      { daten, akteur: "Marek Wolf" }, ctx());
+    expect(r.args[0]).toMatchObject({ datum: "2026-11-26" });
+    expect(r.args[0].eintraege).toHaveLength(1);
+    expect(r.args[1]).toBe("Marek Wolf");
+  });
+
+  it("B① l'identifiant, la personne, le motif, l'acteur — QUATRE positions", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    for (const tor of ["fahrgemeinschaftenRepository.empfangZurueckziehen",
+      "fahrgemeinschaftenRepository.mitfahrtAbsagen"]) {
+      const r = await argumenteBauen(tor, { id: "fg-1", person: { maId: "m07", name: "Kamil Nowak" },
+        grund: "empêché", akteur: "Kamil Nowak" }, ctx());
+      expect(r.args, tor).toHaveLength(4);
+      expect(r.args[0], tor).toBe("fg-1");
+      expect(r.args[1], tor).toEqual({ maId: "m07", name: "Kamil Nowak" });
+      expect(r.args[2], tor).toBe("empêché");
+      expect(r.args[3], tor).toBe("Kamil Nowak");
+    }
+  });
+
+  it("B② la personne vient du geste, ou de la SESSION quand il se tait", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("fahrgemeinschaftenRepository.mitfahrtAbsagen",
+      { id: "fg-1", grund: "" }, ctx());
+    // À l'écran, c'est l'homme connecté qui annule SA mitfahrt.
+    expect(r.args[1]).toMatchObject({ maId: "m07" });
+    expect(r.args[3]).toBe("Kamil Nowak");
+  });
+
+  it("C① `melden` : les données, l'acteur, puis SES options", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("fgProblemRepository.melden",
+      { fgId: "fg-1", typ: "sonstiges", text: "Treffpunkt introuvable", akteur: "Burak Şahin" }, ctx());
+    expect(r.args).toHaveLength(3);
+    expect(Object.keys(r.args[0]).sort()).toEqual(["fgId", "text", "typ"]);
+    expect(r.args[1]).toBe("Burak Şahin");
+    expect(r.args[2]).toEqual({ still: false });
+  });
+
+  it("⑤ un geste sans son identifiant est INJOUABLE et le NOMME", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("fahrgemeinschaftenRepository.mitfahrtAbsagen",
+      { grund: "", akteur: "Kamil Nowak" }, ctx());
+    expect(r.unspielbar).toMatch(/ne nomme aucun/);
+    expect(r.monde).toBeUndefined();
+  });
+});

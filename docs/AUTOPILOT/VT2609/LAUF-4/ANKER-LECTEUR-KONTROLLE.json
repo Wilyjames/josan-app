@@ -12,7 +12,8 @@
   "ancre-a-poser": "l'écran existe, rend la valeur lue, et aucune ancre ne la couvre. `poser` nomme le fichier et le composant. C'est la liste qu'une fenêtre d'ancres d'app prend.",
   "ohne-schirm": "le Drehbuch declare lui-meme que le geste n'a pas d'ecran : il se joue AU BANC SEUL et ne doit porter aucun `lesen[].anker`. Ni a poser, ni resolu — compte a part. Decision de la coordination du 14.10.2026 ; le retrait des citations est une ecriture du generateur du Drehbuch, confiee a K4. La proposition se PROUVE : pour chaque ecran du lecteur, ou il ne resout aucune racine, ou son libelle dit lui-meme qu'il n'y en a pas."
  },
- "tete": "12066134d82101200b17f5282660754a4fbd6f9d",
+ "tete": "30855b13d0b6e522d37318dc4053d2beb844e2fe",
+ "tetePortee": "v2-socle, train 70, redate le 14.10.2026. LA BRANCHE NE TOUCHE NI `src/` (hors bancs) NI LE DREHBUCH — `git diff origin/v2-socle...HEAD -- src/ drehbuch/` ne rend qu'un banc —, donc la tete de la MESURE est celle du socle, pas celle de la branche. Verdict rejoue a cette tete : 264 noms, 3 263 citations, 183 a poser / 78 resolus / 3 sans ecran, 0 faute, 3 derives nommees (`objekt`, `einsatzleiter-fg-fahrer-fehlt`, `master-mois-reouvrir`).",
  "decisions": {
   "antr": {
    "proposition": "ancre-a-poser",
@@ -3260,10 +3261,13 @@
    "vocabulaire": "fiche"
   },
   "objekt": {
-   "proposition": "ohne-schirm",
-   "motif": "SANS ECRAN PAR DESSEIN — decision de la coordination du 14.10.2026 : « un geste que le Drehbuch declare lui-meme sans ecran se joue AU BANC SEUL ; il ne porte aucun `lesen[].anker`, le joueur d'ecran n'a rien a lire la ou il n'y a pas d'ecran ». Ce n'est donc NI une ancre a poser NI une ancre resolue : c'est une lecture qui n'aurait pas du etre ecrite, et son retrait est une ecriture du GENERATEUR du Drehbuch, confiee a K4. Ma table la compte a part, et la PROUVE comme les deux autres propositions : pour chaque ecran du lecteur, ou il ne resout aucune racine, ou son libelle dit lui-meme qu'il n'y en a pas. ICI, ET C'EST UNE NUANCE QUI COMPTE POUR LE RETRAIT : `objekt` est le deuxieme nom le plus cite du lot (265 citations) et IL N'EST PAS UNIFORMEMENT SANS ECRAN. Mesure de l'instrument : 228 citations sans ecran — ou l'ecran ne resout aucune racine, ou son libelle dit lui-meme qu'aucun ecran n'appelle la porte (« porte sans bouton », « la porte n'a pas d'appelant dans l'app », « montage de l'ecran … sans bouton ») — ET 37 SUR UN ECRAN REEL QUI NE DIT RIEN DE TEL : Unterkunft (14), Wochenplan (8), Leistungsnachweise (8), Antraege (7). LE RETRAIT DOIT DONC SE FAIRE PAR CITATION ET NON PAR NOM : retirer les 265 d'un bloc emporterait 37 lectures legitimes, sur des ecrans qui existent et que le joueur sait ouvrir.",
-   "sansEcran": 228,
-   "surEcranReel": 37,
+   "proposition": "ancre-a-poser",
+   "motif": "LA DECISION DU 14.10 AU MATIN ETAIT « SANS ECRAN » ; LA MESURE DU SOIR LA RETOURNE, ET C'EST MON INSTRUMENT QUI AVAIT TORT, PAS LE LOT. `objekt` est un NOM DU CODE : le generateur du lot kontrolle ecrit `anker: \"objekt\"` pour toute lecture qui dit « l'objet que la porte a ecrit ». 265 citations, des dizaines de portes differentes. La premiere mesure donnait 228 sans ecran / 37 sur ecran reel, en ne lisant QUE `lesen[].schirm`. Or le Drehbuch ecrit le meme refus dans DEUX champs : derriere une glose du `schirm` (« Datencenter (porte de retour sans bouton) ») ET dans le `ort` de la citation (« Unterkunft › Vertraege & Zahlungen (aucun bouton n'appelle cette porte) »). En lisant les deux, PAR CITATION : 235 sans ecran / 30 sur un ecran reel. SEPT citations de plus sont a retirer, et K4 ne pouvait pas les voir : ma mesure les lui disait « sur ecran reel ». CE QUI RESTE N'EST PAS « SANS ECRAN », ET C'EST POURQUOI LA PROPOSITION CHANGE : les 30 citations restantes nomment un VRAI CHEMIN, bouton compris — Wochenplan › Kasten › « Baustelle entiere supprimer » (8), Leistungsnachweise › « Uploader lui-meme un LN » (8), Unterkunft › Vertraege & Zahlungen › « Zahlungsplan erzeugen » (7), Antraege › Papierkorb (7, ou le lot ecrit lui-meme « la corbeille SE LIT dans Antraege › Papierkorb »). L'ecran existe, le geste se joue, et ce que `objekt` nomme — l'objet ecrit par la porte — n'a aucune surface. C'est la definition d'une ancre a poser. UNE RESERVE QUE JE NE CACHE PAS : CE NOM COUVRE QUATRE POSES, PAS UNE. La table ne porte qu'un `poser` par nom ; celui-ci nomme la plus dense (la cascade de la Baustelle supprimee, lisible au Baustellen-Postfach). Les trois autres sont `src/modules/ln/components/LnManagementView.jsx` (la reclamation refermee au depot), `src/modules/unterkunft/components/UnterkunftVertraege.jsx` (les echeances du plan engendre) et `src/modules/antraege/components/SonstigeAntraegeBereich.jsx` (le Papierkorb). LA VRAIE REPARATION EST CHEZ LE GENERATEUR : `objekt` est un bouche-trou, et chaque citation devrait porter le nom de ce qu'elle lit vraiment. Tant qu'il ne le fait pas, un nom unique pointe quatre endroits, et aucune table ne sait dire cela proprement.",
+   "poser": {
+    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+    "komponente": "BaustellenPostfach",
+    "quoi": "la piece archivee d'une Baustelle supprimee (son entree dans state:dateien_archiv, avec entfallenGrund), et les trois poses soeurs nommees au motif : la reclamation refermee (LnManagementView), les echeances du plan engendre (UnterkunftVertraege), l'Antrag en corbeille (SonstigeAntraegeBereich)"
+   },
    "vocabulaire": "nom-du-code"
   },
   "material-mitarbeiter-entfernt": {
@@ -3271,14 +3275,28 @@
    "motif": "SANS ECRAN PAR DESSEIN — decision de la coordination du 14.10.2026 : « un geste que le Drehbuch declare lui-meme sans ecran se joue AU BANC SEUL ; il ne porte aucun `lesen[].anker`, le joueur d'ecran n'a rien a lire la ou il n'y a pas d'ecran ». Ce n'est donc NI une ancre a poser NI une ancre resolue : c'est une lecture qui n'aurait pas du etre ecrite, et son retrait est une ecriture du GENERATEUR du Drehbuch, confiee a K4. Ma table la compte a part, et la PROUVE comme les deux autres propositions : pour chaque ecran du lecteur, ou il ne resout aucune racine, ou son libelle dit lui-meme qu'il n'y en a pas. ICI LA MESURE EST NETTE : les 8 citations tombent toutes sur un ecran qui ne resout aucune racine — « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material », qui est une PHRASE et non un ecran. La fiche le dit elle aussi : « un Mitarbeiter est retire du Datencenter alors qu'il porte du materiel » — une cascade de porte, pas un geste d'ecran.",
    "sansEcran": 8,
    "surEcranReel": 0,
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "retire": {
+    "par": "K4",
+    "tete": "7ae787d454c9565040c03c83691c2d49c3616af4",
+    "quand": "2026-10-14",
+    "citations": 8,
+    "quoi": "les citations « sans ecran » de ce nom sont retirees du Drehbuch par le lot K4 ; la preuve de la proposition ne pourra plus se rejouer une fois le retrait fusionne, et cette marque est ce qui la remplace."
+   }
   },
   "master-personalakte-trennen": {
    "proposition": "ohne-schirm",
    "motif": "SANS ECRAN PAR DESSEIN — decision de la coordination du 14.10.2026 : « un geste que le Drehbuch declare lui-meme sans ecran se joue AU BANC SEUL ; il ne porte aucun `lesen[].anker`, le joueur d'ecran n'a rien a lire la ou il n'y a pas d'ecran ». Ce n'est donc NI une ancre a poser NI une ancre resolue : c'est une lecture qui n'aurait pas du etre ecrite, et son retrait est une ecriture du GENERATEUR du Drehbuch, confiee a K4. Ma table la compte a part, et la PROUVE comme les deux autres propositions : pour chaque ecran du lecteur, ou il ne resout aucune racine, ou son libelle dit lui-meme qu'il n'y en a pas. ICI AUSSI LA MESURE EST NETTE : les 7 citations tombent toutes sur « Verwaltung (montage de l'ecran, migration sans bouton) », qui ne resout aucune racine. Et la fiche l'ecrit sans detour : « Personalakte trennen (migration automatique, PAS un bouton) ».",
    "sansEcran": 7,
    "surEcranReel": 0,
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "retire": {
+    "par": "K4",
+    "tete": "7ae787d454c9565040c03c83691c2d49c3616af4",
+    "quand": "2026-10-14",
+    "citations": 7,
+    "quoi": "les citations « sans ecran » de ce nom sont retirees du Drehbuch par le lot K4 ; la preuve de la proposition ne pourra plus se rejouer une fois le retrait fusionne, et cette marque est ce qui la remplace."
+   }
   }
  },
  "ce_qui_reste": {
@@ -3287,6 +3305,7 @@
   "transport": "62 decision(s) reprises d'un autre lot et REJOUEES sur celui-ci ; 2 avec une derive ecrite.",
   "lues_a_la_main": "199 noms, lus ecran par ecran : tous les boutons et champs releves avec leur etiquette visible ET l'ancre qu'ils portent, puis confrontes a la fiche du lecteur.",
   "sans_ecran": "3 noms / 280 citations, « sans ecran par dessein » (decision de la coordination). ATTENTION POUR LE RETRAIT : `objekt` n'est pas uniformement sans ecran — 228 de ses 265 citations le sont, 37 tombent sur un ecran REEL (Unterkunft 14, Wochenplan 8, Leistungsnachweise 8, Antraege 7). LE RETRAIT DOIT SE FAIRE PAR CITATION, PAS PAR NOM.",
-  "a_lire": "0 noms / 0 citation — le lot est a 100 % de decide."
+  "a_lire": "0 noms / 0 citation — le lot est a 100 % de decide.",
+  "retrait_k4": "K4 a retire 243 citations « sans ecran » PAR CITATION (tete 7ae787d45) : objekt 228, material-mitarbeiter-entfernt 8, master-personalakte-trennen 7. La relecture du 14.10 au soir, qui lit aussi le `ort` de chaque citation, en trouve SEPT de plus chez objekt (Unterkunft › Vertraege & Zahlungen, « aucun bouton n'appelle cette porte ») : 235 sans ecran et non 228. Les 30 qui restent a objekt nomment un vrai chemin et passent a « ancre a poser »."
  }
 }

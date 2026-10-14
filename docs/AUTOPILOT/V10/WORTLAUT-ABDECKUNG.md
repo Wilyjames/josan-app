@@ -2,17 +2,17 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-14 14:07.
+Compile le 2026-10-15 00:55.
 
 ## Le compte
 
-529 entrees marquees dans le Wortlaut, dont 5 aux numeros
+530 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 522 portent au moins une preuve (citation au code
+autres, 523 portent au moins une preuve (citation au code
 livre, Revier a la table, dossier) ; 2 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
-Et sur ces 522, 133 ne tiennent qu'a une REVENDICATION de Revier,
+Et sur ces 523, 133 ne tiennent qu'a une REVENDICATION de Revier,
 sans une seule citation au code ni un dossier. Ce n'est pas une dette (le
 travail hors de src, clause 491, n'a pas d'autre preuve possible), mais ce
 n'est pas la meme chose qu'une preuve qu'on peut aller lire : elles ont leur
@@ -707,3 +707,4 @@ aller lire, et le compte ne doit pas monter en silence.
 | 548 | SONNET 5 ET OPUS 5, JAMAIS 5.5 ; ET JE SAIS CE QUE JE LANCE AVEC CHACUN. Reçu le 12.10.2026, en deux messages q | code+dossier | — | 1 | MODELLE-IM-JOURNAL-2026-10-13 |
 | 549 | UNE MODIFICATION D'UN JOUR DU KASTEN SE REPORTE, POSTE PAR POSTE, SUR LES AUTRES JOURS DE LA BAUSTELLE — ET C'E | code | — | 2 | — |
 | 550 | LES COMPTES MITARBEITER ET LES COMPTES DISPOSITION SONT SÉPARÉS DÈS LA PORTE : L'ONGLET CHOISI À L'ANMELDUNG ES | code | — | 3 | — |
+| 551 | LA DÉDICACE DU NOYAU REÇOIT ÉSAÏE 49, 14-26 : LE LOGICIEL EST CONSACRÉ AU SEIGNEUR JÉSUS-CHRIST, QUI BÉNIRA TOU | code | — | 1 | — |

@@ -906,7 +906,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
             </div>}
           <div className="kf-liste">
             {liste.map((b) => (
-              <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))}>
+              <div key={b.id} className="kf-item klickbar" {...klickbar(() => lesen(b))} data-id={b.id}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">📄 {b.titel}</b>
                   <span className="grow" />

@@ -1,7 +1,7 @@
 {
  "_": "LAUF 4 · K7 · TABLE DE PROPOSITIONS A SIGNER : les 159 noms d'ancre de LECTEUR (`lesen[].anker`) des lots woche3 et stoerung que le relevé du code ne résout pas, un par un, comme docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json l'a fait pour 29. CECI N'EST PAS UNE APPLICATION : rien n'est écrit dans le Drehbuch, dans kontrollen.mjs ni dans src/. Chaque ligne porte UNE proposition et son motif ; les preuves ne sont pas recopiées à la main, elles sont rejouées par le générateur.",
- "tete": "aae91088ae022859a908310d27ed2d5998f19799",
- "tetePortee": "v2-socle, train 61, redate le 14.10.2026 apres la fusion du socle. La table a d'abord ete ecrite sur 93e776a0f (train 60) ; le train 61 touche douze fichiers de src/ et aucun du Drehbuch, et le verdict rejoue a la nouvelle tete rend les MEMES 159 noms, 642 citations, 68 resolus / 91 a poser, 0 faute et 0 derive, sur un releve inchange a 2 286 ancres.",
+ "tete": "30855b13d0b6e522d37318dc4053d2beb844e2fe",
+ "tetePortee": "v2-socle, train 70, redate le 14.10.2026. LA BRANCHE NE TOUCHE NI `src/` (hors bancs) NI LE DREHBUCH — `git diff origin/v2-socle...HEAD -- src/ drehbuch/` ne rend qu'un banc —, donc la tete de la MESURE est celle du socle, pas celle de la branche. Verdict rejoue a cette tete : 89 noms au tas, 414 citations, 81 a poser / 8 resolus, 71 decisions PORTEES et sorties du tas, 0 faute, 1 derive nommee (`lohn-nachweis-pdf`). LA TABLE ENGENDREE ETAIT EN RETARD SUR SON INSTRUMENT : ANKER-LECTEUR-K7-TABLE.json datait du train 70 (30855b13, cote socle), alors que `leser-anker.mjs` a change depuis (c56fb5c6) et `code-anker.mjs` aussi (2f6200ef, la septieme voie). La regeneration du 14.10 au soir la remet au niveau — meme compte, memes propositions, arbres de rendu a jour — et deux regenerations de suite rendent le MEME octet hors `erzeugtAm`.",
  "lots": [
   "woche3",
   "stoerung"
@@ -1653,7 +1653,7 @@
    "motif": "ENTRÉE DE COMPTABILITÉ, NÉE DU PORT LUI-MÊME, et elle dit une limite qu'il faut connaître. `chefin-ueberwachung` était résolu vers cette ancre ; le port a donc écrit ce nom dans le geste. Mais cette ancre vient d'une TABLE GELÉE (`D4_ANKER`, sichten.js:73, rendue TeamleiterBereich.jsx:1485) que `code-anker.mjs` ne lit pas — refus assumé du push 18. Le nom porté retombe donc aussitôt dans le tas des « non résolus », et il y restera : **porter une ancre de table gelée ne vide pas le tas, elle le RENOMME**. Ce n'est pas une faute du port, c'est l'asymétrie mesurée au push 25 — le joueur résout ce que le relevé ne voit pas — vue depuis l'autre bout. Elle se fermera le jour où le relevé lira les tables gelées RENDUES, et la règle serait la même que pour le prop : une preuve locale (la table ET son lieu de rendu), ce qui écarterait toujours `REF_TABELLEN`, jamais rendue. Cinq noms sont dans ce cas, 28 citations, tous déjà dans la table."
   }
  },
- "erzeugtAm": "2026-10-14T20:12:43.066Z",
+ "erzeugtAm": "2026-10-14T23:25:06.390Z",
  "gesten": 7283,
  "releve": 2503,
  "noms": 89,
@@ -1719,6 +1719,7 @@
     {
      "schirm": "rentab",
      "n": 29,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "rentab",
      "wurzeln": [
@@ -2097,7 +2098,9 @@
     "bis": 1280,
     "quoi": "une ancre par LIGNE de chantier (porteuse du Kuerzel et de l'Erloes) et une sur le bouton Analysieren/Details"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 29
   },
   {
    "nom": "mitarbeiter-fahrgemeinschaft",
@@ -2135,6 +2138,7 @@
     {
      "schirm": "ma:profil",
      "n": 19,
+     "ohneOrt": 0,
      "art": "ma-tab",
      "id": "profil",
      "wurzeln": [
@@ -2964,7 +2968,9 @@
     "von": 20088,
     "quoi": "la ligne d'etat du covoiturage du jour (Fahrer / Mitfahrer / aucune Fahrt) et l'heure de rendez-vous"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 19
   },
   {
    "nom": "mitarbeiter-chat-dispo",
@@ -3007,6 +3013,7 @@
     {
      "schirm": "msgs",
      "n": 3,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "msgs",
      "wurzeln": [
@@ -3039,6 +3046,7 @@
     {
      "schirm": "ma:chat",
      "n": 15,
+     "ohneOrt": 0,
      "art": "ma-tab",
      "id": "chat",
      "wurzeln": [
@@ -3859,7 +3867,9 @@
     "komponente": "MaChatSchichten",
     "quoi": "la ligne d'un message du fil (auteur, heure, texte) ; la carte de fil, elle, peut se contenter de `.chat-abt-karte`"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 18
   },
   {
    "nom": "fuhrpark-kfzkosten-erfassen",
@@ -3900,6 +3910,7 @@
     {
      "schirm": "fzkosten",
      "n": 15,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "fzkosten",
      "wurzeln": [
@@ -4083,7 +4094,9 @@
     "komponente": "onglet Kfz-Kosten",
     "quoi": "la ligne d'un poste de cout (vehicule, libelle, montant, date) et le bouton d'ajout"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 15
   },
   {
    "nom": "einsatzleiter-antr-urlaub-voir",
@@ -4119,6 +4132,7 @@
     {
      "schirm": "antr",
      "n": 7,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "antr",
      "wurzeln": [
@@ -4143,6 +4157,7 @@
     {
      "schirm": "abwesenheiten",
      "n": 6,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "abwesenheiten",
      "wurzeln": [
@@ -4382,7 +4397,9 @@
     "bis": 13534,
     "quoi": "la carte d'un Urlaub en lecture (sans bouton de decision) et la ligne d'absence"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 13
   },
   {
    "nom": "statistiker-vorschlag-entscheiden",
@@ -4418,6 +4435,7 @@
     {
      "schirm": "statzuord",
      "n": 11,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "statzuord",
      "wurzeln": [
@@ -4521,6 +4539,7 @@
     {
      "schirm": "statkosten",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "statkosten",
      "wurzeln": [
@@ -4742,7 +4761,9 @@
     "bis": 1896,
     "quoi": "la carte d'un Vorschlag de Kosten-Zuordnung, avec son etat"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 12
   },
   {
    "nom": "teamleiter-unbest-board",
@@ -4779,6 +4800,7 @@
     {
      "schirm": "unbest",
      "n": 12,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "unbest",
      "wurzeln": [
@@ -4923,7 +4945,9 @@
     "komponente": "UnbestaetigtBoard",
     "quoi": "la ligne d'une personne et le compteur « n offen » de la semaine"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 12
   },
   {
    "nom": "statistiker-remontees",
@@ -4956,6 +4980,7 @@
     {
      "schirm": "statkosten",
      "n": 9,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "statkosten",
      "wurzeln": [
@@ -5059,6 +5084,7 @@
     {
      "schirm": "statzuord",
      "n": 2,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "statzuord",
      "wurzeln": [
@@ -5269,7 +5295,9 @@
     "bis": 1871,
     "quoi": "la ligne d'une remontee d'abteilung, avec sa source et son montant"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 11
   },
   {
    "nom": "mitarbeiter-schwarzes-brett",
@@ -5299,6 +5327,7 @@
     {
      "schirm": "ma:chat",
      "n": 10,
+     "ohneOrt": 0,
      "art": "ma-tab",
      "id": "chat",
      "wurzeln": [
@@ -6046,7 +6075,9 @@
     "komponente": "MaAnschlaege",
     "quoi": "la carte d'un Anschlag, son etat de lecture, et le bouton « gelesen & verstanden »"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 10
   },
   {
    "nom": "mitarbeiter-stunden",
@@ -6079,6 +6110,7 @@
     {
      "schirm": "ma:stunden",
      "n": 10,
+     "ohneOrt": 0,
      "art": "ma-tab",
      "id": "stunden",
      "wurzeln": [
@@ -6828,7 +6860,9 @@
     "bis": 21261,
     "quoi": "la cellule d'heures d'un jour, le total du mois, et la ligne Urlaubskonto avec son solde"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 10
   },
   {
    "nom": "mitarbeiter-vorschuss",
@@ -6862,6 +6896,7 @@
     {
      "schirm": "ma:antr",
      "n": 10,
+     "ohneOrt": 0,
      "art": "ma-tab",
      "id": "antr",
      "wurzeln": [
@@ -7613,6 +7648,8 @@
     "antrag."
    ],
    "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 10,
    "preuveVerifiee": [
     {
      "anker": "antrag.",
@@ -7648,6 +7685,7 @@
     {
      "schirm": "rentab",
      "n": 9,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "rentab",
      "wurzeln": [
@@ -7840,7 +7878,9 @@
     "bis": 1280,
     "quoi": "la ligne de chantier de la table de rentabilite"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 9
   },
   {
    "nom": "teamleiter-antrag-urlaub",
@@ -7871,6 +7911,7 @@
     {
      "schirm": "antr",
      "n": 9,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "antr",
      "wurzeln": [
@@ -7985,7 +8026,9 @@
     "bis": 13534,
     "quoi": "la carte d'un Urlaub / Krankmeldung, avec son etat et ses dates"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 9
   },
   {
    "nom": "chefin-rentab-defizit",
@@ -8015,6 +8058,7 @@
     {
      "schirm": "rentab",
      "n": 8,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "rentab",
      "wurzeln": [
@@ -8199,7 +8243,9 @@
     "bis": 1280,
     "quoi": "la ligne de chantier et ses cellules Erloes / Stunden / Satz"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 8
   },
   {
    "nom": "chefin-vorschuss",
@@ -8229,6 +8275,7 @@
     {
      "schirm": "antr",
      "n": 8,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "antr",
      "wurzeln": [
@@ -8335,6 +8382,8 @@
     "antrag."
    ],
    "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 8,
    "preuveVerifiee": [
     {
      "anker": "antrag.",
@@ -8371,6 +8420,7 @@
     {
      "schirm": "ma:chat",
      "n": 8,
+     "ohneOrt": 0,
      "art": "ma-tab",
      "id": "chat",
      "wurzeln": [
@@ -9100,7 +9150,9 @@
     "komponente": "MaChatSchichten",
     "quoi": "la ligne d'un message de groupe ou prive, avec auteur et heure"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 8
   },
   {
    "nom": "fg-fahrt-anlegen",
@@ -9131,6 +9183,7 @@
     {
      "schirm": "fahrgemeinschaft",
      "n": 7,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "fahrgemeinschaft",
      "wurzeln": [
@@ -9432,7 +9485,9 @@
     "von": 308,
     "quoi": "la ligne d'une Fahrt (date, vehicule, conducteur) et le bouton « + Fahrt anlegen »"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 7
   },
   {
    "nom": "mitarbeiter-fahrzeug",
@@ -9463,6 +9518,7 @@
     {
      "schirm": "ma:profil",
      "n": 7,
+     "ohneOrt": 0,
      "art": "ma-tab",
      "id": "profil",
      "wurzeln": [
@@ -10183,7 +10239,9 @@
     "von": 21439,
     "quoi": "la carte « Mein Fahrzeug » : immatriculation, periode d'attribution, etat (uebernommen / Panne / kein Fahrzeug)"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 7
   },
   {
    "nom": "chefin-aufgabe-pruefen",
@@ -10211,6 +10269,7 @@
     {
      "schirm": "todosall",
      "n": 6,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "todosall",
      "wurzeln": [
@@ -10341,7 +10400,9 @@
     "von": 880,
     "quoi": "la ligne d'une tache dans la vue « Alle Aufgaben » et ses gestes Abschliessen / Unzureichend"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 6
   },
   {
    "nom": "fg-einsteigen",
@@ -10367,6 +10428,7 @@
     {
      "schirm": "fahrgemeinschaft",
      "n": 6,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "fahrgemeinschaft",
      "wurzeln": [
@@ -10659,7 +10721,9 @@
     "von": 308,
     "quoi": "la liste des passagers d'une Fahrt et le geste « Einsteigen »"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 6
   },
   {
    "nom": "hoch474-notation",
@@ -10686,6 +10750,7 @@
     {
      "schirm": "notation",
      "n": 6,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "notation",
      "wurzeln": [
@@ -10772,7 +10837,9 @@
     "komponente": "StellungnahmeBereich",
     "quoi": "la ligne de note d'une personne (nom, points, motif) et le bloc Stellungnahme"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 6
   },
   {
    "nom": "master-warnungen-bereiche",
@@ -10801,6 +10868,7 @@
     {
      "schirm": "diagnose",
      "n": 6,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "diagnose",
      "wurzeln": [
@@ -10892,7 +10960,9 @@
     "von": 1104,
     "quoi": "ajouter la prop `anker` a ce `Sec`, comme ses voisines en portent une"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 6
   },
   {
    "nom": "pm-aushang-suivi",
@@ -10923,6 +10993,7 @@
     {
      "schirm": "msgs",
      "n": 6,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "msgs",
      "wurzeln": [
@@ -11016,7 +11087,9 @@
     "komponente": "MsgsView",
     "quoi": "la carte d'un Aushang avec son compteur « n gelesen » et ses gestes"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 6
   },
   {
    "nom": "statistiker-projekte-lecture",
@@ -11043,6 +11116,7 @@
     {
      "schirm": "projekte",
      "n": 6,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "projekte",
      "wurzeln": [
@@ -11150,6 +11224,8 @@
     "projekte.preiskatalog."
    ],
    "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 6,
    "preuveVerifiee": [
     {
      "anker": "projekte.preiskatalog.",
@@ -11185,6 +11261,7 @@
     {
      "schirm": "bestaetigungen",
      "n": 6,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "bestaetigungen",
      "wurzeln": [
@@ -11337,7 +11414,9 @@
     "komponente": "BestaetigungenTab",
     "quoi": "la ligne « wer hat fuer wen bestaetigt » : personne, nombre de Schichten, source, procuration"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 6
   },
   {
    "nom": "verwaltung-radare-dokumente",
@@ -11362,6 +11441,7 @@
     {
      "schirm": "dokumente",
      "n": 6,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "dokumente",
      "wurzeln": [
@@ -11512,7 +11592,9 @@
     "komponente": "onglet Dokumente / les deux radars",
     "quoi": "le radar « nicht planbar » et le radar « laeuft demnaechst ab », chacun avec sa ligne de personne"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 6
   },
   {
    "nom": "einsatzleiter-uk-vertraege",
@@ -11541,6 +11623,7 @@
     {
      "schirm": "unterkunft",
      "n": 5,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "unterkunft",
      "wurzeln": [
@@ -11769,7 +11852,9 @@
     "komponente": "onglet Vertraege",
     "quoi": "la ligne d'echeance d'un contrat : logement, mois, montant, etat de paiement"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 5
   },
   {
    "nom": "fuhrpark-fahrten",
@@ -11795,6 +11880,7 @@
     {
      "schirm": "fzfahrten",
      "n": 5,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "fzfahrten",
      "wurzeln": [
@@ -11883,7 +11969,9 @@
     "komponente": "onglet Fahrten",
     "quoi": "la ligne d'un trajet et le compteur de la periode choisie"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 5
   },
   {
    "nom": "fuhrpark-panne-erledigt",
@@ -11913,6 +12001,7 @@
     {
      "schirm": "fzereignis",
      "n": 5,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "fzereignis",
      "wurzeln": [
@@ -12005,7 +12094,9 @@
     "komponente": "onglet Ereignisse",
     "quoi": "l'etat d'un evenement (gemeldet / geschaetzt / erledigt / an_leitung) sur sa carte"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 5
   },
   {
    "nom": "master-mois-reouvrir",
@@ -12035,6 +12126,7 @@
     {
      "schirm": "lohnmonat",
      "n": 3,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "lohnmonat",
      "wurzeln": [
@@ -12146,6 +12238,7 @@
     {
      "schirm": "monat",
      "n": 2,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "monat",
      "wurzeln": [
@@ -12217,7 +12310,9 @@
     "von": 220,
     "quoi": "le bouton de reouverture ET la ligne d'etat du mois (offen / geschlossen) qui l'accompagne"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 5
   },
   {
    "nom": "material-ma-mein-verlauf",
@@ -12247,6 +12342,7 @@
     {
      "schirm": "ma:material",
      "n": 5,
+     "ohneOrt": 0,
      "art": "ma-tab",
      "id": "material",
      "wurzeln": [
@@ -12949,7 +13045,9 @@
     "komponente": "MaterialMaBereich",
     "quoi": "la ligne de « Mein Verlauf » : article, quantite encore detenue, etat de la restitution"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 5
   },
   {
    "nom": "mitarbeiter-checkin",
@@ -12977,6 +13075,7 @@
     {
      "schirm": "antr",
      "n": 3,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "antr",
      "wurzeln": [
@@ -13001,6 +13100,7 @@
     {
      "schirm": "ma:antr",
      "n": 2,
+     "ohneOrt": 0,
      "art": "ma-tab",
      "id": "antr",
      "wurzeln": [
@@ -13703,7 +13803,9 @@
     "komponente": "MaSonstigeAntraege",
     "quoi": "le bouton de check-in et l'heure pointee"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 5
   },
   {
    "nom": "mitarbeiter-ganze-woche",
@@ -13729,6 +13831,7 @@
     {
      "schirm": "ma:plan",
      "n": 5,
+     "ohneOrt": 0,
      "art": "ma-tab",
      "id": "plan",
      "wurzeln": [
@@ -14431,7 +14534,9 @@
     "komponente": "GanzeWocheLeiste",
     "quoi": "la barre « ganze Woche », son compte de Schichten restantes et son bouton"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 5
   },
   {
    "nom": "mitarbeiter-lohnabrechnung",
@@ -14459,6 +14564,7 @@
     {
      "schirm": "ma:profil",
      "n": 5,
+     "ohneOrt": 0,
      "art": "ma-tab",
      "id": "profil",
      "wurzeln": [
@@ -15162,7 +15268,9 @@
     "von": 21439,
     "quoi": "la ligne d'un bulletin depose (mois, montant, lien de telechargement)"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 5
   },
   {
    "nom": "statistiker-leistungszeitraum",
@@ -15193,6 +15301,7 @@
     {
      "schirm": "rentab",
      "n": 5,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "rentab",
      "wurzeln": [
@@ -15352,7 +15461,9 @@
     "bis": 1280,
     "quoi": "le champ Leistungszeitraum d'une Rechnung et la ligne de refus"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 5
   },
   {
    "nom": "fuhrpark-fuehrerschein-datenbank",
@@ -15382,6 +15493,7 @@
     {
      "schirm": "fzfuehrerschein",
      "n": 4,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "fzfuehrerschein",
      "wurzeln": [
@@ -15465,7 +15577,9 @@
     "komponente": "onglet Fuehrerschein",
     "quoi": "la ligne d'un permis avec son echeance et son etat"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 4
   },
   {
    "nom": "fuhrpark-zuordnen-periode",
@@ -15494,6 +15608,7 @@
     {
      "schirm": "fzzuord",
      "n": 4,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "fzzuord",
      "wurzeln": [
@@ -15575,7 +15690,9 @@
     "komponente": "onglet Zuordnung",
     "quoi": "la ligne d'une periode d'attribution (vehicule, conducteur, du-au, chantier)"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 4
   },
   {
    "nom": "mitarbeiter-unterkunft",
@@ -15603,6 +15720,7 @@
     {
      "schirm": "ma:profil",
      "n": 4,
+     "ohneOrt": 0,
      "art": "ma-tab",
      "id": "profil",
      "wurzeln": [
@@ -16295,7 +16413,9 @@
     "komponente": "MaProfil / bloc Meine Unterkunft",
     "quoi": "la carte du logement : nom, adresse, periode, etat (beendet)"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 4
   },
   {
    "nom": "statistiker-finanzen-rechnung",
@@ -16324,6 +16444,7 @@
     {
      "schirm": "finanzen",
      "n": 4,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "finanzen",
      "wurzeln": [
@@ -16472,7 +16593,9 @@
     "komponente": "FinanzenView",
     "quoi": "la ligne d'un Kasten avec sa Rechnungs-Nr. et son montant"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 4
   },
   {
    "nom": "teamleiter-sakra-kanal",
@@ -16500,6 +16623,7 @@
     {
      "schirm": "ln",
      "n": 2,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "ln",
      "wurzeln": [
@@ -16835,6 +16959,7 @@
     {
      "schirm": "wa",
      "n": 2,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "wa",
      "wurzeln": [
@@ -16897,7 +17022,9 @@
     "komponente": "LnManagementView / Sakra-Kanal",
     "quoi": "le fil du Sakra-Kanal, la ligne d'un message et son etat lu / non lu"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 4
   },
   {
    "nom": "chat-abt-karte",
@@ -16917,6 +17044,7 @@
     {
      "schirm": "ma:chat",
      "n": 3,
+     "ohneOrt": 0,
      "art": "ma-tab",
      "id": "chat",
      "wurzeln": [
@@ -17600,6 +17728,8 @@
     "classe .chat-abt-karte"
    ],
    "vocabulaire": "nom-du-code",
+   "sansEcran": 0,
+   "surEcranReel": 3,
    "preuveVerifiee": [
     {
      "anker": "classe .chat-abt-karte",
@@ -17636,6 +17766,7 @@
     {
      "schirm": "statzuord",
      "n": 3,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "statzuord",
      "wurzeln": [
@@ -17775,7 +17906,9 @@
     "bis": 1896,
     "quoi": "la ligne de repartition d'un poste de cout"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 3
   },
   {
    "nom": "einsatzleiter-durch-klaerung-lohn",
@@ -17803,6 +17936,7 @@
     {
      "schirm": "durchfuehrung",
      "n": 3,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "durchfuehrung",
      "wurzeln": [
@@ -17961,7 +18095,9 @@
     "komponente": "DurchfuehrungBoard / Klaerungen",
     "quoi": "la carte d'une Klaerung du Lohnbuero, sa question, sa reponse et son etat"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 3
   },
   {
    "nom": "einsatzleiter-lohn-suivi-lecture",
@@ -17988,6 +18124,7 @@
     {
      "schirm": "lohnauto",
      "n": 3,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "lohnauto",
      "wurzeln": [
@@ -18121,7 +18258,9 @@
     "komponente": "onglet Lohn automatisch / table Baustelle",
     "quoi": "la ligne d'un homme en lecture Einsatzleiter (heures, chantier), SANS le taux"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 3
   },
   {
    "nom": "einsatzleiter-msgs-envoyer",
@@ -18150,6 +18289,7 @@
     {
      "schirm": "msgs",
      "n": 3,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "msgs",
      "wurzeln": [
@@ -18216,7 +18356,9 @@
     "komponente": "MsgsView",
     "quoi": "le fil d'un destinataire et la ligne d'un message envoye"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 3
   },
   {
    "nom": "fg-nicht-optimiert",
@@ -18244,6 +18386,7 @@
     {
      "schirm": "fahrgemeinschaft",
      "n": 3,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "fahrgemeinschaft",
      "wurzeln": [
@@ -18508,7 +18651,9 @@
     "komponente": "FgNichtOptimiert",
     "quoi": "la ligne d'un doublon / voiture vide / conflit Kraftstoff"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 3
   },
   {
    "nom": "fuhrpark-panne-schaetzen",
@@ -18538,6 +18683,7 @@
     {
      "schirm": "fzereignis",
      "n": 3,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "fzereignis",
      "wurzeln": [
@@ -18611,7 +18757,9 @@
     "komponente": "onglet Ereignisse",
     "quoi": "le montant estime d'une panne et son etat geschaetzt"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 3
   },
   {
    "nom": "fuhrpark-postfach-oeffnen",
@@ -18636,6 +18784,7 @@
     {
      "schirm": "fzpostfach",
      "n": 3,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "fzpostfach",
      "wurzeln": [
@@ -18708,7 +18857,9 @@
     "komponente": "onglet Fahrzeugpostfach",
     "quoi": "la ligne d'une piece recue et son bouton d'ouverture"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 3
   },
   {
    "nom": "pm-katalog-preis",
@@ -18735,6 +18886,7 @@
     {
      "schirm": "projekte",
      "n": 3,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "projekte",
      "wurzeln": [
@@ -18815,6 +18967,8 @@
     "projekte.preiskatalog."
    ],
    "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 3,
    "preuveVerifiee": [
     {
      "anker": "projekte.preiskatalog.",
@@ -18848,6 +19002,7 @@
     {
      "schirm": "todosall",
      "n": 3,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "todosall",
      "wurzeln": [
@@ -18951,7 +19106,9 @@
     "von": 880,
     "quoi": "les deux gestes de verification d'une tache et l'etat resultant"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 3
   },
   {
    "nom": "teamleiter-schwarzes-brett",
@@ -18978,6 +19135,7 @@
     {
      "schirm": "msgs",
      "n": 3,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "msgs",
      "wurzeln": [
@@ -19044,7 +19202,9 @@
     "komponente": "MsgsView",
     "quoi": "la carte d'un Aushang publie et son compteur de lectures"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 3
   },
   {
    "nom": "teamleiter-ziel-pruefung",
@@ -19071,6 +19231,7 @@
     {
      "schirm": "ziele",
      "n": 3,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "ziele",
      "wurzeln": [
@@ -19174,7 +19335,9 @@
     "von": 1228,
     "quoi": "la ligne d'un Ziel, sa Rueckmeldung et les gestes Abschliessen / Unzureichend"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 3
   },
   {
    "nom": "verwaltung-schulung-anlegen",
@@ -19201,6 +19364,7 @@
     {
      "schirm": "schulungen",
      "n": 3,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "schulungen",
      "wurzeln": [
@@ -19326,7 +19490,9 @@
     "komponente": "onglet Schulungen",
     "quoi": "la ligne d'une Schulung creee : intitule, date, participants"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 3
   },
   {
    "nom": "chat-post-zeile",
@@ -19345,6 +19511,7 @@
     {
      "schirm": "msgs",
      "n": 2,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "msgs",
      "wurzeln": [
@@ -19401,6 +19568,8 @@
     "classe .chat-post-zeile"
    ],
    "vocabulaire": "nom-du-code",
+   "sansEcran": 0,
+   "surEcranReel": 2,
    "preuveVerifiee": [
     {
      "anker": "classe .chat-post-zeile",
@@ -19426,6 +19595,7 @@
     {
      "schirm": "ma:profil",
      "n": 2,
+     "ohneOrt": 0,
      "art": "ma-tab",
      "id": "profil",
      "wurzeln": [
@@ -20100,6 +20270,8 @@
     "attribut [data-uw-stand]"
    ],
    "vocabulaire": "nom-du-code",
+   "sansEcran": 0,
+   "surEcranReel": 2,
    "preuveVerifiee": [
     {
      "anker": "attribut [data-uw-stand]",
@@ -20135,6 +20307,7 @@
     {
      "schirm": "antr",
      "n": 2,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "antr",
      "wurzeln": [
@@ -20187,7 +20360,9 @@
     "bis": 13534,
     "quoi": "la carte d'une Krankmeldung et son compte de Schichten touchees"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 2
   },
   {
    "nom": "einsatzleiter-cockpit-accueil",
@@ -20212,6 +20387,7 @@
     {
      "schirm": "cockpit",
      "n": 2,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "cockpit",
      "wurzeln": [
@@ -20254,7 +20430,9 @@
     "komponente": "Cockpit",
     "quoi": "le bloc « Heute im Einsatz » avec son compte, et le bloc Warnungen avec son etat vide"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 2
   },
   {
    "nom": "einsatzleiter-durch-klaerung-ln",
@@ -20283,6 +20461,7 @@
     {
      "schirm": "durchfuehrung",
      "n": 2,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "durchfuehrung",
      "wurzeln": [
@@ -20434,7 +20613,9 @@
     "komponente": "DurchfuehrungBoard / Klaerungen",
     "quoi": "la carte d'une Klaerung du LN-Management et son etat"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 2
   },
   {
    "nom": "einsatzleiter-fg-fahrer-fehlt",
@@ -20462,6 +20643,7 @@
     {
      "schirm": "fahrgemeinschaft",
      "n": 2,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "fahrgemeinschaft",
      "wurzeln": [
@@ -20717,7 +20899,9 @@
     "komponente": "FgProbleme",
     "quoi": "la ligne d'un probleme « Fahrer fehlt » et l'etat vide"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 2
   },
   {
    "nom": "fuhrpark-ereignis-anlegen",
@@ -20743,6 +20927,7 @@
     {
      "schirm": "fzereignis",
      "n": 2,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "fzereignis",
      "wurzeln": [
@@ -20806,7 +20991,9 @@
     "komponente": "onglet Ereignisse",
     "quoi": "la carte d'un evenement (type, vehicule, etat) et le bouton de creation"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 2
   },
   {
    "nom": "lnb-sakra-kanal",
@@ -20832,6 +21019,7 @@
     {
      "schirm": "ln",
      "n": 2,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "ln",
      "wurzeln": [
@@ -21192,7 +21380,9 @@
     "komponente": "LnManagementView / Sakra-Kanal",
     "quoi": "l'annonce epinglee et la ligne d'un message de groupe"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 2
   },
   {
    "nom": "lohn-absenzen-lohn",
@@ -21217,6 +21407,7 @@
     {
      "schirm": "lohnauto",
      "n": 2,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "lohnauto",
      "wurzeln": [
@@ -21341,7 +21532,9 @@
     "komponente": "onglet Lohn automatisch",
     "quoi": "la ligne d'une absence avec son traitement (paye / non paye) selon la Vertragsart"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 2
   },
   {
    "nom": "lohn-klaerung-geklaert",
@@ -21367,6 +21560,7 @@
     {
      "schirm": "lohnauto",
      "n": 2,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "lohnauto",
      "wurzeln": [
@@ -21491,7 +21685,9 @@
     "komponente": "onglet Lohn automatisch / bloc Klaerung",
     "quoi": "le geste « geklaert » et l'etat resultant"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 2
   },
   {
    "nom": "master-lupe-sentinelle",
@@ -21515,6 +21711,7 @@
     {
      "schirm": "diagnose",
      "n": 2,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "diagnose",
      "wurzeln": [
@@ -21569,7 +21766,9 @@
     "komponente": "SYSTEM-LUPE / Sentinelle",
     "quoi": "la liste des Konstate de la Sentinelle et son etat vide"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 2
   },
   {
    "nom": "antr",
@@ -21587,6 +21786,7 @@
     {
      "schirm": "antr",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "antr",
      "wurzeln": [
@@ -21629,7 +21829,9 @@
     "bis": 13534,
     "quoi": "le bloc des absences de la semaine"
    },
-   "vocabulaire": "nom-du-code"
+   "vocabulaire": "nom-du-code",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "einsatzleiter-brett-publier",
@@ -21654,6 +21856,7 @@
     {
      "schirm": "msgs",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "msgs",
      "wurzeln": [
@@ -21702,7 +21905,9 @@
     "komponente": "MsgsView",
     "quoi": "le formulaire de publication d'un Anschlag et la ligne publiee"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "einsatzleiter-unbest-erinnern",
@@ -21727,6 +21932,7 @@
     {
      "schirm": "unbest",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "unbest",
      "wurzeln": [
@@ -21771,7 +21977,9 @@
     "komponente": "UnbestaetigtBoard",
     "quoi": "le bouton « Alle erinnern » et la confirmation de relance"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "einsatzleiter-wa-rueckmeldung",
@@ -21799,6 +22007,7 @@
     {
      "schirm": "wa",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "wa",
      "wurzeln": [
@@ -21835,7 +22044,9 @@
     "komponente": "WhatsAppExport",
     "quoi": "la ligne d'une personne dans la liste WhatsApp, son etat et les gestes relancer / bestaetigt / retirer"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "fg-fahrt-wiederherstellen",
@@ -21860,6 +22071,7 @@
     {
      "schirm": "fahrgemeinschaft",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "fahrgemeinschaft",
      "wurzeln": [
@@ -22107,7 +22319,9 @@
     "von": 495,
     "quoi": "le bloc Papierkorb, ses lignes et le bouton « Wiederherstellen »"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "fuhrpark-kfzkosten-loeschen",
@@ -22132,6 +22346,7 @@
     {
      "schirm": "fzkosten",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "fzkosten",
      "wurzeln": [
@@ -22186,7 +22401,9 @@
     "komponente": "onglet Kfz-Kosten",
     "quoi": "le bouton de suppression d'une position de cout"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "fuhrpark-panne-leitung",
@@ -22213,6 +22430,7 @@
     {
      "schirm": "fzereignis",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "fzereignis",
      "wurzeln": [
@@ -22268,7 +22486,9 @@
     "komponente": "onglet Ereignisse",
     "quoi": "le bouton « Rechnung an die Leitung » et l'etat an_leitung"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "fuhrpark-periode-bearbeiten",
@@ -22293,6 +22513,7 @@
     {
      "schirm": "fzzuord",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "fzzuord",
      "wurzeln": [
@@ -22347,7 +22568,9 @@
     "komponente": "onglet Zuordnung / Historie",
     "quoi": "la ligne d'historique d'une periode et le refus de modification"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "hoch474-schulungen",
@@ -22370,6 +22593,7 @@
     {
      "schirm": "schulungen",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "schulungen",
      "wurzeln": [
@@ -22477,7 +22701,9 @@
     "komponente": "onglet Schulungen",
     "quoi": "l'etat vide « keine Unterweisung » de la liste"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "kraftstoff-abweichungen",
@@ -22500,6 +22726,7 @@
     {
      "schirm": "fuel",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "fuel",
      "wurzeln": [
@@ -22579,7 +22806,9 @@
     "komponente": "Leitstand / Bericht",
     "quoi": "le bloc des ecarts Vorschlag vs gesendet, la ligne d'un conflit et l'etat « kein Konflikt »"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "lohn-abschluss-oeffnen",
@@ -22604,6 +22833,7 @@
     {
      "schirm": "monat",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "monat",
      "wurzeln": [
@@ -22639,7 +22869,9 @@
     "von": 220,
     "quoi": "le bouton « Monat wieder oeffnen », son motif obligatoire et le point de restauration"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "lohn-klaerung-anlegen",
@@ -22665,6 +22897,7 @@
     {
      "schirm": "lohnauto",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "lohnauto",
      "wurzeln": [
@@ -22780,7 +23013,9 @@
     "komponente": "onglet Lohn automatisch / bloc Klaerung",
     "quoi": "le bouton « Klaerung erforderlich » et la carte du cas cree"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "lohn-klaerung-fragen",
@@ -22805,6 +23040,7 @@
     {
      "schirm": "lohnauto",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "lohnauto",
      "wurzeln": [
@@ -22920,7 +23156,9 @@
     "komponente": "onglet Lohn automatisch / bloc Klaerung",
     "quoi": "le geste « Frage an die Einsatzleitung » et l'etat « Frage gesendet »"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "lohn-klaerung-freigeben",
@@ -22945,6 +23183,7 @@
     {
      "schirm": "lohnauto",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "lohnauto",
      "wurzeln": [
@@ -23060,7 +23299,9 @@
     "komponente": "onglet Lohn automatisch / bloc Klaerung",
     "quoi": "le geste « fuer Lohn freigegeben » et le compte d'Anfragen restantes"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "lohn-nachweis-pdf",
@@ -23085,6 +23326,7 @@
     {
      "schirm": "lohnmonat",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "lohnmonat",
      "wurzeln": [
@@ -23212,7 +23454,9 @@
     "komponente": "NachweisTab",
     "quoi": "le bouton de generation du Stundenzettel (PDF Vorlage) et l'etat du document remis"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "lohn-suche-globale",
@@ -23235,6 +23479,7 @@
     {
      "schirm": "msgs",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "msgs",
      "wurzeln": [
@@ -23283,7 +23528,9 @@
     "komponente": "MsgsView / recherche globale",
     "quoi": "le champ de recherche globale et la ligne de resultat"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "lohn-verlauf-exports",
@@ -23308,6 +23555,7 @@
     {
      "schirm": "lohn",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "lohn",
      "wurzeln": [
@@ -23343,7 +23591,9 @@
     "bis": 13827,
     "quoi": "le bloc Mitarbeiter-Verlauf et ses trois boutons d'export"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "master-baustellen-waisen",
@@ -23368,6 +23618,7 @@
     {
      "schirm": "diagnose",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "diagnose",
      "wurzeln": [
@@ -23414,7 +23665,9 @@
     "von": 1402,
     "quoi": "le bouton « Verwaiste Baustellendaten loeschen » et le compte de donnees orphelines"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "material-lage-cout-pour-rien",
@@ -23437,6 +23690,7 @@
     {
      "schirm": "material",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "material",
      "wurzeln": [
@@ -23574,7 +23828,9 @@
     "komponente": "MaterialLageVerbrauch",
     "quoi": "le bloc des pertes et immobilisations, avec son total"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "material-rueckgabe-freigeben",
@@ -23599,6 +23855,7 @@
     {
      "schirm": "matverfolgung",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "matverfolgung",
      "wurzeln": [
@@ -23678,7 +23935,9 @@
     "komponente": "MaterialVerfolgung / Pruefung",
     "quoi": "la ligne d'une restitution en attente, son etat et le bouton « Freigeben »"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "menue-r1",
@@ -23699,6 +23958,7 @@
     {
      "schirm": "ma:heute › menue",
      "n": 1,
+     "ohneOrt": 0,
      "art": "ma-tab",
      "id": "heute",
      "wurzeln": [
@@ -26344,6 +26604,8 @@
     "menue-gruppe-"
    ],
    "vocabulaire": "recette-d-ecran-p5",
+   "sansEcran": 0,
+   "surEcranReel": 1,
    "preuveVerifiee": [
     {
      "anker": "menue-gruppe-",
@@ -26376,6 +26638,7 @@
     {
      "schirm": "ma:profil",
      "n": 1,
+     "ohneOrt": 0,
      "art": "ma-tab",
      "id": "profil",
      "wurzeln": [
@@ -27043,7 +27306,9 @@
     "von": 21439,
     "quoi": "la liste des Nachweise du salarie et leur etat"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "statistiker-mitteilungen",
@@ -27068,6 +27333,7 @@
     {
      "schirm": "msgs",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "msgs",
      "wurzeln": [
@@ -27116,7 +27382,9 @@
     "komponente": "MsgsView",
     "quoi": "l'onglet d'un sujet de Mitteilungen et sa ligne de refus"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "statistiker-periode",
@@ -27139,6 +27407,7 @@
     {
      "schirm": "statkosten",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "statkosten",
      "wurzeln": [
@@ -27260,7 +27529,9 @@
     "bis": 1871,
     "quoi": "le selecteur de periode de l'onglet Kosten"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   },
   {
    "nom": "unterkunft-msgs",
@@ -27286,6 +27557,7 @@
     {
      "schirm": "msgs",
      "n": 1,
+     "ohneOrt": 0,
      "art": "sicht",
      "id": "msgs",
      "wurzeln": [
@@ -27334,7 +27606,9 @@
     "komponente": "MsgsView",
     "quoi": "le fil d'un sujet Unterkunft et sa ligne de message"
    },
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "sansEcran": 0,
+   "surEcranReel": 1
   }
  ]
 }

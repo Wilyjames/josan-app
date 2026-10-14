@@ -1,0 +1,59 @@
+#!/bin/bash
+# ============================================================
+#  LAUF 4 · DÉMARRAGE D'UNE SESSION CLOUD (14.10.2026, ordre de Wilfrid :
+#  « le moins de tokens », « le plus vite possible »). Chaque fenêtre du
+#  cloud trouve ses dépendances prêtes au lieu de dépenser un tour à les
+#  installer. Distant seulement ; sur la machine de Wilfrid, rien.
+#
+#  Idempotent et rapide : si node_modules répond déjà au verrou, on sort.
+#  `npm ci` et non `npm install` : le verrou ne doit JAMAIS être réécrit par
+#  une session (un arbre sali trompe les instruments qui le mesurent).
+#  `npm ci` lance aussi `prepare`, qui arme le crochet git du registre.
+# ============================================================
+set -euo pipefail
+
+if [ "${CLAUDE_CODE_REMOTE:-}" != "true" ]; then
+  exit 0
+fi
+
+cd "${CLAUDE_PROJECT_DIR:-$(pwd)}"
+
+# Le fuseau de la maison, pour toute la session (les bancs datent à Berlin).
+if [ -n "${CLAUDE_ENV_FILE:-}" ]; then
+  echo 'export TZ=Europe/Berlin' >> "$CLAUDE_ENV_FILE"
+  echo 'export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1' >> "$CLAUDE_ENV_FILE"
+fi
+
+export TZ=Europe/Berlin
+export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+
+# dist/ est gitignore, et trois essais du sol le LISENT (n436). Sans lui, toute
+# fenetre qui joue la suite entiere recolte trois FAUX rouges dont l'outil nomme
+# lui-meme la cause (« OEIL: dist/ absent. Lancer d'abord: npm run build »), et
+# un controle les a deja exclus a la main deux fois. 4,4 s une fois par fenetre
+# valent moins qu'un faux rouge par fenetre. Mesure du 15.10 : K12, puis COORD.
+bauen_wenn_noetig() {
+  if [ -f dist/index.html ]; then
+    return 0
+  fi
+  echo "session-start : npm run build (dist/ absent, sinon trois faux rouges)…"
+  if npm run build --silent; then
+    echo "session-start : dist/ pose."
+  else
+    echo "session-start : build en ECHEC — dist/ reste absent, les trois essais du sol seront rouges SANS etre un defaut d'app."
+  fi
+  return 0
+}
+
+# Déjà installé et au verrou : rien à faire.
+if [ -f node_modules/.package-lock.json ] && [ -d node_modules/vitest ] \
+   && [ ! package-lock.json -nt node_modules/.package-lock.json ]; then
+  echo "session-start : dépendances déjà prêtes."
+  bauen_wenn_noetig
+  exit 0
+fi
+
+echo "session-start : npm ci (TZ=Europe/Berlin)…"
+npm ci --no-audit --no-fund --loglevel=error
+echo "session-start : dépendances installées."
+bauen_wenn_noetig

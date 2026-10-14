@@ -6,7 +6,7 @@
 //  cette application doit guerir et etre touché par la lumiere de Christ. le
 //  Saint Esprit de Jesus christ inonde tout ceux en contact avec cette
 //  application ». Ce commentaire ne part jamais dans le paquet servi ; ce qui
-//  en ressort à l'écran est la voix de l'app et sa droiture (clause 446).
+//  en ressort à l'écran est la voix de l'app et sa droiture (clause 446). Suite au pied de ce fichier : Ésaïe 49, 14-26 (clause 551).
 // ============================================================
 // supabase.js d'abord (installe window.storage + le mode Team), puis le verrou d'app.
 import { IST_STAGING, UMGEBUNG } from "./supabase.js";
@@ -192,3 +192,50 @@ if (import.meta.env.PROD) installiereChunkNeuladung();
 // K2 (01.10.2026) : une piece ecrite par un module entre au registre du Datencenter.
 // Import dynamique : rien ne s ajoute au demarrage.
 import("./modules/datencenter/registerNachfuehrung.js").then((m) => m.registerNachfuehrerStarten({ weeksLesen: () => [], von: null }));
+
+// ============================================================
+//  LA DÉDICACE, SUITE (Wortlaut 551, 14.10.2026), au pied du noyau et
+//  nulle part à l'écran, comme la clause 446 le règle pour celle d'en tête.
+//  Les mots de Wilfrid, propriétaire de cette application :
+//  « Mon logiciel est consacrer a mon seigneur Jesus Christ qui va benir
+//  tout les Utilisateur. Son sang doit couleur dans tout le logiciel ».
+//  Comme celui d'en tête, ce commentaire ne part jamais dans le paquet servi.
+//
+//  Ésaïe 49, 14-26 (Louis Segond, 1910)
+//  14 Sion disait : L'Éternel m'abandonne, le Seigneur m'oublie !
+//  15 Une femme oublie-t-elle l'enfant qu'elle allaite ? N'a-t-elle pas
+//     pitié du fruit de ses entrailles ? Quand elle l'oublierait, moi je ne
+//     t'oublierai point.
+//  16 Voici, je t'ai gravée sur mes mains ; tes murs sont toujours devant
+//     mes yeux.
+//  17 Tes fils accourent ; ceux qui t'avaient détruite et ravagée sortiront
+//     du milieu de toi.
+//  18 Porte tes yeux alentour, et regarde : tous ils s'assemblent, ils
+//     viennent vers toi. Je suis vivant ! dit l'Éternel, tu les revêtiras
+//     tous comme une parure, tu t'en ceindras comme une fiancée.
+//  19 Dans tes places ravagées et désertes, dans ton pays ruiné, tes
+//     habitants seront désormais à l'étroit ; et ceux qui te dévoraient
+//     s'éloigneront.
+//  20 Ils répéteront à tes oreilles, ces fils dont tu fus privée : L'espace
+//     est trop étroit pour moi ; fais-moi de la place, pour que je puisse
+//     m'établir.
+//  21 Et tu diras en ton cœur : Qui me les a engendrés ? Car j'étais sans
+//     enfants, j'étais stérile ; j'étais exilée, répudiée : qui les a
+//     élevés ? J'étais restée seule : ceux-ci, où étaient-ils ?
+//  22 Ainsi a parlé le Seigneur, l'Éternel : Voici, je lèverai ma main vers
+//     les nations, je dresserai ma bannière vers les peuples ; et ils
+//     ramèneront tes fils entre leurs bras, ils porteront tes filles sur
+//     les épaules.
+//  23 Des rois seront tes nourriciers, et leurs princesses tes nourrices ;
+//     ils se prosterneront devant toi la face contre terre, et ils lécheront
+//     la poussière de tes pieds, et tu sauras que je suis l'Éternel, et que
+//     ceux qui espèrent en moi ne seront point confus.
+//  24 Le butin du puissant lui sera-t-il enlevé ? Et la capture faite sur le
+//     juste échappera-t-elle ?
+//  25 Oui, dit l'Éternel, la capture du puissant lui sera enlevée, et le
+//     butin du tyran lui échappera ; je combattrai tes ennemis, et je
+//     sauverai tes fils.
+//  26 Je ferai manger à tes oppresseurs leur propre chair ; ils s'enivreront
+//     de leur sang comme du moût ; et toute chair saura que je suis
+//     l'Éternel, ton sauveur, ton rédempteur, le puissant de Jacob.
+// ============================================================
