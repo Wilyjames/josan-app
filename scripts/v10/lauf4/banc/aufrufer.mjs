@@ -2210,26 +2210,126 @@ function hinweise(phrase) {
   const h = {};
   const m = phrase.match(/\bM(\d\d)\b/i); if (m) h.maId = `m${m[1]}`;
   const b = phrase.match(/\bB(\d\d)\b/); if (b) h.baustelle = `B${b[1]}`;
+  // La maison, par la clef du cahier ou par son nom. JAMAIS par un identifiant
+  // du monde : ils sont tirés au hasard à chaque construction du J0 (`rid()`),
+  // mesuré — fe0e68f3… puis 40907e1b… en une heure.
+  const uk = phrase.match(/vt2609-uk-\d+/i); if (uk) h.hausClef = uk[0].toLowerCase();
+  const un = phrase.match(/VT2609-U\d+(?:\s+[A-ZÄÖÜ][\wäöüß.-]*)*/); if (un) h.hausName = un[0].trim();
   const g = phrase.match(/(\d[\d.,]*)\s*€/); if (g) h.betrag = Number(g[1].replace(/\./g, "").replace(",", "."));
   const n = phrase.match(/[«"]([^»"]{3,40})[»"]/); if (n) h.name = n[1];
   return h;
 }
 
+/** De « belegungId » aux noms de collection que l'enregistrement hôte pourrait
+ *  porter. Le champ `id` ne nomme rien : c'est la liste de la porte elle-même. */
+function sammlungsNamen(feld) {
+  const stem = String(feld || "").replace(/Id$/, "");
+  if (!stem || stem === "id") return [];
+  return [`${stem}en`, `${stem}e`, `${stem}s`, stem];
+}
+
+/** LA LISTE QUE LA PORTE TIENT NE RÉPOND PAS TOUJOURS AU CHAMP QU'ON RÉSOUT,
+ *  et c'est la vraie cause des « nicht gefunden » : pour
+ *  `unterkunftRepository.nachfassBestaetigen`, la seule méthode de lecture est
+ *  `liste()`, qui rend les MAISONS — le champ `belegungId` recevait donc
+ *  l'identifiant d'une MAISON, et le refus était fabriqué par le banc. On prend
+ *  donc À PLAT la collection que le champ NOMME, chaque enregistrement gardant
+ *  son HÔTE pour qu'un indice de maison puisse filtrer. Rend null quand le
+ *  champ ne nomme aucune collection portée : on garde alors la liste de la
+ *  porte, c'est-à-dire le comportement d'avant. */
+function sammlungAus(liste, feld) {
+  for (const nom of sammlungsNamen(feld)) {
+    const paires = [];
+    for (const wirt of liste || []) {
+      const t = wirt && wirt[nom];
+      if (Array.isArray(t)) for (const satz of t) if (satz && typeof satz === "object") paires.push({ satz, wirt });
+    }
+    if (paires.length) return { paires, nom };
+  }
+  return null;
+}
+
 /** L'enregistrement que la phrase désigne : le dernier qui tient ses indices. */
-function satzWaehlen(liste, phrase) {
+// ------------------------------------------------------------
+//  UN INDICE NE FILTRE QUE CE QUI PEUT LUI RÉPONDRE (14.10.2026, après la
+//  réparation des quatre octets)
+// ------------------------------------------------------------
+//  `hinweise` extrait quatre indices et `passt` n'en lisait que deux : le
+//  chantier et le nom étaient calculés puis jetés. Mesuré sur les gestes
+//  joués, après la réparation des octets : 45 valeurs filtraient déjà,
+//  **197 gagnent un filtre qui AGIT** (la phrase nomme un homme, et `passt`
+//  lit `maId`), **155 recouvrent un indice INERTE** (la phrase ne nomme qu'un
+//  chantier : elles prennent toujours le dernier enregistrement, en ayant
+//  désormais l'air filtrées), et **507 ne portent aucun indice**.
+//
+//  LA RÈGLE QUI TIENT TOUT LE RESTE : un indice ne filtre que les
+//  enregistrements qui PEUVENT lui répondre. Un enregistrement sans aucun
+//  champ de chantier n'est pas écarté par un indice de chantier. Sans cette
+//  règle, faire servir les deux indices rejetterait en masse des
+//  enregistrements qui ne savent pas répondre — et l'auteur avait peut-être
+//  laissé ces deux indices de côté pour cette raison même.
+//
+//  CE QUE CE CORRECTIF FERA MONTER, et il faut le lire dans ce sens : des
+//  « dernier de la liste au hasard » deviennent des NICHT_SPIELBAR honnêtes,
+//  parce que `satzWaehlen` rend `null` quand des indices existent sans
+//  candidat. Les injouables montent, et c'est un PROGRÈS : un geste qui jouait
+//  sur le mauvais enregistrement pouvait rendre un VERT.
+//
+//  CE QUE JE NE CONSTRUIS PAS, et je le nomme : « une Belegung » et « une
+//  AUTRE Belegung » (deux gestes voisins du 27.11) restent indiscernables —
+//  les distinguer demanderait de se souvenir du choix précédent. Ces deux-là
+//  sont NON MESURÉS, ni verts ni rouges.
+function satzWaehlen(liste, phrase, feld = "id") {
   const h = hinweise(phrase);
-  const passt = (x) => {
+  const sous = sammlungAus(liste, feld);
+  const paires = sous ? sous.paires : (liste || []).map((satz) => ({ satz, wirt: null }));
+  const vide = (v) => v === undefined || v === null || v === "";
+  const repond = (champs) => champs.some((v) => !vide(v));
+  const passt = ({ satz: x, wirt }) => {
     if (!x || typeof x !== "object") return false;
-    if (h.maId && ![x.mitarbeiterId, x.maId, x.person, x.personId].some((v) => String(v || "").toLowerCase() === h.maId)) return false;
+    if (h.maId) {
+      const champs = [x.mitarbeiterId, x.maId, x.person, x.personId];
+      if (repond(champs) && !champs.some((v) => String(v || "").toLowerCase() === h.maId)) return false;
+    }
     if (h.betrag != null) {
-      const b = [x.betrag, x.belegBetrag, x.summe].find((v) => typeof v === "number");
-      if (b == null || Math.round(b * 100) !== Math.round(h.betrag * 100)) return false;
+      const champs = [x.betrag, x.belegBetrag, x.summe];
+      const b = champs.find((v) => typeof v === "number");
+      if (b != null && Math.round(b * 100) !== Math.round(h.betrag * 100)) return false;
+      if (b == null && repond(champs)) return false;
+    }
+    // Le chantier, par le CODE que les deux côtés ont en commun :
+    // `memeBaustelle` sait qu'un chantier de la semaine 3 ne se résout pas en
+    // nom complet, et comparer deux noms résolus manquait toute sa semaine.
+    if (h.baustelle) {
+      const champs = [x.baustelle, x.baustelleName, x.chantier, wirt && wirt.baustelle];
+      if (repond(champs) && !champs.some((v) => !vide(v) && memeBaustelle(v, h.baustelle))) return false;
+    }
+    // Le nom entre guillemets : égal, ou l'un contient l'autre.
+    if (h.name) {
+      const champs = [x.name, x.bezeichnung, x.titel];
+      const cherche = h.name.trim().toLowerCase();
+      const dit = (v) => { const t = String(v).trim().toLowerCase(); return t === cherche || t.includes(cherche) || cherche.includes(t); };
+      if (repond(champs) && !champs.some((v) => !vide(v) && dit(v))) return false;
+    }
+    // La maison : sur l'enregistrement, ou sur son hôte. La clef du cahier
+    // passe par la DÉCLARATION du monde, jamais par un identifiant.
+    if (h.hausClef || h.hausName) {
+      const attendu = (h.hausClef && SCHLUESSEL_HAUS.get(h.hausClef)) || h.hausName || null;
+      const champs = [wirt && wirt.name, x.unterkunft, x.haus];
+      if (attendu && repond(champs)) {
+        const a = attendu.toLowerCase();
+        const dit = (v) => { const t = String(v).trim().toLowerCase(); return a === t || a.includes(t) || t.includes(a); };
+        if (!champs.some((v) => !vide(v) && dit(v))) return false;
+      }
     }
     return true;
   };
-  const candidats = liste.filter(passt);
-  const pool = candidats.length ? candidats : (Object.keys(h).length ? [] : liste);
-  return pool.length ? pool[pool.length - 1] : null;
+  const candidats = paires.filter(passt);
+  const pool = candidats.length ? candidats : (Object.keys(h).length ? [] : paires);
+  if (!pool.length) return null;
+  const choisi = pool[pool.length - 1];
+  if (!sous) return choisi.satz;
+  return { ...choisi.satz, _sammlung: sous.nom, _hote: (choisi.wirt && choisi.wirt.name) || null };
 }
 
 /** Remplace chaque entrée qui DÉCRIT un identifiant par l'identifiant réel.
@@ -2244,11 +2344,16 @@ export async function beschreibungenAufloesen(eingabe, ctx) {
     const phrase = beschreibungVon(v);
     if (!phrase || !istIdFeld(k)) continue;
     if (!gelesen) { liste = await listeDerTor(ctx && ctx.tor); gelesen = true; }
-    const satz = liste && liste.length ? satzWaehlen(liste, phrase) : null;
+    const satz = liste && liste.length ? satzWaehlen(liste, phrase, k) : null;
     const id = satz && (satz.id ?? satz.key ?? satz.sid);
     if (id == null) { offen.push({ feld: k, phrase }); continue; }
     sortie[k] = id;
-    aufgeloest.push({ feld: k, phrase, gewaehlt: id, ausListe: liste.length });
+    // La trace dit DANS QUOI le banc a choisi : la liste de la porte, ou la
+    // collection que le champ nomme, et chez quel hôte. Sans elle, un
+    // relecteur ne peut pas savoir si le bon objet a été pris.
+    aufgeloest.push({ feld: k, phrase, gewaehlt: id, ausListe: liste.length,
+      ...(satz._sammlung ? { ausSammlung: satz._sammlung } : {}),
+      ...(satz._hote ? { beiHote: satz._hote } : {}) });
   }
   return { eingabe: sortie, aufgeloest, offen };
 }
