@@ -5935,6 +5935,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:374",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Carla Ihde",
     "grund": "Kunde reicht den Nachweis erst nach dem Wochenende ein",
     "basis": {
@@ -6012,6 +6014,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:400",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Carla Ihde",
     "grund": "Nachweis liegt inzwischen vor : Ausnahme entfällt",
     "basis": {
@@ -7338,7 +7342,8 @@
     "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1505 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
-    "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
+    "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle",
+    "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
    ]
   },
   {
@@ -7503,7 +7508,8 @@
     "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
-    "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
+    "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle",
+    "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"
    ]
   },
   {
@@ -8421,6 +8427,9 @@
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
     "BE|material|material-aushang-publier"
+   ],
+   "nach": [
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -8485,6 +8494,9 @@
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
+   ],
+   "nach": [
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -12315,6 +12327,9 @@
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-anfrage-beantworten"
+   ],
+   "nach": [
+    "2026-11-27|mitarbeiter|passage|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle"
    ]
   },
   {
@@ -17045,6 +17060,9 @@
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-reponse-cloture"
+   ],
+   "nach": [
+    "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
    ]
   },
   {
@@ -17117,6 +17135,9 @@
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln"
+   ],
+   "nach": [
+    "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
    ]
   },
   {
@@ -18068,6 +18089,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:374",
    "eingabe": {
     "sid": "{sid de la Schicht du 03.12. à VT2609-B01 Frankfurt}",
+    "datum": "2026-12-03",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Carla Ihde",
     "grund": "Nachtschicht : Nachweis folgt"
    },
@@ -18521,6 +18544,9 @@
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-fragen"
+   ],
+   "nach": [
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -19991,7 +20017,10 @@
    "rezept": {
     "schirm": "notation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.ereignisEntscheiden : ansicht « notation », chemin « Notation & Stellungnahme › Notenpunkt vorgeschlagen › annehmen / ablehnen »"
-   }
+   },
+   "nach": [
+    "2026-11-26|mitarbeiter|passage|notationRepository.puenktlichkeitBuchen#kontrolle"
+   ]
   },
   {
    "id": "2026-12-04|gf|ohne-m2|notationRepository.regelnSpeichern#kontrolle",
@@ -22098,6 +22127,9 @@
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
+   ],
+   "nach": [
+    "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
    ]
   },
   {
@@ -22235,7 +22267,10 @@
    "rezept": {
     "schirm": "rentab",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.wirkungErfassen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › 📏 Wirkung erfassen »"
-   }
+   },
+   "nach": [
+    "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
+   ]
   },
   {
    "id": "2026-12-04|master|ohne-m2|lohnkostenRepository.hinterlegen#kontrolle",
@@ -24988,6 +25023,9 @@
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
+   ],
+   "nach": [
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -25055,6 +25093,9 @@
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
     "BE|material|material-aushang-publier"
+   ],
+   "nach": [
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -28007,6 +28048,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:400",
    "eingabe": {
     "sid": "{sid de la Schicht du 03.12. à VT2609-B01 Frankfurt}",
+    "datum": "2026-12-03",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Carla Ihde",
     "grund": "Nachweis ist eingegangen"
    },
@@ -28677,6 +28720,9 @@
    },
    "funktion": [
     "BE|material|material-artikel-supprimer"
+   ],
+   "nach": [
+    "2026-11-30|material|passage|materialRepository.inventarSpeichern#kontrolle"
    ]
   },
   {
@@ -28740,7 +28786,10 @@
     "spielbar": false,
     "motif": "aucun écran n'appelle cette porte (seul le hook src/modules/material/hooks.js:69 la câble)"
    },
-   "text": "CLOSED MONTH (M2) de materialRepository.nichtErhaltenZuruecknehmen : M2 : le retrait ne porte ni montant ni jour compté ; le 04.12, novembre étant clos, retirer le signalement du 26.11 passe encore"
+   "text": "CLOSED MONTH (M2) de materialRepository.nichtErhaltenZuruecknehmen : M2 : le retrait ne porte ni montant ni jour compté ; le 04.12, novembre étant clos, retirer le signalement du 26.11 passe encore",
+   "nach": [
+    "2026-11-26|mitarbeiter|passage|materialRepository.nichtErhaltenMelden#kontrolle"
+   ]
   },
   {
    "id": "2026-12-04|gf|ohne-m2|notationRepository.regelnZuruecksetzen#kontrolle",
@@ -29390,6 +29439,9 @@
    },
    "funktion": [
     "BE|statistiker|statistiker-entscheidung-korrigieren"
+   ],
+   "nach": [
+    "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
    ]
   },
   {
@@ -29519,7 +29571,10 @@
    "rezept": {
     "schirm": "unterkunft",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatEntfernen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat entfernen »"
-   }
+   },
+   "nach": [
+    "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle"
+   ]
   },
   {
    "id": "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.loeschen#kontrolle",
@@ -29584,6 +29639,9 @@
    "funktion": [
     "BE|unterkunft|unterkunft-loeschen",
     "U|unterkunft-haeuser|uh-r8"
+   ],
+   "nach": [
+    "2026-11-28|unterkunft|passage|unterkunftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -29811,6 +29869,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3125",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A}",
+    "name": "LAUF 4 Essai-Typ A",
     "akteur": "Petra Sommer",
     "grund": "LAUF 4, essai : type de test retiré",
     "basis": {
@@ -31951,7 +32010,10 @@
      "ze-abr-zurueck"
     ],
     "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1505 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
-   }
+   },
+   "nach": [
+    "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
+   ]
   },
   {
    "id": "2026-12-04|lohn|passage|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
@@ -32119,7 +32181,8 @@
    },
    "nach": [
     "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle",
-    "2026-12-04|lohn|ohne-grund|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle"
+    "2026-12-04|lohn|ohne-grund|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
+    "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
    ]
   },
   {
@@ -32198,7 +32261,8 @@
     "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1505 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abrechnungZuruecknehmen : ansicht « lohnmonat », chemin « Lohn-Monat › Zeiterfassung »"
    },
    "nach": [
-    "2026-12-04|lohn|passage|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle"
+    "2026-12-04|lohn|passage|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
+    "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
    ]
   },
   {

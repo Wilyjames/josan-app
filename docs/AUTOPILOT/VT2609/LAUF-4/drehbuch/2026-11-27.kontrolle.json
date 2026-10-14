@@ -8794,6 +8794,9 @@
    },
    "funktion": [
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
+   ],
+   "nach": [
+    "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
    ]
   },
   {
@@ -8937,7 +8940,8 @@
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
    ],
    "nach": [
-    "2026-11-27|teamleiter|ohne-g0|entscheidungRepository.statusSetzen#kontrolle"
+    "2026-11-27|teamleiter|ohne-g0|entscheidungRepository.statusSetzen#kontrolle",
+    "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
    ]
   },
   {
@@ -9018,7 +9022,8 @@
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
    ],
    "nach": [
-    "2026-11-27|teamleiter|passage|entscheidungRepository.statusSetzen#kontrolle"
+    "2026-11-27|teamleiter|passage|entscheidungRepository.statusSetzen#kontrolle",
+    "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
    ]
   },
   {
@@ -9113,7 +9118,8 @@
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
    ],
    "nach": [
-    "2026-11-27|teamleiter|passage|entscheidungRepository.statusSetzen#kontrolle"
+    "2026-11-27|teamleiter|passage|entscheidungRepository.statusSetzen#kontrolle",
+    "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
    ]
   },
   {
@@ -9264,7 +9270,10 @@
    "rezept": {
     "schirm": "rentab",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.wirkungErfassen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › 📏 Wirkung erfassen »"
-   }
+   },
+   "nach": [
+    "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
+   ]
   },
   {
    "id": "2026-11-27|statistiker|falscher-akteur|entscheidungRepository.wirkungErfassen#kontrolle",
@@ -9342,7 +9351,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.wirkungErfassen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › 📏 Wirkung erfassen »"
    },
    "nach": [
-    "2026-11-27|teamleiter|passage|entscheidungRepository.wirkungErfassen#kontrolle"
+    "2026-11-27|teamleiter|passage|entscheidungRepository.wirkungErfassen#kontrolle",
+    "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
    ]
   },
   {
@@ -13411,7 +13421,8 @@
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
    ],
    "nach": [
-    "2026-11-27|master|rechte-entzug|entscheidung|gf#kontrolle"
+    "2026-11-27|master|rechte-entzug|entscheidung|gf#kontrolle",
+    "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
    ]
   },
   {
@@ -13491,7 +13502,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.wirkungErfassen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › 📏 Wirkung erfassen »"
    },
    "nach": [
-    "2026-11-27|master|rechte-entzug|entscheidung|gf#kontrolle"
+    "2026-11-27|master|rechte-entzug|entscheidung|gf#kontrolle",
+    "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
    ]
   },
   {
@@ -21829,7 +21841,8 @@
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
    ],
    "nach": [
-    "2026-11-27|teamleiter|passage|entscheidungRepository.statusSetzen#kontrolle"
+    "2026-11-27|teamleiter|passage|entscheidungRepository.statusSetzen#kontrolle",
+    "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
    ]
   },
   {
@@ -21895,7 +21908,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.wirkungErfassen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › 📏 Wirkung erfassen »"
    },
    "nach": [
-    "2026-11-27|teamleiter|passage|entscheidungRepository.wirkungErfassen#kontrolle"
+    "2026-11-27|teamleiter|passage|entscheidungRepository.wirkungErfassen#kontrolle",
+    "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
    ]
   },
   {

@@ -3928,6 +3928,9 @@
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-anfrage-beantworten"
+   ],
+   "nach": [
+    "2026-11-27|mitarbeiter|passage|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle"
    ]
   },
   {
@@ -4006,7 +4009,8 @@
     "BE|fuhrpark|fuhrpark-anfrage-beantworten"
    ],
    "nach": [
-    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle"
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
+    "2026-11-27|mitarbeiter|passage|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle"
    ]
   },
   {
@@ -4099,7 +4103,8 @@
     "BE|fuhrpark|fuhrpark-anfrage-beantworten"
    ],
    "nach": [
-    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle"
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
+    "2026-11-27|mitarbeiter|passage|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle"
    ]
   },
   {
@@ -4630,6 +4635,9 @@
     "BE|fuhrpark|fuhrpark-panne-schaetzen",
     "BE|fuhrpark|fuhrpark-panne-leitung",
     "BE|fuhrpark|fuhrpark-panne-erledigt"
+   ],
+   "nach": [
+    "2026-11-27|mitarbeiter|passage|fuhrparkRepository.panneMelden#kontrolle"
    ]
   },
   {
@@ -4711,7 +4719,8 @@
     "BE|fuhrpark|fuhrpark-panne-erledigt"
    ],
    "nach": [
-    "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle"
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
+    "2026-11-27|mitarbeiter|passage|fuhrparkRepository.panneMelden#kontrolle"
    ]
   },
   {
@@ -4806,7 +4815,8 @@
     "BE|fuhrpark|fuhrpark-panne-erledigt"
    ],
    "nach": [
-    "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle"
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
+    "2026-11-27|mitarbeiter|passage|fuhrparkRepository.panneMelden#kontrolle"
    ]
   },
   {
@@ -10902,6 +10912,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:374",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Carla Ihde",
     "grund": ""
    },
@@ -10967,6 +10979,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:374",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Carla Ihde",
     "grund": "Kunde reicht den Nachweis erst nach dem Wochenende ein",
     "basis": {
@@ -11112,6 +11126,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:374",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Qualitätsmanagement",
     "grund": "Kunde reicht den Nachweis erst nach dem Wochenende ein",
     "basis": {
@@ -11189,6 +11205,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:374",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B05 Darmstadt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B05 Darmstadt",
     "von": "Bettina Rau",
     "grund": "Kunde in Darmstadt unterschreibt am Montag",
     "_zweitesOnglet": {
@@ -13699,7 +13717,10 @@
    "rezept": {
     "schirm": "notation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.ereignisEntscheiden : ansicht « notation », chemin « Notation & Stellungnahme › Notenpunkt vorgeschlagen › annehmen / ablehnen »"
-   }
+   },
+   "nach": [
+    "2026-11-26|mitarbeiter|passage|notationRepository.puenktlichkeitBuchen#kontrolle"
+   ]
   },
   {
    "id": "2026-11-28|einsatzleiter|passage|notationRepository.ereignisEntscheiden#kontrolle",
@@ -13836,7 +13857,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.ereignisEntscheiden : ansicht « notation », chemin « Notation & Stellungnahme › Notenpunkt vorgeschlagen › annehmen / ablehnen »"
    },
    "nach": [
-    "2026-11-28|einsatzleiter|ohne-g0|notationRepository.ereignisEntscheiden#kontrolle"
+    "2026-11-28|einsatzleiter|ohne-g0|notationRepository.ereignisEntscheiden#kontrolle",
+    "2026-11-26|mitarbeiter|passage|notationRepository.puenktlichkeitBuchen#kontrolle"
    ]
   },
   {
@@ -13911,7 +13933,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.ereignisEntscheiden : ansicht « notation », chemin « Notation & Stellungnahme › Notenpunkt vorgeschlagen › annehmen / ablehnen »"
    },
    "nach": [
-    "2026-11-28|einsatzleiter|passage|notationRepository.ereignisEntscheiden#kontrolle"
+    "2026-11-28|einsatzleiter|passage|notationRepository.ereignisEntscheiden#kontrolle",
+    "2026-11-26|mitarbeiter|passage|notationRepository.puenktlichkeitBuchen#kontrolle"
    ]
   },
   {
@@ -14000,7 +14023,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.ereignisEntscheiden : ansicht « notation », chemin « Notation & Stellungnahme › Notenpunkt vorgeschlagen › annehmen / ablehnen »"
    },
    "nach": [
-    "2026-11-28|einsatzleiter|passage|notationRepository.ereignisEntscheiden#kontrolle"
+    "2026-11-28|einsatzleiter|passage|notationRepository.ereignisEntscheiden#kontrolle",
+    "2026-11-26|mitarbeiter|passage|notationRepository.puenktlichkeitBuchen#kontrolle"
    ]
   },
   {
@@ -24438,7 +24462,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.ereignisEntscheiden : ansicht « notation », chemin « Notation & Stellungnahme › Notenpunkt vorgeschlagen › annehmen / ablehnen »"
    },
    "nach": [
-    "2026-11-28|master|rechte-entzug|notation|einsatzleiter#kontrolle"
+    "2026-11-28|master|rechte-entzug|notation|einsatzleiter#kontrolle",
+    "2026-11-26|mitarbeiter|passage|notationRepository.puenktlichkeitBuchen#kontrolle"
    ]
   },
   {
@@ -29127,6 +29152,9 @@
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-postfach-loeschen"
+   ],
+   "nach": [
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle"
    ]
   },
   {
@@ -29359,7 +29387,8 @@
     "BE|fuhrpark|fuhrpark-postfach-loeschen"
    ],
    "nach": [
-    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle"
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle"
    ]
   },
   {
@@ -29452,7 +29481,8 @@
     "BE|fuhrpark|fuhrpark-postfach-loeschen"
    ],
    "nach": [
-    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle"
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle"
    ]
   },
   {
@@ -29529,6 +29559,9 @@
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-protokoll-widerrufen"
+   ],
+   "nach": [
+    "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollAnlegen#kontrolle"
    ]
   },
   {
@@ -29609,7 +29642,8 @@
     "BE|fuhrpark|fuhrpark-protokoll-widerrufen"
    ],
    "nach": [
-    "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollWiderrufen#kontrolle"
+    "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollWiderrufen#kontrolle",
+    "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollAnlegen#kontrolle"
    ]
   },
   {
@@ -29704,7 +29738,8 @@
     "BE|fuhrpark|fuhrpark-protokoll-widerrufen"
    ],
    "nach": [
-    "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollWiderrufen#kontrolle"
+    "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollWiderrufen#kontrolle",
+    "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollAnlegen#kontrolle"
    ]
   },
   {
@@ -35127,6 +35162,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:400",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Carla Ihde",
     "grund": "",
     "basis": {
@@ -35199,6 +35236,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:400",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Carla Ihde",
     "grund": "Nachweis liegt inzwischen vor : Ausnahme entfällt",
     "basis": {
@@ -35356,6 +35395,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:400",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Qualitätsmanagement",
     "grund": "Nachweis liegt inzwischen vor : Ausnahme entfällt",
     "basis": {
@@ -35433,6 +35474,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:400",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Bettina Rau",
     "grund": "second onglet, même retrait",
     "_zweitesOnglet": {
@@ -38468,6 +38511,9 @@
    },
    "funktion": [
     "BE|unterkunft|unterkunft-auszug-zuruecknehmen"
+   ],
+   "nach": [
+    "2026-11-28|unterkunft|passage|unterkunftRepository.freigeben#kontrolle"
    ]
   },
   {
@@ -38625,7 +38671,8 @@
     "BE|unterkunft|unterkunft-auszug-zuruecknehmen"
    ],
    "nach": [
-    "2026-11-28|unterkunft|ohne-g0|unterkunftRepository.belegungWiederOeffnen#kontrolle"
+    "2026-11-28|unterkunft|ohne-g0|unterkunftRepository.belegungWiederOeffnen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.freigeben#kontrolle"
    ]
   },
   {
@@ -38706,7 +38753,8 @@
     "BE|unterkunft|unterkunft-auszug-zuruecknehmen"
    ],
    "nach": [
-    "2026-11-28|unterkunft|passage|unterkunftRepository.belegungWiederOeffnen#kontrolle"
+    "2026-11-28|unterkunft|passage|unterkunftRepository.belegungWiederOeffnen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.freigeben#kontrolle"
    ]
   },
   {
@@ -38801,7 +38849,8 @@
     "BE|unterkunft|unterkunft-auszug-zuruecknehmen"
    ],
    "nach": [
-    "2026-11-28|unterkunft|passage|unterkunftRepository.belegungWiederOeffnen#kontrolle"
+    "2026-11-28|unterkunft|passage|unterkunftRepository.belegungWiederOeffnen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.freigeben#kontrolle"
    ]
   },
   {
@@ -38870,6 +38919,9 @@
    "funktion": [
     "BE|unterkunft|unterkunft-loeschen",
     "U|unterkunft-haeuser|uh-r8"
+   ],
+   "nach": [
+    "2026-11-28|unterkunft|passage|unterkunftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -39100,7 +39152,8 @@
     "U|unterkunft-haeuser|uh-r8"
    ],
    "nach": [
-    "2026-11-28|unterkunft|passage|unterkunftRepository.loeschen#kontrolle"
+    "2026-11-28|unterkunft|passage|unterkunftRepository.loeschen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -39195,7 +39248,8 @@
     "U|unterkunft-haeuser|uh-r8"
    ],
    "nach": [
-    "2026-11-28|unterkunft|passage|unterkunftRepository.loeschen#kontrolle"
+    "2026-11-28|unterkunft|passage|unterkunftRepository.loeschen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -39580,6 +39634,9 @@
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen"
+   ],
+   "nach": [
+    "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle"
    ]
   },
   {
@@ -39823,7 +39880,8 @@
     "BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen"
    ],
    "nach": [
-    "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.wiederOeffnen#kontrolle"
+    "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle"
    ]
   },
   {
@@ -39917,7 +39975,8 @@
     "BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen"
    ],
    "nach": [
-    "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.wiederOeffnen#kontrolle"
+    "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle"
    ]
   },
   {
@@ -40870,7 +40929,8 @@
     "BE|fuhrpark|fuhrpark-anfrage-beantworten"
    ],
    "nach": [
-    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle"
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
+    "2026-11-27|mitarbeiter|passage|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle"
    ]
   },
   {
@@ -41008,7 +41068,8 @@
     "BE|fuhrpark|fuhrpark-panne-erledigt"
    ],
    "nach": [
-    "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle"
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
+    "2026-11-27|mitarbeiter|passage|fuhrparkRepository.panneMelden#kontrolle"
    ]
   },
   {
@@ -41599,6 +41660,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:374",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Carla Ihde",
     "grund": "LAUF 4, essai Rückweg : Nachweis liegt vor, Ausnahme entfällt"
    },

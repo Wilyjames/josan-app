@@ -1416,7 +1416,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatEntfernen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat entfernen »"
    },
    "nach": [
-    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
+    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
+    "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle"
    ]
   },
   {
@@ -2169,7 +2170,8 @@
     "BE|unterkunft|unterkunft-auszug-zuruecknehmen"
    ],
    "nach": [
-    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
+    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.freigeben#kontrolle"
    ]
   },
   {
@@ -2323,7 +2325,8 @@
     "U|unterkunft-haeuser|uh-r8"
    ],
    "nach": [
-    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
+    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -2648,7 +2651,8 @@
     "BE|unterkunft|unterkunft-zahlung-loeschen-legacy"
    ],
    "nach": [
-    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
+    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungErfassen#kontrolle"
    ]
   },
   {
@@ -2974,7 +2978,8 @@
     "BE|unterkunft|unterkunft-vertrag-wieder-oeffnen"
    ],
    "nach": [
-    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
+    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.beenden#kontrolle"
    ]
   },
   {
@@ -3783,7 +3788,8 @@
     "BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen"
    ],
    "nach": [
-    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
+    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle"
    ]
   },
   {
@@ -4639,6 +4645,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3125",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A}",
+    "name": "LAUF 4 Essai-Typ A",
     "akteur": "Petra Sommer",
     "grund": "LAUF 4, essai : type de test retiré",
     "basis": {

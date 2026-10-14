@@ -4413,7 +4413,8 @@
     "BE|lohn|lohn-klaerung-fragen"
    ],
    "nach": [
-    "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
+    "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle",
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -10955,7 +10956,10 @@
    "rezept": {
     "schirm": "antr",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinKorrigieren : ansicht « antr », chemin « Anträge › Check-ins › ↩ Check-in korrigieren »"
-   }
+   },
+   "nach": [
+    "2026-11-26|mitarbeiter|passage|sonstigeAntraegeRepository.checkinBuchen#kontrolle"
+   ]
   },
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.ablehnen#kontrolle",

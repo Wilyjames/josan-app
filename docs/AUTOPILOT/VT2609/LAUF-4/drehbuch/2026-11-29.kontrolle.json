@@ -152,6 +152,9 @@
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
+   ],
+   "nach": [
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -232,7 +235,8 @@
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
    ],
    "nach": [
-    "2026-11-29|mitarbeiter|passage|anschlaegeRepository.alsGelesen#kontrolle"
+    "2026-11-29|mitarbeiter|passage|anschlaegeRepository.alsGelesen#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -326,7 +330,8 @@
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
    ],
    "nach": [
-    "2026-11-29|mitarbeiter|passage|anschlaegeRepository.alsGelesen#kontrolle"
+    "2026-11-29|mitarbeiter|passage|anschlaegeRepository.alsGelesen#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -12093,6 +12098,9 @@
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln"
+   ],
+   "nach": [
+    "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
    ]
   },
   {
@@ -12172,7 +12180,8 @@
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln"
    ],
    "nach": [
-    "2026-11-29|einsatzleiter|passage|klaerungRepository.antworten#kontrolle"
+    "2026-11-29|einsatzleiter|passage|klaerungRepository.antworten#kontrolle",
+    "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
    ]
   },
   {
@@ -17375,6 +17384,9 @@
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-fragen"
+   ],
+   "nach": [
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -17454,7 +17466,8 @@
     "BE|lohn|lohn-klaerung-fragen"
    ],
    "nach": [
-    "2026-11-29|lohn|passage|lohnKlaerungRepository.fragen#kontrolle"
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.fragen#kontrolle",
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -17548,7 +17561,8 @@
     "BE|lohn|lohn-klaerung-fragen"
    ],
    "nach": [
-    "2026-11-29|lohn|passage|lohnKlaerungRepository.fragen#kontrolle"
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.fragen#kontrolle",
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -22179,7 +22193,8 @@
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln"
    ],
    "nach": [
-    "2026-11-29|master|rechte-entzug|durchfuehrung|einsatzleiter#kontrolle"
+    "2026-11-29|master|rechte-entzug|durchfuehrung|einsatzleiter#kontrolle",
+    "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
    ]
   },
   {
@@ -22715,7 +22730,8 @@
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
    ],
    "nach": [
-    "2026-11-29|master|rechte-entzug|lesequittung|statistiker#kontrolle"
+    "2026-11-29|master|rechte-entzug|lesequittung|statistiker#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -22798,7 +22814,8 @@
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
    ],
    "nach": [
-    "2026-11-29|master|rechte-entzug|lesequittung|statistiker#kontrolle"
+    "2026-11-29|master|rechte-entzug|lesequittung|statistiker#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -23600,6 +23617,9 @@
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
+   ],
+   "nach": [
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -23773,7 +23793,8 @@
    ],
    "nach": [
     "2026-11-29|mitarbeiter|passage|anschlaegeRepository.alsGelesen#kontrolle",
-    "2026-11-29|mitarbeiter|ohne-grund|anschlaegeRepository.lesungZuruecknehmen#kontrolle"
+    "2026-11-29|mitarbeiter|ohne-grund|anschlaegeRepository.lesungZuruecknehmen#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -23857,7 +23878,8 @@
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
    ],
    "nach": [
-    "2026-11-29|mitarbeiter|passage|anschlaegeRepository.lesungZuruecknehmen#kontrolle"
+    "2026-11-29|mitarbeiter|passage|anschlaegeRepository.lesungZuruecknehmen#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -23958,7 +23980,8 @@
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
    ],
    "nach": [
-    "2026-11-29|mitarbeiter|passage|anschlaegeRepository.lesungZuruecknehmen#kontrolle"
+    "2026-11-29|mitarbeiter|passage|anschlaegeRepository.lesungZuruecknehmen#kontrolle",
+    "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
    ]
   },
   {
@@ -33674,6 +33697,9 @@
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-loeschen-legacy"
+   ],
+   "nach": [
+    "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungErfassen#kontrolle"
    ]
   },
   {
@@ -33754,7 +33780,8 @@
     "BE|unterkunft|unterkunft-zahlung-loeschen-legacy"
    ],
    "nach": [
-    "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungLoeschen#kontrolle"
+    "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungLoeschen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungErfassen#kontrolle"
    ]
   },
   {
@@ -33849,7 +33876,8 @@
     "BE|unterkunft|unterkunft-zahlung-loeschen-legacy"
    ],
    "nach": [
-    "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungLoeschen#kontrolle"
+    "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungLoeschen#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungErfassen#kontrolle"
    ]
   },
   {
@@ -36922,7 +36950,8 @@
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln"
    ],
    "nach": [
-    "2026-11-29|einsatzleiter|passage|klaerungRepository.antworten#kontrolle"
+    "2026-11-29|einsatzleiter|passage|klaerungRepository.antworten#kontrolle",
+    "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
    ]
   },
   {
@@ -37590,7 +37619,8 @@
     "BE|lohn|lohn-klaerung-fragen"
    ],
    "nach": [
-    "2026-11-29|lohn|passage|lohnKlaerungRepository.fragen#kontrolle"
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.fragen#kontrolle",
+    "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
    ]
   },
   {

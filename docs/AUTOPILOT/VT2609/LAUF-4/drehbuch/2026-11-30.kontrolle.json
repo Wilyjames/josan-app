@@ -6872,7 +6872,7 @@
   {
    "id": "2026-11-30|statistiker|passage|befundRepository.aufgabeVerknuepfen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T18:32",
+   "uhr": "2026-11-30T18:35",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -7008,12 +7008,15 @@
      "wirtschaft.befund.aufgabe"
     ],
     "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.aufgabeVerknuepfen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen »"
-   }
+   },
+   "nach": [
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
+   ]
   },
   {
    "id": "2026-11-30|qm|falscher-akteur|befundRepository.aufgabeVerknuepfen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T18:32",
+   "uhr": "2026-11-30T18:35",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -7084,13 +7087,14 @@
     "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.aufgabeVerknuepfen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen »"
    },
    "nach": [
-    "2026-11-30|statistiker|passage|befundRepository.aufgabeVerknuepfen#kontrolle"
+    "2026-11-30|statistiker|passage|befundRepository.aufgabeVerknuepfen#kontrolle",
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
    ]
   },
   {
    "id": "2026-11-30|gf|veraltet|befundRepository.aufgabeVerknuepfen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T18:33",
+   "uhr": "2026-11-30T18:35",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -7180,7 +7184,7 @@
   {
    "id": "2026-11-30|statistiker|ohne-g0|befundRepository.befundAbschliessen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T18:33",
+   "uhr": "2026-11-30T18:35",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -7241,12 +7245,15 @@
      "wirtschaft.befund.abschliessen"
     ],
     "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:625 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAbschliessen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Abschließen »"
-   }
+   },
+   "nach": [
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
+   ]
   },
   {
    "id": "2026-11-30|statistiker|passage|befundRepository.befundAbschliessen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T18:34",
+   "uhr": "2026-11-30T18:35",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -7390,13 +7397,14 @@
     "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:625 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAbschliessen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Abschließen »"
    },
    "nach": [
-    "2026-11-30|statistiker|ohne-g0|befundRepository.befundAbschliessen#kontrolle"
+    "2026-11-30|statistiker|ohne-g0|befundRepository.befundAbschliessen#kontrolle",
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
    ]
   },
   {
    "id": "2026-11-30|qm|falscher-akteur|befundRepository.befundAbschliessen#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T18:34",
+   "uhr": "2026-11-30T18:35",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -7468,7 +7476,8 @@
     "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:625 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAbschliessen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Abschließen »"
    },
    "nach": [
-    "2026-11-30|statistiker|passage|befundRepository.befundAbschliessen#kontrolle"
+    "2026-11-30|statistiker|passage|befundRepository.befundAbschliessen#kontrolle",
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
    ]
   },
   {
@@ -13081,7 +13090,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.checkinKorrigieren : ansicht « antr », chemin « Anträge › Check-ins › ↩ Check-in korrigieren »"
    },
    "nach": [
-    "2026-11-30|master|rechte-entzug|antraege|einsatzleiter#kontrolle"
+    "2026-11-30|master|rechte-entzug|antraege|einsatzleiter#kontrolle",
+    "2026-11-26|mitarbeiter|passage|sonstigeAntraegeRepository.checkinBuchen#kontrolle"
    ]
   },
   {
@@ -16356,7 +16366,8 @@
     "BE|fuhrpark|fuhrpark-anfrage-beantworten"
    ],
    "nach": [
-    "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
+    "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle",
+    "2026-11-27|mitarbeiter|passage|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle"
    ]
   },
   {
@@ -16602,7 +16613,8 @@
     "BE|fuhrpark|fuhrpark-postfach-loeschen"
    ],
    "nach": [
-    "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
+    "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle",
+    "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle"
    ]
   },
   {
@@ -17092,7 +17104,8 @@
     "BE|fuhrpark|fuhrpark-panne-erledigt"
    ],
    "nach": [
-    "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
+    "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle",
+    "2026-11-27|mitarbeiter|passage|fuhrparkRepository.panneMelden#kontrolle"
    ]
   },
   {
@@ -17266,7 +17279,8 @@
     "BE|fuhrpark|fuhrpark-protokoll-widerrufen"
    ],
    "nach": [
-    "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
+    "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle",
+    "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollAnlegen#kontrolle"
    ]
   },
   {
@@ -18035,7 +18049,8 @@
    },
    "text": "Jonas Reuter, droit retiré dans la même session, tente befundRepository.aufgabeTrennen : refus",
    "nach": [
-    "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
+    "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle",
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
    ]
   },
   {
@@ -18112,7 +18127,8 @@
     "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.aufgabeVerknuepfen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen »"
    },
    "nach": [
-    "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
+    "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle",
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
    ]
   },
   {
@@ -18190,7 +18206,8 @@
     "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:625 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAbschliessen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Abschließen »"
    },
    "nach": [
-    "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
+    "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle",
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
    ]
   },
   {
@@ -18356,7 +18373,8 @@
    },
    "text": "Jonas Reuter, droit retiré dans la même session, tente befundRepository.befundWiedereroeffnen : refus",
    "nach": [
-    "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
+    "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle",
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
    ]
   },
   {
@@ -18426,7 +18444,8 @@
    },
    "text": "Jonas Reuter, droit retiré dans la même session, tente befundRepository.befundZuruecknehmen : refus",
    "nach": [
-    "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
+    "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle",
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
    ]
   },
   {
@@ -19687,7 +19706,8 @@
     "BE|lnb|lnb-klaerung-reponse-cloture"
    ],
    "nach": [
-    "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
+    "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle",
+    "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
    ]
   },
   {
@@ -22746,7 +22766,8 @@
     "BE|material|material-artikel-supprimer"
    ],
    "nach": [
-    "2026-11-30|master|rechte-entzug|material|material#kontrolle"
+    "2026-11-30|master|rechte-entzug|material|material#kontrolle",
+    "2026-11-30|material|passage|materialRepository.inventarSpeichern#kontrolle"
    ]
   },
   {
@@ -22988,7 +23009,8 @@
    },
    "text": "Tim Reuter, droit retiré dans la même session, tente materialRepository.nichtErhaltenZuruecknehmen : refus",
    "nach": [
-    "2026-11-30|master|rechte-entzug|material|material#kontrolle"
+    "2026-11-30|master|rechte-entzug|material|material#kontrolle",
+    "2026-11-26|mitarbeiter|passage|materialRepository.nichtErhaltenMelden#kontrolle"
    ]
   },
   {
@@ -28248,6 +28270,9 @@
    },
    "funktion": [
     "BE|material|material-artikel-supprimer"
+   ],
+   "nach": [
+    "2026-11-30|material|passage|materialRepository.inventarSpeichern#kontrolle"
    ]
   },
   {
@@ -28411,7 +28436,8 @@
     "BE|material|material-artikel-supprimer"
    ],
    "nach": [
-    "2026-11-30|material|ohne-grund|materialRepository.inventarLoeschen#kontrolle"
+    "2026-11-30|material|ohne-grund|materialRepository.inventarLoeschen#kontrolle",
+    "2026-11-30|material|passage|materialRepository.inventarSpeichern#kontrolle"
    ]
   },
   {
@@ -28491,7 +28517,8 @@
     "BE|material|material-artikel-supprimer"
    ],
    "nach": [
-    "2026-11-30|material|passage|materialRepository.inventarLoeschen#kontrolle"
+    "2026-11-30|material|passage|materialRepository.inventarLoeschen#kontrolle",
+    "2026-11-30|material|passage|materialRepository.inventarSpeichern#kontrolle"
    ]
   },
   {
@@ -28651,7 +28678,10 @@
     "spielbar": false,
     "motif": "aucun écran : la porte n'a pas d'appelant dans l'app (Wirtschaft.jsx ne propose pas ce bouton)"
    },
-   "text": "Jonas Reuter tente befundRepository.aufgabeTrennen sans motif : refus (le lien Befund et tâche détaché : la tâche reste chez son porteur, le Befund la lâche (state:statistik_befunde))"
+   "text": "Jonas Reuter tente befundRepository.aufgabeTrennen sans motif : refus (le lien Befund et tâche détaché : la tâche reste chez son porteur, le Befund la lâche (state:statistik_befunde))",
+   "nach": [
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
+   ]
   },
   {
    "id": "2026-11-30|statistiker|passage|befundRepository.aufgabeTrennen#kontrolle",
@@ -28796,7 +28826,8 @@
    },
    "text": "Jonas Reuter : le lien Befund et tâche détaché : la tâche reste chez son porteur, le Befund la lâche (state:statistik_befunde) (befundRepository.aufgabeTrennen), passage du geste",
    "nach": [
-    "2026-11-30|statistiker|ohne-grund|befundRepository.aufgabeTrennen#kontrolle"
+    "2026-11-30|statistiker|ohne-grund|befundRepository.aufgabeTrennen#kontrolle",
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
    ]
   },
   {
@@ -28866,7 +28897,8 @@
    },
    "text": "Qualitätsmanagement (sans le droit) tente befundRepository.aufgabeTrennen : refus, l'action est absente de son écran",
    "nach": [
-    "2026-11-30|statistiker|passage|befundRepository.aufgabeTrennen#kontrolle"
+    "2026-11-30|statistiker|passage|befundRepository.aufgabeTrennen#kontrolle",
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
    ]
   },
   {
@@ -29008,7 +29040,10 @@
     "spielbar": false,
     "motif": "aucun écran : la porte n'a pas d'appelant dans l'app (Wirtschaft.jsx ne propose pas ce bouton)"
    },
-   "text": "MISSING REASON (G0) de befundRepository.befundWiedereroeffnen : le code G0 dit qu'aucun motif n'est dû ; la source exige pourtant un motif : sans motif, refus"
+   "text": "MISSING REASON (G0) de befundRepository.befundWiedereroeffnen : le code G0 dit qu'aucun motif n'est dû ; la source exige pourtant un motif : sans motif, refus",
+   "nach": [
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
+   ]
   },
   {
    "id": "2026-11-30|statistiker|passage|befundRepository.befundWiedereroeffnen#kontrolle",
@@ -29154,7 +29189,8 @@
    "text": "Jonas Reuter : un Befund clos ou zurückgenommen rouvert : la mesure d'après tombe, l'avant reste (state:statistik_befunde) (befundRepository.befundWiedereroeffnen), passage du geste",
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.befundAbschliessen#kontrolle",
-    "2026-11-30|statistiker|ohne-g0|befundRepository.befundWiedereroeffnen#kontrolle"
+    "2026-11-30|statistiker|ohne-g0|befundRepository.befundWiedereroeffnen#kontrolle",
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
    ]
   },
   {
@@ -29224,7 +29260,8 @@
    },
    "text": "Qualitätsmanagement (sans le droit) tente befundRepository.befundWiedereroeffnen : refus, l'action est absente de son écran",
    "nach": [
-    "2026-11-30|statistiker|passage|befundRepository.befundWiedereroeffnen#kontrolle"
+    "2026-11-30|statistiker|passage|befundRepository.befundWiedereroeffnen#kontrolle",
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
    ]
   },
   {
@@ -29373,7 +29410,10 @@
     "spielbar": false,
     "motif": "aucun écran : la porte n'a pas d'appelant dans l'app (Wirtschaft.jsx ne propose pas ce bouton)"
    },
-   "text": "Jonas Reuter tente befundRepository.befundZuruecknehmen sans motif : refus (un Befund posé à tort marqué zurueckgenommen, jamais effacé (state:statistik_befunde))"
+   "text": "Jonas Reuter tente befundRepository.befundZuruecknehmen sans motif : refus (un Befund posé à tort marqué zurueckgenommen, jamais effacé (state:statistik_befunde))",
+   "nach": [
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
+   ]
   },
   {
    "id": "2026-11-30|statistiker|passage|befundRepository.befundZuruecknehmen#kontrolle",
@@ -29599,7 +29639,8 @@
    },
    "text": "Qualitätsmanagement (sans le droit) tente befundRepository.befundZuruecknehmen : refus, l'action est absente de son écran",
    "nach": [
-    "2026-11-30|statistiker|passage|befundRepository.befundZuruecknehmen#kontrolle"
+    "2026-11-30|statistiker|passage|befundRepository.befundZuruecknehmen#kontrolle",
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
    ]
   },
   {
@@ -30633,6 +30674,9 @@
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-wieder-oeffnen"
+   ],
+   "nach": [
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.beenden#kontrolle"
    ]
   },
   {
@@ -30876,7 +30920,8 @@
     "BE|unterkunft|unterkunft-vertrag-wieder-oeffnen"
    ],
    "nach": [
-    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.wiederOeffnen#kontrolle"
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.wiederOeffnen#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.beenden#kontrolle"
    ]
   },
   {
@@ -30970,7 +31015,8 @@
     "BE|unterkunft|unterkunft-vertrag-wieder-oeffnen"
    ],
    "nach": [
-    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.wiederOeffnen#kontrolle"
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.wiederOeffnen#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.beenden#kontrolle"
    ]
   },
   {
@@ -34412,7 +34458,8 @@
     "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.aufgabeVerknuepfen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen »"
    },
    "nach": [
-    "2026-11-30|statistiker|passage|befundRepository.aufgabeVerknuepfen#kontrolle"
+    "2026-11-30|statistiker|passage|befundRepository.aufgabeVerknuepfen#kontrolle",
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
    ]
   },
   {
@@ -34477,7 +34524,8 @@
     "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:625 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAbschliessen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Abschließen »"
    },
    "nach": [
-    "2026-11-30|statistiker|passage|befundRepository.befundAbschliessen#kontrolle"
+    "2026-11-30|statistiker|passage|befundRepository.befundAbschliessen#kontrolle",
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
    ]
   },
   {
