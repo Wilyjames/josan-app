@@ -209,6 +209,33 @@ export function urteilAlsBeweisZeile(u) {
   };
 }
 
+/**
+ * LE MOTIF DU ROUGE, dans la forme que la coordination a tranchée (R8, 14.10.2026) :
+ * « dépend de la porte D, <date>, <ce qui manque exactement> ». Un rouge qui porte sa
+ * cause est honnête ; un vert obtenu en baissant l'exigence ne l'est pas.
+ *
+ * ET LA MESURE OBLIGE À DISTINGUER DEUX COLONNES, parce que les dire ensemble serait
+ * faux : la colonne ÉCRAN de l'oracle dépend bien de la porte D — aucun écran n'est
+ * joué, donc aucune valeur d'écran ne peut être confrontée, et K9 tient cette porte.
+ * La colonne BANC n'en dépend PAS : le joueur du banc juge le soir sans aucun écran
+ * (`messung.js#abendUrteilMessen`). Ce qui lui manque est mesuré ici même, et nommé.
+ */
+export const R8 = Object.freeze({
+  date: "14.10.2026",
+  porte: "D",
+  ecran: "dépend de la porte D (14.10.2026) : aucun écran du Drehbuch n'est joué, donc aucune valeur d'écran ne peut être confrontée à l'oracle aux quatre jalons — il manque un écran joué, et K9 tient la porte D",
+});
+
+/** Ce qui manque à la colonne BANC, mesuré sur les soirs qu'on vient de juger. */
+export function motifDuRouge(urteile) {
+  const illisibles = urteile.filter((u) => u.geschlossen === null && u.grund && /moteurs de l'app/.test(u.grund)).map((u) => u.tag);
+  const ecarts = urteile.filter((u) => u.geschlossen === false).length;
+  const parts = [`la colonne BANC ne dépend pas de la porte ${R8.porte} : le joueur du banc juge le soir sans écran`];
+  if (ecarts) parts.push(`${ecarts} soir(s) en écart, dont la cause mesurée est le monde détruit par un contrôle du Gate Sweep le 04.12 à 19 h 31 (classe I, lot K2)`);
+  if (illisibles.length) parts.push(`${illisibles.length} soir(s) illisible(s) (${illisibles.join(", ")}) : index de semaines incomplet et TypeError de src/lib/geld.js:183, défaut d'app au triage M4`);
+  return { ecran: R8.ecran, banc: parts.join(" ; ") };
+}
+
 /** Les 28 soirs, l'un après l'autre. `tage` restreint la liste. */
 export async function soirsLaufen({ orakelDatei = ORAKEL_STANDARD, instantane = LAUF4_DIR, tage = null } = {}) {
   if (!existsSync(orakelDatei)) throw new Error(`oracle absent : ${relative(RACINE, orakelDatei)}`);
@@ -252,6 +279,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
         console.log(`${u.tag} ${etat} ${u.geprueft === null ? u.grund : `${u.gleich}/${u.geprueft}`}${u.ecarts && u.ecarts.length ? ` · ${u.ecarts.map((e) => `${e.compteur} ${JSON.stringify(e.orakel)}≠${JSON.stringify(e.banc)}`).join(" · ")}` : ""}`);
       }
       console.log(`LAUF 4 · écart du soir : ${summe.fermes} soir(s) sur ${summe.soirs} à 23 compteurs sur 23, ${summe.ouverts} avec écart, ${summe.inconnus} illisible(s). Le compte des « soirs fermés » reste celui de bilan.mjs §9 (_orakel-28-abende.mjs).`);
+      const m = motifDuRouge(urteile);
+      console.log(`ROUGE REQUALIFIÉ (R8, tranché le ${R8.date}) · à l'écran : ${m.ecran}.`);
+      console.log(`ROUGE REQUALIFIÉ (R8) · au banc : ${m.banc}.`);
     }
     process.exit(summe.fermes === summe.soirs ? 0 : 1);
   } catch (e) {

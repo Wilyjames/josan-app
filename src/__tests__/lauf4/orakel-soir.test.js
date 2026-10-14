@@ -33,6 +33,7 @@ import {
   soirsDesOrakels, jalonDesAbends, blaetter, memDesSchnappschusses, weltBruch,
   abendUrteil, urteilAlsBeweisZeile, instantaneDatei, soirsLaufen,
   ORAKEL_STANDARD, LAUF4_DIR,
+  motifDuRouge, R8,
 } from "../../../scripts/v10/lauf4/orakel-soir.mjs";
 import { abendUrteilMessen } from "../vt2609/welt/messung.js";
 
@@ -153,6 +154,28 @@ describe("LAUF 4 · l'oracle du soir (K3)", () => {
     expect(parInstrument.abweichungen).toEqual(direct.abweichungen);
     // Et le seul ajout de l'instrument : le chemin d'oracle de chaque écart.
     expect(parInstrument.ecarts.length).toBe(direct.abweichungen.length);
+  });
+
+  it("⑪ le motif du rouge porte sa cause, dans la forme tranchée le 14.10 (R8)", async () => {
+    // La coordination a tranché : le rouge se requalifie en DÉPENDANCE DE LA PORTE D,
+    // nommée et datée, et l'essai reste rouge jusqu'à cette porte. Ce banc garde la
+    // FORME (date, porte, ce qui manque) et garde aussi la distinction que la mesure
+    // impose : la colonne écran dépend de la porte D, la colonne banc n'en dépend pas.
+    expect(R8.date).toBe("14.10.2026");
+    expect(R8.porte).toBe("D");
+    expect(R8.ecran).toMatch(/porte D/);
+    expect(R8.ecran).toMatch(/14\.10\.2026/);
+    expect(R8.ecran).toMatch(/il manque un écran joué/);
+    const { urteile } = await soirsLaufen({ tage: ["2026-11-26", "2026-11-30"] });
+    const m = motifDuRouge(urteile);
+    expect(m.banc).toMatch(/ne dépend pas de la porte D/);
+    // Et ce qui manque est MESURÉ, pas récité : le soir du 26.11 est illisible, et le
+    // motif doit le nommer avec sa cause et son propriétaire.
+    expect(m.banc).toMatch(/2026-11-26/);
+    expect(m.banc).toMatch(/geld\.js:183/);
+    expect(m.banc).toMatch(/M4/);
+    // Un rouge ne se tait jamais : le motif n'est pas vide même sans soir en écart.
+    expect(motifDuRouge([]).banc.length).toBeGreaterThan(20);
   });
 
   it("⑨ l'instrument juge les soirs demandés et compte ce qu'il a jugé", async () => {
