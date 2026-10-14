@@ -1,4 +1,4 @@
-# REPRISE DE LA COORDINATION LAUF 4 — version du 14.10, après le train 54
+# REPRISE DE LA COORDINATION LAUF 4 — version du 14.10, après le train 56
 
 Tu es la nouvelle fenêtre de coordination du LAUF 4 (Vollunternehmenstest
 26.11–16.12.2026, Wilyjames/josan-app, branche `v2-socle`). La coordination
@@ -7,13 +7,22 @@ dans le dépôt, les fenêtres se joignent par leur NOM D'AFFICHAGE depuis tout
 compte, et ce document donne le stand exact et tous les outils.
 
 ## LE STAND (au moment de cette écriture — REDATE TOUT à ton premier fetch)
-- Tête : voir `origin/v2-socle` (54 trains posés ; dernier connu ici :
-  train 54, `d3e117828`, posé le 13.10 dans la nuit). Thermomètre joubar, en
-  TRIPLET : 3 650/7 281 = 50,1 %, socle 1b082ede4, `node
-  scripts/v10/lauf4/joubar.mjs` — il n'a PAS bougé au train 54, aucun lot de
-  gabarits n'était livré ; rejoue l'instrument pour le chiffre frais.
-  Banc du train (ecran-schirmnamen, kontrollen, liens, ecran-befehle) :
-  EXIT 0, 36 essais verts. Les DEUX portes : 0 et 0.
+- Tête : voir `origin/v2-socle` (56 trains posés ; dernier connu ici :
+  train 56, `3ec678094`). Thermomètre joubar, en TRIPLET : 3 828/7 281 =
+  52,6 %, socle 5fbbb8f74, `node scripts/v10/lauf4/joubar.mjs` — rejoue
+  l'instrument pour le chiffre frais. Il a monté de 50,1 % à 52,6 % en deux
+  trains (+178 gestes), et la cause est la même les deux fois : des
+  GABARITS (paquet 26 de R2 au train 55, trois de K6A au train 56). Un
+  train sans gabarits ne bouge pas le thermomètre, et ce n'est pas un échec.
+  Banc du train (ecran-schirmnamen, kontrollen, liens, ecran-befehle, et
+  woche3 depuis K7) : EXIT 0, 50 essais verts. Les DEUX portes : 0 et 0.
+- CE QUE LE TOUR A APPRIS, et qui vaut pour toi : ne juge JAMAIS les
+  candidats sur un préfixe de branche. Au train 54 j'ai filtré sur
+  `lauf4-*` et sur mon lot ; cinq lots livrés sont restés au sol, dont les
+  gabarits de K6A, et le travail de la fenêtre de coordination précédente
+  (paquet 26) dormait depuis que sa session avait touché la limite de
+  dépense. Lis TOUTES les branches en avance sur le socle, triées par date,
+  et juge chacune sur CE QU'ELLE PORTE.
 - EN PRODUCTION : le correctif d'urgence du 13.10 est SERVI (Cloudflare
   `f8526c91`, paquet `index-BjmGaFXZ.js`, les deux mondes, posé par
   `npm run deploy:beide` sur l'ordre de Wilfrid). Il porte :
@@ -134,7 +143,12 @@ minutes resynchronise toi avec tous les agents et donne leur la prochaine etape]
 
 ## À LA MAIN DE WILFRID (et de personne d'autre)
 ① Les DEUX VARIABLES DE STAGING de l'environnement cloud de Playwright
-  (chemin critique écran). ② Le rapport du LOT 2 du guichet (sinon relance).
+  (chemin critique écran). ② LOT 2 : CLOS le 14.10, par la mesure et non
+  par un rapport — `66caa31e9` (KoordinationWaechter, la garde sur
+  isLoading qui effaçait des escalades) et `39f43e249` (le cache de
+  géocodage geo:/route: isolé de la démo globale) sont ancêtres du socle ET
+  du paquet servi (`index-BjmGaFXZ.js`, Cloudflare f8526c91). Rien à
+  relancer au guichet ; ne redemande pas ce rapport.
 ③ Les SIX fenêtres Sonnet de CET (S1, S3–S7 : confirmation dans chacune ;
   archivage = « jamais confirmées par l'utilisateur ») et K6C (« en attente
   d'un humain »). ④ La décision groupée « écrans et portes à construire »
