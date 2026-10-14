@@ -1,5 +1,7 @@
 # CET-S1, ligne d'état pour le tableau des fenêtres de gabarits
 
+ADRESSE : session_016UwQQT9MQson4rVbeeJHG5
+
 Productrice du paquet S1 du catalogue des gabarits (brief CET, `GABARITS-EN-REVUE/CET.md`
 § PAQUETS POUR S1/S2/S3). Écrit uniquement sur `l4c-cets1`, sous
 `GABARITS-EN-REVUE/CET-S1/`. Ne touche jamais `LOTS.md` ni le catalogue
@@ -31,3 +33,20 @@ RENDU d62d4db44 1 gabarit
 Sur le paquet corrigé : 1 gabarit écrit et vérifié (`verwaltung.dokumentRegelSetzen`,
 +4 jouables, 0 fautif), 12 candidates ouvertes et vérifiées restantes bloquées,
 96 motifs. Détail dans `CET-S1/_fini.txt` et `CET-S1/_registre.txt`.
+
+## 14.10.2026, push 3 — réponse à COORD, module chat
+
+RECYCLE <tête du push 3>
+
+COORD a relayé l'avertissement de CET (5 portes `chatRepository` LEVÉES). Vérifiées :
+`archivieren`, `reaktivieren` ÉCRITS (+16 jouables en tout, 0 fautif). `nachrichtBearbeiten`,
+`nachrichtZuruecknehmen`, `lesungZuruecknehmen` restent NON ÉCRITS : leur action est prête mais
+leur NAVIGATION ne l'est pas (konvId s'obtient depuis une Schicht, pas l'inverse — même défaut
+que mes 5 gabarits retirés au push 2, cette fois détecté avant la pose). Détail dans
+`CET-S1/_fini.txt` et `CET-S1/_registre.txt`.
+
+**RECYCLE** : `context_usage.used_tokens` = 394 116, au-delà du seuil de 300 000. Cette fenêtre
+pousse et s'arrête ici. Reste à faire pour la suivante : `lnManagementRepository.zeitraumAlleZuordnen`
+(ré-essayer une approche sans conversion de date), `chatRepository.alsGelesen` et
+`bloeckeVerschieben` (non ouvertes), puis les 96 portes non attribuées restantes à relire si leur
+motif change (groupe IV du balayage `prise-par-nom.mjs`, `BALAYAGE-PRISES-PAR-NOM.md` sur `l4c-cet`).

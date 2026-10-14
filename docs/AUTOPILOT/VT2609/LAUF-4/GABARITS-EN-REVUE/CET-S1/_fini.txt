@@ -32,3 +32,24 @@ RENDU sur le paquet corrigé (109 portes, 0 levée, 13 candidates, 96 motivées)
 Leçon tirée et appliquée dès ce rendu : ne jamais interpoler ${eingabe.x} dans un
 sélecteur sans avoir vérifié CETTE valeur précise dans kontrollen.mjs/le Drehbuch
 (pas seulement les autres valeurs de la même recette).
+
+PUSH 3 — réponse à la coordination (COORD → CET-S1), module chat.
+
+CET a trouvé 5 portes « LEVÉES » dans chatRepository (nachrichtZuruecknehmen,
+nachrichtBearbeiten, archivieren, reaktivieren, lesungZuruecknehmen) + 1 candidate
+(alsGelesen). Vérification porte par porte :
+- archivieren, reaktivieren : ÉCRITS ET VÉRIFIÉS (DispoPosteingang.jsx, clic direct sur
+  data-anker="postfach.fil-{archivieren|reaktivieren}.<konvId>", konvId réel). essai-pose.mjs :
+  +16 jouables en tout avec verwaltung.dokumentRegelSetzen, 0 fautif.
+- nachrichtBearbeiten, nachrichtZuruecknehmen, lesungZuruecknehmen : L'ACTION finale est prête
+  (ancres réelles, konvId/nachrichtId réels, exactement ce que CET a mesuré), MAIS la NAVIGATION
+  jusqu'au fil de groupe ne l'est pas : oeffneGruppe(s) calcule konvId DEPUIS une Schicht, pas
+  l'inverse (MaChatSchichten.jsx:133-146), et konvId encode une plage de semaine + un index de
+  bloc que le DSL ne décode pas. C'est EXACTEMENT l'erreur que j'ai faite et que CET a corrigée
+  sur mes 5 gabarits dossierRepository du push 1 : je ne la répète pas. Ces trois portes restent
+  NON ÉCRITES jusqu'à vérification au navigateur réel (pas seulement essai-pose.mjs, qui est une
+  mesure statique). Signalé à CET dans _registre.txt.
+- alsGelesen, bloeckeVerschieben : non ouvertes (budget de session), laissées en l'état de CET.
+
+RECYCLE : context_usage.used_tokens = 394 116 (get_session), au-delà du seuil de 300 000.
+Cette fenêtre pousse et s'arrête ici ; une fenêtre neuve reprendra à cette page.

@@ -80,8 +80,8 @@
  },
  "chatRepository.nachrichtZuruecknehmen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "L'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+  "cause": "i",
+  "note": "Même obstacle de navigation que nachrichtBearbeiten (même fil de groupe, même oeffneGruppe). L'action (bouton + .frage-box + grund Pflicht) est prête, mais la porte d'entrée ne l'est pas tant que la Schicht correspondant à ce konvId n'est pas trouvable depuis eingabe."
  },
  "bueroRepository.bearbeiten": {
   "etat": "non",
@@ -104,24 +104,22 @@
   "note": "L'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
  },
  "chatRepository.archivieren": {
-  "etat": "non",
-  "cause": "iv",
-  "note": "L'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+  "etat": "ecrit",
+  "note": "DispoPosteingang.jsx:155-156, data-anker=\"postfach.fil-archivieren.\"+konvId, clic direct sans dialogue. essai-pose.mjs : +16 jouables (avec reaktivieren+dokumentRegelSetzen), 0 fautif."
  },
  "chatRepository.bloeckeVerschieben": {
   "etat": "non",
-  "cause": "iv",
-  "note": "L'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+  "cause": "vi",
+  "note": "CET (CET.md) : classe C, deux lignes de son propre registre se contredisent, non tranché. Non ouvert par cette fenêtre."
  },
  "chatRepository.nachrichtBearbeiten": {
   "etat": "non",
-  "cause": "iv",
-  "note": "L'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+  "cause": "i",
+  "note": "CET la dit LEVÉE (konvId/nachrichtId réels, ancre ma-chat.nachricht-bearbeiten.<nachrichtId> existe, MaChatSchichten.jsx:526) et l'action elle-même l'est. MAIS j'ai vérifié la NAVIGATION, exactement l'erreur que j'ai faite sur dossierRepository : le fil de groupe (konvId=\"b_23-11-29-11-26_b7\") s'ouvre par oeffneGruppe(s) (:133-146), qui calcule konvId À PARTIR d'une Schicht s (chatRepository.schichtKonvId(s)) — aucune carte cliquable ne porte déjà ce konvId comme attribut, le sens est inverse (Schicht -> konvId, pas konvId -> Schicht). konvId encode une plage de semaine + un index de bloc (\"b7\") que le DSL ne décode pas. À VÉRIFIER AU NAVIGATEUR avant de poser quoi que ce soit ici : je n'écris pas sans cette garantie."
  },
  "chatRepository.reaktivieren": {
-  "etat": "non",
-  "cause": "iv",
-  "note": "L'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+  "etat": "ecrit",
+  "note": "DispoPosteingang.jsx:110,153-154 : postfach.zeige-archiv puis postfach.fil-reaktivieren.<konvId>, clic direct. essai-pose.mjs : 0 fautif."
  },
  "fahrgemeinschaftRepository.fahrerAusgefallen": {
   "etat": "non",
@@ -151,12 +149,12 @@
  "chatRepository.alsGelesen": {
   "etat": "non",
   "cause": "iv",
-  "note": "L'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+  "note": "CET (CET.md) : candidate, chemin encore à prouver, aucune ancre propre à marquer lu. Non ouvert par cette fenêtre (budget de session), laissé en l'état."
  },
  "chatRepository.lesungZuruecknehmen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "L'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+  "cause": "i",
+  "note": "Bouton data-anker=\"ma-chat.lesung-zuruecknehmen\" fixe (MaChatSchichten.jsx:466-467, konv.alsUngelesen() sans argument) : l'ACTION est triviale. Même obstacle de navigation que nachrichtBearbeiten pour atteindre le fil."
  },
  "bueroRepository.pruefen": {
   "etat": "non",
