@@ -18,14 +18,17 @@ for (const l of lignes) {
   if (l.startsWith("## Les portes sans gabarit")) { dans = true; continue; }
   if (dans && l.startsWith("## ")) break;
   if (!dans || !l.startsWith("| `")) continue;
-  const c = l.split(" | ");
+  // Le texte du registre contient des « | » échappés (gf\|veraltet) ET des « | » nus dans du code :
+  // une ligne peut donc rendre PLUS de cinq cellules. La recette est TOUT ce qui suit la quatrième,
+  // recollé — sinon on lit un bout de relevé et on le prend pour une recette (faute du 14.10 23:50).
+  const c = l.split(/(?<!\\) \| /);
   const tor = (c[0] || "").replace(/^\|\s*`|`\s*$/g, "").trim();
   if (!tor) continue;
   reg.set(tor, {
     fautes: Number((c[1] || "").trim()) || 0,
     cause: (c[2] || "").trim(),
     releve: (c[3] || "").trim(),
-    recette: (c[4] || "").replace(/\|\s*$/, "").trim(),
+    recette: c.slice(4).join(" | ").replace(/\s*\|\s*$/, "").trim(),
   });
 }
 
@@ -63,7 +66,7 @@ const ancresDe = (rec) => {
   for (const m of rec.matchAll(/\[(data-[a-z-]+)=/g)) out.add(m[1]);
   return [...out];
 };
-const refsDe = (rec) => [...new Set([...rec.matchAll(/\$\{?eingabe\.([a-zA-Z0-9_]+)/g)].map((m) => m[1]))];
+const refsDe = (rec) => [...new Set([...rec.matchAll(/\$\{?eingabe\.([a-zA-Z0-9_.]+?)(?=[^a-zA-Z0-9_.]|$)/g)].map((m) => m[1].replace(/\.$/, "")))];
 
 const portes = JSON.parse(readFileSync(`${S}/a-combler-359.json`, "utf8"));
 const out = [];
@@ -80,7 +83,7 @@ for (const p of portes) {
   else if (refsMortes.length) { levee = false; motif = `la recette interpole ${refsMortes.map((k) => "eingabe." + k).join(", ")}, encore valeur de remplacement ou absente d'une variante ok (K4)`; }
   else if (ancresAbsentes.length) { levee = false; motif = `la recette cite ${ancresAbsentes.join(", ")}, absent de l'arbre (app)`; }
   else { levee = true; motif = `recette au registre, ${refs.length} valeur(s) interpolée(s) réelle(s), ${ancres.length} ancre(s) présente(s)`; }
-  out.push({ ...p, module: p.tor.split(".")[0], levee, motif, recette: r.recette.slice(0, 400), refs, ancres });
+  out.push({ ...p, releve: r.releve, module: p.tor.split(".")[0], levee, motif, recette: r.recette.slice(0, 400), refs, ancres });
 }
 writeFileSync(`${S}/levee.json`, JSON.stringify(out, null, 1));
 const n = out.filter((o) => o.levee).length;
