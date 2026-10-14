@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-14 12:00.
+Compile le 2026-10-14 14:07.
 
 ## Le compte
 
@@ -581,7 +581,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 416 | LE PROFIL KRAFTSTOFF A UNE ESTIMATION DE LA CONSOMMATION DE CHAQUE MITARBEITER PAR SEMAINE ET PAR JOUR, TIRÉE D | code | FENSTER-Koordination (Konzept Kraftstoff-Verbrauch, dann Lose) | 1 | — |
 | 417 | LES HUIT QUESTIONS DU CONCEPT DE NAVIGATION (CLAUSE 407) SONT TRANCHÉES : L'ADRESSE DANS LE CHEMIN ; L'ÉCRAN ET | code | FENSTER-Reprise (Navigation: acht Antworten, Lose N1 bis N6) | 11 | — |
 | 418 | LE WOCHENPLAN EST LE CENTRE DE L'APPLICATION : ULTRA CHIC, TRÈS RAFFINÉ, TOUS LES OUTILS D'UNE PLANIFICATION CO | code | FENSTER-Wochenplan (der Wochenplan ist das Zentrum: ultra chic, alle Werkzeuge) | 1 | — |
-| 419 | LE CONCEPT KRAFTSTOFF (CLAUSE 416) EST TRANCHÉ EN CINQ RÉPONSES, ET « PLUS NUTZUNG » DÉSIGNE LES STATUTS DU MAT | code | FENSTER-Koordination (Kraftstoff: fuenf Antworten; Nutzung als Hausstatus) | 10 | — |
+| 419 | LE CONCEPT KRAFTSTOFF (CLAUSE 416) EST TRANCHÉ EN CINQ RÉPONSES, ET « PLUS NUTZUNG » DÉSIGNE LES STATUTS DU MAT | code | FENSTER-Koordination (Kraftstoff: fuenf Antworten; Nutzung als Hausstatus) | 11 | — |
 | 420 | TOUTES LES BANDES « JOSAN DENKT MIT », DANS CHAQUE MODULE ET POUR CHAQUE PROFIL, SONT REDESSINÉES ET RENDUES CH | code | FENSTER-Wochenplan (Josan denkt mit in jedem Modul und Profil: chic, nur Darstellung, gleiche Anker) | 1 | — |
 | 421 | LE WOCHENPLAN MONTE ENCORE D'UN CRAN : PLUS CHIC, PLUS RAFFINÉ, PLUS | code | FENSTER-Wochenplan (Finition: chic, raffiniert, professionell; Kontrollen leise, Haarlinien) | 1 | — |
 | 422 | LES ÉMOJIS DU WOCHENPLAN RESTENT. 🧰 matériel, 🚗 véhicule, ⚠ | Revier seul | FENSTER-Wochenplan (die Emojis bleiben) | 0 | — |
@@ -702,8 +702,8 @@ aller lire, et le compte ne doit pas monter en silence.
 | 543 | LA TRANSVERSALITÉ DE CHACUNE DES 765 FONCTIONS EST VÉRIFIÉE ; LE TEST APPREND DE TOUS LES TESTS DÉJÀ FAITS ; IL | code | — | 2 | — |
 | 544 | LE TEST SE CONSTRUIT ET SE JOUE SUR LE CLOUD ET SUR LA MACHINE EN MÊME TEMPS, PAR DES AGENTS SONNET ET OPUS, AU | dossier | — | 0 | MODELLE-IM-JOURNAL-2026-10-13 |
 | 545 | CHAQUE PROFIL, CHACUN DE SES MODULES, TOUT SON TRAVAIL. Reçu le 11.10.2026. Les seize profils du test (master, | code | — | 2 | — |
-| 546 | LE CODE D'AUJOURD'HUI FAIT FOI ; LES TESTS PASSÉS SONT DES PISTES, PAS DES ATTENDUS. Reçu le 11.10.2026. Précis | code | — | 9 | — |
+| 546 | LE CODE D'AUJOURD'HUI FAIT FOI ; LES TESTS PASSÉS SONT DES PISTES, PAS DES ATTENDUS. Reçu le 11.10.2026. Précis | code | — | 10 | — |
 | 547 | LE TEST VA AU PLUS VITE, AVEC TOUS LES AGENTS QUE LE CLOUD ET LA MACHINE PEUVENT PORTER. Reçu le 11.10.2026. Re | dossier | — | 0 | MODELLE-IM-JOURNAL-2026-10-13 |
 | 548 | SONNET 5 ET OPUS 5, JAMAIS 5.5 ; ET JE SAIS CE QUE JE LANCE AVEC CHACUN. Reçu le 12.10.2026, en deux messages q | code+dossier | — | 1 | MODELLE-IM-JOURNAL-2026-10-13 |
-| 549 | UNE MODIFICATION D'UN JOUR DU KASTEN SE REPORTE, POSTE PAR POSTE, SUR LES AUTRES JOURS DE LA BAUSTELLE — ET C'E | code | — | 3 | — |
+| 549 | UNE MODIFICATION D'UN JOUR DU KASTEN SE REPORTE, POSTE PAR POSTE, SUR LES AUTRES JOURS DE LA BAUSTELLE — ET C'E | code | — | 2 | — |
 | 550 | LES COMPTES MITARBEITER ET LES COMPTES DISPOSITION SONT SÉPARÉS DÈS LA PORTE : L'ONGLET CHOISI À L'ANMELDUNG ES | code | — | 3 | — |
