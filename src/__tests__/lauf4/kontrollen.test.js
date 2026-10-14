@@ -28,7 +28,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { DREHBUCH_DIR, RACINE, FENSTER, WINTERTAGE, KONTROLLEN, pruefeGeste } from "../../../scripts/v10/lauf4/geste-schema.mjs";
-import { erzeugeKontrollen, tagesDatei, QUELLE, TAGE, wacheMotif, bereichVon, drole, FAKTEN, DESTRUKTIV_ECRAN_FINAL_TAG, KOLLISION_QUELLE, KOLLISION_GABARIT } from "../../../scripts/v10/lauf4/kontrollen.mjs";
+import { erzeugeKontrollen, tagesDatei, QUELLE, TAGE, wacheMotif, bereichVon, drole, FAKTEN, DESTRUKTIV_ECRAN_FINAL_TAG, DESTRUKTIV_ECRAN_FINAL_REIHE, KOLLISION_QUELLE, KOLLISION_GABARIT } from "../../../scripts/v10/lauf4/kontrollen.mjs";
 import { darfSchreiben, ALLE_PROFILE } from "../../lib/roles.js";
 
 const SWEEP = JSON.parse(readFileSync(join(RACINE, "src", "diagnose", "gate-sweep.json"), "utf8"));
@@ -210,5 +210,29 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     // les refus sans ligne de source sont nommés au compte rendu
     const ohne = GESTEN.filter((g) => g.erwartet.ergebnis === "refus" && !g.erwartet.quelle).map((g) => g.id);
     expect(ohne.length).toBe(ERZ.bericht.refusOhneMotif.length + ERZ.bericht.ohneFalschen.length);
+  });
+  it("⑧ la séance finale des portes destructrices : chaque fiche annonce le rang et l'heure que le générateur calcule", () => {
+    const finale = GESTEN.filter((g) => g.tag === DESTRUKTIV_ECRAN_FINAL_TAG).sort((a, b) => a.uhr.localeCompare(b.uhr));
+    // l'ordre joué EST la chaîne déclarée, et la plus destructrice ferme la marche
+    expect(finale.map((g) => g.tor)).toEqual([...DESTRUKTIV_ECRAN_FINAL_REIHE]);
+    expect(finale[finale.length - 1].tor).toBe("backup.backupWiederherstellen");
+    // L'heure est ANCRÉE À 23:59 et recule d'une minute par rang : ajouter une
+    // porte à la chaîne décale donc TOUTES les précédentes. La prose de chaque
+    // fiche répète ce rang et cette heure — elle doit être redérivée, jamais
+    // recopiée. Mesuré à la reprise du 14.10 : après l'ajout de la 8e porte
+    // (monatArchivieren, 13 → 14), les 12 premières fiches annonçaient encore
+    // l'heure de la chaîne à 13, une minute trop tard, et une fiche
+    // (regelnZuruecksetzen) traînait en plus le paragraphe d'un ordre à 5
+    // portes. Aucun banc ne le voyait : la sortie était juste, seule la phrase
+    // qui la décrit mentait. D'où ce contrôle.
+    finale.forEach((g, i) => {
+      const z = FAKTEN[g.tor].zweifel || "";
+      const rangs = [...z.matchAll(/rang (\d+)\/(\d+)/g)];
+      const uhrs = [...z.matchAll(/uhr (\d{2}:\d{2})/g)];
+      expect(rangs.length, `${g.tor} : une seule mention de rang dans la fiche`).toBe(1);
+      expect(uhrs.length, `${g.tor} : une seule mention d'heure dans la fiche`).toBe(1);
+      expect(`${rangs[0][1]}/${rangs[0][2]}`, `${g.tor} : rang annoncé`).toBe(`${i + 1}/${DESTRUKTIV_ECRAN_FINAL_REIHE.length}`);
+      expect(uhrs[0][1], `${g.tor} : heure annoncée`).toBe(g.uhr.slice(11));
+    });
   });
 });
