@@ -104,10 +104,10 @@ export default function DispoPosteingang({ data = null, drole = null, michId = n
       </div>
 
       <div className="dok-nav-links" style={{ marginBottom: 8 }}>
-        <button className={"btn-ghost sm" + (zeigeArchiv ? "" : " on")} onClick={() => setZeigeArchiv(false)}>
+        <button className={"btn-ghost sm" + (zeigeArchiv ? "" : " on")} data-anker="postfach.zeige-offen" onClick={() => setZeigeArchiv(false)}>
           📥 {tt("Posteingang")}
         </button>
-        <button className={"btn-ghost sm" + (zeigeArchiv ? " on" : "")} onClick={() => setZeigeArchiv(true)}>
+        <button className={"btn-ghost sm" + (zeigeArchiv ? " on" : "")} data-anker="postfach.zeige-archiv" onClick={() => setZeigeArchiv(true)}>
           🗃 {tt("Archiv")}{archivN ? ` (${archivN})` : ""}
         </button>
       </div>
@@ -134,7 +134,7 @@ export default function DispoPosteingang({ data = null, drole = null, michId = n
       ) : (
         <div className="chat-schichtliste">
           {sichtbar.map((f) => (
-            <div key={f.konvId} className="chat-post-zeile">
+            <div key={f.konvId} data-anker={"postfach.fil." + f.konvId} className="chat-post-zeile">
             <button className={"chat-schicht-karte" + (f.ungelesen ? " neu" : "") + (f.archiviert ? " archiv" : "")}
               onClick={() => setOffen(f)}>
               <div className="csk-head">
@@ -150,9 +150,9 @@ export default function DispoPosteingang({ data = null, drole = null, michId = n
               <div className="fns" style={{ marginTop: 4 }}>{f.letzterText || tt("Datei")}</div>
             </button>
             {!nurLesen && (f.archiviert
-              ? <button className="btn-ghost sm" title={tt("Wieder in den Posteingang holen")}
+              ? <button className="btn-ghost sm" data-anker={"postfach.fil-reaktivieren." + f.konvId} title={tt("Wieder in den Posteingang holen")}
                   onClick={() => hole(f)}>↩ {tt("Wieder öffnen")}</button>
-              : <button className="btn-ghost sm" title={tt("Aus dem Posteingang nehmen — die Unterhaltung bleibt lesbar")}
+              : <button className="btn-ghost sm" data-anker={"postfach.fil-archivieren." + f.konvId} title={tt("Aus dem Posteingang nehmen — die Unterhaltung bleibt lesbar")}
                   onClick={() => archiviere(f)}>🗃 {tt("Archivieren")}</button>)}
             </div>
           ))}

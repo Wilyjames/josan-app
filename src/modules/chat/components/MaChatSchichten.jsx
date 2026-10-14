@@ -208,7 +208,7 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
         </div>
         <div className="chat-abt-gitter">
           {abtAktiv.map((f) => (
-            <button key={f.konvId} className={"chat-abt-karte" + (f.ungelesen ? " neu" : "")}
+            <button key={f.konvId} data-anker={"ma-chat.fil." + f.konvId} className={"chat-abt-karte" + (f.ungelesen ? " neu" : "")}
               onClick={() => setAktiv({ art: "abteilung", konvId: f.konvId, abteilung: f.abteilung, archiviert: false })}>
               <span className="cak-ic" aria-hidden="true">{f.abteilung.ikone}</span>
               <span className="cak-txt">
@@ -229,7 +229,7 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
             <summary>🗃 {tt("Frühere Unterhaltungen")} <span className="fns">{abtArchiv.length}</span></summary>
             <div className="chat-abt-gitter">
               {abtArchiv.map((f) => (
-                <button key={f.konvId} className="chat-abt-karte archiv"
+                <button key={f.konvId} data-anker={"ma-chat.fil." + f.konvId} className="chat-abt-karte archiv"
                   onClick={() => setAktiv({ art: "abteilung", konvId: f.konvId, abteilung: f.abteilung, archiviert: false })}>
                   <span className="cak-ic" aria-hidden="true">{f.abteilung.ikone}</span>
                   <span className="cak-txt">
@@ -256,7 +256,7 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
             {schichten.map((s) => {
               const u = unread[s.id] || 0;
               return (
-                <button key={s.id} className="chat-schicht-karte" onClick={() => oeffneGruppe(s)}>
+                <button key={s.id} data-anker={"ma-chat.fil." + s.id} className="chat-schicht-karte" onClick={() => oeffneGruppe(s)}>
                   <div className="csk-head">
                     <span className="csk-bst" title={s.baustelle}>{s.baustelle}</span>
                     {s.archiviert
@@ -463,7 +463,7 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
             messages (l.158, effet automatique). Ce bouton rend le fil non-lu
             pour CE lecteur, et pour lui seul — le badge repart. */}
         {!nurLesen && michId && (
-          <button className="linkbtn no-print" title={tt("Zurücknehmen")}
+          <button className="linkbtn no-print" data-anker="ma-chat.lesung-zuruecknehmen" title={tt("Zurücknehmen")}
             onClick={() => konv.alsUngelesen()}>↩ {tt("gelesen")}</button>
         )}
       </div>
@@ -507,7 +507,7 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
           const korrigierbar = darfBearbeiten(m,
             { michId, archiviert, nurLesen }).ok;
           return (
-            <div key={m.id} className={"bub" + (mine ? " me" : "")}>
+            <div key={m.id} data-anker={"ma-chat.nachricht." + m.id} className={"bub" + (mine ? " me" : "")}>
               {!mine && <div className="bub-n"><Initialen name={m.vonName} size={20} />{m.vonName}</div>}
               <div className="bub-t">
                 {m.dateiId
@@ -523,9 +523,9 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
                 {m.bearbeitetAm && <span className="bub-korr"> · {tt("bearbeitet")}</span>}
                 {korrigierbar && bearbeite !== m.id && (
                   <span className="bub-akt no-print">
-                    <button className="linkbtn" title={tt("Bearbeiten")}
+                    <button className="linkbtn" data-anker={"ma-chat.nachricht-bearbeiten." + m.id} title={tt("Bearbeiten")}
                       onClick={() => { setBearbeite(m.id); setEntwurf(m.text || ""); }}>✎</button>
-                    <button className="linkbtn" title={tt("Löschen")}
+                    <button className="linkbtn" data-anker={"ma-chat.nachricht-zurueckziehen." + m.id} title={tt("Löschen")}
                       onClick={() => zieheZurueck(m)}>🗑</button>
                   </span>
                 )}
@@ -539,11 +539,11 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
                       par la fenêtre. `.chat-ta-ed` (styles.js:1479) existe déjà
                       pour ce cas exact. Shift+Entrée garde le retour à la
                       ligne, comme dans le compose. */}
-                  <textarea className="inp cell chat-ta-ed" rows={2} value={entwurf} autoFocus
+                  <textarea className="inp cell chat-ta-ed" rows={2} data-anker={"ma-chat.nachricht-text." + m.id} value={entwurf} autoFocus
                     aria-label={tt("Nachricht bearbeiten")}
                     onChange={(e) => setEntwurf(e.target.value)}
                     onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); speichereKorrektur(m.id); } }} />
-                  <button className="btn-ghost sm" onClick={() => speichereKorrektur(m.id)}>{tt("Speichern")}</button>
+                  <button className="btn-ghost sm" data-anker={"ma-chat.nachricht-speichern." + m.id} onClick={() => speichereKorrektur(m.id)}>{tt("Speichern")}</button>
                   <button className="linkbtn" onClick={() => setBearbeite(null)}>{tt("Abbrechen")}</button>
                 </div>
               )}
