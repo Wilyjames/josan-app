@@ -20,6 +20,33 @@
 //  `belegungWiederOeffnen` applique l.587 avec le même argument, dans l'autre
 //  sens (« la fin qu'on efface appartient à un mois qui peut être payé »).
 //
+//  LA CORRECTION, POSÉE PAR LE LOT D3 LE 14.10.2026 (BEFUNDE-M4 ①,
+//  « reparatur » : `monatSperrePruefen(ende.slice(0,7), "Auszug")`, et le
+//  même sur `belegungAendern` quand le patch porte `von`/`bis`).
+//
+//  CE BANC EST DONC RETOURNÉ, dans l'ordre que Wilfrid impose : il a d'abord
+//  été rendu ROUGE sur le code non corrigé — il exigeait le refus que la
+//  porte ne savait pas prononcer — puis la cause a été corrigée, puis il est
+//  VERT. Il ne constate plus l'absence du verrou : il EXIGE sa présence, et
+//  il garde ses deux témoins contraires, pour que le vert ne tienne pas à un
+//  montage de banc.
+//
+//  CE QUI A ÉTÉ CORRIGÉ DANS L'APP, et rien de plus :
+//    · `freigeben` (l'Auszug) demande le verrou du mois AVANT d'écrire, sur
+//      le mois où la fin ARRIVE **et** sur celui qu'elle QUITTE — l'idiome
+//      que le fichier applique déjà aux Zahlungen (l.1465-1466) ;
+//    · `belegungAendern` fait de même pour chaque borne que le patch
+//      déplace (`von`, `bis`) : c'est l'autre chemin de l'écran
+//      (UnterkunftHaeuser.jsx:283/513), et une garde qui ne tient qu'une
+//      porte sur deux n'est pas une garde.
+//
+//  CE QUI N'A PAS ÉTÉ TOUCHÉ, et pourquoi : aucun chiffre, aucun plafond,
+//  aucun contournement ; le verrou existant (`monatSperrePruefen`, l.56) est
+//  APPELÉ, pas réécrit. Le repli du registre sur la DÉFINITION d'un garde
+//  — l'autre moitié du constat — appartient au moteur du Gate Sweep, pas à
+//  l'app : `unterkunftRepository.mitarbeiterEntfernt` reste vert sur la
+//  définition, et ce banc le MESURE sans le corriger (§③).
+//
 //  MÉTHODE (clause 546 : le code d'aujourd'hui fait foi). La porte est JOUÉE
 //  sur le magasin en mémoire (MEM/DEMO), pas lue : on ferme un mois, on
 //  pousse l'Auszug dedans, et on regarde ce que le magasin contient APRÈS.
@@ -45,7 +72,20 @@ const { abschlussRepository, ABSCHLUSS_KEY } = await import("../../modules/absch
 const { unterkunftRepository } = await import("../../modules/unterkunft/repository.js");
 
 const REPO_SRC = readFileSync(new URL("../../modules/unterkunft/repository.js", import.meta.url), "utf8");
-const SWEEP = JSON.parse(readFileSync(new URL("../../diagnose/gate-sweep.json", import.meta.url), "utf8"));
+
+// ------------------------------------------------------------
+//  LE REGISTRE SE RECALCULE, IL NE SE RELIT PAS.
+//
+//  Ce banc lisait `src/diagnose/gate-sweep.json`, le fichier committé. Or
+//  cet artefact ne naît qu'À LA POSE, chez la coordinatrice : entre deux
+//  poses, il décrit le code d'HIER. Un banc qui exige une correction de
+//  l'app ne peut pas la mesurer dans une photo prise avant elle — il aurait
+//  été vert sur le défaut et rouge sur le correctif, exactement à l'envers.
+//  On rebalaye donc le code du jour avec le MÊME moteur que
+//  `src/__tests__/gate-sweep.test.js` (2,6 s mesurées).
+// ------------------------------------------------------------
+const { balayen } = await import("../../../scripts/v10/gardes/gate-sweep.mjs");
+const SWEEP = { tore: balayen() };
 
 /** Novembre 2026 est le mois du LAUF 4 ; il est CLOS dans ce banc. */
 const MONAT_ZU = "2026-11";
@@ -90,20 +130,30 @@ beforeEach(() => {
 //  ① LA LIGNE D'AUJOURD'HUI (clause 546 : le code fait foi)
 // ------------------------------------------------------------
 describe("① La ligne citée, relue dans le code d'aujourd'hui", () => {
-  it("`freigeben` est bien à la ligne 529, et `monatSperrePruefen` à la ligne 56", () => {
+  it("le garde est toujours défini l.56, et la porte vit APRÈS lui dans le fichier", () => {
     const lignes = REPO_SRC.split("\n");
-    expect(lignes[528]).toContain("async freigeben(id, belegungId, bis, akteur)");
+    // Le garde n'a pas bougé : la correction l'APPELLE, elle ne le réécrit pas.
     expect(lignes[55]).toContain("async function monatSperrePruefen(monat, was)");
+    // La porte, elle, a glissé de quelques lignes en recevant l'appel : on la
+    // retrouve par son nom, jamais par un numéro figé — c'est ce numéro figé
+    // qui avait fait peindre le registre en vert sur la définition.
+    const ligneDerPorte = lignes.findIndex((l) =>
+      l.includes("async freigeben(id, belegungId, bis, akteur)"));
+    expect(ligneDerPorte).toBeGreaterThan(55);
   });
 
-  it("le CORPS de `freigeben` n'appelle PAS `monatSperrePruefen`", () => {
+  it("le CORPS de `freigeben` APPELLE `monatSperrePruefen` (la correction)", () => {
     const debut = REPO_SRC.indexOf("async freigeben(id, belegungId, bis, akteur)");
     // La porte suivante du même objet : `belegungWiederOeffnen`.
     const fin = REPO_SRC.indexOf("async belegungWiederOeffnen(", debut);
     expect(debut).toBeGreaterThan(0);
     expect(fin).toBeGreaterThan(debut);
     const corps = REPO_SRC.slice(debut, fin);
-    expect(corps).not.toMatch(/monatSperrePruefen/);
+    // LE COEUR DE LA CORRECTION : l'appel vit DANS le corps de la porte.
+    expect(corps).toMatch(/await monatSperrePruefen\(/);
+    // Et il juge les DEUX mois : celui où la fin arrive, celui qu'elle quitte.
+    expect(corps).toMatch(/monatSperrePruefen\(ende\.slice\(0, 7\), "Auszug"\)/);
+    expect(corps).toMatch(/altMonat !== ende\.slice\(0, 7\)/);
     // Et la porte voisine, elle, l'appelle — la différence n'est pas un hasard
     // de lecture : le même fichier sait le faire vingt lignes plus bas.
     const voisine = REPO_SRC.slice(fin, fin + 4000);
@@ -115,39 +165,85 @@ describe("① La ligne citée, relue dans le code d'aujourd'hui", () => {
 //  ② LA PORTE JOUÉE — L'AUSZUG TOMBE DANS UN MOIS CLOS
 // ------------------------------------------------------------
 describe("② L'Auszug daté d'un mois CLOS, poussé par la porte", () => {
-  it("freigeben ÉCRIT le `bis` dans un mois clos — aucun refus", async () => {
+  it("freigeben REFUSE, et nomme le mois — rien n'est écrit", async () => {
     await monatSchliessen(MONAT_ZU);
     const { haus, belegung } = await hausMitOffenerBelegung();
     expect(belegung.bis).toBe("");
 
-    // La porte est poussée. Si le verrou du mois existait, ceci lèverait.
-    const r = await unterkunftRepository.freigeben(haus.id, belegung.id, AUSZUG, "Wilfrid");
-    expect(r).toBe(true);
+    // La porte est poussée. Le verrou du mois existe : ceci lève.
+    await expect(unterkunftRepository.freigeben(
+      haus.id, belegung.id, AUSZUG, "Wilfrid",
+    )).rejects.toThrow(/Monat 2026-11 ist geschlossen/);
 
-    // ET LE MAGASIN A CHANGÉ : le séjour est borné dans le mois arrêté.
+    // ET LE MAGASIN N'A PAS CHANGÉ : le séjour est resté OUVERT.
     const apres = await belegungLesen(haus.id, belegung.id);
-    expect(apres.bis).toBe(AUSZUG);
-    expect(apres.bis.slice(0, 7)).toBe(MONAT_ZU);
+    expect(apres.bis).toBe("");
     expect(await abschlussRepository.istGeschlossen(MONAT_ZU)).toBe(true);
   });
 
-  it("la trace du Verlauf porte l'écriture — le mois clos ne l'a pas arrêtée", async () => {
+  it("le refus porte le mois dans `monatGeschlossen`, comme les treize autres portes", async () => {
     await monatSchliessen(MONAT_ZU);
     const { haus, belegung } = await hausMitOffenerBelegung();
-    await unterkunftRepository.freigeben(haus.id, belegung.id, AUSZUG, "Wilfrid");
+    // LOT 524 : un appelant qui parcourt plusieurs mois doit distinguer ce
+    // refus d'une autre panne. Le garde pose le mois sur l'erreur ; la porte
+    // ne le remplace pas par un message à elle.
+    const fehler = await unterkunftRepository.freigeben(
+      haus.id, belegung.id, AUSZUG, "Wilfrid",
+    ).then(() => null, (e) => e);
+    expect(fehler).toBeInstanceOf(Error);
+    expect(fehler.monatGeschlossen).toBe(MONAT_ZU);
+    expect(fehler.message).toContain("Erst den Monatsabschluss öffnen");
+  });
+
+  it("aucune trace de Verlauf : le refus précède l'écriture, il ne la rattrape pas", async () => {
+    await monatSchliessen(MONAT_ZU);
+    const { haus, belegung } = await hausMitOffenerBelegung();
+    await expect(unterkunftRepository.freigeben(
+      haus.id, belegung.id, AUSZUG, "Wilfrid",
+    )).rejects.toThrow();
+    const spur = (await verlaufListe()).filter((e) => e.aktion === "freigegeben");
+    expect(spur).toHaveLength(0);
+  });
+
+  it("et aucune cloche : l'homme n'apprend pas une fin de séjour qui n'a pas eu lieu", async () => {
+    await monatSchliessen(MONAT_ZU);
+    const { haus, belegung } = await hausMitOffenerBelegung();
+    await expect(unterkunftRepository.freigeben(
+      haus.id, belegung.id, AUSZUG, "Wilfrid",
+    )).rejects.toThrow();
+    expect(GESENDET.some((n) => n.typ === "unterkunft_beendet")).toBe(false);
+  });
+
+  it("NON-RÉGRESSION : dans un mois OUVERT, l'Auszug passe comme avant", async () => {
+    // La correction est un VERROU, pas un mur : la porte doit garder tout ce
+    // qu'elle faisait quand le mois n'est pas arrêté — sinon on aurait
+    // échangé un défaut d'argent contre un blocage du travail de tous les
+    // jours. Novembre reste OUVERT ici : rien n'est fermé.
+    const { haus, belegung } = await hausMitOffenerBelegung();
+    expect(await abschlussRepository.istGeschlossen(MONAT_ZU)).toBe(false);
+
+    const r = await unterkunftRepository.freigeben(haus.id, belegung.id, AUSZUG, "Wilfrid");
+    expect(r).toBe(true);
+    expect((await belegungLesen(haus.id, belegung.id)).bis).toBe(AUSZUG);
     const spur = (await verlaufListe()).filter((e) => e.aktion === "freigegeben");
     expect(spur).toHaveLength(1);
     expect(spur[0].nachher).toBe(AUSZUG);
-    // Et aucune ligne de refus n'a été écrite.
-    expect((await verlaufListe()).some((e) =>
-      /geschlossen/i.test(String(e.nachher || "") + String(e.grund || "")))).toBe(false);
+    expect(GESENDET.some((n) => n.typ === "unterkunft_beendet")).toBe(true);
   });
 
-  it("l'homme reçoit même l'avis « Aufenthalt beendet » pour un mois clos", async () => {
-    await monatSchliessen(MONAT_ZU);
+  it("LE MOIS QUITTÉ compte aussi : raccourcir DEPUIS un mois clos est refusé", async () => {
+    // L'argent ne part pas seulement vers le mois d'arrivée. Une fin posée
+    // au 20.11 (mois ensuite CLOS) qu'on ramène au 05.12 retire neuf nuits
+    // d'un mois DÉJÀ PAYÉ. Le fichier juge déjà les deux mois pour les
+    // Zahlungen (l.1465-1466) ; la borne d'un séjour ne vaut pas moins.
     const { haus, belegung } = await hausMitOffenerBelegung();
     await unterkunftRepository.freigeben(haus.id, belegung.id, AUSZUG, "Wilfrid");
-    expect(GESENDET.some((n) => n.typ === "unterkunft_beendet")).toBe(true);
+    await monatSchliessen(MONAT_ZU);
+
+    await expect(unterkunftRepository.freigeben(
+      haus.id, belegung.id, "2026-12-05", "Wilfrid",
+    )).rejects.toThrow(/Monat 2026-11 ist geschlossen/);
+    expect((await belegungLesen(haus.id, belegung.id)).bis).toBe(AUSZUG);
   });
 
   it("TÉMOIN CONTRAIRE : sa voisine `belegungWiederOeffnen` REFUSE le même mois", async () => {
@@ -163,20 +259,50 @@ describe("② L'Auszug daté d'un mois CLOS, poussé par la porte", () => {
     expect((await belegungLesen(haus.id, belegung.id)).bis).toBe(AUSZUG);
   });
 
-  it("L'AUTRE CHEMIN DE L'ÉCRAN : le champ `bis` (`belegungAendern`) écrit aussi dans un mois clos", async () => {
+  it("L'AUTRE CHEMIN DE L'ÉCRAN : le champ `bis` (`belegungAendern`) REFUSE aussi", async () => {
     // UnterkunftHaeuser.jsx:513 pose `bis` à la main par `periodeSetzen`
     // (l.283 → `belegungAendern`). Le bouton « ↩ auszieht heute » (l.518)
     // passe par `freigeben` avec la date du jour ; le champ, lui, prend
     // N'IMPORTE QUELLE date, donc celle d'un mois arrêté.
     await monatSchliessen(MONAT_ZU);
     const { haus, belegung } = await hausMitOffenerBelegung();
-    await unterkunftRepository.belegungAendern(haus.id, belegung.id, { bis: AUSZUG }, "Wilfrid");
-    expect((await belegungLesen(haus.id, belegung.id)).bis).toBe(AUSZUG);
-    // Et l'écran ne pose pas la question à sa place : il ne lit jamais
-    // `istGeschlossen` (aucune occurrence dans UnterkunftHaeuser.jsx).
+    await expect(unterkunftRepository.belegungAendern(
+      haus.id, belegung.id, { bis: AUSZUG }, "Wilfrid",
+    )).rejects.toThrow(/Monat 2026-11 ist geschlossen/);
+    expect((await belegungLesen(haus.id, belegung.id)).bis).toBe("");
+    // ET C'EST BIEN LÀ QUE LE VERROU DOIT VIVRE : l'écran ne pose pas la
+    // question à sa place — il ne lit jamais `istGeschlossen` (aucune
+    // occurrence dans UnterkunftHaeuser.jsx, mesuré ici). Une garde posée à
+    // l'écran se contournerait par l'autre bouton ; posée au magasin, elle
+    // tient pour les deux chemins.
     const ECRAN = readFileSync(
       new URL("../../modules/unterkunft/components/UnterkunftHaeuser.jsx", import.meta.url), "utf8");
     expect(ECRAN).not.toMatch(/istGeschlossen/);
+  });
+
+  it("`belegungAendern` garde tout le reste : un déplacement hors mois clos passe", async () => {
+    // Même exigence que pour `freigeben` : le verrou ne doit pas manger le
+    // geste ordinaire. Le mois ARRÊTÉ ici est OCTOBRE — aucune borne du
+    // séjour ne le touche, ni avant ni après le geste —, et le séjour se
+    // déplace librement dans novembre et décembre, qui sont ouverts.
+    await monatSchliessen("2026-10");
+    const { haus, belegung } = await hausMitOffenerBelegung();
+    const nb = await unterkunftRepository.belegungAendern(
+      haus.id, belegung.id, { bis: "2026-12-20" }, "Wilfrid");
+    expect(nb.bis).toBe("2026-12-20");
+    expect((await belegungLesen(haus.id, belegung.id)).bis).toBe("2026-12-20");
+  });
+
+  it("`belegungAendern` juge AUSSI le `von` : sortir un début d'un mois clos est refusé", async () => {
+    // Le début d'un séjour décide des mêmes nuits que sa fin. Novembre est
+    // arrêté, le séjour commence le 02.11 : le pousser au 05.12 retirerait
+    // tout novembre d'un mois déjà payé.
+    const { haus, belegung } = await hausMitOffenerBelegung();
+    await monatSchliessen(MONAT_ZU);
+    await expect(unterkunftRepository.belegungAendern(
+      haus.id, belegung.id, { von: "2026-12-05" }, "Wilfrid",
+    )).rejects.toThrow(/Monat 2026-11 ist geschlossen/);
+    expect((await belegungLesen(haus.id, belegung.id)).von).toBe(VON);
   });
 
   it("TÉMOIN CONTRAIRE : le garde qui EXISTE dans `freigeben` refuse bien (fin avant début)", async () => {
@@ -192,7 +318,7 @@ describe("② L'Auszug daté d'un mois CLOS, poussé par la porte", () => {
 // ------------------------------------------------------------
 //  ③ LE REGISTRE — CE QU'IL AFFICHE POUR CETTE PORTE
 // ------------------------------------------------------------
-describe("③ Le Gate Sweep affiche CLOSED MONTH vert sur une preuve qui n'est pas un appel", () => {
+describe("③ Le Gate Sweep : le vert de cette porte se lit maintenant sur un APPEL", () => {
   const tor = () => SWEEP.tore.find((t) => t.porte === "unterkunftRepository.freigeben");
 
   it("la porte est au registre, et son CLOSED MONTH est « gruen »", () => {
@@ -202,14 +328,15 @@ describe("③ Le Gate Sweep affiche CLOSED MONTH vert sur une preuve qui n'est p
     expect(t.kontrollen["CLOSED MONTH"].stand).toBe("gruen");
   });
 
-  it("la preuve du vert pointe la DÉFINITION (l.56), hors du corps de la porte", () => {
+  it("LA PREUVE A CHANGÉ DE NATURE : elle cite un APPEL, DANS le corps de la porte", () => {
     const t = tor();
     const preuve = t.kontrollen["CLOSED MONTH"];
-    expect(preuve.zeile).toBe(56);
-    expect(preuve.beleg).toContain("async function monatSperrePruefen");
-    // La porte commence l.529 : la preuve est 473 lignes AVANT elle.
-    expect(t.zeile).toBe(529);
-    expect(preuve.zeile).toBeLessThan(t.zeile);
+    // Avant la correction : l.56, la DÉFINITION, 473 lignes AVANT la porte —
+    // un vert que personne n'avait écrit. Maintenant : une ligne APRÈS le
+    // début de la porte, et c'est un `await`, pas une déclaration.
+    expect(preuve.beleg).toContain("await monatSperrePruefen");
+    expect(preuve.beleg).not.toContain("async function");
+    expect(preuve.zeile).toBeGreaterThan(t.zeile);
   });
 
   it("TÉMOIN CONTRAIRE : la voisine qui appelle vraiment le garde a sa preuve DANS son corps", () => {
@@ -217,32 +344,36 @@ describe("③ Le Gate Sweep affiche CLOSED MONTH vert sur une preuve qui n'est p
     expect(voisine).toBeTruthy();
     const p = voisine.kontrollen["CLOSED MONTH"];
     expect(p.stand).toBe("gruen");
-    // Elle, le registre la juge sur l'APPEL, à l'intérieur de son corps
-    // (porte l.580, preuve l.587) : le balayage SAIT distinguer les deux
-    // cas. Quand l'appel manque, il se rabat sur la définition et peint vert
-    // quand même — c'est le mécanisme du faux vert, pas un accident de
-    // lecture.
-    expect(voisine.zeile).toBe(580);
-    expect(p.zeile).toBe(587);
+    // Elle, le registre la juge sur l'APPEL, à l'intérieur de son corps : le
+    // balayage SAIT distinguer les deux cas. Quand l'appel manque, il se
+    // rabat sur la définition et peint vert quand même — c'est le mécanisme
+    // du faux vert, pas un accident de lecture.
+    //
+    //  Aucun numéro de ligne n'est figé ici : la correction du constat ① en a
+    //  décalé plusieurs, et un banc qui épingle un numéro rougit au premier
+    //  commentaire ajouté au-dessus. Ce qui se mesure, c'est la RELATION —
+    //  la preuve tombe APRÈS le début de la porte, donc dans son corps.
     expect(p.zeile).toBeGreaterThan(voisine.zeile);
     expect(p.beleg).toContain("await monatSperrePruefen");
+    expect(p.beleg).toContain("Auszug zurücknehmen");
   });
 
-  it("L'EMPREINTE : deux portes sur quarante-trois sont vertes sur la DÉFINITION", () => {
+  it("L'EMPREINTE : il ne reste QU'UNE porte verte sur la DÉFINITION, et ce n'est plus celle-ci", () => {
     const uk = SWEEP.tore.filter((t) => t.datei === "src/modules/unterkunft/repository.js");
     // 12.10 : quarante-trois depuis que « unterkunft.problemMelden » est entrée
-    // au registre (constat K5, les 9 portes de domaine lues une à une). Elle ne
-    // change pas ce constat-ci : son CLOSED MONTH est « ohne » (M2), et les DEUX
-    // portes jugées sur la définition sont les mêmes, remesurées.
+    // au registre (constat K5, les 9 portes de domaine lues une à une).
     expect(uk).toHaveLength(43);
     const surDieDefinition = uk.filter((t) => {
       const c = t.kontrollen["CLOSED MONTH"];
       return c && c.stand === "gruen" && c.zeile === 56;
     }).map((t) => t.porte).sort();
-    expect(surDieDefinition).toEqual([
-      "unterkunftRepository.freigeben",
-      "unterkunftRepository.mitarbeiterEntfernt",
-    ]);
-    // Les quarante et une autres sont jugées sur un appel ou déclarées « ohne ».
+    // `mitarbeiterEntfernt` RESTE sur la définition : c'est l'autre moitié du
+    // constat ① — le moteur du Gate Sweep se rabat sur la DÉFINITION d'un
+    // garde quand le corps de la porte ne l'appelle pas, et peint vert quand
+    // même. Ce repli appartient au moteur (`scripts/v10/gardes/gate-sweep.mjs`,
+    // registre = lot K12), PAS à l'app : ce banc le mesure, il ne le corrige
+    // pas, et il interdit qu'on le masque en touchant l'app.
+    expect(surDieDefinition).toEqual(["unterkunftRepository.mitarbeiterEntfernt"]);
+    expect(surDieDefinition).not.toContain("unterkunftRepository.freigeben");
   });
 });

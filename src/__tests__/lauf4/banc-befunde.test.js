@@ -29,6 +29,22 @@ import { unterkunftRepository } from "../../modules/unterkunft/repository.js";
 import { weltJ0, tagSpielen } from "../../../scripts/v10/lauf4/banc/spieler.mjs";
 import { zustandSetzen } from "../../../scripts/v10/lauf4/banc/sandkasten.mjs";
 import { torZeile } from "../../../scripts/v10/lauf4/banc/tore.mjs";
+import { balayen } from "../../../scripts/v10/gardes/gate-sweep.mjs";
+
+// ------------------------------------------------------------
+//  LE REGISTRE DU JOUR, POUR LES PORTES QU'ON VIENT DE CORRIGER.
+//
+//  `torZeile` lit `src/diagnose/gate-sweep.json`, le fichier COMMITTÉ. Cet
+//  artefact ne naît qu'À LA POSE, chez la coordinatrice : entre deux poses,
+//  il décrit le code d'HIER. Pour un constat qu'on vient de corriger dans
+//  l'app, la photo d'hier dirait encore l'ancien état — le banc serait vert
+//  sur le défaut et rouge sur le correctif, exactement à l'envers. On
+//  rebalaye donc le code du jour avec le MÊME moteur que
+//  `src/__tests__/gate-sweep.test.js` (2,6 s mesurées), et `torZeile` reste
+//  pour les constats que personne n'a touchés.
+// ------------------------------------------------------------
+const FRISCH = balayen();
+const torFrisch = (porte) => FRISCH.find((t) => t.porte === porte);
 
 const TAG = "2026-11-26";
 const RECHNREG = "state:rechnreg";
@@ -95,16 +111,28 @@ describe("LAUF 4 · constat K6 ① · l'Auszug après la clôture du mois", () =
     expect(kon(R.zeilen[0], "GOOD ACTOR").verdict).toBe("PASS");
   });
 
-  it("② MESURE : novembre clos, la porte de sortie écrit encore une date de novembre", () => {
+  it("② MESURE : novembre clos, la porte de sortie REFUSE — le constat ① est corrigé", () => {
+    // 14.10.2026, lot D3 — LE CONSTAT A ÉTÉ CORRIGÉ DANS L'APP, ce banc le
+    // mesure donc à l'endroit. `freigeben` demande `monatSperrePruefen` sur
+    // le mois où la fin arrive ET sur celui qu'elle quitte
+    // (`src/modules/unterkunft/repository.js`, dans le corps de la porte) ;
+    // le banc rouge qui l'a prouvé puis vérifié est
+    // `src/__tests__/lauf4/befunde-01-auszug-monat-geschlossen.test.js`.
+    // Rien n'a été remonté ni contourné ici : SEULE l'attente a suivi le
+    // code, parce que la cause a changé.
     const k = kon(R.zeilen[0], "CLOSED MONTH");
-    expect(k.verdict).toBe("FAIL");
-    expect(k.motif).toMatch(/2026-11 clos, l'écriture datée de 2026-11 passe/);
-    expect(k.mesure).toMatchObject({ monat: "2026-11", ergebnis: "ok" });
-    // Le registre affirme le contraire, et sa preuve est la DÉFINITION du verrou.
-    const reg = torZeile("unterkunftRepository.freigeben").kontrollen["CLOSED MONTH"];
+    expect(k.verdict).toBe("PASS");
+    expect(k.mesure.monat).toBe("2026-11");
+    expect(k.mesure.ergebnis).toBe("refus");
+    expect(k.mesure.motif).toMatch(/Monat 2026-11 ist geschlossen/);
+    // Et le registre dit maintenant la même chose que l'exécution : son vert
+    // cite un APPEL dans le corps de la porte, plus la DÉFINITION du verrou.
+    const t = torFrisch("unterkunftRepository.freigeben");
+    const reg = t.kontrollen["CLOSED MONTH"];
     expect(reg.stand).toBe("gruen");
-    expect(reg.zeile).toBe(56);
-    expect(reg.beleg).toMatch(/async function monatSperrePruefen/);
+    expect(reg.beleg).toMatch(/await monatSperrePruefen/);
+    expect(reg.beleg).not.toMatch(/async function/);
+    expect(reg.zeile).toBeGreaterThan(t.zeile);
   });
 
   it("③ TÉMOIN CONTRAIRE : le Rückweg de la même porte, lui, refuse le mois clos", () => {
@@ -112,10 +140,14 @@ describe("LAUF 4 · constat K6 ① · l'Auszug après la clôture du mois", () =
     expect(k.verdict).toBe("PASS");
     expect(k.mesure.ergebnis).toBe("refus");
     expect(k.mesure.motif).toMatch(/Monat 2026-11 ist geschlossen/);
-    // Le verrou existe donc, il agit, et il est demandé par la porte voisine
-    // (repository.js:587) : c'est bien la porte de SORTIE qui ne le demande pas.
-    const reg = torZeile("unterkunftRepository.belegungWiederOeffnen").kontrollen["CLOSED MONTH"];
-    expect(reg.zeile).toBe(587);
+    // Le verrou existe, il agit, et il est demandé DANS le corps de la porte
+    // voisine — comme désormais dans celui de la porte de sortie. Aucun
+    // numéro de ligne n'est figé ici : la correction du constat ① en a
+    // décalé plusieurs, et un banc qui épingle un numéro rougit au premier
+    // commentaire ajouté au-dessus. Ce qui se mesure, c'est la RELATION.
+    const v = torFrisch("unterkunftRepository.belegungWiederOeffnen");
+    const reg = v.kontrollen["CLOSED MONTH"];
+    expect(reg.zeile).toBeGreaterThan(v.zeile);
     expect(reg.beleg).toMatch(/await monatSperrePruefen/);
   });
 });

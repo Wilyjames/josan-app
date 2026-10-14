@@ -365,6 +365,28 @@ const _roh = {
     const nb = { ...b, ...patch, id: b.id };
     if (!nb.von) throw new Error("Beginn (von) ist Pflicht.");
     if (nb.bis && nb.bis < nb.von) throw new Error("Ende liegt vor dem Beginn.");
+    // ============================================================
+    //  14.10.2026, lot D3 (BEFUNDE-M4 ①) — L'AUTRE CHEMIN DE L'ÉCRAN.
+    //
+    //  `UnterkunftHaeuser.jsx:283/513` pose `von` et `bis` À LA MAIN
+    //  (`periodeSetzen`), et l'écran ne lit JAMAIS `istGeschlossen` : le
+    //  même argent que dans `freigeben` passe par ici, avec n'importe
+    //  quelle date. Une garde qui ne tient qu'un bouton sur deux se
+    //  contourne par l'autre bouton ; c'est au magasin qu'elle tient.
+    //
+    //  Chaque borne que le patch DÉPLACE est jugée des deux côtés : le mois
+    //  où elle arrive et celui qu'elle quitte. Une borne qui reste dans son
+    //  mois ne réveille rien — corriger un jour dans un mois ouvert, ou
+    //  changer le lit et le nom, reste un geste ordinaire.
+    // ============================================================
+    for (const [feld, was] of [["von", "Beginn ändern"], ["bis", "Ende ändern"]]) {
+      if (!patch || !(feld in patch)) continue;
+      const altM = String(b[feld] || "").slice(0, 7);
+      const neuM = String(nb[feld] || "").slice(0, 7);
+      if (altM === neuM) continue;
+      await monatSperrePruefen(neuM, was);
+      if (altM) await monatSperrePruefen(altM, was);
+    }
     const neu = { ...u, belegungen: u.belegungen.map((x) => (x.id === belegungId ? nb : x)) };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === u.id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "belegung_geaendert", akteur, ref: id,
@@ -541,6 +563,30 @@ const _roh = {
     // donc de la vacance, donc des euros repartis a la Statistik. Meme
     // question, meme message, meme autorite que l'autre porte.
     if (ende < tagVon(b)) throw new Error("Ende liegt vor dem Beginn.");
+    // ============================================================
+    //  14.10.2026, lot D3 (BEFUNDE-M4 ①, banc
+    //  `befunde-01-auszug-monat-geschlossen`) — LA SORTIE ÉCRIVAIT DANS UN
+    //  MOIS DÉJÀ PAYÉ.
+    //
+    //  `bis` décide quelles NUITS comptent, donc comment le loyer du
+    //  logement se répartit sur les têtes, donc l'Abrechnung du mois.
+    //  Raccourcir un séjour dans un mois CLOS retirait des nuits d'un mois
+    //  dont la paie et la répartition ont DÉJÀ été lues — en silence : la
+    //  porte rendait `true`, posait sa ligne de Verlauf et envoyait son avis.
+    //  Les treize autres portes d'écriture du fichier demandent le verrou
+    //  (l.488 `zahlungErfassen`, l.513 `zahlungLoeschen`, l.587
+    //  `belegungWiederOeffnen`, et dix autres) ; celle-ci ne le demandait
+    //  pas, et le registre la peignait verte sur la DÉFINITION du garde
+    //  (l.56) faute de trouver un appel dans son corps.
+    //
+    //  LES DEUX MOIS, comme le fichier le fait déjà pour les Zahlungen
+    //  (l.1465-1466) : celui où la fin ARRIVE, et celui qu'elle QUITTE —
+    //  déplacer hors d'un mois arrêté une fin qui y était posée lui rend des
+    //  nuits tout autant que l'inverse lui en retire.
+    // ============================================================
+    const altMonat = String(b.bis || "").slice(0, 7);
+    await monatSperrePruefen(ende.slice(0, 7), "Auszug");
+    if (altMonat && altMonat !== ende.slice(0, 7)) await monatSperrePruefen(altMonat, "Auszug");
     const neu = { ...u, belegungen: u.belegungen.map((x) => (x.id === belegungId ? { ...x, bis: ende } : x)) };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === u.id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "freigegeben", akteur, ref: id,
