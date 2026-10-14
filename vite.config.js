@@ -110,6 +110,15 @@ export default defineConfig({
     testTimeout: 20000,
     hookTimeout: 20000,
     maxWorkers: 4,
+    // 14.10.2026 (lot ENV, LAUF 4) — `dist/` est gitignoré et le hook de
+    // démarrage cloud fait `npm ci` SANS build : toute session qui joue
+    // v10.oeil-sol-propre-port-libre.test.js récoltait 3 FAUX ROUGES
+    // (« OEIL: dist/ absent »), reproduits à la commande (RAPPORTS/ENV.md,
+    // TÂCHE 2). Bâtir ici plutôt que dans le hook : le coût (4,4 s mesurées)
+    // n'est payé qu'une fois par session, à la première course qui en a
+    // besoin — zéro coût pour les courses suivantes (dist/ existe déjà) et
+    // zéro coût pour une session qui ne lance jamais vitest.
+    globalSetup: ["./src/__tests__/global-setup-dist.mjs"],
     // 13.09.2026 — les traductions ne partent plus au démarrage de l'app (841 ko
     // sur le fil, cinq langues dont chacun n'en lit qu'une, et zéro pour un
     // lecteur allemand). Dans un navigateur elles arrivent par
