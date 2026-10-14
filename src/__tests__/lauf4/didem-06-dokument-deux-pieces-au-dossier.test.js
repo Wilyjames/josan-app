@@ -15,8 +15,16 @@
 //  contrôle lit. Deux exemplaires de la même pièce, avec deux ids et la même
 //  date d'échéance, se rappellent deux fois quand elle expire.
 //
-//  CE BANC EST **ROUGE PAR DESSEIN** ; il passe au vert avec la forme
-//  d'idempotence retenue par Wilfrid (§6 point 2 ; recommandation (a)).
+//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Wilfrid a tranché la FORME
+//  (a) le 14.10.2026 : « un `clientRequestId` par envoi, le second ignoré ».
+//  La porte prend la clef de l'envoi (`src/modules/verwaltung/repository.js:782`) et rend
+//  l'écriture déjà faite quand la clef a déjà été vue — sans erreur rendue à
+//  l'appelant, sans second effet. Le premier envoi fait foi.
+//
+//  ET CE QUE LA FORME (a) N'ÉTEINT PAS TOUTE SEULE : elle est pilotée par
+//  l'ÉMETTEUR, donc un envoi sans clef double encore. La clause ⑥ le MESURE
+//  au lieu de le taire ; elle tombera quand l'écran frappera sa clef, et
+//  devra alors être relue, pas supprimée.
 //
 //  À blanc : MEM, mode démo, aucun réseau, aucune base.
 // ============================================================
@@ -26,11 +34,16 @@ import { verwaltungRepository, VERWALTUNG_KEY } from "../../modules/verwaltung/r
 import { monde, registreDitVert, journalTous, deuxFois } from "./_didem-banc.js";
 
 const PORTE = "verwaltungRepository.dokumentSpeichern";
-const LIGNE = "src/modules/verwaltung/repository.js:754";
+const LIGNE = "src/modules/verwaltung/repository.js:782";
 
 /** Le certificat de M01, versé au dossier. Aucun `id` : une CRÉATION. */
 const DOK = { mitarbeiterId: "m01", typId: "T1", name: "Gesundheitszeugnis.pdf",
   ausgestelltAm: "2026-11-02", ablaufAm: "2027-11-02" };
+
+/** LA CLEF DE L'ENVOI, frappée par l'émetteur. Elle ne se dérive JAMAIS d'une
+ *  horloge ni d'un contenu qui peut se répéter (garde ④ de la coordination) :
+ *  c'est une valeur opaque, propre à cet envoi-là. */
+const RUF = "ruf-dokument-2026-11-02-m01-gesundheit";
 
 const dok = async () => ((await sGet(VERWALTUNG_KEY, {})).maDokumente) || [];
 
@@ -49,15 +62,31 @@ describe(`LAUF 4 · D-IDEM ⑥ · ${PORTE} — une pièce versée deux fois fait
     expect(await dok(), `${LIGNE} : avec l'id, la même pièce ne double pas`).toHaveLength(1);
   });
 
-  it("③ LE COMPORTEMENT VOULU : la même pièce versée deux fois n'est QU'UNE pièce", async () => {
-    await deuxFois(verwaltungRepository.dokumentSpeichern, DOK);
+  it("③ LA CORRECTION : le MÊME ENVOI livré deux fois n'est QU'UNE pièce", async () => {
+    await deuxFois(verwaltungRepository.dokumentSpeichern, { ...DOK, clientRequestId: RUF });
     const l = await dok();
     expect(l.length, `${PORTE} (${LIGNE}) : deux versements de « Gesundheitszeugnis.pdf » ont posé ${l.length} pièce(s) au dossier de m01`).toBe(1);
   });
 
-  it("④ ET LE JOURNAL PORTE LE DOUBLON : deux « dokument_erfasst » pour une pièce", async () => {
-    await deuxFois(verwaltungRepository.dokumentSpeichern, DOK);
+  it("④ ET LA TRACE NE DOUBLE PAS : un seul « dokument_erfasst » pour une pièce", async () => {
+    await deuxFois(verwaltungRepository.dokumentSpeichern, { ...DOK, clientRequestId: RUF });
     const j = await journalTous("dokument_erfasst");
     expect(j.length, `${PORTE} : ${j.length} lignes « dokument_erfasst » pour une seule pièce versée`).toBe(1);
+  });
+
+  it("⑤ ET RIEN DE LÉGITIME N'EST REFUSÉ : deux envois DISTINCTS font bien deux écritures", async () => {
+    // Ce que la forme (a) garantit et que la forme (c) n'aurait pas pu
+    // garantir : deux exemplaires d'une même pièce au dossier sont parfois deux vrais versements.
+    await verwaltungRepository.dokumentSpeichern({ ...DOK, clientRequestId: `${RUF}-a` });
+    await verwaltungRepository.dokumentSpeichern({ ...DOK, clientRequestId: `${RUF}-b` });
+    expect((await dok()).length, `${PORTE} : deux envois distincts doivent rester deux écritures`).toBe(2);
+  });
+
+  it("⑥ L'AVANT SUBSISTE TANT QUE L'ÉMETTEUR NE FRAPPE PAS SA CLEF — mesuré, pas supposé", async () => {
+    // La porte ne dédoublonne que ce qu'elle peut RECONNAÎTRE. Les écrans
+    // émetteurs sont nommés dans `TABLEAU/D-IDEM.md` ; ceux qui sont sur la
+    // liste des lots ANC attendent leur jeton.
+    await deuxFois(verwaltungRepository.dokumentSpeichern, DOK);
+    expect((await dok()).length, `${PORTE} : sans clef d'émetteur, deux envois écrivent encore deux fois`).toBe(2);
   });
 });

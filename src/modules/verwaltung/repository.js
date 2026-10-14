@@ -771,10 +771,22 @@ const kv = {
       : undefined;
     // n°403 : la note de contrôle est sensible — elle suit le fichier.
     const pruefungOeffentlich = pruefung ? { status: pruefung.status, wer: pruefung.wer, am: pruefung.am } : undefined;
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
+    // ENVOI N'EST PAS DEUX PIECES AU DOSSIER. La garde du dessus est armee par l'id : elle
+    // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
+    // seul chemin qu'un double clic emprunte. Mesure du banc rouge : deux versements de la meme piece posaient 2 pieces au dossier de m01, dont l'echeance se rappelait ensuite deux fois.
+    // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
+    // (`clientRequestId`, l'idiome de la maison : `todoSpeichern` l.334 et
+    // `berichtSpeichern` l.1152) : une clef deja vue rend l'ecriture deja
+    // faite, sans erreur rendue a l'appelant et sans second effet.
+    const clientRequestId = !dok.id ? (clean(dok.clientRequestId) || null) : null;
+    const gleicherRuf = clientRequestId
+      && S.maDokumente.find((x) => x && x.clientRequestId === clientRequestId);
+    if (gleicherRuf) return gleicherRuf;
     const neu = alt
       ? { ...ohneSensibles(alt), ...felder, ...(pruefungOeffentlich ? { pruefung: pruefungOeffentlich } : {}) }
       : { id: dok.id || uid(), ...felder, ...(pruefungOeffentlich ? { pruefung: pruefungOeffentlich } : {}),
-          deletedAt: null, createdAt: new Date().toISOString() };
+          clientRequestId, deletedAt: null, createdAt: new Date().toISOString() };
     const A = (await akteLesen()) || LEERE_AKTE();
     await sSet(PERSONALAKTE_KEY, { ...A, dokumente: { ...A.dokumente,
       [neu.id]: { ...(A.dokumente[neu.id] || {}), ...sensibel, ...(pruefung ? { pruefungNotiz: pruefung.notiz } : {}) } } });

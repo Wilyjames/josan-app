@@ -13,8 +13,15 @@ Branche : `l4c-didem`, partie de `origin/v2-socle` = `4f70dd84c` (train 74),
 
 ## LA LIGNE D'ÉTAT
 
-**4/13 VERTES** — les quatre portes qui portent de l'argent, d'abord, chacune
-avec son banc qui prouve le montant AVANT et APRÈS.
+**9/13 VERTES** — les quatre portes qui portent de l'argent d'abord (chacune
+avec son banc qui prouve le montant AVANT et APRÈS), puis ② ③ ⑥ ⑧ ⑪.
+
+> **② `berichtSpeichern` N'A RIEN EU À CHANGER, et c'est le fait le plus utile
+> de ce lot** : elle PORTAIT DÉJÀ la forme (a) depuis le 23.09.2026 (Gate
+> Sweep ⑦). Son banc était rouge parce que l'envoi mesuré ne portait pas de
+> clef, pas parce que la porte en manquait. C'est elle qui a donné l'idiome
+> aux douze autres — on n'ajoute jamais un second verrou là où un verrou vit
+> déjà.
 
 **LA DÉCISION EST ARRIVÉE** (coordination, 14.10.2026). Wilfrid a tranché la
 **FORME (a)** : « un `clientRequestId` par envoi, le second ignoré ». Les treize

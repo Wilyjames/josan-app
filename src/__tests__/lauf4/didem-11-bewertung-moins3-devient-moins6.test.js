@@ -21,8 +21,16 @@
 //  un LN rendu en retard devient −6, pour un seul retard. Et le journal
 //  l'écrit deux fois, avec deux totaux différents.
 //
-//  CE BANC EST **ROUGE PAR DESSEIN** ; il passe au vert avec la forme
-//  d'idempotence retenue par Wilfrid (§6 point 2 ; recommandation (a)).
+//  CE BANC ÉTAIT ROUGE ; LA CORRECTION EST POSÉE. Wilfrid a tranché la FORME
+//  (a) le 14.10.2026 : « un `clientRequestId` par envoi, le second ignoré ».
+//  La porte prend la clef de l'envoi (`src/modules/notation/repository.js:250`) et rend
+//  l'écriture déjà faite quand la clef a déjà été vue — sans erreur rendue à
+//  l'appelant, sans second effet. Le premier envoi fait foi.
+//
+//  ET CE QUE LA FORME (a) N'ÉTEINT PAS TOUTE SEULE : elle est pilotée par
+//  l'ÉMETTEUR, donc un envoi sans clef double encore. La clause ⑥ le MESURE
+//  au lieu de le taire ; elle tombera quand l'écran frappera sa clef, et
+//  devra alors être relue, pas supprimée.
 //
 //  À blanc : MEM, mode démo, aucun réseau, aucune base.
 // ============================================================
@@ -32,11 +40,16 @@ import { notationRepository, NOTATION_KEY } from "../../modules/notation/reposit
 import { monde, registreDitVert, journalTous, somme, deuxFois } from "./_didem-banc.js";
 
 const PORTE = "notationRepository.bewertungHinzufuegen";
-const LIGNE = "src/modules/notation/repository.js:239";
+const LIGNE = "src/modules/notation/repository.js:250";
 
 /** −3 points à m05 pour un LN rendu en retard. Aucun `id` : une CRÉATION. */
 const POINT = { mitarbeiterId: "m05", delta: -3, quelle: "manuell",
   notiz: "LN verspätet abgegeben", erstelltVon: "chefin" };
+
+/** LA CLEF DE L'ENVOI, frappée par l'émetteur. Elle ne se dérive JAMAIS d'une
+ *  horloge ni d'un contenu qui peut se répéter (garde ④ de la coordination) :
+ *  c'est une valeur opaque, propre à cet envoi-là. */
+const RUF = "ruf-bewertung-2026-11-26-m05-ln";
 
 const ecritures = async () => ((await sGet(NOTATION_KEY, {})).bewertungEreignisse) || [];
 
@@ -58,16 +71,32 @@ describe(`LAUF 4 · D-IDEM ⑪ · ${PORTE} — −3 points posés deux fois font
     expect(somme(l, "delta")).toBe(-3);
   });
 
-  it("③ LE COMPORTEMENT VOULU : le même point posé deux fois ne retire QUE 3 points", async () => {
-    await deuxFois(notationRepository.bewertungHinzufuegen, POINT);
+  it("③ LA CORRECTION : le MÊME ENVOI livré deux fois ne retire QUE 3 points", async () => {
+    await deuxFois(notationRepository.bewertungHinzufuegen, { ...POINT, clientRequestId: RUF });
     const l = await ecritures();
     expect(somme(l, "delta"), `${PORTE} (${LIGNE}) : deux poses du même −3 retirent ${somme(l, "delta")} points à m05 pour un seul LN en retard, sur ${l.length} écriture(s)`).toBe(-3);
     expect(l.length, `${PORTE} (${LIGNE}) : ${l.length} écriture(s) pour un seul point posé`).toBe(1);
   });
 
-  it("④ ET LE JOURNAL PORTE LE DOUBLON : deux « bewertung_hinzugefuegt » pour un point", async () => {
-    await deuxFois(notationRepository.bewertungHinzufuegen, POINT);
+  it("④ ET LA TRACE NE DOUBLE PAS : un seul « bewertung_hinzugefuegt » pour un point", async () => {
+    await deuxFois(notationRepository.bewertungHinzufuegen, { ...POINT, clientRequestId: RUF });
     const j = await journalTous("bewertung_hinzugefuegt");
     expect(j.length, `${PORTE} : ${j.length} lignes « bewertung_hinzugefuegt » pour un seul point posé`).toBe(1);
+  });
+
+  it("⑤ ET RIEN DE LÉGITIME N'EST REFUSÉ : deux envois DISTINCTS font bien deux écritures", async () => {
+    // Ce que la forme (a) garantit et que la forme (c) n'aurait pas pu
+    // garantir : deux retards du même homme le même jour sont parfois deux vrais points.
+    await notationRepository.bewertungHinzufuegen({ ...POINT, clientRequestId: `${RUF}-a` });
+    await notationRepository.bewertungHinzufuegen({ ...POINT, clientRequestId: `${RUF}-b` });
+    expect((await ecritures()).length, `${PORTE} : deux envois distincts doivent rester deux écritures`).toBe(2);
+  });
+
+  it("⑥ L'AVANT SUBSISTE TANT QUE L'ÉMETTEUR NE FRAPPE PAS SA CLEF — mesuré, pas supposé", async () => {
+    // La porte ne dédoublonne que ce qu'elle peut RECONNAÎTRE. Les écrans
+    // émetteurs sont nommés dans `TABLEAU/D-IDEM.md` ; ceux qui sont sur la
+    // liste des lots ANC attendent leur jeton.
+    await deuxFois(notationRepository.bewertungHinzufuegen, POINT);
+    expect((await ecritures()).length, `${PORTE} : sans clef d'émetteur, deux envois écrivent encore deux fois`).toBe(2);
   });
 });
