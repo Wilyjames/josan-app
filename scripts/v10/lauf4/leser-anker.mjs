@@ -376,7 +376,12 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
     };
     const T = neuOrt(e.preuve, (l) => l.includes(a));
     if (!T.ort) { fehler.push(`${nom} : RÉGRESSION — « ${a} » n'est plus dans ${String(e.preuve).split(":")[0]}`); return null; }
-    const Rd = neuOrt(e.preuveRendu, (l) => /data-anker=/.test(l));
+    // LES QUATRE ECRITURES, PAS UNE SEULE. Le joueur resout `data-anker`,
+    //  `data-testid` et `data-geste` (ecran/seite.mjs:5 et :52) ; exiger
+    //  `data-anker` ici refusait la moitie rendue d'une preuve parfaitement
+    //  valable — `RueckwegKnopf.jsx:72` rend `data-testid={testId}`, et c'est
+    //  par la que passe le nom pose en toutes lettres a l'appel.
+    const Rd = neuOrt(e.preuveRendu, (l) => /data-(?:anker|testid|geste)=/.test(l));
     if (!Rd.ort) { fehler.push(`${nom} : RÉGRESSION — ${String(e.preuveRendu).split(":")[0]} ne rend plus aucune ancre`); return null; }
     if (T.derive) abweichungen.push(`${nom} : dérive de la table, ${T.derive}`);
     if (Rd.derive) abweichungen.push(`${nom} : dérive du rendu, ${Rd.derive}`);
