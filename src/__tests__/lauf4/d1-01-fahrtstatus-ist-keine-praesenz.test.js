@@ -7,8 +7,7 @@
 //  `zb.praesenz.status` sans demander si ce mot est une présence. Trois
 //  valeurs vivent dans cette même clé sans en être une : `unterwegs`,
 //  `vorort`, `feierabend` — l'état de DÉPLACEMENT du téléphone, nommé
-//  `FAHRT_STATUS` (einbindung.js:58) et exclu de `PRAESENZ_STATUS`
-//  (logic.js:68).
+//  `FAHRT_STATUS` et exclu de `PRAESENZ_STATUS` (les deux listes, logic.js).
 //
 //  CE QUE ÇA COÛTE, MESURÉ PAR LE BANC DE CONSTAT DE M4
 //  (`befunde-04-fahrtstatus-als-praesenz.test.js`) : `wasFehlt` (logic.js:336)
@@ -51,6 +50,8 @@ import { readFileSync } from "node:fs";
 import { emptyBlock, weekEinsaetze } from "../../lib/woche.js";
 import { zeitbefundAus, zurueckInAlteSchluessel } from "../../modules/zeitbefund/adapter.js";
 import { PRAESENZ_STATUS, praesenzMeta, wasFehlt, offeneNamen } from "../../modules/zeitbefund/logic.js";
+// `FAHRT_STATUS` est importé par la RÉEXPORTATION d'`einbindung.js`, à
+// dessein : le banc vérifie du même coup que le chemin d'hier existe encore.
 import { FAHRT_STATUS, OHNE_ZEITBEFUND_STATUS, anwesenAuftrag } from "../../modules/zeitbefund/einbindung.js";
 import { abschlussHindernis, zeilenAus, kastenAnwesendAuftrag,
   SPRUNG_SCHON_QUALIFIZIERT } from "../../modules/zeitbefund/zeiterfassung.js";

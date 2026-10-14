@@ -36,7 +36,7 @@
 import { clean } from "../../lib/format.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { eKey, tagVonEinsatz, sidVonZelle } from "./adapter.js";
-import { PRAESENZ_STATUS } from "./logic.js";
+import { PRAESENZ_STATUS, FAHRT_STATUS } from "./logic.js";
 
 // ------------------------------------------------------------
 //  LES MOTIFS, NOMMÉS. [[refus-motif-obligatoire]] : un refus qui ne dit pas
@@ -54,8 +54,15 @@ export const OHNE_WERT = "Ohne Wert gibt es nichts zu schreiben";
 /** Les statuts de déplacement du téléphone. Ils vivent dans `state:anwesen`
  *  depuis bien avant l'update 17 et ne sont PAS des présences au sens de la
  *  clause 226 : « unterwegs » ne dit pas qu'un homme a travaillé, il dit qu'il
- *  roule. Z1 ne les modélise pas, et les y forcer inventerait un fait. */
-export const FAHRT_STATUS = ["unterwegs", "vorort", "feierabend"];
+ *  roule. Z1 ne les modélise pas, et les y forcer inventerait un fait.
+ *
+ *  14.10.2026 · LAUF 4 · D1 — LA LISTE A DESCENDU DANS `logic.js`, à côté de
+ *  celle des présences : deux LECTEURS s'en servent maintenant (la garde de
+ *  l'adaptateur et le jeton de l'écran), et un lecteur ne peut pas importer
+ *  cette porte d'ÉCRITURE sans boucler. Elle est RÉEXPORTÉE ici et pas
+ *  recopiée (doctrine S-072), pour que les importateurs d'hier — et le banc
+ *  de constat de M4 — continuent de la trouver à son nom. */
+export { FAHRT_STATUS };
 
 const liste = (wochen) => (Array.isArray(wochen)
   ? wochen.filter(Boolean)

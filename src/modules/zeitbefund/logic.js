@@ -67,6 +67,19 @@ export const KANAELE = ["sakra", "einsatzleiter", "lohn", "lnb", "import", "nach
  *  absence. Voir la règle ② de l'en-tête. */
 export const PRAESENZ_STATUS = ["anwesend", "abwesend", "offen"];
 
+/** LES TROIS ÉTATS DE DÉPLACEMENT DU TÉLÉPHONE, qui vivent dans la MÊME case
+ *  que la présence (`state:anwesen`) depuis bien avant l'update 17, et n'en
+ *  sont PAS une : « unterwegs » ne dit pas qu'un homme a travaillé, il dit
+ *  qu'il roule.
+ *
+ *  14.10.2026 · LAUF 4 · D1 — LA LISTE DESCEND ICI, à côté de celle des
+ *  présences, et `einbindung.js` la RÉEXPORTE au lieu d'en tenir une seconde
+ *  (doctrine S-072 : deux listes pour un seul fait divergent toujours). Elle
+ *  était là-haut quand une seule porte s'en servait — en ÉCRITURE, pour
+ *  refuser ces mots. Deux lecteurs s'en servent maintenant, et un lecteur ne
+ *  peut pas importer la porte d'écriture sans boucler. */
+export const FAHRT_STATUS = ["unterwegs", "vorort", "feierabend"];
+
 /** Le constat de Durchführung — la MÊME liste que `durchfuehrung/logic.js`,
  *  IMPORTÉE et non recopiée : deux listes pour un seul fait divergent toujours
  *  (doctrine S-072). */
@@ -339,6 +352,59 @@ export const PRAESENZ_META = {
   offen: { wort: "noch offen", chip: "slate" },
 };
 export const praesenzMeta = (s) => PRAESENZ_META[clean(s)] || PRAESENZ_META.offen;
+
+/**
+ *  LE JETON D'UN COUP D'ŒIL — CE QUE LA CASE BRUTE DE `state:anwesen` A LE
+ *  DROIT DE MONTRER. 14.10.2026 · LAUF 4 · D1, moitié ⑤ du constat ④ de M4.
+ *
+ *  LE DÉFAUT QU'IL FERME. Le jeton du Cockpit « HEUTE IM EINSATZ »
+ *  (`src/legacy/App.jsx`) rendait `<span className="wchip green">` SANS
+ *  CONDITION, et nommait « 🏁 Feierabend » tout ce qui n'était ni `vorort` ni
+ *  `unterwegs`. Par la table de vérité de ce ternaire, un `abwesend`
+ *  CONSTATÉ — une absence qualifiée, avec son motif — s'affichait donc en
+ *  VERT sous le mot « Feierabend » : [[faux-vert-picto-du-bouton]], et le
+ *  pire des faux verts, celui qui dit qu'un homme est là quand on sait qu'il
+ *  n'y est pas. Une entrée de l'ANCIENNE forme nue (une chaîne au lieu d'un
+ *  objet, App.jsx l. 13595) tombait du même côté : `a.st` valait `undefined`,
+ *  donc « Feierabend », donc vert.
+ *
+ *  CE QU'IL REND. Le mot ET la teinte, jamais la couleur d'un bouton : ce
+ *  module rend la paire, le composant la met dans sa pastille. Et `null`
+ *  quand la case ne porte rien qui se montre — muet, `offen`, ou un mot
+ *  qu'aucune des deux listes ne connaît. MONTRER RIEN EST LE SEUL CHOIX
+ *  HONNÊTE dans ces trois cas : le Cockpit est un coup d'œil, et une pastille
+ *  posée sur un mot inconnu ne pourrait que se tromper de couleur. La case
+ *  reste lisible en entier, elle, dans la Zeiterfassung, par `praesenzMeta`.
+ *
+ *  AUCUNE CHAÎNE NEUVE. Les trois libellés de trajet sont ceux d'hier, au
+ *  caractère près, et `anwesend`/`abwesend` sont déjà au dictionnaire : la
+ *  correction ne demande rien à D1 ni à D2 côté i18n.
+ */
+export const ANWESEN_JETON = {
+  // ① Les trois états de trajet. Seul `vorort` est vert : le téléphone dit
+  //    qu'il EST sur le chantier. « unterwegs » est en route et pas encore
+  //    arrivé — ambre, pas vert. « feierabend » est la journée finie : neutre,
+  //    parce que ce n'est une affirmation sur rien de ce qui a été fait.
+  vorort: { wort: "🟢 vor Ort", chip: "green" },
+  unterwegs: { wort: "🚗 unterwegs", chip: "amber" },
+  feierabend: { wort: "🏁 Feierabend", chip: "slate" },
+  // ② Les deux constats de présence, avec LES MÊMES teintes que la pastille
+  //    de la Zeiterfassung (`PRAESENZ_META`) : deux écrans qui montrent la
+  //    même case ne la peignent pas de deux couleurs. `abwesend` est ROUGE et
+  //    ne s'appelle plus « Feierabend ».
+  anwesend: { wort: "anwesend", chip: PRAESENZ_META.anwesend.chip },
+  abwesend: { wort: "abwesend", chip: PRAESENZ_META.abwesend.chip },
+};
+
+/** @param roh la case brute de `state:anwesen` — objet (depuis S05) ou chaîne
+ *      nue (entrées anciennes). Les deux passent, et aucune ne peint en vert
+ *      ce qui ne l'est pas.
+ *  @returns {{wort:string, chip:string}|null} */
+export function anwesenJeton(roh) {
+  if (roh == null) return null;
+  const st = clean(typeof roh === "object" ? roh.st : roh);
+  return ANWESEN_JETON[st] || null;
+}
 
 /** Un Zeitbefund est-il COMPLET au sens de la clôture ? Rend la liste de ce
  *  qui manque, NOMMÉ — jamais un booléen nu (un « non » sans motif ne fait que
