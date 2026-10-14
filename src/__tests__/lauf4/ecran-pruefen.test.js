@@ -168,3 +168,39 @@ describe("LAUF 4 · K9 · le juge des gestes, sans navigateur", () => {
     } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 });
+
+// ============================================================
+//  14.10.2026 · K9 · LA PORTE D, LE COMPTE QUE CE JUGE PEUT TENIR.
+//
+//  Un geste qui nomme une porte, attend « ok », et dont la recette ne fait
+//  qu'ARRIVER à l'écran (geh, warte, un clic nav) n'est PAS une faute ici :
+//  huit gabarits du catalogue sont dans ce cas et sont justes, leur porte
+//  partant au montage du composant (`useEffect`, sans bouton), citation à
+//  l'appui dans leur `anmerkung`. Mais leur preuve est alors sur le FIL et non
+//  dans les pas, et c'est le joueur qui l'exige (`gesteBezeugt`). Ce juge les
+//  COMPTE, pour que personne ne prenne une arrivée pour un geste.
+//
+//  Mesuré sur le socle : 34 gestes jouables à l'écran (et 8 déjà écartés).
+// ============================================================
+describe("LAUF 4 · K9 · la porte D vue du juge : les recettes qui ne font qu'arriver", () => {
+  const g = (id, rezept, extra = {}) => ({
+    id: `2026-11-26|${id}`, tag: "2026-11-26", uhr: "2026-11-26T06:00", quelle: "v3",
+    akteur: { profil: "einsatzleiter", konto: "p-rolle-einsatzleiter" },
+    tor: "planungRepository.praesenzVerlassen", eingabe: {}, erwartet: { ergebnis: "ok" },
+    deckt: ["tor:planungRepository.praesenzVerlassen"], text: id, rezept, lesen: [], ...extra,
+  });
+
+  it("⑧ une recette qui n'agit pas est comptée, jamais déclarée verte en silence", () => {
+    const arrive = g("a", { schirm: "plan", schritte: [{ geh: "plan" }, { warte: "wochenplan.karte" }] });
+    const agit = g("b", { schirm: "plan", schritte: [{ geh: "plan" }, { klick: "wochenplan.karte" }] });
+    const r = pruefeTag([arrive, agit], "2026-11-26", {});
+    expect(r.ohneAktion).toBe(1);
+    // un clic de NAVIGATION n'agit pas : il n'achète pas un PASS
+    expect(pruefeTag([g("c", { schirm: "plan", schritte: [{ klick: "ma-tab-plan", nav: true }] })], "2026-11-26", {}).ohneAktion).toBe(1);
+    // une lecture et un essai interdit ne sont pas concernés
+    expect(pruefeTag([
+      g("d", { schirm: "plan", schritte: [{ geh: "plan" }] }, { tor: null, lesen: [{ profil: "einsatzleiter", schirm: "plan", anker: "wochenplan.karte" }] }),
+      g("e", { schirm: "plan", schritte: [{ geh: "plan" }] }, { erwartet: { ergebnis: "refus", motif: "pas le droit" } }),
+    ], "2026-11-26", {}).ohneAktion).toBe(0);
+  });
+});

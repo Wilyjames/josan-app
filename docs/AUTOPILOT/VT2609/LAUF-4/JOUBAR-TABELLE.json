@@ -7,10 +7,10 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-10-14T21:05:11.886Z",
- "kopf": "3e828e3a73a266d3c8616c6d94e2d6983370a063",
- "sockel": "0c14d563cf941d6982968027162f15b5997dbf48",
- "ligneEtat": "3941 des 7283 gestes jouables, 54,1 %, socle 0c14d563cf941d6982968027162f15b5997dbf48",
+ "gemessenAm": "2026-10-14T22:22:15.223Z",
+ "kopf": "d8723f9878d0a50d48959b67279edad1f74eec66",
+ "sockel": "4f70dd84ce4547c8e95b7d1b9a52c7574da56171",
+ "ligneEtat": "3941 des 7283 gestes jouables, 54,1 %, socle 4f70dd84ce4547c8e95b7d1b9a52c7574da56171",
  "synthese": {
   "text": "jouables 3941/7283 (54,1 %), à blanc 231 de plus (recette à écrire), écartés 1390, fautifs 1952, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
   "gesamt": 7283,
@@ -33,7 +33,6 @@
    "valeur de gabarit absente du geste": 20,
    "gabarit sans valeurs": 8,
    "autre": 2,
-   "lecteur sans konto": 2,
    "schirm hors inventaire": 1
   },
   "topObstacles": [
@@ -83,11 +82,6 @@
     "cause": "gabarit sans valeurs",
     "jours": 4,
     "fautifs": 8
-   },
-   {
-    "cause": "lecteur sans konto",
-    "jours": 1,
-    "fautifs": 2
    },
    {
     "cause": "autre",
@@ -560,7 +554,6 @@
      "valeur de gabarit absente du geste": 20,
      "gabarit sans valeurs": 8,
      "autre": 2,
-     "lecteur sans konto": 2,
      "schirm hors inventaire": 1
     }
    },
@@ -803,8 +796,7 @@
     "essai interdit sans ancre": 38,
     "WRONG ACTOR sans basis": 7,
     "basis fautif": 7,
-    "gabarit sans valeurs": 2,
-    "lecteur sans konto": 2
+    "gabarit sans valeurs": 2
    },
    "quellen": {
     "v3": {
@@ -837,8 +829,7 @@
       "essai interdit sans ancre": 38,
       "WRONG ACTOR sans basis": 7,
       "basis fautif": 7,
-      "gabarit sans valeurs": 2,
-      "lecteur sans konto": 2
+      "gabarit sans valeurs": 2
      }
     },
     "deckung": {

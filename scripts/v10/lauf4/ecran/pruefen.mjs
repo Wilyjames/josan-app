@@ -35,7 +35,7 @@ import { fileURLToPath } from "node:url";
 import { liesDrehbuch, DREHBUCH_DIR, KONTROLLEN, RACINE } from "../geste-schema.mjs";
 import { ordneTag, testTage, ohneJ0Fensterfehler } from "./tagesplan.mjs";
 import { schirmAdresse, schirmForm, ZUSTAND_WOERTER } from "./seite.mjs";
-import { schritteVon, schritteFuer, pruefeSchritte, aktionsAnker, trockenAnker, trockenSchritte, ankerGegenBanc, nurTrockenSpielbar, blindeSchritte, blindeLast } from "./schritte.mjs";
+import { schritteVon, schritteFuer, pruefeSchritte, schreibt, aktionsAnker, trockenAnker, trockenSchritte, ankerGegenBanc, nurTrockenSpielbar, blindeSchritte, blindeLast } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
 import { inventarLesen as invLesen, istP5, p5Tuer } from "./p5.mjs";
 import { kameraFolien } from "./kamera.mjs";
@@ -226,6 +226,14 @@ export function pruefeTag(gesten, tag, opts = {}) {
   // arrive, une phrase presque jamais. Ce que ce juge ne peut pas trancher
   // sans écran, il le COMPTE au lieu de le déclarer vert ou rouge.
   let zustandPhrasen = 0;
+  // LA PORTE D, LE COMPTE QUE CE JUGE PEUT TENIR SANS ÉCRAN : un geste dont la
+  // recette ne fait qu'ARRIVER (geh, warte, un clic nav) et qui nomme pourtant
+  // une porte. Ce n'est PAS une faute ici — huit gabarits du catalogue sont
+  // dans ce cas et sont justes, leur porte partant au montage (`useEffect`,
+  // sans bouton) ; mais leur preuve est alors sur le FIL et non dans les pas,
+  // et c'est le joueur qui l'exige (`gesteBezeugt`, spielen.mjs). Ce juge
+  // COMPTE, pour que personne ne prenne un PASS d'arrivée pour un geste.
+  let ohneAktion = 0;
   // Les lectures d'ABSENCE, et celles qui n'ont pas de témoin : une absence
   // est vraie sur un écran vide, donc un vert sans témoin vaut moins qu'un
   // vert avec. Le compte le dit au lieu de le laisser croire.
@@ -248,12 +256,17 @@ export function pruefeTag(gesten, tag, opts = {}) {
       const z = String(l.zustand).trim().toLowerCase();
       if (!ZUSTAND_WOERTER.includes(z) && /\s/.test(z)) zustandPhrasen++;
     }
+    if (g.tor !== null && g.tor !== undefined && !(g.erwartet && g.erwartet.ergebnis === "refus")) {
+      const t = schritteFuer(g, opts.katalog, rezeptFuerGeste);
+      const pas = (t && t.schritte) || [];
+      if (pas.length && !pas.some(schreibt)) ohneAktion++;
+    }
     const bl = blindeLast(g, opts.katalog, rezeptFuerGeste);
     if (bl.gespielt.length) blind.spielt++;
     if (bl.versucht) blind.versucht++;
   }
   return {
-    tag, anzahl: plan.length, spielbar, uebersprungen, fehler, ohneAnkerPruefung, nurTrocken, blindeBefehle: blind, zustandPhrasen, ohneLesungen: ohne,
+    tag, anzahl: plan.length, spielbar, uebersprungen, fehler, ohneAnkerPruefung, nurTrocken, blindeBefehle: blind, zustandPhrasen, ohneLesungen: ohne, ohneAktion,
     profile: [...profile].filter(Boolean).sort(), schirme: [...schirme].sort(), kontrollen: [...kontrollen].sort(),
   };
 }
@@ -268,6 +281,7 @@ export function pruefeFenster(dir = DREHBUCH_DIR, { tag = null, ...opts } = {}) 
     anzahl: tage.reduce((n, r) => n + r.anzahl, 0),
     spielbar: tage.reduce((n, r) => n + r.spielbar, 0),
     nurTrocken: tage.reduce((n, r) => n + r.nurTrocken, 0),
+    ohneAktion: tage.reduce((n, r) => n + r.ohneAktion, 0),
     blindeBefehle: {
       spielt: tage.reduce((n, r) => n + r.blindeBefehle.spielt, 0),
       versucht: tage.reduce((n, r) => n + r.blindeBefehle.versucht, 0),
@@ -305,6 +319,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const bl = r.blindeBefehle;
   if (bl.spielt || bl.versucht) console.log(`  commandes sans question (${BLINDE_ANKER.join(", ")}) : ${bl.spielt} geste(s) en jouent une, `
     + `${bl.versucht} essai(s) interdit(s) en visent une — un clic y écrit sans confirmation à annuler`);
+  if (r.ohneAktion) console.log(`  ${r.ohneAktion} geste(s) dont la recette ne fait qu'ARRIVER (aucun pas qui agit) : leur porte doit partir au montage, et l'écriture se mesure sur le fil — le joueur exige cette trace avant tout PASS (porte D)`);
   console.log(`LAUF 4 · écran · pruefen : ${r.anzahl} geste(s), ${r.spielbar} jouable(s) pour de bon, ${r.nurTrocken} de plus à blanc (recette à écrire), ${r.fehler} à reprendre, ${r.schema.length} faute(s) de schéma.`);
   process.exit(r.fehler || r.schema.length ? 1 : 0);
 }
