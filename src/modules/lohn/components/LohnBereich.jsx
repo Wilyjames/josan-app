@@ -1194,10 +1194,10 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
           {darfFreigeben && !frei && (() => {
             const gesperrt = !!(dokSperre && dokSperre.length > 0);
             return (
-              <button className="btn-prim sm no-print lohn-zeile-freigeben" data-anker="lohn-freigeben" data-id={lohnMaId(sd, A.name)}
+              <button className="btn-prim sm no-print lohn-zeile-freigeben" data-anker="lohn-freigeben"
                 disabled={gesperrt} aria-disabled={gesperrt || undefined}
                 title={gesperrt ? lohnDokumentSperrText(A.name, dokSperre) : ""}
-                onClick={onFreigeben}>
+                onClick={onFreigeben} data-id={lohnMaId(sd, A.name)}>
                 💶 {tt("Lohn freigeben")}</button>);
           })()}
           {darfFreigeben && frei &&
