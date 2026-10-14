@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.": "Non envoyé — la session avait expiré. La saisie partira d'elle-même après la connexion.",
+    "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.": "La session avait expiré — la saisie partira d'elle-même dès que tu seras de nouveau connecté.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Keine Unterschiede: die gewählten Tage haben das schon.": "Aucune différence : les jours choisis l'ont déjà.",
     "Es ist noch nichts angehakt.": "Rien n'est encore coché.",
@@ -13651,6 +13653,8 @@ export default {
     "(der Beweis nennt es nicht)": "(la preuve ne le dit pas)",
   },
   "en": {
+    "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.": "Not sent — the session had expired. Your entry will go out on its own after you sign in.",
+    "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.": "The session had expired — the entry will go out on its own as soon as you are signed in again.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Keine Unterschiede: die gewählten Tage haben das schon.": "No differences: the chosen days already have it.",
     "Es ist noch nichts angehakt.": "Nothing is ticked yet.",
@@ -27280,6 +27284,8 @@ export default {
     "(der Beweis nennt es nicht)": "(the evidence does not say)",
   },
   "tr": {
+    "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.": "Gönderilmedi — oturum süresi dolmuştu. Giriş yaptıktan sonra kayıt kendiliğinden gönderilir.",
+    "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.": "Oturum süresi dolmuştu — tekrar giriş yaptığında kayıt kendiliğinden gönderilir.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Keine Unterschiede: die gewählten Tage haben das schon.": "Fark yok: seçilen günlerde bu zaten var.",
     "Es ist noch nichts angehakt.": "Henüz hiçbir şey işaretlenmedi.",
@@ -40909,6 +40915,8 @@ export default {
     "(der Beweis nennt es nicht)": "(kanıt bunu söylemiyor)",
   },
   "pl": {
+    "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.": "Nie wysłano — sesja wygasła. Wpis wyśle się sam po zalogowaniu.",
+    "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.": "Sesja wygasła — wpis wyśle się sam, gdy tylko znów się zalogujesz.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Keine Unterschiede: die gewählten Tage haben das schon.": "Brak różnic: wybrane dni już to mają.",
     "Es ist noch nichts angehakt.": "Żadna zmiana nie jest jeszcze zaznaczona.",
@@ -54544,6 +54552,8 @@ export default {
     "(der Beweis nennt es nicht)": "(dowód tego nie podaje)",
   },
   "ro": {
+    "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.": "Netrimis — sesiunea expirase. Intrarea va pleca de la sine după autentificare.",
+    "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.": "Sesiunea expirase — intrarea va pleca de la sine imediat ce te autentifici din nou.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Keine Unterschiede: die gewählten Tage haben das schon.": "Nicio diferență: zilele alese au deja asta.",
     "Es ist noch nichts angehakt.": "Încă nu este nimic bifat.",

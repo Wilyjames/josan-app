@@ -109,7 +109,7 @@ export const FUNKTION_SCHEIN = {
   "225": ["ARB", "ARBEITER"],
   "250": ["BAHNERDER", "BEDIENER"],
   "275": ["MO", "LF", "LOKFÜHRER", "LOKFUEHRER", "MONTEUR"],
-  "300": ["SAS", "SELBSTSICHERUNG"],
+  "300": ["SAS", "SELBSTSICHERUNG", "SCHALTANTRAGSTELLER"],
   "325": ["BÜP", "BUEP", "BUP"],
   "350": ["HBÜP", "HBUEP", "BÜP"],
   "375": ["HIB", "HILFSBEDIENER"],

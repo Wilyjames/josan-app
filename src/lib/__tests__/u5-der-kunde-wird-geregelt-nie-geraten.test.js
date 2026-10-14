@@ -139,24 +139,22 @@ describe("Les codes de rôle : sûr, incertain, impossible — trois degrés", (
     expect(r.refus.grund).toMatch(/Hilfsposten/);
   });
 
-  it("300 SAS vers O reste INTERDIT côté FWD, et le motif le dit", () => {
+  // 14.10.2026, Wilfrid : « SAS = Schaltantragsteller ». « O » est donc la
+  // lettre JUSTE pour 300 sur le FWD comme sur InfraGO ; l'interdit tombe.
+  it("300 SAS vers O est SÛR côté FWD comme côté InfraGO (14.10.2026)", () => {
     const r = rollenCodeFuer(fwd, "300 SAS");
-    expect(r.bekannt).toBe(false);
-    expect(r.refus.code).toBe("code_verboten");
-    expect(r.refus.buchstabe).toBe("O");
-    expect(r.refus.grund).toMatch(/Schaltantragsteller/);
-    // La même lettre est parfaitement légitime côté InfraGO.
+    expect(r.bekannt).toBe(true);
+    expect(r.code).toBe("O");
+    expect(r.refus).toBeFalsy();
     expect(rollenCodeFuer(infra, "300 SAS").code).toBe("O");
     expect(ROLLEN_VERBOTEN[`${LNW_INFRAGO}|300`]).toBeUndefined();
+    expect(ROLLEN_VERBOTEN[`${LNW_FWD}|300`], "plus d'interdit").toBeUndefined();
   });
 
-  it("l'interdit survit à un réglage d'écran", () => {
+  it("un réglage d'écran sur 300/O passe (plus d'interdit)", () => {
     const r = rollenCodeSetzen(fwd, "300", "O");
-    expect(r.refus.code).toBe("code_verboten");
-    // Et même si quelqu'un l'écrivait directement dans le magasin, la lecture
-    // refuse : la porte de lecture consulte l'interdit AVANT la table du Kunde.
-    const truque = { ...fwd, rollenCodes: { "300": "O" } };
-    expect(rollenCodeFuer(truque, "300").bekannt).toBe(false);
+    expect(r.refus).toBeFalsy();
+    expect(rollenCodeFuer(r.kunde, "300").code).toBe("O");
   });
 
   it("une décision humaine inscrite dans les Stammdaten fait foi", () => {
@@ -170,10 +168,10 @@ describe("Les codes de rôle : sûr, incertain, impossible — trois degrés", (
   it("la table montre les TREIZE codes, y compris ceux qui bloquent", () => {
     const t = rollenTabelle(fwd);
     expect(t).toHaveLength(13);
-    // Relevé §3.3 : six sûrs côté FWD, donc sept lignes sans code.
+    // Relevé §3.3 : six sûrs côté FWD, plus 300 depuis le 14.10.2026 (SAS = Schaltantragsteller = « O »), donc six lignes sans code.
     expect(t.filter((z) => z.code).map((z) => z.josanCode))
-      .toEqual(["100", "150", "200", "250", "325", "400"]);
-    expect(offeneRollenCodes(fwd)).toHaveLength(7);
+      .toEqual(["100", "150", "200", "250", "300", "325", "400"]);
+    expect(offeneRollenCodes(fwd)).toHaveLength(6);
     // Côté InfraGO : dix sûrs, donc trois lignes sans code (175, 225, 275).
     expect(offeneRollenCodes(infra).map((z) => z.josanCode)).toEqual(["175", "225", "275"]);
   });

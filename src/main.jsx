@@ -150,6 +150,16 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
     const reg = await navigator.serviceWorker.register("/sw.js").catch(
       (e) => (console.warn("[pwa] Service Worker nicht registriert:", e), null));
     if (!reg) return;
+    // 14.10.2026 — la nouvelle version s'applique SEULE, mais jamais sous les
+    // doigts : le worker l'annonce (sw.js, `neue-version`), la page attend la
+    // fin de la saisie puis se recharge. Un seul rechargement par annonce.
+    let neuladungOffen = false;
+    navigator.serviceWorker.addEventListener("message", (e) => {
+      if (!e.data || e.data.typ !== "neue-version" || neuladungOffen) return;
+      neuladungOffen = true;
+      console.info("[pwa] Neue Version bereit — Neuladen nach der Eingabe", e.data.build || "");
+      nachDerEingabe(() => saisieLaeuftIrgendwo(), () => window.location.reload());
+    });
     const pruefen = () => reg.update().catch((e) => console.warn("[pwa] Update-Prüfung fehlgeschlagen:", e));
     pruefen();
     const timer = window.setInterval(pruefen, 60_000);
@@ -175,6 +185,8 @@ setzeSchreibBeobachter(beobachteSchreiben);
 // jusqu'au F5 de l'utilisateur). `vite:preloadError` est le fait exact ;
 // la règle — recharger UNE fois, garde anti-boucle — vit dans lib/neuladung.
 import { installiereChunkNeuladung } from "./lib/neuladung.js";
+import { nachDerEingabe } from "./lib/updateOhneKlick.js";
+import { saisieLaeuftIrgendwo } from "./modules/pwa/neue-version.js";
 
 if (import.meta.env.PROD) installiereChunkNeuladung();
 // K2 (01.10.2026) : une piece ecrite par un module entre au registre du Datencenter.

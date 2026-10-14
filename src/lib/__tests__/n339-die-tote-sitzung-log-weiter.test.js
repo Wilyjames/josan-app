@@ -270,7 +270,7 @@ describe("n°339 — KETTE (sens 1) : storage.js LIT le fait, sur ses trois chem
       "le journal de la coupure ne rejoint JAMAIS la file").not.toContain("state:eventlog");
   });
 
-  it("⑭ la session revenue, la file repart — SAUF ce qu'une session morte a refusé, qui attend une confirmation (n°404)", async () => {
+  it("⑭ la session revenue, la file repart — y compris ce qu'une session morte a refusé (14.10.2026)", async () => {
     // n°404 (K-0169, K-0227) : ce banc assertait le CONTRAIRE du commentaire qu'il
     // gardait vert — une saisie faite pendant un vrai 401 repartait seule à la
     // reconnexion. Mesuré en production le 28.08 : Grundlohn std 17 → 18, appliqué
@@ -282,17 +282,17 @@ describe("n°339 — KETTE (sens 1) : storage.js LIT le fait, sur ses trois chem
     welt.wirf(ERR_ABGELAUFEN);
     await S.sSet("state:c", { x: 3 });
     expect(welt.appels.beendet).toBe(1);
-    expect(S.ausstehendeSchreibungen().find((x) => x.key === "state:c").wartetAufBestaetigung, "la file porte la cause").toBe(true);
+    expect(S.ausstehendeSchreibungen().find((x) => x.key === "state:c").grund, "la file porte la cause").toBe("sitzung");
+    expect(S.ausstehendeSchreibungen().find((x) => x.key === "state:c").wartetAufBestaetigung, "14.10 : sans OK").toBe(false);
 
     welt.heile();
     const r = await S.ausstandSenden();
-    expect(r.gesendet, "rien ne part sans reconfirmation").toBe(0);
-    expect(r.zurueckgehalten).toBe(1);
-    expect(r.offen, "et rien n'est perdu").toBe(1);
-
-    expect(S.ausstandBestaetigen("state:c"), "la reconfirmation est un geste explicite").toBe(true);
+    expect(r.gesendet, "la session revenue, elle part seule").toBe(1);
+    expect(r.zurueckgehalten).toBe(0);
+    expect(r.offen, "et rien n'est perdu").toBe(0);
+    expect(S.ausstandBestaetigen("state:c"), "rien à confirmer").toBe(false);
     const r2 = await S.ausstandSenden();
-    expect(r2.gesendet, "confirmée, la saisie part").toBe(1);
+    expect(r2.gesendet).toBe(0);
     expect(r2.offen).toBe(0);
     // et une nouvelle mort saura se dire, parce qu'une écriture a repassé
     const ST = await import("../sitzung-tot.js");

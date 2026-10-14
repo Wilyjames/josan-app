@@ -14,9 +14,9 @@ export const istVerweigert=(fehler)=>{
   const st=Number(fehler&&fehler.status);
   return Number.isFinite(st)&&st>=400&&st<500&&st!==401&&st!==408&&st!==429&&!istSitzungTot(fehler);
 };
-// Les motifs de file qui ne repartent JAMAIS seuls : ils attendent un geste
-// (`ausstandBestaetigen`), comme le n°404 l'a tranché pour la session morte.
-const HALTEGRUENDE=new Set(["sitzung","kollision","verweigert"]);
+// Les motifs de file qui ne repartent JAMAIS seuls : ils attendent un geste (`ausstandBestaetigen`).
+// 14.10.2026, Wilfrid : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — « sitzung » n'en fait plus partie : la saisie repart seule dès qu'une session est là (sa version lue voyage toujours avec elle : une collision reste retenue).
+const HALTEGRUENDE=new Set(["kollision","verweigert"]);const BEKANNTE_GRUENDE=new Set(["sitzung","kollision","verweigert"]);
 // ============================================================
 //  12.08 · DÉFAUT n°98 — L'APP ENTIÈRE ÉTAIT RETOMBÉE SUR LE localStorage.
 //
@@ -985,7 +985,7 @@ function ausstandMerken(key,json,grund="netz"){
   const konto=kontoAngleichen();
   const o={...ausstandLesen()};
   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
-  o[key]={json,ts:Date.now(),grund:HALTEGRUENDE.has(grund)?grund:"netz"};
+  o[key]={json,ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};
   // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
   if(konto)o[key].konto=konto;
   return ausstandSchreiben(o);

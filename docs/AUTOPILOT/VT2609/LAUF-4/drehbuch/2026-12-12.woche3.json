@@ -278,7 +278,7 @@
    "herkunft": "K7 woche3",
    "modul": "planung",
    "tor": "planungRepository.praesenzSetzen",
-   "torOrt": "src/data/repositories/planung.js:931",
+   "torOrt": "src/data/repositories/planung.js:955",
    "eingabe": {
     "woche": "04.01-10.01.27",
     "kasten": "VT2609-B08 Ludwigshafen",

@@ -15,7 +15,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../i18n.js";
 import { C } from "../styles.js";
 import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstehendeFremdeKonten, aufSchreiben, modus } from "../lib/storage.js";
-import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js";
+import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { haltGrundSatz } from "../lib/kollisionsText.js"; // 14.10.2026 : le bandeau dit POURQUOI une saisie attend (collision, refus) ; la session morte ne retient plus
 // 05.09.2026 · S33 bord (2) — la MÊME leçon que le n°166, un cran plus haut :
 // ce que la session précédente a laissé à moitié ne se rattrape que si
 // quelqu'un le rouvre. La file d'écritures a ce bandeau depuis le n°166 ; la
@@ -34,7 +34,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   const [offen, setOffen] = useState(0);
   // n°404-suite : ce qu'une session morte a refusé attend un OK explicite —
   // le bandeau le compte à part et le dit (K-0169 : la saisie repartait seule).
-  const [wartend, setWartend] = useState(0);
+  const [wartend, setWartend] = useState(0); const [gruende, setGruende] = useState([]);
   // ============================================================
   //  04.09.2026 — S86 · CE QUI EST GARÉ AU COMPTE D'UN AUTRE SE DIT.
   //
@@ -101,7 +101,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     if (modus() !== "team") return undefined;
     const zaehlen = () => {
       setOffen(ausstehendeSchreibungen().length);   // des CLES, jamais des ecrans (n°429)
-      setWartend(ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung).length);
+      const w = ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung); setWartend(w.length); setGruende([...new Set(w.map((x) => x.grund))]);
       // Une lecture ratée ne doit pas faire disparaître le bandeau : on garde
       // ce qu'on a déjà su, plutôt que d'annoncer « rien » par ignorance.
       try { setFremd(ausstehendeFremdeKonten()); } catch { /* file illisible */ }
@@ -227,7 +227,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       for (const x of ausstehendeSchreibungen()) if (x.wartetAufBestaetigung) ausstandBestaetigen(x.key);
       const r = await ausstandSenden();
       setOffen(r.offen);
-      setWartend(ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung).length);
+      const w = ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung); setWartend(w.length); setGruende([...new Set(w.map((x) => x.grund))]);
       // S41 : la personne a RELU et dit oui. Si la session est encore morte,
       // elle doit l'apprendre ici — pas le découvrir à un chiffre qui n'a
       // pas bougé, ni sur l'écran de choix de profil où la session morte
@@ -265,14 +265,14 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       {!online && <span className="off-alt">{tt("Du siehst zuletzt geladene Daten.")}</span>}
       {wartend > 0 &&
         <span className="off-wartend">
-          <b>{wartend} {wartend === 1 ? tt("wartet auf dein OK") : tt("warten auf dein OK")}</b> {tt("(die Sitzung war abgelaufen, als du sie eingegeben hast)")}
+          <b>{wartend} {wartend === 1 ? tt("wartet auf dein OK") : tt("warten auf dein OK")}</b> {gruende.map((g) => haltGrundSatz(g)).join(" ")}
         </span>}
       {/* S41 : le geste a échoué, et il le dit ici — le même mot que le
           module Verwaltung emploie pour le même fait (n°410-suite). La classe
           est celle du voisin : rien de neuf à styler pour dire une vérité. */}
       {nichtGesendet &&
         <span className="off-wartend" role="alert">
-          ⛔ <b>{tt("Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe wartet im Banner auf dein OK.")}</b>
+          ⛔ <b>{tt("Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.")}</b>
         </span>}
       {fremd.map((f) => (
         <span key={f.konto} className="off-fremd">

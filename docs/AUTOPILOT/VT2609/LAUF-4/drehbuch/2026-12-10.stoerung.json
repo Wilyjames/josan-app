@@ -15,7 +15,7 @@
    "herkunft": "K7 stoerung S15",
    "modul": "planung",
    "tor": "planungRepository.writeWeek",
-   "torOrt": "src/data/repositories/planung.js:787",
+   "torOrt": "src/data/repositories/planung.js:122",
    "eingabe": {
     "mitarbeiter": "M10 Tobias Reim",
     "baustelle": "VT2609-B03 Karlsruhe",

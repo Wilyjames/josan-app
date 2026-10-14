@@ -237,16 +237,17 @@ describe("S10-KONF2 ② `schreibungVormerken` : le dépôt qui survit à la page
     expect((await S.sGet("plan:week:KW37", null)).nom).toBe("P-KETTE-MA2-V4");
   });
 
-  it("une entrée RETENUE n'est PAS servie — on reconfirme devant l'état réel (n°404)", async () => {
+  it("14.10.2026 : une saisie refusée par une session morte repart seule — elle EST servie à l'écran, comme un tunnel", async () => {
     welt.lager.set("state:lohnsaetze", JSON.stringify({ satz: 19 }));
     const tot = Object.assign(new Error("JWT expired"), { status: 401 });
     welt.wirf(tot);
     await S.sSet("state:lohnsaetze", { satz: 18 }).catch(() => {});
     welt.heile();
     const [e] = S.ausstehendeSchreibungen();
-    expect(e.wartetAufBestaetigung, "retenue par la session morte").toBe(true);
+    expect(e.grund).toBe("sitzung");
+    expect(e.wartetAufBestaetigung, "plus retenue (14.10)").toBe(false);
     const gelesen = await S.sGet("state:lohnsaetze", null);
-    expect(gelesen && gelesen.satz, "le serveur parle, pas la saisie retenue").toBe(19);
+    expect(gelesen && gelesen.satz, "ce qui attend encore de partir est ce que la personne doit revoir (S10)").toBe(18);
   });
 
   it("n°428 — ce que le serveur a refusé attend un geste, le dépôt ne l'arme pas", async () => {

@@ -382,6 +382,20 @@ const SUPABASE_SPEICHER = {
   //  `SIGNED_OUT`. C'est le déclencheur qui manquait — la règle de ce que
   //  l'écran doit alors dire reste celle du n°338, inchangée.
   async sitzungBeenden() {
+    // 14.10.2026, Wilfrid : « quand on fait un update pendant que quelqu'un
+    // travaille, ça le déconnecte ». Un 401 arrive aussi quand le jeton d'accès
+    // est périmé et que son renouvellement n'a pas encore eu lieu (auth-js
+    // rend alors `session: null`, la requête part en `anon`). Avant de fermer
+    // la session, on la RENOUVELLE une fois : si elle revit, personne n'est
+    // déconnecté, et la file repart seule. Seul un refus définitif (4xx, ou
+    // « refresh token » / « session » dans le motif) ferme la porte comme avant.
+    try {
+      const { data, error } = await supabase.auth.refreshSession();
+      if (!error && data && data.session) { console.info("[auth] Sitzung erneuert — niemand wird abgemeldet"); return false; }
+      const st = error && Number(error.status);
+      if (error && !(st >= 400 && st < 500) && !/refresh token|session/i.test(String(error.message || ""))) {
+        console.warn("[auth] Sitzung konnte nicht erneuert werden (vorübergehend) — nicht beendet", error); return false; }
+    } catch (e) { console.warn("[auth] Erneuern der Sitzung unmöglich — nicht beendet", e); return false; }
     // 03.09.2026, agents (R24 · A10⑧) — plus personne n'est là, et on le dit
     // AVANT le `signOut` : ci-dessus, `_signOut` sort parfois sans émettre
     // `SIGNED_OUT` (session déjà morte). Sans cette ligne, une saisie faite
@@ -391,6 +405,7 @@ const SUPABASE_SPEICHER = {
     catch (e) { console.warn("[auth] Sitzung konnte nicht beendet werden", e); }
     try { window.dispatchEvent(new CustomEvent("josan:sitzung-tot")); }
     catch { /* pas de DOM : rien à annoncer */ }
+    return true;
   },
   // Temps réel : appelle onChange() à chaque modification faite par un autre utilisateur
   // ----------------------------------------------------------

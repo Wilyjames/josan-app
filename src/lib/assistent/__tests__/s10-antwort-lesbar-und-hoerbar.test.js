@@ -219,7 +219,7 @@ describe("S10 · unité — la voix parle, elle ne lit pas l'écran (Wortlaut 32
     expect(fuersOhr("150 SA, 07:00 – 15:00", "de")).toBe("Sakra, 7 Uhr bis 15 Uhr");
     expect(fuersOhr("22:30", "de")).toBe("22 Uhr 30");
     expect(fuersOhr("07:00 – 15:00", "fr")).toBe("7 heures à 15 heures");
-    expect(fuersOhr("300 SAS", "de")).toBe("Sakra Selbstsicherung");
+    expect(fuersOhr("300 SAS", "de")).toBe("Schaltantragsteller");   // 14.10.2026, Wilfrid
   });
   it("le texte parlé porte la tête et les faits, ni source, ni heure en chiffres, ni sigle brut", () => {
     const t = sprechtext(f(), "de");

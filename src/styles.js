@@ -19484,7 +19484,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    qui demande un repere le recoit par un liseré, a gauche ou autour. */
 .maapp :is(.sm-s-zeit,.sm-kopfpunkte,.sm-abs,.sm-stumm,.aktionen-unten,.schirm-kopf,.ze-filter,.hint,.seg2,.ma-an-item.ungelesen,.okrow.warte,.mc-ln,.frei-strip,.autochip,.mc-sakra,.ma-mat-empty,.uk-fakten span,.ma-mat-meta span){background:none}
 .maapp :is(.hint,.sm-stumm,.sm-abs){border:0;border-left:2px solid var(--linie-stark);border-radius:0;padding-left:var(--sp-3)}
-.maapp :is(.ma-an-item.ungelesen,.mc-sakra){border-left:2px solid var(--akzent)}
+.maapp :is(.ma-an-item.ungelesen,.mc-sakra){border-left:2px solid var(--akzent)}.maapp .mc-sakra.self{color:var(--tinte)} /* 14.10.2026 : « Du bist Sakra » stand weiss auf weiss */
 .maapp .okrow.warte{border:0;border-left:2px solid var(--st-warn);border-radius:0;padding-left:var(--sp-3)}
 .maapp .sm-s-zeit{border:1px solid var(--linie);color:var(--tinte)}
 .maapp :is(.seg2,.autochip,.frei-strip){border:1px solid var(--linie)}

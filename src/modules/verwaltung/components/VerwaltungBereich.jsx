@@ -974,7 +974,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
   // ②bis) ; ici on la lit.
   const AUSSTAND_KEYS = [VERWALTUNG_KEY, PERSONALAKTE_KEY];
   const stempelNehmen = () => ausstandStempel(ausstehendeSchreibungen(), AUSSTAND_KEYS);
-  const NICHT_GESENDET = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe wartet im Banner auf dein OK.";
+  const NICHT_GESENDET = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus."; // 14.10.2026 : plus d'OK à donner
   /** La phrase à montrer si CE geste a été retenu, sinon "". La session morte
    *  garde SA phrase — elle seule nomme le bandeau où « Prüfen & senden »
    *  attend (S41) ; les deux autres motifs prennent la leur, déjà écrite et

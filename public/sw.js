@@ -127,11 +127,18 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
   seitLetztemSchnitt = 0;
   await self.clients.claim();
 
+  // 14.10.2026, Wilfrid : « quand on fait un update pendant que quelqu'un
+  // travaille, ça le déconnecte ». `client.navigate` rechargeait CHAQUE fenêtre
+  // à l'instant même, saisie en cours ou pas, renouvellement de jeton en vol ou
+  // pas. Le worker ne recharge plus rien : il ANNONCE la nouvelle version, et
+  // la page se recharge elle-même dès que la saisie est finie (main.jsx,
+  // `nachDerEingabe`). Une fenêtre d'un ancien build qui ne connaît pas ce
+  // message se recharge au prochain chunk manquant (lib/neuladung.js).
   if (istUpdate) {
     const fenster = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    await Promise.all(fenster.map(async (client) => {
-      try { await client.navigate(client.url); } catch { /* fenêtre déjà fermée */ }
-    }));
+    for (const client of fenster) {
+      try { client.postMessage({ typ: "neue-version", build: BUILD }); } catch { /* fenêtre déjà fermée */ }
+    }
   }
 })()));
 

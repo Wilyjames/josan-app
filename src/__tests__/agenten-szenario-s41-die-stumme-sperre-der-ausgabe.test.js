@@ -217,7 +217,7 @@ describe("S41 BANDEAU — « Prüfen & senden » ne repart plus en silence", () 
   });
 
   it("⑨ le mot est CELUI DU VOISIN — un fait, un seul mot dans la maison", () => {
-    const MOT = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe wartet im Banner auf dein OK.";
+    const MOT = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.";   // 14.10.2026 : la saisie repart seule après la connexion
     expect(VERW, "le n°410-suite l'avait déjà tranché pour ce fait").toContain(MOT);
     expect(LEISTE).toContain('tt("' + MOT + '")');
     expect(LEISTE, "et il s'affiche, sous la condition du geste raté")
