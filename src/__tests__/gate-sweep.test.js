@@ -60,8 +60,9 @@
 //  ce banc.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, existsSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
+import { tmpdir } from "node:os";
 import { repositoriesVon, nacktAlle } from "../../scripts/v10/gardes/g8-bildschirm-je-tuer.mjs";
 import {
   SRC, KONTROLLEN, GRUENDE, RUECKWEG_WORT, KRITERIEN, balayen, zaehle,
@@ -70,6 +71,7 @@ import {
 import {
   beweiseLaden, spaltenFuerTore, gruenMitBeweis, SPALTEN_GATE, SEITEN, STAENDE, OFFEN, PASS, FAIL, BLOCKED, herkunftVon,
   LAUF4_DIR, BEWEIS_ORDNER, DATEI_MUSTER,
+  beweisTraegtSeinGeste, beweisZeilen, beweisZeilenLesungen, beweisZeilenCacheLeeren, idDerZeile,
 } from "../../scripts/v10/lauf4/register-spalten.mjs";
 
 const ZIEL = join(SRC, "diagnose", "gate-sweep.json");
@@ -326,11 +328,6 @@ describe("GATE SWEEP · ce que la maison montre", () => {
 // ------------------------------------------------------------
 //  ④ WORTLAUT 541 — LES COLONNES BANC ET ÉCRAN, À CÔTÉ DU CODE.
 // ------------------------------------------------------------
-/** L'id du geste que porte une ligne de preuve, ou null si la ligne n'en porte pas. */
-function idDerZeile(zeile) {
-  try { return JSON.parse(zeile).id; } catch { return null; }
-}
-
 describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", () => {
   it("chaque contrôle de chaque porte porte ses trois colonnes, chacune dans un état connu", () => {
     const mauvais = [];
@@ -366,12 +363,39 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
       if (c.stand !== PASS) continue;
       if (!gruenMitBeweis(c)) { faux.push(`${t.porte} · ${k} · ${s} : vert sans preuve`); continue; }
       expect(c.beweis.datei, "le fichier de preuve porte le nom de son côté").toMatch(DATEI_MUSTER[s]);
-      const zeilen = readFileSync(join(LAUF4_DIR, c.beweis.datei), "utf8").split("\n");
-      const zeile = zeilen[c.beweis.zeile - 1] || "";
-      const id = idDerZeile(zeile);
-      if (id !== c.beweis.geste) faux.push(`${t.porte} · ${k} · ${s} : ${c.beweis.datei}:${c.beweis.zeile} ne porte pas ${c.beweis.geste}`);
+      // La MÊME vérification, sur le même octet du même fichier ; chaque
+      // fichier n'est lu qu'une fois (register-spalten.mjs, bloc du 13.10).
+      if (!beweisTraegtSeinGeste(c.beweis)) faux.push(`${t.porte} · ${k} · ${s} : ${c.beweis.datei}:${c.beweis.zeile} ne porte pas ${c.beweis.geste}`);
     }
     expect(faux, faux.slice(0, 10).join(" | ")).toEqual([]);
+  });
+
+  it("GARDE — vérifier un vert ne RELIT pas son fichier : le coût suit les fichiers, pas les cellules", () => {
+    // 13.10.2026, K12 — LE DÉFAUT QUE CE GARDE EMPÊCHE DE ROUVRIR. L'essai
+    // ci-dessus relisait le fichier de preuve ENTIER à chaque cellule PASS :
+    // 2 099 cellules pour 21 fichiers, 2,18 Go lus, 11 386 ms, à 8,6 s d'un
+    // plafond qui NE MONTE PAS. Le coût grandissait avec chaque jour joué du
+    // LAUF 4, donc le banc serait tombé de lui-même, et un timeout n'est pas
+    // un vert. La primitive lit chaque fichier une fois ; ce garde le MESURE,
+    // parce qu'une famille close sans garde se rouvre en silence.
+    const dateien = BEWEISE.banc.dateien;
+    expect(dateien.length, "aucun fichier de preuve au banc : ce garde ne mesurerait rien").toBeGreaterThan(0);
+    beweisZeilenCacheLeeren();
+    const demandes = 400;
+    for (let i = 0; i < demandes; i += 1) beweisZeilen(dateien[i % dateien.length]);
+    const attendu = Math.min(demandes, dateien.length);
+    expect(beweisZeilenLesungen(), `${demandes} demandes sur ${attendu} fichiers : le fichier est relu à chaque demande`).toBe(attendu);
+
+    // ET LE CACHE NE SERT JAMAIS UNE MESURE PÉRIMÉE : un fichier qui change
+    // en cours de course est relu. Sans cette moitié, l'économie ci-dessus
+    // deviendrait un mensonge dès qu'un lot écrit une preuve pendant la course.
+    const bac = mkdtempSync(join(tmpdir(), "k12-preuve-"));
+    const nom = "BEWEIS-BANC-2026-11-26.jsonl";
+    writeFileSync(join(bac, nom), JSON.stringify({ id: "avant" }) + "\n");
+    expect(idDerZeile(beweisZeilen(nom, { dir: bac })[0])).toBe("avant");
+    writeFileSync(join(bac, nom), JSON.stringify({ id: "apres" }) + "\n");
+    expect(idDerZeile(beweisZeilen(nom, { dir: bac })[0]), "le cache sert une mesure périmée").toBe("apres");
+    rmSync(bac, { recursive: true, force: true });
   });
 
   it("une absence d'appelant n'est jamais conclue d'un NOM : l'alias d'import est cherché", () => {
