@@ -30411,6 +30411,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3135",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
+    "name": "LAUF 4 Essai-Typ A",
     "grund": "LAUF 4, essai : purge du type de test",
     "akteur": "Petra Sommer",
     "drole": "verwaltung",
@@ -30484,6 +30485,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3130",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
+    "name": "LAUF 4 Essai-Typ A",
     "grund": "LAUF 4, essai : type remis au registre",
     "akteur": "Petra Sommer",
     "drole": "verwaltung",

@@ -56441,6 +56441,8 @@
    "torOrt": "src/modules/verwaltung/repository.js:3174",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
+    "typName": "Aufenthaltstitel und Arbeitserlaubnis",
+    "mitarbeiterId": "m15",
     "grund": "LAUF 4, essai : purge Art. 17 DSGVO sur demande de l'intéressé",
     "akteur": "Petra Sommer",
     "drole": "verwaltung"
@@ -56600,6 +56602,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3135",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
+    "name": "LAUF 4 Essai-Typ A",
     "grund": "",
     "akteur": "Petra Sommer",
     "drole": "verwaltung",
@@ -56676,6 +56679,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3135",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
+    "name": "LAUF 4 Essai-Typ A",
     "grund": "LAUF 4, essai : purge du type de test",
     "akteur": "Petra Sommer",
     "drole": "verwaltung",
@@ -56836,6 +56840,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3135",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
+    "name": "LAUF 4 Essai-Typ A",
     "grund": "LAUF 4, essai : purge du type de test",
     "akteur": "Qualitätsmanagement",
     "drole": "qm",
@@ -57012,6 +57017,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3130",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
+    "name": "LAUF 4 Essai-Typ A",
     "grund": "",
     "akteur": "Petra Sommer",
     "drole": "verwaltung"
@@ -57081,6 +57087,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3130",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
+    "name": "LAUF 4 Essai-Typ A",
     "grund": "LAUF 4, essai : type remis au registre",
     "akteur": "Petra Sommer",
     "drole": "verwaltung",
@@ -57244,6 +57251,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3130",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
+    "name": "LAUF 4 Essai-Typ A",
     "grund": "LAUF 4, essai : type remis au registre",
     "akteur": "Qualitätsmanagement",
     "drole": "qm",
@@ -57420,6 +57428,8 @@
    "torOrt": "src/modules/verwaltung/repository.js:3176",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
+    "typName": "Aufenthaltstitel und Arbeitserlaubnis",
+    "mitarbeiterId": "m15",
     "grund": "",
     "akteur": "Petra Sommer",
     "drole": "verwaltung"
@@ -57489,6 +57499,8 @@
    "torOrt": "src/modules/verwaltung/repository.js:3176",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
+    "typName": "Aufenthaltstitel und Arbeitserlaubnis",
+    "mitarbeiterId": "m15",
     "grund": "LAUF 4, essai : pièce remise au dossier",
     "akteur": "Petra Sommer",
     "drole": "verwaltung",
@@ -57652,6 +57664,8 @@
    "torOrt": "src/modules/verwaltung/repository.js:3176",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
+    "typName": "Aufenthaltstitel und Arbeitserlaubnis",
+    "mitarbeiterId": "m15",
     "grund": "LAUF 4, essai : pièce remise au dossier",
     "akteur": "Qualitätsmanagement",
     "drole": "qm",
