@@ -264,9 +264,15 @@ describe("LAUF 4 · le retrait par citation, et la sortie d'un « sans écran »
   });
 
   it("⑯ une marque de retrait posée trop tôt est une dérive nommée, jamais une faute", () => {
-    const r = seul("objekt", { proposition: "ohne-schirm", motif: "x".repeat(90), retire: { par: "K4", tete: "7ae787d45" } });
+    // PAS `objekt` : son retrait réel par K4 (7ae787d45) a depuis fait tomber
+    //  son compte à 30 réel contre 7 sans écran — forcer « sans écran » dessus
+    //  rougirait maintenant À JUSTE TITRE (schirmLage, reel > sans), et ce
+    //  serait une faute MÉRITÉE, pas le cas que ce test veut montrer. Le nom
+    //  choisi ici est entièrement « sans écran » dans le Drehbuch courant
+    //  (zéro citation sur un écran réel), donc immunisé à ce chevauchement.
+    const r = seul("verwaltung-radare-dokumente", { proposition: "ohne-schirm", motif: "x".repeat(90), retire: { par: "K4", tete: "7ae787d45" } });
     expect(r.fehler, r.fehler.join(" | ")).toEqual([]);
-    expect(r.abweichungen.join(" ")).toContain("objekt");
+    expect(r.abweichungen.join(" ")).toContain("verwaltung-radare-dokumente");
     expect(r.abweichungen.join(" ")).toContain("encore cité");
   });
 
