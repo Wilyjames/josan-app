@@ -2183,11 +2183,33 @@ async function listeDerTor(tor) {
   return null;
 }
 
+// ------------------------------------------------------------
+//  QUATRE OCTETS QUI RENDAIENT DEUX FILTRES MUETS (15.10.2026)
+// ------------------------------------------------------------
+//  Trouvé par la SECONDE fenêtre K2, reproduit ici avant d'être cru. Les deux
+//  motifs ci-dessous ne portaient pas `\b` (la limite de mot) mais l'OCTET
+//  0x08, un vrai RECUL — `cat -v` l'affiche `^H`. À l'exécution, le motif
+//  contre « <id de la Belegung de M10 dans vt2609-uk-01> » rend **false**,
+//  là où une vraie limite de mot rend **true**. Aucun des 86 fichiers du
+//  Drehbuch ne porte d'octet 0x08 : rien ne pouvait jamais correspondre.
+//
+//  CE N'EST PAS UNE FAUTE DES DEUX FENÊTRES : les deux octets sont identiques
+//  sur `origin/v2-socle` (train 74) et sur `4f70dd84c`. Ils viennent du socle.
+//
+//  CE QU'ILS COÛTAIENT, mesuré sur les gestes que le banc JOUE : sur 904
+//  valeurs en phrase dans un champ d'identifiant, **859 étaient choisies À
+//  L'AVEUGLE** — `hinweise` rendait un objet vide, donc `satzWaehlen` tombait
+//  sur `pool = liste` et prenait LE DERNIER ENREGISTREMENT. Seuls le montant
+//  en € et le nom entre guillemets mordaient encore. **Le filtre par homme,
+//  le seul que `passt` utilisait, n'a donc jamais fonctionné.**
+//  Les quatre octets rendus en récupèrent **352** ; **507** restent aveugles
+//  pour une autre cause (la phrase ne nomme ni homme, ni chantier, ni montant,
+//  ni nom entre guillemets), et celle-là ne se corrige pas par un octet.
 /** Ce que la phrase nomme : un homme, un chantier, un montant, un nom. */
 function hinweise(phrase) {
   const h = {};
-  const m = phrase.match(/M(\d\d)/i); if (m) h.maId = `m${m[1]}`;
-  const b = phrase.match(/B(\d\d)/); if (b) h.baustelle = `B${b[1]}`;
+  const m = phrase.match(/\bM(\d\d)\b/i); if (m) h.maId = `m${m[1]}`;
+  const b = phrase.match(/\bB(\d\d)\b/); if (b) h.baustelle = `B${b[1]}`;
   const g = phrase.match(/(\d[\d.,]*)\s*€/); if (g) h.betrag = Number(g[1].replace(/\./g, "").replace(",", "."));
   const n = phrase.match(/[«"]([^»"]{3,40})[»"]/); if (n) h.name = n[1];
   return h;

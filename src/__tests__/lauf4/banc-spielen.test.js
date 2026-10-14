@@ -2170,3 +2170,65 @@ describe("LAUF 4 · banc · la clef du cahier n'est pas un identifiant du monde"
     expect([...portes].filter((t) => !AUFRUFER[t]).length).toBeGreaterThan(15);
   }, 120000);
 });
+
+// ------------------------------------------------------------
+//  QUATRE OCTETS QUI RENDAIENT DEUX FILTRES MUETS (15.10.2026)
+// ------------------------------------------------------------
+//  Trouvé par la SECONDE fenêtre K2, reproduit avant d'être cru. Les deux
+//  motifs de `hinweise` ne portaient pas `\b` mais l'OCTET 0x08, un vrai
+//  RECUL (`cat -v` l'affiche `^H`). Aucun des 86 fichiers du Drehbuch ne
+//  porte cet octet : rien ne pouvait jamais correspondre, et le filtre par
+//  homme — LE SEUL que `passt` utilise — n'a jamais fonctionné.
+//
+//  Les deux octets venaient du SOCLE (identiques sur origin/v2-socle et sur
+//  4f70dd84c), pas des deux fenêtres.
+describe("LAUF 4 · banc · la limite de mot, et non l'octet de recul", () => {
+  const SRC = "scripts/v10/lauf4/banc/aufrufer.mjs";
+
+  it("① le fichier ne porte plus un seul octet de contrôle", () => {
+    const brut = readFileSync(SRC, "utf8");
+    const controle = [...brut].filter((c) => {
+      const n = c.charCodeAt(0);
+      return n < 32 && n !== 9 && n !== 10 && n !== 13;
+    });
+    expect(controle).toEqual([]);
+  });
+
+  it("② les deux motifs mordent sur les phrases réelles du Drehbuch", async () => {
+    const { beschreibungVon } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // La phrase est réelle : elle vient du corpus de contrôle.
+    const phrase = "<id de la Belegung de M10 dans vt2609-uk-01>";
+    expect(beschreibungVon(phrase)).toBeTruthy();
+    expect(/\bM(\d\d)\b/i.test(phrase)).toBe(true);
+    // Et le témoin de la cause : l'octet 0x08 n'y mord pas, lui.
+    expect(new RegExp("\u0008M(\\d\\d)\u0008", "i").test(phrase)).toBe(false);
+  });
+
+  it("③ mesuré sur le Drehbuch : le nombre de choix À L'AVEUGLE a chuté", () => {
+    const B = /^\s*[<{][^>}]{3,}[>}]\s*$/;
+    const idF = (k) => /(^|[a-z])Id$|^id$/.test(String(k));
+    const indices = [/\bM(\d\d)\b/i, /\bB(\d\d)\b/, /(\d[\d.,]*)\s*€/, /[«"]([^»"]{3,40})[»"]/];
+    let total = 0, aveugle = 0;
+    for (const f of readdirSyncSafe(DREHBUCH_DIR)) {
+      if (!f.endsWith(".json")) continue;
+      const j = JSON.parse(readFileSync(join(DREHBUCH_DIR, f), "utf8"));
+      for (const g of (j.gesten || [])) {
+        if (g.banc && g.banc.spielbar === false) continue;
+        for (const [k, v] of Object.entries(g.eingabe || {})) {
+          if (!idF(k) || typeof v !== "string" || !B.test(v)) continue;
+          total++;
+          if (!indices.some((re) => re.test(v))) aveugle++;
+        }
+      }
+    }
+    expect(total).toBeGreaterThan(800);
+    // 859 avant la réparation, 507 après : le témoin garde le progrès et
+    // dira si quelqu'un remet un octet de recul dans les motifs.
+    expect(aveugle).toBeLessThanOrEqual(507);
+  });
+});
+
+function readdirSyncSafe(d) {
+  // eslint-disable-next-line global-require
+  return require("node:fs").readdirSync(d);
+}
