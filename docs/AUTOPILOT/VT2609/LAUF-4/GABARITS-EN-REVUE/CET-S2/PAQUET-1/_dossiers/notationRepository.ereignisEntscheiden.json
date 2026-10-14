@@ -1,0 +1,130 @@
+{
+ "tor": "notationRepository.ereignisEntscheiden",
+ "herkunft": "src/diagnose/gate-sweep.json#notationRepository.ereignisEntscheiden (src/modules/notation/repository.js:1006)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "entscheidung": 6,
+  "begruendung": 6,
+  "wer": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: notation",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: notation",
+  "gf: notation"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|einsatzleiter|passage|notationRepository.ereignisEntscheiden#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "id": "{id de la proposition rendue par puenktlichkeitBuchen}",
+   "entscheidung": "angenommen",
+   "begruendung": "Check-in à 06:12 pour une Schicht de 06:00 : douze minutes de retard constatées",
+   "wer": "einsatzleiter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:notation"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : la décision humaine sur une proposition de point de ponctualité (angenommen pose le point, abgelehnt le garde sans point) (notationRepository.ereignisEntscheiden), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|einsatzleiter|ohne-g0|notationRepository.ereignisEntscheiden#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "entscheidung",
+    "begruendung",
+    "wer"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|passage|notationRepository.ereignisEntscheiden#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entscheidung",
+    "begruendung",
+    "wer",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|statistiker|falscher-akteur|notationRepository.ereignisEntscheiden#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "entscheidung",
+    "begruendung",
+    "wer",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|notationRepository.ereignisEntscheiden#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entscheidung",
+    "begruendung",
+    "wer",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.ereignisEntscheiden#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "entscheidung",
+    "begruendung",
+    "wer",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|notationRepository.ereignisEntscheiden#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entscheidung",
+    "begruendung",
+    "wer",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

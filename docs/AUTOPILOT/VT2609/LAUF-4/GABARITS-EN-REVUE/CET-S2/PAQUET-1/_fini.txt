@@ -42,3 +42,20 @@ le dossier FAKTEN du soir (_outils/dossier.mjs) j'ai trouvé l'obstacle encore d
 Chaque porte porte sa cause, sa note (fichier:ligne) et sa recette conditionnelle dans _registre.txt,
 pour que CET tranche si j'ai mal lu quelque chose ou si son instrument de ce soir mesure autre chose
 que ce que je crois.
+
+ADDENDUM (15.10.2026, après lecture de TABLEAU/CET.md tête be0c21bbd, relayée par la coordination) :
+mon paquet a été reformé par CET (modules changés, 90 → 114 NON ATTRIBUÉES, 16 → 11 candidates). Trois
+candidates genuinement NOUVELLES pour moi traitées : notationRepository.bewertungLoeschen (cause ii,
+mitarbeiterId absent — et une erreur de la recette du registre corrigée au passage : l'attribut réel
+est data-notation-key, pas data-id), notationRepository.ereignisEntscheiden (cause ii+iv, aucun data-id
+réel sur .st-schuld, autre erreur du registre corrigée), sonstigeAntraegeRepository.checkinBuchen
+(cause iv, data-ref toujours pas posé). Les autres candidates listées par CET ce soir étaient déjà dans
+mon registre d'hier soir (mêmes conclusions). CET a aussi retiré LA CLASSE « LEVÉE » entière (22 → 0,
+pour les trois paquets) après avoir trouvé elle-même l'exacte faille que j'avais documentée sur
+`fahrgemeinschaftenRepository.empfangZurueckziehen` (la recette du registre vise ${eingabe.datum}, que
+l'eingabe ne porte pas) et sur `koordinationRepository.entscheidungZuruecknehmen`
+(eingabe.dossierId absent, seul faktId présent) : DEUX CONFIRMATIONS INDÉPENDANTES de mon désaccord
+d'hier soir. CE QUI RESTE À VÉRIFIER PAR CET AVANT DE REPRODUIRE CE TRAVAIL : mes 3 gabarits déjà
+écrits pour la famille fahrgemeinschaftenRepository n'utilisent PAS eingabe.datum (contrairement à la
+recette que CET a jugée ce soir) — ils restent mesurés à 0 régression, détail dans _registre.txt sous
+chacune des trois portes.

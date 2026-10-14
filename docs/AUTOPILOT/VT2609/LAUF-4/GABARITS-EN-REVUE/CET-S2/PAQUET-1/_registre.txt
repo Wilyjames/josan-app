@@ -1,12 +1,15 @@
 {
   "fahrgemeinschaftenRepository.empfangZurueckziehen": {
-    "etat": "ecrit"
+    "etat": "ecrit",
+    "note": "RENVOI (15.10 01:10, lecture de TABLEAU/CET.md be0c21bbd) : CET classe cette porte « non attribuée : recette à refaire » en jugeant l'ANCIENNE recette du registre (celle qui cite ${eingabe.datum}, absent de l'eingabe). Mon gabarit n'interpole PAS eingabe.datum — il clique la première carte MEINE FAHRGEMEINSCHAFT qui offre le bon bouton (anmerkung ci-dessus) — et reste mesuré à 0 régression (_outils/regress.mjs). À vérifier sur l4c-cets2 avant de rouvrir le motif « recette à refaire » pour cette porte."
   },
   "fahrgemeinschaftenRepository.mitfahrtAbsagen": {
-    "etat": "ecrit"
+    "etat": "ecrit",
+    "note": "RENVOI (15.10 01:10, lecture de TABLEAU/CET.md be0c21bbd) : CET classe cette porte « non attribuée : recette à refaire » en jugeant l'ANCIENNE recette du registre (celle qui cite ${eingabe.datum}, absent de l'eingabe). Mon gabarit n'interpole PAS eingabe.datum — il clique la première carte MEINE FAHRGEMEINSCHAFT qui offre le bon bouton (anmerkung ci-dessus) — et reste mesuré à 0 régression (_outils/regress.mjs). À vérifier sur l4c-cets2 avant de rouvrir le motif « recette à refaire » pour cette porte."
   },
   "fahrgemeinschaftenRepository.empfangBestaetigen": {
-    "etat": "ecrit"
+    "etat": "ecrit",
+    "note": "RENVOI (15.10 01:10, lecture de TABLEAU/CET.md be0c21bbd) : CET classe cette porte « non attribuée : recette à refaire » en jugeant l'ANCIENNE recette du registre (celle qui cite ${eingabe.datum}, absent de l'eingabe). Mon gabarit n'interpole PAS eingabe.datum — il clique la première carte MEINE FAHRGEMEINSCHAFT qui offre le bon bouton (anmerkung ci-dessus) — et reste mesuré à 0 régression (_outils/regress.mjs). À vérifier sur l4c-cets2 avant de rouvrir le motif « recette à refaire » pour cette porte."
   },
   "koordinationRepository.todoSpeichern": {
     "etat": "ecrit",
@@ -131,5 +134,23 @@
     "cause": "ii",
     "note": "Ouvert PORTES-SANS-GABARIT.md:593, qui documente un ESSAI DÉJÀ MESURÉ PAR CET le 14.10 (`:has-text(\"${eingabe.titel}\")`, jouables 3920→3920, +0, fehlendeWerte retient les 6 gestes) : eingabe={id,anlage{name,type,...},akteur,rolle,basis} ne porte toujours pas titel, vérifié ce soir à l'identique. anlage.name/anlage.type sont réels mais ne servent à rien sans pouvoir d'abord ouvrir le bon Bericht (TeamleiterBereich.jsx:307, GfCockpit.jsx:909, rangées key={b.id} jamais rendu). Question ④ de CET (dateiId fabriqué par l'écran vs eingabe.anlage.dateiId) reste ouverte, hors de mon rôle.",
     "recette": "geh koord ; klick .koo-liste .kf-item:has(b.kf-item-t:has-text(\"${eingabe.titel}\")) nav ; klick bericht-leser-anlage-waehlen ; lade #blr-datei $eingabe.anlage.name ; klick bericht-leser-anlage-senden — dès que K4 ajoute eingabe.titel OU que l'app pose data-id={b.id} (même levier que berichtAnlageEntfernen)"
+  },
+  "notationRepository.bewertungLoeschen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "Ouvert PORTES-SANS-GABARIT.md:487, et CORRIGÉ une erreur du registre au passage : l'attribut réel est data-notation-key={e.id} (StellungnahmeBereich.jsx:452), PAS data-id comme la recette le citait. Mais ça ne débloque rien : eingabe={bewertungId,grund,akteur,drole,basis} ne porte toujours pas mitarbeiterId, et NotenPosten (:436-485) n'affiche ses lignes qu'après avoir ouvert « Bearbeiten » SUR LA BONNE CARTE D'HOMME — sans mitarbeiterId, impossible de savoir laquelle ouvrir.",
+    "recette": "geh notation ; klick .st-liste > .kf-item[data-ma=\"${eingabe.mitarbeiterId}\"] .noten-posten button.linkbtn:has-text(\"Bearbeiten\") nav ; fuelle .noten-posten-z[data-notation-key=\"${eingabe.bewertungId}\"] input.inp.sm.w-kurz $eingabe.grund ; klick .noten-posten-z[data-notation-key=\"${eingabe.bewertungId}\"] button.btn-ghost.sm:has-text(\"Zurücknehmen\") ; bestaetige — dès que K4 ajoute eingabe.mitarbeiterId"
+  },
+  "notationRepository.ereignisEntscheiden": {
+    "etat": "non",
+    "cause": "ii+iv",
+    "note": "Ouvert PORTES-SANS-GABARIT.md:489, et CORRIGÉ une erreur du registre : VorschlagZeile (StellungnahmeBereich.jsx:542-568) ne porte AUCUN data-id sur .st-schuld — vérifié ligne par ligne, seuls 👤{name}, la source, le delta et la baustelle sont rendus. [data-id=\"${eingabe.id}\"] de la recette citée ne correspond à rien dans le DOM. Double obstacle : l'app ne pose pas l'id (iv) ET eingabe={id,entscheidung,begruendung,wer,basis} ne porte pas le nom visible (ii).",
+    "recette": "geh notation ; fuelle .sec:has(.sec-t:has-text(\"Notenpunkt vorgeschlagen\")) .st-schuld:has(b:has-text(\"${eingabe.name}\")) .st-schuld-akt input.inp.sm.w-kurz $eingabe.begruendung ; klick .sec:has(.sec-t:has-text(\"Notenpunkt vorgeschlagen\")) .st-schuld:has(b:has-text(\"${eingabe.name}\")) [data-anker=\"notation.notation.ereignis-entscheiden\"][data-wert=\"${eingabe.entscheidung}\"] — dès que K4 ajoute eingabe.name (data-wert déjà posé par l'app : angenommen/abgelehnt)"
+  },
+  "sonstigeAntraegeRepository.checkinBuchen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "Ouvert PORTES-SANS-GABARIT.md:508, vérifié ce soir : MaSonstigeAntraege.jsx:50-67 toujours sans data-ref sur <div key={s.ref} className=\"kf-item\"> (seul React key, jamais DOM). eingabe={zuweisungRef,mitarbeiterId,startIso,baustelle} porte baustelle (réel) mais la carte affiche {DAYS[s.tag]} · {s.baustelle} — plusieurs jours de la même semaine partagent souvent la même baustelle (une Baustelle dure toute la semaine) : baustelle seul ne distingue pas le bon jour, et startIso ne se transforme pas en jour de semaine par le DSL.",
+    "recette": "geh ma/antr ; klick .kf-entry.antr-checkin nav ; klick .kf-item[data-ref=\"${eingabe.zuweisungRef}\"] button.checkin-btn — dès que l'app pose data-ref={s.ref} sur le div (MaSonstigeAntraege.jsx:56)"
   }
 }
