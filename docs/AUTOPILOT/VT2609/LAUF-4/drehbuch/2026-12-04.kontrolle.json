@@ -25004,6 +25004,7 @@
    "torOrt": "src/modules/anschlaege/repository.js:252",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
+    "titel": "LAUF 4, essai M2 : Weihnachtsfeier am 11.12.",
     "grund": "LAUF 4, essai M2 : Aushang abgelaufen",
     "von": "Ruben Alt",
     "vonRolle": "projektmanager"
@@ -29061,6 +29062,8 @@
    "torOrt": "src/modules/projekte/repository.js:265",
    "eingabe": {
     "id": "<id du projet VT2609-B08 LAUF 4 Essai>",
+    "titel": "VT2609-B08 LAUF 4 Essai",
+    "pnr": "VT2609-B08",
     "akteur": "Ruben Alt",
     "grund": "LAUF 4, essai : projet d'essai supprimé"
    },
@@ -30410,6 +30413,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3135",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
+    "name": "LAUF 4 Essai-Typ A",
     "grund": "LAUF 4, essai : purge du type de test",
     "akteur": "Petra Sommer",
     "drole": "verwaltung",
@@ -30483,6 +30487,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3130",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
+    "name": "LAUF 4 Essai-Typ A",
     "grund": "LAUF 4, essai : type remis au registre",
     "akteur": "Petra Sommer",
     "drole": "verwaltung",
