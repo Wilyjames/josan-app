@@ -5478,11 +5478,11 @@
         "schirm": "lohnauto",
         "schritte": [
           {
-            "klick": ".lohn-bar .seg2 button:nth-of-type(5)",
+            "klick": ".lohn-bar .seg2 button:has-text(\"Abzüge\")",
             "nav": true
           },
           {
-            "klick": "tr:has-text(\"Jonas Weber\"):has-text(\"300,00 €\") button.btn-prim.sm"
+            "klick": "tr:has-text(\"Jonas Weber\"):has-text(\"300,00 €\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")"
           },
           {
             "bestaetige": true
@@ -5562,11 +5562,11 @@
         "schirm": "lohnauto",
         "schritte": [
           {
-            "klick": ".lohn-bar .seg2 button:nth-of-type(5)",
+            "klick": ".lohn-bar .seg2 button:has-text(\"Abzüge\")",
             "nav": true
           },
           {
-            "klick": "tr:has-text(\"Oliver Grant\"):has-text(\"200,00 €\") button.btn-prim.sm"
+            "klick": "tr:has-text(\"Oliver Grant\"):has-text(\"200,00 €\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")"
           },
           {
             "bestaetige": true
@@ -5728,11 +5728,11 @@
         "schirm": "lohnauto",
         "schritte": [
           {
-            "klick": ".lohn-bar .seg2 button:nth-of-type(5)",
+            "klick": ".lohn-bar .seg2 button:has-text(\"Abzüge\")",
             "nav": true
           },
           {
-            "klick": "tr:has-text(\"Kamil Nowak\"):has-text(\"250,00 €\") button.btn-prim.sm"
+            "klick": "tr:has-text(\"Kamil Nowak\"):has-text(\"250,00 €\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")"
           },
           {
             "bestaetige": true
@@ -5812,11 +5812,11 @@
         "schirm": "lohnauto",
         "schritte": [
           {
-            "klick": ".lohn-bar .seg2 button:nth-of-type(5)",
+            "klick": ".lohn-bar .seg2 button:has-text(\"Abzüge\")",
             "nav": true
           },
           {
-            "klick": "tr:has-text(\"Ioana Dumitru\"):has-text(\"150,00 €\") button.btn-prim.sm"
+            "klick": "tr:has-text(\"Ioana Dumitru\"):has-text(\"150,00 €\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")"
           },
           {
             "bestaetige": true
@@ -5896,11 +5896,11 @@
         "schirm": "lohnauto",
         "schritte": [
           {
-            "klick": ".lohn-bar .seg2 button:nth-of-type(5)",
+            "klick": ".lohn-bar .seg2 button:has-text(\"Abzüge\")",
             "nav": true
           },
           {
-            "klick": "tr:has-text(\"Stefan Huber\"):has-text(\"400,00 €\") button.btn-prim.sm"
+            "klick": "tr:has-text(\"Stefan Huber\"):has-text(\"400,00 €\") button.btn-prim.sm:has-text(\"am 15. abgezogen\")"
           },
           {
             "bestaetige": true
