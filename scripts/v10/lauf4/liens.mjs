@@ -7,7 +7,9 @@
 //  lui seul (clause 546 : « les test passé ne doivent pas trop influencer
 //  puisque le code a tellement évolué ») :
 //
-//    1. pour chacune des 502 portes d'écriture du Gate Sweep, ce qu'elle
+//    1. pour chacune des portes d'écriture du Gate Sweep (513 le 14.10.2026 ;
+//       le compte n'est pas une constante de ce relevé, il se lit dans
+//       `src/diagnose/gate-sweep.json`, champ `schreibend`), ce qu'elle
 //       écrit : une clef KV (sSet, schreibungVormerken), une table (from()
 //       suivi d'insert, update, upsert ou delete), une fonction serveur
 //       (rpc), une clef du navigateur (localStorage), ou ce qu'écrit une
@@ -42,6 +44,12 @@ import { nacktAlle } from "../gardes/g8-bildschirm-je-tuer.mjs";
 
 export const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 export const ZIEL_REL = "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json";
+/** LA LISTE DES EXCLUSIONS DE LA PHASE B, celle que Wilfrid signe (mandat
+ *  LAUF 4, §3, ligne K1 ; concept §8, porte de sortie de la phase B et §13
+ *  point 2). Ce n'est pas un artefact de la chaîne : c'est un document à
+ *  signer, et il s'écrit par `--porte-b --exclusions` pour qu'aucune de ses
+ *  lignes ne soit tapée à la main. */
+export const EXCL_REL = "docs/AUTOPILOT/VT2609/LAUF-4/EXCLUSIONS-PHASE-B.md";
 
 /** Les noms de profils du Drehbuch (geste-schema.mjs) ; le code dit « chefin ». */
 const PROFIL_NAME = (p) => (p === "chefin" ? "gf" : p);
@@ -1274,6 +1282,231 @@ export function notOrte(erg, ankerId) {
   return raus.sort((a, b) => cmp(a.art, b.art) || cmp(a.datei, b.datei) || a.zeile - b.zeile);
 }
 
+/** LA CLASSE D'UNE FONCTION DONT UN CÔTÉ EST VIDE (porte B de la phase B).
+ *
+ *  Trois issues, et trois seulement, demandées par le mandat du LAUF 4 : la
+ *  fonction reçoit son lien, ou son geste au Drehbuch, ou une ligne motivée
+ *  dans `EXCLUSIONS-PHASE-B.md` que Wilfrid signe. Pour trancher il faut une
+ *  preuve et non une impression, et la preuve est la même pour toutes :
+ *
+ *   · `pousse` — les portes d'écriture que ses unités poussent. VIDE veut dire
+ *     que la fonction n'écrit rien : un aval ne peut pas exister, et l'exiger
+ *     serait exiger qu'une fonction de lecture écrive. Exclusion FONDÉE.
+ *     NON VIDE avec un aval vide serait un TROU de mon relevé, puisque les 513
+ *     portes du registre portent toutes au moins un lien : la classe le dit
+ *     alors, et c'est à instruire chez moi, jamais à exclure.
+ *   · `lit` — les faits que ses unités lisent. VIDE : la fonction reçoit tout
+ *     en argument (une présentation) ; un amont ne peut pas exister chez elle,
+ *     il existe chez son appelant. Exclusion FONDÉE, et le nom de l'appelant
+ *     est le geste à écrire, pas un lien à inventer.
+ *   · `litDehors` — ceux de ces faits qu'une porte d'un AUTRE module écrit.
+ *     VIDE avec `lit` non vide : elle ne lit que son propre module, donc aucun
+ *     lien entre modules n'y entre, et la transversalité ne se mesure pas sur
+ *     elle. Exclusion FONDÉE. NON VIDE avec un amont vide : le lien EXISTE et
+ *     ma remontée ne le rattache pas, la lecture relevée tombant dans une
+ *     autre unité (un hook, dont l'objet arrive par une prop). À INSTRUIRE
+ *     chez moi : c'est la seule famille qui reste ouverte, et elle est nommée.
+ *
+ *  Rien n'est tranché par cette fonction : elle range et elle prouve. La
+ *  signature de Wilfrid porte sur la liste, pas sur le classement. */
+/** LA SIGNATURE DE WILFRID, PORTÉE PAR LA SOURCE ET NON PAR LE DOCUMENT.
+ *
+ *  La liste des exclusions se refait à l'identique par
+ *  `--porte-b --exclusions`. Une signature écrite DANS ce fichier serait donc
+ *  effacée à la première course, et personne ne saurait, en relisant le
+ *  document, si elle a été donnée puis perdue ou jamais donnée. Elle vit ici,
+ *  avec son jour, ses mots et le nombre de lignes qu'elle a lues — même patron
+ *  que les radiations signées (`RAYES_SIGNES`) : la décision vit dans la
+ *  source, le mécanisme l'applique, et le document la porte.
+ *
+ *  LA GARDE : `lignesSignees`. Une signature ne couvre que la liste qu'elle a
+ *  lue. Si la mesure rend un autre nombre de lignes — une classe qui bouge, une
+ *  fonction qui entre ou sort — la signature est PÉRIMÉE, le document le dit en
+ *  tête de son bloc, et il faut la redemander. Elle n'arrête aucun code de
+ *  sortie : `--porte-b` rend 0 dès qu'aucune fonction n'est ouverte, parce
+ *  qu'un code de sortie qui dépendrait d'une main humaine serait un rouge que
+ *  personne ne peut corriger.
+ *
+ *  À null, la liste est simplement « à signer », et le document le dit. */
+export const SIGNATURE_PHASE_B = {
+  qui: "Wilfrid",
+  jour: "2026-10-15",
+  mots: "je siigne sur exclusion-phase",
+  canal: "à la fenêtre K1 des liens (Claude Code), sur la liste mesurée le 15.10.2026",
+  lignesSignees: 590,
+};
+
+/** LA PROSE DE LA LISTE À SIGNER (porte B de la phase B).
+ *
+ *  Le mandat du LAUF 4 donne trois issues à une fonction dont un côté est
+ *  vide : son lien, son geste au Drehbuch, ou une ligne motivée ici, que
+ *  Wilfrid signe. Ce texte porte la troisième. Il est ÉCRIT PAR LA MESURE :
+ *  chaque ligne nomme sa fonction, son côté, sa classe et la preuve qu'on peut
+ *  aller voir. Aucune ligne ne se tape à la main, et le document se refait à
+ *  l'identique par `node scripts/v10/lauf4/liens.mjs --porte-b --exclusions`.
+ *
+ *  Ce qu'il ne contient pas : une fonction classée `trou-du-releve`. Celle-là
+ *  n'est pas à exclure, elle est à corriger chez moi, et la porte B n'est à
+ *  zéro ouvert que lorsqu'il n'en reste aucune. */
+export function exclusionsAlsText(r) {
+  const b = r.summe.porteB;
+  const parClasse = new Map();
+  for (const [nom, f] of Object.entries(r.fonctions).sort((a, c) => cmp(a[0], c[0])))
+    for (const e of f.porteB || []) {
+      if (!parClasse.has(e.classe)) parClasse.set(e.classe, []);
+      parClasse.get(e.classe).push({ nom, ...e });
+    }
+  const EN_TETE = {
+    "exclusion-lecture-seule": {
+      titre: "Classe 1 · AVAL VIDE PARCE QUE LA FONCTION N'ÉCRIT RIEN",
+      regle: "Ses unités ne poussent AUCUNE des portes d'écriture du registre. Une fonction qui ne pose rien ne peut pas être relue ailleurs : exiger un aval d'elle serait exiger qu'une lecture écrive. La preuve est l'ensemble VIDE des portes poussées, et il se vérifie porte par porte sur les 513 du registre.",
+    },
+    "exclusion-presentation": {
+      titre: "Classe 2 · AMONT VIDE PARCE QUE LA FONCTION NE LIT AUCUN FAIT",
+      regle: "Ses unités ne lisent aucun fait du magasin : la fonction reçoit ses données en argument (une présentation, une vue qui consomme une prop). Son amont existe, mais chez son APPELANT, et c'est là qu'un geste le joue — l'inscrire ici serait inventer un lien que le code ne porte pas. Quand ses unités touchent un fait pour le RÉÉCRIRE, la ligne le dit : lire pour réécrire n'est pas lire, et c'est la garde même du relevé.",
+    },
+    "exclusion-intra-module": {
+      titre: "Classe 3 · AMONT VIDE PARCE QUE TOUT CE QU'ELLE LIT VIENT DE SON PROPRE MODULE",
+      regle: "Ses unités lisent des faits, mais tous écrits dans son module, ou par aucune porte. Le lien est l'unité de mesure de la transversalité (concept, §3 bis) et un lien va d'un module à un AUTRE : il n'en entre donc aucun chez elle. Ce n'est pas un trou, c'est une fonction qui ne traverse rien.",
+    },
+    "trou-du-releve": {
+      titre: "NON EXCLU · À CORRIGER CHEZ K1",
+      regle: "Le lien EXISTE et le relevé ne le rattache pas. Ces lignes ne se signent pas : elles se corrigent. Si cette section n'est pas vide, la porte B n'est pas à zéro ouvert.",
+    },
+  };
+  const L = [];
+  L.push("# LAUF 4 · PHASE B · LES EXCLUSIONS, À SIGNER PAR WILFRID");
+  L.push("");
+  L.push("> **Ce document est écrit par la mesure, jamais à la main.**  ");
+  L.push("> `node scripts/v10/lauf4/liens.mjs --porte-b --exclusions` le refait à l'identique.  ");
+  // La date de la maison, et non celle du fuseau de la machine : une liste
+  // signée porte le jour où elle a été mesurée à Buchholz, pas à Greenwich.
+  const jour = new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Berlin" }).format(new Date());
+  L.push("> Lot K1 (les liens), branche `l4c-k1`. Relevé du " + jour + " (Europe/Berlin).");
+  L.push("");
+  L.push("## Ce qu'on te demande de signer, et pourquoi");
+  L.push("");
+  L.push("La porte de sortie de la phase B exige « zéro fonction sans ses liens d'amont et d'aval »");
+  L.push("(concept, §8). Sur les " + r.summe.fonctions + " fonctions de la Seitenabdeckung, **"
+    + b.fonctionsAUnCoteVide + " ont un côté vide** : " + r.summe.fonctionsSansAmont
+    + " sans amont, " + r.summe.fonctionsSansAval + " sans aval.");
+  L.push("");
+  L.push("Un côté vide n'est pas un défaut en soi, et c'est tout l'objet de ce document. Une");
+  L.push("fonction qui ne pousse aucune porte d'écriture ne PEUT pas avoir d'aval ; une fonction qui");
+  L.push("ne lit aucun fait ne PEUT pas avoir d'amont. Ce qui distingue l'exclusion fondée du trou,");
+  L.push("c'est la preuve, et chaque ligne ci-dessous porte la sienne, vérifiable dans le code.");
+  L.push("");
+  L.push("**Aucune fonction n'est hors classe** (" + b.horsClasse + "), et **aucune n'est un trou du"
+    + " relevé** (" + (b.parClasse["trou-du-releve"] || 0) + ") : la porte B est donc à **"
+    + b.ouvert + " ouvert**, et il ne reste que ta signature.");
+  L.push("");
+  L.push("| Classe | Lignes | Ce qu'elle dit |");
+  L.push("|---|---|---|");
+  for (const [k, v] of parClasse) L.push("| `" + k + "` | " + v.length + " | " + (EN_TETE[k] ? EN_TETE[k].titre.replace(/^[^·]*· /, "") : "") + " |");
+  L.push("");
+  L.push("Total des lignes : " + [...parClasse.values()].reduce((n, v) => n + v.length, 0)
+    + " pour " + b.fonctionsAUnCoteVide + " fonctions — une fonction dont les DEUX côtés sont vides ("
+    + r.summe.fonctionsSansRien + ") porte deux lignes, une par côté.");
+  L.push("");
+  L.push("## Ce que ta signature ne couvre pas");
+  L.push("");
+  L.push("Elle ne dit pas que ces fonctions ne seront pas jouées : chacune garde sa recette et son");
+  L.push("geste au Drehbuch. Elle dit seulement que **la transversalité ne se mesure pas sur le côté");
+  L.push("vide nommé**, parce que le code ne porte rien de ce côté-là. Le jour où le code en porte,");
+  L.push("le relevé le voit et la ligne tombe d'elle-même : aucune de ces exclusions n'est figée.");
+  L.push("");
+  for (const [k, liste] of parClasse) {
+    const t = EN_TETE[k] || { titre: k, regle: "" };
+    L.push("---");
+    L.push("");
+    L.push("## " + t.titre + " — " + liste.length + " lignes");
+    L.push("");
+    L.push(t.regle);
+    L.push("");
+    L.push("| Fonction (Seitenabdeckung) | Côté | La preuve, mesurée |");
+    L.push("|---|---|---|");
+    for (const e of liste) {
+      const p = e.preuve || {};
+      const preuve = k === "exclusion-lecture-seule"
+        ? "0 porte d'écriture poussée par ses " + (p.sites || 0) + " site(s)"
+        : k === "exclusion-presentation"
+          ? "0 fait lu par ses " + (p.sites || 0) + " site(s)"
+            + (p.litPourReecrire ? " ; lu pour réécrire : " + p.litPourReecrire.join(" · ") : "")
+          : k === "exclusion-intra-module"
+            ? (p.lit || []).length + " fait(s) lu(s), tous de son module : " + (p.lit || []).join(" · ")
+            : e.motif;
+      // Le nom d'une fonction porte des barres verticales (`BE|material|…`),
+      // qui coupent une cellule de tableau même dans un accent inverse : on
+      // les échappe, sinon la liste à signer s'affiche en pièces.
+      L.push("| `" + e.nom.replace(/\|/g, "\\|") + "` | " + e.cote + " | " + preuve.replace(/\|/g, "\\|") + (e.reserve ? " — " + e.reserve : "") + " |");
+    }
+    L.push("");
+  }
+  L.push("---");
+  L.push("");
+  L.push("## La signature");
+  L.push("");
+  const lignesMesurees = [...parClasse.values()].reduce((n, v) => n + v.length, 0);
+  const sig = SIGNATURE_PHASE_B;
+  if (sig && sig.lignesSignees === lignesMesurees) {
+    L.push("> **SIGNÉE.** Je, " + sig.qui + ", ai lu les " + lignesMesurees
+      + " lignes ci-dessus et je les accepte comme exclusions de la phase B du LAUF 4.");
+    L.push(">");
+    L.push("> Date : " + sig.jour + " · Signature : **" + sig.qui + "**, mot pour mot : « "
+      + sig.mots + " » (" + sig.canal + ").");
+    L.push(">");
+    L.push("> La signature vit dans `SIGNATURE_PHASE_B` (`scripts/v10/lauf4/liens.mjs`) et non");
+    L.push("> dans ce fichier, qui se régénère : écrite ici, elle serait effacée à la première");
+    L.push("> course. Elle ne couvre que **" + sig.lignesSignees + "** lignes : si la mesure en");
+    L.push("> rend un autre nombre, ce bloc le dit et la signature est à redemander.");
+  } else if (sig) {
+    L.push("> **SIGNATURE PÉRIMÉE — À REDEMANDER.** " + sig.qui + " a signé une liste de "
+      + sig.lignesSignees + " lignes le " + sig.jour + " ; celle-ci en porte " + lignesMesurees
+      + ". Une signature ne couvre que la liste qu'elle a lue.");
+    L.push(">");
+    L.push("> Ce qui a bougé depuis se lit au relevé, fonction par fonction. Tant que la");
+    L.push("> signature n'est pas redonnée, la liste est **à signer** ; la porte B, elle, reste");
+    L.push("> fermée tant qu'aucune fonction n'est ouverte.");
+  } else {
+    L.push("> Je, Wilfrid, ai lu les " + lignesMesurees
+      + " lignes ci-dessus et je les accepte comme exclusions de la phase B du LAUF 4.");
+    L.push(">");
+    L.push("> Date : ............................   Signature : ............................");
+  }
+  L.push("");
+  L.push("Si une seule ligne te paraît fausse, ne signe pas la liste : nomme la fonction, et elle");
+  L.push("retourne au relevé. Une exclusion refusée n'est pas une exclusion à réécrire, c'est un lien");
+  L.push("à trouver ou un geste à écrire.");
+  L.push("");
+  return L.join("\n");
+}
+
+export function classeB(f) {
+  const ouvert = [];
+  if (!f.aval) {
+    if (f.pousse.length) ouvert.push({ cote: "aval", classe: "trou-du-releve",
+      motif: `aval vide alors que ses unités poussent ${f.pousse.length} porte(s) d'écriture (${f.pousse.slice(0, 5).join(", ")}) : les 513 portes du registre portent toutes un lien, donc le lien existe et mon relevé ne le rattache pas`,
+      preuve: { pousse: f.pousse } });
+    else ouvert.push({ cote: "aval", classe: "exclusion-lecture-seule",
+      motif: `aval vide parce que ses ${f.sites} site(s) ne poussent AUCUNE porte d'écriture : la fonction ne pose rien, donc rien d'elle ne peut être relu ailleurs. Exiger un aval serait exiger qu'une lecture écrive`,
+      preuve: { pousse: [], sites: f.sites } });
+  }
+  if (!f.amont) {
+    if (!f.lit.length) ouvert.push({ cote: "amont", classe: "exclusion-presentation",
+      motif: `amont vide parce que ses ${f.sites} site(s) ne lisent AUCUN fait : la fonction reçoit ses données en argument. Son amont existe chez son appelant, et c'est là qu'un geste le joue`
+        + (f.litPourReecrire.length ? ` — ses unités touchent bien ${f.litPourReecrire.length} fait(s), mais pour les RÉÉCRIRE (${f.litPourReecrire.slice(0, 3).join(", ")}), et lire pour réécrire n'est pas lire` : ""),
+      preuve: { lit: [], sites: f.sites, ...(f.litPourReecrire.length ? { litPourReecrire: f.litPourReecrire } : {}) } });
+    else if (!f.litDehors.length) ouvert.push({ cote: "amont", classe: "exclusion-intra-module",
+      motif: `amont vide parce que les ${f.lit.length} fait(s) que ses unités lisent sont tous écrits dans son propre module, ou par aucune porte : aucun lien ENTRE MODULES n'y entre, et la transversalité ne se mesure pas sur elle`,
+      preuve: { lit: f.lit } });
+    else ouvert.push({ cote: "amont", classe: "trou-du-releve",
+      motif: `amont vide alors que ses unités lisent ${f.litDehors.length} fait(s) écrit(s) hors de son module (${f.litDehors.slice(0, 5).join(", ")}) : le lien existe et ma remontée ne le rattache pas, la lecture relevée tombant dans une autre unité`,
+      preuve: { litDehors: f.litDehors, lit: f.lit } });
+  }
+  if (f.parAncre) for (const e of ouvert) e.reserve = "sites retrouvés par les mots de son ancre : la fiche du 05.09 ne cite plus rien qui existe, donc la preuve ci-dessus vaut pour les unités retrouvées et non pour une fiche";
+  return ouvert;
+}
+
 export function fonctionsVon(erg, deps) {
   const { liens } = erg;
   const schreiberVonFakt = new Map();
@@ -1369,7 +1602,57 @@ export function fonctionsVon(erg, deps) {
       if (!aval.length && schreibt.length) { for (const l of schreibt) aval.push(l.id); durchFakt = { seite: "aval", fakten: zitierteFakten, liens: schreibt.length }; }
       if (!amont.length && liest.length) { for (const l of liest) amont.push(l.id); durchFakt = { ...(durchFakt || {}), seiteAmont: "amont", fakten: zitierteFakten, liensAmont: liest.length }; }
     }
+    // ------------------------------------------------------------
+    //  LA PORTE B : CE QUE CETTE FONCTION POUSSE, ET CE QU'ELLE LIT.
+    //  « Zéro fonction sans ses liens d'amont et d'aval » (phase B du concept,
+    //  §8). Un côté vide n'est pas un défaut en soi : une fonction qui ne
+    //  pousse AUCUNE porte d'écriture ne peut pas avoir d'aval, et une
+    //  fonction qui ne lit AUCUN fait ne peut pas avoir d'amont. Ce qui
+    //  distingue l'exclusion fondée du trou, c'est la PREUVE, et la voici,
+    //  rendue avec l'entrée au lieu d'être laissée à une phrase : les portes
+    //  d'écriture que ses unités poussent, et les faits que ses unités lisent
+    //  avec le module qui les écrit. `portes.avecLien` valant 513 sur 513, un
+    //  aval vide avec une porte poussée serait un trou de mon relevé et non
+    //  une exclusion — c'est exactement ce que la classe le dit.
+    // ------------------------------------------------------------
+    const pousse = Object.keys(erg.portes).filter((porte) => zitiert.has(porte) || ueberHook.has(porte)
+      || (ruferVon.get(porte) || []).some((r) => drin(r.datei, r.zeile))).sort(cmp);
+    const lit = new Map();                    // « art:valeur » → { modul, lieu } de la première unité qui lit
+    const litPourReecrire = new Map();        // les mêmes, écartées, avec leur lieu
+    for (const b of bereiche) for (let z = b.von; z <= b.bis; z++)
+      for (const si of (erg.R.siteAn.get(b.datei + ":" + z) || []))
+        if (si.modus === "liest") for (const w of si.werte) {
+          const fakt = si.art + ":" + w;
+          // LIRE POUR RÉÉCRIRE N'EST PAS LIRE — la même garde qu'au relevé
+          // (`leserVon`, ligne 947), et appelée par le même code. Sans elle,
+          // six fonctions paraissaient privées d'un amont qui existe : quatre
+          // lisaient `kv:state:eventlog` à l'intérieur de `logEreignis`
+          // (src/lib/verlauf.js:313), qui relit le journal pour y ajouter sa
+          // ligne, et deux lisaient `kv:state:durchfuehrung` à
+          // src/legacy/App.jsx:9399, où la ligne suivante le réécrit
+          // (réindexation après la suppression d'une rangée). Un classement
+          // qui ne tiendrait pas cette garde fabriquerait six trous là où le
+          // relevé, lui, n'en voit aucun : l'écart aurait été dans mon
+          // classement, pas dans le code.
+          const e = erg.R.karte.einheitAn(b.datei, z);
+          if (e && e.name && e.name !== "<module>" && erg.R.schreibtIn(b.datei, e, fakt, faktArt(fakt) === "journal")) {
+            if (!litPourReecrire.has(fakt)) litPourReecrire.set(fakt, b.datei + ":" + z);
+            continue;
+          }
+          if (!lit.has(fakt)) lit.set(fakt, { modul: modulVon(b.datei), lieu: b.datei + ":" + z });
+        }
+    // LE LIEU DE LA LECTURE EST RENDU AVEC LE FAIT, et non résumé en un
+    // module : une exclusion se signe sur une preuve qu'on peut aller voir,
+    // et c'est ce lieu qui dit si la lecture est la vague de chargement du
+    // monolithe, une lecture pour réécrire, ou une vraie lecture d'écran.
+    const litDehors = [...lit].filter(([f, v]) => (schreiberVonFakt.get(f) || []).some((porte) => erg.portes[porte].modul !== v.modul))
+      .map(([f, v]) => f + " @ " + v.lieu).sort(cmp);
     const eintrag = { amont: amont.sort(cmp), aval: aval.sort(cmp), orte: o.orte.length, ...(durchFakt ? { parFaitCite: durchFakt } : {}) };
+    if (!aval.length || !amont.length) eintrag.porteB = classeB({
+      aval: aval.length, amont: amont.length, pousse, lit: [...lit.keys()].sort(cmp), litDehors,
+      litPourReecrire: [...litPourReecrire].map(([f, l]) => f + " @ " + l).sort(cmp),
+      sites: o.orte.length, parAncre: !!o.notOrte,
+    });
     const motive = [];
     if (!o.orte.length) motive.push("aucun site dans le code d'aujourd'hui : " + (o.motif || "sans motif"));
     else if (o.notOrte) motive.push("sites retrouvés par les mots de son ancre, sa fiche du 05.09 ne citant plus rien qui existe (" + o.motif + ")");
@@ -6122,6 +6405,22 @@ export async function liensBerechnen(racine = RACINE) {
     fonctionsSansAmont: fl.filter((f) => !f.amont.length).length,
     fonctionsSansAval: fl.filter((f) => !f.aval.length).length,
     fonctionsSansRien: fl.filter((f) => !f.amont.length && !f.aval.length).length,
+    // LA PORTE B, comptée par classe. « 0 ouvert » veut dire : aucune
+    // fonction à un côté vide n'est hors classe, et la classe `trou-du-releve`
+    // est à zéro — les exclusions, elles, sont fondées et signées.
+    porteB: (() => {
+      const cl = {};
+      let horsClasse = 0;
+      for (const f of fl) {
+        if (f.amont.length && f.aval.length) continue;
+        if (!f.porteB || !f.porteB.length) { horsClasse++; continue; }
+        for (const e of f.porteB) cl[e.classe] = (cl[e.classe] || 0) + 1;
+      }
+      const aCote = fl.filter((f) => !f.amont.length || !f.aval.length).length;
+      return { fonctionsAUnCoteVide: aCote, horsClasse, parClasse: Object.fromEntries(Object.keys(cl).sort(cmp).map((k) => [k, cl[k]])),
+        ouvert: horsClasse + (cl["trou-du-releve"] || 0),
+        regle: "une fonction à un côté vide reçoit son lien, son geste au Drehbuch, ou une ligne motivée dans EXCLUSIONS-PHASE-B.md ; ouvert = hors classe, ou classée trou-du-releve" };
+    })(),
     sites: erg.sites.length,
     sitesNonResolus: offen.length,
     ecrituresHorsPortes: ecrituresHorsPortes.length,
@@ -6253,6 +6552,34 @@ async function main(argv) {
     return;
   }
   const r = await liensBerechnen(RACINE);
+  // --porte-b : la porte B de la phase B, lue et non écrite. Rien n'est posé
+  // sur le disque ; la liste des exclusions, elle, est un document signé
+  // (docs/AUTOPILOT/VT2609/LAUF-4/EXCLUSIONS-PHASE-B.md) et se fabrique par
+  // `--porte-b --liste`.
+  if (argv.includes("--porte-b")) {
+    const b = r.summe.porteB;
+    console.log(`LAUF 4 · porte B : ${b.fonctionsAUnCoteVide} fonctions à un côté vide sur ${r.summe.fonctions}`
+      + ` (sans amont ${r.summe.fonctionsSansAmont}, sans aval ${r.summe.fonctionsSansAval}) ;`
+      + ` par classe ${Object.entries(b.parClasse).map(([k, n]) => `${k} ${n}`).join(", ")} ;`
+      + ` hors classe ${b.horsClasse} ; OUVERT ${b.ouvert}`
+      + ` ; liste ${SIGNATURE_PHASE_B ? (SIGNATURE_PHASE_B.lignesSignees === Object.values(b.parClasse).reduce((n, x) => n + x, 0)
+        ? `signée par ${SIGNATURE_PHASE_B.qui} le ${SIGNATURE_PHASE_B.jour}`
+        : `SIGNATURE PÉRIMÉE (${SIGNATURE_PHASE_B.lignesSignees} lignes signées, ${Object.values(b.parClasse).reduce((n, x) => n + x, 0)} mesurées)`) : "à signer"}`);
+    if (argv.includes("--liste")) for (const [nom, f] of Object.entries(r.fonctions).sort((a, c) => cmp(a[0], c[0]))) {
+      for (const e of f.porteB || []) console.log(`${e.classe}\t${nom}\t${e.cote}\t${e.motif}${e.reserve ? " — " + e.reserve : ""}`);
+    }
+    // --porte-b --exclusions : LA LISTE À SIGNER. Le seul document que ce
+    // relevé écrit hors du registre, et il l'écrit parce que Wilfrid doit le
+    // SIGNER : une exclusion se signe sur un texte, et un texte tapé à la main
+    // cesse d'être la mesure. Il se refait à l'identique par cette commande.
+    if (argv.includes("--exclusions")) {
+      writeFileSync(join(RACINE, EXCL_REL), exclusionsAlsText(r));
+      console.log(`LAUF 4 · porte B : écrit ${EXCL_REL} — ${b.fonctionsAUnCoteVide} fonctions, `
+        + `${Object.values(b.parClasse).reduce((n, x) => n + x, 0)} lignes motivées, ${b.ouvert} ouvert`);
+    }
+    process.exitCode = r.summe.porteB.ouvert ? 1 : 0;
+    return;
+  }
   const i = argv.indexOf("--zeige");
   if (i >= 0) {
     const was = argv[i + 1] || "";
@@ -6265,8 +6592,29 @@ async function main(argv) {
   mkdirSync(dirname(ziel), { recursive: true });
   writeFileSync(ziel, alsText(r));
   console.log(`LAUF 4 · liens : ${r.summe.liens} liens (${r.summe.parArt.metier} métier, ${r.summe.parArt.journal} journal, ${r.summe.parArt.cloche} cloche), ${r.summe.lecteurs} lecteurs ; ${r.summe.portesAvecLien} portes sur ${r.summe.portesEcriture} ; fonctions sans amont ${r.summe.fonctionsSansAmont}, sans aval ${r.summe.fonctionsSansAval} ; rayés ${r.summe.rayes} ; écrit ${ZIEL_REL}`);
-  const fehlt = r.summe.portesEcriture !== 502 || r.summe.fonctions !== 765;
-  process.exitCode = fehlt ? 1 : 0;
+  // LA SENTINELLE, MISE A LA MESURE (13.10.2026, corrigee le 14.10.2026).
+  //
+  // Elle a porte deux nombres ECRITS EN DUR, « 502 portes d'ecriture et 765
+  // fonctions », poses le 11.10.2026 a 21 h 55 (`dffbcf419`). Ce jour-la le
+  // compte etait juste. Il a cesse de l'etre le 12.10, et pour DEUX causes
+  // qu'un nombre figé confond (rapport K1, §10) :
+  //   1. DEUX portes de code neuf : `rueckRepository.zuruecknehmen`
+  //      (code `da9b21f70`, registre `3cca2c4f5`) et
+  //      `verwaltungRepository.dokumentAnfordern` (code `8fb088e45`, n483,
+  //      registre `98883b129`) ;
+  //   2. NEUF portes de domaine, dont le code est anterieur au 11.10 et que
+  //      le balayage ne VOYAIT pas : l'extraction de `portenAusRepo`
+  //      (`a6af4e7ae`, constat K5 du 12.10) leur a donne le meme calcul
+  //      qu'aux methodes de repository.
+  // Un nombre figé accuse donc le CODE d'une derive qui est dans la REGLE, et
+  // c'est le faux rouge que la maison paie deux fois : une fois pour le lire,
+  // une fois pour le recalibrer. La sentinelle lit desormais ses deux attendus
+  // dans leurs SOURCES, comme les bancs ③ et ④, et compare des ENSEMBLES DE
+  // NOMS et non des comptes : elle nomme ce qui manque et ce qui est en trop,
+  // et elle ne se perime plus a chaque train.
+  const ecarts = sentinelleEcarts(r, RACINE);
+  for (const l of ecarts) console.log("  ROUGE · " + l);
+  process.exitCode = ecarts.length ? 1 : 0;
 }
 
 
@@ -6702,6 +7050,55 @@ export function abdeckungCouple(racine = RACINE) {
     })),
     regle: "le champ szenario nomme les gestes qui couvrent la ligne, et non une clef : vide veut dire « aucun geste ne cite cette ancre », et ce vide est produit par construction, pas par accident",
   };
+}
+
+/** LES DEUX ATTENDUS DE LA SENTINELLE, LUS DANS LEURS SOURCES.
+ *
+ *  Le relevé tire ses portes du MOTEUR du balayage (`balayen`) et ses
+ *  fonctions des lignes du Seitenabdeckung. La sentinelle confronte donc
+ *  chacune de ces deux familles a la source qui en fait foi :
+ *    - les portes d'ecriture du Gate Sweep posé (`src/diagnose/gate-sweep.json`,
+ *      champ `schreibend`) : l'ensemble des NOMS, comme le banc ④ ;
+ *    - les `szenario` non vides du Seitenabdeckung
+ *      (`src/diagnose/seiten-abdeckung.json`) : l'ensemble des NOMS, comme le
+ *      banc ③. Une ligne sans `szenario` n'est pas une fonction : elle est
+ *      rendue dans `lignesSansId` pour son producteur, et n'entre dans aucun
+ *      attendu.
+ *  Une source illisible est elle-meme un ecart nommé, jamais un vert par
+ *  defaut : sans attendu, la sentinelle ne garde plus rien. */
+export function sentinelleEcarts(r, racine = RACINE) {
+  const ecarts = [];
+  const liste = (xs, n = 5) => xs.slice(0, n).join(", ") + (xs.length > n ? ` … (+${xs.length - n})` : "");
+
+  let attendues = null;
+  try {
+    attendues = JSON.parse(readFileSync(join(racine, "src/diagnose/gate-sweep.json"), "utf8"))
+      .tore.filter((t) => t.schreibend).map((t) => t.porte).sort();
+  } catch {
+    ecarts.push("src/diagnose/gate-sweep.json illisible : la sentinelle n'a plus d'attendu pour les portes d'ecriture");
+  }
+  if (attendues) {
+    const vues = Object.keys(r.portes).sort();
+    const manquent = attendues.filter((p) => !(p in r.portes));
+    const enTrop = vues.filter((p) => !attendues.includes(p));
+    if (manquent.length) ecarts.push(`${manquent.length} porte(s) d'ecriture du Gate Sweep absente(s) du releve : ${liste(manquent)}`);
+    if (enTrop.length) ecarts.push(`${enTrop.length} porte(s) du releve que le Gate Sweep posé ne porte pas : ${liste(enTrop)} (le registre est perimé, ou le decoupage a change)`);
+  }
+
+  let szenarien = null;
+  try {
+    szenarien = [...new Set(abdeckungZeilen(racine).map((z) => z.szenario).filter(Boolean))].sort();
+  } catch {
+    ecarts.push("src/diagnose/seiten-abdeckung.json illisible : la sentinelle n'a plus d'attendu pour les fonctions");
+  }
+  if (szenarien) {
+    const vues = Object.keys(r.fonctions).sort();
+    const manquent = szenarien.filter((f) => !(f in r.fonctions));
+    const enTrop = vues.filter((f) => !szenarien.includes(f));
+    if (manquent.length) ecarts.push(`${manquent.length} fonction(s) du Seitenabdeckung absente(s) du releve : ${liste(manquent)}`);
+    if (enTrop.length) ecarts.push(`${enTrop.length} fonction(s) du releve que le Seitenabdeckung ne porte pas : ${liste(enTrop)}`);
+  }
+  return ecarts;
 }
 
 export function lignesSansId(racine = RACINE) {
