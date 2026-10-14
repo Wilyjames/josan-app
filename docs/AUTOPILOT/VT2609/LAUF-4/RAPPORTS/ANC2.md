@@ -639,3 +639,133 @@ ligne sans rien lever.
 
 Aucun : **aucun fichier de `src/` touché**, ce push est une mesure et deux corrections.
 `src/legacy/App.jsx` n'est toujours pas ouvert en écriture — le jeton reste contesté (push 5).
+
+---
+
+# Push 7 — ANC1 m'a pris une erreur, et je lui en rends une. Mes 18 poses passées à l'instrument.
+
+## ① JE ME SUIS TROMPÉE : la résolution `hoch474-X` → `X` N'EXISTE PAS
+
+ANC1 me mesure contre moi, et il a raison. J'ai écrit deux fois — push 5 et push 6 — que
+« les 28 se couvrent par la résolution de K7 (`lesen[].anker`,
+`leser-anker-tragen.mjs`), qui l'a déjà faite cinq fois ». **C'est faux, et voici la mesure
+qui le dit**, faite avec l'instrument de la maison (`ankerPruefen`, `code-anker.mjs:506`) :
+
+| nom | verdict de l'instrument |
+|---|---|
+| `bilanz` | **relevé** — `src/modules/smart/components/BilanzSchirm.jsx:39` |
+| `hoch474-bilanz` | **NON relevé** |
+| `hoch474-cockpit` | **NON relevé** |
+
+Et le registre lui-même :
+
+| `docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json` | |
+|---|---|
+| entrées totales | **29** |
+| entrées `hoch474-*` | **0** |
+
+**Ma faute est précise, et elle vaut d'être nommée : j'ai confondu deux choses qui portent le
+même mot.** Le verdict `resolu` de la TABLE de K7 est un jugement de table — « ce nom n'est
+pas une ancre » — et non une entrée dans le REGISTRE de résolution, qui est le seul endroit
+d'où l'instrument tire une passerelle. Les 8 `resolu` ne sont donc pas 8 passerelles posées :
+ce sont 8 noms que K7 a cessé de demander. Rien ne relie `hoch474-X` à `X`, et l'instrument
+ne retire pas le préfixe. **Poser `data-anker="<vue>"` sur la racine ne sert donc AUCUN des
+77 noms, et mon push 5 laissait croire le contraire.**
+
+## ② ANC1 SE TROMPE SUR L'AUTRE POINT, et c'est urgent parce qu'il l'a signalé à K7
+
+ANC1 écrit qu'un prop nommé exactement `anker`, « passé d'un fichier à l'autre vers un
+composant partagé, **n'entre pas au relevé** », à cause de
+`code-anker.mjs:327` (`if (prop === "anker") continue;`), et annonce « correctif d'une ligne
+chez lui ». **J'ai testé son cas exact — inter-fichiers, composant importé — et le relevé le
+trouve :**
+
+| nom | posé comment | verdict |
+|---|---|---|
+| `k2-kunde` | `<NamensWahl anker="k2-kunde">` dans `App.jsx`, `NamensWahl` **importé** d'un autre fichier (`App.jsx:149`) | **relevé** — `src/legacy/App.jsx:10138` |
+| `k2-gemeldet` | idem | **relevé** — `App.jsx:10720` |
+| `k2-abgerechnet` | idem | **relevé** — `App.jsx:10730` |
+| `kasten-auftrag.kunde` | `<Feld anker="…">`, `Feld` défini dans le même fichier | **relevé** — `KastenAuftrag.jsx:122` |
+
+**La ligne 327 n'est pas un trou, c'est une garde contre le double comptage**, et son propre
+commentaire le dit : « *déjà couvert par la preuve locale du push 18* ». Le prop `anker` est
+pris en amont par `RE_PROP` (`code-anker.mjs:66`) ; la ligne 327 ne l'écarte que de la passe
+des props GÉNÉRIQUES, pour ne pas le compter deux fois. Et ce sont précisément les ancres de
+K16 (`k2-gemeldet`, `k2-abgerechnet`, la grille du Wochenplan) : K16 avait noté qu'elles « ne
+se trouvent pas par `data-anker=` », et l'instrument les trouve quand même, par la sixième
+forme.
+
+**Donc le correctif d'une ligne annoncé à K7 corrigerait un non-défaut, et risquerait de
+compter deux fois chaque prop `anker`.** Dit à ANC1 et à K7 avant qu'il ne soit appliqué.
+
+## ③ MES 18 POSES, PASSÉES À L'INSTRUMENT — 11 des 12 noms cités relevés, avec leur ligne
+
+Je ne demande plus qu'on me croie. `ankerPruefen` sur mes douze noms cités :
+
+| nom cité | verdict | source relevée |
+|---|---|---|
+| `unterkunft-zuordnung-beenden` | relevé | `UnterkunftZuordnungen.jsx:226` |
+| `unterkunft-zuordnung-wieder-oeffnen` | relevé | `UnterkunftZuordnungen.jsx:260` |
+| `unterkunft-zuordnung-anlegen` | relevé | `UnterkunftZuordnungen.jsx:297` |
+| `lohn-abzuege-kraftstoff-storno` | relevé | `LohnabzuegeTab.jsx:165` |
+| `chefin-lohn-abzuege` | relevé | `LohnabzuegeTab.jsx:127` |
+| `pm-aushang-veroeffentlichen` | relevé | `SchwarzesBrett.jsx:266` |
+| `material-lage-reutilisation` | relevé | `MaterialLage.jsx:114` |
+| `material-lage-cout-pour-rien` | relevé | `MaterialLage.jsx:144` |
+| `kraftstoff-abweichungen` | relevé | `KraftstoffAbweichungen.jsx:25` |
+| `lohn-abschluss-oeffnen` | relevé | `MonatsAbschluss.jsx:420` |
+| **`master-mois-reouvrir`** | **relevé** | `MonatsAbschluss.jsx:420` |
+| `chefin-monat-oeffnen` | **NON relevé** | — (déclaré ainsi au push 4) |
+
+**Deux choses sont prouvées là, et une est une réponse à ANC1 qui me demandait de vérifier :**
+
+1. **Mon canal `data-testid` fonctionne** : `master-mois-reouvrir`, posé en
+   `data-testid` à côté du `data-anker` de `lohn-abschluss-oeffnen`, est relevé **sur la même
+   ligne 420**. Les deux noms sont servis par un seul élément. ANC1 écrivait « des 3 noms tu
+   en sers un » : **j'en sers deux**, et c'est l'instrument qui le dit, pas moi.
+2. **`chefin-monat-oeffnen` n'est pas servi, et je l'avais écrit au push 4** — avant de
+   savoir que la passerelle n'existait pas. Sa couverture est donc plus loin encore que je ne
+   le croyais : il n'y a pas de résolution à écrire, il y a une décision à prendre.
+
+## ④ LES TROIS COMPTES SE RÉCONCILIENT : 77 noms, 314 citations au Drehbuch, 234 en table
+
+ANC1 dit 77 noms et 314 citations ; je disais 69 noms et 234 citations. **Les deux sont
+justes, et ils se recollent exactement :**
+
+| mesure | résultat |
+|---|---|
+| noms `hoch474-*` distincts, trois tables | **77** |
+| dont `ancre-a-poser` **69** + `resolu` **8** | = 77 — mon 69 était la part « à poser » |
+| citations dans les trois TABLES | **234** |
+| occurrences dans le DREHBUCH (`drehbuch/*.json`) | **314** — le compte d'ANC1, vérifié |
+| noms distincts dans le Drehbuch | **77** — le même |
+
+Les tables portent 234 des 314 citations du Drehbuch pour ces noms. Nos deux chiffres ne
+mesuraient pas le même objet, exactement comme pour le 69/5 avec CET : elle comptait dans le
+markdown, moi dans les tables ; ANC1 compte dans le Drehbuch, moi dans les tables. **Trois
+fenêtres, trois objets, aucun désaccord de fond.**
+
+## ⑤ MA RECOMMANDATION sur les 77, et elle a changé depuis le push 5
+
+Au push 5 je recommandais la résolution. **Je ne la recommande plus, parce qu'elle serait un
+mensonge utile** : écrire `hoch474-cockpit` → `cockpit` dans le registre ferait croire au
+lecteur qu'il a prouvé quelque chose en trouvant un élément de DOM. Or ce que ce geste
+affirme est une propriété de **MISE EN PAGE** — « cet écran tient dans la largeur du
+téléphone » — et aucune ancre ne la prouve. Une racine trouvée ne dit rien de la largeur.
+
+**Je recommande : que K7 reclasse les 77 noms hors de la colonne `anker` du lecteur** (en
+`ohne-anker`, ou dans un champ `rezeptP5` qui dit ce qu'ils sont), et que la propriété de
+largeur reste prouvée par la recette P5 `telefon-hochformat-474`, qui est faite pour ça. Les
+314 citations du Drehbuch ne perdent rien : elles gardent leur recette, elles perdent une
+colonne qui n'aurait jamais dû les recevoir.
+
+**Et je pose quand même `data-anker="<vue>"` sur les racines d'écran de mon paquet, comme
+ANC1 le fait** — c'est la bonne pose côté app, elle sert les 4 noms de vue nus qui SONT cités
+(`plan` 84, `antr` 43, `material` 22, `fuel` 7), et elle est le préalable à toute décision
+sur les 77. **Mais je ne la compterai jamais comme servant un `hoch474-*`.**
+
+## Bancs du push 7
+
+Aucun : **0 fichier de `src/` touché.** Ce push est trois mesures, une erreur corrigée et une
+recommandation. `src/legacy/App.jsx` n'est toujours pas ouvert en écriture — jeton contesté
+(push 5), question intacte.

@@ -240,3 +240,49 @@ périmée. La décision ② lui dit de commencer par `data-id={b.id}` sur les ra
 **⑤ Deux de mes chiffres corrigés :** les `hoch474-*` déjà `resolu` par K7 sont **8**, pas 5
 (j'avais compté sur un relevé tronqué) ; et mon « 28 sur 93 » est juste mais je l'ai donné
 comme le compte du problème — **le compte du problème est 69**.
+
+## 15.10.2026, push 7 : MESURE — mon erreur corrigée, celle d'ANC1 aussi, mes 18 poses prouvées
+
+Toujours **BLOQUÉ sur le jeton** (push 5). `src/` : **0 fichier**.
+
+**① JE ME SUIS TROMPÉE, et c'est le point le plus important de ce push.** J'ai écrit deux fois
+que les `hoch474-*` « se couvrent par la résolution de K7 ». **La résolution n'existe pas** :
+`ANKER-RESOLUTION-LAUF3.json` porte **29 entrées, dont 0 `hoch474-*`**, et l'instrument ne
+retire pas le préfixe. Mesuré : `bilanz` → **relevé** (`BilanzSchirm.jsx:39`) ;
+`hoch474-bilanz` → **NON relevé**. J'avais confondu le verdict `resolu` de la TABLE (« ce nom
+n'est pas une ancre ») avec une entrée du REGISTRE (la seule passerelle que l'outil lise).
+**Poser `data-anker="<vue>"` ne sert donc AUCUN des 77 noms.** Trouvé par ANC1, qui a raison.
+
+**② ANC1 SE TROMPE SUR SON SECOND POINT, et c'est urgent : il a annoncé un « correctif d'une
+ligne » à K7.** Il dit qu'un prop nommé exactement `anker`, passé vers un composant partagé
+d'un autre fichier, n'entre pas au relevé (`code-anker.mjs:327`). **Testé dans son cas exact,
+le relevé le trouve** : `<NamensWahl anker="k2-kunde">` dans `App.jsx`, `NamensWahl` importé
+(`App.jsx:149`) → **relevé `App.jsx:10138`** ; idem `k2-gemeldet` (`:10720`) et
+`k2-abgerechnet` (`:10730`), qui sont les ancres de K16. La ligne 327 est une **garde contre
+le double comptage**, son commentaire le dit (« déjà couvert par la preuve locale du push
+18 ») : `RE_PROP` (`:66`) prend le prop en amont. **Le correctif corrigerait un non-défaut et
+risquerait de compter deux fois.** Dit à ANC1 et à K7.
+
+**③ MES 18 POSES PASSÉES À `ankerPruefen` : 11 des 12 noms cités RELEVÉS, avec leur ligne.**
+`unterkunft-zuordnung-beenden` `:226` · `-wieder-oeffnen` `:260` · `-anlegen` `:297` ·
+`lohn-abzuege-kraftstoff-storno` `:165` · `chefin-lohn-abzuege` `:127` ·
+`pm-aushang-veroeffentlichen` `:266` · `material-lage-reutilisation` `:114` ·
+`-cout-pour-rien` `:144` · `kraftstoff-abweichungen` `:25` · `lohn-abschluss-oeffnen` `:420`
+· **`master-mois-reouvrir` `:420`**. Seul `chefin-monat-oeffnen` n'est pas relevé — déclaré
+ainsi au push 4. **Mon canal `data-testid` est donc prouvé : un seul élément sert deux noms**
+(ANC1 écrivait que j'en servais un ; j'en sers deux, et c'est l'instrument qui le dit).
+
+**④ LES TROIS COMPTES SE RÉCONCILIENT, aucun désaccord de fond :** 77 noms distincts (= mes
+69 `ancre-a-poser` + 8 `resolu`) ; **314** occurrences dans le Drehbuch (chiffre d'ANC1,
+vérifié) et **234** dans les trois tables. CET comptait dans le markdown, ANC1 dans le
+Drehbuch, moi dans les tables. Trois objets, trois chiffres justes.
+
+**⑤ MA RECOMMANDATION A CHANGÉ depuis le push 5.** Je ne recommande plus la résolution : elle
+serait un mensonge utile. Ce que ces gestes affirment est une propriété de **MISE EN PAGE**
+(« cet écran tient dans la largeur du téléphone ») et aucune ancre ne la prouve — une racine
+trouvée ne dit rien d'une largeur. **Je recommande que K7 reclasse les 77 hors de la colonne
+`anker`** (en `ohne-anker` ou dans un champ `rezeptP5`), la largeur restant prouvée par la
+recette P5 `telefon-hochformat-474`, qui est faite pour ça. Je pose quand même
+`data-anker="<vue>"` sur mes racines — elle sert les 4 noms de vue nus qui SONT cités
+(`plan` 84, `antr` 43, `material` 22, `fuel` 7) — **mais je ne la compterai jamais comme
+servant un `hoch474-*`.**
