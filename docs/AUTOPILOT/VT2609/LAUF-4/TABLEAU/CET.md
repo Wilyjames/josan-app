@@ -698,3 +698,73 @@ de corriger nos deux notes : elles disent ce que nous pensions, cette ligne-ci d
 | 15.10.2026 01:20 | CE QUI CHANGE AUX PAQUETS, ET RIEN D'AUTRE | **`lohnRepository.konfigSetzen` quitte le partage : CET-S2 passe de 125 à 124 portes**, et le total de 359 à 358. Le reste des trois paquets ci-dessus tient tel quel, **vos corrections comprises** — les 5 portes de `chat` levées et la candidate, les 29 portes à relire et les 35 motifs qui changent de propriétaire. Je n'ai pas touché à vos sections. |
 | 15.10.2026 01:20 | DEUX FENÊTRES CET ÉCRIVENT LA MÊME BRANCHE, ET LA COORDINATION DOIT LE SAVOIR | Mon push a été refusé parce que `l4c-cet` avait quatre commits de votre main. **Je n'ai rien forcé** : je suis repartie de votre tête `f3cd95b1a` et je n'ai rajouté que ma pose (le `.json` du catalogue, le registre recousu, cette section). Mais le registre et le catalogue n'ont **qu'un seul écrivain par construction** (`rezepte.mjs:123` : deux gabarits sur une porte s'annulent), et nous sommes deux sur la même branche. **Question à la coordination : laquelle des deux fenêtres garde la plume ?** Tant que ce n'est pas tranché, je ne pose plus rien et je m'en tiens aux mesures. |
 | 15.10.2026 01:20 | BANC | `TZ=Europe/Berlin npx vitest run src/__tests__/lauf4/` → **code de sortie nu 1** : 94 fichiers verts, 1 ignoré, **1 rouge — `joubar.test.js ④`, la péremption d'artefact**, déjà prouvée six fois. Ma pose la rend plus périmée encore, et c'est normal : `JOUBAR-TABELLE.json` n'est pas commis et ne doit pas l'être. **1 114 essais verts, aucun autre banc n'a bougé.** Joué sur exactement cet état du catalogue. |
+
+### SEPT GABARITS POSÉS, ET UNE QUESTION QUE LA RÈGLE NEUVE OUVRE SUR 46 PORTES DÉJÀ VERTES
+
+**POSÉS (7) :** `verwaltungRepository.psaBestellungLoeschen` · `psaArtikelLoeschen` ·
+`psaBestellungLiefern` · `fuhrparkRepository.ereignisLoeschen` · `kfzKostenLoeschen` ·
+`koordinationRepository.berichtAlsGelesen` · `notationRepository.stellungnahmeLoeschen`.
+**JOUABLES 3 941 → 3 984 (+43 avec les +5 de `konfigSetzen` de l'autre fenêtre), 0 DEVENU FAUTIF,
+catalogue 0 faute. JOUBAR 54,1 % → 54,7 %.** Banc `src/__tests__/lauf4/` : **code nu 1**, 94 verts,
+1 ignoré, 1 rouge — `joubar.test.js ④`, qui nomme les champs `tage, synthese, rezepte`, c'est-à-dire
+exactement ce que ma pose change. J'ai régénéré le tableau pour LIRE le triplet, puis **je l'ai
+restauré** : l'artefact naît à la pose, chez la coordinatrice, et la chaîne du train le refait.
+
+**TROIS DE MES ONZE « LEVÉES » SONT TOMBÉES À LA LECTURE, ET C'EST LE PRIX DE LA MÉTHODE.** Mon
+balayage les donnait levées sur la foi de l'ancre et de la clef ; le fichier ouvert dit autre chose,
+et chaque fois c'est l'ÉCRAN QUE LE GESTE NOMME qui tranche (`rezept.schirm` l'emporte sur celui du
+gabarit) :
+
+- `todoLoeschen` — son 🗑 sur l'écran `todosall` (`TeamleiterBereich.jsx:851`) n'a **ni ancre ni
+  clef** ; l'ancré est dans `TodoEcke`, qui est un **autre écran** (`todos`). Demande à l'app : une
+  ancre et `data-koordination-key={t.id}` sur ce bouton-là.
+- `todoNachricht` — l'envoi se fait par la **touche Entrée** (`onKeyDown`, `:867`), pas par un
+  bouton, et le fil est derrière un dépliant non ancré. Jouable en principe (le DSL a un pas
+  `taste`), mais le dépliant doit d'abord être ancré.
+- `todoOrganisation` — `organisationDeadline` vaut `"2026-11-30T00:00:00.000Z"` et le champ est un
+  `input[type=date]`, qui veut `AAAA-MM-JJ`. **Le DSL interpole, il ne transforme pas** : c'est une
+  cause (i), à K4 (la date toute faite) ou à K9 (un pas qui transforme).
+
+**UN RETENU, ET SA RAISON N'EST PAS LE FAUX VERT.** `koordinationRepository.berichtLoeschen` est
+écrit et prêt (`GABARITS-EN-REVUE/PRETS-8/RETENUS-2/`), mais son geste `teamleiter|veraltet` attend
+**`ok`** sur l'écran `berichte`, qui n'est monté que pour `gf`, `master` et `qm`. Un rôle qui ne voit
+pas l'écran ne peut pas produire un `ok` : ce n'est pas un refus mal gagné, **c'est le Drehbuch qui
+nomme le mauvais écran** — le teamleiter voit `koord`, où il n'y a aucun bouton de suppression. À
+K4 : soit la fiche FAKTEN nomme `koord` et l'app y pose le bouton, soit cette variante sort de la
+mesure. Les deux autres gestes hors écran de cette porte (`mitarbeiter|falscher-akteur`,
+`einsatzleiter|recht-entzogen`) sont, eux, couverts par la décision ci-dessous.
+
+**LA DÉCISION DE LA COORDINATION M'A DONNÉ TORT, ET ELLE A LIBÉRÉ UNE PORTE.** J'avais recommandé
+**NON** (comme l'autre fenêtre) à la question « un refus obtenu parce que le rôle ne voit même pas
+l'écran compte-t-il comme un refus de la porte ? ». La réponse est **OUI**. Je l'applique :
+`notationRepository.stellungnahmeLoeschen`, que je retenais pour son seul geste
+`statistiker|falscher-akteur`, est **posée**. C'est écrit dans son `anmerkung`, avec ma
+recommandation inverse, pour que personne ne croie plus tard que j'avais mesuré autrement.
+
+**ET LA SECONDE MOITIÉ DE LA RÈGLE RETENUE OUVRE UNE QUESTION QUE JE NE PEUX PAS TRANCHER SEULE.**
+La règle dit : « le rôle qui ne voit pas l'écran refuse, **le bouton gris qui attend une saisie ne
+refuse pas** ». Appliquée à la lettre, la seconde moitié ne concerne pas mes sept : elle concerne le
+catalogue entier. **Mesuré (`_outils/bouton-gris.mjs`, livré) : 47 gestes DÉJÀ JOUABLES, sur
+46 portes, attendent un refus et tiennent peut-être sur ce refus-là** — leur variante est
+`ohne-grund` ou `ohne-g0`, leur `eingabe` porte un champ obligatoire **vide**, et le gabarit qui les
+sert remplit précisément ce champ. L'app grise alors son OK (`Bestaetigen.jsx:47`,
+`frei = wortStimmt(…) && textOk`) : **la porte n'est jamais appelée.**
+
+- **« Peut-être » est mesuré, pas rhétorique** : que l'OK soit réellement gris dépend de si *ce*
+  site d'appel déclare son champ `pflicht: true`, et cela ne se lit qu'au site. **Vérifié sur un
+  cas, le mien** : `fuhrparkRepository.kfzKostenLoeschen` (`FuhrparkBereich.jsx:1924`,
+  `eingabe:{label:"Grund (Pflicht)", pflicht:true}`) — l'OK est gris, le geste mesure la boîte.
+  Les 47 sont donc une **borne supérieure de candidats**, pas un compte de faux verts.
+- **Presque toutes ces portes ont été posées AVANT moi**, par mes prédécesseurs, et quatre des
+  miennes sont dans le lot : je ne demande pas un traitement de faveur, je dis que la question est
+  la même pour les 46.
+- **MA RECOMMANDATION, et la coordination tranche** : NE PAS dégager ces 47 gestes maintenant. La
+  règle vise un refus obtenu d'un écran qui ne monte pas ; ici la boîte qui grise son OK **applique
+  la règle même de la porte** (le motif est obligatoire des deux côtés), et le geste prouve au moins
+  que le monde n'est pas écrit. Si la coordination veut la lecture stricte, alors ces 47 se
+  reclassent ensemble, d'un seul mouvement et avec leur motif — **jamais en retirant un chiffre
+  d'un côté et en le laissant de l'autre.** Je le ferai sur un mot.
+
+| Date | État | Quoi |
+|---|---|---|
+| 15.10.2026 02:10 | **RENDU `l4c-cet`** | **7 gabarits posés · JOUABLES 3 941 → 3 984 · JOUBAR 54,1 % → 54,7 % · 0 DEVENU FAUTIF · catalogue 0 faute.** Branche de l'autre fenêtre FONDUE une seconde fois (sa pose de `konfigSetzen`, +5), rien d'écrasé. Banc : **code nu 1**, 94 verts, 1 ignoré, 1 rouge (`joubar.test.js ④`, péremption de l'artefact que ma pose cause légitimement — régénéré pour lire le triplet, puis RESTAURÉ : il naît chez la coordinatrice). Trois de mes onze « levées » sont tombées à la lecture et je dis laquelle et pourquoi ; une est retenue parce que le Drehbuch lui nomme le mauvais écran. Deux instruments livrés : `_outils/role-voit-ecran.mjs` (le rôle du geste voit-il l'écran que le geste nomme ? 47 gestes examinés, 4 hors écran) et `_outils/bouton-gris.mjs` (**47 gestes déjà verts sur 46 portes** tiennent peut-être sur un bouton gris — question ouverte à la coordination, recommandation : ne rien dégager maintenant, et si lecture stricte, les reclasser ENSEMBLE). `src/` **0 fichier modifié**. |
