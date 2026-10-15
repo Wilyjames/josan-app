@@ -93,6 +93,31 @@ describe(`LAUF 4 · D-IDEM ④ · ${PORTE} — une parole transcrite deux fois f
     expect((await file()).length, `${PORTE} : deux transcriptions distinctes doivent rester deux retours`).toBe(2);
   });
 
+  it("⑦ ET LA PORTE REND TOUJOURS LE RETOUR QUI EST AU MAGASIN — c'est ce qui sauve la chaîne `erfasse → validiere`", async () => {
+    // LA QUESTION QUE CETTE CLAUSE FERME. L'écran de l'Einsatzleitung
+    // (`bestaetigung/components/UnbestaetigtBoard.jsx`) transcrit PUIS valide
+    // dans la foulée (décision de Wilfrid du 12.10). Il validait avec l'id de
+    // l'objet qu'il venait de FABRIQUER — or `neueRueckmeldung` frappe un id
+    // neuf à chaque appel. Sur un envoi rejoué, la porte dédoublonne et rend
+    // le PREMIER retour : l'id local ne désigne alors RIEN qui soit rangé, et
+    // la validation qui suit viserait un introuvable, dans un flux qui écrit
+    // de la PRÉSENCE.
+    //  CE QUE LA PORTE GARANTIT, et que l'écran peut donc lire : ce qu'elle
+    // rend est TOUJOURS le retour tel qu'il est au magasin — le neuf quand
+    // elle écrit, le premier quand la clef a déjà été vue. L'écran prend donc
+    // l'id du RETOUR RENDU, et la chaîne tient dans les deux cas.
+    const neuf = await rueckRepository.erfassen({ ...RETOUR, clientRequestId: RUF });
+    const rejoue = await rueckRepository.erfassen({ ...RETOUR, clientRequestId: RUF, id: "autre-id-fabrique" });
+    const l = await file();
+    expect(l.length, "un seul retour au magasin").toBe(1);
+    // Le retour rendu au rejeu est CELUI QUI EST RANGÉ, pas l'objet présenté.
+    expect(rejoue.id, "la porte rend le retour du magasin").toBe(neuf.id);
+    expect(l.some((r) => r && r.id === rejoue.id),
+      "l'id rendu est rangé — la validation peut le viser").toBe(true);
+    expect(l.some((r) => r && r.id === "autre-id-fabrique"),
+      "et l'id fabriqué par le second envoi n'est NULLE PART").toBe(false);
+  });
+
   it("⑥ ET LA CLEF N'ENTRE QUE SI ELLE A ÉTÉ DITE : un retour sans clef garde sa forme", async () => {
     // La porte ne range pas un « on ne sait pas » déguisé en valeur.
     await rueckRepository.erfassen({ ...RETOUR });

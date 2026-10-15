@@ -264,7 +264,7 @@ de nouveau **sans rien écrire**. L'un qui écrit au second tour est un vrai
 défaut, et COORD veut son nom.
 
 ### CE QUI RESTE OUVERT DE L'ÉTAPE PRÉCÉDENTE, À NE PAS PERDRE
-L'émetteur ④ (`UnbestaetigtBoard.jsx:293`) : une seule question, posée plus bas
+L'émetteur ④ (`UnbestaetigtBoard.jsx`) : **instruit et fermé le 15.10**, voir plus bas
 dans cette page — *la validation doit-elle reprendre l'id rendu par `erfassen`
 plutôt que celui de l'objet local ?* Sa porte est verte et a son banc.
 
@@ -524,8 +524,8 @@ transforme jamais un geste refusé en geste accepté.
 ## LA LIGNE D'ÉTAT
 
 **13/13 VERTES 4ee8c6b68** — les treize portes sont corrigées, chacune avec son
-banc, **et 10 des 11 écrans émetteurs frappent leur clef** : la chaîne est
-fermée de bout en bout sur douze des treize portes. Le onzième émetteur (④) est
+banc, **et les 11 écrans émetteurs frappent leur clef** : la chaîne est
+fermée de bout en bout sur les treize portes. Le onzième émetteur (④) est
 une question à instruire, nommée plus bas — sa porte, elle, est verte.
 `npx vitest run src/__tests__/lauf4/didem-` : **13 fichiers, 77 clauses, code
 de sortie nu 0.** Les quatre portes qui portent de l'argent d'abord, chacune
@@ -653,16 +653,45 @@ Deux repères de `S21` pinglaient le TEXTE d'un site d'appel pour vérifier un
 ORDRE (le refus précède l'écriture) : le repère suit le site d'appel, l'intention
 ne change pas.
 
-### ⚠ LE ONZIÈME ÉMETTEUR — ④ — EST À INSTRUIRE, PAS À IMPROVISER
-`bestaetigung/components/UnbestaetigtBoard.jsx:293` bâtit la Rückmeldung par
-`neueRueckmeldung` **puis la VALIDE aussitôt** avec `rueckmeldung.id`. Or
-`neueRueckmeldung` frappe un id neuf à chaque appel : sur un rejeu dédoublonné,
-la porte rend le PREMIER retour (premier id), et la validation qui suit viserait
-un id jamais rangé. **Poser la clef ici sans trancher d'abord « quel id la
-validation reprend » casserait la chaîne erfasse → validiere, dans un flux qui
-écrit de la présence.** La porte ④ est verte et a son banc ; c'est l'émetteur
-seul qui attend. Question à instruire, une seule : *la validation doit-elle
-reprendre l'id rendu par `erfassen` plutôt que celui de l'objet local ?*
+### LE ONZIÈME ÉMETTEUR — ④ — EST INSTRUIT ET FERMÉ : LA PORTE RÉPONDAIT ELLE-MÊME
+
+**La question était** : *la validation doit-elle reprendre l'id rendu par
+`erfassen` plutôt que celui de l'objet local ?* **Réponse : oui, et ce n'était
+pas un arbitrage — c'était une propriété de la porte que je n'avais pas lue.**
+
+`bestaetigung/components/UnbestaetigtBoard.jsx` bâtit la Rückmeldung par
+`neueRueckmeldung` **puis la VALIDE aussitôt** (décision de Wilfrid du 12.10).
+`neueRueckmeldung` frappe un id neuf à chaque appel : sur un envoi rejoué, la
+porte dédoublonne et rend le PREMIER retour, donc `rueckmeldung.id` ne désigne
+plus rien de rangé et la validation viserait un introuvable — **dans un flux
+qui écrit de la PRÉSENCE**. C'est ce qui m'avait arrêté.
+
+**CE QUE LA PORTE GARANTIT, et je l'ai vérifié au lieu de le supposer** :
+`rueckRepository.erfassen` rend **toujours** le retour tel qu'il est AU
+MAGASIN — le neuf quand elle écrit (`return rueck`), le **premier** quand la
+clef a déjà été vue (`return gleicherRuf`, `bestaetigung/repository.js:517`).
+Et `befehlDefinieren` (`src/lib/befehle.js:142`) rend ce retour à l'appelant
+sous `ergebnis`, que l'écran destructurait déjà pour `validieren`.
+
+**DONC L'ÉCRAN LIT LE RETOUR RENDU** : `id: (erfasst && erfasst.id) || rueckmeldung.id`
+— le repli garde l'ancien chemin si une porte ne rend rien. Et la clef est
+frappée **par geste**, pas gardée dans un ref : ce tableau appelle `erfasse`
+pour des noms et des Schichten différentes, et réutiliser la clef du clic
+précédent ferait avaler une transcription qui concerne **quelqu'un d'autre**.
+
+**LA PROPRIÉTÉ EST MAINTENANT TENUE PAR UN BANC** — `didem-04` clause ⑦ :
+un second envoi qui porte la même clef ET un id fabriqué différent reçoit
+l'id du retour RANGÉ, et l'id fabriqué n'est **nulle part** au magasin. C'est
+exactement ce dont l'écran dépend.
+
+**ET LE REPÈRE DE LA MAISON A SUIVI LE SITE D'APPEL, EN DEMANDANT PLUS
+QU'AVANT** : `einsatzleiter-bestaetigt-sofort.test.js:42` pinglait
+`id: rueckmeldung.id`, l'objet LOCAL. Ce que ce banc doit tenir, c'est « le
+MÊME retour » — donc celui que la porte a rangé. Il exige désormais les deux
+lignes : que l'écran LISE le résultat de `erfassen`, et qu'il en tire l'id,
+repli compris. L'intention ne change pas ; elle est mieux gardée.
+
+**LA CHAÎNE DE LA FORME (a) EST DONC FERMÉE SUR LES ONZE ÉMETTEURS, 11/11.**
 
 ### ⚠ CE QUE LA FORME (a) N'ÉTEINT PAS TOUTE SEULE — À LA COORDINATION
 La forme (a) est **pilotée par l'émetteur** : une porte ne dédoublonne que ce
