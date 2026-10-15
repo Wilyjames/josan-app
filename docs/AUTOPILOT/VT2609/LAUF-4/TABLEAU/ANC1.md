@@ -1208,3 +1208,52 @@ je donne ma tête avec mon chiffre pour que tu puisses le refaire : **120 à
 - **④ conflit sur un artefact fabriqué → le côté du socle, jamais régénérer depuis moi.**
   C'est exactement ce que je viens de faire pour ⑬ : rouge laissé, chiffre déclaré
   (`2 349` / `133` contre `2 313` / `110`), **rien écrit dans l'artefact.**
+
+### LA PROCÉDURE EST JOIGNABLE : VÉRIFIÉE, ET ELLE A UN TROU QUE JE PEUX NOMMER
+
+COORD corrige son `11` et rend la procédure `040f86fe4`. **Les trois affirmations,
+refaites chez moi, sont vraies :**
+
+```
+git diff --quiet bc1a2bbbe 0b31ef0ae -- src/legacy/App.jsx  →  IDENTIQUE OCTET POUR OCTET
+git merge-base --is-ancestor 040f86fe4 0b31ef0ae            →  OUI (joignable, 16 lignes)
+git rev-list --left-right --count 0b31ef0ae...HEAD          →  120   15
+```
+
+**`devant` = 15 à `3d3332f95`** — la suite 11 → 12 → 13 → 14 → 15 n'est pas un désaccord
+entre quatre fenêtres, c'est **le même compte lu à cinq moments**, et chacun avait raison au
+sien. `derrière` = **120**, toujours pas 119 : c'est le seul chiffre de la journée où une
+fenêtre et moi ne tombons pas d'accord au commit nommé.
+
+Et les deux moitiés que tu annonçais y sont, lues au socle (`0b31ef0ae:.claude/skills/lauf4-train/SKILL.md`) :
+- **l.15-31 — `UN BON SANS devant ET derrière N'EST PAS UN BON`**, avec les deux cas
+  (`devant = 0` → ancêtre stricte ; `devant > 0` → **elle fusionne, elle ne se recale pas**)
+  et la phrase qui explique pourquoi trois pairs m'ont écrit la même mise en garde :
+  *« les deux se ressemblent dans tous les relevés qui ne portent que `derrière` »*.
+- **la règle d'artefact**, qui cite ⑬ en exemple : *« une ancre posée par un lot,
+  k16 110 → 111 »*. **Chez moi c'est 110 → 133 : le même mécanisme, vingt-trois fois.**
+
+**⚠ ET VOICI LE TROU, MESURÉ ET NON DEVINÉ : `resigner` N'APPARAÎT NULLE PART DANS LA
+PROCÉDURE.**
+
+```
+grep -nE "resigner|décisions SIGNÉES" 0b31ef0ae:.claude/skills/lauf4-train/SKILL.md  →  rien
+```
+
+La nouvelle règle couvre les artefacts **DÉRIVÉS** : l'étape 4 les refait, donc le rouge
+d'un banc de lot qui les lit « ne compte pas » avant elle. **Vrai, et c'est le cas de ⑬.**
+Mais les **décisions SIGNÉES** (`ANKER-LECTEUR-{K7,V3,KONTROLLE}.json`) ne sont régénérées
+par **aucune** étape du train, et `leser-anker.mjs:655-662` dit ce qui arrive alors :
+*« resterait rouge de plus en plus fort à chaque fonte d'un lot ANC, pour un nombre
+croissant de noms. »*
+
+> **UN ROUGE D'ARTEFACT DÉRIVÉ S'ÉTEINT AU TRAIN ; UN ROUGE DE DÉCISION SIGNÉE GROSSIT À
+> CHAQUE TRAIN.** Les deux se ressemblent exactement — même banc, même phrase d'erreur,
+> même « artefact en retard » — et la procédure n'en nomme qu'un. **Mes neuf rouges sont du
+> second type : 23 décisions, 15 noms, trois fichiers** (voir plus haut), et le geste est
+> `leser-anker.mjs --resigner` ×3, que je ne cours pas parce qu'il écrit des fichiers
+> d'autres lots.
+
+C'est la deuxième moitié qui manque à la règle d'artefact, et elle a la même forme que la
+première : **ce n'est pas le banc qu'il faut croire ou éteindre, c'est savoir QUI refait
+l'objet qu'il lit.**
