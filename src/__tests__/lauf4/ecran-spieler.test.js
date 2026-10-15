@@ -430,6 +430,49 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
     await manque.spieler.pool.alleSchliessen();
   });
 
+  it("⑤ septies L'OK ÉTEINT N'EST NI UN PASSAGE NI UN REFUS DE DROIT : la porte n'a pas été appelée", async () => {
+    // 15.10.2026, relevé de CET sur `fuhrparkRepository.loeschen`. L'app refuse
+    // en ÉTEIGNANT l'OK de sa boîte (`Bestaetigen.jsx:151`) avec la raison dans
+    // le `title` (`:152-156`) : la porte n'est jamais appelée, AUCUN TOAST ne
+    // paraît, `refusInDerSeite` ne lit rien — et mon juge concluait
+    // `angenommen` → FAIL classe B « l'interface laisse jouer l'action
+    // interdite » ALORS QUE L'INTERFACE A REFUSÉ. Une fausse accusation contre
+    // une interface qui marche, qui envoie un lot la « corriger ».
+    const VERBOT = {
+      ...GESTE, id: "2026-11-26|statistiker|kondition-entfernen|pflicht",
+      akteur: { profil: "statistiker", konto: "p-rolle-statistiker" },
+      tor: "bueroRepository.konditionEntfernen",
+      erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
+      rezept: { schirm: "statistik", schritte: [{ klick: "kondition.aktionen" }] },
+      lesen: [], kontrollen: [],
+    };
+    const scene = () => neueSzene({
+      menue: ["statistik"],
+      anker: {
+        "kondition.aktionen": [{
+          text: "Entfernen",
+          onClick: (sz) => {
+            // la boîte de l'app : un champ OBLIGATOIRE vide, donc l'OK est
+            // éteint et porte son motif. Aucun toast : la porte n'est pas appelée.
+            sz.modal = { titel: "Kondition entfernen?", frage: true, knopf: "OK, löschen", knopfAus: true, knopfTitel: "Bitte das Pflichtfeld ausfüllen" };
+          },
+        }],
+      },
+    });
+    const b = buehne({ szenen: { "p-rolle-statistiker": scene() } });
+    const r = await b.spieler.geste(VERBOT);
+    // NI FAIL (l'interface n'a rien laissé passer) NI PASS (le droit n'a pas été
+    // éprouvé) : BLOCKED, et le motif nomme ce qui manque et à qui.
+    expect(r.verbot.ui.art).toBe("frage-pflichtfeld-offen");
+    expect(r.verbot.ui.verweigert).toBe(null);
+    expect(r.statut).toBe("BLOCKED");
+    expect(r.verbot.ui.motif).toMatch(/jamais été appelée/);
+    // et la ligne de preuve garde le motif de l'app, mot pour mot
+    expect(r.verbot.frage).toMatchObject({ geantwortet: false, art: "pflichtfeld" });
+    expect(r.verbot.frage.titel).toBe("Bitte das Pflichtfeld ausfüllen");
+    await b.spieler.pool.alleSchliessen();
+  });
+
   it("⑥ un compte de l'autre machine n'est jamais ouvert ici ; un geste non jouable est SKIP avec son motif", async () => {
     const b = buehne({ szenen: szenen(), kontenErlaubt: (k) => k !== "p-vt2609-m03" });
     let r = await b.spieler.geste(GESTE);

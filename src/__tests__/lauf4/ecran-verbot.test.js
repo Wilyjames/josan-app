@@ -200,6 +200,54 @@ describe("LAUF 4 · K9 · l'essai interdit", () => {
       .toMatchObject({ status: "PASS" });
   });
 
+  it("③ septies LA BOÎTE DONT L'OK EST ÉTEINT : la porte n'a jamais été appelée", () => {
+    // 15.10.2026, relevé de CET sur `fuhrparkRepository.loeschen`. Quand une
+    // boîte de confirmation porte un champ OBLIGATOIRE, l'app refuse en
+    // ÉTEIGNANT son OK (`Bestaetigen.jsx:151`, `disabled={!frei}`) et met la
+    // raison dans son `title` (`:152-156`). Aucun toast ne paraît, donc
+    // `refusInDerSeite` ne lit rien, et l'ancien jugement concluait
+    // `angenommen` → FAIL classe B « l'interface laisse jouer l'action
+    // interdite » ALORS QUE L'INTERFACE A REFUSÉ.
+    const aktion = { da: true, sichtbar: true, deaktiviert: false };
+
+    // ① SANS LA LOI, c'est le FAIL que CET a trouvé : cliqué, aucun message lu
+    expect(uiUrteil({ schirm: true, aktion, geklickt: true, meldung: null }, "Keine Berechtigung", { anker: "df.bst-ok" }))
+      .toMatchObject({ art: "angenommen", verweigert: false });
+
+    // ② AVEC LA LOI : la boîte garde son OK éteint pour un champ obligatoire —
+    // BLOCKED, et surtout PAS un refus prouvé. La boîte dit « remplis le champ »,
+    // pas « tu n'as pas le droit » : le droit sous essai n'a jamais été éprouvé.
+    const pflicht = uiUrteil(
+      { schirm: true, aktion, geklickt: true, meldung: null, frage: { geantwortet: false, art: "pflichtfeld", titel: "Bitte das Pflichtfeld ausfüllen" } },
+      "Keine Berechtigung", { anker: "df.bst-ok" });
+    expect(pflicht).toMatchObject({ art: "frage-pflichtfeld-offen", verweigert: null });
+    expect(pflicht.motif).toMatch(/jamais été appelée/);
+    expect(pflicht.motif).toMatch(/pas un refus de droit/);
+    // ni FAIL, ni PASS : BLOCKED classe I, quelle que soit la réponse de la base
+    for (const basis of [{ verweigert: true, art: "rls-42501" }, { verweigert: false, art: "http-200" }, { verweigert: null, art: "http-500" }]) {
+      const v = verbotVerdikt(pflicht, basis);
+      expect(v.status, basis.art).not.toBe("PASS");
+      if (basis.verweigert !== false) expect(v, basis.art).toMatchObject({ status: "BLOCKED", klasse: "I" });
+    }
+
+    // ③ ET LE MOT NON TAPÉ EST À MOI, PAS À L'APP : c'est mon `bestaetigen` qui
+    // devait le taper, et un échec de mon instrument ne prouve aucun refus.
+    const mot = uiUrteil(
+      { schirm: true, aktion, geklickt: true, meldung: null, frage: { geantwortet: false, art: "wort", titel: "Zum Bestätigen dieses Wort eingeben: LÖSCHEN" } },
+      "Keine Berechtigung", { anker: "df.bst-ok" });
+    expect(mot).toMatchObject({ art: "frage-wort-non-tape", verweigert: null });
+    expect(mot.motif).toMatch(/mon instrument/);
+
+    // ④ ET LA BOÎTE RÉPONDUE NE CHANGE RIEN : le jugement reste celui du message
+    expect(uiUrteil({ schirm: true, aktion, geklickt: true, meldung: "Keine Berechtigung", frage: { geantwortet: true } }, "Keine Berechtigung", { anker: "df.bst-ok" }))
+      .toMatchObject({ art: "meldung", verweigert: true });
+    // et un OK éteint ne masque pas un refus que la page a VRAIMENT affiché :
+    // la loi passe avant `meldung` parce que la porte n'a pas été appelée, donc
+    // un message présent viendrait d'autre chose — on le dit au lieu de le lire.
+    expect(uiUrteil({ schirm: true, aktion, geklickt: true, meldung: "autre chose", frage: { geantwortet: false, art: "pflichtfeld", titel: "x" } }, "", { anker: "df.bst-ok" }))
+      .toMatchObject({ art: "frage-pflichtfeld-offen", verweigert: null });
+  });
+
   it("④ le verdict : vert seulement si les deux refusent ; la base qui accepte est une classe C", () => {
     const uiNein = { verweigert: true, art: "aktion-fehlt", motif: "" };
     expect(verbotVerdikt(uiNein, { verweigert: true, art: "rls-42501" })).toMatchObject({ status: "PASS" });

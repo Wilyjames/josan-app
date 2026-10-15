@@ -305,6 +305,36 @@ export function uiUrteil(befund, erwartetMotif = "", { anker = null, imBanc = nu
   }
   if (a.deaktiviert) return { verweigert: true, art: "aktion-deaktiviert", motif: a.titel || "l'action est désactivée" };
   if (!befund.geklickt) return { verweigert: null, art: "aktion-da", motif: "l'action est offerte ; à blanc, elle n'est pas cliquée" };
+  // LA BOÎTE DONT L'OK EST ÉTEINT : LA PORTE N'A JAMAIS ÉTÉ APPELÉE.
+  //
+  // 15.10.2026, relevé de CET sur `fuhrparkRepository.loeschen`. Quand une boîte
+  // de confirmation porte un champ OBLIGATOIRE, l'app refuse en ÉTEIGNANT son OK
+  // (`Bestaetigen.jsx:151`) et met la raison dans son `title` (`:152-156`). Donc
+  // aucun toast ne paraît, `refusInDerSeite` ne lit rien, et l'ancien jugement
+  // concluait `angenommen` → FAIL classe B « l'interface laisse jouer l'action
+  // interdite », ALORS QUE L'INTERFACE A REFUSÉ. Une fausse accusation contre
+  // l'app, qui envoie un lot corriger une interface qui marche.
+  //
+  // ET CE N'EST POURTANT PAS UN REFUS PROUVÉ, ce qui est le piège de ce défaut :
+  // la boîte dit « remplis le champ obligatoire », pas « tu n'as pas le droit ».
+  // Le droit sous essai n'a JAMAIS été éprouvé — la porte n'a pas été appelée.
+  // Replier ce motif dans `meldung` rendrait soit un FAIL `meldung-anders` (le
+  // motif attendu ne correspond pas), soit, s'il correspondait par hasard, un
+  // PASS sur un droit que personne n'a testé. Les deux sont faux. Donc BLOCKED,
+  // et le motif nomme ce qui manque et à qui : une valeur pour le champ que la
+  // boîte exige, qui est au geste et à son gabarit.
+  //
+  // Le cas du MOT, lui, est à moi : c'est mon `bestaetigen` qui devait le taper.
+  // Un échec de mon instrument ne devient jamais un refus prouvé.
+  if (befund.frage && befund.frage.geantwortet === false && befund.frage.art === "pflichtfeld")
+    return { verweigert: null, art: "frage-pflichtfeld-offen",
+      motif: `la boîte de question garde son OK éteint — « ${String(befund.frage.titel || "champ obligatoire vide").slice(0, 80)} » :`
+        + " la porte n'a jamais été appelée, donc le droit sous essai n'est pas éprouvé."
+        + " Ce n'est pas un refus de droit : il manque au geste la valeur du champ que la boîte exige" };
+  if (befund.frage && befund.frage.geantwortet === false && befund.frage.art === "wort")
+    return { verweigert: null, art: "frage-wort-non-tape",
+      motif: `la boîte demande son mot de confirmation et il n'a pas été tapé (« ${String(befund.frage.titel || "").slice(0, 60)} ») :`
+        + " c'est mon instrument qui devait le taper, et un échec de ma part ne prouve aucun refus" };
   if (befund.meldung) {
     const passt = !erwartetMotif || normMotif(befund.meldung).includes(normMotif(erwartetMotif));
     return { verweigert: true, art: passt ? "meldung" : "meldung-anders", motif: befund.meldung };

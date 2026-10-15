@@ -419,8 +419,23 @@ export class Spieler {
       if (await feld.count()) await feld.fill(wort);
     }
     const knopf = box.locator(".m-actions button.btn-prim").first();
-    if (!(await knopf.count())) return { ok: false, grund: "bouton de validation absent" };
-    if (await knopf.isDisabled()) return { ok: false, grund: `bouton de validation fermé (${(await knopf.getAttribute("title")) || "motif non dit"})` };
+    if (!(await knopf.count())) return { ok: false, art: "ohne-knopf", grund: "bouton de validation absent" };
+    if (await knopf.isDisabled()) {
+      // LE MOTIF DU BOUTON ÉTEINT EST CLASSÉ, et pas seulement recopié.
+      // L'app refuse en ÉTEIGNANT son OK (`Bestaetigen.jsx:151`, `disabled={!frei}`)
+      // et met la raison dans son `title` (`:152-156`). Il y a DEUX raisons, et
+      // elles n'appartiennent pas au même lot :
+      //  · « Bitte das Pflichtfeld ausfüllen » — la boîte exige une remarque que
+      //    le geste n'apporte pas (`eingabe.pflicht`, `Bestaetigen.jsx:46`). La
+      //    porte n'est jamais appelée : ce n'est ni un refus de droit, ni un
+      //    passage ;
+      //  · « Zum Bestätigen dieses Wort eingeben: X » — le mot n'est pas tapé,
+      //    et c'est MOI qui devais le taper (ci-dessus). Un échec de mon
+      //    instrument ne doit jamais devenir un refus prouvé.
+      const titel = (await knopf.getAttribute("title")) || "";
+      const art = /Wort eingeben/i.test(titel) ? "wort" : "pflichtfeld";
+      return { ok: false, art, titel, grund: `bouton de validation fermé (${titel || "motif non dit"})` };
+    }
     await knopf.click();
     return { ok: true };
   }
@@ -561,11 +576,11 @@ export class Spieler {
       // et ce pas ne fait rien.
       if (await frageOffen(e.page)) {
         const b = await this.bestaetigen(e.page);
-        frage = { geantwortet: b.ok, grund: b.ok ? "boîte de question répondue avant de juger" : b.grund };
+        frage = { geantwortet: b.ok, art: b.art || null, titel: b.titel || null, grund: b.ok ? "boîte de question répondue avant de juger" : b.grund };
       }
       await warten(1500);
       const meldung = (await e.page.evaluate(refusInDerSeite).catch(() => null)) || (r && !r.ok ? r.grund : null);
-      ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung }, g.erwartet && g.erwartet.motif, { anker: angebot });
+      ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung, frage }, g.erwartet && g.erwartet.motif, { anker: angebot });
     }
     const noetig = basisNoetig(g);
     const basis = noetig ? await this.basisVersuch(e, g) : undefined;
