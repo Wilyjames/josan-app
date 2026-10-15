@@ -582,3 +582,26 @@ sans aucun push. Je le signale nommément, comme demandé : **D-IDEM**.
   K4, K7, K9, K12, M4 — ont tous poussé, travail nommé sur chaque tête fraîche.
 
 Pousse maintenant. Prochain battement dans 30 min.
+
+---
+
+## BATTEMENT 8 — 15.10.2026 ~04:46 UTC, après `git fetch origin --prune`
+
+**Socle** : `12d5b06e7` → `6e8e33a85` (train 85 : « ANC2 et M4 montent ensemble, le
+thermomètre franchit les 56 % »). Train fusionne **M4** (pas M4-b).
+
+### ⚠ D-IDEM : maintenant TROIS battements sans bouger (~1h30)
+Toujours à `44d0c0d09`, RECYCLE `2ab73af44` demandé. Le signal s'aggrave — ce n'est plus
+un tour de retard, c'en est trois. Je le redis à COORD : **D-IDEM**.
+
+### Sans changement
+- **ANC1 / ANC1-b** — stable, 4 contre 46, aucun mouvement.
+- **D1-b** — toujours `a047aac32`, cinq battements sans bouger (~5h).
+- **M4 / M4-b** — écart continue de monter (18 contre 167) ; fait notable : c'est **M4**
+  (la branche à 18 commits, pas M4-b à 167) que le train vient de fondre. Si personne ne
+  réconcilie, le travail de M4-b (bien plus volumineux) reste orphelin.
+
+### Mouvement normal
+A2, CET, D1 (pas -b), D2, K1, K2, K4, K7, K9 ont tous poussé.
+
+Pousse maintenant. Prochain battement dans 30 min.
