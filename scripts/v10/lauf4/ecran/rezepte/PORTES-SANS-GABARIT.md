@@ -1006,3 +1006,35 @@ facture jointe pour `panneStatusSetzen` (qui passe bien `id: e.id`, l'id réel d
 **C'est donc un CRIBLE pour aller lire, jamais un verdict** : une porte sur trois, dans mon
 échantillon. Le test qui tranche est à la main, en trois lignes de lecture : *la clef que le geste
 nomme est-elle celle que le handler passe, ou une autre ?*
+
+
+---
+
+## 16.10.2026 — TROIS PORTES DONT LA NOTE EST TOMBÉE ET QUI RESTENT POURTANT SANS GABARIT, AVEC LE MOTIF MESURÉ (lot S3, et je n'écris rien dans son lot : je rends la lecture)
+
+Le crible de la classe E (`rezepte/NOTES-PERIMEES-DU-DREHBUCH.md`) a montré que les notes de
+`kraftstoffRepository.annehmen`, `.belegEinreichen` et `.belegPruefen` sont **fausses sur l'arbre du
+jour** : K16 a posé leurs prises le 13.10. **Je suis allé voir si elles étaient pour autant
+écrivables. Elles ne le sont pas, et pas pour la raison que leur note donnait.** Voilà la lecture,
+pour que personne ne la refasse — lignes relues sur `5a2160d13`.
+
+**LE BLOCAGE COMMUN, ET IL EST DANS LE DREHBUCH, PAS DANS L'ÉCRAN.** Les trois portes nomment leur
+objet **`« nr <n> »`** (`anfrage: "nr 1"`, `beleg: "nr 13"`) — 60 gestes écartés au total. Or
+**`nr` n'existe NULLE PART dans l'app** : `grep` sur `src/modules/kraftstoff/repository.js`, sur
+`LeitstandAnfragen.jsx` et sur `LeitstandBelege.jsx` ne le trouve pas une seule fois. Ce n'est ni un
+champ du modèle, ni une colonne affichée : c'est une **numérotation interne du Drehbuch sans
+contrepartie**. Un gabarit ne peut donc pas viser l'objet que le geste nomme, quelle que soit la
+qualité des ancres. **C'est une normalisation de Drehbuch qu'il faut, pas une ancre** — et c'est le
+même défaut, à l'identique, que celui mesuré le même jour sur
+`fuhrparkRepository.kfzKostenSpeichern`, où la même voiture est nommée de trois façons.
+
+| porte | écartés | la prise existe (et où) | ce qui bloque VRAIMENT, mesuré |
+| --- | --- | --- | --- |
+| `kraftstoffRepository.belegPruefen` | 18 | `LeitstandBelege.jsx:81` — `data-anker="kraftstoff.beleg-pruefung" data-beleg={b && b.id}`, et la feuille est montée **DANS** la carte (`:342`) | La clef est l'**id du Beleg**, que le geste ne porte pas (il porte `beleg: "nr 1"` + `betragFinal`). La carte (`:243`) n'a aucune clef et n'affiche que `{a.name || a.maId}` — jamais le `nr`. L'ancre du bouton (`:165`) est donc atteignable, mais **sur la mauvaise carte une fois sur huit**. |
+| `kraftstoffRepository.annehmen` | 22 | `LeitstandAnfragen.jsx:228-229` — `data-anker="kraftstoff.anfrage" data-anfrage={a.id}` | Trois obstacles, et le premier suffit. ① **Mesuré : par (jour, Mitarbeiter nommé) les 20 écartés à `anfrage` sont TOUS UNIQUES** (20 couples, 20 fois une seule demande) — l'homme SERAIT donc un discriminant ; mais la carte affiche `{a.name || a.maId}` (`:233`), le **NOM** (« Camille Perrin »), quand le geste porte `mitarbeiter: "M03"`, un **CODE**. ② Le « ✓ Annehmen » est **éteint jusqu'à `dateiGeprueft`** (`:442-443`, titre « Bitte zuerst den hochgeladenen Beleg öffnen ») : il faut d'abord OUVRIR le justificatif, un pas de plus à ancrer. ③ Derrière, la `notiz` est **obligatoire** et son `<textarea className="inp ta">` (`:479-481`) ne porte aucune ancre, et le fieldset Unterkunft-Prüfung (`:484`) n'apparaît que sous condition. |
+| `kraftstoffRepository.belegEinreichen` | 21 | `MeineAnfragen.jsx:376` — `data-anker="mitarbeiter-kraftstoff-beleg" data-id={a.id}` | ① L'acteur est l'homme lui-même et **les 20 écartés sont chacun la seule demande de leur couple (jour, acteur)** — mais l'écran rend **TOUTES** ses demandes (`anfragen.map`, `:372`), donc l'unicité entre GESTES n'est pas l'unicité à l'ÉCRAN ; le discriminant honnête serait le `data-status={st.key}` du jeton (`:384`), une CLEF et non un mot traduit, en ancre FIXE du geste. ② Mais le formulaire `BelegUpload` (`:36-182`) **ne porte aucune ancre** : son `<input type="file">` est caché et sans id (`:120`) — servable, mais seulement par sa structure — et la seule prise stable est la classe du bouton d'envoi, `button.btn-prim.kf-beleg-send` (`:156`). ③ **ET LE GESTE PORTE UNE VALEUR QUE L'ÉCRAN NE SAIT PAS RECEVOIR** : `tankstelle: "Shell A5"`, alors que `MeineAnfragen.jsx` **n'a aucun champ Tankstelle** (`grep`, zéro occurrence) ; la porte l'accepte (`repository.js:637`) mais l'écran ne la remplit que par l'**OCR de la photo** (`:689`, `clean(tankstelle) || erstStation(ocrTickets)`). Un gabarit écrirait donc un objet DIFFÉRENT de celui que le geste décrit. |
+
+**ET LE ③ DE LA DERNIÈRE LIGNE EST UN DÉFAUT D'APP, QUE JE NOMME SANS LE RÉPARER** : le Mitarbeiter
+ne peut **pas corriger la station** que l'OCR a lue sur son ticket. La porte sait recevoir la valeur,
+l'écran ne la demande jamais. Un `<input>` Tankstelle dans `BelegUpload`, à côté du montant, ferme la
+porte — et rend 21 gestes écrivables du même coup. Routé aux ANC avec le reste.
