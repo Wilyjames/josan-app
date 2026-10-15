@@ -14,7 +14,9 @@
   {
    "famille": "GESTE-REFUSE",
    "cellules": 1277,
+   "gestes": 547,
    "portes": 245,
+   "modules": 24,
    "controles": {
     "STALE VERSION/CAS": 215,
     "IDEMPOTENCE": 199,
@@ -29,31 +31,59 @@
    "quoi": "la porte a REFUSÉ le geste : il n'y a ni écriture à juger, ni rejeu à faire. Le banc a raison de ne rien conclure"
   },
   {
-   "famille": "ENTREE-QUI-DECRIT",
-   "cellules": 605,
-   "portes": 82,
+   "famille": "ENTREE-QUI-DECRIT-PORTE-EXPOSEE",
+   "cellules": 131,
+   "gestes": 91,
+   "portes": 24,
+   "modules": 7,
    "controles": {
-    "RÜCKWEG": 76,
-    "MISSING REASON": 66,
-    "STALE VERSION/CAS": 66,
-    "LIVE RIGHT REMOVED": 57,
-    "CLOSED MONTH": 54,
-    "NOTIFICATION": 53,
-    "WRONG ACTOR": 53,
-    "DOUBLE CLICK": 47,
-    "IDEMPOTENCE": 46,
-    "AUDIT": 44,
-    "GOOD ACTOR": 43
+    "RÜCKWEG": 23,
+    "MISSING REASON": 16,
+    "STALE VERSION/CAS": 16,
+    "WRONG ACTOR": 12,
+    "NOTIFICATION": 12,
+    "LIVE RIGHT REMOVED": 11,
+    "DOUBLE CLICK": 10,
+    "CLOSED MONTH": 9,
+    "IDEMPOTENCE": 8,
+    "GOOD ACTOR": 7,
+    "AUDIT": 7
+   },
+   "verdict": "TROU QUI SE FERME",
+   "ferme": "donner à la porte son entrée d'adaptateur : sa déclaration prend 2 arguments ou plus et le banc l'appelle avec un objet unique",
+   "chez": "K2 · aufrufer.mjs · objet-exposition.mjs",
+   "quoi": "l'entrée « décrit au lieu de porter » SUR UNE PORTE EXPOSÉE au sens de K8 : la cause est la FORME DE L'APPEL, pas l'écriture du geste. Même famille que D-APPEL-PAR-OBJET"
+  },
+  {
+   "famille": "ENTREE-QUI-DECRIT-PORTE-A-UN-OBJET",
+   "cellules": 474,
+   "gestes": 293,
+   "portes": 58,
+   "modules": 10,
+   "controles": {
+    "RÜCKWEG": 53,
+    "MISSING REASON": 50,
+    "STALE VERSION/CAS": 50,
+    "LIVE RIGHT REMOVED": 46,
+    "CLOSED MONTH": 45,
+    "NOTIFICATION": 41,
+    "WRONG ACTOR": 41,
+    "IDEMPOTENCE": 38,
+    "DOUBLE CLICK": 37,
+    "AUDIT": 37,
+    "GOOD ACTOR": 36
    },
    "verdict": "TROU QUI SE FERME",
    "ferme": "réécrire l'entrée du geste pour qu'elle PORTE sa donnée",
-   "chez": "K2 · écrivain du jour",
-   "quoi": "l'entrée du geste DÉCRIT sa donnée au lieu de la porter : la porte ne reçoit rien à écrire. C'est la plus grosse famille, et elle se ferme geste par geste"
+   "chez": "écrivain du jour",
+   "quoi": "la porte prend bien un objet unique : c'est l'ENTRÉE DU GESTE qui décrit sa donnée au lieu de la porter. Se ferme geste par geste"
   },
   {
    "famille": "RUCKWEG-SANS-INVERSE",
    "cellules": 406,
+   "gestes": 331,
    "portes": 406,
+   "modules": 30,
    "controles": {
     "RÜCKWEG": 406
    },
@@ -65,7 +95,9 @@
   {
    "famille": "VERSION-INERTE-EN-MEM",
    "cellules": 199,
+   "gestes": 198,
    "portes": 199,
+   "modules": 28,
    "controles": {
     "STALE VERSION/CAS": 199
    },
@@ -77,7 +109,9 @@
   {
    "famille": "CODE-QUI-RECLAME-UN-ESSAI",
    "cellules": 17,
+   "gestes": 17,
    "portes": 17,
+   "modules": 11,
    "controles": {
     "MISSING REASON": 14,
     "NOTIFICATION": 3
@@ -90,7 +124,9 @@
   {
    "famille": "CODE-DECLARE-AU-REGISTRE",
    "cellules": 34,
+   "gestes": 33,
    "portes": 27,
+   "modules": 16,
    "controles": {
     "STALE VERSION/CAS": 8,
     "CLOSED MONTH": 7,
@@ -105,7 +141,9 @@
   {
    "famille": "TOUS-LES-PROFILS-ECRIVENT",
    "cellules": 21,
+   "gestes": 21,
    "portes": 21,
+   "modules": 4,
    "controles": {
     "WRONG ACTOR": 21
    },
@@ -115,7 +153,9 @@
   {
    "famille": "MODULE-SANS-L-EXPORT-ATTENDU",
    "cellules": 22,
+   "gestes": 11,
    "portes": 2,
+   "modules": 2,
    "controles": {
     "GOOD ACTOR": 2,
     "WRONG ACTOR": 2,
@@ -137,7 +177,9 @@
   {
    "famille": "GESTE-QUI-PORTE-UNDEFINED",
    "cellules": 35,
+   "gestes": 25,
    "portes": 7,
+   "modules": 3,
    "controles": {
     "RÜCKWEG": 6,
     "MISSING REASON": 5,
@@ -159,7 +201,9 @@
   {
    "famille": "REFUS-QUI-NE-PARLE-PAS-DU-MOIS",
    "cellules": 51,
+   "gestes": 51,
    "portes": 51,
+   "modules": 11,
    "controles": {
     "CLOSED MONTH": 51
    },
@@ -169,7 +213,9 @@
   {
    "famille": "GESTE-EST-UN-REFUS-ATTENDU",
    "cellules": 3,
+   "gestes": 3,
    "portes": 3,
+   "modules": 3,
    "controles": {
     "GOOD ACTOR": 3
    },
@@ -179,7 +225,9 @@
   {
    "famille": "MONDE-SANS-L-OBJET-DU-GESTE",
    "cellules": 35,
+   "gestes": 27,
    "portes": 8,
+   "modules": 5,
    "controles": {
     "CLOSED MONTH": 6,
     "LIVE RIGHT REMOVED": 4,
@@ -201,7 +249,9 @@
   {
    "famille": "DROIT-INRETIRABLE-PAR-DESSEIN",
    "cellules": 8,
+   "gestes": 8,
    "portes": 8,
+   "modules": 2,
    "controles": {
     "LIVE RIGHT REMOVED": 8
    },
@@ -211,7 +261,9 @@
   {
    "famille": "REFUS-POUR-UNE-AUTRE-RAISON",
    "cellules": 12,
+   "gestes": 12,
    "portes": 12,
+   "modules": 9,
    "controles": {
     "MISSING REASON": 5,
     "STALE VERSION/CAS": 4,
@@ -223,7 +275,9 @@
   {
    "famille": "MONDE-SANS-L-OBJET-NOMME",
    "cellules": 114,
+   "gestes": 113,
    "portes": 105,
+   "modules": 25,
    "controles": {
     "MISSING REASON": 95,
     "CLOSED MONTH": 5,
@@ -243,7 +297,9 @@
   {
    "famille": "GESTE-SANS-EFFET",
    "cellules": 101,
+   "gestes": 81,
    "portes": 79,
+   "modules": 24,
    "controles": {
     "AUDIT": 79,
     "NOTIFICATION": 22
@@ -254,7 +310,9 @@
   {
    "famille": "DREHBUCH-CHAMP-MANQUANT",
    "cellules": 56,
+   "gestes": 42,
    "portes": 10,
+   "modules": 6,
    "controles": {
     "STALE VERSION/CAS": 9,
     "LIVE RIGHT REMOVED": 8,
@@ -276,7 +334,9 @@
   {
    "famille": "GARDE-DE-DOMAINE-INCONNU",
    "cellules": 33,
+   "gestes": 33,
    "portes": 26,
+   "modules": 5,
    "controles": {
     "WRONG ACTOR": 23,
     "LIVE RIGHT REMOVED": 10
@@ -289,7 +349,9 @@
   {
    "famille": "MONDE-SANS-LA-CONDITION",
    "cellules": 13,
+   "gestes": 13,
    "portes": 13,
+   "modules": 7,
    "controles": {
     "CLOSED MONTH": 13
    },

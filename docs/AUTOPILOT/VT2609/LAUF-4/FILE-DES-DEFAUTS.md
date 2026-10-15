@@ -1374,8 +1374,9 @@ comme un vert »*. Mesuré :
 
 | cellules | famille | se ferme chez | quoi |
 |---|---|---|---|
-| **605** | `ENTREE-QUI-DECRIT` | **K2 · écrivain du jour** | l'entrée du geste DÉCRIT sa donnée au lieu de la porter : la porte ne reçoit rien à écrire |
-| **406** | `RUCKWEG-SANS-INVERSE` | **K4 · le registre** | le contrôle du chemin de retour ne sait pas QUELLE porte défait celle-ci. **UN CHAMP DE REGISTRE PAR PORTE** (`kontrollParameter.RÜCKWEG`) et 406 cellules deviennent mesurables |
+| **474** · 293 gestes · **58 portes** | `ENTREE-QUI-DECRIT-PORTE-A-UN-OBJET` | **écrivain du jour** | la porte prend bien un objet unique : c'est l'ENTRÉE DU GESTE qui décrit sa donnée au lieu de la porter |
+| **131** · 91 gestes · **24 portes** | `ENTREE-QUI-DECRIT-PORTE-EXPOSEE` | **K2 · `aufrufer.mjs` · `objet-exposition.mjs`** | la même phrase, mais sur une porte **EXPOSÉE** au sens de K8 : la cause est **la forme de l'appel**, pas l'écriture du geste |
+| **406** · 331 gestes · **406 portes** | `RUCKWEG-SANS-INVERSE` | **K4 · le registre** | le contrôle du chemin de retour ne sait pas QUELLE porte défait celle-ci. **UNE CELLULE PAR PORTE, donc UN CHAMP DE REGISTRE PAR PORTE** (`kontrollParameter.RÜCKWEG`) et 406 cellules deviennent mesurables |
 | **199** | `VERSION-INERTE-EN-MEM` | K9 à l'écran · K2 · K12 | la garde de collision derrière `if(!DEMO && istTeamModus())` (`storage.js:682`) contre `setDemo(true)` — famille déjà écrite (§TROU) |
 | **114** | `MONDE-SANS-L-OBJET-NOMME` | K3 · écrivain | le geste nomme une Aufgabe, un Mitarbeiter, une Zahlung, une semaine absents du monde. **Plusieurs motifs le chiffrent eux-mêmes** (« 5 au registre », « 0 en tout ») : l'objet est **au registre et pas au monde** |
 | **56** | `DREHBUCH-CHAMP-MANQUANT` | écrivain du jour | le geste ne porte pas le champ sur lequel le contrôle porte |
@@ -1446,3 +1447,36 @@ L'outil **sort à 1** si le dépôt ne rend aucun commit dans la fenêtre (auque
 « inchangée » ne distinguerait rien et **toutes** les portes le seraient), si
 aucune porte ne nomme de fichier, ou si le registre nomme un fichier **absent du
 disque** — « inchangé » y serait un artefact.
+
+
+### ③ ET LA PLUS GROSSE FAMILLE SE SCINDE PAR PROPRIÉTAIRE — **j'allais envoyer 131 cellules au mauvais lot**
+
+Les 605 cellules « l'entrée du geste décrit sa donnée au lieu de la porter » ne
+sont **pas 605 corrections**, et elles ne sont **pas d'un seul propriétaire.**
+Deux mesures le disent, et aucune n'est de moi :
+
+**① LA CELLULE N'EST PAS L'UNITÉ DU TRAVAIL.** Un geste porte plusieurs
+contrôles, et une porte plusieurs gestes : **605 cellules = 373 gestes = 82
+portes**, sur 10 modules. L'outil rend désormais **les trois comptes ensemble**
+pour chaque famille, afin que personne ne lise une cellule comme une correction.
+
+**② ET LA MESURE DE K8 TRANCHE LE PROPRIÉTAIRE** — citée, pas recopiée (S-072) :
+`portes-exposees-K8.json`, « *les portes dont la DÉCLARATION prend 2 arguments ou
+plus, et que le banc appelle pourtant avec un objet unique* », **189 portes,
+1 216 lignes.** Jointe à la famille :
+
+| | cellules | gestes | portes | propriétaire |
+|---|---|---|---|---|
+| la porte est **EXPOSÉE** → la cause est **la forme de l'appel** | **131** | 91 | **24** | **K2** · `aufrufer.mjs` · `objet-exposition.mjs` |
+| la porte prend bien **un objet unique** → la cause est **l'entrée du geste** | **474** | 293 | **58** | **écrivain du jour** |
+
+> **SANS CETTE JOINTURE J'AURAIS ENVOYÉ LES 605 CELLULES AU MÊME LOT, ET 131
+> D'ENTRE ELLES AU MAUVAIS.** C'est la même faute que mes quatre lignes « aucun
+> envoi dans le corps », sous une autre forme : **une phrase de motif identique
+> peut avoir deux causes, et c'est la source qui les sépare, jamais le motif.**
+
+**ET UN MODULE PORTE À LUI SEUL 41 % DU CÔTÉ DE L'ÉCRIVAIN** : `kraftstoff`,
+**195 des 474 cellules**. Puis `unterkunft` 76, `statistik` 64, `zeitbefund` 35,
+`lohn` 32, `anschlaege` 27, `projekte` 22, `ln` 9, `fahrgemeinschaft` 7, `lib` 7.
+Du côté K2 : `fahrgemeinschaft` 36, `projekte` 35, `unterkunft` 22, `statistik`
+18, `lohn` 11, `kraftstoff` 7, `ln` 2.

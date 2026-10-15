@@ -33,9 +33,15 @@ import { RACINE } from "../../../../../../scripts/v10/lauf4/geste-schema.mjs";
 const FAMILLES = [
   { nom: "GESTE-REFUSE", test: /le geste est refusé|la porte a refusé|la première écriture est refusée|refus d'ABSENCE|le geste attendait un refus/,
     juste: true, quoi: "la porte a REFUSÉ le geste : il n'y a ni écriture à juger, ni rejeu à faire. Le banc a raison de ne rien conclure" },
-  { nom: "ENTREE-QUI-DECRIT", test: /décrit sa donnée au lieu de la porter/,
-    ferme: "réécrire l'entrée du geste pour qu'elle PORTE sa donnée", chez: "K2 · écrivain du jour",
-    quoi: "l'entrée du geste DÉCRIT sa donnée au lieu de la porter : la porte ne reçoit rien à écrire. C'est la plus grosse famille, et elle se ferme geste par geste" },
+  // LA PLUS GROSSE FAMILLE SE SCINDE PAR PROPRIÉTAIRE, et c'est la jointure
+  // avec la mesure de K8 qui le dit — pas moi.
+  { nom: "ENTREE-QUI-DECRIT-PORTE-EXPOSEE", test: /décrit sa donnée au lieu de la porter/,
+    quand: (c) => EXPOSEES.has(c.porte),
+    ferme: "donner à la porte son entrée d'adaptateur : sa déclaration prend 2 arguments ou plus et le banc l'appelle avec un objet unique", chez: "K2 · aufrufer.mjs · objet-exposition.mjs",
+    quoi: "l'entrée « décrit au lieu de porter » SUR UNE PORTE EXPOSÉE au sens de K8 : la cause est la FORME DE L'APPEL, pas l'écriture du geste. Même famille que D-APPEL-PAR-OBJET" },
+  { nom: "ENTREE-QUI-DECRIT-PORTE-A-UN-OBJET", test: /décrit sa donnée au lieu de la porter/,
+    ferme: "réécrire l'entrée du geste pour qu'elle PORTE sa donnée", chez: "écrivain du jour",
+    quoi: "la porte prend bien un objet unique : c'est l'ENTRÉE DU GESTE qui décrit sa donnée au lieu de la porter. Se ferme geste par geste" },
   { nom: "RUCKWEG-SANS-INVERSE", test: /code R\d+ : le geste inverse se nomme dans kontrollParameter/,
     ferme: "nommer la porte inverse dans `kontrollParameter.RÜCKWEG`", chez: "K4 · le registre",
     quoi: "le contrôle du chemin de retour ne sait pas QUELLE porte défait celle-ci : le registre ne la nomme pas. UN CHAMP DE REGISTRE PAR PORTE, et le contrôle devient mesurable" },
@@ -86,6 +92,18 @@ const FAMILLES = [
     quoi: "le monde du banc ne porte pas l'état que le contrôle exige pour être jouable" },
 ];
 
+/** LES PORTES EXPOSÉES, MESURE DE K8 — citée, pas recopiée (S-072) :
+ *  « les portes dont la DÉCLARATION prend 2 arguments ou plus, et que le banc
+ *  appelle pourtant avec un objet unique ». 189 portes, 1 216 lignes.
+ *  ELLE SERT ICI À TRANCHER UN PROPRIÉTAIRE, et c'est tout son intérêt : quand
+ *  une entrée « décrit au lieu de porter » sur une porte EXPOSÉE, la cause est
+ *  la FORME DE L'APPEL et le remède est chez K2 ; quand la porte prend bien un
+ *  objet unique, c'est l'entrée du geste qui est en faute et le remède est chez
+ *  l'écrivain du jour. SANS CETTE JOINTURE J'AURAIS ENVOYÉ LES 605 CELLULES AU
+ *  MÊME LOT, ET 131 D'ENTRE ELLES AU MAUVAIS. */
+const EXPOSEES = new Set(JSON.parse(readFileSync(
+  join(import.meta.dirname, "portes-exposees-K8.json"), "utf8")).portes);
+
 const g = JSON.parse(readFileSync(join(RACINE, "src/diagnose/gate-sweep.json"), "utf8"));
 const cellules = [];
 for (const t of g.tore || []) {
@@ -113,7 +131,7 @@ const vu = {
 const parFamille = new Map();
 const sansFamille = [];
 for (const c of cellules) {
-  const f = FAMILLES.find((x) => x.test.test(c.grund));
+  const f = FAMILLES.find((x) => x.test.test(c.grund) && (!x.quand || x.quand(c)));
   if (!f) { sansFamille.push(c); continue; }
   if (!parFamille.has(f.nom)) parFamille.set(f.nom, []);
   parFamille.get(f.nom).push(c);
@@ -122,7 +140,12 @@ for (const c of cellules) {
 const familles = FAMILLES.map((f) => {
   const l = parFamille.get(f.nom) || [];
   return { famille: f.nom, cellules: l.length,
+    // LA CELLULE N'EST PAS L'UNITÉ DU TRAVAIL. 605 cellules ne valent pas 605
+    // corrections : un geste porte plusieurs contrôles, et une porte plusieurs
+    // gestes. Les trois comptes sont donc rendus ensemble.
+    gestes: new Set(l.map((c) => c.geste)).size,
     portes: new Set(l.map((c) => c.porte)).size,
+    modules: new Set(l.map((c) => c.modul)).size,
     controles: Object.fromEntries(Object.entries(l.reduce((m, c) => ({ ...m, [c.kontrolle]: (m[c.kontrolle] || 0) + 1 }), {})).sort((a, b) => b[1] - a[1])),
     ...(f.juste ? { verdict: "NON-JOUABILITÉ JUSTE — le banc a raison de ne rien conclure" }
       : { verdict: "TROU QUI SE FERME", ferme: f.ferme, chez: f.chez }),
