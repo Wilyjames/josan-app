@@ -1,0 +1,101 @@
+{
+  "materialRepository.uebersicht": {
+    "objekt": "la RÉCONCILIATION du stock avec les Stammdaten : `mitStammdaten` recalcule l'inventaire depuis le catalogue, et la porte le PERSISTE dans state:material quand il diffère de ce qui y dort (src/modules/material/repository.js:215-216). Elle rend ensuite chaque fiche consommable avec le solde de ses Verbrauch confirmés (`inventarMitVerbrauch`, décision 38 du 01.10.2026) — ce solde-là n'est PAS écrit, le magasin n'en garde rien.",
+    "tag": "2026-11-26",
+    "tagBeleg": "docs/AUTOPILOT/VT2609/DREHBUCH-14-TAGE.md:90 (« ### VT2609 Material · Tim Reuter »), sous le titre du jour l.11 (« ## 26.11. (jeudi) · acte CONSTRUIRE ») : le 26.11 est le premier jour où le profil Material travaille, et son premier acte est une Ausgabe par QR (l.92) — l'écran Material s'ouvre donc ce jour-là, et c'est son ouverture qui joue cette porte.",
+    "akteur": "material",
+    "ansicht": "material",
+    "schirm": "Material (à l'ouverture de l'écran, sans bouton) — et les sources du menu et de la prévision, qui partagent la MÊME requête",
+    "anker": null,
+    "funktion": [],
+    "eingabe": {
+      "basis": {
+        "art": "rest",
+        "tabelle": "app_state",
+        "methode": "PATCH",
+        "filter": {
+          "key": "eq.state:material"
+        }
+      }
+    },
+    "eingabeBeleg": "La porte ne prend AUCUN argument (`async uebersicht()`, repository.js:212) : son `eingabe` est vide comme celui de verwaltungRepository.dokumentTypenDublettenZusammenfuehren. Ses trois appelantes réelles sont les `queryFn` de src/modules/material/hooks.js:20, :119 et :143, qui partagent la même queryKey [\"material\",\"inventar\"] — une seule requête, trois lecteurs.",
+    "recht": {
+      "art": "aucun",
+      "bereich": "material",
+      "quelle": "src/modules/material/repository.js:2331",
+      "zusatz": "MESURÉ, ET C'EST UNE PARTICULARITÉ DE CETTE PORTE : la garde du module la déclare `nurLesen: [\"uebersicht\"]`, et `seriellesRepository` rend alors la méthode BRUTE — ni file d'écritures, ni Wache (src/lib/storage.js:1566 : `if(nurLesen.includes(name)){raus[name]=(...a)=>wert.apply(repo,a);continue;}`, et l'en-tête l.1545 : « Elle ne touche pas les lectures »). Aucun profil n'est donc jugé, et c'est cohérent avec son nom — mais elle ÉCRIT (voir `zweifel`)."
+    },
+    "doppel": {
+      "ergebnis": "ok",
+      "quelle": "src/modules/material/repository.js:215",
+      "zaehlt": "JOUÉ : le PREMIER appel écrit state:material (l'inventaire du magasin diffère de celui que les Stammdaten dictent), le SECOND ne l'écrit plus — la comparaison `JSON.stringify(neu.inventar) !== JSON.stringify(S.inventar)` est fausse, rien n'est réécrit. 23 fiches d'inventaire rendues dans les deux cas."
+    },
+    "idempotenz": {
+      "verhalten": "JOUÉ : rejouée, la porte relit, recalcule, trouve l'inventaire déjà réconcilié et ne réécrit pas. Aucune seconde écriture, et aucune ligne de Verlauf ni au premier ni au second appel.",
+      "quelle": "src/modules/material/repository.js:215"
+    },
+    "audit": null,
+    "auditBeleg": "MESURÉ : AUCUNE action d'audit. Le corps ne contient aucun `logEreignis` ni `audit`, et le journal du domaine `material` est VIDE après les deux appels — alors que le premier a écrit state:material. Voir `zweifel` ①.",
+    "ohne": {
+      "GOOD ACTOR": {
+        "essai": "L : le registre signé dispense ce contrôle au motif que la porte LIT. Rien n'est joué contre elle, et aucun refus n'est attendu.",
+        "ergebnis": "ohne",
+        "code": "L"
+      },
+      "WRONG ACTOR": {
+        "essai": "L : le registre signé dispense ce contrôle au motif que la porte LIT. Rien n'est joué contre elle, et aucun refus n'est attendu.",
+        "ergebnis": "ohne",
+        "code": "L"
+      },
+      "LIVE RIGHT REMOVED": {
+        "essai": "L : le registre signé dispense ce contrôle au motif que la porte LIT. Rien n'est joué contre elle, et aucun refus n'est attendu.",
+        "ergebnis": "ohne",
+        "code": "L"
+      },
+      "CLOSED MONTH": {
+        "essai": "L : le registre signé dispense ce contrôle au motif que la porte LIT. Rien n'est joué contre elle, et aucun refus n'est attendu.",
+        "ergebnis": "ohne",
+        "code": "L"
+      },
+      "MISSING REASON": {
+        "essai": "L : le registre signé dispense ce contrôle au motif que la porte LIT. Rien n'est joué contre elle, et aucun refus n'est attendu.",
+        "ergebnis": "ohne",
+        "code": "L"
+      },
+      "STALE VERSION/CAS": {
+        "essai": "L : le registre signé dispense ce contrôle au motif que la porte LIT. Rien n'est joué contre elle, et aucun refus n'est attendu.",
+        "ergebnis": "ohne",
+        "code": "L"
+      },
+      "DOUBLE CLICK": {
+        "essai": "L : le registre signé dispense ce contrôle au motif que la porte LIT. Rien n'est joué contre elle, et aucun refus n'est attendu.",
+        "ergebnis": "ohne",
+        "code": "L"
+      },
+      "IDEMPOTENCE": {
+        "essai": "L : le registre signé dispense ce contrôle au motif que la porte LIT. Rien n'est joué contre elle, et aucun refus n'est attendu.",
+        "ergebnis": "ohne",
+        "code": "L"
+      },
+      "AUDIT": {
+        "essai": "L : le registre signé dispense ce contrôle au motif que la porte LIT. Rien n'est joué contre elle, et aucun refus n'est attendu.",
+        "ergebnis": "ohne",
+        "code": "L"
+      },
+      "NOTIFICATION": {
+        "essai": "L : le registre signé dispense ce contrôle au motif que la porte LIT. Rien n'est joué contre elle, et aucun refus n'est attendu.",
+        "ergebnis": "ohne",
+        "code": "L"
+      },
+      "RÜCKWEG": {
+        "essai": "L : le registre signé dispense ce contrôle au motif que la porte LIT. Rien n'est joué contre elle, et aucun refus n'est attendu.",
+        "ergebnis": "ohne",
+        "code": "L"
+      }
+    },
+    "ohneBeleg": "Les ONZE contrôles du registre signé portent tous `stand: \"ohne\"` avec le même `grund: \"L\"` (Lecture) — src/diagnose/gate-sweep.json, porte materialRepository.uebersicht. C'est le registre lui-même qui les dispense, uniformément, parce qu'il tient cette porte pour une lectrice. Aucun code n'est donc à répondre, et aucune réponse n'est inventée. Le registre porte en outre sa propre preuve de banc : geste 2026-12-10|material|bestand-radar|dezember#woche3, BEWEIS-BANC-2026-12-10.jsonl:76, PASS « vert » — une preuve d'ÉCRAN (famille woche3), pas un geste de kontrolle.",
+    "zweifel": "① ELLE ÉCRIT, ET LE REGISTRE DISPENSE SES ONZE CONTRÔLES AU MOTIF QU'ELLE LIT. C'est la forme la plus nette du doute, et elle est dans le registre lui-même : les onze contrôles portent `grund: \"L\"` (Lecture), la garde du module la déclare `nurLesen` (repository.js:2331), son nom dit « uebersicht » — et son corps porte un vrai `await sSet(MATERIAL_KEY, neu)` (repository.js:216). MESURÉ en la jouant : le PREMIER appel change state:material ; le second ne le change plus. Ce n'est pas l'acte d'une personne — c'est une réconciliation avec des Stammdaten que leur propre porte a déjà journalisées — mais une écriture dispensée d'AUDIT, de CLOSED MONTH et de GOOD ACTOR parce qu'on la croit lectrice reste une écriture que rien ne juge. ② ELLE ÉCRIT HORS DE LA FILE DE SA PROPRE CLEF. `nurLesen` la sort de `sSeriell` ET de la Wache (src/lib/storage.js:1566 : `if(nurLesen.includes(name)){raus[name]=(...a)=>wert.apply(repo,a);continue;}` ; en-tête l.1545 : « Elle ne touche pas les lectures »). Son `sSet` n'est donc sérialisé avec aucune des vingt-six autres portes du module, qui le sont toutes. Deux ouvertures d'écran simultanées, ou une ouverture pendant une Ausgabe, écrivent state:material sans s'attendre. La conséquence réelle n'est PAS mesurée : c'est pourquoi c'est un doute et non un défaut annoncé. ③ AUCUNE LIGNE DE JOURNAL : le journal du domaine `material` est vide après les deux appels, alors que le premier a écrit. ④ Ni ancre ni ligne de couverture d'écran (`anker` null, `funktion` vide) : la porte s'ouvre avec l'écran, aucune sonde ne la joue par un bouton. ⑤ CE QUE LE LOT D3 N'A PAS FAIT, ET POURQUOI : ni trace posée, ni garde ajoutée, ni `nurLesen` retiré. Trois requêtes React dépendent de cette porte (hooks.js:20, :119, :143) et le retirer de `nurLesen` la remettrait dans la file ET sous la Wache — c'est-à-dire soumettrait l'ouverture d'un écran au droit d'écriture du domaine. À trancher par la coordination, pas par le lot.",
+    "wache": "material",
+    "tagAlternative": "Si la convention de la table est le jour où le BANC joue la porte plutôt que le jour où le Drehbuch ouvre l'écran, le registre signé donne 2026-12-10 (geste bestand-radar, BEWEIS-BANC-2026-12-10.jsonl:76). Le fait livré ici retient le 26.11 — premier jour du profil Material au Drehbuch, et première ouverture de l'écran, donc le premier appel RÉEL de cette porte, qui est aussi le seul qui écrive. À K4 de trancher si la table veut l'autre."
+  }
+}
