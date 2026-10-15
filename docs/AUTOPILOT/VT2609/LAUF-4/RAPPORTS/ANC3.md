@@ -1053,3 +1053,58 @@ plutôt que sur son message. Après `git fetch origin` complet : `git cat-file -
 **« Not a valid object name »**, et aucune branche distante ne la contient. Elle doit être locale
 à sa session, non poussée. Je m'appuie donc sur ma propre mesure, et la règle qu'elle énonce,
 je la tiens de toute façon : **je n'ai jamais régénéré cet artefact et je ne le ferai pas.**
+
+### Le dossier ENTIER couru (leçon de D2), et le seul rouge qu'il trouve n'est pas le mien : `ecran-p5` ⑤
+
+« Une pose se valide SUR LE DOSSIER, pas sur les bancs qu'on croit concernés. » Couru sur l'arbre
+fusionné, et il a fallu deux courses : la première est morte sur un `--reporter=basic` que ce
+vitest ne connaît pas — un `EXIT=1` qui n'était pas un rouge de banc, et qu'il aurait été facile
+de déclarer comme tel.
+
+```
+TZ=Europe/Berlin npx vitest run src/__tests__/lauf4/
+  Test Files  1 failed | 129 passed | 1 skipped (131)
+  Tests       1 failed | 1463 passed | 1 skipped (1465)      ·  1179 s
+```
+
+Le rouge : `src/__tests__/lauf4/ecran-p5.test.js` ⑤ « la cloche est sur chaque écran, et sa ligne
+porte sa preuve ».
+
+```
+expect(UEBERALL.cloche.weg).toMatch(/App\.jsx:5536/)
+reçu : "…(NotificationBell, src/legacy/App.jsx:5542)"
+```
+
+**Il n'est pas de moi, et c'est mesuré au socle avant d'être dit.** Worktree détaché sur
+`origin/v2-socle`, `node_modules` lié, même banc : **même rouge, même message** (1 rouge / 5 verts).
+Ascendance : `scripts/v10/lauf4/ecran/p5.mjs` a été changé dans les 8 commits du socle, par
+l'**URGENCE du 15.10** (`cdd7ae912`, train 97) ; le banc, lui, **0 commit**. Mes propres commits ne
+touchent ni `App.jsx`, ni `p5.mjs`, ni ce banc.
+
+**Et le piège va un cran plus loin que le rouge : LES DEUX NOMBRES SONT FAUX.** Re-résolu par le
+TEXTE sur l'arbre du jour, la cloche de la coque — `<NotificationBell who={glockeWer}`, entre
+`<KoordinationWaechter/>` et `data-anker="schale-suche-oeffnen"` — est à la ligne **5605** :
+
+| ce qui est écrit | où | vérité du jour | écart |
+|---|---|---|---|
+| `App.jsx:5536` | le banc, ⑤ | 5605 | −69 |
+| `App.jsx:5542` | `p5.mjs:83` (`weg`) et `:74` (le commentaire) | 5605 | −63 |
+
+5536 porte aujourd'hui l'`aria-label` du bouton `☰`, 5542 une ligne de prose : deux endroits qui
+n'ont plus rien à voir avec une cloche. **Donc porter le banc de 5536 à 5542 le rendrait VERT en
+affirmant FAUX** — exactement la forme du « 48 écrit par-dessus 110 » dont COORD me prévenait, mais
+sur un numéro de ligne au lieu d'un artefact.
+
+**Le remède, pour qui tient la plume de ces deux fichiers (K9) — je ne les touche pas :** re-résoudre
+par le texte **des deux côtés** (`p5.mjs` et le banc), ou mieux, **cesser de prendre un numéro pour
+témoin**. La preuve est dans le même paragraphe : les deux autres coordonnées que `p5.mjs` cite,
+`NotificationBell.jsx:227` (`data-anker="schale-glocke"`) et `:238` (`schale-glocke-knopf`), sont
+**encore exactes au caractère**, parce que ce sont des NOMS et non des nombres — et le fichier qui
+les porte, l'urgence ne l'a pas touché.
+
+> **UN NOM SURVIT À UNE URGENCE, UN NUMÉRO DE LIGNE NON.** C'est la raison d'être de la forme K16, et
+> ⑤ en est la démonstration par l'absurde : le banc qui garde les ancres se casse sur la seule
+> chose qu'il cite qui ne soit pas une ancre.
+
+Rouge **pré-existant au socle, hors de mes fichiers, déclaré et non ramassé** — « un rouge appartient
+à qui tient la plume du fichier où il vit, pas à qui le trouve ». Les 130 autres fichiers sont verts.
