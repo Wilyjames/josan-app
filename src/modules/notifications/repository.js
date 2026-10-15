@@ -1341,6 +1341,47 @@ export const _tablesBackend = tables;
  *  cas, parce que tout paraît fonctionner. On la signale donc bruyamment.
  *  On ne corrige PAS l'adresse automatiquement : deviner un destinataire serait
  *  pire que de le signaler. */
+/** 15.10.2026 · LAUF 4 (commission COORD, arbitrage du boss) — UN OBJET QUI
+ *  N'EST PAS UN AVIS SE REFUSE, AVEC MOTIF NOMMÉ, AU LIEU DE S'ÉCRIRE.
+ *
+ *  `sende` étale `...n` sur un squelette qui FABRIQUE un id (`nx-<temps>-<hasard>`).
+ *  Un objet sans destinataire y entrait donc et SE RANGEAIT comme une cloche :
+ *  une entrée que personne ne reçoit, que personne ne peut lire, et que chaque
+ *  remise du monde réémet. Mesuré le 26.11 : 4 041 des 4 052 cris
+ *  « ohne Empfänger » venaient d'une seule entrée de cette sorte, réémise à
+ *  chaque bac à sable.
+ *
+ *  ET L'OBJET EST TOUJOURS LE MÊME : l'ENVELOPPE D'APPEL, avec le vrai avis
+ *  imbriqué sous `n` (`{ n: {…, an: "ma:m03"}, akteur, drole, rolle,
+ *  schreibRechte }`). Une porte POSITIONNELLE appelée en MODE OBJET reçoit
+ *  l'enveloppe entière dans son premier paramètre. Le motif le DIT, parce que
+ *  c'est le diagnostic qui fait gagner l'heure : sans lui on cherche un
+ *  destinataire manquant là où c'est l'appel qui est mal formé.
+ *
+ *  CE QU'ON REFUSE ET CE QU'ON NE REFUSE PAS — la frontière est la FORME :
+ *   · PAS D'OBJET DU TOUT, ou AUCUN destinataire → refus. Ce n'est pas un avis.
+ *   · UN DESTINATAIRE PRÉSENT MAIS FAUX (`dispo:Teamleiter`) → **on crie, on
+ *     ne refuse pas**. Un avis mal adressé EST un avis, et la maison a déjà
+ *     tranché cette question juste en dessous : « on ne corrige PAS l'adresse
+ *     automatiquement : deviner un destinataire serait pire que de le
+ *     signaler ». Refuser ici serait une seconde règle sur la même question.
+ *   · UN ÉMETTEUR QUI NE SE NOMME PAS → **passe**. CLAUSE 250 ⑥ : un appelant
+ *     muet passe. IDENTITÉ N'EST PAS FORME — refuser remplacerait un défaut de
+ *     droits par une panne. Banc `d1-24` ④ est ce garde-fou : si ce correctif
+ *     fait refuser un appelant muet, il est trop large et le banc rougit.
+ *
+ *  Banc : `src/__tests__/lauf4/d1-24-un-non-avis-ne-s-ecrit-pas.test.js`. */
+function nichtAvisMotif(n) {
+  if (!n || typeof n !== "object" || Array.isArray(n))
+    return "Das ist keine Meldung (ohne Empfänger): nichts wird geschrieben.";
+  if (clean(n.an)) return null;
+  const umschlag = n.n && typeof n.n === "object" && clean(n.n.an)
+    ? " Das Objekt trägt ein verschachteltes `n` mit Empfänger: der ganze"
+      + " Aufruf-Umschlag wurde statt der Meldung übergeben."
+    : "";
+  return "Meldung ohne Empfänger: nichts wird geschrieben." + umschlag;
+}
+
 function pruefeEmpfaenger(n) {
   const an = n && n.an;
   if (!an) { console.warn("[notif] ohne Empfänger:", n && n.typ); return; }
@@ -1475,6 +1516,8 @@ const _notificationsRepositoryRoh = {
   /** @rueckweg zurueckziehen — §11.1 : l'émetteur retire sa cloche quand le
    *  fait est réglé ; c'est le retour exact de l'émission. */
   async sende(n) {
+    const motif = nichtAvisMotif(n);
+    if (motif) throw new Error(motif);
     pruefeEmpfaenger(n); // adresse inconnue = notification perdue en silence
     // Bascule 24.07 — Doppelschreiben : le KV reste TOUJOURS écrit (rollback
     // d'équipe possible à tout instant), et en mode équipe chaque émission
@@ -1508,6 +1551,10 @@ const _notificationsRepositoryRoh = {
   async sendeAlle(liste) {
     const lot = Array.isArray(liste) ? liste.filter(Boolean) : [];
     if (!lot.length) return [];
+    // LE LOT SE JUGE AVANT D'ÉCRIRE LA PREMIÈRE ENTRÉE : un lot à moitié écrit
+    // laisse le monde à moitié vrai, et c'est la moitié muette qu'on
+    // retrouverait trois jours plus tard sans savoir d'où elle vient.
+    for (const n of lot) { const m = nichtAvisMotif(n); if (m) throw new Error(m); }
     for (const n of lot) pruefeEmpfaenger(n);
     const be = notificationsBackend();
     if (be === "tables") {   // Wortlaut 532 : la table d'abord, puis la copie

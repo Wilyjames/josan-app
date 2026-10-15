@@ -31,6 +31,7 @@ import { tmpdir } from "node:os";
 import { tagSpielen } from "../../../scripts/v10/lauf4/banc/spieler.mjs";
 import { zustandNehmen } from "../../../scripts/v10/lauf4/banc/sandkasten.mjs";
 import { DREHBUCH_DIR } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+import { notificationsRepository } from "../../modules/notifications/repository.js";
 
 const TMP = mkdtempSync(join(tmpdir(), "d1-ohne-empfaenger-"));
 const AUS = join(TMP, "drehbuch");
@@ -91,6 +92,8 @@ function chaineReelle(pile) {
 
 describe("D1 · aucun avis ne part sans destinataire (le 26.11 réel)", () => {
   let cris = [];
+  const appels = { sende: 0, sendeAlle: 0 };
+  const refus = [];
   let parSite = null;
   let parChaine = null;
   let espion = null;
@@ -108,7 +111,23 @@ describe("D1 · aucun avis ne part sans destinataire (le 26.11 réel)", () => {
       }
       return vrai.apply(console, a);
     });
+    // LE TÉMOIN DE L'INSTRUMENT, posé le 15.10 après le correctif du non-avis.
+    //  Quand la mesure devient « ZÉRO », il faut prouver que la porte a bien
+    //  été appelée — sinon un zéro né d'un chemin jamais pris passerait pour
+    //  un zéro mérité. On compte donc les APPELS et les REFUS.
+    const vraiSende = notificationsRepository.sende.bind(notificationsRepository);
+    const vraiSendeAlle = notificationsRepository.sendeAlle.bind(notificationsRepository);
+    notificationsRepository.sende = async (n) => {
+      appels.sende += 1;
+      try { return await vraiSende(n); } catch (e) { refus.push(String(e && e.message)); throw e; }
+    };
+    notificationsRepository.sendeAlle = async (l) => {
+      appels.sendeAlle += 1;
+      try { return await vraiSendeAlle(l); } catch (e) { refus.push(String(e && e.message)); throw e; }
+    };
     await tagSpielen({ tag: "2026-11-26", dirs: [DREHBUCH_DIR], aus: AUS });
+    notificationsRepository.sende = vraiSende;
+    notificationsRepository.sendeAlle = vraiSendeAlle;
     espion.mockRestore();
     parSite = new Map();
     for (const c of cris) {
@@ -184,7 +203,7 @@ describe("D1 · aucun avis ne part sans destinataire (le 26.11 réel)", () => {
       + `\n(piles entières : ${RAPPORT})`).toBe(0);
   });
 
-  it("③ et les cris du JOUEUR sont nommés, avec leur compte, sans être un défaut d'app", () => {
+  it("③ IL N'Y A PLUS AUCUN CRI — et la porte a bien été appelée (sinon zéro ne voudrait rien dire)", () => {
     const sites = [...parSite].sort((a, b) => b[1] - a[1]);
     appendFileSync(RAPPORT, "\n=== SITES DES CRIS (aucun n'est du code de l'app) :\n"
       + sites.map(([s, c]) => `  ${String(c).padStart(5)}  ${s}`).join("\n") + "\n");
@@ -195,10 +214,31 @@ describe("D1 · aucun avis ne part sans destinataire (le 26.11 réel)", () => {
     //  `schreibRechte`) — comme PREMIER ARGUMENT d'une porte POSITIONNELLE
     //  (`sende(n)`). L'avis véritable reste imbriqué sous `n`. C'est la règle
     //  de M4 : une porte positionnelle appelée en mode objet reçoit toute
-    //  l'enveloppe dans son premier paramètre. Trois objets non-avis entrent
-    //  ainsi dans la boîte, et `sandkasten.mjs:78` les repose à CHAQUE geste —
+    //  l'enveloppe dans son premier paramètre. Trois objets non-avis entraient
+    //  ainsi dans la boîte, et `sandkasten.mjs:78` les reposait à CHAQUE geste —
     //  d'où des milliers de cris pour trois appels mal formés.
-    expect(sites.length).toBeGreaterThan(0);
+    //
+    // ━━━ 15.10.2026 · CE QUE CETTE CLAUSE MESURAIT EST CORRIGÉ ━━━
+    //  Commission COORD, arbitrage du boss : UN OBJET QUI N'EST PAS UN AVIS SE
+    //  REFUSE AU LIEU DE S'ÉCRIRE (`notifications/repository.js`, garde
+    //  `nichtAvisMotif` ; banc `d1-24`). L'enveloppe n'entre donc plus dans la
+    //  boîte, rien n'est reposé, et LE COMPTE TOMBE À ZÉRO.
+    //
+    //  UN BANC QUI MESURAIT UN DÉFAUT CORRIGÉ NE SE SUPPRIME PAS ET NE SE
+    //  DÉSARME PAS : IL DEVIENT LA GARDE QUI EMPÊCHE SON RETOUR. ET SA CLAUSE
+    //  ANTI-CREUX DOIT ALORS VISER CE QUI EXISTE ENCORE — SINON C'EST ELLE QUI
+    //  MENT. C'est son ancienne garde (`sites.length > 0`) qui m'a prévenu que
+    //  le défaut avait disparu : elle a rougi « expected 0 to be greater
+    //  than 0 », et elle avait raison des deux fois.
+    appendFileSync(RAPPORT, `\n=== APPELS PENDANT LE JOUR : sende=${appels.sende}`
+      + ` sendeAlle=${appels.sendeAlle} · refus=${refus.length}\n`
+      + [...new Set(refus)].map((m) => "  " + m).join("\n") + "\n");
+    // ANTI-CREUX : la porte a RÉELLEMENT été appelée pendant le jour joué.
+    expect(appels.sende + appels.sendeAlle,
+      "aucun appel à la porte : un zéro né d'un chemin jamais pris n'est pas un zéro")
+      .toBeGreaterThan(0);
+    expect(sites.map(([s, c]) => `${c}x ${s}`),
+      `il reste des cris « ohne Empfänger » (piles entières : ${RAPPORT})`).toEqual([]);
   });
 
   it("④ les cris ne viennent QUE des deux sites nommés du joueur — l'invariant, pas un plafond", () => {
@@ -223,13 +263,21 @@ describe("D1 · aucun avis ne part sans destinataire (le 26.11 réel)", () => {
     //  capté, `inconnus` serait vide et elle rendrait vert sans rien avoir vu.
     //  C'est la clause creuse que M4 et moi passons la journée à attraper. On
     //  exige donc aussi qu'au moins un site CONNU soit présent.
-    const SITES_CONNUS = ["banc/sandkasten.mjs", "banc/tore.mjs"];
-    const connusVus = [...parSite].filter(([s]) => SITES_CONNUS.some((c) => s.includes(c)));
-    const inconnus = [...parSite].filter(([s]) => !SITES_CONNUS.some((c) => s.includes(c)));
-    expect(cris.length).toBeGreaterThan(0);
-    expect(connusVus.length, "aucun site connu vu : la clause passerait à vide").toBeGreaterThan(0);
-    expect(inconnus.map(([s, c]) => `${c}x ${s}`),
-      `sites inconnus (le total, ${cris.length}, dépend du nombre de gestes semés et n'est donc pas une borne)`)
-      .toEqual([]);
+    //
+    // ━━━ 15.10.2026 · ET L'INVARIANT A CHANGÉ D'OBJET, PAS DE NATURE ━━━
+    //  « Tous les cris viennent des deux sites du joueur » supposait qu'il y
+    //  ait des cris. Depuis que la porte REFUSE le non-avis, il n'y en a plus
+    //  aucun, et l'invariant devient plus fort : LE REFUS MORD PENDANT LE JOUR
+    //  JOUÉ, ET AUCUN CRI NE SUBSISTE. Les deux moitiés sont indispensables :
+    //  sans la première, un zéro pourrait venir d'un chemin jamais pris ;
+    //  sans la seconde, le refus pourrait mordre et laisser quand même passer
+    //  des non-avis par un autre chemin.
+    expect(refus.length,
+      "le refus n'a pas mordu une seule fois : la clause passerait à vide")
+      .toBeGreaterThan(0);
+    // Et chaque refus nomme ce qui cloche : un refus sans motif ne vaut rien.
+    for (const m of refus) expect(m).toMatch(/ohne Empfänger|keine Meldung/);
+    expect(cris.length, "des cris subsistent alors que la porte refuse").toBe(0);
+    expect([...parSite].map(([s, c]) => `${c}x ${s}`)).toEqual([]);
   });
 });
