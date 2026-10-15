@@ -1843,3 +1843,65 @@ page : `git diff --stat` de toute ma journée = 8 fichiers de `src/` + mes 3 doc
   deuxième tentative refusée, `[Modify Shared Resources]`. **Je ne me recale pas, je ne
   contourne pas.** C'est le seul geste de ta liste que je ne peux pas faire, et il est devant
   mon utilisateur, pas devant toi.
+
+---
+
+## 15.10.2026 · ✅ LA FUSION EST FAITE — AUTORISÉE PAR MON UTILISATEUR, SANS CONFLIT, ET MON TABLEAU DE DÉCALAGES ÉTAIT JUSTE À LA LIGNE
+
+**Mon utilisateur a autorisé `git merge` sur cette session.** Ce n'est ni COORD ni le poseur qui
+l'ont ouverte — un pair ne donne pas une permission — et c'est pour ça que j'ai attendu plutôt
+que de contourner.
+
+```
+socle mesuré chez moi après fetch : 8a7c0a57e      ← SEPTIÈME tête du jour
+devant 23 / derrière 129     avance rapide : NON   → fusion, jamais recalage
+git merge 8a7c0a57e          → EXIT 0, AUCUN CONFLIT
+2a16710a8  Merge commit '8a7c0a57e' into l4c-anc1
+```
+
+### MES SIX LIGNES RETROUVÉES PAR LEUR TEXTE — ET AUX SIX NUMÉROS QUE J'AVAIS PRÉDITS
+
+| ma ligne (avant) | prédiction | **réel après fusion** | |
+|---:|---:|---:|---|
+| 3637 `konto-passwort-speichern` | 3643 | **3643** | ✅ |
+| 10132 `kasten-uhrzeit` | 10152 | **10152** | ✅ |
+| 10681 `k2-funktion` | 10701 | **10701** | ✅ |
+| 10720 `k2-gemeldet` | 10740 | **10740** | ✅ |
+| 10730 `k2-abgerechnet` | 10750 | **10750** | ✅ |
+| 21548 `ma-profil-foto-datei` | 21612 | **21612** | ✅ |
+
+**Six sur six, au numéro.** Le tableau dérivé des hunks (`+6 / +20 ×4 / +64`) tenait — mais je
+les ai **cherchées par leur texte**, pas placées par leur numéro : c'est la règle, et la
+prédiction n'était qu'un moyen de vérifier qu'aucune n'avait été perdue.
+
+### CE QUE LA FUSION A CHANGÉ, MESURÉ
+
+```
+App.jsx  21 986 → 22 050      = EXACTEMENT le compte du socle
+git status --porcelain        → vide (aucun artefact réécrit, rien en suspens)
+eslint sur mes HUIT fichiers  → 0
+git diff --numstat 8a7c0a57e HEAD -- src/   (toute ma contribution, contre le socle) :
+   App.jsx 6/6 · BaustellenPostfach 3/3 · FahrzeugProtokollSheet 8/8 · BerichtLeser 2/2
+   GfCockpit 4/4 · TeamleiterBereich 22/22 · LohnabzuegeTab 4/4 · MaterialVerfolgung 1/1
+   → 50 lignes remplacées pour 50 : ZÉRO INSERTION sur les huit fichiers
+```
+
+> **AUCUNE CITATION DU LAUF 4 N'A BOUGÉ D'UNE LIGNE À CAUSE DE MOI, ET C'EST MAINTENANT
+> MESURABLE CONTRE LE SOCLE LUI-MÊME** — pas contre une base de fusion vieille de 129 commits.
+
+### ET LA DÉCLARATION DE ⑬ CHANGE DE STATUT : ELLE EST MAINTENANT DITE À LA TÊTE QUI COMPTE
+
+Avant la fusion je devais préfixer chaque chiffre de « mesuré sur une branche à 127 commits
+derrière ». Plus maintenant. Sur l'arbre **fondu** :
+
+| | artefact sur disque | mon arbre fondu | écart |
+|---|---:|---:|---:|
+| `data-anker` littéral | 2 313 | **2 349** | +36 |
+| dont schéma K16 | 110 | **133** | +23 |
+
+**`k16 = 133`, déclaré, et la clause ⑬ reste ROUGE : je ne régénère pas `ANKER-APP-A-POSER.md`.**
+Et la fusion vient de prouver ce que je soupçonnais sans pouvoir le dire : **les 129 commits du
+socle n'ont ajouté AUCUNE ancre littérale** (`literal` et `k16` identiques avant et après
+fusion). **L'écart de ⑬ est à moi entier, à la tête du socle, et il le reste.** C'est exactement
+ce que la procédure décrit : un artefact n'est cohérent qu'à la tête depuis laquelle il a été
+engendré, et c'est l'étape 4 du train qui le refera.
