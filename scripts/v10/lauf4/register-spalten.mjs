@@ -758,6 +758,92 @@ const zaehle = (s, c) => {
  * collecteur ⑥ de la Diagnose, les plans de couverture, les bancs) les lisent
  * déjà là. Les colonnes BANC et ÉCRAN s'ajoutent à côté : `banc`, `ecran`.
  */
+/**
+ * LES VERTS QUI PROUVENT MOINS QU'ILS N'AFFIRMENT (15.10.2026, consigne de la
+ * coordination après les mesures de K2, D2 et M4).
+ *
+ * « Un vert faux dans un chiffre est pire qu'un trou dans le chiffre. » Ce
+ * bloc est le trou, nommé, daté, avec son propriétaire — et il a une
+ * conséquence mécanique : TANT QU'UNE DETTE EST OUVERTE ICI, le registre ne
+ * présente aucun compte de verts comme bon pour une porte de phase
+ * (`vertsEnDoute.offen`). On MARQUE, on ne réécrit pas en silence : un
+ * lecteur qui revient doit savoir pourquoi un chiffre a bougé.
+ *
+ * LES CHIFFRES SONT RAPPORTÉS TELS QUE LEURS AUTEURS LES DONNENT, et ils ne
+ * sont pas moyennés : quand deux instruments comptent la même chose
+ * différemment, les deux comptes restent, avec leurs noms. Moyenner serait
+ * fabriquer un troisième chiffre que personne n'a mesuré.
+ */
+export const VERTS_EN_DOUTE = Object.freeze([
+  Object.freeze({
+    id: "EINZELPARAMETER-HUELLE",
+    datum: "2026-10-15",
+    besitzer: "K2 (le repli du banc)",
+    grund: "le repli du banc passe à la porte L'ENVELOPPE au lieu de la VALEUR quand la porte prend un seul paramètre nommé et que le geste ne porte que cette clef ; la porte ne lève pas, elle rend un résultat vide, et le banc lit « ok »",
+    beweis: "notificationsRepository.zurueckziehenAlle reçoit {ids:[…]} au lieu du tableau : Array.isArray est faux, la porte rend { entfernt: 0 } sans lever, et c'était vert sur demo, kv et tables",
+    // Ce que K12 a VÉRIFIÉ lui-même, et ce qu'il n'a pas pu reproduire : les
+    // huit portes tombent exactement sur le compte de la coordination (8 = 8),
+    // et l'empreinte de ces huit portes dans les bilans tombe elle aussi
+    // exactement (15 bilans sur 30). Mais AUCUNE de quatre dérivations n'a
+    // reproduit son compte de gestes (36 gestes, 22 FAIL, 9 PASS, 5 absents) :
+    // la dérivation stricte en rend 14, dont 7 FAIL et 6 PASS. Les neuf verts
+    // à retirer ne sont donc pas identifiables d'ici, et poser le mauvais
+    // marquage serait pire que n'en poser aucun — un faux motif sur un vrai
+    // vert, et un faux vert resté debout.
+    tore: Object.freeze([
+      "notificationsRepository.sende",
+      "notificationsRepository.sendeAlle",
+      "notificationsRepository.zurueckziehen",
+      "notificationsRepository.zurueckziehenAlle",
+      "planungRepository.writeIndex",
+      "fuhrparkRepository.speichern",
+      "verwaltungRepository.psaBestellungLiefern",
+      "planungRepository.praesenzVerlassen",
+    ]),
+    gemeldet: Object.freeze({ von: "M4 et K2", gestes: 36, fail: 22, pass: 9, ohneBefund: 5, bilanzeilen: 112, bilanzen: "15 sur 30" }),
+    gemessenVonK12: Object.freeze({ tore: 8, gestesStreng: 14, fail: 7, pass: 6, bilanzen: "15 sur 30", bilanzeilenAufTore: 121 }),
+    aufloesung: "les 36 identifiants de gestes de M4, ou la règle exacte de sa dérivation : alors les 9 verts sortent des comptes, nommément, et les 22 rouges restent rouges",
+    offen: true,
+  }),
+  Object.freeze({
+    id: "GRUEN-OHNE-GELESENE-SCHRIFT",
+    datum: "2026-10-15",
+    besitzer: "K2 (rouge d'instrument, inscrit par A2)",
+    grund: "les contrôles qui affirment un REFUS vérifient toujours que rien n'a bougé ; ceux qui affirment que L'ÉCRITURE PASSE ne consultent JAMAIS `geschrieben`, alors que `mesure.geschrieben` est écrit sur les quatre lignes de preuve. Le verdict juste est NICHT_SPIELBAR, pas un rouge",
+    gemeldet: Object.freeze({
+      // Deux instruments, deux comptes, aucun moyenné (consigne de la coordination).
+      K2: "62 verts sur 61 portes d'état où rien n'a bougé",
+      M4: "179 verts reposant sur « l'écriture passe », 82 à `geschrieben` vide, et 9 seulement qui concluent — seul pruefer.mjs:353 prend la base `geschlossen`",
+    }),
+    aufloesung: "les contrôles d'écriture consultent `geschrieben` ; d'ici là leur vert n'est pas une preuve d'écriture",
+    offen: true,
+  }),
+  Object.freeze({
+    id: "RELEVE-SANS-LE-RENDU",
+    datum: "2026-10-15",
+    besitzer: "K2 (dette d'instrument)",
+    grund: "le relevé ne garde pas ce que la porte a RENDU (l'entrée elle-même n'est qu'une empreinte : `gespielt.eingabe`). Tout contrôle devant distinguer « refusé » de « sauté » est donc IRRÉJUGEABLE SUR PREUVE, et ces lignes ne se recomptent pas après coup : il faut rejouer",
+    folge: "aucun bilan ne doit affirmer un chiffre sur cette classe",
+    aufloesung: "le relevé garde le rendu de la porte, et les jours concernés sont rejoués",
+    offen: true,
+  }),
+]);
+
+/** Les cellules PASS que ces dettes mettent en doute, comptées sur le registre. */
+export function vertsEnDoubteVon(tore) {
+  const raus = [];
+  for (const d of VERTS_EN_DOUTE) {
+    if (!d.tore) { raus.push({ id: d.id, offen: d.offen, zellen: null, hinweis: "portée non bornée par une liste de portes : voir `grund`" }); continue; }
+    let n = 0;
+    for (const t of tore) {
+      if (!d.tore.includes(t.porte)) continue;
+      for (const k of KONTROLLEN) if (((t.kontrollen[k] || {}).banc || {}).stand === PASS) n += 1;
+    }
+    raus.push({ id: d.id, offen: d.offen, zellen: n, tore: d.tore.length });
+  }
+  return raus;
+}
+
 /** Les états d'un contrôle sur un côté, comptés — pour que la tête ne dise
  *  jamais « hors banc » sans montrer la mesure qui le confirme. */
 function zaehleStand(tore, seite, kontrolle) {
@@ -844,6 +930,13 @@ export function spaltenFuerTore(tore, beweise) {
     summeAusserRegister: Object.fromEntries(SEITEN.map((s) => [s, ausserRegisterSumme(proSeite[s].ausserRegister)])),
     zellen: Object.fromEntries(SEITEN.map((s) => [s, proSeite[s].zellen])),
     // Ce que ce côté ne peut pas mesurer, et pourquoi (voir HORS_BANC).
+    // TANT QU'UNE DETTE EST OUVERTE, aucun compte de verts n'est bon pour une
+    // porte de phase. Le registre le DIT, il ne le laisse pas deviner.
+    vertsEnDoute: {
+      offen: VERTS_EN_DOUTE.filter((d) => d.offen).map((d) => d.id),
+      proDette: vertsEnDoubteVon(neu),
+      gruenZitierbar: !VERTS_EN_DOUTE.some((d) => d.offen),
+    },
     horsBanc: HORS_BANC.map((h) => ({
       ...h,
       zellen: tore.filter((t) => t.schreibend).length,
