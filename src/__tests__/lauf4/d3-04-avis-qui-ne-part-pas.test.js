@@ -65,7 +65,7 @@
 //  règle 19 (« réémettre à l'identique n'est pas émettre », armée par l'id).
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const S = await import("../../lib/storage.js");
@@ -383,17 +383,38 @@ describe("④ la forme ⑦ (l'avis remplacé que le contrôle ne voit pas)", () 
 //  899. C'est la PREMIÈRE forme de fausse accusation — une citation qu'on se
 //  passe de main en main sans l'ouvrir — appliquée à moi-même.
 //
-//  QUATRE commentaires de la maison portent le `l.295` périmé (mesuré :
-//  quatre, pas cinq). UN SEUL est dans mon domaine, et c'est le seul que je
-//  corrige : `unterkunft/logic.js:1493`. Ses trois voisins de la même phrase
-//  avaient dérivé aussi (`sendeAlle` qui réécrit `state:notifv2`, le
-//  `created_at` neuf, la ligne `notifications_gesendet`) — les quatre sont
-//  remis à ce que la source dit, et CE BANC LES TIENT : si le fichier bouge,
-//  c'est ici que je l'apprends, et la citation ne repart pas fausse.
+//  ET MON PREMIER COMPTE ÉTAIT FAUX AUSSI, par la faute exacte que la
+//  coordination venait de nommer : « un comptage au TEXTE sur une structure
+//  bâtie en morceaux rend un paragraphe, pas une population ». J'avais
+//  annoncé QUATRE porteurs du `l.295` en comptant avec une expression
+//  régulière LIGNE À LIGNE — qui ne voit pas une citation coupée par le
+//  retour à la ligne du commentaire. `kraftstoff/logic.js:641-642` écrit
+//  « (notifications/repository.js » puis « l.295) » : invisible à ce
+//  comptage. Recompté sur le TEXTE RECOUSU (la clause ③ ci-dessous le fait,
+//  et c'est elle qui tient le chiffre) : SEPT citations numérotées de
+//  `notifications/repository.js` dans `src/`, là où mon comptage ligne à
+//  ligne en voyait six. QUATRE portent le `l.295` périmé, DEUX sont à moi
+//  (corrigées), et la septième a dérivé sur d'autres lignes :
 //
-//  Les trois autres porteurs du `l.295` ne sont pas à moi
-//  (`notifications/__tests__/n453…`, `kraftstoff/logic.js:689`,
-//  `abwesenheit/logic.js:328`) : ils partent en constat à la coordination.
+//   · `unterkunft/logic.js:1493`            — à moi, CORRIGÉ (295→319,
+//     883→907, 869→893, 889→914), les quatre voisins de la même phrase
+//     ayant dérivé ensemble ;
+//   · `unterkunft/components/UnterkunftUebersicht.jsx:441-442` — à moi,
+//     CORRIGÉ (869→893, 889→914). Celui-là, je ne l'avais même pas vu au
+//     premier passage : c'est le comptage recousu qui l'a trouvé. Son
+//     troisième chiffre, « 60 jours par défaut, l.297 », est JUSTE — il
+//     désigne sa propre ligne 297, vérifié avant de n'y pas toucher ;
+//   · `kraftstoff/logic.js:641-642` et `:689`, `abwesenheit/logic.js:328`,
+//     `notifications/__tests__/n453…:13` — les quatre porteurs du `l.295`,
+//     pas à moi : constat ;
+//   · `verlauf/__tests__/aktionen-balayage.js:34` — la septième, dérivée
+//     ailleurs : elle donne `markUngelesen` / `quittungZuruecknehmen` aux
+//     l.541/l.552 quand la source les met aux **570** et **581**. Pas à
+//     moi : constat.
+//
+//  CE BANC TIENT LE RÉSULTAT : si un de mes quatre numéros bouge, ou si un
+//  fichier de MON domaine se remet à citer un numéro périmé, c'est ici que
+//  je l'apprends — et la citation ne repart pas fausse.
 // ============================================================
 describe("⑥ la citation de `meldungUnveraendert` est celle de la source", () => {
   const NOTIF = lies("src/modules/notifications/repository.js").split("\n");
@@ -419,5 +440,61 @@ describe("⑥ la citation de `meldungUnveraendert` est celle de la source", () =
     expect(bloc).toContain("(l.893)");
     expect(bloc).toContain("(l.914)");
     expect(bloc, "le chiffre périmé a disparu de chez moi").not.toContain("l.295");
+  });
+
+  // ③ LE COMPTAGE RECOUSU — la leçon de la coordination, exécutable.
+  //    Les commentaires de la maison coupent leurs citations au retour à la
+  //    ligne. Un comptage ligne à ligne rend donc un PARAGRAPHE, pas une
+  //    population : c'est ainsi que j'ai annoncé quatre porteurs là où il y
+  //    en a cinq. On recoud le texte avant de compter, et on compare les
+  //    deux comptes — l'écart EST la preuve de la faute.
+  const sources = () => {
+    const out = [];
+    const marche = (dir) => {
+      for (const e of readdirSync(join(RACINE, dir), { withFileTypes: true })) {
+        const rel = `${dir}/${e.name}`;
+        if (e.isDirectory()) marche(rel);
+        else if (/\.jsx?$/.test(e.name)) out.push(rel);
+      }
+    };
+    marche("src");
+    return out;
+  };
+  const MIEN = /^src\/modules\/(unterkunft|verwaltung|material|fuhrpark|koordination)\//;
+  const CITATION = /notifications\/repository\.js\s*(?:\/\/\s*)?l\.(\d+)/g;
+  const recoudre = (s) => s.replace(/\n\s*\/\/\s*/g, " ").replace(/[ \t]+/g, " ");
+
+  it("③ recousu, il y a SEPT citations numérotées — ligne à ligne on en voyait six", () => {
+    let recous = 0, parLigne = 0;
+    for (const f of sources()) {
+      const brut = lies(f);
+      if (f.includes("d3-04-avis-qui-ne-part-pas")) continue;   // ce banc parle d'eux
+      recous += [...recoudre(brut).matchAll(CITATION)].length;
+      for (const l of brut.split("\n")) parLigne += [...l.matchAll(CITATION)].length;
+    }
+    expect(recous, "la population, mesurée sur le texte recousu").toBe(7);
+    expect(parLigne, "et ce que voyait mon comptage ligne à ligne").toBe(6);
+    // L'écart, c'est `kraftstoff/logic.js:641-642`, coupée en deux.
+    expect(recous - parLigne).toBe(1);
+  });
+
+  it("④ et dans MON domaine, plus aucun numéro périmé", () => {
+    const miens = [];
+    for (const f of sources()) {
+      if (!MIEN.test(f)) continue;
+      for (const m of recoudre(lies(f)).matchAll(CITATION)) miens.push([f, +m[1]]);
+    }
+    // Deux sites, les deux corrigés, et chaque numéro dit ce qu'il prétend.
+    // (Un seul numéro par site porte le préfixe du fichier ; ses voisins de
+    //  la même phrase sont nus — la clause ② ci-dessus les tient.)
+    expect(miens.length, "deux citations numérotées chez moi").toBe(2);
+    const JUSTES = { 319: "export function meldungUnveraendert(alt, neu)",
+      893: "created_at: new Date().toISOString()",
+      907: "await sSet(KV_NOTIF_V2_KEY, await kuerzen(aktuell))",
+      914: 'aktion: "notifications_gesendet"' };
+    for (const [f, n] of miens) {
+      expect(JUSTES[n], `${f} cite la ligne ${n} — périmée ?`).toBeTruthy();
+      expect(NOTIF[n - 1]).toContain(JUSTES[n]);
+    }
   });
 });

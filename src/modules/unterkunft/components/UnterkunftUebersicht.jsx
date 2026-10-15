@@ -438,8 +438,8 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
           // Le titre changeait donc chaque jour pendant toute la fenêtre
           // d'avertissement (60 jours par défaut, l.297), `sendeAlle`
           // réécrivait `state:notifv2` avec un `created_at` neuf
-          // (notifications/repository.js l.869) et posait une ligne
-          // `notifications_gesendet` au Verlauf (l.889) — au premier
+          // (notifications/repository.js l.893) et posait une ligne
+          // `notifications_gesendet` au Verlauf (l.914) — au premier
           // chargement du jour nouveau, sans un geste.
           // La règle du titre vit dans le module (`vertragGlockeTitel`), pas
           // dans ce JSX : c'est elle que le banc joue, et non une copie.
