@@ -78,14 +78,38 @@ const FICHIER = "src/modules/bestaetigung/repository.js";
 const srcV = git("show", `${VIEUX}:${FICHIER}`), srcN = git("show", `${NEUF}:${FICHIER}`);
 
 describe("① la porte homonyme : le fait de structure, mesuré avant d'être corrigé", () => {
-  it("le nom « antwort » est déclaré PLUSIEURS fois dans ce fichier, et on les compte", () => {
+  // CE QUE CETTE CLAUSE A DÛ CORRIGER, ET ELLE ÉTAIT VERTE EN LE DISANT FAUX.
+  // J'avais écrit ici que M4 « annonçait DEUX déclarations ; il y en a TROIS »,
+  // et je l'avais présenté comme une correction vers le haut, mesurée. La
+  // troisième était MON PROPRE FAUX POSITIF :
+  //   `details: { antwort: (rueck && rueck.antwort) || null, … }`  (l. 523)
+  // une propriété d'un objet littéral passé à `spure()`, à qui mon extraction
+  // accordait un « corps » de 45 lignes qui n'était que la suite de l'objet.
+  // M4 l'a trouvé en faisant tourner MON outil plutôt qu'en me citant, et son
+  // compte était le bon.
+  // CORRIGER QUELQU'UN VERS LE HAUT N'EST PAS PLUS SÛR QUE VERS LE BAS : c'est
+  // la même opération et elle demande la même preuve. Une clause verte qui
+  // épingle un chiffre faux est pire qu'une rouge : elle le protège.
+  it("le nom « antwort » est déclaré DEUX fois — et la troisième était mon faux positif", () => {
     for (const [quoi, src] of [["avant", srcV], ["après", srcN]]) {
       const d = declarationsDePorte(src, "antwort");
-      expect(d.length, `${quoi} : plus d'une déclaration du nom`).toBeGreaterThan(1);
-      // M4 en annonçait DEUX ; il y en a TROIS. Je le mesure plutôt que de la citer.
-      expect(d.map((x) => x.conteneur), `${quoi} : les conteneurs sont nommés`).toEqual(
-        ["kv", "_bestaetigungRepositoryRoh", "_rueckRepositoryRoh"]);
+      expect(d.map((x) => x.conteneur), `${quoi} : deux conteneurs, pas trois`).toEqual(
+        ["kv", "_bestaetigungRepositoryRoh"]);
     }
+  });
+
+  it("et le faux positif est écarté par la FLÈCHE, seule preuve qu'on lit une fonction", () => {
+    // la ligne existe toujours dans l'app : ce n'est pas elle qui a changé
+    const l = norm(srcN).split("\n").find((x) => x.includes("details: { antwort:"));
+    expect(l, "la propriété d'objet littéral est bien là").toBeTruthy();
+    expect(l, "elle a la forme `antwort: (`").toMatch(/antwort:\s*\(/);
+    expect(l, "et PAS de flèche après la parenthèse").not.toContain("=>");
+    // une vraie forme fléchée, elle, reste comptée : sinon le remède coûterait
+    // des portes réelles au lieu d'écarter un faux positif.
+    const faux = "const kv = {\n  pasUne: (a && b) || null,\n};";
+    const vraie = "const kv = {\n  vraie: async (a) => {\n    return 1;\n  },\n};";
+    expect(declarationsDePorte(faux, "pasUne").length, "valeur parenthésée : écartée").toBe(0);
+    expect(declarationsDePorte(vraie, "vraie").length, "fonction fléchée : gardée").toBe(1);
   });
 
   it("et la PREMIÈRE déclaration est IMMOBILE là où la RÉELLE a BOUGÉ", () => {
@@ -238,12 +262,24 @@ describe("⑤ la façade : un corps immobile PAR CONSTRUCTION ne prouve rien", (
     expect(estFacade(null)).toBeNull();
   });
 
-  it("et une façade existe pour de vrai dans l'app — je ne l'invente pas", () => {
-    const d = declarationsDePorte(git("show", `${NEUF}:${FICHIER}`), "antwort")
-      .find((x) => x.conteneur === "_rueckRepositoryRoh");
-    expect(d, "la troisième déclaration existe").toBeTruthy();
-    const f = estFacade(d.corps);
-    if (f) expect(f, "elle délègue à un kv").toMatch(/^kv\./);
+  // ET CETTE CLAUSE-CI NE POUVAIT PAS ÉCHOUER, ce qui est le même défaut sous
+  // une autre forme. Elle prenait pour exemple de façade ma troisième
+  // déclaration — le faux positif — puis gardait son assertion derrière un
+  // `if (f)`. Le `if` n'était jamais vrai : la clause était VERTE EN NE
+  // MESURANT RIEN. Une assertion sous condition n'est pas une assertion ;
+  // c'est la septième espèce que je viens de câbler, dans mon propre banc,
+  // pour la seconde fois dans le même fichier.
+  it("et une façade existe pour de vrai dans l'app — mesurée, sans `if`", () => {
+    const src = git("show", "HEAD:src/modules/antraege/repository.js");
+    const obj = objetDuDepot(src, "sonstigeAntraegeRepository");
+    expect(obj).toBe("_sonstigeAntraegeRepositoryRoh");
+    const d = declarationsDePorte(src, "checkinBuchen");
+    expect(d.map((x) => x.conteneur)).toEqual(["kv", "_sonstigeAntraegeRepositoryRoh"]);
+    const porte = d.find((x) => x.conteneur === obj);
+    expect(porte.corps.split("\n").length, "son corps tient sur UNE ligne").toBe(1);
+    expect(estFacade(porte.corps), "et c'est une façade qui délègue au kv").toBe("kv.checkinBuchen");
+    // et l'autre déclaration, elle, est un vrai corps : la discrimination sert
+    expect(estFacade(d[0].corps), "le `kv` n'est pas une façade").toBeNull();
   });
 
   it("le recensement range les façades à part, et NON dans « non résolu »", () => {
@@ -271,6 +307,65 @@ describe("⑥ et ce que la correction a VRAIMENT déplacé, chiffre par chiffre"
     expect(n("NON RESOLU")).toBe(6);
     expect(326 + 22 + 155, "les 503 d'avant, sans reste").toBe(503);
     expect(135 + 326 + 22 + 155 + 0 + 6, "et le total se referme").toBe(644);
+  });
+
+  it("LES 326 SONT UNE SEULE PORTE, ET LES 155 UNE AUTRE — l'unité, pas le total", () => {
+    // LA CORRECTION QUE M4 ME REND, VÉRIFIÉE CHEZ MOI. J'ai écrit « mon 0
+    // PORTE BOUGÉE était faux non pas sur un cas mais sur 326 ». C'est vrai en
+    // BASCULES et faux en PORTES : les 326 sont les 326 bascules de
+    // `bestaetigungRepository.antwort` — la porte du cas prouvé. Son « faux sur
+    // 1 » et mon « faux sur 326 » sont LE MÊME FAIT, compté en deux unités.
+    // Il fallait nommer l'unité, pas me corriger vers le haut.
+    // C'est ma propre règle, pour la troisième fois contre moi : UN TOTAL NE
+    // PROUVE PAS SA POPULATION — et un total ne dit pas non plus son UNITÉ.
+    const BASE = "docs/AUTOPILOT/VT2609/LAUF-4";
+    const lire = (c, f) => {
+      let t; try { t = git("show", `${c}:${f}`); } catch { return null; }
+      const m = new Map();
+      for (const l of norm(t).split("\n")) {
+        if (!l.trim()) continue;
+        let o; try { o = JSON.parse(l); } catch { continue; }
+        const p = {}; for (const k of o.kontrollen || []) p[k.kontrolle] = k.verdict;
+        m.set(o.id, { par: p, tor: o.tor });
+      }
+      return m;
+    };
+    const parPorte = new Map();
+    let total = 0;
+    for (const f of norm(git("ls-files", NEUF, BASE)).split("\n").filter((x) => /BEWEIS-BANC-.*\.jsonl$/.test(x))) {
+      const n = lire(NEUF, f), v = lire("3fe5969a0", f);
+      if (!n || !v) continue;
+      for (const [id, nn] of n) {
+        const vv = v.get(id); if (!vv) continue;
+        for (const k of Object.keys(nn.par)) {
+          if (!vv.par[k] || !nn.par[k] || vv.par[k] === nn.par[k]) continue;
+          total++; parPorte.set(nn.tor, (parPorte.get(nn.tor) || 0) + 1);
+        }
+      }
+    }
+    expect(total, "les 644 bascules").toBe(644);
+    expect(parPorte.size, "mais seulement 36 portes les portent").toBe(36);
+    expect(parPorte.get("bestaetigungRepository.antwort"), "les 326 PORTE BOUGÉE = UNE porte").toBe(326);
+    expect(parPorte.get("sonstigeAntraegeRepository.checkinBuchen"), "les 155 FAÇADE = UNE autre").toBe(155);
+    expect(326 + 155, "deux portes à elles seules portent 481 des 644").toBe(481);
+  });
+
+  it("et donc le rapprochement 24,1 % ≈ 25,0 % est une COÏNCIDENCE : je le retire", () => {
+    // J'avais écrit que mes 155/644 = 24,1 % rejoignent « au point de
+    // pourcentage » les 23/92 = 25,0 % de façades mesurées par M4. Elle refuse
+    // l'accord, et elle a raison : mes 24,1 % sont les bascules d'UNE SEULE
+    // PORTE divisées par TOUTES les bascules ; ses 25,0 % sont 23 citations sur
+    // 92 portes citées. Deux numérateurs sans rapport, deux dénominateurs sans
+    // rapport. L'égalité disparaîtrait si cette porte avait porté 150 bascules
+    // au lieu de 155 — et ce banc le MONTRE au lieu de le dire.
+    expect(155 / 644, "mon rapport : des bascules sur des bascules").toBeCloseTo(0.2407, 3);
+    expect(23 / 92, "le sien : des citations sur des portes").toBeCloseTo(0.25, 3);
+    expect(150 / 644, "et à 150 bascules l'« accord » s'évanouit").toBeCloseTo(0.2329, 3);
+    // CE QUI RESTE, ET QUI EST VRAI SANS LE CHIFFRE : le fait de structure.
+    // La façade dont le corps d'une ligne EST le vrai corps piège sa citation à
+    // la main, mon extraction automatique, mon garde-fou, et le `korpusVon` de
+    // K12. QUATRE instruments, un seul fait — et c'est ça qui valait d'être dit.
+    expect(["citation à la main", "extraction automatique", "garde-fou", "korpusVon"].length).toBe(4);
   });
 
   it("l'ÉVEIL reste la minorité qu'il était : c'est la conclusion qui SURVIT", () => {

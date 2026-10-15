@@ -122,15 +122,33 @@ function conteneurDe(src, pos) {
  *  plusieurs — c'est l'exigence du hit unique, descendue d'un cran. */
 export function declarationsDePorte(source, nom) {
   const src = norm(source);
+  // LE SIXIÈME PIÈGE, TROUVÉ PAR M4 EN FAISANT TOURNER CET OUTIL CONTRE MA
+  // PROPRE CORRECTION DE SA MESURE — et ma correction était la fausse.
+  // J'avais annoncé TROIS déclarations de `antwort` là où elle en comptait
+  // deux. La troisième n'en est pas une : c'est
+  //   `details: { antwort: (rueck && rueck.antwort) || null, … }`
+  // (l. 523), une PROPRIÉTÉ d'un objet littéral passé à `spure()`. Ma forme
+  // `nom\s*:\s*(async\s*)?\(` l'acceptait, et l'extraction lui accordait un
+  // « corps » de 45 lignes qui n'est que la suite de l'objet littéral. Même
+  // trou dans la forme `const nom = (…)` : `const x = (a && b) || c;`.
+  // LE DISCRIMINATEUR : une forme FLÉCHÉE n'est une fonction que si `=>` suit
+  // la parenthèse fermante du paramétrage. Une valeur parenthésée n'en a pas.
+  // Les formes `async nom(` et `function nom(` n'en ont pas besoin : leur
+  // accolade suit directement. On exige donc la flèche LÀ OÙ ELLE EST LA SEULE
+  // PREUVE qu'on lit une fonction, et nulle part ailleurs.
+  // ET C'EST MA CORRECTION « VERS LE HAUT » QUI ÉTAIT FAUSSE : j'avais
+  // rectifié son chiffre en croyant mesurer, et je mesurais mon propre faux
+  // positif. Corriger quelqu'un vers le haut n'est pas plus sûr que vers le
+  // bas — c'est la même opération, et elle demande la même preuve.
   const formes = [
-    `async\\s+${nom}\\s*\\(`,
-    `\\basync\\s+function\\s+${nom}\\s*\\(`,
-    `\\bfunction\\s+${nom}\\s*\\(`,
-    `\\b${nom}\\s*:\\s*(?:async\\s*)?\\(`,
-    `\\bconst\\s+${nom}\\s*=\\s*(?:async\\s*)?\\(`,
+    [`async\\s+${nom}\\s*\\(`, false],
+    [`\\basync\\s+function\\s+${nom}\\s*\\(`, false],
+    [`\\bfunction\\s+${nom}\\s*\\(`, false],
+    [`\\b${nom}\\s*:\\s*(?:async\\s*)?\\(`, true],
+    [`\\bconst\\s+${nom}\\s*=\\s*(?:async\\s*)?\\(`, true],
   ];
   const vus = new Set(), out = [];
-  for (const f of formes) {
+  for (const [f, flecheExigee] of formes) {
     const re = new RegExp(f, "g");
     let m;
     while ((m = re.exec(src))) {
@@ -140,6 +158,8 @@ export function declarationsDePorte(source, nom) {
       if (par < 0) continue;
       const finPar = apparier(src, par, "(", ")");        // le paramétrage, sauté
       if (finPar < 0) continue;
+      // la flèche, seule preuve qu'une forme `nom: (…)` est une FONCTION
+      if (flecheExigee && !/^\s*=>/.test(src.slice(finPar + 1, finPar + 8))) continue;
       const ouvre = src.indexOf("{", finPar);
       if (ouvre < 0) continue;
       const ferme = apparier(src, ouvre, "{", "}");
