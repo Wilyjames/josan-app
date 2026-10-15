@@ -1125,13 +1125,40 @@ export function ankerIn(q, datei, e) {
  *  Normalisation : les blancs se replient, les bords se coupent. Une
  *  réindentation ne périme donc pas une citation ; une ligne RÉÉCRITE, si, et
  *  c'est voulu — là, le fait doit être rejugé et non retrouvé. */
-export const ligneEmpreinte = (q, datei, zeile) => {
-  const d = q && q.get(datei);
-  const t = d && d.zeilen[(zeile | 0) - 1];
-  return typeof t === "string"
-    ? createHash("sha256").update(t.replace(/\s+/g, " ").trim()).digest("hex").slice(0, 12)
-    : null;
+/** L'empreinte d'une ligne citée, et TROIS ISSUES PLUTÔT QU'UNE ABSENCE MUETTE
+ *  (15.10.2026 ; la coordination a fait cette critique au patron d'une autre
+ *  fenêtre, et elle vaut mot pour mot contre celui-ci, qui estampille
+ *  22 990 citations).
+ *
+ *  Cette fonction rendait `null` pour TROIS causes que rien ne distinguait :
+ *   · le corpus n'a pas été bâti   — LA MESURE N'A PAS EU LIEU ;
+ *   · le fichier cité n'y est pas  — il n'a jamais été LU ;
+ *   · le fichier est lu, la ligne  — LE VRAI SIGNAL : va voir le code.
+ *     n'existe pas
+ *  Et en aval, une citation sans empreinte est comptée « ancienne forme » par
+ *  mon banc, c'est-à-dire « elle précède l'empreinte ». **Donc un fichier jamais
+ *  lu se serait rendu comme une citation d'avant-hier** : la cause de l'inconnu
+ *  absorbée par l'inconnu, encore la même famille.
+ *
+ *  MESURÉ AVANT DE CORRIGER, ET C'EST POURQUOI LA CORRECTION EST PETITE :
+ *  22 990 sites sur 22 990 portent une empreinte aujourd'hui, donc le `null`
+ *  ne tire JAMAIS à cet arbre. Le défaut est LATENT, et je ne le gonfle pas en
+ *  défaut vivant. Mais il porte sur 22 990 citations et non sur une, et le jour
+ *  où `quelleLesen` échoue il mentirait en silence sur toutes : le motif voyage
+ *  donc avec l'échec, et le banc compte les trois causes à part. */
+export const ligneEmpreinteMotif = (q, datei, zeile) => {
+  if (!q) return { empreinte: null, cause: "corpus-absent", motif: "le corpus des sources n'a pas été bâti : la mesure n'a pas eu lieu" };
+  const d = q.get(datei);
+  if (!d) return { empreinte: null, cause: "fichier-non-lu", motif: `le fichier cité « ${datei} » n'est pas dans le corpus : il n'a pas été lu, ce qui n'est pas une ligne absente` };
+  const t = d.zeilen[(zeile | 0) - 1];
+  if (typeof t !== "string") return { empreinte: null, cause: "ligne-absente", motif: `« ${datei} » est lu et ne porte pas de ligne ${zeile} (il en porte ${d.zeilen.length})` };
+  return { empreinte: createHash("sha256").update(t.replace(/\s+/g, " ").trim()).digest("hex").slice(0, 12), cause: "trouvee", motif: "" };
 };
+
+/** La même mesure, réduite à l'empreinte seule, pour les appelants qui n'ont rien
+ *  à dire de la cause. Elle n'EFFACE pas la cause, elle la laisse à qui la veut :
+ *  c'est `ligneEmpreinteMotif` qui est la source. */
+export const ligneEmpreinte = (q, datei, zeile) => ligneEmpreinteMotif(q, datei, zeile).empreinte;
 
 export function erheben(racine, deps) {
   const q = quelleLesen(racine);

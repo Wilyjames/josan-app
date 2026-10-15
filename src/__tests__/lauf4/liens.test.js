@@ -32,7 +32,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, sentinelleEcarts, ancrageParNomCiteMesure, ankerImCode, gabaritQuiCouvre, estGabaritDAncre, empreinteDesExclusions, verdictSignature, signatureKurz, SIGNATURE_PHASE_B, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
+import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, sentinelleEcarts, ancrageParNomCiteMesure, ankerImCode, gabaritQuiCouvre, estGabaritDAncre, empreinteDesExclusions, ligneEmpreinte, ligneEmpreinteMotif, verdictSignature, signatureKurz, SIGNATURE_PHASE_B, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
 import { balayen } from "../../../scripts/v10/gardes/gate-sweep.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -812,5 +812,62 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     const src = readFileSync(join(RACINE, "scripts/v10/lauf4/liens.mjs"), "utf8");
     const enDur = src.match(/summe\.(portesEcriture|fonctions)\s*!==\s*\d+/g) || [];
     expect(enDur, "la sentinelle compare de nouveau un compte à une constante : elle se périmera au prochain train").toEqual([]);
+  });
+
+  /** ⑯ L'ABSENCE D'EMPREINTE DIT SA CAUSE, ET LES TROIS NE SE VALENT PAS
+   *  (15.10.2026 ; la coordination a fait cette critique au patron d'une autre
+   *  fenêtre, et elle vaut mot pour mot contre le mien).
+   *
+   *  `ligneEmpreinte` rendait `null` pour TROIS causes qu'aucun appelant ne
+   *  pouvait distinguer. Et en aval, mon ⑦ compte une citation sans empreinte
+   *  comme « ancienne forme » — c'est-à-dire « elle précède l'empreinte ».
+   *  **Donc un fichier JAMAIS LU se serait rendu comme une citation
+   *  d'avant-hier**, et la cause de l'inconnu aurait été absorbée par l'inconnu.
+   *
+   *  CE TÉMOIN NE PRÉTEND PAS QUE LE DÉFAUT ÉTAIT VIVANT. Mesuré : 22 990 sites
+   *  sur 22 990 portent une empreinte à cet arbre, donc le `null` ne tire jamais
+   *  ici. Il était LATENT — et il portait sur 22 990 citations, pas sur une.
+   *  Le refactor est prouvé sans effet : l'empreinte de toutes les empreintes du
+   *  relevé est la même avant et après (`6c62e7b3caf69c57`). */
+  it("⑯ une citation sans empreinte dit POURQUOI, et « fichier non lu » n'est pas « ligne absente »", () => {
+    const q = new Map([["a.js", { zeilen: ["const x = 1;", "const y = 2;"] }]]);
+
+    // ① LE VRAI SIGNAL : le fichier est lu, la ligne n'existe pas. On va voir le code.
+    const absente = ligneEmpreinteMotif(q, "a.js", 9);
+    expect(absente.cause).toBe("ligne-absente");
+    expect(absente.empreinte).toBeNull();
+    // le motif NOMME les deux chiffres : sans eux, il faut rouvrir le fichier à la main
+    expect(absente.motif).toContain("9");
+    expect(absente.motif).toContain("2");
+
+    // ② LA MESURE N'A PAS EU LIEU : le fichier cité n'est pas dans le corpus.
+    // C'est l'établi qu'il faut aller voir, pas le code — et c'est l'état qui se
+    // serait rendu comme « ancienne forme ».
+    const nonLu = ligneEmpreinteMotif(q, "b.js", 1);
+    expect(nonLu.cause).toBe("fichier-non-lu");
+    expect(nonLu.cause).not.toBe("ligne-absente");
+    expect(nonLu.motif).toContain("b.js");
+
+    // ③ PAS DE CORPUS DU TOUT : troisième cause, troisième mot.
+    expect(ligneEmpreinteMotif(null, "a.js", 1).cause).toBe("corpus-absent");
+
+    // ④ ET LA MESURE RÉUSSIE RESTE UNE EMPREINTE DE 12 SIGNES, pas un compte déguisé.
+    const trouvee = ligneEmpreinteMotif(q, "a.js", 1);
+    expect(trouvee.cause).toBe("trouvee");
+    expect(trouvee.empreinte).toMatch(/^[0-9a-f]{12}$/);
+    expect(trouvee.motif).toBe("");
+
+    // ⑤ LES TROIS CAUSES SONT TROIS MOTS DISTINCTS : si deux se confondent, ce
+    // témoin tombe. C'est tout ce qu'il garde, et c'est ce qui manquait.
+    const causes = [absente.cause, nonLu.cause, ligneEmpreinteMotif(null, "a.js", 1).cause];
+    expect(new Set(causes).size).toBe(3);
+
+    // ⑥ LA FORME COURTE NE RÉINTRODUIT PAS L'AMBIGUÏTÉ : elle rend la même
+    // empreinte, et laisse la cause à qui la veut au lieu de l'effacer à la source.
+    expect(ligneEmpreinte(q, "a.js", 1)).toBe(trouvee.empreinte);
+    expect(ligneEmpreinte(q, "b.js", 1)).toBeNull();
+    const src = readFileSync(join(RACINE, "scripts/v10/lauf4/liens.mjs"), "utf8");
+    expect(src, "la forme courte doit dériver de la forme à motif, sinon les deux divergeront")
+      .toContain("ligneEmpreinteMotif(q, datei, zeile).empreinte");
   });
 });
