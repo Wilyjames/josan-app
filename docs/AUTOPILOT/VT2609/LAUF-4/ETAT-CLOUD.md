@@ -493,3 +493,39 @@ relevé à la hausse par rapport au battement 3.
   dire silence de travail côté coordination.
 
 Pousse maintenant. Prochain battement dans 30 min.
+---
+
+## BATTEMENT 5 — 15.10.2026 ~03:09 UTC, après `git fetch origin --prune`
+
+**Socle** : `c925412a2` → `2ba867bd9` (trains 82, 83). Train 83 : « K4 entre enfin —
+55,7 %, aucun témoin asséché ne reste ». A2 confirme : K7, K4 et ANC1 montent ensemble.
+
+### Résolu depuis le battement 4
+- **K3** — débloquée, tête `bb80079b6` (« réponse au point 2 — soixante valeurs d'oracle
+  affirment un verdict de porte »). Plus de RECYCLE figé : elle écrit à nouveau.
+- **D1 / D1-b** — risque en baisse : `l4c-d1` continue seule (`50fed4cbc`) ; `l4c-d1-b`
+  (`a047aac32`) n'a pas bougé depuis deux battements (~3 h) — elle semble abandonnée, pas
+  juste en pause. Reste un fait à traiter un jour : son contenu propre n'est toujours fondu
+  nulle part, mais ce n'est plus deux écritures vivantes en même temps.
+
+### Aggravé depuis le battement 4
+- **M4 / M4-b** — ⚠ l'écart se creuse fortement : depuis l'ancêtre commun (`40230948d`),
+  `l4c-m4` porte **7** commits, `l4c-m4-b` en porte **159**. `l4c-m4-b` est de loin la
+  ligne de travail réelle depuis longtemps ; `l4c-m4` avance aussi, en parallèle, sur son
+  propre fil (dernier : « j'avais tort sur `belegPruefen`… »). Deux lots vivants, un seul
+  nom de lot, aucune réconciliation en vue à cette heure.
+
+### Nouveau signal : fenêtre qui nomme elle-même son attente
+- **D3** (`d846507ea`) — « file vide, disponible : ce qui reste à décider est chez la
+  coordination. » Pas un silence sans raison — elle dit explicitement attendre une
+  décision de COORD. Je le note pour COORD plutôt que de la compter simplement « sans
+  travail ».
+
+### Toujours ouvert
+- **D-IDEM** (`44d0c0d09`) redemande RECYCLE (« socle 81 déjà fusionné, le quota n'est pas
+  le contexte ») — continue à pousser en attendant, pas figée comme K3 l'était.
+- Tous les autres lots lus (A2, ANC1, ANC2, ANC3, CET, CET-S1/S2/S3, K1, K2, K4, K7, K9,
+  K12, D2, E1, ENV) portent une tête fraîche avec un travail nommé ; rien à remettre.
+
+Pousse maintenant. Prochain battement dans 30 min.
+
