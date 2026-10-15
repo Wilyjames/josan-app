@@ -116,19 +116,22 @@ const FORMEN = [
  *  vraies déclarations est aussi fausse qu'un motif qui en invente. */
 const MOTS = new Set(["if", "for", "while", "switch", "catch", "return", "function",
   "await", "typeof", "new", "delete", "throw", "else", "do", "try", "expect", "it", "describe"]);
-const fenster = { max: 0, wo: null, histogramm: new Map() };
+const LARGE = 400;
+const fenster = { breite: Number(process.env.D1_FENETRE_DU_CORPS) || 30, max: 0, wo: null, histogramm: new Map() };
 function methodeDObjet(zeilen, i, merken = false) {
   const m = /^\s*(?:async\s+)?([A-Za-z_$][\w$]*)\s*\(/.exec(zeilen[i] || "");
   if (!m || MOTS.has(m[1])) return null;
   // équilibrage des parenthèses sur au plus cinq lignes, puis `{` attendu
   let d = 0, vu = false;
-  // Trente lignes, pas cinq : la dernière irréductible de la mesure était
+  // La fenêtre est un PARAMÈTRE, parce qu'un instrument qui ne peut pas
+  //  s'accuser lui-même n'accuse que sa source. Trente lignes, pas cinq : la
+  //  dernière irréductible de la mesure était
   //  `async unterschreiben(id, gabarit, {` (ablage.js), dont la liste de
   //  paramètres déstructurés court sur une dizaine de lignes. Une borne trop
   //  courte ne rend pas « inconnu », elle rend « aucune déclaration » — donc
   //  un faux. Le discriminant reste le même et c'est lui qui protège du
   //  faux positif : la parenthèse fermante doit être suivie de `{`.
-  for (let j = i; j < Math.min(i + 30, zeilen.length); j++) {
+  for (let j = i; j < Math.min(i + fenster.breite, zeilen.length); j++) {
     const l = zeilen[j];
     const von = j === i ? (zeilen[i].indexOf("(")) : 0;
     for (let k = von; k < l.length; k++) {
@@ -210,7 +213,7 @@ if (fauteDeClause.length) {
 }
 
 const vu = { portes: 0, citees: 0, lisibles: 0, socleLisible: 0 };
-const classe = { justeDesDeuxCotes: 0, fausseDesDeuxCotes: 0, fausseNommees: [], perimeeParMaPose: [], reparreeParMaPose: 0 };
+const classe = { justeDesDeuxCotes: 0, fausseDesDeuxCotes: 0, fausseNommees: [], perimeeParMaPose: [], reparreeParMaPose: 0, maFenetreTropCourte: [] };
 for (const t of tore) {
   vu.portes++;
   if (!t.datei || !t.zeile) continue;
@@ -224,6 +227,21 @@ for (const t of tore) {
   const attendu = String(t.porte).split(".").pop();
   const chezMoi = estLaPorte(nomDeLaLigne(a, t.zeile - 1, true), attendu);
   const surSocle = estLaPorte(nomDeLaLigne(s, t.zeile - 1), attendu);
+  // ACCUSER MA FENÊTRE AVANT D'ACCUSER LA SOURCE (M4, 15.10.2026). Une
+  //  citation qui ne s'équilibre pas dans ma fenêtre peut être une citation
+  //  périmée OU une fenêtre trop courte, et les deux ne doivent pas se
+  //  confondre. Toute citation qui échoue est donc RÉESSAYÉE à 400 lignes ;
+  //  si elle passe là, la faute est à moi et l'instrument le DIT.
+  if (!chezMoi || !surSocle) {
+    const avant = fenster.breite;
+    fenster.breite = LARGE;
+    const largeMoi = estLaPorte(nomDeLaLigne(a, t.zeile - 1), attendu);
+    const largeSocle = estLaPorte(nomDeLaLigne(s, t.zeile - 1), attendu);
+    fenster.breite = avant;
+    if ((largeMoi && !chezMoi) || (largeSocle && !surSocle))
+      classe.maFenetreTropCourte.push({ porte: t.porte, ort: `${t.datei}:${t.zeile}`,
+        cote: largeMoi && !chezMoi ? "ma tête" : "le socle" });
+  }
   if (chezMoi && surSocle) classe.justeDesDeuxCotes++;
   else if (!chezMoi && !surSocle) {
     classe.fausseDesDeuxCotes++;
@@ -250,9 +268,15 @@ console.log(`réparée par ma pose               : ${classe.reparreeParMaPose}`)
 console.log(`PÉRIMÉE PAR MA POSE               : ${classe.perimeeParMaPose.length}`);
 console.log("");
 console.log("la clause de corps, réfutée à cette exécution : 5 déclarations acceptées, 3 appels refusés");
-console.log("fenêtre d'équilibrage réellement utilisée : "
+console.log(`fenêtre nominale : ${fenster.breite} lignes · réessai large : ${LARGE}`);
+console.log("fenêtre d'équilibrage utilisée, PARMI LES CITATIONS QUI RÉSOLVENT CHEZ MOI : "
   + [...fenster.histogramm].sort((x, y) => x[0] - y[0]).map(([n, c]) => `${n} ligne(s) ${c}`).join(" · "));
-console.log(`la plus large : ${fenster.max} ligne(s) — ${fenster.wo || "(aucune)"}`);
+console.log(`la plus large PARMI CELLES-LÀ : ${fenster.max} ligne(s) — ${fenster.wo || "(aucune)"}`);
+console.log("  (ce maximum ne borne QUE l'ensemble qui réussit : une citation qui échoue n'y entre pas,");
+console.log("   donc il ne justifie JAMAIS la fenêtre à lui seul — c'est le réessai large qui le fait.)");
+console.log(`MA FENÊTRE EST TROP COURTE POUR : ${classe.maFenetreTropCourte.length}`);
+for (const f of classe.maFenetreTropCourte)
+  console.log(`  · ${f.porte} ${f.ort} — s'équilibre au-delà de ${fenster.breite} lignes, sur ${f.cote}`);
 console.log("");
 for (const [f, n] of [...parFichier].sort((a, b) => b[1] - a[1]))
   console.log(`${String(n).padStart(5)}  ${f}`);
@@ -267,4 +291,6 @@ if (classe.perimeeParMaPose.length) {
     console.log(`  ${p.ort.padEnd(52)} attendu « ${p.attendu} » · trouvé « ${p.trouve} »`);
 }
 if (fehler.length) { console.log("\nL'INSTRUMENT N'A PAS LU SON OBJET :"); for (const f of fehler) console.log("  · " + f); }
-process.exit(fehler.length || classe.perimeeParMaPose.length ? 1 : 0);
+// Une fenêtre trop courte est une faute de l'INSTRUMENT, pas de la source :
+//  elle sort à 1 pour elle-même, et le dénombrement ne vaut pas tant qu'elle dure.
+process.exit(fehler.length || classe.maFenetreTropCourte.length || classe.perimeeParMaPose.length ? 1 : 0);

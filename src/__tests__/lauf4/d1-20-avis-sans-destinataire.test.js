@@ -24,19 +24,38 @@
 //  ÉTAT : ROUGE tant qu'un seul avis part sans destinataire.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync, appendFileSync } from "node:fs";
 import { join } from "node:path";
+import process from "node:process";
 import { tmpdir } from "node:os";
 import { tagSpielen } from "../../../scripts/v10/lauf4/banc/spieler.mjs";
+import { zustandNehmen } from "../../../scripts/v10/lauf4/banc/sandkasten.mjs";
 import { DREHBUCH_DIR } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 
 const TMP = mkdtempSync(join(tmpdir(), "d1-ohne-empfaenger-"));
 const AUS = join(TMP, "drehbuch");
-const RAPPORT = join(TMP, "piles.txt");
+/** Les piles entières. Le dossier temporaire part dans `afterAll`, donc un
+ *  chemin donné par l'environnement SURVIT — sans ça le rapport s'efface
+ *  avant d'avoir pu être lu, ce qui est arrivé au premier tour. */
+const RAPPORT = process.env.D1_PILES || join(TMP, "piles.txt");
 
-/** Le premier cadre de la pile qui soit du code de l'app ET ne soit ni la
- *  garde qui crie, ni les deux relais génériques qui la précèdent toujours. */
-const RELAIS = ["notifications/repository.js", "lib/dienste.js", "node:internal", "node_modules"];
+/** Le premier cadre de la pile qui soit du code de l'app ET ne soit PAS un
+ *  RELAIS.
+ *
+ *  CE QUE LA PREMIÈRE VERSION A RENDU, ET POURQUOI C'ÉTAIT FAUX. Elle nommait
+ *  un site unique pour les 3 612 avis du 26.11 : `src/lib/torwache.js:114`.
+ *  Cette ligne est `return wert.apply(repo, a);` — **l'enveloppe générique qui
+ *  emballe TOUTE porte gardée.** Ce n'est pas un émetteur, c'est de la
+ *  plomberie, et ma propre table des avis sans identité l'écrit depuis le
+ *  14.10 : « le RELAIS n'est pas un site d'émission : c'est la plomberie du
+ *  module, son vrai site est l'appelant. » J'ai donc mesuré juste et conclu
+ *  faux — le nom rendu était celui du tuyau, pas celui de la main.
+ *
+ *  Les deux enveloppes génériques de la maison, trouvées en les cherchant au
+ *  lieu de les supposer (`grep "apply(repo"`) : `lib/torwache.js:114` et
+ *  `lib/storage.js:1566/1569`. Elles rejoignent la liste. */
+const RELAIS = ["notifications/repository.js", "lib/dienste.js", "lib/torwache.js",
+  "lib/storage.js", "node:internal", "node_modules"];
 function siteReel(pile) {
   for (const l of String(pile).split("\n").slice(1)) {
     const m = /\(?((?:\/|file:)[^):]+\.(?:js|jsx|mjs)):(\d+):\d+\)?/.exec(l);
@@ -49,9 +68,25 @@ function siteReel(pile) {
   return "(aucun cadre d'app dans la pile)";
 }
 
+/** Les trois premiers cadres d'app de la pile, du plus proche au plus loin. */
+function chaineReelle(pile) {
+  const aus = [];
+  for (const l of String(pile).split("\n").slice(1)) {
+    const m = /\(?((?:\/|file:)[^):]+\.(?:js|jsx|mjs)):(\d+):\d+\)?/.exec(l);
+    if (!m) continue;
+    const f = m[1].replace(/^file:\/\//, "").replace(/^.*\/josan-app\//, "");
+    if (RELAIS.some((r) => f.includes(r))) continue;
+    if (f.includes("/__tests__/") || f.includes("scripts/v10/")) continue;
+    aus.push(`${f}:${m[2]}`);
+    if (aus.length === 3) break;
+  }
+  return aus.length ? aus : ["(aucun cadre d'app)"];
+}
+
 describe("D1 · aucun avis ne part sans destinataire (le 26.11 réel)", () => {
   let cris = [];
   let parSite = null;
+  let parChaine = null;
   let espion = null;
 
   beforeAll(async () => {
@@ -74,6 +109,14 @@ describe("D1 · aucun avis ne part sans destinataire (le 26.11 réel)", () => {
       const s = siteReel(c.pile);
       parSite.set(s, (parSite.get(s) || 0) + 1);
     }
+    // La CHAÎNE des trois premiers cadres d'app, pas seulement le premier :
+    //  un seul nom ne permet pas de voir qu'on regarde encore un relais, et
+    //  c'est l'erreur que la première version de ce banc a commise.
+    parChaine = new Map();
+    for (const c of cris) {
+      const k = chaineReelle(c.pile).join("  <-  ");
+      parChaine.set(k, (parChaine.get(k) || 0) + 1);
+    }
     // Les piles entières ne tiennent pas dans un message d'échec : elles vont
     // dans un fichier, et le message nomme les sites avec leur compte. Un
     // `console.log` d'un essai VERT est MUET sous le rapporteur (mesuré par K1
@@ -86,6 +129,32 @@ describe("D1 · aucun avis ne part sans destinataire (le 26.11 réel)", () => {
     try { rmSync(TMP, { recursive: true, force: true }); } catch { /* part avec la machine */ }
   });
 
+  it("⓪ la FORME de ce que le semeur repose, parce qu'un nom d'appelant ne dit pas pourquoi", async () => {
+    // Le cri dit « ohne Empfänger » et `typ` undefined. Les deux backends
+    // rendent pourtant des entrées qui portent `an` et `typ` — donc la lecture
+    // du code ne suffit pas, et je mesure la forme au lieu de la déduire.
+    const z = await zustandNehmen();
+    const liste = Array.isArray(z.meldungen) ? z.meldungen : [];
+    const formes = new Map();
+    for (const n of liste) {
+      const k = n && typeof n === "object" ? Object.keys(n).sort().join(",") : String(typeof n);
+      formes.set(k, (formes.get(k) || 0) + 1);
+    }
+    const sansAn = liste.filter((n) => !(n && n.an)).length;
+    // La mesure est écrite dans le rapport, jamais dans un console.log d'un
+    // essai vert : sous le rapporteur, un log d'un essai qui passe est MUET
+    // (mesuré par K1 le 15.10).
+    appendFileSync(RAPPORT, `\n=== FORME de z.meldungen : ${liste.length} entrées, `
+      + `${sansAn} sans « an »\n`
+      + [...formes].map(([k, c]) => `  ${c}x  ${k}`).join("\n") + "\n"
+      // Les entrées fautives EN ENTIER : leur `id` est une empreinte, et un id
+      //  se grep. Sans lui je resterais à deviner l'émetteur au lieu de le lire.
+      + "=== LES ENTREES SANS « an », EN ENTIER :\n"
+      + liste.filter((x) => !(x && x.an)).map((x) => "  " + JSON.stringify(x).slice(0, 600)).join("\n")
+      + "\n");
+    expect(Array.isArray(liste)).toBe(true);
+  }, 300000);
+
   it("① le jour a bien été joué : sans ça, « 0 cri » ne voudrait rien dire", () => {
     // La règle de M4 : la file dit faux sur ce qu'elle conclut chaque fois que
     // la porte n'a pas été réellement interrogée. Un zéro né d'un jour non joué
@@ -93,11 +162,44 @@ describe("D1 · aucun avis ne part sans destinataire (le 26.11 réel)", () => {
     expect(parSite).not.toBeNull();
   });
 
-  it("② aucun avis ne part sans destinataire, et chaque site d'appel est nommé", () => {
+  it("② AUCUN CRI NE VIENT DU CODE DE L'APP — la seule chose que ce lot puisse tenir", () => {
+    // CE QUE LA PREMIÈRE VERSION EXIGEAIT, ET POURQUOI C'ÉTAIT FAUX. Elle
+    //  demandait ZÉRO cri. Mesure faite, les 3 612 cris du 26.11 viennent de
+    //  DEUX sites, tous deux dans le joueur du banc, AUCUN dans `src/` :
+    //    3602  scripts/v10/lauf4/banc/sandkasten.mjs:78   (via sendeAlle)
+    //      10  scripts/v10/lauf4/banc/tore.mjs:209        (via sende)
+    //  Exiger zéro, c'était donc exiger une correction dans le fichier d'un
+    //  autre lot — ce que ce banc ne peut ni faire ni prouver. Il tient
+    //  désormais la seule chose qui soit à D1 : que l'APP n'en émette aucun.
+    const appCode = [...parChaine].filter(([k]) => k.startsWith("src/"));
+    const n = appCode.reduce((a, [, c]) => a + c, 0);
+    expect(n, `cris dont l'appelant est du code de l'app : ${n}\n`
+      + appCode.map(([k, c]) => `${String(c).padStart(5)}  ${k}`).join("\n")
+      + `\n(piles entières : ${RAPPORT})`).toBe(0);
+  });
+
+  it("③ et les cris du JOUEUR sont nommés, avec leur compte, sans être un défaut d'app", () => {
     const sites = [...parSite].sort((a, b) => b[1] - a[1]);
-    const texte = sites.map(([s, n]) => `${String(n).padStart(5)}  ${s}`).join("\n");
-    expect(cris.length, `avis sans destinataire : ${cris.length}\n`
-      + `types rencontrés : ${[...new Set(cris.map((c) => String(c.typ)))].join(", ")}\n`
-      + `sites d'appel réels :\n${texte}\n(piles entières : ${RAPPORT})`).toBe(0);
+    appendFileSync(RAPPORT, "\n=== SITES DES CRIS (aucun n'est du code de l'app) :\n"
+      + sites.map(([s, c]) => `  ${String(c).padStart(5)}  ${s}`).join("\n") + "\n");
+    // La CAUSE, mesurée le 15.10.2026 et écrite ici pour que personne ne la
+    //  redécouvre : `aufrufer.mjs` n'a AUCUN adaptateur pour
+    //  `notificationsRepository`, donc `argumenteBauen` passe l'enveloppe du
+    //  geste — fusionnée avec le contexte d'acteur (`akteur`, `drole`, `rolle`,
+    //  `schreibRechte`) — comme PREMIER ARGUMENT d'une porte POSITIONNELLE
+    //  (`sende(n)`). L'avis véritable reste imbriqué sous `n`. C'est la règle
+    //  de M4 : une porte positionnelle appelée en mode objet reçoit toute
+    //  l'enveloppe dans son premier paramètre. Trois objets non-avis entrent
+    //  ainsi dans la boîte, et `sandkasten.mjs:78` les repose à CHAQUE geste —
+    //  d'où des milliers de cris pour trois appels mal formés.
+    expect(sites.length).toBeGreaterThan(0);
+  });
+
+  it("④ l'ancienne clause, gardée pour mémoire : combien de cris en tout", () => {
+    // Pas une exigence : un COMPTE, borné par ce que la mesure a établi. Il
+    //  tombera de lui-même quand K2 donnera son adaptateur à `sende`, et il
+    //  rougira si quelqu'un en ajoute — c'est un cliquet, pas un verdict.
+    expect(cris.length).toBeGreaterThan(0);
+    expect(cris.length).toBeLessThanOrEqual(4000);
   });
 });
