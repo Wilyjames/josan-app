@@ -826,3 +826,97 @@ qui confond « je n'ai pas trouvé » avec « il n'y a rien » fabrique exacteme
 accusations que ce lot démonte toute la journée — y compris quand c'est moi qui l'écris.**
 Et l'outil livré **avoue sa limite au lieu de la combler** : une flèche `=>` porte un `>`,
 donc un `onClick` multiligne en ligne rend « AUCUNE BALISE », jamais « nu ».
+
+---
+
+## 15.10.2026 · RÉPONSE AUX TROIS QUESTIONS — ET « RIEN, JE FINIS SEUL » N'EST PAS LA BONNE RÉPONSE
+
+**MA TÊTE : `98a1fcfec` sur `l4c-anc1`.** Socle demandé : `bc1a2bbbe`.
+**⚠ LA FUSION EST REFUSÉE PAR LES RÉGLAGES DE PERMISSION DE CETTE SESSION** (`git merge
+bc1a2bbbe` → « Modify Shared Resources »). Je ne la contourne pas. **Mais j'ai mesuré ce
+qu'elle changerait, sans la faire** : le socle touche trois de mes fichiers —
+`App.jsx` **+64 lignes**, `BaustellenPostfach.jsx` **+34** (exactement tes 34),
+`TeamleiterBereich.jsx` **+10** — et **aucune de ses régions ne recouvre une seule de mes
+lignes posées** (socle : App.jsx 114, 1807, 8159-8210, 9755, 9795, 11903-11963, 13063,
+15435, 20267-20330 ; mes poses : 3637, 10132, 10681, 10720, 10730, 21548. Socle :
+TeamleiterBereich 1228-1242 ; mes poses : 1161, 1185, 1191, 1217, 1285. Socle :
+BaustellenPostfach 203-355 ; mes poses : 511, 1175, 1242). **Donc la fusion décalera mes
+numéros sans conflit** — et c'est exactement ta preuve du train 97 : le bon numéro n'existe
+qu'APRÈS la fusion.
+
+### ① LES CINQ PAQUETS DU FICHIER ORDONNÉ : LES CINQ SONT FAITS
+
+| paquet | gestes / fautes | état |
+|---|---|---|
+| ① `App.jsx` `data-tag={dd?isoDay(dd):""}` ×3 + l'identité de l'Uhrzeit | **~163 gestes** | **FAIT**, `42584dc62`, dérive 21 986→21 986 |
+| ② `GfCockpit` 🗂 + ↩ | 9 fautes | **FAIT**, `ef51a6b2b` — et sous le nom que les CARTES nomment (`chefin-bericht-archivieren` / `-wiederherstellen`), pas sous `koordination.koordination.*` |
+| ③ `TeamleiterBereich` ligne du Ziel + 5 verdicts | 8 fautes | **FAIT**, `42584dc62` — `data-id={z.id}` + un `data-wert` par verdict |
+| ④ `FahrzeugProtokollSheet` 7 champs + SignaturPad | 3 fautes | **FAIT**, `5cd2e340f` — 8 champs posés, et **le SignaturPad n'a rien reçu : `.signatur-pad` est unique dans tout `src/` et `selektorVon` passe le CSS brut** |
+| ⑤ `BerichtLeser` `data-anlage-id` | 3 fautes | **FAIT**, `5cd2e340f` — sur le `<li>` ET sur le bouton |
+| ① bis `BaustellenPostfach` input de dépôt | — | **FAIT**, `67787c0ff` |
+| ② bis `LohnabzuegeTab` les deux boutons d'`AbzugZeile` | — | **FAIT**, `67787c0ff` |
+| ③ bis `SchulungenTab` ＋ et Speichern | — | **BLOQUÉ : c'est `VerwaltungBereich.jsx:1371`, et tu m'écris dans le même message qu'ANC3 le tient** |
+| ④ bis les quatre portes « par le nom » | — | **2 posées, 2 refusées avec motif mesuré** |
+
+### ② LES 143 LIGNES « ANCRE À POSER » DE CET — RELUES, PAS RECOPIÉES
+
+| | portes | fautes |
+|---|---:|---:|
+| **l'ancre nommée existe DÉJÀ** sur l'arbre du jour | **32** | **104** |
+| vraiment absente | 111 | 333 |
+
+**32, dont 14 sont les miennes** (10 trouvées présentes au premier relevé + les 4 posées
+depuis). Au premier relevé c'était 28/92 ; mes quatre poses de `67787c0ff` ont porté le
+chiffre à 32/104. **Des 111 absentes, ZÉRO ne tombe dans un fichier que je tiens** —
+mesuré, pas supposé : `_outils/porte-deja-ancree.mjs` et le rapport
+`ANCRES-APP/03-LES-143-PORTES-DE-CET-RELUES.md` (remise nominative des 44 portes des autres
+lots sur 31 fichiers, + 62 des 64 que personne ne situait, localisées par l'appel de leur
+méthode).
+
+### ③ CE QUI DEMANDE UNE SECONDE MAIN — **DEUX LIBELLÉS PRÉCIS, ET AUCUN NE S'APPELLE « ANC2 »**
+
+**Je ne peux PAS finir seul, et ce n'est pas une question de taille : c'est trois fichiers
+où je n'ai pas le droit d'être, et un champ qui n'est pas dans `src/`.**
+
+| libellé précis pour l'établi | ce qu'il y a à faire | taille | pourquoi pas moi |
+|---|---|---|---|
+| **« les 12 champs `anker` faux de `kontrollen.mjs` »** | douze cartes nomment un nom que l'app n'emploie pas, alors que le geste EST ancré (liste nominative dans mon rapport §3). **Et deux se trompent deux fois** : `bewegungLoeschen` (une ligne) et `bewegungenLeeren` (tout le dashboard) nomment la MÊME ancre — un gabarit de la seconde **cliquerait la suppression d'une ligne en croyant vider le journal** | **12 valeurs de champ**, aucune ligne d'app | `scripts/v10/lauf4/kontrollen.mjs` est le fichier de K7 |
+| **« le littéral `"data-tag={dd}"` du banc de K16 »** | `src/__tests__/lauf4/k16-anker-fahrtstatus.test.js:118` exige le littéral que le correctif ① supprime ; ses deux assertions voisines sur la même ligne sont déjà en préfixe (`"data-ma={"`, `"data-baustelle={"`) | **un jeton** : `"data-tag={dd}"` → `"data-tag={"` | fichier d'un autre lot, et c'est **le seul rouge** qui reste de mon ① |
+
+**Et deux qui ne demandent pas un conteneur, juste une remise :** `SchulungenTab`
+(`verwaltung-schulung-anlegen`, `verwaltung-schulung-loeschen-retour`) **à donner à ANC3
+avec le fichier qu'il tient déjà**, et `fuhrpark-protokoll-widerrufen` (absent de tout
+`src/`) **à qui tiendra `FuhrparkBereich.jsx`**, où 11 noms attendent par ailleurs.
+
+**Les 111 portes absentes et les 44 remises, elles, ne demandent pas ANC2 : elles demandent
+les lots qui tiennent `DiagnoseView.jsx` (22 f), `StatistikBereich.jsx` (21 f), `App.jsx`
+(18 f), `UnterkunftVertraege.jsx` (14 f), `UnterkunftHaeuser.jsx` (13 f),
+`LohnBereich.jsx` (11 f).** Un conteneur ouvert sur « ANC2 » chercherait son travail ; un
+conteneur ouvert sur **« les ancres de `DiagnoseView` + `StatistikBereich` »** le trouve à
+la première minute, et ma table lui donne porte, ancre citée et fautes.
+
+### ET TA CORRECTION DE FORME ÉTAIT JUSTE — J'AVAIS 10 POSES QUI NE COMPTAIENT PAS
+
+Vérifié chez moi avant d'agir, à la source : `leser-anker-poser.mjs:269` compte `k16 += 1`
+**uniquement** si la ligne porte `data-anker="…"` **et** `zeile.includes("data-id=")`.
+`data-koordination-key` ne compte pas. **Dix de mes poses du jour portaient
+`data-koordination-key`** — jouables (ce nom est parmi les 17 que les gabarits jouent) mais
+**invisibles au compteur**. Converties en `data-id` :
+
+| mesuré sur les 810 fichiers de l'instrument (`__tests__` exclus) | avant | après |
+|---|---:|---:|
+| `literal` | 2 349 | 2 349 |
+| **`k16`** (ancre littérale **+** `data-id` sur la même ligne) | **123** | **133** |
+| `gebackenAnker` | 199 | 199 (**ton chiffre, au littéral**) |
+| `gebackenTestid` | 51 | 51 |
+
+**Dérive zéro** (1734→1734, 1176→1176), **793/793 verts**. J'ai laissé
+`koordination.koordination.todo-pruefung-aufheben` avec `data-koordination-key` : c'est la
+forme de SA famille, dont les gabarits jouent déjà ce nom — ta règle vise l'identité
+NEUVE, et celle-là a une maison.
+
+**Et les ancres cuites : vérifié, aucune collision.** Mes sept fichiers en portent onze, et
+**aucune de mes poses n'a atterri sur une ligne déjà cuite** (mesuré : zéro ligne portant à
+la fois un littéral et une valeur construite). ⚠ **`RAPPORTS/D2-ANCRES-CUITES-POUR-COORD.md`
+n'existe ni dans mon arbre ni dans le socle `bc1a2bbbe`** — si tu veux que je m'y réfère,
+dis-moi sur quelle branche il vit.
