@@ -166,9 +166,59 @@ son avis.
 
 ---
 
+## 3bis. **LA CONDITION EST TROUVÉE, ET LES 19 NE SONT PAS UN DÉFAUT D'APP**
+
+Mesuré après coup, et la séparation est **totale : 19 sur 19 d'un côté, 21 sur
+21 de l'autre.** Aucun cas mêlé.
+
+| sur les 40 gestes portant le contrôle NOTIFICATION | état du monde |
+|---|---|
+| **21 · un avis est parti** | **un AUTRE homme conduit** : il y a quelqu'un à prévenir |
+| **19 · aucun avis n'est parti** | **LE CONFIRMANT EST LE CONDUCTEUR** |
+
+**ET LA MAISON L'ÉCRIT EN TOUTES LETTRES**, une ligne au-dessus de la cloche :
+
+```js
+fahrgemeinschaft/repository.js:1156
+// 17.09.2026 (Gate Sweep ⑩) — CELUI QUI CONDUIT DOIT L'APPRENDRE. « Je
+// sais, je viens » était écrit dans la fiche et n'atteignait personne :
+// le conducteur partait sans savoir qui l'attend.
+fahrgemeinschaft/repository.js:1161
+if (fg.fahrer && fg.fahrer.maId && fg.fahrer.maId !== maId)
+  await melde({ … an: "ma:" + fg.fahrer.maId, typ: "fahrgemeinschaft_empfang" … });
+```
+
+**La cloche va au CONDUCTEUR, et à lui seul.** Quand le conducteur confirme sa
+propre venue, **il n'y a personne d'autre à prévenir** — se sonner soi-même pour
+s'annoncer à soi-même n'est pas un avis, c'est un bruit. La garde a donc
+fonctionné dans les 19 cas, et c'est exactement la deuxième cause de D1 :
+« le registre promet un AVIS que la maison a refusé, **ou qu'il n'y a personne
+pour recevoir** ».
+
+**CONSÉQUENCE SUR LE TRI : les 19 sortent des défauts d'app et vont au
+registre** (K2/K4), avec la correction exacte à faire — l'oracle de
+`fahrgemeinschaftenRepository.empfangBestaetigen` doit promettre un avis
+**sous condition** (`fg.fahrer.maId` présent et différent du confirmant), pas
+inconditionnellement. **La tête de `D-AVIS-QUI-NE-PART-PAS` tombe :** les
+gestes-défauts sans propriétaire passent de **49 à 30**, et la proposition D3
+de 29 à 10.
+
+**CHEMIN** : `node docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/condition-de-l-avis.mjs`
+— il croise les gestes de la porte avec `fg.fahrer.maId` lu dans
+`SCHNAPPSCHUSS-BANC-<jour>.json`. **Réserve honnête** : l'instantané est le
+monde du jour, pas l'état exact à l'instant de l'appel ; la séparation étant
+totale sur 40 gestes et la condition étant écrite dans la source, je la tiens
+pour établie, mais c'est un croisement et non un rejeu.
+
+> **ET LA MÉTHODE VAUT POUR LES 26 AUTRES GESTES DE `D-AVIS-QUI-NE-PART-PAS`**
+> (45 en tout) : chacun a, ou n'a pas, une condition écrite dans sa porte. Avant
+> de bâtir un garde, il faut la chercher. **Sur la tête de la famille, la
+> réponse était « la garde a fonctionné ».**
+
+---
+
 ## 4. CE QUE JE N'AI PAS MESURÉ, ET QUI RESTE À QUELQU'UN
 
-- **La condition qui sépare les 21 des 19** (§3). 19 gestes-défauts en dépendent.
 - **Les douze lignes de `D-MOIS-CLOS-SANS-GARDE` qui ont un propriétaire** : la
   même inversion que `abrechnungNachtragen` peut en tenir plusieurs, les huit
   portes de suppression d'abord.
