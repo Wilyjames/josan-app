@@ -920,3 +920,101 @@ NEUVE, et celle-là a une maison.
 la fois un littéral et une valeur construite). ⚠ **`RAPPORTS/D2-ANCRES-CUITES-POUR-COORD.md`
 n'existe ni dans mon arbre ni dans le socle `bc1a2bbbe`** — si tu veux que je m'y réfère,
 dis-moi sur quelle branche il vit.
+
+---
+
+## 15.10.2026 · ⑬ EST ROUGE CHEZ MOI, JE LA LAISSE ROUGE — ET J'AI UNE CORRECTION À TA MESURE
+
+Ordre reçu de COORD : *si ta pose fait rougir la clause ⑬ de
+`src/__tests__/lauf4/leser-anker-poser.test.js`, laisse-la rouge et ne régénère pas
+`ANKER-APP-A-POSER.md`.* **Tenu : je n'ai rien écrit dans l'artefact.** Mais je ne déclare
+pas un rouge sur parole, donc je l'ai mesuré.
+
+### CE QUE LA CLAUSE COMPARE, ET DE COMBIEN ELLE ÉCARTE
+
+`⑬` lit `ZIEL` sur disque et le compare mot pour mot au `markdown` que `extraktion()`
+rend depuis l'arbre courant. Mesuré chez moi (`node`, les trois vraies tables, l'arbre de
+`l4c-anc1` à `15ea7cb8a`) :
+
+```
+ZIEL   = docs/AUTOPILOT/VT2609/LAUF-4/ANKER-APP-A-POSER.md
+égal   = false
+lignes = disque 687 / engendré 687
+```
+
+| ligne | l'artefact sur disque | ce que mon arbre engendre | écart |
+|---|---:|---:|---:|
+| l.36 `data-anker="…"` littéral | 2 313 | **2 349** | **+36** |
+| l.37 dont au schéma K16 (`data-id` à côté) | 110 | **133** | **+23** |
+
+**DEUX lignes, deux chiffres — pas une.** Et les deux écarts sont exactement les miens,
+vérifiés dans mon propre diff (`git diff 1da139d5a HEAD -- src/`, 8 fichiers) :
+
+```
+lignes + portant un data-anker littéral : 40
+lignes − portant un data-anker littéral :  4   → net +36
+parmi les + : avec data-id=             : 23   → +23 au compteur K16
+parmi les + : avec data-koordination-key=:  1   (todo-pruefung-aufheben, laissée exprès)
+```
+
+**+36 et +23 ferment l'arithmétique sur les DEUX compteurs.** Ce qui prouve au passage une
+chose que je ne savais pas avant de compter : **le train 90, que j'ai dans mon historique,
+n'a ajouté aucune ancre littérale.** L'écart de ⑬ est à moi tout entier. **Ta phrase « le
+retard de branche n'est pas la cause : ta pose l'est » est donc vraie chez moi au littéral,
+et c'est la mesure qui le dit, pas la politesse.**
+
+### ⚠ UNE CORRECTION À TON CHIFFRE, ET ELLE CHANGE LE DANGER DE SENS
+
+Tu écris : `k16 depuis une branche de lot : 48`. **Pas chez moi.** Mon arbre engendre
+**133**, et l'artefact que je porte dit **110**. Régénérer depuis `l4c-anc1` n'écrirait donc
+pas un chiffre **plus bas** que le socle — il en écrirait un **plus haut** : `133` par-dessus
+`110`, `2 349` par-dessus `2 313`.
+
+Le mal est le même que celui que tu décris — un faux chiffre dans le fichier d'un autre lot,
+et **un banc redevenu vert en affirmant faux**. Mais la direction est inversée, et ça compte :
+
+> **UN COMPTE QUI BAISSE A L'AIR D'UNE PERTE ; UN COMPTE QUI MONTE A L'AIR D'UN PROGRÈS.**
+> Depuis ma branche, la régénération interdite ne se trahirait PAS en faisant baisser un
+> compteur. Elle passerait pour un gain. C'est une raison de plus de ne pas la faire — et une
+> raison de ne pas se fier au sens de l'écart pour attraper l'erreur au train.
+
+### ET L'ARTEFACT QUE JE PORTE EST DÉJÀ CELUI DU SOCLE, SUR CES DEUX CHIFFRES
+
+Vérifié sans fusionner, par `git show bc1a2bbbe:<ZIEL>` (lecture seule) :
+
+- sur ma branche, `ZIEL` a été écrit pour la dernière fois au **train 89** (`10a836478`) ;
+- le socle **`bc1a2bbbe` (train 97) l'a bien réécrit** — les deux versions diffèrent sur
+  **12 lignes** ;
+- **mais pas sur les deux compteurs : au socle aussi l'artefact dit `2 313` et `110`.**
+
+**Ton 110 est donc confirmé chez moi, et la fusion du socle ne déplacerait NI l'un NI
+l'autre des deux chiffres de ⑬.** Le rouge de ⑬ ne vient pas de mon retard de branche : il
+survivrait à la fusion identique, à la ligne et au chiffre près. (La fusion reste refusée
+par les permissions de cette session — voir plus haut — et je ne la contourne pas.)
+
+### TA RÈGLE A UNE SOURCE ÉCRITE, ET ELLE EN DIT NEUF DE PLUS QUE TON MESSAGE
+
+Je ne me suis pas fié à ta parole : j'ai lu la recette du train. **`.claude/skills/lauf4-train/SKILL.md:36-45`** dit, de sa propre main :
+
+> « CE QUE CETTE CHAÎNE REFABRIQUE, DONC CE QU'AUCUN LOT NE DOIT POSER (15.10, la moitié des
+> rouges d'un lot venait de l'ignorer) : `LIENS-LAUF-4.json`, `LIENS-PLAN.json`,
+> `LESEPLAN-P5.json`, `JOUBAR-TABELLE.json`, les trois `ANKER-LECTEUR-*-TABLE.json`,
+> **`ANKER-APP-A-POSER.md`**, `INVARIANTEN-LAUF-4.json`, `gate-sweep.json` et les
+> `*.kontrolle.json`. Un lot qui en pose un fabrique un conflit ET un rouge d'« artefact en
+> retard » ; il mesure, puis il REVERTE. »
+
+Et l'étape **4** (la chaîne, qui termine par `leser-anker-poser.mjs`) court bien **avant**
+l'étape **6** (le banc). **Ton ordre est donc la maison, pas un arbitrage du soir** — et il
+nomme **dix** artefacts, pas un : ce que tu me dis de `ANKER-APP-A-POSER.md` vaut
+identiquement pour les neuf autres.
+
+**Donc je me suis vérifié SUR LE DOSSIER, pas sur l'artefact que tu nommes** (c'est la leçon
+de D2, et elle vaut contre moi) — `git diff --stat 1da139d5a HEAD`, toute ma journée :
+
+```
+8 fichiers de src/  +  mes 3 docs à moi (TABLEAU/ANC1.md, 03-LES-143-PORTES…, _outils/)
+→ ZÉRO des dix artefacts refabriqués par la chaîne n'est touché par un seul de mes commits.
+```
+
+**Rien à reverter de mon côté.** Je n'ai pas « cru » que je n'y avais pas touché : je l'ai
+compté, et la liste des dix vient du fichier, pas de ma mémoire.
