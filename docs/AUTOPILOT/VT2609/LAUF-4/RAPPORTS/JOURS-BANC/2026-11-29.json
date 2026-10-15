@@ -2,7 +2,7 @@
   "tag": "2026-11-29",
   "kopf": null,
   "gemessenAm": "2026-11-29T22:59:00.000Z",
-  "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-28.json",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-28.json (veille nommée : le calendrier n'en a pas)",
   "banc": {
     "gesamt": 818,
     "spielbar": 701,
@@ -23,20 +23,20 @@
   },
   "gespielt": 701,
   "summe": {
-    "FAIL": 188,
+    "FAIL": 187,
     "PASS": 353,
-    "NICHT_SPIELBAR": 136,
+    "NICHT_SPIELBAR": 137,
     "MONDE": 18,
     "FEHLER": 6
   },
   "dauer": {
-    "aufbau_ms": 49,
-    "gesten_ms": 105183,
-    "gesamt_ms": 105232
+    "aufbau_ms": 30,
+    "gesten_ms": 70644,
+    "gesamt_ms": 70674
   },
   "klassen": {
-    "FAIL": 188,
-    "NICHT_SPIELBAR": 136,
+    "FAIL": 187,
+    "NICHT_SPIELBAR": 137,
     "MONDE": 18,
     "FEHLER": 6
   },
@@ -910,6 +910,13 @@
       "zitat": "relecture en échec : glocke (3 ligne(s) au cloche, aucune ne porte « unterlage_angefordert » (états vus : ungelesen))"
     },
     {
+      "id": "2026-11-29|verwaltung|ohne-s3|datencenterRepository.unterlageAnfordern#kontrolle",
+      "tor": "notificationsRepository.sende",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le geste nomme une porte d'avis mais ne porte pas d'avis sous « n » : il porte « dok », « akteur », « drole », « notiz ». Le banc ne fabrique pas une cloche à partir du formulaire d'une autre porte."
+    },
+    {
       "id": "2026-11-29|einsatzleiter|passage|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
       "tor": "durchfuehrungRepository.alleDurchgefuehrt",
       "verdict": "FAIL",
@@ -1180,7 +1187,7 @@
       "tor": "dokumentAblage.rueckgabe",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-ibk582f : {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters → absent ; file:dokr-y42bfbo : absent → {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-92s7s0q : {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters → absent ; file:dokr-i5jhz40 : absent → {\"data\":\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==\",\"name\":\"LN_B01_KW48_unters)"
     },
     {
       "id": "2026-11-29|einsatzleiter|passage|dokumentAblage.versenden#kontrolle",
@@ -1236,7 +1243,7 @@
       "tor": "klaerungRepository.antworten",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 593 → 594 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 593 → 594 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 592 → 593 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 592 → 593 avis)"
     },
     {
       "id": "2026-11-29|lnb|passage|ln.sakraAnschreiben#kontrolle",
@@ -1257,7 +1264,7 @@
       "tor": "lnAnfrageRepository.anfordern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 595 → 595 avis ; state:lnanfragen[0].mahnungen : 0 → 1 ; state:lnanfragen[0].letzteMahnung : absent → \"<zeit>\") ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 595 → 595 avis ; state:lnanfragen[0].mahnungen : 0 → 1 ; state:lnanfragen[0].letzteMahnung : absent → \"<zeit>\")"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 594 → 594 avis ; state:lnanfragen[0].mahnungen : 0 → 1 ; state:lnanfragen[0].letzteMahnung : absent → \"<zeit>\") ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 594 → 594 avis ; state:lnanfragen[0].mahnungen : 0 → 1 ; state:lnanfragen[0].letzteMahnung : absent → \"<zeit>\")"
     },
     {
       "id": "2026-11-29|lnb|passage|lnAnfrageRepository.erledigen#kontrolle",
@@ -1362,7 +1369,7 @@
       "tor": "lohnKlaerungRepository.fragen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 599 → 600 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 599 → 600 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 598 → 599 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 598 → 599 avis)"
     },
     {
       "id": "2026-11-29|lohn|passage|lohnKlaerungRepository.freigeben#kontrolle",
@@ -2230,7 +2237,7 @@
       "tor": "statistikRepository.rechnungZeitraumZuruecksetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 610 → 611 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 610 → 611 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 609 → 610 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 609 → 610 avis)"
     },
     {
       "id": "2026-11-29|unterkunft|ohne-grund|unterkunftRepository.zahlungLoeschen#kontrolle",
@@ -2364,13 +2371,6 @@
       "verdict": "FEHLER",
       "klasse": null,
       "zitat": "src/modules/ln/hooks.js n'exporte pas ln"
-    },
-    {
-      "id": "2026-11-29|lnb|ohne-r2|lnAnfrageRepository.erledigen#kontrolle",
-      "tor": "lnAnfrageRepository.anfordern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (lnAnfrageRepository.erledigen ne remet pas l'état d'avant : state:lnanfragen : [{\"anr\":\"A9001007\",\"bi\":6,\"bis\":\"2026-11-29\",\"empfaenger\":[{\"name\":\"Lukas Brandt → [{\"anr\":\"A9001007\",\"bi\":6,\"bis\":\"2026-11-29\",\"empfaenger\":[{\"name\":\"Lukas Brandt)"
     },
     {
       "id": "2026-11-29|lohn|ohne-r2|lohnKlaerungRepository.antworten#kontrolle",
@@ -2513,9 +2513,9 @@
     "A": 152,
     "B": 0,
     "C": 0,
-    "K": 36,
+    "K": 35,
     "I": 6,
     "M": 18,
-    "OFFEN": 606
+    "OFFEN": 607
   }
 }

@@ -25,20 +25,20 @@
   },
   "gespielt": 662,
   "summe": {
-    "PASS": 248,
+    "PASS": 247,
     "FAIL": 281,
-    "NICHT_SPIELBAR": 110,
+    "NICHT_SPIELBAR": 111,
     "MONDE": 22,
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 43,
-    "gesten_ms": 92266,
-    "gesamt_ms": 92310
+    "aufbau_ms": 40,
+    "gesten_ms": 83567,
+    "gesamt_ms": 83607
   },
   "klassen": {
     "FAIL": 281,
-    "NICHT_SPIELBAR": 110,
+    "NICHT_SPIELBAR": 111,
     "MONDE": 22,
     "FEHLER": 1
   },
@@ -1049,7 +1049,7 @@
       "tor": "fahrgemeinschaftenRepository.aendern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 678 → 682 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 678 → 682 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 677 → 681 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 677 → 681 avis)"
     },
     {
       "id": "2026-11-30|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.statusSetzen#kontrolle",
@@ -1178,11 +1178,18 @@
       "zitat": "relecture en échec : glocke (3 ligne(s) au cloche, aucune ne porte « nachweis_erzeugt » (états vus : ungelesen))"
     },
     {
+      "id": "2026-11-30|lohn|ohne-s3|lohnRepository.nachweisErzeugt#kontrolle",
+      "tor": "notificationsRepository.sende",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le geste nomme une porte d'avis mais ne porte pas d'avis sous « n » : il porte « monat », « mitarbeiterId », « name », « bereich », « datei », « akteur ». Le banc ne fabrique pas une cloche à partir du formulaire d'une autre porte."
+    },
+    {
       "id": "2026-11-30|lohn|passage|lohnRepository.vmaRegelSetzen#kontrolle",
       "tor": "lohnRepository.vmaRegelSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 692 → 692 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 692 → 692 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 690 → 690 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 690 → 690 avis)"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M10-B02-0600#v3",
@@ -1203,7 +1210,7 @@
       "tor": "materialRepository.inventarSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (N0 affirmé, mais 1 avis partent) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 694 → 695 avis ; state:material.inventar : [{\"bestand\":4,\"einheit\":\"Set\",\"gruppe\":\"Sonstiges\",\"kategorie\":\"technik\",\"lager\" → [{\"bestand\":4,\"einheit\":\"Set\",\"gruppe\":\"Sonstiges\",\"kategorie\":\"technik\",\"lager\") ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 694 → 695 avis ; state:material.inventar : [{\"bestand\":4,\"einheit\":\"Set\",\"gruppe\":\"Sonstiges\",\"kategorie\":\"technik\",\"lager\" → [{\"bestand\":4,\"einheit\":\"Set\",\"gruppe\":\"Sonstiges\",\"kategorie\":\"technik\",\"lager\")"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (N0 affirmé, mais 1 avis partent) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 692 → 693 avis ; state:material.inventar : [{\"bestand\":4,\"einheit\":\"Set\",\"gruppe\":\"Sonstiges\",\"kategorie\":\"technik\",\"lager\" → [{\"bestand\":4,\"einheit\":\"Set\",\"gruppe\":\"Sonstiges\",\"kategorie\":\"technik\",\"lager\") ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 692 → 693 avis ; state:material.inventar : [{\"bestand\":4,\"einheit\":\"Set\",\"gruppe\":\"Sonstiges\",\"kategorie\":\"technik\",\"lager\" → [{\"bestand\":4,\"einheit\":\"Set\",\"gruppe\":\"Sonstiges\",\"kategorie\":\"technik\",\"lager\")"
     },
     {
       "id": "2026-11-30|material|passage|materialRepository.rueckgabeEntscheiden#kontrolle",
@@ -1308,7 +1315,7 @@
       "tor": "befundRepository.aufgabeVerknuepfen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:statistik_befunde.befunde[0].verlauf[1].notiz : \"Aufgabe verknüpft (6a63de8f-a8dc-452f-a6ef-03fee74c4333)\" → \"Aufgabe verknüpft (c2594937-442c-4b94-ae9c-a0940018d12e)\")"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:statistik_befunde.befunde[0].verlauf[1].notiz : \"Aufgabe verknüpft (beda047d-bd1a-4a8b-a734-3410cbee23d6)\" → \"Aufgabe verknüpft (a7144b9d-c5ef-4f64-b9f4-b1f175fde0fd)\")"
     },
     {
       "id": "2026-11-30|statistiker|ohne-g0|befundRepository.befundAbschliessen#kontrolle",
@@ -1413,7 +1420,7 @@
       "tor": "unterkunftVertragRepository.beenden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 709 → 711 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 709 → 711 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 707 → 709 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 707 → 709 avis)"
     },
     {
       "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.erfassen#kontrolle",
@@ -2708,7 +2715,7 @@
       "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 771 → 772 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 771 → 772 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 769 → 770 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 769 → 770 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell)"
     },
     {
       "id": "2026-11-30|material|ohne-grund|materialRepository.ausgabeStornieren#kontrolle",

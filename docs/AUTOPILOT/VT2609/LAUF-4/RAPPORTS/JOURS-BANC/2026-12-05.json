@@ -2,7 +2,7 @@
   "tag": "2026-12-05",
   "kopf": null,
   "gemessenAm": "2026-12-05T22:59:00.000Z",
-  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-04.json",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-04.json (veille nommée : le calendrier n'en a pas)",
   "banc": {
     "gesamt": 210,
     "spielbar": 207,
@@ -26,9 +26,9 @@
     "MONDE": 16
   },
   "dauer": {
-    "aufbau_ms": 299,
-    "gesten_ms": 265730,
-    "gesamt_ms": 266028
+    "aufbau_ms": 68,
+    "gesten_ms": 124182,
+    "gesamt_ms": 124249
   },
   "klassen": {
     "FAIL": 79,
