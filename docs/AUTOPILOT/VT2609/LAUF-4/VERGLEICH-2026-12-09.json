@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "31322220364ac9b34f62343811ecc39222f74baa",
-    "kopfKurz": "313222203",
+    "kopf": "74fdce5d3487c7414d82a2c275ce033679ce5fd3",
+    "kopfKurz": "74fdce5d3",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -30,12 +30,12 @@
     "A": 47,
     "B": 0,
     "C": 0,
-    "K": 19,
+    "K": 21,
     "I": 0,
     "M": 9,
-    "OFFEN": 160
+    "OFFEN": 158
   },
-  "offen": 75,
+  "offen": 77,
   "ohneGeste": [],
   "gesten": [
     {
@@ -2506,7 +2506,7 @@
       "banc": {
         "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : WRONG ACTOR"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -5115,11 +5115,11 @@
       "id": "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -5559,11 +5559,11 @@
       "id": "2026-12-09|qm|ohne-g0|auditMappeRepository.befundSetzen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Baustelle gehört nicht zum Umfang der Mappe. · ausser_umfang)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Baustelle gehört nicht zum Umfang der Mappe. · ausser_umfang"
       },
       "ecran": null,
       "orakel": {
@@ -5575,11 +5575,11 @@
       "id": "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Baustelle gehört nicht zum Umfang der Mappe. · ausser_umfang)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Baustelle gehört nicht zum Umfang der Mappe. · ausser_umfang"
       },
       "ecran": null,
       "orakel": {
@@ -5621,13 +5621,13 @@
     },
     {
       "id": "2026-12-09|gf|veraltet|auditMappeRepository.befundSetzen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « veraltet », obtenu « Diese Baustelle gehört nicht zum Umfang der Mappe. · ausser_umfang »",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
+        "motif": "refus attendu pour « veraltet », obtenu « Diese Baustelle gehört nicht zum Umfang der Mappe. · ausser_umfang »"
       },
       "ecran": null,
       "orakel": {
@@ -5648,22 +5648,17 @@
             "soll": "la Mappe porte la seule écriture du premier onglet (version 3) ; la seconde, qui avait lu la version 2, est refusée « veraltet » : rien n'est écrasé en silence, l'écran recharge"
           }
         ]
-      },
-      "fehlt": "ecran",
-      "fuerEcran": [
-        "collision du magasin",
-        "état final"
-      ]
+      }
     },
     {
       "id": "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Baustelle gehört nicht zum Umfang der Mappe. · ausser_umfang)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Baustelle gehört nicht zum Umfang der Mappe. · ausser_umfang"
       },
       "ecran": null,
       "orakel": {
@@ -5705,13 +5700,13 @@
     },
     {
       "id": "2026-12-09|gf|veraltet|auditMappeRepository.gleisSetzen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « veraltet », obtenu « Diese Baustelle gehört nicht zum Umfang der Mappe. · ausser_umfang »",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
+        "motif": "refus attendu pour « veraltet », obtenu « Diese Baustelle gehört nicht zum Umfang der Mappe. · ausser_umfang »"
       },
       "ecran": null,
       "orakel": {
@@ -5732,22 +5727,17 @@
             "soll": "la Mappe porte la seule fiche du premier onglet (version 4) ; la seconde, qui avait lu la version 3, est refusée « veraltet » : rien n'est écrasé en silence"
           }
         ]
-      },
-      "fehlt": "ecran",
-      "fuerEcran": [
-        "collision du magasin",
-        "état final"
-      ]
+      }
     },
     {
       "id": "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:auditmappen[0].versionen : [{\"am\":\"<zeit>\",\"geste\":\"angelegt\",\"von\":\"VT2609 qm · p-rolle-qm\"},{\"am\":\"<zeit> → [{\"am\":\"<zeit>\",\"geste\":\"angelegt\",\"von\":\"VT2609 qm · p-rolle-qm\"},{\"am\":\"<zeit>) ; IDEMPOTENCE (le geste rejoué change le monde : state:auditmappen[0].versionen : [{\"am\":\"<zeit>\",\"geste\":\"angelegt\",\"von\":\"VT2609 qm · p-rolle-qm\"},{\"am\":\"<zeit> → [{\"am\":\"<zeit>\",\"geste\":\"angelegt\",\"von\":\"VT2609 qm · p-rolle-qm\"},{\"am\":\"<zeit>)"
       },
       "ecran": null,
       "orakel": {
@@ -5768,7 +5758,11 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "DOUBLE CLICK",
+        "IDEMPOTENCE"
+      ]
     },
     {
       "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.umfangSetzen#kontrolle",
@@ -5789,13 +5783,13 @@
     },
     {
       "id": "2026-12-09|gf|veraltet|auditMappeRepository.umfangSetzen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
       },
       "ecran": null,
       "orakel": {
@@ -5816,12 +5810,7 @@
             "soll": "la Mappe porte le seul périmètre du premier onglet (version 2) ; le second, qui avait lu la version 1, est refusé « veraltet » : rien n'est écrasé en silence"
           }
         ]
-      },
-      "fehlt": "ecran",
-      "fuerEcran": [
-        "collision du magasin",
-        "état final"
-      ]
+      }
     },
     {
       "id": "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle",
@@ -5891,11 +5880,11 @@
       "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.umfangSetzen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben », obtenu « Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet »",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben », obtenu « Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet »"
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
       },
       "ecran": null,
       "orakel": {
@@ -5907,11 +5896,11 @@
       "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.wiederherstellen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben », obtenu « Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben », obtenu « Diese Audit-Mappe ist nicht zurückgezogen. · nicht_zurueckgezogen »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben », obtenu « Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet »"
+        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben », obtenu « Diese Audit-Mappe ist nicht zurückgezogen. · nicht_zurueckgezogen »"
       },
       "ecran": null,
       "orakel": {
@@ -5972,11 +5961,11 @@
       "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.befundSetzen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Audit-Mappe ist zurückgezogen. Erst wiederherstellen, dann bearbeiten. · zurueckgezogen)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Audit-Mappe ist zurückgezogen. Erst wiederherstellen, dann bearbeiten. · zurueckgezogen"
       },
       "ecran": null,
       "orakel": {
@@ -5988,11 +5977,11 @@
       "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.gleisSetzen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Audit-Mappe ist zurückgezogen. Erst wiederherstellen, dann bearbeiten. · zurueckgezogen)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Audit-Mappe ist zurückgezogen. Erst wiederherstellen, dann bearbeiten. · zurueckgezogen"
       },
       "ecran": null,
       "orakel": {
@@ -6004,11 +5993,11 @@
       "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.umfangSetzen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Audit-Mappe ist zurückgezogen. Erst wiederherstellen, dann bearbeiten. · zurueckgezogen)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Audit-Mappe ist zurückgezogen. Erst wiederherstellen, dann bearbeiten. · zurueckgezogen"
       },
       "ecran": null,
       "orakel": {
@@ -6020,11 +6009,11 @@
       "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.zurueckziehen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Audit-Mappe ist schon zurückgezogen. · schon_zurueckgezogen)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Audit-Mappe ist schon zurückgezogen. · schon_zurueckgezogen"
       },
       "ecran": null,
       "orakel": {
@@ -6068,13 +6057,13 @@
     },
     {
       "id": "2026-12-09|qm|passage|auditMappeRepository.zurueckziehen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet"
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : tirage à refaire, la Mappe est retirée » n'est pas au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -6095,7 +6084,10 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.zurueckziehen#kontrolle",
@@ -6116,13 +6108,13 @@
     },
     {
       "id": "2026-12-09|gf|veraltet|auditMappeRepository.zurueckziehen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « veraltet », obtenu « Diese Audit-Mappe ist schon zurückgezogen. · schon_zurueckgezogen »",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
+        "motif": "refus attendu pour « veraltet », obtenu « Diese Audit-Mappe ist schon zurückgezogen. · schon_zurueckgezogen »"
       },
       "ecran": null,
       "orakel": {
@@ -6143,22 +6135,17 @@
             "soll": "la Mappe est retirée une seule fois (version 5, le motif du premier onglet) ; le second onglet, qui avait lu la version 4, est refusé « veraltet »"
           }
         ]
-      },
-      "fehlt": "ecran",
-      "fuerEcran": [
-        "collision du magasin",
-        "état final"
-      ]
+      }
     },
     {
       "id": "2026-12-09|qm|passage|auditMappeRepository.wiederherstellen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet"
+        "ergebnis": "ok",
+        "motif": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -6200,13 +6187,13 @@
     },
     {
       "id": "2026-12-09|gf|veraltet|auditMappeRepository.wiederherstellen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « veraltet », obtenu « Diese Audit-Mappe ist nicht zurückgezogen. · nicht_zurueckgezogen »",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
+        "motif": "refus attendu pour « veraltet », obtenu « Diese Audit-Mappe ist nicht zurückgezogen. · nicht_zurueckgezogen »"
       },
       "ecran": null,
       "orakel": {
@@ -6227,60 +6214,58 @@
             "soll": "la Mappe est rétablie une seule fois (version 6, zurueckgezogen vide) ; le second onglet, qui avait lu la version 5, est refusé « veraltet »"
           }
         ]
-      },
-      "fehlt": "ecran",
-      "fuerEcran": [
-        "collision du magasin",
-        "état final"
-      ]
+      }
     },
     {
       "id": "2026-12-09|qm|ohne-r2|auditMappeRepository.befundSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-09|qm|ohne-r2|auditMappeRepository.gleisSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-09|qm|ohne-r2|auditMappeRepository.umfangSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Die Audit-Mappe wurde inzwischen geändert. Bitte neu laden. · veraltet"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-09|mitarbeiter|t13-9-push|M07#v3",

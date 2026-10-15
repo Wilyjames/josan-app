@@ -14,9 +14,7 @@
     "ausgeschlossen": 0,
     "fehlerhaft": 14,
     "ursachen": {
-      "aucune recette": 14,
-      "autre": 2,
-      "schirm hors inventaire": 1
+      "aucune recette": 14
     }
   },
   "gespielt": 1,
@@ -24,9 +22,9 @@
     "FAIL": 1
   },
   "dauer": {
-    "aufbau_ms": 657,
-    "gesten_ms": 3938,
-    "gesamt_ms": 4595
+    "aufbau_ms": 653,
+    "gesten_ms": 3893,
+    "gesamt_ms": 4545
   },
   "klassen": {
     "FAIL": 1

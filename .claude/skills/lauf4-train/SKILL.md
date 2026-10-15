@@ -12,6 +12,28 @@ longs documents à chaque train.
 ## Avant
 - Il n'y a qu'UNE poseuse : toi. Jamais la production (guichet, ordre de Wilfrid seul).
 - Ne fusionne que ce que l'assistante de contrôle a dit « BON POUR TRAIN ».
+- UN BON SANS `devant` ET `derrière` N'EST PAS UN BON. Deux nombres, une commande :
+  `git rev-list --left-right --count origin/v2-socle...<branche>` (gauche = `derrière`,
+  droite = `devant`). `derrière` dit ce que la branche IGNORE ; **`devant` dit ce qu'elle
+  PORTE, et c'est la case que personne ne lit.** Sans elle on ne peut pas répondre à la
+  seule question qui compte avant de toucher une branche en retard : recaler, ou fusionner ?
+  · `devant = 0` — BRANCHE ANCÊTRE STRICTE. Elle ne porte rien. Sa base de fusion est sa
+    propre tête, donc la fusionner est littéralement *Already up to date* : elle ne peut
+    IMPOSER aucun fichier, et son `derrière` est ce qu'elle MANQUE, pas ce qu'elle ferait
+    voyager. Son danger est l'autre, et il suffit : ses morceaux sont calculés sur un
+    `App.jsx` plus court et s'appliquent PAR CONTEXTE. Elle se recale en avance rapide,
+    sans rien perdre. (Mesuré le 15.10 : deux lots travaillaient sur une branche ancêtre
+    stricte, dix heures, sans que personne le voie.)
+  · `devant > 0` — ELLE FUSIONNE, ELLE NE SE RECALE PAS. Une avance rapide y efface son
+    travail SANS CONFLIT ET SANS BRUIT (mesuré : onze commits d'ANC1 à un cheveu de
+    partir ainsi).
+  **UN REMÈDE JUSTE CHEZ UN LOT EST DESTRUCTEUR CHEZ UN AUTRE**, et les deux lots se
+  ressemblent dans tous les relevés qui ne portent que `derrière`.
+- Et un BON dit « AU MOINS n rouges », jamais « n rouges » : les assertions tombent dans
+  l'ordre, donc un deuxième défaut sur le même cas ne se voit qu'après la chute du
+  premier. TOUT COMPTE DE ROUGES EST UN MINORANT, et il est d'autant plus bas que la
+  clause est bien écrite (mesuré : cinq annoncées, six retirées, la sixième masquée par
+  la première sur le même geste).
 - Une branche qui fait tourner un rejeu (K2) ne monte pas.
 - `w477-kontoid-wert` ne se fusionne jamais : elle est périmée.
 
@@ -52,6 +74,22 @@ longs documents à chaque train.
 6. LE BANC, au code de sortie nu :
    - `npx vitest run src/__tests__/lauf4/{ecran-schirmnamen,kontrollen,kontrollen-motif,liens,ecran-befehle,invarianten-register,code-anker-register,leser-anker,leser-anker-tragen,leser-anker-uebertragen,leser-anker-poser}.test.js src/__tests__/gate-sweep.test.js <bancs des lots> > log 2>&1; echo $?`
    - puis seulement `grep -E "Test Files|Tests " log`.
+
+   LES BANCS DES LOTS, ET LA SEULE RÈGLE QUI LEUR MANQUAIT (15.10, deux alertes en
+   une journée, aucune des deux n'a atteint le train) : UN BANC DE LOT QUI LIT UN
+   ARTEFACT FABRIQUÉ NE SE JOUE QU'APRÈS L'ÉTAPE 4. Si l'étape 4 a été sautée, son
+   rouge ne compte pas : il mesure la péremption de l'artefact, pas le code. Mesuré
+   sur `joubar.test.js` ④ (péremption du 14.10, +2 jouables, régénération
+   DÉTERMINISTE — deux passages rendent les quatre clefs comparées identiques) et
+   sur `leser-anker-poser.test.js` ⑬ (une ancre posée par un lot, k16 110 → 111).
+   ET LE LOT NE RÉGÉNÈRE PAS POUR SE SOIGNER : UN ARTEFACT N'EST COHÉRENT QU'À LA
+   TÊTE DEPUIS LAQUELLE IL A ÉTÉ ENGENDRÉ. Régénéré depuis une branche de lot il
+   n'efface pas la dérive, il en fabrique une plus grande ET il éteint le banc qui
+   l'aurait dite : la branche de D2 aurait écrit 48 par-dessus 110, soit les poses
+   de tous les lots du jour effacées dans le fichier d'un autre lot, banc VERT sur
+   un faux. Le lot LAISSE le rouge et DÉCLARE son chiffre. Le train est la seule
+   tête où la pose et l'artefact coïncident. Et si un lot rend cette clause VERTE
+   depuis sa branche au moment du BON, demande-lui son chiffre avant de le croire.
 7. `npm run build` si `src/` a bougé — et de toute façon avant la suite ENTIÈRE :
    sans `dist/`, trois essais du sol (`v10.oeil-sol-propre-port-libre.test.js`, n436)
    sont de FAUX rouges. Le crochet de démarrage le bâtit désormais (15.10).
