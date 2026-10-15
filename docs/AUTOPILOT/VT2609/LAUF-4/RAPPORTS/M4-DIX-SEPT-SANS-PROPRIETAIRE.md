@@ -450,3 +450,101 @@ propre autorité ; je les marque « garde d'idempotence probable, à rejouer »,
 avec ce qui précède.** Mais la correction du registre, elle, ne dépend pas du
 rejeu : **l'oracle promet l'avis inconditionnellement là où la porte le promet
 à la création d'une tâche assignée. C'est faux dans les deux cas.**
+
+---
+
+## 8. `D-JOURNAL-MUET` : **LES DEUX LIGNES SE CONFIRMENT, ET LA MÉTHODE N'EST DONC PAS UN LAISSEZ-PASSER**
+
+Six gestes sur deux lignes, passés au même critère que les avis. **Les deux
+fois, le critère échoue sur la moitié « les sœurs font pareil » — donc les deux
+fois, c'est un DÉFAUT.** Je le souligne parce que tout ce que j'ai instruit ce
+soir sortait de la file : **le critère ne sert pas à vider la file, il sert à
+ne garder que ce qui tient.**
+
+### 8a. `anschlaegeRepository.erstellen` — **5 gestes, DÉFAUT CONFIRMÉ**
+
+Le corps `anschlaege/repository.js:72-143` ne contient **qu'un seul**
+`logEreignis`, au `:105`, et il est **sous garde** :
+
+```js
+anschlaege/repository.js:104   if (quittungen) await sSet(LESUNGEN_KEY, rest);
+anschlaege/repository.js:105   await logEreignis({ domaene: "anschlaege",
+                                 aktion: "verdraengt", … });   // ← dans le bloc `verdraengt`
+```
+
+Il journalise **l'éviction des vieux Aushänge quand la limite `MAX` est
+atteinte** — pas la création. **Aucune ligne de journal pour l'acte
+lui-même.**
+
+**ET LES TROIS SŒURS DU MÊME FICHIER EN ÉCRIVENT UNE, TOUTES LES TROIS,
+SANS CONDITION** : `aendern` (`:202`), `lesungZuruecknehmen` (`:237`),
+`loeschen` (`:310`). **La maison journalise donc bien ses actes d'Aushang ; la
+création est la seule qui ne le fait pas.** Pas de raison dite, sœurs
+unanimes contre → **défaut, et le propre fichier de la maison est le témoin.**
+
+### 8b. `datencenterRepository.einstellungenSpeichern` — **1 geste, DÉFAUT CONFIRMÉ, DE FORME PRÉCISE**
+
+La porte journalise, mais **pour un seul champ du patch** :
+
+```js
+datencenter/repository.js:118
+if (patch && patch.dokumente) await spure(alt.dokumente, neu.dokumente, akteur);
+```
+
+`spure` (`:84`) écrit bien un `logEreignis` de domaine `datencenter` — **donc le
+module considère qu'un réglage EST journalisable.** Mais un patch qui touche
+autre chose que `dokumente` — une colonne de tri, une préférence — n'écrit
+rien. **Aucune raison n'est dite pour ce partage** (le commentaire du `:105`
+parle d'idempotence, « RÉENREGISTRER À L'IDENTIQUE N'EST PAS ENREGISTRER », pas
+du journal), et les autres portes du module journalisent leurs actes
+(`dokumentSetzen` `:135`, `unterlageAnfordern` `:351`).
+→ **défaut, et sa forme exacte est : le journal est écrit pour UN champ du patch
+et pour aucun autre.** C'est plus précis que « journal muet », et ça désigne le
+correctif.
+
+---
+
+## 9. L'ÉTAT EXACT DE LA PART « À ATTRIBUER » — **ET UNE CORRECTION DE MON PROPRE COMPTE**
+
+**J'avais envoyé à la coordination un tableau qui mélangeait deux ensembles** :
+les **53 gestes de la part « à attribuer »** (17 lignes) et les **45 gestes de la
+famille `D-AVIS-QUI-NE-PART-PAS`** (18 lignes). `belegPruefen` et
+`phaseZuruecknehmen` appartiennent à la seconde et **pas** à la première : je les
+avais comptés dans les deux. Voici les deux comptes, séparés.
+
+### LA PART « À ATTRIBUER » — 53 gestes, 17 lignes
+
+| | gestes | lignes |
+|---|---|---|
+| **sortis, mesurés, zéro défaut d'app** | **32** | 7 |
+| · `fahrgemeinschaftenRepository.empfangBestaetigen` | 19 | 1 |
+| · `chatRepository.senden` | 5 | 1 |
+| · les quatre portes de `nichtkonformitaeten` | 4 | 4 |
+| · les quatre lignes du mois clos | 4 | 4 → *(3 de D3 bis + `abrechnungNachtragen`)* |
+| **CONFIRMÉS défauts d'app** (§8) | **6** | 2 |
+| · `anschlaegeRepository.erstellen` · `datencenterRepository.einstellungenSpeichern` | | |
+| **ouverts**, tous `D-PORTE-CASSE-A-VIDE` | **15** | 5 |
+| · `distanzRepository.setzenViele` 5 · `baustelleCascade.verwaisteBaustellendatenBereinigen` 4 · `faelleRepository.antworten` 3 · `chatRepository.dispoSenden` 2 · `lohnsaetze.stammdatenSchreiben` 1 | | |
+| | **53** | **17** |
+
+**Les 15 qui restent sont tous `D-PORTE-CASSE-A-VIDE`, et la file les qualifie
+déjà correctement** : « **NON prouvé en production : l'écran passe toujours un
+objet. Trou de robustesse d'une ligne.** » Il n'y a donc **rien d'urgent** à y
+instruire : la ligne dit déjà ce qu'elle vaut.
+
+### LA FAMILLE `D-AVIS-QUI-NE-PART-PAS` — 45 gestes, 18 lignes
+
+| | gestes |
+|---|---|
+| **sortis, mesurés** (covoiturage 19, chat 5, audit 4, `phaseZuruecknehmen` 1) | **29** |
+| **probable, marqué, NON sorti** (`todoSpeichern`, à rejouer) | **4** |
+| **défaut CONFIRMÉ, rendu à D1** (`belegPruefen`) | **3** |
+| **ouverts**, corps réel et garde en main | **9** |
+| | **45** |
+
+Les 9 ouverts : `durchfuehrungRepository.setzen`, `lnManagementRepository.ablehnen`,
+`verwaltungRepository.urlaubStornieren`, `lnPostfachRepository.kwOeffnen` et
+`erwartungZuruecknehmen`, `abschlussRepository.oeffnen` et `schliessen`,
+`unterkunftRepository.tagSetzen`, `durchfuehrungRepository.alleDurchgefuehrt`.
+**Toutes appartiennent à D1, D2 ou D3 : elles ont un propriétaire, et la méthode
+est écrite.**
