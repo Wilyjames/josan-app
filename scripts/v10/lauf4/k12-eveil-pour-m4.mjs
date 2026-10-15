@@ -20,17 +20,27 @@
 //     MÊME relevé lu par deux fenêtres. Il n'y a donc rien à lui envoyer de
 //     ce côté : elle a déjà tout ce que j'ai, et dix lignes de plus.
 //
-//  ② ET L'ÉVEIL EXISTE, DANS UN SEUL RELEVÉ, ENTRE DEUX JOURS. Sur
-//     `lohnExportRepository.hinterlegen`, AUDIT est FAIL le 2026-11-26 puis
-//     PASS les 04, 06 et 16 décembre. UNE transition, à l'intérieur d'un
-//     relevé, le long de l'axe des JOURS. Comparer deux VERSIONS du registre
-//     ne pouvait pas la voir : son lecteur regardait le bon fichier sur le
-//     mauvais axe.
+//  ② ET J'AVAIS PUBLIÉ UN ÉVEIL QUI N'EXISTE PAS — M4 L'A MESURÉ CONTRE
+//     MOI, ET ELLE A RAISON. J'avais écrit « AUDIT FAIL le 2026-11-26 puis
+//     PASS le 12-04, une transition le long de l'axe des JOURS », et j'avais
+//     dit à la coordination que son lecteur regardait le mauvais axe. FAUX :
+//     je groupais par CONTRÔLE SEUL, et les quatre lignes qui portent AUDIT
+//     ont QUATRE ANCRES DIFFÉRENTES (`passage`, `datev-november`,
+//     `t8-10-datev-november`, `datev-dezember`). Ma transition comparait
+//     `passage` à `datev-november` : DEUX GESTES DISTINCTS. Un éveil demande
+//     LE MÊME geste mesuré deux fois.
 //
-//  ③ ET LA MOITIÉ DONT ELLE SE SOUVENAIT N'EST PAS DANS LA PREUVE :
-//     IDEMPOTENCE est FAIL sur les QUATRE lignes, elle n'a jamais été PASS.
-//     Je le dis parce qu'un relevé qui confirme la moitié d'un souvenir et
-//     tait l'autre moitié est pire qu'un relevé vide.
+//     Corrigé à la cause — le groupement porte sur l'IDENTITÉ DU GESTE
+//     (son `id` privé de sa date). Mesuré : 21 couples (geste, contrôle),
+//     UN SEUL mesuré deux fois, ZÉRO transition. **Le zéro que M4 rendait
+//     le long des jours était JUSTE, et l'éveil est bien sur l'axe des
+//     VERSIONS.** Son lecteur était bon et son axe aussi.
+//
+//  ③ ET MA SECONDE PHRASE ÉTAIT TROP LARGE AUSSI. « IDEMPOTENCE n'a jamais
+//     été PASS » est vrai du relevé FINAL et faux de l'HISTORIQUE : M4 a
+//     montré les versions `avant` où IDEMPOTENCE=PASS, à comptes
+//     d'enregistrements ÉGAUX (574→574, 249→249, 132→132, 900→901), ce qui
+//     interdit de les traiter comme des fichiers tronqués.
 //
 //  Usage :  node scripts/v10/lauf4/k12-eveil-pour-m4.mjs
 // ============================================================
@@ -79,24 +89,64 @@ export function eveilVon(tor = TOR) {
       const stuecke = (o.id || "").split("|");
       const kon = {};
       for (const c of o.kontrollen || []) kon[c.kontrolle] = c.verdict;
+      // L'IDENTITÉ DU GESTE EST SON `id` PRIVÉ DE SA DATE — jamais l'ancre
+      // seule, qui peut se répéter sous deux acteurs. C'est cette identité
+      // qui dit si deux lignes sont LE MÊME geste mesuré deux fois.
       zeilen.push({ datei, zeile: z.nr, tag: o.tag, inFenster: drin,
-        anker: stuecke.length > 2 ? stuecke[2] : null, kontrollen: kon });
+        anker: stuecke.length > 2 ? stuecke[2] : null,
+        geste: stuecke.slice(1).join("|") || (o.id || ""), kontrollen: kon });
     }
   }
-  // L'ÉVEIL : pour chaque contrôle, les jours où son verdict CHANGE.
-  const jeKontrolle = {};
+  // ------------------------------------------------------------
+  //  15.10.2026 — CE GROUPEMENT ÉTAIT FAUX, ET M4 L'A MESURÉ CONTRE MOI.
+  //
+  //  Je groupais par CONTRÔLE SEUL et je comparais deux lignes consécutives
+  //  dans le temps. Sur cette porte, les quatre lignes qui portent AUDIT ont
+  //  QUATRE ANCRES DIFFÉRENTES (`passage`, `datev-november`,
+  //  `t8-10-datev-november`, `datev-dezember`) : ma « transition »
+  //  comparait `passage` du 11-26 à `datev-november` du 12-04, DEUX GESTES
+  //  DISTINCTS. Un éveil demande LE MÊME geste mesuré deux fois ; comparer
+  //  deux gestes différents n'est pas un éveil, c'est un groupement fautif
+  //  qui en FABRIQUE un. J'avais publié cet éveil, et dit à la coordination
+  //  que le lecteur de M4 « regardait le mauvais axe ». C'est mon outil qui
+  //  regardait le mauvais objet.
+  //
+  //  MESURÉ APRÈS CORRECTION : 21 couples (geste, contrôle) distincts, UN
+  //  SEUL mesuré deux fois, ZÉRO transition sur un même geste. Le zéro que
+  //  M4 rendait le long des jours était JUSTE.
+  // ------------------------------------------------------------
+  const jeGeste = {};
   for (const z of zeilen) for (const [k, v] of Object.entries(z.kontrollen)) {
-    (jeKontrolle[k] = jeKontrolle[k] || []).push({ tag: z.tag, verdict: v, datei: z.datei, zeile: z.zeile });
+    const cle = z.geste + "#" + k;
+    (jeGeste[cle] = jeGeste[cle] || []).push({ tag: z.tag, verdict: v, datei: z.datei, zeile: z.zeile });
   }
   const uebergaenge = [];
-  for (const [k, liste] of Object.entries(jeKontrolle)) {
+  let zweimalGemessen = 0;
+  for (const [cle, liste] of Object.entries(jeGeste)) {
+    if (liste.length > 1) zweimalGemessen += 1;
     liste.sort((a, b) => (a.tag < b.tag ? -1 : a.tag > b.tag ? 1 : 0));
     for (let i = 1; i < liste.length; i++) {
       if (liste[i].verdict === liste[i - 1].verdict) continue;
-      uebergaenge.push({ kontrolle: k, von: liste[i - 1], nach: liste[i] });
+      uebergaenge.push({ geste: cle, von: liste[i - 1], nach: liste[i] });
     }
   }
-  return { tor, fenster, bestand, inFenster, ausserFenster, zeilen, jeKontrolle, uebergaenge };
+  // CE QUE LE GROUPEMENT FAUTIF RENDAIT, gardé pour que la garde puisse
+  // prouver que le piège est encore un piège — jamais pour être publié.
+  const jeKontrolle = {};
+  for (const z of zeilen) for (const [k, v] of Object.entries(z.kontrollen)) {
+    (jeKontrolle[k] = jeKontrolle[k] || []).push({ tag: z.tag, verdict: v, anker: z.anker, datei: z.datei, zeile: z.zeile });
+  }
+  const falscheUebergaenge = [];
+  for (const [k, liste] of Object.entries(jeKontrolle)) {
+    const l = [...liste].sort((a, b) => (a.tag < b.tag ? -1 : a.tag > b.tag ? 1 : 0));
+    for (let i = 1; i < l.length; i++) {
+      if (l[i].verdict === l[i - 1].verdict) continue;
+      falscheUebergaenge.push({ kontrolle: k, von: l[i - 1], nach: l[i],
+        selbesGeste: false, warnung: "DEUX GESTES DIFFERENTS — ce n'est pas un eveil" });
+    }
+  }
+  return { tor, fenster, bestand, inFenster, ausserFenster, zeilen,
+    jeGeste, zweimalGemessen, uebergaenge, jeKontrolle, falscheUebergaenge };
 }
 
 if (process.argv[1] && process.argv[1].endsWith("k12-eveil-pour-m4.mjs")) {
@@ -106,7 +156,7 @@ if (process.argv[1] && process.argv[1].endsWith("k12-eveil-pour-m4.mjs")) {
     fuer: "M4",
     von: "K12",
     frage: "les deux versions des BEWEIS-BANC du geste lohnexport, ou le releve produit avant le sien",
-    antwort: "IL N'Y A PAS DEUX VERSIONS. 21/6 774 contre 28/6 784 est la MEME preuve lue par deux fenetres : les 7 fichiers que mon lecteur ne lit pas sont dates du 2026-12-24 au 2027-01-07, hors de ma fenetre, et portent DIX enregistrements. L'eveil existe, mais entre deux JOURS d'un seul releve, pas entre deux versions : AUDIT passe de FAIL (2026-11-26) a PASS (04, 06 et 16 decembre) sur lohnExportRepository.hinterlegen. Et IDEMPOTENCE est FAIL sur les QUATRE lignes : la moitie du souvenir qui la disait PASS n'est pas dans la preuve.",
+    antwort: "IL N'Y A PAS DEUX VERSIONS, et sur l'autre axe M4 AVAIT RAISON. (1) 21/6 774 contre 28/6 784 est la MEME preuve lue par deux fenetres : les 7 fichiers que mon lecteur ne lit pas sont dates du 2026-12-24 au 2027-01-07, hors de ma fenetre, et portent DIX enregistrements. 6 774 + 10 = 6 784. Il n'y a rien d'anterieur a lui envoyer, et le dire est la reponse. (2) ET JE RETIRE MON ECLAT SUR L'AXE DES JOURS : j'avais publie une transition AUDIT FAIL (11-26) -> PASS (12-04) en groupant par CONTROLE SEUL. Les quatre lignes qui portent AUDIT ont QUATRE ANCRES DIFFERENTES : ma transition comparait DEUX GESTES DISTINCTS. Groupe par geste, il y a 21 couples (geste, controle), UN SEUL mesure deux fois, ZERO transition. Le zero que M4 rendait le long des jours etait JUSTE, et l'eveil est bien sur l'axe des VERSIONS. (3) Et mon \u00ab IDEMPOTENCE n'a jamais ete PASS \u00bb est vrai du releve FINAL et faux de l'HISTORIQUE : M4 a montre les versions avant, ou IDEMPOTENCE=PASS, a comptes d'enregistrements egaux.",
     herkunft: { ...herkunftVon(beweise), kopf: kopfHash(), erzeugtVon: "scripts/v10/lauf4/k12-eveil-pour-m4.mjs" },
     ...e,
   }, null, 1) + "\n", "utf8");
@@ -114,8 +164,15 @@ if (process.argv[1] && process.argv[1].endsWith("k12-eveil-pour-m4.mjs")) {
   console.log(`preuve : ${e.bestand.dateien} fichiers / ${e.bestand.zeilen} enregistrements ;`
     + ` dans ma fenetre ${e.fenster.von} → ${e.fenster.bis} : ${e.inFenster.dateien} / ${e.inFenster.zeilen} ;`
     + ` hors fenetre : ${e.ausserFenster.length} fichiers / ${e.ausserFenster.reduce((s, x) => s + x.zeilen, 0)} enregistrements`);
-  console.log(`${e.tor} : ${e.zeilen.length} lignes de preuve, ${e.uebergaenge.length} transition(s)`);
+  console.log(`${e.tor} : ${e.zeilen.length} lignes de preuve,`
+    + ` ${Object.keys(e.jeGeste).length} couples (geste, controle),`
+    + ` ${e.zweimalGemessen} mesure(s) DEUX FOIS, ${e.uebergaenge.length} transition(s) sur un MEME geste`);
   for (const u of e.uebergaenge)
-    console.log(`  ${u.kontrolle} : ${u.von.verdict} (${u.von.tag}, ${u.von.datei}:${u.von.zeile})`
-      + ` → ${u.nach.verdict} (${u.nach.tag}, ${u.nach.datei}:${u.nach.zeile})`);
+    console.log(`  ${u.geste} : ${u.von.verdict} (${u.von.tag}, ${u.von.datei}:${u.von.zeile})`
+      + ` -> ${u.nach.verdict} (${u.nach.tag}, ${u.nach.datei}:${u.nach.zeile})`);
+  console.log(`ce que le groupement FAUTIF (par controle seul) rendrait :`
+    + ` ${e.falscheUebergaenge.length} — et chacune compare DEUX GESTES DIFFERENTS :`);
+  for (const u of e.falscheUebergaenge)
+    console.log(`  ${u.kontrolle} : ${u.von.verdict} (${u.von.tag}, ancre ${u.von.anker})`
+      + ` -> ${u.nach.verdict} (${u.nach.tag}, ancre ${u.nach.anker})  << PAS un eveil`);
 }

@@ -920,68 +920,88 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
       expect(gelernt, `la r\u00e8gle ${r} a chang\u00e9 et l'empreinte ne le dit pas`).toContain(r);
   });
 
-  it("\u3255 GARDE — le relev\u00e9 rendu \u00e0 M4 se REDÉRIVE de la preuve, et sa citation se v\u00e9rifie par son texte", async () => {
-    // 15.10.2026 — POURQUOI CE RELEV\u00c9 EXISTE, ET POURQUOI IL CONTREDIT LA
-    // DEMANDE QUI L'A FAIT NA\u00ceTRE.
+  it("㉕ GARDE — le relevé rendu à M4 se redérive de la preuve, et le groupement qui m'a fait publier un éveil FAUX est tenu pour un piège", async () => {
+    // 15.10.2026 — CE QUE CETTE GARDE TIENT, ET ELLE TIENT D'ABORD CONTRE MOI.
     //
-    //  M4 demandait « les deux versions des BEWEIS-BANC du geste lohnexport,
-    //  ou le relev\u00e9 produit avant le tien », parce que je lis 21 fichiers /
-    //  6 774 lignes l\u00e0 o\u00f9 elle en lit 28. IL N'Y A PAS DEUX VERSIONS : les
-    //  7 fichiers que mon lecteur ne lit pas sont dat\u00e9s hors de ma FEN\u00caTRE
-    //  et portent DIX enregistrements. 6 784 − 6 774 = 10. C'est la m\u00eame
-    //  preuve lue par deux fen\u00eatres.
+    //  ① LA FENÊTRE. M4 demandait « les deux versions des BEWEIS-BANC du
+    //  geste lohnexport, ou le relevé produit avant le tien », parce que je
+    //  lis 21 fichiers / 6 774 lignes là où elle en lit 28. IL N'Y A PAS DEUX
+    //  VERSIONS : les 7 fichiers que mon lecteur ne lit pas sont datés hors
+    //  de ma FENÊTRE et portent DIX enregistrements. 6 774 + 10 = 6 784.
+    //  C'est la même preuve lue par deux fenêtres, et le dire était la
+    //  réponse.
     //
-    //  ET L'\u00c9VEIL EXISTE, mais le long de l'axe des JOURS d'un seul relev\u00e9 :
-    //  AUDIT FAIL (2026-11-26) → PASS (2026-12-04). Comparer deux VERSIONS du
-    //  registre ne pouvait pas le voir.
+    //  ② ET J'AVAIS PUBLIÉ UN ÉVEIL QUI N'EXISTE PAS. J'ai écrit « AUDIT FAIL
+    //  le 2026-11-26 puis PASS le 12-04, une transition le long de l'axe des
+    //  JOURS », et j'ai dit à la coordination que le lecteur de M4 regardait
+    //  le mauvais axe. FAUX, et c'est elle qui l'a mesuré : je groupais par
+    //  CONTRÔLE SEUL, et les quatre lignes qui portent AUDIT ont QUATRE
+    //  ANCRES DIFFÉRENTES. Ma transition comparait `passage` à
+    //  `datev-november` — DEUX GESTES DISTINCTS. Un éveil demande LE MÊME
+    //  geste mesuré deux fois. SON ZÉRO ÉTAIT JUSTE, et l'éveil est bien sur
+    //  l'axe des VERSIONS.
     //
-    //  CETTE GARDE NE RELIT PAS MON PROPRE FICHIER POUR S'Y CROIRE : elle
-    //  REDÉRIVE la transition de la preuve, et exige que la citation porte
-    //  encore son texte — la r\u00e8gle que la maison vient de poser deux fois
-    //  (D2 sur un `:205-206` qui n'a jamais exist\u00e9, M4 sur un `git log` sans
-    //  r\u00e9vision).
+    //  CETTE GARDE NE SE CONTENTE DONC PAS DE VÉRIFIER LE BON GROUPEMENT :
+    //  elle tient le MAUVAIS pour un piège toujours armé, parce qu'un piège
+    //  désarmé une fois se réarme à la fonte suivante.
     const { eveilVon } = await import("../../scripts/v10/lauf4/k12-eveil-pour-m4.mjs");
     const e = eveilVon();
 
-    // \u2460 L'ARITHM\u00c9TIQUE DE LA FEN\u00caTRE, et c'est elle qui r\u00e9pond \u00e0 la demande.
-    expect(e.bestand.dateien, "le nombre de fichiers de preuve a chang\u00e9").toBe(28);
+    // ① L'ARITHMÉTIQUE DE LA FENÊTRE, et c'est elle qui répond à la demande.
+    expect(e.bestand.dateien, "le nombre de fichiers de preuve a changé").toBe(28);
     expect(e.inFenster.dateien, "mon lecteur ne lit plus 21 fichiers").toBe(21);
-    const horsZeilen = e.ausserFenster.reduce((s, x) => s + x.zeilen, 0);
+    const horsZeilen = e.ausserFenster.reduce((s2, x) => s2 + x.zeilen, 0);
     expect(e.inFenster.zeilen + horsZeilen,
-      "l'arithm\u00e9tique de la fen\u00eatre ne ferme plus : dedans + dehors doit faire le tout").toBe(e.bestand.zeilen);
+      "l'arithmétique de la fenêtre ne ferme plus : dedans + dehors doit faire le tout").toBe(e.bestand.zeilen);
     for (const x of e.ausserFenster)
       expect(x.tag > e.fenster.bis || x.tag < e.fenster.von,
-        `${x.datei} est compt\u00e9 hors fen\u00eatre alors que son jour y tombe`).toBe(true);
+        `${x.datei} est compté hors fenêtre alors que son jour y tombe`).toBe(true);
 
-    // \u2461 LA TRANSITION, REDÉRIVÉE : une seule, et sur AUDIT.
-    expect(e.uebergaenge.length,
-      `l'\u00e9veil n'est plus UNE transition : ${e.uebergaenge.map((u) => u.kontrolle + " " + u.von.verdict + "→" + u.nach.verdict).join(" | ")}`).toBe(1);
-    const u = e.uebergaenge[0];
-    expect(u.kontrolle).toBe("AUDIT");
-    expect([u.von.verdict, u.nach.verdict], "le sens de l'\u00e9veil a chang\u00e9").toEqual(["FAIL", "PASS"]);
+    // ② LE GROUPEMENT JUSTE : l'identité du GESTE, son `id` privé de sa date.
+    //    Zéro transition, et même AUCUN couple mesuré deux fois — il n'y a
+    //    pas de paire à comparer sur cet axe. C'est plus fort que « je n'en
+    //    ai pas trouvé » : il n'y a rien à trouver.
+    expect(e.zweimalGemessen,
+      "un geste est désormais mesuré deux fois : l'axe des jours a quelque chose à dire, et le relevé rendu à M4 doit être refait").toBe(0);
+    expect(e.uebergaenge,
+      `transition sur un MÊME geste : ${e.uebergaenge.map((u) => u.geste).join(" | ")}`).toEqual([]);
+    for (const z of e.zeilen)
+      expect(z.geste, `${z.datei}:${z.zeile} : ligne de preuve sans identité de geste`).toBeTruthy();
 
-    // \u2462 ET LA CITATION SE V\u00c9RIFIE PAR SON TEXTE : la ligne cit\u00e9e porte
-    //    encore CETTE porte et CE verdict. Un num\u00e9ro seul n'est pas une
-    //    citation — c'est ma propre r\u00e8gle, et elle vaut contre moi.
-    for (const bout of [u.von, u.nach]) {
-      const abs = join(LAUF4_DIR, bout.datei);
-      expect(existsSync(abs), `${bout.datei} n'existe plus`).toBe(true);
-      const l = readFileSync(abs, "utf8").split("\n")[bout.zeile - 1] || "";
-      expect(l.includes(e.tor),
-        `${bout.datei}:${bout.zeile} ne porte plus ${e.tor} — la citation a d\u00e9riv\u00e9`).toBe(true);
-      const o = JSON.parse(l);
-      const audit = (o.kontrollen || []).find((c) => c.kontrolle === "AUDIT");
-      expect(audit && audit.verdict,
-        `${bout.datei}:${bout.zeile} ne porte plus le verdict AUDIT ${bout.verdict}`).toBe(bout.verdict);
-    }
+    // ③ LE PIÈGE RESTE UN PIÈGE, ET LA GARDE LE PROUVE AU LIEU DE LE DIRE.
+    //    Grouper par contrôle seul rend TOUJOURS une transition sur cette
+    //    porte, et elle compare toujours deux ancres différentes. Si ce
+    //    compte tombait à zéro, mon témoin de la faute disparaîtrait et plus
+    //    rien n'empêcherait de réécrire le mauvais groupement.
+    expect(e.falscheUebergaenge.length,
+      "le piège du groupement par contrôle seul ne se démontre plus sur cette porte : il faut un autre témoin avant de retirer celui-ci").toBeGreaterThan(0);
+    for (const u of e.falscheUebergaenge)
+      expect(u.von.anker === u.nach.anker,
+        `${u.kontrolle} : le groupement fautif compare maintenant DEUX FOIS LA MÊME ancre (${u.von.anker}) — ce serait un vrai éveil, à instruire`).toBe(false);
 
-    // \u2463 ET LA MOITI\u00c9 QUE LA PREUVE NE DIT PAS RESTE DITE : IDEMPOTENCE
-    //    n'a jamais \u00e9t\u00e9 PASS sur cette porte. Un relev\u00e9 qui confirme la
-    //    moiti\u00e9 d'un souvenir et tait l'autre est pire qu'un relev\u00e9 vide.
+    // ④ ET CE QUE J'AI DIT DE TROP, BORNÉ À CE QUE LA GARDE PEUT LIRE.
+    //    « IDEMPOTENCE n'a jamais été PASS » est vrai du relevé FINAL — les
+    //    lignes que je lis — et FAUX de l'historique, que M4 a montré
+    //    (versions `avant` à comptes d'enregistrements ÉGAUX).
     const idem = e.jeKontrolle["IDEMPOTENCE"] || [];
     expect(idem.length, "plus aucune ligne IDEMPOTENCE sur cette porte").toBeGreaterThan(0);
     expect(idem.filter((x) => x.verdict !== "FAIL"),
-      "IDEMPOTENCE n'est plus FAIL partout : le relev\u00e9 rendu \u00e0 M4 doit \u00eatre refait").toEqual([]);
+      "IDEMPOTENCE n'est plus FAIL partout DANS LE RELEVÉ LU : le relevé rendu à M4 doit être refait").toEqual([]);
+
+    // ⑤ ET CHAQUE LIGNE CITÉE SE VÉRIFIE PAR SON TEXTE : un numéro seul n'est
+    //    pas une citation — ma propre règle, et elle vaut contre moi.
+    for (const z of e.zeilen) {
+      const abs = join(LAUF4_DIR, z.datei);
+      expect(existsSync(abs), `${z.datei} n'existe plus`).toBe(true);
+      const l = readFileSync(abs, "utf8").split("\n")[z.zeile - 1] || "";
+      expect(l.includes(e.tor),
+        `${z.datei}:${z.zeile} ne porte plus ${e.tor} — la citation a dérivé`).toBe(true);
+      const o = JSON.parse(l);
+      for (const [k, v] of Object.entries(z.kontrollen)) {
+        const c = (o.kontrollen || []).find((x) => x.kontrolle === k);
+        expect(c && c.verdict, `${z.datei}:${z.zeile} ne porte plus ${k} = ${v}`).toBe(v);
+      }
+    }
   });
 
   it("GARDE — « hors banc » n'est pas une phrase : les deux lignes qui la prouvent sont là, et la mesure la confirme", () => {

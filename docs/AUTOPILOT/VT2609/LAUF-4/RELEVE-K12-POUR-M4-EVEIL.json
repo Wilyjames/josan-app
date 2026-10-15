@@ -2,7 +2,7 @@
  "fuer": "M4",
  "von": "K12",
  "frage": "les deux versions des BEWEIS-BANC du geste lohnexport, ou le releve produit avant le sien",
- "antwort": "IL N'Y A PAS DEUX VERSIONS. 21/6 774 contre 28/6 784 est la MEME preuve lue par deux fenetres : les 7 fichiers que mon lecteur ne lit pas sont dates du 2026-12-24 au 2027-01-07, hors de ma fenetre, et portent DIX enregistrements. L'eveil existe, mais entre deux JOURS d'un seul releve, pas entre deux versions : AUDIT passe de FAIL (2026-11-26) a PASS (04, 06 et 16 decembre) sur lohnExportRepository.hinterlegen. Et IDEMPOTENCE est FAIL sur les QUATRE lignes : la moitie du souvenir qui la disait PASS n'est pas dans la preuve.",
+ "antwort": "IL N'Y A PAS DEUX VERSIONS, et sur l'autre axe M4 AVAIT RAISON. (1) 21/6 774 contre 28/6 784 est la MEME preuve lue par deux fenetres : les 7 fichiers que mon lecteur ne lit pas sont dates du 2026-12-24 au 2027-01-07, hors de ma fenetre, et portent DIX enregistrements. 6 774 + 10 = 6 784. Il n'y a rien d'anterieur a lui envoyer, et le dire est la reponse. (2) ET JE RETIRE MON ECLAT SUR L'AXE DES JOURS : j'avais publie une transition AUDIT FAIL (11-26) -> PASS (12-04) en groupant par CONTROLE SEUL. Les quatre lignes qui portent AUDIT ont QUATRE ANCRES DIFFERENTES : ma transition comparait DEUX GESTES DISTINCTS. Groupe par geste, il y a 21 couples (geste, controle), UN SEUL mesure deux fois, ZERO transition. Le zero que M4 rendait le long des jours etait JUSTE, et l'eveil est bien sur l'axe des VERSIONS. (3) Et mon « IDEMPOTENCE n'a jamais ete PASS » est vrai du releve FINAL et faux de l'HISTORIQUE : M4 a montre les versions avant, ou IDEMPOTENCE=PASS, a comptes d'enregistrements egaux.",
  "herkunft": {
   "leser": "scripts/v10/lauf4/register-spalten.mjs",
   "leserEmpreinte": "4eddf060",
@@ -23,7 +23,7 @@
     "bytes": 3641
    }
   },
-  "kopf": "bc193739c",
+  "kopf": "efd0c4aa7",
   "erzeugtVon": "scripts/v10/lauf4/k12-eveil-pour-m4.mjs"
  },
  "tor": "lohnExportRepository.hinterlegen",
@@ -83,6 +83,7 @@
    "tag": "2026-11-26",
    "inFenster": true,
    "anker": null,
+   "geste": "k10-einsatzleiter-refus-lohn-export#deckung",
    "kontrollen": {
     "WRONG ACTOR": "PASS"
    }
@@ -93,6 +94,7 @@
    "tag": "2026-11-26",
    "inFenster": true,
    "anker": "passage",
+   "geste": "lohn|passage|lohnExportRepository.hinterlegen#kontrolle",
    "kontrollen": {
     "GOOD ACTOR": "PASS",
     "AUDIT": "FAIL",
@@ -108,6 +110,7 @@
    "tag": "2026-11-26",
    "inFenster": true,
    "anker": "falscher-akteur",
+   "geste": "statistiker|falscher-akteur|lohnExportRepository.hinterlegen#kontrolle",
    "kontrollen": {
     "WRONG ACTOR": "PASS"
    }
@@ -118,6 +121,7 @@
    "tag": "2026-11-26",
    "inFenster": true,
    "anker": "veraltet",
+   "geste": "gf|veraltet|lohnExportRepository.hinterlegen#kontrolle",
    "kontrollen": {
     "STALE VERSION/CAS": "NICHT_SPIELBAR"
    }
@@ -128,6 +132,7 @@
    "tag": "2026-11-26",
    "inFenster": true,
    "anker": "recht-entzogen",
+   "geste": "lohn|recht-entzogen|lohnExportRepository.hinterlegen#kontrolle",
    "kontrollen": {
     "LIVE RIGHT REMOVED": "PASS"
    }
@@ -138,6 +143,7 @@
    "tag": "2026-11-26",
    "inFenster": true,
    "anker": "ohne-r2",
+   "geste": "lohn|ohne-r2|lohnExportRepository.hinterlegen#kontrolle",
    "kontrollen": {
     "RÜCKWEG": "NICHT_SPIELBAR"
    }
@@ -148,6 +154,7 @@
    "tag": "2026-11-28",
    "inFenster": true,
    "anker": null,
+   "geste": "k10-lnb-refus-lohn-export#deckung",
    "kontrollen": {
     "WRONG ACTOR": "PASS"
    }
@@ -158,6 +165,7 @@
    "tag": "2026-12-01",
    "inFenster": true,
    "anker": null,
+   "geste": "k10-verwaltung-refus-lohn-export#deckung",
    "kontrollen": {
     "WRONG ACTOR": "PASS"
    }
@@ -168,6 +176,7 @@
    "tag": "2026-12-01",
    "inFenster": true,
    "anker": null,
+   "geste": "k10-teamleiter-refus-lohn-export#deckung",
    "kontrollen": {
     "WRONG ACTOR": "PASS"
    }
@@ -178,6 +187,7 @@
    "tag": "2026-12-04",
    "inFenster": true,
    "anker": "datev-november",
+   "geste": "lohn|datev-november|2026-11#v3",
    "kontrollen": {
     "GOOD ACTOR": "PASS",
     "AUDIT": "PASS",
@@ -190,6 +200,7 @@
    "tag": "2026-12-04",
    "inFenster": true,
    "anker": "ohne-m2",
+   "geste": "lohn|ohne-m2|lohnExportRepository.hinterlegen#kontrolle",
    "kontrollen": {
     "CLOSED MONTH": "PASS"
    }
@@ -200,6 +211,7 @@
    "tag": "2026-12-05",
    "inFenster": true,
    "anker": null,
+   "geste": "k10-statistiker-refus-lohn-export#deckung",
    "kontrollen": {
     "WRONG ACTOR": "PASS"
    }
@@ -210,6 +222,7 @@
    "tag": "2026-12-06",
    "inFenster": true,
    "anker": "t8-10-datev-november",
+   "geste": "lohn|t8-10-datev-november|2026-11#v3",
    "kontrollen": {
     "GOOD ACTOR": "PASS",
     "AUDIT": "PASS",
@@ -222,6 +235,7 @@
    "tag": "2026-12-06",
    "inFenster": true,
    "anker": null,
+   "geste": "k10-qm-refus-lohn-export#deckung",
    "kontrollen": {
     "WRONG ACTOR": "PASS"
    }
@@ -232,6 +246,7 @@
    "tag": "2026-12-10",
    "inFenster": true,
    "anker": null,
+   "geste": "k10-fahrgemeinschaft-refus-lohn-export#deckung",
    "kontrollen": {
     "WRONG ACTOR": "PASS"
    }
@@ -242,6 +257,7 @@
    "tag": "2026-12-11",
    "inFenster": true,
    "anker": null,
+   "geste": "k10-projektmanager-refus-lohn-export#deckung",
    "kontrollen": {
     "WRONG ACTOR": "PASS"
    }
@@ -252,6 +268,7 @@
    "tag": "2026-12-15",
    "inFenster": true,
    "anker": null,
+   "geste": "k10-unterkunft-refus-lohn-export#deckung",
    "kontrollen": {
     "WRONG ACTOR": "PASS"
    }
@@ -262,6 +279,7 @@
    "tag": "2026-12-16",
    "inFenster": true,
    "anker": "datev-dezember",
+   "geste": "lohn|datev-dezember|B03#woche3",
    "kontrollen": {
     "GOOD ACTOR": "PASS",
     "AUDIT": "PASS",
@@ -269,65 +287,311 @@
    }
   }
  ],
+ "jeGeste": {
+  "k10-einsatzleiter-refus-lohn-export#deckung#WRONG ACTOR": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 219
+   }
+  ],
+  "lohn|passage|lohnExportRepository.hinterlegen#kontrolle#GOOD ACTOR": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 314
+   }
+  ],
+  "lohn|passage|lohnExportRepository.hinterlegen#kontrolle#AUDIT": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "FAIL",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 314
+   }
+  ],
+  "lohn|passage|lohnExportRepository.hinterlegen#kontrolle#NOTIFICATION": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 314
+   }
+  ],
+  "lohn|passage|lohnExportRepository.hinterlegen#kontrolle#DOUBLE CLICK": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "NICHT_SPIELBAR",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 314
+   }
+  ],
+  "lohn|passage|lohnExportRepository.hinterlegen#kontrolle#IDEMPOTENCE": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "FAIL",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 314
+   }
+  ],
+  "lohn|passage|lohnExportRepository.hinterlegen#kontrolle#MISSING REASON": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 314
+   }
+  ],
+  "statistiker|falscher-akteur|lohnExportRepository.hinterlegen#kontrolle#WRONG ACTOR": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 315
+   }
+  ],
+  "gf|veraltet|lohnExportRepository.hinterlegen#kontrolle#STALE VERSION/CAS": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "NICHT_SPIELBAR",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 316
+   }
+  ],
+  "lohn|recht-entzogen|lohnExportRepository.hinterlegen#kontrolle#LIVE RIGHT REMOVED": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 620
+   }
+  ],
+  "lohn|ohne-r2|lohnExportRepository.hinterlegen#kontrolle#RÜCKWEG": [
+   {
+    "tag": "2026-11-26",
+    "verdict": "NICHT_SPIELBAR",
+    "datei": "BEWEIS-BANC-2026-11-26.jsonl",
+    "zeile": 845
+   }
+  ],
+  "k10-lnb-refus-lohn-export#deckung#WRONG ACTOR": [
+   {
+    "tag": "2026-11-28",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-11-28.jsonl",
+    "zeile": 217
+   }
+  ],
+  "k10-verwaltung-refus-lohn-export#deckung#WRONG ACTOR": [
+   {
+    "tag": "2026-12-01",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-01.jsonl",
+    "zeile": 87
+   }
+  ],
+  "k10-teamleiter-refus-lohn-export#deckung#WRONG ACTOR": [
+   {
+    "tag": "2026-12-01",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-01.jsonl",
+    "zeile": 148
+   }
+  ],
+  "lohn|datev-november|2026-11#v3#GOOD ACTOR": [
+   {
+    "tag": "2026-12-04",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-04.jsonl",
+    "zeile": 68
+   }
+  ],
+  "lohn|datev-november|2026-11#v3#AUDIT": [
+   {
+    "tag": "2026-12-04",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-04.jsonl",
+    "zeile": 68
+   }
+  ],
+  "lohn|datev-november|2026-11#v3#IDEMPOTENCE": [
+   {
+    "tag": "2026-12-04",
+    "verdict": "FAIL",
+    "datei": "BEWEIS-BANC-2026-12-04.jsonl",
+    "zeile": 68
+   }
+  ],
+  "lohn|ohne-m2|lohnExportRepository.hinterlegen#kontrolle#CLOSED MONTH": [
+   {
+    "tag": "2026-12-04",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-04.jsonl",
+    "zeile": 264
+   }
+  ],
+  "k10-statistiker-refus-lohn-export#deckung#WRONG ACTOR": [
+   {
+    "tag": "2026-12-05",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-05.jsonl",
+    "zeile": 101
+   }
+  ],
+  "lohn|t8-10-datev-november|2026-11#v3#GOOD ACTOR": [
+   {
+    "tag": "2026-12-06",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-06.jsonl",
+    "zeile": 114
+   }
+  ],
+  "lohn|t8-10-datev-november|2026-11#v3#AUDIT": [
+   {
+    "tag": "2026-12-06",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-06.jsonl",
+    "zeile": 114
+   }
+  ],
+  "lohn|t8-10-datev-november|2026-11#v3#IDEMPOTENCE": [
+   {
+    "tag": "2026-12-06",
+    "verdict": "FAIL",
+    "datei": "BEWEIS-BANC-2026-12-06.jsonl",
+    "zeile": 114
+   }
+  ],
+  "k10-qm-refus-lohn-export#deckung#WRONG ACTOR": [
+   {
+    "tag": "2026-12-06",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-06.jsonl",
+    "zeile": 121
+   }
+  ],
+  "k10-fahrgemeinschaft-refus-lohn-export#deckung#WRONG ACTOR": [
+   {
+    "tag": "2026-12-10",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-10.jsonl",
+    "zeile": 97
+   }
+  ],
+  "k10-projektmanager-refus-lohn-export#deckung#WRONG ACTOR": [
+   {
+    "tag": "2026-12-11",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-11.jsonl",
+    "zeile": 11
+   }
+  ],
+  "k10-unterkunft-refus-lohn-export#deckung#WRONG ACTOR": [
+   {
+    "tag": "2026-12-15",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-15.jsonl",
+    "zeile": 69
+   }
+  ],
+  "lohn|datev-dezember|B03#woche3#GOOD ACTOR": [
+   {
+    "tag": "2026-12-16",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-16.jsonl",
+    "zeile": 33
+   }
+  ],
+  "lohn|datev-dezember|B03#woche3#AUDIT": [
+   {
+    "tag": "2026-12-16",
+    "verdict": "PASS",
+    "datei": "BEWEIS-BANC-2026-12-16.jsonl",
+    "zeile": 33
+   }
+  ],
+  "lohn|datev-dezember|B03#woche3#IDEMPOTENCE": [
+   {
+    "tag": "2026-12-16",
+    "verdict": "FAIL",
+    "datei": "BEWEIS-BANC-2026-12-16.jsonl",
+    "zeile": 33
+   }
+  ]
+ },
+ "zweimalGemessen": 0,
+ "uebergaenge": [],
  "jeKontrolle": {
   "WRONG ACTOR": [
    {
     "tag": "2026-11-26",
     "verdict": "PASS",
+    "anker": null,
     "datei": "BEWEIS-BANC-2026-11-26.jsonl",
     "zeile": 219
    },
    {
     "tag": "2026-11-26",
     "verdict": "PASS",
+    "anker": "falscher-akteur",
     "datei": "BEWEIS-BANC-2026-11-26.jsonl",
     "zeile": 315
    },
    {
     "tag": "2026-11-28",
     "verdict": "PASS",
+    "anker": null,
     "datei": "BEWEIS-BANC-2026-11-28.jsonl",
     "zeile": 217
    },
    {
     "tag": "2026-12-01",
     "verdict": "PASS",
+    "anker": null,
     "datei": "BEWEIS-BANC-2026-12-01.jsonl",
     "zeile": 87
    },
    {
     "tag": "2026-12-01",
     "verdict": "PASS",
+    "anker": null,
     "datei": "BEWEIS-BANC-2026-12-01.jsonl",
     "zeile": 148
    },
    {
     "tag": "2026-12-05",
     "verdict": "PASS",
+    "anker": null,
     "datei": "BEWEIS-BANC-2026-12-05.jsonl",
     "zeile": 101
    },
    {
     "tag": "2026-12-06",
     "verdict": "PASS",
+    "anker": null,
     "datei": "BEWEIS-BANC-2026-12-06.jsonl",
     "zeile": 121
    },
    {
     "tag": "2026-12-10",
     "verdict": "PASS",
+    "anker": null,
     "datei": "BEWEIS-BANC-2026-12-10.jsonl",
     "zeile": 97
    },
    {
     "tag": "2026-12-11",
     "verdict": "PASS",
+    "anker": null,
     "datei": "BEWEIS-BANC-2026-12-11.jsonl",
     "zeile": 11
    },
    {
     "tag": "2026-12-15",
     "verdict": "PASS",
+    "anker": null,
     "datei": "BEWEIS-BANC-2026-12-15.jsonl",
     "zeile": 69
    }
@@ -336,24 +600,28 @@
    {
     "tag": "2026-11-26",
     "verdict": "PASS",
+    "anker": "passage",
     "datei": "BEWEIS-BANC-2026-11-26.jsonl",
     "zeile": 314
    },
    {
     "tag": "2026-12-04",
     "verdict": "PASS",
+    "anker": "datev-november",
     "datei": "BEWEIS-BANC-2026-12-04.jsonl",
     "zeile": 68
    },
    {
     "tag": "2026-12-06",
     "verdict": "PASS",
+    "anker": "t8-10-datev-november",
     "datei": "BEWEIS-BANC-2026-12-06.jsonl",
     "zeile": 114
    },
    {
     "tag": "2026-12-16",
     "verdict": "PASS",
+    "anker": "datev-dezember",
     "datei": "BEWEIS-BANC-2026-12-16.jsonl",
     "zeile": 33
    }
@@ -362,24 +630,28 @@
    {
     "tag": "2026-11-26",
     "verdict": "FAIL",
+    "anker": "passage",
     "datei": "BEWEIS-BANC-2026-11-26.jsonl",
     "zeile": 314
    },
    {
     "tag": "2026-12-04",
     "verdict": "PASS",
+    "anker": "datev-november",
     "datei": "BEWEIS-BANC-2026-12-04.jsonl",
     "zeile": 68
    },
    {
     "tag": "2026-12-06",
     "verdict": "PASS",
+    "anker": "t8-10-datev-november",
     "datei": "BEWEIS-BANC-2026-12-06.jsonl",
     "zeile": 114
    },
    {
     "tag": "2026-12-16",
     "verdict": "PASS",
+    "anker": "datev-dezember",
     "datei": "BEWEIS-BANC-2026-12-16.jsonl",
     "zeile": 33
    }
@@ -388,6 +660,7 @@
    {
     "tag": "2026-11-26",
     "verdict": "PASS",
+    "anker": "passage",
     "datei": "BEWEIS-BANC-2026-11-26.jsonl",
     "zeile": 314
    }
@@ -396,6 +669,7 @@
    {
     "tag": "2026-11-26",
     "verdict": "NICHT_SPIELBAR",
+    "anker": "passage",
     "datei": "BEWEIS-BANC-2026-11-26.jsonl",
     "zeile": 314
    }
@@ -404,24 +678,28 @@
    {
     "tag": "2026-11-26",
     "verdict": "FAIL",
+    "anker": "passage",
     "datei": "BEWEIS-BANC-2026-11-26.jsonl",
     "zeile": 314
    },
    {
     "tag": "2026-12-04",
     "verdict": "FAIL",
+    "anker": "datev-november",
     "datei": "BEWEIS-BANC-2026-12-04.jsonl",
     "zeile": 68
    },
    {
     "tag": "2026-12-06",
     "verdict": "FAIL",
+    "anker": "t8-10-datev-november",
     "datei": "BEWEIS-BANC-2026-12-06.jsonl",
     "zeile": 114
    },
    {
     "tag": "2026-12-16",
     "verdict": "FAIL",
+    "anker": "datev-dezember",
     "datei": "BEWEIS-BANC-2026-12-16.jsonl",
     "zeile": 33
    }
@@ -430,6 +708,7 @@
    {
     "tag": "2026-11-26",
     "verdict": "PASS",
+    "anker": "passage",
     "datei": "BEWEIS-BANC-2026-11-26.jsonl",
     "zeile": 314
    }
@@ -438,6 +717,7 @@
    {
     "tag": "2026-11-26",
     "verdict": "NICHT_SPIELBAR",
+    "anker": "veraltet",
     "datei": "BEWEIS-BANC-2026-11-26.jsonl",
     "zeile": 316
    }
@@ -446,6 +726,7 @@
    {
     "tag": "2026-11-26",
     "verdict": "PASS",
+    "anker": "recht-entzogen",
     "datei": "BEWEIS-BANC-2026-11-26.jsonl",
     "zeile": 620
    }
@@ -454,6 +735,7 @@
    {
     "tag": "2026-11-26",
     "verdict": "NICHT_SPIELBAR",
+    "anker": "ohne-r2",
     "datei": "BEWEIS-BANC-2026-11-26.jsonl",
     "zeile": 845
    }
@@ -462,26 +744,31 @@
    {
     "tag": "2026-12-04",
     "verdict": "PASS",
+    "anker": "ohne-m2",
     "datei": "BEWEIS-BANC-2026-12-04.jsonl",
     "zeile": 264
    }
   ]
  },
- "uebergaenge": [
+ "falscheUebergaenge": [
   {
    "kontrolle": "AUDIT",
    "von": {
     "tag": "2026-11-26",
     "verdict": "FAIL",
+    "anker": "passage",
     "datei": "BEWEIS-BANC-2026-11-26.jsonl",
     "zeile": 314
    },
    "nach": {
     "tag": "2026-12-04",
     "verdict": "PASS",
+    "anker": "datev-november",
     "datei": "BEWEIS-BANC-2026-12-04.jsonl",
     "zeile": 68
-   }
+   },
+   "selbesGeste": false,
+   "warnung": "DEUX GESTES DIFFERENTS — ce n'est pas un eveil"
   }
  ]
 }
