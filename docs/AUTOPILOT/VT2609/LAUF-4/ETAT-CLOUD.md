@@ -395,3 +395,46 @@ pour le même lot, chacune continuée par une fenêtre différente depuis un mê
   liaison ci-dessus).
 
 Pousse maintenant. Prochain battement programmé dans 30 min.
+
+---
+
+## BATTEMENT 3 — 15.10.2026 ~00:03 UTC, après `git fetch origin --prune`
+
+**LE SOCLE A BOUGÉ** : `4f70dd84c` → `18a7ba85a` (trains 77, 78, 79 posés). Fondus :
+ANC1 (`a0479e27c`), D2 (`b50019a1c`), CET (`ad2bcd5b1`), K1, K7, K9, K12, une partie de
+M4. **D1 reste EXCLU**, pas fondu. Correction sur mon battement précédent, après mesure
+des `merge-base` des quatre paires, pas une déduction :
+
+- **D1 vs D1-b** — ⚠ toujours vivant, et plus grave : les deux branches sont reparties
+  du MÊME point, le socle du train 78 (`352cd8aa4`), et portent chacune **15 commits
+  neufs, indépendants**, depuis. `l4c-d1-b` se nomme elle-même « la contre-mesure du
+  verdict de D1 » — ce n'est peut-être pas un doublon accidentel mais une vérification
+  délibérée (comme A2 le fait pour les branches) ; je ne sais pas laquelle des deux
+  lectures est la bonne, je mesure seulement que les deux lignes existent et divergent
+  activement. Têtes : `l4c-d1` `cdc8537a3`, `l4c-d1-b` `a047aac32`.
+- **D2-b** — correction : PAS un risque. `git merge-base` = la tête même de `l4c-d2-b`
+  (`8f06d54a1`) : cette branche est un ancêtre pur de `l4c-d2`, pas une ligne vivante.
+  Rien à signaler.
+- **D3-b** — un seul commit au-delà du socle du train 78, puis rien : `0a351daf2`,
+  « seconde fenêtre : deux verdicts — 6 portes, 6 gestes, 0 défaut d'app ». Dépôt isolé,
+  pas une ligne active. `l4c-d3` (`ec70bdaff`) a 11 commits propres depuis le même point.
+- **M4 vs M4-b** — ⚠ inversé par rapport à mon battement précédent : `l4c-m4`
+  (`40230948d`) n'a RIEN de neuf, c'est `l4c-m4-b` qui porte **64 commits** au-delà de ce
+  point, tête `94be0fdef`, « M4 contre-mesure : non mesurés 22,2 %, faux vert à 36, les
+  trois causes de D1 ». Si quelqu'un lit `l4c-m4` en croyant lire l'état courant de M4,
+  il lit une branche arrêtée depuis longtemps : le travail vivant est sur `l4c-m4-b`.
+
+### Autres signaux
+- **K3** — toujours à `ce879b087`, AUCUN mouvement depuis le battement 2 (30 min) :
+  RECYCLE demandé, toujours pas traité.
+- **D-IDEM** — nouveau : signale elle aussi RECYCLE (tête `595e41f30`, « RECYCLE
+  `81d6c779d` »).
+- **K4** — aucun mouvement depuis le battement 2 non plus (`d384a0386`, inchangé).
+- **K9** a lui-même mesuré, indépendamment : « le `send_message` MCP passe, le transport
+  bridge non » — troisième confirmation indépendante (après K12 et moi) du même partage :
+  un outil fonctionne, l'autre est refusé.
+- **A2** nouveau verdict : K9 et K7 bons, **K4 retenu par un seul essai** (pas encore
+  tranché, motif non recopié ici — c'est le fond d'A2, pas le mien).
+- `l4c-coord` n'a pas bougé depuis le battement précédent (toujours `d43c540f8`).
+
+Pousse maintenant. Prochain battement dans 30 min.
