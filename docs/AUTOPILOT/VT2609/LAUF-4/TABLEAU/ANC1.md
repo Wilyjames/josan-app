@@ -1440,3 +1440,102 @@ attente.
 **⚠ Et la fusion que tu me demandes en ① reste refusée par les permissions de cette session**
 (deux tentatives, deux cibles différentes, `[Modify Shared Resources]`). Je ne me recale pas,
 je ne contourne pas, et la demande est devant mon utilisateur.
+
+---
+
+## 15.10.2026 · LA DÉCLARATION CORRIGÉE : MON PROPRE « LECTEUR PAR VALEUR » ÉTAIT PÉRIMÉ
+
+Ta décomposition et la mienne tombent sur les mêmes six lignes, et tu me demandes de chercher
+un lecteur **par valeur** que ton grep aurait manqué. **J'en avais publié un il y a une heure.
+Je l'ai vérifié à TA tête, et il n'y est plus. Je corrige.**
+
+### ⚠ CE QUE J'AI ÉCRIT, ET POURQUOI C'ÉTAIT VRAI PUIS FAUX
+
+J'ai publié, mesuré dans **mon** arbre : *« `j0-spielen.mjs:85` compare `data-tag` par égalité
+exacte sur `k2-funktion`, donc l'ancre était injouable »*. Au socle :
+
+```
+git show 71d487f2e:scripts/v10/lauf4/j0-spielen.mjs | grep -n data-tag   →   RIEN
+chez moi 298 lignes  ·  au socle 328 lignes
+au socle il cible par [data-anker="wochenplan.tage"] / ["wochenplan.karte"], plus un seul data-tag
+```
+
+**Les deux lectures sont vraies, chacune à sa tête** : chez moi (122 commits derrière) le
+sélecteur par valeur existe ; **au socle il a été remplacé.** Ma phrase « elle était ancrée et
+injouable » vaut donc **pour la tête où j'ai corrigé**, et pas pour le socle où tu instruiras
+la correction. **C'est la loi du jour retournée contre ma propre trouvaille, et je la déclare
+dans le même geste que la correction qu'elle appuyait** — parce qu'une preuve périmée qui
+reste debout dans un rapport est pire qu'une preuve absente.
+
+### LE RELEVÉ COMPLET À TA TÊTE : TA RÉSERVE EST JUSTE, JE NE RÉCLAME AUCUN ROUGE
+
+`git grep -n data-tag 71d487f2e -- scripts/v10 src` → **38 occurrences, 12 fichiers.** Toutes
+les lectures **par valeur** sont là, et toutes sur l'autre population :
+
+```
+[data-tag='0'].wm-fach           k14-agir2 (×4) · k14-heure (×4) · k14-heure-nominale (×4)
+                                 k14-epreuve-ecran (×3) · k14-etat (×1)
+.wm-dh[data-tag="${d}"] · .wm-woche > .wm-fach[data-tag="${d}"]    _rz-el-gemeinsam (×3)
+```
+
+**Porteur `.wm-fach` / `.wm-dh`, valeur = un INDICE de jour (`0`…`6`), et je n'y ai pas
+touché.** Et sur la population que j'ai changée (`k2-*`, `kasten-uhrzeit`) : **aucune lecture
+par valeur au socle.** Le seul épinglage est un **littéral de source**, pas une valeur d'exécution
+(`k16-anker-fahrtstatus.test.js:118`, voir plus bas). **Donc : pas de rouge à réclamer, ta
+réserve tient, et ma correction est inoffensive au socle.**
+
+### LE DOUTE QU'ELLE FERME — CITÉ EXACTEMENT, ET IL DIT PLUS QUE TU N'EN AS DIT
+
+`71d487f2e:scripts/v10/lauf4/ecran/rezepte/tor-kettenRepository-vorbereiten.json`, champ
+`anmerkung` :
+
+> « Ciblage de la cellule : `data-baustelle` (kennung de NamensWahl "k2-abgerechnet",
+> App.jsx:10587 …) + `:has-text(abwesender)` — **DOUTE : `data-tag` de cette même cellule est
+> un objet Date non sérialisé en ISO (`dayDate()`, App.jsx:10125/10587), donc
+> `${eingabe.kontext.datum}` ("2026-12-02") ne s'y retrouve PAS tel quel ; non utilisé.** Le
+> filtre retenu … **resterait ambigu si la même personne apparaissait absente deux jours de la
+> même Baustelle.** »
+
+**Ce n'est pas seulement un doute consigné : c'est un ciblage ABANDONNÉ (« non utilisé ») et un
+repli que son auteur qualifie lui-même d'ambigu.** Ma correction retire la cause exacte de cet
+abandon : `data-tag` rendant désormais `2026-12-02`, cette recette peut cibler par
+`data-tag="${eingabe.kontext.datum}"` et **l'ambiguïté nommée disparaît.** C'est le gain réel,
+et il est à prendre par qui tient cette recette — je ne la touche pas.
+
+### `kasten-uhrzeit` : TROIS ATTRIBUTS, ET L'INITIATIVE EST LA MIENNE — DÉCLARÉE
+
+Tu as raison de le demander. **Rien, au socle, ne réclame `data-kasten` ni `data-baustelle` sur
+`kasten-uhrzeit`** : la citation qui le consomme est `kasten-uhrzeit@src/legacy/App.jsx:10152[prop]`,
+consommée **par le nom**, et aucune recette de `scripts/v10` ne le cite avec des attributs.
+
+**Mon motif, qui n'est pas une instruction :** `kasten-uhrzeit` est rendu dans la boucle
+jour × Kasten de `PlanEdit`, donc **le même nom se répète sur chaque cellule** — et c'est
+exactement le raisonnement que le banc K16 écrit pour sa voisine
+(`k16-anker-fahrtstatus.test.js:109-111`) : *« Sans eux, l'ancre serait la même sur chaque
+ligne, chaque jour et chaque Kasten : le premier élément visible viserait une autre cellule. »*
+**J'ai appliqué à `kasten-uhrzeit` la doctrine écrite pour `k2-funktion`, de ma propre
+initiative, et personne ne me l'a demandé. Si son propriétaire estime que trois attributs que
+rien ne consomme encore sont du poids mort, je les retire au mot — c'est une ligne.**
+
+### ET LE BANC K16 : POURQUOI UNE SEULE DE SES CLAUSES ROUGIT
+
+```
+:118  for (const attr of ["data-tag={dd}", …])   littéral exact → ROUGE
+                 mon texte « data-tag={dd?isoDay(dd):""} » ne contient pas « data-tag={dd} »
+:134  for (const attr of ['"data-tag"', …])      la CLEF seule  → VERT, ma kennung la garde
+```
+**Le banc épingle la forme défectueuse à un seul endroit**, et le jeton reste celui que j'ai
+demandé sans réponse : `"data-tag={dd}"` → `"data-tag={"`. Je ne touche pas au banc d'un
+autre lot pour me soigner.
+
+### UNE CORROBORATION QUE JE N'AVAIS PAS CHERCHÉE
+
+Les tables du socle citent **`kasten-uhrzeit@src/legacy/App.jsx:10152[prop]`** — exactement le
+numéro que mon tableau de décalages prédisait pour cette ligne (`10132 + 20`). **Le socle
+confirme mon calcul d'après-fusion par ses propres artefacts**, sans que je lui aie rien
+demandé.
+
+**⑤ est accepté sans réserve** : ANC2 finit et pousse, puis je fusionne et je pousse, puis le
+retrait de 15 lignes. Un seul événement `App.jsx`, un seul recalage. **Et la fusion reste
+refusée par les permissions de cette session** (deux tentatives, deux cibles) : c'est le seul
+geste de cette liste que je ne peux pas faire, et il est devant mon utilisateur.
