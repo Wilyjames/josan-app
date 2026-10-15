@@ -1714,8 +1714,36 @@ const kv = {
       bezahlt: s.bezahlt === "bezahlt" || s.bezahlt === true ? "bezahlt" : "offen",
       notiz: clean(s.notiz) || null,
     };
+    // 15.10.2026 · D-IDEM, forme (a) tranchée par Wilfrid le 14.10.2026 — UNE
+    //  FORMATION ENVOYÉE DEUX FOIS EST UNE SEULE FORMATION.
+    //
+    //  CE QUE ÇA COÛTAIT, ET C'EST DE L'ARGENT : `kosten` est ce que la
+    //  Verwaltung paie et ce que la Statistik additionne. Un double clic
+    //  posait DEUX formations identiques sur le même homme — mesuré : 700 €
+    //  pour un recyclage de 350 € (banc `didem-22`).
+    //
+    //  LA CAUSE EST CELLE DES DOUZE PREMIÈRES PORTES DE CE LOT : la ligne
+    //  `alt` ci-dessous protège une MODIFICATION rejouée et reste INERTE sur
+    //  une CRÉATION, qui n'a pas encore d'id. La clause ② du banc le prouve :
+    //  avec un `id`, rien ne double — la règle de la maison est juste, c'est
+    //  son ARMEMENT qui manquait au chemin de la création.
+    //
+    //  POURQUOI PAS UNE GARDE DE CONTENU : un homme REFAIT une formation —
+    //  un recyclage SiGe chaque année, même thème, même prix — et `ablaufAm`
+    //  existe précisément pour ça. Refuser sur le contenu perdrait le
+    //  recyclage RÉEL, celui qui prouve qu'un homme est à jour.
+    //
+    //  CETTE PORTE N'ÉTAIT ACCUSÉE PAR PERSONNE : elle n'est pas dans
+    //  `BEFUNDE-M4-PART-D-APP.jsonl`. Elle sort d'un balayage de la famille
+    //  « un chiffre doublé par un rejeu » sur les 513 portes écrivantes du
+    //  Gate Sweep.
+    const schulRuf = clean(s.clientRequestId) || null;
+    if (schulRuf && !s.id) {
+      const gleicherRuf = S.schulungen.find((x) => x && x.clientRequestId === schulRuf);
+      if (gleicherRuf) return gleicherRuf;          // ni erreur, ni second effet
+    }
     const alt = s.id && S.schulungen.find((x) => x.id === s.id);
-    const neu = alt ? { ...alt, ...felder } : { id: s.id || uid(), ...felder, createdAt: new Date().toISOString() };
+    const neu = alt ? { ...alt, ...felder } : { id: s.id || uid(), ...felder, clientRequestId: schulRuf, createdAt: new Date().toISOString() };
     await sSet(VERWALTUNG_KEY, {
       ...S,
       schulungen: alt ? S.schulungen.map((x) => (x.id === neu.id ? neu : x)) : [...S.schulungen, neu],
@@ -2797,8 +2825,30 @@ const kv = {
       bestand: zahl(a.bestand) ?? 0,
       mindest: zahl(a.mindest),
     };
+    // 15.10.2026 · D-IDEM, forme (a) tranchée par Wilfrid le 14.10.2026 — UNE
+    //  FICHE ENVOYÉE DEUX FOIS EST UNE SEULE FICHE.
+    //
+    //  ET CE N'EST PAS « JUSTE UNE LIGNE EN TROP » : le `bestand` de cet
+    //  article est ce que `psaBestellungLiefern` INCRÉMENTE à chaque livraison
+    //  et ce que le seuil `mindest` compare pour crier le réapprovisionnement.
+    //  Deux fiches pour un article, c'est un stock compté deux fois et une
+    //  alerte de rupture qui ne part jamais — ou qui part sur la mauvaise
+    //  fiche. Mesuré : 40 casques annoncés pour 20 reçus (banc `didem-23`).
+    //
+    //  LA CAUSE EST LA MÊME QUE SUR LES DOUZE PREMIÈRES PORTES DE CE LOT : la
+    //  ligne `alt` ci-dessous est inerte sur une CRÉATION. Clause ② du banc :
+    //  avec un `id`, rien ne double.
+    //
+    //  POURQUOI PAS UNE GARDE DE CONTENU : deux fiches portent légitimement le
+    //  même nom dans des TAILLES différentes — « Helm » en M et en L sont deux
+    //  articles (clause ④).
+    const psaRuf = clean(a.clientRequestId) || null;
+    if (psaRuf && !a.id) {
+      const gleicherRuf = S.psaArtikel.find((x) => x && x.clientRequestId === psaRuf);
+      if (gleicherRuf) return gleicherRuf;          // ni erreur, ni second effet
+    }
     const alt = a.id && S.psaArtikel.find((x) => x.id === a.id);
-    const neu = alt ? { ...alt, ...felder } : { id: a.id || uid(), ...felder, createdAt: new Date().toISOString() };
+    const neu = alt ? { ...alt, ...felder } : { id: a.id || uid(), ...felder, clientRequestId: psaRuf, createdAt: new Date().toISOString() };
     await sSet(VERWALTUNG_KEY, {
       ...S,
       psaArtikel: alt ? S.psaArtikel.map((x) => (x.id === neu.id ? neu : x)) : [...S.psaArtikel, neu],

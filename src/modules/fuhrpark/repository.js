@@ -772,8 +772,36 @@ const kv = {
       versicherungsnummer:clean(v.versicherungsnummer),von:v.von||null,bis:v.bis||null,
       beitrag:Number(v.beitrag)||0,status:clean(v.status)||"aktiv",beitragBisJanuar:Number(v.beitragBisJanuar)||0,
       statusBisJanuar:clean(v.statusBisJanuar)||null,quelle:clean(v.quelle)||"App"};
+    // 15.10.2026 · D-IDEM, forme (a) tranchee par Wilfrid le 14.10.2026 — UNE
+    //  POLICE ENVOYEE DEUX FOIS EST UNE SEULE POLICE.
+    //
+    //  CE QUE CA COUTAIT, ET C'EST DE L'ARGENT : `beitrag` est la PRIME, et la
+    //  Statistik la lit par le mois ou la periode commence. Un double clic
+    //  posait DEUX contrats sur la meme voiture avec la meme prime — mesure :
+    //  960 € pour une police de 480 € (banc `didem-21`).
+    //
+    //  LA CAUSE EST CELLE DES DOUZE PREMIERES PORTES DE CE LOT, mot pour mot :
+    //  la ligne `alt` ci-dessous protege une MODIFICATION rejouee et reste
+    //  INERTE sur une CREATION, qui n'a pas encore d'id. La regle de la maison
+    //  est juste ; c'est son ARMEMENT qui manquait au chemin de la creation,
+    //  et la clause ② du banc le prouve (avec un `id`, rien ne double).
+    //
+    //  POURQUOI PAS UNE GARDE DE CONTENU : un vehicule change d'assureur, et
+    //  deux contrats se suivent sur la meme voiture — c'est le cas NORMAL
+    //  (`von`/`bis`), et cette porte porte meme DEUX periodes a la fois
+    //  (`beitragBisJanuar`). Refuser sur le contenu perdrait un contrat REEL.
+    //
+    //  CETTE PORTE N'ETAIT ACCUSEE PAR PERSONNE : elle n'est pas dans
+    //  `BEFUNDE-M4-PART-D-APP.jsonl`. Elle sort d'un balayage de la famille
+    //  « un chiffre double par un rejeu » sur les 513 portes ecrivantes du
+    //  Gate Sweep. La famille n'etait pas fermee.
+    const ruf=clean(v.clientRequestId)||null;
+    if(ruf&&!v.id){
+      const gleicherRuf=(S.versicherungen||[]).find((x)=>x&&x.clientRequestId===ruf);
+      if(gleicherRuf) return gleicherRuf;          // ni erreur, ni second effet
+    }
     const alt=v.id&&(S.versicherungen||[]).find((x)=>x.id===v.id);
-    const neu=alt?{...alt,...felder}:{id:v.id||uid(),...felder,createdAt:new Date().toISOString()};
+    const neu=alt?{...alt,...felder}:{id:v.id||uid(),...felder,clientRequestId:ruf,createdAt:new Date().toISOString()};
     await sSet(FUHRPARK_KEY,{...S,versicherungen:alt?(S.versicherungen||[]).map((x)=>x.id===neu.id?neu:x):[...(S.versicherungen||[]),neu]});
     // 03.09.2026 — dette des écritures muettes (n°158) + Q7 : la couverture
     // d'un véhicule et sa prime. `versicherungLoeschen` traçait déjà (A10) ;

@@ -1877,7 +1877,16 @@ function VersicherungTab({ fp, toast }) {
   const byId=useMemo(()=>new Map(fp.fahrzeuge.map((f)=>[f.id,f])),[fp.fahrzeuge]);
   const rows=useMemo(()=>[...(fp.versicherungen||[])].sort((a,b)=>String(a.kennzeichen||"").localeCompare(String(b.kennzeichen||""))),[fp.versicherungen]);
   const summe=rows.reduce((s,v)=>s+(Number(v.beitrag)||0)+(Number(v.beitragBisJanuar)||0),0);
-  const speichern=async()=>{try{await fp.versicherungSpeichern({...form,beitrag:zahl(form.beitrag),beitragBisJanuar:zahl(form.beitragBisJanuar)});setForm(null);toast&&toast("✓ "+tt("Versicherung gespeichert"));}catch(e){toast&&toast(tt(e.message),"err");}};
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
+  // premier clic, gardee tant que la police n'a pas ete ecrite : un double
+  // clic, un F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec
+  // la MEME clef, et la porte rend la police deja ecrite. Elle retombe au
+  // SUCCES, la ou le formulaire se vide — un contrat suivant (changement
+  // d'assureur) est donc un envoi neuf, et reste un second contrat.
+  const vsRufRef=useRef(null);
+  const vsRuf=()=>(vsRufRef.current=vsRufRef.current
+    ||("r-"+Math.random().toString(36).slice(2,12)+"-"+Date.now().toString(36)));
+  const speichern=async()=>{try{await fp.versicherungSpeichern({...form,beitrag:zahl(form.beitrag),beitragBisJanuar:zahl(form.beitragBisJanuar),clientRequestId:vsRuf()});vsRufRef.current=null;setForm(null);toast&&toast("✓ "+tt("Versicherung gespeichert"));}catch(e){toast&&toast(tt(e.message),"err");}};
   // 04.09.2026 (règle 1) — audit A2-15 : `titel` seul pour un CONTRAT qui porte
   // des cotisations. La boîte nomme le véhicule, le numéro et le montant.
   const loeschen=async(v)=>{
