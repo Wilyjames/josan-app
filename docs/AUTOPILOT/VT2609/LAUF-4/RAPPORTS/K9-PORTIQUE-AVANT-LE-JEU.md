@@ -261,3 +261,130 @@ non de mesureur.
 
 Reproduire : `node` sur les deux outils de mesure cités dans ma page au 15.10 (ils ne lisent
 que le Drehbuch, le catalogue des gabarits et le code ; ils n'écrivent rien).
+
+---
+
+# §7 · LES FAMILLES CHARGÉES, LES FAMILLES NOMMÉES, ET LA DIFFÉRENCE DANS LES DEUX SENS
+
+Mesuré le 15.10.2026 au soir, **tête `l4c-k9` après fusion du socle `46ff9699e`** (merge
+`59705cd70`), catalogue lu par `katalogLesen()`, gestes lus par `liesDrehbuch()`, lots BE lus
+par `import`. Données : `K9-FAMILLES-CHARGEES-ET-NOMMEES.json` (il porte son arbre en tête).
+
+## 7.1 · D'ABORD LA CORRECTION QUI CHANGE LE SENS DE LA QUESTION
+
+La question posée mélange **deux registres qui n'ont aucun rapport** :
+
+| | ce que c'est | qui le charge | clef |
+|---|---|---|---|
+| `scripts/v10/lauf4/ecran/rezepte/<f>.json` | **les familles de gabarits** — mon catalogue | `katalogLesen()`, le joueur d'écran du LAUF 4 | `familie` |
+| `scripts/v10/schirm/proben/be/<lot>.mjs` | **les lots du bloc BE** — les 469 fonctions du document d'Abbildung | `rz-be-<profil>.schirm.mjs`, joué par `be-lauf.mjs` | **une ANCRE**, pas une famille |
+
+**Le compte 136 est un compte de MON catalogue, pas des `be/*.mjs`.** Il vient de la page de
+CET (14.10 12:10, « Catalogue 136 familles »), mesuré sur son arbre de travail du 14 ; le même
+dossier porte **126** fichiers sur `v2-socle` à `de53839ce` (14.10 12:06), **144** à
+`b450252e0` (15.10 07:26) et **158** à `46ff9699e`. Un numéro sans son arbre n'est pas une
+mesure.
+
+Et un nom de forme `be/<lot>.mjs` **ne peut pas être une famille de mon catalogue, jamais** :
+`pruefeRezept` (`rezepte.mjs:52`) exige `/^[a-z0-9][a-z0-9_-]{0,60}$/i`, qui refuse le `/` et
+le `.`. Mesure : `pruefeRezept({familie:"be/mitarbeiter-1.mjs", …})` rend
+`["familie invalide : be/mitarbeiter-1.mjs"]`. Ces 53 noms ne sont donc **pas des gabarits
+manquants** ; ce sont des **citations**, et c'est le §7.4 qui le prouve.
+
+## 7.2 · LES DEUX LISTES ET LA DIFFÉRENCE, AVEC LEUR DÉNOMINATEUR
+
+Dénominateur : **7 283 gestes** sur les 28 jours, dont **1 915 nomment une famille**
+(5 368 n'en nomment aucune), **319 familles nommées distinctes**.
+
+| | compte | gestes concernés |
+|---|---|---|
+| familles **CHARGÉES** (`rezepte/*.json`, 158 fichiers, 0 faute de catalogue) | **158** | — |
+| familles **NOMMÉES** par au moins un geste | **319** | 1 915 |
+| **nommées ET chargées** | **2** | 7 |
+| **NOMMÉES ET NON CHARGÉES** | **317** | **1 908** |
+| **CHARGÉES ET JAMAIS NOMMÉES** | **156** | — |
+
+Les deux seules qui se rencontrent : `durchfuehrung-setzen-nicht-durchgefuehrt` (6 gestes) et
+`rz-dok-lohn-senden` (1).
+
+**Les 317 par forme :**
+
+| forme | familles | gestes | peut-elle être une famille légale ? |
+|---|---|---|---|
+| `be/<lot>.mjs` | **53** | **858** | **non** (`pruefeRezept` la refuse) |
+| `rz-<recette de la maison>` | 33 | 627 | oui, mais c'est le nom d'une recette du LAUF 3 |
+| autre `*.mjs` | 27 | 152 | **non** (même refus) |
+| nom nu | 204 | 271 | oui |
+
+Les plus grosses : `rz-ma-schicht` 231 · `be/mitarbeiter-1.mjs` 96 · `be/mitarbeiter-2.mjs` 89 ·
+`rz-el-schicht` 77 · `rz-el-durchfuehrung` 77 · `be/kraftstoff-1.mjs` 72.
+
+## 7.3 · « CHARGÉES ET JAMAIS NOMMÉES = DU POIDS MORT » : MESURÉ, C'EST FAUX, ET LE POIDS MORT VAUT ZÉRO
+
+Un gabarit s'apparie **par la porte** quand aucun nom ne le réclame (`rezepte.mjs:144`). J'ai
+donc demandé à `rezeptFuerGeste` quelle famille il **CHOISIT**, geste par geste, sur les 7 283 :
+
+- **158 familles sur 158 sont choisies au moins une fois.**
+- **1 par le nom seulement**, **156 par la porte seulement**, **1 par les deux voies**.
+- les 156 jamais nommées servent **1 219 gestes** par la porte.
+- **poids mort mesuré : 0.** Aucune famille chargée n'est inutile.
+
+Autrement dit : dans ce catalogue, « jamais nommée » est l'état **NORMAL** d'un gabarit qui
+travaille. Ce n'est pas du poids mort, c'est la voie par la porte.
+
+## 7.4 · LA QUESTION QUI DÉCIDE : ÉCHOUER OU ÉCARTER ? — **NI L'UN NI L'AUTRE, DANS 1 171 CAS SUR 1 908**
+
+Le juge ne réclame une recette **que** `si (g.tor !== null && !schritte)`
+(`pruefen.mjs:175-179`). Un nom inconnu, à lui seul, ne décide donc de rien. Classement des
+**1 908** gestes qui nomment une famille non chargée :
+
+| | `be/<lot>.mjs` (858) | autre nom (1 050) |
+|---|---|---|
+| **A** déjà écarté par son auteur (`ecran.spielbar:false`, pour une autre cause écrite) | 680 | 49 |
+| **B** le geste porte ses **PROPRES** pas — le nom est inerte | 92 | 812 |
+| **C** lecture (`tor: null`) — aucune recette requise | 76 | 123 |
+| **F** essai interdit avec son ancre d'action | 10 | 58 |
+| **D** **BLOCKED « aucune recette »** | **0** | **6** |
+| **E** fautif pour une autre cause | 0 | 2 |
+
+**Réponse : ÉCARTER, et six fois seulement.** Les 6 sont des BLOCKED de cause `rezept`, déjà
+dedans mes 2 393 « sans recette » — **mon compte est juste, rien à y ajouter**. Et le chiffre
+qui tue l'hypothèse inverse : **zéro FAIL** vient de cette cause chez mon juge. Les 858 noms
+`be/` n'en produisent pas un seul : 680 sont écartés par leur auteur, 178 sont jouables.
+
+**Le seul coût réel du nom, et il est mesuré :** un nom inconnu **coupe aussi la voie de la
+porte** (`rezepte.mjs:138`, `if (familie) return null;`). Sur les 1 908, le nom coupe une voie
+de porte **530 fois** ; mais seulement **75** deviendraient jouables si on la rendait (6 de
+forme `be/`, 69 autres) — les 455 autres tomberaient dans « exige des valeurs » ou sont déjà
+écartés. **Les 75 sont dans le JSON, un par un.** Ce n'est pas une note que je lève : c'est une
+décision de la coordination, et elle a un chiffre.
+
+## 7.5 · LE REGISTRE BE, MESURÉ POUR LUI-MÊME : AUCUN TROU
+
+| | mesure |
+|---|---|
+| lots `be/*.mjs` sur disque (hors `_`) | **53** |
+| lots importés par une recette `rz-be-<profil>` | **53** (0 orphelin) |
+| aides `be/_*.mjs` | 7, les 7 importées par un lot |
+| recettes `rz-be-*.schirm.mjs` | 15 |
+| ancres `GESTE` exportées | **469** — le compte du document d'Abbildung |
+| semoirs `SAAT` | 28 |
+| noms `be/<lot>.mjs` cités par un geste | **53** |
+| **cités sans fichier sur le disque** | **0** |
+| gestes `be/` portant `rezept.anker` | **858 / 858** |
+| **dont l'ancre est une CLEF `GESTE`/`SAAT` du lot nommé** | **858 / 858** |
+
+C'est la preuve que ces 53 noms sont des **citations exactes**, pas des familles manquantes :
+chaque geste dit « l'acte métier de cette ancre est écrit **là**, à **cette clef** », et il dit
+vrai 858 fois sur 858. Et du côté du bloc BE, une ancre sans fonction rend elle aussi
+**BLOCKED** (`be-montieren.mjs`, « aucune recette pour l'ancre … ») : jamais un FAIL. Les deux
+registres répondent donc la même chose à la question, chacun chez lui.
+
+## 7.6 · CE QUE CETTE MESURE NE DIT PAS
+
+· **Le banc n'est pas mon juge.** Ce qu'un nom inconnu fait au joueur du banc
+(`scripts/v10/lauf4/banc/spieler.mjs`) appartient à **K2**. Je dis ce que fait le MIEN, et je
+ne compte pas pour lui.
+· **Je n'ai écrit aucune famille**, ni levé aucune note : la borne est tenue. Rien n'a été joué
+contre le staging.
+· `src/` : **0 fichier modifié** (la fusion du socle en apporte, elle n'est pas de moi).
