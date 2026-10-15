@@ -233,19 +233,48 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     // parole du registre des portes rendrait ce banc plus indulgent que la
     // carte qu'il garde : une écriture effacée de la carte ne se voit plus
     // nulle part.
+    // 15.10.2026, SECONDE LEÇON · RELIRE LA LIGNE NE PROUVE PAS QU'ELLE EST À
+    // CETTE PORTE. La règle ci-dessus, posée ce matin, a rougi sur la tête de
+    // K12 (`3a375de31`) pour deux liens qui n'étaient PAS des pertes, et les
+    // deux cas m'ont appris ce que ma lecture confondait :
+    //   · `befundRepository.befundAnlegen>kv:state:koordination` — la porte vit
+    //     dans `statistik/befunde.js:105`, la ligne citée dans
+    //     `koordination/repository.js:342`. L'attribution venait d'une BORNE DE
+    //     FIN FAUSSE que K12 a corrigée (`hilfsFunktionen` prêtait à une
+    //     constante d'une ligne jusqu'à cent lignes de ses sœurs). La ligne
+    //     écrit, et elle n'a jamais été à cette porte : sa disparition est une
+    //     CORRECTION, pas une perte.
+    //   · `planungRepository.writeWeek>tabelle:plan_bloecke` — la porte écrit
+    //     ENCORE ce fait (il est dans ses `fakten`) ; c'est le LECTEUR hors de
+    //     son module qui a changé. Un lien est une écriture PLUS un lecteur
+    //     étranger, et perdre le lecteur n'est pas perdre l'écriture.
+    // D'où quatre états au lieu de deux, et le rouge gardé là où il mord : la
+    // PORTE a quitté l'ensemble des écritures ET sa ligne écrit encore — le cas
+    // de `chatRepository.abteilungPosteingang`, où la carte perdait vraiment le
+    // fait. Ce que ce banc garde, c'est la table POSÉE contre aujourd'hui ;
+    // qu'une porte vivante attribue bien ses faits est gardé par ② et ④, qui
+    // relisent chaque ligne et comparent les ensembles de noms au moteur.
     const posiert = new Map((registre.liens || []).map((l) => [l.id, l]));
+    const porteDe = (id) => id.slice(0, id.indexOf(">"));
+    const faitDe = (id) => id.slice(id.indexOf(">") + 1);
     const schreibtNoch = (l) => {
       const e = l && l.ecrivain && l.ecrivain.ecriture;
       const w = e && zeileVon(e.datei, e.zeile);
       return !!(w && SCHREIBT.test(w));
     };
-    const peremt = new Set(), haeltNoch = new Set();
+    const peremt = new Set(), reattribue = new Set(), plusLuDehors = new Set(), haeltNoch = new Set();
     const connu = (x) => {
       if (ids.has(x)) return true;
       if (rayes.has(x)) { surRaye.add(x); return true; }
       const l = posiert.get(x);
-      if (l && !schreibtNoch(l)) { peremt.add(x); return true; }
-      if (l) haeltNoch.add(x);
+      if (!l) return false;
+      if (!schreibtNoch(l)) { peremt.add(x); return true; }
+      const p = erste.portes[porteDe(x)];
+      if (p) {
+        ((p.fakten || []).includes(faitDe(x)) ? plusLuDehors : reattribue).add(x);
+        return true;
+      }
+      haeltNoch.add(x);
       return false;
     };
     const gestenIds = new Set(drehbuchLesen(RACINE).flatMap((t) => t.gesten.map((g) => g && g.id)));
@@ -265,15 +294,31 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
       }
       for (const id of j.liens) if (!connu(id)) fehler.push(`${tag} : lien inconnu ${id}`);
     }
+    if (reattribue.size) console.log(`\u2467 ${reattribue.size} lien(s) du registre posé dont la PORTE écrit toujours mais n'écrit plus ce fait : le moteur a corrigé une attribution (borne de corps), la prochaine pose les retire : ${[...reattribue].slice(0, 8).join(", ")}${reattribue.size > 8 ? ", …" : ""}`);
+    if (plusLuDehors.size) console.log(`\u2467 ${plusLuDehors.size} lien(s) du registre posé dont la porte ÉCRIT ENCORE le fait, mais plus aucun module étranger ne le lit : le lien tombe par son LECTEUR et non par son écriture : ${[...plusLuDehors].slice(0, 8).join(", ")}${plusLuDehors.size > 8 ? ", …" : ""}`);
     if (peremt.size) console.log(`\u2467 ${peremt.size} lien(s) du registre posé ne sont plus faits par le relevé d'ici, et leur ligne d'écriture citée n'écrit plus : le code a changé, la prochaine course de la chaîne les retire : ${[...peremt].slice(0, 12).join(", ")}${peremt.size > 12 ? ", …" : ""}`);
     for (const id of haeltNoch) {
       const e = posiert.get(id).ecrivain.ecriture;
-      fehler.unshift(`${id} : le registre posé le porte, sa ligne d'écriture ${e.datei}:${e.zeile} ÉCRIT ENCORE, et le relevé d'ici ne le fait plus — c'est le relevé ou le registre des portes qui a perdu un fait vrai, pas la table qui invente`);
+      fehler.unshift(`${id} : le registre posé le porte, sa ligne d'écriture ${e.datei}:${e.zeile} ÉCRIT ENCORE, et la PORTE ${porteDe(id)} a quitté l'ensemble des écritures — la carte perd un fait vrai, et ce n'est pas la table qui invente`);
     }
     if (surRaye.size) console.log(`⑧ la table posée nomme ${surRaye.size} lien(s) rayé(s) par décision signée, cité(s) par ${gestesSurRaye.size} geste(s) : ${[...surRaye].join(", ")}. À reprendre par les lots qui ont écrit ces gestes ; la table se refera à la prochaine course de la chaîne.`);
     // chaque lien du registre est ouvert par un geste, ou rendu dans sansGeste avec sa porte
     const offen = new Set(plan.sansGeste.flatMap((p) => p.liens));
-    for (const l of erste.liens) if (!geoeffnet.has(l.id) && !offen.has(l.id)) fehler.push(`${l.id} : ni ouvert par un geste ni rendu dans sansGeste`);
+    // ET LE MÊME RETARD DANS L'AUTRE SENS (15.10.2026). Un lien NÉ depuis la
+    // pose — le moteur gagne une porte d'écriture, donc des faits, donc des
+    // liens — ne peut pas être exigé de la table POSÉE : elle a été faite
+    // quand il n'existait pas. La prochaine course de la chaîne le met sous un
+    // geste ou le rend dans `sansGeste`, et c'est là qu'on l'exigera. L'exigence
+    // reste entière pour CHAQUE lien que le registre posé connaît : l'exemption
+    // ne couvre que ce qu'aucune table posée ne pouvait nommer.
+    const posiertIds = new Set((registre.liens || []).map((l) => l.id));
+    const nesDepuisLaPose = new Set();
+    for (const l of erste.liens) {
+      if (geoeffnet.has(l.id) || offen.has(l.id)) continue;
+      if (!posiertIds.has(l.id)) { nesDepuisLaPose.add(l.id); continue; }
+      fehler.push(`${l.id} : ni ouvert par un geste ni rendu dans sansGeste`);
+    }
+    if (nesDepuisLaPose.size) console.log(`\u2467 ${nesDepuisLaPose.size} lien(s) NÉS depuis la pose, qu'aucune table posée ne pouvait nommer — la prochaine course les met sous un geste ou dans sansGeste : ${[...nesDepuisLaPose].slice(0, 10).join(", ")}${nesDepuisLaPose.size > 10 ? ", …" : ""}`);
     // la table posée compte les liens du registre POSÉ, rayures comprises : on
     // la mesure contre lui et non contre mon relevé d'ici
     expect(plan.summe.liensOuverts + plan.summe.liensSansGeste).toBe(registre.liens.length);
