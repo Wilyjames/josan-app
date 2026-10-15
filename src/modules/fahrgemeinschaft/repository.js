@@ -816,6 +816,17 @@ const _fahrgemeinschaften = {
     if (fehler) throw new Error(fehler);
     if (patch && "fahrzeugId" in patch) fahrzeugPruefen(neu.fahrzeugId, patch.fahrzeuge);
     if (neu.status === "Bestätigt") pruefeKollision(alt, neu, id);
+    // 15.10.2026 · D1 (Gate Sweep ⑦ — LA PORTE QUI MANQUAIT). Le MÊME patch,
+    // deux fois, n'est pas deux changements. `fgRegelnRepository#setzen`
+    // (l.1397) et `empfangBestaetigen` (l.1147) se sont donné cette garde le
+    // 17.09 ; `aendern` — la seule des trois qui SONNE — ne l'avait pas. Et
+    // elle sonne LARGE : `meldeTeilnehmer` écrit au conducteur, à CHAQUE
+    // passager, au bureau et au Fuhrpark, tous SANS identité. Un seul rejeu
+    // empilait donc 1 + n + 2 cloches. Un id stable ne l'aurait pas soigné :
+    // la seconde écriture et la seconde ligne de Verlauf auraient eu lieu
+    // quand même, seule la cloche se serait taie. La garde, elle, refuse le
+    // non-geste en entier (même mot que la voisine : on rend la pièce).
+    if (JSON.stringify(neu) === JSON.stringify(fg)) return fg;
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "geaendert", akteur, ref: id,
       vorher: `${fg.fahrer.name} · ${fg.abfahrtZeit || fg.uhrzeit || ""} · ${fg.treffpunkt || ""}`,

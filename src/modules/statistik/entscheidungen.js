@@ -160,11 +160,19 @@ const _entscheidungen = {
     // On ne corrige QUE ce qui a été saisi à la main. Ni le statut, ni le
     // verlauf, ni l'id, ni la Baustelle (changer de chantier n'est pas une
     // correction : c'est une autre décision).
+    // 15.10.2026 · D1 — « NICHTS ZU KORRIGIEREN » NE REGARDAIT QUE LE NOMBRE
+    // DE CHAMPS SAISIS, JAMAIS LEUR VALEUR. Le formulaire renvoie tous ses
+    // champs : reposer la même correction passait donc la garde, réécrivait
+    // la pièce, ajoutait une ligne de `verlauf` « Korrektur: <motif> » et
+    // sonnait une seconde fois chez le statisticien (avis sans `id`, qui
+    // s'empile). Un champ dont la valeur est DÉJÀ celle de la pièce n'est pas
+    // une correction. Le refus, lui, ne change pas de mot : c'est la MÊME
+    // garde, qui compte enfin ce qu'elle prétendait compter.
     const patch = {};
     for (const k of ["problem", "massnahme", "verantwortlich", "bereich", "frist", "vertrauen"])
-      if (f[k] != null) patch[k] = clean(f[k]);
+      if (f[k] != null && clean(f[k]) !== clean(e[k])) patch[k] = clean(f[k]);
     for (const k of ["kostenAktuell", "potenzialKosten", "potenzialErloes"])
-      if (f[k] != null && String(f[k]).trim() !== "") patch[k] = +f[k];
+      if (f[k] != null && String(f[k]).trim() !== "" && +f[k] !== +(e[k] || 0)) patch[k] = +f[k];
     if (!Object.keys(patch).length) throw new Error("Nichts zu korrigieren.");
     const kandidat = { ...e, ...patch };
     // La MÊME porte de validation que la proposition : une correction ne peut

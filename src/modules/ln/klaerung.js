@@ -108,6 +108,15 @@ const _roh = {
     const alt = await _roh.liste();
     const k = alt.find((x) => x.id === id);
     if (!k) throw new Error("Klärung nicht gefunden");
+    // 15.10.2026 · D1 (Gate Sweep ⑦) — LA MÊME RÉPONSE, DEUX FOIS, N'EST PAS
+    // DEUX RÉPONSES. `fragen`, juste au-dessus, s'est donné cette garde le
+    // 17.09 ; `antworten` ne l'avait pas, et sa jumelle de Lohn refuse même
+    // le second appel. On ne refuse PAS ici — corriger sa réponse reste un
+    // acte, et la cloche doit alors dire le texte d'aujourd'hui — mais une
+    // réponse IDENTIQUE rend le fil tel quel : ni écriture, ni ligne de
+    // Verlauf, ni seconde cloche au LN-Management (l'avis part sans `id`,
+    // donc il S'EMPILE : voir `sende`, « réémettre à l'identique »).
+    if (k.status === "beantwortet" && clean(k.antwort) === clean(antwort)) return k;
     const neu = { ...k, antwort: clean(antwort), antwortVon: akteur || "Einsatzleitung",
       antwortTs: new Date().toISOString(), status: "beantwortet" };
     await sSet(KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));

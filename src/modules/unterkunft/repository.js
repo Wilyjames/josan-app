@@ -1054,6 +1054,21 @@ const _zuordnungen = {
       quelle: daten.quelle === "einsatzplanung" ? "einsatzplanung" : "manuell",
       notiz: daten.notiz || "", beendet: false, ts: new Date().toISOString() };
     const alt = await _zuordnungen.liste();
+    // 15.10.2026 · D1 (Gate Sweep ⑦ — LA PORTE QUI MANQUAIT). La MÊME
+    // Zuordnung posée deux fois fabriquait DEUX pièces : deux fois la même
+    // Baustelle sur la même maison, au même début — donc deux parts de loyer
+    // imputées, la capacité comptée deux fois (`pruefeKapazitaet`), et deux
+    // cloches identiques chez Unterkunft et Verwaltung, l'avis partant sans
+    // `id`. `befundAnlegen`, `vorschlagen` et `lnKlaerung#fragen` se sont
+    // donné cette garde les 17 et 23.09 ; celle-ci, non. Une Zuordnung encore
+    // OUVERTE qui dit déjà la même chose EST celle-là : on la rend. Terminée,
+    // elle ne compte plus — réoccuper la même maison après coup est un acte
+    // neuf (même règle que le cas de Lohn, l.478).
+    const schon = alt.find((x) => x && !x.beendet
+      && x.unterkunftId === z.unterkunftId
+      && clean(x.baustelle) === z.baustelle
+      && (x.von || "") === (z.von || ""));
+    if (schon) return schon;
     // Q24 — 02.09.2026, agents · WILFRID A TRANCHÉ : les parts « manuell »
     // sont des pourcentages ABSOLUS du loyer, et une maison dont elles ne font
     // pas 100 % ne s'enregistre pas. Le calcul ne les étire plus ; sans ce
@@ -1296,6 +1311,17 @@ const _vertraege = {
     const v = alt.find((x) => x.id === id);
     if (!v) throw new Error("Vertrag nicht gefunden.");
     const ende = bis || heuteIso();
+    // 15.10.2026 · D1 — LA GARDE DE NON-GESTE QUE SA JUMELLE A DÉJÀ.
+    // `wiederOeffnen`, vingt lignes plus haut, rend la main sur un contrat qui
+    // n'est pas « Beendet » (« non-geste : aucune trace »). `beenden` ne
+    // regardait pas le statut : terminer deux fois au même terme réécrivait le
+    // même état, ajoutait une seconde ligne de Verlauf — et avec elle
+    // `beendetVorherBis`, qui prenait alors la valeur DÉJÀ fermée et privait
+    // `wiederOeffnen` du terme d'avant qu'il a mission de restaurer — puis
+    // sonnait une seconde fois chez Unterkunft et Verwaltung (avis sans `id`,
+    // qui s'empile). Changer le terme d'un contrat déjà clos reste permis :
+    // seule la REDITE exacte est rendue.
+    if ((v.status || "Aktiv") === "Beendet" && (v.bis || "") === ende) return v;
     // 03.09.2026, agents (R13 · A5 / T-integrite) — la troisieme porte de la
     // meme famille. `vertragFehler` refuse une fin avant le debut ; `beenden`
     // ne le demandait pas. Or le TERME fait autorite sur le MONTANT depuis le
@@ -2040,12 +2066,33 @@ export const UNTERKUNFT_BELEGUNG_EMPFAENGER = ["unterkunft", "verwaltung", "eins
 export async function unterkunftProblemMelden({ unterkunftId, text }, akteur) {
   if (!clean(text)) throw new Error("Beschreibung ist Pflicht.");
   const u = (await _roh.liste()).find((x) => x.id === unterkunftId);
+  // 15.10.2026 · D1 — LE MÊME PROBLÈME, SIGNALÉ DEUX FOIS, N'EST PAS DEUX
+  // PROBLÈMES. Cette porte n'avait AUCUNE garde : deux clics, ou deux
+  // personnes qui décrivent la même panne, posaient deux fois trois cloches
+  // identiques. Et elle ne peut pas se garder par un `id` : la seule clef
+  // stable serait le TEXTE LIBRE, et la maison n'a pas d'empreinte partagée
+  // pour en dériver une (deux copies privées existent — `lib/schichtId.js` et
+  // `dokumentation/archiv.js` — en fabriquer une troisième ici serait
+  // exactement ce que la doctrine S-072 interdit). Elle se garde donc en
+  // LISANT sa boîte, comme `dokumentation#senden` : tant que la cloche
+  // identique y est encore, on n'en pose pas une seconde. Une fois le
+  // problème traité et sa cloche retirée, le signaler à nouveau est un acte
+  // neuf — et il sonne.
+  const schonGemeldet = async (drole, titel) => {
+    try {
+      const l = await notificationsRepository.list({ art: "dispo", drole });
+      return (l || []).some((n) => n && n.typ === "unterkunft_problem"
+        && n.titel === titel && clean(n.text) === clean(text));
+    } catch (e) { console.warn("[unterkunft] Problem-Glocke lesen", e); return false; }
+  };
   await logEreignis({ domaene: "unterkunft", aktion: "problem_gemeldet", akteur,
     ref: unterkunftId || null, details: { text: clean(text), haus: u ? u.name : null } });
-  for (const drole of UNTERKUNFT_PROBLEM_EMPFAENGER)
+  const titel = `Unterkunft-Problem${u ? ": " + u.name : ""}`;
+  for (const drole of UNTERKUNFT_PROBLEM_EMPFAENGER) {
+    if (await schonGemeldet(drole, titel)) continue;
     await melde({ an: "dispo:" + drole, typ: "unterkunft_problem", prioritaet: "warnung",
-      titel: `Unterkunft-Problem${u ? ": " + u.name : ""}`,
-      text: clean(text), ziel: { view: "unterkunft" } });
+      titel, text: clean(text), ziel: { view: "unterkunft" } });
+  }
   return true;
 }
 

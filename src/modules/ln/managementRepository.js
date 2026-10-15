@@ -255,7 +255,17 @@ const _lnManagementRepositoryRoh = {
    *  Écrit le rec v1 'geprueft' — le LNView v1 le relit à l'identique. */
   async akzeptieren({ key, rec, akteur, baustelle, wer }) {
     const schonGeprueft = await schonSo(key, { st: "geprueft" });
-    if (schonGeprueft) return { ln: schonGeprueft.ln, rec: schonGeprueft.rec };
+    // 15.10.2026 · D1 — LA PORTE SE GARDAIT, LA CLOCHE SONNAIT QUAND MÊME.
+    // `schonSo` rend la pièce telle quelle sans rien écrire — mais l'écran
+    // (`ln/hooks.js`, `akzeptieren`) appelait `notifySakra` APRÈS, sans
+    // condition : un second clic sur un LN déjà accepté n'écrivait rien et
+    // envoyait pourtant une seconde cloche « Leistungsnachweis akzeptiert »
+    // au Sakra, qui part sans `id` et S'EMPILE donc. On ne déplace aucune
+    // garde : la porte DIT simplement qu'elle n'a rien eu à faire, et
+    // l'appelant décide. Le drapeau est additif — qui l'ignore retrouve
+    // exactement l'ancien contrat.
+    if (schonGeprueft)
+      return { ln: schonGeprueft.ln, rec: schonGeprueft.rec, schonSo: true };
     if (tablesAktiv())
       await rpcPruefen({ lnId: rec && rec.lnId, akzeptiert: true }).catch((e) => console.error("[ln-mgmt] RPC", e));
     const neuRec = {
@@ -778,7 +788,11 @@ const _lnManagementRepositoryRoh = {
   /** @rueckweg akzeptanzZuruecknehmen — la réception se défait avec l'acceptation qu'elle prépare. */
   async alsErhalten({ key, rec, akteur, baustelle, wer }) {
     const schonErhalten = await schonSo(key, { st: "whatsapp" });
-    if (schonErhalten) return { ln: schonErhalten.ln, rec: schonErhalten.rec };
+    // 15.10.2026 · D1 — même règle que `akzeptieren` juste au-dessus : la
+    // porte dit qu'elle n'a rien eu à faire, pour que la cloche ne parle pas
+    // d'un acte qui n'a pas eu lieu.
+    if (schonErhalten)
+      return { ln: schonErhalten.ln, rec: schonErhalten.rec, schonSo: true };
     const neuRec = {
       ...(rec && rec.st !== "excel" ? rec : {}),
       st: "whatsapp", wer: (rec && rec.wer) || wer || "",

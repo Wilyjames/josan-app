@@ -291,7 +291,13 @@ export function useLnManagement(data, week, wi, opts = {}) {
       if (tage.length) setHakenTage(bi, tage, []);
       else setHaken(e, "ln", true);
       sync(r.ln);
-      await notifySakra(e, true);
+      // 15.10.2026 · D1 — ON NE SONNE QUE DE CE QUI A EU LIEU. La porte rend
+      // `schonSo: true` quand le LN était DÉJÀ accepté : elle n'a rien écrit,
+      // il n'y a rien à annoncer, et l'avis au Sakra part sans `id` — une
+      // seconde cloche identique s'empilerait au lieu de remplacer la
+      // première. Même règle que le message groupé du plan : « on ne prévient
+      // que de ce qui est RÉELLEMENT passé » (App.jsx, revue du 08.08).
+      if (!r.schonSo) await notifySakra(e, true);
       verlaufQ.refetch();
       toast && toast(tt("LN akzeptiert — Haken auf der Baustelle gesetzt ✓"));
     };
@@ -754,7 +760,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       }
       setHaken(e, "ln", true);
       sync(r.ln);
-      await notifySakra(e, true);
+      if (!r.schonSo) await notifySakra(e, true);   // voir `akzeptieren` ci-dessus
       verlaufQ.refetch();
       toast && toast(tt("LN als erhalten markiert — Haken gesetzt ✓"));
     };

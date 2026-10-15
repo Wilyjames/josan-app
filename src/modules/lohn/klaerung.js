@@ -520,6 +520,14 @@ const _roh = {
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fall nicht gefunden");
     if (f.status === FREI) throw new Error("Bereits für Lohn freigegeben");
+    // 15.10.2026 · D1 (Gate Sweep ⑦) — LA MÊME QUESTION, DEUX FOIS, N'EST PAS
+    // DEUX QUESTIONS. `anlegen` (l.478) et la jumelle de LN
+    // (`lnKlaerung#fragen`) se sont donné cette garde ; celle-ci, non : un
+    // second clic reposait le même texte, réécrivait `frageTs` — l'attente
+    // rajeunissait, comme la cloche du 03.09 que le n°R07/A12 a corrigée —
+    // et sonnait une seconde fois chez l'Einsatzleitung, l'avis partant sans
+    // `id`. Reformuler reste permis : seule la REDITE exacte est rendue.
+    if (f.status === "Frage gesendet" && clean(f.frage) === clean(frage)) return f;
     const neu = { ...f, frage: clean(frage), frageTs: new Date().toISOString(),
       status: "Frage gesendet" };
     await sSet(LOHN_KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
