@@ -21,7 +21,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
-import { leseBaum, portee, schirmWurzeln, pruefeTabelle, resigner, TABELLE_DATEI } from "../../../scripts/v10/lauf4/leser-anker.mjs";
+import { leseBaum, portee, schirmWurzeln, pruefeTabelle, resigner, schirmLage, TABELLE_DATEI } from "../../../scripts/v10/lauf4/leser-anker.mjs";
 
 const B = leseBaum();
 
@@ -229,43 +229,44 @@ describe("LAUF 4 · le retrait par citation, et la sortie d'un « sans écran »
   const signe = JSON.parse(readFileSync(join(RACINE, "docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-KONTROLLE.json"), "utf8"));
   const seul = (nom, d) => pruefeTabelle({ [nom]: d }, KONTROLLE, true);
 
-  // PAS `objekt` POUR ⑫ ET ⑬ (trouvé par A2, confirmé par K4, 15.10) :
-  //  son compte « sans / réel » se resserre à CHAQUE retrait de K4 — 235/30
-  //  hier, 7/30 à la fusion de `l4c-k4` `e492fe492`, et `parOrt` tombera à 0
-  //  dès que ses 7 derniers « sans, par le `ort` » seront retirés à leur tour.
-  //  UN BANC DONT LE CHIFFRE DÉPEND DE LA PRÉSENCE D'UNE BRANCHE DANS LE TRAIN
-  //  N'EST PAS UN BANC, C'EST UN PIÈGE (règle de la maison, 15.10) : la même
-  //  méthode que K9 pour son ④ et moi pour mon ⑯ — garder l'INVARIANT, pas un
-  //  littéral épinglé sur un état qui bouge. `verwaltung-stamm-mitarbeiter-
-  //  entfernen` n'est pas ce risque : sa DÉCISION RÉELLE est `resolu` (son
-  //  anchor vrai est `stammdaten.mitarbeiter`, pas son nom de lecteur), donc
-  //  JAMAIS candidate au retrait de K4, qui ne retire que les noms que MA
-  //  table dit `ohne-schirm`. Vérifié à la source dans LES DEUX ÉTATS (ma
-  //  branche seule, et fusionnée avec `l4c-k4` `e492fe492`) : 23 citations,
-  //  7 par le `ort` (« Stammdaten », aucun bouton), 16 sur écran réel,
-  //  identiques des deux côtés.
+  // ⑫ ET ⑬ SONT DES INVARIANTS, PAS UN CAS RÉEL (A2, 15.10, sur l'exemple de
+  //  K9 pour son ④). `objekt` les portait depuis le 14.10, mais son compte
+  //  « sans / réel » se resserre à CHAQUE retrait de K4 — 235/30 hier, 7/30 à
+  //  la fusion de `l4c-k4` `e492fe492`, et bientôt 0/30. UN BANC DONT LE
+  //  CHIFFRE DÉPEND DE LA PRÉSENCE D'UNE BRANCHE DANS LE TRAIN N'EST PAS UN
+  //  BANC, C'EST UN PIÈGE (règle de la maison, 15.10). `schirmLage` ne lit
+  //  QUE son argument — jamais le Drehbuch réel, jamais une décision signée —
+  //  donc l'essai peut vérifier l'INVARIANT sur des écrans FABRIQUÉS, et
+  //  rester vert quoi que fasse un autre lot, pour toujours.
   it("⑫ une citation dont le `ort` dit qu'il n'y a pas d'écran est comptée SANS, même sous un `schirm` propre", () => {
-    const r = seul("verwaltung-stamm-mitarbeiter-entfernen", { proposition: "ohne-schirm", motif: "x".repeat(90) });
-    // Forcer « sans écran » sur un nom dont la vraie décision est `resolu`
-    //  déclenche À CÔTÉ la faute attendue (ses citations réelles dominent) :
-    //  hors sujet pour ce test, qui ne porte que sur la lecture du `ort`, et
-    //  assumé en toutes lettres plutôt que laissé en silence.
-    expect(r.fehler, "une seule faute, et c'est celle qu'on attend").toHaveLength(1);
-    expect(r.fehler[0]).toContain("tombent sur un écran réel");
-    const z = r.zeilen.find((z) => z.nom === "verwaltung-stamm-mitarbeiter-entfernen");
-    expect(z, "n'est plus au tas de kontrolle").toBeTruthy();
-    const parOrt = z.preuveVerifiee.filter((p) => /ort/.test(p.par));
-    expect(parOrt.length, "aucune citation reconnue par son `ort` : l'instrument relit le seul `schirm`").toBeGreaterThan(0);
-    // L'écran concerné se RÉSOUT (Stammdaten) : sans la lecture du `ort`, ces
-    // citations seraient comptées « sur écran réel ».
-    for (const p of parOrt) expect(z.ecrans.find((e) => e.schirm === p.schirm).fichiers.length).toBeGreaterThan(0);
+    const x = { ecrans: [{ schirm: "Un Écran Propre", n: 10, ohneOrt: 4, fichiers: ["src/Quelconque.jsx"] }] };
+    const lage = schirmLage(x);
+    expect(lage.sans, "les 4 « sans, par le ort » doivent compter, pas disparaître dans le réel").toBe(4);
+    expect(lage.reel).toBe(6);
+    const parOrt = lage.preuves.filter((p) => /ort/.test(p.par));
+    expect(parOrt, "aucune citation reconnue par son `ort` : l'instrument relit le seul `schirm`").toHaveLength(1);
+    expect(parOrt[0]).toMatchObject({ schirm: "Un Écran Propre", n: 4 });
   });
 
   it("⑬ rien ne se perd entre « sans écran » et « sur écran réel »", () => {
-    const r = seul("verwaltung-stamm-mitarbeiter-entfernen", { proposition: "ohne-schirm", motif: "x".repeat(90) });
-    const z = r.zeilen.find((z) => z.nom === "verwaltung-stamm-mitarbeiter-entfernen");
-    expect(z.sansEcran + z.surEcranReel).toBe(z.n);
-    expect(z.surEcranReel, "les citations sur écran réel ont disparu").toBeGreaterThan(0);
+    const x = { ecrans: [
+      { schirm: "Écran sans racine", n: 5, fichiers: [] },
+      { schirm: "Écran (aucun bouton ne l’appelle)", n: 3, fichiers: ["src/X.jsx"] },
+      { schirm: "Écran mixte", n: 8, ohneOrt: 2, fichiers: ["src/Y.jsx"] },
+    ] };
+    const lage = schirmLage(x);
+    expect(lage.sans + lage.reel).toBe(5 + 3 + 8);
+    expect(lage.reel, "les citations sur écran réel ont disparu").toBeGreaterThan(0);
+  });
+
+  it("⑬bis sur la vraie table `kontrolle` : `sansEcran + surEcranReel` égale toujours `n`, pour CHAQUE nom du tas", () => {
+    // La forme que ⑬ garde, mesurée sur le réel au lieu d'un nom choisi : elle
+    //  tient quels que soient les noms encore au tas, donc elle ne dépend
+    //  jamais d'un retrait de K4 pour rester vraie.
+    const signe = JSON.parse(readFileSync(join(RACINE, "docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-KONTROLLE.json"), "utf8"));
+    const r = pruefeTabelle(signe.decisions, KONTROLLE, true);
+    expect(r.zeilen.length).toBeGreaterThan(0);
+    for (const z of r.zeilen) expect(z.sansEcran + z.surEcranReel, z.nom).toBe(z.n);
   });
 
   it("⑭ un « sans écran » qui quitte le tas SANS marque de retrait rougit, et dit quoi écrire", () => {
