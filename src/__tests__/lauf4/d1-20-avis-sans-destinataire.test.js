@@ -280,10 +280,28 @@ describe("D1 · aucun avis ne part sans destinataire (le 26.11 réel)", () => {
     //  sans la première, un zéro pourrait venir d'un chemin jamais pris ;
     //  sans la seconde, le refus pourrait mordre et laisser quand même passer
     //  des non-avis par un autre chemin.
-    expect(refus.length,
-      "le refus n'a pas mordu une seule fois : la clause passerait à vide")
+    // ━━━ 15.10.2026 (SOIR) · ET L'ANTI-CREUX LUI-MÊME ÉTAIT MAL VISÉ ━━━
+    //  Ma garde du matin exigeait que LE REFUS MORDE :
+    //      expect(refus.length, "…la clause passerait à vide").toBeGreaterThan(0);
+    //  Le socle `8a7c0a57e` (train 98, fusion de `l4c-k2`) a REMPLI le monde
+    //  du banc : les avis portent maintenant leurs destinataires, et il n'y a
+    //  plus rien à refuser. `refus.length` tombe à 0 — et ma garde a rougi en
+    //  disant « la clause passerait à vide », alors que la clause est VRAIE :
+    //  aucun cri ne subsiste. Elle a nommé la mauvaise cause.
+    //
+    //  > UNE GARDE ANTI-CREUX QUI EXIGE QU'UN REFUS MORDE DEVIENT FAUSSE LE
+    //  > JOUR OÙ LE MONDE N'A PLUS RIEN À REFUSER : CE QU'IL FAUT EXIGER,
+    //  > C'EST QUE LE CHEMIN SOIT PRIS, PAS QU'IL CASSE.
+    //
+    //  La garde juste est celle que la clause ③ emploie déjà : la porte a
+    //  RÉELLEMENT été appelée pendant le jour joué. Elle ne se périme pas,
+    //  parce qu'elle ne suppose rien de l'état du monde.
+    expect(appels.sende + appels.sendeAlle,
+      "aucun appel à la porte : un zéro né d'un chemin jamais pris n'est pas un zéro")
       .toBeGreaterThan(0);
-    // Et chaque refus nomme ce qui cloche : un refus sans motif ne vaut rien.
+    // Et chaque refus, S'IL Y EN A, nomme ce qui cloche : un refus sans motif
+    // ne vaut rien. Zéro refus est désormais un état légitime du monde, et
+    // cette boucle le traverse sans rien affirmer.
     for (const m of refus) expect(m).toMatch(/ohne Empfänger|keine Meldung/);
     expect(cris.length, "des cris subsistent alors que la porte refuse").toBe(0);
     expect([...parSite].map(([s, c]) => `${c}x ${s}`)).toEqual([]);

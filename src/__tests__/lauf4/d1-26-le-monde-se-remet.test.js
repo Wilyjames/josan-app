@@ -66,8 +66,18 @@ describe("D1 · le monde du banc se remet", () => {
     // Le relevé est la preuve : il doit être vrai, pas seulement non vide.
     expect(table[0], "le premier jour ne porte aucun non-avis").toMatchObject({ nonAvis: 0 });
     expect(porteurs.length, "les jours qui portent un non-avis").toBe(INSTANTANES.length - 1);
-    expect(table.reduce((s, t) => s + t.nonAvis, 0), "non-avis en tout").toBe(217);
-    expect(Math.max(...table.map((t) => t.nonAvis)), "le pire jour").toBe(9);
+    // ━━━ 15.10.2026 · LE RELEVÉ A CHANGÉ, ET CE N'EST PAS L'APP ━━━
+    //  217 sur l'arbre d'avant le train 98. Sur le socle `8a7c0a57e`, qui a
+    //  fondu `l4c-k2` : 117. CENT non-avis ont disparu parce que K2 a REMPLI
+    //  le monde du banc — ce n'est pas l'app qui a guéri, c'est la mesure qui
+    //  a cessé d'être aveugle (COORD, mot pour mot).
+    //
+    //  > UN RELEVÉ DE POPULATION N'EST PAS UNE PROPRIÉTÉ DU PROGRAMME : IL EST
+    //  > DATÉ PAR L'ARBRE OÙ IL EST PRIS, ET IL SE REPREND, IL NE SE DÉFEND PAS.
+    expect(table.reduce((s, t) => s + t.nonAvis, 0), "non-avis en tout").toBe(117);
+    //  Et le pire jour avec : 9 avant le train 98, 5 sur le socle `8a7c0a57e`.
+    //  Les deux chiffres du même relevé bougent ensemble, par la même cause.
+    expect(Math.max(...table.map((t) => t.nonAvis)), "le pire jour").toBe(5);
   });
 
   it("③ CHAQUE INSTANTANÉ SE REMET — aucune remise ne lève", async () => {

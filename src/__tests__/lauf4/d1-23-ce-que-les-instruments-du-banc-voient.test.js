@@ -119,22 +119,57 @@ describe("D1 · ce que les instruments du banc voient des quatre portes de statu
     //   DEUX PORTES ADJACENTES PEUVENT ÊTRE VISIBLES PAR DES INSTRUMENTS
     //   DIFFÉRENTS. « QUI ÉCRIT L'UNE ÉCRIT L'AUTRE » EST VRAI DE LA PLUME ET
     //   FAUX DE LA FICHE.
+    // ━━━ 15.10.2026 (SOIR) · DEUX CASES DE CETTE TABLE ONT CHANGÉ ━━━
+    //  `neueMeldungen` valait 0 pour la PREMIÈRE paire. K2 a réparé son
+    //  instrument le 15.10 (`banc/sandkasten.mjs:338`) : il emploie désormais
+    //  la définition de la maison et voit l'avis réémis. Les deux cases
+    //  passent donc à 1 — et la SECONDE paire reste à 0, légitimement : elle
+    //  écrit le sidecar `state:notifstatus`, pas la cloche. La table dit
+    //  maintenant la même chose avec un instrument qui voit. Détail en ③.
     expect(table).toEqual([
-      { porte: "bestaetigen", footprint: ["<meldungen>"], journal: [], neueMeldungen: 0, notifstatusEcrit: false },
-      { porte: "ablehnen", footprint: ["<meldungen>"], journal: [], neueMeldungen: 0, notifstatusEcrit: false },
+      { porte: "bestaetigen", footprint: ["<meldungen>"], journal: [], neueMeldungen: 1, notifstatusEcrit: false },
+      { porte: "ablehnen", footprint: ["<meldungen>"], journal: [], neueMeldungen: 1, notifstatusEcrit: false },
       { porte: "markUngelesen", footprint: [], journal: ["notification_ungelesen"], neueMeldungen: 0, notifstatusEcrit: true },
       { porte: "quittungZuruecknehmen", footprint: [], journal: ["notification_quittung_zurueckgenommen"], neueMeldungen: 0, notifstatusEcrit: true },
     ]);
   });
 
-  it("③ `neueMeldungen` NE PEUT PAS LES VOIR — le statut change, l'id non", async () => {
+  it("③ `neueMeldungen` LES VOIT MAINTENANT — l'instrument a guéri, et son emprunt a un défaut", async () => {
+    // CE QUE CETTE CLAUSE A MESURÉ, ET QUI ÉTAIT VRAI LE JOUR OÙ ELLE L'A DIT :
+    //     expect(neueMeldungen(vor, nach)).toEqual([]);
+    //  « le statut change, l'id non » — l'instrument du banc ne voyait pas
+    //  passer un avis modifié sous un id déjà présent.
+    //
+    //  LE 15.10.2026, K2 L'A RÉPARÉ (`scripts/v10/lauf4/banc/sandkasten.mjs:338`,
+    //  sur une remarque de D2 relayée par la coordination) : il emploie
+    //  désormais la définition de la maison, `meldungUnveraendert`
+    //  (`src/modules/notifications/repository.js:319`), et marque l'avis
+    //  réémis `wieder: true`. Ma clause rougissait donc sur une GUÉRISON.
+    //
+    //  > UNE CLAUSE QUI ASSERTE L'AVEUGLEMENT D'UN INSTRUMENT MESURE
+    //  > L'INSTRUMENT, PAS LE PROGRAMME : LE JOUR OÙ IL GUÉRIT, ELLE ROUGIT —
+    //  > ET C'EST UNE BONNE NOUVELLE QU'ELLE ANNONCE MAL.
     const vor = await zustandNehmen();
     await notificationsRepository.bestaetigen(WHO, ID);
     const nach = await zustandNehmen();
     // anti-creux : la cloche est bien là des deux côtés, et elle a bougé.
     expect((vor.meldungen || []).some((n) => n.id === ID)).toBe(true);
     expect((nach.meldungen || []).some((n) => n.id === ID)).toBe(true);
-    expect(neueMeldungen(vor, nach)).toEqual([]);
+    const vus = neueMeldungen(vor, nach);
+    expect(vus.map((n) => n.id), "l'instrument voit l'avis changé").toEqual([ID]);
+    expect(vus[0].wieder, "et il dit de quelle façon").toBe(true);
+    // ET VOICI LE DÉFAUT DE L'EMPRUNT, mesuré ici parce que c'est MON geste
+    // qui le révèle : ce qui a changé dans cet avis, c'est que L'HOMME A
+    // ACCUSÉ RÉCEPTION — `bestaetigt_am` est posé. `meldungUnveraendert`
+    // n'ignore que `created_at`, donc la quittance de l'homme compte comme
+    // une RÉÉMISSION. Or une quittance n'est pas une cloche qui sonne : le
+    // relevé qui compte les `wieder` comptera les réponses des hommes.
+    expect(vus[0].bestaetigt_am, "et ce qui a changé est la quittance de l'homme")
+      .toBeTruthy();
+    //  > UNE ÉGALITÉ EMPRUNTÉE À LA MAISON RÉPOND À LA QUESTION DE LA MAISON :
+    //  > SI L'INSTRUMENT POSE UNE AUTRE QUESTION, L'EMPRUNT EST EXACT ET LA
+    //  > RÉPONSE EST FAUSSE.
+    //  Le fichier est à K2 : je le nomme, je n'y écris pas.
   });
 
   it("④ LE JOURNAL : la démo ne trace pas, le KV trace — mesuré des deux côtés", async () => {

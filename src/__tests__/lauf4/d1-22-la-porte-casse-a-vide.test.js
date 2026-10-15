@@ -99,8 +99,22 @@ describe("D1 · D-PORTE-CASSE-A-VIDE : la forme de l'accusation, et les appelant
     expect(appelants("distanzRepository.setzenViele").exacts.map((s) => s.ort).sort())
       .toEqual(["src/modules/einsatzsteuerung/components/GeoLauf.jsx:192",
         "src/modules/einsatzsteuerung/saat.js:297"]);
-    expect(appelants("faelleRepository.antworten").exacts.map((s) => s.ort))
-      .toEqual(["src/legacy/App.jsx:11592"]);
+    // ━━━ 15.10.2026 · POURQUOI LE NUMÉRO DE LIGNE A QUITTÉ CETTE CLAUSE ━━━
+    //  Elle citait `src/legacy/App.jsx:11592`. Le socle `8a7c0a57e` a touché
+    //  `App.jsx` (+51/−22) et l'appelant a glissé à `:11612`. RIEN du fait
+    //  mesuré n'avait changé : un seul appelant exact, dans ce fichier.
+    //
+    //  > UN NUMÉRO DE LIGNE APPARTIENT À UN ARBRE COMME UNE ANCRE À UN BUILD :
+    //  > UNE CLAUSE QUI EN CITE UN MESURE AUSSI L'ARBRE, ET ROUGIT QUAND UN
+    //  > AUTRE LOT RESPIRE AU-DESSUS D'ELLE.
+    //
+    //  Ce qui est une propriété du fait : le FICHIER, et qu'il n'y en ait
+    //  qu'un seul. Le numéro reste IMPRIMÉ dans le message d'échec, pour
+    //  aller voir — cité, jamais exigé.
+    const av = appelants("faelleRepository.antworten").exacts;
+    expect(av.map((s) => s.ort.replace(/:\d+$/, "")),
+      `appelants exacts : ${av.map((s) => s.ort).join(", ") || "aucun"}`)
+      .toEqual(["src/legacy/App.jsx"]);
   });
 
   it("④ `antworten` SANS SON OBJET DOIT REFUSER COMME SA COUCHE LOGIQUE REFUSE, pas lever", async () => {
