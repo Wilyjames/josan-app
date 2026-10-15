@@ -64,13 +64,31 @@ const CENSUS = "docs/AUTOPILOT/VT2609/LAUF-4/outils/D2/recensement-eveil.mjs";
 const { corpsDePorte, corpsDePorteDetaille, declarationsDePorte, objetDuDepot, estFacade } =
   await import(`${RACINE}/${OUTIL}`);
 
-const git = (...a) => execFileSync("git", a, { encoding: "utf8", maxBuffer: 1 << 28, cwd: RACINE });
+// LE POIDS DE CE BANC, MESURÉ PUIS RÉDUIT. Le rapporteur par défaut n'imprime
+// aucune durée par fichier quand tout passe ; avec `--reporter=json` on l'a :
+// ce banc coûtait 47,5 s pour 22 clauses, dont 31 s en TROIS exécutions du
+// recensement avec des arguments IDENTIQUES, et 13,5 s à reparcourir 30
+// fichiers de preuves. Un banc qui mesure trois propriétés d'un même relevé n'a
+// pas besoin de le relever trois fois — c'est ce qu'un lecteur humain fait avec
+// un seul rapport. On garde donc les trois clauses et leurs assertions, et on
+// partage l'exécution.
+const memoGit = new Map();
+const git = (...a) => {
+  const k = JSON.stringify(a);
+  if (!memoGit.has(k)) memoGit.set(k, execFileSync("git", a, { encoding: "utf8", maxBuffer: 1 << 28, cwd: RACINE }));
+  return memoGit.get(k);
+};
 const norm = (s) => String(s == null ? "" : s).replace(/\r\n/g, "\n");
 const emp = (s) => createHash("sha256").update(norm(s)).digest("hex").slice(0, 12);
 const jouer = (script, ...args) => {
   try { return { code: 0, out: execFileSync("node", [script, ...args], { encoding: "utf8", cwd: RACINE }) }; }
   catch (e) { return { code: e.status == null ? -1 : e.status, out: String(e.stdout || "") + String(e.stderr || "") }; }
 };
+/** LE RECENSEMENT, JOUÉ UNE SEULE FOIS pour les trois clauses qui en lisent des
+ *  propriétés différentes. Arguments identiques, sortie déterministe : trois
+ *  exécutions ne prouvaient rien de plus que la première, elles coûtaient 20 s. */
+let _rec = null;
+const recensement = () => (_rec ??= jouer(CENSUS, "--vieux", "3fe5969a0", "--neuf", NEUF));
 
 // LES DEUX ÉTATS DE LA PREUVE DE M4, nommés — pas « les deux derniers ».
 const VIEUX = "b78be1761", NEUF = "225584301";
@@ -283,7 +301,7 @@ describe("⑤ la façade : un corps immobile PAR CONSTRUCTION ne prouve rien", (
   });
 
   it("le recensement range les façades à part, et NON dans « non résolu »", () => {
-    const r = jouer(CENSUS, "--vieux", "3fe5969a0", "--neuf", NEUF);
+    const r = recensement();
     expect(r.code).toBe(0);
     expect(r.out, "les deux relevés sont nommés en tête").toMatch(/VIEUX\s+3fe5969a0/);
     expect(r.out, "la façade a sa case").toMatch(/FACADE\s+155/);
@@ -296,7 +314,7 @@ describe("⑥ et ce que la correction a VRAIMENT déplacé, chiffre par chiffre"
   it("les 503 INDÉTERMINÉ d'avant se répartissent EXACTEMENT, sans reste", () => {
     // AVANT : 644 = 135 ÉVEIL + 0 PORTE BOUGÉE + 503 INDÉTERMINÉ + 6 NON RÉSOLU
     // APRÈS : 644 = 135 ÉVEIL + 326 PORTE BOUGÉE + 22 INDÉTERMINÉ + 155 FAÇADE + 6
-    const r = jouer(CENSUS, "--vieux", "3fe5969a0", "--neuf", NEUF);
+    const r = recensement();
     const n = (c) => Number(new RegExp(`${c}\\s+(\\d+)`).exec(r.out)[1]);
     expect(n("BASCULES examinées :")).toBe(644);
     expect(n("EVEIL"), "l'ÉVEIL n'a pas bougé d'une unité").toBe(135);
@@ -369,7 +387,7 @@ describe("⑥ et ce que la correction a VRAIMENT déplacé, chiffre par chiffre"
   });
 
   it("l'ÉVEIL reste la minorité qu'il était : c'est la conclusion qui SURVIT", () => {
-    const r = jouer(CENSUS, "--vieux", "3fe5969a0", "--neuf", NEUF);
+    const r = recensement();
     expect(r.out, "21,0 %, inchangé par les cinq corrections").toMatch(/EVEIL\s+135\s+21\.0%/);
     expect(r.out, "et la phrase qui porte la règle tient toujours")
       .toContain("« éveil » aurait été prononcé sur 644 bascules au lieu de 135");
