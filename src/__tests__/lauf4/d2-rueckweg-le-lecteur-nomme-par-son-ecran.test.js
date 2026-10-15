@@ -28,8 +28,9 @@
 //  LA CAUSE, DONC : POURQUOI « SANS LECTEUR » ? Le geste en déclare un —
 //  `{ profil: "lnb", schirm: "Leistungsnachweise", anker: "objekt" }`. Mais
 //  le contrôle le retient par `LESER[l.schirm]`, et la table `LESER` du banc
-//  est indexée par la CLEF de l'écran (`ln`, `ln-postfach`, `buero`,
-//  `lohn-monat`…), pas par son nom affiché. `LESER["Leistungsnachweise"]` est
+//  est indexée par la CLEF de l'écran (`plan`, `bestaetigung`, `wochenplan`,
+//  `durchfuehrung`, `buero`, `vorschuss`, `lohn-monat` — SEPT, mesurées
+//  ci-dessous), pas par son nom affiché. `LESER["Leistungsnachweise"]` est
 //  donc `undefined`, le lecteur est écarté, et le contrôle retombe sur la
 //  règle stricte — où la trace voulue devient un écart.
 //
@@ -122,11 +123,68 @@ describe("② la règle du contrôle RÜCKWEG, lue chez lui", () => {
 // ------------------------------------------------------------
 //  ③ LA TABLE DES LECTEURS EST INDEXÉE PAR LA CLEF, PAS PAR L'ÉCRAN
 // ------------------------------------------------------------
-describe("③ « Leistungsnachweise » n'est pas une clef de lecteur ; `ln` l'est", () => {
-  it("la table porte `ln`, et pas le libellé de l'écran", () => {
-    const table = LESER_SRC.slice(LESER_SRC.indexOf("export const LESER = {"));
-    expect(table, "la clef courte existe").toMatch(/\n {2}async ln\(/);
-    expect(table, "le libellé, non").not.toMatch(/\n {2}(async )?"?Leistungsnachweise"?[(:]/);
+// ============================================================
+//  CE QUE CETTE SECTION A DÛ CORRIGER, ET MA CLAUSE ÉTAIT VERTE EN LE DISANT
+//  FAUX — troisième fois de la campagne, et la plus nette.
+//
+//  J'écrivais : « « Leistungsnachweise » n'est pas une clef de lecteur ; `ln`
+//  l'est », et ma clause le « prouvait » :
+//      const table = LESER_SRC.slice(LESER_SRC.indexOf("export const LESER = {"));
+//      expect(table).toMatch(/\n {2}async ln\(/);
+//  LA TRANCHE N'AVAIT PAS DE BORNE HAUTE. Elle allait de la ligne 179 à la FIN
+//  DU FICHIER (1 428), soit 1 183 lignes APRÈS la fin de l'objet. Mesuré :
+//      LESER             lignes 179 → 245   (66 lignes)
+//      « async ln( »     ligne 861          ->  DANS LESER ? NON
+//  Mon `ln` était à 616 lignes de la table, dans un AUTRE objet. **Il n'existe
+//  AUCUN lecteur `ln` dans `LESER`.** La coordination l'a mesuré, et sa
+//  correction est juste.
+//
+//  ET LE VERDICT EN SORT PLUS FORT, PAS PLUS FAIBLE. La cause que j'avais
+//  nommée — « le geste cite le TITRE, la table indexe par la CLEF » — était
+//  INCOMPLÈTE : même avec une résolution titre→clef parfaite, cette lecture
+//  serait écartée, **parce que le lecteur n'existe pas du tout**. La fausse
+//  accusation reste une fausse accusation, et le fond est plus gros que mon
+//  exemple : 12 218 lectures écartées EN SILENCE sur 236 noms.
+//
+//  > UNE TRANCHE SANS BORNE HAUTE N'EST PAS UNE TRANCHE : c'est le fichier.
+//  > C'est la forme littérale de ce que j'ai corrigé trois fois ailleurs — la
+//  > première déclaration prise pour la bonne, la porte homonyme, le témoin
+//  > rattrapé par ailleurs. **Un scan non borné trouve sa preuve dehors.**
+// ============================================================
+describe("③ ni le libellé NI `ln` ne sont des clefs de lecteur — la table en a SEPT", () => {
+  /** L'OBJET, BORNÉ PAR SES ACCOLADES. Plus de `slice` jusqu'à la fin. */
+  const tableLESER = () => {
+    const i = LESER_SRC.indexOf("export const LESER = {");
+    const j = LESER_SRC.indexOf("{", i);
+    let d = 0;
+    for (let k = j; k < LESER_SRC.length; k++) {
+      if (LESER_SRC[k] === "{") d++;
+      else if (LESER_SRC[k] === "}") { d--; if (d === 0) return LESER_SRC.slice(i, k + 1); }
+    }
+    throw new Error("objet LESER non borné");
+  };
+
+  it("la tranche est BORNÉE : l'objet, pas le fichier", () => {
+    const t = tableLESER();
+    const lignesObjet = t.split("\n").length;
+    const lignesFichier = LESER_SRC.split("\n").length;
+    expect(lignesObjet, "l'objet fait quelques dizaines de lignes").toBeLessThan(120);
+    expect(lignesFichier, "le fichier en fait plus de mille").toBeGreaterThan(1000);
+    // et la borne CHANGE le verdict : c'est elle qui a rendu ma clause honnête
+    expect(LESER_SRC.slice(LESER_SRC.indexOf("export const LESER = {")),
+      "sans borne, `async ln(` se trouve — dehors").toMatch(/\n {2}async ln\(/);
+    expect(t, "avec la borne, il ne s'y trouve PAS").not.toMatch(/\n {2}async ln\(/);
+  });
+
+  it("les clefs réelles sont ces sept-là, et ni `ln` ni le libellé n'y sont", () => {
+    const t = tableLESER();
+    const clefs = [...t.matchAll(/\n {2}(?:async\s+)?"?([\w-]+)"?\s*\(/g)].map((m) => m[1]).sort();
+    expect(clefs).toEqual(["bestaetigung", "buero", "durchfuehrung", "lohn-monat",
+      "plan", "vorschuss", "wochenplan"]);
+    expect(clefs, "pas de lecteur `ln` DU TOUT").not.toContain("ln");
+    expect(clefs, "pas de lecteur `ln-postfach` non plus").not.toContain("ln-postfach");
+    expect(t, "et le libellé de l'écran encore moins")
+      .not.toMatch(/\n {2}(async )?"?Leistungsnachweise"?[(:]/);
   });
 });
 
@@ -134,7 +192,14 @@ describe("③ « Leistungsnachweise » n'est pas une clef de lecteur ; `ln` l'es
 //  ④ LA MESURE QUI TRANCHE, SUR LES 28 JOURS DE PREUVES
 // ------------------------------------------------------------
 describe("④ un nom, une colonne de verdicts", () => {
-  it("les lecteurs nommés `ln` passent ; le seul nommé « Leistungsnachweise » est l'unique FAIL", () => {
+  // CORRIGÉ LE 15.10 AVEC LA SECTION ③ : je titrais « les lecteurs nommés `ln`
+  // passent », et un commentaire plus bas les appelait « CORRECTEMENT nommés ».
+  // C'est faux : `ln` n'est pas davantage une clef de `LESER` que
+  // « Leistungsnachweise ». Ces lectures sont écartées AUSSI — leur PASS ne
+  // vient donc pas d'un lecteur retenu, il vient de ce que le footprint strict
+  // du magasin est propre pour ces gestes. La MESURE de cette clause était
+  // juste ; son EXPLICATION attribuait le PASS à une cause qui n'existe pas.
+  it("le seul FAIL mal nommé est le mien — et `ln` n'est pas mieux nommé, il est sans suite", () => {
     const parNom = {};
     for (const f of readdirSync(PREUVES).filter((x) => /^BEWEIS-BANC-.*\.jsonl$/.test(x))) {
       for (const ligne of readFileSync(new URL(f, PREUVES), "utf8").split("\n")) {
@@ -157,9 +222,11 @@ describe("④ un nom, une colonne de verdicts", () => {
     // QUE DE LE RATTRAPER. Cette clause affirmait « et c'est le SEUL FAIL du
     // contrôle RÜCKWEG sur les 28 jours ». C'ÉTAIT VRAI quand elle a été
     // écrite ; les preuves ont grandi depuis, et ce n'est plus vrai. Trois
-    // FAIL de plus sont arrivés, et leurs lecteurs sont CORRECTEMENT nommés
+    // FAIL de plus sont arrivés, et leurs lecteurs portent d'AUTRES noms
     // (`ln`, `ma:heute`) : ma cause ne les explique donc PAS. Les rattraper
     // en relevant un chiffre attendu aurait caché une famille neuve.
+    // (Et `ln` n'est pas une clef de LESER non plus — voir ③. Ces noms ne sont
+    //  pas « corrects », ils sont seulement sans conséquence ici.)
     const echecs = [];
     for (const f of readdirSync(PREUVES).filter((x) => /^BEWEIS-BANC-.*\.jsonl$/.test(x))) {
       for (const ligne of readFileSync(new URL(f, PREUVES), "utf8").split("\n")) {
@@ -173,8 +240,38 @@ describe("④ un nom, une colonne de verdicts", () => {
     // Un seul FAIL porte un lecteur mal nommé, et c'est le mien.
     expect(echecs.filter((e) => !/^(ln|ma:|dispo:)/.test(e.lecteur)),
       "le mal-nommé est unique").toEqual([{ tor: "lnAnfrageRepository.anfordern", lecteur: "Leistungsnachweise" }]);
-    // Les autres sont TOUS sur `dokumentAblage.*` — hors du domaine de D2
-    // (Lohn, Finanzen, Büro, LN, i18n) — et leur lecteur est bien nommé.
+    // ET LE MÉCANISME, MESURÉ PLUTÔT QUE RACONTÉ — ET MA PREMIÈRE VERSION DE
+    // CETTE CLAUSE A ÉTÉ ROUGE, ce qui est exactement ce qu'on lui demande.
+    // J'avais écrit « AUCUN des noms vus n'est une clef de LESER » : faux,
+    // `plan` et `durchfuehrung` en sont, et ils apparaissent dans les preuves.
+    // La forme juste est donc plus fine, et c'est elle qui tue ma cause
+    // d'origine : les noms vus se PARTAGENT en deux, ceux qui sont des clefs
+    // (retenus) et ceux qui n'en sont pas (écartés) — et `ln` tombe du MÊME
+    // côté que mon « Leistungsnachweise ». Ce n'est donc pas « bien nommé
+    // contre mal nommé », c'est « clef contre pas clef », et mon exemple
+    // n'était pas le bon témoin.
+    const i = LESER_SRC.indexOf("export const LESER = {");
+    const j = LESER_SRC.indexOf("{", i);
+    let d = 0, fin = -1;
+    for (let k = j; k < LESER_SRC.length; k++) {
+      if (LESER_SRC[k] === "{") d++;
+      else if (LESER_SRC[k] === "}") { d--; if (d === 0) { fin = k; break; } }
+    }
+    const clefs = new Set([...LESER_SRC.slice(i, fin + 1)
+      .matchAll(/\n {2}(?:async\s+)?"?([\w-]+)"?\s*\(/g)].map((m) => m[1]));
+    const nomsVus = [...new Set(Object.keys(parNom))];
+    const retenus = nomsVus.filter((n) => clefs.has(n)).sort();
+    const ecartes = nomsVus.filter((n) => !clefs.has(n)).sort();
+    expect(retenus, "certains noms vus SONT des clefs : ceux-là sont retenus").toEqual(
+      ["durchfuehrung", "plan"]);
+    expect(ecartes, "les autres sont écartés en silence — et `ln` est parmi eux")
+      .toContain("ln");
+    expect(ecartes, "mon « Leistungsnachweise » aussi, du même côté")
+      .toContain("Leistungsnachweise");
+    expect(ecartes.length, "les écartés sont la majorité des noms").toBeGreaterThan(retenus.length);
+
+    // Les autres FAIL sont TOUS sur `dokumentAblage.*` — hors du domaine de D2
+    // (Lohn, Finanzen, Büro, LN, i18n).
     const autres = echecs.filter((e) => e.lecteur !== "Leistungsnachweise");
     expect(autres.length, "une famille neuve, et elle n'est pas à moi").toBeGreaterThan(0);
     for (const e of autres) {
