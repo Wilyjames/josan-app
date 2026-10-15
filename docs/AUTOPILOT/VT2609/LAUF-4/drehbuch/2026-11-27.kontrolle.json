@@ -8852,7 +8852,7 @@
    "tor": "entscheidungRepository.statusSetzen",
    "torOrt": "src/modules/statistik/entscheidungen.js:110",
    "eingabe": {
-    "id": "{id de la proposition posée par vorschlagen}",
+    "id": "{id de la proposition VT2609-B04 Saarbrücken « Kraftstoff B04 liegt über dem Plan », posée par vorschlagen}",
     "status": "In Prüfung",
     "akteur": "Marco Lenz",
     "notiz": null
@@ -8920,7 +8920,7 @@
    "tor": "entscheidungRepository.statusSetzen",
    "torOrt": "src/modules/statistik/entscheidungen.js:110",
    "eingabe": {
-    "id": "{id de la proposition posée par vorschlagen}",
+    "id": "{id de la proposition VT2609-B04 Saarbrücken « Kraftstoff B04 liegt über dem Plan », posée par vorschlagen}",
     "status": "In Prüfung",
     "akteur": "Marco Lenz",
     "notiz": "LAUF 4, essai : Vorschlag wird geprüft",
@@ -9065,7 +9065,7 @@
    "tor": "entscheidungRepository.statusSetzen",
    "torOrt": "src/modules/statistik/entscheidungen.js:110",
    "eingabe": {
-    "id": "{id de la proposition posée par vorschlagen}",
+    "id": "{id de la proposition VT2609-B04 Saarbrücken « Kraftstoff B04 liegt über dem Plan », posée par vorschlagen}",
     "status": "In Prüfung",
     "akteur": "Jonas Reuter",
     "notiz": "LAUF 4, essai : Vorschlag wird geprüft",
@@ -9154,7 +9154,7 @@
    "tor": "entscheidungRepository.statusSetzen",
    "torOrt": "src/modules/statistik/entscheidungen.js:110",
    "eingabe": {
-    "id": "{id de la proposition posée par vorschlagen}",
+    "id": "{id de la proposition VT2609-B04 Saarbrücken « Kraftstoff B04 liegt über dem Plan », posée par vorschlagen}",
     "status": "Entschieden",
     "akteur": "Bettina Rau",
     "notiz": "LAUF 4, essai : second onglet",
@@ -9250,7 +9250,7 @@
    "tor": "entscheidungRepository.wirkungErfassen",
    "torOrt": "src/modules/statistik/entscheidungen.js:196",
    "eingabe": {
-    "id": "{id de la proposition posée par vorschlagen}",
+    "id": "{id de la proposition VT2609-B04 Saarbrücken « Kraftstoff B04 liegt über dem Plan », posée par vorschlagen}",
     "erreicht": 350,
     "akteur": "Marco Lenz",
     "notiz": null,
@@ -9403,7 +9403,7 @@
    "tor": "entscheidungRepository.wirkungErfassen",
    "torOrt": "src/modules/statistik/entscheidungen.js:196",
    "eingabe": {
-    "id": "{id de la proposition posée par vorschlagen}",
+    "id": "{id de la proposition VT2609-B04 Saarbrücken « Kraftstoff B04 liegt über dem Plan », posée par vorschlagen}",
     "erreicht": 350,
     "akteur": "Jonas Reuter",
     "notiz": null,
@@ -13528,7 +13528,7 @@
    "tor": "entscheidungRepository.statusSetzen",
    "torOrt": "src/modules/statistik/entscheidungen.js:110",
    "eingabe": {
-    "id": "{id de la proposition posée par vorschlagen}",
+    "id": "{id de la proposition VT2609-B04 Saarbrücken « Kraftstoff B04 liegt über dem Plan », posée par vorschlagen}",
     "status": "In Prüfung",
     "akteur": "Bettina Rau",
     "notiz": "LAUF 4, essai : Vorschlag wird geprüft",
@@ -13614,7 +13614,7 @@
    "tor": "entscheidungRepository.wirkungErfassen",
    "torOrt": "src/modules/statistik/entscheidungen.js:196",
    "eingabe": {
-    "id": "{id de la proposition posée par vorschlagen}",
+    "id": "{id de la proposition VT2609-B04 Saarbrücken « Kraftstoff B04 liegt über dem Plan », posée par vorschlagen}",
     "erreicht": 350,
     "akteur": "Bettina Rau",
     "notiz": null,
@@ -22339,7 +22339,7 @@
    "tor": "entscheidungRepository.statusSetzen",
    "torOrt": "src/modules/statistik/entscheidungen.js:110",
    "eingabe": {
-    "id": "{id de la proposition posée par vorschlagen}",
+    "id": "{id de la proposition VT2609-B04 Saarbrücken « Kraftstoff B04 liegt über dem Plan », posée par vorschlagen}",
     "status": "Vorgeschlagen",
     "akteur": "Marco Lenz",
     "notiz": "LAUF 4, essai R2 : ancien statut reposé"
@@ -22398,7 +22398,7 @@
     "RÜCKWEG": {
      "tor": "entscheidungRepository.statusSetzen",
      "eingabe": {
-      "id": "{id de la proposition posée par vorschlagen}",
+      "id": "{id de la proposition VT2609-B04 Saarbrücken « Kraftstoff B04 liegt über dem Plan », posée par vorschlagen}",
       "status": "Vorgeschlagen",
       "akteur": "Marco Lenz",
       "notiz": "LAUF 4, essai R2 : ancien statut reposé"
@@ -22419,7 +22419,7 @@
    "tor": "entscheidungRepository.wirkungErfassen",
    "torOrt": "src/modules/statistik/entscheidungen.js:196",
    "eingabe": {
-    "id": "{id de la proposition posée par vorschlagen}",
+    "id": "{id de la proposition VT2609-B04 Saarbrücken « Kraftstoff B04 liegt über dem Plan », posée par vorschlagen}",
     "erreicht": 350,
     "akteur": "Marco Lenz",
     "notiz": "LAUF 4, essai R2 : ancienne mesure reposée",
@@ -22476,7 +22476,7 @@
     "RÜCKWEG": {
      "tor": "entscheidungRepository.wirkungErfassen",
      "eingabe": {
-      "id": "{id de la proposition posée par vorschlagen}",
+      "id": "{id de la proposition VT2609-B04 Saarbrücken « Kraftstoff B04 liegt über dem Plan », posée par vorschlagen}",
       "erreicht": 350,
       "akteur": "Marco Lenz",
       "notiz": "LAUF 4, essai R2 : ancienne mesure reposée",

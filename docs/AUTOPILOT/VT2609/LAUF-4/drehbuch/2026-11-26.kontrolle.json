@@ -36638,7 +36638,7 @@
    "tor": "entscheidungRepository.korrigieren",
    "torOrt": "src/modules/statistik/entscheidungen.js:150",
    "eingabe": {
-    "id": "{id de la proposition posée par vorschlagen}",
+    "id": "{id de la proposition VT2609-B04 Saarbrücken « Kraftstoff B04 liegt über dem Plan », posée par vorschlagen}",
     "felder": {
      "massnahme": "Tankbelege je Fahrt prüfen (Tippfehler korrigiert)"
     },
@@ -51332,7 +51332,7 @@
    "tor": "entscheidungRepository.korrigieren",
    "torOrt": "src/modules/statistik/entscheidungen.js:150",
    "eingabe": {
-    "id": "{id de la proposition posée par vorschlagen}",
+    "id": "{id de la proposition VT2609-B04 Saarbrücken « Kraftstoff B04 liegt über dem Plan », posée par vorschlagen}",
     "felder": {
      "massnahme": "Tankbelege je Fahrt prüfen"
     },
@@ -51406,7 +51406,7 @@
    "tor": "entscheidungRepository.korrigieren",
    "torOrt": "src/modules/statistik/entscheidungen.js:150",
    "eingabe": {
-    "id": "{id de la proposition posée par vorschlagen}",
+    "id": "{id de la proposition VT2609-B04 Saarbrücken « Kraftstoff B04 liegt über dem Plan », posée par vorschlagen}",
     "felder": {
      "massnahme": "Tankbelege je Fahrt prüfen (Tippfehler korrigiert)"
     },
@@ -51581,7 +51581,7 @@
    "tor": "entscheidungRepository.korrigieren",
    "torOrt": "src/modules/statistik/entscheidungen.js:150",
    "eingabe": {
-    "id": "{id de la proposition posée par vorschlagen}",
+    "id": "{id de la proposition VT2609-B04 Saarbrücken « Kraftstoff B04 liegt über dem Plan », posée par vorschlagen}",
     "felder": {
      "massnahme": "Tankbelege je Fahrt prüfen (Tippfehler korrigiert)"
     },
@@ -51672,7 +51672,7 @@
    "tor": "entscheidungRepository.korrigieren",
    "torOrt": "src/modules/statistik/entscheidungen.js:150",
    "eingabe": {
-    "id": "{id de la proposition posée par vorschlagen}",
+    "id": "{id de la proposition VT2609-B04 Saarbrücken « Kraftstoff B04 liegt über dem Plan », posée par vorschlagen}",
     "felder": {
      "problem": "Kraftstoff B04 liegt dauerhaft über dem Plan"
     },
