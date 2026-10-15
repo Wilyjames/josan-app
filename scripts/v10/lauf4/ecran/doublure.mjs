@@ -149,6 +149,25 @@ function dokumentBauen(szene, page) {
       }));
     }
     const innen = new Elt("div", { klassen: m.frage ? ["modal", "frage-box"] : ["modal"], kinder: [kopf] });
+    // 15.10.2026 · LA BOÎTE DE QUESTION COMPLÈTE. Elle n'avait que son titre,
+    // donc la doublure savait montrer une question mais pas la laisser
+    // RÉPONDRE — et `bestaetigen` (spielen.mjs) exige le mot demandé et le
+    // bouton principal. Un bac à sable qui ouvre une question sans donner de
+    // quoi y répondre apprend au joueur à la refermer, ce que l'app interdit
+    // (`seite.mjs:842` : son « × » ANNULE la demande).
+    if (m.frage) {
+      if (m.wort) {
+        innen.anfuegen(new Elt("div", { klassen: ["frage-lbl"], kinder: [new Elt("b", { text: m.wort })] }));
+        innen.anfuegen(new Elt("input", { klassen: ["frage-voll"], attrs: { placeholder: m.wort }, value: "" }));
+      }
+      innen.anfuegen(new Elt("div", {
+        klassen: ["m-actions"],
+        kinder: [new Elt("button", {
+          klassen: ["btn-prim"], text: m.knopf || "Ja", disabled: !!m.knopfAus, attrs: m.knopfTitel ? { title: m.knopfTitel } : {},
+          onClick: (sz) => { if (typeof m.antwort === "function") m.antwort(sz); else sz.modal = null; },
+        })],
+      }));
+    }
     body.anfuegen(new Elt("div", { klassen: ["modal-bg"], kinder: [innen] }));
   }
   for (const [name, els] of Object.entries(szene.anker || {})) {
@@ -241,6 +260,14 @@ export class FakePage {
     sandbox.__JOSAN_WELT__ = Object.freeze({ umgebung: "staging", projekt: this.szene.projekt });
     sandbox.location = { get pathname() { return page.pfad; }, get search() { return ""; }, get href() { return page.url(); } };
     sandbox.history = { pushState: (_s, _t, url) => { page.pfad = String(url).split("?")[0]; }, replaceState: (_s, _t, url) => { page.pfad = String(url).split("?")[0]; } };
+    // 15.10.2026 · WEBCRYPTO DANS LE BAC À SABLE. Le joueur pose un témoin
+    // `crypto.subtle` à l'arrivée (méthode de D1 : « une garde désarmée passe
+    // aussi bien qu'une garde qui tient »), et la doublure répondait NON — elle
+    // prétendait donc être un navigateur sans WebCrypto, ce qu'aucun navigateur
+    // du jeu n'est. Un bac à sable qui mentirait ainsi apprendrait au joueur à
+    // se méfier d'un monde sain. Elle porte donc le même objet que Chrome, et
+    // c'est le `crypto` de Node qui le lui prête.
+    sandbox.crypto = globalThis.crypto;
     this.vmCtx = vm.createContext(sandbox);
     vm.runInContext("var window = this; var self = this;", this.vmCtx);
     // Les écouteurs posés sur window par l'app : la doublure retient le pointerdown (la présence).

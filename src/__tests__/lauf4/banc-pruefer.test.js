@@ -337,3 +337,145 @@ describe("LAUF 4 · le joueur devant l'injouable", () => {
     expect(z.motif).toMatch(/n'existe pas au plan|aucune Schicht/);
   });
 });
+
+// ------------------------------------------------------------
+//  LE RELEVÉ EST TROP PAUVRE POUR REJUGER CE QU'IL A MESURÉ
+//  (15.10.2026, après le rejeu des 28 jours — correctif ②)
+// ------------------------------------------------------------
+//  Deux pertes, une seule cause, trouvées par deux lots qui ne se parlaient
+//  pas : M4 cherchait à distinguer « la porte a REFUSÉ » de « la porte a
+//  SAUTÉ » et n'a trouvé dans `ergebnis` ni le retour ni `anzahl` ni
+//  `uebersprungen` ; K12 cherchait la forme de l'appel et n'a trouvé dans
+//  `gespielt.eingabe` qu'une EMPREINTE — « bb53ad5b8dac ».
+//
+//  Conséquence : aucune de ces deux questions ne peut se rejuger sur preuve.
+//  Il faut rejouer. Le faux vert de `zurueckziehenAlle` — « ok » avec
+//  { entfernt: 0 }, c'est-à-dire rien retiré — est invisible dans le relevé
+//  qui l'a pourtant produit.
+//
+//  L'empreinte a une raison (dire si une preuve est périmée) et elle RESTE :
+//  on AJOUTE le brut à côté, borné, on ne remplace rien.
+//
+//  Et le brut, pas un drapeau « sauté » : un drapeau demande à l'instrument
+//  de JUGER au moment où il mesure, et c'est ce que cette nuit a payé trois
+//  fois. Le retour brut ne juge rien et se relit dans six mois.
+// ------------------------------------------------------------
+describe("LAUF 4 · le relevé doit pouvoir se relire", () => {
+  it("① la preuve garde CE QUE LA PORTE A RENDU, et pas seulement « ok »", async () => {
+    const z = await spiel(geste({ nom: "rueck", tor: "essaiRepository.schreiben", kontrollen: ["GOOD ACTOR"] }));
+    expect(z.ergebnis.erhalten).toBe("ok");
+    // Sans ceci, « ok » et « ok mais je n'ai rien fait » sont le même mot.
+    expect(z.ergebnis).toHaveProperty("rueckgabe");
+    expect(z.ergebnis.rueckgabe).not.toBeUndefined();
+  });
+
+  it("② la preuve garde L'ENTRÉE, à côté de son empreinte et non à sa place", async () => {
+    const z = await spiel(geste({ nom: "ein", tor: "essaiRepository.schreiben", kontrollen: ["GOOD ACTOR"] }));
+    // L'empreinte reste : elle sert à dire qu'une preuve est périmée.
+    expect(z.gespielt.eingabe).toMatch(/^[0-9a-f]{8,}$/);
+    // Et le brut est là, lisible, pour rejuger la FORME de l'appel.
+    expect(z.gespielt.eingabeRoh).toMatchObject({ satzId: "ein", maId: "m01" });
+  });
+
+  it("③ une entrée ou un retour énormes ne font pas enfler la preuve", async () => {
+    const enorme = { satzId: "gross", maId: "m01", datum: TAG, grund: "x",
+      text: "x".repeat(50000), liste: Array.from({ length: 2000 }, (_, i) => ({ i, nom: `n${i}` })) };
+    const z = await spiel(geste({ nom: "gross", tor: "essaiRepository.schreiben",
+      kontrollen: ["GOOD ACTOR"], eingabe: enorme }));
+    const brut = JSON.stringify(z.gespielt.eingabeRoh);
+    expect(brut.length).toBeLessThan(2500);
+    // Borné, mais pas muet : il doit DIRE qu'il a été coupé, sinon un
+    // lecteur croira que le geste ne portait que cela.
+    expect(brut).toMatch(/coupé|gekürzt|…/);
+    expect(JSON.stringify(z.ergebnis.rueckgabe || "").length).toBeLessThan(2500);
+  });
+
+  it("④ l'empreinte garde sa vertu : deux entrées différentes ne la partagent pas", async () => {
+    const a = await spiel(geste({ nom: "e1", tor: "essaiRepository.schreiben", kontrollen: ["GOOD ACTOR"] }));
+    const b = await spiel(geste({ nom: "e2", tor: "essaiRepository.schreiben", kontrollen: ["GOOD ACTOR"],
+      eingabe: { satzId: "e2", maId: "m02", datum: TAG, text: "autre", grund: "autre" } }));
+    expect(a.gespielt.eingabe).not.toBe(b.gespielt.eingabe);
+    expect(a.gespielt.eingabeRoh).not.toEqual(b.gespielt.eingabeRoh);
+  });
+});
+
+// ------------------------------------------------------------
+//  L'ASYMÉTRIE DU BANC, ET LE NOM QU'IL CHERCHAIT MAL
+//  (15.10.2026 — correctifs ③ et M4-AUDIT:78)
+// ------------------------------------------------------------
+//  ③ Un vert qui affirme un REFUS vérifie TOUJOURS que rien n'a bougé
+//  (`:282`, `:306`). Un vert qui affirme que L'ÉCRITURE PASSE ne consulte
+//  JAMAIS `geschrieben` : il est accordé sur la seule foi de « la porte n'a
+//  pas levé ». `mesure.geschrieben` est écrit sur les quatre lignes de preuve
+//  et aucune ne le lit. Sur les 28 jours : 359 verts du passage, 84 sans
+//  aucune écriture vue, 63 sur des portes d'ÉTAT après retrait des portes
+//  d'avis — que `mitMeldungen: false` rend aveugles par construction.
+//
+//  Le verdict juste n'est pas un rouge : le registre affirme « l'écriture
+//  passe encore », et si rien n'a été écrit l'affirmation n'est NI CONFIRMÉE
+//  NI DÉMENTIE. Le banc tient déjà ce raisonnement dans l'autre sens à
+//  `:376`. On ne crée pas une règle : on l'applique là où elle manque.
+//
+//  M4-AUDIT:78 — `treffer` comparait `e.akteur === wer` sur la chaîne brute.
+//  Le banc cherche sous le LIBELLÉ (« VT2609 Projektmanager · Ruben Alt ») et
+//  le journal porte le NOM (« Ruben Alt ») : 92 rouges du banc sur les 28
+//  jours. La comparaison passe à `gleicherName`, l'autorité de la maison, et
+//  le libellé est réduit à sa personne DES DEUX CÔTÉS — jamais d'un seul,
+//  sinon on invente des égalités ailleurs. Deux cas restent rouges et le
+//  doivent : le journal y enregistre un RÔLE là où il doit enregistrer une
+//  personne.
+// ------------------------------------------------------------
+describe("LAUF 4 · le banc doit s'appliquer sa règle dans les deux sens", () => {
+  it("① la règle du passage : rien d'écrit, donc on s'abstient — et elle DIT sa borne", async () => {
+    const { passageOhneSchrift } = await import("../../../scripts/v10/lauf4/banc/pruefer.mjs");
+    const motif = passageOhneSchrift([]);
+    expect(motif).toBeTruthy();
+    expect(motif).toMatch(/ni confirmé[e]? ni démenti[e]?/);
+    // Une abstention qui tait sa limite se lit comme un constat : `abweichung`
+    // est appelé avec `mitMeldungen: false`, donc une porte dont le seul effet
+    // est un avis a un relevé vide par construction (21 des 84 cas mesurés).
+    expect(motif).toMatch(/mitMeldungen/);
+  });
+
+  it("② et le vert tient dès qu'une seule clef a bougé : on n'éteint pas les vrais verts", async () => {
+    const { passageOhneSchrift } = await import("../../../scripts/v10/lauf4/banc/pruefer.mjs");
+    expect(passageOhneSchrift(["state:lauf4_essai"])).toBeNull();
+    expect(passageOhneSchrift(["a", "b"])).toBeNull();
+  });
+
+  it("②b les quatre contrôles du passage passent par cette maison, et non chacun par la sienne", async () => {
+    const { readFileSync } = await import("node:fs");
+    const src = readFileSync("scripts/v10/lauf4/banc/pruefer.mjs", "utf8");
+    // Une règle écrite quatre fois diverge quatre fois : c'est la dette que
+    // ce fichier porte déjà ailleurs, et qu'on n'ajoute pas ici.
+    // Pour CHAQUE occurrence des quatre codes, le premier `PASS` qui suit
+    // doit être précédé d'un passage par la règle. C'est la formulation
+    // exacte de ce qu'on veut : aucun vert du passage accordé sans elle.
+    for (const code of ["W3", "V1", "M2", "G0"]) {
+      const re = new RegExp(`s\\.code === "${code}"`, "g");
+      let t; let n = 0;
+      while ((t = re.exec(src))) {
+        n++;
+        const apres = src.slice(t.index);
+        const jusquAuVert = apres.slice(0, apres.indexOf(", PASS,"));
+        expect(jusquAuVert, `${code} (occurrence ${n}) accorde un vert sans passer par la règle`)
+          .toMatch(/passageOhneSchrift/);
+      }
+      expect(n, `aucune branche ${code}`).toBeGreaterThan(0);
+    }
+  });
+
+  it("③ « VT2609 Projektmanager · Ruben Alt » et « Ruben Alt » sont le même homme", async () => {
+    const { personeDesLibelles } = await import("../../../scripts/v10/lauf4/banc/pruefer.mjs");
+    expect(personeDesLibelles("VT2609 Projektmanager · Ruben Alt", "Ruben Alt")).toBe(true);
+    expect(personeDesLibelles("VT2609 Lohn · Sabine Krug", "  sabine   krug ")).toBe(true);
+  });
+
+  it("④ et « Dennis Baum » n'est PAS « Fuhrpark-Manager » : ces deux rouges restent", async () => {
+    const { personeDesLibelles } = await import("../../../scripts/v10/lauf4/banc/pruefer.mjs");
+    // Le journal y enregistre un RÔLE là où il doit enregistrer une personne.
+    // Les absorber serait éteindre le défaut au lieu de le montrer.
+    expect(personeDesLibelles("VT2609 Fuhrpark · Dennis Baum", "Fuhrpark-Manager")).toBe(false);
+    expect(personeDesLibelles("VT2609 qm · p-rolle-qm", "Qualitätsmanagement VT2609")).toBe(false);
+  });
+});

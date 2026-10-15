@@ -78,7 +78,7 @@ describe("S21 — le tiroir d'un homme reel ne s'ouvre plus tout seul", () => {
     expect(kasten).toMatch(/onClick=\{speichernDok\} disabled=\{dokBusy\}/);
     // Le refus precede l'ecriture au magasin.
     const iGarde = kasten.indexOf("!form.typId");
-    const iEcrit = kasten.indexOf("vw.dokumentSpeichern({ ...form, mitarbeiterId: maId })");
+    const iEcrit = kasten.indexOf("vw.dokumentSpeichern({ ...form, mitarbeiterId: maId, clientRequestId: dokRuf() })");
     expect(iGarde).toBeGreaterThan(-1);
     expect(iEcrit).toBeGreaterThan(iGarde);
   });
@@ -103,7 +103,7 @@ describe("S21 — le tiroir d'un homme reel ne s'ouvre plus tout seul", () => {
       .toMatch(/tt\("Bitte das Pflichtfeld ausfüllen"\)/);
     // Le refus parle avant l'ecriture : le message precede l'appel au magasin.
     const iGarde = med.indexOf("!form.mitarbeiterId");
-    const iEcrit = med.indexOf("vw.dokumentSpeichern({ ...form })");
+    const iEcrit = med.indexOf("vw.dokumentSpeichern({ ...form, clientRequestId: medRuf() })");
     expect(iGarde).toBeGreaterThan(-1);
     expect(iEcrit).toBeGreaterThan(iGarde);
     expect(med, "et le bouton lui-meme est ferme tant que les deux champs manquent")

@@ -439,7 +439,15 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingestellt; das Ist kommt aus dem Plan, KW für KW. Abweichungen werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden, abgerechnet.")}</div>
-          {neuOffen && <div className="fgrid no-print pj-abstand">
+          {/* 14.10.2026, ANC3 — `pm-projekt-anlegen` (7 cit.) nomme « le bouton
+              Neues Projekt, les champs du formulaire (Kunde, Projekt-Nr.,
+              A-Nummern, Share-ID, SAP-Nr., von, bis, Budget) ET son Anlegen ».
+              Une ancre nomme UN élément (banc n°467 ④) : c'est la feuille qui
+              tient les champs ET le bouton « Anlegen » qui la porte. Le bouton
+              « ➕ Neues Projekt » n'est que son interrupteur — il ne rend cette
+              feuille visible que quand `neuOffen`, et c'est elle que la fiche
+              décrit par le détail. */}
+          {neuOffen && <div className="fgrid no-print pj-abstand" data-anker="pm-projekt-anlegen">
             <label>{tt("Titel (Maßnahme)")}
               <input className="inp" value={form.titel} onChange={(e) => setForm({ ...form, titel: e.target.value })} /></label>
             <label>{tt("Kunde")}
@@ -599,7 +607,11 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           </div>
 
           {/* Le catalogue de prix PAR KUNDE — le défaut de chaque projet. */}
-          <div className="kf-item no-print pj-abstand">
+          {/* 14.10.2026, ANC3 — `pm-projekt-bearbeiten` (12 cit.) : le bandeau de
+              correction d'un projet, avec son champ « Kunde wählen/tippen … ».
+              Le catalogue de prix qu'il coiffe EST ancré (`projekte.preiskatalog.`,
+              une ancre construite par poste) ; le bandeau, lui, ne l'était pas. */}
+          <div className="kf-item no-print pj-abstand" data-anker="pm-projekt-bearbeiten">
             <div className="kf-item-h">
               <span aria-hidden="true">💶</span>
               <b className="kf-item-t">{tt("Preiskatalog je Kunde (€/h Verkauf)")}</b>
@@ -638,8 +650,11 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
 
   // ============ ÉTAGE 2 — UN projet ============
   const perioden = (ist.perioden[ansicht] || []);
+  /* 14.10.2026, ANC3 — la racine de l'écran porte le nom de la vue
+     (`hoch474-projekte`, 4 cit., V3 ; décision ④, forme K16), comme
+     `BilanzSchirm.jsx:39`. */
   return (
-    <div className="kf-lt stk">
+    <div className="kf-lt stk" data-anker="projekte">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">📁</span>
           <span className="sec-t" data-anker="projekte.titel">{projekt.titel || projekt.pnr}</span>
@@ -662,7 +677,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               le MOTIF, que le repository exige déjà et qui part au Verlauf.
               ============================================================ */}
           {darfSchreiben && (
-            <button className="btn-ghost sm danger"
+            <button className="btn-ghost sm danger" data-anker="pm-projekt-loeschen"
               onClick={projektLoeschen}>🗑 {tt("Löschen")}</button>
           )}
           <button className="btn-ghost sm" data-anker="projekte.zurueck" onClick={() => { setOffenId(null); setAufgeklappt(null); }}>← {tt("Alle Projekte")}</button>
@@ -775,8 +790,11 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           {darfSchreiben && bstVorschlaege.length > 0 && <>
             <div className="hint">💡 {tt("Passende Baustellen dieses Kunden — übernehmen ordnet ihre Nummern und Namen dem Projekt zu (nichts geschieht automatisch):")}</div>
             <div className="kf-lt-akt pj-abstand">
+              {/* 14.10.2026, ANC3 — `pm-baustellen-uebernehmen` (1 cit.) : le geste
+                  qui rattache les numéros de chantier au projet. La SECTION est
+                  ancrée (`projekte.baustellen`), le geste ne l'était pas. */}
               {bstVorschlaege.slice(0, 8).map((c, i) => (
-                <button key={i} className="btn-ghost sm" onClick={() => uebernehmen(c)}
+                <button key={i} className="btn-ghost sm" data-anker="pm-baustellen-uebernehmen" data-id={c.baustelle} onClick={() => uebernehmen(c)}
                   title={[...(c.anrs || []), ...(c.pnrs || [])].join(", ")}>
                   ➕ {c.baustelle}{(c.anrs || []).length ? ` · A-Nr ${c.anrs.join(", ")}` : ""} · {c.schichten} {tt("Schichten")}</button>))}
             </div>
@@ -1038,7 +1056,17 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             const naechste = (NACHTRAG_UEBERGANG[n.status] || [])
               .filter((s) => darfEntscheiden || (s !== "genehmigt" && s !== "abgelehnt"));
             return (
-              <div key={n.id} className={"kf-item " + (STATUS_CHIP[n.status] || "grau")}>
+              /* 14.10.2026, ANC3 — `chefin-nachtrag` (14 cit.) : LE GESTE QUI
+                 TRANCHE un Nachtrag. Le circuit est ancré de bout en bout
+                 (`projekte.nachtrag-kandidaten`, `.nachtrag-erfassen`,
+                 `.nachtraege`, `.nachtrag-pdf`, `.nachtrag-status`) mais aucune
+                 de ces cinq ancres ne nomme la DÉCISION : on pouvait suivre un
+                 Nachtrag sans pouvoir le trancher. La carte porte le nom avec son
+                 identité à côté, et le bouton de transition gagne `data-wert`
+                 (l'idiome de `notation.notation.schuld-entscheiden`) : la
+                 décision se vise alors exactement —
+                 `[data-anker="chefin-nachtrag"][data-id=…] [data-wert="genehmigt"]`. */
+              <div key={n.id} className={"kf-item " + (STATUS_CHIP[n.status] || "grau")} data-anker="chefin-nachtrag" data-id={n.id}>
                 <div className="kf-item-h">
                   <span className="kf-chip grau">{n.nr}</span>
                   {/* 17.09.2026 — la pastille disait la CLEF de la machine
@@ -1078,7 +1106,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 <div className="kf-lt-akt no-print">
                   <button className="btn-ghost sm" data-anker="projekte.nachtrag-pdf" onClick={() => pdf(n)}>📄 {tt("PDF (für den Kunden)")}</button>
                   {darfSchreiben && naechste.map((s) => (
-                    <button key={s} className="btn-ghost sm" data-anker="projekte.nachtrag-status" onClick={() => statusSetzen(n, s)}>→ {tt(AKTION_LABEL[s] || s)}</button>))}
+                    <button key={s} className="btn-ghost sm" data-anker="projekte.nachtrag-status" data-wert={s} onClick={() => statusSetzen(n, s)}>→ {tt(AKTION_LABEL[s] || s)}</button>))}
                 </div>
                 {/* Et une fois décidé, le motif se LIT — sinon on l'aurait
                     écrit pour un journal que personne n'ouvre. */}

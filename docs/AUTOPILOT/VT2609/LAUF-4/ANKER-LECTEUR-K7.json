@@ -184,61 +184,43 @@
    "vocabulaire": "fiche"
   },
   "teamleiter-antrag-urlaub": {
-   "proposition": "ancre-a-poser",
-   "motif": "La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. Ce lecteur decide un Urlaub : il est donc du cote NON ancre. L'Urlaubsantrag et son etat (eingereicht/beantragt) n'ont aucune surface.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Antraege",
-    "von": 13049,
-    "bis": 13534,
-    "quoi": "la carte d'un Urlaub / Krankmeldung, avec son etat et ses dates"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:13429), passée de « ancre à poser » à « resolu ».] La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. Ce lecteur decide un Urlaub : il est donc du cote NON ancre. L'Urlaubsantrag et son etat (eingereicht/beantragt) n'ont aucune surface.",
+   "anker": [
+    "teamleiter-antrag-urlaub"
+   ],
    "vocabulaire": "fiche"
   },
   "einsatzleiter-antr-urlaub-voir": {
-   "proposition": "ancre-a-poser",
-   "motif": "La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. Lecture seule d'un Urlaub par l'Einsatzleiter — meme cote non ancre. Et l'ecran abwesenheiten qu'il lit aussi ne resout vers AUCUN composant de l'inventaire : il n'a pas de fichier connu, ce qui est un second trou, a signaler a qui tient l'inventaire.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Antraege",
-    "von": 13049,
-    "bis": 13534,
-    "quoi": "la carte d'un Urlaub en lecture (sans bouton de decision) et la ligne d'absence"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:13494), passée de « ancre à poser » à « resolu ».] La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. Lecture seule d'un Urlaub par l'Einsatzleiter — meme cote non ancre. Et l'ecran abwesenheiten qu'il lit aussi ne resout vers AUCUN composant de l'inventaire : il n'a pas de fichier connu, ce qui est un second trou, a signaler a qui tient l'inventaire.",
+   "anker": [
+    "einsatzleiter-antr-urlaub-voir"
+   ],
    "vocabulaire": "fiche"
   },
   "einsatzleiter-antr-krank-decider": {
-   "proposition": "ancre-a-poser",
-   "motif": "La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. La Krankmeldung est la seule exception d'Antraege que l'Einsatzleiter tranche, et elle est du cote non ancre. Le compte lu (« 0 geplante Schicht(en) betroffen ») non plus.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Antraege",
-    "von": 13049,
-    "bis": 13534,
-    "quoi": "la carte d'une Krankmeldung et son compte de Schichten touchees"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:13451), passée de « ancre à poser » à « resolu ».] La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. La Krankmeldung est la seule exception d'Antraege que l'Einsatzleiter tranche, et elle est du cote non ancre. Le compte lu (« 0 geplante Schicht(en) betroffen ») non plus.",
+   "anker": [
+    "einsatzleiter-antr-krank-decider"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-checkin": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module antraege ne pose aucune ancre de check-in : `MaSonstigeAntraege.jsx` n'en porte que deux, `antrag-senden` (:258) et `antrag-absage` (:271). L'heure lue (« Tobias Reim · 07:40 ») n'a pas de surface, alors qu'elle nourrit la Puenktlichkeit du module notation.",
-   "poser": {
-    "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
-    "komponente": "MaSonstigeAntraege",
-    "quoi": "le bouton de check-in et l'heure pointee"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/antraege/components/MaSonstigeAntraege.jsx:56), passée de « ancre à poser » à « resolu ».] Le module antraege ne pose aucune ancre de check-in : `MaSonstigeAntraege.jsx` n'en porte que deux, `antrag-senden` (:258) et `antrag-absage` (:271). L'heure lue (« Tobias Reim · 07:40 ») n'a pas de surface, alors qu'elle nourrit la Puenktlichkeit du module notation.",
+   "anker": [
+    "mitarbeiter-checkin"
+   ],
    "vocabulaire": "fiche"
   },
   "antr": {
-   "proposition": "ancre-a-poser",
-   "motif": "Ce nom n'est pas une ancre : c'est l'ID DE LA VUE (`antr`), ecrit dans la colonne ancre du lecteur. Le geste lit « les absences de la semaine », donc le bloc d'absences de la vue Antraege, qui ne porte aucune ancre (App.jsx:13049-13534). Il n'est pas non plus du vocabulaire de fiche : aucune ligne de seiten-abdeckung.json ne le porte.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Antraege",
-    "von": 13049,
-    "bis": 13534,
-    "quoi": "le bloc des absences de la semaine"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:13396), passée de « ancre à poser » à « resolu ».] Ce nom n'est pas une ancre : c'est l'ID DE LA VUE (`antr`), ecrit dans la colonne ancre du lecteur. Le geste lit « les absences de la semaine », donc le bloc d'absences de la vue Antraege, qui ne porte aucune ancre (App.jsx:13049-13534). Il n'est pas non plus du vocabulaire de fiche : aucune ligne de seiten-abdeckung.json ne le porte.",
+   "anker": [
+    "antr"
+   ],
    "vocabulaire": "nom-du-code"
   },
   "lohn-abzuege-vorschuss": {
@@ -250,14 +232,11 @@
    "vocabulaire": "fiche"
   },
   "mitarbeiter-fahrgemeinschaft": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'onglet Profil rend `MaFahrgemeinschaftPanel` (App.jsx:20088), et toute cette portion ne porte qu'UNE ancre : `ma-fg-abgesprungen` (:20176), la ligne d'avertissement quand quelqu'un se desiste. L'etat lu (« DU FAEHRST 05:00 », « Mitfahrer · Fahrer Mehmet Yildiz », « aucune Fahrt aujourd'hui ») est la ligne d'etat du panneau, qui n'en a pas. Les 23 ancres fg.* sont celles de la VUE fahrgemeinschaft de la Disposition, un autre ecran.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MaFahrgemeinschaftPanel",
-    "von": 20088,
-    "quoi": "la ligne d'etat du covoiturage du jour (Fahrer / Mitfahrer / aucune Fahrt) et l'heure de rendez-vous"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:20131), passée de « ancre à poser » à « resolu ».] L'onglet Profil rend `MaFahrgemeinschaftPanel` (App.jsx:20088), et toute cette portion ne porte qu'UNE ancre : `ma-fg-abgesprungen` (:20176), la ligne d'avertissement quand quelqu'un se desiste. L'etat lu (« DU FAEHRST 05:00 », « Mitfahrer · Fahrer Mehmet Yildiz », « aucune Fahrt aujourd'hui ») est la ligne d'etat du panneau, qui n'en a pas. Les 23 ancres fg.* sont celles de la VUE fahrgemeinschaft de la Disposition, un autre ecran.",
+   "anker": [
+    "mitarbeiter-fahrgemeinschaft"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-fahrzeug": {
@@ -304,45 +283,35 @@
    "vocabulaire": "fiche"
   },
   "mitarbeiter-stunden": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'onglet Stunden est `MaStunden` (App.jsx:21098-21261) et il porte UNE ancre, un en-tete : `ma-stunden-kopf` (:21136) rend « NETTO-ARBEITSSTUNDEN » et le libelle du mois, pas un chiffre. Les valeurs lues (« 5,5 h », « 18,00 h », « Urlaubskonto genommen +9 ») sont dans la grille et dans le compteur de conges, tous deux sans ancre.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MaStunden",
-    "von": 21098,
-    "bis": 21261,
-    "quoi": "la cellule d'heures d'un jour, le total du mois, et la ligne Urlaubskonto avec son solde"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:21144), passée de « ancre à poser » à « resolu ».] L'onglet Stunden est `MaStunden` (App.jsx:21098-21261) et il porte UNE ancre, un en-tete : `ma-stunden-kopf` (:21136) rend « NETTO-ARBEITSSTUNDEN » et le libelle du mois, pas un chiffre. Les valeurs lues (« 5,5 h », « 18,00 h », « Urlaubskonto genommen +9 ») sont dans la grille et dans le compteur de conges, tous deux sans ancre.",
+   "anker": [
+    "mitarbeiter-stunden"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-schwarzes-brett": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le Schwarzes Brett du salarie est `src/modules/anschlaege/components/MaAnschlaege.jsx`, et ce fichier ne porte AUCUNE ancre — verifie : zero `data-anker` et zero `data-testid`. L'accuse « gelesen & verstanden » qu'il lit est pourtant une SIGNATURE (le commentaire du fichier le dit, :21), et les etats neu / zu bestaetigen / gelesen n'ont pas de surface.",
-   "poser": {
-    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "komponente": "MaAnschlaege",
-    "quoi": "la carte d'un Anschlag, son etat de lecture, et le bouton « gelesen & verstanden »"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/anschlaege/components/MaAnschlaege.jsx:75), passée de « ancre à poser » à « resolu ».] Le Schwarzes Brett du salarie est `src/modules/anschlaege/components/MaAnschlaege.jsx`, et ce fichier ne porte AUCUNE ancre — verifie : zero `data-anker` et zero `data-testid`. L'accuse « gelesen & verstanden » qu'il lit est pourtant une SIGNATURE (le commentaire du fichier le dit, :21), et les etats neu / zu bestaetigen / gelesen n'ont pas de surface.",
+   "anker": [
+    "mitarbeiter-schwarzes-brett"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-chat-dispo": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le fil de Disposition cote salarie est `MaChatSchichten.jsx`, qui ne pose qu'une ancre d'erreur (`ma-chat-oeffnen-fehler`, :200) ; ses cartes de fil sont identifiees par une CLASSE CSS, `.chat-abt-karte` (:211), pas par une ancre. Le contenu lu (« MATERIAL · VT2609-B08 Ludwigshafen · Mo », « 300,00 € ») est le corps du message, sans surface.",
-   "poser": {
-    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "komponente": "MaChatSchichten",
-    "quoi": "la ligne d'un message du fil (auteur, heure, texte) ; la carte de fil, elle, peut se contenter de `.chat-abt-karte`"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/chat/components/MaChatSchichten.jsx:459), passée de « ancre à poser » à « resolu ».] Le fil de Disposition cote salarie est `MaChatSchichten.jsx`, qui ne pose qu'une ancre d'erreur (`ma-chat-oeffnen-fehler`, :200) ; ses cartes de fil sont identifiees par une CLASSE CSS, `.chat-abt-karte` (:211), pas par une ancre. Le contenu lu (« MATERIAL · VT2609-B08 Ludwigshafen · Mo », « 300,00 € ») est le corps du message, sans surface.",
+   "anker": [
+    "mitarbeiter-chat-dispo"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-chat-schicht": {
-   "proposition": "ancre-a-poser",
-   "motif": "Meme fichier, onglet Team-Chat par Schicht : les messages lus (« message de Mehmet Yildiz 11:40 ») sont dans le meme corps non ancre. Une seule pose sert les deux lecteurs.",
-   "poser": {
-    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "komponente": "MaChatSchichten",
-    "quoi": "la ligne d'un message de groupe ou prive, avec auteur et heure"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/chat/components/MaChatSchichten.jsx:459), passée de « ancre à poser » à « resolu ».] Meme fichier, onglet Team-Chat par Schicht : les messages lus (« message de Mehmet Yildiz 11:40 ») sont dans le meme corps non ancre. Une seule pose sert les deux lecteurs.",
+   "anker": [
+    "mitarbeiter-chat-schicht"
+   ],
    "vocabulaire": "fiche"
   },
   "chat-abt-karte": {
@@ -715,113 +684,91 @@
    }
   },
   "fuhrpark-kfzkosten-erfassen": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Kfz-Kosten est du cote non servi : aucune ancre ne porte « kosten ». Les quinze citations lisent une LIGNE de cout (« Kfz-Steuer · 50,00 € », « SB-VT 2604 · 150,00 € ») et son absence (« aucune ligne nouvelle »).",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "onglet Kfz-Kosten",
-    "quoi": "la ligne d'un poste de cout (vehicule, libelle, montant, date) et le bouton d'ajout"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1962), passée de « ancre à poser » à « resolu ».] Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Kfz-Kosten est du cote non servi : aucune ancre ne porte « kosten ». Les quinze citations lisent une LIGNE de cout (« Kfz-Steuer · 50,00 € », « SB-VT 2604 · 150,00 € ») et son absence (« aucune ligne nouvelle »).",
+   "anker": [
+    "fuhrpark-kfzkosten-erfassen"
+   ],
    "vocabulaire": "fiche"
   },
   "fuhrpark-kfzkosten-loeschen": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Meme tableau : le retrait d'une position n'a pas davantage de surface que son ajout.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "onglet Kfz-Kosten",
-    "quoi": "le bouton de suppression d'une position de cout"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2002), passée de « ancre à poser » à « resolu ».] Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Meme tableau : le retrait d'une position n'a pas davantage de surface que son ajout.",
+   "anker": [
+    "fuhrpark-kfzkosten-loeschen"
+   ],
    "vocabulaire": "fiche"
   },
   "fuhrpark-fahrten": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. L'ecran Fahrten n'a pas d'ancre : « MA-VT 2602 -> B08 im Januar » et « 0 Fahrt KW51 » sont des lignes et un compteur sans surface.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "onglet Fahrten",
-    "quoi": "la ligne d'un trajet et le compteur de la periode choisie"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1826), passée de « ancre à poser » à « resolu ».] Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. L'ecran Fahrten n'a pas d'ancre : « MA-VT 2602 -> B08 im Januar » et « 0 Fahrt KW51 » sont des lignes et un compteur sans surface.",
+   "anker": [
+    "fuhrpark-fahrten"
+   ],
    "vocabulaire": "fiche"
   },
   "fuhrpark-zuordnen-periode": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. L'ecran Zuordnung n'a pas d'ancre non plus. La ligne lue (« MA-VT 2602 · Mehmet Yildiz · ab 04.01.2027 · B08 ») est une periode d'attribution ; `fp.fahrzeug` (:186) est la carte du vehicule, pas la periode.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "onglet Zuordnung",
-    "quoi": "la ligne d'une periode d'attribution (vehicule, conducteur, du-au, chantier)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:802), passée de « ancre à poser » à « resolu ».] Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. L'ecran Zuordnung n'a pas d'ancre non plus. La ligne lue (« MA-VT 2602 · Mehmet Yildiz · ab 04.01.2027 · B08 ») est une periode d'attribution ; `fp.fahrzeug` (:186) est la carte du vehicule, pas la periode.",
+   "anker": [
+    "fuhrpark-zuordnen-periode"
+   ],
    "vocabulaire": "fiche"
   },
   "fuhrpark-periode-bearbeiten": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Meme ecran, l'historique des periodes : la modification et son refus n'ont pas de surface.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "onglet Zuordnung / Historie",
-    "quoi": "la ligne d'historique d'une periode et le refus de modification"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:852), passée de « ancre à poser » à « resolu ».] Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Meme ecran, l'historique des periodes : la modification et son refus n'ont pas de surface.",
+   "anker": [
+    "fuhrpark-periode-bearbeiten"
+   ],
    "vocabulaire": "fiche"
   },
   "fuhrpark-ereignis-anlegen": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. L'ecran Ereignisse n'a pas d'ancre : « KA-VT 2603 · gemeldet » est la carte d'un evenement neuf.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "onglet Ereignisse",
-    "quoi": "la carte d'un evenement (type, vehicule, etat) et le bouton de creation"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1657), passée de « ancre à poser » à « resolu ».] Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. L'ecran Ereignisse n'a pas d'ancre : « KA-VT 2603 · gemeldet » est la carte d'un evenement neuf.",
+   "anker": [
+    "fuhrpark-ereignis-anlegen"
+   ],
    "vocabulaire": "fiche"
   },
   "fuhrpark-panne-erledigt": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Meme ecran : l'etat « erledigt » d'une panne, lu cinq fois avec son heure, est sur cette carte sans ancre.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "onglet Ereignisse",
-    "quoi": "l'etat d'un evenement (gemeldet / geschaetzt / erledigt / an_leitung) sur sa carte"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1691), passée de « ancre à poser » à « resolu ».] Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Meme ecran : l'etat « erledigt » d'une panne, lu cinq fois avec son heure, est sur cette carte sans ancre.",
+   "anker": [
+    "fuhrpark-panne-erledigt"
+   ],
    "vocabulaire": "fiche"
   },
   "fuhrpark-panne-schaetzen": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Meme carte, etape « Kosten schaetzen » : le montant estime (« 180,00 € ») et l'etat geschaetzt n'ont pas de surface.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "onglet Ereignisse",
-    "quoi": "le montant estime d'une panne et son etat geschaetzt"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1719), passée de « ancre à poser » à « resolu ».] Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Meme carte, etape « Kosten schaetzen » : le montant estime (« 180,00 € ») et l'etat geschaetzt n'ont pas de surface.",
+   "anker": [
+    "fuhrpark-panne-schaetzen"
+   ],
    "vocabulaire": "fiche"
   },
   "fuhrpark-panne-leitung": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Meme carte, derniere etape : l'envoi a la direction (« an_leitung ») n'a pas de surface.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "onglet Ereignisse",
-    "quoi": "le bouton « Rechnung an die Leitung » et l'etat an_leitung"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1725), passée de « ancre à poser » à « resolu ».] Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Meme carte, derniere etape : l'envoi a la direction (« an_leitung ») n'a pas de surface.",
+   "anker": [
+    "fuhrpark-panne-leitung"
+   ],
    "vocabulaire": "fiche"
   },
   "fuhrpark-fuehrerschein-datenbank": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. L'ecran Fuehrerschein n'a pas d'ancre. Les etats lus (« laeuft in 1 Tagen ab », gueltig) sont les lignes de cette base. A noter : le radar TUEV, lui, EST ancre (`fp.tuev-faellig`) — les deux radars du meme module n'ont pas ete traites pareil.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "onglet Fuehrerschein",
-    "quoi": "la ligne d'un permis avec son echeance et son etat"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:940), passée de « ancre à poser » à « resolu ».] Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. L'ecran Fuehrerschein n'a pas d'ancre. Les etats lus (« laeuft in 1 Tagen ab », gueltig) sont les lignes de cette base. A noter : le radar TUEV, lui, EST ancre (`fp.tuev-faellig`) — les deux radars du meme module n'ont pas ete traites pareil.",
+   "anker": [
+    "fuhrpark-fuehrerschein-datenbank"
+   ],
    "vocabulaire": "fiche"
   },
   "fuhrpark-postfach-oeffnen": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Le Fahrzeugpostfach n'a pas d'ancre : l'ouverture d'une facture et sa lisibilite n'ont pas de surface.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "onglet Fahrzeugpostfach",
-    "quoi": "la ligne d'une piece recue et son bouton d'ouverture"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1079), passée de « ancre à poser » à « resolu ».] Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Le Fahrzeugpostfach n'a pas d'ancre : l'ouverture d'une facture et sa lisibilite n'ont pas de surface.",
+   "anker": [
+    "fuhrpark-postfach-oeffnen"
+   ],
    "vocabulaire": "fiche"
   },
   "fuhrpark-tuev-radar": {
@@ -882,23 +829,19 @@
    "vocabulaire": "fiche"
   },
   "fg-nicht-optimiert": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fahrgemeinschaft porte 24 ancres, mais elles sont concentrees : les CINQ boutons d'onglet de FahrgemeinschaftBereich.jsx (:264-269) et le contenu des onglets Vorschlaege (FgVorschlaege.jsx) et Szenarien (FgSzenarien.jsx). L'onglet Fahrten, rendu dans FahrgemeinschaftBereich.jsx a partir de :308, ne porte AUCUNE ancre, et FgNichtOptimiert.jsx comme FgProbleme.jsx n'en portent aucune non plus. Seul le BOUTON d'onglet est ancre (`fg.reiter-nichtoptimiert`, :266) ; `FgNichtOptimiert.jsx` ne porte aucune ancre. Les constats lus (« M04 allein », « zwei Leerfahrten im Januar ») sont dans ce contenu.",
-   "poser": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx",
-    "komponente": "FgNichtOptimiert",
-    "quoi": "la ligne d'un doublon / voiture vide / conflit Kraftstoff"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:36), passée de « ancre à poser » à « resolu ».] Le module fahrgemeinschaft porte 24 ancres, mais elles sont concentrees : les CINQ boutons d'onglet de FahrgemeinschaftBereich.jsx (:264-269) et le contenu des onglets Vorschlaege (FgVorschlaege.jsx) et Szenarien (FgSzenarien.jsx). L'onglet Fahrten, rendu dans FahrgemeinschaftBereich.jsx a partir de :308, ne porte AUCUNE ancre, et FgNichtOptimiert.jsx comme FgProbleme.jsx n'en portent aucune non plus. Seul le BOUTON d'onglet est ancre (`fg.reiter-nichtoptimiert`, :266) ; `FgNichtOptimiert.jsx` ne porte aucune ancre. Les constats lus (« M04 allein », « zwei Leerfahrten im Januar ») sont dans ce contenu.",
+   "anker": [
+    "fg-nicht-optimiert"
+   ],
    "vocabulaire": "fiche"
   },
   "einsatzleiter-fg-fahrer-fehlt": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fahrgemeinschaft porte 24 ancres, mais elles sont concentrees : les CINQ boutons d'onglet de FahrgemeinschaftBereich.jsx (:264-269) et le contenu des onglets Vorschlaege (FgVorschlaege.jsx) et Szenarien (FgSzenarien.jsx). L'onglet Fahrten, rendu dans FahrgemeinschaftBereich.jsx a partir de :308, ne porte AUCUNE ancre, et FgNichtOptimiert.jsx comme FgProbleme.jsx n'en portent aucune non plus. Meme forme : le bouton d'onglet est ancre (`fg.reiter-probleme`, :267), `FgProbleme.jsx` ne l'est pas. « B05 am 2026-11-28 » et « aucun Fahrer fehlt » sont dans ce contenu.",
-   "poser": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx",
-    "komponente": "FgProbleme",
-    "quoi": "la ligne d'un probleme « Fahrer fehlt » et l'etat vide"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68), passée de « ancre à poser » à « resolu ».] Le module fahrgemeinschaft porte 24 ancres, mais elles sont concentrees : les CINQ boutons d'onglet de FahrgemeinschaftBereich.jsx (:264-269) et le contenu des onglets Vorschlaege (FgVorschlaege.jsx) et Szenarien (FgSzenarien.jsx). L'onglet Fahrten, rendu dans FahrgemeinschaftBereich.jsx a partir de :308, ne porte AUCUNE ancre, et FgNichtOptimiert.jsx comme FgProbleme.jsx n'en portent aucune non plus. Meme forme : le bouton d'onglet est ancre (`fg.reiter-probleme`, :267), `FgProbleme.jsx` ne l'est pas. « B05 am 2026-11-28 » et « aucun Fahrer fehlt » sont dans ce contenu.",
+   "anker": [
+    "einsatzleiter-fg-fahrer-fehlt"
+   ],
    "vocabulaire": "fiche"
   },
   "einsatzleiter-fg-vorschlag-valider": {
@@ -967,11 +910,11 @@
   },
   "hoch474-notation": {
    "proposition": "ancre-a-poser",
-   "motif": "`src/modules/notation/components/StellungnahmeBereich.jsx` ne porte AUCUNE ancre — verifie par comptage : zero `data-anker`, zero `data-testid`. Le module entier n'en a pas une seule. Les notes lues (« Jonas Weber -5 », « Tobias Reim · puenktlich ») n'ont aucune surface, et la fiche demande en plus que l'ecran tienne au telephone en portrait.",
+   "motif": "MOTIF CORRIGE (15.10, mesure propre avant decision — l'ancien motif disait «zero data-anker, zero data-testid», ce qui est devenu FAUX) : `StellungnahmeBereich.jsx` porte desormais 7 ancres `notation.notation.*` sur ses BOUTONS d'action (bewertung-hinzufuegen:857, bewertung-loeschen:467, ereignis-entscheiden:561, schuld-entscheiden:377, stellungnahme-antworten:405, stellungnahme-loeschen:767, stellungnahme-status:766). Aucune ne nomme la LIGNE elle-meme. Regle d'ANC3 (citation-based, relayee par la coordination) : les 6 citations de `hoch474-notation` lisent une VALEUR (`wert`, le nom et les points d'une personne : « Jonas Weber -5 », « Tobias Reim · puenktlich »...), pas une simple presence — l'element qui porte cette valeur a donc besoin de SON PROPRE nom, le nom de la vue ne suffit pas.",
    "poser": {
     "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
     "komponente": "StellungnahmeBereich",
-    "quoi": "la ligne de note d'une personne (nom, points, motif) et le bloc Stellungnahme"
+    "quoi": "la ligne d'une personne notee, `<div key={m.id} className={...} data-notation-key={m.id}>` (ligne 831) : ajouter `data-anker=\"notation.notation-ligne\" data-id={m.id}` a cote du `data-notation-key` existant (forme K16), pour nommer l'element qui porte le nom et les points lus par la fiche."
    },
    "vocabulaire": "fiche"
   },
@@ -1016,13 +959,11 @@
    "vocabulaire": "fiche"
   },
   "lohn-absenzen-lohn": {
-   "proposition": "ancre-a-poser",
-   "motif": "La fiche nomme « Konditionen › Absenzen x Lohn », mais le lecteur lit sur `lohnauto`, ou les 28 ancres `kondition.*` ne sont PAS en portee (elles vivent sur `loehne` et `lohn`). Ce que lohnauto porte de plus proche est `bk-summe-abwesend` et `bk-hinweis-abwesenheit` (BueroKalender), qui sont des totaux du calendrier, pas la table paye/non paye par Vertragsart.",
-   "poser": {
-    "datei": "src/modules/lohn/components/LohnBereich.jsx",
-    "komponente": "onglet Lohn automatisch",
-    "quoi": "la ligne d'une absence avec son traitement (paye / non paye) selon la Vertragsart"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/lohn/components/LohnBereich.jsx:1910), passée de « ancre à poser » à « resolu ».] La fiche nomme « Konditionen › Absenzen x Lohn », mais le lecteur lit sur `lohnauto`, ou les 28 ancres `kondition.*` ne sont PAS en portee (elles vivent sur `loehne` et `lohn`). Ce que lohnauto porte de plus proche est `bk-summe-abwesend` et `bk-hinweis-abwesenheit` (BueroKalender), qui sont des totaux du calendrier, pas la table paye/non paye par Vertragsart.",
+   "anker": [
+    "lohn-absenzen-lohn"
+   ],
    "vocabulaire": "fiche"
   },
   "chefin-lohn-freigeben": {
@@ -1309,13 +1250,11 @@
    "vocabulaire": "fiche"
   },
   "verwaltung-radare-dokumente": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module verwaltung est tres ancre (101 ancres) et l'ecran Dokumente porte l'etat d'un document (`verwaltung.dokument.status`, VerwaltungBereich.jsx:1255) et la ligne de l'apercu (`verwaltung.uebersicht.zeile`, :560) — mais pas les DEUX RADARS que la fiche nomme (« Wer ist nicht planbar » / « Laeuft demnaechst ab »), dont les etats lus (« U310 Person B absente », « M16 planbar ») viennent.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-    "komponente": "onglet Dokumente / les deux radars",
-    "quoi": "le radar « nicht planbar » et le radar « laeuft demnaechst ab », chacun avec sa ligne de personne"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/verwaltung/components/VerwaltungBereich.jsx:242), passée de « ancre à poser » à « resolu ».] Le module verwaltung est tres ancre (101 ancres) et l'ecran Dokumente porte l'etat d'un document (`verwaltung.dokument.status`, VerwaltungBereich.jsx:1255) et la ligne de l'apercu (`verwaltung.uebersicht.zeile`, :560) — mais pas les DEUX RADARS que la fiche nomme (« Wer ist nicht planbar » / « Laeuft demnaechst ab »), dont les etats lus (« U310 Person B absente », « M16 planbar ») viennent.",
+   "anker": [
+    "verwaltung-radare-dokumente"
+   ],
    "vocabulaire": "fiche"
   },
   "verwaltung-dokument-endgueltig": {
@@ -1327,24 +1266,26 @@
    "vocabulaire": "fiche"
   },
   "verwaltung-schulung-anlegen": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le formulaire est a moitie servi : `schulung-baustelle` (VerwaltungBereich.jsx:1462) est le selecteur de chantier et `schulung-kosten-verteilung` la repartition des couts. La LIGNE creee que le lecteur relit (« Sicherheitsunterweisung 14.12 », « meme ligne ») n'a pas d'ancre.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-    "komponente": "onglet Schulungen",
-    "quoi": "la ligne d'une Schulung creee : intitule, date, participants"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/verwaltung/components/VerwaltungBereich.jsx:1525), passée de « ancre à poser » à « resolu ».] Le formulaire est a moitie servi : `schulung-baustelle` (VerwaltungBereich.jsx:1462) est le selecteur de chantier et `schulung-kosten-verteilung` la repartition des couts. La LIGNE creee que le lecteur relit (« Sicherheitsunterweisung 14.12 », « meme ligne ») n'a pas d'ancre.",
+   "anker": [
+    "verwaltung-schulung-anlegen"
+   ],
    "vocabulaire": "fiche"
   },
   "hoch474-schulungen": {
-   "proposition": "ancre-a-poser",
-   "motif": "Meme ecran, meme absence : l'etat vide (« keine Unterweisung ») n'a pas de surface, et la fiche demande en plus que l'ecran tienne au telephone en portrait.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-    "komponente": "onglet Schulungen",
-    "quoi": "l'etat vide « keine Unterweisung » de la liste"
-   },
-   "vocabulaire": "fiche"
+   "proposition": "ohne-schirm",
+   "motif": "CITATION IMPOSSIBLE, RETIREE DU DREHBUCH (15.10, regle d'ANC3 : une citation impossible par construction n'est pas une ancre a poser). L'unique citation lisait « keine Unterweisung » sous l'onglet Schulungen de `VerwaltungBereich.jsx` — verifie dans la source : ce composant NE CHARGE PAS les Unterweisungen (commentaire a la ligne 924), et le MEME fichier Drehbuch le disait deja deux gestes plus tot (« La Verwaltung lit la Deckung : elle dit qu'elle ne sait pas mesurer les Unterweisungen, elle ne voit donc pas le trou »). La citation se contredisait elle-meme. Retiree en `cb261005b` ; l'autre lecture du meme geste (onglet Dokumente) couvre deja le statut Unterweisung par sa valeur attendue.",
+   "sansEcran": 1,
+   "surEcranReel": 0,
+   "vocabulaire": "fiche",
+   "retire": {
+    "par": "K7",
+    "tete": "cb261005b",
+    "quand": "2026-10-15",
+    "citations": 1,
+    "quoi": "l'unique citation `lesen` de ce nom (geste 2026-12-13|verwaltung|akte-lesen|M16#stoerung) est retiree du Drehbuch ; la preuve ne se rejoue plus une fois ce retrait fusionne, et cette marque est ce qui la remplace."
+   }
   },
   "einsatzleiter-uk-vertraege": {
    "proposition": "ancre-a-poser",
@@ -1381,23 +1322,19 @@
    "vocabulaire": "fiche"
   },
   "teamleiter-sakra-kanal": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ecran ln porte 93 ancres `ln*` et AUCUNE ne nomme le Sakra-Kanal — verifie sur la liste complete du module. Le lecteur lit un message et son etat de lecture, sans surface. Le second ecran qu'il lit, `wa`, n'a aucune ancre du tout.",
-   "poser": {
-    "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "komponente": "LnManagementView / Sakra-Kanal",
-    "quoi": "le fil du Sakra-Kanal, la ligne d'un message et son etat lu / non lu"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/ln/components/LnManagementView.jsx:1324), passée de « ancre à poser » à « resolu ».] L'ecran ln porte 93 ancres `ln*` et AUCUNE ne nomme le Sakra-Kanal — verifie sur la liste complete du module. Le lecteur lit un message et son etat de lecture, sans surface. Le second ecran qu'il lit, `wa`, n'a aucune ancre du tout.",
+   "anker": [
+    "teamleiter-sakra-kanal"
+   ],
    "vocabulaire": "fiche"
   },
   "lnb-sakra-kanal": {
-   "proposition": "ancre-a-poser",
-   "motif": "Meme canal, cote LN-Buchhaltung : annonce epinglee et message de groupe n'ont pas de surface. Une seule pose sert les deux noms.",
-   "poser": {
-    "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "komponente": "LnManagementView / Sakra-Kanal",
-    "quoi": "l'annonce epinglee et la ligne d'un message de groupe"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/ln/components/LnManagementView.jsx:1324), passée de « ancre à poser » à « resolu ».] Meme canal, cote LN-Buchhaltung : annonce epinglee et message de groupe n'ont pas de surface. Une seule pose sert les deux noms.",
+   "anker": [
+    "lnb-sakra-kanal"
+   ],
    "vocabulaire": "fiche"
   },
   "teamleiter-postfach": {
@@ -1425,23 +1362,19 @@
    "vocabulaire": "fiche"
   },
   "einsatzleiter-durch-klaerung-lohn": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le tableau de la Durchfuehrung porte treize ancres `df*` : les trois volets, la section `df.schichten` (:452), la ligne `df.zeile` (:504) et les gestes (durchgefuehrt, nicht-durchgefuehrt, alle-bestaetigen, zuruecknehmen, abschluss, widersprueche, abweichungen, filter-offen). Aucune ne nomme une Klaerung. Les Klaerungen du bureau de paie n'ont pas de surface sur cet ecran : ni la question, ni l'etat « Frage gesendet » / « beantwortet ».",
-   "poser": {
-    "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
-    "komponente": "DurchfuehrungBoard / Klaerungen",
-    "quoi": "la carte d'une Klaerung du Lohnbuero, sa question, sa reponse et son etat"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:430), passée de « ancre à poser » à « resolu ».] Le tableau de la Durchfuehrung porte treize ancres `df*` : les trois volets, la section `df.schichten` (:452), la ligne `df.zeile` (:504) et les gestes (durchgefuehrt, nicht-durchgefuehrt, alle-bestaetigen, zuruecknehmen, abschluss, widersprueche, abweichungen, filter-offen). Aucune ne nomme une Klaerung. Les Klaerungen du bureau de paie n'ont pas de surface sur cet ecran : ni la question, ni l'etat « Frage gesendet » / « beantwortet ».",
+   "anker": [
+    "einsatzleiter-durch-klaerung-lohn"
+   ],
    "vocabulaire": "fiche"
   },
   "einsatzleiter-durch-klaerung-ln": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le tableau de la Durchfuehrung porte treize ancres `df*` : les trois volets, la section `df.schichten` (:452), la ligne `df.zeile` (:504) et les gestes (durchgefuehrt, nicht-durchgefuehrt, alle-bestaetigen, zuruecknehmen, abschluss, widersprueche, abweichungen, filter-offen). Aucune ne nomme une Klaerung. Idem pour les Klaerungen du LN-Management : « Klaerung B03 10.12 » et les etats offen / abgeschlossen n'ont pas de surface. Une seule pose, a deux sources, sert les deux noms.",
-   "poser": {
-    "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
-    "komponente": "DurchfuehrungBoard / Klaerungen",
-    "quoi": "la carte d'une Klaerung du LN-Management et son etat"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:401), passée de « ancre à poser » à « resolu ».] Le tableau de la Durchfuehrung porte treize ancres `df*` : les trois volets, la section `df.schichten` (:452), la ligne `df.zeile` (:504) et les gestes (durchgefuehrt, nicht-durchgefuehrt, alle-bestaetigen, zuruecknehmen, abschluss, widersprueche, abweichungen, filter-offen). Aucune ne nomme une Klaerung. Idem pour les Klaerungen du LN-Management : « Klaerung B03 10.12 » et les etats offen / abgeschlossen n'ont pas de surface. Une seule pose, a deux sources, sert les deux noms.",
+   "anker": [
+    "einsatzleiter-durch-klaerung-ln"
+   ],
    "vocabulaire": "fiche"
   },
   "einsatzleiter-plan-equipe-affecter": {
@@ -1461,13 +1394,11 @@
    "vocabulaire": "fiche"
   },
   "einsatzleiter-cockpit-accueil": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ecran cockpit ne porte qu'UNE ancre propre, `cockpit.ist-quelle` (App.jsx:6434), qui nomme la SOURCE d'un chiffre, pas le chiffre. « Heute im Einsatz », ses Warnungen et l'etat vide (« 0 Schichten am 11.12 », « leer ») n'ont pas de surface. Le reste de ce qui apparait en portee vient des composants partages de la Baustelle, pas de l'accueil.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Cockpit",
-    "quoi": "le bloc « Heute im Einsatz » avec son compte, et le bloc Warnungen avec son etat vide"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:6382), passée de « ancre à poser » à « resolu ».] L'ecran cockpit ne porte qu'UNE ancre propre, `cockpit.ist-quelle` (App.jsx:6434), qui nomme la SOURCE d'un chiffre, pas le chiffre. « Heute im Einsatz », ses Warnungen et l'etat vide (« 0 Schichten am 11.12 », « leer ») n'ont pas de surface. Le reste de ce qui apparait en portee vient des composants partages de la Baustelle, pas de l'accueil.",
+   "anker": [
+    "einsatzleiter-cockpit-accueil"
+   ],
    "vocabulaire": "fiche"
   },
   "kraftstoff-bericht": {
