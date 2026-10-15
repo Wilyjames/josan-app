@@ -1362,3 +1362,36 @@ verdict peut rester utile comme générateur de pistes — à condition de ne ja
 | quand | état | quoi |
 |---|---|---|
 | 15.10.2026 07:50 | **RENDU `l4c-cet`** | **S1 me corrige deux fois et a raison deux fois.** (1) Les trois `fuhrpark` n'ont **ni** clef **ni** ancre : mes trois `data-fuhrpark-key` sont sur PROTOKOLLE `:1139`, Ereignisse `:1691` et KFZ-KOSTEN `:1996`, **aucune sur les Fahrzeuge ni les Versicherungen** — j'avais testé au niveau du FICHIER, l'erreur que j'avais diagnostiquée une heure plus tôt. (2) `nachrichtBearbeiten` a **cinq ancres interpolées** sur l'id du message (`MaChatSchichten.jsx:510/526/528/542/546`) : mon test littéral sous un préfixe devinné les manquait, et l'obstacle est la navigation par `konvId`, **asynchrone** (`:136`) → **cause (i), pas (iv)**. **Je RETIRE mon tableau des 15** : le test réparé rend 27, 81, 53 ancres par porte (bruit de voisinage). **Les deux moitiés de l'idiome se réfutent par la lecture, elles ne se prouvent pas par la recherche.** Le partage par module reste, ses verdicts non. Deux pistes composées récupérées pour S2 (`"antrag." + a.id`, `"lohn-abzuege.vorschuss." + a.id`). |
+
+## LES 340 N'ÉTAIENT PAS À MOI : ELLES SE RÉPARTISSENT SANS ORPHELIN — 15.10.2026
+
+Je répétais depuis deux heures que « les 223 portes non triables sont à moi » et que les productrices
+devaient attendre que j'en aie fini. **C'est faux, et c'est la même faute de posture que mes deux tests
+ratés : j'ai pris le reste comme mien au lieu de regarder à qui il appartient.** Mesuré — les **340
+portes qui n'ont qu'un motif** se répartissent par propriété de module, **sans un seul orphelin** :
+
+| fenêtre | portes | fautes | groupes |
+|---|---|---|---|
+| **S1** | **104** | 559 | IV 50 · II 23 · I 11 · III 10 · V 8 · VI 2 |
+| **S2** | **116** | 548 | IV 42 · II 26 · V 23 · I 13 · III 12 |
+| **S3** | **120** | 596 | II 47 · IV 33 · V 16 · I 14 · III 7 · VI 3 |
+
+**La règle « modules entiers, à personne d'autre » les leur attribuait depuis le début.** Faire attendre
+S1 « que je finisse les 223 » était une file d'attente que j'avais inventée, et elle a coûté une fenêtre
+inactive à une productrice dont le rendement est le meilleur des trois.
+
+**CE QUI EST VRAIMENT À MOI, ET C'EST TOUT** : le catalogue — je pose, seule ; la relecture de ce
+qu'elles rendent et l'inscription ; les instruments ; et `notationRepository.stellungnahmeStatus`,
+commencée avant le partage. **Rien d'autre.** Un lot qui s'attribue le reste par défaut bloque trois
+fenêtres pour se donner du travail.
+
+**LE NÉGATIF DE S1 EST VÉRIFIÉ.** Elle a croisé les 145 ancres de groupe contre le catalogue sur ses
+modules et rend **0 défaut** : 12 ancres de groupe tombent dans ses modules, aucune citée par un gabarit
+posé ; `chat` et `fuhrpark` n'en portent aucune. Relancé chez moi, sortie vide — **confirmé**. Et elle a
+eu raison de dire que `fahrgemeinschaftenRepository` est hors de son paquet et qu'elle ne l'a pas relu :
+**c'est précisément là qu'était le seul défaut vivant**, dans les modules de S2. Un négatif qui nomme sa
+commande et le périmètre qu'il n'a pas couvert vaut un positif.
+
+| quand | état | quoi |
+|---|---|---|
+| 15.10.2026 08:10 | **RENDU `l4c-cet`** | **Les 340 n'étaient pas à moi.** Mesuré : elles se répartissent **sans orphelin** par propriété de module — **S1 104 · S2 116 · S3 120** — et la règle les leur attribuait depuis le début. Faire attendre S1 « que je finisse les 223 » était **une file d'attente que j'avais inventée**, et elle a coûté une fenêtre inactive à la productrice au meilleur rendement. Ce qui est à moi : le catalogue, la relecture, les instruments, et `stellungnahmeStatus`. **Rien d'autre.** Le négatif de S1 sur `prise-de-groupe.mjs` est vérifié (sortie vide sur `chat` et `fuhrpark`), et son périmètre déclaré était juste : le seul défaut vivant était dans les modules de S2, hors de son paquet. |
