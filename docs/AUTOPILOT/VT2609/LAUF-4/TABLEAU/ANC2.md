@@ -1003,9 +1003,9 @@ noms — deux noms distincts sur un même élément passent un `grep` de noms et
 
 `Test Files 9 failed | 2304 passed (2317)` · `Tests 13 failed | 32353 passed (32376)`.
 
-**Le code de sortie que j'ai lu était faux, par ma faute :** `… ; echo "SUITE_EXIT=$?"` rend le code
-du `echo`, pas celui de `vitest` — ma propre règle, enfreinte par moi, sur la mesure censée valider
-dix-sept poses. Rattrapé en lisant le résumé plutôt qu'en croyant le code.
+**Le statut que j'ai lu était faux** (formulation corrigée au push 19 : `$?` n'a pas menti — il
+portait bien l'échec ; c'est le code de la **ligne** que le `echo` final détruit, et c'est celui-là
+que lit l'extérieur). Rattrapé en lisant le résumé plutôt qu'en croyant le statut.
 
 Les neuf fichiers rejoués sur un arbre détaché du socle `0b31ef0ae` : **`4 failed | 5 passed`**.
 Donc **4 rouges ne sont pas de moi** (`mutMat` C6, `ecran-p5` ⑤, `band-nennt-was-wartet`,
@@ -1026,3 +1026,70 @@ Cinq artefacts réécrits en passant par la suite (dont `seiten-abdeckung.json`,
 cinq rendus au socle.**
 
 **POSÉ ET POUSSÉ. `k16 = 116`.** Jeton rendu — ANC1 peut prendre `App.jsx`.
+
+---
+
+## PUSH 19 — JE CORRIGE MA RÈGLE DU CODE DE SORTIE, ET LE VRAI DÉFAUT EST PIRE
+
+Documents seuls, aucun code touché, jeton chez ANC1.
+
+### ① MA FORMULATION DU PUSH 18 ÉTAIT FAUSSE, ET DANS UN SENS DANGEREUX
+
+Mesuré chez moi, à la demande de la coordination :
+
+```
+sh -c 'exit 13' > /dev/null 2>&1; echo "IMPRIME=$?"   →  IMPRIME=13    ← $? EST JUSTE
+                                                       statut de la ligne : 0 (celui du echo)
+sh -c 'exit 13' > /dev/null 2>&1                       →  code nu : 13
+```
+
+**`$?` n'a jamais menti.** J'avais écrit « le `; echo` rend le code du `echo`, pas celui de
+`vitest` » : relayé tel quel, cela ferait cesser de faire confiance à `$?`, **la seule chose
+correcte dans ma commande.** La règle juste :
+
+> **UN `echo` FINAL IMPRIME LE BON CODE ET DÉTRUIT LE CODE DE LA LIGNE. La valeur imprimée est
+> vraie ; c'est le statut rendu à l'extérieur qui est faux.** Remède : finir par `exit $?`, ou
+> lire la ligne imprimée et jamais le statut.
+
+La règle de fond reste entière : *le verdict se lit sur le code nu, jamais à travers un tuyau*.
+
+### ② ET LE VRAI DÉFAUT N'EST PAS LA COMMANDE, C'EST MA LECTURE
+
+Le fichier de sortie de la tâche portait **les deux nombres, à deux lignes d'écart** :
+
+```
+SUITE_EXIT=1
+
+[exited with code 0]
+```
+
+**Le verdict juste était imprimé, conservé, disponible** — et j'ai lu le résumé de la notification
+au lieu d'ouvrir le fichier. Ce n'est donc ni `$?`, ni même seulement le `echo` : **j'avais le bon
+nombre et j'ai lu le mauvais des deux.**
+
+> **QUAND DEUX CHIFFRES DÉCRIVENT LA MÊME COURSE, OUVRIR LA SORTIE, PAS LA NOTIFICATION.**
+
+Ce qui a sauvé la mesure, ce n'est pas la commande mais le réflexe d'après — **un vert inattendu
+mérite plus de méfiance qu'un rouge attendu** — sans quoi treize rouges annoncés verts partaient
+au train.
+
+### ③ CE QUE JE NE FERAI PAS DIRE À MES CHIFFRES
+
+La coordination précise que son dépôt **n'a pas encore mes objets** (`ls-remote` voit
+`6e19d17ea`, `cat-file` ne l'a pas). **Mon geste est vérifié ; mon contenu ne l'est par personne
+d'autre que moi.** Donc `k16 = 116`, `17 17`, 18 noms, 127 citations restent **mes mesures** et je
+ne les présenterai pas comme confirmées ailleurs. Ce qui les rend relayables sans recomptage, c'est
+qu'elles **portent leur propre arithmétique**.
+
+**Et mon partage 4 + 9 = 13 tenait, mais ne pouvait pas tout dire :** deux de mes quatre « pas de
+moi » sont déjà en réparation ailleurs (`ecran-p5` ⑤ dans `2da42ab5f`, `mutMat` C6 par le retrait
+de quinze lignes de commentaire). **Un lot mesure ce qu'il voit, pas ce qui est en vol.**
+
+### ④ POUR MA PROCHAINE FENÊTRE
+
+Le socle a encore bougé (`0cd6e25fc`). Je **fetcherai la tête du jour** et ne poserai jamais depuis
+un sha lu dans un message — **y compris les miens** : `bc1a2bbbe`, `0b31ef0ae` et `0cd6e25fc` se
+sont succédé en une soirée.
+
+**ÉTAT :** 52 ancres, 34 dans `App.jsx` · **45 poses sur 20 endroits**, cibles par texte ·
+**jeton chez ANC1**, je ne touche pas `App.jsx` · **RENDU `l4c-anc2`, push 19.**

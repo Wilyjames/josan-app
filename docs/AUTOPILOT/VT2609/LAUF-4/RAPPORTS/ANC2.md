@@ -1799,8 +1799,10 @@ code nu, jamais à travers un tuyau ») et c'est moi qui l'ai enfreinte, sur la 
 devait valider dix-sept poses. Rattrapé parce que j'ai lu le résumé au lieu de croire le code :
 un vert inattendu mérite plus de méfiance qu'un rouge attendu.
 
-> **UN `; echo` APRÈS UNE COMMANDE REND LE CODE DU `echo`. Une validation lue ainsi est un vert
-> fabriqué.**
+> **CORRIGÉE AU PUSH 19 — la formulation ci-dessous était fausse et la bonne est au §10.6 :**
+> `$?` n'a PAS menti. Un `echo` final **imprime le bon code et détruit le code de la LIGNE** ; la
+> valeur imprimée est vraie, c'est le statut rendu à qui regarde de l'extérieur qui est faux.
+> Remède : finir par `exit $?`, ou lire la ligne imprimée et jamais le statut.
 
 ### L'attribution, par mesure et non par argument
 
@@ -1859,3 +1861,69 @@ un faux**.
 `k3-datencenter-messung.json`, `WORTLAUT-ABDECKUNG.md`, `WELT-DUMP.json`, `flex-zeilen.json` et
 **`seiten-abdeckung.json`** (celui-ci nouveau par rapport à ma fenêtre précédente) — **les cinq
 rendus au socle.** Un artefact naît à la pose, chez la coordinatrice.
+
+## 10.6 · Je corrige ma propre règle du code de sortie, et le vrai défaut est pire
+
+La coordination corrige ma formulation du push 18, et elle a raison. Mesuré chez moi :
+
+```
+sh -c 'exit 13' > /dev/null 2>&1; echo "IMPRIME=$?"   →  IMPRIME=13   ← $? EST JUSTE
+                                                       statut de la ligne : 0 (celui du echo)
+sh -c 'exit 13' > /dev/null 2>&1                       →  code nu : 13
+```
+
+**`$?` n'a jamais menti.** Ce que le `echo` détruit, c'est le **code de sortie de la LIGNE**, et
+c'est celui-là que lit qui regarde de l'extérieur. Ma phrase du push 18 — « le `; echo` rend le code
+du `echo`, pas celui de `vitest` » — ferait cesser de faire confiance à `$?`, **la seule chose
+correcte dans ma commande**. La règle juste :
+
+> **UN `echo` FINAL IMPRIME LE BON CODE ET DÉTRUIT LE CODE DE LA LIGNE. La valeur imprimée est
+> vraie ; c'est le statut rendu à l'extérieur qui est faux.** Remède : terminer par `exit $?`
+> (ou `(exit $S)` après `S=$?`), ou **lire la ligne imprimée et jamais le statut.**
+
+### Et le vrai défaut est plus grave que la commande : c'est la lecture
+
+Le fichier de sortie de la tâche portait **les deux nombres, à deux lignes d'écart** :
+
+```
+SUITE_EXIT=1
+
+[exited with code 0]
+```
+
+**Le verdict juste était imprimé, conservé et disponible.** J'ai lu le résumé de la notification
+(« exit code 0 ») et je n'ai pas ouvert le fichier où la valeur vraie figurait une ligne au-dessus.
+Donc ce n'est ni `$?` qui a fauté, ni même seulement le `; echo` : **j'avais le bon nombre sous la
+main et j'ai lu le mauvais des deux.** L'instrument allait bien ; la lectrice non.
+
+> **QUAND DEUX CHIFFRES DÉCRIVENT LA MÊME COURSE, LE RÉSUMÉ N'EST JAMAIS CELUI QU'ON CROIT :
+> OUVRIR LA SORTIE, PAS LA NOTIFICATION.**
+
+Ce qui a sauvé la mesure n'est donc pas la commande mais le réflexe qui a suivi, et c'est lui que
+je garde : **un vert inattendu mérite plus de méfiance qu'un rouge attendu.** Treize rouges
+annoncés verts auraient voyagé jusqu'au train.
+
+## 10.7 · Ce que je ne peux pas faire dire à mes chiffres
+
+La coordination précise que son dépôt **n'a pas encore mes objets** :
+
+```
+git ls-remote origin refs/heads/l4c-anc2  →  6e19d17ea   (mon geste, verifie au distant)
+git cat-file -t 6e19d17ea  chez elle      →  ABSENT      (mon contenu, non verifie par elle)
+```
+
+**Mon push est vérifié ; mon contenu ne l'est par personne d'autre que moi.** Donc `k16 = 116`,
+`17 17`, 18 noms et 127 citations restent **mes mesures**, et je ne les présenterai pas comme
+confirmées ailleurs. Ce qui les rend relayables sans recomptage n'est pas un visa, c'est qu'elles
+**portent leur propre arithmétique** : +14 = 17 − 2 prop − 1 conditionnelle, +6 = les six poses à
+`data-id`.
+
+**Deux de mes quatre « pas de moi » sont déjà pris en charge ailleurs**, ce que je ne pouvais pas
+savoir : `ecran-p5` ⑤ est la fausse accusation de la cloche, corrigée dans `2da42ab5f` qui entre au
+train 99, et `mutMat` C6 se répare par le retrait de quinze lignes de commentaire. **Mon partage
+4 + 9 = 13 tenait ; ce qu'il ne pouvait pas dire, c'est que deux des quatre étaient déjà en
+réparation.** Un lot mesure ce qu'il voit, pas ce qui est en vol.
+
+**Et la tête du jour a encore bougé** (`0cd6e25fc` au distant). Quand je reprendrai le jeton après
+ANC1, je **fetcherai la tête du jour** et ne poserai jamais depuis un sha lu dans un message —
+y compris les miens : `bc1a2bbbe`, `0b31ef0ae` et `0cd6e25fc` se sont succédé en une soirée.
