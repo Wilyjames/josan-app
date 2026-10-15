@@ -20329,9 +20329,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Berichte lesen“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -20421,9 +20419,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Berichte lesen“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -20639,9 +20635,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -20725,9 +20719,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -20852,9 +20844,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -20938,9 +20928,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -21020,9 +21008,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -21106,9 +21092,7 @@
     "hinweis": "istAbwesend et maId sont des fonctions dans la porte, rendues ici par leur table ; la Schicht de Emre Kaya du 27.11 (B05 13:00-19:00) doit être bestätigt"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [],
    "kontrollen": [
@@ -21193,9 +21177,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -21281,9 +21263,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -21366,9 +21346,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -21446,9 +21424,7 @@
     "entschiedenVon": "Marek Wolf"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -21531,9 +21507,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -21612,9 +21586,7 @@
     "hinweis": "le retour doit être validé AVANT par rueckRepository.validieren (la même entrée que ses faits, l'essai valider puis reprendre) : la porte ne trouve que les retours à l'état validiert qui portent vorher"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -21806,9 +21778,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Leistungsnachweis archivieren“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -21992,9 +21962,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumente in der App senden“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -22088,9 +22056,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumente in der App senden“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -22293,9 +22259,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Durchführung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -22377,9 +22341,7 @@
     "vorher": null
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Durchführung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -22472,9 +22434,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Durchführung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -22562,9 +22522,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Durchführung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -22648,9 +22606,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Durchführung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -22734,9 +22690,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Durchführung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -22929,9 +22883,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -23015,9 +22967,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -23205,9 +23155,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lesebestätigungen“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -23293,9 +23241,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lesebestätigungen“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -23496,9 +23442,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „LN anfordern“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -23581,9 +23525,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „LN anfordern“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -23769,9 +23711,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Tankbeleg zuordnen“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {

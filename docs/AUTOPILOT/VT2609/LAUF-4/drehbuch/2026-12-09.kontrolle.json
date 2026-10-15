@@ -1548,9 +1548,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -1628,9 +1626,7 @@
     "hinweis": "LAUF 4, essai : PSA non quittancée"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -1715,9 +1711,7 @@
     ]
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -1820,9 +1814,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -1896,9 +1888,7 @@
     "basis": 5
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -1970,9 +1960,7 @@
     "grund": "LAUF 4, essai : tirage à refaire, la Mappe est retirée"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {

@@ -433,7 +433,7 @@ const ERWARTUNG_GRUEN = {
 export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, "utf8")), fakten = FAKTEN } = {}) {
   const tore = sweep.tore.filter((t) => t.schreibend);
   const schreibTore = new Map(tore.map((t) => [t.porte, t]));
-  const bericht = { fehlendeFakten: [], ankerNichtImCode: [], ohneBasis: [], ohneFalschen: [], rechtNichtEntziehbar: [], refusOhneMotif: [], codeWiderspruch: [], sweepIrrtum: [], rueckwegAbweichung: [], zweifel: [], verschmolzen: [], nachErgaenzt: [], uhrNachProduzent: [], ohneSchirmLesen: [], glockeManquante: [], ruckwegSansInverse: [] };
+  const bericht = { fehlendeFakten: [], ankerNichtImCode: [], ohneBasis: [], ohneFalschen: [], rechtNichtEntziehbar: [], refusOhneMotif: [], codeWiderspruch: [], sweepIrrtum: [], rueckwegAbweichung: [], zweifel: [], verschmolzen: [], nachErgaenzt: [], uhrNachProduzent: [], ohneSchirmLesen: [], glockeManquante: [], ruckwegSansInverse: [], doppelManquante: [], idempotenzManquante: [], auditManquante: [], monatManquante: [] };
   const F = (p) => fakten[p];
   // Le nom de la porte, retrouvé depuis SA FICHE (par référence d'objet, pas
   // par contenu) : `objektLesen` ne reçoit que `f`, jamais le nom qui l'a
@@ -806,17 +806,40 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     const werte = [];
     const lesen = objektLeser(f, a);
     // Un contrôle vert s'essaie sur ce qu'il affirme ; ce que la lecture de la source en dit reste à côté (`gelesen`).
+    // 15.10.2026 (R22, commission A2) : les quatre gardes ci-dessous sont les
+    // SŒURS de celle de NOTIFICATION/glocke (ci-dessous) — même raison d'être.
+    // Le Gate Sweep peut rendre un contrôle gruen pour une porte dont MA fiche
+    // n'a pas encore la clef qu'il suppose (`doppel`, `idempotenz`, `audit`,
+    // `monat` : couple instrument/app désaccordé) ; sans garde, `f.X.champ`
+    // sur `undefined` arrête tout le générateur sans dire pourquoi. Le motif
+    // se nomme et le geste se pose quand même (REFUS AVEC MOTIF, jamais un
+    // crash muet, jamais un vert en douce).
     if (K["DOUBLE CLICK"].stand === "gruen") {
-      im.push(pruefung(t, "DOUBLE CLICK", { ergebnis: "ok", zaehlt: "une seule écriture", ...(f.doppel.ergebnis === "refus" ? { zweiterAufruf: { ergebnis: "refus", ...motifVon(f.doppel, `${t.porte}#DOUBLE CLICK`) } } : {}), gelesen: glatt(f.doppel.zaehlt) }));
-      werte.push({ was: "écritures après deux appels en vol", wert: 1 });
+      if (!f.doppel) {
+        bericht.doppelManquante.push({ porte: t.porte, zeile: `${t.datei}:${K["DOUBLE CLICK"].zeile}` });
+        im.push(pruefung(t, "DOUBLE CLICK", { ergebnis: "ok", erwartung: "le Gate Sweep dit DOUBLE CLICK gruen, mais FAKTEN n'a pas de `doppel` pour cette porte : à compléter (voir bericht.doppelManquante)" }));
+      } else {
+        im.push(pruefung(t, "DOUBLE CLICK", { ergebnis: "ok", zaehlt: "une seule écriture", ...(f.doppel.ergebnis === "refus" ? { zweiterAufruf: { ergebnis: "refus", ...motifVon(f.doppel, `${t.porte}#DOUBLE CLICK`) } } : {}), gelesen: glatt(f.doppel.zaehlt) }));
+        werte.push({ was: "écritures après deux appels en vol", wert: 1 });
+      }
     }
     if (K["IDEMPOTENCE"].stand === "gruen") {
-      im.push(pruefung(t, "IDEMPOTENCE", { ergebnis: "ok", gelesen: glatt(f.idempotenz.verhalten), quelle: f.idempotenz.quelle || null }));
-      werte.push({ was: "écritures après la répétition du geste", wert: 1 });
+      if (!f.idempotenz) {
+        bericht.idempotenzManquante.push({ porte: t.porte, zeile: `${t.datei}:${K["IDEMPOTENCE"].zeile}` });
+        im.push(pruefung(t, "IDEMPOTENCE", { ergebnis: "ok", erwartung: "le Gate Sweep dit IDEMPOTENCE gruen, mais FAKTEN n'a pas de `idempotenz` pour cette porte : à compléter (voir bericht.idempotenzManquante)" }));
+      } else {
+        im.push(pruefung(t, "IDEMPOTENCE", { ergebnis: "ok", gelesen: glatt(f.idempotenz.verhalten), quelle: f.idempotenz.quelle || null }));
+        werte.push({ was: "écritures après la répétition du geste", wert: 1 });
+      }
     }
     if (K["AUDIT"].stand === "gruen") {
-      im.push(pruefung(t, "AUDIT", { ergebnis: "ok", aktion: f.audit.aktion, quelle: f.audit.quelle || null }));
-      lesen.push({ profil: verlaufLeser(a), schirm: "verlauf", anker: "verlauf-zeile", wert: f.audit.aktion });
+      if (!f.audit) {
+        bericht.auditManquante.push({ porte: t.porte, zeile: `${t.datei}:${K["AUDIT"].zeile}` });
+        im.push(pruefung(t, "AUDIT", { ergebnis: "ok", erwartung: "le Gate Sweep dit AUDIT gruen, mais FAKTEN n'a pas de `audit` pour cette porte : à compléter (voir bericht.auditManquante)" }));
+      } else {
+        im.push(pruefung(t, "AUDIT", { ergebnis: "ok", aktion: f.audit.aktion, quelle: f.audit.quelle || null }));
+        lesen.push({ profil: verlaufLeser(a), schirm: "verlauf", anker: "verlauf-zeile", wert: f.audit.aktion });
+      }
     }
     if (K["NOTIFICATION"].stand === "gruen") {
       // 15.10.2026 (mesure D1, Befund 09 sur backup.adminProtokolleLoeschen) —
@@ -1052,7 +1075,17 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     // ⑥ CLOSED MONTH gruen : après la clôture de novembre
     if (K["CLOSED MONTH"].stand === "gruen") {
       const ctag = max(eigenTag, TAGE.monatZu);
-      ablage(ctag, "C", geste({
+      if (!f.monat) {
+        bericht.monatManquante.push({ porte: t.porte, zeile: `${t.datei}:${K["CLOSED MONTH"].zeile}` });
+        ablage(ctag, "C", geste({
+          tag: ctag, profil: a, k: ak, familie: "monat-zu", t, tor: t.porte, eingabe: {},
+          erwartet: { ergebnis: "ok", erwartung: "le Gate Sweep dit CLOSED MONTH gruen, mais FAKTEN n'a pas de `monat` pour cette porte : à compléter (voir bericht.monatManquante)" }, lesen: objektLeser(f, a),
+          pruefungen: [pruefung(t, "CLOSED MONTH", { ergebnis: "ok", erwartung: "FAKTEN n'a pas de `monat` pour cette porte : à compléter (voir bericht.monatManquante)" })],
+          nach: ctag === eigenTag && PHASEN.indexOf("C") >= PHASEN.indexOf(ph) ? [pass.id] : [],
+          text: `${NAMEN[a] || a} écrit ${t.porte} daté de novembre après la clôture : « monat » manque à FAKTEN`,
+          extra: { funktion: f.funktion },
+        }), rang);
+      } else ablage(ctag, "C", geste({
         tag: ctag, profil: a, k: ak, familie: "monat-zu", t, tor: t.porte, eingabe: f.monat.eingabe,
         erwartet: refus(f.monat, `${t.porte}#CLOSED MONTH`), lesen: objektLeser(f, a),
         pruefungen: [pruefung(t, "CLOSED MONTH", { ergebnis: "refus", ...motifVon(f.monat, `${t.porte}#CLOSED MONTH`) })],
@@ -1107,7 +1140,13 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       const erw = motif ? { ergebnis: "refus", motif, quelle: eigen ? f.recht.quelle : WACHE_QUELLE } : refus(null, `${t.porte}#LIVE RIGHT REMOVED`);
       const g = ablage(tag, "B", geste({
         tag, profil: halter, k: halter === "mitarbeiter" ? f.konto : undefined, familie: "recht-entzogen", t, tor: t.porte,
-        eingabe: mitAkteur(f.eingabe, f.akteur, halter), erwartet: erw, lesen: objektLeser(f, halter),
+        // D-DREHBUCH-RECHT-ENTZOGEN (M4, FILE-DES-DEFAUTS.md §DB) : le refus
+        // que ce geste attend n'est jugé QUE par son propre contrôle LIVE
+        // RIGHT REMOVED (ci-dessous) — la porte elle-même, appelée nue par le
+        // banc, n'enforce aucune garde de matrice et répond ok. `erwartet`
+        // porte donc « ok » ; `erw.motif`/`erw.quelle` restent dans la
+        // pruefung, seule responsable du refus.
+        eingabe: mitAkteur(f.eingabe, f.akteur, halter), erwartet: { ergebnis: "ok" }, lesen: objektLeser(f, halter),
         pruefungen: [pruefung(t, "LIVE RIGHT REMOVED", { ergebnis: "refus", motif: erw.motif, quelle: erw.quelle, halter, ...(eigen ? { garde: "eigen" } : { bereich: schluessel }) })],
         nach: entzug ? [entzug.id] : [passageId.get(t.porte)].filter((x) => x && tag === passTag.get(t.porte) && phase(t) === "A"),
         banc, ecran,
