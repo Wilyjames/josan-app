@@ -14680,6 +14680,7 @@
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "mitarbeiterId": "m01",
+    "name": "Jonas Weber",
     "text": "Ich hatte die Warnweste im Fahrzeug gelassen, das war mein Fehler.",
     "sprache": "de",
     "wer": "chefin",
@@ -14830,6 +14831,7 @@
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "mitarbeiterId": "m01",
+    "name": "Jonas Weber",
     "text": "Ich hatte die Warnweste im Fahrzeug gelassen, das war mein Fehler.",
     "sprache": "de",
     "wer": "chefin",
@@ -24643,6 +24645,7 @@
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "mitarbeiterId": "m01",
+    "name": "Jonas Weber",
     "text": "Ich hatte die Warnweste im Fahrzeug gelassen, das war mein Fehler.",
     "sprache": "de",
     "wer": "chefin",
@@ -31719,6 +31722,7 @@
    "torOrt": "src/modules/koordination/repository.js:1749",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-02",
+    "titel": "Bestätigung von M04 ausstehend",
     "wer": "chefin",
     "grund": "",
     "basis": {
@@ -31795,6 +31799,7 @@
    "torOrt": "src/modules/koordination/repository.js:1749",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-02",
+    "titel": "Bestätigung von M04 ausstehend",
     "wer": "chefin",
     "grund": "Endabnahme zu früh : die Bestätigung von M04 fehlt noch",
     "basis": {
@@ -31957,6 +31962,7 @@
    "torOrt": "src/modules/koordination/repository.js:1749",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-02",
+    "titel": "Bestätigung von M04 ausstehend",
     "wer": "chefin",
     "grund": "Endabnahme zu früh : die Bestätigung von M04 fehlt noch",
     "basis": {
@@ -41710,6 +41716,7 @@
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "mitarbeiterId": "m01",
+    "name": "Jonas Weber",
     "text": "Ich hatte die Warnweste im Fahrzeug gelassen, das war mein Fehler.",
     "sprache": "de",
     "wer": "chefin",
