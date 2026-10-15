@@ -158,3 +158,99 @@ describe("⑤ le doute est écrit comme un doute, et il est porté à la coordin
     expect(corps).toContain("await sSet(MATERIAL_KEY, neu)");
   });
 });
+
+// ============================================================
+//  ⑥ 15.10.2026 — LA MESURE COMMANDÉE PAR LA COORDINATION.
+//
+//  Sa question, mot pour mot : « cette écriture est-elle un CACHE
+//  recalculable (une cascade rejouée à chaque chargement) ou une écriture
+//  métier qu'un lecteur déclenche ? Si c'est un cache, il sort de la lecture
+//  sans rien changer pour personne. Si c'est du métier, alors une lecture
+//  d'écran écrit du métier et c'est un défaut bien plus gros que son
+//  étiquette. » Et son ordre : ne rien poser avant la réponse.
+//
+//  LE CRITÈRE, qui n'est pas une impression : un cache se reconnaît à ceci
+//  que son ABSENCE ne change rien pour personne — qui en a besoin le
+//  recalcule. Ici, personne ne le recalcule : `mitStammdaten` n'a qu'UN
+//  appelant dans tout le dépôt, et c'est cette lectrice. Les trente autres
+//  portes du module lisent `S.inventar` BRUT, du magasin. Donc un article
+//  Stammdaten que la lectrice n'a pas écrit N'EXISTE PAS pour elles — et la
+//  clause ④ ci-dessous le joue : la porte d'écriture REFUSE un article vrai
+//  avant la lecture, et l'accepte après.
+//
+//  RÉPONSE : ÉCRITURE MÉTIER. Rien n'est posé ici — c'est la coordination
+//  qui tranche, avec cette mesure.
+// ============================================================
+const corpsDeMit = () => {
+  const i = SRC.indexOf("const mitStammdaten = (S) =>");
+  return SRC.slice(i, SRC.indexOf("\n};", i));
+};
+
+describe("⑥ cache ou métier : la mesure que la coordination a commandée", () => {
+  it("① personne ne recalcule : `mitStammdaten` n'a QU'UN appelant, et c'est la lectrice", () => {
+    // La définition s'écrit « const mitStammdaten = (S) => » : elle ne compte
+    // pas comme un appel. Les appels s'écrivent « mitStammdaten( ».
+    const appels = SRC.split("mitStammdaten(").length - 1;
+    expect(appels, "un seul appel dans tout le fichier").toBe(1);
+    const u = SRC.indexOf("  async uebersicht() {");
+    const corpsU = SRC.slice(u, SRC.indexOf("\n  }", u));
+    expect(corpsU, "et cet appel est DANS la lectrice").toContain("mitStammdaten(S)");
+    // Et elle ne peut pas être appelée d'ailleurs : elle n'est pas exportée.
+    expect(SRC).not.toContain("export const mitStammdaten");
+  });
+
+  it("② ce qu'elle écrit n'est pas un affichage : c'est une FICHE, avec sa naissance", () => {
+    const corps = corpsDeMit();
+    expect(corps, "une date de naissance, qui ne se recalcule pas").toContain("createdAt: new Date().toISOString()");
+    expect(corps, "et un registre de pierres tombales, qu'un cache n'a pas").toContain("geloeschteStammdaten");
+  });
+
+  it("③ et elle ne republie pas l'inventaire : elle republie TOUT le magasin", () => {
+    // `{ ...S, inventar: … }` — le sSet de la lectrice porte donc aussi les
+    // bewegungen, les rueckgaben, le verbrauch et l'audit, depuis une photo
+    // prise HORS de la file d'écritures de la clef (nurLesen, storage.js:1566).
+    expect(corpsDeMit()).toContain("{ ...S, inventar: [...(S.inventar || []), ...fehlend] }");
+    const u = SRC.indexOf("  async uebersicht() {");
+    expect(SRC.slice(u, SRC.indexOf("\n  }", u))).toContain("await sSet(MATERIAL_KEY, neu)");
+  });
+
+  it("④ JOUÉ — LA RÉPONSE : sans la lectrice, une porte d'ÉCRITURE refuse un article VRAI", async () => {
+    const geste = () => materialRepository.verbrauchsartSetzen("std-box", "verbrauchbar",
+      { wer: "Tim Reuter", grund: "Mesure D3", rolle: "material" });
+    // AVANT : l'article standard n'est pas dans le magasin, la porte le nie.
+    await expect(geste(), "avant la lecture, la porte nie l'article").rejects.toThrow(/Artikel nicht gefunden/);
+    // La LECTURE — aucun droit demandé, aucune file, aucune Wache.
+    await materialRepository.uebersicht();
+    // APRÈS : le même geste passe. Ce n'est donc pas un cache : son absence
+    // ne « ne change rien pour personne », elle fait REFUSER un fait vrai.
+    const neu = await geste();
+    expect(neu && neu.id).toBe("std-box");
+    expect(neu && neu.verbrauchsart).toBe("verbrauchbar");
+  });
+
+  it("⑤ et la fiche ainsi semée se comporte en FAIT : elle se supprime, et ne revient pas", async () => {
+    await materialRepository.uebersicht();
+    await materialRepository.inventarLoeschen("std-box", "Mesure D3", "Tim Reuter");
+    const S1 = await S.sGet(MATERIAL_KEY, null);
+    expect((S1.geloeschteStammdaten || []), "une pierre tombale est posée").toContain("std-box");
+    // Et la lectrice NE LA RESSUSCITE PAS : le re-seed respecte la tombe.
+    await materialRepository.uebersicht();
+    const S2 = await S.sGet(MATERIAL_KEY, null);
+    expect((S2.inventar || []).some((a) => a && a.id === "std-box")).toBe(false);
+  });
+
+  it("⑥ LE VERDICT, et il est écrit : écriture MÉTIER, pas cache", () => {
+    // Ce que la mesure établit, et que la coordination tranchera :
+    //  · un cache n'a ni naissance, ni pierre tombale, ni porte de suppression
+    //    au motif obligatoire — celui-ci a les trois (clauses ② et ⑤) ;
+    //  · un cache est recalculable par qui en a besoin — celui-ci ne l'est
+    //    par personne (clause ①), et son absence fait REFUSER un fait vrai
+    //    à une porte d'écriture (clause ④).
+    // Donc la lectrice d'écran EST le semoir du catalogue, hors file et hors
+    // Wache. Le remède ne peut pas être « qu'elle n'écrive plus » tout court :
+    // il faut que le semis ait sa propre porte. Ce n'est pas au lot de le
+    // décider seul — le fragment porte le doute, et la coordination arbitre.
+    expect(F.zweifel).toContain("HORS DE LA FILE DE SA PROPRE CLEF");
+    expect(F.zweifel).toContain("À trancher par la coordination");
+  });
+});

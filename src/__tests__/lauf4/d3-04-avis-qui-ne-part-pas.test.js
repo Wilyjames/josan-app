@@ -372,3 +372,52 @@ describe("④ la forme ⑦ (l'avis remplacé que le contrôle ne voit pas)", () 
     expect(await glocken([])).toHaveLength(0);
   });
 });
+
+// ============================================================
+//  ⑥ 15.10.2026 — LA CITATION QUI DÉRIVE, CORRIGÉE CHEZ MOI.
+//
+//  La coordination m'a reprise sur un chiffre que je lui avais répété sans
+//  ouvrir le fichier : `meldungUnveraendert` « notifications/repository.js
+//  ~l.295 ». La 295 est VIDE. Vérifié ici à la source : la déclaration est à
+//  la 319, `NICHT_VERGLEICHEN` à la 318, et elle est employée aux 280, 820,
+//  899. C'est la PREMIÈRE forme de fausse accusation — une citation qu'on se
+//  passe de main en main sans l'ouvrir — appliquée à moi-même.
+//
+//  QUATRE commentaires de la maison portent le `l.295` périmé (mesuré :
+//  quatre, pas cinq). UN SEUL est dans mon domaine, et c'est le seul que je
+//  corrige : `unterkunft/logic.js:1493`. Ses trois voisins de la même phrase
+//  avaient dérivé aussi (`sendeAlle` qui réécrit `state:notifv2`, le
+//  `created_at` neuf, la ligne `notifications_gesendet`) — les quatre sont
+//  remis à ce que la source dit, et CE BANC LES TIENT : si le fichier bouge,
+//  c'est ici que je l'apprends, et la citation ne repart pas fausse.
+//
+//  Les trois autres porteurs du `l.295` ne sont pas à moi
+//  (`notifications/__tests__/n453…`, `kraftstoff/logic.js:689`,
+//  `abwesenheit/logic.js:328`) : ils partent en constat à la coordination.
+// ============================================================
+describe("⑥ la citation de `meldungUnveraendert` est celle de la source", () => {
+  const NOTIF = lies("src/modules/notifications/repository.js").split("\n");
+  const UKL = lies("src/modules/unterkunft/logic.js").split("\n");
+  const ligne = (n) => NOTIF[n - 1];
+
+  it("la déclaration est à la 319, et la 295 est vide", () => {
+    expect(ligne(319)).toContain("export function meldungUnveraendert(alt, neu)");
+    expect(ligne(318)).toContain("const NICHT_VERGLEICHEN");
+    expect((ligne(295) || "").trim(), "la 295 ne porte rien").toBe("");
+  });
+
+  it("et les trois chiffres voisins disent ce que mon commentaire affirme", () => {
+    expect(ligne(907), "sendeAlle réécrit state:notifv2").toContain("await sSet(KV_NOTIF_V2_KEY, await kuerzen(aktuell))");
+    expect(ligne(893), "l'entrée repart avec un created_at neuf").toContain("created_at: new Date().toISOString()");
+    expect(ligne(914), "et une ligne part au Verlauf").toContain('aktion: "notifications_gesendet"');
+  });
+
+  it("mon fichier porte ces quatre chiffres, et plus le périmé", () => {
+    const bloc = UKL.slice(1492, 1496).join("\n");
+    expect(bloc).toContain("notifications/repository.js l.319");
+    expect(bloc).toContain("(l.907)");
+    expect(bloc).toContain("(l.893)");
+    expect(bloc).toContain("(l.914)");
+    expect(bloc, "le chiffre périmé a disparu de chez moi").not.toContain("l.295");
+  });
+});

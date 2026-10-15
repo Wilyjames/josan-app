@@ -1490,10 +1490,10 @@ export function kuendigungsDeadline(v) {
 //  courant. Or l'identifiant de cette cloche — `uk-vertrag:<drole>:<art>:<id>`
 //  — ne porte AUCUN palier : rien n'absorbait le mouvement. Le titre changeait
 //  donc chaque jour pendant toute la fenêtre d'avertissement (60 jours par
-//  défaut), `meldungUnveraendert` (notifications/repository.js l.295)
-//  répondait « changé », `sendeAlle` réécrivait `state:notifv2` (l.883),
-//  l'entrée repartait avec un `created_at` NEUF (l.869) et une ligne
-//  `notifications_gesendet` partait au Verlauf (l.889) — au premier
+//  défaut), `meldungUnveraendert` (notifications/repository.js l.319)
+//  répondait « changé », `sendeAlle` réécrivait `state:notifv2` (l.907),
+//  l'entrée repartait avec un `created_at` NEUF (l.893) et une ligne
+//  `notifications_gesendet` partait au Verlauf (l.914) — au premier
 //  chargement du jour nouveau, sans un geste.
 //
 //  LE TITRE PORTE DÉSORMAIS LA DATE : doctrine R07/A12 du 03.09
