@@ -250,7 +250,7 @@ const _roh = {
   },
 
   /** Loger un Mitarbeiter sur une période — et, depuis le 04.09, SUR UN LIT. */
-  async belegen(id, { maId, name, von, bis = "", bett = "" }, akteur) {
+  async belegen(id, { maId, name, von, bis = "", bett = "" } = {}, akteur) {
     if (!von) throw new Error("Beginn (von) ist Pflicht.");
     const alt = await _roh.liste();
     const u = alt.find((x) => x.id === id);
@@ -509,7 +509,7 @@ const _roh = {
   },
 
   // ---------- Le suivi des paiements (Wortlaut 45) ----------
-  async zahlungErfassen(id, { monat, betrag, bezahltAm = "", notiz = "" }, akteur) {
+  async zahlungErfassen(id, { monat, betrag, bezahltAm = "", notiz = "" } = {}, akteur) {
     if (!monat) throw new Error("Monat ist Pflicht.");
     if (!(+betrag > 0)) throw new Error("Betrag muss positiv sein.");
     const alt = await _roh.liste();
@@ -2334,4 +2334,33 @@ export async function unterkunftProblemMelden({ unterkunftId, text }, akteur) {
  *  La garde entre EN LIGNE sur la lecture de la liste : les fiches du Gate
  *  Sweep citent ce fichier à la ligne, et une ligne de plus avant une porte
  *  citée ferait mentir les citations sans rien changer au code.
+ * ============================================================ */
+
+/* ============================================================
+ *  15.10.2026 · LAUF 4, lot D3 — « D-PORTE-CASSE-A-VIDE » : `belegen` ET
+ *  `zahlungErfassen` REFUSAIENT AVEC LES MOTS DU MOTEUR.
+ *
+ *  MESURÉ (banc `d3-05-porte-cassee-a-vide.test.js`). Appelées sans leur
+ *  objet, les deux portes levaient « Cannot destructure property 'maId' of
+ *  'undefined' » et « Cannot destructure property 'monat' of 'undefined' » —
+ *  au lieu de « Beginn (von) ist Pflicht. » et « Monat ist Pflicht. »,
+ *  qu'elles portent depuis toujours à la ligne suivante. Le `= {}` les laisse
+ *  arriver jusqu'à leur propre garde.
+ *
+ *  CE QUE CELA NE CHANGE PAS, et une clause du banc le tient pour chacune :
+ *  rien de ce qui passait ne passe, rien de ce qui refusait ne cesse de
+ *  refuser. Aucune des deux n'écrit quand elle refuse — ni magasin, ni trace,
+ *  ni cloche. SEULS LES MOTS CHANGENT.
+ *
+ *  ET CE N'EST PAS LA CAUSE DU ROUGE DU BANC DU VOLLUNTERNEHMENSTEST, qui
+ *  est dans l'instrument : les gestes de `kontrollen.mjs` sont COMPLETS, mais
+ *  ils nomment l'objet sous une clef (`belegung`, `zahlung`) que le joueur
+ *  générique passait en bloc comme argument unique. Le train 81 a posé les
+ *  deux adaptateurs (`scripts/v10/lauf4/banc/aufrufer.mjs:1245` et `:1248`),
+ *  au même diagnostic. Ce qui est corrigé ici est le trou de robustesse d'une
+ *  ligne que M4 avait nommé en joignant son avertissement : « NON prouvé en
+ *  production, l'écran passe toujours un objet ». Relu site par site, c'est
+ *  vrai — `befehle.metier.js:171` refuse « Mitarbeiter fehlt » avant
+ *  d'écrire, `SaatPanel.jsx:157` passe le retour d'une fabrique,
+ *  `UnterkunftHaeuser.jsx:336` un littéral.
  * ============================================================ */

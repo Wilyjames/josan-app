@@ -1828,7 +1828,7 @@ const kv = {
 
   // ---------- Urlaub-Verwaltung (par MA) ----------
   async urlaubSpeichern(maId, konto, akteur) {
-    if (!maId) throw new Error("Mitarbeiter wählen");
+    if (!maId) throw new Error("Mitarbeiter wählen"); if (!konto) throw new Error("Urlaubskonto fehlt");
     const fehler = urlaubFehler(konto);
     if (fehler) throw new Error(fehler);
     const S = norm(await sGet(VERWALTUNG_KEY, null));
@@ -2362,7 +2362,7 @@ const kv = {
   //  le bureau : il n'y a personne à prévenir (audit 24.07, pruefeEmpfaenger).
   // ------------------------------------------------------------
   async dokumentAblaufMelden({ mitarbeiter = [], now = new Date() } = {}) {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    if (!Array.isArray(mitarbeiter)) throw new Error("Mitarbeiterliste fehlt"); const S = norm(await sGet(VERWALTUNG_KEY, null));
     const liste = laeuftAbListe(S.maDokumente, S.dokumentTypen, mitarbeiter, now);
     // L'IDEMPOTENCE SE LIT CHEZ LE DESTINATAIRE, ELLE NE S'ÉCRIT PAS ICI.
     // Une marque dans `state:verwaltung` aurait fait de l'OUVERTURE d'un écran
@@ -3650,3 +3650,47 @@ function urlaubStorniertNotif({ maId, antragId, von, bis, grund }) {
     text: `${von || "?"} → ${bis || "?"} — ${clean(grund)}`,
     ziel: { view: "konto" } };
 }
+
+/* ============================================================
+ *  15.10.2026 · LAUF 4, lot D3 — « D-PORTE-CASSE-A-VIDE » : `urlaubSpeichern`
+ *  PASSAIT SON PROPRE VALIDATEUR PUIS CASSAIT, ET `dokumentAblaufMelden`
+ *  COMPTAIT UNE PHRASE.
+ *
+ *  MESURÉ (banc `d3-05-porte-cassee-a-vide.test.js`).
+ *
+ *  `urlaubSpeichern(maId, konto, akteur)` — sans `konto`, `urlaubFehler` rend
+ *  `null` (il est écrit null-safe : `k && k[f]`), la porte croit donc la
+ *  saisie bonne, puis lève « Cannot read properties of undefined (reading
+ *  'jahr') » vingt lignes plus bas. Le compte qui manque se NOMME désormais,
+ *  à côté du Mitarbeiter qui manquait déjà — et dans cet ordre : une clause
+ *  du banc tient que « Mitarbeiter wählen » reste premier.
+ *
+ *  `dokumentAblaufMelden({ mitarbeiter })` — un `mitarbeiter` qui n'est pas
+ *  une liste levait « (mitarbeiter || []).map is not a function ». Cette
+ *  porte rend un COMPTE (`{ geprueft, gesendet }`), et c'est pourquoi elle
+ *  REFUSE au lieu de se replier sur la liste vide : la règle que la
+ *  coordination a tirée de la « famille du faux vert » est qu'une porte qui
+ *  rend un compte ne rend JAMAIS 0 en silence sur une entrée qu'elle n'a pas
+ *  su lire. Un repli à `[]` aurait rendu `geprueft: 0` — « rien n'expire »,
+ *  dit avec l'aplomb d'une mesure. Et l'appelante de l'écran enveloppe son
+ *  appel dans un `.catch(() => {})` (`VerwaltungBereich.jsx:2852`) : un
+ *  zéro faux y serait passé sans que personne ne le voie jamais.
+ *  `mitarbeiter` ABSENT garde son défaut `[]` — c'est le geste du boot, et
+ *  une clause le tient.
+ *
+ *  CE QUE CELA NE CHANGE PAS : rien de ce qui passait ne passe, rien de ce
+ *  qui refusait ne cesse de refuser ; quatre clauses de témoin contraire le
+ *  tiennent, dont le chemin normal des deux portes.
+ *
+ *  ET LA CAUSE DU ROUGE DU BANC DU VOLLUNTERNEHMENSTEST EST DANS
+ *  L'INSTRUMENT, PAS ICI. `urlaubSpeichern` prend trois arguments
+ *  POSITIONNELS que le geste nomme tous les trois ; le joueur générique
+ *  passait l'enveloppe en premier, si bien que `maId` recevait l'objet et
+ *  `konto` restait vide. Et le `mitarbeiter` du geste de
+ *  `dokumentAblaufMelden` est une PHRASE — « {les quinze Mitarbeiter des
+ *  Stammdaten, m01 à m15} » — un marqueur de rédaction que rien n'a résolu en
+ *  liste. **Aucune des deux n'a d'adaptateur dans
+ *  `scripts/v10/lauf4/banc/aufrufer.mjs` à ce jour**, là où le train 81 en a
+ *  posé pour les deux portes voisines du logement, au même diagnostic. Ce
+ *  fichier est celui du lot K2 : ce lot mesure et nomme, il n'y écrit pas.
+ * ============================================================ */
