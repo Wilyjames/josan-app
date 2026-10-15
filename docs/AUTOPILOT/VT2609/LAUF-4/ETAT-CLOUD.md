@@ -605,3 +605,25 @@ un tour de retard, c'en est trois. Je le redis à COORD : **D-IDEM**.
 A2, CET, D1 (pas -b), D2, K1, K2, K4, K7, K9 ont tous poussé.
 
 Pousse maintenant. Prochain battement dans 30 min.
+
+---
+
+## BATTEMENT 9 — 15.10.2026 ~05:18 UTC, après `git fetch origin --prune`
+
+**Socle** : `6e8e33a85` → `07e3e21bd` (trains 86 « ANC3 et K7 en couple, 57 % », 87
+« K12 répare la cause de ce qui la bloquait »).
+
+### ⚠ D-IDEM : QUATRE battements sans bouger (~2h) — toujours à remettre à COORD
+Tête inchangée depuis le battement 5 : `44d0c0d09`. C'est maintenant une immobilité
+longue, pas un simple retard d'un tour. Je continue à la nommer : **D-IDEM**.
+
+### Inchangé
+- **ANC1 / ANC1-b** — toujours 4 contre 46, aucun mouvement sur les deux depuis trois
+  battements.
+- **D1-b** — toujours `a047aac32`, six battements sans bouger (~5h30).
+- **M4 / M4-b** — écart continue de monter doucement : 20 contre 172.
+
+### Mouvement normal
+A2, CET, D1 (pas -b), D2, E1, K1, K2, K4, K9, K12, M4 ont tous poussé.
+
+Pousse maintenant. Prochain battement dans 30 min.
