@@ -2,7 +2,7 @@
   "tag": "2026-12-04",
   "kopf": null,
   "gemessenAm": "2026-12-04T22:59:00.000Z",
-  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-03.json",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-03.json (veille nommée : le calendrier n'en a pas)",
   "banc": {
     "gesamt": 575,
     "spielbar": 574,
@@ -21,19 +21,19 @@
   },
   "gespielt": 574,
   "summe": {
-    "FAIL": 213,
-    "PASS": 297,
+    "FAIL": 212,
+    "PASS": 298,
     "MONDE": 23,
     "NICHT_SPIELBAR": 40,
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 116,
-    "gesten_ms": 612764,
-    "gesamt_ms": 612879
+    "aufbau_ms": 51,
+    "gesten_ms": 494576,
+    "gesamt_ms": 494627
   },
   "klassen": {
-    "FAIL": 213,
+    "FAIL": 212,
     "MONDE": 23,
     "NICHT_SPIELBAR": 40,
     "FEHLER": 1
@@ -1601,13 +1601,6 @@
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Zuordnung B02 de vt2609-uk-01>"
     },
     {
-      "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentAblaufMelden#kontrolle",
-      "tor": "verwaltungRepository.dokumentAblaufMelden",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : (mitarbeiter || []).map is not a function"
-    },
-    {
       "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentAnfordern#kontrolle",
       "tor": "verwaltungRepository.dokumentAnfordern",
       "verdict": "FAIL",
@@ -1991,12 +1984,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 196,
+    "A": 195,
     "B": 0,
     "C": 0,
     "K": 17,
     "I": 1,
     "M": 23,
-    "OFFEN": 338
+    "OFFEN": 339
   }
 }

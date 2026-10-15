@@ -2,7 +2,7 @@
   "tag": "2026-12-01",
   "kopf": null,
   "gemessenAm": "2026-12-01T22:59:00.000Z",
-  "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-30.json",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-30.json (veille nommée : le calendrier n'en a pas)",
   "banc": {
     "gesamt": 217,
     "spielbar": 212,
@@ -29,9 +29,9 @@
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 65,
-    "gesten_ms": 44970,
-    "gesamt_ms": 45035
+    "aufbau_ms": 44,
+    "gesten_ms": 34681,
+    "gesamt_ms": 34725
   },
   "klassen": {
     "FAIL": 80,
@@ -388,7 +388,7 @@
       "tor": "verwaltungRepository.dokumentAblaufMelden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : (mitarbeiter || []).map is not a function"
+      "zitat": "relecture en échec : dokumente (0 ligne(s) au centre des documents, aucune ne porte « nicht planbar »)"
     },
     {
       "id": "2026-12-01|statistiker|kondition-november-falscher-akteur|M08#stoerung",
