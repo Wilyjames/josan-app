@@ -2169,6 +2169,53 @@ describe("LAUF 4 · banc · la clef du cahier n'est pas un identifiant du monde"
     // que la traduction vit dans `argumenteBauen` et non dans une entrée.
     expect([...portes].filter((t) => !AUFRUFER[t]).length).toBeGreaterThan(15);
   }, 120000);
+
+  // La prudence demandée par la seconde fenêtre : on ne traduit une clef que
+  // si le MONDE porte la maison qu'elle nomme. Traduire une clef que le parc
+  // ne porte pas, ce serait fabriquer un identifiant — et un geste qui
+  // éprouve justement un refus (« la maison n'existe pas ») verdirait à tort.
+  it("⑥ une clef que le parc ne porte PAS reste telle quelle", async () => {
+    const { hausSchluesselAufloesen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { unterkunftRepository } = await import("../../modules/unterkunft/repository.js");
+    const parc = await unterkunftRepository.liste();
+    // Une clef qui a la FORME d'une clef du cahier sans y être déclarée :
+    // le parc ne la porte sous aucun nom, donc rien ne la remplace.
+    const absente = "vt2609-uk-99";
+    expect(parc.some((u) => u.id === absente)).toBe(false);
+    const r = await hausSchluesselAufloesen({ id: absente });
+    expect(r.eingabe.id).toBe(absente);
+    expect(r.aufgeloest).toEqual([]);
+  });
+
+  it("⑦ parc vide : on ne traduit RIEN plutôt que de traduire à faux", async () => {
+    const { hausSchluesselAufloesen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { MEM } = await import("../../lib/storage.js");
+    const garde = MEM["state:unterkunft"];
+    try {
+      MEM["state:unterkunft"] = { unterkuenfte: [] };
+      const r = await hausSchluesselAufloesen({ id: "vt2609-uk-01" });
+      expect(r.eingabe.id).toBe("vt2609-uk-01");
+      expect(r.aufgeloest).toEqual([]);
+    } finally {
+      MEM["state:unterkunft"] = garde;
+    }
+  });
+
+  it("⑧ le monde retiré d'UNE maison ne touche pas la traduction des autres", async () => {
+    const { hausSchluesselAufloesen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { MEM } = await import("../../lib/storage.js");
+    const garde = MEM["state:unterkunft"];
+    try {
+      MEM["state:unterkunft"] = { unterkuenfte: maisons.filter((u) => !/VT2609-U02/.test(String(u.name || ""))) };
+      const retiree = await hausSchluesselAufloesen({ id: "vt2609-uk-02" });
+      expect(retiree.eingabe.id).toBe("vt2609-uk-02");
+      const voisine = await hausSchluesselAufloesen({ id: "vt2609-uk-03" });
+      const vraie = maisons.find((u) => /VT2609-U03/.test(String(u.name || "")));
+      expect(voisine.eingabe.id).toBe(vraie.id);
+    } finally {
+      MEM["state:unterkunft"] = garde;
+    }
+  });
 });
 
 // ------------------------------------------------------------
@@ -2204,12 +2251,13 @@ describe("LAUF 4 · banc · la limite de mot, et non l'octet de recul", () => {
     expect(new RegExp("\u0008M(\\d\\d)\u0008", "i").test(phrase)).toBe(false);
   });
 
-  it("③ mesuré sur le Drehbuch : le nombre de choix À L'AVEUGLE a chuté", () => {
+  it("③ mesuré sur le Drehbuch : le nombre de choix À L'AVEUGLE a chuté", async () => {
+    const { readdirSync } = await import("node:fs");
     const B = /^\s*[<{][^>}]{3,}[>}]\s*$/;
     const idF = (k) => /(^|[a-z])Id$|^id$/.test(String(k));
     const indices = [/\bM(\d\d)\b/i, /\bB(\d\d)\b/, /(\d[\d.,]*)\s*€/, /[«"]([^»"]{3,40})[»"]/];
     let total = 0, aveugle = 0;
-    for (const f of readdirSyncSafe(DREHBUCH_DIR)) {
+    for (const f of readdirSync(DREHBUCH_DIR)) {
       if (!f.endsWith(".json")) continue;
       const j = JSON.parse(readFileSync(join(DREHBUCH_DIR, f), "utf8"));
       for (const g of (j.gesten || [])) {
@@ -2227,8 +2275,3 @@ describe("LAUF 4 · banc · la limite de mot, et non l'octet de recul", () => {
     expect(aveugle).toBeLessThanOrEqual(507);
   });
 });
-
-function readdirSyncSafe(d) {
-  // eslint-disable-next-line global-require
-  return require("node:fs").readdirSync(d);
-}
