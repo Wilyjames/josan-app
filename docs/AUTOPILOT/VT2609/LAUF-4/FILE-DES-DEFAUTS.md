@@ -1480,3 +1480,70 @@ plus, et que le banc appelle pourtant avec un objet unique* », **189 portes,
 `lohn` 32, `anschlaege` 27, `projekte` 22, `ln` 9, `fahrgemeinschaft` 7, `lib` 7.
 Du côté K2 : `fahrgemeinschaft` 36, `projekte` 35, `unterkunft` 22, `statistik`
 18, `lohn` 11, `kraftstoff` 7, `ln` 2.
+
+---
+
+## LE REGISTRE NOMME LA FAÇADE — **191 portes sur 672, écart médian 796 lignes.** Le champ qui manque
+
+**UN SEUL FAIT DE STRUCTURE A PIÉGÉ CINQ INSTRUMENTS CETTE NUIT** (relevé par
+COORD) : ma citation à la main, l'extraction automatique de D2, le corps propre
+de K12, la sonde de K1 — **et moi quatre fois de plus** sur les lignes « aucun
+envoi dans le corps ». La cause est unique et elle est dans le registre :
+
+> **LE REGISTRE PORTE `datei` ET `zeile`, ET ILS NOMMENT LA FAÇADE. AUCUN CHAMP
+> NE NOMME LE CORPS.** Chaque instrument refait donc la découverte, et chacun s'y
+> trompe une fois.
+
+**LE REMÈDE N'EST PAS DE CORRIGER CINQ INSTRUMENTS**, c'est de donner au registre
+le champ qui manque — **`korpus` à côté de `datei`**. Mais un champ ne se demande
+pas sur une intuition : **il se demande sur un dénombrement.** Instrument :
+`outils/M4/registre-facade-ou-corps.mjs`, **EXIT=0**, sortie
+`REGISTRE-FACADE-OU-CORPS-M4.json`.
+
+| ce que le lecteur voit | mesuré |
+|---|---|
+| portes du registre | **672** |
+| … portant un fichier **et** une ligne | **672** |
+| … dont le fichier est **lisible** | **672** |
+| … dont le nom de méthode est **reconnu à la ligne citée** | **672** |
+
+| le dénombrement | mesuré |
+|---|---|
+| **façades trouvées** | **197** — soit **29,3 % des portes du registre** |
+| … dont le **corps est ailleurs** dans le même fichier | **191** |
+| … dont aucun corps n'est trouvé dans le même fichier | 6 |
+| **écart médian façade → corps** | **796 lignes** |
+| **écart maximal** | **2 662 lignes** |
+
+**PAR MODULE** : `verwaltung` **36**, `kraftstoff` **28**, `koordination` **27**,
+`material` **27**, `fuhrpark` **24**, `antraege` 18, `notation` 17, `statistik`
+7, `chat` 3, `ln` 2, `bestaetigung` 1, `data` 1.
+
+**LES PIRES, et ils disent à eux seuls pourquoi aucun lecteur ne s'en sort à la
+main** — tous dans `src/modules/verwaltung/repository.js` :
+
+| porte | le registre cite | le corps est à | écart |
+|---|---|---|---|
+| `personalakteTrennen` | `:3161` | `:499` | **2 662** |
+| `uebersicht` | `:3107` | `:489` | **2 618** |
+| `dokumentLoeschen` | `:3172` | `:829` | **2 343** |
+| `dokumentEndgueltigLoeschen` | `:3174` | `:888` | **2 286** |
+| `dokumentWiederherstellen` | `:3176` | `:967` | **2 209** |
+| `mitarbeiterEntfernt` | `:3157` | `:1009` | **2 148** |
+
+> **PRÈS D'UNE PORTE SUR TROIS EST CITÉE PAR LE REGISTRE À UN ENDROIT QUI N'EST
+> PAS SON CORPS, À 796 LIGNES DE DISTANCE EN MÉDIANE.** Ce n'est pas une
+> coquille : c'est la cause, unique et mesurée, de cinq instruments trompés et
+> de quatre de mes propres fautes. **Un lot qui ouvre une de ces 191 portes voit
+> douze lignes qui ne gardent rien, et conclut.**
+
+**ET L'OUTIL QUI REMPLIRAIT LE CHAMP EXISTE DÉJÀ** : `outils/M4/citations-facade.mjs`
+— `facadeLongue()` reconnaît une façade qui **délègue son propre nom sans rien
+écrire** (ni `sSet`, ni avis, ni garde de rôle ou de mois), et `corpsDe()` trouve
+les autres déclarations du même nom. **Il est repris tel quel de l'autre fenêtre
+M4** et m'a déjà corrigé **19 citations sur 62**. La pose du champ est à **K4** ;
+ce dénombrement est ce dont elle a besoin pour décider.
+
+**ET L'OUTIL SORT À 1 SI AUCUNE FAÇADE N'EST TROUVÉE** — car mon détecteur serait
+alors aveugle et son zéro ne vaudrait rien, alors que `belegPruefen` en est une,
+mesurée à la main avant lui.

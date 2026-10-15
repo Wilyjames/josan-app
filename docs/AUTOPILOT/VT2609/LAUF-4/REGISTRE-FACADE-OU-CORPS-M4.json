@@ -1,0 +1,1782 @@
+{
+ "_quoi": "LE REGISTRE NOMME-T-IL LA FAÇADE OU LE CORPS ? Le dénombrement qui dit si un champ `korpus` vaut la peine. Mesuré le 15.10.2026 par M4.",
+ "_pourquoi": "Un seul fait de structure a piégé CINQ instruments cette nuit, et moi quatre fois de plus. Le registre nomme `datei`+`zeile` = LA FAÇADE ; aucun champ ne nomme LE CORPS. Chaque instrument refait la découverte et chacun s'y trompe une fois.",
+ "_methode": "la ligne que le registre cite est lue, le nom de méthode en est tiré, et deux détecteurs de façade sont appliqués (une ligne, et `facadeLongue` de citations-facade.mjs, qui reconnaît une façade qui DÉLÈGUE son propre nom sans rien écrire). Pour chaque façade, `corpsDe()` cherche les autres déclarations du même nom dans le même fichier.",
+ "ceQueLeLecteurVoit": {
+  "portes": 672,
+  "avecFichierEtLigne": 672,
+  "fichiersLisibles": 672,
+  "nomsReconnus": 672
+ },
+ "resume": {
+  "facadesTrouvees": 197,
+  "dontLeCorpsEstAilleursDansLeMemeFichier": 191,
+  "dontAucunCorpsTrouveDansLeMemeFichier": 6,
+  "ecartMedianEnLignes": 796,
+  "ecartMaximalEnLignes": 2662
+ },
+ "parModule": {
+  "verwaltung": 36,
+  "kraftstoff": 28,
+  "koordination": 27,
+  "material": 27,
+  "fuhrpark": 24,
+  "antraege": 18,
+  "notation": 17,
+  "statistik": 7,
+  "chat": 3,
+  "ln": 2,
+  "bestaetigung": 1,
+  "data": 1
+ },
+ "corpsAilleurs": [
+  {
+   "porte": "verwaltungRepository.personalakteTrennen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3161",
+   "corps": [
+    "src/modules/verwaltung/repository.js:499"
+   ],
+   "ecart": 2662
+  },
+  {
+   "porte": "verwaltungRepository.uebersicht",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3107",
+   "corps": [
+    "src/modules/verwaltung/repository.js:489"
+   ],
+   "ecart": 2618
+  },
+  {
+   "porte": "verwaltungRepository.dokumentLoeschen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3172",
+   "corps": [
+    "src/modules/verwaltung/repository.js:829"
+   ],
+   "ecart": 2343
+  },
+  {
+   "porte": "verwaltungRepository.dokumentEndgueltigLoeschen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3174",
+   "corps": [
+    "src/modules/verwaltung/repository.js:888"
+   ],
+   "ecart": 2286
+  },
+  {
+   "porte": "verwaltungRepository.dokumentWiederherstellen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3176",
+   "corps": [
+    "src/modules/verwaltung/repository.js:967"
+   ],
+   "ecart": 2209
+  },
+  {
+   "porte": "verwaltungRepository.mitarbeiterEntfernt",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3157",
+   "corps": [
+    "src/modules/verwaltung/repository.js:1009"
+   ],
+   "ecart": 2148
+  },
+  {
+   "porte": "materialRepository.uebersicht",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2262",
+   "corps": [
+    "src/modules/material/repository.js:212"
+   ],
+   "ecart": 2050
+  },
+  {
+   "porte": "verwaltungRepository.dokumentPruefen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3178",
+   "corps": [
+    "src/modules/verwaltung/repository.js:1158"
+   ],
+   "ecart": 2020
+  },
+  {
+   "porte": "materialRepository.verbrauchBuchen",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2272",
+   "corps": [
+    "src/modules/material/repository.js:261"
+   ],
+   "ecart": 2011
+  },
+  {
+   "porte": "verwaltungRepository.dokumentAnfordern",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3182",
+   "corps": [
+    "src/modules/verwaltung/repository.js:1224"
+   ],
+   "ecart": 1958
+  },
+  {
+   "porte": "materialRepository.verbrauchZuruecknehmen",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2273",
+   "corps": [
+    "src/modules/material/repository.js:363"
+   ],
+   "ecart": 1910
+  },
+  {
+   "porte": "verwaltungRepository.standardTypenSicherstellen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3183",
+   "corps": [
+    "src/modules/verwaltung/repository.js:1274"
+   ],
+   "ecart": 1909
+  },
+  {
+   "porte": "materialRepository.nichtErhaltenMelden",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2279",
+   "corps": [
+    "src/modules/material/repository.js:423"
+   ],
+   "ecart": 1856
+  },
+  {
+   "porte": "kraftstoffRepository.uebersicht",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2345",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:495"
+   ],
+   "ecart": 1850
+  },
+  {
+   "porte": "materialRepository.nichtErhaltenZuruecknehmen",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2280",
+   "corps": [
+    "src/modules/material/repository.js:477"
+   ],
+   "ecart": 1803
+  },
+  {
+   "porte": "kraftstoffRepository.belegEinreichen",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2395",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:637"
+   ],
+   "ecart": 1758
+  },
+  {
+   "porte": "materialRepository.verbrauchsartSetzen",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2284",
+   "corps": [
+    "src/modules/material/repository.js:540"
+   ],
+   "ecart": 1744
+  },
+  {
+   "porte": "materialRepository.inventarSpeichern",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2263",
+   "corps": [
+    "src/modules/material/repository.js:584"
+   ],
+   "ecart": 1679
+  },
+  {
+   "porte": "kraftstoffRepository.tankbelegDirektAnlegen",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2416",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:771"
+   ],
+   "ecart": 1645
+  },
+  {
+   "porte": "materialRepository.inventarFeld",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2264",
+   "corps": [
+    "src/modules/material/repository.js:627"
+   ],
+   "ecart": 1637
+  },
+  {
+   "porte": "kraftstoffRepository.verbrauchRegeln",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2588",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:978"
+   ],
+   "ecart": 1610
+  },
+  {
+   "porte": "materialRepository.inventarLoeschen",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2265",
+   "corps": [
+    "src/modules/material/repository.js:658"
+   ],
+   "ecart": 1607
+  },
+  {
+   "porte": "verwaltungRepository.dokumentTypenDublettenZusammenfuehren",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3184",
+   "corps": [
+    "src/modules/verwaltung/repository.js:1579"
+   ],
+   "ecart": 1605
+  },
+  {
+   "porte": "kraftstoffRepository.verbrauchRegelnSpeichern",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2589",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:987"
+   ],
+   "ecart": 1602
+  },
+  {
+   "porte": "kraftstoffRepository.tankbelegDirektLoeschen",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2417",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:839"
+   ],
+   "ecart": 1578
+  },
+  {
+   "porte": "materialRepository.bewegungBuchen",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2266",
+   "corps": [
+    "src/modules/material/repository.js:695"
+   ],
+   "ecart": 1571
+  },
+  {
+   "porte": "verwaltungRepository.medizinischOeffnen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3185",
+   "corps": [
+    "src/modules/verwaltung/repository.js:1628"
+   ],
+   "ecart": 1557
+  },
+  {
+   "porte": "kraftstoffRepository.tankbelegPapierkorb",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2421",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:895"
+   ],
+   "ecart": 1526
+  },
+  {
+   "porte": "koordinationRepository.uebersicht",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1742",
+   "corps": [
+    "src/modules/koordination/repository.js:219"
+   ],
+   "ecart": 1523
+  },
+  {
+   "porte": "kraftstoffRepository.tankbelegWiederherstellen",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2422",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:905"
+   ],
+   "ecart": 1517
+  },
+  {
+   "porte": "koordinationRepository.todoSpeichern",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1743",
+   "corps": [
+    "src/modules/koordination/repository.js:236"
+   ],
+   "ecart": 1507
+  },
+  {
+   "porte": "materialRepository.vorschlagEntscheiden",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2296",
+   "corps": [
+    "src/modules/material/repository.js:837"
+   ],
+   "ecart": 1459
+  },
+  {
+   "porte": "verwaltungRepository.schulungLoeschen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3195",
+   "corps": [
+    "src/modules/verwaltung/repository.js:1764"
+   ],
+   "ecart": 1431
+  },
+  {
+   "porte": "kraftstoffRepository.leitstand",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2433",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:1010"
+   ],
+   "ecart": 1423
+  },
+  {
+   "porte": "verwaltungRepository.schulungWiederherstellen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3197",
+   "corps": [
+    "src/modules/verwaltung/repository.js:1797"
+   ],
+   "ecart": 1400
+  },
+  {
+   "porte": "materialRepository.bewegungLoeschen",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2285",
+   "corps": [
+    "src/modules/material/repository.js:888"
+   ],
+   "ecart": 1397
+  },
+  {
+   "porte": "materialRepository.bewegungenLeeren",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2286",
+   "corps": [
+    "src/modules/material/repository.js:913"
+   ],
+   "ecart": 1373
+  },
+  {
+   "porte": "verwaltungRepository.urlaubSpeichern",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3199",
+   "corps": [
+    "src/modules/verwaltung/repository.js:1830"
+   ],
+   "ecart": 1369
+  },
+  {
+   "porte": "sonstigeAntraegeRepository.uebersicht",
+   "modul": "antraege",
+   "facade": "src/modules/antraege/repository.js:1595",
+   "corps": [
+    "src/modules/antraege/repository.js:239"
+   ],
+   "ecart": 1356
+  },
+  {
+   "porte": "koordinationRepository.todoStatus",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1744",
+   "corps": [
+    "src/modules/koordination/repository.js:391"
+   ],
+   "ecart": 1353
+  },
+  {
+   "porte": "sonstigeAntraegeRepository.papierkorb",
+   "modul": "antraege",
+   "facade": "src/modules/antraege/repository.js:1605",
+   "corps": [
+    "src/modules/antraege/repository.js:255"
+   ],
+   "ecart": 1350
+  },
+  {
+   "porte": "materialRepository.uebergabeBestaetigen",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2288",
+   "corps": [
+    "src/modules/material/repository.js:945"
+   ],
+   "ecart": 1343
+  },
+  {
+   "porte": "sonstigeAntraegeRepository.antragStellen",
+   "modul": "antraege",
+   "facade": "src/modules/antraege/repository.js:1600",
+   "corps": [
+    "src/modules/antraege/repository.js:263"
+   ],
+   "ecart": 1337
+  },
+  {
+   "porte": "verwaltungRepository.urlaubJahrUebernehmen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3202",
+   "corps": [
+    "src/modules/verwaltung/repository.js:1936"
+   ],
+   "ecart": 1266
+  },
+  {
+   "porte": "verwaltungRepository.urlaubVerbuchen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3204",
+   "corps": [
+    "src/modules/verwaltung/repository.js:1966"
+   ],
+   "ecart": 1238
+  },
+  {
+   "porte": "koordinationRepository.todoOrganisation",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1745",
+   "corps": [
+    "src/modules/koordination/repository.js:516"
+   ],
+   "ecart": 1229
+  },
+  {
+   "porte": "kraftstoffRepository.belegErgaenzen",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2408",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:1182"
+   ],
+   "ecart": 1226
+  },
+  {
+   "porte": "sonstigeAntraegeRepository.tauschKollegeAntwort",
+   "modul": "antraege",
+   "facade": "src/modules/antraege/repository.js:1631",
+   "corps": [
+    "src/modules/antraege/repository.js:408"
+   ],
+   "ecart": 1223
+  },
+  {
+   "porte": "fuhrparkRepository.uebersicht",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1430",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:209"
+   ],
+   "ecart": 1221
+  },
+  {
+   "porte": "fuhrparkRepository.liste",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1431",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:226"
+   ],
+   "ecart": 1205
+  },
+  {
+   "porte": "fuhrparkRepository.einstellungen",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1432",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:231"
+   ],
+   "ecart": 1201
+  },
+  {
+   "porte": "materialRepository.fehlschlagVerbuchen",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2292",
+   "corps": [
+    "src/modules/material/repository.js:1097"
+   ],
+   "ecart": 1195
+  },
+  {
+   "porte": "verwaltungRepository.einsatzFreigabeAnfordern",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3207",
+   "corps": [
+    "src/modules/verwaltung/repository.js:2021"
+   ],
+   "ecart": 1186
+  },
+  {
+   "porte": "kraftstoffRepository.anfrageWiederOeffnen",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2575",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:1407"
+   ],
+   "ecart": 1168
+  },
+  {
+   "porte": "fuhrparkRepository.zuordnen",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1454",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:288"
+   ],
+   "ecart": 1166
+  },
+  {
+   "porte": "koordinationRepository.todoOrganisationZurueckziehen",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1748",
+   "corps": [
+    "src/modules/koordination/repository.js:591"
+   ],
+   "ecart": 1157
+  },
+  {
+   "porte": "sonstigeAntraegeRepository.antragBearbeiten",
+   "modul": "antraege",
+   "facade": "src/modules/antraege/repository.js:1601",
+   "corps": [
+    "src/modules/antraege/repository.js:447"
+   ],
+   "ecart": 1154
+  },
+  {
+   "porte": "kraftstoffRepository.freigabeKorrigieren",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2576",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:1447"
+   ],
+   "ecart": 1129
+  },
+  {
+   "porte": "kraftstoffRepository.belegverlustErfassen",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2409",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:1282"
+   ],
+   "ecart": 1127
+  },
+  {
+   "porte": "verwaltungRepository.einsatzFreigabeEntscheiden",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3208",
+   "corps": [
+    "src/modules/verwaltung/repository.js:2092"
+   ],
+   "ecart": 1116
+  },
+  {
+   "porte": "koordinationRepository.todoPruefungAufheben",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1749",
+   "corps": [
+    "src/modules/koordination/repository.js:637"
+   ],
+   "ecart": 1112
+  },
+  {
+   "porte": "kraftstoffRepository.vorschussFehlend",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2412",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:1311"
+   ],
+   "ecart": 1101
+  },
+  {
+   "porte": "fuhrparkRepository.zuordnungPeriodeSpeichern",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1464",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:376"
+   ],
+   "ecart": 1088
+  },
+  {
+   "porte": "materialRepository.fehlschlagAufheben",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2294",
+   "corps": [
+    "src/modules/material/repository.js:1212"
+   ],
+   "ecart": 1082
+  },
+  {
+   "porte": "koordinationRepository.todoOrganisationAkzeptieren",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1746",
+   "corps": [
+    "src/modules/koordination/repository.js:671"
+   ],
+   "ecart": 1075
+  },
+  {
+   "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3210",
+   "corps": [
+    "src/modules/verwaltung/repository.js:2154"
+   ],
+   "ecart": 1056
+  },
+  {
+   "porte": "koordinationRepository.todoNachricht",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1750",
+   "corps": [
+    "src/modules/koordination/repository.js:704"
+   ],
+   "ecart": 1046
+  },
+  {
+   "porte": "sonstigeAntraegeRepository.tauschUmsetzen",
+   "modul": "antraege",
+   "facade": "src/modules/antraege/repository.js:1646",
+   "corps": [
+    "src/modules/antraege/repository.js:615"
+   ],
+   "ecart": 1031
+  },
+  {
+   "porte": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1465",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:442"
+   ],
+   "ecart": 1023
+  },
+  {
+   "porte": "koordinationRepository.todoLoeschen",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1751",
+   "corps": [
+    "src/modules/koordination/repository.js:732"
+   ],
+   "ecart": 1019
+  },
+  {
+   "porte": "verwaltungRepository.urlaubVorlageSetzen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3215",
+   "corps": [
+    "src/modules/verwaltung/repository.js:2209"
+   ],
+   "ecart": 1006
+  },
+  {
+   "porte": "kraftstoffRepository.belegPruefen",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2534",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:1536"
+   ],
+   "ecart": 998
+  },
+  {
+   "porte": "materialRepository.transferBuchen",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2290",
+   "corps": [
+    "src/modules/material/repository.js:1308"
+   ],
+   "ecart": 982
+  },
+  {
+   "porte": "verwaltungRepository.urlaubVorlageEntfernen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3217",
+   "corps": [
+    "src/modules/verwaltung/repository.js:2243"
+   ],
+   "ecart": 974
+  },
+  {
+   "porte": "fuhrparkRepository.zuordnungPeriodeLoeschen",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1466",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:497"
+   ],
+   "ecart": 969
+  },
+  {
+   "porte": "kraftstoffRepository.lohnabzugVorschlagen",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2565",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:1602"
+   ],
+   "ecart": 963
+  },
+  {
+   "porte": "koordinationRepository.zielSpeichern",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1752",
+   "corps": [
+    "src/modules/koordination/repository.js:791"
+   ],
+   "ecart": 961
+  },
+  {
+   "porte": "verwaltungRepository.uebertragVerfallBuchen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3218",
+   "corps": [
+    "src/modules/verwaltung/repository.js:2264"
+   ],
+   "ecart": 954
+  },
+  {
+   "porte": "verwaltungRepository.uebertragVerfallAufheben",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3220",
+   "corps": [
+    "src/modules/verwaltung/repository.js:2290"
+   ],
+   "ecart": 930
+  },
+  {
+   "porte": "planungRepository.listWeeks",
+   "modul": "data",
+   "facade": "src/data/repositories/planung.js:1043",
+   "corps": [
+    "src/data/repositories/planung.js:123"
+   ],
+   "ecart": 920
+  },
+  {
+   "porte": "fuhrparkRepository.ereignisSpeichern",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1480",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:563"
+   ],
+   "ecart": 917
+  },
+  {
+   "porte": "kraftstoffRepository.lohnabzugBestaetigen",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2566",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:1657"
+   ],
+   "ecart": 909
+  },
+  {
+   "porte": "materialRepository.ausgabeStornieren",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2291",
+   "corps": [
+    "src/modules/material/repository.js:1393"
+   ],
+   "ecart": 898
+  },
+  {
+   "porte": "materialRepository.qrEinzelKategorieSetzen",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2295",
+   "corps": [
+    "src/modules/material/repository.js:1425"
+   ],
+   "ecart": 870
+  },
+  {
+   "porte": "koordinationRepository.zielRueckmelden",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1754",
+   "corps": [
+    "src/modules/koordination/repository.js:889"
+   ],
+   "ecart": 865
+  },
+  {
+   "porte": "sonstigeAntraegeRepository.vorschussAbziehen",
+   "modul": "antraege",
+   "facade": "src/modules/antraege/repository.js:1627",
+   "corps": [
+    "src/modules/antraege/repository.js:767"
+   ],
+   "ecart": 860
+  },
+  {
+   "porte": "verwaltungRepository.dokumentAblaufMelden",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3214",
+   "corps": [
+    "src/modules/verwaltung/repository.js:2364"
+   ],
+   "ecart": 850
+  },
+  {
+   "porte": "kraftstoffRepository.lohnabzugAblehnen",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2570",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:1726"
+   ],
+   "ecart": 844
+  },
+  {
+   "porte": "materialRepository.rueckgabeEinreichen",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2298",
+   "corps": [
+    "src/modules/material/repository.js:1456"
+   ],
+   "ecart": 842
+  },
+  {
+   "porte": "fuhrparkRepository.ereignisLoeschen",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1481",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:640"
+   ],
+   "ecart": 841
+  },
+  {
+   "porte": "notationRepository.uebersicht",
+   "modul": "notation",
+   "facade": "src/modules/notation/repository.js:984",
+   "corps": [
+    "src/modules/notation/repository.js:159"
+   ],
+   "ecart": 825
+  },
+  {
+   "porte": "koordinationRepository.zielStatus",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1755",
+   "corps": [
+    "src/modules/koordination/repository.js:937"
+   ],
+   "ecart": 818
+  },
+  {
+   "porte": "materialRepository.rueckgabeEntscheiden",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2325",
+   "corps": [
+    "src/modules/material/repository.js:1507"
+   ],
+   "ecart": 818
+  },
+  {
+   "porte": "fuhrparkRepository.kfzKostenSpeichern",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1482",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:665"
+   ],
+   "ecart": 817
+  },
+  {
+   "porte": "notationRepository.regelnVerlauf",
+   "modul": "notation",
+   "facade": "src/modules/notation/repository.js:987",
+   "corps": [
+    "src/modules/notation/repository.js:170"
+   ],
+   "ecart": 817
+  },
+  {
+   "porte": "notationRepository.regelnSpeichern",
+   "modul": "notation",
+   "facade": "src/modules/notation/repository.js:985",
+   "corps": [
+    "src/modules/notation/repository.js:189"
+   ],
+   "ecart": 796
+  },
+  {
+   "porte": "kraftstoffRepository.lohnabzugStornieren",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2577",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:1783"
+   ],
+   "ecart": 794
+  },
+  {
+   "porte": "notationRepository.regelnZuruecksetzen",
+   "modul": "notation",
+   "facade": "src/modules/notation/repository.js:986",
+   "corps": [
+    "src/modules/notation/repository.js:210"
+   ],
+   "ecart": 776
+  },
+  {
+   "porte": "fuhrparkRepository.kfzKostenLoeschen",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1483",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:709"
+   ],
+   "ecart": 774
+  },
+  {
+   "porte": "notationRepository.bewertungHinzufuegen",
+   "modul": "notation",
+   "facade": "src/modules/notation/repository.js:988",
+   "corps": [
+    "src/modules/notation/repository.js:231"
+   ],
+   "ecart": 757
+  },
+  {
+   "porte": "fuhrparkRepository.versicherungSpeichern",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1484",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:734"
+   ],
+   "ecart": 750
+  },
+  {
+   "porte": "verwaltungRepository.einsatzFreigaben",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3211",
+   "corps": [
+    "src/modules/verwaltung/repository.js:2468"
+   ],
+   "ecart": 743
+  },
+  {
+   "porte": "kraftstoffRepository.pruefungWiederOeffnen",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2580",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:1849"
+   ],
+   "ecart": 731
+  },
+  {
+   "porte": "verwaltungRepository.urlaubStornieren",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3205",
+   "corps": [
+    "src/modules/verwaltung/repository.js:2479"
+   ],
+   "ecart": 726
+  },
+  {
+   "porte": "statistikRepository.kostenmodellSetzen",
+   "modul": "statistik",
+   "facade": "src/modules/statistik/repository.js:900",
+   "corps": [
+    "src/modules/statistik/repository.js:178"
+   ],
+   "ecart": 722
+  },
+  {
+   "porte": "notationRepository.bewertungEinmalig",
+   "modul": "notation",
+   "facade": "src/modules/notation/repository.js:989",
+   "corps": [
+    "src/modules/notation/repository.js:271"
+   ],
+   "ecart": 718
+  },
+  {
+   "porte": "koordinationRepository.zielLoeschen",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1756",
+   "corps": [
+    "src/modules/koordination/repository.js:1041"
+   ],
+   "ecart": 715
+  },
+  {
+   "porte": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
+   "modul": "antraege",
+   "facade": "src/modules/antraege/repository.js:1610",
+   "corps": [
+    "src/modules/antraege/repository.js:900"
+   ],
+   "ecart": 710
+  },
+  {
+   "porte": "notationRepository.bewertungZuruecknehmen",
+   "modul": "notation",
+   "facade": "src/modules/notation/repository.js:990",
+   "corps": [
+    "src/modules/notation/repository.js:284"
+   ],
+   "ecart": 706
+  },
+  {
+   "porte": "materialRepository.rueckgabeNeuEntscheiden",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2307",
+   "corps": [
+    "src/modules/material/repository.js:1611"
+   ],
+   "ecart": 696
+  },
+  {
+   "porte": "statistikRepository.kostenmodellZuruecksetzen",
+   "modul": "statistik",
+   "facade": "src/modules/statistik/repository.js:901",
+   "corps": [
+    "src/modules/statistik/repository.js:224"
+   ],
+   "ecart": 677
+  },
+  {
+   "porte": "koordinationRepository.berichtSpeichern",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1757",
+   "corps": [
+    "src/modules/koordination/repository.js:1086"
+   ],
+   "ecart": 671
+  },
+  {
+   "porte": "kraftstoffRepository.bewegungStornieren",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2581",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:1915"
+   ],
+   "ecart": 666
+  },
+  {
+   "porte": "notationRepository.puenktlichkeitStornieren",
+   "modul": "notation",
+   "facade": "src/modules/notation/repository.js:997",
+   "corps": [
+    "src/modules/notation/repository.js:338"
+   ],
+   "ecart": 659
+  },
+  {
+   "porte": "fuhrparkRepository.loeschen",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1448",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:807"
+   ],
+   "ecart": 641
+  },
+  {
+   "porte": "sonstigeAntraegeRepository.tauschZurueckziehen",
+   "modul": "antraege",
+   "facade": "src/modules/antraege/repository.js:1614",
+   "corps": [
+    "src/modules/antraege/repository.js:986"
+   ],
+   "ecart": 628
+  },
+  {
+   "porte": "statistikRepository.uebersicht",
+   "modul": "statistik",
+   "facade": "src/modules/statistik/repository.js:792",
+   "corps": [
+    "src/modules/statistik/repository.js:171"
+   ],
+   "ecart": 621
+  },
+  {
+   "porte": "kraftstoffRepository.belegverlustZuruecknehmen",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2582",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:1968"
+   ],
+   "ecart": 614
+  },
+  {
+   "porte": "materialRepository.bewegungMengeKorrigieren",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2316",
+   "corps": [
+    "src/modules/material/repository.js:1706"
+   ],
+   "ecart": 610
+  },
+  {
+   "porte": "chatRepository.nachrichtBearbeiten",
+   "modul": "chat",
+   "facade": "src/modules/chat/repository.js:895",
+   "corps": [
+    "src/modules/chat/repository.js:305"
+   ],
+   "ecart": 590
+  },
+  {
+   "porte": "notationRepository.puenktlichkeitBuchen",
+   "modul": "notation",
+   "facade": "src/modules/notation/repository.js:993",
+   "corps": [
+    "src/modules/notation/repository.js:404"
+   ],
+   "ecart": 589
+  },
+  {
+   "porte": "verwaltungRepository.kostenLoeschen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3232",
+   "corps": [
+    "src/modules/verwaltung/repository.js:2643"
+   ],
+   "ecart": 589
+  },
+  {
+   "porte": "kraftstoffRepository.rueckzahlungWiederOeffnen",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2583",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:2007"
+   ],
+   "ecart": 576
+  },
+  {
+   "porte": "fuhrparkRepository.versicherungLoeschen",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1485",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:911"
+   ],
+   "ecart": 574
+  },
+  {
+   "porte": "fuhrparkRepository.mitarbeiterEntfernt",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1452",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:886"
+   ],
+   "ecart": 566
+  },
+  {
+   "porte": "chatRepository.nachrichtZuruecknehmen",
+   "modul": "chat",
+   "facade": "src/modules/chat/repository.js:899",
+   "corps": [
+    "src/modules/chat/repository.js:347"
+   ],
+   "ecart": 552
+  },
+  {
+   "porte": "verwaltungRepository.kostenWiederherstellen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3234",
+   "corps": [
+    "src/modules/verwaltung/repository.js:2683"
+   ],
+   "ecart": 551
+  },
+  {
+   "porte": "koordinationRepository.berichtArchivieren",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1759",
+   "corps": [
+    "src/modules/koordination/repository.js:1209"
+   ],
+   "ecart": 550
+  },
+  {
+   "porte": "fuhrparkRepository.fuehrerscheinSetzen",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1488",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:939"
+   ],
+   "ecart": 549
+  },
+  {
+   "porte": "kraftstoffRepository.lohnabzuege",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2596",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:2047"
+   ],
+   "ecart": 549
+  },
+  {
+   "porte": "notationRepository.ereignisEntscheiden",
+   "modul": "notation",
+   "facade": "src/modules/notation/repository.js:1006",
+   "corps": [
+    "src/modules/notation/repository.js:462"
+   ],
+   "ecart": 544
+  },
+  {
+   "porte": "sonstigeAntraegeRepository.abzugStornieren",
+   "modul": "antraege",
+   "facade": "src/modules/antraege/repository.js:1615",
+   "corps": [
+    "src/modules/antraege/repository.js:1083"
+   ],
+   "ecart": 532
+  },
+  {
+   "porte": "koordinationRepository.berichtWiederherstellen",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1760",
+   "corps": [
+    "src/modules/koordination/repository.js:1231"
+   ],
+   "ecart": 529
+  },
+  {
+   "porte": "verwaltungRepository.funktionenSetzen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3236",
+   "corps": [
+    "src/modules/verwaltung/repository.js:2723"
+   ],
+   "ecart": 513
+  },
+  {
+   "porte": "materialRepository.annahmeKorrigieren",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2317",
+   "corps": [
+    "src/modules/material/repository.js:1806"
+   ],
+   "ecart": 511
+  },
+  {
+   "porte": "chatRepository.lesungZuruecknehmen",
+   "modul": "chat",
+   "facade": "src/modules/chat/repository.js:903",
+   "corps": [
+    "src/modules/chat/repository.js:396"
+   ],
+   "ecart": 507
+  },
+  {
+   "porte": "fuhrparkRepository.fahrzeugDokumentAnlegen",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1489",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:984"
+   ],
+   "ecart": 505
+  },
+  {
+   "porte": "notationRepository.stellungnahmeSpeichern",
+   "modul": "notation",
+   "facade": "src/modules/notation/repository.js:1007",
+   "corps": [
+    "src/modules/notation/repository.js:502"
+   ],
+   "ecart": 505
+  },
+  {
+   "porte": "koordinationRepository.berichtStatusSetzen",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1763",
+   "corps": [
+    "src/modules/koordination/repository.js:1269"
+   ],
+   "ecart": 494
+  },
+  {
+   "porte": "kraftstoffRepository.aufrechnungFreischalten",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2547",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:2055"
+   ],
+   "ecart": 492
+  },
+  {
+   "porte": "fuhrparkRepository.fahrzeugDokumentLoeschen",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1492",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:1007"
+   ],
+   "ecart": 485
+  },
+  {
+   "porte": "verwaltungRepository.psaArtikelSpeichern",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3239",
+   "corps": [
+    "src/modules/verwaltung/repository.js:2765"
+   ],
+   "ecart": 474
+  },
+  {
+   "porte": "kraftstoffRepository.erinnern",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2561",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:2091"
+   ],
+   "ecart": 470
+  },
+  {
+   "porte": "fuhrparkRepository.fahrzeugAnfrageStellen",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1490",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:1039"
+   ],
+   "ecart": 451
+  },
+  {
+   "porte": "sonstigeAntraegeRepository.antragLoeschen",
+   "modul": "antraege",
+   "facade": "src/modules/antraege/repository.js:1602",
+   "corps": [
+    "src/modules/antraege/repository.js:1155"
+   ],
+   "ecart": 447
+  },
+  {
+   "porte": "statistikRepository.rechnungZeitraumSetzen",
+   "modul": "statistik",
+   "facade": "src/modules/statistik/repository.js:894",
+   "corps": [
+    "src/modules/statistik/repository.js:447"
+   ],
+   "ecart": 447
+  },
+  {
+   "porte": "verwaltungRepository.psaArtikelLoeschen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3240",
+   "corps": [
+    "src/modules/verwaltung/repository.js:2799"
+   ],
+   "ecart": 441
+  },
+  {
+   "porte": "kraftstoffRepository.chatSenden",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2562",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:2134"
+   ],
+   "ecart": 428
+  },
+  {
+   "porte": "fuhrparkRepository.fahrzeugAnfrageErledigen",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1491",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:1064"
+   ],
+   "ecart": 427
+  },
+  {
+   "porte": "koordinationRepository.berichtAlsGelesen",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1768",
+   "corps": [
+    "src/modules/koordination/repository.js:1348"
+   ],
+   "ecart": 420
+  },
+  {
+   "porte": "verwaltungRepository.psaArtikelWiederherstellen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3241",
+   "corps": [
+    "src/modules/verwaltung/repository.js:2823"
+   ],
+   "ecart": 418
+  },
+  {
+   "porte": "statistikRepository.rechnungZeitraumZuruecksetzen",
+   "modul": "statistik",
+   "facade": "src/modules/statistik/repository.js:895",
+   "corps": [
+    "src/modules/statistik/repository.js:494"
+   ],
+   "ecart": 401
+  },
+  {
+   "porte": "materialRepository.stornoAufheben",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2318",
+   "corps": [
+    "src/modules/material/repository.js:1921"
+   ],
+   "ecart": 397
+  },
+  {
+   "porte": "sonstigeAntraegeRepository.antragWiederherstellen",
+   "modul": "antraege",
+   "facade": "src/modules/antraege/repository.js:1604",
+   "corps": [
+    "src/modules/antraege/repository.js:1216"
+   ],
+   "ecart": 388
+  },
+  {
+   "porte": "fuhrparkRepository.protokollAnlegen",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1493",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:1105"
+   ],
+   "ecart": 388
+  },
+  {
+   "porte": "verwaltungRepository.psaBestellungSpeichern",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3242",
+   "corps": [
+    "src/modules/verwaltung/repository.js:2854"
+   ],
+   "ecart": 388
+  },
+  {
+   "porte": "koordinationRepository.berichtGelesen",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1764",
+   "corps": [
+    "src/modules/koordination/repository.js:1386"
+   ],
+   "ecart": 378
+  },
+  {
+   "porte": "koordinationRepository.berichtAnlageNachreichen",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1769",
+   "corps": [
+    "src/modules/koordination/repository.js:1407"
+   ],
+   "ecart": 362
+  },
+  {
+   "porte": "notationRepository.stellungnahmeAntworten",
+   "modul": "notation",
+   "facade": "src/modules/notation/repository.js:1008",
+   "corps": [
+    "src/modules/notation/repository.js:650"
+   ],
+   "ecart": 358
+  },
+  {
+   "porte": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
+   "modul": "antraege",
+   "facade": "src/modules/antraege/repository.js:1606",
+   "corps": [
+    "src/modules/antraege/repository.js:1255"
+   ],
+   "ecart": 351
+  },
+  {
+   "porte": "verwaltungRepository.psaLieferungStornieren",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3257",
+   "corps": [
+    "src/modules/verwaltung/repository.js:2933"
+   ],
+   "ecart": 324
+  },
+  {
+   "porte": "materialRepository.verlustBuchen",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2320",
+   "corps": [
+    "src/modules/material/repository.js:2002"
+   ],
+   "ecart": 318
+  },
+  {
+   "porte": "koordinationRepository.berichtAnlageEntfernen",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1770",
+   "corps": [
+    "src/modules/koordination/repository.js:1456"
+   ],
+   "ecart": 314
+  },
+  {
+   "porte": "koordinationRepository.berichtLoeschen",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1786",
+   "corps": [
+    "src/modules/koordination/repository.js:1478"
+   ],
+   "ecart": 308
+  },
+  {
+   "porte": "sonstigeAntraegeRepository.schichtStorniert",
+   "modul": "antraege",
+   "facade": "src/modules/antraege/repository.js:1636",
+   "corps": [
+    "src/modules/antraege/repository.js:1329"
+   ],
+   "ecart": 307
+  },
+  {
+   "porte": "fuhrparkRepository.protokollWiderrufen",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1495",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:1207"
+   ],
+   "ecart": 288
+  },
+  {
+   "porte": "statistikRepository.eigeneKostenLoeschen",
+   "modul": "statistik",
+   "facade": "src/modules/statistik/repository.js:897",
+   "corps": [
+    "src/modules/statistik/repository.js:611"
+   ],
+   "ecart": 286
+  },
+  {
+   "porte": "verwaltungRepository.psaBestellungLoeschen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3254",
+   "corps": [
+    "src/modules/verwaltung/repository.js:2969"
+   ],
+   "ecart": 285
+  },
+  {
+   "porte": "notationRepository.meineStellungnahmen",
+   "modul": "notation",
+   "facade": "src/modules/notation/repository.js:1013",
+   "corps": [
+    "src/modules/notation/repository.js:737"
+   ],
+   "ecart": 276
+  },
+  {
+   "porte": "sonstigeAntraegeRepository.schichtenAbgleichen",
+   "modul": "antraege",
+   "facade": "src/modules/antraege/repository.js:1639",
+   "corps": [
+    "src/modules/antraege/repository.js:1369"
+   ],
+   "ecart": 270
+  },
+  {
+   "porte": "notationRepository.stellungnahmeStatus",
+   "modul": "notation",
+   "facade": "src/modules/notation/repository.js:1014",
+   "corps": [
+    "src/modules/notation/repository.js:762"
+   ],
+   "ecart": 252
+  },
+  {
+   "porte": "koordinationRepository.entscheidungSchliessen",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1775",
+   "corps": [
+    "src/modules/koordination/repository.js:1530"
+   ],
+   "ecart": 245
+  },
+  {
+   "porte": "kraftstoffRepository.fahrzeuge",
+   "modul": "kraftstoff",
+   "facade": "src/modules/kraftstoff/repository.js:2424",
+   "corps": [
+    "src/modules/kraftstoff/repository.js:2180"
+   ],
+   "ecart": 244
+  },
+  {
+   "porte": "statistikRepository.eigeneKostenWiederherstellen",
+   "modul": "statistik",
+   "facade": "src/modules/statistik/repository.js:898",
+   "corps": [
+    "src/modules/statistik/repository.js:666"
+   ],
+   "ecart": 232
+  },
+  {
+   "porte": "sonstigeAntraegeRepository.mitarbeiterEntfernt",
+   "modul": "antraege",
+   "facade": "src/modules/antraege/repository.js:1640",
+   "corps": [
+    "src/modules/antraege/repository.js:1410"
+   ],
+   "ecart": 230
+  },
+  {
+   "porte": "fuhrparkRepository.panneMelden",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1497",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:1268"
+   ],
+   "ecart": 229
+  },
+  {
+   "porte": "notationRepository.schuldEntscheiden",
+   "modul": "notation",
+   "facade": "src/modules/notation/repository.js:1019",
+   "corps": [
+    "src/modules/notation/repository.js:792"
+   ],
+   "ecart": 227
+  },
+  {
+   "porte": "verwaltungRepository.psaBestellungWiederherstellen",
+   "modul": "verwaltung",
+   "facade": "src/modules/verwaltung/repository.js:3255",
+   "corps": [
+    "src/modules/verwaltung/repository.js:3031"
+   ],
+   "ecart": 224
+  },
+  {
+   "porte": "lnRepository.einreichen",
+   "modul": "ln",
+   "facade": "src/modules/ln/repository.js:268",
+   "corps": [
+    "src/modules/ln/repository.js:68"
+   ],
+   "ecart": 200
+  },
+  {
+   "porte": "lnRepository.list",
+   "modul": "ln",
+   "facade": "src/modules/ln/repository.js:259",
+   "corps": [
+    "src/modules/ln/repository.js:60"
+   ],
+   "ecart": 199
+  },
+  {
+   "porte": "sonstigeAntraegeRepository.checkinBuchen",
+   "modul": "antraege",
+   "facade": "src/modules/antraege/repository.js:1616",
+   "corps": [
+    "src/modules/antraege/repository.js:1427"
+   ],
+   "ecart": 189
+  },
+  {
+   "porte": "koordinationRepository.entscheidungVertagen",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1782",
+   "corps": [
+    "src/modules/koordination/repository.js:1594"
+   ],
+   "ecart": 188
+  },
+  {
+   "porte": "fuhrparkRepository.panneStatusSetzen",
+   "modul": "fuhrpark",
+   "facade": "src/modules/fuhrpark/repository.js:1498",
+   "corps": [
+    "src/modules/fuhrpark/repository.js:1311"
+   ],
+   "ecart": 187
+  },
+  {
+   "porte": "bestaetigungRepository.list",
+   "modul": "bestaetigung",
+   "facade": "src/modules/bestaetigung/repository.js:298",
+   "corps": [
+    "src/modules/bestaetigung/repository.js:128"
+   ],
+   "ecart": 170
+  },
+  {
+   "porte": "koordinationRepository.entscheidungAblehnen",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1784",
+   "corps": [
+    "src/modules/koordination/repository.js:1633"
+   ],
+   "ecart": 151
+  },
+  {
+   "porte": "materialRepository.mitarbeiterEntfernt",
+   "modul": "material",
+   "facade": "src/modules/material/repository.js:2323",
+   "corps": [
+    "src/modules/material/repository.js:2173"
+   ],
+   "ecart": 150
+  },
+  {
+   "porte": "sonstigeAntraegeRepository.checkinKorrigieren",
+   "modul": "antraege",
+   "facade": "src/modules/antraege/repository.js:1620",
+   "corps": [
+    "src/modules/antraege/repository.js:1511"
+   ],
+   "ecart": 109
+  },
+  {
+   "porte": "koordinationRepository.entscheidungAufschubZuruecknehmen",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1785",
+   "corps": [
+    "src/modules/koordination/repository.js:1678"
+   ],
+   "ecart": 107
+  },
+  {
+   "porte": "notationRepository.bewertungLoeschen",
+   "modul": "notation",
+   "facade": "src/modules/notation/repository.js:1020",
+   "corps": [
+    "src/modules/notation/repository.js:914"
+   ],
+   "ecart": 106
+  },
+  {
+   "porte": "notationRepository.stellungnahmeLoeschen",
+   "modul": "notation",
+   "facade": "src/modules/notation/repository.js:1021",
+   "corps": [
+    "src/modules/notation/repository.js:944"
+   ],
+   "ecart": 77
+  },
+  {
+   "porte": "koordinationRepository.entscheidungZuruecknehmen",
+   "modul": "koordination",
+   "facade": "src/modules/koordination/repository.js:1776",
+   "corps": [
+    "src/modules/koordination/repository.js:1708"
+   ],
+   "ecart": 68
+  }
+ ],
+ "facadesSansCorpsTrouve": [
+  {
+   "porte": "todoRepository.todoLoeschen",
+   "facade": "src/modules/todo/repository.js:48"
+  },
+  {
+   "porte": "todoRepository.todoNachricht",
+   "facade": "src/modules/todo/repository.js:47"
+  },
+  {
+   "porte": "todoRepository.todoOrganisation",
+   "facade": "src/modules/todo/repository.js:46"
+  },
+  {
+   "porte": "todoRepository.todoSpeichern",
+   "facade": "src/modules/todo/repository.js:44"
+  },
+  {
+   "porte": "todoRepository.todoStatus",
+   "facade": "src/modules/todo/repository.js:45"
+  },
+  {
+   "porte": "todoRepository.uebersicht",
+   "facade": "src/modules/todo/repository.js:41"
+  }
+ ],
+ "portesSansNomReconnu": [],
+ "ecarts": [],
+ "verdict": "LECTEUR PROUVÉ — le dénombrement vaut"
+}
