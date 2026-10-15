@@ -483,3 +483,35 @@ seules choses qui retiennent ANC1**, propre partout ailleurs.
 - **`TZ=Europe/Berlin` est posé pour toute la session par `.claude/hooks/session-start.sh`
   (ligne 27)**, et `node` le voit (`GMT+0200`). Les mesures d'A2 portent donc déjà le bon
   fuseau, celui sans lequel cinq fichiers voisins rougissent pour rien.
+
+---
+
+## Ajout du 15.10.2026, 05 h 20 — **LES CINQ TÉMOINS ASSÉCHÉS SONT TOUS FERMÉS**
+
+Mesuré sur `c925412a2` avec `l4c-k7` `6c3f8b3e8`, `l4c-k4` `7615d6a31` et `l4c-anc1`
+`b253bcfdd` fondus ensemble : **banc du train 0, 1 282 passés**, chaîne à quinze 0 partout,
+les deux portes 0, les trois `--pruefen` 0/0/0, `npm run build` 0.
+
+| Rouge | Témoin | Propriétaire | Fermé par |
+|---|---|---|---|
+| **R10** | `ecran-schirmnamen` ④ | K9 | un **invariant** vert dans les deux états |
+| **R11** | `leser-anker` ⑯ | K7 | le **sujet** du cas déplacé (`586fdab98`) |
+| **R14** | `leser-anker` ⑫ | K7 | le **sujet** déplacé sur `verwaltung-stamm-mitarbeiter-entfernen` |
+| **R16** | `leser-anker-poser` ⑫ et ⑰ | K7 | la tête `6c3f8b3e8` |
+
+**CE QUE CETTE NUIT A ÉTABLI, ET QUI MÉRITE DE RESTER.** Cinq témoins sont tombés, dans
+quatre fichiers, et **pas un seul n'était un défaut de l'application**. Chaque fois, un lot
+avait réellement progressé et la fixture d'un témoin mesurait l'état d'avant : la catégorie
+`section-du-menu` vidée par le retrait de K4, les composants partagés fermés par ANC1, les
+citations « sans écran » disparues du Drehbuch. **Un progrès qui rougit un témoin est le
+cas le plus fréquent d'exclusion de cette nuit, loin devant le défaut d'app.**
+
+**La méthode qui marche, écrite quatre fois :** déplacer le **sujet** du cas sur ce qui
+survit au progrès, ou poser un **invariant** vert dans les **deux** états. **Jamais un
+littéral neuf** : épinglé sur l'état d'après il rougit le train d'avant, épinglé sur l'état
+d'avant il rougit celui d'après. **Jamais un seuil remonté** : c'est la règle de Wilfrid.
+
+**Comment on les reconnaît, pour la suite** : le témoin est vert au socle nu, vert avec son
+propre lot seul, et ne rougit qu'en présence du lot qui a progressé. Si c'est le cas,
+**cherchez le progrès avant de chercher la faute**, et nommez le propriétaire du témoin,
+jamais celui du progrès.
