@@ -183,7 +183,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
   const periode = laufendePeriodeDesFahrers(zuordnungen, f, heuteIso());
 
   return (
-    <div className={"kf-item " + st.farbe} data-anker="fp.fahrzeug">
+    <div className={"kf-item " + st.farbe} data-anker="fp.fahrzeug" data-fuhrpark-key={f.id}>
       <div className="kf-item-h">
         <b className="kf-item-t">{f.typ === "bus" ? "🚐" : "🚗"} {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
@@ -208,7 +208,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
       {effizienz && <FahrzeugEffizienz e={effizienz} />}
       <div className="kf-lt-akt no-print">
         <button className="btn-ghost sm" data-anker="fp.fahrzeug-bearbeiten" onClick={() => bearbeiten(f)}>✎ {tt("Bearbeiten")}</button>
-        <button className="btn-ghost sm" onClick={() => loeschen(f)}>🗑 {tt("Löschen")}</button>
+        <button className="btn-ghost sm" data-anker="fuhrpark-fahrzeug-loeschen" onClick={() => loeschen(f)}>🗑 {tt("Löschen")}</button>
       </div>
     </div>
   );
@@ -1893,7 +1893,7 @@ function VersicherungTab({ fp, toast }) {
           620 px la ligne devient une carte nommee (`data-l`), au bureau rien
           ne change. */}
       <div className="table-scroll tbl-karten" style={{marginTop:10}}><table className="tbl"><thead><tr><th>{tt("Fahrzeug")}</th><th>{tt("Versicherungsnummer")}</th><th>{tt("Zeitraum")}</th><th className="r">{tt("Beitrag")}</th><th className="r">{tt("Bis Januar")}</th><th>{tt("Status")}</th><th/></tr></thead><tbody>
-        {rows.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id}><td className="b" data-l={tt("Fahrzeug")}>🚗 {f?.kennzeichen||v.kennzeichen||"—"}{f?.name?" · "+f.name:""}</td><td data-l={tt("Versicherungsnummer")}>{v.versicherungsnummer||"—"}</td><td data-l={tt("Zeitraum")}>{v.von?tagLbl(v.von):"—"} → {v.bis?tagLbl(v.bis):"—"}</td><td className="r b" data-l={tt("Beitrag")}>{euro(v.beitrag||0)}</td><td className="r" data-l={tt("Bis Januar")}>{euro(v.beitragBisJanuar||0)}</td><td data-l={tt("Status")}><span className="kf-chip gruen">{tt(v.status||"aktiv")}</span></td><td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={()=>setForm({...v})}>✎</button> <button className="linkbtn del" onClick={()=>loeschen(v)}>🗑</button></td></tr>;})}
+        {rows.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id} data-fuhrpark-key={v.id}><td className="b" data-l={tt("Fahrzeug")}>🚗 {f?.kennzeichen||v.kennzeichen||"—"}{f?.name?" · "+f.name:""}</td><td data-l={tt("Versicherungsnummer")}>{v.versicherungsnummer||"—"}</td><td data-l={tt("Zeitraum")}>{v.von?tagLbl(v.von):"—"} → {v.bis?tagLbl(v.bis):"—"}</td><td className="r b" data-l={tt("Beitrag")}>{euro(v.beitrag||0)}</td><td className="r" data-l={tt("Bis Januar")}>{euro(v.beitragBisJanuar||0)}</td><td data-l={tt("Status")}><span className="kf-chip gruen">{tt(v.status||"aktiv")}</span></td><td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" data-anker="fuhrpark-versicherung-anlegen" onClick={()=>setForm({...v})}>✎</button> <button className="linkbtn del" data-anker="fuhrpark-versicherung-loeschen" onClick={()=>loeschen(v)}>🗑</button></td></tr>;})}
       </tbody></table></div>
     </div>
   </section>;

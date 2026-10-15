@@ -309,7 +309,7 @@ function RegelnPanel({ regeln, eigen, onSave, onReset, toast, verlauf, onVerlauf
 // Trois issues, et la troisième compte autant que les autres : rouvrir la
 // question rend les points. Une note punie pour une faute non établie est
 // pire qu'une note trop douce.
-function SchuldZeile({ stand, name, antwort, onEntscheiden, onAntwort }) {
+function SchuldZeile({ stand, name, antwort, onEntscheiden, onAntwort, maId }) {
   const [grund, setGrund] = useState("");
   const [offenForm, setOffenForm] = useState(false);
   // 05.09.2026 — S65 : la version de l'homme, saisie là où on la lit.
@@ -336,7 +336,7 @@ function SchuldZeile({ stand, name, antwort, onEntscheiden, onAntwort }) {
       <span className="grow" />
       <span className="no-print st-schuld-akt">
         {!antwort && !antwortForm && onAntwort &&
-          <button className="btn-ghost sm" onClick={() => setAntwortForm(true)}>💬 {tt("Antwort erfassen")}</button>}
+          <button className="btn-ghost sm" data-anker="notation.notation.stellungnahme-antworten" data-notation-key={maId} onClick={() => setAntwortForm(true)}>💬 {tt("Antwort erfassen")}</button>}
         {!offenForm && stand.status === "offen" &&
           <button className="btn-ghost sm" onClick={() => setOffenForm(true)}>⚖ {tt("Schuldfrage entscheiden")}</button>}
         {/* 04.09.2026 — RÈGLE (1). Rouvrir la Schuldfrage DÉFAIT une décision
@@ -402,7 +402,7 @@ function SchuldZeile({ stand, name, antwort, onEntscheiden, onAntwort }) {
           <DatumFeld className="inp sm" value={antwortAm}
             onChange={(e) => setAntwortAm(e.target.value)} /></label>
         <button className="btn-ghost sm" disabled={!clean(antwortText)}
-          title={clean(antwortText) ? "" : tt("Antworttext ist Pflicht")} data-anker="notation.notation.stellungnahme-antworten"
+          title={clean(antwortText) ? "" : tt("Antworttext ist Pflicht")} data-anker="notation.notation.stellungnahme-antworten" data-notation-key={maId}
           onClick={() => {
             onAntwort(antwortText, antwortAm);
             setAntwortForm(false); setAntwortText(""); setAntwortAm("");
@@ -755,7 +755,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                 {!(s.verursacher || []).length &&
                   <div className="kf-item-z"><span>👤 {tt("kein Mitarbeiter genannt")}</span></div>}
                 {(s.verursacher || []).map((maId) => (
-                  <SchuldZeile key={maId} name={maName(mitarbeiter, maId)}
+                  <SchuldZeile key={maId} maId={maId} name={maName(mitarbeiter, maId)}
                     stand={schuldStand(s, maId, no.bewertungEreignisse)}
                     antwort={(s.antworten || {})[maId] || null}
                     onAntwort={(t, am) => antworten(s.id, maId, t, am)}
@@ -854,7 +854,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                 <div className="kf-lt-akt no-print st-akt">
                   {aktionen.map((a) => (
                     <button key={a.quelle} className="btn-ghost sm" title={tt(quelleLabel(a.quelle)) + " (" + a.delta + ")"}
-                      onClick={() => objektivBuchen(m.id, a)} data-anker="notation.notation.bewertung-hinzufuegen">{a.ic} {tt(a.label)} {a.delta}</button>
+                      onClick={() => objektivBuchen(m.id, a)} data-anker="notation.notation.bewertung-hinzufuegen" data-quelle={a.quelle}>{a.ic} {tt(a.label)} {a.delta}</button>
                   ))}
                 </div>
               </div>
