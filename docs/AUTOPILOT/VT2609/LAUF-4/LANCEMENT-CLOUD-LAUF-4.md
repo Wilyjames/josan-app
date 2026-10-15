@@ -208,6 +208,25 @@ que COORD donne à un seul lot à la fois ; le lot le rend à son RENDU.
      `*.supabase.co` et `*.workers.dev` ;
    - le secret de staging `JOSAN_V10_KAMPAGNE_PASSWORT`, que lui seul range.
    Sans eux, A à D avancent, mais E et F attendent.
+
+   ⚠ **CORRIGÉ LE 15.10.2026 — LA PORTE NE DEMANDE AUCUNE VARIABLE SUPABASE, ET
+   CELLE QU'ON RÉCLAMAIT N'EXISTE PAS.** Des fenêtres ont réclamé pendant des
+   heures `SUPABASE_URL_STAGING` et `SUPABASE_ACCESS_TOKEN` comme condition
+   d'ouverture d'E et F. Mesuré par l'établi du cloud, vérifié par la
+   coordination :
+   - **`SUPABASE_URL_STAGING` n'existe nulle part.** Le nom réel est
+     **`VITE_SUPABASE_URL_STAGING`**, et elle **EST** posée (40 caractères).
+     Une porte qui nomme une variable inexistante ne peut **jamais** s'ouvrir.
+   - **Aucun outil du LAUF 4 ne lit de variable Supabase, sous aucun nom** :
+     `grep -rniE 'supabase' scripts/v10/lauf4/ | grep -iE 'process\.env'` rend
+     **zéro ligne**. `SUPABASE_ACCESS_TOKEN` n'est lu que par
+     `scripts/v10/balayage/sql-mondes.mjs` (hors LAUF 4), dont la cascade de
+     trois (variable, `~/.supabase/access-token`, pont Credential Manager)
+     marche sans variable sur le PC de Wilfrid.
+   **Donc il n'y a RIEN à poser pour le LAUF 4 de ce côté.** Les vraies
+   conditions d'E et F sont : le mot de passe de campagne, le staging qui
+   répond, et la machine de Wilfrid — rien d'autre. Toute relance sur une
+   variable Supabase est sans objet, et se répond par ce paragraphe.
 4. Signer `EXCLUSIONS-PHASE-B.md`, et toute pose sur la liste de la porte 6.
 
 ## 7. LE BRIEF D'UN LOT (COORD et A1 l'envoient tel quel à `create_session`)
