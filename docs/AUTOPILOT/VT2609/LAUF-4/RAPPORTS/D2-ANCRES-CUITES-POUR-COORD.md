@@ -1,65 +1,62 @@
-# D2 → COORD · LES ANCRES CUITES, MESURÉES AVEC LE PRÉDICAT DE L'INSTRUMENT
+# D2 → COORD · LES ANCRES CUITES — RELEVÉ REFAIT SUR LE SOCLE
 
-COORD m'a demandé la liste. **Avant la liste, la correction de mon propre chiffre.**
+## L'IDENTITÉ DE CETTE MESURE, SES TROIS COMPOSANTES, AVANT TOUT CHIFFRE
 
-## MON « 31 » ÉTAIT FAUX — ET PAS D'UN PEU : C'EST **199**
+COORD a écrit la règle ; je l'applique en tête plutôt qu'en note :
+**l'identité d'une mesure a trois composantes — l'arbre, le jeu de fichiers,
+le prédicat.** Les voici, nommées et vérifiables :
 
-J'avais annoncé « `data-anker` apparaît **31** fois comme porteur de l'identité »,
-et COORD l'a repris en « trente-et-une lignes de l'app font ce que son propre
-instrument classe comme faute ». **Les deux phrases sont fausses.**
+| composante | valeur |
+|---|---|
+| **arbre** | `bc1a2bbbe` (le socle), et non mon arbre de travail |
+| **jeu de fichiers** | `src/`, extensions `.js` et `.jsx`, **hors** `__tests__` et `node_modules` — le jeu de `quellenBaum()` |
+| **prédicat** | `cuit(ligne, "data-anker")`, copie **verbatim** de `leser-anker-poser.mjs:258-264` : l'intérieur de `attr={…}` contient un **plus** ou un **accent grave** |
 
-Mon 31 venait de **ma** regex — `data-anker={…\.id…}`, « l'ancre mentionne un
-`.id` ». Le prédicat de l'instrument est **autre chose**
-(`leser-anker-poser.mjs:258-264`) :
+**« Cuite » ne veut donc PAS dire « l'ancre porte un id » : elle veut dire
+**la valeur est CONSTRUITE**, avec ou sans id. C'était ma faute d'hier, et
+c'est la raison pour laquelle cette ligne est en tête du relevé.
 
-```js
-const cuit = (zeile, attr) => {
-  const i = zeile.indexOf(`${attr}={`);
-  if (i < 0) return false;
-  const j = zeile.indexOf("}", i);
-  const inner = zeile.slice(i + attr.length + 2, j < 0 ? undefined : j);
-  return /\+|`/.test(inner);
-};
-```
+## POURQUOI CE RELEVÉ REMPLACE LE PRÉCÉDENT
 
-**« Cuite » = la valeur de l'ancre est CONSTRUITE** (`+` ou gabarit), qu'il y ait
-un id dedans ou non. Donc ma population et la sienne ne sont pas emboîtées :
-la mienne rate `data-anker={"x." + statut}` (construite, sans id) et attrape
-`data-anker={uneVariableId}` (un id, non construite) que l'instrument ignore.
-**DEUX PRÉDICATS VOISINS NE FONT PAS DEUX MESURES DE LA MÊME CHOSE.**
+Mon premier relevé était juste **sur mon arbre** (`8443aa488`). J'ai comparé les
+deux populations ligne à ligne :
 
-## LES CHIFFRES DE L'INSTRUMENT (`formMessung`, arbre de travail `l4c-d2`)
+- **199 cuites sur mon arbre, 199 sur le socle** ;
+- **0 ligne seulement chez moi, 0 ligne seulement au socle** → **c'est la MÊME
+  population, pas deux totaux qui se ressemblent.** La stabilité est donc
+  réelle : les poses de la journée (+121 ancres littérales) **n'ont ajouté
+  aucune ancre cuite** ;
+- **MAIS 39 des 199 ONT CHANGÉ DE NUMÉRO DE LIGNE** entre les deux arbres.
+  **Mon premier relevé citait donc 39 lignes à la mauvaise place sur le
+  socle** — et dans cette campagne un registre se cite `fichier:ligne`.
+  C'est pour cela, et pour cela seulement, qu'il fallait le refaire.
+
+**UN DÉTAIL QUE JE NE LISSE PAS** : les 199 lignes ne font que **198 clefs
+distinctes** `(fichier, texte)`, parce que
+`src/modules/unterkunft/components/UnterkunftParameterEditor.jsx` porte **deux fois
+le même texte de ligne, en 84 et en 92**. Ce n'est pas un écart entre les deux
+arbres : c'est une propriété du fichier, et elle fait que « 198 clefs communes »
+et « 199 lignes » sont **tous les deux justes**. Je le dis parce qu'un lecteur
+qui verrait 198 chercherait une ligne disparue qui n'existe pas.
+
+## LES CHIFFRES, SUR `bc1a2bbbe`
 
 | grandeur | valeur |
 |---|---|
-| ancres littérales (`data-anker="…"`) | **2192** |
-| dont au **schéma K16** (`data-id` à côté) | **48** |
-| **ancres CUITES** (`data-anker={… + …}`) | **199** |
+| **ancres cuites** | **199** |
+| fichiers porteurs | **55** |
 | `data-testid` cuits | **51** |
-| fichiers touchés par les ancres cuites | **55** |
+| dont de mon domaine (`ln/`, `lohn/`, `statistik/`, Büro, `abschluss/`) | **25** |
 
-**COMMENT JE SAIS QUE MA LISTE EST BIEN SA POPULATION.** `cuit` est une
-fermeture non exportée : je ne peux pas l'appeler. J'ai donc pris le **compte**
-chez l'instrument (`formMessung`) et fait la **liste** avec une copie
-**verbatim** de `cuit` — puis vérifié l'**égalité des deux** : 199
-et 199 pour les ancres, 51 et 51 pour les `data-testid`. **L'égalité est la
-preuve ; sans elle je livrais une population voisine sous le nom de la sienne.**
+**Les 174 autres ne sont pas à moi et je ne les prends pas** — COORD les a routés
+(`material/MaterialLageVerbrauch.jsx` → D3 ; `einsatzsteuerung` → la coordination,
+sans appelant propriétaire ; `legacy/App.jsx` → le poseur).
 
-## CE QUI EST DE MON LOT, ET CE QUE JE NE RÉCLAME PAS
+**ET CE NE SONT PAS DES FAUTES.** L'instrument les compte à part, le poseur dit
+pourquoi (`:320`) — mais **le classement ligne par ligne n'est dans le lot de
+personne**, et certaines sont peut-être justes là où elles sont.
 
-Sur les 199, **25** tombent dans mon domaine (`ln/`, `lohn/`,
-`statistik/`, Büro, `abschluss/`). **Les 174 autres ne sont pas à moi et je ne
-les prends pas** — les deux plus gros porteurs sont
-`einsatzsteuerung/AssistentPanel.jsx` (18) et `einsatzsteuerung/NachweisPanel.jsx`
-(17), qui ne sont pas de mon domaine. À router.
-
-**ET JE N'APPELLE PAS CES 199 DES FAUTES.** L'instrument les compte à part, et le
-poseur écrit pourquoi (`:320`) : « Une ancre cuite change de valeur à chaque
-donnée : aucun lecteur ne peut l'écrire d'avance ». C'est un **constat de forme**,
-pas un verdict par ligne : certaines de ces ancres sont peut-être justes là où
-elles sont. **Le classement n'est pas dans mon lot ; la mesure, si.**
-
-## LA LISTE — 199 LIGNES, 55 FICHIERS
+## LA LISTE — 199 LIGNES, 55 FICHIERS, NUMÉROTÉES SUR `bc1a2bbbe`
 
 ### `src/modules/einsatzsteuerung/components/AssistentPanel.jsx` — 18
 
@@ -104,20 +101,20 @@ elles sont. **Le classement n'est pas dans mon lot ; la mesure, si.**
 
 ### `src/legacy/App.jsx` — 14
 
-- `:5305` — `<button type="button" data-anker={"menue-favorit-"+i} className={f.pfad===ortPfad?"on":""} title={f.titel}`
-- `:5308` — `{i>0&&<button type="button" className="nav-fav-hoch" data-anker={"menue-favorit-hoch-"+i}`
-- `:5317` — `return(<div key={grp} data-anker={"menue-gruppe-"+grp} data-gruppe={grp}`
-- `:5329` — `<button className="side-grp-h" data-anker={"menue-gruppe-kopf-"+grp}`
-- `:5336` — `<button className="side-grp-pin no-print" data-anker={"menue-gruppe-pin-"+grp}`
-- `:5377` — `return(<button key={id} data-view={id} data-anker={"menue-eintrag-"+id}`
-- `:6225` — `return(<button key={id} data-view={id} data-anker={"mobbar-"+id}`
-- `:9936` — `<button key={code} type="button" className="btn-ghost" data-anker={"kasten.spur-"+code}`
-- `:11929` — `return(<div key={k} className="ueb-gruppe" data-anker={"kasten.uebertragen-"+k}>`
-- `:14137` — `return(<div className="hint" data-anker={'lohn-zustaendig-${view}'}>`
-- `:19102` — `<input type="radio" name="dokregel" data-anker={"verwaltung.dokumentregel."+r} checked={dokumentRegel(sd)===r}`
-- `:19167` — `<input type="checkbox" data-anker={"schreibrecht."+b+"."+r} disabled={unentziehbar(b).includes(r)} checked={aktiv.includes(r)}`
-- `:19830` — `<button key={id} className={tab===id?"on":""} data-anker={"ma-tab-"+id} onClick={()=>setTab(id)}>{ic}<span>{l}</span>`
-- `:20843` — `data-anker={"ma-anwesenheit-"+s} data-schicht={e.id}`
+- `:5311` — `<button type="button" data-anker={"menue-favorit-"+i} className={f.pfad===ortPfad?"on":""} title={f.titel}`
+- `:5314` — `{i>0&&<button type="button" className="nav-fav-hoch" data-anker={"menue-favorit-hoch-"+i}`
+- `:5323` — `return(<div key={grp} data-anker={"menue-gruppe-"+grp} data-gruppe={grp}`
+- `:5335` — `<button className="side-grp-h" data-anker={"menue-gruppe-kopf-"+grp}`
+- `:5342` — `<button className="side-grp-pin no-print" data-anker={"menue-gruppe-pin-"+grp}`
+- `:5383` — `return(<button key={id} data-view={id} data-anker={"menue-eintrag-"+id}`
+- `:6231` — `return(<button key={id} data-view={id} data-anker={"mobbar-"+id}`
+- `:9956` — `<button key={code} type="button" className="btn-ghost" data-anker={"kasten.spur-"+code}`
+- `:11953` — `return(<div key={k} className="ueb-gruppe" data-anker={"kasten.uebertragen-"+k}>`
+- `:14166` — `return(<div className="hint" data-anker={'lohn-zustaendig-${view}'}>`
+- `:19139` — `<input type="radio" name="dokregel" data-anker={"verwaltung.dokumentregel."+r} checked={dokumentRegel(sd)===r}`
+- `:19204` — `<input type="checkbox" data-anker={"schreibrecht."+b+"."+r} disabled={unentziehbar(b).includes(r)} checked={aktiv.includes(r)}`
+- `:19867` — `<button key={id} className={tab===id?"on":""} data-anker={"ma-tab-"+id} onClick={()=>setTab(id)}>{ic}<span>{l}</span>`
+- `:20907` — `data-anker={"ma-anwesenheit-"+s} data-schicht={e.id}`
 
 ### `src/modules/material/components/MaterialLageVerbrauch.jsx` — 13
 
@@ -140,11 +137,11 @@ elles sont. **Le classement n'est pas dans mon lot ; la mesure, si.**
 - `:211` — `<button key={f.konvId} data-anker={"ma-chat.fil." + f.konvId} className={"chat-abt-karte" + (f.ungelesen ? " neu" : "")}`
 - `:232` — `<button key={f.konvId} data-anker={"ma-chat.fil." + f.konvId} className="chat-abt-karte archiv"`
 - `:259` — `<button key={s.id} data-anker={"ma-chat.fil." + s.id} className="chat-schicht-karte" onClick={() => oeffneGruppe(s)}>`
-- `:510` — `<div key={m.id} data-anker={"ma-chat.nachricht." + m.id} className={"bub" + (mine ? " me" : "")}>`
-- `:526` — `<button className="linkbtn" data-anker={"ma-chat.nachricht-bearbeiten." + m.id} title={tt("Bearbeiten")}`
-- `:528` — `<button className="linkbtn" data-anker={"ma-chat.nachricht-zurueckziehen." + m.id} title={tt("Löschen")}`
-- `:542` — `<textarea className="inp cell chat-ta-ed" rows={2} data-anker={"ma-chat.nachricht-text." + m.id} value={entwurf} autoFocus`
-- `:546` — `<button className="btn-ghost sm" data-anker={"ma-chat.nachricht-speichern." + m.id} onClick={() => speichereKorrektur(m.id)}>{tt("Speichern")}</button>`
+- `:520` — `<div key={m.id} data-anker={"ma-chat.nachricht." + m.id} className={"bub" + (mine ? " me" : "")}>`
+- `:536` — `<button className="linkbtn" data-anker={"ma-chat.nachricht-bearbeiten." + m.id} title={tt("Bearbeiten")}`
+- `:538` — `<button className="linkbtn" data-anker={"ma-chat.nachricht-zurueckziehen." + m.id} title={tt("Löschen")}`
+- `:552` — `<textarea className="inp cell chat-ta-ed" rows={2} data-anker={"ma-chat.nachricht-text." + m.id} value={entwurf} autoFocus`
+- `:556` — `<button className="btn-ghost sm" data-anker={"ma-chat.nachricht-speichern." + m.id} onClick={() => speichereKorrektur(m.id)}>{tt("Speichern")}</button>`
 
 ### `src/modules/ln/components/LnNachweisListe.jsx` — 8 · **mon domaine**
 
@@ -232,10 +229,10 @@ elles sont. **Le classement n'est pas dans mon lot ; la mesure, si.**
 
 ### `src/modules/lohn/components/BueroKalender.jsx` — 4 · **mon domaine**
 
-- `:282` — `data-anker={"bk-art-" + a}`
-- `:311` — `<div key={f.was} className="bk-warn" data-anker={"bk-fehlt-" + f.was}>{f.text}</div>))}`
-- `:352` — `data-anker={"bk-tag-" + t.datum}`
-- `:377` — `<span key={a} className="bk-lg" data-anker={"bk-lg-" + a}>`
+- `:302` — `data-anker={"bk-art-" + a}`
+- `:331` — `<div key={f.was} className="bk-warn" data-anker={"bk-fehlt-" + f.was}>{f.text}</div>))}`
+- `:372` — `data-anker={"bk-tag-" + t.datum}`
+- `:397` — `<span key={a} className="bk-lg" data-anker={"bk-lg-" + a}>`
 
 ### `src/modules/material/components/MaterialVerbrauchsart.jsx` — 4
 
@@ -277,8 +274,8 @@ elles sont. **Le classement n'est pas dans mon lot ; la mesure, si.**
 ### `src/modules/koordination/components/TeamleiterBereich.jsx` — 3
 
 - `:449` — `data-anker={'${D4_ANKER.koordination}-alle'}`
-- `:1533` — `data-anker={'${D4_ANKER.abteilungen}-filter'}`
-- `:1556` — `<div className="d4-abt" data-anker={'${D4_ANKER.abteilungen}-fakten'}>`
+- `:1543` — `data-anker={'${D4_ANKER.abteilungen}-filter'}`
+- `:1566` — `<div className="d4-abt" data-anker={'${D4_ANKER.abteilungen}-fakten'}>`
 
 ### `src/modules/ln/components/LnDossier.jsx` — 3 · **mon domaine**
 
@@ -294,24 +291,24 @@ elles sont. **Le classement n'est pas dans mon lot ; la mesure, si.**
 
 ### `src/modules/verwaltung/components/VerwaltungBereich.jsx` — 3
 
-- `:384` — `data-anker={'vorschau.verwaltung.dossier.${d.id}'}`
-- `:413` — `<div className="kf-item-g" data-anker={'vorschau.verwaltung.schichten.${d.id}'}>`
-- `:431` — `data-anker={'vorschau.verwaltung.aktion.${a.code}.${d.id}'}`
+- `:387` — `data-anker={'vorschau.verwaltung.dossier.${d.id}'}`
+- `:416` — `<div className="kf-item-g" data-anker={'vorschau.verwaltung.schichten.${d.id}'}>`
+- `:434` — `data-anker={'vorschau.verwaltung.aktion.${a.code}.${d.id}'}`
 
 ### `src/modules/audit/components/NkRegister.jsx` — 2
 
-- `:205` — `data-anker={'nk.filter.${f.code}'}`
-- `:335` — `<span key={f} className="nk-fehlt-p" data-anker={'nk.fehlt.${f}'}>`
+- `:228` — `data-anker={'nk.filter.${f.code}'}`
+- `:358` — `<span key={f} className="nk-fehlt-p" data-anker={'nk.fehlt.${f}'}>`
 
 ### `src/modules/dateien/components/BaustellenPostfach.jsx` — 2
 
-- `:1316` — `<div key={f.id} data-anker={"bau-postfach.foto." + f.id}>`
-- `:1326` — `<button className="linkbtn del pf-foto-akt" data-anker={"bau-postfach.foto-entfernen." + f.id}`
+- `:1350` — `<div key={f.id} data-anker={"bau-postfach.foto." + f.id}>`
+- `:1360` — `<button className="linkbtn del pf-foto-akt" data-anker={"bau-postfach.foto-entfernen." + f.id}`
 
 ### `src/modules/datencenter/components/DatencenterView.jsx` — 2
 
-- `:586` — `<tr key={d.id} data-anker={"datencenter.dokument." + d.id}>`
-- `:600` — `<JosanWahl className="inp sm" data-anker={"datencenter.stand." + d.id} value={d.bearbStatus || "neu"}`
+- `:589` — `<tr key={d.id} data-anker={"datencenter.dokument." + d.id}>`
+- `:603` — `<JosanWahl className="inp sm" data-anker={"datencenter.stand." + d.id} value={d.bearbStatus || "neu"}`
 
 ### `src/modules/ketten/components/ErsatzVorbereiten.jsx` — 2
 
@@ -350,8 +347,8 @@ elles sont. **Le classement n'est pas dans mon lot ; la mesure, si.**
 
 ### `src/modules/zeitbefund/components/Zeiterfassung.jsx` — 2
 
-- `:767` — `<button key={f.id} type="button" data-anker={'ze-filter-${f.id}'}`
-- `:1406` — `data-anker={'ze-abr-blick-${r}'}`
+- `:782` — `<button key={f.id} type="button" data-anker={'ze-filter-${f.id}'}`
+- `:1421` — `data-anker={'ze-abr-blick-${r}'}`
 
 ### `src/modules/antraege/components/SonstigeAntraegeBereich.jsx` — 1
 
@@ -411,7 +408,7 @@ elles sont. **Le classement n'est pas dans mon lot ; la mesure, si.**
 
 ### `src/modules/projekte/components/ProjekteBereich.jsx` — 1
 
-- `:627` — `<td key={katalogKunde.trim() + "|" + c} className="r" data-anker={"projekte.preiskatalog." + katalogKunde.trim() + "." + c}><input className="inp cell w-betrag" type="num`
+- `:639` — `<td key={katalogKunde.trim() + "|" + c} className="r" data-anker={"projekte.preiskatalog." + katalogKunde.trim() + "." + c}><input className="inp cell w-betrag" type="num`
 
 ### `src/modules/schale/components/Mobbar.jsx` — 1
 
@@ -423,20 +420,20 @@ elles sont. **Le classement n'est pas dans mon lot ; la mesure, si.**
 
 ### `src/modules/statistik/components/WirtschaftCockpit.jsx` — 1 · **mon domaine**
 
-- `:718` — `<div key={e.id} className="uk-karte" data-anker={"entscheidung." + e.id}>`
+- `:723` — `<div key={e.id} className="uk-karte" data-anker={"entscheidung." + e.id}>`
 
-## ET LES 51 `data-testid` CUITS, QUE L'INSTRUMENT COMPTE AUSSI À PART
+## LES 51 `data-testid` CUITS
 
-- `src/modules/dateien/components/BaustellenPostfach.jsx:1330` — `data-testid={"foto-verschieben-" + f.id}`
-- `src/modules/dateien/components/BaustellenPostfach.jsx:1337` — `<JosanWahl className="inp sm" data-testid={"foto-ziel-" + f.id}`
-- `src/modules/dateien/components/BaustellenPostfach.jsx:1345` — `data-testid={"foto-umzug-ok-" + f.id}`
-- `src/modules/dateien/components/BaustellenPostfach.jsx:1372` — `data-testid={"foto-zurueck-" + f.id}`
+- `src/modules/dateien/components/BaustellenPostfach.jsx:1364` — `data-testid={"foto-verschieben-" + f.id}`
+- `src/modules/dateien/components/BaustellenPostfach.jsx:1371` — `<JosanWahl className="inp sm" data-testid={"foto-ziel-" + f.id}`
+- `src/modules/dateien/components/BaustellenPostfach.jsx:1379` — `data-testid={"foto-umzug-ok-" + f.id}`
+- `src/modules/dateien/components/BaustellenPostfach.jsx:1406` — `data-testid={"foto-zurueck-" + f.id}`
 - `src/modules/dateien/components/DokumentAnsicht.jsx:1592` — `data-anker="dokument.version-oeffnen" data-testid={"dka-version-" + v.version}>`
-- `src/modules/datencenter/components/DatencenterView.jsx:608` — `<div className="fns" data-testid={"stand-notiz-" + d.id}>✎ {d.bearbNotiz}</div>}`
-- `src/modules/datencenter/components/DatencenterView.jsx:638` — `<button className="linkbtn" data-testid={"dokument-" + d.id}`
-- `src/modules/datencenter/components/DatencenterView.jsx:652` — `<button className="linkbtn" data-testid={"pruefen-" + d.id}`
-- `src/modules/datencenter/components/DatencenterView.jsx:667` — `<button className="linkbtn del" data-testid={"stand-weg-" + d.id}`
-- `src/modules/datencenter/components/DokumentPruefDialog.jsx:144` — `<button className="btn-ghost" data-testid={"pruef-anfordern-" + dok.id}`
+- `src/modules/datencenter/components/DatencenterView.jsx:611` — `<div className="fns" data-testid={"stand-notiz-" + d.id}>✎ {d.bearbNotiz}</div>}`
+- `src/modules/datencenter/components/DatencenterView.jsx:641` — `<button className="linkbtn" data-testid={"dokument-" + d.id}`
+- `src/modules/datencenter/components/DatencenterView.jsx:655` — `<button className="linkbtn" data-testid={"pruefen-" + d.id}`
+- `src/modules/datencenter/components/DatencenterView.jsx:670` — `<button className="linkbtn del" data-testid={"stand-weg-" + d.id}`
+- `src/modules/datencenter/components/DokumentPruefDialog.jsx:153` — `<button className="btn-ghost" data-anker="verwaltung-datencenter-anfordern" data-id={dok.id} data-testid={"pruef-anfordern-" + dok.id}`
 - `src/modules/diagnose/components/DiagnoseView.jsx:275` — `data-testid={"dg-reparieren-" + b.pruefung}`
 - `src/modules/koordination/components/BerichtEingang.jsx:112` — `<button key={s} className="linkbtn" data-testid={"bericht-setz-" + s}`
 - `src/modules/ln/components/LnwVorbereitung.jsx:384` — `data-testid={"lnwv-periode-" + v.periode.von}>`
@@ -475,11 +472,11 @@ elles sont. **Le classement n'est pas dans mon lot ; la mesure, si.**
 - `src/modules/verwaltung/components/FunktionsListe.jsx:468` — `<div key={z.maId} className="fnl-zeile fnl-zeile-aus" data-testid={"fnl-aus-" + z.maId}>`
 - `src/modules/verwaltung/components/KundenStammdaten.jsx:353` — `<tr key={z.josanCode} data-testid={"kst-code-" + z.josanCode}>`
 - `src/modules/verwaltung/components/KundenStammdaten.jsx:376` — `data-testid={"kst-code-feld-" + z.josanCode} />`
-- `src/modules/verwaltung/components/VerwaltungBereich.jsx:724` — `<input type="checkbox" data-testid={"dokumenttyp-funktion-" + f.code}`
-- `src/modules/verwaltung/components/VerwaltungBereich.jsx:783` — `&& <div className="fns" data-testid={"dokumenttyp-funktionen-" + t.id}>`
-- `src/modules/verwaltung/components/VerwaltungBereich.jsx:788` — `<td data-lbl={tt("Warnung (Tage vor Ablauf)")} data-testid={"dokumenttyp-stufen-" + t.id}>`
+- `src/modules/verwaltung/components/VerwaltungBereich.jsx:727` — `<input type="checkbox" data-testid={"dokumenttyp-funktion-" + f.code}`
+- `src/modules/verwaltung/components/VerwaltungBereich.jsx:786` — `&& <div className="fns" data-testid={"dokumenttyp-funktionen-" + t.id}>`
+- `src/modules/verwaltung/components/VerwaltungBereich.jsx:791` — `<td data-lbl={tt("Warnung (Tage vor Ablauf)")} data-testid={"dokumenttyp-stufen-" + t.id}>`
 
 ---
 
-**Mesuré par D2 le 15.10.2026 sur l'arbre de `l4c-d2`. Rien de posé par cette
-mesure : c'est une remise, pas un correctif.**
+**Mesuré par D2 le 15.10.2026. Arbre `bc1a2bbbe`, jeu de `quellenBaum()`,
+prédicat `cuit` verbatim. Rien de posé : c'est une remise, pas un correctif.**
