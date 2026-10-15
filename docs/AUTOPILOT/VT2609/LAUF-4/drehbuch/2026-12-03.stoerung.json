@@ -26,14 +26,14 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Monat 2026-11 ist geschlossen — Kfz-Kosten erfassen nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
+    "motif": "Monat 2026-11 ist geschlossen — Kfz-Kosten erfassen nicht mehr möglich. Erst den Monatsabschluss öffnen.",
     "werte": [
      {
       "was": "Kfz-Steuer SB-VT 2604 30.11",
       "wert": "50,00 € (inchangée)"
      }
     ],
-    "motifQuelle": "src/modules/fuhrpark/repository.js:148, mot pour mot : le gabarit de la source porte le tiret long, et ecrit « moeglich » et « oeffnen » sans trema"
+    "motifQuelle": "src/modules/fuhrpark/repository.js:148, mot pour mot : le gabarit de la source porte le tiret long ; elle ecrivait « moeglich » et « oeffnen » sans trema — perte CONSTATEE ici le 03.12, corrigee a la source le 15.10.2026 (D3, banc d3-16), et cette citation suit"
    },
    "lesen": [
     {
@@ -97,7 +97,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Monat 2026-11 ist geschlossen - Kfz-Kosten loeschen nicht mehr moeglich. Erst den Monatsabschluss oeffnen."
+    "motif": "Monat 2026-11 ist geschlossen - Kfz-Kosten löschen nicht mehr möglich. Erst den Monatsabschluss öffnen."
    },
    "lesen": [
     {

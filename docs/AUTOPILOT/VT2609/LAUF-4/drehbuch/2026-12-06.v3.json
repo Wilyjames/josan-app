@@ -6875,7 +6875,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Monat 2026-11 ist geschlossen — Kfz-Kosten erfassen nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
+    "motif": "Monat 2026-11 ist geschlossen — Kfz-Kosten erfassen nicht mehr möglich. Erst den Monatsabschluss öffnen.",
     "motifOrt": "src/modules/fuhrpark/repository.js:148",
     "werte": [
      {
