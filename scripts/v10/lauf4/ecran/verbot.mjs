@@ -164,6 +164,68 @@ export function ankerImWaehler(waehler) {
 }
 
 /**
+ * LE TÉMOIN DE PORTÉE, pour une ancre réelle que le gabarit vise sous un filtre.
+ *
+ * 15.10.2026, seconde passe. `aktion-fehlt-ankre-unter-filter` nommait le
+ * problème sans le fermer : 16 essais interdits restaient BLOCKED parce que
+ * « rien trouvé » ne distingue pas le bouton RETIRÉ de la ligne ABSENTE. Or la
+ * page sait répondre, si on lui pose les deux questions au lieu d'une :
+ *   · l'ancre est-elle rendue AILLEURS sur cet écran ? (`[data-anker="x"]` nu) ;
+ *   · la FAMILLE du cadre existe-t-elle ? (`[data-fuhrpark-key="x7"]` dépouillé
+ *     de sa valeur devient `[data-fuhrpark-key]` : « y a-t-il des lignes ? »).
+ *
+ * Rend `null` quand il n'y a pas de portée à lire : un nom, un sélecteur qui EST
+ * l'ancre, ou un filtre collé à l'ancre elle-même (`[data-anker="a"][data-id="7"]`)
+ * — là, il n'y a pas de cadre distinct à interroger, et le juge reste muet
+ * plutôt que de deviner.
+ */
+export function portaeWaehler(waehler) {
+  const s = String(waehler || "").trim();
+  const innen = ankerImWaehler(s);
+  if (!innen || innen.allein) return null;
+  const marke = `[data-anker="${innen.anker}"]`;
+  const i = s.lastIndexOf(marke);
+  const vor = i > 0 ? s.slice(0, i).trim() : "";
+  // une portée n'est un CADRE que si elle est un ancêtre, donc séparée par une
+  // espace ; collée à l'ancre, c'est un filtre du même élément et non un cadre.
+  const cadre = vor && /[\s>]$/.test(s.slice(0, i)) ? vor : null;
+  return { anker: innen.anker, ankerWaehler: marke, familie: cadre ? cadre.replace(/="[^"]*"/g, "") : null, voll: s };
+}
+
+/**
+ * CE QUE LES DEUX TÉMOINS PERMETTENT DE CONCLURE, et chaque branche se justifie
+ * seule — c'est la condition pour qu'un PASS d'écran vaille quelque chose :
+ *   · l'ancre est rendue ailleurs → le bouton EXISTE pour d'autres lignes, donc
+ *     ce qui manque est la ligne visée : BLOCKED, et le motif le dit. Ce n'est
+ *     pas un refus de droit, c'est une scène qui n'est pas celle du geste ;
+ *   · l'ancre nulle part, mais des lignes de la même famille → les lignes sont
+ *     là et AUCUNE n'offre le bouton : la garde le retire, et le refus est
+ *     PROUVÉ ;
+ *   · l'ancre nulle part et aucune ligne → la scène est vide : une absence sans
+ *     ligne ne prouve aucun droit, BLOCKED ;
+ *   · pas de cadre à interroger → BLOCKED, comme avant : on ne devine pas.
+ */
+export function portaeUrteil({ anker = null, familie = null, zahlAnker = null, zahlFamilie = null } = {}) {
+  const a = String(anker || "l'ancre");
+  if (zahlAnker === null) return { verweigert: null, art: "aktion-fehlt-ankre-unter-filter", motif: `l'ancre « ${a} » est visée sous un filtre et la portée n'a pas été lue` };
+  if (zahlAnker > 0)
+    return { verweigert: null, art: "aktion-fehlt-zeile-fehlt",
+      motif: `l'ancre « ${a} » est rendue ${zahlAnker} fois sur cet écran, mais pas sous le filtre du geste :`
+        + " ce qui manque est la LIGNE visée, pas le bouton — la scène n'est pas celle que le geste décrit" };
+  if (familie && zahlFamilie > 0)
+    return { verweigert: true, art: "aktion-fehlt",
+      motif: `${zahlFamilie} ligne(s) de la famille « ${familie} » sont rendues et AUCUNE ne porte l'ancre « ${a} » :`
+        + " la garde retire le bouton, le refus est prouvé" };
+  if (familie)
+    return { verweigert: null, art: "aktion-fehlt-szene-leer",
+      motif: `aucune ligne de la famille « ${familie} » n'est rendue : la scène est vide, et une absence sans ligne`
+        + " ne prouve aucun droit" };
+  return { verweigert: null, art: "aktion-fehlt-ankre-unter-filter",
+    motif: `l'ancre « ${a} » est visée par un filtre collé à elle-même : il n'y a pas de cadre distinct à interroger,`
+      + " donc rien ne distingue le bouton retiré de l'objet absent" };
+}
+
+/**
  * LE NOM D'ANCRE QU'UN GESTE DÉSIGNE SANS AMBIGUÏTÉ, ou `null` quand il n'y en
  * a pas : un nom l'est, un `[data-anker="x"]` seul l'est, un chemin sous filtre
  * ne l'est PAS. C'est ce nom-là, et lui seul, qu'on a le droit de confronter à

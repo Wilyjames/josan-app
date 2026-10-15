@@ -10,7 +10,7 @@
 import { describe, it, expect } from "vitest";
 import {
   pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, verbotVerdikt, loeschenErlaubt, basisNoetig, ankerArt,
-  ankerImWaehler, ankerName,
+  ankerImWaehler, ankerName, portaeWaehler, portaeUrteil,
 } from "../../../scripts/v10/lauf4/ecran/verbot.mjs";
 import { ankerImCode } from "../../../scripts/v10/lauf4/ecran/ankren-im-code.mjs";
 
@@ -158,6 +158,46 @@ describe("LAUF 4 · K9 · l'essai interdit", () => {
     for (const a of ["fg.reiter-vorschlaege", "fuhrpark.fuhrpark.ereignis-loeschen", "notation.notation.stellungnahme-loeschen",
       "fuhrpark.fuhrpark.kfz-kosten-loeschen", "projekte.projekt", "bestaetigung.rueck-verwerfen"])
       expect(ankerImCode(a), a).toBe(true);
+  });
+
+  it("③ quater LE TÉMOIN DE PORTÉE : le refus n'est PROUVÉ que si des lignes existent sans le bouton", () => {
+    // 15.10, seconde passe. `aktion-fehlt-ankre-unter-filter` nommait le
+    // problème sans le fermer : 16 essais interdits restaient BLOCKED parce que
+    // « rien trouvé » ne distingue pas le bouton RETIRÉ de la ligne ABSENTE. La
+    // page sait répondre à deux questions au lieu d'une, et ce banc garde la
+    // seule branche qui a le droit de conclure au refus.
+    const sel = '[data-fuhrpark-key="x7"] [data-anker="fuhrpark.fuhrpark.ereignis-loeschen"]';
+    const p = portaeWaehler(sel);
+    expect(p).toMatchObject({ anker: "fuhrpark.fuhrpark.ereignis-loeschen", familie: "[data-fuhrpark-key]" });
+    expect(p.ankerWaehler).toBe('[data-anker="fuhrpark.fuhrpark.ereignis-loeschen"]');
+
+    // ① l'ancre est rendue AILLEURS : ce qui manque est la ligne, pas le bouton
+    const ligne = portaeUrteil({ ...p, zahlAnker: 3, zahlFamilie: 5 });
+    expect(ligne).toMatchObject({ art: "aktion-fehlt-zeile-fehlt", verweigert: null });
+    expect(ligne.motif).toMatch(/LIGNE/);
+    // ② des lignes, et AUCUNE ne porte l'ancre : la garde retire le bouton
+    expect(portaeUrteil({ ...p, zahlAnker: 0, zahlFamilie: 5 })).toMatchObject({ art: "aktion-fehlt", verweigert: true });
+    // ③ aucune ligne du tout : la scène est vide, rien n'est prouvé
+    expect(portaeUrteil({ ...p, zahlAnker: 0, zahlFamilie: 0 })).toMatchObject({ art: "aktion-fehlt-szene-leer", verweigert: null });
+    // ④ et sans témoin lu, rien ne change : l'état d'avant tient
+    expect(portaeUrteil({ ...p })).toMatchObject({ art: "aktion-fehlt-ankre-unter-filter", verweigert: null });
+
+    // UN FILTRE COLLÉ À L'ANCRE N'EST PAS UN CADRE : il n'y a rien d'autre à
+    // interroger, donc le juge reste muet au lieu de deviner.
+    const colle = portaeWaehler('[data-anker="bestaetigung.rueck-verwerfen"][data-id="7"]');
+    expect(colle.familie).toBe(null);
+    expect(portaeUrteil({ ...colle, zahlAnker: 0 })).toMatchObject({ art: "aktion-fehlt-ankre-unter-filter", verweigert: null });
+    // et là où il n'y a pas de portée à lire, la fonction rend null
+    expect(portaeWaehler('[data-anker="fg.reiter-vorschlaege"]')).toBe(null);
+    expect(portaeWaehler("lage.schirm")).toBe(null);
+    expect(portaeWaehler("")).toBe(null);
+
+    // AUCUNE BRANCHE NE DEVIENT UN VERT SANS LA BASE : un refus prouvé par le
+    // témoin reste soumis à la loi des deux moitiés.
+    expect(verbotVerdikt(portaeUrteil({ ...p, zahlAnker: 0, zahlFamilie: 5 }), { verweigert: null, art: "http-500" }))
+      .toMatchObject({ status: "BLOCKED", klasse: "I" });
+    expect(verbotVerdikt(portaeUrteil({ ...p, zahlAnker: 0, zahlFamilie: 5 }), { verweigert: true, art: "rls-42501" }))
+      .toMatchObject({ status: "PASS" });
   });
 
   it("④ le verdict : vert seulement si les deux refusent ; la base qui accepte est une classe C", () => {

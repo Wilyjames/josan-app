@@ -40,10 +40,10 @@ import { uhrQuelle, versatzFuer, uhrSetzen, PRAESENZ_QUELLE, PRAESENZ_TAKT_MS } 
 import { KontextPool, stateDir, statePfad, stateBefund, stateSchreiben, kontenFilter, kontoFuerLeser, kontoPruefen, originVon } from "./konten.mjs";
 import { ursacheBenennen, klasseVon } from "./ursache.mjs";
 import { beweisZeile, beweisSchreiben, beweisDatei, statusLesen, herkunftBlock } from "./beweis.mjs";
-import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, ankerName, verbotVerdikt, basisNoetig, loeschenErlaubt } from "./verbot.mjs";
+import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, ankerName, portaeWaehler, portaeUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt } from "./verbot.mjs";
 import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
-  refusInDerSeite, frageOffen, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen,
+  refusInDerSeite, frageOffen, ankerInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen,
 } from "./seite.mjs";
 import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, angebotsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, blindeLast } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
@@ -505,7 +505,7 @@ export class Spieler {
     const angebot = angebotsAnker(pas) || anker;
     this.letzterAnker = angebot;
     const aktion = await aktionLesen(e.page, angebot, { timeoutMs: Math.min(this.timeoutMs, 8000) });
-    let ui, frage = null;
+    let ui, frage = null, wiePortae = null;
     if (!aktion.da || !aktion.sichtbar || aktion.deaktiviert || this.trocken) {
       // 15.10 : la table du code se lit sur le NOM que le geste désigne sans
       // ambiguïté (`ankerName`) — un nom, ou un `[data-anker="x"]` seul. Un
@@ -513,6 +513,21 @@ export class Spieler {
       // question qu'il pose porte sur la portée et non sur l'existence.
       const name = ankerName(angebot);
       ui = uiUrteil({ schirm: true, aktion, geklickt: false }, "", { anker: angebot, imBanc: this.ankerImBanc(g, angebot), imCode: name ? ankerImCode(name) : null });
+      // LE TÉMOIN DE PORTÉE (15.10, seconde passe) : quand l'ancre est réelle
+      // mais visée sous un filtre de ligne, « rien trouvé » ne distingue pas le
+      // bouton RETIRÉ de la ligne ABSENTE. La page sait répondre si on lui pose
+      // les deux questions — l'ancre est-elle rendue ailleurs ? la famille du
+      // cadre existe-t-elle ? — et `portaeUrteil` ne conclut au refus PROUVÉ que
+      // dans le seul cas qui le mérite : des lignes rendues, aucune qui porte
+      // l'ancre. À blanc on ne lit rien : il n'y a pas de page à interroger.
+      const portae = ui.art === "aktion-fehlt-ankre-unter-filter" && !this.trocken ? portaeWaehler(angebot) : null;
+      if (portae) {
+        const zahl = async (sel) => { try { return (await e.page.evaluate(ankerInDerSeite, sel)).anzahl; } catch { return null; } };
+        const zahlAnker = await zahl(portae.ankerWaehler);
+        const zahlFamilie = portae.familie ? await zahl(portae.familie) : null;
+        if (zahlAnker !== null) { ui = portaeUrteil({ ...portae, zahlAnker, zahlFamilie }); portae.zahlAnker = zahlAnker; portae.zahlFamilie = zahlFamilie; }
+        wiePortae = portae;
+      }
     } else {
       await toastsHolen(e.page);
       const r = pas.length ? await this.schritteSpielen(e, g, pas) : await klicken(e.page, angebot, { timeoutMs: this.timeoutMs });
@@ -535,10 +550,10 @@ export class Spieler {
       // À blanc, l'essai n'est pas joué : on dit ce que l'écran offre et la requête qui partirait.
       // Une ancre d'action absente n'est pas une faute à blanc : c'est le refus attendu.
       const v = { status: "ANKER_OK", klasse: null, grund: `interface : ${ui.art} (${ui.motif})${noetig ? ` ; base : ${basis.art} (${basis.motif})` : ""}` };
-      return { ok: true, verdikt: v, anker, angebot, verbot: { ui, basis: basis || null, frage } };
+      return { ok: true, verdikt: v, anker, angebot, verbot: { ui, basis: basis || null, frage, portae: wiePortae } };
     }
     const v = verbotVerdikt(ui, basis, { basisNoetig: noetig });
-    return { ok: v.status === "PASS", verdikt: v, anker, angebot, verbot: { ui, basis: basis || null, frage } };
+    return { ok: v.status === "PASS", verdikt: v, anker, angebot, verbot: { ui, basis: basis || null, frage, portae: wiePortae } };
   }
 
   /** Les lecteurs de `lesen`, chacun sous son profil. */

@@ -312,6 +312,65 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
     await vide.spieler.pool.alleSchliessen();
   });
 
+  it("⑤ quinquies LE TÉMOIN DE PORTÉE : trois scènes, et une seule prouve le refus", async () => {
+    // 15.10, seconde passe. Seize essais interdits visent une ancre RÉELLE sous
+    // un filtre de ligne — `[data-fuhrpark-key="${eingabe.id}"]
+    // [data-anker="fuhrpark.fuhrpark.ereignis-loeschen"]` — et « rien trouvé »
+    // ne distinguait pas le bouton RETIRÉ de la ligne ABSENTE. Je les tenais en
+    // BLOCKED pour cette raison. Ce banc prouve que la PAGE sait répondre, et
+    // surtout qu'une seule des trois scènes a le droit de conclure au refus.
+    // (Les deux ancres du décor sont celles de l'app : `fp.fahrzeug` est la
+    // ligne de `FuhrparkBereich.jsx:186`, qui porte aussi `data-fuhrpark-key`
+    // à la ligne 1691 — ma garde du matin refuse de juger sur une ancre
+    // inventée, et elle a déjà attrapé deux de mes décors.)
+    const SEL = '[data-fuhrpark-key="x7"] [data-anker="fuhrpark.fuhrpark.ereignis-loeschen"]';
+    const VERBOT = {
+      ...GESTE, id: "2026-11-26|statistiker|ereignis-loeschen|portee",
+      akteur: { profil: "statistiker", konto: "p-rolle-statistiker" },
+      tor: "fuhrparkRepository.ereignisLoeschen", eingabe: { id: "x7" },
+      erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
+      rezept: { schirm: "fuhrpark", schritte: [{ klick: SEL }, { fuelle: ".frage-box .frage-voll", wert: "LÖSCHEN" }] },
+      lesen: [], kontrollen: [],
+    };
+    const zeile = (key, mitKnopf) => ({
+      tag: "div", klassen: ["kf-item"], attrs: { "data-fuhrpark-key": key }, text: `Fahrzeug ${key}`,
+      kinder: mitKnopf ? [{ anker: "fuhrpark.fuhrpark.ereignis-loeschen", text: "🗑" }] : [],
+    });
+    const scene = (zeilen) => neueSzene({ menue: ["fuhrpark"], anker: zeilen.length ? { "fp.fahrzeug": zeilen } : {} });
+
+    // ① L'ANCRE EST RENDUE AILLEURS : la ligne visée n'est pas là, le bouton si.
+    // Ce n'est pas un refus de droit, c'est une scène qui n'est pas celle du geste.
+    const a = buehne({ szenen: { "p-rolle-statistiker": scene([zeile("autre", true)]) } });
+    const r1 = await a.spieler.geste(VERBOT);
+    expect(r1.verbot.ui.art).toBe("aktion-fehlt-zeile-fehlt");
+    expect(r1.verbot.ui.verweigert).toBe(null);
+    expect(r1.statut).toBe("BLOCKED");
+    expect(r1.verbot.portae).toMatchObject({ familie: "[data-fuhrpark-key]", zahlFamilie: 1 });
+    expect(r1.verbot.portae.zahlAnker).toBeGreaterThan(0);
+    await a.spieler.pool.alleSchliessen();
+
+    // ② DES LIGNES, ET AUCUNE NE PORTE L'ANCRE : la garde retire le bouton, et
+    // c'est le SEUL cas des trois où le refus est prouvé par l'écran.
+    const b = buehne({ szenen: { "p-rolle-statistiker": scene([zeile("x7", false), zeile("x8", false)]) } });
+    const r2 = await b.spieler.geste(VERBOT);
+    expect(r2.verbot.ui.art).toBe("aktion-fehlt");
+    expect(r2.verbot.ui.verweigert).toBe(true);
+    expect(r2.verbot.ui.motif).toMatch(/la garde retire le bouton/);
+    expect(r2.verbot.portae).toMatchObject({ zahlAnker: 0 });
+    expect(r2.verbot.portae.zahlFamilie).toBeGreaterThan(0);
+    await b.spieler.pool.alleSchliessen();
+
+    // ③ AUCUNE LIGNE : la scène est vide, et une absence sans ligne ne prouve
+    // aucun droit. C'est le faux vert que je refusais, et il reste refusé.
+    const c = buehne({ szenen: { "p-rolle-statistiker": scene([]) } });
+    const r3 = await c.spieler.geste(VERBOT);
+    expect(r3.verbot.ui.art).toBe("aktion-fehlt-szene-leer");
+    expect(r3.verbot.ui.verweigert).toBe(null);
+    expect(r3.statut).toBe("BLOCKED");
+    expect(r3.verbot.portae).toMatchObject({ zahlAnker: 0, zahlFamilie: 0 });
+    await c.spieler.pool.alleSchliessen();
+  });
+
   it("⑥ un compte de l'autre machine n'est jamais ouvert ici ; un geste non jouable est SKIP avec son motif", async () => {
     const b = buehne({ szenen: szenen(), kontenErlaubt: (k) => k !== "p-vt2609-m03" });
     let r = await b.spieler.geste(GESTE);
