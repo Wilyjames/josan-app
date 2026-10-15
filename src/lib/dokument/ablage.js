@@ -629,8 +629,14 @@ const _ablageRoh = {
    *  manager CONSTATE le terrain, il ne planifie pas) et « ln-manager ».
    *  Rien n'est deviné : ce qui n'est pas dit reste ce qu'il était.
    *
-   *  HORS DU CHAMP DU GATE SWEEP, comme `versenden`, `geteilt` et
-   *  `nachfuehren` : le balayage n'énumère que les objets `…Repository`.
+   *  MESURÉE PAR LE GATE SWEEP, et le constat d'avant est PÉRIMÉ (D1,
+   *  15.10.2026). Il disait « hors du champ : le balayage n'énumère que les
+   *  objets `…Repository`, et `dokumentAblage` n'en est pas un ». C'est vrai
+   *  du BALAYAGE — et faux du résultat : **la table FAKTEN de `kontrollen.mjs`
+   *  nomme les VINGT portes de cet objet**, une par une, avec leurs blocs
+   *  `doppel`, `idempotenz`, `audit` et `rueckweg`. Un en-tête qui dit « on ne
+   *  me mesure pas » sur une porte mesurée envoie le lecteur suivant dans le
+   *  mur (clause 546 : la ligne citée est la ligne du jour).
    */
   async korrigieren(id, gabarit, { aenderungen = [], von = null, grund = "" } = {}) {
     const nein = wache("korrigieren");
@@ -774,9 +780,15 @@ const _ablageRoh = {
    *  PDF CONTRÔLÉ — celui que le manager a vu, avec son `dateiId` et son
    *  empreinte. C'est sur CE contenu que les signatures porteront.
    *
-   *  HORS DU CHAMP DU GATE SWEEP, comme `korrigieren` et `versenden` : le
-   *  balayage n'énumère que les objets `…Repository`. Sa garde est celle de
-   *  `torWache`, jugée ici à chaque appel.
+   *  MESURÉE PAR LE GATE SWEEP, et le constat d'avant est PÉRIMÉ (D1,
+   *  15.10.2026). Il disait « hors du champ : le balayage n'énumère que les
+   *  objets `…Repository`, et `dokumentAblage` n'en est pas un ». C'est vrai
+   *  du BALAYAGE — et faux du résultat : **la table FAKTEN de `kontrollen.mjs`
+   *  nomme les VINGT portes de cet objet**, une par une, avec leurs blocs
+   *  `doppel`, `idempotenz`, `audit` et `rueckweg`. Un en-tête qui dit « on ne
+   *  me mesure pas » sur une porte mesurée envoie le lecteur suivant dans le
+   *  mur (clause 546 : la ligne citée est la ligne du jour).
+   *  Sa garde est celle de `torWache`, jugée ici à chaque appel.
    *
    *  ============================================================
    *  CONVERGENCE DU 01.10 — UNE SEULE PORTE, CELLE DE WORTLAUT 266, ENRICHIE.
@@ -1196,9 +1208,17 @@ const _ablageRoh = {
    *  UN NOUVEL ESSAI IDENTIQUE NE RÉÉCRIT RIEN et rend le même résultat
    *  (`unveraendert`) : deux clics ne font pas deux lignes au journal.
    *
-   *  HORS DU CHAMP DU GATE SWEEP, comme toutes les portes de cet objet :
-   *  le balayage n'énumère que les objets nommés `…Repository`, et
-   *  `dokumentAblage` n'en est pas un (constat de L2, non contourné ici).
+   *  MESURÉE PAR LE GATE SWEEP, et le constat d'avant est PÉRIMÉ (D1,
+   *  15.10.2026). Il disait « hors du champ : le balayage n'énumère que les
+   *  objets `…Repository`, et `dokumentAblage` n'en est pas un ». C'est vrai
+   *  du BALAYAGE — et faux du résultat : **la table FAKTEN de `kontrollen.mjs`
+   *  nomme les VINGT portes de cet objet**, une par une, avec leurs blocs
+   *  `doppel`, `idempotenz`, `audit` et `rueckweg`. Un en-tête qui dit « on ne
+   *  me mesure pas » sur une porte mesurée envoie le lecteur suivant dans le
+   *  mur (clause 546 : la ligne citée est la ligne du jour).
+   *  Et son `rueckweg` dans FAKTEN porte TROIS gabarits non résolus
+   *  (« <baustelle d'avant…> », « <zeitraum d'avant…> », « <kunde d'avant> ») :
+   *  le retour n'est pas jouable tant qu'ils ne sont pas résolus.
    */
   async zuordnen(id, { baustelle = null, zeitraum = null, sids = null, kunde = null,
     modell = null, grund = "", revision = null, von = null, schirm = "" } = {}) {
@@ -1599,9 +1619,15 @@ const _ablageRoh = {
    *  garde son état, et le Verlauf porte le nouvel envoi. Un document dont une
    *  case obligatoire est ouverte ne part pas, ni un document archivé.
    *
-   *  HORS DU CHAMP DU GATE SWEEP, comme `nachfuehren` : le balayage n'énumère
-   *  que les objets `…Repository`, et `dokumentAblage` n'en est pas un. Sa
-   *  garde est celle de `torWache`, jugée ici à chaque appel.
+   *  MESURÉE PAR LE GATE SWEEP, et le constat d'avant est PÉRIMÉ (D1,
+   *  15.10.2026). Il disait « hors du champ : le balayage n'énumère que les
+   *  objets `…Repository`, et `dokumentAblage` n'en est pas un ». C'est vrai
+   *  du BALAYAGE — et faux du résultat : **la table FAKTEN de `kontrollen.mjs`
+   *  nomme les VINGT portes de cet objet**, une par une, avec leurs blocs
+   *  `doppel`, `idempotenz`, `audit` et `rueckweg`. Un en-tête qui dit « on ne
+   *  me mesure pas » sur une porte mesurée envoie le lecteur suivant dans le
+   *  mur (clause 546 : la ligne citée est la ligne du jour).
+   *  Sa garde est celle de `torWache`, jugée ici à chaque appel.
    *  Q-B1 ① — un constat : la pièce envoyée est sortie, elle n'a pas de retour.
    *  @feststellung
    */
