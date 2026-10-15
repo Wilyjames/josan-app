@@ -440,3 +440,453 @@ d'écrire une ligne, et si l'écran n'offre **aucun bouton** — la porte étant
 **le rendu est un MOTIF ÉCRIT, pas un gabarit**. Un gabarit qui ne fait qu'arriver est compté par le juge
 (« la recette ne fait qu'ARRIVER ») et son geste n'est PASS qu'avec une trace mesurée sur le fil : il coûte
 au lieu de rapporter. J'en tiens six au catalogue, tous nommés, et je n'en veux pas un septième de complaisance.
+
+---
+
+# CE QUI EST VRAIMENT UN GABARIT, ET CE QUI EST UNE ANCRE — par lot
+
+Mesuré par **CET** le **15.10.2026** sur la tête `3c347a934`, et c'est la mesure qui décide où
+chaque producteur dépense son temps. **À lire AVANT d'ouvrir un fichier d'app.**
+
+## L'épreuve
+
+Pour chacune des 334 portes sans gabarit, je demande une seule chose : **l'ancre que la carte de
+contrôle NOMME (`kontrollen.mjs`, champ `anker`) existe-t-elle comme `data-anker` ou `data-testid`
+littéral dans `src/` ?** J'ai relevé les **2 522** valeurs littérales de l'app en un passage, et
+comparé par égalité.
+
+| classe | portes | fautes | à qui c'est |
+|---|---:|---:|---|
+| **ÉCRIRE** — l'ancre nommée EXISTE | **125** | **374** | **aux producteurs de gabarits** |
+| **ANCRE À POSER** — elle n'existe pas | **146** | **443** | **aux ANC** (ou un chemin structurel à trouver) |
+| **À LIRE À LA SOURCE** — la carte ne nomme aucune ancre | **60** | **185** | à relire, puis l'une des deux |
+
+**CE QUE CETTE MESURE NE PROUVE PAS, et je le dis avant qu'on la cite** : l'app porte **247 formes
+d'ancre CONSTRUITES par une variable** (`data-anker={...}`), que l'égalité ne peut pas tester. Une
+porte classée « ancre à poser » peut donc être atteignable par un chemin structurel — **c'est
+exactement ce qui m'est arrivé deux fois aujourd'hui** : `fuhrparkRepository.zuordnen` se joue par
+l'ENVELOPPE de sa liste, et `fuehrerscheinSetzen` par la LIGNE de son tableau. **Donc « ancre à
+poser » veut dire « pas d'ancre à ce nom : lis la source avant de conclure », jamais « injouable ».**
+
+**SIX VÉRIFICATIONS À LA MAIN, trois de chaque côté, toutes d'accord avec l'instrument** :
+absentes — `material-journal-supprimer-ligne`, `kraftstoff-erinnern`, `unterkunft-vertrag-beenden` ;
+présentes — `fuhrpark-fuehrerschein-datenbank`, `fuhrpark-zuordnen-sofort`, `fuhrpark-fahrzeug-loeschen`.
+J'ai aussi relu à la main les deux portes `koordination` les plus lourdes (`berichtWiederherstellen`,
+`zielStatus`) : leurs boutons n'ont **réellement** aucune ancre, seulement un libellé traduit.
+
+## CET-S1 — 214 fautes
+
+### ÉCRIRE — 25 portes, 74 fautes
+
+| porte | fautes | vue (CLEF) | ancre nommée |
+|---|---:|---|---|
+| `unterkunftZuordnungRepository.beenden` | 5 | `unterkunft` | `unterkunft-zuordnung-beenden` |
+| `dossierRepository.wiederOeffnen` | 5 | `lage` | `dossier.geste` |
+| `unterkunftRepository.nachfassBestaetigen` | 4 | `unterkunft` | `unterkunft.uebersicht.nachfassen.geste` |
+| `dossierRepository.anlegen` | 4 | `lage` | `dossier.tor` |
+| `dossierRepository.ketteVermerken` | 4 | `lage` | `dossier.geste` |
+| `dossierRepository.weitergeben` | 4 | `lage` | `dossier.geste` |
+| `nichtkonformitaetenRepository.bewerten` | 4 | `abweichungen` | `nk.geste.bewerten` |
+| `notationRepository.puenktlichkeitBuchen` | 3 | `ma` | `mitarbeiter-checkin` |
+| `notationRepository.schuldEntscheiden` | 3 | `notation` | `chefin-schuldfrage` |
+| `dossierRepository.loesungBestaetigen` | 3 | `lage` | `dossier.geste` |
+| `unterkunftZuordnungRepository.wiederOeffnen` | 3 | `unterkunft` | `unterkunft-zuordnung-wieder-oeffnen` |
+| `fahrgemeinschaftenRepository.fahrerAusgefallen` | 3 | `durchfuehrung` | `einsatzleiter-fg-fahrer-fehlt` |
+| `fahrgemeinschaftRepository.fahrerAusgefallen` | 3 | `durchfuehrung` | `einsatzleiter-fg-fahrer-fehlt` |
+| `fahrgemeinschaftenRepository.fahrerZurueck` | 3 | `durchfuehrung` | `einsatzleiter-fg-fahrer-fehlt` |
+| `fahrgemeinschaftRepository.fahrerZurueck` | 3 | `durchfuehrung` | `einsatzleiter-fg-fahrer-fehlt` |
+| `unterkunftEntscheidungRepository.schrittSetzen` | 3 | `unterkunft` | `unterkunft-entscheidung.fall.schritt.weiter` |
+| `unterkunftEntscheidungRepository.rueckblickSetzen` | 3 | `unterkunft` | `unterkunft-entscheidung.fall.rueckblick.speichern` |
+| `dossierRepository.aufschieben` | 2 | `lage` | `dossier.geste` |
+| `dossierRepository.entscheiden` | 2 | `lage` | `dossier.geste` |
+| `unterkunftEntscheidungRepository.entscheidungFesthalten` | 2 | `unterkunft` | `unterkunft-entscheidung.fall.festhalten` |
+| `nichtkonformitaetenRepository.erfassen` | 2 | `abweichungen` | `nk.geste.erfassen` |
+| `nichtkonformitaetenRepository.erklaerungAbgeben` | 2 | `ma` | `ma.nk-erklaerung-senden` |
+| `nichtkonformitaetenRepository.schliessen` | 2 | `abweichungen` | `nk.geste.schliessen` |
+| `notationRepository.bewertungLoeschen` | 1 | `notation` | `chefin-note-korrektur` |
+| `unterkunftEntscheidungRepository.entscheidungZuruecknehmen` | 1 | `unterkunft` | `unterkunft-entscheidung.fall.zuruecknehmen` |
+
+### ANCRE À POSER — 28 portes, 80 fautes
+
+| porte | fautes | vue (CLEF) | ancre nommée |
+|---|---:|---|---|
+| `unterkunftVertragRepository.beenden` | 5 | `unterkunft` | `unterkunft-vertrag-beenden` |
+| `fahrgemeinschaftenRepository.durchgefuehrtSetzen` | 4 | `fahrgemeinschaft` | `fg-durchgefuehrt` |
+| `unterkunftRepository.aendern` | 4 | `unterkunft` | `unterkunft-aendern` |
+| `unterkunftRepository.belegungAendern` | 4 | `unterkunft` | `unterkunft-belegung-datum` |
+| `unterkunftRepository.freigeben` | 4 | `unterkunft` | `unterkunft-auszieht-heute` |
+| `fahrgemeinschaftenRepository.statusSetzen` | 4 | `fahrgemeinschaft` | `fg-problem-melden-vorschlaege` |
+| `nichtkonformitaetenRepository.sofortmassnahme` | 4 | `abweichungen` | `nk.geste.sofort` |
+| `nichtkonformitaetenRepository.wirksamkeitPruefen` | 4 | `abweichungen` | `nk.geste.wirksamkeit` |
+| `unterkunftRepository.anlegen` | 3 | `unterkunft` | `unterkunft-anlegen` |
+| `unterkunftRepository.belegen` | 3 | `unterkunft` | `unterkunft-einquartieren` |
+| `unterkunftRepository.loeschen` | 3 | `unterkunft` | `unterkunft-loeschen` |
+| `unterkunftRepository.zahlungLoeschen` | 3 | `unterkunft` | `unterkunft-zahlung-loeschen-legacy` |
+| `fahrgemeinschaftenRepository.aendern` | 3 | `fahrgemeinschaft` | `fg-treffpunkt-aendern` |
+| `unterkunftVertragRepository.wiederOeffnen` | 3 | `unterkunft` | `unterkunft-vertrag-wieder-oeffnen` |
+| `unterkunftZahlungRepository.korrigieren` | 3 | `unterkunft` | `unterkunft-zahlung-korrigieren` |
+| `unterkunftZahlungRepository.loeschen` | 3 | `unterkunft` | `unterkunft-faelligkeit-loeschen` |
+| `nichtkonformitaetenRepository.massnahmeZurueckziehen` | 3 | `abweichungen` | `nk.geste.zuruecknehmen` |
+| `nichtkonformitaetenRepository.massnahmeHinzufuegen` | 3 | `abweichungen` | `nk.geste.massnahme` |
+| `unterkunftRepository.zahlungErfassen` | 2 | `unterkunft` | `unterkunft-zahlung-erfassen-legacy` |
+| `unterkunftRepository.belegungWiederOeffnen` | 2 | `unterkunft` | `unterkunft-auszug-zuruecknehmen` |
+| `fahrgemeinschaftRepository.einsteigen` | 2 | `fahrgemeinschaft` | `fg-einsteigen` |
+| `fahrgemeinschaftRepository.aussteigen` | 2 | `fahrgemeinschaft` | `fg-aussteigen` |
+| `fahrgemeinschaftRepository.loeschen` | 2 | `fahrgemeinschaft` | `fg-fahrt-loeschen` |
+| `unterkunftZahlungRepository.erfassen` | 2 | `unterkunft` | `unterkunft-zahlung-erfassen-legacy` |
+| `unterkunftRepository.mitarbeiterEntfernt` | 2 | — | `verwaltung-stamm-mitarbeiter-entfernen` |
+| `fahrgemeinschaftenRepository.bestaetigungAufheben` | 1 | `fahrgemeinschaft` | `fg-bestaetigung-aufheben` |
+| `fahrgemeinschaftenRepository.ablehnungAufheben` | 1 | `fahrgemeinschaft` | `fg-ablehnung-aufheben` |
+| `fahrgemeinschaftRepository.wiederherstellen` | 1 | `fahrgemeinschaft` | `fg-fahrt-wiederherstellen` |
+
+### À LIRE À LA SOURCE — 19 portes, 60 fautes
+
+| porte | fautes | vue (CLEF) | ancre nommée |
+|---|---:|---|---|
+| `unterkunftZahlungRepository.klaerung` | 5 | `unterkunft` | **aucune** |
+| `unterkunftRepository.tagSetzen` | 4 | `plan` | **aucune** |
+| `notationRepository.bewertungHinzufuegen` | 4 | `notation` | **aucune** |
+| `notationRepository.regelnSpeichern` | 4 | `notation` | **aucune** |
+| `notationRepository.stellungnahmeAntworten` | 4 | `notation` | **aucune** |
+| `notationRepository.stellungnahmeStatus` | 4 | `notation` | **aucune** |
+| `dossierRepository.abgleichen` | 4 | `lage` | **aucune** |
+| `unterkunftZuordnungRepository.aendern` | 4 | `unterkunft` | **aucune** |
+| `unterkunftVertragRepository.aendern` | 4 | — | **aucune** |
+| `notationRepository.ereignisEntscheiden` | 3 | `notation` | **aucune** |
+| `notationRepository.stellungnahmeSpeichern` | 3 | `notation` | **aucune** |
+| `notationRepository.regelnZuruecksetzen` | 3 | `notation` | **aucune** |
+| `notationRepository.bewertungZuruecknehmen` | 3 | — | **aucune** |
+| `fahrgemeinschaftRepository.aendern` | 3 | `fahrgemeinschaft` | **aucune** |
+| `unterkunftZahlungRepository.planen` | 2 | — | **aucune** |
+| `unterkunftZahlungRepository.planErzeugen` | 2 | `unterkunft` | **aucune** |
+| `unterkunftEntscheidungRepository.kandidatEntfernen` | 2 | `unterkunft` | **aucune** |
+| `fahrgemeinschaftenRepository.mitarbeiterEntfernt` | 1 | — | **aucune** |
+| `fahrgemeinschaftRepository.mitarbeiterEntfernt` | 1 | — | **aucune** |
+
+## CET-S2 — 192 fautes
+
+### ÉCRIRE — 34 portes, 99 fautes
+
+| porte | fautes | vue (CLEF) | ancre nommée |
+|---|---:|---|---|
+| `dokumentAblage.heruntergeladen` | 5 | — | `dokument.pdf` |
+| `ln.sakraAnschreiben` | 5 | `ln` | `lnb-sakra-anschreiben` |
+| `dokumentAblage.korrigieren` | 5 | `ln` | `lnw-bearbeiten.speichern` |
+| `lohnExportRepository.hinterlegen` | 4 | `lohnmonat` | `lohn-export-datev` |
+| `zeitbefundRepository.durchfuehrungSetzen` | 4 | `durchfuehrung` | `ze-durch-wahl` |
+| `dokumentAblage.akzeptieren` | 4 | `ln` | `ln-postfach.annehmen` |
+| `dokumentAblage.zuordnen` | 4 | `ln` | `ln-postfach.zu-speichern` |
+| `dokumentAblage.korrekturAnfordern` | 4 | `plan` | `dokument.korrektur-anfordern` |
+| `dokumentAblage.freigeben` | 4 | `ln` | `dokument.freigeben` |
+| `dokumentAblage.rueckgabe` | 4 | `plan` | `dokument.rueckgabe-waehlen` |
+| `dokumentAblage.zustand` | 4 | `plan` | `dokument.versenden` |
+| `sonstigeAntraegeRepository.checkinBuchen` | 3 | `ma` | `mitarbeiter-checkin` |
+| `zeitbefundRepository.istSetzen` | 3 | `durchfuehrung` | `ze-ist-speichern` |
+| `lnDossierRepository.phaseZuruecknehmen` | 3 | `ln` | `lnd-phase-zurueck` |
+| `dokumentAblage.unterschreiben` | 3 | `ma` | `dokument.unterschrift-speichern` |
+| `dokumentAblage.exportieren` | 3 | — | `dokument.pdf` |
+| `dokumentAblage.geteilt` | 3 | `plan` | `dokument.whatsapp` |
+| `dokumentAblage.versenden` | 3 | `plan` | `dokument.app-senden` |
+| `lnManagementRepository.boxManuellZuordnen` | 3 | `ln` | `lnb-box-manuell` |
+| `lnManagementRepository.lnHochladen` | 3 | `ln` | `lnb-ln-hochladen` |
+| `lnManagementRepository.zeitraumAlleZuordnen` | 3 | `ln` | `lnb-zeitraum-multi` |
+| `zeitbefundRepository.korrekturAlsGelesen` | 3 | `lohnmonat` | `ze-abr-gesehen` |
+| `lnDossierRepository.phaseSetzen` | 2 | `ln` | `lnd-phase-setzen` |
+| `zeitbefundRepository.qualifizieren` | 2 | `durchfuehrung` | `ze-praesenz-wahl` |
+| `zeitbefundRepository.qualifizierungZuruecknehmen` | 2 | `durchfuehrung` | `ze-ruecknahme` |
+| `zeitbefundRepository.kastenNachPlan` | 2 | `durchfuehrung` | `ze-nach-plan` |
+| `zeitbefundRepository.kastenNachPlanZuruecknehmen` | 2 | `durchfuehrung` | `ze-ruecknahme` |
+| `lnPostfachRepository.kwOeffnen` | 2 | `ln` | `ln-postfach.kw-oeffnen` |
+| `lohnKlaerungRepository.antworten` | 2 | `durchfuehrung` | `einsatzleiter-durch-klaerung-lohn` |
+| `lohnRepository.freigabeZuruecknehmen` | 1 | `lohnauto` | `lohn-freigabe-zurueck` |
+| `zeitbefundRepository.abwesenheitZuruecknehmen` | 1 | `abwesenheit` | `ze-ruecknahme` |
+| `lohnRepository.konditionenZuruecknehmen` | 1 | `loehne` | `kondition.ruecknahme-los` |
+| `sonstigeAntraegeRepository.tauschKollegeAntwort` | 1 | `ma` | `mitarbeiter-tausch-antwort` |
+| `zeitbefundRepository.abrechnungZuruecknehmen` | 1 | `lohnmonat` | `ze-abr-zurueck` |
+
+### ANCRE À POSER — 27 portes, 78 fautes
+
+| porte | fautes | vue (CLEF) | ancre nommée |
+|---|---:|---|---|
+| `lohnKlaerungRepository.fragen` | 5 | `lohnauto` | `lohn-klaerung-fragen` |
+| `lnManagementRepository.tankbelegAufheben` | 5 | `ln` | `lnb-tankbeleg` |
+| `lnManagementRepository.tankbelegDateiLoeschen` | 4 | `ln` | `lnb-tankbeleg` |
+| `lnPostfachRepository.prioritaetSetzen` | 4 | `ln` | `lnp-r8` |
+| `lnManagementRepository.tankbelegZuordnungVerwerfen` | 4 | `ln` | `lnb-tankbeleg` |
+| `lnManagementRepository.tankbelegMehrfachZuordnen` | 4 | `ln` | `lnb-tankbeleg` |
+| `lnManagementRepository.tankbelegZuordnen` | 4 | `ln` | `lnb-tankbeleg` |
+| `lohnKlaerungRepository.geklaert` | 4 | `lohnauto` | `lohn-klaerung-geklaert` |
+| `lnManagementRepository.dateiLoeschen` | 4 | `ln` | `lnb-datei-loeschen` |
+| `lnRepository.entfernen` | 4 | `ma` | `mitarbeiter-ln` |
+| `sonstigeAntraegeRepository.antragBearbeiten` | 3 | `antr` | `chefin-vorschuss` |
+| `bueroRepository.bearbeiten` | 3 | `lohnauto` | `lohn-buero-bearbeiten` |
+| `bueroRepository.konditionSetzen` | 3 | `lohnauto` | `lohn-buero-konditionen` |
+| `bueroRepository.pruefungAufheben` | 3 | `lohnauto` | `lohn-buero-pruefung-aufheben` |
+| `lnManagementRepository.akzeptieren` | 3 | `ln` | `lnb-akzeptieren` |
+| `lnPostfachRepository.kwSchliessen` | 3 | `ln` | `lnp-r5` |
+| `lnManagementRepository.tankbelegZuordnungFreigeben` | 3 | `ln` | `lnb-tankbeleg` |
+| `bueroRepository.pruefen` | 2 | `lohnauto` | `lohn-buero-pruefen` |
+| `bueroRepository.loeschen` | 2 | `lohnauto` | `lohn-buero-corbeille` |
+| `lnRepository.einreichen` | 2 | `ma` | `mitarbeiter-ln` |
+| `lohnKlaerungRepository.freigeben` | 2 | `lohnauto` | `lohn-klaerung-freigeben` |
+| `lohnKlaerungRepository.freigabeZuruecknehmen` | 2 | `lohnauto` | `lohn-klaerung-freigabe-zurueck` |
+| `bueroRepository.wiederherstellen` | 1 | `lohnauto` | `lohn-buero-corbeille` |
+| `lohnKlaerungRepository.fallVerwerfen` | 1 | `lohnauto` | `lohn-klaerung-verwerfen` |
+| `lohnKlaerungRepository.verwerfenZuruecknehmen` | 1 | `lohnauto` | `lohn-klaerung-verwerfen` |
+| `sonstigeAntraegeRepository.vorschussAbziehen` | 1 | `lohnauto` | `lohn-abzuege-vorschuss` |
+| `sonstigeAntraegeRepository.abzugStornieren` | 1 | `lohnauto` | `lohn-abzuege-vorschuss-storno` |
+
+### À LIRE À LA SOURCE — 6 portes, 15 fautes
+
+| porte | fautes | vue (CLEF) | ancre nommée |
+|---|---:|---|---|
+| `lnAnfrageRepository.erledigen` | 5 | — | **aucune** |
+| `sonstigeAntraegeRepository.antragLoeschen` | 3 | — | **aucune** |
+| `sonstigeAntraegeRepository.checkinKorrigieren` | 2 | `antr` | **aucune** |
+| `sonstigeAntraegeRepository.antragWiederherstellen` | 2 | `antr` | **aucune** |
+| `sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen` | 2 | `antr` | **aucune** |
+| `sonstigeAntraegeRepository.tauschZurueckziehen` | 1 | `antr` | **aucune** |
+
+## CET-S3 — 237 fautes
+
+### ÉCRIRE — 27 portes, 81 fautes
+
+| porte | fautes | vue (CLEF) | ancre nommée |
+|---|---:|---|---|
+| `verwaltungRepository.urlaubStornieren` | 5 | `antr` | `teamleiter-antrag-urlaub` |
+| `materialRepository.qrEinzelKategorieSetzen` | 4 | `matverfolgung` | `material-etiketten-qr-einzel` |
+| `verwaltungRepository.dokumentPruefen` | 4 | `dokumente` | `verwaltung-dokument-pruefen` |
+| `verwaltungRepository.einsatzFreigabeAnfordern` | 4 | `antr` | `teamleiter-antrag-urlaub` |
+| `projekteRepository.aendern` | 4 | `projekte` | `pm-projekt-bearbeiten` |
+| `verwaltungRepository.urlaubSpeichern` | 4 | `urlaubverw` | `verwaltung-urlaubskonto-bearbeiten` |
+| `kraftstoffRepository.lohnabzugAblehnen` | 4 | `lohnauto` | `lohn-abzuege-kraftstoff-decide` |
+| `materialRepository.rueckgabeEntscheiden` | 4 | `matverfolgung` | `material-rueckgabe-freigeben` |
+| `materialRepository.transferBuchen` | 4 | `matverfolgung` | `material-transferieren` |
+| `materialRepository.vorschlagEntscheiden` | 4 | `matverfolgung` | `material-vorschlaege-radar` |
+| `kraftstoffRepository.tankbelegDirektLoeschen` | 4 | `postfach` | `kraftstoff-postfach-entfernen` |
+| `verwaltungRepository.dokumentAnfordern` | 4 | `verwaltung` | `verwaltung.dokument-anfordern` |
+| `materialRepository.bewegungBuchen` | 3 | `matverfolgung` | `material-ausgeben-direkt` |
+| `materialRepository.verlustBuchen` | 3 | `matverfolgung` | `material-verlust-melden` |
+| `projekteRepository.varianteSpeichern` | 3 | `projekte` | `machbarkeit.variante.speichern` |
+| `verwaltungRepository.medizinischOeffnen` | 3 | `medizinisch` | `verwaltung-medizinisch-oeffnen` |
+| `verwaltungRepository.urlaubVerbuchen` | 3 | `antr` | `teamleiter-antrag-urlaub` |
+| `verwaltungRepository.psaBestellungSpeichern` | 2 | `psakleidung` | `verwaltung-psa-bestellung-anlegen` |
+| `kraftstoffRepository.belegErgaenzen` | 2 | `ma` | `mitarbeiter-kraftstoff-beleg` |
+| `materialRepository.verbrauchBuchen` | 2 | `material` | `mlv-neu-buchen` |
+| `verwaltungRepository.schulungSpeichern` | 2 | `schulungen` | `verwaltung-schulung-anlegen` |
+| `verwaltungRepository.einsatzFreigabeEntscheiden` | 2 | `abwesenheiten` | `einsatzleiter-freigabe-decider` |
+| `kraftstoffRepository.lohnabzugStornieren` | 2 | `lohnauto` | `lohn-abzuege-kraftstoff-storno` |
+| `kraftstoffRepository.tankbelegDirektAnlegen` | 2 | `postfach` | `kraftstoff-postfach-hochladen` |
+| `kraftstoffRepository.belegEinreichen` | 1 | `ma` | `mitarbeiter-kraftstoff-beleg` |
+| `kraftstoffRepository.lohnabzugBestaetigen` | 1 | `lohnauto` | `lohn-abzuege-kraftstoff-decide` |
+| `verwaltungRepository.einsatzFreigabeZurueckziehen` | 1 | `abwesenheiten` | `einsatzleiter-freigabe-zuruecknehmen` |
+
+### ANCRE À POSER — 41 portes, 118 fautes
+
+| porte | fautes | vue (CLEF) | ancre nommée |
+|---|---:|---|---|
+| `projekteRepository.nachtragStatus` | 5 | `projekte` | `pm-nachtrag-circuit` |
+| `materialRepository.rueckgabeNeuEntscheiden` | 5 | `matverfolgung` | `material-rueckgabe-decision-changer` |
+| `verwaltungRepository.mitarbeiterEntfernt` | 5 | `stamm` | `verwaltung-stamm-mitarbeiter-entfernen` |
+| `kraftstoffRepository.erinnern` | 4 | `fuel` | `kraftstoff-erinnern` |
+| `projekteRepository.nachtragErfassen` | 4 | `projekte` | `pm-nachtrag-candidat` |
+| `verwaltungRepository.dokumentTypPflichtUmschalten` | 4 | `dokumente` | `verwaltung-dokumenttyp-pflicht` |
+| `kraftstoffRepository.belegverlustZuruecknehmen` | 4 | `fuel` | `kraftstoff-belegverlust-zuruecknehmen` |
+| `materialRepository.bewegungLoeschen` | 4 | `matverfolgung` | `material-journal-supprimer-ligne` |
+| `kraftstoffRepository.aufrechnungFreischalten` | 4 | `fuel` | `kraftstoff-aufrechnung` |
+| `projekteRepository.varianteVerwerfen` | 4 | `projekte` | `machbarkeit.verwerfen-0` |
+| `dateienRepository.statusSetzen` | 4 | `datencenter` | `verwaltung-datencenter-pruefen` |
+| `materialRepository.fehlschlagVerbuchen` | 3 | `matverfolgung` | `material-nicht-angekommen` |
+| `verwaltungRepository.dokumentSpeichern` | 3 | `dokumente` | `verwaltung-dokument-hinzufuegen` |
+| `verwaltungRepository.psaArtikelSpeichern` | 3 | `psakleidung` | `verwaltung-psa-artikel` |
+| `kraftstoffRepository.freigabeKorrigieren` | 3 | `fuel` | `kraftstoff-freigabe-korrigieren` |
+| `kraftstoffRepository.tuevAbweisen` | 3 | `ma` | `mitarbeiter-kraftstoff-anfrage` |
+| `materialRepository.ausgabeStornieren` | 3 | `matverfolgung` | `material-storno-position` |
+| `materialRepository.bewegungenLeeren` | 3 | `matverfolgung` | `material-journal-supprimer-ligne` |
+| `materialRepository.fehlschlagAufheben` | 3 | `matverfolgung` | `material-fehlschlag-aufheben` |
+| `verwaltungRepository.dokumentLoeschen` | 3 | `dokumente` | `verwaltung-dokument-entfernen-retour` |
+| `kraftstoffRepository.rueckzahlungErledigen` | 3 | `fuel` | `kraftstoff-rueckzahlung-erledigen` |
+| `materialRepository.rueckgabeEinreichen` | 3 | `ma` | `mitarbeiter-material-zurueck` |
+| `materialRepository.uebergabeBestaetigen` | 3 | `ma` | `mitarbeiter-material-uebergabe` |
+| `dateienRepository.fotoHinzufuegen` | 3 | `postfach` | `einsatzleiter-postfach-foto` |
+| `materialRepository.inventarLoeschen` | 3 | `material` | `material-artikel-supprimer` |
+| `kraftstoffRepository.belegverlustErfassen` | 2 | `fuel` | `kraftstoff-belegverlust` |
+| `kraftstoffRepository.einreichen` | 2 | `ma` | `mitarbeiter-kraftstoff-anfrage` |
+| `kraftstoffRepository.ablehnen` | 2 | `fuel` | `kraftstoff-ablehnen` |
+| `materialRepository.bewegungMengeKorrigieren` | 2 | `matverfolgung` | `material-menge-korrigieren` |
+| `kraftstoffRepository.anfrageWiederOeffnen` | 2 | `fuel` | `kraftstoff-wieder-oeffnen` |
+| `materialRepository.stornoAufheben` | 2 | `matverfolgung` | `material-storno-aufheben` |
+| `verwaltungRepository.kostenLoeschen` | 2 | `kosten` | `verwaltung-kosten-loeschen-retour` |
+| `kraftstoffRepository.vorschussFehlend` | 2 | `fuel` | `kraftstoff-nicht-zurueckgezahlt` |
+| `projekteRepository.varianteAnnehmen` | 2 | `projekte` | `machbarkeit.annehmen-0` |
+| `kraftstoffRepository.bewegungStornieren` | 2 | `fuel` | `kraftstoff-buchung-zuruecknehmen` |
+| `kraftstoffRepository.pruefungWiederOeffnen` | 2 | `fuel` | `kraftstoff-pruefung-wieder-oeffnen` |
+| `kraftstoffRepository.rueckzahlungWiederOeffnen` | 2 | `fuel` | `kraftstoff-rueckzahlung-wieder-oeffnen` |
+| `kraftstoffRepository.tankbelegWiederherstellen` | 2 | `fuel` | `kraftstoff-tankbeleg-papierkorb` |
+| `kraftstoffRepository.annehmen` | 1 | `fuel` | `kraftstoff-annehmen` |
+| `kraftstoffRepository.belegPruefen` | 1 | `fuel` | `kraftstoff-tankbeleg-pruefen` |
+| `materialRepository.mitarbeiterEntfernt` | 1 | — | `material-mitarbeiter-entfernt` |
+
+### À LIRE À LA SOURCE — 12 portes, 38 fautes
+
+| porte | fautes | vue (CLEF) | ancre nommée |
+|---|---:|---|---|
+| `materialRepository.verbrauchsartSetzen` | 4 | `material` | **aucune** |
+| `verwaltungRepository.urlaubJahrUebernehmen` | 4 | `urlaubverw` | **aucune** |
+| `dateienRepository.baustelleArchivieren` | 4 | — | **aucune** |
+| `kraftstoffRepository.chatSenden` | 4 | `fuel` | **aucune** |
+| `dateienRepository.fotoVerschieben` | 4 | `postfach` | **aucune** |
+| `materialRepository.inventarFeld` | 4 | `material` | **aucune** |
+| `verwaltungRepository.uebertragVerfallBuchen` | 3 | `urlaubverw` | **aucune** |
+| `dateienRepository.fotoLoeschen` | 3 | `postfach` | **aucune** |
+| `dateienRepository.statusEntfernen` | 3 | `datencenter` | **aucune** |
+| `materialRepository.verbrauchZuruecknehmen` | 2 | `material` | **aucune** |
+| `dateienRepository.fotoWiederherstellen` | 2 | `postfach` | **aucune** |
+| `materialRepository.annahmeKorrigieren` | 1 | — | **aucune** |
+
+## CET (moi) — 168 fautes
+
+### ÉCRIRE — 17 portes, 53 fautes
+
+| porte | fautes | vue (CLEF) | ancre nommée |
+|---|---:|---|---|
+| `fuhrparkRepository.fahrzeugAnfrageErledigen` | 5 | `fzprotokoll` | `fuhrpark-anfrage-beantworten` |
+| `fuhrparkRepository.panneStatusSetzen` | 4 | `fzereignis` | `fuhrpark-panne-leitung` |
+| `fuhrparkRepository.fahrzeugDokumentLoeschen` | 4 | `fzpostfach` | `fuhrpark-postfach-loeschen` |
+| `fuhrparkRepository.zuordnungPeriodeBearbeiten` | 4 | `fzzuord` | `fuhrpark-periode-bearbeiten` |
+| `fuhrparkRepository.protokollAnlegen` | 3 | `fzprotokoll` | `fuhrpark-protokoll-unterschreiben` |
+| `koordinationRepository.berichtGelesen` | 3 | `koord` | `bericht-leser` |
+| `fuhrparkRepository.fahrzeugDokumentAnlegen` | 3 | `fzpostfach` | `fuhrpark-postfach-hochladen` |
+| `koordinationRepository.entscheidungAufschubZuruecknehmen` | 3 | `entscheidungen` | `dossier.tor` |
+| `fuhrparkRepository.speichern` | 3 | `fzliste` | `fuhrpark-fahrzeug-anlegen` |
+| `fuhrparkRepository.versicherungSpeichern` | 3 | `fzversicherung` | `fuhrpark-versicherung-anlegen` |
+| `koordinationRepository.berichtAnlageNachreichen` | 3 | `koord` | `bericht-leser-anlage-senden` |
+| `fuhrparkRepository.versicherungLoeschen` | 3 | `fzversicherung` | `fuhrpark-versicherung-loeschen` |
+| `koordinationRepository.berichtAnlageEntfernen` | 3 | `todos` | `einsatzleiter-todos-ziele-bericht` |
+| `fuhrparkRepository.zuordnungPeriodeLoeschen` | 3 | `fzzuord` | `fuhrpark-periode-loeschen` |
+| `koordinationRepository.zielRueckmelden` | 2 | `todos` | `einsatzleiter-todos-ziele-bericht` |
+| `koordinationRepository.entscheidungZuruecknehmen` | 2 | `entscheidungen` | `dossier.tor` |
+| `koordinationRepository.todoPruefungAufheben` | 2 | `todosall` | `koordination.koordination.todo-pruefung-aufheben` |
+
+### ANCRE À POSER — 29 portes, 91 fautes
+
+| porte | fautes | vue (CLEF) | ancre nommée |
+|---|---:|---|---|
+| `koordinationRepository.berichtWiederherstellen` | 6 | `berichte` | `chefin-bericht-wiederherstellen` |
+| `koordinationRepository.zielStatus` | 5 | `ziele` | `teamleiter-ziel-pruefung` |
+| `chatRepository.nachrichtBearbeiten` | 4 | `ma` | `mitarbeiter-chat-schicht` |
+| `planungRepository.writeWeekZusammengefuehrt` | 4 | `plan` | `einsatzleiter-plan-kasten-poser` |
+| `koordinationRepository.todoOrganisation` | 4 | `todos` | `einsatzleiter-todos-meine-aufgaben` |
+| `chatRepository.nachrichtZuruecknehmen` | 4 | `ma` | `mitarbeiter-chat-schicht` |
+| `chatRepository.bloeckeVerschieben` | 4 | `plan` | `einsatzleiter-plan-kasten-dupliquer` |
+| `koordinationRepository.todoNachricht` | 4 | `todosall` | `teamleiter-aufgabe-kommentare` |
+| `statistikRepository.kostenmodellSetzen` | 4 | `statzuord` | `statistiker-kostenmodell-aendern` |
+| `chatRepository.alsGelesen` | 3 | `ma` | `mitarbeiter-chat-schicht` |
+| `chatRepository.senden` | 3 | `ma` | `mitarbeiter-chat-schicht` |
+| `koordinationRepository.todoOrganisationAkzeptieren` | 3 | `ueberwachung` | `teamleiter-aufgabe-organisation` |
+| `chatRepository.lesungZuruecknehmen` | 3 | `ma` | `mitarbeiter-chat-schicht` |
+| `fuhrparkRepository.protokollWiderrufen` | 3 | `fzprotokoll` | `fuhrpark-protokoll-widerrufen` |
+| `koordinationRepository.berichtLoeschen` | 3 | `berichte` | `chefin-bericht-loeschen` |
+| `koordinationRepository.todoOrganisationZurueckziehen` | 3 | `ueberwachung` | `chefin-organisation-zuruecknehmen` |
+| `koordinationRepository.zielLoeschen` | 3 | `ziele` | `teamleiter-ziel-loeschen` |
+| `distanzRepository.adresseGeaendert` | 3 | `plan` | `einsatzleiter-plan-kasten-nommer` |
+| `koordinationRepository.berichtArchivieren` | 3 | `berichte` | `chefin-bericht-archivieren` |
+| `statistikRepository.rechnungZeitraumSetzen` | 3 | `rentab` | `statistiker-leistungszeitraum` |
+| `statistikRepository.zuordnungSetzen` | 3 | `statzuord` | `statistiker-vorschlag-entscheiden` |
+| `fuhrparkRepository.mitarbeiterEntfernt` | 3 | — | `verwaltung-stamm-mitarbeiter-entfernen` |
+| `statistikRepository.eigeneKostenSpeichern` | 2 | `statkosten` | `statistiker-eigene-kosten-erfassen` |
+| `koordinationRepository.todoLoeschen` | 2 | `todosall` | `teamleiter-aufgabe-loeschen` |
+| `statistikRepository.eigeneKostenLoeschen` | 2 | `statkosten` | `statistiker-eigene-kosten-loeschen` |
+| `statistikRepository.kostenmodellZuruecksetzen` | 2 | `statzuord` | `statistiker-kostenmodell-standard` |
+| `statistikRepository.zuordnungenEntscheiden` | 2 | `statzuord` | `statistiker-masse-ablehnen` |
+| `statistikRepository.zuordnungenZuruecksetzen` | 2 | `statzuord` | `statistiker-alle-zuruecksetzen` |
+| `statistikRepository.eigeneKostenWiederherstellen` | 1 | `statkosten` | `statistiker-eigene-kosten-wiederherstellen` |
+
+### À LIRE À LA SOURCE — 6 portes, 24 fautes
+
+| porte | fautes | vue (CLEF) | ancre nommée |
+|---|---:|---|---|
+| `planungRepository.writeWeek` | 5 | `plan` | **aucune** |
+| `distanzRepository.setzen` | 5 | `plan` | **aucune** |
+| `distanzRepository.setzenViele` | 5 | `plan` | **aucune** |
+| `planungRepository.vormerkenWeek` | 3 | `plan` | **aucune** |
+| `planungRepository.writeIndex` | 3 | `plan` | **aucune** |
+| `distanzRepository.entfernenWo` | 3 | `plan` | **aucune** |
+
+## LOT K2 — 191 fautes
+
+### ÉCRIRE — 22 portes, 67 fautes
+
+| porte | fautes | vue (CLEF) | ancre nommée |
+|---|---:|---|---|
+| `klaerungRepository.abschliessen` | 5 | `ln` | `lnb-klaerung-reponse-cloture` |
+| `fgProblemRepository.geklaert` | 5 | `fahrgemeinschaft` | `fg-problem-klaeren` |
+| `fgProblemRepository.wiederOeffnen` | 4 | `fahrgemeinschaft` | `fg-problem-wieder-oeffnen` |
+| `datencenterRepository.unterlageAnfordern` | 4 | `datencenter` | `verwaltung-datencenter-anfordern` |
+| `klaerungRepository.antworten` | 4 | `durchfuehrung` | `einsatzleiter-durch-klaerung-ln` |
+| `rechnungRepository.bestaetigen` | 3 | `ln` | `lnb-rechnung-abgleich` |
+| `bestaetigungRepository.zeileEntfernt` | 3 | `plan` | `kasten.person-loeschen` |
+| `anschlaegeRepository.alsGelesen` | 3 | `ma` | `mitarbeiter-schwarzes-brett` |
+| `dokumentkatalogRepository.katalogBeobachten` | 3 | `datencenter` | `datencenter.nachweis-paket.vorbereiten` |
+| `notificationsRepository.ablehnungGrundKorrigieren` | 3 | `ma` | `schale-glocke-panel` |
+| `kettenRepository.starten` | 3 | `plan` | `kette.start` |
+| `dokumentregisterZeigerRepository.vorschlagBestaetigen` | 3 | `datencenter` | `datencenter.vorschlag.bestaetigen` |
+| `dokumentregisterZeigerRepository.zeigerSetzen` | 3 | `datencenter` | `datencenter.vorschlaege.suchen` |
+| `lehrenRepository.lehreSchliessen` | 3 | `ln` | `erfahrung.lehre-schliessen` |
+| `lehrenRepository.lehreSchreiben` | 3 | `ln` | `erfahrung.festhalten-speichern` |
+| `lehrenRepository.lehreWiederoeffnen` | 3 | `ln` | `erfahrung.lehre-wiederoeffnen` |
+| `notificationsRepository.erinnern` | 2 | — | `schale-glocke-panel` |
+| `wirtschaftRegelnRepository.zuruecksetzen` | 2 | `rentab` | `statistiker-wirtschaftsregeln-reset` |
+| `anschlaegeRepository.lesungZuruecknehmen` | 2 | `ma` | `mitarbeiter-schwarzes-brett` |
+| `befundRepository.aufgabeVerknuepfen` | 2 | `defizit` | `wirtschaft.befund.aufgabe` |
+| `befundRepository.befundAbschliessen` | 2 | `defizit` | `wirtschaft.befund.abschliessen` |
+| `dokumentregisterZeigerRepository.vorschlagVerwerfen` | 2 | `datencenter` | `datencenter.vorschlag.verwerfen` |
+
+### ANCRE À POSER — 21 portes, 76 fautes
+
+| porte | fautes | vue (CLEF) | ancre nommée |
+|---|---:|---|---|
+| `entscheidungRepository.statusSetzen` | 5 | `rentab` | `teamleiter-entscheidung-umsetzen` |
+| `funktionenRepository.funktionenBestaetigen` | 5 | `stamm` | `stammdaten.funktionen` |
+| `anschlaegeRepository.aendern` | 4 | `msgs` | `pm-aushang-suivi` |
+| `global.globalDemoDeaktivieren` | 4 | `diagnose` | `master-demo-globale-off` |
+| `kontrolleRepository.setzen` | 4 | `durchfuehrung` | `teamleiter-praesenz-kontrolle` |
+| `kanalRepository.pinnen` | 4 | `ln` | `lnb-sakra-kanal` |
+| `rechnungRepository.aufheben` | 4 | `ln` | `lnb-rechnung-manuel-zeitraum-anr` |
+| `backup.adminProtokolleLoeschen` | 4 | `diagnose` | `master-protokolle-leeren` |
+| `backup.backupWiederherstellen` | 4 | `diagnose` | `master-backup-mois-reouvert` |
+| `backup.dashboardsZuruecksetzen` | 4 | `diagnose` | `master-dashboards-zuruecksetzen` |
+| `bestaetigungRepository.bloeckeVerschieben` | 4 | `plan` | `einsatzleiter-plan-kasten-dupliquer` |
+| `rueckRepository.erfassen` | 4 | `unbest` | `einsatzleiter-unbest-rueckmeldung-erfassen` |
+| `durchfuehrungRepository.sakraMeldung` | 4 | `ma` | `mitarbeiter-sakra-team` |
+| `global.globalDemoAktivieren` | 3 | `diagnose` | `master-demo-globale-on` |
+| `fgProblemRepository.melden` | 3 | `ma` | `mitarbeiter-fahrgemeinschaft` |
+| `entscheidungRepository.korrigieren` | 3 | `rentab` | `statistiker-entscheidung-korrigieren` |
+| `baustelleCascade.verwaisteBaustellendatenBereinigen` | 3 | `diagnose` | `master-baustellen-waisen` |
+| `kettenRepository.freigeben` | 3 | `plan` | `kette.schritt-bestaetigung_anfordern` |
+| `kettenRepository.schrittZurueckziehen` | 3 | `plan` | `kette.schritt-bestaetigung_anfordern` |
+| `befundRepository.befundAnlegen` | 2 | `defizit` | `wi-r2` |
+| `kettenRepository.schrittAusfuehren` | 2 | `plan` | `kette.schritt-bestaetigung_anfordern` |
+
+### À LIRE À LA SOURCE — 17 portes, 48 fautes
+
+| porte | fautes | vue (CLEF) | ancre nommée |
+|---|---:|---|---|
+| `dokumentationRepository.archivieren` | 7 | `dokumentation` | **aucune** |
+| `faelleRepository.entfernenWo` | 4 | `plan` | **aucune** |
+| `entscheidungRepository.wirkungErfassen` | 4 | `rentab` | **aucune** |
+| `datencenterRepository.einstellungenSpeichern` | 4 | `datencenter` | **aucune** |
+| `dokumentregisterRepository.ablegen` | 3 | — | **aucune** |
+| `dokumentregisterRepository.ficheZuruecknehmen` | 3 | — | **aucune** |
+| `notificationsRepository.sende` | 3 | — | **aucune** |
+| `dokumentregisterZeigerRepository.zeigerSchliessen` | 3 | — | **aucune** |
+| `dokumentregisterZeigerRepository.zeigerWiederOeffnen` | 3 | — | **aucune** |
+| `dokumentationRepository.archivMitBelegen` | 3 | `dokumentation` | **aucune** |
+| `todoRepository.aufgabeErinnerungenZuruecknehmen` | 3 | — | **aucune** |
+| `dokumentationRepository.monatArchivieren` | 2 | `dokumentation` | **aucune** |
+| `todoRepository.aufgabeErinnerungenSenden` | 2 | — | **aucune** |
+| `aktenRepository.setzen` | 1 | — | **aucune** |
+| `befundRepository.aufgabeTrennen` | 1 | — | **aucune** |
+| `befundRepository.befundWiedereroeffnen` | 1 | — | **aucune** |
+| `kettenRepository.abbrechen` | 1 | — | **aucune** |
+
