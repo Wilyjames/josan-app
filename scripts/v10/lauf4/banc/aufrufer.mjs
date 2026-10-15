@@ -1030,6 +1030,54 @@ export function namenAusDeklaration(datei, methode) {
   return einzig.length === 1 ? einzig[0].split(",").filter(Boolean) : null;
 }
 
+/** Les FORMES des paramètres telles que le FICHIER les déclare, ou null.
+ *
+ *  POURQUOI CETTE SŒUR DE `namenAusDeklaration` EXISTE (15.10.2026). La maison
+ *  expose presque toujours ses portes DEUX FOIS : le corps, qui nomme le
+ *  contrat —
+ *      async psaBestellungLoeschen(id, { grund = "", akteur = null } = {})
+ *  — et l'enveloppe, qui ne fait que transmettre —
+ *      async psaBestellungLoeschen(id, opts) { return kv.psaBestellung…(id, opts); }
+ *  `namenAusDeklaration` ne retenait que la seconde : `parameterNamen` décline
+ *  sur la première, donc une seule des deux entrait, et c'était celle qui ne
+ *  dit RIEN. Le joueur cherchait alors un champ « opts » qu'aucun geste ne
+ *  porte, déclinait, et retombait en `objet`. D'où « Grund ist Pflicht » sur
+ *  un geste qui porte son motif.
+ *
+ *  LA RÈGLE N'EST PAS UNE DEVINETTE, ET C'EST POURQUOI JE LA POSE : les deux
+ *  déclarations ont la MÊME ARITÉ, et l'une NOMME les champs là où l'autre les
+ *  transmet en bloc. Celle qui nomme est le contrat ; l'autre est un relais.
+ *  Quand les arités DIFFÈRENT, on ne tranche pas et on rend null — la même
+ *  prudence que sa sœur, mot pour mot : deviner y serait pire que se replier. */
+export function formenAusDeklaration(datei, methode) {
+  if (!datei || !methode) return null;
+  if (!QUELLEN.has(datei)) {
+    try { QUELLEN.set(datei, readFileSync(new URL(`../../../../${datei}`, import.meta.url), "utf8")); }
+    catch { QUELLEN.set(datei, null); }
+  }
+  const txt = QUELLEN.get(datei);
+  if (!txt) return null;
+  const m = methode.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const stellen = new Set();
+  for (const re of DEKLARATION_FORMEN(m)) { let t; while ((t = re.exec(txt))) stellen.add(t.index + t[0].length - 1); }
+  const gefunden = [];
+  for (const i of stellen) {
+    const f = parameterFormen({ toString: () => txt.slice(i, i + 4000) });
+    if (f) gefunden.push(f);
+  }
+  if (!gefunden.length) return null;
+  const arite = new Set(gefunden.map((f) => f.length));
+  if (arite.size !== 1) return null;
+  // La plus PARLANTE : celle qui déstructure le plus de paramètres. À égalité,
+  // elles disent la même chose et la première fait l'affaire.
+  let beste = gefunden[0]; let score = -1;
+  for (const f of gefunden) {
+    const n = f.filter((x) => x.felder).length;
+    if (n > score) { score = n; beste = f; }
+  }
+  return beste;
+}
+
 /** Le banc ajoute ses propres clefs au geste pour se mesurer lui-même :
  *  `basis` (la base REST d'un essai interdit) et `_zweitesOnglet`
  *  (kontrollen.mjs:784). `_outils/fakten-manque.mjs:73` les déclare techniques
@@ -1084,16 +1132,141 @@ export function einzelArgument(fn, eingabe, ctx) {
   return { name: namen[0], wert: eingabe[namen[0]] };
 }
 
+// ------------------------------------------------------------
+//  UN PARAMÈTRE DÉSTRUCTURÉ EST UN PARAMÈTRE, PAS UN MUR (15.10.2026)
+// ------------------------------------------------------------
+//  TROUVÉ EN CLASSANT LES BLOCKED, et c'est la cause la plus chère de la
+//  journée. 163 gestes finissent en FAIL sur « un champ obligatoire manque »
+//  — « Grund ist Pflicht » sur un geste QUI PORTE SON MOTIF.
+//
+//  LA CAUSE, lue à la source : `parameterNamen` rend `null` dès qu'UN SEUL
+//  paramètre n'est pas un nom simple. Or la maison écrit couramment
+//      async psaBestellungLoeschen(id, { grund = "", akteur = null } = {})
+//      async loeschen(id, akteur, { rolle = null, schreibRechte = null, grund = "" } = {})
+//      async ablehnungGrundKorrigieren(who, id, { neuerGrund, grund } = {})
+//  `argumenteNachSignatur` déclinait donc, et TOUT retombait en `objet` : la
+//  porte recevait l'eingabe ENTIÈRE comme PREMIER argument, lisait
+//  `grund = undefined`, prenait son défaut `""` et répondait « Grund ist
+//  Pflicht ». LE BANC ACCUSAIT L'APP DE RÉCLAMER UN MOTIF QUE LE GESTE AVAIT
+//  ÉCRIT. C'est la même faute d'enveloppe que j'ai fermée quatre fois
+//  aujourd'hui, et c'est la plus grosse des quatre.
+//
+//  CE QU'ON LIT MAINTENANT : la FORME de chaque paramètre. Un nom simple se
+//  remplit comme avant ; un paramètre déstructuré se REMBALLE à partir des
+//  champs que le geste porte et de ceux que la session donne — exactement ce
+//  que l'écran fait quand il appelle `fn(id, { grund, akteur })` avec les
+//  champs de son formulaire.
+//
+//  LES MÊMES DEUX PRUDENCES QU'AVANT, et une troisième :
+//    · tous les paramètres doivent être remplissables, sinon on garde le
+//      passage par objet ;
+//    · la session l'emporte sur l'eingabe pour ses sept champs ;
+//    · UN PARAMÈTRE DÉSTRUCTURÉ DONT LE GESTE NE PORTE AUCUN CHAMP ne se
+//      fabrique pas : c'est le signe qu'on a mal lu la porte, et on décline.
+//      Sans ce bord, une porte à un seul objet recevrait `{}` au lieu de son
+//      eingabe, et la panne se déplacerait au lieu de se réparer.
+export function parameterFormen(fn) {
+  const txt = String(fn);
+  const auf = txt.indexOf("(");
+  if (auf < 0) return null;
+  let tiefe = 0; let ende = -1;
+  for (let i = auf; i < txt.length; i++) {
+    const c = txt[i];
+    if (c === "(") tiefe++;
+    else if (c === ")") { tiefe--; if (!tiefe) { ende = i; break; } }
+  }
+  if (ende < 0) return null;
+  const inner = txt.slice(auf + 1, ende).trim();
+  if (!inner) return [];
+  const teile = []; let t = 0; let kopf = 0;
+  for (let i = 0; i <= inner.length; i++) {
+    const c = inner[i];
+    if (c === "{" || c === "[" || c === "(") t++;
+    else if (c === "}" || c === "]" || c === ")") t--;
+    if (i === inner.length || (c === "," && !t)) { teile.push(inner.slice(kopf, i)); kopf = i + 1; }
+  }
+  const formen = [];
+  for (const brut of teile) {
+    const roh = brut.trim();
+    if (roh.startsWith("...")) return null;            // un reste ne se remplit pas
+    if (roh.startsWith("[")) return null;              // un tableau déstructuré non plus
+    if (roh.startsWith("{")) {
+      const zu = roh.indexOf("}");
+      if (zu < 0) return null;
+      const felder = [];
+      let u = 0; let k = 0; const dedans = roh.slice(1, zu);
+      for (let i = 0; i <= dedans.length; i++) {
+        const c = dedans[i];
+        if (c === "{" || c === "[" || c === "(") u++;
+        else if (c === "}" || c === "]" || c === ")") u--;
+        if (i === dedans.length || (c === "," && !u)) { felder.push(dedans.slice(k, i)); k = i + 1; }
+      }
+      const namen = [];
+      for (const f of felder) {
+        const nom = f.split("=")[0].split(":")[0].trim();
+        if (!nom) continue;
+        if (!/^[A-Za-z_$][\w$]*$/.test(nom)) return null;
+        namen.push(nom);
+      }
+      if (!namen.length) return null;
+      formen.push({ felder: namen });
+      continue;
+    }
+    const nom = roh.split("=")[0].trim();
+    if (!/^[A-Za-z_$][\w$]*$/.test(nom)) return null;
+    formen.push({ name: nom });
+  }
+  return formen;
+}
+
 export function argumenteNachSignatur(fn, eingabe, ctx) {
   // La fonction d'exécution d'abord ; si c'est une enveloppe, la déclaration.
   const namen = parameterNamen(fn)
     || namenAusDeklaration(ctx && ctx.tor && ctx.tor.datei, ctx && ctx.tor && ctx.tor.methode);
-  if (!namen || namen.length < 2) return null;
+  // ① LES NOMS SIMPLES. S'ils se remplissent tous, c'est la réponse.
+  //    S'ILS NE SE REMPLISSENT PAS, ON NE REND PLUS `null` TOUT DE SUITE :
+  //    l'enveloppe exposée par la maison (`(id, opts)`) porte DEUX noms
+  //    simples et déclinait ici, avant que la lecture du contrat ait sa
+  //    chance. Mesuré : c'est ce `return null` qui envoyait les 163 gestes en
+  //    `objet`, pas l'absence de lecture des formes.
+  if (namen && namen.length >= 2) {
+    const args = [];
+    let ganz = true;
+    for (const n of namen) {
+      if (SITZUNGSFELD[n]) { args.push(SITZUNGSFELD[n](ctx)); continue; }
+      if (Object.prototype.hasOwnProperty.call(eingabe, n)) { args.push(uhrWert(n, gabaritAufloesen(eingabe[n], ctx))); continue; }
+      ganz = false; break;
+    }
+    if (ganz) return args;
+  }
+  // ② Les noms simples n'ont pas suffi : la signature porte peut-être un
+  //    paramètre DÉSTRUCTURÉ, qui se remballe (en-tête de `parameterFormen`).
+  const vonDatei = formenAusDeklaration(ctx && ctx.tor && ctx.tor.datei, ctx && ctx.tor && ctx.tor.methode);
+  const ausFn = typeof fn === "function" ? parameterFormen(fn) : null;
+  // Le FICHIER d'abord : c'est lui qui porte le contrat, la fonction qu'on
+  // tient n'est souvent que l'enveloppe qui le transmet.
+  const formen = (vonDatei && vonDatei.some((f) => f.felder)) ? vonDatei : ausFn;
+  if (!formen || formen.length < 2 || !formen.some((f) => f.felder)) return null;
   const args = [];
-  for (const n of namen) {
-    if (SITZUNGSFELD[n]) { args.push(SITZUNGSFELD[n](ctx)); continue; }
-    if (Object.prototype.hasOwnProperty.call(eingabe, n)) { args.push(uhrWert(n, gabaritAufloesen(eingabe[n], ctx))); continue; }
-    return null;
+  for (const form of formen) {
+    if (form.name) {
+      if (SITZUNGSFELD[form.name]) { args.push(SITZUNGSFELD[form.name](ctx)); continue; }
+      if (Object.prototype.hasOwnProperty.call(eingabe, form.name)) {
+        args.push(uhrWert(form.name, gabaritAufloesen(eingabe[form.name], ctx))); continue;
+      }
+      return null;
+    }
+    const obj = {}; let gefuellt = 0;
+    for (const f of form.felder) {
+      if (SITZUNGSFELD[f]) { obj[f] = SITZUNGSFELD[f](ctx); gefuellt++; continue; }
+      if (Object.prototype.hasOwnProperty.call(eingabe, f)) {
+        obj[f] = uhrWert(f, gabaritAufloesen(eingabe[f], ctx)); gefuellt++;
+      }
+    }
+    // Le bord : un objet dont le geste ne remplit RIEN n'est pas un objet que
+    // la porte attendait de nous. On décline et on laisse le passage par objet.
+    if (!gefuellt) return null;
+    args.push(obj);
   }
   return args;
 }

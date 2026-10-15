@@ -2953,3 +2953,78 @@ describe("les refus d'OUTIL · trois formes, trois réponses", () => {
     expect(b.unspielbar).toContain("mitarbeiter");
   });
 });
+
+// ------------------------------------------------------------
+//  UN PARAMÈTRE DÉSTRUCTURÉ EST UN PARAMÈTRE, PAS UN MUR (15.10.2026)
+// ------------------------------------------------------------
+//  163 gestes finissaient en FAIL sur « Grund ist Pflicht » — EN PORTANT LEUR
+//  MOTIF. La maison expose ses portes deux fois : le contrat
+//  `(id, { grund, akteur } = {})` et l'enveloppe `(id, opts)`. Le joueur ne
+//  lisait que l'enveloppe, cherchait un champ « opts » qu'aucun geste ne
+//  porte, et retombait en `objet` : la porte recevait l'eingabe ENTIÈRE comme
+//  premier argument. Le banc accusait l'app de réclamer un motif déjà écrit.
+describe("la signature déstructurée · le contrat plutôt que l'enveloppe", () => {
+  const bauen = async (tor, eingabe) => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    await zustandSetzen(JSON.parse(JSON.stringify(JSON.parse(readFileSync(
+      join(LAUF4_DIR, "SCHNAPPSCHUSS-BANC-2026-11-25.json"), "utf8")).zustand)));
+    return argumenteBauen(tor, eingabe, { tag: "2026-11-26",
+      akteur: { name: "Petra Sommer", drole: "Verwaltung", maId: null },
+      tor: await torAufloesen(tor, {}), geste: { tor, eingabe } });
+  };
+
+  it("remballe l'objet d'options au lieu de tout empiler en premier argument", async () => {
+    const b = await bauen("verwaltungRepository.psaBestellungLoeschen",
+      { id: "vt2609-psa-best-01", grund: "Bestellung irrtümlich erfasst", akteur: "Petra Sommer" });
+    expect(b.modus).toBe("signature");
+    expect(b.args).toHaveLength(2);
+    expect(b.args[0]).toBe("vt2609-psa-best-01");
+    // LE CŒUR : `grund` arrive DANS l'objet d'options, là où la porte le lit.
+    expect(b.args[1].grund).toBe("Bestellung irrtümlich erfasst");
+  });
+
+  it("place l'objet d'options à SA position, même en troisième", async () => {
+    const b = await bauen("fuhrparkRepository.loeschen", { id: "f-01", akteur: "Petra Sommer", grund: "motif" });
+    expect(b.modus).toBe("signature");
+    expect(b.args).toHaveLength(3);
+    expect(b.args[0]).toBe("f-01");
+    expect(b.args[2].grund).toBe("motif");
+    // La session l'emporte sur l'eingabe pour ses champs, ici dans l'objet.
+    expect(b.args[2].rolle).toBe("Verwaltung");
+  });
+
+  it("LE BORD : un objet d'options que le geste ne remplit PAS fait décliner", async () => {
+    const { parameterFormen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { argumenteNachSignatur } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const fn = (id, { grund, notiz } = {}) => [id, grund, notiz];
+    expect(parameterFormen(fn)).toEqual([{ name: "id" }, { felder: ["grund", "notiz"] }]);
+    // Sans ce bord, une porte recevrait `{}` au lieu de son eingabe, et la
+    // panne se déplacerait au lieu de se réparer.
+    expect(argumenteNachSignatur(fn, { id: "x" }, { akteur: {} })).toBeNull();
+  });
+
+  it("LE BORD : un reste `...args` n'est pas une forme remplissable", async () => {
+    const { parameterFormen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    expect(parameterFormen((a, ...r) => [a, r])).toBeNull();
+  });
+
+  it("DES ARITÉS QUI SE CONTREDISENT NE SE TRANCHENT PAS", async () => {
+    const { formenAusDeklaration } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // Même prudence que `namenAusDeklaration`, mot pour mot : deviner y serait
+    // pire que se replier. Le fichier n'existe pas → null, pas une invention.
+    expect(formenAusDeklaration("src/ce-fichier-nexiste-pas.js", "x")).toBeNull();
+    expect(formenAusDeklaration(null, "x")).toBeNull();
+  });
+
+  it("le contrat du FICHIER l'emporte sur l'enveloppe qui le transmet", async () => {
+    const { formenAusDeklaration } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // Le fichier déclare psaBestellungLoeschen DEUX fois : le corps
+    // `(id, { grund, akteur } = {})` et l'enveloppe `(id, opts)`. Même arité,
+    // et l'une NOMME ce que l'autre transmet en bloc : on prend celle qui nomme.
+    const f = formenAusDeklaration("src/modules/verwaltung/repository.js", "psaBestellungLoeschen");
+    expect(f).toHaveLength(2);
+    expect(f[0]).toEqual({ name: "id" });
+    expect(f[1].felder).toContain("grund");
+  });
+});
