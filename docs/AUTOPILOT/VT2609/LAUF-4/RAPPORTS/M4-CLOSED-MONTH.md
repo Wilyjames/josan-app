@@ -82,3 +82,63 @@ SANS GARDE alors qu'elle refuse. Les deux viennent du même endroit — le
 balayage juge sur un texte voisin et non sur un appel — et les deux reviennent
 à **K4**. Ce qui reste à l'app, ce sont **19 écritures qui tombent dans un mois
 arrêté**, toutes CANDIDATES et aucune encore prouvée par son banc.
+
+---
+
+## ⚠ CORRECTION DU 15.10.2026 — **① EST FAUX POUR SIX DES NEUF PORTES QU'IL ACCUSE**
+
+**Le rouge vient de D2**, qui a mesuré que `lnManagementRepository.neuZuordnen`
+**a** une garde — elle s'appelle **`lnMonatVerriegelt`** — et qui a posé
+l'avertissement qui compte : **vérifier le NOM du garde sur les dix autres avant
+d'en « corriger » une seule**, sinon une liste incomplète fabrique dix fausses
+accusations. **Elle en avait trouvé une ; il y en a six.**
+
+**La cause de mon faux, et il y en a trois, pas une :**
+
+1. **Une liste de noms écrite à la main.** ① testait cinq noms
+   (`monatSperrePruefen`, `monatsWache`, `wennOffen`, `istGeschlossen`,
+   `monatGesperrt`). **`lnMonatVerriegelt`, `rechnungMonatVerriegelt`,
+   `monatGeschlossen` et `abschlussWachePruefen` n'y étaient pas** — et
+   `rechnungMonatVerriegelt` était **déjà citée par mon propre moteur** dans un
+   autre défaut : **mon rapport et mon moteur se contredisaient.**
+2. **La façade, encore.** `monatSperrePruefen` **ÉTAIT** dans ma liste, et je l'ai
+   pourtant déclarée absente de `unterkunftZahlungRepository.loeschen` : le corps
+   est à `src/modules/unterkunft/repository.js:507-522` (la garde est à `:513`),
+   **pas à la ligne que le registre cite.** C'est le piège que j'ai moi-même
+   documenté pour cinq autres instruments.
+3. **Un nom qui n'existe nulle part.** `monatGesperrt`, dans ma liste, **n'apparaît
+   dans AUCUN corps de porte** du registre. Je testais un nom inventé.
+
+**MESURÉ, PORTE PAR PORTE** (`outils/M4/garde-du-mois.mjs`, **672 portes ·
+672 corps lus · 0 illisible · EXIT=0** ; le vocabulaire des gardes **sort des
+données**, il n'est plus une liste) :
+
+| porte | garde réellement appelée | ce qu'elle fait | ① tenait-il ? |
+|---|---|---|---|
+| `lnManagementRepository.neuZuordnen` | **`lnMonatVerriegelt`** (`:545`, `:547`) | `if (mv) throw` **sur le mois source ET le mois cible** | **NON** |
+| `unterkunftZahlungRepository.loeschen` | **`monatSperrePruefen`** (`:513`) | garde dans le corps, mois lu **dans l'enregistrement** (`z.monat`) | **NON** |
+| `fahrgemeinschaftenRepository.aktualitaetPruefen` | **`monatGeschlossen`** (`:1309`) | **saute** la pièce d'un mois payé, et un commentaire dit pourquoi elle ne lève pas | **NON** |
+| `zeitbefundRepository.abrechnungNachtragen` | **`abschlussWachePruefen`** (`:163` → `throw`) | **et elle EXIGE le mois clos** : `if (!kontext.nachMonatsabschluss) throw NACHTRAG_MONAT_OFFEN` | **NON, à l'envers** |
+| `rechnungRepository.bestaetigen` | **`rechnungMonatVerriegelt`** (`:122`) | garde présente | **NON pour la raison dite** |
+| `rechnungRepository.zeitraumZuordnen` | **`rechnungMonatVerriegelt`** (`:163`) | garde présente | **NON pour la raison dite** |
+| `zeitbefundRepository.kastenNachPlan` | *(aucune)* | — | **oui** |
+| `zeitbefundRepository.kastenNachPlanZuruecknehmen` | *(aucune)* | — | **oui** |
+| `unterkunftRepository.mitarbeiterEntfernt` | *(aucune)* | — | **oui** |
+
+**ET LE PLUS RENVERSANT EST `abrechnungNachtragen`** : j'ai accusé d'écrire dans
+un mois clos **une porte dont c'est le métier**, et qui **refuse quand le mois est
+encore OUVERT** (`NACHTRAG_MONAT_OFFEN`). Un *Nachtrag* se fait **après** la
+clôture, par définition.
+
+**CE QUI SURVIT, ET IL FAUT LE DIRE AUSSI.** Pour `bestaetigen` et
+`zeitraumZuordnen`, **la garde existe mais ne refuse jamais** : elle est
+interrogée sur un champ que l'appelant peut ne pas porter, et rend `null` dès que
+l'argument n'est pas une date — c'est **`D-GARDE-SUR-CHAMP-OPTIONNEL`**, déjà
+dans la file, déjà mesuré par D2. **La conclusion survit pour ces deux-là ; la
+RAISON que ① donnait est fausse.** Les trois dernières lignes du tableau tiennent
+entières.
+
+> **UNE ACCUSATION EST AUSSI FAUSSE PAR SA RAISON QUE PAR SON VERDICT.** « Aucun
+> garde » et « une garde qui ne refuse jamais » envoient le lot au même endroit
+> et lui font écrire deux correctifs différents — et le premier lui ferait
+> ajouter une garde là où il y en a déjà une.
