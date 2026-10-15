@@ -199,6 +199,10 @@ portes distinctes             559
 VERT    le cas prouvé tient, et l'exposition redérivée est celle qui est publiée.   EXIT=0
 ```
 
+> **MESURÉ DEPUIS, ET CONTRE MOI : cette exposition de 225 portes / 2 214 gestes
+> ne rend, sur une paire NOMMÉE, QU'UN SEUL verdict faux — celui du cas prouvé.
+> Voir le §8.** Le grand nombre était l'exposition ; le petit est la faute.
+
 **225 n'est pas 225 verdicts faux.** Son outil ne se trompe que si, **en plus**,
 l'une des deux déclarations bouge et l'autre pas. **Un seul cas est prouvé.** Je
 ne convertis pas 225 en 225 erreurs, comme j'ai refusé de convertir 183 en 183
@@ -273,3 +277,91 @@ attendent ce correctif.
 
 **File : ZÉRO FAIL NON RANGÉ, 2 579 sur 2 579.** Rien dans ce rapport ne range ni
 ne dérange une ligne de la file : il ne parle que d'instruments.
+
+
+---
+
+## §8 — LA CONDITION COMPOSITE : MESURÉE AVANT D'ÊTRE ANNONCÉE, ET SON RENDEMENT EST NUL
+
+La coordination a mis une condition à cette suite, et c'était ma propre règle
+retournée contre moi : **mesure le graphe d'appel AVANT d'annoncer le composite,
+et si le graphe n'est pas mesurable, rends ça et rien d'autre.** Voici la mesure.
+
+### §8.1 — Le graphe EST mesurable, et il n'était pas à écrire
+
+Le prédicat est de K1, nommé ce matin sur un autre terrain : **ce n'est ni la
+déclaration ni l'assemblage, c'est L'APPEL.** Et l'instrument existait déjà dans
+la garde partagée :
+
+- **`korpusVon`** (`scripts/v10/gardes/gate-sweep.mjs`) assemble la façade de la
+  porte **plus** le corps des méthodes de l'objet local qu'elle appelle, **plus**
+  un second niveau dans le même objet, **plus** jusqu'à six fonctions du module.
+- **`repositoriesVon`** (`g8-bildschirm-je-tuer.mjs`) résout la porte par
+  **l'OBJET** que `seriellesRepository` reçoit — **donc l'homonyme de `kv` ne peut
+  pas être pris pour la porte.**
+
+**Les deux défauts du §2 et du §4 tombent d'un coup, et aucun des deux correctifs
+n'est de moi.** J'ai nommé un composite qui était déjà construit.
+
+**LA BORNE, DÉCLARÉE** : `korpusVon` ne remonte pas la maison. Un niveau d'objets,
+un second dans le même objet, six fonctions de module au plus. Ce n'est donc **pas
+le graphe d'appel complet** — c'est le graphe **à la profondeur que la garde
+partagée mesure déjà**. Un composite vert ne vaut que jusque là.
+
+### §8.2 — Les quatre éveils passent la condition FORTE, et le témoin la fait tomber
+
+```
+node docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/condition-composite.mjs
+éveil ×4   lohnExportRepository.hinterlegen
+   FAÇADE     c15d27640d0e → c15d27640d0e   (43 → 43 lignes)
+   COMPOSITE  a2cd5c5fa607 → a2cd5c5fa607   (60 → 60 lignes, 5 délégations suivies)
+   FAÇADE immobile · COMPOSITE immobile
+TÉMOIN     bestaetigungRepository.antwort
+   FAÇADE     a42518fbf071 → 3aada587676f   (21 → 21 lignes)
+   FAÇADE a bougé                                                      EXIT=0
+sabotages : un verdict attendu faussé → DÉRIVE EXIT=1 ·
+            un chiffre de rendement faussé → DÉRIVE EXIT=1
+```
+
+Le témoin est là pour une raison : **un outil dont tous les cas vont dans le même
+sens ne prouve pas qu'il sait dire non.**
+
+### §8.3 — ET SON RENDEMENT EST NUL, CE QUI EST LA RÉPONSE
+
+```
+node … /condition-composite.mjs --rendement        (quelques minutes)
+paire NOMMÉE 3fe5969a0 → 225584301
+  portes du relevé                        559
+  FAÇADE immobile · COMPOSITE immobile    511
+  FAÇADE immobile · COMPOSITE A BOUGÉ       0   ← ce que le composite AJOUTE
+  FAÇADE a bougé                            1
+  non mesurable (porte non indexée)        47
+  fichiers src/ changés                    94
+  dont HÉBERGEANT une porte du relevé       2   (19 portes)
+```
+
+**Sur la seule paire nommée où les deux relevés existent, le composite n'ajoute
+AUCUN verdict.** Il est mesurable, borné, et son rendement est **zéro** ici. **Je
+ne l'impose donc à personne**, et je ne demande à D2 de rien y changer : la
+condition que j'avais nommée au §5 comme « ce qu'il faudrait » ne gagnerait, sur
+cette population, pas une seule décision.
+
+Même résultat sur l'empan le plus large de son patchwork (`b78be1761` →
+`225584301`) : 511 / **0** / 1 / 47.
+
+### §8.4 — ET CE QUE ÇA FAIT À MON PROPRE §4, QUI ÉTAIT MA PLUS GROSSE TROUVAILLE DU MATIN
+
+Les mêmes chiffres bornent ma trouvaille, et ils la rapetissent :
+
+- **94 fichiers de `src/` changent entre les deux commits, mais 2 seulement
+  hébergent une porte du relevé** (19 portes) — vérifié, pas déduit.
+- **Des 559 portes, UNE SEULE voit sa façade bouger** : le cas prouvé.
+- Donc **mon exposition de 225 portes / 2 214 gestes ne rend, sur cette paire, QU'UN
+  SEUL verdict faux.** Le `0 PORTE BOUGÉE` de D2 doit se lire **1**, pas davantage.
+
+**Le grand nombre était l'exposition ; le petit est la faute.** C'est la règle que
+j'ai opposée quatre fois cette nuit aux chiffres des autres — et c'est la première
+fois que je l'applique à une trouvaille de moi, dans le même rapport qui l'avait
+publiée. Ce que le §4 établit reste vrai : son extraction lit la mauvaise
+déclaration, et le remède est juste. **Ce qu'il ne doit plus suggérer, c'est
+l'ampleur.**
