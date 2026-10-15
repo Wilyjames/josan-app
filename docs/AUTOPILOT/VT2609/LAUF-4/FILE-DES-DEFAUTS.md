@@ -1877,3 +1877,45 @@ poses** —, les portes concernées sont désormais **nommées une par une** ave
 cause (« *la ligne citée déclare « X », qui ne finit pas par « Y » * ») au lieu de
 disparaître. **L'outil sort à 1 dès qu'une seule porte est hors mesure**, et dit
 alors que le chiffre des façades est un plancher **pour cette raison aussi**.
+
+## TROIS VERDICTS QUI CHANGERONT, ET CE NE SERA PAS UNE RÉGRESSION
+
+Inscrit le 15.10.2026, **avant** que le banc rougisse, dans
+`outils/M4/cas-presumes.json` sous la clef `_attendDUnCorrectif`.
+
+D1 a mesuré, sur sa tête `341266e3c`, trois cellules de cette table dont le
+verdict **changera quand sa tête sera fondue au socle** :
+
+| geste (id du banc) | contrôle | aujourd'hui, chez moi | après sa pose, chez elle |
+|---|---|---|---|
+| `backup.adminProtokolleLoeschen` | IDEMPOTENCE | écart `["state:admin_reset_audit"]` | écart `["<meldungen>", "state:admin_reset_audit"]` |
+| `zeitbefundRepository.abwesenheitEintragen` | DOUBLE CLICK | FAIL | PASS |
+| `nichtkonformitaetenRepository.erklaerungAnfordern` | DOUBLE CLICK | FAIL | PASS |
+
+Les trois sont des cas **réellement enregistrés** dans la table : leurs ids s'y
+retrouvent un par un, et les trois y sont rangés sous `D-IDEM-CREATION`.
+
+**La règle, dans les deux sens.** Le premier n'est pas un défaut d'idempotence
+neuf : un avis de plus dans l'écart, c'est la cloche de D1 qui **existe enfin**,
+ce que l'entrée `glocke` attendue de K4 réclame précisément. Les deux autres ne
+sont pas une amélioration de l'app que je pourrais compter : ce sont ses gardes
+de reconnaissance qui reconnaissent le second appel en vol au lieu de doubler
+l'écriture — donc, dans l'autre sens, **tant que sa tête n'est pas au socle, les
+verdicts enregistrés ici sont les bons et le banc doit rester VERT.**
+
+**La condition, vérifiable en une ligne**, comme celle du patch `befunde-04` :
+
+```
+git log origin/v2-socle --oneline | grep -c 341266e3c
+```
+
+Au moment de ce train elle rend **0** (celle d'`anwesenJeton` pour `befunde-04`
+rend **0** aussi) ; le rejeu des présumés est donc **VERT, 17 essais sur 17**, et
+la file tient **2 579 gestes FAIL lus, 2 579 entièrement rangés, 0 non rangé,
+EXIT=0**.
+
+> **CE QUE JE N'AI PAS VÉRIFIÉ** : ces trois lignes sont la mesure de **D1 sur sa
+> tête**, citée et non copiée (S-072). **Aucune ne vaut comme mesure de M4** tant
+> que je ne l'ai pas rejouée moi-même. Le bloc n'est pas un verdict : c'est une
+> **attente datée**, posée pour qu'un correctif qui atterrit ne se lise pas comme
+> une régression.
