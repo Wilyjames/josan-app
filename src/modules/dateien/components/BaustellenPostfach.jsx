@@ -340,6 +340,9 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
     } finally { setBusy(false); }
   };
 
+  const tankRufRef = useRef(null);
+  const tankRuf = () => (tankRufRef.current = tankRufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const addTankbeleg = async (file) => {
     if (!file) return;
     if (!ziele.length) return toast && toast(keinZielWort(), "warn");
@@ -359,8 +362,22 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       const bet = clean(betrag) === "" ? null : parseFloat(String(betrag).replace(",", "."));
       const noteFull = [clean(note), `${tt("Einsatzzeitraum")} ${zeitraumLabel}`].filter(Boolean).join(" · ");
       schritt = tt("Beleg");
+      // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CE DEPOT.
+      //  LA PORTE EST DEJA GARDEE depuis le 17.09 (Gate Sweep ⑦) : meme
+      // `dateiId`, elle rend le Beleg existant, « le meme justificatif, depose
+      // deux fois, est un seul justificatif ». Mesure : deux appels avec le
+      // meme `dateiId` → UN seul Beleg, meme id. La garde est bonne ; elle ne
+      // pouvait simplement JAMAIS SE DECLENCHER DEPUIS CET ECRAN, parce que
+      // `fileId` est frappe LIGNE 357, a CHAQUE essai : un nouvel essai
+      // presentait une clef de fichier neuve, et le chantier payait son plein
+      // deux fois dans `kraftstoffProBaustelle`.
+      //  La clef de l'ENVOI, elle, est gardee tant que le depot n'a pas abouti
+      // — et ce depot a trois maillons (Datei, Beleg, Zuordnung) dont le
+      // dernier peut ceder seul : c'est precisement le cas ou l'on reprend, et
+      // ou l'on ne doit pas poser un second Beleg.
       const { beleg } = await kraftstoffRepository.tankbelegDirektAnlegen({
         dateiId: fileId, belegBetrag: bet, note: clean(note), akteur, von: vD_iso, bis: bD_iso,
+        clientRequestId: tankRuf(),
       });
       schritt = tt("Zuordnung");
       await lnManagementRepository.tankbelegMehrfachZuordnen({
@@ -369,7 +386,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       });
       qc.invalidateQueries({ queryKey: ["ln", "fuelreq"] });
       qc.invalidateQueries({ queryKey: ["kraftstoff"] });
-      setNote(""); setBetrag("");
+      setNote(""); setBetrag(""); tankRufRef.current = null;
       toast && toast(tt("Tankbeleg hinzugefügt") + cibleWort(ziele.length));
       onDone && onDone();
     } catch (e) {

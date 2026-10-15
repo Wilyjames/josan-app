@@ -277,7 +277,7 @@ c'est la campagne que la fenêtre neuve ouvre).
 
 ---
 
-## ⚠ TENU — COORD DEMANDE UN RECOMPTE, ET LA RAISON EST BONNE
+## LE RECOMPTE EST TOMBÉ — MA PART TIENT À 97 %, ET DEUX ENTRÉES PARTENT
 
 **Message de COORD (`session_017qh2PXsKQPdcL3zmu6KGiH`), reçu pendant le
 travail** : **25 des 28 jours de preuve ont changé** depuis la publication de
@@ -310,26 +310,57 @@ lisent pas pareil :
   portes sont des FORMES, pas des gestes — si le patron manque à une porte,
   il lui manque indépendamment du nombre de gestes qui l'ont rencontré. »
 
-**CE QUI EST TENU, À PARTIR DE CE PUSH** : plus aucun correctif d'app n'est
-posé avant le recompte. Restent **quatre portes instruites et non posées** —
-`anschlaegeRepository.erstellen`, `nichtkonformitaetenRepository.erklaerungAnfordern`,
-`nichtkonformitaetenRepository.massnahmeHinzufuegen`, et l'émetteur de
-`kraftstoffRepository.tankbelegDirektAnlegen` (`BaustellenPostfach.jsx:357`).
-Leur diagnostic est écrit plus bas ; le diff attendra.
+**LE RECOMPTE DE COORD (D1, `d1-accusation-deux-preuves.mjs --toutes`, qui
+reproduit les chiffres publiés de M4 sur SA preuve à 62 entrées sur 62, écart
+ZÉRO) : 87 gestes publiés, 84 aujourd'hui. Je perds TROIS gestes et DEUX
+entrées.**
 
-**CE QUI EST DÉJÀ POSÉ, ET POURQUOI JE NE LE RETIRE PAS** (COORD le défera
-d'un mot si elle le veut) :
+| entrée retirée de ma file | publiés → aujourd'hui |
+|---|---|
+| `rueckRepository.erfassen` · `bestaetigung/repository.js:487` | 2 → **0** |
+| `fgProblemRepository.melden` · `fahrgemeinschaft/repository.js:1447` | 1 → **0** |
 
-| posé | état de la chaîne | pourquoi il ne brûle pas |
-|---|---|---|
-| **Fuhrpark ×3** (`1e213f485`) : portes **et** écrans | fermée de bout en bout | Mesurée sur la porte : 2 → 1 dans les trois cas, et les gardes de la maison parlent toujours avant la clef (3 clauses de refus). |
-| **Zeitbefund ×3** (ce push) : **portes seules** | **ouverte à l'émetteur, exprès** | Une porte qui accepte une clef que personne ne frappe est **inerte** : le comportement de l'app ne change pas d'un iota tant que l'écran n'envoie rien. C'est le point d'arrêt le plus sûr qui existe — et le banc, lui, garde les deux mesures (sans clef : ça double ; avec : ça ne double plus). |
+**ET LA PRÉCISION DE COORD, QUI COMPTE PLUS QUE LE CHIFFRE** : *une entrée
+tombée à zéro ne dit pas que le geste est VERT — elle dit que ce geste n'est
+plus accusé SOUS CE CODE.* Zéro geste n'a disparu du rejeu. Chez moi :
+`rueckRepository.erfassen` → un geste passe, **un reste FAIL sous
+`D-AUDIT-LIBELLE` et `D-LECTURE-NEGATION`** — rouge ailleurs, pas chez moi et
+pas sous mon code ; `fgProblemRepository.melden` → son geste **passe**.
 
-## LA PART D APP · LES 36 ENTRÉES, UN VERDICT CHACUNE
+**CE DEUXIÈME FAIT CONFIRME MON VERDICT PAR UN AUTRE CHEMIN QUE LE MIEN.**
+J'avais rendu `fgProblemRepository.melden` FAUSSE ACCUSATION le matin, sur
+une mesure : même problème encore ouvert → `n=1`, même id ; après `geklaert`
+→ un problème neuf, et c'est AUTORISÉ. Le recompte de D1 dit la même chose
+sans me lire : son geste passe aujourd'hui. Deux instruments, deux chemins,
+un verdict.
+
+**LA CAUSE DU MOUVEMENT, nommée pour qu'elle se reconnaisse si elle revient**
+(COORD) : K2 a reprise son rejeu du banc **49 minutes après** la publication
+de la part d'app, et sur les jours repris **le banc n'appelle plus les portes
+pareil** — `modus: "adaptateur"` là où il y avait `modus: "objet",
+objekt: null`. **Ce n'est pas l'app qui a changé, c'est l'APPELANT.**
+
+**LA FORME NEUVE, ET ELLE N'ÉTAIT DANS AUCUNE DE MES SIX** : *une accusation
+mesurée sur une preuve qui a été REMPLACÉE depuis n'est pas une accusation
+fausse — elle n'a plus d'objet. Et on ne peut pas le savoir en la lisant : il
+faut relire la preuve de son jour.*
+
+**CE QUE LE RECOMPTE N'A PAS TOUCHÉ, ET POURQUOI** : aucun de mes verdicts ne
+reposait sur un compte de gestes. Chaque porte a été **appelée deux fois dans
+le monde à blanc** — c'est ce chiffre-là qui tranche. Les 34 entrées
+survivantes ont donc le verdict qu'elles avaient avant le recompte, et les
+deux qui partent l'avaient aussi.
+
+**ET LES TROIS GESTES PARTIS NE SONT PAS À MON CRÉDIT.** Ils s'en sont allés
+sans que j'y sois pour rien. L'addition ci-dessous les retire au lieu de les
+compter.
+
+## LA PART D APP · LES 34 ENTRÉES, UN VERDICT CHACUNE
 
 Socle **`2e0f72388`** (train 90, fusionné dans `l4c-didem` sans conflit).
 Source lue : **`BEFUNDE-M4-PART-D-APP.jsonl`** seule — **36 entrées, 87
-gestes**, recomptées par la commande, jamais à la main :
+gestes** à la publication, **34 entrées, 84 gestes** après le recompte de D1
+(ci-dessus). Recomptées par la commande, jamais à la main :
 
 ```
 grep '"chez":"D-IDEM"' docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M4-PART-D-APP.jsonl
@@ -367,7 +398,7 @@ Trois conséquences, et elles tranchent plusieurs entrées :
 
 ### LES VERDICTS
 
-**A · CORRIGÉ, déjà, avec son banc — 13 entrées, 56 gestes.** Ce sont les
+**A · CORRIGÉ, déjà, avec son banc — 12 entrées, 54 gestes** (13 et 56 à la publication ; `rueckRepository.erfassen` est tombée à zéro, sa correction et son banc ⑭ restent). Ce sont les
 13 portes de la décision de Wilfrid, fermées dans cette branche avant la
 remesure du train 89 ; le registre les a mesurées sur `v2-socle`, où mon
 travail n'est pas encore. Rien à rouvrir : voir la table des 13 portes
@@ -382,7 +413,7 @@ plus bas, chacune avec son `fichier:ligne` et son banc.
 | `rueckRepository.erfassen` | 2 |
 | `statistikRepository.eigeneKostenSpeichern` · `verwaltungRepository.dokumentSpeichern` · `verwaltungRepository.kostenSpeichern` · `materialRepository.inventarSpeichern` · `lnManagementRepository.lnHochladen` · `notationRepository.bewertungHinzufuegen` · `anschlaegeRepository.loeschen` · `fuhrparkRepository.ereignisSpeichern` | 1 chacune |
 
-**B · FAUSSE ACCUSATION — 12 entrées, 14 gestes, chacune avec sa preuve.**
+**B · FAUSSE ACCUSATION — 11 entrées, 13 gestes, chacune avec sa preuve.**
 Trois ici, les neuf autres en **E** (elles portaient déjà une garde, et la
 mesure l'a trouvée vivante).
 
@@ -398,7 +429,8 @@ mesure l'a trouvée vivante).
 |---|---|---|
 | `lnAnfrageRepository.anfordern` (1 g) · `src/modules/ln/anfrageRepository.js:57` | **D2** | La propriété se lit par FONCTION, pas par fichier (arbitrage COORD) : `anfordern` est à D2. Aucun fichier `anfrage` n'est dans mon diff, et je n'y touche pas. |
 
-**D · CORRIGÉ dans cette campagne — 10 entrées, 16 gestes.** Neuf sont un
+**D · CORRIGÉ dans cette campagne — 10 entrées, 16 gestes. TOUTES POSÉES,
+portes ET écrans, chacune avec son banc.** Bancs **didem-14 … didem-20**. Neuf sont un
 EMPILEMENT nu : `id: uid()`/`rid()` à chaque appel, aucune clef, aucune garde.
 La dixième est l'inverse : sa porte EST gardée, et le défaut est un cran
 au-dessus.
@@ -417,7 +449,9 @@ au-dessus.
 | `kraftstoffRepository.tankbelegDirektAnlegen` · **l'accusation cite `kraftstoff/repository.js:771`, et cette ligne est GARDÉE** (17.09.2026, Gate Sweep ⑦ : même `dateiId` → le Beleg existant est rendu ; **MESURÉ** : `belege = 1`, même id). Le défaut est à l'ÉMETTEUR : `dateien/components/BaustellenPostfach.jsx:357` frappe `const fileId = uid()` à CHAQUE tentative, donc un nouvel essai présente une clef neuve et la garde ne peut pas se déclencher — le chantier paie son plein deux fois. | 1 | Deux Belege pour un seul plein. **DE L'ARGENT** : `belegBetrag`, compté par `kraftstoffProBaustelle`. |
 
 **E · LES NEUF PORTES QUI PORTAIENT DÉJÀ UNE GARDE — mesurées une à une,
-toutes FAUSSE ACCUSATION.** Chacune a été appelée DEUX FOIS dans le monde à
+toutes FAUSSE ACCUSATION.** (Huit après le recompte :
+`fgProblemRepository.melden` quitte la file, son verdict reste et D1 le
+confirme par un autre chemin.) Chacune a été appelée DEUX FOIS dans le monde à
 blanc, et c'est la mesure qui tranche, pas la lecture.
 
 | porte | forme | la mesure |
@@ -432,8 +466,60 @@ blanc, et c'est la mesure qui tranche, pas la lecture.
 | `backup.adminProtokolleLoeschen` (1 g) · `lib/backup.js:1267` | **⑤ décision datée** | **MESURÉ** : audit **1 → 2**, et RIEN d'autre ne bouge (les magasins visés sont remis à `[]`, ce qui est idempotent). Or cette ligne-là est exactement ce que **Q48 · 02.09.2026 (décision de Wilfrid, les 245)** fait SURVIVRE à l'effacement : « la trace de QUI a remis l'app à zéro et POURQUOI reste », et `RESET-SEPTEMBER.md` : « un journal qu'on efface ne prouve plus rien ». Un second effacement réel DOIT sa ligne. Et il n'y a pas de double clic : le geste passe par une boîte qui exige un **motif obligatoire** ET le mot **LÖSCHEN** tapé (`DiagnoseView.jsx:847-854`). |
 | `backup.dashboardsZuruecksetzen` (1 g) · `lib/backup.js:1017` | **⑤ décision datée** | Même mesure (**audit 1 → 2**, rien d'autre), même décision Q48, même voisinage : boîte à motif obligatoire + mot **ZURÜCKSETZEN** (`DiagnoseView.jsx:737-744`), et cet écran-là **recharge la page** après coup (`:756`). |
 
-**L'ADDITION FERME** : 56 + 14 + 1 + 16 = **87 gestes**, et
-13 + 12 + 1 + 10 = **36 entrées**. Même fichier, même commande.
+**L'ADDITION FERME, APRÈS LE RECOMPTE** : 54 + 13 + 1 + 16 = **84 gestes**,
+et 12 + 11 + 1 + 10 = **34 entrées**. Même fichier, même commande. Les deux
+entrées retirées sont `rueckRepository.erfassen` (−2 gestes, groupe A) et
+`fgProblemRepository.melden` (−1 geste, groupe E) : elles gardent leur
+verdict, elles quittent l'addition.
+
+## RENDU — LES 34 ENTRÉES ONT LEUR VERDICT, LES 10 CORRECTIFS SONT POSÉS
+
+**`npx vitest run src/__tests__/lauf4/didem-` → 20 fichiers, 124 clauses,
+code de sortie nu 0.** Contre-épreuve sur les huit modules touchés
+(`fuhrpark`, `zeitbefund`, `anschlaege`, `kraftstoff`, `audit`, `dateien`,
+`lib/audit`, et les 20 bancs) : **215 fichiers, 2 674 essais, code de sortie
+nu 0**. `npm run build` → **0**.
+
+**LES SEPT BANCS DE CETTE CAMPAGNE**, et ce que chacun garde vivant :
+
+| banc | portes | le témoin de l'accusation (clause ①) |
+|---|---|---|
+| `didem-14` | `fahrzeugAnfrageStellen` | sans clef : 2 demandes pour un clic |
+| `didem-15` | `panneMelden` | sans clef : 2 pannes, donc 2 cycles qui finissent par une facture |
+| `didem-16` | `fahrzeugDokumentAnlegen` | sans clef : 2 lignes pour UN seul `dateiId` |
+| `didem-17` | `korrigieren`, `abwesenheitEintragen`, `abrechnungNachtragen` | sans clef : 2 corrections ; 2 absences `genehmigt` ; **240 minutes payées au lieu de 120** |
+| `didem-18` | `massnahmeHinzufuegen`, `erklaerungAnfordern` | sans clef : `-M01`+`-M02` pour une décision ; `-E01`+`-E02` pour une question |
+| `didem-19` | `anschlaegeRepository.erstellen` | sans clef : 2 annonces, et la rétention évince une annonce vraie avec ses quittances |
+| `didem-20` | `tankbelegDirektAnlegen` | la garde du 17.09 est VIVANTE sur `dateiId`, et aveugle à un essai neuf : **241 € pour un plein de 120,50 €** |
+
+**CHAQUE BANC PORTE AUSSI, SANS EXCEPTION** : la correction mesurée, la preuve
+que **deux envois DÉLIBÉRÉS restent deux écritures** (c'est ce que la forme (a)
+garantit et qu'une garde de contenu n'aurait pas pu garantir), et la preuve que
+**les gardes de la maison parlent TOUJOURS avant la clef** — droit d'écriture,
+véhicule inconnu, motif obligatoire, mois OUVERT, rôle de la Geschäftsführung,
+annonce vide, les quatre validateurs de la Maßnahme. Une clef d'envoi ne
+transforme jamais un geste refusé en geste accepté.
+
+### TROIS CHOSES QUE CETTE CAMPAGNE A APPRISES, ET QUI NE SONT PAS DANS LE DIFF
+
+1. **`seriellesRepository` change la lecture d'un verdict.** `storage.js:1567`
+   met chaque méthode dans `sSeriell(key, …)` : sur un repository sérialisé,
+   **deux appels en vol se sérialisent**. Donc une porte qui tombe sur DOUBLE
+   CLICK et PASSE sur IDEMPOTENCE a une garde séquentielle vivante, et son
+   échec est à chercher ailleurs que dans « il manque une garde ». Ce couple
+   de verdicts a trié 8 de mes 34 entrées.
+2. **L'écart se mesure en NOMS DE CLEFS, et une porte qui dépose un fichier en
+   frappe un neuf à chaque exécution.** D'où l'arithmétique à faire avant de
+   lire un écart : `abschlussRepository.schliessen` produit **15** pièces et
+   son écart publié dit **×30** — `30 = 2 × 15`, deux jeux de noms pour les
+   mêmes pièces, sur un appel dont le second est REFUSÉ. Même forme sur
+   `papierLnAnlegen` : `×2` pour UN dépôt.
+3. **Une garde peut être bonne et inatteignable, et c'est l'ÉMETTEUR qui le
+   décide.** `tankbelegDirektAnlegen` gardait le même `dateiId` depuis le
+   17.09 — et l'écran frappait un `dateiId` neuf à chaque essai. La garde
+   n'était pas fausse : elle était hors de portée. **Mesurer la porte seule
+   n'aurait jamais montré le défaut ; mesurer l'écran seul ne l'aurait pas
+   montré non plus.**
 
 ## LA LIGNE D'ÉTAT
 

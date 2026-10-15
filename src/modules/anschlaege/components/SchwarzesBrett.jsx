@@ -41,6 +41,16 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   const delRufRef = useRef({});
   const delRuf = (id) => (delRufRef.current[id] = delRufRef.current[id]
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE LA PUBLICATION, porte
+  // sœur de celle du retrait juste au-dessus. Frappee au premier clic sur
+  // « Veroffentlichen » et GARDEE tant que la publication n'a pas abouti —
+  // c'est le bon choix ici parce que cet ecran GARDE LA SAISIE apres un echec
+  // (voir `erstellen` plus bas) : le geste est a reprendre, et le reprendre
+  // c'est le MEME envoi. Elle retombe avec la saisie, au succes : la
+  // publication suivante est une annonce neuve.
+  const neuRufRef = useRef(null);
+  const neuRuf = () => (neuRufRef.current = neuRufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const [titel, setTitel] = useState("");
   const [text, setText] = useState("");
   const [zielgruppe, setZielgruppe] = useState("alle");
@@ -132,9 +142,10 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
         titel, text, zielgruppe,
         gueltigBis: gueltigBis || null,
         dateiName: dateiName || null, dateiId: dateiIdRef.current || null,
+        clientRequestId: neuRuf(),
       });
       setTitel(""); setText(""); setZielgruppe("alle"); setGueltigBis("");
-      setDateiName(""); dateiIdRef.current = null;
+      setDateiName(""); dateiIdRef.current = null; neuRufRef.current = null;
       toast && toast(tt("Anschlag am Schwarzen Brett veröffentlicht"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     finally { setBusy(false); }

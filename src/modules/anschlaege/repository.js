@@ -69,10 +69,26 @@ const _anschlaegeRepositoryRoh = {
   async lesungen() { return sGet(LESUNGEN_KEY, {}); },
 
   /** Créer une annonce. */
-  async erstellen({ titel, text, dateiName, dateiId, zielgruppe, gueltigBis, von, vonRolle, schreibRechte = null }) {
+  async erstellen({ titel, text, dateiName, dateiId, zielgruppe, gueltigBis, von, vonRolle,
+    schreibRechte = null, clientRequestId = null }) {
     const sperre = rollenSperre(vonRolle, schreibRechte);   // S72 — la matrice, pas `allTopics`
     if (sperre) throw sperre;
     const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN
+    // DOUBLE ENVOI N'EST PAS DEUX ANNONCES. Mesure du banc rouge : deux
+    // departs du meme clic posaient 2 annonces identiques, et ce n'est pas
+    // seulement du bruit au tableau — chacune reclame sa Lesebestaetigung a
+    // toute la maison (une signature de plus par personne, pour rien), et
+    // chacune pousse la retention `.slice(-MAX)` ci-dessous, qui EVINCE une
+    // annonce ancienne avec ses quittances (R16 A10). Un doublon coute donc
+    // une annonce vraie a l'autre bout de la liste.
+    // L'envoi porte sa propre clef, frappee par l'EMETTEUR : une clef deja vue
+    // rend l'annonce deja ecrite, sans erreur a l'appelant et sans second
+    // effet. Deux publications DELIBEREES portent deux clefs.
+    const ruf = clean(clientRequestId) || null;
+    const gleicherRuf = ruf
+      && ((store && store.items) || []).find((x) => x && x.clientRequestId === ruf);
+    if (gleicherRuf) return { store, anschlag: gleicherRuf, wiederholung: true };
     // R16 A5 (02.09.2026, agents) — « LA GARDE ANNONCE VIDE ÉTAIT MORTE ».
     // Elle jugeait l'objet CONSTRUIT (`!a.titel`), or `baueAnschlag` donne
     // toujours au moins le titre « Aushang » : la garde ne pouvait jamais se
@@ -82,7 +98,11 @@ const _anschlaegeRepositoryRoh = {
     // Lesebestätigung à toute la maison, tout en rendant `{ leer: true }`
     // jamais : l'appelant se croyait refusé alors qu'il venait d'écrire.
     if (!clean(titel) && !clean(text)) return { store, leer: true };
-    const a = baueAnschlag({ titel, text, dateiName, dateiId, zielgruppe, gueltigBis, von, vonRolle });
+    // La clef se pose SUR l'annonce — l'idiome de la maison : pas de registre
+    // separe a tenir, la piece ecrite porte ce qui l'a fait naitre.
+    // `baueAnschlag` garde sa forme : il sert aussi la migration du legacy.
+    const a = { ...baueAnschlag({ titel, text, dateiName, dateiId, zielgruppe, gueltigBis, von, vonRolle }),
+      clientRequestId: ruf };
     const alle = [...((store && store.items) || []), a];
     const items = alle.slice(-MAX);
     const neu = { ...store, items };
