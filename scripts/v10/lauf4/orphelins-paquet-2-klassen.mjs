@@ -20,8 +20,16 @@
 //      enveloppe enregistrée, car le premier jeu monte la version.
 //   D  la garde marche, et c'est la colonne G0/M2 du registre qui est périmée.
 //   E  bruit d'instrument — libellé composé contre un champ simple (7e
-//      espèce), rôle absent de l'appel (espèce 2), décision voulue (espèce 5),
-//      trace exigée d'un geste refusé (6e espèce, transposée à AUDIT).
+//      espèce), décision voulue (espèce 5), trace exigée d'un geste refusé
+//      (6e espèce, transposée à AUDIT).
+//   N  NICHT_SPIELBAR — la porte n'a JAMAIS été interrogée. Règle posée par
+//      la coordination le 15.10.2026, de M4 : « la file dit vrai sur ce
+//      qu'elle a mesuré et faux sur ce qu'elle en conclut, à chaque fois que
+//      la porte n'a pas été réellement interrogée ». La nuance est
+//      opératoire : « garde désarmée » envoie relire la garde, « jamais
+//      interrogée » envoie corriger l'appel. Une porte POSITIONNELLE appelée
+//      en mode OBJET reçoit l'enveloppe entière dans son premier paramètre :
+//      aucune lecture de garde ne le dira.
 //
 //  Usage :  node scripts/v10/lauf4/orphelins-paquet-2-klassen.mjs
 // ---------------------------------------------------------------------------
@@ -47,6 +55,7 @@ export const PAQUET_2 = [
 
 export const CLASSES = {
   A: "présumé DÉFAUT de l'app",
+  N: "NICHT_SPIELBAR — la porte n'a jamais été interrogée",
   B: "cause M — le monde ne porte pas l'objet du geste",
   C: "cause V — le monde porte l'objet, pas la version citée",
   D: "la garde marche, la colonne G0/M2 est périmée",
@@ -56,16 +65,44 @@ export const CLASSES = {
 /** Une cellule = une porte ET un contrôle. Le motif lu est écrit en clair. */
 export const TABLE = {
   // ── A ────────────────────────────────────────────────────────────────────
-  "backup.adminProtokolleLoeschen|IDEMPOTENCE": ["A", "le rejeu ajoute une ligne à state:admin_reset_audit"],
-  "backup.dashboardsZuruecksetzen|IDEMPOTENCE": ["A", "le rejeu ajoute une ligne à state:admin_reset_audit"],
-  "notationRepository.bewertungHinzufuegen|DOUBLE CLICK": ["A", "erste ok + zweite ok, state:notation diverge"],
-  "notationRepository.bewertungHinzufuegen|IDEMPOTENCE": ["A", "le rejeu écrit un second point de note"],
-  "planungRepository.writeWeekZusammengefuehrt|AUDIT": ["A", "eintraege: [] sur un appel réussi et complet"],
-  "baustelleCascade.verwaisteBaustellendatenBereinigen|CLOSED MONTH": ["A", "la porte PLANTE : (weeks || []).flatMap is not a function"],
-  "baustelleCascade.verwaisteBaustellendatenBereinigen|MISSING REASON": ["A", "la porte PLANTE : une porte refuse avec un motif, elle ne plante pas"],
+  // MESURÉ (d1-12) : le rejeu n'est PAS un non-geste — il efface la trace du
+  // précédent — et l'audit grossit par DÉCISION (Q48 · 02.09.2026, « la trace
+  // de QUI a remis l'app à zéro et POURQUOI reste »), la porte sœur faisant
+  // pareil. Les deux moitiés du critère de M4 sont réunies : fausse accusation.
+  "backup.adminProtokolleLoeschen|IDEMPOTENCE": ["D", "DÉCISION Q48 : deux appuis = deux actes = deux lignes d'audit"],
+  "backup.dashboardsZuruecksetzen|IDEMPOTENCE": ["D", "DÉCISION Q48, et la porte sœur fait pareil"],
+  // MESURÉ (d1-14) : la garde ⑦ de la porte MARCHE quand l'appelant nomme son
+  // écriture (même id → même écriture, date de naissance gardée ; deux appels
+  // EN VOL → une seule écriture, rien de perdu), et la maison a écrit cette
+  // condition. La porte sœur `bewertungEinmalig` est la route idempotente
+  // (quelle + refId). LE DÉFAUT EST À L'APPELANT : `objektivBuchen`
+  // (StellungnahmeBereich.jsx) poste les TROIS sources de la route idempotente
+  // sans identité — la garde est donc hors d'atteinte depuis cet écran.
+  // ET LA QUESTION QUI RESTE N'EST PAS À MOI : un second clic délibéré sur la
+  // même composante objective du même homme, est-ce un SECOND malus ? La
+  // maison ne l'a pas écrit, et la convention de refId de la maison demande la
+  // clef d'un FAIT (durchfuehrung : `${tag}:${schichtKey}`) — cet écran n'en a
+  // pas. On ne devine pas sur la note d'un homme : la cellule est instruite.
+  "notationRepository.bewertungHinzufuegen|DOUBLE CLICK": ["A", "la garde ⑦ marche ; l'écran appelante ne nomme pas son écriture — question ouverte"],
+  "notationRepository.bewertungHinzufuegen|IDEMPOTENCE": ["A", "idem — défaut à l'appelant, pas à la porte"],
+  // MESURÉ (d1-15) : DÉCISION, et sa raison est écrite à la ligne même — « le
+  // journal se remplirait toutes les 400 ms de frappe ». Le journal du plan ne
+  // compte pas les frappes, il compte ce qui se passe ENTRE LES GENS : fusion,
+  // conflit tranché, Kasten repris ou rendu, tables rattrapées. Dès que le
+  // serveur bouge sous l'écran, la ligne part — le banc mesure les deux côtés.
+  "planungRepository.writeWeekZusammengefuehrt|AUDIT": ["D", "DÉCISION : le journal du plan ne compte pas les frappes"],
+  // MESURÉ (d1-13) : porte POSITIONNELLE appelée en mode OBJET — l'enveloppe
+  // atterrit dans `weeks`, truthy et non-tableau, donc `|| []` ne la sauve pas.
+  // Le motif du relevé EST la preuve de l'appel, pas du défaut.
+  "baustelleCascade.verwaisteBaustellendatenBereinigen|CLOSED MONTH": ["N", "l'enveloppe entière dans le paramètre `weeks` : flatMap is not a function"],
+  "baustelleCascade.verwaisteBaustellendatenBereinigen|MISSING REASON": ["N", "idem — et appelée avec un tableau, la porte travaille sans planter"],
   // ── B ────────────────────────────────────────────────────────────────────
-  "backup.backupWiederherstellen|CLOSED MONTH": ["B", "Keine Josan-Backup-Datei"],
-  "backup.backupWiederherstellen|MISSING REASON": ["B", "Keine Josan-Backup-Datei"],
+  // L'enveloppe enregistre l'argument comme une PHRASE : objekt.obj = « une
+  // photo du 2026-11-30 (novembre encore ouvert), clé backup:admin_reset… ».
+  // Le refus « Keine Josan-Backup-Datei » est la porte qui répond à une prose.
+  // Présomption, pas verdict : l'adaptateur pourrait résoudre la phrase.
+  "backup.backupWiederherstellen|CLOSED MONTH": ["N", "l'argument enregistré est une PROSE, pas une photo"],
+  "backup.backupWiederherstellen|MISSING REASON": ["N", "idem — la prose n'est pas un fichier Josan"],
   "kettenRepository.freigeben|MISSING REASON": ["B", "Diese Kette steht nicht im Register · kette_unbekannt"],
   "kettenRepository.schrittAusfuehren|MISSING REASON": ["B", "Diese Kette steht nicht im Register · kette_unbekannt"],
   "kettenRepository.schrittWiederholen|MISSING REASON": ["B", "Diese Kette steht nicht im Register · kette_unbekannt"],
@@ -88,10 +125,16 @@ export const TABLE = {
   "notationRepository.bewertungEinmalig|CLOSED MONTH": ["D", "la mesure du contrôle dit refus + geschrieben: [] — elle se réfute"],
   "notationRepository.bewertungZuruecknehmen|CLOSED MONTH": ["D", "la mesure du contrôle dit refus + geschrieben: [] — elle se réfute"],
   // ── E ────────────────────────────────────────────────────────────────────
-  "dateienRepository.baustelleArchivieren|WRONG ACTOR": ["E", "aufruf.objekt vide : la porte ne reçoit pas de rôle ; motif nomme fahrgemeinschaft, geste joué sous unterkunft"],
+  // MESURÉ (d1-13) : `statusSetzen(dateiId, status, bearbeiter, drole, notiz)`
+  // est POSITIONNELLE ; appelée en mode objet elle rend `undefined` et n'écrit
+  // RIEN, sans jamais atteindre `darfDateien` — exactement le `geschrieben: []`
+  // du relevé. Appelée BIEN, la garde mord (statistiker refusé, master écrit).
+  "dateienRepository.statusSetzen|WRONG ACTOR": ["N", "l'enveloppe dans `dateiId`, `status` undefined : la garde n'est jamais atteinte"],
+  "dateienRepository.statusSetzen|LIVE RIGHT REMOVED": ["N", "idem — et appelée bien, la garde des droits MORD"],
+  "dateienRepository.baustelleArchivieren|WRONG ACTOR": ["N", "modus sondage, objekt null, geschrieben: [] — rien n'a été joué"],
+  // Celle-ci, en revanche, A écrit (`geschrieben: ["state:dateien_status"]`) :
+  // l'appelant muet passe, et c'est une DÉCISION écrite et datée (n°250 ⑥).
   "dateienRepository.baustelleArchivieren|LIVE RIGHT REMOVED": ["E", "appelant muet — décision n°250 ⑥, dateien/repository.js:25"],
-  "dateienRepository.statusSetzen|WRONG ACTOR": ["E", "motif nomme unterkunft, geste joué sous statistiker ; geschrieben: []"],
-  "dateienRepository.statusSetzen|LIVE RIGHT REMOVED": ["E", "appelant muet ; geschrieben: [] — rien n'a été écrit"],
   "backup.adminProtokolleLoeschen|AUDIT": ["E", "7e espèce : libellé composé « VT2609 Master · Wilfrid Nya » contre le champ akteur « Wilfrid Nya »"],
   "backup.dashboardsZuruecksetzen|AUDIT": ["E", "7e espèce : la mesure imprime l'entrée qu'elle déclare absente"],
   "lehrenRepository.lehreSchreiben|AUDIT": ["E", "6e espèce sur AUDIT : trace exigée d'un geste REFUSÉ (schon_geschlossen)"],

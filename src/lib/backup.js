@@ -1000,6 +1000,19 @@ export async function betriebsdatenZaehlen() {
   }
 }
 
+// 15.10.2026 · D1 (LAUF 4, paquet 2, Gate Sweep ⑦) — COMPARER DEUX ÉTATS
+//  D'UN MAGASIN SANS SE FAIRE PRENDRE PAR L'ORDRE DES CLEFS. Les remises à
+//  zéro réécrivent par étalement (`{ ...s, rechnungen: [], … }`) : le contenu
+//  peut être identique et l'ordre des clefs différent. Un `JSON.stringify` nu
+//  dirait alors « ça a changé » à chaque appui, et la garde du non-geste ne se
+//  déclencherait JAMAIS — une garde qui ne peut pas tenir est pire qu'absente.
+const stabil = (v) => {
+  if (Array.isArray(v)) return "[" + v.map(stabil).join(",") + "]";
+  if (v && typeof v === "object")
+    return "{" + Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + stabil(v[k])).join(",") + "}";
+  return JSON.stringify(v === undefined ? null : v);
+};
+
 export async function sicherungAblegen(key, neu) {
   const alt = await sGet(key, null);
   const altG = backupGewicht(alt);
@@ -1046,12 +1059,20 @@ export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
   // bouton du même écran l'emportait.
   const behaltenKeys = new Set(["state:dispoprofiles", "state:lohnkonfig", "state:personalakte", "state:qualis"]);
   let anzahl = 0;
+  // 15.10.2026 · D1 — `anzahl` COMPTE LES BEREICHE TRAVERSÉS, PAS CEUX QUI
+  //  AVAIENT DES DONNÉES : il vaut la même chose à chaque appui. C'est pourtant
+  //  lui que la ligne de Verlauf annonçait, mot pour mot, comme « N Bereiche
+  //  MIT DATEN » — une phrase fausse dès le second appui, où plus aucun
+  //  tableau ne portait rien. On compte désormais les deux séparément, et la
+  //  maison n'annonce que ce qu'elle a mesuré.
+  let mitDaten = 0;
   for (const k of STATE_KEYS) {
     if (behaltenKeys.has(k)) {
       // gardé tel quel — mais jamais laissé à null : les vues font .filter/.map
       if ((await sGet(k, null)) == null) await sSet(k, resetDefault(k));
       continue;
     }
+    const vorherRoh = stabil(await sGet(k, null));
     if (k === "state:material") {
       const m = await sGet(k, {});
       await sSet(k, { ...(m || {}), inventar: (m && m.inventar) || [], qrEinzelKategorien: (m && m.qrEinzelKategorien) || {},
@@ -1093,10 +1114,11 @@ export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
         reglinks: s?.reglinks || {},
         rechnungen: [], ausgaben: [], regZeit: {} });
     } else await sSet(k, resetDefault(k));
+    if (stabil(await sGet(k, null)) !== vorherRoh) mitDaten++;
     anzahl++;
   }
   const eintrag = { id: "admin-reset-" + Date.now(), aktion: "dashboards_zurueckgesetzt", wer: String(wer || "Administrator"),
-    grund: g, ts: new Date().toISOString(), bereiche: anzahl, backupAm: backup.erstelltAm,
+    grund: g, ts: new Date().toISOString(), bereiche: anzahl, mitDaten, backupAm: backup.erstelltAm,
     ...(behalten ? { backupBehalten: true } : {}) };
   // Les protocoles font partie des contenus opérationnels demandés à vider —
   // MAIS la trace de CETTE remise à zéro doit survivre : sinon l'écran d'audit
@@ -1122,8 +1144,8 @@ export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
     await logEreignis({ domaene: "system", aktion: "dashboards_zurueckgesetzt",
       akteur: akteurPerson(wer) || akteurPerson(verlaufAkteur()) || "System",
       grund: eintrag.grund, ref: ADMIN_RESET_AUDIT_KEY,
-      vorher: anzahl + " Bereiche mit Daten", nachher: "zurückgesetzt",
-      details: { bereiche: anzahl, backup: AUTO_RESET_BACKUP_KEY,
+      vorher: mitDaten + " Bereiche mit Daten", nachher: "zurückgesetzt",
+      details: { bereiche: anzahl, mitDaten, backup: AUTO_RESET_BACKUP_KEY,
         backupAm: backup.erstelltAm, backupBehalten: !!behalten } });
   } catch { /* best effort — l'entrée d'audit ci-dessus reste la preuve */ }
   // 05.09.2026, S95 (« Der Knopf »Tabellen«: was er nimmt, was er niemals
@@ -1154,7 +1176,7 @@ export async function dashboardsZuruecksetzen({ wer, grund } = {}) {
       id: "reset:" + eintrag.id,
       an: "dispo:chefin", typ: "dashboards_zurueckgesetzt", prioritaet: "hoch",
       titel: "Dashboards zurückgesetzt",
-      text: `${eintrag.wer} — ${eintrag.grund} · ${anzahl} Bereiche`,
+      text: `${eintrag.wer} — ${eintrag.grund} · ${mitDaten} Bereiche`,
       ziel: { view: "verlauf" } });
   } catch (e) { console.warn("[reset] Glocke", e); }
   return eintrag;
