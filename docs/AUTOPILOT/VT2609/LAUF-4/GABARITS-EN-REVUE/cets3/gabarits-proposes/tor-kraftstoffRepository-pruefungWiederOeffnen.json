@@ -1,0 +1,14 @@
+{
+  "familie": "tor-kraftstoffRepository-pruefungWiederOeffnen",
+  "schirm": "fuel",
+  "braucht": ["belegId", "grund"],
+  "toren": ["kraftstoffRepository.pruefungWiederOeffnen"],
+  "schritte": [
+    { "klick": "kraftstoff.leitstand", "nav": true },
+    { "klick": "kraftstoff.reiter-belege", "nav": true },
+    { "klick": "[data-anker=\"kraftstoff-pruefung-wieder-oeffnen\"][data-id=\"${eingabe.belegId}\"]" },
+    { "fuelle": ".kf-revision textarea", "wert": "$eingabe.grund" },
+    { "klick": "[data-anker=\"kraftstoff-pruefung-wieder-oeffnen\"][data-id=\"${eingabe.belegId}\"]" }
+  ],
+  "anmerkung": "Vérifié à la tête v2-socle train 83 (2ba867bd9) / l4c-cet 0f75b08b8, 15.10.2026. LeitstandBelege.jsx:355 : RevisionKnopf anker=\"kraftstoff-pruefung-wieder-oeffnen\" datenId={a.beleg.id} — vrai id (remplace la recette périmée de PORTES-SANS-GABARIT.md:458, qui cite encore data-beleg-id, absent du composant actuel). Même idiome que belegverlustZuruecknehmen. VÉRIFIÉ (geste-schema.mjs) : eingabe.belegId = jeton littéral \"{belegId}\" jamais substitué — gabarit correct, à K4 de poser l'id réel."
+}

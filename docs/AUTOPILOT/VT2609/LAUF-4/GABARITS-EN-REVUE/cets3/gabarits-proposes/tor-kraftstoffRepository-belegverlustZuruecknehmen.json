@@ -1,0 +1,14 @@
+{
+  "familie": "tor-kraftstoffRepository-belegverlustZuruecknehmen",
+  "schirm": "fuel",
+  "braucht": ["verlustId", "grund"],
+  "toren": ["kraftstoffRepository.belegverlustZuruecknehmen"],
+  "schritte": [
+    { "klick": "kraftstoff.leitstand", "nav": true },
+    { "klick": "kraftstoff.reiter-belege", "nav": true },
+    { "klick": "[data-anker=\"kraftstoff-belegverlust-zuruecknehmen\"][data-id=\"${eingabe.verlustId}\"]" },
+    { "fuelle": ".kf-revision textarea", "wert": "$eingabe.grund" },
+    { "klick": "[data-anker=\"kraftstoff-belegverlust-zuruecknehmen\"][data-id=\"${eingabe.verlustId}\"]" }
+  ],
+  "anmerkung": "Vérifié à la tête v2-socle train 83 (2ba867bd9) / l4c-cet 0f75b08b8, 15.10.2026. LeitstandBelege.jsx:290 : RevisionKnopf anker=\"kraftstoff-belegverlust-zuruecknehmen\" datenId={verlust.id} — vrai id. RevisionKnopf.jsx:43/55 rend data-anker={anker} data-id={datenId} sur DEUX boutons mutuellement exclusifs (déclencheur replié, puis confirmation après ouverture du formulaire inline .kf-revision) — le même sélecteur touche l'un puis l'autre, pas la house frage(). VÉRIFIÉ (geste-schema.mjs) : eingabe.verlustId reste une phrase de remplacement en prose sur tous les gestes #kontrolle — gabarit correct, gain non mesurable aujourd'hui, à K4 de poser l'id réel (règle de CET : un gabarit juste dont le gain n'est pas mesurable n'est pas un faux vert)."
+}

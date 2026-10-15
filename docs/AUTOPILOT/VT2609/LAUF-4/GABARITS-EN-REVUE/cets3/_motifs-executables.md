@@ -1,3 +1,27 @@
+## PIVOT DE PAQUET (15.10, message COORD cloud + `REPARTITION-DES-TROIS.md` de CET, `l4c-cet` 0f75b08b8)
+
+Nouveau paquet, DISJOINT PAR DOMAINE/FICHIER D'APP (pas par module de repository) : **80 portes,
+237 fautes** — `material` (23), `kraftstoff` (25, celui que je connais déjà), `verwaltung` (19),
+`projekte` (6), `dateien` (7). Remplace le paquet de 116 portes ci-dessous comme priorité courante ;
+`LISTES-PAR-FENETRE.md` n'est plus la liste active. Détail complet, porte par porte, avec vue (CLEF)
+et ancre nommée par `kontrollen.mjs` : `REPARTITION-DES-TROIS.md`, section CET-S3. **La colonne
+« ancre nommée » est une PISTE, pas une valeur à copier sans vérifier** — mesuré ce tour sur
+`kraftstoffRepository.erinnern` : la table disait `kraftstoff-erinnern`, le vrai attribut DOM est
+`kraftstoff.beleg-erinnern` (noté plus bas, corrigé après une mesure qui a montré 0 gain).
+
+### 4 gabarits CORRIGÉS et MESURÉS ce tour (grappe kraftstoff RevisionKnopf + LeitstandAnfragen)
+
+`ablehnen`, `belegverlustZuruecknehmen`, `bewegungStornieren`, `pruefungWiederOeffnen` : fichiers
+complets dans `gabarits-proposes/`, corrigés (navigation d'onglet ajoutée ; pour `ablehnen`, le pas
+`bestaetige` final ajouté — `tuAblehnen` ouvre la house `frage()` SANS `eingabe` après le clic sur le
+bouton inline, un pas que ma première version manquait). **Mesuré ensemble (essai-pose.mjs) : jouables
+4060→4075, +15, 0 fautif**, REFUS vérifiés non fictifs. RÉSERVE notée sur `ablehnen`/`annehmen` :
+les deux boutons sont `disabled={!dateiGeprueft}` (LeitstandAnfragen.jsx:441/444) si un fichier joint
+existe et n'a pas été « ouvert » — non vérifié si les gestes #kontrolle de ce tour en portent un (la
+mesure n'a montré aucun fautif, donc probablement pas, mais je ne l'affirme pas).
+
+### `erinnern` — gabarit RETIRÉ après mesure, voir correction dans sa section plus bas
+
 # CET-S3 · motifs exécutables — paquet de 116 portes (liste de CET, `LISTES-PAR-FENETRE.md`)
 
 Format demandé par le COORD : clef de rangée (avec sa ligne), nom exact de l'ancre (existante ou à
@@ -133,7 +157,15 @@ donneraient deux cartes au même texte (ambiguïté de même nature que ma propr
 CET sur `typName`) — un gabarit ici est un vrai gain, mais fragile tant qu'aucune seconde clef (date,
 Baustelle) n'est ajoutée au sélecteur.
 
-```
+**CORRECTION (essai-pose.mjs, tour suivant) : CE GABARIT NE MARCHE PAS, RETIRÉ.** `eingabe` ne porte
+PAS de champ `maName` du tout (vérifié `geste-schema.mjs` : les 6 gestes #kontrolle n'ont que
+`belegId` en prose et `bearbeiter`) — ce n'est pas un id de remplacement comme ailleurs, c'est un
+champ ABSENT. Mesuré : 0 geste gagné. Mon hypothèse (K4 pose déjà un nom exploitable) était fausse ;
+je l'avais écrite par analogie avec `rueckzahlungAnfordern` sans vérifier le champ réel pour CETTE
+porte précise — erreur notée pour ne pas la répéter : vérifier le champ exact par porte, jamais par
+ressemblance de voisinage. Reste un motif : K4 doit AJOUTER un champ nom/texte à `eingabe`, pas
+seulement réaliser un id existant.
+~~```
 // gabarit possible dès que K4 pose un eingabe.maName réel — fragile si deux Belege en attente du
 // même Mitarbeiter (à vérifier avant de poser) :
 {
@@ -145,7 +177,7 @@ Baustelle) n'est ajoutée au sélecteur.
     { "klick": ".kf-item:has(.kf-item-t:has-text(\"${eingabe.maName}\")) [data-anker=\"kraftstoff.beleg-erinnern\"]" }
   ]
 }
-```
+```~~ (barré : faux, voir correction ci-dessus)
 
 ## Correction sur le 1er lot : les gabarits ci-dessus prêts manquent la navigation
 

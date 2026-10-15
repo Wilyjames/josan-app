@@ -1,0 +1,14 @@
+{
+  "familie": "tor-kraftstoffRepository-bewegungStornieren",
+  "schirm": "fuel",
+  "braucht": ["bewegungId", "grund"],
+  "toren": ["kraftstoffRepository.bewegungStornieren"],
+  "schritte": [
+    { "klick": "kraftstoff.leitstand", "nav": true },
+    { "klick": "kraftstoff.reiter-belege", "nav": true },
+    { "klick": "[data-anker=\"kraftstoff-buchung-zuruecknehmen\"][data-id=\"${eingabe.bewegungId}\"]" },
+    { "fuelle": ".kf-revision textarea", "wert": "$eingabe.grund" },
+    { "klick": "[data-anker=\"kraftstoff-buchung-zuruecknehmen\"][data-id=\"${eingabe.bewegungId}\"]" }
+  ],
+  "anmerkung": "Vérifié à la tête v2-socle train 83 (2ba867bd9) / l4c-cet 0f75b08b8, 15.10.2026. LeitstandBelege.jsx:307 : RevisionKnopf anker=\"kraftstoff-buchung-zuruecknehmen\" datenId={fehlBuchung.id} — vrai id. Même idiome que belegverlustZuruecknehmen (RevisionKnopf.jsx:43/55). VÉRIFIÉ (geste-schema.mjs) : eingabe.bewegungId = jeton littéral \"{bewegungId}\" jamais substitué sur tous les gestes #kontrolle — gabarit correct, à K4 de poser l'id réel."
+}
