@@ -1588,7 +1588,11 @@ function portenAusRepo(repo, ctx) {
       modul: modulVon(rel),
       datei: rel,
       zeile: m.zeile,
-      schreibend: schreibt({ name: m.name, koerper: korpus.map((z) => z.txt).join("\n") }, repo.nurLesen)
+      // `eigenKoerper` = les lignes PROPRES de la porte (segment 0), pour que
+      // la règle ① de `schreibt` cède à une mesure et non à une déclaration,
+      // sans se laisser tromper par les méthodes sœurs sur-assemblées ici.
+      schreibend: schreibt({ name: m.name, koerper: korpus.map((z) => z.txt).join("\n"),
+        eigenKoerper: korpus.filter((z) => !z.seg).map((z) => z.txt).join("\n") }, repo.nurLesen)
         && IDIOM.schreibMarke.test(code),
       korpus,
       signatur: signaturVon(korpus),
@@ -1679,7 +1683,17 @@ export const KRITERIEN = JSON.stringify({
   // 01.10.2026 · Q-B1 — les marques lues au-dessus d'une porte, et les deux
   // formes de garde apprises : la règle a changé, l'empreinte le dit.
   marken: ["@rueckweg", "@grund-am-schirm", "@feststellung", "@leser", "@recht-folgt-tatsache"],
-  gelernt: ["wacheAlias", "fremdRecht", "nurRepli"],
+  // 15.10.2026 (K12, sur une mesure de K1) — `nurLesenKommentiert` : une
+  // déclaration `nurLesen` SÉPARÉE DE SON ACCOLADE PAR UN COMMENTAIRE est
+  // désormais lue (g8, forme (a), borne structurelle au lieu d'un motif
+  // collé). La règle de lecture a donc changé, et l'empreinte le dit : sans
+  // cela, la garde de mémoire refuserait le registre neuf, parce que
+  // `chatRepository.abteilungPosteingang` passe d'écriture à LECTURE et que
+  // ses onze contrôles passent de « gruen » à « ohne » — une perte de vert
+  // VOULUE, et non une régression. Mesuré : portes d'écriture 513 → 512,
+  // lectures 159 → 160, et AUCUNE cellule des colonnes banc et écran ne
+  // change (PASS 2 099, FAIL 466, BLOCKED 3 042, ohne Objekt 175).
+  gelernt: ["wacheAlias", "fremdRecht", "nurRepli", "nurLesenKommentiert"],
 });
 
 // ------------------------------------------------------------

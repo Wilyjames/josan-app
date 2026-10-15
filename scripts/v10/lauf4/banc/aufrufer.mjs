@@ -50,10 +50,12 @@
 //  `datum` vaut par défaut le jour du geste ; `maId` celui de l'acteur quand
 //  c'est un Mitarbeiter.
 // ============================================================
+import { readFileSync } from "node:fs";
 import { isoDay, weekTagFor, dayDate } from "../../../../src/lib/dates.js";
 import { weekEinsaetze, schnappschuss } from "../../../../src/lib/woche.js";
 import { schichtStartIso } from "../../../../src/modules/antraege/logic.js";
 import { dokumentAblage } from "../../../../src/lib/dokument/ablage.js";
+import { stammdatenLesen } from "../../../../src/lib/lohnsaetze.js";
 import { bestaetigungRepository } from "../../../../src/modules/bestaetigung/repository.js";
 import { wochenStatus, faelligeVon, alleSchichtenVon } from "../../../../src/modules/bestaetigung/logic.js";
 import { planungRepository } from "../../../../src/data/repositories/planung.js";
@@ -977,16 +979,327 @@ async function mitFahrzeug(x) {
 
 /** Les arguments positionnels d'une porte, ou null si sa signature ne se
  *  remplit pas entièrement (le joueur garde alors le passage par objet). */
+// ------------------------------------------------------------
+//  L'ENVELOPPE CACHE LA DÉCLARATION (15.10.2026, mesuré sur le rejeu)
+// ------------------------------------------------------------
+//  Une porte gardée n'est pas la fonction du fichier : c'est l'enveloppe que
+//  `mitWache` rend, `(...a) => …`. `parameterNamen` y rend donc null, et
+//  l'appel positionnel était abandonné MÊME quand le geste porte exactement
+//  les noms que la porte déclare — `katalogSetzen(kunde, code, preis, akteur)`
+//  en est le cas pur. Sur les 28 jours du rejeu : 428 gestes sur 78 portes,
+//  282 rouges et 146 verts, tous non mesurés, et le repli écrivait
+//  « [object Object] » jusque dans le journal d'événements.
+//
+//  `torAufloesen` donne déjà `datei` : la déclaration se lit donc au fichier,
+//  et c'est le MÊME `parameterNamen` qui la découpe — on ne recopie pas le
+//  parseur. Les quatre formes de déclaration ci-dessous étaient en second
+//  exemplaire dans `objet-exposition.mjs` ; cette dette est PAYÉE (voir juste
+//  en dessous), et ce commentaire l'annonçait encore comme à venir. Une dette
+//  payée dont l'avis reste affiché envoie le lecteur suivant chercher une
+//  copie qui n'existe plus.
+// ------------------------------------------------------------
+/** Les quatre façons dont ce code déclare une méthode. UNE SEULE MAISON, et
+ *  elle est ici : `objet-exposition.mjs` les lisait en second exemplaire, ce
+ *  qu'avait créé le correctif ① ; il les IMPORTE désormais (`objet-exposition.mjs:85`,
+ *  employées à sa ligne 183), vérifié le 15.10.2026. Deux copies d'une même
+ *  règle divergent, donc toute cinquième forme s'ajoute ICI et nulle part
+ *  ailleurs. */
+export const DEKLARATION_FORMEN = (m) => [
+  new RegExp(`(?:export\\s+)?(?:async\\s+)?function\\s+${m}\\s*\\(`, "g"),
+  new RegExp(`^[ \\t]*(?:async\\s+)?${m}\\s*\\(`, "gm"),
+  new RegExp(`\\b${m}\\s*:\\s*(?:async\\s*)?(?:function\\s*)?\\(`, "g"),
+  new RegExp(`(?:export\\s+)?(?:const|let|var)\\s+${m}\\s*=\\s*(?:async\\s*)?\\(`, "g"),
+];
+const QUELLEN = new Map();
+/** Les noms des paramètres tels que le FICHIER les déclare, ou null.
+ *  Rend null dès que le fichier porte plusieurs déclarations qui ne
+ *  s'accordent pas : deviner y serait pire que se replier. */
+export function namenAusDeklaration(datei, methode) {
+  if (!datei || !methode) return null;
+  if (!QUELLEN.has(datei)) {
+    try { QUELLEN.set(datei, readFileSync(new URL(`../../../../${datei}`, import.meta.url), "utf8")); }
+    catch { QUELLEN.set(datei, null); }
+  }
+  const txt = QUELLEN.get(datei);
+  if (!txt) return null;
+  const m = methode.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const stellen = new Set();
+  for (const re of DEKLARATION_FORMEN(m)) { let t; while ((t = re.exec(txt))) stellen.add(t.index + t[0].length - 1); }
+  const gefunden = [];
+  for (const i of stellen) {
+    const namen = parameterNamen({ toString: () => txt.slice(i, i + 4000) });
+    if (namen) gefunden.push(namen.join(","));
+  }
+  const einzig = [...new Set(gefunden)];
+  return einzig.length === 1 ? einzig[0].split(",").filter(Boolean) : null;
+}
+
+/** Les FORMES des paramètres telles que le FICHIER les déclare, ou null.
+ *
+ *  POURQUOI CETTE SŒUR DE `namenAusDeklaration` EXISTE (15.10.2026). La maison
+ *  expose presque toujours ses portes DEUX FOIS : le corps, qui nomme le
+ *  contrat —
+ *      async psaBestellungLoeschen(id, { grund = "", akteur = null } = {})
+ *  — et l'enveloppe, qui ne fait que transmettre —
+ *      async psaBestellungLoeschen(id, opts) { return kv.psaBestellung…(id, opts); }
+ *  `namenAusDeklaration` ne retenait que la seconde : `parameterNamen` décline
+ *  sur la première, donc une seule des deux entrait, et c'était celle qui ne
+ *  dit RIEN. Le joueur cherchait alors un champ « opts » qu'aucun geste ne
+ *  porte, déclinait, et retombait en `objet`. D'où « Grund ist Pflicht » sur
+ *  un geste qui porte son motif.
+ *
+ *  LA RÈGLE N'EST PAS UNE DEVINETTE, ET C'EST POURQUOI JE LA POSE : les deux
+ *  déclarations ont la MÊME ARITÉ, et l'une NOMME les champs là où l'autre les
+ *  transmet en bloc. Celle qui nomme est le contrat ; l'autre est un relais.
+ *  Quand les arités DIFFÈRENT, on ne tranche pas et on rend null — la même
+ *  prudence que sa sœur, mot pour mot : deviner y serait pire que se replier. */
+export function formenAusDeklaration(datei, methode) {
+  if (!datei || !methode) return null;
+  if (!QUELLEN.has(datei)) {
+    try { QUELLEN.set(datei, readFileSync(new URL(`../../../../${datei}`, import.meta.url), "utf8")); }
+    catch { QUELLEN.set(datei, null); }
+  }
+  const txt = QUELLEN.get(datei);
+  if (!txt) return null;
+  const m = methode.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const stellen = new Set();
+  for (const re of DEKLARATION_FORMEN(m)) { let t; while ((t = re.exec(txt))) stellen.add(t.index + t[0].length - 1); }
+  const gefunden = [];
+  for (const i of stellen) {
+    const f = parameterFormen({ toString: () => txt.slice(i, i + 4000) });
+    if (f) gefunden.push(f);
+  }
+  if (!gefunden.length) return null;
+  const arite = new Set(gefunden.map((f) => f.length));
+  if (arite.size !== 1) return null;
+  // La plus PARLANTE : celle qui déstructure le plus de paramètres. À égalité,
+  // elles disent la même chose et la première fait l'affaire.
+  let beste = gefunden[0]; let score = -1;
+  for (const f of gefunden) {
+    const n = f.filter((x) => x.felder).length;
+    if (n > score) { score = n; beste = f; }
+  }
+  return beste;
+}
+
+/** Le banc ajoute ses propres clefs au geste pour se mesurer lui-même :
+ *  `basis` (la base REST d'un essai interdit) et `_zweitesOnglet`
+ *  (kontrollen.mjs:784). `_outils/fakten-manque.mjs:73` les déclare techniques
+ *  depuis longtemps ; l'appelant, lui, les passait à l'app, et une porte qui
+ *  étale son paramètre les enregistrait — 57 enregistrements du monde rejoué,
+ *  jusque dans le journal d'audit. On ne les retire QUE si la porte ne les
+ *  déclare pas : `readWeek(tag, { basis })` a le droit d'avoir un `basis`. */
+function ohneMessschluessel(eingabe, ctx) {
+  const e = eingabe || {};
+  const declares = new Set(namenAusDeklaration(ctx && ctx.tor && ctx.tor.datei,
+    ctx && ctx.tor && ctx.tor.methode) || []);
+  const weg = Object.keys(e).filter((k) => (k === "basis" || k.startsWith("_")) && !declares.has(k));
+  if (!weg.length) return e;
+  const sortie = { ...e };
+  for (const k of weg) delete sortie[k];
+  return sortie;
+}
+
+// ------------------------------------------------------------
+//  CORRECTIF ⑥ · 15.10.2026 — LA PORTE À UN SEUL PARAMÈTRE, ET LE GESTE QUI
+//  LE NOMME. (Trouvé en cherchant le bruit des avis sans destinataire.)
+//
+//  LE FAIT MESURÉ, dans mon propre monde rejoué : neuf avis de
+//  `state:notifv2` n'ont AUCUN destinataire, et leur contenu dit pourquoi —
+//  ils portent `{ "n": { an: "ma:m03", typ: "schicht_zuweisung", … } }`.
+//  `notificationsRepository.sende(n)` déclare UN paramètre, nommé `n` ; le
+//  geste écrit son eingabe `{ n: { … } }`, c'est-à-dire l'argument sous le
+//  nom du paramètre. Mon repli `objet` passait l'ENVELOPPE au lieu de son
+//  contenu : la porte rangeait le sac comme s'il était l'avis, et
+//  `pruefeEmpfaenger` criait « ohne Empfänger » sur un avis que PERSONNE ne
+//  recevrait. C'est l'objet fusionné du correctif ①, à l'arité 1 — que ①
+//  laissait passer, puisqu'il exige deux noms pour agir.
+//
+//  LA RÈGLE, ÉTROITE EXPRÈS : un seul paramètre DÉCLARÉ POSITIONNEL (une
+//  déstructuration rend `null` dans `parameterNamen` — le test de
+//  l'identifiant, ligne 893 — donc une porte `f({ datei })` n'entre jamais
+//  ici), et un eingabe dont la SEULE clef métier porte ce nom. Alors
+//  l'argument est la valeur, pas le sac.
+//
+//  ET L'ARGUMENT NE REÇOIT NI SESSION NI VÉHICULE : `mitSitzung` sert au SAC
+//  d'options, celui que le crochet de l'app garnit devant la saisie
+//  (kraftstoff/hooks.js:184). Poser `akteur` dans un avis parce qu'il passe
+//  par la même porte serait exactement la faute que ce correctif répare :
+//  une clef du banc écrite dans le monde.
+export function einzelArgument(fn, eingabe, ctx) {
+  if (!eingabe || typeof eingabe !== "object" || Array.isArray(eingabe)) return null;
+  const namen = (typeof fn === "function" ? parameterNamen(fn) : null)
+    || namenAusDeklaration(ctx && ctx.tor && ctx.tor.datei, ctx && ctx.tor && ctx.tor.methode);
+  if (!namen || namen.length !== 1) return null;
+  const keys = Object.keys(eingabe);
+  if (keys.length !== 1 || keys[0] !== namen[0]) return null;
+  return { name: namen[0], wert: eingabe[namen[0]] };
+}
+
+// ------------------------------------------------------------
+//  UN PARAMÈTRE DÉSTRUCTURÉ EST UN PARAMÈTRE, PAS UN MUR (15.10.2026)
+// ------------------------------------------------------------
+//  TROUVÉ EN CLASSANT LES BLOCKED, et c'est la cause la plus chère de la
+//  journée. 163 gestes finissent en FAIL sur « un champ obligatoire manque »
+//  — « Grund ist Pflicht » sur un geste QUI PORTE SON MOTIF.
+//
+//  LA CAUSE, lue à la source : `parameterNamen` rend `null` dès qu'UN SEUL
+//  paramètre n'est pas un nom simple. Or la maison écrit couramment
+//      async psaBestellungLoeschen(id, { grund = "", akteur = null } = {})
+//      async loeschen(id, akteur, { rolle = null, schreibRechte = null, grund = "" } = {})
+//      async ablehnungGrundKorrigieren(who, id, { neuerGrund, grund } = {})
+//  `argumenteNachSignatur` déclinait donc, et TOUT retombait en `objet` : la
+//  porte recevait l'eingabe ENTIÈRE comme PREMIER argument, lisait
+//  `grund = undefined`, prenait son défaut `""` et répondait « Grund ist
+//  Pflicht ». LE BANC ACCUSAIT L'APP DE RÉCLAMER UN MOTIF QUE LE GESTE AVAIT
+//  ÉCRIT. C'est la même faute d'enveloppe que j'ai fermée quatre fois
+//  aujourd'hui, et c'est la plus grosse des quatre.
+//
+//  CE QU'ON LIT MAINTENANT : la FORME de chaque paramètre. Un nom simple se
+//  remplit comme avant ; un paramètre déstructuré se REMBALLE à partir des
+//  champs que le geste porte et de ceux que la session donne — exactement ce
+//  que l'écran fait quand il appelle `fn(id, { grund, akteur })` avec les
+//  champs de son formulaire.
+//
+//  LES MÊMES DEUX PRUDENCES QU'AVANT, et une troisième :
+//    · tous les paramètres doivent être remplissables, sinon on garde le
+//      passage par objet ;
+//    · la session l'emporte sur l'eingabe pour ses sept champs ;
+//    · UN PARAMÈTRE DÉSTRUCTURÉ DONT LE GESTE NE PORTE AUCUN CHAMP ne se
+//      fabrique pas : c'est le signe qu'on a mal lu la porte, et on décline.
+//      Sans ce bord, une porte à un seul objet recevrait `{}` au lieu de son
+//      eingabe, et la panne se déplacerait au lieu de se réparer.
+export function parameterFormen(fn) {
+  const txt = String(fn);
+  const auf = txt.indexOf("(");
+  if (auf < 0) return null;
+  let tiefe = 0; let ende = -1;
+  for (let i = auf; i < txt.length; i++) {
+    const c = txt[i];
+    if (c === "(") tiefe++;
+    else if (c === ")") { tiefe--; if (!tiefe) { ende = i; break; } }
+  }
+  if (ende < 0) return null;
+  const inner = txt.slice(auf + 1, ende).trim();
+  if (!inner) return [];
+  const teile = []; let t = 0; let kopf = 0;
+  for (let i = 0; i <= inner.length; i++) {
+    const c = inner[i];
+    if (c === "{" || c === "[" || c === "(") t++;
+    else if (c === "}" || c === "]" || c === ")") t--;
+    if (i === inner.length || (c === "," && !t)) { teile.push(inner.slice(kopf, i)); kopf = i + 1; }
+  }
+  const formen = [];
+  for (const brut of teile) {
+    const roh = brut.trim();
+    if (roh.startsWith("...")) return null;            // un reste ne se remplit pas
+    if (roh.startsWith("[")) return null;              // un tableau déstructuré non plus
+    if (roh.startsWith("{")) {
+      const zu = roh.indexOf("}");
+      if (zu < 0) return null;
+      const felder = [];
+      let u = 0; let k = 0; const dedans = roh.slice(1, zu);
+      for (let i = 0; i <= dedans.length; i++) {
+        const c = dedans[i];
+        if (c === "{" || c === "[" || c === "(") u++;
+        else if (c === "}" || c === "]" || c === ")") u--;
+        if (i === dedans.length || (c === "," && !u)) { felder.push(dedans.slice(k, i)); k = i + 1; }
+      }
+      const namen = [];
+      for (const f of felder) {
+        const nom = f.split("=")[0].split(":")[0].trim();
+        if (!nom) continue;
+        if (!/^[A-Za-z_$][\w$]*$/.test(nom)) return null;
+        namen.push(nom);
+      }
+      if (!namen.length) return null;
+      formen.push({ felder: namen });
+      continue;
+    }
+    const nom = roh.split("=")[0].trim();
+    if (!/^[A-Za-z_$][\w$]*$/.test(nom)) return null;
+    formen.push({ name: nom });
+  }
+  return formen;
+}
+
 export function argumenteNachSignatur(fn, eingabe, ctx) {
-  const namen = parameterNamen(fn);
-  if (!namen || namen.length < 2) return null;
+  // La fonction d'exécution d'abord ; si c'est une enveloppe, la déclaration.
+  const namen = parameterNamen(fn)
+    || namenAusDeklaration(ctx && ctx.tor && ctx.tor.datei, ctx && ctx.tor && ctx.tor.methode);
+  // ① LES NOMS SIMPLES. S'ils se remplissent tous, c'est la réponse.
+  //    S'ILS NE SE REMPLISSENT PAS, ON NE REND PLUS `null` TOUT DE SUITE :
+  //    l'enveloppe exposée par la maison (`(id, opts)`) porte DEUX noms
+  //    simples et déclinait ici, avant que la lecture du contrat ait sa
+  //    chance. Mesuré : c'est ce `return null` qui envoyait les 163 gestes en
+  //    `objet`, pas l'absence de lecture des formes.
+  if (namen && namen.length >= 2) {
+    const args = [];
+    let ganz = true;
+    for (const n of namen) {
+      if (SITZUNGSFELD[n]) { args.push(SITZUNGSFELD[n](ctx)); continue; }
+      if (Object.prototype.hasOwnProperty.call(eingabe, n)) { args.push(uhrWert(n, gabaritAufloesen(eingabe[n], ctx))); continue; }
+      ganz = false; break;
+    }
+    if (ganz) return args;
+  }
+  // ② Les noms simples n'ont pas suffi : la signature porte peut-être un
+  //    paramètre DÉSTRUCTURÉ, qui se remballe (en-tête de `parameterFormen`).
+  const vonDatei = formenAusDeklaration(ctx && ctx.tor && ctx.tor.datei, ctx && ctx.tor && ctx.tor.methode);
+  const ausFn = typeof fn === "function" ? parameterFormen(fn) : null;
+  // Le FICHIER d'abord : c'est lui qui porte le contrat, la fonction qu'on
+  // tient n'est souvent que l'enveloppe qui le transmet.
+  const formen = (vonDatei && vonDatei.some((f) => f.felder)) ? vonDatei : ausFn;
+  if (!formen || formen.length < 2 || !formen.some((f) => f.felder)) return null;
   const args = [];
-  for (const n of namen) {
-    if (SITZUNGSFELD[n]) { args.push(SITZUNGSFELD[n](ctx)); continue; }
-    if (Object.prototype.hasOwnProperty.call(eingabe, n)) { args.push(gabaritAufloesen(eingabe[n], ctx)); continue; }
-    return null;
+  for (const form of formen) {
+    if (form.name) {
+      if (SITZUNGSFELD[form.name]) { args.push(SITZUNGSFELD[form.name](ctx)); continue; }
+      if (Object.prototype.hasOwnProperty.call(eingabe, form.name)) {
+        args.push(uhrWert(form.name, gabaritAufloesen(eingabe[form.name], ctx))); continue;
+      }
+      return null;
+    }
+    const obj = {}; let gefuellt = 0;
+    for (const f of form.felder) {
+      if (SITZUNGSFELD[f]) { obj[f] = SITZUNGSFELD[f](ctx); gefuellt++; continue; }
+      if (Object.prototype.hasOwnProperty.call(eingabe, f)) {
+        obj[f] = uhrWert(f, gabaritAufloesen(eingabe[f], ctx)); gefuellt++;
+      }
+    }
+    // Le bord : un objet dont le geste ne remplit RIEN n'est pas un objet que
+    // la porte attendait de nous. On décline et on laisse le passage par objet.
+    if (!gefuellt) return null;
+    args.push(obj);
   }
   return args;
+}
+
+// ------------------------------------------------------------
+//  UN INSTANT SE PORTE EN TEXTE ET S'APPELLE EN DATE (15.10.2026)
+// ------------------------------------------------------------
+//  Trois cellules de contrôle mouraient sur `jetzt.toISOString is not a
+//  function` — `rueckRepository.erinnern`, en mode `signature`, aux essais
+//  GOOD ACTOR, AUDIT et STALE VERSION/CAS du 29.11. Ce n'est PAS la faute du
+//  geste : un Drehbuch est du JSON, et le JSON ne porte pas de Date. Il écrit
+//  donc `"jetzt": "2026-11-29T09:00:00.000Z"`, ce qu'il peut écrire de plus
+//  juste. L'ÉCRAN, lui, passe `new Date()`. Le banc est le seul endroit où la
+//  conversion peut vivre, et il ne la faisait pas : il tendait la chaîne à une
+//  porte qui appelle `.toISOString()` dessus.
+//
+//  ÉTROIT PAR CONSTRUCTION, parce qu'une règle large casserait ailleurs : SEUL
+//  un paramètre qui s'appelle `jetzt` ou `now` est converti, et SEULEMENT si sa
+//  valeur est un horodatage ISO COMPLET (date + heure + fuseau). Un `datum:
+//  "2026-11-29"` reste une chaîne, car c'est une chaîne que les portes de date
+//  attendent — vérifié en jouant le lot et les jours.
+const UHRFELD = new Set(["jetzt", "now"]);
+const ISO_AUGENBLICK = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
+function uhrWert(name, wert) {
+  if (!UHRFELD.has(name) || typeof wert !== "string" || !ISO_AUGENBLICK.test(wert)) return wert;
+  const d = new Date(wert);
+  // Une date que le moteur refuse de lire n'est pas une date : on rend la
+  // chaîne, et la porte dira elle-même ce qu'elle en pense.
+  return Number.isNaN(d.getTime()) ? wert : d;
 }
 
 // ------------------------------------------------------------
@@ -1079,6 +1392,16 @@ async function bueroEintrag(eingabe, ctx) {
   const e = (await bueroRepository.liste()).find((x) => x.maId === ma.id && x.datum === datum
     && (!eingabe.von || x.von === eingabe.von));
   return e ? { e, ma, datum } : { monde: `aucune entrée Büro de ${ma.name} le ${datum}` };
+}
+
+/** Les deux portes d'avis : le geste porte son avis sous un nom précis, ou il
+ *  ne porte pas d'avis du tout — et alors on le DIT au lieu de ranger son
+ *  formulaire dans la boîte aux lettres. */
+function avisTor(eingabe, feld, estAvis) {
+  const v = eingabe && eingabe[feld];
+  if (estAvis(v)) return { args: [v], objekt: { [feld]: Array.isArray(v) ? v.length : (v.id || null) } };
+  const champs = Object.keys(eingabe || {}).filter((k) => k !== "basis" && k !== "_zweitesOnglet");
+  return { unspielbar: `le geste nomme une porte d'avis mais ne porte pas d'avis sous « ${feld} » : il porte ${champs.length ? champs.map((c) => `« ${c} »`).join(", ") : "aucun champ"}. Le banc ne fabrique pas une cloche à partir du formulaire d'une autre porte.` };
 }
 
 export const AUFRUFER = {
@@ -2125,6 +2448,164 @@ export const AUFRUFER = {
       objekt: { id: a.id },
     };
   },
+
+  // ------------------------------------------------------------
+  //  `dokumentAblaufMelden` : `mitarbeiter` N'EST PAS « QUI », C'EST
+  //  L'EFFECTIF. (15.10.2026, chantier ③)
+  // ------------------------------------------------------------
+  //  QUATRE GESTES MORTS, tous sur la même levée — `(mitarbeiter || []).map
+  //  is not a function` — et l'un d'eux compté FAIL contre l'app alors que la
+  //  faute est ici. Les quatre : les contrôles des 26.11, 30.11 et 04.12, et
+  //  le geste v3 du 01.12 (« le document de M06 expire le 02.12 »).
+  //
+  //  CE QUE J'AURAIS CRU, ET QUI EST FAUX. Le geste écrit `mitarbeiter:
+  //  "M06"` ; la réparation évidente est d'envelopper la chaîne dans une
+  //  liste. JOUÉ AVEC LE MONDE DU 30.11 CHARGÉ, le monde remis avant CHAQUE
+  //  essai (la remise est fidèle : deux poses sans porte entre elles rendent
+  //  la même empreinte) :
+  //
+  //      ["M06"]  (aucun homme du monde)   geprueft=9 gesendet=9 anMitarbeiter=0
+  //      ["m06"]  (l'id que le monde porte) geprueft=9 gesendet=9 anMitarbeiter=0
+  //      ["pas-un-homme-du-monde"]          geprueft=9 gesendet=9 anMitarbeiter=0
+  //      rien du tout (le défaut [])        geprueft=9 gesendet=9 anMitarbeiter=0
+  //      [l'OBJET m06 du monde]             geprueft=9 gesendet=9 anMitarbeiter=1
+  //      les quinze OBJETS (m01..m15)       geprueft=9 gesendet=9 anMitarbeiter=2
+  //      les 120 OBJETS du monde            geprueft=9 gesendet=9 anMitarbeiter=9
+  //
+  //  Envelopper la chaîne aurait donné un VERT QUI NE PROUVE RIEN : l'id juste
+  //  et l'id faux et le vide font le même travail. `mitarbeiter` n'est pas un
+  //  filtre — les neuf documents sont contrôlés et les neuf cloches sonnent
+  //  quoi qu'on passe. La seule chose qu'il déplace est la cloche PERSONNELLE.
+  //
+  //  LA CAUSE, LUE À LA SOURCE : `laeuftAbListe` (verwaltung/logic.js:545) en
+  //  fait `new Map((mitarbeiter || []).map((m) => [m.id, m]))`. La porte veut
+  //  des FICHES, pas des identifiants : d'une chaîne elle lit `.id ===
+  //  undefined`, et la liste entière se replie sur rien — exactement comme []. 
+  //
+  //  DONC LE BANC PASSE L'EFFECTIF, ET IL NE L'INVENTE PAS. C'est ce que la
+  //  maison passe elle-même, aux deux seuls endroits qui appellent cette
+  //  porte : `VerwaltungBereich.jsx:2852` donne `ma`, l'effectif du composant,
+  //  et `App.jsx:3736` donne `stammdaten.mitarbeiter`. Personne ne SAISIT ce
+  //  champ : il est du contexte, comme l'acteur et son rôle, et il se lit par
+  //  le lecteur de la maison (« stammdatenLesen »), pas par une liste recopiée.
+  //
+  //  CE QUE LE BANC NE DÉCIDE PAS, ET QUI SE DIT AU LIEU DE SE TAIRE. Les
+  //  trois contrôles écrivent « {les quinze Mitarbeiter des Stammdaten, m01 à
+  //  m15} » : de la PROSE là où une valeur va, et le monde en porte 120 (les
+  //  15 du VT2609 et 105 fiches de garniture, présentes dès la veille du
+  //  premier jour — la graine de démo, pas ma saleté). Lire cette prose comme
+  //  « les quinze » serait le banc décidant ce que le geste a voulu dire :
+  //  même refus qu'aux lectures écartées, et ici il change le compte (2
+  //  cloches au lieu de 9). Le banc passe donc l'effectif TEL QUE L'ÉCRAN LE
+  //  PASSE, et `aufgeloest` écrit ce qu'il a passé et ce qu'il a laissé
+  //  tomber — pour que le relecteur voie les deux.
+  //
+  //  ET UN GESTE QUI S'EST EXPRIMÉ GARDE SA VOIX : s'il porte déjà des fiches
+  //  (des objets à `.id`), elles passent verbatim. Même règle que
+  //  `checkinBuchen` plus haut.
+  // ------------------------------------------------------------
+  //  LES PORTES D'AVIS : L'ENVELOPPE N'EST PAS LA CLOCHE (15.10.2026)
+  // ------------------------------------------------------------
+  //  Demandé par la coordination sur la mesure de D1 (`l4c-d1`, `2965e9032`),
+  //  qui propose UNE LIGNE : `"notificationsRepository.sende": (e) => [e.n]`.
+  //  MESURÉ AVANT DE LA POSER, sur cette tête, geste par geste du 26.11 :
+  //
+  //    sende     {n} · {n,basis} · {n,_zweitesOnglet}  modus=einzig
+  //              arg[0] = { id, an, typ, prioritaet, titel, text, ziel }
+  //    sendeAlle {liste} · {liste,basis} · {liste,_…}  modus=einzig
+  //              arg[0] = le tableau d'avis
+  //    sende     {mitarbeiter, now}                    modus=objet
+  //              arg[0] = { mitarbeiter, now, akteur, drole, rolle, schreibRechte }
+  //
+  //  DONC L'ENVELOPPE N'ATTEINT PLUS `sende` DEPUIS LE CORRECTIF ⑥ : les six
+  //  gestes bien formés reçoivent l'avis NU, avec son `an`. La ligne proposée
+  //  serait sans effet sur eux — et NUISIBLE sur le septième, dont l'eingabe ne
+  //  porte aucun `n` : `[e.n]` lui passerait `undefined`, c'est-à-dire la perte
+  //  de l'information de ce que le geste avait envoyé. La mesure de D1 a dû
+  //  être prise sur une tête sans ⑥ ; sa CAUSE était juste, son remède est en
+  //  retard d'un correctif.
+  //
+  //  CE QUE CET ADAPTATEUR AJOUTE, ET QUI N'EST PAS UN DOUBLON DE ⑥ : ⑥ est une
+  //  règle GÉNÉRALE qui tombe juste ici par chance de forme ; elle ne dit rien
+  //  quand la forme manque. Les gestes qui NOMMENT une porte d'avis en portant
+  //  l'eingabe d'une AUTRE porte tombaient en `objet`, et l'app rangeait
+  //  l'enveloppe sous un identifiant fabriqué (`nx-<temps>-<hasard>`) — un
+  //  geste compté « ok » alors que RIEN de ce qu'il prétendait mesurer n'avait
+  //  été mesuré. Ils reçoivent désormais un INJOUABLE NOMMÉ : le banc ne
+  //  fabrique pas une cloche à partir du formulaire d'une autre porte, et il
+  //  dit lequel, pour que l'auteur du geste le corrige au lieu de le découvrir.
+  //
+  //  Quatre des cinq sont des contrôles `ohne-s3` : c'est une règle du
+  //  générateur, pas cinq accidents, et c'est là que le correctif de fond va.
+  // ------------------------------------------------------------
+  //  DEUX PORTES QUI MOURAIENT D'UN ROUGE D'OUTIL (15.10.2026)
+  // ------------------------------------------------------------
+  //  Relevées en classant les BLOCKED : sur 1 963 cellules « le geste a été
+  //  refusé », 1 949 portaient un motif de la maison et QUATORZE une erreur JS.
+  //  Un refus causé par mon outil n'est pas un refus de l'app, et le compter
+  //  juste aurait blanchi une faute d'instrument. En voici deux familles ; je
+  //  ne leur invente PAS leur donnée, je nomme ce qui manque.
+  //
+  //  ① `verwaisteBaustellendatenBereinigen(weeks = [], { wer, drole })` — quatre
+  //  cellules sur `(weeks || []).flatMap is not a function`. Le geste écrit :
+  //      "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par
+  //                l'écran au moment du clic (DiagnoseView.jsx:902), pas
+  //                nécessairement toute l'histoire du plan"
+  //  DE LA PROSE LÀ OÙ UN TABLEAU VA — et une prose qui dit elle-même qu'elle
+  //  n'est PAS toute l'histoire du plan. Lire le plan du monde à sa place
+  //  serait choisir un ensemble que le geste a explicitement refusé de nommer,
+  //  et ce geste EFFACE les données de chantiers orphelins : se tromper
+  //  d'ensemble ici n'est pas une imprécision. Le banc le dit et ne joue pas.
+  //
+  //  ② `stammdatenSchreiben(sd, { schreiben, drole })` — deux cellules sur
+  //  « Cannot destructure property 'schreiben' of 'undefined' ». Le geste porte
+  //  `{ mitarbeiter: "M13 Piotr Zieliński", feld: "Telefon", neu: "…" }` : la
+  //  DESCRIPTION D'UNE SAISIE À L'ÉCRAN, pas les deux arguments de la porte.
+  //  Bâtir `sd` reviendrait à relire tout le blob Stammdaten, y appliquer le
+  //  champ et le réécrire — c'est-à-dire REFAIRE L'ÉCRAN dans le banc. Ce
+  //  geste appartient à une recette d'écran, pas à un appel de porte, et le
+  //  motif le dit pour que son auteur le range là.
+  "baustelleCascade.verwaisteBaustellendatenBereinigen": async (eingabe, ctx) => {
+    const w = eingabe.weeks;
+    if (Array.isArray(w)) return { args: [w, { wer: ctx.akteur.name, drole: ctx.akteur.drole }], objekt: { wochen: w.length } };
+    return { unspielbar: `le geste décrit les semaines au lieu de les porter (« weeks » vaut ${typeof w === "string" ? `« ${String(w).slice(0, 60)}… »` : JSON.stringify(w)}), et ce geste EFFACE des données : le banc ne choisit pas à sa place l'ensemble des semaines à balayer.` };
+  },
+  "lohnsaetze.stammdatenSchreiben": async (eingabe) => {
+    const sd = eingabe.sd;
+    if (sd && typeof sd === "object") return { args: [sd, { schreiben: true, drole: eingabe.drole || null }], objekt: { felder: Object.keys(sd).length } };
+    const champs = Object.keys(eingabe || {}).filter((k) => k !== "basis" && k !== "_zweitesOnglet");
+    return { unspielbar: `le geste décrit une saisie à l'écran (${champs.map((c) => `« ${c} »`).join(", ") || "aucun champ"}) au lieu de porter le bloc « sd » que la porte écrit : bâtir ce bloc reviendrait à refaire l'écran dans le banc. Ce geste demande une recette d'écran, pas un appel de porte.` };
+  },
+
+  "notificationsRepository.sende": async (eingabe) => avisTor(eingabe, "n", (v) => v && typeof v === "object" && !Array.isArray(v)),
+  "notificationsRepository.sendeAlle": async (eingabe) => avisTor(eingabe, "liste", Array.isArray),
+
+  "verwaltungRepository.dokumentAblaufMelden": async (eingabe, ctx) => {
+    const jetzt = eingabe.now || eingabe.jetzt || (ctx.geste && ctx.geste.uhr) || null;
+    const now = jetzt ? new Date(jetzt) : new Date();
+    const eigen = Array.isArray(eingabe.mitarbeiter)
+      && eingabe.mitarbeiter.every((m) => m && typeof m === "object" && m.id);
+    if (eigen) {
+      return { args: [{ mitarbeiter: eingabe.mitarbeiter, now }],
+        objekt: { effektiv: eingabe.mitarbeiter.length },
+        aufgeloest: `le geste porte ses ${eingabe.mitarbeiter.length} fiche(s), le banc les passe telles quelles` };
+    }
+    const sd = await stammdatenLesen();
+    const effektiv = (sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : []).filter((m) => m && m.id);
+    // Un monde SANS effectif ne se corrige pas en silence : la porte rendrait
+    // « zéro cloche personnelle » et ce zéro ressemblerait à un fait de l'app.
+    if (!effektiv.length)
+      return { monde: "le monde ne porte aucun Mitarbeiter dans `app:stammdaten` : la porte n'a pas d'effectif à qui rattacher un document" };
+    const tombe = eingabe.mitarbeiter === undefined ? null
+      : typeof eingabe.mitarbeiter === "string" ? eingabe.mitarbeiter
+        : JSON.stringify(eingabe.mitarbeiter).slice(0, 80);
+    return {
+      args: [{ mitarbeiter: effektiv, now }],
+      objekt: { effektiv: effektiv.length },
+      aufgeloest: `effectif du monde lu par « stammdatenLesen » (${effektiv.length} fiches), comme l'écran le passe`
+        + (tombe === null ? "" : ` ; le geste écrivait « ${tombe} » dans ce champ — ce n'est pas un argument de cette porte, et le banc ne le lit pas`),
+    };
+  },
 };
 
 /**
@@ -2210,26 +2691,126 @@ function hinweise(phrase) {
   const h = {};
   const m = phrase.match(/\bM(\d\d)\b/i); if (m) h.maId = `m${m[1]}`;
   const b = phrase.match(/\bB(\d\d)\b/); if (b) h.baustelle = `B${b[1]}`;
+  // La maison, par la clef du cahier ou par son nom. JAMAIS par un identifiant
+  // du monde : ils sont tirés au hasard à chaque construction du J0 (`rid()`),
+  // mesuré — fe0e68f3… puis 40907e1b… en une heure.
+  const uk = phrase.match(/vt2609-uk-\d+/i); if (uk) h.hausClef = uk[0].toLowerCase();
+  const un = phrase.match(/VT2609-U\d+(?:\s+[A-ZÄÖÜ][\wäöüß.-]*)*/); if (un) h.hausName = un[0].trim();
   const g = phrase.match(/(\d[\d.,]*)\s*€/); if (g) h.betrag = Number(g[1].replace(/\./g, "").replace(",", "."));
   const n = phrase.match(/[«"]([^»"]{3,40})[»"]/); if (n) h.name = n[1];
   return h;
 }
 
+/** De « belegungId » aux noms de collection que l'enregistrement hôte pourrait
+ *  porter. Le champ `id` ne nomme rien : c'est la liste de la porte elle-même. */
+function sammlungsNamen(feld) {
+  const stem = String(feld || "").replace(/Id$/, "");
+  if (!stem || stem === "id") return [];
+  return [`${stem}en`, `${stem}e`, `${stem}s`, stem];
+}
+
+/** LA LISTE QUE LA PORTE TIENT NE RÉPOND PAS TOUJOURS AU CHAMP QU'ON RÉSOUT,
+ *  et c'est la vraie cause des « nicht gefunden » : pour
+ *  `unterkunftRepository.nachfassBestaetigen`, la seule méthode de lecture est
+ *  `liste()`, qui rend les MAISONS — le champ `belegungId` recevait donc
+ *  l'identifiant d'une MAISON, et le refus était fabriqué par le banc. On prend
+ *  donc À PLAT la collection que le champ NOMME, chaque enregistrement gardant
+ *  son HÔTE pour qu'un indice de maison puisse filtrer. Rend null quand le
+ *  champ ne nomme aucune collection portée : on garde alors la liste de la
+ *  porte, c'est-à-dire le comportement d'avant. */
+function sammlungAus(liste, feld) {
+  for (const nom of sammlungsNamen(feld)) {
+    const paires = [];
+    for (const wirt of liste || []) {
+      const t = wirt && wirt[nom];
+      if (Array.isArray(t)) for (const satz of t) if (satz && typeof satz === "object") paires.push({ satz, wirt });
+    }
+    if (paires.length) return { paires, nom };
+  }
+  return null;
+}
+
 /** L'enregistrement que la phrase désigne : le dernier qui tient ses indices. */
-function satzWaehlen(liste, phrase) {
+// ------------------------------------------------------------
+//  UN INDICE NE FILTRE QUE CE QUI PEUT LUI RÉPONDRE (14.10.2026, après la
+//  réparation des quatre octets)
+// ------------------------------------------------------------
+//  `hinweise` extrait quatre indices et `passt` n'en lisait que deux : le
+//  chantier et le nom étaient calculés puis jetés. Mesuré sur les gestes
+//  joués, après la réparation des octets : 45 valeurs filtraient déjà,
+//  **197 gagnent un filtre qui AGIT** (la phrase nomme un homme, et `passt`
+//  lit `maId`), **155 recouvrent un indice INERTE** (la phrase ne nomme qu'un
+//  chantier : elles prennent toujours le dernier enregistrement, en ayant
+//  désormais l'air filtrées), et **507 ne portent aucun indice**.
+//
+//  LA RÈGLE QUI TIENT TOUT LE RESTE : un indice ne filtre que les
+//  enregistrements qui PEUVENT lui répondre. Un enregistrement sans aucun
+//  champ de chantier n'est pas écarté par un indice de chantier. Sans cette
+//  règle, faire servir les deux indices rejetterait en masse des
+//  enregistrements qui ne savent pas répondre — et l'auteur avait peut-être
+//  laissé ces deux indices de côté pour cette raison même.
+//
+//  CE QUE CE CORRECTIF FERA MONTER, et il faut le lire dans ce sens : des
+//  « dernier de la liste au hasard » deviennent des NICHT_SPIELBAR honnêtes,
+//  parce que `satzWaehlen` rend `null` quand des indices existent sans
+//  candidat. Les injouables montent, et c'est un PROGRÈS : un geste qui jouait
+//  sur le mauvais enregistrement pouvait rendre un VERT.
+//
+//  CE QUE JE NE CONSTRUIS PAS, et je le nomme : « une Belegung » et « une
+//  AUTRE Belegung » (deux gestes voisins du 27.11) restent indiscernables —
+//  les distinguer demanderait de se souvenir du choix précédent. Ces deux-là
+//  sont NON MESURÉS, ni verts ni rouges.
+function satzWaehlen(liste, phrase, feld = "id") {
   const h = hinweise(phrase);
-  const passt = (x) => {
+  const sous = sammlungAus(liste, feld);
+  const paires = sous ? sous.paires : (liste || []).map((satz) => ({ satz, wirt: null }));
+  const vide = (v) => v === undefined || v === null || v === "";
+  const repond = (champs) => champs.some((v) => !vide(v));
+  const passt = ({ satz: x, wirt }) => {
     if (!x || typeof x !== "object") return false;
-    if (h.maId && ![x.mitarbeiterId, x.maId, x.person, x.personId].some((v) => String(v || "").toLowerCase() === h.maId)) return false;
+    if (h.maId) {
+      const champs = [x.mitarbeiterId, x.maId, x.person, x.personId];
+      if (repond(champs) && !champs.some((v) => String(v || "").toLowerCase() === h.maId)) return false;
+    }
     if (h.betrag != null) {
-      const b = [x.betrag, x.belegBetrag, x.summe].find((v) => typeof v === "number");
-      if (b == null || Math.round(b * 100) !== Math.round(h.betrag * 100)) return false;
+      const champs = [x.betrag, x.belegBetrag, x.summe];
+      const b = champs.find((v) => typeof v === "number");
+      if (b != null && Math.round(b * 100) !== Math.round(h.betrag * 100)) return false;
+      if (b == null && repond(champs)) return false;
+    }
+    // Le chantier, par le CODE que les deux côtés ont en commun :
+    // `memeBaustelle` sait qu'un chantier de la semaine 3 ne se résout pas en
+    // nom complet, et comparer deux noms résolus manquait toute sa semaine.
+    if (h.baustelle) {
+      const champs = [x.baustelle, x.baustelleName, x.chantier, wirt && wirt.baustelle];
+      if (repond(champs) && !champs.some((v) => !vide(v) && memeBaustelle(v, h.baustelle))) return false;
+    }
+    // Le nom entre guillemets : égal, ou l'un contient l'autre.
+    if (h.name) {
+      const champs = [x.name, x.bezeichnung, x.titel];
+      const cherche = h.name.trim().toLowerCase();
+      const dit = (v) => { const t = String(v).trim().toLowerCase(); return t === cherche || t.includes(cherche) || cherche.includes(t); };
+      if (repond(champs) && !champs.some((v) => !vide(v) && dit(v))) return false;
+    }
+    // La maison : sur l'enregistrement, ou sur son hôte. La clef du cahier
+    // passe par la DÉCLARATION du monde, jamais par un identifiant.
+    if (h.hausClef || h.hausName) {
+      const attendu = (h.hausClef && SCHLUESSEL_HAUS.get(h.hausClef)) || h.hausName || null;
+      const champs = [wirt && wirt.name, x.unterkunft, x.haus];
+      if (attendu && repond(champs)) {
+        const a = attendu.toLowerCase();
+        const dit = (v) => { const t = String(v).trim().toLowerCase(); return a === t || a.includes(t) || t.includes(a); };
+        if (!champs.some((v) => !vide(v) && dit(v))) return false;
+      }
     }
     return true;
   };
-  const candidats = liste.filter(passt);
-  const pool = candidats.length ? candidats : (Object.keys(h).length ? [] : liste);
-  return pool.length ? pool[pool.length - 1] : null;
+  const candidats = paires.filter(passt);
+  const pool = candidats.length ? candidats : (Object.keys(h).length ? [] : paires);
+  if (!pool.length) return null;
+  const choisi = pool[pool.length - 1];
+  if (!sous) return choisi.satz;
+  return { ...choisi.satz, _sammlung: sous.nom, _hote: (choisi.wirt && choisi.wirt.name) || null };
 }
 
 /** Remplace chaque entrée qui DÉCRIT un identifiant par l'identifiant réel.
@@ -2244,11 +2825,16 @@ export async function beschreibungenAufloesen(eingabe, ctx) {
     const phrase = beschreibungVon(v);
     if (!phrase || !istIdFeld(k)) continue;
     if (!gelesen) { liste = await listeDerTor(ctx && ctx.tor); gelesen = true; }
-    const satz = liste && liste.length ? satzWaehlen(liste, phrase) : null;
+    const satz = liste && liste.length ? satzWaehlen(liste, phrase, k) : null;
     const id = satz && (satz.id ?? satz.key ?? satz.sid);
     if (id == null) { offen.push({ feld: k, phrase }); continue; }
     sortie[k] = id;
-    aufgeloest.push({ feld: k, phrase, gewaehlt: id, ausListe: liste.length });
+    // La trace dit DANS QUOI le banc a choisi : la liste de la porte, ou la
+    // collection que le champ nomme, et chez quel hôte. Sans elle, un
+    // relecteur ne peut pas savoir si le bon objet a été pris.
+    aufgeloest.push({ feld: k, phrase, gewaehlt: id, ausListe: liste.length,
+      ...(satz._sammlung ? { ausSammlung: satz._sammlung } : {}),
+      ...(satz._hote ? { beiHote: satz._hote } : {}) });
   }
   return { eingabe: sortie, aufgeloest, offen };
 }
@@ -2319,5 +2905,9 @@ export async function argumenteBauen(torName, eingabe, ctx) {
   const roh = ctx.tor && ctx.tor.objekt ? ctx.tor.objekt[ctx.tor.methode] : null;
   const nachSig = typeof roh === "function" ? argumenteNachSignatur(roh, e, ctx) : null;
   if (nachSig) return { args: nachSig, modus: "signature", aufgeloest: aufl.aufgeloest };
-  return { args: [await mitFahrzeug(mitSitzung(gabaritAufloesen(e, ctx), ctx))], modus: "objet", aufgeloest: aufl.aufgeloest };
+  const sauber = ohneMessschluessel(e, ctx);
+  // CORRECTIF ⑥ : un seul paramètre déclaré, et le geste le nomme.
+  const einzig = einzelArgument(roh, sauber, ctx);
+  if (einzig) return { args: [gabaritAufloesen(einzig.wert, ctx)], modus: "einzig", aufgeloest: aufl.aufgeloest };
+  return { args: [await mitFahrzeug(mitSitzung(gabaritAufloesen(sauber, ctx), ctx))], modus: "objet", aufgeloest: aufl.aufgeloest };
 }

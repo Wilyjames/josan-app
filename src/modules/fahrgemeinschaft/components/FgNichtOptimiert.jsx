@@ -27,8 +27,16 @@ export default function FgNichtOptimiert({ zusammen = [], leer = [], doppel = []
 
   const nichts = !zusammen.length && !leer.length && !doppel.length && !erkannt.length && !konflikte.length;
 
+  /* 14.10.2026, ANC3 — `fg-nicht-optimiert` (5 citations) nomme « la ligne d'un
+     doublon / voiture vide / conflit Kraftstoff » : TROIS des quatre listes de
+     cet écran, et une quatrième (« zusammenlegen? ») de même forme. Chaque liste
+     a son propre `.map()` : porter le nom sur la ligne l'écrirait quatre fois
+     dans le source, et une ancre nomme UN élément (banc n°467 ④). C'est donc la
+     section qui le porte — les quatre sortes de ligne se visent en descendant
+     (`[data-anker="fg-nicht-optimiert"] .drow`), et leur jeton d'état dit
+     laquelle. Ce fichier ne portait aucune ancre. */
   return (
-    <section className="sec">
+    <section className="sec" data-anker="fg-nicht-optimiert">
       <div className="sec-h"><span className="sec-n">🧐</span>
         <span className="sec-t">{tt("NICHT OPTIMIERTE FAHRTEN")} ({zusammen.length + leer.length + doppel.length + konflikte.length})</span></div>
       <div className="sec-b">

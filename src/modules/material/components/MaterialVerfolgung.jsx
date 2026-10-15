@@ -764,7 +764,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   return (
     <div className="ln-mgmt mat-verf">
       <div className="plan-toolbar no-print" style={{ flexWrap: "wrap", gap: 8 }}>
-        <button className="btn-prim" onClick={() => setScan(true)}>📷 {tt("Scannen")}</button>
+        <button className="btn-prim" data-anker="material-qr-scannen" onClick={() => setScan(true)}>📷 {tt("Scannen")}</button>
         <div className="seg2 wrap">{TABS.map(([k, l]) => (
           <button key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{l}</button>))}</div>
       </div>
@@ -930,7 +930,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                   {/* S38 (11.09.2026) — SOURCE UNIQUE : la phrase est celle du
                       `hint` rouge affiché juste au-dessus du bouton. */}
                   {sammelPositionen.length > 0 && (
-                    <button className="btn-prim fp-einst-btn"
+                    <button className="btn-prim fp-einst-btn" data-anker="material-sammel-rueckgabe"
                       title={transferUnvollstaendig.length > 0 ? tt("Für einen Transfer fehlen Ziel-Baustelle und Empfänger — das Material geht nicht zurück, es geht weiter.") : ""}
                       disabled={sammelBusy || transferUnvollstaendig.length > 0} onClick={sammelBuchen}>
                       {sammelErgebnis.allesZurueck ? tt("Alles zurückbuchen")
@@ -1013,7 +1013,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               option naturelle d'un matériel dehors, après « le faire
                               revenir » et « annuler la sortie ». Il n'existait que dans
                               l'écran de rapport, sous un « ⇄ » sans texte. */}
-                          <button className="btn-ghost sm"
+                          <button className="btn-ghost sm" data-anker="material-transferieren"
                             title={tt("Auf eine andere Baustelle transferieren")}
                             onClick={() => setTransfer({ artikelId: o.artikelId, artikel: o.name,
                               von: o.baustelle, max: o.menge, menge: o.menge, nach: "", grund: "",
@@ -1085,7 +1085,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                     {/* S38 (11.09.2026) — Freigeben et Ablehnen sont des DÉCISIONS.
                         SOURCE UNIQUE : la phrase est celle du `hint` déjà
                         affiché au-dessus tant que la photo n'est pas là. */}
-                    <button className="btn-mini green" disabled={busyId === r.id || !gepruefteUploads.has(r.id)}
+                    <button className="btn-mini green" data-anker="material-rueckgabe-freigeben" disabled={busyId === r.id || !gepruefteUploads.has(r.id)}
                       title={gepruefteUploads.has(r.id) ? "" : tt("Foto wird geladen — Entscheidung erst nach Sichtprüfung möglich.")}
                       onClick={() => pruefen(r, "akzeptiert")}>✓ {tt("Freigeben")}</button>
                     <button className="btn-mini red" disabled={busyId === r.id || !gepruefteUploads.has(r.id)}
@@ -1098,10 +1098,10 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                           manquait ; la largeur (`flex:1 1 220px`) est juste et
                           ne bouge pas. */}
                       <label className="lbl" style={{ flex: "1 1 220px" }}>{tt("Warum wird die Rückgabe abgelehnt?")}
-                        <input className="inp" value={ablGrund}
+                        <input className="inp" data-anker="material-rueckgabe-ablehnen-grund" value={ablGrund}
                           onChange={(e) => setAblGrund(e.target.value)}
                           placeholder={tt("Warum wird die Rückgabe abgelehnt?")} /></label>
-                      <button className="btn-mini red" disabled={busyId === r.id || !clean(ablGrund)}
+                      <button className="btn-mini red" data-anker="material-rueckgabe-ablehnen" disabled={busyId === r.id || !clean(ablGrund)}
                         onClick={() => pruefen(r, "abgelehnt", ablGrund)}>{tt("Ablehnung senden")}</button>
                       <button className="btn-ghost sm" disabled={busyId === r.id}
                         onClick={() => { setAblOffen(null); setAblGrund(""); }}>{tt("Abbrechen")}</button>
@@ -1199,7 +1199,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
               📅 {tt("Nur geplante Ausgaben")} ({geplanteAnzahl})</button>}</div>
           <div className="sec-b">
             {admin && <div className="mat-admin-danger no-print" style={{marginBottom:10}}><div className="mat-audit-row"><b>🔐 {tt("Administrator-Werkzeuge")}</b><span className="grow"/>
-              <button className="btn-mini red" onClick={journalLeeren}>{tt("Material-Dashboard zurücksetzen")}</button></div>
+              <button className="btn-mini red" data-anker="chefin-material-admin" onClick={journalLeeren}>{tt("Material-Dashboard zurücksetzen")}</button></div>
               <div className="fns">{tt("Jede Löschung wird mit Name, Zeitpunkt, Grund und den gelöschten Daten im Audit dokumentiert.")}</div></div>}
             {!journal.length
               ? <div className="empty"><span className="empty-ic">🕓</span>{tt("Noch keine Bewegungen erfasst.")}</div>
@@ -1207,7 +1207,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                   <thead><tr><th>{tt("Wann")}</th><th>{tt("Aktion")}</th><th>{tt("Material")}</th>
                     <th className="r">{tt("Menge")}</th><th>{tt("Baustelle")}</th><th>{tt("Empfänger")}</th><th>{tt("Zustand / Dokumentation")}</th><th/></tr></thead>
                   <tbody>{journal.map((b) => (
-                    <tr key={b.id} className={[b.storniert ? "storniert" : "", b.fehlgeschlagen ? "fehlgeschlagen" : ""].filter(Boolean).join(" ") || undefined} data-material-key={b.id}>
+                    <tr key={b.id} className={[b.storniert ? "storniert" : "", b.fehlgeschlagen ? "fehlgeschlagen" : ""].filter(Boolean).join(" ") || undefined} data-material-key={b.id} data-anker={b.austrittOffen ? "material-mitarbeiter-entfernt" : undefined}>
                       <td className="fns" data-l={tt("Wann")} style={{ whiteSpace: "nowrap" }}>{zeitLang(b.ts)}</td>
                       {/* 04.09.2026, constructeur B — les deux types NOMMÉS de
                           la perte portent leur nom dans la colonne Aktion :
@@ -1498,9 +1498,9 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             onClick={()=>annahmeKorrigieren(b, "teilweise")} data-anker="material.material.annahme-korrigieren" data-wert="teilweise">✎ {tt("Teilannahme")}</button>
                         </>}
                         {darfIchSchreiben && b.typ === "ausgabe" && !b.storniert && !b.fehlgeschlagen && <>
-                          <button className="linkbtn no-print" title={tt("Das Material ist verschwunden — Bestand abschreiben, der Mitarbeiter ist entlastet")}
+                          <button className="linkbtn no-print" data-anker="material-verlust-melden" title={tt("Das Material ist verschwunden — Bestand abschreiben, der Mitarbeiter ist entlastet")}
                             onClick={()=>verlustMelden(b, "verlust")}>✖ {tt("Verlust")}</button>
-                          <button className="linkbtn no-print" title={tt("Das Material ist auf der Baustelle zerstört worden — Bestand abschreiben")}
+                          <button className="linkbtn no-print" data-anker="material-schaden-melden" title={tt("Das Material ist auf der Baustelle zerstört worden — Bestand abschreiben")}
                             onClick={()=>verlustMelden(b, "schaden")}>💥 {tt("Schaden")}</button>
                         </>}
                         {(admin || darfStorno) && <>{" "}<button className="linkbtn del" onClick={()=>journalLoeschen(b)} data-anker="material.material.bewegung-loeschen">🗑</button></>}
@@ -1535,7 +1535,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
               différents sous un seul gris : un lager vide, et une sélection
               pas encore faite. Chacun a maintenant sa phrase ; le troisième
               cas (« rien à imprimer ») garde celle de la pastille du n°289. */}
-          <button className="btn-ghost sm" onClick={() => etikettenDrucken()} disabled={druckGesperrt || !druckEtiketten}
+          <button className="btn-ghost sm" data-anker="material-etiketten-qr-einzel" onClick={() => etikettenDrucken()} disabled={druckGesperrt || !druckEtiketten}
             title={!inventar.length ? tt("Kein Artikel im Lager — nichts zu drucken")
               : (druckArt !== "alle" && !druckWert ? tt("Zuerst eine Auswahl treffen")
                 : (!druckEtiketten ? tt("Keine Etiketten für diese Auswahl — nichts zu drucken") : ""))}>
@@ -1573,7 +1573,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         <div className="fns">{tt("Gruppe")}: <b>{a.gruppe || tt("Sonstiges")}</b></div>
                         <div className="fns"><b>{st.imLager}</b> {tt("im Lager")}{st.draussen ? ` · ${st.draussen} ${tt("draußen")}` : ""}</div>
                         {!!mat.qrEinzelKategorien?.[a.kategorie]&&<div className="kf-chip orange">{tt("Einzel-QR aktiv")} · {etikettenAnzahl(a,mat.qrEinzelKategorien)} {tt("Etiketten")}</div>}
-                        <button className="btn-ghost sm" style={{ marginTop: 4 }} onClick={() => {setAktivEinheit(null);setVorschlagAktion(null);setAktiv(a);}}>{tt("Ausgeben / Zurücknehmen")}</button>
+                        <button className="btn-ghost sm" data-anker="material-ausgeben-direkt" style={{ marginTop: 4 }} onClick={() => {setAktivEinheit(null);setVorschlagAktion(null);setAktiv(a);}}>{tt("Ausgeben / Zurücknehmen")}</button>
                         {/* Einzel-QR aktiv → imprime d'un coup TOUTES les étiquettes
                             individualisées de l'article (Nr. 1…N), sinon 1 étiquette.
                             n°289 : à Bestand 0 il n'y en a AUCUNE — le bouton ne

@@ -26,7 +26,17 @@
 //    · "zusatz"           le Zusatz du jour (`D.z`) ;
 //    · "person:<pi>"      la ligne de personnel `pi` (Funktion, Namen, Auto,
 //                         lettre du Leistungsnachweis) ;
-//    · "material:<mi>"    la ligne de matériel `mi` de `block.mat`.
+//    · "material:<mi>"    la ligne de matériel `mi` de `block.mat` ;
+//    · "materialweg:<nom>" (15.10.2026) une ligne de matériel que le jour
+//                         source N'A PLUS, nommée en minuscules.
+//
+//  15.10.2026, Wilfrid : « même une Löschung doit être übertragbar : si je
+//  lösche quelque chose, un Mitarbeiter, un Material ou quoi que ce soit, je
+//  dois pouvoir l'übertragen ». Un poste VIDE sur le jour source et porté par
+//  un autre jour planifié est donc proposé comme « gelöscht » ; coché, il
+//  VIDE le même poste sur les jours cibles, dans les deux modes (c'est un
+//  choix explicite, pas un remplissage). Les personnes retirées sont rendues
+//  dans `bericht.entfernt` pour que l'écran les prévienne comme la corbeille.
 //
 //  JAMAIS TRANSFÉRÉ (le vécu, même doctrine que la duplication) : le statut,
 //  « kritisch », LN/RE/LO, l'état d'un matériel, les confirmations et les
@@ -80,6 +90,11 @@ export function postenWert(block, tag, posten) {
     if (!zelleHat(z)) return "";
     return [clean(z.funktion), clean(z.zweitfunktion), clean(z.gemeldet), clean(z.abgerechnet), clean(z.auto), clean(z.lnwBuchstabe)].join("|");
   }
+  if (art === "materialweg") {
+    const m = (b.mat || []).find((x) => x && tagVon(x) === Number(tag) && matSchluessel(x) === String(k || ""));
+    if (!m || !clean(m.name)) return "";
+    return [matSchluessel(m), clean(m.menge), clean(m.einheit), clean(m.boxen), clean(m.standort)].join("|");
+  }
   if (art === "material") {
     // Le poste matériel désigne une ligne de la SOURCE ; sur un autre jour, on
     // compare à la ligne de même nom.
@@ -122,6 +137,31 @@ export function uebertragbares(block, von) {
     material.push({ posten: "material:" + mi, label: clean(m.name),
       wert: [clean(m.menge), clean(m.einheit)].filter(Boolean).join(" ") });
   });
+  // 15.10.2026 — CE QUE LE JOUR SOURCE N'A PLUS, et qu'un autre jour planifié
+  // porte encore : proposé comme « gelöscht », jamais coché d'office.
+  const andere = [];
+  for (let d = 0; d < 7; d++) if (d !== Number(von) && tagGeplant((b.days || [])[d])) andere.push(d);
+  const anderswo = (posten) => andere.some((d) => postenWert(b, d, posten) !== "");
+  if (!titel && anderswo("titel")) infos.push({ posten: "titel", label: "Baustellen-Name", wert: "", geloescht: true });
+  for (const [f, l] of UEB_INFOS) if (!clean(D[f]) && anderswo("info:" + f)) infos.push({ posten: "info:" + f, label: l, wert: "", geloescht: true });
+  for (const [f, l] of UEB_MARKEN) if (!mk[f] && anderswo("marke:" + f)) infos.push({ posten: "marke:" + f, label: l, wert: "", geloescht: true });
+  if (!zusatzText(D.z) && anderswo("zusatz")) infos.push({ posten: "zusatz", label: "Zusatz", wert: "", geloescht: true });
+  (b.pers || []).forEach((p, pi) => {
+    const z = p && p.perDay && p.perDay[von];
+    if (zelleHat(z) || !anderswo("person:" + pi)) return;
+    const sonst = andere.map((d) => p.perDay && p.perDay[d]).find(zelleHat);
+    const name = sonst ? effektiveZelle(sonst).name : "";
+    team.push({ posten: "person:" + pi, label: clean(sonst && sonst.funktion) || "—", wert: name || "", geloescht: true });
+  });
+  const hier = new Set((b.mat || []).filter((m) => m && tagVon(m) === Number(von) && clean(m.name)).map(matSchluessel));
+  const weg = new Map();
+  for (const m of b.mat || []) {
+    if (!m || !clean(m.name) || !andere.includes(tagVon(m))) continue;
+    const schl = matSchluessel(m);
+    if (hier.has(schl) || weg.has(schl)) continue;
+    weg.set(schl, { posten: "materialweg:" + schl, label: clean(m.name), wert: "", geloescht: true });
+  }
+  material.push(...weg.values());
   return { infos, team, material };
 }
 
@@ -129,6 +169,8 @@ export function uebertragbares(block, von) {
 export function zielStand(block, von, nach, posten) {
   const q = postenWert(block, von, posten);
   const z = postenWert(block, nach, posten);
+  // Un poste gelöscht à la source est « gleich » là où la cible n'a rien.
+  if (!q) return z ? "abweichend" : "gleich";
   if (!z) return "leer";
   return z === q ? "gleich" : "abweichend";
 }
@@ -138,8 +180,10 @@ export function zielStand(block, von, nach, posten) {
  * @param {number} von    le jour source, 0..6
  * @param {number} nach   le jour cible, 0..6
  * @param {{posten?:string[], modus?:string}} opts
- * @returns {{block:object, bericht:{infos:number,personen:number[],material:number}} | {refus:{code:string}}}
- *          `bericht.personen` : les index des lignes de personnel écrites.
+ * @returns {{block:object, bericht:{infos:number,personen:number[],material:number,geloescht:number,entfernt:object[]}} | {refus:{code:string}}}
+ *          `bericht.personen` : les index des lignes de personnel écrites ;
+ *          `bericht.entfernt` : les personnes retirées d'une cellule cible
+ *          (`{pi, gemeldet, abgerechnet, maId, abMaId}`), à prévenir.
  */
 export function aenderungUebertragen(block, von, nach, { posten = [], modus = UEB_MODUS.UEBERSCHREIBEN } = {}) {
   if (!block || !Array.isArray(block.days)) return { refus: { code: "kein_kasten" } };
@@ -153,7 +197,7 @@ export function aenderungUebertragen(block, von, nach, { posten = [], modus = UE
   const ueber = modus !== UEB_MODUS.ERGAENZEN;
   const Q = b.days[von];
   const Z = b.days[nach];
-  const bericht = { infos: 0, personen: [], material: 0 };
+  const bericht = { infos: 0, personen: [], material: 0, geloescht: 0, entfernt: [] };
   // Les lignes de matériel ajoutées s'empilent à la fin : les index de la
   // source restent ceux que la feuille a lus.
   const neueMat = [];
@@ -162,29 +206,42 @@ export function aenderungUebertragen(block, von, nach, { posten = [], modus = UE
     const [art, k] = String(p).split(":");
     if (art === "titel") {
       const q = clean((b.titles || [])[von]);
-      if (!q) continue;
+      if (!q) { if (Array.isArray(b.titles) && clean(b.titles[nach])) { b.titles[nach] = ""; bericht.geloescht++; } continue; }
       if (!Array.isArray(b.titles)) b.titles = [];
       if (ueber || !clean(b.titles[nach])) { b.titles[nach] = q; bericht.infos++; }
     } else if (art === "info") {
       if (!UEB_INFOS.some(([f]) => f === k)) continue;
-      if (!clean(Q[k])) continue;
+      if (!clean(Q[k])) { if (clean(Z[k])) { delete Z[k]; bericht.geloescht++; } continue; }
       if (ueber || !clean(Z[k])) { Z[k] = Q[k]; bericht.infos++; }
     } else if (art === "marke") {
       if (!UEB_MARKEN.some(([f]) => f === k)) continue;
       const mq = markenVon(Q);
-      if (!mq[k]) continue;
+      if (!mq[k]) {
+        const mz = markenVon(Z);
+        if (mz[k]) { const rest = { ...mz }; delete rest[k]; Z.marken = markenNormalisieren(rest) || {}; bericht.geloescht++; }
+        continue;
+      }
       const mz = markenVon(Z);
       if (!mz[k]) { const n = markenNormalisieren({ ...mz, [k]: true }); if (n) Z.marken = n; bericht.infos++; }
     } else if (art === "zusatz") {
-      if (!zusatzText(Q.z)) continue;
+      if (!zusatzText(Q.z)) { if (zusatzText(Z.z)) { delete Z.z; bericht.geloescht++; } continue; }
       if (ueber || !zusatzText(Z.z)) { Z.z = tief(Q.z); bericht.infos++; }
     } else if (art === "person") {
       const pi = Number(k);
       const zeile = (b.pers || [])[pi];
       if (!zeile || !Array.isArray(zeile.perDay)) continue;
       const q = zeile.perDay[von];
-      if (!zelleHat(q)) continue;
       const z = zeile.perDay[nach] || (zeile.perDay[nach] = {});
+      if (!zelleHat(q)) {
+        // 15.10.2026 — la cellule source est VIDE : la cible se vide aussi,
+        // et la personne retirée est rendue pour être prévenue.
+        if (!zelleHat(z)) continue;
+        bericht.entfernt.push({ pi, gemeldet: clean(z.gemeldet), abgerechnet: clean(z.abgerechnet),
+          maId: clean(z.maId), abMaId: clean(z.abMaId) });
+        for (const f of PERSON_FELDER) delete z[f];
+        bericht.geloescht++;
+        continue;
+      }
       // Un poste OUVERT (une Funktion sans nom, par exemple après un refus de
       // la porte) ne remplace jamais une personne : il ne porte que sa
       // Funktion, et seulement là où personne n'est planifié. Mesuré à
@@ -197,9 +254,19 @@ export function aenderungUebertragen(block, von, nach, { posten = [], modus = UE
         bericht.personen.push(pi);
         continue;
       }
-      if (!ueber && zelleHat(z)) continue;
+      // 15.10.2026, Wilfrid : « si on met une Funktion sans nom, et qu'ensuite
+      // on ajoute le nom, on doit pouvoir übertragen le nom ». En « Nur leere
+      // Felder ergänzen », une cellule qui ne porte qu'une Funktion n'a
+      // PERSONNE : le nom la remplit. Seul un homme déjà planifié la garde.
+      if (!ueber && (clean(z.gemeldet) || clean(z.abgerechnet))) continue;
       for (const f of PERSON_FELDER) { if (q[f] !== undefined) z[f] = q[f]; else delete z[f]; }
       bericht.personen.push(pi);
+    } else if (art === "materialweg") {
+      const schl = String(k || "");
+      if (!schl) continue;
+      const vorher = (b.mat || []).length;
+      b.mat = (b.mat || []).filter((m) => !(m && tagVon(m) === Number(nach) && matSchluessel(m) === schl));
+      if (b.mat.length !== vorher) bericht.geloescht++;
     } else if (art === "material") {
       const quelle = (b.mat || [])[Number(k)];
       if (!quelle || tagVon(quelle) !== Number(von) || !clean(quelle.name)) continue;

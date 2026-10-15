@@ -501,7 +501,23 @@ const _rueckRepositoryRoh = {
     // on rend ce qui est rangé.
     const schon = rueck && rueck.id ? (all || []).find((r) => r && r.id === rueck.id) : null;
     if (schon) return schon;
-    await sSet(RUECK_KEY, [...(all || []), rueck]);
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LE MEME
+    // RETOUR NE SE TRANSCRIT PAS DEUX FOIS, Y COMPRIS QUAND LA TRANSCRIPTION
+    // EST NEUVE. La garde du dessus est armee par l'`id` du retour, et une
+    // transcription a la main n'en apporte pas : elle en RECOIT un a sa
+    // fabrication, et deux fabrications font deux ids. Mesure du banc rouge :
+    // deux transcriptions de la meme parole posaient 2 retours dans la file de
+    // l'Einsatzleitung, chacun se laissant valider — la maison croyait avoir
+    // recu deux reponses d'un homme qui n'avait parle qu'une fois. L'envoi
+    // porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
+    // (`clientRequestId`, l'idiome de `todoSpeichern` l.334).
+    const ruf = clean(rueck && rueck.clientRequestId) || null;
+    const gleicherRuf = ruf
+      && (all || []).find((r) => r && r.clientRequestId === ruf);
+    if (gleicherRuf) return gleicherRuf;
+    // Le champ n'entre que s'il a ete DIT : une transcription sans clef garde
+    // la forme exacte qu'elle avait hier.
+    await sSet(RUECK_KEY, [...(all || []), ruf ? { ...rueck, clientRequestId: ruf } : rueck]);
     // 03.09.2026 — n°158, DETTE DES ÉCRITURES MUETTES. La saisie était le
     // SEUL geste durable de ce magasin sans une ligne au Verlauf : ses deux
     // voisins immédiats tracent (`whatsapp_rueckmeldung_validiert`,

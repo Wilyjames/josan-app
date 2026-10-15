@@ -69,7 +69,7 @@
     {
      "profil": "projektmanager",
      "schirm": "abweichungen",
-     "anker": "abweichungen"
+     "anker": "abweichungen.tor"
     }
    ],
    "deckt": [
@@ -660,7 +660,7 @@
     {
      "profil": "statistiker",
      "schirm": "abweichungen",
-     "anker": "abweichungen"
+     "anker": "abweichungen.tor"
     }
    ],
    "deckt": [
@@ -696,7 +696,7 @@
     {
      "profil": "material",
      "schirm": "assistent",
-     "anker": "assistent"
+     "anker": "assistent.tor"
     }
    ],
    "deckt": [
@@ -724,7 +724,7 @@
     {
      "profil": "master",
      "schirm": "auditmappe",
-     "anker": "auditmappe"
+     "anker": "auditmappe.tor"
     }
    ],
    "deckt": [
@@ -799,7 +799,7 @@
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "qmcockpit"
+     "anker": "qmcockpit.tor"
     }
    ],
    "deckt": [
@@ -871,7 +871,7 @@
     {
      "profil": "qm",
      "schirm": "abweichungen",
-     "anker": "abweichungen"
+     "anker": "abweichungen.tor"
     }
    ],
    "deckt": [
@@ -1027,7 +1027,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "assistent",
-     "anker": "assistent"
+     "anker": "assistent.tor"
     }
    ],
    "deckt": [
@@ -1094,7 +1094,7 @@
     {
      "profil": "unterkunft",
      "schirm": "abweichungen",
-     "anker": "abweichungen"
+     "anker": "abweichungen.tor"
     }
    ],
    "deckt": [
@@ -1326,7 +1326,7 @@
     {
      "profil": "fuhrpark",
      "schirm": "abweichungen",
-     "anker": "abweichungen"
+     "anker": "abweichungen.tor"
     }
    ],
    "deckt": [

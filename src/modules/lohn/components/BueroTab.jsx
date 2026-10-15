@@ -7,7 +7,7 @@
 //  Baustelle | Büro | Gesamt — trois colonnes, jamais fusionnées.
 //  Accessible : Lohn, GF, Admin — et Einsatzleitung en LECTURE (Bloc 15).
 // ============================================================
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -365,9 +365,19 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
       .sort((a, b) => String(a.name).localeCompare(String(b.name), "de"));
   }, [baustelle, buero, erfasst, sd]);
 
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
+  // premier clic, gardee tant que l'envoi n'a pas reussi : un double clic, un
+  // F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec la MEME
+  // clef, et la porte rend la ligne deja ecrite. Une matinee de bureau saisie
+  // deux fois faisait deux journees PAYABLES.
+  const rufRef = useRef(null);
+  const ruf = () => (rufRef.current = rufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+
   const speichern = async () => {
     try {
-      await bueroRepository.eintragen({ ...form, akteur: wer });
+      await bueroRepository.eintragen({ ...form, akteur: wer, clientRequestId: ruf() });
+      rufRef.current = null;
       setForm({ maId: form.maId, datum: form.datum, von: "", bis: "", stunden: "", notiz: "" });
       toast && toast(tt("Büro-Stunden erfasst ✓"));
     } catch (e) { toast && toast(e.message, "err"); }

@@ -92,7 +92,7 @@
     {
      "profil": "qm",
      "schirm": "assistent",
-     "anker": "assistent"
+     "anker": "assistent.tor"
     }
    ],
    "deckt": [
@@ -1214,7 +1214,7 @@
     {
      "profil": "lnb",
      "schirm": "abweichungen",
-     "anker": "abweichungen"
+     "anker": "abweichungen.tor"
     }
    ],
    "deckt": [
@@ -1429,7 +1429,7 @@
     {
      "profil": "fahrgemeinschaft",
      "schirm": "abweichungen",
-     "anker": "abweichungen"
+     "anker": "abweichungen.tor"
     }
    ],
    "deckt": [

@@ -446,7 +446,17 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
       : `${schicht.zeitraumLabel || ""}${schicht.anzahlTage > 1 ? " · " + schicht.anzahlTage + " " + tt("Tage") : ""}${schicht.uhrzeit ? " · " + schicht.uhrzeit : ""}`;
 
   return (
-    <div className="chatwrap">
+    /* 14.10.2026, ANC3 — LE FIL PORTE LE NOM QUE LE LECTEUR LIT. Les bulles
+       portaient déjà `ma-chat.nachricht.<id>` : une ancre CUITE, que rien ne
+       cite au Drehbuch et que le schéma K16 écarte. Elle reste où elle est
+       (l'existant gagne là où il est, il ne s'étend pas) ; ce qui manquait
+       est le nom du FIL, celui que 120 citations lisent — et il n'est pas
+       le même selon l'art du fil : la Dispo (`abteilung`) et le Schicht
+       (groupe ou privé) sont deux lectures distinctes du Drehbuch. Deux
+       littéraux dans l'expression, la forme de `TutorialStart.jsx` : jamais
+       une concaténation, donc jamais une ancre cuite. L'identité du fil
+       voyage à côté, en `data-id`. */
+    <div className="chatwrap" data-anker={art === "abteilung" ? "mitarbeiter-chat-dispo" : "mitarbeiter-chat-schicht"} data-id={aktiv.konvId}>
       <div className="chat-fil-head">
         <button className="linkbtn" onClick={onZurueck}>‹ {tt("Zurück")}</button>
         <div className="cfh-titel">

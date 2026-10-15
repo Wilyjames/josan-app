@@ -21,9 +21,9 @@
     "MONDE": 1
   },
   "dauer": {
-    "aufbau_ms": 222,
-    "gesten_ms": 9536,
-    "gesamt_ms": 9757
+    "aufbau_ms": 193,
+    "gesten_ms": 8324,
+    "gesamt_ms": 8517
   },
   "klassen": {
     "FAIL": 2,
@@ -35,14 +35,14 @@
       "tor": "lohnRepository.freigeben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Lohn-Freigabe wartet auf Klärung: K-2026-12-001 · Lukas Brandt, K-2026-12-002 · Emre Kaya, K-2026-12-003 · Mehmet Yıldız"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Lohn-Freigabe gesperrt: Jonas Weber — Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)"
     },
     {
       "id": "2027-01-06|lohn|dezember-abschluss|2026-12#regression",
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-1c8emnc : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-1u78bbd : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-5sqbnaj : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-19fbq3n : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-4b7e9wh : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-59ab9tm : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
     },
     {
       "id": "2027-01-06|lohn|datev-dezember|export#regression",
@@ -58,9 +58,10 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 2,
+    "A": 1,
     "B": 0,
     "C": 0,
+    "K": 1,
     "I": 0,
     "M": 1,
     "OFFEN": 0

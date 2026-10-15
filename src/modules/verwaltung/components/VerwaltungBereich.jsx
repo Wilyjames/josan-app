@@ -153,9 +153,6 @@ function AnfordernKnopf({ vw, toast, maId, typId, typName, dokumentId = null, ak
       }}>📨 {tt("Dokument anfordern")}</button>);
 }
 
-// ============================================================
-//  1) DOKUMENTE / SCHEINE — registre + blocage planbar
-// ============================================================
 function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "", darfRueckweg = false,
   // n°471 (Wortlaut 260) : le NOM ENTIER de qui signe le contrôle d'un
   // document, bâti par l'hôte avec `unterzeichnerName`. `akteur` reste ce
@@ -236,7 +233,13 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
   return (
     <div className="kf-lt">
       {/* --- Deux radars : non planbar / läuft demnächst ab --- */}
-      <div className="vw-grid2">
+      {/* 14.10.2026, ANC3 — `verwaltung-radare-dokumente` (27 citations) nomme
+          « LE RADAR nicht planbar ET LE RADAR laeuft demnaechst ab, chacun avec
+          sa ligne de personne » : les DEUX à la fois. C'est donc la grille qui
+          les tient qui porte le nom — un seul porteur, comme l'exige le banc
+          n°467 ④ (une ancre nomme UN élément) — et chaque ligne de personne se
+          lit en descendant. */}
+      <div className="vw-grid2" data-anker="verwaltung-radare-dokumente">
         <section className="sec">
           <div className="sec-h"><span className="sec-n">🚫</span>
             <span className="sec-t">{tt("WER IST NICHT PLANBAR")} ({gesperrt.length})</span></div>
@@ -837,7 +840,7 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
                     <td data-lbl={tt("entfernt")}>{tag(t.deletedAt)}{t.geloeschtVon ? ` · ${t.geloeschtVon}` : ""}</td>
                     <td data-lbl={tt("Grund")}>{t.geloeschtGrund || "—"}</td>
                     <td className="no-print">
-                      <RueckwegKnopf darf={darfRueckweg} testId={"dokumenttyp-zurueck-" + t.id}
+                      <RueckwegKnopf darf={darfRueckweg} testId={"dokumenttyp-zurueck-" + t.id} anker="verwaltung-dokumenttyp-loeschen-retour" datenId={t.id}
                         label="↩ Wiederherstellen"
                         titel="Dokumenttyp wiederherstellen — Grund ist Pflicht"
                         text={t.name}
@@ -1025,6 +1028,13 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
   // tour de pile la traversent. La garde est un ref, synchrone ; l'état ne
   // sert qu'au rendu du bouton.
   const dokLaeuft = useRef(false);
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. `dokLaeuft`
+  // est un verrou d'ECRAN : il protege ce composant monte, pas le magasin — un
+  // F5 ou un rejeu de la file hors-ligne le contourne. La clef, elle, voyage
+  // avec l'envoi et la porte la relit.
+  const dokRufRef = useRef(null);
+  const dokRuf = () => (dokRufRef.current = dokRufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const speichernDok = async () => {
     // 05.09.2026, S21 — la porte refuse AVANT d'ecrire quand le type n'a pas
     // ete choisi : un document sans type nomme est un document range au
@@ -1038,10 +1048,11 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
     setDokBusy(true);
     const vorher = stempelNehmen();
     try {
-      await vw.dokumentSpeichern({ ...form, mitarbeiterId: maId });
+      await vw.dokumentSpeichern({ ...form, mitarbeiterId: maId, clientRequestId: dokRuf() });
       const wort = zurueckgehalten(vorher);
       if (wort) { toast && toast("⛔ " + wort, "err"); return; }
       toast && toast("✓ " + tt("Dokument gespeichert"));
+      dokRufRef.current = null;
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
     finally { dokLaeuft.current = false; setDokBusy(false); }
@@ -1108,6 +1119,13 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
 
   return (
     <div>
+      {/* 14.10.2026, ANC3 — `verwaltung-funktionen` nomme « le bouton bearbeiten
+          des Funktionen ET le Speichern du panneau » : les deux, et un seul
+          porteur (banc n°467 ④). L'enveloppe tient la ligne des Funktionen avec
+          son bouton et le panneau qu'il ouvre ; `display:contents`, donc aucune
+          boîte produite. Le formulaire de TYPE a déjà son ancre par fonction ;
+          celui du KASTEN n'en avait aucune. */}
+      <div className="jt-tor" data-anker="verwaltung-funktionen">
       <div className="kf-item-z" style={{ marginBottom: 8 }}>
         <span>🧩 {tt("Funktionen")}: {fn.length ? fn.join(" · ") : tt("keine")}</span>
         {!fnEdit && <button className="linkbtn no-print" onClick={() => { setFnText(fn.join(", ")); setFnEdit(true); }}>✎ {tt("bearbeiten")}</button>}
@@ -1122,6 +1140,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
           </div>
         </div>
       )}
+      </div>
 
       {/* ============================================================
           11.09.2026 — L'ÉTAT, FONCTION PAR FONCTION.
@@ -1313,7 +1332,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
                   <b className="kf-item-t">🗃 {d.typName}</b>
                   <span className="kf-chip grau">{tt("entfernt")} · {berlinZeit(d.deletedAt)}</span>
                   <span className="grow" />
-                  <RueckwegKnopf darf={darfRueckweg} testId={"dok-zurueck-" + d.id}
+                  <RueckwegKnopf darf={darfRueckweg} testId={"dok-zurueck-" + d.id} anker="verwaltung-dokument-entfernen-retour" datenId={d.id}
                     label="↩ Wiederherstellen"
                     titel="Dokument wiederherstellen — Grund ist Pflicht"
                     text={[d.typName, ma.name].filter(Boolean).join(" · ")}
@@ -1377,9 +1396,19 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
   const kommend = (mitarbeiter || []).reduce(
     (n, m) => n + kommendeSchulungen(vw.schulungen, m.id).length, 0);
 
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappée au
+  // premier clic, gardée tant que la formation n'a pas été écrite : un double
+  // clic, un F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec
+  // la MÊME clef, et la porte rend la formation déjà écrite. Elle retombe au
+  // SUCCÈS, là où le formulaire se vide — le recyclage de l'an prochain est
+  // donc un envoi neuf, et reste une formation de plus.
+  const schulRufRef = useRef(null);
+  const schulRuf = () => (schulRufRef.current = schulRufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const speichern = async () => {
     try {
-      await vw.schulungSpeichern({ ...form, kosten: zahl(form.kosten) });
+      await vw.schulungSpeichern({ ...form, kosten: zahl(form.kosten), clientRequestId: schulRuf() });
+      schulRufRef.current = null;
       toast && toast("✓ " + tt("Schulung gespeichert"));
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -1482,6 +1511,16 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
             </div>
           </div>
         )}
+        {/* 15.10.2026, ANC3 — ICI SE LIT `hoch474-schulungen` (4 cit.), dont la
+            décision dit « l'état vide de la liste » de CET onglet. RIEN N'EST POSÉ
+            SOUS CE NOM : `leser-anker-poser.test.js` ⑲ (K7, 15.10) interdit tout
+            `data-anker`/`data-testid` littéral contenant `hoch474` — c'est l'id
+            d'une RECETTE d'écran, pas un nom d'ancre. Et le libellé que sa décision
+            cite, « keine Unterweisung », n'est pas ici : il vit à `App.jsx:21665`
+            (`data-uw-stand="keine"`), une AUTRE liste, sur un AUTRE écran — cet
+            onglet-ci dit « Noch keine Schulungen erfasst. », et ses Unterweisungen
+            ne sont pas chargées (voir le commentaire de la l. 927). Question ⑥ de
+            TABLEAU/ANC3.md : à K7 de trancher ce que ce nom doit lire. */}
         {!list.length && <div className="empty vw-leer"><span className="empty-ic">🎓</span>{tt("Noch keine Schulungen erfasst.")}</div>}
         {/* 05.09.2026, premium — SEPT COLONNES NE TIENNENT PAS DANS 360 px.
             Sous 620 px chaque formation devient une carte nommee (`tbl-karten`
@@ -1501,7 +1540,7 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
                   : heute > String(bis).slice(0, 10) ? tt("vorbei")
                   : tt("läuft — MA nicht planbar");
                 return (
-                <tr key={s.id} data-anker="verwaltung.schulung" data-id={s.id}>
+                <tr key={s.id} data-anker="verwaltung-schulung-anlegen" data-id={s.id}>
                   <td className="b" data-lbl={tt("Thema")}>🎓 {s.thema}{s.notiz ? <span className="kf-item-g"> · {s.notiz}</span> : ""}</td>
                   {/* n°218 : un id sans nom se dit — comme la Baustelle disparue. */}
                   <td data-lbl={tt("Mitarbeiter")}>{s.maName ? s.maName + (s.maFehlt ? " · " + tt("nicht mehr vorhanden") : "") : tt("alle")}</td>
@@ -1545,7 +1584,7 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
                     <span className="kf-chip grau">{euro(s.kosten)}</span>
                     <span className="kf-chip grau">{tt("entfernt")} · {berlinZeit(s.deletedAt)}</span>
                     <span className="grow" />
-                    <RueckwegKnopf darf={darfRueckweg} testId={"schulung-zurueck-" + s.id}
+                    <RueckwegKnopf darf={darfRueckweg} testId={"schulung-zurueck-" + s.id} anker="verwaltung-schulung-loeschen-retour" datenId={s.id}
                       label="↩ Wiederherstellen"
                       titel="Schulung wiederherstellen — Grund ist Pflicht"
                       text={[s.thema, tag(s.von)].filter(Boolean).join(" · ")}
@@ -1983,7 +2022,7 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
           <div className="hint" style={{ marginTop: 8 }}>
             ⚠ {tt("Der Verfall des Vorjahres-Übertrags ist für dieses Jahr gebucht")}
             {" · "}{berlinZeit((vw.uebertragVerfallGebucht || {})[now.getFullYear()])}{" "}
-            <RueckwegKnopf darf={darfRueckweg} testId={"verfall-zurueck-" + now.getFullYear()}
+            <RueckwegKnopf darf={darfRueckweg} testId={"verfall-zurueck-" + now.getFullYear()} anker="verwaltung-verfall-aufheben" datenId={now.getFullYear()}
               label="↩ Verfall aufheben"
               titel="Verfall des Übertrags aufheben — Grund ist Pflicht"
               text={String(now.getFullYear())}
@@ -2023,12 +2062,27 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
       if (k.kategorie === "verpflegung" && k.baustelle) m[k.baustelle] = (m[k.baustelle] || 0) + (+k.betrag || 0);
     return m;
   }, [vw.kostenPositionen]);
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
+  // premier clic, gardee tant que l'envoi n'a pas reussi : un double clic, un
+  // F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec la MEME
+  // clef, et la porte rend l'ecriture deja faite. Apres un succes elle retombe.
+  const rufRef = useRef(null);
+  const ruf = () => (rufRef.current = rufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+  // ET LA VERPFLEGUNG A UNE CLEF PAR BAUSTELLE : chaque bouton est un envoi a
+  // lui, donc une clef a lui. Une clef unique pour tous les chantiers ferait
+  // passer le second chantier pour un doublon du premier.
+  const vpfRufRef = useRef({});
+  const vpfRuf = (b) => (vpfRufRef.current[b] = vpfRufRef.current[b]
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const vpfSpeichern = async (b) => {
     const betrag = zahl(vpf[b]);
     if (!(betrag >= 0)) { toast && toast(tt("Betrag angeben")); return; }
     try {
       await vw.kostenSpeichern({ kategorie: "verpflegung", kategorieFrei: "", bezeichnung: "Verpflegung " + b,
-        betrag, datum: heuteIso(), baustelle: b, fahrzeugId: "", mitarbeiterId: "", verteilungsregel: "direkt" });
+        betrag, datum: heuteIso(), baustelle: b, fahrzeugId: "", mitarbeiterId: "",
+        verteilungsregel: "direkt", clientRequestId: vpfRuf(b) });
+      delete vpfRufRef.current[b];
       setVpf((x) => ({ ...x, [b]: "" }));
       toast && toast("✓ " + tt("Verpflegung gespeichert"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -2042,8 +2096,9 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
 
   const speichern = async () => {
     try {
-      await vw.kostenSpeichern({ ...form, betrag: zahl(form.betrag) });
+      await vw.kostenSpeichern({ ...form, betrag: zahl(form.betrag), clientRequestId: ruf() });
       toast && toast("✓ " + tt("Kostenposition gespeichert"));
+      rufRef.current = null;
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -2126,7 +2181,7 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
         )}
 
         {form && (
-          <div className="kf-item blau">
+          <div className="kf-item blau" data-anker="verwaltung-kosten-erfassen">
             <div className="kf-item-h"><b className="kf-item-t">💶 {tt("Kostenposition")}</b>
               <span className="grow" /><span className="fns">* {tt("Pflicht")}</span></div>
             <div className="fp-form">
@@ -2254,7 +2309,7 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
                     <span className="kf-chip grau tnum">{euro(p.betrag)}</span>
                     <span className="kf-chip grau">{tt("entfernt")} · {berlinZeit(p.deletedAt)}</span>
                     <span className="grow" />
-                    <RueckwegKnopf darf={darfRueckweg} testId={"kosten-zurueck-" + p.id}
+                    <RueckwegKnopf darf={darfRueckweg} testId={"kosten-zurueck-" + p.id} anker="verwaltung-kosten-loeschen-retour" datenId={p.id}
                       label="↩ Wiederherstellen"
                       titel="Kostenposition wiederherstellen — Grund ist Pflicht"
                       text={[p.bezeichnung, euro(p.betrag), tag(p.datum)].filter(Boolean).join(" · ")}
@@ -2286,6 +2341,13 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
   const fileRef = useRef(null);
   const [form, setForm] = useState(null);
   const [busy, setBusy] = useState(false);
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
+  // premier clic, gardee tant que l'envoi n'a pas reussi : un double clic, un
+  // F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec la MEME
+  // clef, et la porte rend la piece deja versee. Apres un succes elle retombe.
+  const medRufRef = useRef(null);
+  const medRuf = () => (medRufRef.current = medRufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const medTypen = vw.dokumentTypen.filter((t) => istMedizinisch(t.kategorie));
   const medById = useMemo(() => new Map(mitarbeiter.map((m) => [m.id, m.name])), [mitarbeiter]);
   const docs = useMemo(() => {
@@ -2354,8 +2416,9 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
       return;
     }
     try {
-      await vw.dokumentSpeichern({ ...form });
+      await vw.dokumentSpeichern({ ...form, clientRequestId: medRuf() });
       toast && toast("✓ " + tt("Medizinisches Dokument gespeichert"));
+      medRufRef.current = null;
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -2366,7 +2429,7 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
         <div className="sec-h"><span className="sec-n">🔒</span>
           <span className="sec-t">{tt("MEDIZINISCHE UNTERLAGEN")} ({docs.length})</span>
           <span className="grow" />
-          {!form && medTypen.length > 0 && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
+          {!form && medTypen.length > 0 && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} data-anker="verwaltung-medizinisch-hochladen"
             onClick={() => setForm({ mitarbeiterId: "", typId: "", ausgestelltAm: "", ablaufAm: "", dateiId: null, fname: null, notiz: "" })}>＋ {tt("Hochladen")}</button>}
         </div>
         <div className="sec-b">
@@ -2417,13 +2480,21 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                    cartes-ci ne portaient rien. Deux pièces du même type, sur
                    le même homme, avec la même échéance étaient indiscernables
                    — et c'est sur elles qu'on clique « löschen ». */
-                <div key={d.id} className={"kf-item"} data-dokument={d.id}>
+                /* 14.10.2026, ANC3 — `master-personalakte-trennen` : l'état de
+                   la pièce médicale APRÈS une séparation de Personalakte se lit
+                   ici, sur la carte (`nicht mehr vorhanden` à côté du nom).
+                   ⚠ Ce nom est l'un des DEUX à deux verdicts du §« À trancher
+                   d'abord » de l'extraction : KONTROLLE le dit `ohne-schirm`
+                   (7 cit.), V3 `ancre-a-poser` (1 cit.). Je pose pour la
+                   citation V3, qui a bien un écran ; le verdict KONTROLLE ne
+                   dépend pas de cette pose et reste à trancher. */
+                <div key={d.id} className={"kf-item"} data-dokument={d.id} data-anker="master-personalakte-trennen" data-id={d.id}>
                   <div className="kf-item-h">
                     <b className="kf-item-t">🔒 {d.typName}</b>
                     <span className="kf-chip grau">👤 {d.maName}{d.maFehlt ? " · " + tt("nicht mehr vorhanden") : ""}</span>
                     {d.ablaufAm && <span className="kf-chip blau">⏳ {tag(d.ablaufAm)}</span>}
                     <span className="grow" />
-                    <button className="btn-ghost sm no-print" onClick={() => oeffnen(d)}>🔓 {tt("Öffnen (protokolliert)")}</button>
+                    <button className="btn-ghost sm no-print" data-anker="verwaltung-medizinisch-oeffnen" data-id={d.id} onClick={() => oeffnen(d)}>🔓 {tt("Öffnen (protokolliert)")}</button>
                     {/* n°74 : « meme dans medezinische unterlagen tout doit
                          pouvoir etre löschbar » — suppression confirmée, tracée. */}
                     <button className="linkbtn del no-print" title={tt("Dokument löschen")}
@@ -2495,8 +2566,18 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
   const offenSumme = psaBestellungenSumme(bestellungen.filter((b) => b.status !== "geliefert"));
   const geliefertSumme = psaBestellungenSumme(bestellungen, { nur: "geliefert" });
 
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI, et elle
+  // protège un STOCK : deux fiches pour un article, c'est un `bestand` compté
+  // deux fois et une alerte `mindest` qui ne part jamais. Frappée au premier
+  // clic, gardée tant que la fiche n'a pas été écrite, retombée au SUCCÈS —
+  // le même casque dans une autre taille est donc un envoi neuf.
+  const psaRufRef = useRef(null);
+  const psaRuf = () => (psaRufRef.current = psaRufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const artSpeichern = async () => {
-    try { await vw.psaArtikelSpeichern(artForm); toast && toast("✓ " + tt("PSA-Artikel gespeichert")); setArtForm(null); }
+    try { await vw.psaArtikelSpeichern({ ...artForm, clientRequestId: psaRuf() });
+      psaRufRef.current = null;
+      toast && toast("✓ " + tt("PSA-Artikel gespeichert")); setArtForm(null); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const artLoeschen = async (id) => {
@@ -2636,7 +2717,7 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
               article qui vient de l'ordre du catalogue n'est pas un article
               choisi. Ouvert à vide, la porte refuse en nommant ce qui manque
               (« Artikel wählen oder benennen »). */}
-          {!bestForm && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
+          {!bestForm && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} data-anker="verwaltung-psa-bestellung-anlegen"
             onClick={() => setBestForm({ artikelId: "", menge: "", lieferant: "", betrag: "", datum: "", status: "offen", notiz: "" })}>＋ {tt("Bestellung")}</button>}
         </div>
         <div className="sec-b">
@@ -2706,7 +2787,7 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
                             les deux gestes de la livraison — le stock et la
                             Kostenposition — et laisse la commande vivante. */}
                         {b.status === "geliefert" && (
-                          <RueckwegKnopf darf={darfRueckweg} testId={"psa-lieferung-zurueck-" + b.id}
+                          <RueckwegKnopf darf={darfRueckweg} testId={"psa-lieferung-zurueck-" + b.id} anker="verwaltung-psa-livraison" datenId={b.id}
                             label="↩ Lieferung zurücknehmen"
                             titel="Lieferung zurücknehmen — Grund ist Pflicht"
                             text={[name, b.menge ? "×" + b.menge : "", euro(b.betrag)].filter(Boolean).join(" · ")}
@@ -2734,7 +2815,7 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
                     <div className="kf-item-h"><b className="kf-item-t">🦺 {a.name}</b>
                       <span className="kf-chip grau">{tt("Bestand")} {a.bestand ?? 0}</span>
                       <span className="grow" />
-                      <RueckwegKnopf darf={darfRueckweg} testId={"psa-artikel-zurueck-" + a.id}
+                      <RueckwegKnopf darf={darfRueckweg} testId={"psa-artikel-zurueck-" + a.id} anker="verwaltung-psa-artikel" datenId={a.id}
                         label="↩ Wiederherstellen"
                         titel="PSA-Artikel wiederherstellen — Grund ist Pflicht"
                         text={[a.name, a.groesse].filter(Boolean).join(" · ")}
@@ -2758,7 +2839,7 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
                     <div className="kf-item-h"><b className="kf-item-t">🛒 {b.artikelName || "—"}</b>
                       <span className="kf-chip grau">{b.menge ? "×" + b.menge : ""} {euro(+b.betrag || 0)}</span>
                       <span className="grow" />
-                      <RueckwegKnopf darf={darfRueckweg} testId={"psa-bestellung-zurueck-" + b.id}
+                      <RueckwegKnopf darf={darfRueckweg} testId={"psa-bestellung-zurueck-" + b.id} anker="verwaltung-psa-bestellung-loeschen-retour" datenId={b.id}
                         label="↩ Wiederherstellen"
                         titel="Bestellung wiederherstellen — Grund ist Pflicht"
                         text={[b.artikelName, b.lieferant, euro(+b.betrag || 0)].filter(Boolean).join(" · ")}
@@ -2868,18 +2949,30 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
     </div>
   );
 
+  // 14.10.2026, ANC3 — LES SIX RACINES D'ÉCRAN DE LA VERWALTUNG, au DISPATCH.
+  //  Chaque écran porte le nom de la vue lui-même (décision ④, forme K16), comme
+  //  `BilanzSchirm.jsx:39`. Elles se posent ici et non dans chaque onglet pour
+  //  une raison mesurée : quatre des six onglets ont pour racine un
+  //  `<section className="sec">`, la balise la plus banale du fichier (35
+  //  occurrences) — une pose là-bas serait illisible et se déplacerait au
+  //  premier remaniement ; et `bestaetigungen` rend `BestaetigungenTab`, un
+  //  fichier d'un AUTRE paquet, où je n'écris pas. Le `switch` est le seul
+  //  endroit qui sait quel écran est à l'écran. `display:contents`
+  //  (la classe `.jt-tor` de la maison, `styles.js:20207`, comme
+  //  `App.jsx:6174` le fait déjà) : aucune boîte produite, aucun pixel
+  //  déplacé, et aucun style en ligne — la maison nomme ses graphies en CSS.
   switch (view) {
     case "schulungen":   return <SchulungenTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} baustellen={baustellen} rolle={rolle} darfRueckweg={darfRueckweg} />;
-    case "urlaubverw":   return <UrlaubTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;
-    case "kosten":       return <KostenTab vw={vw} mitarbeiter={ma} toast={toast} baustellen={baustellen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;
-    case "psakleidung":  return <PsaKleidungTab vw={vw} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;
-    case "medizinisch":  return <MedizinischTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} />;
+    case "urlaubverw":   return <div className="jt-tor" data-anker="urlaubverw"><UrlaubTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /></div>;
+    case "kosten":       return <div className="jt-tor" data-anker="kosten"><KostenTab vw={vw} mitarbeiter={ma} toast={toast} baustellen={baustellen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /></div>;
+    case "psakleidung":  return <div className="jt-tor" data-anker="psakleidung"><PsaKleidungTab vw={vw} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /></div>;
+    case "medizinisch":  return <div className="jt-tor" data-anker="medizinisch"><MedizinischTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} /></div>;
     // 04.09.2026, ronde ABC (liste A n°4) — la confirmation par procuration
     // dans la Personalakte. Lecture seule : aucune porte, donc aucune garde
     // ici ; c'est le menu qui décide qui atteint la Personalakte.
-    case "bestaetigungen": return <BestaetigungenTab mitarbeiter={ma} maId={akteMaId} setMaId={setAkteMaId} />;
+    case "bestaetigungen": return <div className="jt-tor" data-anker="bestaetigungen"><BestaetigungenTab mitarbeiter={ma} maId={akteMaId} setMaId={setAkteMaId} /></div>;
     case "dokumente":
-    default:             return <DokumenteTab vw={vw} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg}
-      unterzeichner={unterzeichner} weeks={weeks} qualis={qualis} onVorschauAktion={onVorschauAktion} />;
+    default:             return <div className="jt-tor" data-anker="dokumente"><DokumenteTab vw={vw} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg}
+      unterzeichner={unterzeichner} weeks={weeks} qualis={qualis} onVorschauAktion={onVorschauAktion} /></div>;
   }
 }

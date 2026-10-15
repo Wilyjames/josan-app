@@ -110,13 +110,44 @@ export function ergebnisLesen(wert, fehler) {
 }
 
 /** Appelle une porte et lit son issue ; ne lève jamais. */
+// ------------------------------------------------------------
+//  CE QUE LA PORTE A RENDU (15.10.2026, correctif ② du lot K2)
+// ------------------------------------------------------------
+//  `ergebnisLesen` tire de la valeur rendue un « ok » ou un « refus » et
+//  JETTE la valeur. Deux lots s'y sont cassé les dents le même soir : M4
+//  cherchait à distinguer « la porte a REFUSÉ » de « la porte a SAUTÉ »
+//  (`anzahl: 0`, la ligne dans `uebersprungen`), K12 cherchait la forme de
+//  l'appel. Ni l'une ni l'autre ne pouvait le faire SUR PREUVE : il fallait
+//  rejouer. Le faux vert de `zurueckziehenAlle` — « ok » avec
+//  `{ entfernt: 0 }`, c'est-à-dire rien retiré — était invisible dans le
+//  relevé qui l'avait pourtant produit.
+//
+//  On garde donc la valeur, BRUTE et BORNÉE. Brute et non résumée en un
+//  drapeau « sauté » : un drapeau demande à l'instrument de JUGER au moment
+//  où il mesure, et c'est exactement ce que cette nuit a payé trois fois.
+//  Le brut ne juge rien et se relit dans six mois.
+// ------------------------------------------------------------
+export const BORNE = 2000;
+/** Une valeur rendue lisible et bornée. Dit toujours qu'elle a été coupée :
+ *  un relevé tronqué en silence est pire qu'un relevé absent, parce qu'on le
+ *  lit comme complet. */
+export function gekuerzt(wert, borne = BORNE) {
+  if (wert === undefined) return null;
+  let txt;
+  try { txt = JSON.stringify(wert); }
+  catch { txt = String(wert); }
+  if (txt === undefined) txt = String(wert);
+  if (txt.length <= borne) { try { return JSON.parse(txt); } catch { return txt; } }
+  return { gekuerzt: true, laenge: txt.length, anfang: `${txt.slice(0, borne)}… (coupé)` };
+}
+
 export async function aufrufen(fn, args) {
   const t0 = performance.now();
   try {
     const wert = await fn(...args);
-    return { ...ergebnisLesen(wert, null), dauer_ms: Math.round(performance.now() - t0) };
+    return { ...ergebnisLesen(wert, null), rueckgabe: gekuerzt(wert), dauer_ms: Math.round(performance.now() - t0) };
   } catch (e) {
-    return { ...ergebnisLesen(null, e), dauer_ms: Math.round(performance.now() - t0) };
+    return { ...ergebnisLesen(null, e), rueckgabe: null, dauer_ms: Math.round(performance.now() - t0) };
   }
 }
 

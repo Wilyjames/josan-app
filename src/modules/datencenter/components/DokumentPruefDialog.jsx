@@ -141,7 +141,16 @@ export default function DokumentPruefDialog({ dok, akteur = "", onStand, onAnfor
                 quelqu'un : sans porteur, le bouton n'existe pas — plutôt que
                 d'exister et de ne rien faire. */}
             {traeger &&
-              <button className="btn-ghost" data-testid={"pruef-anfordern-" + dok.id}
+              /* 14.10.2026, ANC3 — `verwaltung-datencenter-anfordern` (7 cit.) :
+                 le SEUL bouton nu de ce dialogue, dont les quatre autres
+                 commandes sont ancrées (`pruef-gueltig`, `pruef-status`,
+                 `pruef-notiz`, `pruef-speichern`). Il portait bien un
+                 `data-testid`, mais CUIT (`"pruef-anfordern-" + dok.id`) : aucun
+                 lecteur ne peut l'écrire d'avance. Le `data-testid` reste où il
+                 est — l'existant gagne là où il est — et l'ancre stable s'ajoute
+                 à côté, forme K16 : le nom ne bouge pas, l'identité voyage en
+                 `data-id`. */
+              <button className="btn-ghost" data-anker="verwaltung-datencenter-anfordern" data-id={dok.id} data-testid={"pruef-anfordern-" + dok.id}
                 disabled={laeuft} onClick={anfordern}>
                 📨 {tt("Dokument anfordern")}</button>}
             <button className="btn-prim" data-testid="pruef-speichern"

@@ -4,18 +4,17 @@
   "gemessenAm": "2027-01-07T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2027-01-06.json",
   "banc": {
-    "gesamt": 14,
+    "gesamt": 15,
     "spielbar": 1,
-    "ausgeschlossen": 13,
+    "ausgeschlossen": 14,
     "ordnung": 0
   },
   "schirm": {
     "spielbar": 1,
     "ausgeschlossen": 0,
-    "fehlerhaft": 13,
+    "fehlerhaft": 14,
     "ursachen": {
-      "aucune recette": 13,
-      "schirm hors inventaire": 3
+      "aucune recette": 14
     }
   },
   "gespielt": 1,
@@ -23,9 +22,9 @@
     "FAIL": 1
   },
   "dauer": {
-    "aufbau_ms": 735,
-    "gesten_ms": 4398,
-    "gesamt_ms": 5133
+    "aufbau_ms": 653,
+    "gesten_ms": 3893,
+    "gesamt_ms": 4545
   },
   "klassen": {
     "FAIL": 1
@@ -40,7 +39,7 @@
     }
   ],
   "injouables": {
-    "ausgeschlossen": 13,
+    "ausgeschlossen": 14,
     "beispiele": [
       {
         "id": "2027-01-07|master|passage-ecran-final|backup.dashboardsZuruecksetzen#kontrolle",
@@ -74,8 +73,9 @@
     "A": 1,
     "B": 0,
     "C": 0,
+    "K": 0,
     "I": 0,
     "M": 0,
-    "OFFEN": 13
+    "OFFEN": 14
   }
 }

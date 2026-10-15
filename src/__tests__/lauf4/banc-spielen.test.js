@@ -348,6 +348,14 @@ describe("LAUF 4 · banc · le Drehbuch RÉEL du 26.11, joué depuis le J0", () 
       // GESTE que la donnée manque, et le motif porte la phrase pour que son
       // auteur la nomme.
       { re: /décrit sa donnée au lieu de la porter/, tor: false },
+      // 15.10.2026 — UNE CAUSE NEUVE, et ce témoin l'a attrapée avant moi : un
+      // geste qui NOMME une porte d'avis en portant l'eingabe d'une AUTRE
+      // porte. Avant, il tombait en `objet` et l'app rangeait son formulaire
+      // dans la boîte aux lettres sous un identifiant fabriqué — compté « ok »
+      // alors que rien n'avait été mesuré. C'est la même cause que ses
+      // voisines (l'eingabe ne dit pas ce que la porte exige), avec ses mots :
+      // le banc ne fabrique pas une cloche à partir du formulaire d'une autre.
+      { re: /nomme une porte d'avis mais ne porte pas d'avis/, tor: false },
       // 14.10.2026 — les adaptateurs de FAMILLE (le fil de chat, l'Ablage)
       // disent « le geste ne nomme aucun fil / aucun document ». C'est la même
       // cause que les voisines — l'eingabe ne dit pas ce que la porte exige —
@@ -2169,6 +2177,53 @@ describe("LAUF 4 · banc · la clef du cahier n'est pas un identifiant du monde"
     // que la traduction vit dans `argumenteBauen` et non dans une entrée.
     expect([...portes].filter((t) => !AUFRUFER[t]).length).toBeGreaterThan(15);
   }, 120000);
+
+  // La prudence demandée par la seconde fenêtre : on ne traduit une clef que
+  // si le MONDE porte la maison qu'elle nomme. Traduire une clef que le parc
+  // ne porte pas, ce serait fabriquer un identifiant — et un geste qui
+  // éprouve justement un refus (« la maison n'existe pas ») verdirait à tort.
+  it("⑥ une clef que le parc ne porte PAS reste telle quelle", async () => {
+    const { hausSchluesselAufloesen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { unterkunftRepository } = await import("../../modules/unterkunft/repository.js");
+    const parc = await unterkunftRepository.liste();
+    // Une clef qui a la FORME d'une clef du cahier sans y être déclarée :
+    // le parc ne la porte sous aucun nom, donc rien ne la remplace.
+    const absente = "vt2609-uk-99";
+    expect(parc.some((u) => u.id === absente)).toBe(false);
+    const r = await hausSchluesselAufloesen({ id: absente });
+    expect(r.eingabe.id).toBe(absente);
+    expect(r.aufgeloest).toEqual([]);
+  });
+
+  it("⑦ parc vide : on ne traduit RIEN plutôt que de traduire à faux", async () => {
+    const { hausSchluesselAufloesen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { MEM } = await import("../../lib/storage.js");
+    const garde = MEM["state:unterkunft"];
+    try {
+      MEM["state:unterkunft"] = { unterkuenfte: [] };
+      const r = await hausSchluesselAufloesen({ id: "vt2609-uk-01" });
+      expect(r.eingabe.id).toBe("vt2609-uk-01");
+      expect(r.aufgeloest).toEqual([]);
+    } finally {
+      MEM["state:unterkunft"] = garde;
+    }
+  });
+
+  it("⑧ le monde retiré d'UNE maison ne touche pas la traduction des autres", async () => {
+    const { hausSchluesselAufloesen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { MEM } = await import("../../lib/storage.js");
+    const garde = MEM["state:unterkunft"];
+    try {
+      MEM["state:unterkunft"] = { unterkuenfte: maisons.filter((u) => !/VT2609-U02/.test(String(u.name || ""))) };
+      const retiree = await hausSchluesselAufloesen({ id: "vt2609-uk-02" });
+      expect(retiree.eingabe.id).toBe("vt2609-uk-02");
+      const voisine = await hausSchluesselAufloesen({ id: "vt2609-uk-03" });
+      const vraie = maisons.find((u) => /VT2609-U03/.test(String(u.name || "")));
+      expect(voisine.eingabe.id).toBe(vraie.id);
+    } finally {
+      MEM["state:unterkunft"] = garde;
+    }
+  });
 });
 
 // ------------------------------------------------------------
@@ -2204,12 +2259,13 @@ describe("LAUF 4 · banc · la limite de mot, et non l'octet de recul", () => {
     expect(new RegExp("\u0008M(\\d\\d)\u0008", "i").test(phrase)).toBe(false);
   });
 
-  it("③ mesuré sur le Drehbuch : le nombre de choix À L'AVEUGLE a chuté", () => {
+  it("③ mesuré sur le Drehbuch : le nombre de choix À L'AVEUGLE a chuté", async () => {
+    const { readdirSync } = await import("node:fs");
     const B = /^\s*[<{][^>}]{3,}[>}]\s*$/;
     const idF = (k) => /(^|[a-z])Id$|^id$/.test(String(k));
     const indices = [/\bM(\d\d)\b/i, /\bB(\d\d)\b/, /(\d[\d.,]*)\s*€/, /[«"]([^»"]{3,40})[»"]/];
     let total = 0, aveugle = 0;
-    for (const f of readdirSyncSafe(DREHBUCH_DIR)) {
+    for (const f of readdirSync(DREHBUCH_DIR)) {
       if (!f.endsWith(".json")) continue;
       const j = JSON.parse(readFileSync(join(DREHBUCH_DIR, f), "utf8"));
       for (const g of (j.gesten || [])) {
@@ -2228,7 +2284,747 @@ describe("LAUF 4 · banc · la limite de mot, et non l'octet de recul", () => {
   });
 });
 
-function readdirSyncSafe(d) {
-  // eslint-disable-next-line global-require
-  return require("node:fs").readdirSync(d);
-}
+// ------------------------------------------------------------
+//  LA CAUSE RACINE DU REPLI « OBJET » (15.10.2026, après le rejeu)
+// ------------------------------------------------------------
+//  `argumenteNachSignatur` lit les noms des paramètres sur la fonction
+//  D'EXÉCUTION. Pour une porte gardée, cette fonction est l'enveloppe que
+//  `mitWache` rend — `(...a) => …` — donc `parameterNamen` rend null et
+//  l'appel positionnel est abandonné, même quand le geste porte EXACTEMENT
+//  les noms que la porte déclare. Mesuré sur le rejeu des 28 jours : 428
+//  gestes sur 78 portes sont dans ce cas, 282 rouges et 146 verts, tous non
+//  mesurés. La déclaration, elle, vit dans le fichier, et `torAufloesen`
+//  donne déjà son chemin.
+// ------------------------------------------------------------
+describe("LAUF 4 · banc · l'enveloppe cache la déclaration, et l'appelant doit aller la lire", () => {
+  // Le coureur résout la porte AVANT d'appeler `argumenteBauen` et la pose
+  // dans `ctx.tor` : un témoin qui ne le fait pas ne mesure pas le vrai
+  // chemin. (Trouvé en écrivant ce témoin : il passait pour les mauvaises
+  // raisons.)
+  const ctx = async (torName) => {
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    return { tag: "2026-11-27", geste: { id: "essai-racine", uhr: "2026-11-27T09:00" },
+      tor: await torAufloesen(torName),
+      akteur: { profil: "projektmanager", konto: "p-rolle-projektmanager", name: "Ruben Alt",
+        drole: "projektmanager", maId: null } };
+  };
+
+  it("⓪ la cause, lue sur la porte elle-même et non dans le code du banc", async () => {
+    const { projekteRepository } = await import("../../modules/projekte/repository.js");
+    const fn = projekteRepository.katalogSetzen;
+    // Ce que l'appelant TIENT : l'enveloppe, qui ne dit pas son arité.
+    expect(String(fn)).toMatch(/^\(\.\.\./);
+    expect(fn.length).toBe(0);
+    // Ce que le FICHIER déclare : quatre paramètres à noms simples.
+    const src = readFileSync("src/modules/projekte/repository.js", "utf8");
+    expect(src).toMatch(/async katalogSetzen\(kunde, code, preis, akteur\)/);
+  });
+
+  it("① une porte gardée à quatre paramètres reçoit ses arguments, pas l'enveloppe", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("projekteRepository.katalogSetzen",
+      { kunde: "AVG Karlsruhe", code: "250", preis: 62.5, akteur: "Ruben Alt" },
+      await ctx("projekteRepository.katalogSetzen"));
+    expect(r.modus).toBe("signature");
+    expect(r.args).toHaveLength(4);
+    expect(r.args[0]).toBe("AVG Karlsruhe");
+    expect(r.args[1]).toBe("250");
+    expect(r.args[2]).toBe(62.5);
+  });
+
+  it("② la clef de MESURE du banc n'entre pas dans les arguments de l'app", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // `basis` et `_zweitesOnglet` sont posées par le banc pour se mesurer
+    // lui-même (kontrollen.mjs:784) ; `_outils/fakten-manque.mjs:73` les
+    // déclare techniques depuis longtemps. Elles ont fini dans le journal
+    // d'audit de la maison : 57 enregistrements au 09.12 du rejeu.
+    const r = await argumenteBauen("projekteRepository.katalogSetzen",
+      { kunde: "AVG Karlsruhe", code: "250", preis: 62.5, akteur: "Ruben Alt",
+        basis: { art: "rest", tabelle: "app_state" }, _zweitesOnglet: { gelesenVor: "x" } },
+      await ctx("projekteRepository.katalogSetzen"));
+    const passe = JSON.stringify(r.args);
+    expect(passe).not.toMatch(/_zweitesOnglet/);
+    expect(passe).not.toMatch(/"art":"rest"/);
+  });
+
+  it("③ la garde « Kunde angeben » retrouve sa voix, et le journal ne reçoit plus [object Object]", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // clean() est String(x ?? "").trim() : sur une enveloppe il rend
+    // « [object Object] », qui est VRAI, donc la garde ne partait jamais et
+    // le catalogue s'écrivait sous cette clef. 182 fois dans le monde rejoué.
+    const r = await argumenteBauen("projekteRepository.katalogSetzen",
+      { kunde: "AVG Karlsruhe", code: "250", preis: 62.5, akteur: "Ruben Alt" },
+      await ctx("projekteRepository.katalogSetzen"));
+    expect(typeof r.args[0]).toBe("string");
+    expect(String(r.args[0])).not.toBe("[object Object]");
+  });
+
+  it("④ une porte dont les noms ne sont PAS lisibles garde son repli : on ne casse pas ce qui marche", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // `abschlussRepository.oeffnen({ … })` prend UN objet destructuré : le
+    // repli y est JUSTE, et le rendre positionnel le casserait. 222 portes
+    // sont dans ce cas sur le rejeu, contre 148 à corriger.
+    const r = await argumenteBauen("abschlussRepository.oeffnen",
+      { monat: "2026-11", grund: "essai" }, await ctx("abschlussRepository.oeffnen"));
+    expect(r.modus).toBe("objet");
+    expect(r.args).toHaveLength(1);
+    expect(r.args[0]).toMatchObject({ monat: "2026-11" });
+  });
+});
+
+// ============================================================
+//  LE MÊME CORRECTIF, TROUVÉ DEUX FOIS · ce que la seconde fenêtre ajoute
+//  (15.10.2026)
+// ============================================================
+//  Les deux fenêtres ont écrit ce correctif en parallèle, chacune de son côté.
+//  J'AI RETIRÉ LE MIEN : la lecture du fichier ENTIER avec refus en cas de
+//  désaccord (`namenAusDeklaration`) est plus robuste que la mienne, qui
+//  s'ancrait à la ligne annoncée par le registre — un registre peut avoir
+//  bougé, le fichier non. Deux implémentations d'une même règle, c'est la
+//  divergence que ce fichier passe ses commentaires à éviter.
+//
+//  Ne restent ici que les DEUX témoins que son bloc ne porte pas, et qui
+//  tiennent la prudence la plus coûteuse à reperdre : le refus de DEVINER.
+describe("LAUF 4 · banc · la déclaration lue au fichier refuse de deviner", () => {
+  const ctx = async (torName) => {
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    return { tag: "2026-11-27", geste: { id: "essai-devine", uhr: "2026-11-27T09:00" },
+      tor: await torAufloesen(torName),
+      akteur: { profil: "master", konto: "p-rolle-master", name: "Wilfrid Nya",
+        drole: "master", maId: null } };
+  };
+
+  it("⑤ DEUX DÉCLARATIONS QUI NE S'ACCORDENT PAS ⇒ null, et le repli par objet reste", async () => {
+    const { namenAusDeklaration } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // Les deux cas sont RÉELS, et ce sont les deux sortes de désaccord.
+    // Un nombre de places différent : `senden(konvId, msg)` et
+    // `senden(konvId, msg, optionen)` cohabitent dans le même fichier. Deviner,
+    // c'est appeler une porte à trois places avec deux arguments.
+    expect(namenAusDeklaration("src/modules/chat/repository.js", "senden")).toBeNull();
+    // Des NOMS différents : `mitarbeiterEntfernt(mitarbeiterId, akteur)` et
+    // `(maId, akteur)`. Deviner, c'est chercher dans le geste une clef que la
+    // porte retenue ne porte pas — et donc remplir la place avec autre chose.
+    expect(namenAusDeklaration("src/modules/fuhrpark/repository.js", "mitarbeiterEntfernt")).toBeNull();
+    // Et quand les déclarations S'ACCORDENT, elle répond : trois fois `(ids)`
+    // dans les notifications (demo, kv, façade) donnent bien un seul nom.
+    expect(namenAusDeklaration("src/modules/notifications/repository.js", "zurueckziehenAlle"))
+      .toEqual(["ids"]);
+    // Rien à lire : on décline au lieu de lever.
+    expect(namenAusDeklaration("src/modules/projekte/nexistepas.js", "katalogSetzen")).toBeNull();
+    expect(namenAusDeklaration("src/modules/projekte/repository.js", "methodeQuiNexistePas")).toBeNull();
+    expect(namenAusDeklaration(null, "katalogSetzen")).toBeNull();
+    expect(namenAusDeklaration("src/modules/projekte/repository.js", null)).toBeNull();
+  });
+
+  it("⑥ RIEN NE S'INVENTE : une place que le geste ne nomme pas laisse le passage par objet", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const c = await ctx("projekteRepository.katalogSetzen");
+    // `code` manque. La porte déclare quatre places ; le banc n'en fabrique
+    // aucune, et il ne passe pas trois arguments à une porte qui en veut
+    // quatre : il garde le repli, qui au moins se VOIT dans la preuve.
+    const r = await argumenteBauen("projekteRepository.katalogSetzen",
+      { kunde: "AVG Karlsruhe", preis: 62.5 }, c);
+    expect(r.modus).toBe("objet");
+    // Témoin de contraste : avec les trois noms du geste (l'acteur venant de
+    // la SESSION), la voie de la signature s'ouvre.
+    const ok = await argumenteBauen("projekteRepository.katalogSetzen",
+      { kunde: "AVG Karlsruhe", code: "250", preis: 62.5 }, c);
+    expect(ok.modus).toBe("signature");
+    expect(ok.args).toEqual(["AVG Karlsruhe", "250", 62.5, "Wilfrid Nya"]);
+  });
+});
+
+// ============================================================
+//  LA CARTE « je » DIT LE DOMAINE DE LA PORTE, PAS LE FICHIER
+//  (15.10.2026 · classe C de M4, routée vers K2 — `tore.mjs`)
+// ============================================================
+//  `M4-LIVE-RIGHT-REMOVED.md` : 14 cas où le contrôle retire un droit que la
+//  porte ne juge pas. `torBereich` lit le PREMIER `torWache("…")` du fichier et
+//  ignore la carte `je`, qui nomme le domaine PORTE PAR PORTE :
+//
+//    wache: torWache("anschlaege", {
+//      je: { alsGelesen: "lesequittung", lesungZuruecknehmen: "lesequittung" },
+//
+//  Le contrôle retirait donc « anschlaege » à l'acteur et concluait que la
+//  garde n'avait pas tenu — alors qu'elle n'avait jamais été INTERROGÉE : la
+//  porte juge « lesequittung ». D'où la phrase de la coordination, « ZÉRO
+//  VERROU FRANCHI », qui TIENT, et dont on sait maintenant pourquoi.
+//
+//  LE SENS VOYAGE AVEC LE CHIFFRE : ces 14 cas tomberont SANS que l'app ait
+//  changé d'une ligne. C'est une correction d'instrument, à ne jamais citer
+//  comme un progrès de l'app — même lecture que les 157 de `checkinBuchen`.
+describe("LAUF 4 · banc · la carte « je » dit le domaine, porte par porte", () => {
+  it("① le domaine d'une porte vient de sa carte « je » quand elle en a une", async () => {
+    const { torBereich } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    // Déclaré dans src/modules/anschlaege/repository.js:403.
+    expect(torBereich("anschlaegeRepository.alsGelesen")).toBe("lesequittung");
+    expect(torBereich("anschlaegeRepository.lesungZuruecknehmen")).toBe("lesequittung");
+    // Une SŒUR du même fichier, hors de la carte : elle garde le domaine global.
+    expect(torBereich("anschlaegeRepository.erstellen")).toBe("anschlaege");
+  });
+
+  it("② les quatre autres cartes « je » de la maison sont lues aussi", async () => {
+    const { torBereich } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    const register = new Set(JSON.parse(readFileSync("src/diagnose/gate-sweep.json", "utf8"))
+      .tore.map((z) => z.porte));
+    // M4 nomme quatre autres déclarations : on vérifie que CHACUNE est lue, et
+    // on lit le domaine attendu dans la source plutôt que de le recopier ici —
+    // un attendu recopié ne prouve que la recopie.
+    for (const [datei, porte] of [
+      ["src/modules/ln/anfrageRepository.js", "lnAnfrageRepository"],
+      ["src/modules/ln/managementRepository.js", "lnManagementRepository"],
+      ["src/modules/ln/rechnungRepository.js", "lnRechnungRepository"],
+      ["src/modules/verwaltung/repository.js", "verwaltungRepository"],
+    ]) {
+      const txt = readFileSync(datei, "utf8");
+      const je = /je:\s*\{([^}]*)\}/.exec(txt);
+      expect(je, datei).not.toBeNull();
+      for (const m of je[1].matchAll(/([A-Za-z_$][\w$]*)\s*:\s*["']([^"']+)["']/g)) {
+        const nom = `${porte}.${m[1]}`;
+        // LA LIMITE, NOMMÉE PLUTÔT QUE CONTOURNÉE : la carte se lit au
+        // FICHIER, et `torBereich` tient le fichier du REGISTRE. Une porte
+        // que le registre ne connaît pas n'a donc pas de fichier ici, et son
+        // domaine reste null — injouable, jamais approché. Deux portes sont
+        // dans ce cas (`lnRechnungRepository.zeitraumZuordnen` et
+        // `aufheben`), et c'est un trou du registre que M4 route vers K4,
+        // pas un trou de cette fonction.
+        if (!register.has(nom)) { expect(torBereich(nom), nom).toBeNull(); continue; }
+        expect(torBereich(nom), nom).toBe(m[2]);
+      }
+    }
+  });
+
+  it("③ UN DOMAINE INCONNU NE SE DEVINE PAS : il reste null, et l'essai devient injouable", async () => {
+    const { torBereich } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    // Une porte dont le fichier ne porte aucune garde : null, et les deux
+    // contrôles qui s'en servent rendent alors NICHT_SPIELBAR avec leur
+    // phrase (« domaine de la garde inconnu »), jamais un essai joué sur un
+    // domaine approché.
+    expect(torBereich("porteQuiNexistePasRepository.rien")).toBeNull();
+  });
+});
+
+// ------------------------------------------------------------
+//  UNE RÈGLE, UNE MAISON (15.10.2026 — correctif ④)
+// ------------------------------------------------------------
+//  En écrivant le correctif ① j'ai recopié dans `aufrufer.mjs` les quatre
+//  formes de déclaration que `objet-exposition.mjs` portait déjà — c'est-à-dire
+//  que j'ai créé, le soir même, la dette que ce fichier passe ses commentaires
+//  à dénoncer. Elles n'ont plus qu'une maison, et ce témoin empêche la
+//  troisième de naître. L'épreuve de l'instrument voisin est inchangée après
+//  déduplication : 23 portes nues, 22 exactes, 0 fausse, et les 23 CAS
+//  identiques un à un.
+// ------------------------------------------------------------
+describe("LAUF 4 · banc · une règle n'a qu'une maison", () => {
+  it("les quatre formes de déclaration ne sont écrites qu'une fois dans tout le banc", async () => {
+    const { readdirSync } = await import("node:fs");
+    const DIR = "scripts/v10/lauf4/banc";
+    // Le repère : le début de la PREMIÈRE des quatre formes, tel qu'il est
+    // écrit dans le code. Un fichier qui le porte définit les formes.
+    const REPERE = "new RegExp(`(?:export";
+    const porteurs = readdirSync(DIR).filter((f) => f.endsWith(".mjs"))
+      .filter((f) => readFileSync(join(DIR, f), "utf8").includes(REPERE));
+    expect(porteurs, `les formes sont écrites dans ${porteurs.length} fichiers`).toEqual(["aufrufer.mjs"]);
+  });
+});
+
+// ============================================================
+//  L'ENVELOPPE SAIT-ELLE PESER UN OCTET ? (15.10.2026, question de D1)
+//
+//  « Sans WebCrypto, l'empreinte est `null`, et `null` ne se compare à rien :
+//  la porte dépose comme avant » — c'est la maison qui l'écrit
+//  (src/lib/dokument/ablage.js:1310), et c'est la forme exacte de ce que ce
+//  lot poursuit depuis hier : UNE GARDE DÉSARMÉE PASSE AUSSI BIEN QU'UNE
+//  GARDE QUI TIENT. Là mon enveloppe désarmait une garde par sa FORME (le
+//  repli objet qui fusionnait les arguments) ; ici l'environnement la
+//  désarmerait par son ABSENCE, et le relevé serait vert des deux façons.
+//
+//  MESURÉ LE 15.10 : l'enveloppe du banc porte `crypto.subtle` (node 22,
+//  environnement vitest `node` — aucun `environment` déclaré, aucun
+//  `vitest-environment` dans le lot, aucun `stubGlobal` du banc), et
+//  `sha256VonDatenUrl` rend un vrai SHA-256. Les gardes d'empreinte du LAUF 4
+//  ont donc été mesurées ARMÉES, et le rejeu des 28 jours tient.
+//
+//  CES DEUX TÉMOINS SONT LÀ POUR LE JOUR OÙ CE NE SERAIT PLUS VRAI : le
+//  premier mesure l'enveloppe, le second exige que le coureur des jours
+//  refuse de partir sans elle.
+// ============================================================
+describe("l'enveloppe du banc et l'empreinte des octets", () => {
+  it("porte crypto.subtle et rend un vrai SHA-256 : les gardes d'empreinte sont armées", async () => {
+    const c = globalThis.crypto;
+    expect(c && typeof c.subtle, "crypto.subtle dans l'enveloppe du banc").toBe("object");
+    expect(typeof c.subtle.digest).toBe("function");
+    const { sha256VonDatenUrl } = await import("../../lib/dokument/empreinte.js");
+    const emp = await sha256VonDatenUrl("data:application/pdf;base64,JVBERi0xLjQK");
+    // L'empreinte des octets du scan que le Drehbuch dépose le 28.11.
+    expect(emp).toMatch(/^[0-9a-f]{64}$/);
+    // Et elle PÈSE : deux octets différents ne donnent pas la même valeur.
+    const autre = await sha256VonDatenUrl("data:application/pdf;base64,JVBERi0xLjUK");
+    expect(autre).not.toBe(emp);
+  });
+
+  it("le coureur des jours refuse de partir sans elle", async () => {
+    const { readFileSync } = await import("node:fs");
+    const txt = readFileSync("src/__tests__/lauf4/banc-jourjeu.test.js", "utf8");
+    expect(txt).toContain("async function enveloppePruefen()");
+    // Le témoin est pris AVANT le verrou : une enveloppe aveugle ne prend même
+    // pas la place du coureur.
+    const temoin = txt.indexOf("await enveloppePruefen();");
+    const verrou = txt.indexOf("\n    verrouNehmen(JOUR);");
+    expect(temoin, "le témoin est appelé").toBeGreaterThan(0);
+    expect(verrou, "le verrou est pris").toBeGreaterThan(0);
+    expect(temoin).toBeLessThan(verrou);
+  });
+});
+
+// ============================================================
+//  CORRECTIF ⑥ — LA PORTE À UN SEUL PARAMÈTRE, ET LE GESTE QUI LE NOMME.
+//
+//  LE FAIT QUI L'A TROUVÉ : neuf avis de mon propre monde rejoué n'ont AUCUN
+//  destinataire, et leur contenu dit pourquoi — ils portent
+//  `{ "n": { an: "ma:m03", … } }`. `sende(n)` déclare un paramètre nommé `n`,
+//  le geste écrit `{ n: { … } }`, et mon repli `objet` passait l'enveloppe.
+//  C'est l'objet fusionné du correctif ①, à l'arité 1, que ① laissait passer.
+//
+//  ET C'EST LA RACINE DU FAUX VERT QUE ③ FAIT ABSTENIR :
+//  `zurueckziehenAlle(ids)` recevait `{ ids: [...] }`, `Array.isArray` était
+//  faux, la porte rendait `{ entfernt: 0 }` sans lever. ③ empêche le contrôle
+//  de conclure ; ⑥ supprime la cause.
+//
+//  MESURÉ SUR LA TABLE ENTIÈRE : neuf portes touchées sur 515, toutes
+//  vérifiées à la source comme paramètre POSITIONNEL unique (sende(n),
+//  zurueckziehen(id), zurueckziehenAlle(ids), markAlleGelesen(who),
+//  sendeAlle(liste), writeIndex(tags), praesenzVerlassen(tag),
+//  psaBestellungLiefern(id), regelnZuruecksetzen(grund)).
+// ============================================================
+describe("correctif ⑥ — un seul paramètre déclaré, et le geste le nomme", () => {
+  const ctxDe = async (nom) => {
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    return { tor: await torAufloesen(nom) };
+  };
+
+  it("l'enveloppe est ouverte : la porte reçoit la valeur, pas le sac", async () => {
+    const { einzelArgument } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const ctx = await ctxDe("notificationsRepository.zurueckziehenAlle");
+    const roh = ctx.tor.objekt[ctx.tor.methode];
+    // CE QUE CELA REMPLACE : args = [{ ids: [...] }], Array.isArray faux,
+    // la porte rend { entfernt: 0 } sans rien retirer.
+    const r = einzelArgument(roh, { ids: ["n1", "n2"] }, ctx);
+    expect(r).not.toBeNull();
+    expect(r.name).toBe("ids");
+    expect(r.wert).toEqual(["n1", "n2"]);
+  });
+
+  // 15.10.2026 — CE TÉMOIN VISAIT `sende`, QUI A MAINTENANT SON ADAPTATEUR.
+  // Il rendait donc « adaptateur » et non « einzig » : il ne mesurait plus ⑥
+  // du tout, il mesurait l'adaptateur. Un témoin qui change de sujet sans le
+  // dire est pire qu'un témoin absent. Il vise désormais `zurueckziehen`, qui
+  // dépend ENCORE de ⑥ — vérifié : aucune entrée AUFRUFER ne la nomme.
+  it("et le constructeur d'arguments le pose vraiment ainsi", async () => {
+    const { argumenteBauen, AUFRUFER } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const TOR = "notificationsRepository.zurueckziehen";
+    expect(AUFRUFER[TOR], "la porte du témoin ne doit PAS avoir d'adaptateur").toBeUndefined();
+    const ctx = await ctxDe(TOR);
+    const { args, modus } = await argumenteBauen(TOR, { id: "schicht-zuweisung:m03:23.11-29.11.26:2:3" }, ctx);
+    expect(modus).toBe("einzig");
+    expect(args).toHaveLength(1);
+    // La valeur elle-même, et SANS clef de session ajoutée : ce qui part dans
+    // le monde est ce que le geste a écrit, rien de plus.
+    expect(args[0]).toBe("schicht-zuweisung:m03:23.11-29.11.26:2:3");
+  });
+
+  it("LE BORD : plusieurs clefs métier, et le sac repart entier", async () => {
+    const { einzelArgument } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const ctx = await ctxDe("notificationsRepository.sende");
+    const roh = ctx.tor.objekt[ctx.tor.methode];
+    expect(einzelArgument(roh, { n: { an: "ma:m03" }, autre: 1 }, ctx)).toBeNull();
+  });
+
+  it("LE BORD : une porte qui DÉSTRUCTURE son objet n'entre jamais ici", async () => {
+    const { einzelArgument, parameterNamen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const ctx = await ctxDe("lnPostfachRepository.erwartungZuruecknehmen");
+    const roh = ctx.tor.objekt[ctx.tor.methode];
+    // `erwartungZuruecknehmen({ sid, von, grund })` : la déstructuration rend
+    // `null` dans parameterNamen (le test de l'identifiant), des deux côtés.
+    expect(parameterNamen(roh)).toBeNull();
+    expect(einzelArgument(roh, { sid: "s1" }, ctx)).toBeNull();
+  });
+});
+
+// ============================================================
+//  `alleAnker` — LE VOCABULAIRE DE LA TABLE `--banc-anker` EST CELUI QUI LA LIT.
+//
+//  `ankerGegenBanc` (ecran/schritte.mjs:374) compare les ancres d'un geste au
+//  tableau que le banc rend, PAR ÉGALITÉ DE CHAÎNE. Si le banc écrivait
+//  « kf-item » là où le Drehbuch écrit « .kf-item », chaque ancre de classe
+//  serait déclarée ABSENTE alors qu'elle est là. Ces témoins tiennent les
+//  trois formes dans l'écriture exacte que `ankerFinden` cherche déjà.
+// ============================================================
+describe("alleAnker — les trois formes d'ancre, dans l'écriture qui les cherche", () => {
+  it("rend data-anker, la classe avec son point et l'id avec son dièse", async () => {
+    const { alleAnker, ankerFinden } = await import("../../../scripts/v10/lauf4/banc/schirme.mjs");
+    const html = '<div data-anker="bestaetigung.zeile" class="kf-item gross" id="zeile-1">'
+      + '<button data-anker="bestaetigung.ja">Ja</button></div>';
+    const a = alleAnker(html);
+    expect(a).toContain("bestaetigung.zeile");
+    expect(a).toContain("bestaetigung.ja");
+    expect(a).toContain(".kf-item");
+    expect(a).toContain(".gross");
+    expect(a).toContain("#zeile-1");
+    // LE CONTRAT : tout ce que `alleAnker` nomme, `ankerFinden` le retrouve.
+    for (const x of a) expect(ankerFinden(html, x).length, x).toBeGreaterThan(0);
+  });
+
+  it("ne rend rien d'un balisage vide, et ne double pas une ancre répétée", async () => {
+    const { alleAnker } = await import("../../../scripts/v10/lauf4/banc/schirme.mjs");
+    expect(alleAnker("")).toEqual([]);
+    expect(alleAnker(null)).toEqual([]);
+    const deux = '<i data-anker="a.b"></i><i data-anker="a.b"></i>';
+    expect(alleAnker(deux)).toEqual(["a.b"]);
+  });
+});
+
+// ------------------------------------------------------------
+//  CHANTIER ③ · `dokumentAblaufMelden` — L'EFFECTIF, PAS « QUI »
+//  (15.10.2026)
+// ------------------------------------------------------------
+//  Quatre gestes mouraient sur `(mitarbeiter || []).map is not a function`,
+//  dont un compté FAIL contre l'app. Ces témoins gardent les DEUX moitiés de
+//  la réparation : qu'elle existe, et qu'elle ne soit pas la réparation
+//  évidente — envelopper la chaîne dans une liste — qui aurait rendu un vert
+//  ne prouvant rien, l'id juste et l'id faux et le vide faisant le même
+//  travail à l'intérieur de la porte.
+describe("③ · l'adaptateur de dokumentAblaufMelden", () => {
+  const TOR = "verwaltungRepository.dokumentAblaufMelden";
+  const PROSE = "{les quinze Mitarbeiter des Stammdaten, m01 à m15}";
+  const monde = () => JSON.parse(readFileSync(
+    join(LAUF4_DIR, "SCHNAPPSCHUSS-BANC-2026-11-30.json"), "utf8")).zustand;
+
+  const bauen = async (eingabe) => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    await zustandSetzen(JSON.parse(JSON.stringify(monde())));
+    const tor = await torAufloesen(TOR, {});
+    const akteur = { name: "Petra Sommer", drole: "Verwaltung", maId: null };
+    return argumenteBauen(TOR, eingabe, { tag: "2026-11-30", akteur, tor,
+      geste: { tor: TOR, eingabe, uhr: "2026-12-01T08:00:00+01:00" } });
+  };
+
+  it("passe à la porte des FICHES, jamais la chaîne que le geste écrit", async () => {
+    const b = await bauen({ mitarbeiter: "M06", dokument: "le document qui expire le 02.12" });
+    expect(b.modus).toBe("adaptateur");
+    const m = b.args[0].mitarbeiter;
+    expect(Array.isArray(m)).toBe(true);
+    expect(m.length).toBeGreaterThan(0);
+    // CE QUE LE TÉMOIN GARDE VRAIMENT : des fiches, pas des identifiants. Une
+    // liste de chaînes passe `Array.isArray` et fait pourtant, à l'intérieur
+    // de la porte, exactement ce que fait une liste vide.
+    for (const f of m) expect(typeof f, JSON.stringify(f)).toBe("object");
+    for (const f of m) expect(typeof f.id).toBe("string");
+  });
+
+  it("dit dans sa trace ce qu'il a passé ET ce qu'il a laissé tomber", async () => {
+    const b = await bauen({ mitarbeiter: PROSE, now: "2026-11-26T08:00:00+01:00" });
+    const tr = (b.aufgeloest || []).filter((x) => x && x.feld === TOR)[0];
+    expect(tr, "l'adaptateur doit tracer son choix").toBeTruthy();
+    expect(tr.phrase).toContain("stammdatenLesen");
+    // La prose du geste n'est pas lue — et le relevé le DIT, au lieu de la
+    // faire disparaître. Un champ qu'on ignore en silence est un champ que
+    // personne ne corrigera jamais.
+    expect(tr.phrase).toContain(PROSE);
+    expect(tr.phrase).toContain("ne le lit pas");
+  });
+
+  it("laisse sa voix au geste qui porte déjà ses fiches", async () => {
+    const fiches = [{ id: "m06", name: "Andrei Popescu" }, { id: "m12", name: "X" }];
+    const b = await bauen({ mitarbeiter: fiches, now: "2026-12-01T08:00:00+01:00" });
+    expect(b.args[0].mitarbeiter).toEqual(fiches);
+    const tr = (b.aufgeloest || []).filter((x) => x && x.feld === TOR)[0];
+    expect(tr.phrase).toContain("telles quelles");
+  });
+
+  it("rend l'horloge du geste à la porte, et non celle du jour où l'on relit", async () => {
+    const b = await bauen({ mitarbeiter: PROSE, now: "2026-12-04T08:00:00+01:00" });
+    expect(b.args[0].now instanceof Date).toBe(true);
+    expect(b.args[0].now.toISOString()).toBe("2026-12-04T07:00:00.000Z");
+  });
+
+  it("les quatre gestes qui mouraient atteignent la porte et la font répondre", async () => {
+    const { verwaltungRepository } = await import("../../modules/verwaltung/repository.js");
+    const quatre = [
+      { mitarbeiter: PROSE, now: "2026-11-26T08:00:00+01:00" },
+      { mitarbeiter: PROSE, now: "2026-11-26T08:00:00+01:00" },
+      { mitarbeiter: PROSE, now: "2026-12-04T08:00:00+01:00" },
+      { mitarbeiter: "M06", dokument: "le document qui expire le 02.12" },
+    ];
+    for (const e of quatre) {
+      const b = await bauen(e);
+      const avant = fussabdruck(await zustandNehmen());
+      const r = await verwaltungRepository.dokumentAblaufMelden(...b.args);
+      expect(r.geprueft).toBeGreaterThan(0);
+      // Le monde BOUGE : la porte a travaillé, elle n'a pas été refusée en
+      // amont. Sans cela, « geprueft > 0 » se contenterait d'une lecture.
+      expect(unterschiede(avant, fussabdruck(await zustandNehmen())).length).toBeGreaterThan(0);
+    }
+  });
+
+  it("un monde sans effectif est un MONDE, pas une porte qui rend zéro", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    const nu = JSON.parse(JSON.stringify(monde()));
+    nu.mem["app:stammdaten"] = { ...nu.mem["app:stammdaten"], mitarbeiter: [] };
+    await zustandSetzen(nu);
+    const tor = await torAufloesen(TOR, {});
+    const b = await argumenteBauen(TOR, { mitarbeiter: PROSE }, {
+      tag: "2026-11-30", akteur: { name: "Petra Sommer", drole: "Verwaltung", maId: null },
+      tor, geste: { tor: TOR, eingabe: {}, uhr: "2026-12-01T08:00:00+01:00" } });
+    expect(b.monde).toBeTruthy();
+    expect(b.args).toBeUndefined();
+  });
+});
+
+// ------------------------------------------------------------
+//  LES PORTES D'AVIS : L'ENVELOPPE N'EST PAS LA CLOCHE (15.10.2026)
+// ------------------------------------------------------------
+//  La coordination proposait UNE LIGNE — `(e) => [e.n]`. Mesuré d'abord : les
+//  gestes bien formés passaient DÉJÀ en `einzig` depuis le correctif ⑥, et la
+//  ligne aurait passé `undefined` au seul geste qui tombait encore en `objet`.
+//  Ces témoins gardent les deux faits : l'avis nu pour qui en porte un, un
+//  INJOUABLE NOMMÉ pour qui n'en porte pas — jamais une cloche fabriquée.
+describe("les portes d'avis · l'enveloppe n'est pas la cloche", () => {
+  const monde = () => JSON.parse(readFileSync(
+    join(LAUF4_DIR, "SCHNAPPSCHUSS-BANC-2026-11-25.json"), "utf8")).zustand;
+  const bauen = async (tor, eingabe) => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    await zustandSetzen(JSON.parse(JSON.stringify(monde())));
+    return argumenteBauen(tor, eingabe, { tag: "2026-11-26",
+      akteur: { name: "T", drole: "einsatzleiter", maId: null },
+      tor: await torAufloesen(tor, {}), geste: { tor, eingabe } });
+  };
+  const AVIS = { id: "schicht-zuweisung:m03:23.11-29.11.26:2:3", an: "ma:m03",
+    typ: "schicht_zuweisung", titel: "T", text: "t" };
+
+  it("passe l'avis NU, jamais l'enveloppe qui le contient", async () => {
+    const b = await bauen("notificationsRepository.sende", { n: AVIS, basis: { art: "rest" } });
+    expect(b.args[0]).toEqual(AVIS);
+    // LE CŒUR DU TÉMOIN : pas de `n` imbriqué, pas de champ de session collé
+    // à côté. C'est ce mélange que l'app rangeait sous un id fabriqué.
+    expect("n" in b.args[0]).toBe(false);
+    for (const k of ["akteur", "drole", "rolle", "schreibRechte"]) expect(k in b.args[0]).toBe(false);
+    expect(b.args[0].an).toBe("ma:m03");
+  });
+
+  it("passe la liste telle quelle à sendeAlle", async () => {
+    const b = await bauen("notificationsRepository.sendeAlle", { liste: [AVIS, AVIS] });
+    expect(Array.isArray(b.args[0])).toBe(true);
+    expect(b.args[0]).toHaveLength(2);
+  });
+
+  it("rend INJOUABLE NOMMÉ le geste qui nomme la porte d'avis sans porter d'avis", async () => {
+    // L'eingabe d'une AUTRE porte (le contrôle `ohne-s3` de dokumentAblaufMelden).
+    const b = await bauen("notificationsRepository.sende", { mitarbeiter: "{les quinze…}", now: "2026-11-26T08:00:00+01:00" });
+    expect(b.unspielbar).toBeTruthy();
+    expect(b.args).toBeUndefined();
+    // Le motif NOMME les champs : sans eux, l'auteur du geste ne sait pas quoi
+    // corriger, et c'est la différence entre un injouable et un haussement
+    // d'épaules.
+    expect(b.unspielbar).toContain("mitarbeiter");
+    expect(b.unspielbar).toContain("now");
+  });
+
+  // MESURÉ EN ÉCRIVANT CE TÉMOIN, et gardé parce que c'est une vraie limite :
+  // un geste qui ne porte QUE `basis` n'atteint JAMAIS l'adaptateur. Le
+  // constructeur le coupe avant, en `sondage` (aufrufer.mjs, « un sondage muet
+  // ne se compte plus comme un appel objet fusionné »). C'est juste, et mon
+  // premier témoin le disait faux : il attendait un injouable.
+  it("laisse au sondage muet son chemin : la clef de mesure seule n'atteint pas l'adaptateur", async () => {
+    const b = await bauen("notificationsRepository.sende", { basis: { art: "rest" } });
+    expect(b.modus).toBe("sondage");
+    expect(b.unspielbar).toBeUndefined();
+  });
+
+  it("aucun geste de sende/sendeAlle ne dépose plus un objet sans destinataire", async () => {
+    const { verwaltungRepository: _ } = await import("../../modules/verwaltung/repository.js");
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    const { liesDrehbuch: _l } = await import("../../../scripts/v10/lauf4/geste-schema.mjs");
+    const { readdirSync } = await import("node:fs");
+    const gs = [];
+    for (const f of readdirSync(DREHBUCH_DIR).filter((x) => x.endsWith(".json"))) {
+      const j = JSON.parse(readFileSync(join(DREHBUCH_DIR, f), "utf8"));
+      for (const g of [].concat(j.gesten || [], j.kontrollen || []))
+        if (/^notificationsRepository\.(sende|sendeAlle)$/.test(g.tor || "")) gs.push(g);
+    }
+    expect(gs.length).toBeGreaterThan(15);
+    const tors = {};
+    const deposes = [];
+    for (const g of gs) {
+      if (!tors[g.tor]) tors[g.tor] = await torAufloesen(g.tor, {});
+      await zustandSetzen(JSON.parse(JSON.stringify(monde())));
+      const avant = new Set(((await zustandNehmen()).meldungen || []).map((n) => n && n.id));
+      const b = await argumenteBauen(g.tor, g.eingabe || {}, { tag: g.tag || "2026-11-26",
+        akteur: { name: "T", drole: "Verwaltung", maId: null }, tor: tors[g.tor], geste: g });
+      if (!b.args) continue;
+      try { await tors[g.tor].objekt[tors[g.tor].methode](...b.args); } catch { /* la porte parle */ }
+      for (const n of (await zustandNehmen()).meldungen || [])
+        // Le GESTE, pas l'identifiant fabriqué : `nx-<temps>-<hasard>` est
+        // justement ce que ce témoin dénonce, et l'épingler le rendrait rouge
+        // à chaque passage pour la mauvaise raison. Mesuré en l'écrivant.
+        if (n && !avant.has(n.id) && !n.an) deposes.push(g.id);
+    }
+    // LA LISTE ET PAS LE COMPTE : un compteur qui tombe ne dit pas QUI tombe.
+    //
+    // CINQ DEVIENNENT UN, ET LE DERNIER N'EST PAS À MOI. Le geste qui reste
+    // ne porte QUE `basis`, donc le constructeur le coupe en `sondage` AVANT
+    // tout adaptateur — « le banc passe ce que le geste porte, rien, et laisse
+    // la porte parler ». Ici la porte « parle » en rangeant l'enveloppe sous un
+    // identifiant fabriqué. Je ne tords pas la règle du sondage, qui est
+    // partagée par toutes les portes, pour une seule : ce geste de couverture
+    // ATTEND un refus (`…refus-profil…`), et le correctif d'app de D1 — un
+    // objet qui n'est pas un avis se refuse au lieu de s'écrire — le lui donne.
+    // Mon adaptateur en ferme quatre, le sien ferme le cinquième, et NI L'UN NI
+    // L'AUTRE SEUL NE LES FERME TOUS. Le jour où son correctif est au socle,
+    // cette liste tombe à vide et le témoin le dira.
+    expect(deposes).toEqual([
+      "2026-12-05|k10-mitarbeiter-refus-profil-notificationsrepository-sende#deckung",
+    ]);
+  });
+});
+
+// ------------------------------------------------------------
+//  LES QUATORZE REFUS D'OUTIL, RELEVÉS EN CLASSANT LES BLOCKED (15.10.2026)
+// ------------------------------------------------------------
+//  Sur 1 963 cellules « le geste a été refusé », 1 949 portaient un motif de la
+//  maison et QUATORZE une erreur JS. Un refus causé par mon outil n'est pas un
+//  refus de l'app. Ces témoins gardent les trois formes.
+describe("les refus d'OUTIL · trois formes, trois réponses", () => {
+  const bauen = async (tor, eingabe) => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    await zustandSetzen(JSON.parse(JSON.stringify(JSON.parse(readFileSync(
+      join(LAUF4_DIR, "SCHNAPPSCHUSS-BANC-2026-11-28.json"), "utf8")).zustand)));
+    return argumenteBauen(tor, eingabe, { tag: "2026-11-29",
+      akteur: { name: "Marek Wolf", drole: "einsatzleiter", maId: null },
+      tor: await torAufloesen(tor, {}), geste: { tor, eingabe } });
+  };
+
+  it("UN INSTANT ISO DEVIENT UNE DATE : `jetzt` cesse de tuer rueckRepository.erinnern", async () => {
+    const b = await bauen("rueckRepository.erinnern",
+      { tag: "30.11-06.12.26", namen: ["Emre Kaya"], jetzt: "2026-11-29T09:00:00.000Z" });
+    expect(b.modus).toBe("signature");
+    const jetzt = b.args.find((a) => a instanceof Date);
+    expect(jetzt, "un paramètre `jetzt` doit arriver en Date").toBeTruthy();
+    expect(jetzt.toISOString()).toBe("2026-11-29T09:00:00.000Z");
+  });
+
+  it("LE BORD : une date SANS heure reste une chaîne, parce que c'est une chaîne qu'on attend", async () => {
+    const { argumenteNachSignatur } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // La règle ne doit mordre que sur un horodatage complet. Sans ce bord, tout
+    // `datum: "2026-11-29"` de la maison deviendrait une Date et casserait
+    // ailleurs — la panne que ce correctif est censé réparer, déplacée.
+    const fn = (datum, jetzt) => [datum, jetzt];
+    const r = argumenteNachSignatur(fn, { datum: "2026-11-29", jetzt: "2026-11-29" }, { akteur: {} });
+    expect(typeof r[0]).toBe("string");
+    expect(typeof r[1]).toBe("string");
+  });
+
+  it("une PROSE là où un tableau va rend un injouable qui NOMME, et ne balaye rien", async () => {
+    const b = await bauen("baustelleCascade.verwaisteBaustellendatenBereinigen",
+      { weeks: "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran", wer: "Wilfrid Nya" });
+    expect(b.unspielbar).toBeTruthy();
+    expect(b.args).toBeUndefined();
+    // Le motif doit rappeler POURQUOI le banc ne choisit pas : ce geste efface.
+    expect(b.unspielbar).toContain("EFFACE");
+  });
+
+  it("et il JOUE quand le geste porte vraiment ses semaines", async () => {
+    const b = await bauen("baustelleCascade.verwaisteBaustellendatenBereinigen", { weeks: [] });
+    expect(b.unspielbar).toBeUndefined();
+    expect(b.args[0]).toEqual([]);
+    expect(b.args[1].drole).toBe("einsatzleiter");
+  });
+
+  it("une saisie d'écran décrite en champs rend un injouable qui renvoie à l'écran", async () => {
+    const b = await bauen("lohnsaetze.stammdatenSchreiben",
+      { mitarbeiter: "M13 Piotr Zieliński", feld: "Telefon", neu: "0151 2604 1313" });
+    expect(b.unspielbar).toBeTruthy();
+    expect(b.unspielbar).toContain("recette d'écran");
+    expect(b.unspielbar).toContain("mitarbeiter");
+  });
+});
+
+// ------------------------------------------------------------
+//  UN PARAMÈTRE DÉSTRUCTURÉ EST UN PARAMÈTRE, PAS UN MUR (15.10.2026)
+// ------------------------------------------------------------
+//  163 gestes finissaient en FAIL sur « Grund ist Pflicht » — EN PORTANT LEUR
+//  MOTIF. La maison expose ses portes deux fois : le contrat
+//  `(id, { grund, akteur } = {})` et l'enveloppe `(id, opts)`. Le joueur ne
+//  lisait que l'enveloppe, cherchait un champ « opts » qu'aucun geste ne
+//  porte, et retombait en `objet` : la porte recevait l'eingabe ENTIÈRE comme
+//  premier argument. Le banc accusait l'app de réclamer un motif déjà écrit.
+describe("la signature déstructurée · le contrat plutôt que l'enveloppe", () => {
+  const bauen = async (tor, eingabe) => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    await zustandSetzen(JSON.parse(JSON.stringify(JSON.parse(readFileSync(
+      join(LAUF4_DIR, "SCHNAPPSCHUSS-BANC-2026-11-25.json"), "utf8")).zustand)));
+    return argumenteBauen(tor, eingabe, { tag: "2026-11-26",
+      akteur: { name: "Petra Sommer", drole: "Verwaltung", maId: null },
+      tor: await torAufloesen(tor, {}), geste: { tor, eingabe } });
+  };
+
+  it("remballe l'objet d'options au lieu de tout empiler en premier argument", async () => {
+    const b = await bauen("verwaltungRepository.psaBestellungLoeschen",
+      { id: "vt2609-psa-best-01", grund: "Bestellung irrtümlich erfasst", akteur: "Petra Sommer" });
+    expect(b.modus).toBe("signature");
+    expect(b.args).toHaveLength(2);
+    expect(b.args[0]).toBe("vt2609-psa-best-01");
+    // LE CŒUR : `grund` arrive DANS l'objet d'options, là où la porte le lit.
+    expect(b.args[1].grund).toBe("Bestellung irrtümlich erfasst");
+  });
+
+  it("place l'objet d'options à SA position, même en troisième", async () => {
+    const b = await bauen("fuhrparkRepository.loeschen", { id: "f-01", akteur: "Petra Sommer", grund: "motif" });
+    expect(b.modus).toBe("signature");
+    expect(b.args).toHaveLength(3);
+    expect(b.args[0]).toBe("f-01");
+    expect(b.args[2].grund).toBe("motif");
+    // La session l'emporte sur l'eingabe pour ses champs, ici dans l'objet.
+    expect(b.args[2].rolle).toBe("Verwaltung");
+  });
+
+  it("LE BORD : un objet d'options que le geste ne remplit PAS fait décliner", async () => {
+    const { parameterFormen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { argumenteNachSignatur } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const fn = (id, { grund, notiz } = {}) => [id, grund, notiz];
+    expect(parameterFormen(fn)).toEqual([{ name: "id" }, { felder: ["grund", "notiz"] }]);
+    // Sans ce bord, une porte recevrait `{}` au lieu de son eingabe, et la
+    // panne se déplacerait au lieu de se réparer.
+    expect(argumenteNachSignatur(fn, { id: "x" }, { akteur: {} })).toBeNull();
+  });
+
+  it("LE BORD : un reste `...args` n'est pas une forme remplissable", async () => {
+    const { parameterFormen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    expect(parameterFormen((a, ...r) => [a, r])).toBeNull();
+  });
+
+  it("DES ARITÉS QUI SE CONTREDISENT NE SE TRANCHENT PAS", async () => {
+    const { formenAusDeklaration } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // Même prudence que `namenAusDeklaration`, mot pour mot : deviner y serait
+    // pire que se replier. Le fichier n'existe pas → null, pas une invention.
+    expect(formenAusDeklaration("src/ce-fichier-nexiste-pas.js", "x")).toBeNull();
+    expect(formenAusDeklaration(null, "x")).toBeNull();
+  });
+
+  it("le contrat du FICHIER l'emporte sur l'enveloppe qui le transmet", async () => {
+    const { formenAusDeklaration } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // Le fichier déclare psaBestellungLoeschen DEUX fois : le corps
+    // `(id, { grund, akteur } = {})` et l'enveloppe `(id, opts)`. Même arité,
+    // et l'une NOMME ce que l'autre transmet en bloc : on prend celle qui nomme.
+    const f = formenAusDeklaration("src/modules/verwaltung/repository.js", "psaBestellungLoeschen");
+    expect(f).toHaveLength(2);
+    expect(f[0]).toEqual({ name: "id" });
+    expect(f[1].felder).toContain("grund");
+  });
+});
