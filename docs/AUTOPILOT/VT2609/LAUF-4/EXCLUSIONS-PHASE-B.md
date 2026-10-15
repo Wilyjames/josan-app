@@ -7,7 +7,7 @@
 ## Ce qu'on te demande de signer, et pourquoi
 
 La porte de sortie de la phase B exige « zéro fonction sans ses liens d'amont et d'aval »
-(concept, §8). Sur les 765 fonctions de la Seitenabdeckung, **370 ont un côté vide** : 318 sans amont, 272 sans aval.
+(concept, §8). Sur les 765 fonctions de la Seitenabdeckung, **371 ont un côté vide** : 318 sans amont, 273 sans aval.
 
 Un côté vide n'est pas un défaut en soi, et c'est tout l'objet de ce document. Une
 fonction qui ne pousse aucune porte d'écriture ne PEUT pas avoir d'aval ; une fonction qui
@@ -18,11 +18,11 @@ c'est la preuve, et chaque ligne ci-dessous porte la sienne, vérifiable dans le
 
 | Classe | Lignes | Ce qu'elle dit |
 |---|---|---|
-| `exclusion-lecture-seule` | 272 | AVAL VIDE PARCE QUE LA FONCTION N'ÉCRIT RIEN |
+| `exclusion-lecture-seule` | 273 | AVAL VIDE PARCE QUE LA FONCTION N'ÉCRIT RIEN |
 | `exclusion-presentation` | 314 | AMONT VIDE PARCE QUE LA FONCTION NE LIT AUCUN FAIT |
 | `exclusion-intra-module` | 4 | AMONT VIDE PARCE QUE TOUT CE QU'ELLE LIT VIENT DE SON PROPRE MODULE |
 
-Total des lignes : 590 pour 370 fonctions — une fonction dont les DEUX côtés sont vides (220) porte deux lignes, une par côté.
+Total des lignes : 591 pour 371 fonctions — une fonction dont les DEUX côtés sont vides (220) porte deux lignes, une par côté.
 
 ## Ce que ta signature ne couvre pas
 
@@ -33,7 +33,7 @@ le relevé le voit et la ligne tombe d'elle-même : aucune de ces exclusions n'e
 
 ---
 
-## Classe 1 · AVAL VIDE PARCE QUE LA FONCTION N'ÉCRIT RIEN — 272 lignes
+## Classe 1 · AVAL VIDE PARCE QUE LA FONCTION N'ÉCRIT RIEN — 273 lignes
 
 Ses unités ne poussent AUCUNE des portes d'écriture du registre. Une fonction qui ne pose rien ne peut pas être relue ailleurs : exiger un aval d'elle serait exiger qu'une lecture écrive. La preuve est l'ensemble VIDE des portes poussées, et il se vérifie porte par porte sur les 513 du registre.
 
@@ -95,6 +95,7 @@ Ses unités ne poussent AUCUNE des portes d'écriture du registre. Une fonction 
 | `BE\|mitarbeiter\|mitarbeiter-wecker` | aval | 0 porte d'écriture poussée par ses 2 site(s) |
 | `BE\|statistiker\|statistiker-bilanz` | aval | 0 porte d'écriture poussée par ses 3 site(s) |
 | `BE\|teamleiter\|teamleiter-plan-kasten` | aval | 0 porte d'écriture poussée par ses 2 site(s) |
+| `BE\|teamleiter\|teamleiter-schwarzes-brett` | aval | 0 porte d'écriture poussée par ses 1 site(s) — sites retrouvés par les mots de son ancre : la fiche du 05.09 ne cite plus rien qui existe, donc la preuve ci-dessus vaut pour les unités retrouvées et non pour une fiche |
 | `BE\|unterkunft\|unterkunft-msgs` | aval | 0 porte d'écriture poussée par ses 1 site(s) |
 | `BE\|unterkunft\|unterkunft-schwarzes-brett` | aval | 0 porte d'écriture poussée par ses 2 site(s) |
 | `BE\|verwaltung\|verwaltung-bestaetigungen` | aval | 0 porte d'écriture poussée par ses 5 site(s) |
@@ -652,13 +653,13 @@ Ses unités lisent des faits, mais tous écrits dans son module, ou par aucune p
 
 ## La signature
 
-> **SIGNÉE.** Je, Wilfrid, ai lu les 590 lignes ci-dessus et je les accepte comme exclusions de la phase B du LAUF 4.
+> **SIGNÉE.** Je, Wilfrid, ai lu les 591 lignes ci-dessus et je les accepte comme exclusions de la phase B du LAUF 4.
 >
-> Date : 2026-10-15 · Signature : **Wilfrid**, mot pour mot : « je siigne sur exclusion-phase » (à la fenêtre K1 des liens (Claude Code), sur la liste mesurée le 15.10.2026).
+> Date : 2026-10-15 · Signature : **Wilfrid**, mot pour mot : « je resigne  pour la phase B » (à la fenêtre de coordination du LAUF 4 (Claude Code), sur la liste remesurée le 15.10.2026 : 591 lignes, porte B OUVERT 0).
 >
 > La signature vit dans `SIGNATURE_PHASE_B` (`scripts/v10/lauf4/liens.mjs`) et non
 > dans ce fichier, qui se régénère : écrite ici, elle serait effacée à la première
-> course. Elle ne couvre que **590** lignes : si la mesure en
+> course. Elle ne couvre que **591** lignes : si la mesure en
 > rend un autre nombre, ce bloc le dit et la signature est à redemander.
 
 Si une seule ligne te paraît fausse, ne signe pas la liste : nomme la fonction, et elle

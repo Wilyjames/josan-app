@@ -10,30 +10,30 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 179,
+    "spielbar": 181,
     "ausgeschlossen": 6,
-    "fehlerhaft": 36,
+    "fehlerhaft": 34,
     "ursachen": {
       "aucune recette": 14,
-      "essai interdit sans ancre": 22
+      "essai interdit sans ancre": 20
     }
   },
   "gespielt": 206,
   "summe": {
     "FAIL": 77,
-    "PASS": 98,
+    "PASS": 99,
     "NICHT_SPIELBAR": 10,
-    "MONDE": 21
+    "MONDE": 20
   },
   "dauer": {
-    "aufbau_ms": 538,
-    "gesten_ms": 383290,
-    "gesamt_ms": 383829
+    "aufbau_ms": 501,
+    "gesten_ms": 404952,
+    "gesamt_ms": 405454
   },
   "klassen": {
     "FAIL": 77,
     "NICHT_SPIELBAR": 10,
-    "MONDE": 21
+    "MONDE": 20
   },
   "ecarts": [
     {
@@ -363,21 +363,21 @@
       "tor": "unterkunftZahlungRepository.erfassen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (0 en tout)"
+      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (2 en tout)"
     },
     {
       "id": "2026-12-08|lohn|buero-erfassen|M14#v3",
       "tor": "bueroRepository.eintragen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:buero : [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-12-03\",\"gepru → [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-12-03\",\"gepru) ; IDEMPOTENCE (le geste rejoué change le monde : state:buero : [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-12-03\",\"gepru → [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-12-03\",\"gepru)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:buero : [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-10-30\",\"maId\" → [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-10-30\",\"maId\") ; IDEMPOTENCE (le geste rejoué change le monde : state:buero : [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-10-30\",\"maId\" → [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-10-30\",\"maId\")"
     },
     {
       "id": "2026-12-08|unterkunft|t9-9-restbetrag|U02#v3",
       "tor": "unterkunftZahlungRepository.erfassen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (0 en tout)"
+      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (2 en tout)"
     },
     {
       "id": "2026-12-08|unterkunft|t9-9-korrigieren|U02#v3",
@@ -391,21 +391,21 @@
       "tor": "unterkunftZahlungRepository.erfassen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (0 en tout)"
+      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (2 en tout)"
     },
     {
       "id": "2026-12-08|unterkunft|zahlung|U03#v3",
       "tor": "unterkunftZahlungRepository.erfassen",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Zahlung de VT2609-U03 Saarbrücken pour 2026-12 au registre (0 en tout)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:unterkunft_zahlungen.zahlungen[1].betragIst : 700 → 1400) ; IDEMPOTENCE (le geste rejoué change le monde : state:unterkunft_zahlungen.zahlungen[1].betragIst : 700 → 1400)"
     },
     {
       "id": "2026-12-08|unterkunft|monat-zu|U01#v3",
       "tor": "unterkunftZahlungRepository.erfassen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Zahlung de VT2609-U01 Mannheim pour 2026-11 au registre (0 en tout)"
+      "zitat": "aucune Zahlung de VT2609-U01 Mannheim pour 2026-11 au registre (2 en tout)"
     },
     {
       "id": "2026-12-08|lnb|rechnung-doppelklick|RE-9003-N1#stoerung",
@@ -489,7 +489,7 @@
       "tor": "lehrenRepository.lehreSchreiben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Teamleiter · Marco Lenz » (vus : Marco Lenz))"
+      "zitat": "relecture en échec : glocke (58 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreSchliessen#kontrolle",
@@ -499,18 +499,11 @@
       "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht. · ohne_grund)"
     },
     {
-      "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
-      "tor": "lehrenRepository.lehreSchliessen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Teamleiter · Marco Lenz » (vus : Marco Lenz))"
-    },
-    {
       "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle",
       "tor": "todoRepository.aufgabeErinnerungenSenden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (468 ligne(s) au journal, aucune ne porte « aufgabe_erinnert » (états vus : lehre_festgehalten, zugriff_verweigert, lehre_geschlossen, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht)) ; glocke (31 ligne(s) au cloche, aucune ne porte « aufgabe_erinnerung » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (487 ligne(s) au journal, aucune ne porte « aufgabe_erinnert » (états vus : lehre_festgehalten, zugriff_verweigert, lehre_geschlossen, durchfuehrung_durchgefuehrt, zahlung_erfasst, notenvorschlag_erstellt)) ; glocke (34 ligne(s) au cloche, aucune ne porte « aufgabe_erinnerung » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenSenden#kontrolle",
@@ -825,12 +818,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 59,
+    "A": 60,
     "B": 0,
     "C": 0,
-    "K": 18,
+    "K": 17,
     "I": 0,
-    "M": 21,
-    "OFFEN": 123
+    "M": 20,
+    "OFFEN": 124
   }
 }

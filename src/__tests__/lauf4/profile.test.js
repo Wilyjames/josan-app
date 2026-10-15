@@ -84,8 +84,29 @@ function rechtVon(porte) {
   const wa = t.kontrollen["WRONG ACTOR"] || {};
   const methode = porte.split(".").slice(1).join(".");
   if (wa.beleg && /torWache\(/.test(wa.beleg)) {
-    const txt = zeilen(t.datei).slice(wa.zeile - 1, wa.zeile + 40).join("\n");
-    const i = txt.indexOf("torWache(");
+    // 15.10.2026 (LAUF 4, campagne de correctifs d'app) — LA FENÊTRE DE
+    // QUARANTE LIGNES ÉTAIT LA FAUTE, PAS LA RECHERCHE.
+    //
+    // Ce balayage cherchait `torWache(` PAR SON TEXTE — ce qui est juste — mais
+    // dans `slice(wa.zeile - 1, wa.zeile + 40)`, une fenêtre ouverte au NUMÉRO
+    // que le registre a enregistré. Corriger un défaut d'app insère des lignes
+    // dans le repository cité ; la fenêtre glisse, perd le `torWache(`, et le
+    // balayage conclut « refus attendu, mais X est ouvert à qm » — 51 entrées
+    // d'un coup, sur une app que personne n'a touchée. Mesuré sur la branche
+    // D-IDEM, où aucun diff ne touchait une ligne de droit.
+    //
+    // La maison le dit déjà dans la garde ㉒ du Gate Sweep : UNE CITATION SE
+    // VÉRIFIE PAR SON TEXTE, PAS PAR SON NUMÉRO. Le fichier entier est donc lu,
+    // et le numéro du registre ne sert plus que de DÉPARTAGE quand un fichier
+    // porte plusieurs gardes (mesuré le 15.10 : les repositories cités n'en
+    // portent qu'une seule, la fenêtre n'apportait donc rien — elle ne pouvait
+    // que rater).
+    const txt = zeilen(t.datei).join("\n");
+    const toutes = [...txt.matchAll(/torWache\(/g)].map((m) => m.index);
+    const depart = txt.split("\n").slice(0, Math.max(0, wa.zeile - 1)).join("\n").length;
+    const i = toutes.length
+      ? toutes.reduce((a, b) => (Math.abs(b - depart) < Math.abs(a - depart) ? b : a))
+      : -1;
     let d = 0, j = i + 8;
     for (; j < txt.length; j++) { if (txt[j] === "(") d++; else if (txt[j] === ")" && --d === 0) break; }
     const call = txt.slice(i, j + 1);

@@ -229,7 +229,14 @@
    },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.abteilungPosteingang#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|veraltet|chatRepository.abteilungPosteingang#kontrolle",
@@ -583,7 +590,15 @@
    },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-05|gf|veraltet|chatRepository.archivieren#kontrolle",
@@ -683,9 +698,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:625)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:632)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:625",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:632",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -761,7 +776,7 @@
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:882",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:918",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -769,7 +784,7 @@
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:841",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:862",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -784,27 +799,27 @@
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:628",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:635",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer korrekturMelden sur une mesure déjà gemeldet est refusé (schon_gemeldet) avant toute écriture : aucune seconde marque, aucune seconde ligne",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:631"
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:638"
     },
     {
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:847",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:883",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nichtkonformitaet_korrektur_gemeldet",
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:639"
+     "quelle": "src/lib/audit/nichtkonformitaeten.js:646"
     },
     {
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:848",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:884",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -844,7 +859,7 @@
     "anker": [
      "nk.geste.korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:354 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -856,9 +871,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:625)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:632)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:625",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:632",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -897,7 +912,7 @@
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:882",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:918",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
@@ -922,11 +937,18 @@
     "anker": [
      "nk.geste.korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:354 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
@@ -937,9 +959,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:625)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:632)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:625",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:632",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -990,7 +1012,7 @@
      "porte": "nichtkonformitaetenRepository.korrekturMelden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:846",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:882",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Maßnahme ist bereits als erledigt gemeldet.",
@@ -1020,7 +1042,7 @@
     "anker": [
      "nk.geste.korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:354 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
@@ -1035,7 +1057,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18205 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -1147,7 +1169,12 @@
    },
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.alsGelesen#kontrolle",
@@ -1216,17 +1243,22 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.alsGelesen : refus",
    "rezept": {
     "schirm": "ma:chat",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
    ],
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.archivieren#kontrolle",
@@ -1301,7 +1333,12 @@
    },
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.bloeckeVerschieben#kontrolle",
@@ -1381,7 +1418,12 @@
    ],
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.lesungZuruecknehmen#kontrolle",
@@ -1450,17 +1492,22 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.lesungZuruecknehmen : refus",
    "rezept": {
     "schirm": "ma:chat",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
    ],
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.nachrichtBearbeiten#kontrolle",
@@ -1531,17 +1578,22 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.nachrichtBearbeiten : refus",
    "rezept": {
     "schirm": "ma:chat",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
    ],
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.nachrichtZuruecknehmen#kontrolle",
@@ -1612,17 +1664,22 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.nachrichtZuruecknehmen : refus",
    "rezept": {
     "schirm": "ma:chat",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
    ],
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.reaktivieren#kontrolle",
@@ -1696,7 +1753,12 @@
    },
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.senden#kontrolle",
@@ -1774,17 +1836,22 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.senden : refus",
    "rezept": {
     "schirm": "ma:chat",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-chat-schicht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/chat/components/MaChatSchichten.jsx:459 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
    ],
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachrichten"
+    }
+   }
   },
   {
    "id": "2026-12-05|master|rechte-rueckgabe|nachrichten|lohn#kontrolle",
@@ -1795,7 +1862,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18205 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -1994,9 +2061,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:625)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:632)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:625",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:632",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -2055,7 +2122,7 @@
     "anker": [
      "nk.geste.korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:354 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
@@ -2136,9 +2203,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:596)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:603)",
    "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:596",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:603",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M02",
@@ -2197,7 +2264,7 @@
     "anker": [
      "nk.geste.zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:360 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:383 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -2352,7 +2419,12 @@
    },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "chatRepository.archivieren"
+    }
+   }
   },
   {
    "id": "2026-12-05|mitarbeiter|falscher-akteur|chatRepository.reaktivieren#kontrolle",
@@ -2427,7 +2499,15 @@
    },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.reaktivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-05|gf|veraltet|chatRepository.reaktivieren#kontrolle",
@@ -2526,9 +2606,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:596)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:603)",
    "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:596",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:603",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M02",
@@ -2567,7 +2647,7 @@
      "porte": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:600",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:607",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Grund: warum wird die Maßnahme zurückgezogen?",
@@ -2590,7 +2670,7 @@
     "anker": [
      "nk.geste.zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:360 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:383 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    }
   },
   {
@@ -2602,9 +2682,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:596)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:603)",
    "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:596",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:603",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M02",
@@ -2643,7 +2723,7 @@
      "porte": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:882",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:918",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
@@ -2668,11 +2748,18 @@
     "anker": [
      "nk.geste.zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:360 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:383 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
@@ -2683,9 +2770,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:596)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:603)",
    "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:596",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:603",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M02",
@@ -2737,7 +2824,7 @@
      "porte": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:846",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:882",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Maßnahme ist bereits zurückgezogen.",
@@ -2767,7 +2854,7 @@
     "anker": [
      "nk.geste.zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:360 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:383 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle"
@@ -2833,7 +2920,17 @@
    },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "chatRepository.reaktivieren",
+     "eingabe": {
+      "konvId": "a_lohn_jonas-weber",
+      "akteur": "Sabine Krug",
+      "drole": "lohn"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-05|qm|ohne-r2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
@@ -2844,9 +2941,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:625)",
+   "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:632)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
-   "torOrt": "src/lib/audit/nichtkonformitaeten.js:625",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:632",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -2909,11 +3006,16 @@
     "anker": [
      "nk.geste.korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:354 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:377 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "nichtkonformitaetenRepository.korrekturMelden"
+    }
+   }
   }
  ]
 }

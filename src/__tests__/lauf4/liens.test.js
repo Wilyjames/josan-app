@@ -620,6 +620,25 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     expect(litteral, "le compteur est de nouveau dans un littéral quellen : il publiera un zéro faux").toEqual([]);
     const m = ancrageParNomCiteMesure();
     expect(typeof m.appels).toBe("number");
+
+    // 15.10.2026, CE QUE CETTE CLAUSE NE TENAIT PAS, ET LA CLAUSE ⑨ DU TRAIN
+    // L'A VU AVANT MOI. Elle interdisait le littéral — le QUAND — et ne
+    // regardait pas le OÙ : le compteur était attaché par l'APPELANT, dans
+    // `main --plan`, donc `planBerechnen()` rendait un plan sans la clef, et
+    // cette clause passait au vert sur une mesure ABSENTE. `undefined` n'est
+    // pas un zéro, et un zéro n'est pas une mesure.
+    const plan = planBerechnen(RACINE);
+    expect(plan.quellen, "le compteur n'est plus attaché par le producteur : tout appelant autre que `main --plan` lira `undefined`")
+      .toHaveProperty("ancrageParNomCite");
+    // ET LE ZÉRO EST LE SYMPTÔME EXACT DE LA MAUVAISE PLACE : posé dans le
+    // littéral `quellen`, l'appel est évalué AVANT la propriété sœur qui pousse
+    // les appels, et publie 0. Mesuré en le posant là : 0. Donc on l'exige non
+    // nul, sinon cette garde ne garde rien.
+    expect(plan.quellen.ancrageParNomCite.appels, "le compteur publie 0 : il est lu avant les appels qu'il compte")
+      .toBeGreaterThan(0);
+    // les présomptions restent nommées une par une, jamais comptées en bloc
+    expect(Array.isArray(plan.quellen.ancrageParNomCite.PRESUME_parNomDeFichier)).toBe(true);
+    expect(Array.isArray(plan.quellen.ancrageParNomCite.PRESUME_parUniteHote)).toBe(true);
   });
 
   /** ⑬ LE COMPTEUR N'EST PAS PLUS INDULGENT QUE LE JOUEUR (15.10.2026, faute
@@ -655,23 +674,73 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     expect(revenues, "une tolérance plus indulgente que le joueur est revenue dans le relevé").toEqual([]);
   });
 
-  /** ⑭ LA GARDE DE LA SIGNATURE DE WILFRID MORD SUR LA LISTE, PAS SUR SON
-   *  NOMBRE (15.10.2026, éprouvé dans un worktree jetable à la demande de la
-   *  coordination). J'avais écrit qu'un compte de lignes attraperait un
-   *  changement du producteur : il ne l'attrape pas. Une clef renommée sans que
-   *  le nombre change laissait `--porte-b` imprimer « liste signée ». La garde
-   *  porte maintenant une empreinte, et ce banc tient les deux sens : elle
-   *  concorde sur la liste signée, et le compte seul ne peut plus suffire. */
-  it("⑭ la signature se tient à l'empreinte de la liste, et non à son nombre de lignes", () => {
+  /** ⑭ LA GARDE DE LA SIGNATURE DE WILFRID TIENT SA MONNAIE, ET ELLE NE
+   *  REPROCHE PAS À UN HOMME LA FORME DANS LAQUELLE IL A SIGNÉ
+   *  (15.10.2026, réécrit à la fusion du socle `756589ff3`).
+   *
+   *  CE TÉMOIN EXIGEAIT QUE LA SIGNATURE VIVE SOIT DANS LA FORME À EMPREINTE.
+   *  Wilfrid a resigné à 07:48 sur un COMPTE remesuré — c'est son geste, pas un
+   *  défaut de code — et ce banc rougissait donc sur le CHOIX DE FORME D'UN
+   *  HOMME. Un rouge que seule une main humaine peut éteindre est exactement ce
+   *  que la prose de `liens.mjs` s'interdit pour son code de sortie ; il n'a pas
+   *  plus sa place dans un banc.
+   *
+   *  ET CE N'EST PAS UNE INDULGENCE, C'EST LA SÉPARATION DES DEUX TÉMOINS.
+   *  ⑮ tient LA LOI sur des signatures fabriquées — l'empreinte discrimine, le
+   *  compte seul ne peut pas suffire — et il ne dépend d'aucun état vivant.
+   *  ⑭, lui, tient LA MONNAIE de la signature réelle, et la monnaie d'une
+   *  signature se juge DANS LA FORME OÙ ELLE A ÉTÉ DONNÉE :
+   *   · forme à empreinte → l'empreinte doit concorder, et c'est la garde dure ;
+   *   · forme au compte  → le compte doit concorder, et LE TROU EST NOMMÉ ici
+   *     plutôt que caché derrière un vert.
+   *  Le jour où Wilfrid signera avec une empreinte, ce banc redevient la garde
+   *  dure tout seul, sans que personne y touche.
+   *
+   *  ET IL REFUSE LES DEUX MENSONGES SYMÉTRIQUES. Jamais « signée » sur une
+   *  égalité de comptes — c'est la borne du poseur. Jamais « à signer » non plus :
+   *  **« pas de signature » n'est pas « une signature sans empreinte ».** Dire
+   *  « à signer » d'un homme qui a signé deux fois le même jour serait la même
+   *  famille de faute, retournée : deux prédicats voisins lus l'un pour l'autre. */
+  it("⑭ la signature vive tient sa monnaie dans la forme où elle a été donnée", () => {
     const emp = empreinteDesExclusions(erste);
-    expect(emp.lignes).toBe(SIGNATURE_PHASE_B.lignesSignees);
-    expect(emp.empreinte, "la liste signée par Wilfrid a changé : la signature est à redemander").toBe(SIGNATURE_PHASE_B.empreinteSignee);
-    // une empreinte de 16 chiffres hexadécimaux, et non un compte déguisé
-    expect(SIGNATURE_PHASE_B.empreinteSignee).toMatch(/^[0-9a-f]{16}$/);
-    // la garde ne doit pas redevenir un simple compte : la comparaison des
-    // empreintes doit être écrite dans le relevé
+    const v = verdictSignature(erste);
+    const forme = /^[0-9a-f]{16}$/.test(String(SIGNATURE_PHASE_B.empreinteSignee || ""))
+      ? "empreinte" : "compte";
+
+    // LA MONNAIE, dans les deux formes : le compte doit toujours concorder.
+    expect(emp.lignes, "la liste a changé de taille depuis la signature : à redemander")
+      .toBe(SIGNATURE_PHASE_B.lignesSignees);
+
+    if (forme === "empreinte") {
+      // GARDE DURE : l'empreinte désigne la liste par ce qu'elle EST.
+      expect(emp.empreinte, "la liste signée par Wilfrid a changé : la signature est à redemander")
+        .toBe(SIGNATURE_PHASE_B.empreinteSignee);
+      expect(v.etat).toBe("signee");
+    } else {
+      // FORME AU COMPTE : l'état est exactement celui que la forme autorise.
+      expect(v.etat, "une signature donnée sans empreinte n'est ni signée, ni absente, ni une substitution")
+        .toBe("sans-empreinte");
+      // LE TROU, NOMMÉ ET NON TU : tant que le champ est vide, une liste de
+      // même taille mais AUTRE est indiscernable. Le compte concorde ci-dessus,
+      // et il ne prouve rien ; la preuve est l'empreinte, et elle manque.
+      expect(signatureKurz(v)).not.toMatch(/SIGNÉE/);
+      expect(signatureKurz(v)).toMatch(/SUBSTITUTION/); // « CE N'EST PAS UNE SUBSTITUTION »
+      expect(v.etat).not.toBe("a-signer"); // Wilfrid a signé : le dire autrement serait faux
+    }
+
+    // LA MONNAIE NE DIT JAMAIS « SIGNÉE » SUR UN COMPTE SEUL, quelle que soit la
+    // forme : éprouvé sur une signature fabriquée dont le compte concorde et
+    // dont l'empreinte est absente.
+    const compteSeul = verdictSignature(erste, null,
+      { qui: "W", jour: "x", mots: "m", lignesSignees: emp.lignes });
+    expect(compteSeul.etat).not.toBe("signee");
+
+    // ET LA MÉCANIQUE NE DOIT PAS ÊTRE RETIRÉE : l'interdit vaut plus que la
+    // dérivation, parce qu'il empêche le prochain de revenir au compte nu.
     const src = readFileSync(join(RACINE, "scripts/v10/lauf4/liens.mjs"), "utf8");
     expect(src).toContain("sig.empreinteSignee === emp.empreinte");
+    expect(src, "le champ d'empreinte a disparu de la signature : la forme est perdue")
+      .toMatch(/empreinteSignee:/);
   });
 
   /** ⑮ R30 — ET LA GARDE N'ACCUSE PLUS UN INNOCENT (15.10.2026, demande de la

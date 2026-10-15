@@ -1367,17 +1367,50 @@ export function notOrte(erg, ankerId) {
  *  qu'un code de sortie qui dépendrait d'une main humaine serait un rouge que
  *  personne ne peut corriger.
  *
- *  À null, la liste est simplement « à signer », et le document le dit. */
+ *  À null, la liste est simplement « à signer », et le document le dit.
+ *
+ *  15.10.2026, SECONDE SIGNATURE, ET LE CHIFFRE QU'ELLE CORRIGE. La première
+ *  couvrait 590 lignes ; la mesure en rendait une de plus, donc la garde
+ *  ci-dessus l'avait périmée, et c'est elle qui a fait redemander la
+ *  signature. Wilfrid l'a redonnée. Le document de passation annonçait
+ *  « 590 → 597 lignes » : ce 597 était un chiffre RELAYÉ et jamais remesuré.
+ *  La mesure du jour sur la tête du socle (train 88, b450252e0) rend
+ *  371 fonctions à un côté vide sur 765, par classe 4 + 273 + 314, hors
+ *  classe 0, OUVERT 0 — donc **591 lignes**, et l'écart avec la signature
+ *  précédente était d'UNE ligne, pas de sept. Un chiffre relayé n'est pas un
+ *  chiffre publié. */
 export const SIGNATURE_PHASE_B = {
   qui: "Wilfrid",
   jour: "2026-10-15",
-  mots: "je siigne sur exclusion-phase",
-  canal: "à la fenêtre K1 des liens (Claude Code), sur la liste mesurée le 15.10.2026",
-  lignesSignees: 590,
-  // l'empreinte de la liste que Wilfrid a lue, mesurée sur le socle du train 81
-  // (`c925412a2`) le jour de la signature. Un compte ne distingue pas 590
-  // lignes de 590 AUTRES lignes : l'épreuve du 15.10 l'a montré.
-  empreinteSignee: "15907a0281a97d27",
+  mots: "je resigne  pour la phase B",
+  canal: "à la fenêtre de coordination du LAUF 4 (Claude Code), sur la liste remesurée le 15.10.2026 : 591 lignes, porte B OUVERT 0",
+  lignesSignees: 591,
+  // LE CHAMP EST POSÉ, ET IL EST VIDE — C'EST LA BORNE DU POSEUR, ET ELLE EST
+  // JUSTE : « le mécanisme peut entrer au train, la valeur non. » Une empreinte
+  // écrite ici par une fenêtre ferait entrer une attestation par la porte de la
+  // forme. Vide, le champ ne dit rien, et il MONTRE À WILFRID OÙ SA SIGNATURE
+  // SE POSERA. Ce `""` n'est pas de lui : il n'est de personne.
+  //
+  // `verdictSignature` traite `""` exactement comme un champ ABSENT — c'est
+  // mesuré, pas supposé : le témoin ⑮ éprouve six formes fausses, dont la chaîne
+  // vide, et les cinq rendent `sans-empreinte`. Donc poser le champ vide ne
+  // change aucun verdict ; il rend la forme visible, et c'est tout ce qu'il fait.
+  empreinteSignee: "",
+  // PAS D'EMPREINTE, ET C'EST UN FAIT, PAS UN OUBLI. La seconde signature a été
+  // donnée sur un COMPTE remesuré, pas sur une empreinte : son `canal` le dit.
+  // Or un compte ne distingue pas 591 lignes de 591 AUTRES lignes — c'est ce que
+  // l'épreuve du 15.10 a montré sur la première signature. Donc le champ reste
+  // ABSENT, et `verdictSignature` rend l'état `sans-empreinte` : périmée, à
+  // redemander sous la forme avec empreinte, SANS accuser personne.
+  //
+  // CE QUE LA FUSION DU 15.10 A FAILLI FAIRE ICI. L'autre côté portait
+  // `empreinteSignee` avec la valeur de la liste à 590 lignes. Reportée à côté du
+  // compte 591, elle donne : empreinte DONNÉE, empreinte DIFFÉRENTE, et le compte
+  // qui CONCORDE avec la mesure — c'est-à-dire exactement `liste-substituee`,
+  // le seul état qui ACCUSE. Mon instrument aurait accusé Wilfrid d'avoir
+  // substitué la liste qu'il venait de signer. R30 existe contre cette faute, et
+  // une résolution de conflit la recréait. `empreinteSignee` est une FORME, pas
+  // une valeur reportable : la valeur naît du même geste que la signature.
 };
 
 /** LA PROSE DE LA LISTE À SIGNER (porte B de la phase B).
@@ -6720,8 +6753,8 @@ async function main(argv) {
   // --plan : la table de jeu, depuis le registre déjà écrit (aucun balayage)
   if (argv.includes("--plan")) {
     const plan = planBerechnen(RACINE);
-    // le compteur des présomptions d'ancrage, attaché APRÈS le calcul
-    plan.quellen.ancrageParNomCite = ancrageParNomCiteMesure();
+    // le compteur des présomptions d'ancrage vient du plan lui-même : il était
+    // attaché ici, et il manquait donc à tout autre appelant (clause ⑨).
     const s = plan.summe;
     const avant = existsSync(join(RACINE, PLAN_REL)) ? JSON.parse(readFileSync(join(RACINE, PLAN_REL), "utf8")) : null;
     const ecart = avant ? planEcart(avant, plan) : null;
@@ -7482,7 +7515,7 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
         // Un geste cite parfois le nom SIGNÉ lui-même (`rechte.schreibrechtSetzen`),
         // qui n'est le nom d'aucun symbole du code : c'est un nom d'acte. Son
         // écrivain, son fichier et sa clef sont dans la colonne `schreiber`
-        // (« App.mutiereAnwesen (src/legacy/App.jsx:2105, state:anwesen) »).
+        // (« App.mutiereAnwesen (src/legacy/App.jsx:2111, state:anwesen) »).
         // On les sort ici pour résoudre le nom par son écrivain.
         const s = String(x.schreiber || "");
         const ecrivains = [...s.matchAll(/\b([A-Za-z_$][\w$/.]*\.[A-Za-z_$][\w$]*)/g)].map((m) => m[1])
@@ -7601,7 +7634,7 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
     });
   }
   const jours = Object.keys(parJour).sort();
-  return {
+  const plan = {
     erzeugtAm: new Date().toISOString(),
     quellen: {
       registre: ZIEL_REL,
@@ -7612,6 +7645,28 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
       // depuis (elle attend la prochaine course de la chaîne). Le banc ⑨
       // s'appuie dessus pour rester rouge dans le premier cas.
       releve: { fichier: "scripts/v10/lauf4/liens.mjs", empreinte: releveEmpreinte(racine) },
+      // LE COMPTEUR DES PRÉSOMPTIONS D'ANCRAGE, ATTACHÉ PAR LE PRODUCTEUR
+      // (15.10.2026, clause ⑨ du train, et elle avait raison).
+      //
+      // Il était attaché par l'APPELANT, dans `main --plan`. Donc `planBerechnen()`
+      // — la fonction que le banc, la chaîne et la clause ⑨ appellent — rendait un
+      // plan SANS cette clef : `undefined`, pas un zéro, pas une mesure. Le
+      // compteur n'existait que sur un seul chemin.
+      //
+      // ET C'EST ENCORE DEUX PRÉDICATS VOISINS LUS L'UN POUR L'AUTRE : j'avais
+      // corrigé « la mesure est lue AVANT les appels » et laissé « la mesure est
+      // lue PAR L'APPELANT ». Ma garde ⑫ surveillait le QUAND et jamais le OÙ :
+      // une garde juste, à la mauvaise ALTITUDE.
+      //
+      // ET LA PLACE EXACTE A COÛTÉ UNE SECONDE MESURE. Posé ICI, dans le littéral
+      // `quellen`, l'appel rendait 0 — mesuré, pas supposé. Les appels à
+      // `citeeAufloesen` viennent d'une propriété SŒUR de ce même littéral
+      // (`portesCiteesInconnues`), évaluée APRÈS `quellen` : **« après le corps de
+      // la fonction » n'est pas « après les appels »**, et c'est la même famille
+      // que la clause ⑨ elle-même, commise en la corrigeant. Le compteur
+      // s'attache donc une fois l'objet ENTIÈREMENT construit, juste avant le
+      // `return` — et le témoin ⑫ exige maintenant qu'il soit non nul, parce
+      // qu'un zéro est précisément ce que cette faute publie.
       drehbuch: { dossier: DREHBUCH_REL, fichiers: tage.length, jours: jours.length, gestes: gesten },
       regles: [
         "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -7741,6 +7796,11 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
     ancresPRESUMEESParGabarit: Object.fromEntries([...presumeParGabarit].sort((a, b) => cmp(a[0], b[0]))
       .map(([k, v]) => [k, { PRESUME_parGabarit: v.gabarit, gestes: v.gestes.sort() }])),
   };
+  // le compteur, attaché par le PRODUCTEUR et une fois l'objet entièrement
+  // construit : c'est la seule place qui soit à la fois dans `planBerechnen`
+  // (clause ⑨) et après tous les appels qu'il compte (témoin ⑫).
+  plan.quellen.ancrageParNomCite = ancrageParNomCiteMesure();
+  return plan;
 }
 
 /** Une lecture qui n'a lieu qu'au chargement d'un module. */

@@ -768,8 +768,23 @@ const kv = {
    *  (transaktionId null) : fichier + Betrag + note + Einsatzzeitraum, destiné à
    *  être ensuite zugeordnet à un Kasten via lnManagementRepository.tankbelegZuordnen.
    *  Aucun impact konto/bewegung (pas de transaction de référence). */
-  async tankbelegDirektAnlegen({ dateiId, belegBetrag = null, note = "", akteur = "", von = null, bis = null, tankstelle = "" }) {
+  async tankbelegDirektAnlegen({ dateiId, belegBetrag = null, note = "", akteur = "", von = null, bis = null, tankstelle = "",
+    clientRequestId = null }) {
     const S = norm(await sGet(FUELREQ_KEY, null));
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LA GARDE
+    // DU 17.09 CI-DESSOUS EST BONNE, ET ELLE NE POUVAIT PAS SE DECLENCHER.
+    //  Elle compare le `dateiId`, et l'ecran qui l'appelle frappe le sien a
+    // CHAQUE essai (`BaustellenPostfach.jsx:357`, `const fileId = uid()`) :
+    // un nouvel essai presentait donc un justificatif « neuf » aux yeux de la
+    // porte, et le chantier payait son plein deux fois dans
+    // `kraftstoffProBaustelle`. La clef de l'ENVOI, elle, survit a l'essai.
+    //  LES DEUX RESTENT : `dateiId` attrape le meme fichier depose par deux
+    // chemins differents, la clef attrape le meme envoi rejoue. Elles ne
+    // couvrent pas le meme geste.
+    const ruf = clean(clientRequestId) || null;
+    const gleicherRuf = ruf
+      && (S.belege || []).find((b) => b && !b.geloescht && b.clientRequestId === ruf);
+    if (gleicherRuf) return { beleg: gleicherRuf };
     // 17.09.2026 (Gate Sweep ⑦) — LE MÊME JUSTIFICATIF, DÉPOSÉ DEUX FOIS, EST
     // UN SEUL JUSTIFICATIF. Le Baustellen-Postfach envoie un fichier ; un
     // second clic (réseau lent, double-tap) fabriquait un deuxième Beleg avec
@@ -787,7 +802,7 @@ const kv = {
     const jetzt = new Date().toISOString();
     const beleg = {
       id: uid(), transaktionId: null, direkt: true, quelle: "postfach",
-      dateiId: dateiId || null,
+      dateiId: dateiId || null, clientRequestId: ruf,
       belegBetrag: belegBetrag == null ? null : rund2(belegBetrag),
       betragGesendet: null, ocrBetrag: null, ocrStatus: null,
       status: "eingereicht", createdAt: jetzt,

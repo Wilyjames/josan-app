@@ -60,7 +60,7 @@
 //  ce banc.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, existsSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { readFileSync, existsSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, statSync, utimesSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { repositoriesVon, nacktAlle } from "../../scripts/v10/gardes/g8-bildschirm-je-tuer.mjs";
@@ -71,7 +71,9 @@ import {
 import {
   beweiseLaden, spaltenFuerTore, gruenMitBeweis, SPALTEN_GATE, SEITEN, STAENDE, OFFEN, PASS, FAIL, BLOCKED, herkunftVon,
   LAUF4_DIR, BEWEIS_ORDNER, DATEI_MUSTER,
-  beweisTraegtSeinGeste, beweisZeilen, beweisZeilenLesungen, beweisZeilenCacheLeeren, idDerZeile,
+  beweisTraegtSeinGeste, beweisZeilen, beweisZeilenLesungen, beweisZeilenEntfaltungen, beweisZeilenCacheLeeren, idDerZeile, kontrollZiele,
+  HORS_BANC, RACINE as RACINE_PROJEKT, VERTS_EN_DOUTE, ENTSCHIEDENES_VERHALTEN,
+  einzelparameterTore, basculeGemessen,
 } from "../../scripts/v10/lauf4/register-spalten.mjs";
 
 const ZIEL = join(SRC, "diagnose", "gate-sweep.json");
@@ -384,7 +386,16 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     const demandes = 400;
     for (let i = 0; i < demandes; i += 1) beweisZeilen(dateien[i % dateien.length]);
     const attendu = Math.min(demandes, dateien.length);
-    expect(beweisZeilenLesungen(), `${demandes} demandes sur ${attendu} fichiers : le fichier est relu à chaque demande`).toBe(attendu);
+    expect(beweisZeilenEntfaltungen(),
+      `${demandes} demandes sur ${attendu} fichiers : le contenu est DÉPLIÉ à chaque demande`).toBe(attendu);
+    // 15.10.2026 — LE COMPTE QUE CETTE GARDE MESURE A CHANGÉ DE NOM AVEC LA
+    // CLEF. Les octets sont désormais relus à CHAQUE demande (12,1 ms pour les
+    // 29 fichiers de preuve, 11,6 Mo) parce que la clef porte sur le CONTENU ;
+    // ce que le cache économise est le DÉCODAGE utf8 + le découpage (216,8 +
+    // 6,7 ms), soit dix-huit fois plus. La garde mesure donc l'économie
+    // réelle, et le prix assumé est dans une assertion, pas un commentaire.
+    expect(beweisZeilenLesungen(),
+      "les octets sont lus à chaque demande : c'est le prix d'une clef qui porte sur le contenu").toBe(demandes);
 
     // ET LE CACHE NE SERT JAMAIS UNE MESURE PÉRIMÉE : un fichier qui change
     // en cours de course est relu. Sans cette moitié, l'économie ci-dessus
@@ -395,6 +406,34 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     expect(idDerZeile(beweisZeilen(nom, { dir: bac })[0])).toBe("avant");
     writeFileSync(join(bac, nom), JSON.stringify({ id: "apres" }) + "\n");
     expect(idDerZeile(beweisZeilen(nom, { dir: bac })[0]), "le cache sert une mesure périmée").toBe("apres");
+
+    // 15.10.2026 (mesure du boss sur NTFS, reproduite par la coordination) —
+    // LA COLLISION EST FORCÉE, PAS ESPÉRÉE. L'ancienne clef était
+    // `taille \u0000 mtimeMs` : deux écritures de MÊME TAILLE dans la MÊME
+    // milliseconde rendaient une marque identique et le cache servait une
+    // mesure périmée. Le rouge était INTERMITTENT — 19 collisions sur 20 chez
+    // le boss, 4 sur 20 chez la coordination, un facteur cinq — donc un rejeu
+    // vert n'aurait rien prouvé. Ici la date est REPOSÉE À L'IDENTIQUE après
+    // chaque écriture (`utimesSync`) et les deux contenus font le même nombre
+    // d'octets : la marque de l'ancienne clef est alors identique PAR
+    // CONSTRUCTION, sur tout système de fichiers, à chaque tour. Une garde qui
+    // dépend de la granularité de l'horloge n'est pas une garde.
+    const fest = new Date(1763000000000);
+    const paar = [JSON.stringify({ id: "aaaaa" }) + "\n", JSON.stringify({ id: "bbbbb" }) + "\n"];
+    expect(paar[0].length, "les deux contenus doivent faire la MÊME taille, sinon rien n'est forcé")
+      .toBe(paar[1].length);
+    for (let tour = 0; tour < 25; tour += 1) {
+      const attenduTour = tour % 2 === 0 ? "aaaaa" : "bbbbb";
+      writeFileSync(join(bac, nom), paar[tour % 2]);
+      utimesSync(join(bac, nom), fest, fest);
+      const stt = statSync(join(bac, nom));
+      expect(`${stt.size}\u0000${stt.mtimeMs}`,
+        `tour ${tour} : la collision n'est pas forcée, l'épreuve ne prouverait rien`)
+        .toBe(`${paar[0].length}\u0000${fest.getTime()}`);
+      expect(idDerZeile(beweisZeilen(nom, { dir: bac })[0]),
+        `tour ${tour} : le cache sert une mesure périmée sous une marque de stat IDENTIQUE`)
+        .toBe(attenduTour);
+    }
     rmSync(bac, { recursive: true, force: true });
   });
 
@@ -517,6 +556,324 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
         expect(x.c.beweis, `${x.t.porte} · ${x.k} · ${s} : un rouge sans preuve`).toBeTruthy();
       }
     }
+  });
+
+  it("GARDE — une dette ouverte sur les verts interdit de citer un compte de verts, et chaque dette porte son motif", () => {
+    // 15.10.2026, consigne de la coordination : « AUCUNE PORTE DE PHASE NE SE
+    // DÉCLARE VERTE TANT QUE CES LIGNES NE SONT PAS CORRIGÉES OU MARQUÉES », et
+    // « un vert faux dans un chiffre est pire qu'un trou dans le chiffre ».
+    //
+    // Ce banc rend cette consigne MÉCANIQUE au lieu de la laisser à la
+    // mémoire d'un lecteur : tant qu'une dette est ouverte, la tête du
+    // registre porte `gruenZitierbar: false`, et chaque dette doit porter de
+    // quoi être jugée — son motif, sa date, son propriétaire, et ce qui la
+    // refermerait. Une dette sans motif serait un trou sans explication, donc
+    // le pire des deux mondes.
+    expect(VERTS_EN_DOUTE.length, "plus aucune dette déclarée : relire les mesures avant de les supprimer").toBeGreaterThan(0);
+    for (const d of VERTS_EN_DOUTE) {
+      expect(d.id, "une dette sans nom").toBeTruthy();
+      expect(d.grund, `${d.id} : une dette sans motif`).toBeTruthy();
+      expect(d.datum, `${d.id} : une dette sans date`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(d.besitzer, `${d.id} : une dette sans propriétaire ne se referme jamais`).toBeTruthy();
+      expect(d.aufloesung, `${d.id} : une dette sans ce qui la refermerait`).toBeTruthy();
+    }
+    // Le mécanisme est CÂBLÉ, pas décoratif : le drapeau suit les dettes.
+    const offen = VERTS_EN_DOUTE.filter((d) => d.offen).map((d) => d.id);
+    expect(SPALTEN.vertsEnDoute.offen).toEqual(offen);
+    expect(SPALTEN.vertsEnDoute.gruenZitierbar,
+      `dettes ouvertes (${offen.join(", ")}) et pourtant les verts se citent`).toBe(offen.length === 0);
+    // Et le compte des cellules mises en doute est MONTRÉ, pour que personne
+    // n'ait à le deviner — quand la portée est bornée par des portes.
+    for (const p of SPALTEN.vertsEnDoute.proDette) {
+      const d = VERTS_EN_DOUTE.find((x) => x.id === p.id);
+      if (d.tore) expect(p.zellen, `${p.id} : la portée est bornée mais rien n'est compté`).toBeGreaterThanOrEqual(0);
+      else expect(p.hinweis, `${p.id} : portée non bornée et non expliquée`).toBeTruthy();
+    }
+    // 15.10.2026 — UNE TRANSITION ANNONCÉE DOIT ÊTRE DANS LE REGISTRE, PAS
+    // SEULEMENT DANS MA SOURCE.
+    //
+    //  POURQUOI CETTE GARDE EXISTE. Le correctif ③ de K2 fera tomber 84 verts
+    //  en abstentions motivées au prochain rejeu. Qui comparera les deux
+    //  rejeux SANS la cause conclura à une régression — la maison a payé
+    //  quatre fois cette nuit un chiffre lu sans sa cause. La phrase ne vaut
+    //  donc que si elle voyage AVEC le registre, parce que ce lecteur-là
+    //  n'ouvre pas `register-spalten.mjs`.
+    //
+    //  ET UNE DETTE NE SE FERME PAS SUR UNE ANNONCE. Tant que le socle que je
+    //  lis ne porte pas le correctif, la dette reste `offen` : basculer sur
+    //  une annonce déclarerait citables des verts produits AVANT lui.
+    for (const d of VERTS_EN_DOUTE) {
+      if (!d.korrektivGemeldet) continue;
+      const p = SPALTEN.vertsEnDoute.proDette.find((x) => x.id === d.id);
+      expect(p && p.korrektivGemeldet,
+        `${d.id} : un correctif est annoncé en amont et le registre ne le dit pas`).toBeTruthy();
+      expect(d.korrektivGemeldet.von, `${d.id} : un correctif annoncé sans sa source`).toBeTruthy();
+      expect(d.korrektivGemeldet.am, `${d.id} : un correctif annoncé sans sa date`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      // 15.10.2026 — CETTE CLAUSE NE VAUT QUE POUR UNE DETTE SANS BASCULE
+      // MESURÉE, et c'est mon propre succès qui l'a bornée. MESURÉ ICI :
+      // RELEVE-SANS-LE-RENDU annonce un correctif et n'a PAS de bloc
+      // `bascule` — c'est cette clause, et elle seule, qui l'empêche de se
+      // fermer sur une annonce. GRUEN-OHNE-GELESENE-SCHRIFT, elle, EN a un :
+      // son `offen` n'est plus une déclaration mais la DÉRIVATION des deux
+      // jambes, et ⑳ bis la juge sur la paire mesurée. Garder `toBe(true)`
+      // ici l'exigerait ouverte même quand les deux jambes sont remplies :
+      // deux clauses qui ne peuvent plus être vraies ensemble dès que la
+      // dérivation réussit, dont l'une SUPPOSE et l'autre MESURE. On garde
+      // celle qui mesure, et on ne retire rien à celles qui n'ont pas de
+      // quoi être mesurées.
+      if (!d.korrektivGemeldet.bascule) {
+        expect(d.offen,
+          `${d.id} : fermée sur une ANNONCE et sans bascule mesurée — le correctif doit être dans le socle lu, et un rejeu l'avoir produit`).toBe(true);
+      }
+      if (d.uebergang) {
+        expect(p.uebergang && p.uebergang.satz,
+          `${d.id} : la transition ne voyage pas avec le registre`).toBeTruthy();
+        expect(p.uebergang.satz,
+          `${d.id} : une transition qui ne dit pas que c'est un PROGRÈS se lira comme une rechute`).toMatch(/PROGRÈS/);
+      }
+    }
+  });
+
+  it("⑳ GARDE — la famille de l'enveloppe EST la dérivation, et la garde prouve qu'elle RÉPOND à ses entrées", async () => {
+    // 15.10.2026 — CETTE GARDE A CHANGÉ DE TRAVAIL, ET C'EST LE VERDICT A2
+    // `8c066f5df` QUI ME L'A FAIT VOIR. K2 M'AVAIT PRÉVENUE AVANT DE LIVRER.
+    //
+    //  AVANT : le registre portait une liste écrite à la main et cette garde
+    //  redérivait pour la comparer. Un cran de trop — le littéral restait ce
+    //  que les LECTEURS du registre lisent, et la garde ne faisait que crier
+    //  après coup. Le nom de cette garde disait « une liste écrite à la main
+    //  ne décide de rien » PENDANT QUE la liste décidait.
+    //
+    //  MAINTENANT : `dette.tore` EST la dérivation (`einzelparameterTore`).
+    //  Comparer la dérivation à elle-même ne prouverait rien, alors cette
+    //  garde prouve autre chose, et de plus fort : que la valeur RÉPOND À SES
+    //  ENTRÉES. Une constante déguisée en dérivation passerait l'ancienne
+    //  garde et échoue celle-ci.
+    const { FAKTEN } = await import(join(RACINE_PROJEKT, "scripts", "v10", "lauf4", "kontrollen.mjs"));
+    const dette = VERTS_EN_DOUTE.find((d) => d.id === "EINZELPARAMETER-HUELLE");
+    expect(dette, "la dette EINZELPARAMETER-HUELLE a disparu").toBeTruthy();
+    expect(dette.herleitung, "une liste sans la commande qui la refait").toBeTruthy();
+
+    // ① CE QU'ELLE REND AUJOURD'HUI, et chaque membre revérifié sur SES DEUX
+    //    jambes depuis les sources — pas depuis le registre.
+    const famille = dette.tore;
+    expect(Array.isArray(famille) && famille.length > 0,
+      "la dérivation ne rend plus de famille : la dette n'a plus de portée mesurée").toBe(true);
+    const parPorte = new Map(TORE.map((t) => [t.porte, t]));
+    const paramVon = (porte) => {
+      const t = parPorte.get(porte); if (!t) return null;
+      const texte = readFileSync(join(RACINE_PROJEKT, t.datei), "utf8").split("\n");
+      const m = /\(\s*([A-Za-z_$][\w$]*)\s*\)/.exec(texte[t.zeile - 1] || "");
+      return m ? m[1] : null;
+    };
+    // Le mode d'appel RÉEL, lu au relevé : le défaut n'existe qu'en
+    // `modus: "objet"`, où le banc passe UN SEUL argument (l'eingabe entière),
+    // donc `{n: valeur}` arrive dans `n` et le DOUBLE. `beweiseLaden` laisse
+    // tomber `aufruf` : on lit les fichiers BRUTS, par la primitive mémoïsée.
+    const objetModus = new Set();
+    for (const datei of BEWEISE.banc.dateien) {
+      for (const l of beweisZeilen(datei)) {
+        if (!l.trim()) continue;
+        let o; try { o = JSON.parse(l); } catch { continue; }
+        if (o.aufruf && o.aufruf.modus === "objet" && o.tor) objetModus.add(o.tor);
+      }
+    }
+    for (const porte of famille) {
+      const f = FAKTEN[porte];
+      expect(f, `${porte} : rendue par la dérivation mais absente de FAKTEN`).toBeTruthy();
+      const last = Object.keys(f.eingabe || {}).filter((k) => k !== "basis");
+      expect(last.length, `${porte} : la charge n'a plus une seule clef (${last.join(",")})`).toBe(1);
+      expect(last[0], `${porte} : la clef de charge ne porte plus le nom du paramètre unique`).toBe(paramVon(porte));
+      expect(objetModus.has(porte),
+        `${porte} : plus aucun appel en modus "objet" au relevé — le défaut n'existe qu'à cet appel-là`).toBe(true);
+    }
+
+    // ② ET LA PREUVE QU'ELLE DÉRIVE : on lui donne un relevé AMPUTÉ d'une des
+    //    portes de la famille, et la famille doit RÉTRÉCIR d'exactement elle.
+    //    Une constante rendrait la même liste et cette garde rougirait.
+    const victime = famille[0];
+    const ampute = einzelparameterTore(TORE.filter((t) => t.porte !== victime));
+    expect([...ampute].sort(),
+      `la dérivation ne répond pas à son relevé : amputée de ${victime}, elle rend la même famille — c'est une constante déguisée`)
+      .toEqual(famille.filter((p) => p !== victime).sort());
+  });
+
+  it("⑳ bis GARDE — les deux jambes de la bascule SONT mesurées, et `offen` se dérive d'elles", () => {
+    // 15.10.2026 — CE QUE CE BOOLÉEN COÛTAIT À QUELQU'UN D'AUTRE.
+    //
+    //  `jambeBErfuellt: false` était écrit à la main. Le rejeu de K2 fait
+    //  passer sa seconde jambe de 0 à 120 — et mon registre n'aurait pas
+    //  bougé, donc K2 restait hors du train EN ATTENDANT MA MAIN. Une dette
+    //  dont la fermeture dépend de ma disponibilité n'est pas une mesure,
+    //  c'est un verrou.
+    //
+    //  Les deux jambes et `offen` sont maintenant dérivés. Cette garde ne
+    //  compare donc plus un littéral à une mesure : elle prouve que la mesure
+    //  RÉPOND, dans les deux sens, et que `offen` suit.
+    for (const d of VERTS_EN_DOUTE) {
+      const b = d.korrektivGemeldet && d.korrektivGemeldet.bascule;
+      if (!b) continue;
+
+      // ① LA JAMBE (a), REVÉRIFIÉE DEPUIS LA SOURCE DU BANC.
+      const prueferQuelle = readFileSync(
+        join(RACINE_PROJEKT, "scripts", "v10", "lauf4", "banc", "pruefer.mjs"), "utf8");
+      expect(b.jambeAErfuellt,
+        `${d.id} : la jambe (a) dérivée ne suit plus la source de pruefer.mjs`)
+        .toBe(prueferQuelle.includes("passageOhneSchrift"));
+
+      // ② LA JAMBE (b), REVÉRIFIÉE DANS LA DONNÉE — jamais sur une date de
+      //    fichier : une date dit quand on a écrit, pas ce qu'on a écrit.
+      let bMesure = false;
+      for (const datei of BEWEISE.banc.dateien) {
+        if (beweisZeilen(datei).some((l) => l.includes(b.marke))) { bMesure = true; break; }
+      }
+      expect(b.jambeBErfuellt,
+        `${d.id} : la jambe (b) dérivée ne suit plus les preuves`).toBe(bMesure);
+
+      // ③ ET LA PREUVE QU'ELLE RÉPOND, DANS LES DEUX SENS. C'est elle qui
+      //    garantit qu'au rejeu de K2 la jambe basculera TOUTE SEULE.
+      const present = basculeGemessen("lohnExportRepository");
+      expect(present.jambeBErfuellt,
+        "la jambe (b) ne voit pas un motif qui EST dans les preuves : elle ne mesure rien").toBe(true);
+      const absent = basculeGemessen("motif-que-personne-n-a-jamais-ecrit-K12");
+      expect(absent.jambeBErfuellt,
+        "la jambe (b) voit un motif qui n'est PAS dans les preuves : elle rend vrai sans lire").toBe(false);
+
+      // ④ ET `offen` SE DÉRIVE DES DEUX JAMBES. Ni une de moins, ni
+      //    « c'est annoncé » : la dette est ouverte tant que les deux ne sont
+      //    pas remplies, et elle se fermera sans qu'une main y revienne.
+      expect(d.offen,
+        `${d.id} : jambes (a)=${b.jambeAErfuellt} (b)=${b.jambeBErfuellt} — la dette doit être ${!(b.jambeAErfuellt && b.jambeBErfuellt)}`)
+        .toBe(!(b.jambeAErfuellt && b.jambeBErfuellt));
+    }
+  });
+
+  it("㉒ GARDE — un rouge qui cite un comportement DÉCIDÉ porte des citations qui existent, et la cellule reste rouge", () => {
+    // 15.10.2026 — POURQUOI, ET J'AVAIS ÉCRIT LE CONTRAIRE LA VEILLE.
+    //
+    //  J'ai publié qu'« un export rejoué qui ajoute une seconde ligne d'export
+    //  est un vrai constat ». FAUX : l'export REMPLACE et le DIT (décision
+    //  28), rien n'est détruit, et la maison a rencontré ce cas à l'écran puis
+    //  corrigé LE DÉTECTEUR et non le dépôt. Mon rouge était juste comme
+    //  MESURE et faux comme VERDICT, et je l'avais routé à D2 comme un défaut.
+    //
+    //  CE BANC NE REPEINT RIEN : la loi du 13.10 garde le FAIL nommé. Il
+    //  vérifie que chaque citation EXISTE — une citation non vérifiée est
+    //  exactement ce que ce registre existe pour empêcher.
+    expect(ENTSCHIEDENES_VERHALTEN.length,
+      "plus aucun comportement décidé déclaré : relire avant de supprimer").toBeGreaterThan(0);
+    for (const e of ENTSCHIEDENES_VERHALTEN) {
+      expect(e.datum, `${e.anker} : sans date`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(e.entscheidung, `${e.anker} : sans la décision qu'il cite`).toBeTruthy();
+      expect(e.belege.length, `${e.anker} : sans citation`).toBeGreaterThan(0);
+      // UNE CITATION SE VÉRIFIE PAR SON TEXTE, PAS PAR SON NUMÉRO. J'ai cité
+      // `aufrufer.mjs:2495`, M4 `:2322`, et la ligne est au `:2499` ici : un
+      // numéro dérive à chaque fonte, un fragment attendu rougit quand il
+      // dérive. C'est la différence entre corriger un cas et fermer la cause.
+      for (const b of e.belege) {
+        const abs = join(RACINE_PROJEKT, b.datei);
+        expect(existsSync(abs), `${e.anker} : la citation ${b.datei} n'existe pas`).toBe(true);
+        expect(b.note, `${e.anker} : ${b.datei} citée sans dire ce qu'elle prouve`).toBeTruthy();
+        if (b.erwartet) {
+          expect(readFileSync(abs, "utf8").includes(b.erwartet),
+            `${e.anker} : ${b.datei} ne dit plus « ${b.erwartet} » — la citation a dérivé`).toBe(true);
+        }
+      }
+      // ET LA CELLULE RESTE ROUGE : nommer n'est pas repeindre.
+      const abdeckungPfad = join(RACINE_PROJEKT, "src", "diagnose", "seiten-abdeckung.json");
+      const abdeckung = existsSync(abdeckungPfad)
+        ? JSON.parse(readFileSync(abdeckungPfad, "utf8")) : { zeilen: [] };
+      const z = (abdeckung.zeilen || []).find((x) => x.anker === e.anker);
+      if (z && z.banc) {
+        expect(z.banc.stand,
+          `${e.anker} : le registre a été repeint — un comportement décidé se NOMME, il ne se blanchit pas`).toBe("FAIL");
+      }
+    }
+  });
+
+  it("GARDE — « hors banc » n'est pas une phrase : les deux lignes qui la prouvent sont là, et la mesure la confirme", () => {
+    // 15.10.2026, K12 — M4 renvoie une classe TROU (`D-STALE-VERSION-HORS-BANC`,
+    // 189 lignes) : des contrôles que le banc ne peut NI verdir NI rougir, par
+    // sa propre construction. Fondement vérifié à la source, pas rapporté.
+    //
+    // Un BLOCKED se lit « cette fois-là, le monde n'avait pas semé » — donc un
+    // essai à refaire. Ceci est plus fort : ce côté-là est CLOS. Sans la dire
+    // une fois, chaque fenêtre qui lit les bloqués de STALE VERSION/CAS croira
+    // qu'un rejeu les refermera, et le §11 attendra un vert qui ne viendra
+    // jamais du banc.
+    //
+    // La phrase est donc tenue par ses DEUX bouts : les lignes de source qui
+    // la fondent, et la mesure qui la confirme. Si l'un des deux change, ce
+    // banc le dit, et `HORS_BANC` doit être relu — jamais l'inverse.
+    expect(HORS_BANC.length, "plus aucune déclaration hors banc : relire la mesure avant de la supprimer").toBeGreaterThan(0);
+    for (const h of HORS_BANC) {
+      expect(SEITEN).toContain(h.seite);
+      expect(KONTROLLEN).toContain(h.kontrolle);
+      expect(h.grund, "un « hors banc » sans motif ne vaut rien").toBeTruthy();
+      expect(h.quellen.length, "un « hors banc » sans ligne de source est une opinion").toBeGreaterThan(0);
+      // ① LES LIGNES DE SOURCE EXISTENT ET DISENT ENCORE CE QU'ELLES DISAIENT.
+      for (const q of h.quellen) {
+        const [datei, zeile] = q.split(":");
+        const zeilen = readFileSync(join(RACINE_PROJEKT, datei), "utf8").split("\n");
+        expect(zeilen[Number(zeile) - 1], `${q} n'existe plus`).toBeTruthy();
+      }
+      // La garde de collision exige toujours `!DEMO`, et le bac à sable du
+      // banc pose toujours `setDemo(true)` : c'est TOUTE la cause.
+      expect(readFileSync(join(RACINE_PROJEKT, "src", "lib", "storage.js"), "utf8"),
+        "la garde de collision n'exige plus !DEMO : « hors banc » est peut-être faux").toMatch(/if\(!DEMO&&istTeamModus\(\)&&nachKollision\.has\(key\)/);
+      expect(readFileSync(join(RACINE_PROJEKT, "scripts", "v10", "lauf4", "banc", "sandkasten.mjs"), "utf8"),
+        "le bac à sable ne pose plus setDemo(true) : « hors banc » est peut-être faux").toMatch(/setDemo\(true\)/);
+      // ② ET LA MESURE LE CONFIRME : ni vert ni rouge, sur AUCUNE porte.
+      const gemessen = SPALTEN.horsBanc.find((x) => x.seite === h.seite && x.kontrolle === h.kontrolle).gemessen;
+      expect(gemessen[PASS] || 0, `${h.kontrolle} est VERT au ${h.seite} : « hors banc » est faux`).toBe(0);
+      expect(gemessen[FAIL] || 0, `${h.kontrolle} est ROUGE au ${h.seite} : « hors banc » est faux`).toBe(0);
+    }
+  });
+
+  it("GARDE — aucun BLOCKED ne cache un FAIL : un refus du monde ne couvre jamais une réponse de l'app", () => {
+    // 15.10.2026, K12, demande de la coordination — « vérifier qu'aucun des
+    // 3 042 BLOCKED ne cache un FAIL ; c'est le genre de silence qui coûte
+    // cher au LAUF 4, et personne d'autre ne peut le lire ».
+    //
+    // MESURÉ, et la réponse est ZÉRO. Remonté non pas à la cellule (la croire
+    // serait croire ce qu'on vérifie) mais aux LIGNES BRUTES qui la visent.
+    // Sur les 3 042 cellules BLOCKED de la colonne banc, les statuts que les
+    // preuves y posent sont : NICHT_SPIELBAR 3 714, MONDE 395, FEHLER 22 —
+    // tous des refus du monde ou du banc — plus 55 « FAIL » et 66 « PASS »
+    // qui sont des verdicts EMPRUNTÉS au geste sur des portes de LECTURE, et
+    // que la loi du 13.10 range en « ohne Objekt » (nommé vaut mesuré, non
+    // nommé vaut non mesuré). Aucun n'est la mesure d'un contrôle.
+    //
+    // ET CE ZÉRO EST STRUCTUREL, pas une chance du jour : `zelle` range le
+    // FAIL AVANT le bloqué, donc un contrôle NOMMÉ en échec ne peut jamais
+    // se retrouver derrière un BLOCKED. Cette garde tient cette propriété,
+    // parce qu'un ordre de tri se change en une ligne et que le silence qui
+    // s'ensuivrait ne se verrait nulle part.
+    const index = new Map(TORE.map((t) => [t.porte, t]));
+    const parZelle = new Map();
+    for (const z of BEWEISE.banc.letzte)
+      for (const ziel of kontrollZiele(z, index).ziele) {
+        const key = `${ziel.porte}\u0000${ziel.kontrolle}`;
+        if (!parZelle.has(key)) parZelle.set(key, []);
+        parZelle.get(key).push({ ...ziel, datei: z.datei, zeile: z.zeile });
+      }
+    const verdeckt = [];
+    const ohneGrund = [];
+    let blockiert = 0;
+    for (const t of SPALTEN.tore) for (const k of KONTROLLEN) {
+      const c = t.kontrollen[k].banc;
+      if (c.stand !== BLOCKED) continue;
+      blockiert += 1;
+      // Un BLOCKED sans motif reste rouge : sans motif, rien ne distingue un
+      // blocage d'un silence.
+      if (!(c.beweis && c.beweis.grund)) ohneGrund.push(`${t.porte} · ${k}`);
+      for (const l of parZelle.get(`${t.porte}\u0000${k}`) || [])
+        if (l.verdikt === FAIL)
+          verdeckt.push(`${t.porte} · ${k} · ${l.datei}:${l.zeile} (${l.roh})`);
+    }
+    expect(blockiert, "aucune cellule BLOCKED : cette garde ne mesurerait rien").toBeGreaterThan(0);
+    expect(verdeckt, `un FAIL caché derrière un bloqué : ${verdeckt.slice(0, 5).join(" | ")}`).toEqual([]);
+    expect(ohneGrund, `un bloqué sans motif : ${ohneGrund.slice(0, 5).join(", ")}`).toEqual([]);
   });
 
   it("aucune ligne de preuve illisible, d'un autre jour que son fichier, ni de contrôle sans porte : un rouge ne se perd pas", () => {

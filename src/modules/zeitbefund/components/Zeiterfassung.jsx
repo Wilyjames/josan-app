@@ -276,6 +276,20 @@ export default function Zeiterfassung({
 
   const sage = (text, art) => { setMeldung(text); if (toast) toast(text, art); };
 
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LA CLEF DE
+  // L'ENVOI. Elle est frappee UNE FOIS PAR GESTE, et elle VOYAGE DANS LA
+  // CHARGE : c'est ce qui la rend utile ici. Les trois gestes de cet ecran
+  // partent derriere une boite (`frage`), donc un double clic n'arrive pas a
+  // la porte ; ce qui y arrive deux fois, c'est LE MEME ENVOI REJOUE — la file
+  // hors-ligne qui repart a la reconnexion renvoie la charge telle quelle,
+  // clef comprise, et la porte rend alors l'ecriture deja faite.
+  //  Elle n'est PAS gardee dans un ref : un geste neuf passe par une boite
+  // neuve, et reutiliser la clef du precedent ferait avaler une vraie seconde
+  // saisie (deux corrections voulues, deux absences voulues, deux Nachtraege
+  // voulus restent deux ecritures — c'est ce que le banc didem-17 exige).
+  const neuerRuf = () => "r-" + Math.random().toString(36).slice(2, 12)
+    + "-" + Date.now().toString(36);
+
   const mitLauf = async (fn) => {
     setLaeuft(true);
     try { return await fn(); }
@@ -363,7 +377,8 @@ export default function Zeiterfassung({
       eingabe: { label: tt("Begründung"), pflicht: true, mehrzeilig: true } });
     if (!txt || !txt.ok || !clean(txt.text)) return;
     await zeitbefundRepository.korrigieren({ sid: z.sid, tag: z.tag, person: z.person,
-      ort: z.ort, kategorie: clean(kat.text), text: clean(txt.text), akteur, rolle: drole });
+      ort: z.ort, kategorie: clean(kat.text), text: clean(txt.text), akteur, rolle: drole,
+      clientRequestId: neuerRuf() });
     sage(tt("Korrektur eingetragen."));
   });
 
@@ -387,7 +402,7 @@ export default function Zeiterfassung({
       minuten: minutenZahl(minuten), kategorie, text, grund, beleg,
       vorschlagMinuten: d && d.vorschlag ? d.vorschlag.minuten : null,
       satzCentProStunde: satzFuer(saetzeCent, z),
-      akteur, rolle: drole });
+      akteur, rolle: drole, clientRequestId: neuerRuf() });
     sage(tt("Nachtrag eingetragen — der Monat bleibt geschlossen."));
   });
 
@@ -531,7 +546,7 @@ export default function Zeiterfassung({
       !von && tt("von"), !bis && tt("bis")].filter(Boolean);
     if (fehlt.length) { sage(`${tt("Es fehlt")}: ${fehlt.join(", ")}`, "err"); return; }
     const e = await zeitbefundRepository.abwesenheitEintragen({ person: { name }, art,
-      von, bis, akteur, rolle: drole, kanal: regel.kanal });
+      von, bis, akteur, rolle: drole, kanal: regel.kanal, clientRequestId: neuerRuf() });
     if (e && e.id) merkeRuecknahme({ art: "abwesenheit", antragId: e.id,
       label: `${tt("Abwesenheit")} · ${name}` });
     sage(tt("Abwesenheit eingetragen."));
