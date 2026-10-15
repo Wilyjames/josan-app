@@ -86,22 +86,38 @@ export function p5TuerenLesen(datei = P5_DATEI) {
  */
 const CLOCHE_TEXT = '<NotificationBell who={glockeWer}';
 
-/** La ligne de la cloche de la coque, cherchée par son texte ; `null` si absente. */
+/**
+ * La ligne de la cloche de la coque, cherchée par son TEXTE. Rend TROIS états,
+ * jamais deux — `{ zeile, grund, motif }`, `grund` parmi :
+ *   · « gefunden »  la ligne est mesurée, `zeile` est son numéro ;
+ *   · « fehlt »     App.jsx a été LU et ne porte plus ce texte — le vrai signal ;
+ *   · « ungelesen » App.jsx n'a pas pu être lu : LA MESURE N'A PAS EU LIEU, ce
+ *                   qui n'est pas une absence, et `motif` en porte la cause.
+ *
+ * 15.10.2026, défaut trouvé par la coordination sur la première version de cette
+ * fonction : un `null` unique pour les deux derniers cas les CONFOND, et une
+ * mesure qui n'a pas eu lieu se rendrait alors comme une cloche disparue. Une
+ * source absente et une source illisible ne disent pas la même chose, et le
+ * motif doit voyager avec l'échec au lieu d'être avalé par un `catch` muet.
+ */
 export function clocheZeile(racine = RACINE) {
+  let zeilen;
   try {
-    const app = readFileSync(join(racine, 'src', 'legacy', 'App.jsx'), 'utf8').split('\n');
-    const i = app.findIndex((l) => l.includes(CLOCHE_TEXT));
-    return i < 0 ? null : i + 1;
-  } catch {
-    return null;
+    zeilen = readFileSync(join(racine, 'src', 'legacy', 'App.jsx'), 'utf8').split('\n');
+  } catch (e) {
+    const cause = (e && (e.code || e.message)) || 'unbekannt';
+    return { zeile: null, grund: 'ungelesen', motif: `App.jsx nicht lesbar (${cause})` };
   }
+  const i = zeilen.findIndex((l) => l.includes(CLOCHE_TEXT));
+  if (i < 0) return { zeile: null, grund: 'fehlt', motif: `der Text « ${CLOCHE_TEXT} » steht nicht mehr in App.jsx` };
+  return { zeile: i + 1, grund: 'gefunden', motif: '' };
 }
 
 const CL = clocheZeile();
 export const UEBERALL = Object.freeze({
   cloche: Object.freeze({
     voletAnker: ["schale-glocke-knopf"],
-    weg: `la coque de l'app : la cloche est sur chaque écran (NotificationBell, src/legacy/App.jsx${CL ? ':' + CL : ' — texte introuvable'})`,
+    weg: `la coque de l'app : la cloche est sur chaque écran (NotificationBell, src/legacy/App.jsx${CL.zeile ? ':' + CL.zeile : ' — ' + CL.motif})`,
   }),
 });
 

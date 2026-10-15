@@ -9,8 +9,10 @@
 //  porte de chacun (`src/diagnose/schirme-nach-abbildung.json`).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
-import { inventarLesen, p5TuerenLesen, p5Tuer, istP5, UEBERALL } from "../../../scripts/v10/lauf4/ecran/p5.mjs";
+import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { inventarLesen, p5TuerenLesen, p5Tuer, istP5, UEBERALL, clocheZeile } from "../../../scripts/v10/lauf4/ecran/p5.mjs";
 import { schirmAdresse } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { pruefeGesteAmSchirm } from "../../../scripts/v10/lauf4/ecran/pruefen.mjs";
 
@@ -104,6 +106,36 @@ describe("LAUF 4 · K9 · les écrans P5 et leur porte", () => {
     expect(app[echt - 1]).toContain("NotificationBell");
     const c = schirmAdresse("cloche", "2026-11-26");
     expect(c).toMatchObject({ pfad: null, p5: "cloche", voletAnker: ["schale-glocke-knopf"] });
+  });
+
+  it("⑤bis la ligne de la cloche distingue « le texte a disparu » de « la mesure n'a pas eu lieu »", () => {
+    // 15.10.2026 — TROIS ÉTATS, PAS DEUX. La première version de `clocheZeile`
+    // rendait `null` pour deux causes : App.jsx lu mais sans la cloche (le vrai
+    // signal) et App.jsx illisible (la mesure n'a pas eu lieu). Confondues, la
+    // seconde se rend comme la première, et on irait chercher une cloche
+    // disparue alors que c'est la LECTURE qui a manqué. Le motif voyage donc
+    // avec l'échec, et ce banc garde les trois états séparés.
+    const vrai = clocheZeile();
+    expect(vrai.grund).toBe("gefunden");
+    expect(vrai.zeile).toBeGreaterThan(0);
+    expect(vrai.motif).toBe("");
+
+    const nulpart = clocheZeile(join(tmpdir(), `p5-cloche-inexistant-${process.pid}`));
+    expect(nulpart.grund, "un App.jsx illisible n'est PAS une cloche absente").toBe("ungelesen");
+    expect(nulpart.zeile).toBe(null);
+    expect(nulpart.motif, "la cause de l'échec doit voyager avec lui").toMatch(/nicht lesbar/);
+
+    const faux = mkdtempSync(join(tmpdir(), "p5-cloche-sans-"));
+    try {
+      mkdirSync(join(faux, "src", "legacy"), { recursive: true });
+      writeFileSync(join(faux, "src", "legacy", "App.jsx"), "const x = 1;\n");
+      const sans = clocheZeile(faux);
+      expect(sans.grund, "App.jsx LU et sans la cloche : c'est le vrai signal").toBe("fehlt");
+      expect(sans.zeile).toBe(null);
+      expect(sans.motif).toMatch(/NotificationBell/);
+    } finally {
+      rmSync(faux, { recursive: true, force: true });
+    }
   });
 
   it("⑥ le juge ne tient plus un P5 pour une faute, et nomme celle qui reste", () => {
