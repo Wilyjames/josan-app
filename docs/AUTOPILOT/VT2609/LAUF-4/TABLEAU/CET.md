@@ -1181,3 +1181,71 @@ dire que les données ne la portent pas.
 | quand | état | quoi |
 |---|---|---|
 | 15.10.2026 06:00 | **RENDU `l4c-cet`** | **Le tri en cinq catégories ne se calcule pas, et je l'ai dit au lieu de rendre une table creuse.** L'écran d'un geste vient de sa RECETTE (`g.rezept.schirm`) : une porte sans gabarit n'a pas d'écran nommé, donc « hors écran » et « table muette » sont **en aval du gabarit**, pas en amont — mon instrument rendait 340 dans une case, je l'ai jeté. **Et deux de mes chiffres étaient faux : ce n'est pas 326 des 359 mais 340 des 358** (table 358 rangées, en-tête faux d'une unité ; `toutes-a-combler.json` 369 dont 11 déjà servies ; 18 servies par cette fenêtre). **14 portes de plus que je ne le disais.** Mesurable aujourd'hui : groupes IV 125 · II 96 · V 47 · I 38 · III 29 · VI 5, **1703 fautes au sol** ; prise : 117 déclarent · 64 en ont · **55 avec une clef qui la vise** (57 → 55, deux servies par les poses). Ordre pris : **les 55 d'abord**, puis le filtre des trois états sur chaque gabarit avant pose. |
+
+## UN QUATRIÈME ÉTAT, ET IL EST PIRE QUE LES TROIS AUTRES : LE FAUX ACQUIS — 15.10.2026
+
+Premier passage sur les **55** portes dont la prise se vise, dans l'ordre approuvé. Et d'abord une
+précision sur mon propre instrument, qui change la lecture des 55 :
+
+**`prise-par-nom.mjs` PROUVE QUE LA RANGÉE EST DÉSIGNABLE, PAS QUE LE GESTE A UNE POIGNÉE.** L'idiome a
+**deux moitiés** — une clef par rangée **et** une ancre fixe par geste — et l'instrument n'en vérifie
+qu'une. Les 21 portes dont « la prise se vise » se décomposent donc ainsi, les deux moitiés testées :
+
+| | portes |
+|---|---|
+| déjà servies au catalogue | 1 |
+| déjà réglées par moi (2 retenues K4, 3 tombées à la lecture) | 5 |
+| **ouvertes, les deux moitiés vérifiées** | **15** |
+| — dont **les deux moitiés présentes** | **4** (`todoPruefungAufheben`, `bewertungHinzufuegen`, `stellungnahmeAntworten`, `stellungnahmeStatus`) |
+| — dont **l'ancre du geste ABSENTE** malgré la clef de rangée | **11** |
+
+Les 11 sont donc du travail d'ANC et non de moi : `fuhrparkRepository.loeschen`,
+`versicherungLoeschen`, `versicherungSpeichern` (aucune ancre de geste dans `FuhrparkBereich.jsx`, qui
+n'en porte que quatre : `ereignis-loeschen`, `kfz-kosten-loeschen`, `protokoll-widerrufen`,
+`zuordnung-periode-speichern`), `berichtAnlageEntfernen`, `psaArtikelSpeichern`, et six autres dont la
+clef de rangée manque aussi.
+
+### `notationRepository.stellungnahmeStatus` : LE GABARIT EST ÉCRIT, MESURÉ, ET JE NE LE POSE PAS
+
+Les deux moitiés sont là : rangée `data-notation-key={s.id}` (`StellungnahmeBereich.jsx:750`), bouton
+`data-anker="notation.notation.stellungnahme-status"` **avec `data-wert="erledigt"`** (`:766`), juste à
+côté du `stellungnahme-loeschen` que j'ai posé. Un seul pas : `erledigen(s.id)` (`:659-661`) appelle
+`no.stellungnahmeStatus({ id, status: "erledigt" })` **directement**, sans `frage()`. `essai-pose` :
+**4057 → 4063, +6, 0 devenu fautif.** Tout invitait à poser.
+
+**MAIS LE DREHBUCH DEMANDE DEUX STATUTS ET L'ÉCRAN N'EN OFFRE QU'UN.** Quatre gestes veulent
+`status: "erledigt"`, **deux veulent `"offen"`** — `teamleiter|veraltet` et `gf|ohne-r2` — **et tous deux
+attendent « ok »**. Mesuré : `data-wert="offen"` **n'existe nulle part dans `src/`** (les seuls `data-wert`
+posés sont `erledigt`, `abgelehnt`, `angenommen`, `verschuldet`, `kein_verschulden`, `teilweise`, `voll`,
+`In Prüfung`, `Abgelehnt`), et le seul autre appelant de la porte dans le module est un commentaire de
+`repository.js:610` dont la ligne citée a dérivé. **L'écran ne sait pas remettre une Stellungnahme à
+« offen ».**
+
+**DONC CES DEUX GESTES SONT UN QUATRIÈME ÉTAT, QUE LES TROIS DE CETTE NUIT NE COUVRENT PAS :**
+
+> **GRIS** = la règle de la porte s'applique · **ABSENT** = l'écran ne pose pas la question ·
+> **HORS ÉCRAN** = le rôle n'arrive même pas à l'écran · **et FAUX ACQUIS = un geste qui attend « ok »
+> sur un élément dont on a la PREUVE qu'il n'existe pas.**
+
+Les trois premiers portent sur un geste qui attend un **refus** : au pire on ne prouve pas que la porte a
+refusé. **Le quatrième porte sur un geste qui attend « ok »**, et il est pire pour deux raisons : le juge
+le compte **jouable** (la jouabilité se calcule statiquement — un gabarit sert la porte, les clefs du
+`braucht` sont là), alors que le passage en navigateur échouerait sur un sélecteur vide ; **et personne ne
+va le chercher**, parce qu'un vert qui attend un vert n'éveille aucun soupçon. Un faux vert sur un refus
+se débusque en demandant « qui a refusé ? ». Un faux acquis ne laisse aucune question à poser.
+
+**JE NE POSE DONC PAS**, et la distinction avec les 11 que j'ai posés est nette : là, les 22 gestes non
+comptés étaient **non mesurés** (table sans liste de profils) ou attendaient un refus. Ici, j'ai la
+**preuve positive** que le sélecteur ne peut pas matcher. **Un gain non prouvé se pose et ne se compte
+pas ; un gain prouvé faux ne se pose pas.** Le gabarit reste écrit et correct en
+`GABARITS-EN-REVUE/RETENUS-K4/`, avec dans son `anmerkung` la raison et ce qu'il faut poser.
+
+**CE QU'IL FAUT POUR LE DÉBLOQUER, ET C'EST UNE LIGNE** : un contrôle qui remette le statut à « offen »,
+portant `data-anker="notation.notation.stellungnahme-status" data-wert="offen"` dans la rangée
+`data-notation-key`. **Alors mon gabarit sert les six gestes sans changer d'un caractère** — il vise déjà
+`[data-wert="${eingabe.status}"]`. À un lot ANC pour la pose, ou à K4 si le Drehbuch demande un statut que
+l'écran n'est pas censé savoir poser.
+
+| quand | état | quoi |
+|---|---|---|
+| 15.10.2026 06:40 | **RENDU `l4c-cet`** | **Un QUATRIÈME état du faux vert, et il est pire : le FAUX ACQUIS** — un geste qui attend « ok » sur un élément dont on a la preuve qu'il n'existe pas. Le juge le compte jouable (jouabilité statique) et **personne ne va le chercher**, parce qu'un vert qui attend un vert n'éveille aucun soupçon. Trouvé sur `notationRepository.stellungnahmeStatus` : gabarit écrit, `essai-pose` **4057 → 4063, +6, 0 fautif**, et **je ne le pose pas** — 2 des 6 veulent `status: "offen"` et `data-wert="offen"` **n'existe nulle part dans `src/`**. Règle : **un gain non prouvé se pose et ne se compte pas ; un gain prouvé faux ne se pose pas.** Et sur les 55 : **`prise-par-nom.mjs` prouve que la RANGÉE est désignable, pas que le GESTE a une poignée** — des 21 dont la prise se vise, 15 sont ouvertes et **11 n'ont pas d'ancre de geste** (donc ANC), 4 ont les deux moitiés. |
