@@ -12013,10 +12013,10 @@
    "text": "CLOSED MONTH (M2) de fgProblemRepository.melden : M2 : le 04.12, après la clôture de novembre du 03.12, signaler un cas sur la Fahrgemeinschaft du 26.11 passe encore ; la porte n'écrit ni date ni montant, seulement une ligne de la liste Probleme",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgProblemRepository.melden : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ⚠ Problem melden »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
@@ -24016,10 +24016,10 @@
    "text": "CLOSED MONTH (M2) de verwaltungRepository.einsatzFreigabeAnfordern : M2 : le 04.12, après la clôture de novembre du 03.12, la demande d'un congé daté du 04.12 passe encore ; on relit la file de l'Einsatzleitung",
    "rezept": {
     "schirm": "antr",
-    "ankerVorschlag": [
+    "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeAnfordern : ansicht « antr », chemin « Anträge › Urlaub genehmigen (la demande de libération part toute seule, sans bouton propre) » ; ancre non trouvée dans le code : « teamleiter-antrag-urlaub » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeAnfordern : ansicht « antr », chemin « Anträge › Urlaub genehmigen (la demande de libération part toute seule, sans bouton propre) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
@@ -24520,10 +24520,10 @@
    "text": "CLOSED MONTH (M2) de verwaltungRepository.urlaubVerbuchen : M2 : le 04.12, après la clôture de novembre du 03.12, décompter le congé du 07.12 de m14 passe encore, la porte ne juge aucun mois ; le compte de m14 relu porte genommen 7",
    "rezept": {
     "schirm": "antr",
-    "ankerVorschlag": [
+    "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubVerbuchen : ansicht « antr », chemin « Anträge › Urlaub genehmigen » ; ancre non trouvée dans le code : « teamleiter-antrag-urlaub » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubVerbuchen : ansicht « antr », chemin « Anträge › Urlaub genehmigen »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
@@ -29887,10 +29887,10 @@
    "text": "CLOSED MONTH (M2) de verwaltungRepository.urlaubStornieren : M2 : le 04.12, après la clôture de novembre du 03.12, rendre les jours du congé de m15 passe encore (la porte n'écrit ni date, ni mois, ni montant, seulement des compteurs de jours) ; le compte relu porte genommen 6",
    "rezept": {
     "schirm": "antr",
-    "ankerVorschlag": [
+    "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubStornieren : ansicht « antr », chemin « Anträge › Urlaub storniert ou abgelehnt après coup » ; ancre non trouvée dans le code : « teamleiter-antrag-urlaub » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubStornieren : ansicht « antr », chemin « Anträge › Urlaub storniert ou abgelehnt après coup »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"

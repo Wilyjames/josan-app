@@ -6811,10 +6811,10 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.urlaubStornieren : refus",
    "rezept": {
     "schirm": "antr",
-    "ankerVorschlag": [
+    "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubStornieren : ansicht « antr », chemin « Anträge › Urlaub storniert ou abgelehnt après coup » ; ancre non trouvée dans le code : « teamleiter-antrag-urlaub » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubStornieren : ansicht « antr », chemin « Anträge › Urlaub storniert ou abgelehnt après coup »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
@@ -6893,10 +6893,10 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.urlaubVerbuchen : refus",
    "rezept": {
     "schirm": "antr",
-    "ankerVorschlag": [
+    "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubVerbuchen : ansicht « antr », chemin « Anträge › Urlaub genehmigen » ; ancre non trouvée dans le code : « teamleiter-antrag-urlaub » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubVerbuchen : ansicht « antr », chemin « Anträge › Urlaub genehmigen »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"

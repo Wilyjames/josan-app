@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-15T03:31:18.075Z",
+ "erzeugtAm": "2026-10-15T04:11:42.280Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -37,7 +37,7 @@
   "chaines": 17,
   "portesCiteesInconnues": 38,
   "lectures": 13344,
-  "ancresIntrouvables": 715
+  "ancresIntrouvables": 696
  },
  "parJour": {
   "2026-11-26": {
@@ -67166,15 +67166,6 @@
   "amp-r2": [
    "2026-12-09|qm|audit-mappe|amp-r2#v3"
   ],
-  "antr-ln-anfragen": [
-   "2026-12-10|lnb|ln-anfordern|B03#woche3",
-   "2026-12-10|mitarbeiter|ln-anfrage-lesen|M11#woche3"
-  ],
-  "antrag-krank": [
-   "2026-12-14|mitarbeiter|au-erinnerung-lesen|M06#woche3",
-   "2026-12-14|verwaltung|radar-jplus14|M06#woche3",
-   "2026-12-15|einsatzleiter|krankmeldung-entscheiden|M02-1415#stoerung"
-  ],
   "assistent-eingabe": [
    "2026-11-29|einsatzleiter|funktion|lupe-r3#v3"
   ],
@@ -67570,33 +67561,9 @@
    "2026-11-29|einsatzleiter|funktion|einsatzleiter-antr-au-fehlt#v3",
    "2026-11-29|einsatzleiter|funktion|einsatzleiter-antr-krank-decider#v3"
   ],
-  "einsatzleiter-antr-krank-decider": [
-   "2026-11-27|mitarbeiter|abwesenheit-krank|M10#v3",
-   "2026-11-27|mitarbeiter|funktion|mitarbeiter-krank#v3",
-   "2026-11-29|einsatzleiter|funktion|einsatzleiter-cockpit-accueil#v3",
-   "2026-11-30|mitarbeiter|abwesenheit-krank|M06#v3",
-   "2026-12-01|mitarbeiter|abwesenheit-krank|M05#v3",
-   "2026-12-01|mitarbeiter|abwesenheit-krank|M07#v3"
-  ],
-  "einsatzleiter-antr-urlaub-voir": [
-   "2026-11-26|teamleiter|funktion|teamleiter-antrag-urlaub#v3",
-   "2026-11-27|mitarbeiter|funktion|mitarbeiter-tausch#v3",
-   "2026-11-27|mitarbeiter|funktion|mitarbeiter-tausch-antwort#v3",
-   "2026-11-27|mitarbeiter|tausch-beantragen|M07-M14#v3",
-   "2026-11-29|einsatzleiter|funktion|einsatzleiter-antr-urlaub-voir#v3",
-   "2026-11-30|mitarbeiter|abwesenheit-urlaub|M15#v3"
-  ],
   "einsatzleiter-brett-publier": [
    "2026-11-29|mitarbeiter|funktion|mitarbeiter-schwarzes-brett#v3",
    "2026-12-14|gf|aushang|jahresende#woche3"
-  ],
-  "einsatzleiter-cockpit-accueil": [
-   "2026-11-28|einsatzleiter|funktion|einsatzleiter-msgs-envoyer#v3",
-   "2026-11-28|einsatzleiter|funktion|einsatzleiter-wa-rueckmeldung#v3",
-   "2026-11-29|einsatzleiter|funktion|einsatzleiter-antr-krank-decider#v3",
-   "2026-11-29|einsatzleiter|funktion|einsatzleiter-antr-telephonique#v3",
-   "2026-11-29|einsatzleiter|funktion|einsatzleiter-unbest-board-lecture#v3",
-   "2026-11-29|einsatzleiter|funktion|einsatzleiter-unbest-erinnern#v3"
   ],
   "einsatzleiter-cockpit-ist-zeiten": [
    "2026-11-29|mitarbeiter|funktion|mitarbeiter-ist-zeit#v3"
@@ -67718,14 +67685,6 @@
    "2026-11-26|statistiker|falscher-akteur|planungRepository.writeWeekZusammengefuehrt#kontrolle",
    "2026-11-26|teamleiter|funktion|teamleiter-plan-kasten#v3",
    "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.writeWeekZusammengefuehrt#kontrolle"
-  ],
-  "einsatzleiter-plan-material-auto": [
-   "2026-11-26|einsatzleiter|plan-lesen|abschnitte#v3",
-   "2026-11-26|material|ausgabe-qr|absperr-M03#v3",
-   "2026-11-26|material|ausgabe-qr|atws-M11#v3",
-   "2026-11-26|material|ausgabe-qr|be-M06#v3",
-   "2026-11-26|material|ausgabe-qr|funk-M13#v3",
-   "2026-11-26|material|ausgabe-qr|signal-M03#v3"
   ],
   "einsatzleiter-plan-schicht-supprimer": [
    "2026-11-28|verwaltung|funktion|verwaltung-stamm-mitarbeiter-entfernen#v3"
@@ -67852,14 +67811,6 @@
   ],
   "faden-r3": [
    "2026-11-29|einsatzleiter|funktion|faden-r3#v3"
-  ],
-  "fahrgemeinschaft": [
-   "2026-11-26|k10-master-fahrgemeinschaft#deckung",
-   "2026-11-26|k10-unterkunft-refus-fahrgemeinschaft#deckung",
-   "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.aendern#kontrolle",
-   "2026-11-29|gf|veraltet|fahrgemeinschaftRepository.aendern#kontrolle",
-   "2026-11-29|gf|veraltet|fahrgemeinschaftRepository.aendern#kontrolle",
-   "2026-11-29|qm|falscher-akteur|fahrgemeinschaftRepository.aendern#kontrolle"
   ],
   "fav-r1": [
    "2026-11-28|einsatzleiter|funktion|fav-r1#v3"
@@ -68196,11 +68147,6 @@
   ],
   "fuhrpark-qr-drucken": [
    "2026-11-28|fuhrpark|funktion|fuhrpark-qr-drucken#v3"
-  ],
-  "fuhrpark-qr-selfservice-ma": [
-   "2026-11-28|fuhrpark|funktion|fuhrpark-qr-drucken#v3",
-   "2026-11-30|fuhrpark|funktion|fuhrpark-fuehrerschein-datenbank#v3",
-   "2026-11-30|fuhrpark|funktion|fuhrpark-tuev-waechter#v3"
   ],
   "fuhrpark-tuev-radar": [
    "2026-11-28|fuhrpark|funktion|fuhrpark-ereignis-anlegen#v3",
@@ -69881,14 +69827,6 @@
   "mitarbeiter-erstlogin": [
    "2026-11-28|mitarbeiter|funktion|mitarbeiter-erstlogin#v3"
   ],
-  "mitarbeiter-fahrgemeinschaft": [
-   "2026-11-26|fahrgemeinschaft|fg-bestaetigen|B01-M03#v3",
-   "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle",
-   "2026-11-26|mitarbeiter|rueckweg|fgProblemRepository.melden#kontrolle",
-   "2026-11-26|mitarbeiter|veraltet|fgProblemRepository.melden#kontrolle",
-   "2026-11-26|mitarbeiter|veraltet|fgProblemRepository.melden#kontrolle",
-   "2026-11-26|statistiker|falscher-akteur|fgProblemRepository.melden#kontrolle"
-  ],
   "mitarbeiter-fahrzeug": [
    "2026-11-26|fuhrpark|zuordnen|F-VT2601-M03#v3",
    "2026-11-28|fuhrpark|funktion|fuhrpark-anfrage-beantworten#v3",
@@ -69905,19 +69843,10 @@
    "2026-11-26|statistiker|falscher-akteur|bestaetigungRepository.wocheBestaetigen#kontrolle",
    "2026-11-29|einsatzleiter|recht-entzogen|bestaetigungRepository.wocheBestaetigen#kontrolle"
   ],
-  "mitarbeiter-gespraech": [
-   "2026-11-26|mitarbeiter|antrag-gespraech|M02#v3"
-  ],
   "mitarbeiter-hors-ligne": [
    "2026-11-29|mitarbeiter|funktion|mitarbeiter-hors-ligne#v3",
    "2026-12-02|mitarbeiter|fremde-queue|M13#v3",
    "2026-12-02|mitarbeiter|offline-logout|M12#v3"
-  ],
-  "mitarbeiter-ist-zeit": [
-   "2026-11-26|mitarbeiter|ist-zeit-lesen|M04#v3",
-   "2026-11-29|lohn|funktion|lohn-abschluss-erzwungen#v3",
-   "2026-11-29|lohn|funktion|lohn-abschluss-oeffnen#v3",
-   "2026-11-29|lohn|funktion|lohn-abschluss-schliessen#v3"
   ],
   "mitarbeiter-kraftstoff-anfrage": [
    "2026-11-26|mitarbeiter|ohne-r0|kraftstoffRepository.tuevAbweisen#kontrolle",
@@ -69984,15 +69913,6 @@
   "mitarbeiter-neue-version": [
    "2026-11-28|mitarbeiter|funktion|mitarbeiter-neue-version#v3"
   ],
-  "mitarbeiter-notfall": [
-   "2026-12-01|mitarbeiter|gps-fehlt|M10#v3"
-  ],
-  "mitarbeiter-psa": [
-   "2026-11-26|mitarbeiter|psa-vollstaendig|M02#v3",
-   "2026-11-26|verwaltung|funktion|verwaltung-psa-artikel#v3",
-   "2026-11-26|verwaltung|funktion|verwaltung-psa-livraison#v3",
-   "2026-11-30|mitarbeiter|funktion|mitarbeiter-psa#v3"
-  ],
   "mitarbeiter-sakra-team": [
    "2026-11-29|einsatzleiter|recht-entzogen|durchfuehrungRepository.sakraMeldung#kontrolle",
    "2026-11-29|mitarbeiter|ohne-r2|durchfuehrungRepository.sakraMeldung#kontrolle",
@@ -70020,33 +69940,8 @@
    "2026-11-27|teamleiter|funktion|teamleiter-schwarzes-brett#v3",
    "2026-11-28|einsatzleiter|funktion|einsatzleiter-brett-publier#v3"
   ],
-  "mitarbeiter-sonstige": [
-   "2026-11-26|mitarbeiter|antrag-fortbildung|M02#v3",
-   "2026-11-27|mitarbeiter|antrag-sonstiges|M07#v3"
-  ],
   "mitarbeiter-sprache-notfall": [
    "2026-11-26|mitarbeiter|funktion|mitarbeiter-sprache-notfall#v3"
-  ],
-  "mitarbeiter-stunden": [
-   "2026-11-26|teamleiter|funktion|teamleiter-durchfuehrung-abschluss#v3",
-   "2026-11-26|verwaltung|funktion|verwaltung-abwesenheit-telefonisch#v3",
-   "2026-11-27|gf|abwesenheit-entscheiden|krank-M10#v3",
-   "2026-11-27|verwaltung|funktion|verwaltung-urlaubskonto-bearbeiten#v3",
-   "2026-11-27|verwaltung|funktion|verwaltung-verfall-aufheben#v3",
-   "2026-11-29|einsatzleiter|funktion|einsatzleiter-durch-alle-bestaetigen#v3"
-  ],
-  "mitarbeiter-tausch": [
-   "2026-11-30|mitarbeiter|tausch-antworten|M07-M14#v3",
-   "2026-11-30|teamleiter|tausch-genehmigen|M07-M14#v3",
-   "2026-12-01|mitarbeiter|tausch-beantragen|M09#v3"
-  ],
-  "mitarbeiter-tausch-antwort": [
-   "2026-11-27|mitarbeiter|ohne-g0|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle",
-   "2026-11-27|mitarbeiter|ohne-r2|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle",
-   "2026-11-27|mitarbeiter|passage|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle",
-   "2026-11-27|mitarbeiter|veraltet|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle",
-   "2026-11-27|mitarbeiter|veraltet|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle",
-   "2026-11-27|statistiker|falscher-akteur|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle"
   ],
   "mitarbeiter-unterkunft": [
    "2026-11-26|unterkunft|funktion|uh-r4#v3",
@@ -70135,14 +70030,6 @@
   "pfl-r3": [
    "2026-11-27|verwaltung|pflichten-deckung-lesen|luecke#v3",
    "2026-11-30|verwaltung|funktion|pfl-r3#v3"
-  ],
-  "plan-konflikt-0-nimm-meins": [
-   "2026-11-26|einsatzleiter|ohne-g0|planungRepository.planKonfliktWahlSetzen#kontrolle",
-   "2026-11-26|einsatzleiter|ohne-r2|planungRepository.planKonfliktWahlSetzen#kontrolle",
-   "2026-11-26|einsatzleiter|ohne-s3|planungRepository.planKonfliktWahlSetzen#kontrolle",
-   "2026-11-26|einsatzleiter|passage|planungRepository.planKonfliktWahlSetzen#kontrolle",
-   "2026-11-26|statistiker|falscher-akteur|planungRepository.planKonfliktWahlSetzen#kontrolle",
-   "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.planKonfliktWahlSetzen#kontrolle"
   ],
   "pm-aushang-suivi": [
    "2026-11-26|gf|veraltet|anschlaegeRepository.aendern#kontrolle",
@@ -70532,14 +70419,6 @@
   ],
   "tasten-r2": [
    "2026-11-28|einsatzleiter|funktion|tasten-r2#v3"
-  ],
-  "teamleiter-antrag-urlaub": [
-   "2026-11-26|fahrgemeinschaft|recht-entzogen|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
-   "2026-11-26|gf|veraltet|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
-   "2026-11-26|gf|veraltet|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
-   "2026-11-26|statistiker|falscher-akteur|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
-   "2026-11-26|teamleiter|ohne-r2|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
-   "2026-11-26|teamleiter|passage|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle"
   ],
   "teamleiter-aufgabe-kommentare": [
    "2026-11-29|gf|veraltet|koordinationRepository.todoNachricht#kontrolle",

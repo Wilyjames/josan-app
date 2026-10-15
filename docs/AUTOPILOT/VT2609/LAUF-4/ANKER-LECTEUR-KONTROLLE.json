@@ -16,25 +16,12 @@
  "tetePortee": "v2-socle, train 70, redate le 14.10.2026. LA BRANCHE NE TOUCHE NI `src/` (hors bancs) NI LE DREHBUCH — `git diff origin/v2-socle...HEAD -- src/ drehbuch/` ne rend qu'un banc —, donc la tete de la MESURE est celle du socle, pas celle de la branche. Verdict rejoue a cette tete : 264 noms, 3 263 citations, 183 a poser / 78 resolus / 3 sans ecran, 0 faute, 3 derives nommees (`objekt`, `einsatzleiter-fg-fahrer-fehlt`, `master-mois-reouvrir`).",
  "decisions": {
   "antr": {
-   "proposition": "ancre-a-poser",
-   "motif": "Ce nom n'est pas une ancre : c'est l'ID DE LA VUE (`antr`), ecrit dans la colonne ancre du lecteur. Le geste lit « les absences de la semaine », donc le bloc d'absences de la vue Antraege, qui ne porte aucune ancre (App.jsx:13049-13534). Il n'est pas non plus du vocabulaire de fiche : aucune ligne de seiten-abdeckung.json ne le porte.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Antraege",
-    "von": 13049,
-    "bis": 13534,
-    "quoi": "le bloc des absences de la semaine"
-   },
-   "vocabulaire": "nom-du-code",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "kontrolle",
-    "citations": 42,
-    "ecrans": [
-     "antr"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:13396), passée de « ancre à poser » à « resolu ».] Ce nom n'est pas une ancre : c'est l'ID DE LA VUE (`antr`), ecrit dans la colonne ancre du lecteur. Le geste lit « les absences de la semaine », donc le bloc d'absences de la vue Antraege, qui ne porte aucune ancre (App.jsx:13049-13534). Il n'est pas non plus du vocabulaire de fiche : aucune ligne de seiten-abdeckung.json ne le porte.",
+   "anker": [
+    "antr"
+   ],
+   "vocabulaire": "nom-du-code"
   },
   "mitarbeiter-chat-schicht": {
    "proposition": "ancre-a-poser",
@@ -85,24 +72,12 @@
    ]
   },
   "mitarbeiter-fahrgemeinschaft": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'onglet Profil rend `MaFahrgemeinschaftPanel` (App.jsx:20088), et toute cette portion ne porte qu'UNE ancre : `ma-fg-abgesprungen` (:20176), la ligne d'avertissement quand quelqu'un se desiste. L'etat lu (« DU FAEHRST 05:00 », « Mitfahrer · Fahrer Mehmet Yildiz », « aucune Fahrt aujourd'hui ») est la ligne d'etat du panneau, qui n'en a pas. Les 23 ancres fg.* sont celles de la VUE fahrgemeinschaft de la Disposition, un autre ecran.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MaFahrgemeinschaftPanel",
-    "von": 20088,
-    "quoi": "la ligne d'etat du covoiturage du jour (Fahrer / Mitfahrer / aucune Fahrt) et l'heure de rendez-vous"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "kontrolle",
-    "citations": 28,
-    "ecrans": [
-     "ma:profil"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:20131), passée de « ancre à poser » à « resolu ».] L'onglet Profil rend `MaFahrgemeinschaftPanel` (App.jsx:20088), et toute cette portion ne porte qu'UNE ancre : `ma-fg-abgesprungen` (:20176), la ligne d'avertissement quand quelqu'un se desiste. L'etat lu (« DU FAEHRST 05:00 », « Mitfahrer · Fahrer Mehmet Yildiz », « aucune Fahrt aujourd'hui ») est la ligne d'etat du panneau, qui n'en a pas. Les 23 ancres fg.* sont celles de la VUE fahrgemeinschaft de la Disposition, un autre ecran.",
+   "anker": [
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "vocabulaire": "fiche"
   },
   "verwaltung-stamm-mitarbeiter-entfernen": {
    "proposition": "resolu",
@@ -123,25 +98,12 @@
    }
   },
   "teamleiter-antrag-urlaub": {
-   "proposition": "ancre-a-poser",
-   "motif": "La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. Ce lecteur decide un Urlaub : il est donc du cote NON ancre. L'Urlaubsantrag et son etat (eingereicht/beantragt) n'ont aucune surface.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Antraege",
-    "von": 13049,
-    "bis": 13534,
-    "quoi": "la carte d'un Urlaub / Krankmeldung, avec son etat et ses dates"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "kontrolle",
-    "citations": 22,
-    "ecrans": [
-     "antr"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:13429), passée de « ancre à poser » à « resolu ».] La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. Ce lecteur decide un Urlaub : il est donc du cote NON ancre. L'Urlaubsantrag et son etat (eingereicht/beantragt) n'ont aucune surface.",
+   "anker": [
+    "teamleiter-antrag-urlaub"
+   ],
+   "vocabulaire": "fiche"
   },
   "einsatzleiter-todos-ziele-bericht": {
    "proposition": "resolu",
@@ -1159,15 +1121,11 @@
    "vocabulaire": "nom-du-code"
   },
   "plan": {
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `plan`, lire `plan` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 84 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/legacy/App.jsx#PlanEdit), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "PlanEdit",
-    "von": 6931,
-    "bis": 12217,
-    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"plan\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:12085), passée de « ancre à poser » à « resolu ».] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `plan`, lire `plan` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 84 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/legacy/App.jsx#PlanEdit), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "anker": [
+    "plan"
+   ],
    "vocabulaire": "nom-de-vue"
   },
   "notation": {

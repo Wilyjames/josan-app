@@ -32,8 +32,18 @@ qu'une racine ouverte une fois le soit pour tout ce qu'elle porte.
 | `hoch474-*` (recettes P5) | 28 noms, 73 citations, 19 racines |
 | **ancres véritables à poser** | **65 noms, 892 citations** |
 
+⚠ **ET CE « 65 » EST CORRIGÉ AU PUSH 14 : la surface de pose d'`App.jsx` est 79.** Les 26 noms
+de vue que la colonne `quoi` des lignes `hoch474-*` prescrit (« l'ÉLÉMENT RACINE de l'écran,
+avec le nom de la vue lui-même ») ne sont pas dans les 65 : 4 y étaient déjà (`antr`, `fuel`,
+`material`, `plan`), 14 sont cités par `deckung` — le lot **sans table du lecteur** — et sont
+donc à poser, `bilanz` est déjà posé à `BilanzSchirm.jsx:39`, et **7 (`ma-antr`, `-chat`,
+`-heute`, `-material`, `-plan`, `-profil`, `-stunden`) ne sont cités par AUCUN lot** : refusés.
+65 + 14 = **79**.
+
 Le même écart charge les paquets voisins : `FuhrparkBereich.jsx` 11 (ANC3),
-`VerwaltungBereich.jsx` 7 (ANC3), `StatistikBereich.jsx` 5 (ANC1).
+`VerwaltungBereich.jsx` 7 (ANC3), `StatistikBereich.jsx` **4** (ANC1 — je corrige ici mon
+« 5 » du push 5 : la colonne 2 de `ANKER-APP-A-POSER.md:232+` compte TOUS les noms d'une
+ligne, le nom de vue nu `rentab` compris).
 
 ## Le compte de l'extraction, recompté et non recopié
 
