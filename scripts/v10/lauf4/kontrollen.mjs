@@ -1107,7 +1107,13 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       const erw = motif ? { ergebnis: "refus", motif, quelle: eigen ? f.recht.quelle : WACHE_QUELLE } : refus(null, `${t.porte}#LIVE RIGHT REMOVED`);
       const g = ablage(tag, "B", geste({
         tag, profil: halter, k: halter === "mitarbeiter" ? f.konto : undefined, familie: "recht-entzogen", t, tor: t.porte,
-        eingabe: mitAkteur(f.eingabe, f.akteur, halter), erwartet: erw, lesen: objektLeser(f, halter),
+        // D-DREHBUCH-RECHT-ENTZOGEN (M4, FILE-DES-DEFAUTS.md §DB) : le refus
+        // que ce geste attend n'est jugé QUE par son propre contrôle LIVE
+        // RIGHT REMOVED (ci-dessous) — la porte elle-même, appelée nue par le
+        // banc, n'enforce aucune garde de matrice et répond ok. `erwartet`
+        // porte donc « ok » ; `erw.motif`/`erw.quelle` restent dans la
+        // pruefung, seule responsable du refus.
+        eingabe: mitAkteur(f.eingabe, f.akteur, halter), erwartet: { ergebnis: "ok" }, lesen: objektLeser(f, halter),
         pruefungen: [pruefung(t, "LIVE RIGHT REMOVED", { ergebnis: "refus", motif: erw.motif, quelle: erw.quelle, halter, ...(eigen ? { garde: "eigen" } : { bereich: schluessel }) })],
         nach: entzug ? [entzug.id] : [passageId.get(t.porte)].filter((x) => x && tag === passTag.get(t.porte) && phase(t) === "A"),
         banc, ecran,

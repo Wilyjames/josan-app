@@ -2662,9 +2662,7 @@
     "am": "2026-11-28T16:00:00.000Z"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -2752,9 +2750,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -2832,9 +2828,7 @@
     "grund": "LAUF 4, essai : photo du mauvais chantier, retirée au Papierkorb"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -2915,9 +2909,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -2989,9 +2981,7 @@
     "grund": "LAUF 4, essai : la photo était retirée par erreur"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -3072,9 +3062,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -3153,9 +3141,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -3244,9 +3230,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -3324,9 +3308,7 @@
     "notiz": "LAUF 4, essai : bitte neues Dokument hochladen"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -3413,9 +3395,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -3514,9 +3494,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [],
    "kontrollen": [
@@ -3603,9 +3581,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [],
    "kontrollen": [
@@ -3673,9 +3649,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [],
    "kontrollen": [
@@ -3745,9 +3719,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -3831,9 +3803,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -3917,9 +3887,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [],
    "kontrollen": [
@@ -3998,9 +3966,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -4093,9 +4059,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [],
    "kontrollen": [
@@ -4163,9 +4127,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [],
    "kontrollen": [
@@ -4238,9 +4200,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -4323,9 +4283,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -4408,9 +4366,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -4505,9 +4461,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [],
    "kontrollen": [
@@ -4575,9 +4529,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -4658,9 +4610,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -4746,9 +4696,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -4845,9 +4793,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -4948,9 +4894,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -5043,9 +4987,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -5135,9 +5077,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -5216,9 +5156,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [],
    "kontrollen": [
@@ -5285,9 +5223,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -5379,9 +5315,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -5467,9 +5401,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -5559,9 +5491,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -5654,9 +5584,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -5749,9 +5677,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -5836,9 +5762,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -5923,9 +5847,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -6022,9 +5944,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -6109,9 +6029,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -6193,9 +6111,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -6277,9 +6193,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -6364,9 +6278,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -6449,9 +6361,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -6533,9 +6443,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -6619,9 +6527,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -6705,9 +6611,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -6801,9 +6705,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -7047,9 +6949,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nichtkonformität melden“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -7132,9 +7032,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nichtkonformität melden“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -7336,9 +7234,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Zeiterfassung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -7435,9 +7331,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Zeiterfassung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -7519,9 +7413,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Zeiterfassung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -7611,9 +7503,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Zeiterfassung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -7695,9 +7585,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Zeiterfassung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -7789,9 +7677,7 @@
     "kanal": "einsatzleiter"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Zeiterfassung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -7880,9 +7766,7 @@
     "kanal": "einsatzleiter"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Zeiterfassung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -7992,9 +7876,7 @@
     "rolle": "einsatzleiter"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Zeiterfassung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -8082,9 +7964,7 @@
     "grund": "Reprise erronée, l'Ist réel diffère du plan"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Zeiterfassung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -8166,9 +8046,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Zeiterfassung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -8262,9 +8140,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Zeiterfassung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -8352,9 +8228,7 @@
     "rolle": "einsatzleiter"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Zeiterfassung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -8440,9 +8314,7 @@
     "kanal": "einsatzleiter"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Zeiterfassung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -8526,9 +8398,7 @@
     "grund": "Qualification erronée, reprise pour nouvel examen"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Zeiterfassung“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {

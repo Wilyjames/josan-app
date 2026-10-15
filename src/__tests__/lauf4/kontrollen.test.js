@@ -167,7 +167,11 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     const ids = new Map(GESTEN.map((g) => [g.id, g]));
     for (const p of lrr) {
       const g = p.geste;
-      expect(g.erwartet.ergebnis, g.id).toBe("refus");
+      // D-DREHBUCH-RECHT-ENTZOGEN (M4, 15.10) : la porte nue n'applique
+      // aucune garde de matrice — seule la pruefung LIVE RIGHT REMOVED
+      // (p.ergebnis) juge le refus ; l'erwartet du geste porte donc "ok".
+      expect(g.erwartet.ergebnis, g.id).toBe("ok");
+      expect(p.ergebnis, g.id).toBe("refus");
       if (p.bereich) {
         expect(darfSchreiben(p.bereich, drole(g.akteur.profil)), `${g.id} : ${g.akteur.profil} n'avait pas le droit`).toBe(true);
         const entzug = (g.nach || []).map((v) => ids.get(v)).find((x) => x && /rechte-entzug/.test(x.id));

@@ -1123,9 +1123,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -1201,9 +1199,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -1287,9 +1283,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -1366,9 +1360,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -1450,9 +1442,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -1536,9 +1526,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -1622,9 +1610,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -1707,9 +1693,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -1794,9 +1778,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nachrichten & Abteilungs-Postfach“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {

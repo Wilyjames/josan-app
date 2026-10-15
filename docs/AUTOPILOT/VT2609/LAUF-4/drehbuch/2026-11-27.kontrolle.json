@@ -13076,9 +13076,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Nur die Administration darf Baustellendaten vollständig löschen.",
-    "quelle": "src/lib/baustelleCascade.js:104"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -13169,9 +13167,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "nicht_zustaendig",
-    "quelle": "src/lib/dokument/unterschrift.js:350"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -13256,9 +13252,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Nur die Administration schreibt im Wörterbuch.",
-    "quelle": "src/modules/smart/woerterbuchRepository.js:49"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -13333,9 +13327,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Nur die Administration schreibt im Wörterbuch.",
-    "quelle": "src/modules/smart/woerterbuchRepository.js:49"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -13417,9 +13409,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Nur die Administration schreibt im Wörterbuch.",
-    "quelle": "src/modules/smart/woerterbuchRepository.js:49"
+    "ergebnis": "ok"
    },
    "lesen": [],
    "kontrollen": [
@@ -13534,9 +13524,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -13626,9 +13614,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -13812,9 +13798,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
@@ -13901,9 +13885,7 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
-    "quelle": "src/lib/torwache.js:80"
+    "ergebnis": "ok"
    },
    "lesen": [
     {
