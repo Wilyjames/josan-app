@@ -27951,7 +27951,12 @@
    "nach": [
     "2026-11-28|master|passage|dokumentregisterRepository.ablegen#kontrolle",
     "2026-11-28|master|ohne-grund|dokumentregisterRepository.ficheZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dokumentregisterRepository.ablegen"
+    }
+   }
   },
   {
    "id": "2026-11-28|statistiker|falscher-akteur|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
@@ -28394,7 +28399,12 @@
    "nach": [
     "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.geklaert#kontrolle",
     "2026-11-28|fahrgemeinschaft|ohne-g0|fgProblemRepository.wiederOeffnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fgProblemRepository.geklaert"
+    }
+   }
   },
   {
    "id": "2026-11-28|qm|falscher-akteur|fgProblemRepository.wiederOeffnen#kontrolle",
@@ -28805,7 +28815,12 @@
    ],
    "nach": [
     "2026-11-28|fuhrpark|ohne-grund|fuhrparkRepository.ereignisLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fuhrparkRepository.ereignisSpeichern"
+    }
+   }
   },
   {
    "id": "2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.ereignisLoeschen#kontrolle",
@@ -29208,7 +29223,12 @@
    "nach": [
     "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle",
     "2026-11-28|fuhrpark|ohne-grund|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen"
+    }
+   }
   },
   {
    "id": "2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
@@ -30110,7 +30130,12 @@
    "nach": [
     "2026-11-28|gf|passage|koordinationRepository.berichtArchivieren#kontrolle",
     "2026-11-28|gf|ohne-g0|koordinationRepository.berichtWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "koordinationRepository.berichtArchivieren"
+    }
+   }
   },
   {
    "id": "2026-11-28|qm|falscher-akteur|koordinationRepository.berichtWiederherstellen#kontrolle",
@@ -30867,7 +30892,12 @@
    },
    "nach": [
     "2026-11-28|master|ohne-grund|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "koordinationRepository.entscheidungVertagen"
+    }
+   }
   },
   {
    "id": "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
@@ -31277,7 +31307,12 @@
    "nach": [
     "2026-11-28|master|passage|koordinationRepository.entscheidungSchliessen#kontrolle",
     "2026-11-28|master|ohne-grund|koordinationRepository.entscheidungZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "koordinationRepository.entscheidungSchliessen"
+    }
+   }
   },
   {
    "id": "2026-11-28|mitarbeiter|falscher-akteur|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
@@ -31946,7 +31981,12 @@
    ],
    "nach": [
     "2026-11-28|gf|ohne-grund|koordinationRepository.todoPruefungAufheben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "koordinationRepository.todoStatus"
+    }
+   }
   },
   {
    "id": "2026-11-28|einsatzleiter|falscher-akteur|koordinationRepository.todoPruefungAufheben#kontrolle",
@@ -35252,7 +35292,12 @@
    "nach": [
     "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeSetzen#kontrolle",
     "2026-11-28|lnb|ohne-grund|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnPostfachRepository.ausnahmeSetzen"
+    }
+   }
   },
   {
    "id": "2026-11-28|qm|falscher-akteur|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
@@ -35707,7 +35752,12 @@
    "nach": [
     "2026-11-28|lnb|passage|lnPostfachRepository.erwartungBestaetigen#kontrolle",
     "2026-11-28|lnb|ohne-grund|lnPostfachRepository.erwartungZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnPostfachRepository.erwartungBestaetigen"
+    }
+   }
   },
   {
    "id": "2026-11-28|qm|falscher-akteur|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
@@ -36150,7 +36200,12 @@
    },
    "nach": [
     "2026-11-28|lnb|ohne-g0|lnPostfachRepository.kwOeffnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnPostfachRepository.kwSchliessen"
+    }
+   }
   },
   {
    "id": "2026-11-28|qm|falscher-akteur|lnPostfachRepository.kwOeffnen#kontrolle",
@@ -36559,7 +36614,12 @@
    "nach": [
     "2026-11-28|gf|passage|notationRepository.bewertungHinzufuegen#kontrolle",
     "2026-11-28|gf|ohne-grund|notationRepository.bewertungLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "notationRepository.bewertungHinzufuegen"
+    }
+   }
   },
   {
    "id": "2026-11-28|statistiker|falscher-akteur|notationRepository.bewertungLoeschen#kontrolle",
@@ -36949,7 +37009,12 @@
    "nach": [
     "2026-11-28|gf|passage|notationRepository.regelnSpeichern#kontrolle",
     "2026-11-28|gf|ohne-grund|notationRepository.regelnZuruecksetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "notationRepository.regelnSpeichern"
+    }
+   }
   },
   {
    "id": "2026-11-28|statistiker|falscher-akteur|notationRepository.regelnZuruecksetzen#kontrolle",
@@ -37332,7 +37397,12 @@
    },
    "nach": [
     "2026-11-28|gf|ohne-grund|notationRepository.stellungnahmeLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "notationRepository.stellungnahmeSpeichern"
+    }
+   }
   },
   {
    "id": "2026-11-28|statistiker|falscher-akteur|notationRepository.stellungnahmeLoeschen#kontrolle",
@@ -37745,7 +37815,12 @@
     "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle",
     "2026-11-28|projektmanager|ohne-grund|projekteRepository.varianteVerwerfen#kontrolle",
     "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "projekteRepository.varianteSpeichern"
+    }
+   }
   },
   {
    "id": "2026-11-28|qm|falscher-akteur|projekteRepository.varianteVerwerfen#kontrolle",
@@ -38145,7 +38220,12 @@
    "nach": [
     "2026-11-28|master|passage|dossierRepository.entscheiden#kontrolle",
     "2026-11-28|master|ohne-g0|dossierRepository.wiederOeffnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dossierRepository.entscheiden"
+    }
+   }
   },
   {
    "id": "2026-11-28|mitarbeiter|falscher-akteur|dossierRepository.wiederOeffnen#kontrolle",
@@ -38555,7 +38635,12 @@
    "nach": [
     "2026-11-28|unterkunft|ohne-g0|unterkunftRepository.belegungWiederOeffnen#kontrolle",
     "2026-11-28|unterkunft|passage|unterkunftRepository.freigeben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftRepository.freigeben"
+    }
+   }
   },
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftRepository.belegungWiederOeffnen#kontrolle",
@@ -38962,7 +39047,12 @@
    "nach": [
     "2026-11-28|unterkunft|passage|unterkunftRepository.anlegen#kontrolle",
     "2026-11-28|unterkunft|ohne-grund|unterkunftRepository.loeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftRepository.anlegen"
+    }
+   }
   },
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftRepository.loeschen#kontrolle",
@@ -39293,7 +39383,12 @@
    ],
    "nach": [
     "2026-11-28|unterkunft|passage|unterkunftRepository.belegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftRepository.belegen"
+    }
+   }
   },
   {
    "id": "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungLoeschen#kontrolle",
@@ -39448,7 +39543,12 @@
    ],
    "nach": [
     "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungErfassen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftRepository.zahlungErfassen"
+    }
+   }
   },
   {
    "id": "2026-11-28|unterkunft|ohne-g0|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
@@ -39683,7 +39783,12 @@
    "nach": [
     "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle",
     "2026-11-28|unterkunft|ohne-g0|unterkunftZuordnungRepository.wiederOeffnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftZuordnungRepository.beenden"
+    }
+   }
   },
   {
    "id": "2026-11-28|qm|falscher-akteur|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
@@ -40339,7 +40444,12 @@
    ],
    "nach": [
     "2026-11-28|einsatzleiter|passage|bestaetigungRepository.bloeckeVerschieben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "bestaetigungRepository.bloeckeVerschieben"
+    }
+   }
   },
   {
    "id": "2026-11-28|einsatzleiter|ohne-r2|chatRepository.bloeckeVerschieben#kontrolle",
@@ -40405,7 +40515,12 @@
    ],
    "nach": [
     "2026-11-28|einsatzleiter|passage|chatRepository.bloeckeVerschieben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "chatRepository.bloeckeVerschieben"
+    }
+   }
   },
   {
    "id": "2026-11-28|master|ohne-r2|datencenterRepository.einstellungenSpeichern#kontrolle",
@@ -40467,7 +40582,18 @@
    },
    "nach": [
     "2026-11-28|master|passage|datencenterRepository.einstellungenSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "datencenterRepository.einstellungenSpeichern",
+     "eingabe": {
+      "patch": {
+       "dokumente": {}
+      },
+      "akteur": "Wilfrid Nya"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|master|ohne-r2|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
@@ -40520,7 +40646,18 @@
    "text": "RÜCKWEG (R2) de dokumentregisterZeigerRepository.zeigerSetzenViele : R2 : poser les Zeiger du lot puis clore l'un d'eux par zeigerSchliessen (le semis ne remplace rien) et relire : le Zeiger est clos avec son motif",
    "nach": [
     "2026-11-28|master|passage|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
+     "eingabe": {
+      "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
+      "von": "Wilfrid Nya",
+      "jetzt": "2026-11-28T09:40:00.000Z",
+      "grund": "LAUF 4, essai R2 : semis annulé"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|einsatzleiter|ohne-r2|distanzRepository.adresseGeaendert#kontrolle",
@@ -40588,7 +40725,17 @@
    ],
    "nach": [
     "2026-11-28|einsatzleiter|passage|distanzRepository.adresseGeaendert#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "distanzRepository.setzenViele",
+     "eingabe": {
+      "alt": "Hauptbahnhof Süd, 60329 Frankfurt",
+      "neu": "Im Hauptbahnhof, 60329 Frankfurt",
+      "akteur": "stammdaten"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|fahrgemeinschaft|ohne-r2|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
@@ -40655,7 +40802,17 @@
    ],
    "nach": [
     "2026-11-28|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
+     "eingabe": {
+      "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-28}",
+      "ja": false,
+      "akteur": "Nils Broder"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|fahrgemeinschaft|ohne-r2|fgProblemRepository.geklaert#kontrolle",
@@ -40723,7 +40880,17 @@
    ],
    "nach": [
     "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.geklaert#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fgProblemRepository.wiederOeffnen",
+     "eingabe": {
+      "id": "{id du cas « sonstiges » clarifié sur B06, rendu par fgProblemRepository.geklaert}",
+      "grund": "LAUF 4, essai R2 : le cas revient",
+      "akteur": "Nils Broder"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|fuhrpark|ohne-r2|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
@@ -40790,7 +40957,16 @@
    "nach": [
     "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
     "2026-11-27|mitarbeiter|passage|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
+     "eingabe": {
+      "id": "<id de l'Anfrage de m10 rendue par fahrzeugAnfrageStellen>",
+      "antwort": ""
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|fuhrpark|ohne-r2|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle",
@@ -40859,7 +41035,16 @@
    ],
    "nach": [
     "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
+     "eingabe": {
+      "id": "<id de la pièce rendue par fahrzeugDokumentAnlegen>",
+      "grund": "LAUF 4, essai : mauvais document déposé"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|fuhrpark|ohne-r2|fuhrparkRepository.panneStatusSetzen#kontrolle",
@@ -40929,7 +41114,17 @@
    "nach": [
     "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
     "2026-11-27|mitarbeiter|passage|fuhrparkRepository.panneMelden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fuhrparkRepository.panneStatusSetzen",
+     "eingabe": {
+      "id": "<id de l'Ereignis rendu par panneMelden>",
+      "panneStatus": "geschaetzt",
+      "kosten": 850
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|gf|ohne-r2|koordinationRepository.berichtArchivieren#kontrolle",
@@ -40998,7 +41193,17 @@
    ],
    "nach": [
     "2026-11-28|gf|passage|koordinationRepository.berichtArchivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "koordinationRepository.berichtWiederherstellen",
+     "eingabe": {
+      "id": "vt2609-bericht-fuhrpark-01",
+      "grund": "LAUF 4, essai R2 : Archivierung zurückgenommen",
+      "rolle": "chefin"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|einsatzleiter|ohne-r2|koordinationRepository.todoStatus#kontrolle",
@@ -41067,7 +41272,16 @@
    ],
    "nach": [
     "2026-11-28|einsatzleiter|passage|koordinationRepository.todoStatus#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "koordinationRepository.todoStatus",
+     "eingabe": {
+      "id": "vt2609-aufg-einsatzleiter-01",
+      "status": "offen"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.aufrechnungFreischalten#kontrolle",
@@ -41134,7 +41348,17 @@
    ],
    "nach": [
     "2026-11-28|kraftstoff|passage|kraftstoffRepository.aufrechnungFreischalten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kraftstoffRepository.aufrechnungFreischalten",
+     "eingabe": {
+      "maId": "m03",
+      "an": false,
+      "bearbeiter": "Hakan Öz"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.chatSenden#kontrolle",
@@ -41196,7 +41420,18 @@
    },
    "nach": [
     "2026-11-28|kraftstoff|passage|kraftstoffRepository.chatSenden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kraftstoffRepository.chatSenden",
+     "eingabe": {
+      "transaktionId": "{transaction de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
+      "von": "kraftstoff",
+      "name": "Hakan Öz",
+      "text": "Korrektur: der Beleg ist in Ordnung."
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
@@ -41275,7 +41510,12 @@
    ],
    "nach": [
     "2026-11-28|kraftstoff|passage|kraftstoffRepository.lohnabzugVorschlagen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kraftstoffRepository.lohnabzugVorschlagen"
+    }
+   }
   },
   {
    "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.rueckzahlungAnfordern#kontrolle",
@@ -41357,7 +41597,12 @@
    ],
    "nach": [
     "2026-11-28|kraftstoff|passage|kraftstoffRepository.rueckzahlungAnfordern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kraftstoffRepository.rueckzahlungAnfordern"
+    }
+   }
   },
   {
    "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.rueckzahlungErledigen#kontrolle",
@@ -41425,7 +41670,17 @@
    ],
    "nach": [
     "2026-11-28|kraftstoff|passage|kraftstoffRepository.rueckzahlungErledigen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kraftstoffRepository.rueckzahlungErledigen",
+     "eingabe": {
+      "id": "{rueckzahlungId}",
+      "art": "mit Lohn aufgerechnet",
+      "bearbeiter": "Hakan Öz"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|lnb|ohne-r2|lnManagementRepository.neuZuordnen#kontrolle",
@@ -41503,7 +41758,28 @@
    ],
    "nach": [
     "2026-11-28|lnb|passage|lnManagementRepository.neuZuordnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnManagementRepository.neuZuordnen",
+     "eingabe": {
+      "vonKey": "23.11-29.11.26|6|6",
+      "zielKey": "23.11-29.11.26|6|4",
+      "rec": {
+       "st": "hochgeladen",
+       "quelle": "mitarbeiter",
+       "fileId": "ln-vt2609-b07-2026-11-27",
+       "fname": "LN_VT2609-B07_2026-11-27.pdf",
+       "wer": "Lukas Brandt"
+      },
+      "akteur": "Carla Ihde",
+      "vonBaustelle": "VT2609-B07 Kaiserslautern",
+      "zielBaustelle": "VT2609-B07 Kaiserslautern",
+      "monat": "2026-11",
+      "zielMonat": "2026-11"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|lnb|ohne-r2|lnPostfachRepository.ausnahmeSetzen#kontrolle",
@@ -41570,7 +41846,19 @@
    },
    "nach": [
     "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnPostfachRepository.ausnahmeZuruecknehmen",
+     "eingabe": {
+      "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+      "datum": "2026-11-26",
+      "baustelleKey": "VT2609-B01 Frankfurt",
+      "von": "Carla Ihde",
+      "grund": "LAUF 4, essai Rückweg : Nachweis liegt vor, Ausnahme entfällt"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|lnb|ohne-r2|lnPostfachRepository.prioritaetSetzen#kontrolle",
@@ -41638,7 +41926,18 @@
    ],
    "nach": [
     "2026-11-28|lnb|passage|lnPostfachRepository.prioritaetSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnPostfachRepository.prioritaetSetzen",
+     "eingabe": {
+      "aufgabeId": "{id de la tâche de la file, forme <règle>:<clé>}",
+      "stufe": "normal",
+      "von": "Carla Ihde",
+      "grund": "LAUF 4, essai R2 : retour à la priorité calculée"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|gf|ohne-r2|notationRepository.regelnSpeichern#kontrolle",
@@ -41699,7 +41998,17 @@
    },
    "nach": [
     "2026-11-28|gf|passage|notationRepository.regelnSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "notationRepository.regelnSpeichern",
+     "eingabe": {
+      "deltas": {
+       "ln_verspaetung": -3
+      }
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|gf|ohne-r2|notationRepository.stellungnahmeAntworten#kontrolle",
@@ -41772,7 +42081,12 @@
    },
    "nach": [
     "2026-11-28|gf|passage|notationRepository.stellungnahmeAntworten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "notationRepository.stellungnahmeAntworten"
+    }
+   }
   },
   {
    "id": "2026-11-28|gf|ohne-r2|notationRepository.stellungnahmeStatus#kontrolle",
@@ -41832,7 +42146,16 @@
    },
    "nach": [
     "2026-11-28|gf|passage|notationRepository.stellungnahmeStatus#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "notationRepository.stellungnahmeStatus",
+     "eingabe": {
+      "id": "st-vt2609-b05-2026-11-28",
+      "status": "offen"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|lnb|ohne-r2|aktenRepository.konsolidieren#kontrolle",
@@ -41907,7 +42230,23 @@
    ],
    "nach": [
     "2026-11-28|lnb|passage|aktenRepository.konsolidieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "aktenRepository.setzen",
+     "eingabe": {
+      "register": {
+       "eintraege": [],
+       "zaehler": {}
+      },
+      "optionen": {
+       "drole": "projektmanager",
+       "akteur": "Ruben Alt",
+       "grund": "LAUF 4, essai R2 : dossier retiré"
+      }
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|projektmanager|ohne-r2|aktenRepository.setzen#kontrolle",
@@ -41964,7 +42303,23 @@
    "text": "RÜCKWEG (R2) de aktenRepository.setzen : R2 : poser le nouveau registre, reposer l'ancien registre par la même porte et relire : les entrées d'avant sont revenues, le compteur au carnet n'a pas reculé",
    "nach": [
     "2026-11-28|projektmanager|passage|aktenRepository.setzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "aktenRepository.setzen",
+     "eingabe": {
+      "register": {
+       "eintraege": [],
+       "zaehler": {}
+      },
+      "optionen": {
+       "drole": "projektmanager",
+       "akteur": "Ruben Alt",
+       "grund": "LAUF 4, essai R2 : ancien registre reposé"
+      }
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.abgleichen#kontrolle",
@@ -42034,7 +42389,12 @@
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.abgleichen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dossierRepository.abgleichen"
+    }
+   }
   },
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.anlegen#kontrolle",
@@ -42111,7 +42471,30 @@
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.anlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dossierRepository.anlegen",
+     "eingabe": {
+      "fakt": {
+       "id": "beleg_fehlt:VT2609-B04",
+       "regel": "beleg_fehlt",
+       "text": "Tankbeleg fehlt",
+       "ursache": "Zur Betankung wurde kein Beleg nachgereicht.",
+       "schwere": "orange",
+       "besitzer": "kraftstoff",
+       "baustelle": "VT2609-B04 Saarbrücken",
+       "ziel": "fuel",
+       "anzahl": 1
+      },
+      "profil": "chefin",
+      "wer": "Bettina Rau",
+      "rolle": "chefin",
+      "woche": "2026-11-23",
+      "jetzt": "2026-11-28T11:00:00.000Z"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.aufschieben#kontrolle",
@@ -42179,7 +42562,20 @@
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.aufschieben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dossierRepository.wiederOeffnen",
+     "eingabe": {
+      "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
+      "wer": "Wilfrid Nya",
+      "rolle": "master",
+      "jetzt": "2026-11-28T10:00:00.000Z",
+      "grund": "LAUF 4, essai R2 : report retiré",
+      "version": 2
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.entscheiden#kontrolle",
@@ -42247,7 +42643,20 @@
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.entscheiden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dossierRepository.wiederOeffnen",
+     "eingabe": {
+      "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
+      "wer": "Wilfrid Nya",
+      "rolle": "master",
+      "jetzt": "2026-11-28T10:00:00.000Z",
+      "grund": "LAUF 4, essai R2 : décision reprise",
+      "version": 2
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.ketteVermerken#kontrolle",
@@ -42313,7 +42722,19 @@
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dossierRepository.ketteVermerken",
+     "eingabe": {
+      "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
+      "wer": "Wilfrid Nya",
+      "rolle": "master",
+      "jetzt": "2026-11-28T10:00:00.000Z",
+      "ketteId": "<id d'une seconde chaîne du même fait>"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.loesungBestaetigen#kontrolle",
@@ -42381,7 +42802,20 @@
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.loesungBestaetigen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dossierRepository.wiederOeffnen",
+     "eingabe": {
+      "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
+      "wer": "Wilfrid Nya",
+      "rolle": "master",
+      "jetzt": "2026-11-28T10:00:00.000Z",
+      "grund": "LAUF 4, essai R2 : confirmation reprise",
+      "version": 3
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.weitergeben#kontrolle",
@@ -42450,7 +42884,22 @@
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.weitergeben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dossierRepository.weitergeben",
+     "eingabe": {
+      "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
+      "wer": "Wilfrid Nya",
+      "rolle": "master",
+      "jetzt": "2026-11-28T10:00:00.000Z",
+      "an": "master",
+      "anLabel": "Administrator",
+      "notiz": "LAUF 4, essai R2 : témoin repris",
+      "version": 2
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|master|ohne-r2|lohnkostenRepository.hinterlegen#kontrolle",
@@ -42513,7 +42962,19 @@
    },
    "nach": [
     "2026-11-28|master|passage|lohnkostenRepository.hinterlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lohnkostenRepository.hinterlegen",
+     "eingabe": {
+      "periodeKey": "2026-11",
+      "agregat": {
+       "VT2609-B01 Frankfurt": 1470000,
+       "VT2609-B02 Mannheim": 1350000
+      }
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.aendern#kontrolle",
@@ -42585,7 +43046,19 @@
    ],
    "nach": [
     "2026-11-28|unterkunft|passage|unterkunftRepository.aendern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftRepository.aendern",
+     "eingabe": {
+      "id": "vt2609-uk-03",
+      "patch": {
+       "kostenMonat": 700
+      },
+      "akteur": "Rita Falk"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.belegen#kontrolle",
@@ -42657,7 +43130,18 @@
    ],
    "nach": [
     "2026-11-28|unterkunft|passage|unterkunftRepository.belegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftRepository.freigeben",
+     "eingabe": {
+      "id": "vt2609-uk-02",
+      "belegungId": "<id de la Belegung de m05 posée>",
+      "bis": "2026-11-30",
+      "akteur": "Rita Falk"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.belegungAendern#kontrolle",
@@ -42728,7 +43212,20 @@
    ],
    "nach": [
     "2026-11-28|unterkunft|passage|unterkunftRepository.belegungAendern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftRepository.belegungAendern",
+     "eingabe": {
+      "id": "vt2609-uk-01",
+      "belegungId": "<id de la Belegung de m09 dans vt2609-uk-01>",
+      "patch": {
+       "bett": "M09"
+      },
+      "akteur": "Rita Falk"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.freigeben#kontrolle",
@@ -42796,7 +43293,18 @@
    ],
    "nach": [
     "2026-11-28|unterkunft|passage|unterkunftRepository.freigeben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftRepository.freigeben",
+     "eingabe": {
+      "id": "vt2609-uk-02",
+      "belegungId": "<id de la Belegung de m11 dans vt2609-uk-02>",
+      "bis": "2026-12-09",
+      "akteur": "Rita Falk"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.zahlungErfassen#kontrolle",
@@ -42867,7 +43375,18 @@
    ],
    "nach": [
     "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungErfassen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftRepository.zahlungLoeschen",
+     "eingabe": {
+      "id": "vt2609-uk-03",
+      "zahlungId": "<id de la Zahlung de 350 € posée>",
+      "akteur": "Rita Falk",
+      "grund": "LAUF 4, essai : Zahlung saisie en double"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftZuordnungRepository.aendern#kontrolle",
@@ -42930,7 +43449,19 @@
    },
    "nach": [
     "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.aendern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftZuordnungRepository.aendern",
+     "eingabe": {
+      "id": "<id de la Zuordnung B02 de vt2609-uk-01>",
+      "patch": {
+       "tatsaechlich": 0
+      },
+      "akteur": "Rita Falk"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|unterkunft|ohne-r2|unterkunftZuordnungRepository.beenden#kontrolle",
@@ -42998,7 +43529,17 @@
    ],
    "nach": [
     "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftZuordnungRepository.wiederOeffnen",
+     "eingabe": {
+      "id": "<id de la Zuordnung B07 close par unterkunftZuordnungRepository.beenden>",
+      "grund": "LAUF 4, essai : Zuordnung irrtümlich beendet",
+      "akteur": "Rita Falk"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|material|ohne-r0|koordinationRepository.entscheidungAblehnen#kontrolle",
@@ -43050,7 +43591,17 @@
    "text": "RÜCKWEG (R0) de koordinationRepository.entscheidungAblehnen : le refus posé se retire par entscheidungAufschubZuruecknehmen, que la façade nomme son chemin de retour : la ligne abgelehnt reste au registre marquée zurueckgezogen avec son motif et sa main, le Kompass ne la compte plus ; l'eingabe porte le lfd rendu par le refus",
    "nach": [
     "2026-11-28|material|passage|koordinationRepository.entscheidungAblehnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "koordinationRepository.entscheidungVertagen",
+     "eingabe": {
+      "lfd": "material_nicht_bereit:VT2609-B04|abgelehnt|<zeit rendue par le refus>",
+      "grund": "LAUF 4, essai : Ablehnung auf dem falschen Dossier, zurückgenommen",
+      "wer": "Tim Reuter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-28|kraftstoff|ohne-r0|kraftstoffRepository.bewegungStornieren#kontrolle",
@@ -43128,7 +43679,12 @@
    ],
    "nach": [
     "2026-11-28|kraftstoff|passage|kraftstoffRepository.bewegungStornieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kraftstoffRepository.vorschussFehlend"
+    }
+   }
   },
   {
    "id": "2026-11-28|lohn|ohne-r0|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
@@ -43201,7 +43757,12 @@
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kraftstoffRepository.lohnabzugVorschlagen"
+    }
+   }
   },
   {
    "id": "2026-11-28|kraftstoff|ohne-r0|kraftstoffRepository.pruefungWiederOeffnen#kontrolle",
@@ -43271,7 +43832,12 @@
    ],
    "nach": [
     "2026-11-28|kraftstoff|passage|kraftstoffRepository.pruefungWiederOeffnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kraftstoffRepository.belegPruefen"
+    }
+   }
   },
   {
    "id": "2026-11-28|kraftstoff|ohne-r0|kraftstoffRepository.rueckzahlungWiederOeffnen#kontrolle",
@@ -43346,7 +43912,12 @@
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kraftstoffRepository.rueckzahlungErledigen"
+    }
+   }
   },
   {
    "id": "2026-11-28|lnb|ohne-r0|lnManagementRepository.ablehnen#kontrolle",
@@ -43431,7 +44002,12 @@
    ],
    "nach": [
     "2026-11-28|lnb|passage|lnManagementRepository.ablehnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnManagementRepository.akzeptieren"
+    }
+   }
   },
   {
    "id": "2026-11-28|lnb|ohne-r0|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle",
@@ -43523,7 +44099,12 @@
    ],
    "nach": [
     "2026-11-28|lnb|passage|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnManagementRepository.akzeptieren"
+    }
+   }
   },
   {
    "id": "2026-11-28|lnb|ohne-r0|lnManagementRepository.entkoppeln#kontrolle",
@@ -43615,7 +44196,12 @@
    ],
    "nach": [
     "2026-11-28|lnb|passage|lnManagementRepository.entkoppeln#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnManagementRepository.akzeptieren"
+    }
+   }
   },
   {
    "id": "2026-11-28|lnb|ohne-r0|lnManagementRepository.tankbelegZuordnungVerwerfen#kontrolle",
@@ -43688,7 +44274,12 @@
    },
    "funktion": [
     "BE|lnb|lnb-tankbeleg"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kraftstoffRepository.belegPruefen"
+    }
+   }
   },
   {
    "id": "2026-11-28|master|rueckweg|dokumentregisterRepository.ablegenViele#kontrolle",

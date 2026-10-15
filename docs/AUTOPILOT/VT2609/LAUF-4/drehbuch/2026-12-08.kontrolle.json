@@ -4399,7 +4399,12 @@
    "nach": [
     "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle",
     "2026-12-08|teamleiter|ohne-grund|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "todoRepository.aufgabeErinnerungenSenden"
+    }
+   }
   },
   {
    "id": "2026-12-08|mitarbeiter|falscher-akteur|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
@@ -4607,7 +4612,19 @@
    },
    "nach": [
     "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+     "eingabe": {
+      "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
+      "grund": "LAUF 4, essai Rückweg : Frist verlängert, Erinnerung falsch geworden",
+      "akteur": "Marco Lenz",
+      "drole": "teamleiter",
+      "schreibRechte": null
+     }
+    }
+   }
   },
   {
    "id": "2026-12-08|teamleiter|ohne-r0|lehrenRepository.lehreWiederoeffnen#kontrolle",
@@ -4684,7 +4701,12 @@
    ],
    "nach": [
     "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lehrenRepository.lehreSchliessen"
+    }
+   }
   },
   {
    "id": "2026-12-08|teamleiter|rueckweg|lehrenRepository.lehreSchreiben#kontrolle",

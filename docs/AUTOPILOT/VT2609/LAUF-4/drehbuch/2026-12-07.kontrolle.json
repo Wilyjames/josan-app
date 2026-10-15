@@ -593,7 +593,12 @@
    ],
    "nach": [
     "2026-12-07|verwaltung|ohne-grund|verwaltungRepository.mitarbeiterEntfernt#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "aucune"
+    }
+   }
   },
   {
    "id": "2026-12-07|teamleiter|falscher-akteur|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
@@ -8725,7 +8730,19 @@
    },
    "nach": [
     "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
+     "eingabe": {
+      "id": "<id de la Entscheidung wahl unterkunft au schritt beendet>",
+      "wieder": false,
+      "notiz": "Zimmer zu laut",
+      "istUnterkunftEuro": 560,
+      "akteur": "Rita Falk"
+     }
+    }
+   }
   }
  ]
 }

@@ -30738,7 +30738,12 @@
    "nach": [
     "2026-12-04|master|passage|dokumentregisterZeigerRepository.vorschlagBestaetigen#kontrolle",
     "2026-12-04|master|ohne-grund|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dokumentregisterZeigerRepository.vorschlagBestaetigen"
+    }
+   }
   },
   {
    "id": "2026-12-04|statistiker|falscher-akteur|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle",
@@ -31137,7 +31142,12 @@
    "nach": [
     "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle",
     "2026-12-04|master|ohne-g0|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dokumentregisterZeigerRepository.zeigerSchliessen"
+    }
+   }
   },
   {
    "id": "2026-12-04|statistiker|falscher-akteur|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
@@ -31699,7 +31709,12 @@
    },
    "nach": [
     "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "nichtkonformitaetenRepository.massnahmeHinzufuegen"
+    }
+   }
   },
   {
    "id": "2026-12-04|lohn|ohne-grund|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
@@ -31946,7 +31961,12 @@
     "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle",
     "2026-12-04|lohn|ohne-grund|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
     "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "zeitbefundRepository.abrechnungNachtragen"
+    }
+   }
   },
   {
    "id": "2026-12-04|statistiker|falscher-akteur|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
@@ -32192,7 +32212,18 @@
    ],
    "nach": [
     "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
+     "eingabe": {
+      "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
+      "von": "Wilfrid Nya",
+      "jetzt": "2026-12-04T09:40:00.000Z",
+      "grund": "LAUF 4, essai R2 : proposition retirée"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-04|mitarbeiter|ohne-r2|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle",
@@ -32271,7 +32302,12 @@
    },
    "nach": [
     "2026-12-04|mitarbeiter|passage|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "nichtkonformitaetenRepository.erklaerungAbgeben"
+    }
+   }
   },
   {
    "id": "2026-12-04|master|ohne-m0|abschlussRepository.oeffnen#kontrolle",

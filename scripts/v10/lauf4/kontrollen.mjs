@@ -433,7 +433,7 @@ const ERWARTUNG_GRUEN = {
 export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, "utf8")), fakten = FAKTEN } = {}) {
   const tore = sweep.tore.filter((t) => t.schreibend);
   const schreibTore = new Map(tore.map((t) => [t.porte, t]));
-  const bericht = { fehlendeFakten: [], ankerNichtImCode: [], ohneBasis: [], ohneFalschen: [], rechtNichtEntziehbar: [], refusOhneMotif: [], codeWiderspruch: [], sweepIrrtum: [], rueckwegAbweichung: [], zweifel: [], verschmolzen: [], nachErgaenzt: [], uhrNachProduzent: [], ohneSchirmLesen: [], glockeManquante: [] };
+  const bericht = { fehlendeFakten: [], ankerNichtImCode: [], ohneBasis: [], ohneFalschen: [], rechtNichtEntziehbar: [], refusOhneMotif: [], codeWiderspruch: [], sweepIrrtum: [], rueckwegAbweichung: [], zweifel: [], verschmolzen: [], nachErgaenzt: [], uhrNachProduzent: [], ohneSchirmLesen: [], glockeManquante: [], ruckwegSansInverse: [] };
   const F = (p) => fakten[p];
   // Le nom de la porte, retrouvé depuis SA FICHE (par référence d'objet, pas
   // par contenu) : `objektLesen` ne reçoit que `f`, jamais le nom qui l'a
@@ -453,7 +453,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     else { p.grund = k.grund; p.bedeutung = sweep.gruende[k.grund]; }
     return Object.assign(p, extra);
   };
-  const geste = ({ tag, profil, k, familie, t, tor, eingabe, erwartet, lesen, pruefungen, text, nach, banc, ecran, extra, rezept }) => {
+  const geste = ({ tag, profil, k, familie, t, tor, eingabe, erwartet, lesen, pruefungen, text, nach, banc, ecran, extra, rezept, kontrollParameter }) => {
     const ziel = [...new Set(pruefungen.map((x) => x.porte))];
     const g = {
       id: `${tag}|${profil}|${familie}|${t ? t.porte : extra.objekt}#kontrolle`,
@@ -553,6 +553,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     const statut = g.eingabe && g.eingabe.status;
     if (parStatut && statut && parStatut[statut]) g.rezept = { familie: parStatut[statut] };
     if (nach && nach.length) g.nach = nach;
+    if (kontrollParameter) g.kontrollParameter = kontrollParameter;
     return g;
   };
   //  Le lecteur nomme l'ADRESSE de l'écran (schirmFuer, en tête de ce fichier) ;
@@ -868,6 +869,30 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       bericht.verschmolzen.push({ hin: h, rueckweg: t.porte });
     }
     if (R(t).grund === "R0") { const hp = h || hinVon(t); if (hp && passageId.has(hp)) nach.push(passageId.get(hp)); }
+    // RUCKWEG-SANS-INVERSE (M4, 15.10.2026) : quand le contrôle RÜCKWEG se pose
+    // directement sur LE PASSAGE (ohne un essai séparé — `ohne.RÜCKWEG` ne porte
+    // que { essai, ergebnis:"ok" }, ou rien du tout), le passage lui-même a
+    // besoin de `kontrollParameter.RÜCKWEG` (même règle que dans `ohneEssai`).
+    // Sans ENTRÉE `ohne.RÜCKWEG` au registre, on ne devine pas l'inverse.
+    let passKontrollParameter;
+    if (K["RÜCKWEG"].stand === "ohne" && !separat("RÜCKWEG")) {
+      const oR = ohne("RÜCKWEG");
+      const codeR = K["RÜCKWEG"].grund;
+      // SEULS R0 (cette porte joue le retour d'une autre) et R2 (reposer l'ancien
+      // PAR LA MÊME PORTE) affirment, par la DÉFINITION même de leur code, qu'un
+      // inverse existe. R3/R4/R5 disent l'inverse dans leur propre `essai` :
+      // « rien à reprendre », « rien ne se défait », « ne se retire par aucune
+      // porte » (constat, archivage, marque de lecture). Y poser un inverse
+      // deviné (la porte elle-même) ferait JOUER un second appel que rien ne
+      // prévoit de défaire : NICHT_SPIELBAR honnête deviendrait un FAIL inventé.
+      if ((codeR === "R0" || codeR === "R2") && oR) {
+        const inverse = codeR === "R0" ? (f.hin && f.hin.tor) : t.porte;
+        if (inverse) passKontrollParameter = { RÜCKWEG: { tor: inverse, ...(oR.eingabe ? { eingabe: oR.eingabe } : {}) } };
+        else bericht.ruckwegSansInverse.push({ porte: t.porte, code: codeR, motif: "R0 sans hin.tor au registre" });
+      } else {
+        bericht.ruckwegSansInverse.push({ porte: t.porte, code: codeR, motif: oR ? `code ${codeR} : l'essai du registre dit lui-même qu'aucun inverse n'existe (non-jouabilité, pas un trou) — voir f.ohne.RÜCKWEG.essai` : "aucune entrée ohne.RÜCKWEG au registre : inverse non posé, pas deviné" });
+      }
+    }
     const variante = FAMILLE_VARIANTE[t.porte];
     const pass = ablage(tag, ph, geste({
       tag, profil: a, k: ak, familie: "passage", t, tor: t.porte, eingabe: f.eingabe,
@@ -875,6 +900,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       lesen, pruefungen: im, nach: [...nach, ...vorher.filter((x) => x.tag <= tag).map((x) => x.id)].filter((x, i, l) => l.indexOf(x) === i),
       text: `${NAMEN[a] || a} : ${f.objekt} (${t.porte}), passage du geste`,
       extra: { funktion: f.funktion },
+      ...(passKontrollParameter ? { kontrollParameter: passKontrollParameter } : {}),
       ...(variante ? { rezept: { familie: variante.principale } } : {}),
     }), rang);
     passageId.set(t.porte, pass.id);
@@ -976,6 +1002,21 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       // comme porte-à-jouer que pour R2/R3 (une vraie sœur, différente de t.porte).
       const tor2 = (k === "RÜCKWEG" && code === "R0") ? t.porte : (o.tor || t.porte);
       const erw = o.ergebnis === "refus" ? refus(o, `${t.porte}#${k}`) : { ergebnis: "ok" };
+      // RUCKWEG-SANS-INVERSE (M4, 15.10.2026) : le banc (pruefer.mjs:563) exige
+      // `geste.kontrollParameter.RÜCKWEG.tor` dès que le Gate Sweep déclare un
+      // code `ohne:R<n>` pour ce contrôle — sans lui il bloque en NICHT_SPIELBAR
+      // ("le geste inverse se nomme dans kontrollParameter") avant même de lire
+      // `rueckwegTor`. Pour R0, CETTE porte JOUE le retour (tor2 = t.porte) : son
+      // propre inverse est l'aller qu'elle défait (f.hin.tor). Pour R2 (et R3-R5
+      // quand `ohne.RÜCKWEG` est posé), l'inverse est ce que `tor2` joue déjà
+      // (o.tor ou t.porte lui-même, rejoué) ; `o.eingabe`, quand il existe, est
+      // la valeur d'avant que l'essai rejoue pour vérifier le retour.
+      let kontrollParameter;
+      if (k === "RÜCKWEG") {
+        const inverse = code === "R0" ? (f.hin && f.hin.tor) : tor2;
+        if (inverse) kontrollParameter = { RÜCKWEG: { tor: inverse, ...(o.eingabe ? { eingabe: o.eingabe } : {}) } };
+        else bericht.ruckwegSansInverse.push({ porte: t.porte, code });
+      }
       return ablage(ftag, fph, geste({
         tag: ftag, profil: p2, k: k2, familie: `ohne-${code.toLowerCase()}`, t, tor: tor2,
         eingabe: o.eingabe ? o.eingabe : (k === "MISSING REASON" ? ohneGrund(f.eingabe) : mitAkteur(f.eingabe, a, p2)),
@@ -985,6 +1026,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
         nach: ftag === basis && pass && PHASEN.indexOf(fph) >= PHASEN.indexOf(ph) ? [pass.id] : [],
         text: `${k} (${code}) de ${t.porte} : ${glatt(o.essai)}`,
         extra: { funktion: f.funktion },
+        ...(kontrollParameter ? { kontrollParameter } : {}),
       }), fph === "E" ? 10 - tiefe(t) : rang + (k === "RÜCKWEG" ? 50 : 0));
     }
     // ⑥ CLOSED MONTH gruen : après la clôture de novembre

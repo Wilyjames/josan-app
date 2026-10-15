@@ -16440,7 +16440,12 @@
    ],
    "nach": [
     "2026-12-03|master|ohne-g0|abschlussRepository.oeffnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "abschlussRepository.schliessen"
+    }
+   }
   },
   {
    "id": "2026-12-03|statistiker|falscher-akteur|abschlussRepository.oeffnen#kontrolle",
@@ -16930,7 +16935,12 @@
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "nichtkonformitaetenRepository.erklaerungAnfordern"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|ohne-grund|lohnRepository.konditionenZuruecknehmen#kontrolle",
@@ -17170,7 +17180,12 @@
    "nach": [
     "2026-12-03|lohn|passage|lohnRepository.konditionenSetzen#kontrolle",
     "2026-12-03|lohn|ohne-grund|lohnRepository.konditionenZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lohnRepository.konditionenSetzen"
+    }
+   }
   },
   {
    "id": "2026-12-03|qm|falscher-akteur|lohnRepository.konditionenZuruecknehmen#kontrolle",
@@ -17426,7 +17441,12 @@
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "nichtkonformitaetenRepository.ursacheFesthalten"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|ohne-r2|lohnRepository.konditionenSetzen#kontrolle",
@@ -17496,7 +17516,23 @@
    },
    "nach": [
     "2026-12-03|lohn|passage|lohnRepository.konditionenSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lohnRepository.konditionenSetzen",
+     "eingabe": {
+      "kondition": {
+       "mitarbeiterId": "m03",
+       "art": "grundlohn",
+       "wert": 45.6,
+       "gueltigAb": "2026-12-01",
+       "notiz": "LAUF 4, essai : ancienne valeur"
+      },
+      "akteur": "Sabine Krug",
+      "drole": "lohn"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|ohne-r2|zeitbefundRepository.abrechnungSetzen#kontrolle",
@@ -17585,7 +17621,12 @@
    },
    "nach": [
     "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "zeitbefundRepository.abrechnungSetzen"
+    }
+   }
   }
  ]
 }

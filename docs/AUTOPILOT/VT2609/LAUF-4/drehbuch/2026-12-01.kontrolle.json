@@ -1635,7 +1635,12 @@
    "nach": [
     "2026-12-01|unterkunft|ohne-grund|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
     "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen"
+    }
+   }
   },
   {
    "id": "2026-12-01|qm|falscher-akteur|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
@@ -1962,7 +1967,12 @@
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "zeitbefundRepository.abwesenheitEintragen"
+    }
+   }
   },
   {
    "id": "2026-12-01|unterkunft|ohne-r2|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
@@ -2027,7 +2037,18 @@
    },
    "nach": [
     "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.schrittSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftEntscheidungRepository.schrittSetzen",
+     "eingabe": {
+      "id": "<id de la Entscheidung wahl unterkunft au schritt gebucht>",
+      "schritt": "gewaehlt",
+      "grund": "LAUF 4, essai : Buchung doch nicht erfolgt",
+      "akteur": "Rita Falk"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-01|verwaltung|ohne-r2|verwaltungRepository.dokumentAnfordern#kontrolle",
@@ -2093,7 +2114,12 @@
    },
    "nach": [
     "2026-12-01|verwaltung|passage|verwaltungRepository.dokumentAnfordern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.dokumentAnfordern"
+    }
+   }
   }
  ]
 }

@@ -5824,7 +5824,12 @@
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "nichtkonformitaetenRepository.schliessen"
+    }
+   }
   },
   {
    "id": "2026-12-06|qm|ohne-grund|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
@@ -6069,7 +6074,12 @@
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle",
     "2026-12-06|qm|ohne-grund|qmFreigabeRepository.freigabeZurueckziehen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "qmFreigabeRepository.freigabeErteilen"
+    }
+   }
   },
   {
    "id": "2026-12-06|statistiker|falscher-akteur|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
@@ -6321,7 +6331,12 @@
    },
    "nach": [
     "2026-12-06|einsatzleiter|passage|dokumentationRepository.archivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dokumentationRepository.archivieren"
+    }
+   }
   },
   {
    "id": "2026-12-06|einsatzleiter|ohne-r2|dokumentationRepository.erstellen#kontrolle",
@@ -6385,7 +6400,12 @@
    },
    "nach": [
     "2026-12-06|einsatzleiter|passage|dokumentationRepository.erstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dokumentationRepository.erstellen"
+    }
+   }
   },
   {
    "id": "2026-12-06|gf|ohne-r2|dokumentationRepository.regelnSpeichern#kontrolle",
@@ -6456,7 +6476,12 @@
    },
    "nach": [
     "2026-12-06|gf|passage|dokumentationRepository.regelnSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dokumentationRepository.regelnSpeichern"
+    }
+   }
   },
   {
    "id": "2026-12-06|kraftstoff|ohne-r2|dokumentationRepository.senden#kontrolle",
@@ -6531,7 +6556,12 @@
    },
    "nach": [
     "2026-12-06|kraftstoff|passage|dokumentationRepository.senden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dokumentationRepository.senden"
+    }
+   }
   },
   {
    "id": "2026-12-06|teamleiter|ohne-r2|nichtkonformitaetenRepository.schliessen#kontrolle",
@@ -6610,7 +6640,12 @@
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "nichtkonformitaetenRepository.schliessen"
+    }
+   }
   },
   {
    "id": "2026-12-06|qm|ohne-r2|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
@@ -6687,7 +6722,12 @@
    },
    "nach": [
     "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen"
+    }
+   }
   }
  ]
 }

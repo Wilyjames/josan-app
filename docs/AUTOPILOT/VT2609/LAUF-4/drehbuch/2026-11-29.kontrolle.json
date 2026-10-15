@@ -19541,7 +19541,12 @@
    },
    "funktion": [
     "BE|verwaltung|verwaltung-medizinisch-oeffnen"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "aucune"
+    }
+   }
   },
   {
    "id": "2026-11-29|statistiker|falscher-akteur|verwaltungRepository.medizinischOeffnen#kontrolle",
@@ -23792,7 +23797,12 @@
     "2026-11-29|mitarbeiter|passage|anschlaegeRepository.alsGelesen#kontrolle",
     "2026-11-29|mitarbeiter|ohne-grund|anschlaegeRepository.lesungZuruecknehmen#kontrolle",
     "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "anschlaegeRepository.alsGelesen"
+    }
+   }
   },
   {
    "id": "2026-11-29|mitarbeiter|falscher-akteur|anschlaegeRepository.lesungZuruecknehmen#kontrolle",
@@ -24208,7 +24218,12 @@
    "nach": [
     "2026-11-29|einsatzleiter|passage|rueckRepository.validieren#kontrolle",
     "2026-11-29|einsatzleiter|ohne-g5|rueckRepository.verwerfen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "rueckRepository.validieren"
+    }
+   }
   },
   {
    "id": "2026-11-29|lohn|falscher-akteur|rueckRepository.verwerfen#kontrolle",
@@ -24537,7 +24552,12 @@
    },
    "nach": [
     "2026-11-29|einsatzleiter|passage|rueckRepository.validieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "rueckRepository.validieren"
+    }
+   }
   },
   {
    "id": "2026-11-29|lohn|falscher-akteur|rueckRepository.zuruecknehmen#kontrolle",
@@ -24916,7 +24936,12 @@
    "nach": [
     "2026-11-29|einsatzleiter|passage|dateienRepository.fotoHinzufuegen#kontrolle",
     "2026-11-29|einsatzleiter|ohne-grund|dateienRepository.fotoLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dateienRepository.fotoHinzufuegen"
+    }
+   }
   },
   {
    "id": "2026-11-29|statistiker|falscher-akteur|dateienRepository.fotoLoeschen#kontrolle",
@@ -25300,7 +25325,12 @@
    },
    "nach": [
     "2026-11-29|verwaltung|ohne-grund|dateienRepository.statusEntfernen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dateienRepository.statusSetzen"
+    }
+   }
   },
   {
    "id": "2026-11-29|statistiker|falscher-akteur|dateienRepository.statusEntfernen#kontrolle",
@@ -25621,7 +25651,12 @@
    ],
    "nach": [
     "2026-11-29|einsatzleiter|passage|fahrgemeinschaftenRepository.fahrerAusgefallen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fahrgemeinschaftenRepository.fahrerAusgefallen"
+    }
+   }
   },
   {
    "id": "2026-11-29|qm|falscher-akteur|fahrgemeinschaftenRepository.fahrerZurueck#kontrolle",
@@ -26104,6 +26139,11 @@
    "funktion": [
     "BE|fahrgemeinschaft|fg-aussteigen"
    ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fahrgemeinschaftRepository.einsteigen"
+    }
+   },
    "nach": [
     "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
@@ -26440,7 +26480,12 @@
    ],
    "nach": [
     "2026-11-29|einsatzleiter|passage|fahrgemeinschaftRepository.fahrerAusgefallen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fahrgemeinschaftRepository.fahrerAusgefallen"
+    }
+   }
   },
   {
    "id": "2026-11-29|qm|falscher-akteur|fahrgemeinschaftRepository.fahrerZurueck#kontrolle",
@@ -26835,7 +26880,12 @@
    "nach": [
     "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle",
     "2026-11-29|fahrgemeinschaft|ohne-grund|fahrgemeinschaftRepository.loeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fahrgemeinschaftRepository.anlegen"
+    }
+   }
   },
   {
    "id": "2026-11-29|qm|falscher-akteur|fahrgemeinschaftRepository.loeschen#kontrolle",
@@ -27141,7 +27191,12 @@
    "text": "Petra Sommer : la cascade de l'Austritt sur les Fahrten manuelles : la personne quitte ses Fahrten (conducteur : fahrerFehlt, le nom reste ; passager : weg) (fahrgemeinschaftRepository.mitarbeiterEntfernt), passage du geste",
    "nach": [
     "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.einsteigen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fahrgemeinschaftRepository.einsteigen"
+    }
+   }
   },
   {
    "id": "2026-11-29|fuhrpark|ohne-grund|fuhrparkRepository.kfzKostenLoeschen#kontrolle",
@@ -27378,7 +27433,12 @@
    ],
    "nach": [
     "2026-11-29|fuhrpark|ohne-grund|fuhrparkRepository.kfzKostenLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fuhrparkRepository.kfzKostenSpeichern"
+    }
+   }
   },
   {
    "id": "2026-11-29|kraftstoff|falscher-akteur|fuhrparkRepository.kfzKostenLoeschen#kontrolle",
@@ -27715,7 +27775,12 @@
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-fahrzeug-loeschen"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fuhrparkRepository.speichern"
+    }
+   }
   },
   {
    "id": "2026-11-29|fuhrpark|ohne-grund|fuhrparkRepository.versicherungLoeschen#kontrolle",
@@ -27942,7 +28007,12 @@
    ],
    "nach": [
     "2026-11-29|fuhrpark|ohne-grund|fuhrparkRepository.versicherungLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fuhrparkRepository.versicherungSpeichern"
+    }
+   }
   },
   {
    "id": "2026-11-29|kraftstoff|falscher-akteur|fuhrparkRepository.versicherungLoeschen#kontrolle",
@@ -28288,7 +28358,12 @@
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
     "U|bericht-leser|bl-r2"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "koordinationRepository.berichtAnlageNachreichen"
+    }
+   }
   },
   {
    "id": "2026-11-29|lohn|falscher-akteur|koordinationRepository.berichtAnlageEntfernen#kontrolle",
@@ -32074,7 +32149,12 @@
    "nach": [
     "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle",
     "2026-11-29|lohn|ohne-grund|lohnKlaerungRepository.fallVerwerfen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lohnKlaerungRepository.anlegen"
+    }
+   }
   },
   {
    "id": "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.fallVerwerfen#kontrolle",
@@ -32494,7 +32574,12 @@
    ],
    "nach": [
     "2026-11-29|lohn|ohne-grund|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lohnKlaerungRepository.freigeben"
+    }
+   }
   },
   {
    "id": "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle",
@@ -33052,7 +33137,12 @@
    "nach": [
     "2026-11-29|statistiker|passage|statistikRepository.kostenmodellSetzen#kontrolle",
     "2026-11-29|statistiker|ohne-grund|statistikRepository.kostenmodellZuruecksetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "statistikRepository.kostenmodellSetzen"
+    }
+   }
   },
   {
    "id": "2026-11-29|qm|falscher-akteur|statistikRepository.kostenmodellZuruecksetzen#kontrolle",
@@ -33446,7 +33536,12 @@
    "nach": [
     "2026-11-29|statistiker|passage|statistikRepository.rechnungZeitraumSetzen#kontrolle",
     "2026-11-29|statistiker|ohne-grund|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "statistikRepository.rechnungZeitraumSetzen"
+    }
+   }
   },
   {
    "id": "2026-11-29|projektmanager|falscher-akteur|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle",
@@ -34019,7 +34114,12 @@
    ],
    "nach": [
     "2026-11-29|einsatzleiter|passage|durchfuehrungRepository.alleDurchgefuehrt#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "durchfuehrungRepository.alleDurchgefuehrt"
+    }
+   }
   },
   {
    "id": "2026-11-29|einsatzleiter|ohne-grund|verwaltungRepository.einsatzFreigabeZurueckziehen#kontrolle",
@@ -34268,7 +34368,12 @@
    "nach": [
     "2026-11-29|einsatzleiter|passage|verwaltungRepository.einsatzFreigabeEntscheiden#kontrolle",
     "2026-11-29|einsatzleiter|ohne-grund|verwaltungRepository.einsatzFreigabeZurueckziehen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.einsatzFreigabeEntscheiden"
+    }
+   }
   },
   {
    "id": "2026-11-29|fahrgemeinschaft|falscher-akteur|verwaltungRepository.einsatzFreigabeZurueckziehen#kontrolle",
@@ -34666,7 +34771,12 @@
    "nach": [
     "2026-11-29|einsatzleiter|passage|dateienRepository.fotoLoeschen#kontrolle",
     "2026-11-29|einsatzleiter|ohne-g0|dateienRepository.fotoWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dateienRepository.fotoLoeschen"
+    }
+   }
   },
   {
    "id": "2026-11-29|statistiker|falscher-akteur|dateienRepository.fotoWiederherstellen#kontrolle",
@@ -35056,7 +35166,12 @@
     "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.loeschen#kontrolle",
     "2026-11-29|fahrgemeinschaft|ohne-g0|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
     "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fahrgemeinschaftRepository.loeschen"
+    }
+   }
   },
   {
    "id": "2026-11-29|qm|falscher-akteur|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
@@ -35637,7 +35752,12 @@
    "nach": [
     "2026-11-29|lohn|passage|lohnKlaerungRepository.fallVerwerfen#kontrolle",
     "2026-11-29|lohn|ohne-grund|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lohnKlaerungRepository.fallVerwerfen"
+    }
+   }
   },
   {
    "id": "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle",
@@ -35885,7 +36005,17 @@
    ],
    "nach": [
     "2026-11-29|einsatzleiter|passage|rueckRepository.erfassen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "rueckRepository.verwerfen",
+     "eingabe": {
+      "id": "wr-vt2609-k4-erfassen-1",
+      "entschiedenVon": "Marek Wolf",
+      "grund": "LAUF 4, essai R2 : retour saisi à tort, écarté"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|einsatzleiter|ohne-r2|rueckRepository.fallErledigt#kontrolle",
@@ -35959,7 +36089,12 @@
    ],
    "nach": [
     "2026-11-29|einsatzleiter|passage|rueckRepository.fallErledigt#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "rueckRepository.fallErledigt"
+    }
+   }
   },
   {
    "id": "2026-11-29|einsatzleiter|ohne-r2|dateienRepository.fotoVerschieben#kontrolle",
@@ -36024,7 +36159,21 @@
    },
    "nach": [
     "2026-11-29|einsatzleiter|passage|dateienRepository.fotoVerschieben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dateienRepository.fotoVerschieben",
+     "eingabe": {
+      "vonKey": "23.11-29.11.26|1",
+      "nachKey": "23.11-29.11.26|0",
+      "fotoId": "foto-{fileId du fichier téléversé}",
+      "fotoName": "Absperrung_montiert.jpg",
+      "wer": "Marek Wolf",
+      "drole": "einsatzleiter",
+      "grund": "LAUF 4, essai R2 : la photo revient au Postfach d'origine"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|verwaltung|ohne-r2|dateienRepository.statusSetzen#kontrolle",
@@ -36092,7 +36241,18 @@
    ],
    "nach": [
     "2026-11-29|verwaltung|passage|dateienRepository.statusSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dateienRepository.statusSetzen",
+     "eingabe": {
+      "dateiId": "foto:{fileId de la photo du 29.11}",
+      "status": "neu",
+      "bearbeiter": "Petra Sommer",
+      "drole": "verwaltung"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|verwaltung|ohne-r2|datencenterRepository.unterlageAnfordern#kontrolle",
@@ -36168,7 +36328,26 @@
    ],
    "nach": [
     "2026-11-29|verwaltung|passage|datencenterRepository.unterlageAnfordern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "datencenterRepository.unterlageAnfordern",
+     "eingabe": {
+      "dok": {
+       "id": "md:<id du Dokument Typ 0 de m06>",
+       "name": "Führerschein",
+       "gueltigBis": "2026-12-02",
+       "herkunft": {
+        "view": "stamm",
+        "id": "m06"
+       }
+      },
+      "akteur": "Petra Sommer",
+      "drole": "verwaltung",
+      "notiz": ""
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|mitarbeiter|ohne-r2|durchfuehrungRepository.sakraMeldung#kontrolle",
@@ -36247,7 +36426,29 @@
    ],
    "nach": [
     "2026-11-29|mitarbeiter|passage|durchfuehrungRepository.sakraMeldung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "durchfuehrungRepository.sakraMeldung",
+     "eingabe": {
+      "weekTag": "23.11-29.11.26",
+      "bi": 0,
+      "d": 6,
+      "pi": 1,
+      "schichtDatum": "2026-11-29",
+      "baustelle": "VT2609-B01 Frankfurt",
+      "name": "Oliver Grant",
+      "melder": "Jonas Weber",
+      "status": "anwesend",
+      "vorher": {
+       "st": "abwesend",
+       "name": "Oliver Grant",
+       "von": "sakra",
+       "grund": null
+      }
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|einsatzleiter|ohne-r2|fahrgemeinschaftenRepository.fahrerAusgefallen#kontrolle",
@@ -36315,7 +36516,17 @@
    ],
    "nach": [
     "2026-11-29|einsatzleiter|passage|fahrgemeinschaftenRepository.fahrerAusgefallen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fahrgemeinschaftenRepository.fahrerZurueck",
+     "eingabe": {
+      "maId": "m14",
+      "datum": "2026-11-29",
+      "akteur": "Marek Wolf"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|fahrgemeinschaft|ohne-r2|fahrgemeinschaftRepository.aendern#kontrolle",
@@ -36381,7 +36592,21 @@
    "nach": [
     "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.aendern#kontrolle",
     "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fahrgemeinschaftRepository.aendern",
+     "eingabe": {
+      "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}",
+      "patch": {
+       "abfahrtZeit": "06:00",
+       "abfahrtOrt": "Rheinstr. 5, 64293 Darmstadt",
+       "rolle": "fahrgemeinschaft"
+      },
+      "akteur": "Nils Broder"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|fahrgemeinschaft|ohne-r2|fahrgemeinschaftRepository.einsteigen#kontrolle",
@@ -36451,7 +36676,18 @@
    "nach": [
     "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.einsteigen#kontrolle",
     "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fahrgemeinschaftRepository.aussteigen",
+     "eingabe": {
+      "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, créée par anlegen}",
+      "maIdOderName": "m02",
+      "akteur": "Nils Broder",
+      "rolle": "fahrgemeinschaft"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|einsatzleiter|ohne-r2|fahrgemeinschaftRepository.fahrerAusgefallen#kontrolle",
@@ -36519,7 +36755,17 @@
    ],
    "nach": [
     "2026-11-29|einsatzleiter|passage|fahrgemeinschaftRepository.fahrerAusgefallen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fahrgemeinschaftRepository.fahrerZurueck",
+     "eingabe": {
+      "maId": "m01",
+      "datum": "2026-11-29",
+      "akteur": "Marek Wolf"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|fahrgemeinschaft|ohne-r2|fgRegelnRepository.setzen#kontrolle",
@@ -36595,7 +36841,26 @@
    ],
    "nach": [
     "2026-11-29|fahrgemeinschaft|passage|fgRegelnRepository.setzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fgRegelnRepository.setzen",
+     "eingabe": {
+      "patch": {
+       "zeitToleranzMin": 60,
+       "umwegMaxKm": 15,
+       "umwegMaxMin": 20,
+       "startDistanzMaxKm": 30,
+       "dienstZuerst": true,
+       "verbrauchL100": 8.5,
+       "kraftstoffPreis": 1.8,
+       "privatAutosErlaubt": true,
+       "minMitfahrer": 1
+      },
+      "akteur": "Nils Broder"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|fuhrpark|ohne-r2|fuhrparkRepository.versicherungSpeichern#kontrolle",
@@ -36668,7 +36933,23 @@
    ],
    "nach": [
     "2026-11-29|fuhrpark|passage|fuhrparkRepository.versicherungSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fuhrparkRepository.versicherungSpeichern",
+     "eingabe": {
+      "id": "vt2609-vs-lauf4-1",
+      "fahrzeugId": "vt2609-fz-03",
+      "kennzeichen": "KA-VT 2603",
+      "versicherungsnummer": "VS-LAUF4-0003",
+      "von": "2026-11-29",
+      "bis": "2027-11-28",
+      "beitrag": 110,
+      "status": "aktiv",
+      "quelle": "App"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|teamleiter|ohne-r2|koordinationRepository.berichtStatusSetzen#kontrolle",
@@ -36737,7 +37018,18 @@
    ],
    "nach": [
     "2026-11-29|teamleiter|passage|koordinationRepository.berichtStatusSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "koordinationRepository.berichtStatusSetzen",
+     "eingabe": {
+      "id": "vt2609-bericht-lohn-01",
+      "status": "neu",
+      "akteur": "Marco Lenz",
+      "rolle": "teamleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|teamleiter|ohne-r2|koordinationRepository.todoNachricht#kontrolle",
@@ -36804,7 +37096,17 @@
    ],
    "nach": [
     "2026-11-29|teamleiter|passage|koordinationRepository.todoNachricht#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "koordinationRepository.todoNachricht",
+     "eingabe": {
+      "id": "vt2609-aufg-einsatzleiter-01",
+      "von": "teamleiter",
+      "text": "Korrektur : die Bestätigung von M04 bis Dienstag nachreichen."
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|einsatzleiter|ohne-r2|dokumentAblage.rueckgabe#kontrolle",
@@ -36873,7 +37175,22 @@
    },
    "nach": [
     "2026-11-29|einsatzleiter|passage|dokumentAblage.rueckgabe#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dokumentAblage.rueckgabe",
+     "eingabe": {
+      "id": "dok-vt2609-ln-b01-kw48",
+      "datei": {
+       "name": "LN_B01_KW48_unterschrieben.jpg",
+       "data": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ=="
+      },
+      "woche": "23.11-29.11.26",
+      "version": 1,
+      "von": "Marek Wolf"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|einsatzleiter|ohne-r2|klaerungRepository.antworten#kontrolle",
@@ -36941,7 +37258,17 @@
    "nach": [
     "2026-11-29|einsatzleiter|passage|klaerungRepository.antworten#kontrolle",
     "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "klaerungRepository.antworten",
+     "eingabe": {
+      "id": "{id de la Klärung posée par klaerungRepository.fragen}",
+      "antwort": "Erste Antwort : der vierte Mann war ein Springer der Einsatzleitung.",
+      "akteur": "Marek Wolf"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|lnb|ohne-r2|ln.sakraAnschreiben#kontrolle",
@@ -37012,7 +37339,12 @@
    ],
    "nach": [
     "2026-11-29|lnb|passage|ln.sakraAnschreiben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "ln.sakraAnschreiben"
+    }
+   }
   },
   {
    "id": "2026-11-29|lnb|ohne-r2|lnAnfrageRepository.erledigen#kontrolle",
@@ -37089,7 +37421,29 @@
    ],
    "nach": [
     "2026-11-29|lnb|passage|lnAnfrageRepository.erledigen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnAnfrageRepository.anfordern",
+     "eingabe": {
+      "key": "23.11-29.11.26|6|box",
+      "tag": "23.11-29.11.26",
+      "bi": 6,
+      "titel": "VT2609-B07 Kaiserslautern",
+      "anr": "A9001007",
+      "von": "2026-11-26",
+      "bis": "2026-11-29",
+      "empfaenger": [
+       {
+        "id": "m05",
+        "name": "Lukas Brandt"
+       }
+      ],
+      "wer": "Carla Ihde",
+      "ganzesTeam": false
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|lnb|ohne-r2|lnManagementRepository.boxNeuZuordnen#kontrolle",
@@ -37176,7 +37530,37 @@
    ],
    "nach": [
     "2026-11-29|lnb|passage|lnManagementRepository.boxNeuZuordnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnManagementRepository.boxNeuZuordnen",
+     "eingabe": {
+      "vonBoxKey": "23.11-29.11.26|3|box",
+      "zielBoxKey": "23.11-29.11.26|2|box",
+      "rec": {
+       "typ": "manuell",
+       "bestaetigt": true,
+       "von": "2026-11-26",
+       "bis": "2026-11-29",
+       "vonD": 3,
+       "bisD": 6,
+       "tage": [
+        3,
+        4,
+        5,
+        6
+       ],
+       "akteur": "Carla Ihde",
+       "baustelle": "VT2609-B03 Karlsruhe"
+      },
+      "akteur": "Carla Ihde",
+      "vonBaustelle": "VT2609-B04 Saarbrücken",
+      "zielBaustelle": "VT2609-B03 Karlsruhe",
+      "monat": "2026-11",
+      "zielMonat": "2026-11"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|lnb|ohne-r2|lnManagementRepository.tankbelegMehrfachZuordnen#kontrolle",
@@ -37253,7 +37637,27 @@
    ],
    "nach": [
     "2026-11-29|lnb|passage|lnManagementRepository.tankbelegMehrfachZuordnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnManagementRepository.tankbelegMehrfachZuordnen",
+     "eingabe": {
+      "belegId": "tankbeleg-anfrage-nr-4",
+      "ziele": [
+       {
+        "baustelleKey": "23.11-29.11.26|0",
+        "baustelle": "VT2609-B01 Frankfurt"
+       }
+      ],
+      "note": "valeur d'avant le bloc",
+      "modus": "zeitraum",
+      "anr": null,
+      "zrVon": "2026-11-26",
+      "zrBis": "2026-11-26",
+      "akteur": "Carla Ihde"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|lnb|ohne-r2|lnManagementRepository.tankbelegZuordnen#kontrolle",
@@ -37332,7 +37736,12 @@
    ],
    "nach": [
     "2026-11-29|lnb|passage|lnManagementRepository.tankbelegZuordnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnManagementRepository.tankbelegZuordnen"
+    }
+   }
   },
   {
    "id": "2026-11-29|lnb|ohne-r2|lnManagementRepository.tankbelegZuordnungFreigeben#kontrolle",
@@ -37401,7 +37810,18 @@
    ],
    "nach": [
     "2026-11-29|lnb|passage|lnManagementRepository.tankbelegZuordnungFreigeben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnManagementRepository.tankbelegAufheben",
+     "eingabe": {
+      "belegId": "tankbeleg-anfrage-nr-5",
+      "akteur": "Carla Ihde",
+      "baustelle": "VT2609-B02 Mannheim",
+      "grund": "LAUF 4, essai : libération reprise"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|lnb|ohne-r2|lnManagementRepository.zeitraumAlleZuordnen#kontrolle",
@@ -37474,7 +37894,22 @@
    ],
    "nach": [
     "2026-11-29|lnb|passage|lnManagementRepository.zeitraumAlleZuordnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnManagementRepository.boxZuordnungAufheben",
+     "eingabe": {
+      "tag": "23.11-29.11.26",
+      "bi": 5,
+      "grund": "LAUF 4, essai : période posée en bloc sur de mauvaises boxes",
+      "akteur": "Carla Ihde",
+      "rolle": "lnb",
+      "schreibRechte": null,
+      "monat": "2026-11",
+      "baustelle": "VT2609-B06 Nürnberg"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|lohn|ohne-r2|lohnKlaerungRepository.antworten#kontrolle",
@@ -37542,7 +37977,17 @@
    ],
    "nach": [
     "2026-11-29|einsatzleiter|passage|lohnKlaerungRepository.antworten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lohnKlaerungRepository.fragen",
+     "eingabe": {
+      "id": "<id du cas au statut « Antwort erhalten »>",
+      "frage": "LAUF 4, essai : réponse reprise, question reposée",
+      "akteur": "Sabine Krug"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|lohn|ohne-r2|lohnKlaerungRepository.fragen#kontrolle",
@@ -37610,7 +38055,17 @@
    "nach": [
     "2026-11-29|lohn|passage|lohnKlaerungRepository.fragen#kontrolle",
     "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lohnKlaerungRepository.fragen",
+     "eingabe": {
+      "id": "<id du cas ouvert par anlegen (K-2026-11-001)>",
+      "frage": "LAUF 4, essai : formulation d'origine",
+      "akteur": "Sabine Krug"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|lohn|ohne-r2|lohnKlaerungRepository.freigeben#kontrolle",
@@ -37679,7 +38134,18 @@
    ],
    "nach": [
     "2026-11-29|lohn|passage|lohnKlaerungRepository.freigeben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
+     "eingabe": {
+      "id": "<id du cas au statut « für Lohn freigegeben »>",
+      "grund": "LAUF 4, essai : libération reprise",
+      "akteur": "Sabine Krug",
+      "rolle": "lohn"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|lohn|ohne-r2|lohnKlaerungRepository.geklaert#kontrolle",
@@ -37746,7 +38212,17 @@
    ],
    "nach": [
     "2026-11-29|lohn|passage|lohnKlaerungRepository.geklaert#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lohnKlaerungRepository.geklaert",
+     "eingabe": {
+      "id": "<id du cas au statut « Antwort erhalten »>",
+      "entscheidung": "LAUF 4, essai : décision d'origine",
+      "akteur": "Sabine Krug"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|statistiker|ohne-r2|statistikRepository.kostenmodellSetzen#kontrolle",
@@ -37815,7 +38291,19 @@
    ],
    "nach": [
     "2026-11-29|statistiker|passage|statistikRepository.kostenmodellSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "statistikRepository.kostenmodellSetzen",
+     "eingabe": {
+      "kategorie": "leasing",
+      "wirkung": "direkt",
+      "monat": "2026-11",
+      "akteur": "Jonas Reuter",
+      "drole": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|statistiker|ohne-r2|statistikRepository.rechnungZeitraumSetzen#kontrolle",
@@ -37891,7 +38379,26 @@
    ],
    "nach": [
     "2026-11-29|statistiker|passage|statistikRepository.rechnungZeitraumSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "statistikRepository.rechnungZeitraumSetzen",
+     "eingabe": {
+      "nr": "RE-VT2609-9003",
+      "von": null,
+      "bis": null,
+      "vorher": {
+       "von": "2026-11-01",
+       "bis": "2026-11-30",
+       "akzeptiert": true
+      },
+      "akzeptiert": false,
+      "grund": "LAUF 4, essai R2 : retour sur la Baustelle proposée avant übernehmen",
+      "akteur": "Jonas Reuter",
+      "drole": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|einsatzleiter|ohne-r2|verwaltungRepository.einsatzFreigabeEntscheiden#kontrolle",
@@ -37964,7 +38471,19 @@
    ],
    "nach": [
     "2026-11-29|einsatzleiter|passage|verwaltungRepository.einsatzFreigabeEntscheiden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
+     "eingabe": {
+      "antragId": "{antrag:Urlaub m01 du 2026-12-01}",
+      "status": "abgelehnt",
+      "grund": "LAUF 4, essai : reposer l'autre valeur",
+      "akteur": "Marek Wolf",
+      "drole": "einsatzleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-29|lohn|ohne-r0|kraftstoffRepository.lohnabzugStornieren#kontrolle",
@@ -38039,7 +38558,12 @@
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-storno"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kraftstoffRepository.lohnabzugBestaetigen"
+    }
+   }
   },
   {
    "id": "2026-11-29|mitarbeiter|ohne-r0|dokumentAblage.anManagerZurueck#kontrolle",
@@ -38108,7 +38632,12 @@
    ],
    "nach": [
     "2026-11-29|mitarbeiter|passage|dokumentAblage.anManagerZurueck#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dokumentAblage.versenden"
+    }
+   }
   },
   {
    "id": "2026-11-29|lnb|ohne-r0|dokumentAblage.korrigieren#kontrolle",
@@ -38201,7 +38730,12 @@
    ],
    "nach": [
     "2026-11-29|lnb|passage|dokumentAblage.korrigieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dokumentAblage.freigeben"
+    }
+   }
   },
   {
    "id": "2026-11-29|lnb|ohne-r0|lnManagementRepository.boxZuordnungAufheben#kontrolle",
@@ -38282,7 +38816,12 @@
    ],
    "nach": [
     "2026-11-29|lnb|passage|lnManagementRepository.boxZuordnungAufheben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnManagementRepository.boxManuellZuordnen"
+    }
+   }
   },
   {
    "id": "2026-11-29|lnb|ohne-r0|lnManagementRepository.dateiLoeschen#kontrolle",
@@ -38364,7 +38903,12 @@
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnManagementRepository.lnHochladen"
+    }
+   }
   },
   {
    "id": "2026-11-29|lnb|ohne-r0|lnManagementRepository.tankbelegAufheben#kontrolle",
@@ -38442,7 +38986,12 @@
    ],
    "nach": [
     "2026-11-29|lnb|passage|lnManagementRepository.tankbelegAufheben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnManagementRepository.tankbelegZuordnen"
+    }
+   }
   },
   {
    "id": "2026-11-29|mitarbeiter|ohne-r0|lnRepository.entfernen#kontrolle",
@@ -38509,7 +39058,12 @@
    ],
    "nach": [
     "2026-11-29|mitarbeiter|passage|lnRepository.entfernen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnRepository.einreichen"
+    }
+   }
   },
   {
    "id": "2026-11-29|lnb|ohne-r0|lnManagementRepository.dateiWiederherstellen#kontrolle",
@@ -38598,7 +39152,12 @@
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnManagementRepository.dateiLoeschen"
+    }
+   }
   },
   {
    "id": "2026-11-29|einsatzleiter|rueckweg|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",

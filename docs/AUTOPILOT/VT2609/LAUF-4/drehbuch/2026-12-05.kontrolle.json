@@ -2352,7 +2352,12 @@
    },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "chatRepository.archivieren"
+    }
+   }
   },
   {
    "id": "2026-12-05|mitarbeiter|falscher-akteur|chatRepository.reaktivieren#kontrolle",
@@ -2833,7 +2838,17 @@
    },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "chatRepository.reaktivieren",
+     "eingabe": {
+      "konvId": "a_lohn_jonas-weber",
+      "akteur": "Sabine Krug",
+      "drole": "lohn"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-05|qm|ohne-r2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
@@ -2913,7 +2928,12 @@
    },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "nichtkonformitaetenRepository.korrekturMelden"
+    }
+   }
   }
  ]
 }
