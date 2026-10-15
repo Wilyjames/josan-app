@@ -199,3 +199,98 @@ mesurer.
   instruite, et c'est le pendant manquant de ce rapport.
 - **Les 179 autres lignes exposées du §4** : elles n'ont basculé sur aucun des
   deux relevés. Un troisième relevé les trancherait ; il n'existe pas.
+
+---
+
+## 6. LE SENS INVERSE — **LES EXTINCTIONS**, ET LA SYMÉTRIE N'EST PAS CELLE QU'ON ATTENDAIT
+
+La coordination approuve ce tri parce qu'il *« pourrait RENDRE des gestes à la
+file plutôt que lui en retirer »*. **Il peut, mais deux**, et la raison est que
+**l'extinction n'est pas le miroir exact de l'éveil.** Je le dis avant les
+chiffres, parce que c'est le point.
+
+### 6a. MES DEUX DÉFINITIONS, ET POURQUOI IL EN FAUT DEUX
+
+**Une extinction ne RÉFUTE pas un FAIL d'avant.** Un éveil disait « le PASS
+d'avant ne mesurait rien » — l'absence de mesure était **dans le passé**, donc le
+verdict passé était vide. Une extinction dit « ce qui a été mesuré ne peut plus
+l'être » : la mesure passée était **réelle**. Elle n'est pas fausse, elle est
+**irreproductible.** D'où deux objets, et non un :
+
+> **ORPHELIN** : un contrôle **FAIL** en A, **muet ou absent** en B. Le FAIL
+> était une mesure vraie ; **personne ne peut la refaire** avec l'instrument
+> d'après. **Il n'est pas réfuté : sa preuve est orpheline.**
+>
+> **VERT DE CÉCITÉ** — *le vrai miroir du suspect* : sur une ligne qui porte une
+> extinction, un voisin qui passe de **FAIL à PASS**. Le vert peut naître de ce
+> que **l'instrument ne voit plus**, et non d'une réparation.
+
+### 6b. **LE VERT DE CÉCITÉ : ZÉRO.** C'est le résultat le plus rassurant du rapport
+
+**Mesuré : 0 sur les 6 783 gestes communs.** **Aucun vert, nulle part, n'est né
+de ce que l'instrument a cessé de voir.** C'était la crainte la plus grave des
+deux — un faux vert fabriqué par la dégradation de l'instrument — et **elle ne se
+matérialise pas.** Je le dis en premier parce qu'un zéro mesuré vaut mieux
+qu'une crainte non mesurée, et parce que **j'ai retourné ce zéro** : il porte sur
+une population non vide (90 extinctions, 266 cellules qui bougent), donc ce
+n'est pas un zéro d'absence de données.
+
+### 6c. **LES ORPHELINS : 17 CELLULES, 15 GESTES — ET TOUS LES 15 SONT DANS LA FILE**
+
+Tous de la forme **`FAIL → ABSENT`** : le contrôle n'est pas devenu muet, **il
+n'est plus POSÉ.** C'est une perte de couverture de l'instrument d'après, pas
+une abstention.
+
+| contrôle | cellules orphelines |
+|---|---|
+| **MISSING REASON** | **9** |
+| IDEMPOTENCE | 3 |
+| GOOD ACTOR | 3 |
+| DOUBLE CLICK | 2 |
+
+> **UN POINT POUR K2, et c'est une question, pas un reproche** : ton instrument
+> **ne pose plus** 9 `MISSING REASON`, 3 `IDEMPOTENCE`, 3 `GOOD ACTOR` et 2
+> `DOUBLE CLICK` que le socle posait. **17 cellules de couverture perdues**, sur
+> 15 gestes qui sont tous dans la file.
+
+### 6d. ET CE QUE ÇA COÛTE RÉELLEMENT À LA FILE : **DEUX GESTES, PAS QUINZE**
+
+Les codes que portent ces 15 gestes :
+
+| code | gestes | ce que c'est |
+|---|---|---|
+| `D-CONTROLE-SUR-REFUS` | 9 | instrument |
+| `D-CONTROLE-INJOUABLE` | 9 | instrument |
+| `D-APPEL-PAR-OBJET` | 8 | instrument |
+| `D-LECTURE-SUITE-DU-REFUS` | 7 | instrument |
+| `D-GOOD-ACTOR-SANS-ROLE` | 3 | registre |
+| `D-LECTURE-NEGATION` · `D-DREHBUCH-ENTREE-REFUSEE` | 2 · 2 | instrument / Drehbuch |
+| `D-LANGUE-D-ECRAN` | 1 | écran |
+| **`D-IDEM-PATRON`** | **1** | **défaut d'app** |
+| **`D-IDEM-CREATION`** | **1** | **défaut d'app, et il est PRÉSUMÉ** |
+
+**Des 15 gestes orphelins, DEUX SEULEMENT portent un défaut d'app — et l'un des
+deux (`D-IDEM-CREATION`) était déjà marqué PRÉSUMÉ, classé par lecture de source
+et non par rejeu.** Les treize autres orphelins sont des preuves de défauts
+**d'instrument, de registre ou de Drehbuch** : une preuve d'instrument qui
+disparaît peut simplement vouloir dire que l'instrument a été réparé.
+
+**DONC LE TRI REND DEUX GESTES À LA FILE, PAS QUINZE, ET JE REFUSE DE DIRE
+QUINZE.** C'est la quatrième fois cette nuit que je décline un chiffre plus
+grand : 183 n'était pas 183 défauts, 36 n'était pas 36 portes, la « forme à
+plat » n'était pas une forme, et 15 orphelins ne sont pas 15 défauts à rendre.
+
+### 6e. **ET `LIVE RIGHT REMOVED`, QUE LA COORDINATION ME DEMANDAIT DE PRENDRE EN PREMIER, SE RÉSOUT EN UNE LIGNE**
+
+Elle avait 24 extinctions et **zéro éveil** — la seule famille qui ne fait que
+perdre du terrain, et je disais ne pas savoir pourquoi. **Mesuré : ses 24
+extinctions sont TOUTES `PASS → ABSENT`.**
+
+> **Donc `LIVE RIGHT REMOVED` n'orpheline AUCUNE preuve de défaut.** Elle perd
+> **24 verts**, pas 24 preuves. **Perdre un vert et perdre la preuve d'un rouge
+> ne coûtent pas la même chose** : la famille qui avait l'air la plus abîmée est
+> celle qui a le moins de conséquence sur la file.
+
+Ce qui reste à savoir, et qui n'est pas de moi : **pourquoi l'instrument d'après
+ne pose plus ces 24 essais.** La question est chez K2, et elle est maintenant
+précise — ce ne sont pas des abstentions, ce sont des contrôles **absents**.

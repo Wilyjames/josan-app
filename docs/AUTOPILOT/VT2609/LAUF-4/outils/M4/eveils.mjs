@@ -47,7 +47,7 @@ function main() {
   console.log('gestes présents dans LES DEUX = ' + communs.length);
 
   const eveils = new Map(), extinctions = new Map();
-  const suspects = [];
+  const suspects = []; const orphelins = []; const cecite = [];
   for (const id of communs) {
     const a = A.m.get(id), b = B.m.get(id);
     const familles = new Set([...a.k.keys(), ...b.k.keys()]);
@@ -57,6 +57,21 @@ function main() {
       const aMuet = MUET.has(va), bMuet = MUET.has(vb);
       if (aMuet && !bMuet) { eveils.set(f, (eveils.get(f) || 0) + 1); reveilles.push(f + ' ' + (va || 'ABSENT') + '→' + vb); }
       else if (!aMuet && bMuet) extinctions.set(f, (extinctions.get(f) || 0) + 1);
+    }
+    const eteints = [];
+    for (const f of familles) {
+      const va = a.k.get(f), vb = b.k.get(f);
+      if (!MUET.has(va) && MUET.has(vb)) eteints.push(f + ' ' + va + '→' + (vb || 'ABSENT'));
+      // ORPHELIN : un FAIL de A que B ne peut plus mesurer. Il n'est PAS
+      // réfuté — sa preuve est orpheline, et personne ne peut la refaire.
+      if (va === 'FAIL' && MUET.has(vb)) orphelins.push({ id, tor: a.tor, controle: f, vb: vb || 'ABSENT' });
+    }
+    if (eteints.length) for (const f of familles) {
+      // VERT DE CÉCITÉ : le vrai miroir du suspect. Sur une ligne qui porte une
+      // extinction, un voisin qui passe de FAIL à PASS — le vert peut naître de
+      // ce que l'instrument ne voit plus, et non d'une réparation.
+      if (a.k.get(f) === 'FAIL' && b.k.get(f) === 'PASS')
+        cecite.push({ id, tor: b.tor, voisin: f, eteints });
     }
     if (!reveilles.length) continue;
     for (const f of familles) {
@@ -77,5 +92,24 @@ function main() {
   for (const s of suspects.slice(0, 60))
     console.log('   ' + s.voisin.padEnd(22) + ' PASS→FAIL   ' + s.id + '\n        éveil(s) sur la même ligne : ' + s.eveils.join(' ; '));
   if (suspects.length > 60) console.log('   … et ' + (suspects.length - 60) + ' autres');
+
+  // ---- LE SENS INVERSE ------------------------------------------------
+  console.log('\nORPHELINS — un FAIL de A que B ne peut PLUS mesurer = ' + orphelins.length);
+  console.log('  (il n est PAS réfuté : sa preuve est orpheline, personne ne peut la refaire)');
+  const parO = new Map();
+  for (const o of orphelins) parO.set(o.controle, (parO.get(o.controle) || 0) + 1);
+  for (const [k, v] of [...parO].sort((x, y) => y[1] - x[1])) console.log('   ' + String(v).padStart(4) + '  ' + k);
+  for (const o of orphelins.slice(0, 40))
+    console.log('   ' + o.controle.padEnd(22) + ' FAIL→' + o.vb.padEnd(16) + o.id);
+  if (orphelins.length > 40) console.log('   … et ' + (orphelins.length - 40) + ' autres');
+
+  console.log('\nVERTS DE CÉCITÉ — FAIL→PASS sur une ligne qui porte une extinction = ' + cecite.length);
+  console.log('  (le vert peut naître de ce que l instrument ne voit plus, non d une réparation)');
+  const parC = new Map();
+  for (const c of cecite) parC.set(c.voisin, (parC.get(c.voisin) || 0) + 1);
+  for (const [k, v] of [...parC].sort((x, y) => y[1] - x[1])) console.log('   ' + String(v).padStart(4) + '  ' + k);
+  for (const c of cecite.slice(0, 40))
+    console.log('   ' + c.voisin.padEnd(22) + ' FAIL→PASS   ' + c.id + '\n        extinction(s) sur la même ligne : ' + c.eteints.join(' ; '));
+  if (cecite.length > 40) console.log('   … et ' + (cecite.length - 40) + ' autres');
 }
 main();
