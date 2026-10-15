@@ -28,6 +28,62 @@ dernier train posé **99** (`18:32`). **Les trains 78 à 99 sont tous signés
 est **`l4c-<lot>`** : les branches `lauf4-*-reprise` nommées plus bas sont les
 ANCIENNES, et **`w477-kontoid-wert` ne se fusionne jamais, elle est périmée**.
 
+### LE STAND RÉEL, LOT PAR LOT — 15.10 à 20:30, mesuré branche par branche
+
+**LE THERMOMÈTRE, EN TRIPLET** (nombre + tête + instrument, la loi du joubar) :
+**4 351 des 7 283 gestes jouables = 59,7 %**, socle **`1f8e98172`**, instrument
+`node scripts/v10/lauf4/joubar.mjs` (code de sortie 0, couru à 20:28). Avec, dans la
+même course : **447 à blanc** (recette à écrire), **1 390 écartés**, **1 542 fautifs**,
+**0 faute de schéma, 0 faute d'ordre**, sur 28 jours. **Les trois plus gros obstacles,
+nommés par l'instrument** : *aucune recette* (14 j, 974 fautifs) ; *essai interdit sans
+ancre* (13 j, 509) ; *basis fautif* (9 j, 62). Il était à 52,6 % au train 56 : **+7,1
+points**, et la cause est toujours la même — **des gabarits**. Un train sans gabarits
+ne bouge pas le thermomètre, et ce n'est pas un échec.
+
+**LES 32 BRANCHES DE LOT**, comptées hors socle
+(`git rev-list --count origin/v2-socle..origin/<b>`), avec l'heure de leur dernier
+push. **Un compte à 0 veut dire : déjà entièrement au socle.**
+
+| branche | hors socle | dernier push | ce que dit sa dernière ligne |
+|---|---|---|---|
+| `l4c-a2` | 73 | 19:48 | **vivante** — « BON POUR TRAIN `l4c-k1` `f5c4f4f23` » + son EXCLU |
+| `l4c-d1` | 76 | 18:37 | **vivante** — sa réponse à COORD déposée ; attend le `sende` de Wilfrid |
+| `l4c-d3` | 62 | 19:29 | **`RENDU`** — l'éveil, et un défaut qui n'en est plus un |
+| `l4c-d2` | 50 | 17:00 | vivante — la procédure du train mise par écrit |
+| `l4c-cets2` | 42 | 17:07 | vivante — audit après alerte COORD (4e faux vert) |
+| `l4c-m4-b` | 41 | 10:20 | **scellée par elle-même** |
+| `l4c-k3` | 35 | 15:44 | vivante — 63 rouges tenus par une garde déjà posée |
+| `l4c-k9` | 33 | 20:23 | **vivante, la plus fraîche** — l'écran de la décision 1 existe |
+| `l4c-k12` | 29 | 18:02 | vivante — 19 transitions classées |
+| `l4c-anc1` | 26 | 18:22 | vivante — 12 rouges après fonte |
+| `l4c-k4` | 26 | 18:37 | vivante — signale 5 tables non-miennes périmées |
+| `l4c-cet` | 24 | 18:08 | vivante — **l'étape de CET-S1 écrite et dite non remise** (remise faite à 18:40) |
+| `l4c-k1` | 22 | 18:20 | vivante — tête `8b1367b09`, fusion propre |
+| `l4c-cets1` | 22 | 18:45 | **`RENDU`**, au repos, reliquat `entscheidungFesthalten` |
+| `l4c-k7` | 20 | 18:34 | vivante — 41 citations reclassées |
+| `l4c-m4` | 19 | 10:34 | au repos (le lot est tenu par `l4c-m4`, cf. verdict du 15.10 10:24) |
+| `l4c-a1` | 18 | 10:42 | **arrêtée** — rôle repris par la coordination |
+| `l4c-d1-b` | 16 | 10:20 | **scellée** |
+| `l4c-env` | 15 | 18:40 | vivante — cinquième message mal adressé, mesuré |
+| `l4c-e1` | 13 | 14:32 | **attend la décision Grundlöhne de Wilfrid**, et rien d'autre |
+| `l4c-cets3` | 12 | 17:07 | vivante — audit de ses 6 gabarits face à la règle de CET |
+| `l4c-d2-b` | 6 | 01:28 | **scellée** |
+| `l4c-anc2` | 5 | 18:03 | vivante — push 19 |
+| `l4c-e1-sauvegarde-avant-push-force` | 5 | 07:02 | **branche de sauvetage, à ne jamais supprimer** : elle porte les cinq commits tombés du force-push de `l4c-e1` |
+| `l4c-anc3` | 4 | 17:40 | vivante — le dossier entier couru, un seul rouge |
+| `l4c-didem` | 3 | 11:56 | **CLOS** — `RECYCLE 7d0f8f970`, travail rendu ; la pose de `didem-21/22/23` est **au train**, pas au lot |
+| `l4c-anc1-b` | 2 | 05:16 | **scellée** |
+| `l4c-d3-b` | 2 | 02:08 | **scellée** |
+| `l4c-k4-r22` | 2 | 10:10 | branche de livraison taillée exprès |
+| `l4c-coord` | 9 | 20:23 | **ce document, et les verdicts du 15.10** — attend un train |
+| `l4c-k2` | **0** | 16:49 | **entièrement au socle** (train 99) |
+| `l4c-k12-c` | **0** | 10:18 | **entièrement au socle** — ce n'était pas un couple, c'était une livraison taillée |
+
+**CE QUI EST PRÊT À MONTER MAIS N'EST PAS MONTÉ** : les branches scellées
+(`m4-b`, `d1-b`, `d2-b`, `d3-b`, `anc1-b`) et `l4c-coord`. **Une branche scellée se
+prend UNE fois, puis on cesse de la nommer** ; aucun battement n'a rien à dire d'elle.
+
+
 **CE QUI EST DEVENU FAUX DANS CE DOCUMENT, MESURÉ :**
 
 1. **§ À LA MAIN DE WILFRID ① — « les DEUX VARIABLES DE STAGING » n'est plus un
