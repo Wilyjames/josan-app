@@ -66,9 +66,24 @@ const kontoVon = (g) => {
 
 async function retraitSpielen(page, g, { trocken, nameMap }) {
   const e = g.eingabe;
-  const sel = `select[data-anker="k2-funktion"][data-tag="${e.jour}"][data-kasten="${e.kasten}"][data-ma="${e.ma}"]`;
+  // 15.10 : le Wochenplan rend la vue en LIGNES (wm) ; la table k2 ne se
+  // rend qu'une fois le jour OUVERT par sa carte (wochenplan.karte →
+  // onOpen(bi, d), « Nur diesen Tag öffnen »). On ouvre d'abord la carte de
+  // la Baustelle du geste sur son jour, puis les attributs de donnée de la
+  // table font l'identification, comme avant.
+  const zeile = page.locator('[data-anker="wochenplan.zeile"]', { hasText: e.baustelle });
+  try { await zeile.first().waitFor({ state: "attached", timeout: 25000 }); } catch { /* le compte dira l'absence */ }
+  if (await zeile.count()) {
+    const karte = zeile.first().locator('[data-anker="wochenplan.karte"]');
+    if (await karte.count()) {
+      // Le jeudi 26.11 : la carte qui porte l'heure du geste, sinon la première.
+      const avecZeit = karte.filter({ hasText: (e.uhrzeit_en_trop || "").split("-")[0] || ":" });
+      await ((await avecZeit.count()) ? avecZeit.first() : karte.first()).click({ timeout: 8000 }).catch(() => {});
+      await page.waitForTimeout(3000);
+    }
+  }
+  const sel = `select[data-anker="k2-funktion"][data-tag="${e.jour}"][data-ma="${e.ma}"]`;
   const loc = page.locator(sel);
-  // L'absence s'attend, elle ne se photographie pas : le plan charge.
   try { await loc.first().waitFor({ state: "attached", timeout: 25000 }); } catch { /* le compte dira l'absence */ }
   const n0 = await loc.count();
   // La carte du nom : la ligne porte le nom effectif à côté (NamensWahl) ;
@@ -92,9 +107,11 @@ async function retraitSpielen(page, g, { trocken, nameMap }) {
       assertions: [{ ok: true, phrase: "cellule présente" }, { ok: false, phrase: "corbeille .edp-del dans la ligne" }] };
   }
   if (trocken) {
-    return { statut: "ANKER_OK", grund: "cellule et corbeille localisées ; rien n'est cliqué à blanc",
+    const kastenLu = await loc.first().getAttribute("data-kasten").catch(() => null);
+    return { statut: "ANKER_OK",
+      grund: `cellule et corbeille localisées ; rien n'est cliqué à blanc${kastenLu !== String(e.kasten) ? ` — NOTE : kasten lu ${kastenLu}, le plan de M5 disait ${e.kasten} (l'ordre des blocs a bougé, l'identité tient par baustelle+ma+jour)` : ""}`,
       gelesen: [],
-      assertions: [{ ok: true, phrase: `cellule ${e.ma} kasten ${e.kasten} ${e.jour} présente (${n0})` }, { ok: true, phrase: "corbeille .edp-del présente" }] };
+      assertions: [{ ok: true, phrase: `cellule ${e.ma} ${e.jour} présente (${n0}, kasten lu ${kastenLu})` }, { ok: true, phrase: "corbeille .edp-del présente" }] };
   }
   await btn.first().click();
   // La vérification ne se déduit pas du clic : la cellule a disparu, et le
