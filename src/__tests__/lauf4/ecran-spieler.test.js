@@ -251,6 +251,67 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
     await b.spieler.pool.alleSchliessen();
   });
 
+  it("⑤ quater le refus ne passe plus parce qu'une BOÎTE est fermée : la question se répond avant de juger", async () => {
+    // RELEVÉ DE CET, 15.10.2026, remesuré ici : l'ancre d'ACTION d'un gabarit
+    // est celle du dernier pas qui ÉCRIT. Avec l'idiome « clic puis
+    // { fuelle: ".frage-box .frage-voll" } » — 14 portes et 44 essais interdits
+    // du socle — cette ancre est le CHAMP D'UNE BOÎTE DE QUESTION. L'essai
+    // interdit la cherchait sur l'écran SANS ouvrir la boîte, ne la trouvait
+    // pas, et « l'action est absente pour ce profil » devenait un refus
+    // PROUVÉ : le refus passait parce qu'une boîte était fermée, pas parce que
+    // la porte refusait. Seize de ces 44 n'ont que la moitié interface : ils
+    // étaient entièrement verts pour rien.
+    //
+    // LA RÉPARATION EST EN DEUX TEMPS, et ce banc tient les deux :
+    //   · ce qui OFFRE l'action (le premier clic) décide de « absent » ;
+    //   · la recette entière se joue, et UNE QUESTION OUVERTE SE RÉPOND
+    //     (seite.mjs:842 : son « × » annulerait la demande).
+    const VERBOT = {
+      ...GESTE, id: "2026-11-26|statistiker|loeschen|boite", akteur: { profil: "statistiker", konto: "p-rolle-statistiker" },
+      tor: "bueroRepository.konditionEntfernen", erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
+      rezept: { schirm: "statistik", schritte: [{ klick: "kondition.aktionen" }, { fuelle: ".frage-box .frage-voll", wert: "LÖSCHEN" }] },
+      lesen: [],
+    };
+    const scene = () => neueSzene({
+      menue: ["statistik"],
+      anker: {
+        "kondition.aktionen": [{
+          text: "Entfernen",
+          onClick: (sz) => {
+            sz.modal = {
+              titel: "Kondition entfernen?", frage: true, wort: "LÖSCHEN",
+              // la porte refuse À LA RÉPONSE, et c'est tout l'objet du geste
+              antwort: (s2) => { s2.modal = null; s2.toastsJetzt = [{ typ: "err", text: "Keine Berechtigung: Rolle „statistiker“" }]; },
+            };
+          },
+        }],
+      },
+    });
+    const b = buehne({ szenen: { "p-rolle-statistiker": scene() } });
+    const r = await b.spieler.geste(VERBOT);
+    // le refus est PROUVÉ par ce que la page a dit APRÈS la réponse, et non par
+    // l'absence d'un champ que personne n'avait ouvert
+    expect(r.statut).toBe("PASS");
+    expect(r.verbot.ui.art).toBe("meldung");
+    expect(r.verbot.ui.motif).toMatch(/Keine Berechtigung/);
+    expect(r.verbot.frage).toMatchObject({ geantwortet: true });
+    // et l'ancre jugée est celle qui OFFRE, pas celle qui écrit
+    expect(r.angebot).toBe("kondition.aktionen");
+    expect(r.anker).toBe(".frage-box .frage-voll");
+    await b.spieler.pool.alleSchliessen();
+
+    // ET LE BOUTON VRAIMENT ABSENT RESTE UN REFUS PROUVÉ : la réparation ne
+    // rend pas l'instrument aveugle à ce qu'il savait déjà voir. (Le décor joue
+    // `kondition.aktionen`, une ancre que l'app porte vraiment — KonditionenGueltigAb.jsx:270 —
+    // parce que ma propre garde du matin refuse de prouver un refus sur une
+    // ancre inventée, et elle a de nouveau attrapé mon premier jet.)
+    const vide = buehne({ szenen: { "p-rolle-statistiker": neueSzene({ menue: ["statistik"], anker: {} }) } });
+    const r2 = await vide.spieler.geste(VERBOT);
+    expect(r2.verbot.ui.art).toBe("aktion-fehlt");
+    expect(r2.verbot.frage).toBe(null);
+    await vide.spieler.pool.alleSchliessen();
+  });
+
   it("⑥ un compte de l'autre machine n'est jamais ouvert ici ; un geste non jouable est SKIP avec son motif", async () => {
     const b = buehne({ szenen: szenen(), kontenErlaubt: (k) => k !== "p-vt2609-m03" });
     let r = await b.spieler.geste(GESTE);

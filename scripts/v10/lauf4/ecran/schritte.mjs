@@ -248,6 +248,37 @@ function ankerAusSchritten(s) {
  * `katalog` et `suche` sont injectés pour que la fonction reste pure : sans
  * eux, elle se comporte comme avant.
  */
+/**
+ * L'ANCRE QUI OFFRE L'ACTION — le PREMIER pas qui clique — par opposition à
+ * l'ancre qui ÉCRIT, que rend `aktionsAnker` (le DERNIER pas qui écrit).
+ *
+ * POURQUOI LES DEUX NE PEUVENT PAS ÊTRE LA MÊME (relevé de CET du 15.10.2026,
+ * remesuré ici) : l'idiome `[{klick: "X"}, {fuelle: ".frage-box .frage-voll"}]`
+ * porte NEUF gabarits du catalogue, et pour eux l'ancre d'écriture est le CHAMP
+ * D'UNE BOÎTE DE QUESTION. Un essai interdit qui cherche ce champ sur l'écran
+ * sans ouvrir la boîte ne le trouve pas, et « l'action est absente pour ce
+ * profil » devient un refus PROUVÉ : le refus passe parce qu'une boîte est
+ * fermée, pas parce que la porte refuse.
+ *
+ * CET a vérifié les deux issues côté catalogue et les deux sont fausses : si
+ * l'ancre d'action est le CHAMP, c'est un vert pour rien ; si c'est le BOUTON,
+ * le clic ouvre la question, aucun refus ne s'affiche, et c'est un FAIL classe
+ * B. Le défaut n'est donc pas dans la forme du gabarit : il est dans un
+ * instrument qui demande UNE ancre pour DEUX questions différentes.
+ *   · « l'écran OFFRE-t-il l'action ? »  se juge sur le bouton → cette
+ *     fonction ;
+ *   · « l'écriture a-t-elle été refusée ? » se joue par TOUTE la recette, la
+ *     boîte répondue comprise (`seite.mjs:842` : une question ouverte se
+ *     RÉPOND par `bestaetige`, elle ne se ferme pas).
+ */
+export function angebotsAnker(schritte) {
+  for (const x of schritte || []) {
+    const art = artVon(x);
+    if ((art === "klick" || art === "doppelklick") && typeof x[art] === "string") return x[art];
+  }
+  return null;
+}
+
 export function aktionsAnker(g, katalog = null, suche = null) {
   const roh = ankerAusSchritten(schritteVon(g))
     || ((g && g.rezept && Array.isArray(g.rezept.anker) && g.rezept.anker[0]) || null)

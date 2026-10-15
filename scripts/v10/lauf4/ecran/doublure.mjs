@@ -149,6 +149,25 @@ function dokumentBauen(szene, page) {
       }));
     }
     const innen = new Elt("div", { klassen: m.frage ? ["modal", "frage-box"] : ["modal"], kinder: [kopf] });
+    // 15.10.2026 · LA BOÎTE DE QUESTION COMPLÈTE. Elle n'avait que son titre,
+    // donc la doublure savait montrer une question mais pas la laisser
+    // RÉPONDRE — et `bestaetigen` (spielen.mjs) exige le mot demandé et le
+    // bouton principal. Un bac à sable qui ouvre une question sans donner de
+    // quoi y répondre apprend au joueur à la refermer, ce que l'app interdit
+    // (`seite.mjs:842` : son « × » ANNULE la demande).
+    if (m.frage) {
+      if (m.wort) {
+        innen.anfuegen(new Elt("div", { klassen: ["frage-lbl"], kinder: [new Elt("b", { text: m.wort })] }));
+        innen.anfuegen(new Elt("input", { klassen: ["frage-voll"], attrs: { placeholder: m.wort }, value: "" }));
+      }
+      innen.anfuegen(new Elt("div", {
+        klassen: ["m-actions"],
+        kinder: [new Elt("button", {
+          klassen: ["btn-prim"], text: m.knopf || "Ja", disabled: !!m.knopfAus, attrs: m.knopfTitel ? { title: m.knopfTitel } : {},
+          onClick: (sz) => { if (typeof m.antwort === "function") m.antwort(sz); else sz.modal = null; },
+        })],
+      }));
+    }
     body.anfuegen(new Elt("div", { klassen: ["modal-bg"], kinder: [innen] }));
   }
   for (const [name, els] of Object.entries(szene.anker || {})) {

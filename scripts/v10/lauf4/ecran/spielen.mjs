@@ -43,9 +43,9 @@ import { beweisZeile, beweisSchreiben, beweisDatei, statusLesen, herkunftBlock }
 import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, ankerArt, verbotVerdikt, basisNoetig, loeschenErlaubt } from "./verbot.mjs";
 import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
-  refusInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen,
+  refusInDerSeite, frageOffen, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen,
 } from "./seite.mjs";
-import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, blindeLast } from "./schritte.mjs";
+import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, angebotsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, blindeLast } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
 import { kameraFolien, kameraVorbereiten, barcodeQuelle } from "./kamera.mjs";
 import { basisPruefen } from "./anmelden.mjs";
@@ -493,18 +493,36 @@ export class Spieler {
     try { anker = aktionsAnker(g, this.katalog, rezeptFuerGeste); }
     catch (err) { return { ok: false, ursache: "rezept", grund: `ancre d'action non résolue : ${err.message}` }; }
     if (!anker) return { ok: false, ursache: "rezept", grund: "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)" };
-    this.letzterAnker = anker;
-    const aktion = await aktionLesen(e.page, anker, { timeoutMs: Math.min(this.timeoutMs, 8000) });
-    let ui;
+    // DEUX ANCRES POUR DEUX QUESTIONS, et c'est la réparation du relevé de CET
+    // du 15.10 : ce qui OFFRE l'action (le premier clic de la recette) décide
+    // de « absent » et de « gris » ; ce qui ÉCRIT (le dernier pas qui écrit)
+    // reste l'ancre de l'essai. Sans cette séparation, l'ancre d'écriture des
+    // gabarits « clic puis boîte de question » est le CHAMP d'une boîte
+    // fermée, introuvable sur l'écran, et le refus passait pour prouvé alors
+    // qu'il ne prouvait que la fermeture de la boîte.
+    const rezept = schritteFuer(g, this.katalog, rezeptFuerGeste);
+    const pas = ((rezept && rezept.schritte) || []).filter((x) => schrittArt(x) !== "geh");
+    const angebot = angebotsAnker(pas) || anker;
+    this.letzterAnker = angebot;
+    const aktion = await aktionLesen(e.page, angebot, { timeoutMs: Math.min(this.timeoutMs, 8000) });
+    let ui, frage = null;
     if (!aktion.da || !aktion.sichtbar || aktion.deaktiviert || this.trocken) {
-      ui = uiUrteil({ schirm: true, aktion, geklickt: false }, "", { anker, imBanc: this.ankerImBanc(g, anker), imCode: ankerArt(anker) === "name" ? ankerImCode(anker) : null });
+      ui = uiUrteil({ schirm: true, aktion, geklickt: false }, "", { anker: angebot, imBanc: this.ankerImBanc(g, angebot), imCode: ankerArt(angebot) === "name" ? ankerImCode(angebot) : null });
     } else {
       await toastsHolen(e.page);
-      const schritte = schritteVon(g);
-      const r = schritte ? await this.schritteSpielen(e, g, schritte.filter((s) => schrittArt(s) !== "geh")) : await klicken(e.page, anker, { timeoutMs: this.timeoutMs });
+      const r = pas.length ? await this.schritteSpielen(e, g, pas) : await klicken(e.page, angebot, { timeoutMs: this.timeoutMs });
+      // UNE QUESTION OUVERTE SE RÉPOND (seite.mjs:842) : son « × » ANNULE la
+      // demande, donc la refermer reviendrait à ne jamais essayer d'écrire.
+      // `verbotSpielen` était le seul endroit de la maison à ne pas appliquer
+      // cette règle. Si la recette l'a déjà répondue, il ne reste aucune boîte
+      // et ce pas ne fait rien.
+      if (await frageOffen(e.page)) {
+        const b = await this.bestaetigen(e.page);
+        frage = { geantwortet: b.ok, grund: b.ok ? "boîte de question répondue avant de juger" : b.grund };
+      }
       await warten(1500);
       const meldung = (await e.page.evaluate(refusInDerSeite).catch(() => null)) || (r && !r.ok ? r.grund : null);
-      ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung }, g.erwartet && g.erwartet.motif, { anker });
+      ui = uiUrteil({ schirm: true, aktion, geklickt: true, meldung }, g.erwartet && g.erwartet.motif, { anker: angebot });
     }
     const noetig = basisNoetig(g);
     const basis = noetig ? await this.basisVersuch(e, g) : undefined;
@@ -512,10 +530,10 @@ export class Spieler {
       // À blanc, l'essai n'est pas joué : on dit ce que l'écran offre et la requête qui partirait.
       // Une ancre d'action absente n'est pas une faute à blanc : c'est le refus attendu.
       const v = { status: "ANKER_OK", klasse: null, grund: `interface : ${ui.art} (${ui.motif})${noetig ? ` ; base : ${basis.art} (${basis.motif})` : ""}` };
-      return { ok: true, verdikt: v, anker, verbot: { ui, basis: basis || null } };
+      return { ok: true, verdikt: v, anker, angebot, verbot: { ui, basis: basis || null, frage } };
     }
     const v = verbotVerdikt(ui, basis, { basisNoetig: noetig });
-    return { ok: v.status === "PASS", verdikt: v, anker, verbot: { ui, basis: basis || null } };
+    return { ok: v.status === "PASS", verdikt: v, anker, angebot, verbot: { ui, basis: basis || null, frage } };
   }
 
   /** Les lecteurs de `lesen`, chacun sous son profil. */
@@ -622,7 +640,7 @@ export class Spieler {
     // viennent les pas joués, et par quel chemin la porte a été atteinte
     // (`aufrufVon`, beweis.mjs). Posé au fil du geste et non reconstruit
     // après, pour qu'un geste arrêté en route dise quand même où il en était.
-    const wie = { quelle: null, gespielt: false, anker: null };
+    const wie = { quelle: null, gespielt: false, anker: null, angebot: null };
     const fertig = (r) => ({ dauer_s: Math.round((Date.now() - t0) / 100) / 10, modus: this.trocken ? "trocken" : "spiel", maschine: this.maschine, ...wie, ...r });
     if (g.ecran && g.ecran.spielbar === false) return fertig({ statut: "SKIP", grund: `non jouable à l'écran : ${g.ecran.motif}` });
     const konto = kontoPruefen(g.akteur.konto);
@@ -667,6 +685,10 @@ export class Spieler {
         const v = await this.verbotSpielen(e, g);
         verbot = v.verbot || null;
         if (v.anker) wie.anker = v.anker;
+        // ET L'ANCRE JUGÉE, à côté de l'ancre d'écriture : depuis le 15.10 ce
+        // ne sont plus la même, et une ligne de preuve qui ne dirait pas
+        // LAQUELLE a décidé de « absent » ne serait pas relisable.
+        if (v.angebot) wie.angebot = v.angebot;
         if (v.verdikt) {
           assertions.push({ ok: v.ok, phrase: `essai interdit : ${v.verdikt.grund}` });
           if (!v.ok) aktionsFehler = { ursache: v.verdikt.klasse === "I" ? "rezept" : "wert", klasse: v.verdikt.klasse, grund: v.verdikt.grund, statut: v.verdikt.status };
