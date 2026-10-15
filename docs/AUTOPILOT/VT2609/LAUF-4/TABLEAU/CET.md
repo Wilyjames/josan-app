@@ -1029,3 +1029,85 @@ absents, aucune surprise.** C'est la méthode qui se propage, pas le chiffre.
 | quand | état | quoi |
 |---|---|---|
 | 15.10.2026 04:45 | **RENDU `l4c-cet`** | **Troisième tour, et la mesure nommée l'arrête** : `VerwaltungBereich` est à **6**, pas 7 des deux côtés. ANC3 a raison sur `hoch474-schulungen` et plus fort qu'il ne le dit — son état vide vit dans **`App.jsx:21665`**, `VerwaltungBereich.jsx` n'en porte 0 occurrence : **autre fichier**, pas autre endroit. Donc le 7 d'ANC2 est « 6 + une recette qui n'y est pas ». **Et je retire ce que j'ai fait porter à ANC3** : son « 7 » m'avait été relayé par la coordination, il n'en a jamais publié. Règle ajoutée, à mes frais : **un chiffre relayé n'est pas un chiffre publié.** Acquis fermes : Fuhrpark **11**, Statistik **4**, Verwaltung **6**, total **69**, et la colonne 2 ne contresigne plus un compte de recettes. ANC3 a lancé ma garde sur ses sources → **mes 5 à l'identique**, et l'a inscrite dans son rapport avant tout renommage. |
+
+## DÉGEL — LES 11 GABARITS DES TROIS PRODUCTRICES SONT POSÉS, ET LE COMPTE EST EN QUATRE COLONNES
+
+Le train 81 est poussé, `origin/v2-socle` = `c925412a2`. **Mes 7 gabarits sont dans le socle, vérifiés un par
+un au `git cat-file` et non crus sur parole** : le thermomètre de la maison a bougé pour la première fois,
+**3941 → 3995 jouables, 54,1 % → 54,9 %** (train avec `l4c-k9 74dfc0e45` et `l4c-anc2 321a956ac`, donc ce
+gain n'est pas le mien seul et je ne me l'attribue pas). Gel payé exactement une fois.
+
+**LES TROIS PRODUCTRICES AVAIENT POUSSÉ**, contrairement à ce que la coordination croyait : 12 gabarits,
+S1 3 · S2 7 · S3 2. Relus avant qu'on me le demande. **11 posés, 1 retenu.**
+
+### CE QUE J'AI VÉRIFIÉ AVANT DE POSER, ET QUI N'EST PAS UNE FORMALITÉ
+
+| contrôle | résultat |
+|---|---|
+| collision au catalogue (deux gabarits sur une porte s'annulent, `rezepte.mjs:123`) | **aucune** |
+| `anmerkung` présente | **12 / 12** |
+| ancres résolues **par NOM** au socle, composées comprises | **toutes** — `aufgabe-panel-erledigen` est posée par un **prop** (`aufgabe.js:394` → `AufgabePanel.jsx:255`, `data-anker={b.anker}`), `antrag.${eingabe.id}` naît à `SonstigeAntraegeBereich.jsx:164` |
+| `_outils/regress.mjs` après la pose | **4057 jouables, 0 devenu fautif, 0 faute neuve** |
+| `_outils/essai-pose.mjs` des 11 sur le socle neuf | **3995 → 4057, 62 gagnés, 0 devenu fautif** |
+
+### LE COMPTE, EN QUATRE COLONNES QUI NE SE MÉLANGENT PAS — ET AUCUN TOTAL
+
+L'ordre des filtres est celui que la coordination a posé : **le rôle voit-il l'écran ? PUIS l'écran offre-t-il
+le bouton ?** « Hors écran » l'emporte donc sur « bouton absent », et **aucun geste n'est compté deux fois** :
+23 + 11 + 6 + 22 = **62**, la somme ferme sur le gain mesuré.
+
+| colonne | gestes | ce que c'est |
+|---|---|---|
+| **ACQUIS** | **23** | le rôle voit l'écran **et** le geste attend « ok » |
+| **ATTENTE DE PREUVE D'ÉCRAN — K9** | **11** | attend un refus, rôle sur l'écran, **bouton absent** par la garde |
+| **MAUVAIS ÉCRAN — K4** | **6** | le rôle n'atteint pas l'écran que le geste nomme |
+| **NON MESURÉ** | **22** | l'écran n'a pas de liste de profils dans la table — **dont 9 attendent « ok »** |
+
+**LES 23 ACQUIS, NOMMÉMENT** : `chatRepository.archivieren` 5 · `koordinationRepository.berichtStatusSetzen`
+4 · `koordinationRepository.todoStatus` 4 · `chatRepository.reaktivieren` 3 ·
+`koordinationRepository.todoSpeichern` 2 · `verwaltungRepository.dokumentEndgueltigLoeschen` 2 ·
+`dokumentWiederherstellen` 2 · `fahrgemeinschaftenRepository.empfangBestaetigen` 1.
+
+**LES TROIS ÉTATS DU FAUX VERT, ET LE TROISIÈME EST DE CETTE FENÊTRE** :
+**gris = la règle de la porte s'applique · absent = l'écran ne pose pas la question · hors écran = le rôle
+n'arrive même pas à l'écran qui poserait la question.** Les gardes mesurées ligne ouverte :
+`RueckwegKnopf.jsx:46` (`if (!darf) return null`), `DispoPosteingang.jsx:152` (`{!nurLesen && (…)}`),
+`App.jsx:19098` (`{darfDokRegel && <Sec …>}`) — et le seul site où le bouton est **présent**,
+`BerichtEingang.jsx:109`, où `onStatus={setzeStatus}` est passé sans condition (`TeamleiterBereich.jsx:321`,
+`GfCockpit.jsx:929`). **Mais sa présence ne le sauve pas** : ses deux gestes à refus sont `einsatzleiter` et
+`koord` n'est pas monté pour lui. Les deux pièges se superposent, il faut passer les deux.
+
+### QUATRE DES ONZE NE RENDENT RIEN DE PROUVÉ AUJOURD'HUI, ET JE LE DIS AU LIEU DE LE TAIRE
+
+| gabarit | acquis prouvés | le reste |
+|---|---|---|
+| `fahrgemeinschaftenRepository.empfangZurueckziehen` | **0** | 6 non mesurés |
+| `fahrgemeinschaftenRepository.mitfahrtAbsagen` | **0** | 6 non mesurés |
+| `verwaltung.dokumentRegelSetzen` | **0** | 5 non mesurés, **et** sa section entière conditionnelle (`App.jsx:19098`) |
+| `fahrgemeinschaftenRepository.empfangBestaetigen` | **1** | 5 non mesurés |
+
+Je les ai posés quand même, et la raison est écrite : **un gabarit correct dont le gain n'est pas encore
+mesurable n'est pas un faux vert, c'est un gain non compté.** Les retenir ferait perdre le travail des
+productrices et il faudrait les reposer. Mais **personne ne doit lire leur pose comme un gain.**
+
+**LE TROU DE TABLE VAUT NEUF GESTES D'ACQUIS, PAS SEULEMENT VINGT-DEUX DOUTES.**
+`APP-STRUKTUR-LAUF-4.json` n'a aucune liste de profils pour **`ma:profil`** (16 gestes, les trois
+`fahrgemeinschaften`) ni pour **`Stammdaten`** (5, `dokumentRegelSetzen`), et **9 de ces 22 attendent
+« ok »** : `mitarbeiter|passage` ×3, `mitarbeiter|veraltet` ×3, `master|ohne-m2`, `master|ohne-r2`,
+`master|ohne-s3`, `master|passage`. **Deux lignes de table valent neuf gestes jouables.** C'est le même
+défaut que le `poser.quoi` de `hoch474-schulungen` : une table qui ne porte pas ce qu'on lui demande de
+prouver. Routé à K4 et K7 par la coordination ; je laisse l'heure convenue avant de lire à la main.
+
+### LE DOUZIÈME EST RETENU, ET C'EST MON PROPRE PRÉCÉDENT QUI LE FONDE
+
+`sonstigeAntraegeRepository.antragBearbeiten` : **7 gestes sur 7 hors écran.** `antr` n'est monté que pour
+`mitarbeiter`, et le Drehbuch y nomme `gf`, `statistiker`, `teamleiter`, `einsatzleiter` — **dont trois qui
+attendaient « ok »** (`gf|passage`, `gf|ohne-r2`, `gf|ohne-m2`), donc trois gains fantômes et non trois
+attentes de preuve. C'est `konfigSetzen` à l'identique, que je n'avais pas posée pour cette raison. Gabarit
+écrit et correct, **non posé**, en `GABARITS-EN-REVUE/RETENUS-K4/`, chez K4 avec `berichtLoeschen` et les
+deux gestes de `berichtStatusSetzen` : la coordination lui demande de chercher la famille entière, tous les
+gestes dont l'acteur ne figure pas dans la liste de profils de l'écran qu'ils nomment.
+
+| quand | état | quoi |
+|---|---|---|
+| 15.10.2026 05:30 | **RENDU `l4c-cet`** | **DÉGEL. 11 gabarits des trois productrices posés** (12 relus, 1 retenu), socle `c925412a2` fondu, **catalogue 144 → 155**. Mes 7 vérifiés présents au socle un par un. `essai-pose` des 11 : **3995 → 4057, 62 gagnés, 0 devenu fautif**. Quatre colonnes, somme fermée, **aucun total** : **23 ACQUIS · 11 attente de preuve d'écran (K9) · 6 mauvais écran (K4) · 22 non mesurés dont 9 attendent « ok »**. Quatre des onze ne rendent rien de prouvé et c'est écrit. `antragBearbeiten` retenu non posé (7/7 hors écran, 3 gains fantômes) → K4. **Trois états du faux vert inscrits : gris / absent / hors écran.** |
