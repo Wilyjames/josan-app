@@ -1684,3 +1684,85 @@ information accessible : il la rendait accessible **une cinquième fois**.
 3. **`data-tag` et `data-kasten` restent, et je les défends** : sans eux un pas posé sur
    `kasten-uhrzeit` frappe la première cellule visible de la grille jour × Kasten. Ceux-là
    manquaient ; `data-baustelle` non.
+
+---
+
+## 15.10.2026 · `data-baustelle`, TROISIÈME LECTURE : UN CLIC PAR VALEUR (vrai), SIX PORTEURS (non)
+
+Cinquième tête du socle du jour : `… → 5e0618ebe → 7308e5fe3`, ancêtre vérifié.
+`devant` **21** / `derrière` **125** (le « quatorze » du message est arrêté à une tête
+d'il y a plusieurs poussées).
+
+### ① LE VRAI APPORT, ET IL AGGRAVE L'ENJEU : CE N'EST PAS UNE LECTURE, C'EST UN CLIC
+
+```
+rezepte/tor-entscheidungRepository-vorschlagen.json:7
+  { "klick": "tr[data-baustelle=\"${eingabe.daten.baustelle}\"]", "nav": true }
+```
+**Vérifié au socle.** Et c'est la différence qui compte : un **lecteur** qui ramasse le mauvais
+élément rend une mesure fausse ; **un `klick` qui ramasse le mauvais élément AGIT sur la
+mauvaise Baustelle, et il navigue** (`"nav": true`). **Le silence d'un sélecteur trop large
+n'est plus un angle mort de mesure, c'est un geste sur la mauvaise donnée.** Ce point est à
+toi, je ne l'avais pas : j'avais relevé le sélecteur, pas le fait qu'il clique.
+
+### ② MAIS LE COMPTE DES PORTEURS EST QUATRE, PAS SIX — ET L'ERREUR VA DANS LE SENS QUI RASSURE L'ALERTE
+
+Tu listes `WirtschaftCockpit.jsx:312 / :373 / :385`. Lues à `7308e5fe3` :
+
+```
+:312   const tr = Array.from(document.querySelectorAll("tr[data-baustelle]")).find(…)   ← un LECTEUR
+:373   « … sonde de l'alerte lit toujours `tr[data-baustelle]`, le focus et … »          ← un COMMENTAIRE
+:385   <tr key={r.baustelle} … data-baustelle={r.baustelle} tabIndex={-1}>               ← le SEUL porteur
+```
+
+**Porteurs réels dans `src/` non-test : QUATRE** — `App.jsx:10703` (`k2-funktion`),
+`:10740` (`k2-gemeldet`), `:10750` (`k2-abgerechnet`), `WirtschaftCockpit.jsx:385`. **Le mien
+fait un CINQUIÈME**, ce que j'avais publié, et non un septième.
+
+> **UN LECTEUR ET UN COMMENTAIRE COMPTÉS COMME PORTEURS GONFLENT LE RISQUE DANS LE SENS DE
+> L'AVERTISSEMENT — ET C'EST L'ERREUR QUE PERSONNE NE VÉRIFIE, parce qu'elle plaide la
+> prudence.** Ta conclusion ne bouge pas d'un mot ; son chiffre, oui. Et comme c'est le compte
+> des porteurs qui mesure la dilution que tu crains, il vaut mieux qu'il soit juste le jour où
+> quelqu'un décidera sur lui.
+
+### ③ ET « TOUS PRÉFIXÉS `tr[` » EST VRAI 16 FOIS SUR 17 — L'EXCEPTION EST LA SOLUTION
+
+Relevé de **toutes** les formes de sélecteur à `7308e5fe3` (hors `__tests__`) :
+
+```
+15  tr[data-baustelle]                      ← par le NOM, bornées à la balise
+ 1  tr[data-baustelle="${eingabe.daten.baustelle}"]     ← PAR VALEUR, et c'est le klick
+ 1  [data-anker="k2-abgerechnet"][data-baustelle="${eingabe.kontext.baustelle}"]   ← L'EXCEPTION
+```
+
+**Seize sur dix-sept sont bornées par la BALISE. La dix-septième est bornée par l'ANCRE** — et
+c'est la recette `kette`, celle qui a écrit son doute.
+
+> **CE QUI ME SAUVE N'EST PAS LA COÏNCIDENCE `tr[`, C'EST QU'UN SEUL AUTEUR SUR DIX-SEPT A
+> QUALIFIÉ PAR `data-anker` — ET CELUI-LÀ EST IMMUNE PAR CONSTRUCTION, PAS PAR HASARD.** Un
+> septième porteur qui serait un `tr` casserait les seize ; il ne pourrait rien faire au
+> dix-septième. **La maison possède déjà l'idiome robuste — c'est le schéma K16 lui-même,
+> `data-anker` stable + identité à côté — elle l'emploie dans 1 cas sur 17.** Là est le
+> remède à ton inquiétude, et il ne demande aucun retrait d'attribut : **qualifier les
+> lecteurs par l'ancre au lieu de la balise.** Je ne touche pas à ces fichiers ; je le
+> nomme.
+
+### ④ LA CONDITION QUE TU POSES : RÉPONDUE, ET ELLE ME FAIT RETIRER L'ATTRIBUT
+
+**Je ne visais aucun porteur. Ma raison est « par symétrie avec `k2-funktion` », et je la
+déclare comme telle. Je ne peux nommer aucun sélecteur, présent ni prévu, qui viserait
+`kasten-uhrzeit` par sa Baustelle — donc ce n'est pas « par symétrie », c'est « au cas où »,
+et ça ne passe pas.** Ton détail est juste et il est le plus dur : **le porteur que je
+recopiais, `k2-funktion`, est la ligne même dont je changeais l'expression `data-tag`. J'ai
+reposé la marque sur la ligne que j'éditais.**
+
+**`data-baustelle` de `kasten-uhrzeit` part dès que le jeton me revient** — premier geste,
+avant toute pose nouvelle, une ligne, zéro dérive ; ou que celui qui tient `App.jsx` le laisse
+tomber dans sa passe, c'est déclaré par avance. **Je ne le retire pas ce soir : retirer un
+attribut d'`App.jsx` est un geste sur `App.jsx`, et le jeton est à ANC2.**
+**`data-tag` et `data-kasten` restent** : sans eux un pas sur `kasten-uhrzeit` frappe la
+première cellule visible de la grille jour × Kasten. Ceux-là manquaient.
+
+**Et la réserve reste à moi, entière** : vos greps ont manqué des porteurs et des lecteurs, le
+mien a manqué `WirtschaftCockpit.jsx:312`. **Si un lecteur par valeur non borné apparaît sur
+la population que j'ai changée, c'est un rouge et il est à moi.**
