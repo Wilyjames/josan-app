@@ -1919,3 +1919,62 @@ EXIT=0**.
 > que je ne l'ai pas rejouée moi-même. Le bloc n'est pas un verdict : c'est une
 > **attente datée**, posée pour qu'un correctif qui atterrit ne se lise pas comme
 > une régression.
+
+## LA CLAUSE QUE SEUL L'ARBRE SAUVAIT (le discriminant de D1)
+
+D1, en appliquant mes quatre formes de déclaration à son propre instrument, a
+nommé un discriminant que je n'avais pas : **ce n'est pas le nom, c'est ce qui
+suit la parenthèse fermante.** Une déclaration **ouvre un corps** ; un appel ne
+l'ouvre pas.
+
+**Ma quatrième forme était large exprès** — `^\s*(?:async\s+)?(\w+)\s*\(` — pour
+lire les signatures qui courent sur plusieurs lignes. Elle accepterait donc
+**aussi un simple appel** en début de ligne. Sonde, avant toute pose :
+
+```
+portes lues                      = 672
+acceptées par MES quatre formes  = 672   dont par forme 1/2/3/4 : 8 / 1 / 623 / 40
+acceptées par le DISCRIMINANT D1 = 672
+MOI oui / D1 non (un appel pris pour une déclaration) = 0
+MOI non / D1 oui (une déclaration perdue par moi)     = 0
+```
+
+**Les deux instruments tombent d'accord à la porte près, et 40 des 672 ne
+passaient que par ma forme large.** Aucun appel n'y est entré.
+
+> **MAIS C'EST UNE PROPRIÉTÉ DE L'ARBRE, PAS DE LA CLAUSE.** Les 672 citations du
+> registre pointent, chez moi, des déclarations. Qu'une seule devienne périmée et
+> tombe sur un appel dont le nom concorde — et la porte entre dans le
+> dénombrement par la mauvaise porte, sans un mot. **Ma clause était juste par
+> chance, et une clause juste par chance ne se distingue pas d'une clause creuse.**
+
+**La fenêtre se mesure, elle ne se devine pas.** Sur les 672 citations : **638
+s'équilibrent en 1 ligne, 28 en 2, 5 en 3, et UNE en 8** —
+`dokumentAblage.unterschreiben` (`src/lib/dokument/ablage.js:1824`), dont les
+paramètres déstructurés courent sur huit lignes. **C'est exactement
+l'irréductible que D1 avait trouvée de son côté.** Sa fenêtre de 30 laisse donc
+**22 lignes de marge**, et ce n'est plus un chiffre choisi : c'est 8 plus de la
+marge.
+
+Posé comme **seconde clause indépendante** : le nom concorde *et* la ligne ouvre
+un corps, sinon la porte est **écartée et nommée** avec sa cause. Après la pose :
+**672 noms reconnus · 672 corps ouverts · fenêtre la plus large 8 · 0 écartée ·
+EXIT=0**, et le dénombrement **197 · 191 · 796 INCHANGÉ** — pour la **deuxième**
+fois le nombre ne bouge pas et devient plus difficile à truquer.
+
+**Et la clause nouvelle est elle-même réfutée à chaque exécution**, parce que la
+leçon vaut aussi pour la garde qui la répare : huit lignes fabriquées, cinq
+qu'elle doit accepter, trois qu'elle doit refuser. **Preuve qu'elle mord** — en
+sabotant le test de corps dans une copie jetable :
+
+```
+EXIT=1
+LA CLAUSE DE CORPS NE MORD PAS — rien n est publié :
+  · la clause ACCEPTE un appel : « return kv.problemMelden(id, t); » → corps
+  · la clause ACCEPTE un appel : « melde(a, b); » → corps
+  · la clause ACCEPTE un appel : « const x = berechne(a) + 1; » → corps
+```
+
+> **UNE GARDE QUI N'ÉCARTE RIEN SUR MON ARBRE EST INDISTINGUABLE D'UNE GARDE QUI
+> N'ÉCARTE RIEN DU TOUT** — sauf si on lui donne, à chaque tour, ce qu'elle doit
+> refuser.

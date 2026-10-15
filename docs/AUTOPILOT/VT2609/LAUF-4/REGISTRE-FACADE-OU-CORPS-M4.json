@@ -6,7 +6,9 @@
   "portes": 672,
   "avecFichierEtLigne": 672,
   "fichiersLisibles": 672,
-  "nomsReconnus": 672
+  "nomsReconnus": 672,
+  "corpsOuverts": 672,
+  "fenetreLaPlusLarge": 8
  },
  "portesEcarteesFauteDeDeclaration": 0,
  "resume": {

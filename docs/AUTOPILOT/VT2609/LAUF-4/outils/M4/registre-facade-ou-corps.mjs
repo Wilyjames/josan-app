@@ -36,6 +36,80 @@ import { join } from "node:path";
 import { RACINE } from "../../../../../../scripts/v10/lauf4/geste-schema.mjs";
 import { corpsDe, facadeLongue } from "./citations-facade.mjs";
 
+// ── LE DISCRIMINANT DE D1 : UNE DÉCLARATION OUVRE UN CORPS, UN APPEL NE L'OUVRE PAS.
+//  Mes quatre formes reconnaissent un NOM ; la quatrième (« signature sur
+//  plusieurs lignes ») est volontairement large et accepterait donc AUSSI un
+//  simple appel `foo(` en début de ligne. Sur mon arbre elle n'en a accepté
+//  aucun — mais c'est une PROPRIÉTÉ DE L'ARBRE, pas de la clause : si une
+//  citation du registre devenait périmée et tombait sur un appel, le nom
+//  concorderait et la porte entrerait dans le dénombrement par la mauvaise
+//  porte. D1 a nommé le discriminant qui ne dépend pas de cette chance : on
+//  équilibre la parenthèse, et on regarde CE QUI SUIT la fermante.
+//  LA FENÊTRE SE MESURE, ELLE NE SE DEVINE PAS : sur les 672 citations, 638
+//  s'équilibrent en 1 ligne, 28 en 2, 5 en 3, et UNE en 8 —
+//  `dokumentAblage.unterschreiben` (`src/lib/dokument/ablage.js:1824`), dont les
+//  paramètres déstructurés courent sur huit lignes. C'est la même que
+//  l'irréductible de D1. 30 lignes laissent donc 22 lignes de marge.
+const FENETRE_DU_CORPS = 30;
+function ouvreUnCorps(lignes, i0, fenetre = FENETRE_DU_CORPS) {
+  const dep = lignes[i0].indexOf("(");
+  if (dep < 0) return { ok: false, cause: "la ligne citée ne porte AUCUNE parenthèse" };
+  let p = 0, demarre = false;
+  for (let i = i0; i < Math.min(lignes.length, i0 + fenetre); i++) {
+    const l = lignes[i];
+    for (let c = i === i0 ? dep : 0; c < l.length; c++) {
+      if (l[c] === "(") { p++; demarre = true; continue; }
+      if (l[c] !== ")") continue;
+      p--;
+      if (!demarre || p !== 0) continue;
+      const suite = (l.slice(c + 1) + " " + (lignes[i + 1] || "")).replace(/^\s*/, "");
+      if (/^\{/.test(suite)) return { ok: true, forme: "corps", lignes: i - i0 + 1 };
+      if (/^=>\s*\{/.test(suite)) return { ok: true, forme: "flèche à corps", lignes: i - i0 + 1 };
+      if (/^=>/.test(suite)) return { ok: true, forme: "flèche concise", lignes: i - i0 + 1 };
+      return { ok: false, cause: `après la parenthèse fermante vient « ${suite.trim().slice(0, 30)} » : AUCUN corps n est ouvert, c est un appel`, lignes: i - i0 + 1 };
+    }
+  }
+  return { ok: false, cause: `la parenthèse ne s équilibre pas en ${fenetre} lignes` };
+}
+
+// ── ET LA CLAUSE DOIT MORDRE : LA PREUVE PAR RÉFUTATION, À CHAQUE EXÉCUTION.
+//  La leçon de la clause creuse vaut aussi pour la clause qui la répare. Une
+//  garde qui n'écarte RIEN sur mon arbre est indistinguable d'une garde qui
+//  n'écarte rien du tout — sauf si on lui donne, à chaque tour, des lignes
+//  qu'elle DOIT refuser. Ces huit lignes sont fabriquées, jamais lues dans
+//  l'arbre : si l'une d'elles passe du mauvais côté, l'outil sort à 1 et le
+//  dénombrement n'est pas publié.
+{
+  const DOIT_PASSER = [
+    ["async problemMelden(id, t) {", 1],
+    ["  melde(a, b) {", 1],
+    ["export async function rechnungBestaetigen(id) {", 1],
+    ["const zuordnen = async (m) => {", 1],
+    ["  async unterschreiben(id, gabarit, {", 3],   // signature sur plusieurs lignes
+  ];
+  const DOIT_ECHOUER = [
+    "  return kv.problemMelden(id, t);",            // un APPEL, nom pourtant juste
+    "    melde(a, b);",                             // un appel nu, sans corps
+    "  const x = berechne(a) + 1;",                 // un appel dans une expression
+  ];
+  const faux = [];
+  for (const [l, n] of DOIT_PASSER) {
+    const faux_lignes = [l, "  const a = 1;", "  }) {", "  return a;", "}"];
+    const r = ouvreUnCorps(faux_lignes, 0);
+    if (!r.ok) faux.push(`la clause REFUSE une vraie déclaration : « ${l.trim()} » (${r.cause})`);
+    else if (n === 1 && r.lignes !== 1) faux.push(`la clause lit ${r.lignes} lignes pour « ${l.trim()} », qui tient sur une`);
+  }
+  for (const l of DOIT_ECHOUER) {
+    const r = ouvreUnCorps([l, "  const a = 1;", "}"], 0);
+    if (r.ok) faux.push(`la clause ACCEPTE un appel : « ${l.trim()} » → ${r.forme}`);
+  }
+  if (faux.length) {
+    console.error("LA CLAUSE DE CORPS NE MORD PAS — rien n est publié :");
+    for (const x of faux) console.error("  ·", x);
+    process.exit(1);
+  }
+}
+
 /** La façade d'UNE SEULE LIGNE : `async nom(a) { return kv.nom(a); }`. */
 const FACADE_1 = (nom) => new RegExp(`^\\s*async\\s+${nom}\\s*\\([^)]*\\)\\s*\\{\\s*return\\s+\\w+\\.${nom}\\s*\\(`);
 
@@ -110,6 +184,12 @@ for (const t of g.tore || []) {
     || nomLu.toLowerCase().endsWith(nomPorte.toLowerCase()));   // nom préfixé par son module
   if (!nomLu) { sansNom.push({ porte: t.porte, ort: `${f}:${z}`, cause: "la ligne citée n est AUCUNE des quatre formes de déclaration", ligne: l.trim().slice(0, 90) }); continue; }
   if (!concorde) { sansNom.push({ porte: t.porte, ort: `${f}:${z}`, cause: `la ligne citée déclare « ${nomLu} », qui ne finit pas par « ${nomPorte} »`, ligne: l.trim().slice(0, 90) }); continue; }
+  // LA SECONDE CLAUSE, INDÉPENDANTE DE LA PREMIÈRE : le nom concorde, mais la
+  // ligne ouvre-t-elle un corps ? Un nom juste sur un appel ne vaut rien.
+  const corpsOuvert = ouvreUnCorps(a, z - 1);
+  if (!corpsOuvert.ok) { sansNom.push({ porte: t.porte, ort: `${f}:${z}`, cause: `la ligne citée déclare bien « ${nomLu} » MAIS ${corpsOuvert.cause}`, ligne: l.trim().slice(0, 90) }); continue; }
+  vu.corpsOuverts = (vu.corpsOuverts || 0) + 1;
+  vu.fenetreLaPlusLarge = Math.max(vu.fenetreLaPlusLarge || 0, corpsOuvert.lignes);
   const nom = nomLu;
   vu.nomsReconnus++;
   // Les deux détecteurs de façade sont éprouvés avec le nom DÉCLARÉ (celui que
