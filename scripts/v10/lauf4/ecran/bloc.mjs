@@ -124,6 +124,7 @@ export function blockDossier({ drehbuch = DREHBUCH_DIR, katalog = null, jours = 
     // la conductrice paie n'est pas le nombre de comptes, c'est le nombre de
     // fois où la fenêtre change de compte dans l'ordre du jeu.
     const konten = new Set(), leserKonten = new Set();
+    const akteurGesten = new Map();        // compte → les gestes qu'il JOUE ce jour-là
     let bascules = 0, vorher = null, kontoFehler = 0;
     const uhren = new Set();
     let lesungen = 0;
@@ -136,7 +137,11 @@ export function blockDossier({ drehbuch = DREHBUCH_DIR, katalog = null, jours = 
         ecarts.set(c, (ecarts.get(c) || 0) + 1);
       }
       const k = (g.akteur && g.akteur.konto) || null;
-      if (k) { konten.add(k); if (vorher && k !== vorher) bascules++; vorher = k; }
+      if (k) {
+        konten.add(k); if (vorher && k !== vorher) bascules++; vorher = k;
+        if (!akteurGesten.has(k)) akteurGesten.set(k, []);
+        akteurGesten.get(k).push(g.id);
+      }
       if (g.uhr) uhren.add(String(g.uhr).slice(11, 16));
       if (g.rezept && typeof g.rezept.schirm === "string") schirme.add(g.rezept.schirm);
       for (const l of g.lesen || []) {
@@ -168,28 +173,51 @@ export function blockDossier({ drehbuch = DREHBUCH_DIR, katalog = null, jours = 
       bascules, profile: j.profile, schirme: [...schirme].sort(), lesungen, anker: anker.size,
       kontrollen: j.kontrollen.length, ohneAnkerPruefung: j.ohneAnkerPruefung, kontoFehler,
       ecarts: [...ecarts].map(([c, n]) => ({ nom: c.split("|")[0], bei: c.split("|")[1], zahl: n })).sort((a, b) => b.zahl - a.zahl),
+      akteurGesten: [...akteurGesten].map(([konto, ids]) => ({ konto, ids })),
       plan: plan.map((g) => g.id),
     };
   });
   const somme = (f) => tage.reduce((n, t) => n + f(t), 0);
   const alleKonten = [...new Set(tage.flatMap((t) => [...t.konten, ...t.leserKonten]))].sort();
+  const imBlock = gesten.filter((g) => wahl.jours.includes(g.tag));
+  const unbekannt = alleKonten.filter((k) => !KAMPAGNE_KONTEN.includes(k))
+    .map((k) => ({ konto: k, geburt: geburtImBlock(k, imBlock) }));
   const warten = new Map();
   for (const t of tage) for (const w of t.warten) warten.set(w.nom, (warten.get(w.nom) || 0) + w.zahl);
   const ecarts = new Map();
   for (const t of tage) for (const e of t.ecarts) ecarts.set(`${e.nom}|${e.bei}`, (ecarts.get(`${e.nom}|${e.bei}`) || 0) + e.zahl);
+  // LA DÉPENDANCE D'INTENDANCE DE COMPTE, NOMMÉE GESTE PAR GESTE (décision de
+  // la coordination du 15.10 : « les 6 gestes RESTENT dans le bloc, avec leur
+  // dépendance nommée, exactement comme tes 81 gestes du 16.12 qui attendent
+  // la porte D ». Un geste qui nomme ce qui lui manque est honnête ; un geste
+  // retiré disparaît des comptes et on l'oublie.) Elle ne se calcule qu'ici,
+  // parce qu'elle a besoin de la liste des comptes inconnus, donc du bloc
+  // entier : un jour seul ne sait pas si le compte naît la veille.
+  const inconnus = new Map(unbekannt.map((u) => [u.konto, u]));
+  for (const t of tage) {
+    t.wartetAufKonto = (t.akteurGesten || []).filter((a) => inconnus.has(a.konto)).flatMap((a) => {
+      const u = inconnus.get(a.konto);
+      const ne = u.geburt.length
+        ? `il NAÎT dans le bloc (${u.geburt.join(" ; ")}), donc l'ouvrir d'avance démentirait le geste qui le crée :`
+          + " son état de session ne peut naître qu'APRÈS, pendant le bloc"
+        : "aucun geste du bloc ne le crée : il s'ouvre avant de jouer";
+      return a.ids.map((id) => ({ id, warum: `dépendance d'intendance de compte : « ${a.konto} » n'existe pas dans la campagne et ${ne}` }));
+    });
+    delete t.akteurGesten;
+  }
   return {
     jours: wahl.jours, tage,
     summe: {
       gesten: somme((t) => t.anzahl), spielbar: somme((t) => t.spielbar),
       uebersprungen: somme((t) => t.uebersprungen), fehler: somme((t) => t.fehler),
       wartetAufD: somme((t) => t.wartetAufD), lesungen: somme((t) => t.lesungen),
+      wartetAufKonto: somme((t) => t.wartetAufKonto.length),
       bascules: somme((t) => t.bascules), konten: alleKonten.length,
       kontoFehler: somme((t) => t.kontoFehler),
       schirme: new Set(tage.flatMap((t) => t.schirme)).size,
     },
     konten: alleKonten,
-    unbekannteKonten: alleKonten.filter((k) => !KAMPAGNE_KONTEN.includes(k))
-      .map((k) => ({ konto: k, geburt: geburtImBlock(k, gesten.filter((g) => wahl.jours.includes(g.tag))) })),
+    unbekannteKonten: unbekannt,
     warten: [...warten].map(([nom, n]) => ({ nom, zahl: n, schliesst: (WARTEN.find((x) => x.nom === nom) || {}).schliesst || "à classer" }))
       .sort((a, b) => b.zahl - a.zahl),
     ecarts: [...ecarts].map(([c, n]) => ({ nom: c.split("|")[0], bei: c.split("|")[1], zahl: n })).sort((a, b) => b.zahl - a.zahl),
@@ -214,6 +242,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
       + (r.murs !== null ? ` · choisi par mesure : le plus long bloc mûr d'affilée (${r.murs} jours mûrs sur ${r.fenster})` : " · bloc forcé"));
     console.log("jour       | gestes | jouables | écartés | attendent D | fautes | de    à     | comptes | bascules | lectures | ancres | écrans");
     for (const t of r.tage) {
+      if (t.wartetAufKonto.length) console.log(`           ↓ ${t.wartetAufKonto.length} geste(s) attendent un COMPTE, et restent au bloc avec leur dépendance nommée :`
+        + ` ${t.wartetAufKonto.map((w) => w.id).join(" ; ")}`);
       console.log(`${t.tag} | ${String(t.anzahl).padStart(6)} | ${String(t.spielbar).padStart(8)} | ${String(t.uebersprungen).padStart(7)}`
         + ` | ${String(t.wartetAufD).padStart(11)} | ${String(t.fehler).padStart(6)} | ${t.von}-${t.bis} | ${String(t.konten.length).padStart(7)}`
         + ` | ${String(t.bascules).padStart(8)} | ${String(t.lesungen).padStart(8)} | ${String(t.anker).padStart(6)} | ${t.schirme.length}`);
@@ -246,6 +276,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     if (args.includes("--gestes")) for (const t of r.tage) console.log(`\n${t.tag} (${t.plan.length}) :\n  ${t.plan.join("\n  ")}`);
   }
   console.log(`LAUF 4 · écran · bloc : ${r.jours.length} jour(s), ${r.summe.gesten} geste(s), ${r.summe.spielbar} jouable(s),`
-    + ` ${r.summe.wartetAufD} qui nomment leur dépendance de la porte D, ${r.summe.fehler} faute(s), ${r.konten.length} compte(s), ${r.summe.lesungen} lecture(s).`);
+    + ` ${r.summe.wartetAufD} qui nomment leur dépendance de la porte D, ${r.summe.wartetAufKonto} qui attendent un compte,`
+    + ` ${r.summe.fehler} faute(s), ${r.konten.length} compte(s), ${r.summe.lesungen} lecture(s).`);
   process.exit(0);
 }
