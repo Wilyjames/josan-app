@@ -891,3 +891,53 @@ ses livrables. J'ai reverté les artefacts de la chaîne de la même façon, deu
 parce que mes deux pages étaient commitées à chaque fois, mais la marge était mince. **Règle
 pour la suite de ce lot : reverter les artefacts NOMMÉMENT, jamais le dossier qui contient
 `TABLEAU/ANC3.md` et `RAPPORTS/ANC3.md`.**
+
+## ⚠ CORRECTION DE MA PROPRE MESURE : MES « 77 / 53 FAUTES EN `--lots k7` » N'EN SONT PAS
+
+ANC1 a contesté le chiffre que j'avais donné à la coordination, et **il a raison**. Vérifié
+dans le code puis par la commande :
+
+```
+scripts/v10/lauf4/leser-anker.mjs:44   export const LOTS_K7 = Object.freeze(["woche3", "stoerung"]);
+scripts/v10/lauf4/leser-anker.mjs:50   le NOM DU FICHIER vient de lots.join("-").toUpperCase()
+```
+
+**`k7` est le nom de la TABLE, pas d'un lot du Drehbuch.** `--lots k7` ouvre donc le bon
+fichier (`ANKER-LECTEUR-K7.json`) mais filtre les citations sur un lot qui n'existe pas :
+« 0 nom(s) encore au tas, 0 citations », et **chaque décision de la table est alors comptée
+comme une faute**. Mes 77 (socle) et 53 (ma branche) étaient des **comptes de décisions**, pas
+de fautes. L'invocation juste est le défaut, ou `--lots woche3,stoerung` — les deux rendent le
+même résultat, vérifié ligne à ligne :
+
+```
+--pruefen                          EXIT=1   61 noms au tas, 294 citations ; 24 faute(s), 1 dérive(s)
+--lots woche3,stoerung --pruefen   EXIT=1   le même, au caractère près
+--lots k7 --pruefen                EXIT=1   0 nom au tas, 0 citation ; « 77 faute(s) »  ← artefact
+```
+
+Et les 24 fautes réelles sont **toutes** de la forme « décision *ancre à poser* que L'APP POSE
+DÉSORMAIS » : `mitarbeiter-checkin`, `fuhrpark-kfzkosten-erfassen`, `verwaltung-radare-dokumente`,
+`teamleiter-sakra-kanal`… — **mes poses, et rien d'autre**. Après `--resigner` (lots par défaut) :
+
+```
+--resigner   24 décision(s) « ancre à poser » devenue(s) « resolu »
+--pruefen    EXIT=0   0 faute(s), 1 dérive(s)
+```
+
+**LE BILAN JUSTE DE MA BRANCHE, APRÈS LA CHAÎNE, EST DONC :**
+
+| table | fautes | dérives | code de sortie |
+|---|---|---|---|
+| K7 (`woche3`+`stoerung`) | **0** | 1 | 0 |
+| V3 | **0** | 0 | 0 |
+| KONTROLLE | **0** | 2 | 0 |
+
+Les dérives ne bloquent pas (code 0). **Il n'y a donc aucun rouge de verdict chez moi, ni sur
+le socle** : le « 0 / 0 / 0 » de la coordination tient, et c'est moi qui avais produit un faux
+rouge en interrogeant une table par un nom de lot qui n'existe pas. Correction envoyée à la
+coordination et à ANC1 ; l'artefact que `--resigner` écrit a été reverté **nommément**
+(`ANKER-LECTEUR-K7.json`), suivant la règle que la mésaventure d'ANC1 vient de nous apprendre.
+
+**Ce que je retiens, et qui vaut mieux que le chiffre** : une commande qui ne trouve rien peut
+rendre un grand nombre au lieu d'une erreur. « 0 nom au tas, 0 citation » était écrit dans la
+même ligne que mes 77 — la ligne disait elle-même que la mesure était vide, et je ne l'ai pas lu.
