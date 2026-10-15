@@ -212,9 +212,7 @@ export function defautDe(c, o) {
     //     (Que ces trois pièces soient à montant inchangé est la mesure de D1,
     //     relayée par COORD le 15.10 ; je ne l'ai pas refaite.)
     if (c.fam === 'NOTIFICATION' && /^aucun avis n'est parti$/.test(m))
-      return AVIS_REFUSE.has(c.tor) ? 'D-REGISTRE-AVIS-REFUSE'
-        : AVIS_CONDITIONNEL.has(c.tor) ? 'D-REGISTRE-AVIS-CONDITIONNEL'
-        : 'D-AVIS-QUI-NE-PART-PAS';
+      return (AVIS.get(c.tor) || {}).defaut || 'D-AVIS-QUI-NE-PART-PAS';
     if (c.fam === 'NOTIFICATION' && /affirmé, mais .* avis partent/.test(m)) return 'D-REGISTRE-N0';
     if (c.fam === 'AUDIT' && /aucune entrée au journal|n'est pas au journal/.test(m)) return 'D-JOURNAL-MUET';
     // LE CONTRÔLE CONCLUT « L'ÉCRITURE PASSE » — MAIS SON PROPRE CHAMP DIT
@@ -302,7 +300,9 @@ export const DEFAUTS = {
   'D-CONTROLE-SANS-ECRITURE': { classe: 'C', chez: 'K2 · pruefer.mjs',        quoi: 'le contrôle conclut « l écriture passe » et son propre champ `geschrieben` est VIDE : il juge l absence d un refus, pas la présence d une écriture. Mesuré : 86 des 88 CLOSED MONTH en échec n ont vu changer aucune clef. Une porte de masse SAUTE les lignes d un mois clos et le DIT (uebersprungen, §5.2 Wortlaut 136)' },
   'D-TRANSPORT-SANS-ID':  { classe: 'C',  chez: 'K2 · K4',                   quoi: 'le banc appelle le TRANSPORT des avis (notificationsRepository.sende) deux fois sans `id` : un avis sans id est un avis NOUVEAU, et la maison tient déjà la réémission à l identique (notifications/repository.js:277-281, mesurée en production le 08.08). Le doublon est à la porte APPELANTE qui peut rejouer sans id' },
   'D-REGISTRE-AVIS-REFUSE': { classe: 'C', chez: 'K4 · le registre',         quoi: 'le registre promet un avis que la MAISON A REFUSÉ, mot pour mot : « confirmer trente Schichten d un clic enverrait trente cloches que personne n a demandées » (durchfuehrung/repository.js:433-436). alleDurchgefuehrt ne contient aucun melde()' },
-  'D-REGISTRE-AVIS-CONDITIONNEL': { classe: 'C', chez: 'K4 · le registre',   quoi: 'le registre promet un avis que la porte n envoie QUE sur correction : if (delta !== 0) await melde(…) (kraftstoff/repository.js:1574). Vérifier une pièce au même montant ne sonne pas, par décision' },
+  'D-REGISTRE-AVIS-CONDITIONNEL': { classe: 'C', chez: 'K4 · le registre',   quoi: 'le registre promet un avis que la porte n envoie QUE SOUS UNE CONDITION DE LA MAISON, et le geste ne la remplit pas. Trois conditions, trois sources : l avis va AU CONDUCTEUR et seulement quand ce n est pas lui qui confirme (fahrgemeinschaft/repository.js:1161 — 19 gestes sur 19 : le confirmeur EST le conducteur) ; « un fil privé ne sonne pas au bureau » (chat/repository.js:737) ; il ne part QUE sur correction, if (delta !== 0) (kraftstoff/repository.js:1575). Table : outils/M4/avis-conditions.json' },
+  'D-REGISTRE-AVIS-SANS-PORTE': { classe: 'C', chez: 'K4 · le registre',     quoi: 'le registre promet un avis sur une porte QUI NE SONNE PAS : aucun envoi dans son corps (4 portes), ou seulement un RETRAIT de cloche — zurueckziehen — qui n est pas un envoi (2 portes). Table : outils/M4/avis-conditions.json' },
+  'D-GESTE-SANS-LA-CONDITION-DE-L-AVIS': { classe: 'DB', chez: 'écrivain du jour', quoi: 'la porte sonne, mais le geste ne porte pas le champ dont l avis dépend — `quelle: "zugewiesen"` pour une tâche assignée (koordination/repository.js:366, défaut `selbst`), `maId` pour le refus d un Leistungsnachweis (ln/managementRepository.js:487). L écran les porte toujours' },
 };
 
 // ============================================================
@@ -368,10 +368,20 @@ function rienEcrit(c) {
   return Array.isArray(g) && g.length === 0;
 }
 
-/** L'avis que LA MAISON A REFUSÉ : la porte ne sonne pas, et sa source le dit. */
-const AVIS_REFUSE = new Set(['durchfuehrungRepository.alleDurchgefuehrt']);
-/** L'avis SOUS CONDITION : la porte ne sonne que si quelque chose a changé. */
-const AVIS_CONDITIONNEL = new Set(['kraftstoffRepository.belegPruefen']);
+// « AUCUN AVIS N'EST PARTI » — LA CONDITION DE LA SOURCE, PORTE PAR PORTE.
+// Le registre promet un avis ; le contrôle constate qu'aucun n'est parti. Entre
+// les deux il y a ce que la porte FAIT, et c'est la seule chose qui tranche.
+// Les 16 portes de la famille sont instruites une par une dans
+// `avis-conditions.json` : où la porte sonne (fichier:ligne), sous quelle
+// condition, et si cette condition était remplie par le geste. Le partage
+// mesuré le 15.10 : 34 causes au REGISTRE (la porte n'avait pas à sonner),
+// 5 au DREHBUCH (le geste ne porte pas le champ dont l'avis dépend), et
+// 6 seulement restent des défauts d'app.
+// LE TABLEAU EST LA MESURE, L'OUTIL NE FAIT QUE L'APPLIQUER — comme pour les
+// portes exposées de K8 : ce qui est lu une fois dans la source est écrit, cité,
+// et relisible, jamais redéduit à chaque course.
+const AVIS = new Map(JSON.parse(fs.readFileSync(
+  path.join(import.meta.dirname, 'avis-conditions.json'), 'utf8')).portes.map((p) => [p.porte, p]));
 
 export const PORTES_AVIS_AUTRES = new Set([
   'notificationsRepository.sende', 'statistikRepository.rechnungZeitraumZuruecksetzen',

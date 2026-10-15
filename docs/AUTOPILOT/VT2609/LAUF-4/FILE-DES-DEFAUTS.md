@@ -151,35 +151,37 @@ l'application est celui-ci :
 
 | | gestes |
 |---|---|
-| gestes FAIL portant **AU MOINS UN défaut d'app** | **327** |
-| gestes FAIL n'en portant **AUCUN** | **2 252** |
+| gestes FAIL portant **AU MOINS UN défaut d'app** | **293** |
+| gestes FAIL n'en portant **AUCUN** | **2 286** |
 
-**2 252 des 2 579 gestes rouges — 87 % — tomberont sans que l'application ait
+**2 286 des 2 579 gestes rouges — 89 % — tomberont sans que l'application ait
 changé d'une ligne.** Qui citera cette chute comme un progrès de l'app la citera
-à faux. Et il reste **327 gestes** qui, eux, disent quelque chose : ce sont ceux
+à faux. Et il reste **293 gestes** qui, eux, disent quelque chose : ce sont ceux
 de la §A.
 
-> **ET CES 327 ÉTAIENT 349 LE MATIN DU 15.10.** Les 22 qui en sont sortis ne
-> sont pas une correction de l'app : **c'est ma file qui avait tort**, et c'est
-> D1 qui l'a montré en vidant sa part. Un défaut qui disparaît parce que
-> l'entrée était fausse n'est pas plus un progrès qu'un FAIL qui tombe parce que
-> l'instrument a cessé de mentir. Voir §LES SIX ENTRÉES FAUSSES.
+> **ET CES 293 ÉTAIENT 349 LE MATIN DU 15.10.** Les 56 qui en sont sortis ne
+> sont pas une correction de l'app : **c'est ma file qui avait tort**. D1 l'a
+> montré sur sa part (22 gestes, §LES SIX ENTRÉES FAUSSES), et j'ai appliqué sa
+> méthode à la famille entière de l'avis (34 gestes de plus, §LA FAMILLE DE
+> L'AVIS). Un défaut qui disparaît parce que l'entrée était fausse n'est pas
+> plus un progrès qu'un FAIL qui tombe parce que l'instrument a cessé de
+> mentir — et les deux se disent, ici, avec leur chiffre.
 
 Les classes, mot pour mot comme le §2 du mandat les nomme (un geste peut en
 porter plusieurs) :
 
 | classe | ce que c'est | gestes |
 |---|---|---|
-| **C** | **bruit d'instrument** — le banc ou le registre juge à faux ; l'app est innocente | **1 219** |
+| **C** | **bruit d'instrument** — le banc ou le registre juge à faux ; l'app est innocente | **1 248** |
 | **RIEN** | **rien à corriger** — un contrôle `NICHT_SPIELBAR` : l'exécuteur dit lui-même qu'il n'a rien pu éprouver | **1 129** |
-| **DB** | **défaut du Drehbuch** — le geste attend ce qui ne peut pas arriver | **1 010** |
-| **A** | **défaut d'app** — la porte fait autre chose que ce qu'elle doit | **327** |
+| **DB** | **défaut du Drehbuch** — le geste attend ce qui ne peut pas arriver | **1 011** |
+| **A** | **défaut d'app** — la porte fait autre chose que ce qu'elle doit | **293** |
 | **CONS** | **conséquence** — la lecture ne trouve rien parce que le geste n'a pas eu lieu : se corrige avec la cause du refus, jamais seule | **288** |
 | **M** | **l'objet manque au monde** (§2 : « l'objet est mis dans le monde ou dans l'outil ») | **255** |
 
 ---
 
-## A. LA PART D'APP — **327 gestes**, 362 gestes-défauts, 74 lignes
+## A. LA PART D'APP — **293 gestes**, 327 gestes-défauts, 64 lignes
 
 **Pièce à ouvrir : `BEFUNDE-M4-PART-D-APP.jsonl`.** Chaque ligne porte `chez`,
 `defaut`, `tor`, `ort`, **`gestes` ET `defauts`** — et, quand il y a lieu, `clos`.
@@ -199,10 +201,10 @@ Règle du mandat : **banc ROUGE d'abord, puis la correction, puis le banc vert.*
 |---|---|---|---|
 | **D1 · CLOS au train 66** | **163** | 326 | `bestaetigungRepository.antwort` — **corrigé**, banc `befunde-08` vert 12/12. Écrit pour que le rouge d'octobre reste lisible ; **à n'ouvrir par personne** (`clos` le dit sur la ligne) |
 | **D-IDEM** — le patron d'idempotence | **87** | 160 | `fuhrparkRepository.kfzKostenSpeichern` 24 ; `bueroRepository.eintragen` 15 ; `koordinationRepository.berichtSpeichern` 5 ; `anschlaegeRepository.erstellen` 5 — **BLOQUÉ** sur la forme, tranché depuis (voir §LA FORME DU CORRECTIF) |
-| **D3** — Koordination, Verwaltung, Material, Fuhrpark, Unterkunft, trajets partagés, administration | **44** | 44 | `fahrgemeinschaftenRepository.empfangBestaetigen` 19 ; `verwaltungRepository.urlaubSpeichern` 4 ; `unterkunftRepository.belegen` 4 |
+| **D3** — Koordination, Verwaltung, Material, Fuhrpark, Unterkunft, trajets partagés, administration | **20** | 20 | `verwaltungRepository.urlaubSpeichern` 4 ; `unterkunftRepository.belegen` 4 ; `verwaltungRepository.dokumentAblaufMelden` 3 ; `unterkunftRepository.zahlungErfassen` 3 — **robustesse pour l'essentiel** |
 | **ANC1-3 · K7** — la pose d'ancre | **27** | 27 | `D-ANCRE-ABSENTE` : l'ancre manque au COMPOSANT, pas au repository. **Ce n'est pas chez D1**, et D1 a eu raison de me le faire corriger le 15.10 |
-| **COORD** — les 7 modules qui résistent à la règle | **20** | 20 | `chatRepository.senden` 5 ; `anschlaegeRepository.erstellen` 5 ; `baustelleCascade.verwaisteBaustellendatenBereinigen` 4 |
-| **D2** — Lohn, Finanzen, Büro, LN, i18n, Zeiterfassung | **10** | 12 | 10 portes à 1 geste (LN pour l'essentiel) ; `zeitbefundRepository.abrechnungNachtragen` est le **seul** mois-clos qui reste |
+| **COORD** — les 7 modules qui résistent à la règle | **11** | 11 | `anschlaegeRepository.erstellen` 5 ; `baustelleCascade.verwaisteBaustellendatenBereinigen` 4 ; `chatRepository.dispoSenden` 2 |
+| **D2** — Lohn, Finanzen, Büro, LN, i18n, Zeiterfassung | **8** | 10 | 8 portes à 1 geste (LN pour l'essentiel) ; `zeitbefundRepository.abrechnungNachtragen` est le **seul** mois-clos qui reste |
 | **D1** — plan, Schicht, Kraftstoff, notifications | **10** | 10 | `distanzRepository.setzenViele` 5 ; `faelleRepository.antworten` 3 (robustesse) ; `durchfuehrungRepository.setzen` 1 avis + 1 journal |
 | **(hors registre)** | **1** | 1 | `lohnsaetze.stammdatenSchreiben` — porte absente du registre du Gate Sweep : à K12 d'abord |
 
@@ -240,20 +242,42 @@ suit entre parenthèses quand il diffère. Les deux sont dans
 | **`D-RUECKWEG-INCOMPLET`** | **1** | `lnAnfrageRepository.erledigen` ne remet pas l'état d'avant (`state:lnanfragen`) | mesuré, un cas |
 | ~~**`D-MOTIF-NON-EXIGE`**~~ | **0** | ~~`bestaetigungRepository.zeileEntfernt` : sans `grund`, l'écriture passe~~ | **RAYÉ le 15.10 : PAS UN DÉFAUT.** La garde existe et elle mord (`bestaetigung/repository.js:441`) ; le contrôle ne distinguait pas EFFACER de DÉCALER. Voir §LES SIX ENTRÉES FAUSSES |
 
-**`D-AVIS-QUI-NE-PART-PAS` — 41 gestes-défauts — ET LE PLUS GRAVE DE LA FILE N'EST
-PAS LE PLUS GROS.** Le registre dit qu'un avis part, la porte accepte, **aucun
-avis ne part**. C'étaient les 45 cas que `RAPPORTS/M4-NOTIFICATION.md` ② laissait
-sans cause isolée ; ils ont maintenant leur porte et leur propriétaire. **28 des
-41 tiennent dans trois portes** : `fahrgemeinschaftenRepository.empfangBestaetigen`
-19, `chatRepository.senden` 5, `koordinationRepository.todoSpeichern` 4.
+### LA FAMILLE DE L'AVIS, INSTRUITE PORTE PAR PORTE — **45 causes, et 6 seulement sont des défauts d'app**
 
-> **QUATRE DES 45 EN SONT SORTIS LE 15.10, et la source le dit mot pour mot** :
-> la maison a **refusé** la cloche du geste de masse (« confirmer trente
-> Schichten d'un clic enverrait trente cloches que personne n'a demandées »,
-> `durchfuehrung/repository.js:433-436`) et celle de la pièce vérifiée **sans
-> correction** (`if (delta !== 0) await melde(…)`, `kraftstoff/repository.js:1574`).
-> Un avis que la maison a écarté n'est pas un avis qui manque : c'est **le
-> registre** qui le promettait. Voir §LES SIX ENTRÉES FAUSSES.
+« Le registre dit qu'un avis part, la porte accepte, **aucun avis ne part** » :
+c'était, sur le papier, le plus grave de la file. **Les 16 portes sont
+maintenant instruites une par une, dans la source** — où la porte sonne
+(`fichier:ligne`), sous quelle condition, et si cette condition était remplie
+par le geste. La table est `outils/M4/avis-conditions.json` ; l'outil ne fait
+que l'appliquer, exactement comme pour les portes exposées de K8.
+
+| | causes | pourquoi |
+|---|---|---|
+| **`D-REGISTRE-AVIS-CONDITIONNEL`** — C, **K4** | **27** | la porte ne sonne que **sous une condition de la maison**, et le geste ne la remplit pas. Trois conditions, trois sources : l'avis va **au conducteur, et seulement quand ce n'est pas lui qui confirme** (`fahrgemeinschaft/repository.js:1161`) — et **19 gestes sur 19, le confirmeur EST le conducteur**, mesuré contre le monde du jour ; « **un fil privé ne sonne pas au bureau** » (`chat/repository.js:737`, le commentaire est de la maison) ; l'avis ne part **que sur correction**, `if (delta !== 0)` (`kraftstoff/repository.js:1575`) |
+| **`D-REGISTRE-AVIS-SANS-PORTE`** — C, **K4** | **6** | le registre promet un avis sur une porte **qui ne sonne pas** : **aucun envoi** dans son corps (`unterkunftRepository.tagSetzen`, trois portes de `nichtkonformitaeten`), ou **seulement un RETRAIT** de cloche — `zurueckziehen` — **et un retrait n'est pas un envoi** (`lnDossierRepository.phaseZuruecknehmen`, `nichtkonformitaetenRepository.erklaerungZurueckziehen`) |
+| **`D-GESTE-SANS-LA-CONDITION-DE-L-AVIS`** — DB, **écrivain du jour** | **5** | la porte sonne, mais **le geste ne porte pas le champ dont l'avis dépend** : `quelle: "zugewiesen"` pour une tâche assignée (`koordination/repository.js:366` ; le défaut est `selbst`, et une tâche qu'on se pose à soi-même ne sonne personne), `maId` pour le refus d'un Leistungsnachweis (`ln/managementRepository.js:487`). **L'écran les porte toujours** |
+| **`D-REGISTRE-AVIS-REFUSE`** — C, **K4** | **1** | la maison a **refusé** cette cloche, mot pour mot : « confirmer trente Schichten d'un clic enverrait **trente cloches que personne n'a demandées** » (`durchfuehrung/repository.js:433-436`) |
+| **`D-AVIS-QUI-NE-PART-PAS`** — **A, par domaine** | **6** | **la condition était remplie, et rien n'est parti.** `durchfuehrungRepository.setzen` (D1) · `verwaltungRepository.urlaubStornieren` (D3) · `abschlussRepository.oeffnen` et `.schliessen` (D2) · `lnPostfachRepository.kwOeffnen` et `.erwartungZuruecknehmen` (D2) |
+
+**LES 6 QUI RESTENT, ET LA RÉSERVE QUE JE METS SUR QUATRE D'ENTRE ELLES.** Les
+deux portes d'`abschluss` envoient **sans condition** (`for (const an of
+["dispo:chefin", "dispo:lohn"])`, deux envois systématiques) et les deux portes
+du `ln/postfach` envoient **une fois par profil qui a la vue LN**
+(`for (const drole of profileMitAnsicht(LN_ANSICHT))`) : si aucun profil ne l'a
+dans le monde du banc, la boucle ne tourne pas. Et l'envoi d'`abschluss` vit dans
+un `try/catch` qui n'écrit qu'un `console.warn` — or le module des avis **jette
+un message dont le destinataire lui est inconnu** (« unbekannter Empfänger …
+erreicht NIEMANDEN », vu en clair sur la sortie du banc). **Si `dispo:chefin`
+n'existe pas dans le monde du banc, l'avis part et n'arrive nulle part.** Cela se
+mesure par rejeu, **je ne l'ai pas fait**, et je l'écris pour que personne ne
+prenne ces quatre-là pour acquis.
+
+> **ET CE N'EST PAS UNE BONNE NOUVELLE POUR L'INSTRUMENT.** 34 des 45 causes
+> étaient une **promesse du registre** que la source contredit, porte par porte.
+> Le registre du Gate Sweep déduit « un avis part » du MODULE ; la maison, elle,
+> met un `if`. Tant que le registre ne lit pas la condition, **cette famille se
+> remplira de nouveau au prochain relevé** — et c'est K4, pas les lots de
+> domaine, qui a du travail ici.
 
 > **ET LE « REFUS QUI A FAIT PARTIR UN AVIS » N'EN EST PAS UN.** Le cas que
 > j'avais nommé « le plus grave de la famille » au tour précédent est instruit, et
