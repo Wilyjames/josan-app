@@ -374,6 +374,23 @@ redemander.
   A MESURE LE MANQUE** (K2). Trois fois le 15.10, un lot a attendu un
   correctif DEJA POSE : la mesure avait ete prise sur une autre tete. Une
   ligne, et le destinataire repond « deja fait » en dix secondes.
+- **UN COMPTE MESURE DANS UN ARBRE DE TRAVAIL N EST PAS UN COMPTE DE LA
+  CAMPAGNE** (15.10, et c est la faute qui est allee le plus loin : jusqu a la
+  main de Wilfrid). Le « 591 lignes » qu on lui a montre pour sa re-signature
+  decrivait `Temp/josan-phases`, branche `phases-bcde` — **au socle, a l heure
+  ou il a signe, la liste faisait 590**. Le nombre a ensuite ete enregistre
+  dans `lignesSignees` comme le nombre SIGNE. Cinq formes d une seule faute ce
+  jour-la — **mesurer ici et declarer pour la-bas** — dont celle-ci est la plus
+  couteuse parce qu elle a atteint une signature. Remede : un compte qui part
+  vers Wilfrid porte la TETE du socle ou il a ete pris, ou il ne part pas.
+- **UN CHIFFRE ABSOLU DANS UNE CLAUSE ACCUSE LE PROCHAIN QUI TOUCHE LE FICHIER
+  D UN DEFAUT QUI N EST PAS LE SIEN** (D3, payee sur ses propres clauses :
+  « 21 986 lignes comme avant » devenu 22 021, « 1 658 » devenu 1 718). Le
+  remede n est pas de mettre le chiffre a jour, c est de le remplacer par
+  **l invariant qui etait deja mesure trois lignes plus haut et qui est plus
+  fort que le compte**. Sœur de la regle de la plus haute ligne citee, et des
+  fenetres fixes : **toutes disent qu une clause ne doit pas dependre d un
+  etat que le voisin a le droit de changer.**
 - **UNE SIGNATURE NE SE REPORTE PAS D UN OBJET A UN AUTRE, MEME QUAND LES
   DEUX SE RESSEMBLENT** (15.10, mesure de la coordination). La liste des
   exclusions faisait **590 lignes / 370 fonctions** au socle `b450252e0` et en
