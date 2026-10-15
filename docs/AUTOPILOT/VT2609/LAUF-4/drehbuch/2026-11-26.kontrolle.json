@@ -37814,8 +37814,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Anträge",
-     "anker": "objekt",
+     "schirm": "antr",
+     "anker": "antr",
      "ort": "Anträge (aucun bouton ne supprime : seul le hook sa.antragLoeschen, antraege/hooks.js:45 ; la corbeille se lit dans Anträge › Papierkorb)"
     }
    ],
@@ -37846,8 +37846,8 @@
    },
    "text": "Petra Sommer tente sonstigeAntraegeRepository.antragLoeschen sans motif : refus (un Antrag (Vorschuss ou Tausch) envoyé à la corbeille : geloescht, deletedAt, loeschGrund ; ses cloches du cycle sont retirées)",
    "rezept": {
-    "schirm": "Anträge",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragLoeschen : ansicht « aucune », chemin « Anträge (aucun bouton ne supprime : seul le hook sa.antragLoeschen, antraege/hooks.js:45 ; la corbeille se lit dans Anträge › Papierkorb) »"
+    "schirm": "antr",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragLoeschen : ansicht « antr », chemin « Anträge (aucun bouton ne supprime : seul le hook sa.antragLoeschen, antraege/hooks.js:45 ; la corbeille se lit dans Anträge › Papierkorb) »"
    }
   },
   {
@@ -37890,8 +37890,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Anträge",
-     "anker": "objekt",
+     "schirm": "antr",
+     "anker": "antr",
      "ort": "Anträge (aucun bouton ne supprime : seul le hook sa.antragLoeschen, antraege/hooks.js:45 ; la corbeille se lit dans Anträge › Papierkorb)"
     },
     {
@@ -38003,8 +38003,8 @@
    },
    "text": "Petra Sommer : un Antrag (Vorschuss ou Tausch) envoyé à la corbeille : geloescht, deletedAt, loeschGrund ; ses cloches du cycle sont retirées (sonstigeAntraegeRepository.antragLoeschen), passage du geste",
    "rezept": {
-    "schirm": "Anträge",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragLoeschen : ansicht « aucune », chemin « Anträge (aucun bouton ne supprime : seul le hook sa.antragLoeschen, antraege/hooks.js:45 ; la corbeille se lit dans Anträge › Papierkorb) »"
+    "schirm": "antr",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragLoeschen : ansicht « antr », chemin « Anträge (aucun bouton ne supprime : seul le hook sa.antragLoeschen, antraege/hooks.js:45 ; la corbeille se lit dans Anträge › Papierkorb) »"
    },
    "nach": [
     "2026-11-26|verwaltung|ohne-grund|sonstigeAntraegeRepository.antragLoeschen#kontrolle"
@@ -38047,8 +38047,8 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Anträge",
-     "anker": "objekt",
+     "schirm": "antr",
+     "anker": "antr",
      "ort": "Anträge (aucun bouton ne supprime : seul le hook sa.antragLoeschen, antraege/hooks.js:45 ; la corbeille se lit dans Anträge › Papierkorb)"
     }
    ],
@@ -38081,8 +38081,8 @@
    },
    "text": "Jonas Reuter (sans le droit) tente sonstigeAntraegeRepository.antragLoeschen : refus, l'action est absente de son écran",
    "rezept": {
-    "schirm": "Anträge",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragLoeschen : ansicht « aucune », chemin « Anträge (aucun bouton ne supprime : seul le hook sa.antragLoeschen, antraege/hooks.js:45 ; la corbeille se lit dans Anträge › Papierkorb) »"
+    "schirm": "antr",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragLoeschen : ansicht « antr », chemin « Anträge (aucun bouton ne supprime : seul le hook sa.antragLoeschen, antraege/hooks.js:45 ; la corbeille se lit dans Anträge › Papierkorb) »"
    },
    "nach": [
     "2026-11-26|verwaltung|passage|sonstigeAntraegeRepository.antragLoeschen#kontrolle"
@@ -38132,14 +38132,14 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Anträge",
-     "anker": "objekt",
+     "schirm": "antr",
+     "anker": "antr",
      "ort": "Anträge (aucun bouton ne supprime : seul le hook sa.antragLoeschen, antraege/hooks.js:45 ; la corbeille se lit dans Anträge › Papierkorb)"
     },
     {
      "profil": "gf",
-     "schirm": "Anträge",
-     "anker": "objekt",
+     "schirm": "antr",
+     "anker": "antr",
      "ort": "Anträge (aucun bouton ne supprime : seul le hook sa.antragLoeschen, antraege/hooks.js:45 ; la corbeille se lit dans Anträge › Papierkorb)"
     }
    ],
@@ -38175,8 +38175,8 @@
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit sonstigeAntraegeRepository.antragLoeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
-    "schirm": "Anträge",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragLoeschen : ansicht « aucune », chemin « Anträge (aucun bouton ne supprime : seul le hook sa.antragLoeschen, antraege/hooks.js:45 ; la corbeille se lit dans Anträge › Papierkorb) »"
+    "schirm": "antr",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragLoeschen : ansicht « antr », chemin « Anträge (aucun bouton ne supprime : seul le hook sa.antragLoeschen, antraege/hooks.js:45 ; la corbeille se lit dans Anträge › Papierkorb) »"
    },
    "nach": [
     "2026-11-26|verwaltung|passage|sonstigeAntraegeRepository.antragLoeschen#kontrolle"

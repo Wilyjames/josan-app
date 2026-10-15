@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-15T05:28:17.680Z",
+ "erzeugtAm": "2026-10-15T05:41:14.722Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -31686,6 +31686,15 @@
      ]
     },
     {
+     "id": "2026-11-30|qm|falscher-akteur|unterkunftZahlungRepository.planen#kontrolle",
+     "tor": "unterkunftZahlungRepository.planen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:unterkunftZahlungRepository.planen>kv:state:eventlog",
+      "lien:unterkunftZahlungRepository.planen>kv:state:unterkunft_zahlungen"
+     ]
+    },
+    {
      "id": "2026-11-30|qm|falscher-akteur|verlaufRepository.richtigstellen#kontrolle",
      "tor": "verlaufRepository.richtigstellen",
      "akteur": "qm",
@@ -31803,15 +31812,6 @@
      "deckt": [
       "lien:unterkunftVertragRepository.aendern>kv:state:eventlog",
       "lien:unterkunftVertragRepository.aendern>kv:state:unterkunft_vertraege"
-     ]
-    },
-    {
-     "id": "2026-11-30|statistiker|falscher-akteur|unterkunftZahlungRepository.planen#kontrolle",
-     "tor": "unterkunftZahlungRepository.planen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:unterkunftZahlungRepository.planen>kv:state:eventlog",
-      "lien:unterkunftZahlungRepository.planen>kv:state:unterkunft_zahlungen"
      ]
     },
     {
@@ -69157,12 +69157,12 @@
    "2026-11-29|statistiker|falscher-akteur|lnAnfrageRepository.anfordern#kontrolle"
   ],
   "lnb-ln-hochladen": [
-   "2026-11-29|gf|veraltet|lnManagementRepository.lnHochladen#kontrolle",
-   "2026-11-29|gf|veraltet|lnManagementRepository.lnHochladen#kontrolle",
+   "2026-11-29|gf|veraltet|lnAnfrageRepository.erledigen#kontrolle",
+   "2026-11-29|gf|veraltet|lnAnfrageRepository.erledigen#kontrolle",
+   "2026-11-29|lnb|ohne-g0|lnAnfrageRepository.erledigen#kontrolle",
+   "2026-11-29|lnb|passage|lnAnfrageRepository.erledigen#kontrolle",
    "2026-11-29|lnb|passage|lnManagementRepository.lnHochladen#kontrolle",
-   "2026-11-29|qm|falscher-akteur|lnManagementRepository.lnHochladen#kontrolle",
-   "2026-11-30|lnb|funktion|lnb-datei-loeschen#v3",
-   "2026-12-04|lnb|recht-entzogen|lnManagementRepository.lnHochladen#kontrolle"
+   "2026-11-29|statistiker|falscher-akteur|lnAnfrageRepository.erledigen#kontrolle"
   ],
   "lnb-neu-zuordnen": [
    "2026-11-28|gf|veraltet|lnManagementRepository.neuZuordnen#kontrolle",

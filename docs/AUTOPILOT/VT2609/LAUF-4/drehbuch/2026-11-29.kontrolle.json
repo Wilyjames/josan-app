@@ -13155,8 +13155,8 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise",
-     "anker": "objekt",
+     "schirm": "ln",
+     "anker": "lnb-ln-hochladen",
      "ort": "Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt)"
     }
    ],
@@ -13186,8 +13186,11 @@
    },
    "text": "MISSING REASON (G0) de lnAnfrageRepository.erledigen : G0 : grund n'est pas un motif libre mais le code de clôture, avec la valeur par défaut eingereicht ; sans grund la réclamation se referme et on relit erledigtGrund eingereicht",
    "rezept": {
-    "schirm": "Leistungsnachweise",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.erledigen : ansicht « aucune », chemin « Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt) »"
+    "schirm": "ln",
+    "ankerVorschlag": [
+     "lnb-ln-hochladen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.erledigen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt) » ; ancre non trouvée dans le code : « lnb-ln-hochladen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen"
@@ -13229,8 +13232,8 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise",
-     "anker": "objekt",
+     "schirm": "ln",
+     "anker": "lnb-ln-hochladen",
      "ort": "Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt)"
     },
     {
@@ -13317,8 +13320,11 @@
    },
    "text": "Carla Ihde : la réclamation ouverte d'une box (status offen devient erledigt, avec erledigtAm et erledigtGrund) (lnAnfrageRepository.erledigen), passage du geste",
    "rezept": {
-    "schirm": "Leistungsnachweise",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.erledigen : ansicht « aucune », chemin « Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt) »"
+    "schirm": "ln",
+    "ankerVorschlag": [
+     "lnb-ln-hochladen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.erledigen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt) » ; ancre non trouvée dans le code : « lnb-ln-hochladen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen"
@@ -13359,8 +13365,8 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Leistungsnachweise",
-     "anker": "objekt",
+     "schirm": "ln",
+     "anker": "lnb-ln-hochladen",
      "ort": "Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt)"
     }
    ],
@@ -13393,8 +13399,11 @@
    },
    "text": "Jonas Reuter (sans le droit) tente lnAnfrageRepository.erledigen : refus, l'action est absente de son écran",
    "rezept": {
-    "schirm": "Leistungsnachweise",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.erledigen : ansicht « aucune », chemin « Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt) »"
+    "schirm": "ln",
+    "ankerVorschlag": [
+     "lnb-ln-hochladen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.erledigen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt) » ; ancre non trouvée dans le code : « lnb-ln-hochladen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen"
@@ -13447,14 +13456,14 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise",
-     "anker": "objekt",
+     "schirm": "ln",
+     "anker": "lnb-ln-hochladen",
      "ort": "Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt)"
     },
     {
      "profil": "gf",
-     "schirm": "Leistungsnachweise",
-     "anker": "objekt",
+     "schirm": "ln",
+     "anker": "lnb-ln-hochladen",
      "ort": "Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt)"
     }
    ],
@@ -13490,8 +13499,11 @@
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit lnAnfrageRepository.erledigen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
-    "schirm": "Leistungsnachweise",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.erledigen : ansicht « aucune », chemin « Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt) »"
+    "schirm": "ln",
+    "ankerVorschlag": [
+     "lnb-ln-hochladen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.erledigen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt) » ; ancre non trouvée dans le code : « lnb-ln-hochladen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen"
@@ -23588,8 +23600,8 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise",
-     "anker": "objekt",
+     "schirm": "ln",
+     "anker": "lnb-ln-hochladen",
      "ort": "Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt)"
     }
    ],
@@ -23622,8 +23634,11 @@
    },
    "text": "Carla Ihde, droit retiré dans la même session, tente lnAnfrageRepository.erledigen : refus",
    "rezept": {
-    "schirm": "Leistungsnachweise",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.erledigen : ansicht « aucune », chemin « Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt) »"
+    "schirm": "ln",
+    "ankerVorschlag": [
+     "lnb-ln-hochladen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.erledigen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt) » ; ancre non trouvée dans le code : « lnb-ln-hochladen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen"
@@ -38138,8 +38153,8 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise",
-     "anker": "objekt",
+     "schirm": "ln",
+     "anker": "lnb-ln-hochladen",
      "ort": "Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt)"
     }
    ],
@@ -38170,8 +38185,11 @@
    },
    "text": "RÜCKWEG (R2) de lnAnfrageRepository.erledigen : R2 : erledigen est lui-même le retour de anfordern ; aucune porte ne rouvre une réclamation close, mais anfordern rejouée sur la même box crée une entrée offen neuve (l'ancienne reste erledigt) ; on relit les deux entrées",
    "rezept": {
-    "schirm": "Leistungsnachweise",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.erledigen : ansicht « aucune », chemin « Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt) »"
+    "schirm": "ln",
+    "ankerVorschlag": [
+     "lnb-ln-hochladen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.erledigen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt) » ; ancre non trouvée dans le code : « lnb-ln-hochladen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen"

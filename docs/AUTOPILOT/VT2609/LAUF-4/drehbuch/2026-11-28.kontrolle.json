@@ -696,8 +696,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan",
-     "anker": "objekt",
+     "schirm": "plan",
+     "anker": "kasten.baustelle-loeschen",
      "ort": "Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer)"
     }
    ],
@@ -727,8 +727,11 @@
    },
    "text": "MISSING REASON (G0) de dateienRepository.baustelleArchivieren : G0 : sans motif (grund vide) l'archivage passe ; la pièce porte entfallenGrund vide et la cascade n'a aucun champ de motif à l'écran",
    "rezept": {
-    "schirm": "Wochenplan",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.baustelleArchivieren : ansicht « aucune », chemin « Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer) »"
+    "schirm": "plan",
+    "anker": [
+     "kasten.baustelle-loeschen"
+    ],
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:9891 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.baustelleArchivieren : ansicht « plan », chemin « Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-plan-baustelle-supprimer"
@@ -785,8 +788,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan",
-     "anker": "objekt",
+     "schirm": "plan",
+     "anker": "kasten.baustelle-loeschen",
      "ort": "Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer)"
     },
     {
@@ -886,8 +889,11 @@
    },
    "text": "Marek Wolf : les pièces d'une Baustelle supprimée : une entrée dans state:dateien_archiv (pièce entière, origine, motif) et le statut archiviert dans state:dateien_status (dateienRepository.baustelleArchivieren), passage du geste",
    "rezept": {
-    "schirm": "Wochenplan",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.baustelleArchivieren : ansicht « aucune », chemin « Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer) »"
+    "schirm": "plan",
+    "anker": [
+     "kasten.baustelle-loeschen"
+    ],
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:9891 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.baustelleArchivieren : ansicht « plan », chemin « Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-plan-baustelle-supprimer"
@@ -939,8 +945,8 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Wochenplan",
-     "anker": "objekt",
+     "schirm": "plan",
+     "anker": "kasten.baustelle-loeschen",
      "ort": "Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer)"
     }
    ],
@@ -957,7 +963,7 @@
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "dateien"
     }
    ],
@@ -971,10 +977,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente dateienRepository.baustelleArchivieren : refus, l'action est absente de son écran",
+   "text": "Jonas Reuter (sans le droit) tente dateienRepository.baustelleArchivieren : refus, l'action est visible et refusée",
    "rezept": {
-    "schirm": "Wochenplan",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.baustelleArchivieren : ansicht « aucune », chemin « Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer) »"
+    "schirm": "plan",
+    "anker": [
+     "kasten.baustelle-loeschen"
+    ],
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:9891 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.baustelleArchivieren : ansicht « plan », chemin « Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-plan-baustelle-supprimer"
@@ -1045,14 +1054,14 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan",
-     "anker": "objekt",
+     "schirm": "plan",
+     "anker": "kasten.baustelle-loeschen",
      "ort": "Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer)"
     },
     {
      "profil": "gf",
-     "schirm": "Wochenplan",
-     "anker": "objekt",
+     "schirm": "plan",
+     "anker": "kasten.baustelle-loeschen",
      "ort": "Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer)"
     }
    ],
@@ -1088,8 +1097,11 @@
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit dateienRepository.baustelleArchivieren depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
-    "schirm": "Wochenplan",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.baustelleArchivieren : ansicht « aucune », chemin « Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer) »"
+    "schirm": "plan",
+    "anker": [
+     "kasten.baustelle-loeschen"
+    ],
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:9891 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.baustelleArchivieren : ansicht « plan », chemin « Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-plan-baustelle-supprimer"

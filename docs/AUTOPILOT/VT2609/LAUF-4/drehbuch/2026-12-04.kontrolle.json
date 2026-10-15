@@ -2669,8 +2669,8 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Wochenplan",
-     "anker": "objekt",
+     "schirm": "plan",
+     "anker": "kasten.baustelle-loeschen",
      "ort": "Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer)"
     }
    ],
@@ -2703,8 +2703,11 @@
    },
    "text": "Carla Ihde, droit retiré dans la même session, tente dateienRepository.baustelleArchivieren : refus",
    "rezept": {
-    "schirm": "Wochenplan",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.baustelleArchivieren : ansicht « aucune », chemin « Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer) »"
+    "schirm": "plan",
+    "anker": [
+     "kasten.baustelle-loeschen"
+    ],
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:9891 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.baustelleArchivieren : ansicht « plan », chemin « Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-plan-baustelle-supprimer"
@@ -10509,8 +10512,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan",
-     "anker": "objekt",
+     "schirm": "plan",
+     "anker": "kasten.baustelle-loeschen",
      "ort": "Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer)"
     }
    ],
@@ -10540,8 +10543,11 @@
    },
    "text": "CLOSED MONTH (M2) de dateienRepository.baustelleArchivieren : M2 : la porte n'écrit que la date d'archivage ; le 04.12, novembre étant clos depuis le 03.12, archiver les pièces d'un chantier supprimé passe encore, et le Datencenter relit les pièces « archiviert »",
    "rezept": {
-    "schirm": "Wochenplan",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.baustelleArchivieren : ansicht « aucune », chemin « Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer) »"
+    "schirm": "plan",
+    "anker": [
+     "kasten.baustelle-loeschen"
+    ],
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:9891 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.baustelleArchivieren : ansicht « plan », chemin « Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-plan-baustelle-supprimer"
@@ -17619,8 +17625,8 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise",
-     "anker": "objekt",
+     "schirm": "ln",
+     "anker": "lnb-ln-hochladen",
      "ort": "Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt)"
     }
    ],
@@ -17650,8 +17656,11 @@
    },
    "text": "CLOSED MONTH (M2) de lnAnfrageRepository.erledigen : M2 : le 04.12, après la clôture de novembre du 03.12, la réclamation d'une box de la semaine du 30.11 se referme encore (la porte n'écrit que erledigtAm et un code de clôture) ; on relit status erledigt",
    "rezept": {
-    "schirm": "Leistungsnachweise",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.erledigen : ansicht « aucune », chemin « Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt) »"
+    "schirm": "ln",
+    "ankerVorschlag": [
+     "lnb-ln-hochladen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.erledigen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt) » ; ancre non trouvée dans le code : « lnb-ln-hochladen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen"
@@ -25358,8 +25367,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Anträge",
-     "anker": "objekt",
+     "schirm": "antr",
+     "anker": "antr",
      "ort": "Anträge (aucun bouton ne supprime : seul le hook sa.antragLoeschen, antraege/hooks.js:45 ; la corbeille se lit dans Anträge › Papierkorb)"
     }
    ],
@@ -25389,8 +25398,8 @@
    },
    "text": "CLOSED MONTH (M2) de sonstigeAntraegeRepository.antragLoeschen : M2 : le 04.12, après la clôture de novembre, un Antrag déposé en novembre (le Vorschuss de M12, 150 €) passe encore à la corbeille ; la porte n'écrit ni date, ni mois, ni montant de paie",
    "rezept": {
-    "schirm": "Anträge",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragLoeschen : ansicht « aucune », chemin « Anträge (aucun bouton ne supprime : seul le hook sa.antragLoeschen, antraege/hooks.js:45 ; la corbeille se lit dans Anträge › Papierkorb) »"
+    "schirm": "antr",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.antragLoeschen : ansicht « antr », chemin « Anträge (aucun bouton ne supprime : seul le hook sa.antragLoeschen, antraege/hooks.js:45 ; la corbeille se lit dans Anträge › Papierkorb) »"
    }
   },
   {

@@ -10002,8 +10002,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft",
-     "anker": "objekt",
+     "schirm": "unterkunft",
+     "anker": "unterkunft",
      "ort": "Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen (porte interne de planErzeugen)"
     }
    ],
@@ -10034,8 +10034,8 @@
    },
    "text": "Rita Falk écrit unterkunftZahlungRepository.planen daté de novembre après la clôture : refus",
    "rezept": {
-    "schirm": "Unterkunft",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.planen : ansicht « aucune », chemin « Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen (porte interne de planErzeugen) »"
+    "schirm": "unterkunft",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.planen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen (porte interne de planErzeugen) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-uk-vertraege"

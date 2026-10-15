@@ -850,8 +850,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan",
-     "anker": "objekt",
+     "schirm": "plan",
+     "anker": "kasten.baustelle-loeschen",
      "ort": "Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer)"
     },
     {
@@ -881,8 +881,11 @@
    },
    "text": "Marek Wolf : les pièces d'une Baustelle supprimée : une entrée dans state:dateien_archiv (pièce entière, origine, motif) et le statut archiviert dans state:dateien_status (dateienRepository.baustelleArchivieren), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-28, monde jetable)",
    "rezept": {
-    "schirm": "Wochenplan",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.baustelleArchivieren : ansicht « aucune », chemin « Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer) »"
+    "schirm": "plan",
+    "anker": [
+     "kasten.baustelle-loeschen"
+    ],
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:9891 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.baustelleArchivieren : ansicht « plan », chemin « Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-plan-baustelle-supprimer"
