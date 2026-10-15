@@ -1092,7 +1092,7 @@ vaut plus que la conclusion.**
 | maisons dans le monde du jour | **4** |
 | occupations **nées** du geste | **0** |
 | le **seul pas** fait | `{ aktion: "umgezogen", haus: "VT2609-U01 Mannheim", vorher: "2026-11-26→2026-12-09", nachher: "2026-11-26→2026-11-26" }` |
-| avis partis | **0** · journal du module : **336 `ohne Empfänger`**, **0** destinataire inconnu |
+| avis partis | **0** · **0** destinataire inconnu — et le journal du module portait **336 `ohne Empfänger`** qui **NE SONT PAS DE CE GESTE** : voir §LE CRI QUI COMPTAIT LES REMISES |
 
 **ET C'EST CE SEUL PAS QUI TRANCHE.** `umgezogen` ne peut venir **que** de la
 branche des AUTRES maisons, `if (u.id !== unterkunftId)` (`:443`). Il a été pris
@@ -1689,7 +1689,7 @@ passage** :
 
 ---
 
-## LES 59 GABARITS — **trois mécanismes, pas un, et deux de mes chiffres corrigés contre moi**
+## LES 62 GABARITS — **trois mécanismes, pas un, et quatre de mes chiffres corrigés contre moi**
 
 `outils/M4/gabarits-non-substitues.mjs`, **EXIT=0**, sortie
 `GABARITS-NON-SUBSTITUES-M4.json`. Lecteur prouvé : **605 cellules, 605 gabarits
@@ -1699,21 +1699,25 @@ n'entre dans aucun mécanisme.
 ### ① DEUX DE MES PROPRES CHIFFRES ÉTAIENT FAUX, ET LES DEUX DANS LE SENS QUI M'ARRANGEAIT
 
 1. **J'ai annoncé « 47 gabarits » pour les 605 cellules.** 47 était le compte du
-   sous-ensemble de **474**. **Sur les 605 il y en a 59.** Mon nombre minimisait
-   le travail à faire ; **je le corrige à la hausse.**
+   sous-ensemble de **474**. **Sur les 605 il y en a 62.** Mon nombre minimisait
+   le travail à faire ; **je le corrige à la hausse.** (Et la prose de mon propre
+   outil disait **62** quand ses trois lignes en totalisaient **59** : **mon
+   fichier se contredisait de 3 et je l'ai publié ainsi.** Cause au ④.)
 2. **J'ai écrit que le générateur « SAIT quel geste antérieur a créé l'objet et
    écrit sa description au lieu de son identifiant »**, et j'en ai conclu, à la
-   coordination : *« s'il le nomme, il peut le résoudre. »* **Mesuré : seuls 11
-   des 59 gabarits nomment une porte source.** Ma conclusion ne valait que pour
-   **un cinquième** des cas et **je l'avais donnée pour tous.**
+   coordination : *« s'il le nomme, il peut le résoudre. »* **Mesuré : 18 des 62
+   gabarits nomment une porte source** — j'avais d'abord publié **11**, sur un
+   texte coupé (④). Ma conclusion ne valait donc ni pour tous, ni pour le
+   cinquième que j'avais annoncé ensuite : **elle vaut pour 225 cellules sur
+   605.**
 
 ### ② ET IL FAUT TROIS MÉCANISMES, QUI NE SE POSENT PAS AU MÊME ENDROIT
 
 | mécanisme | gabarits | cellules | portes | ce qu'il faut |
 |---|---|---|---|---|
-| **CHAÎNE** — le gabarit **nomme** la porte créatrice (« *posé par `befundAnlegen`* ») | **11** | **166** | 27 | le générateur relit la chaîne du jour et prend l'identifiant que cette porte a rendu. **Il connaît déjà son nom : il l'écrit** |
-| **MONDE** — le gabarit **décrit un objet du monde** par ses attributs (« *id du projet VT2609-B03 Karlsruhe* ») | **35** | **237** | 43 | une **requête au monde** sur les attributs décrits, **et non la chaîne** : ce n'est pas le même code |
-| **SANS-SOURCE** — le gabarit ne porte **que le nom du champ** (`{belegId}`) | **13** | **202** | 24 | **rien à résoudre mécaniquement** |
+| **CHAÎNE** — le gabarit **nomme** la porte créatrice (« *posé par `befundAnlegen`* ») | **18** | **225** | 37 | le générateur relit la chaîne du jour et prend l'identifiant que cette porte a rendu. **Il connaît déjà son nom : il l'écrit** |
+| **MONDE** — le gabarit **décrit un objet du monde** par ses attributs (« *id du projet VT2609-B03 Karlsruhe* ») | **32** | **178** | 35 | une **requête au monde** sur les attributs décrits, **et non la chaîne** : ce n'est pas le même code |
+| **SANS-SOURCE** — le gabarit ne porte **que le nom du champ** (`{belegId}`) | **12** | **202** | 24 | **rien à résoudre mécaniquement** |
 
 > **ET C'EST LE TROISIÈME QUI COMPTE : 202 CELLULES — UN TIERS — NE SE RÉSOLVENT
 > PAR AUCUN MÉCANISME, PARCE QUE PERSONNE N'A DIT D'OÙ L'IDENTIFIANT VIENT.**
@@ -1728,6 +1732,48 @@ des gabarits » n'est **pas une tâche**, c'en est **trois**, dont une qui n'est
 pas du code. **Un lot qui prendrait les 605 d'un bloc buterait sur 202 cellules
 au tiers du chemin**, sans savoir qu'elles ne sont pas de même nature que les
 403 autres.
+
+### ④ LA CAUSE DES TROIS PREMIERS FAUX : **J'AI CLASSÉ SUR UN TEXTE COUPÉ À 150 CARACTÈRES**
+
+Le champ `banc.beweis.grund` du registre est **tronqué à 150 caractères**. Mesuré :
+
+```
+cellules ENTREE-QUI-DECRIT          = 605
+dont le `grund` porte un «  … »     = 200          (un tiers)
+longueur de ces `grund`             = 150 → 200    (toutes, à la lettre)
+valeur ENTIÈRE retrouvée au Drehbuch = 200          · introuvable = 0
+```
+
+**Je classais ces 200 sur la mutilation**, et les trois conséquences vont toutes
+dans le même sens — **contre mon chiffre** :
+
+| | sur le `grund` coupé (publié) | sur la valeur entière |
+|---|---|---|
+| CHAÎNE | 11 gabarits · **166** cellules | 18 · **225** |
+| MONDE | 35 · **237** | 32 · **178** |
+| SANS-SOURCE | **13** · 202 | **12** · 202 |
+| gabarits distincts | **59** | **62** |
+
+1. **`« posée par kanalRepository.senden »` perdait son `par …` dans la coupe**, donc
+   le gabarit tombait en MONDE au lieu de CHAÎNE : **59 cellules basculent, et
+   AUCUNE dans l'autre sens.**
+2. **La coupe FUSIONNAIT des gabarits distincts** qui partagent leurs 150
+   premiers caractères : d'où **59** au lieu de **62** — et d'où la contradiction
+   entre la prose de mon outil et ses propres lignes.
+3. **Un de mes 13 `SANS-SOURCE` n'était qu'une valeur plus longue coupée en son
+   milieu.** Ils sont **12** — et c'est la famille sur laquelle j'ai posé une
+   question ouverte à la coordination : **je lui ai donné un chiffre faux.**
+
+**Le remède est de lire la valeur où elle est entière** : le Drehbuch
+(`geste.eingabe[champ]`), le rapport ne servant plus qu'à désigner le champ.
+Posé dans l'outil, **62 gabarits · 605 cellules · EXIT=0**.
+
+> **LE REGISTRE EST UN RAPPORT, PAS LA SOURCE** — et un rapport qui coupe ne
+> prévient pas qu'il coupe. Je l'avais pris pour la source **parce qu'il était
+> commode**, et c'est exactement la faute que je reproche aux autres
+> instruments depuis deux jours : `datei:zeile` nommait la façade, et chacun a
+> cru lire le corps. **Ici le champ nommait un extrait, et j'ai cru lire la
+> valeur.**
 
 ### ③ CE QUI SE FERME LE PLUS VITE, et je corrige encore ma recommandation
 
@@ -2027,3 +2073,58 @@ attrape. Avec la fenêtre nominale : **672 noms · 672 corps ouverts · max acce
 > disait 8 parce que les 672 passaient ; il aurait dit 3 avec la même sérénité si
 > l'une avait manqué. **Un instrument doit pouvoir s'accuser lui-même avant
 > d'accuser sa source.**
+
+## LE CRI QUI COMPTAIT LES REMISES — **mes 336 `ohne Empfänger` ne sont pas de l'app, et ma ligne les mettait dans la colonne du geste**
+
+Dans la mesure de `unterkunftRepository.tagSetzen` j'avais inscrit, **dans la
+ligne qui mesure l'effet du geste** : *« journal du module : 336 `ohne
+Empfänger` »*. D1 a montré de son côté que ces cris ne viennent **pas** du code
+de l'app. **Je ne l'ai pas crue sur parole : j'ai mesuré le mécanisme**, qui est
+à moi, avec `src/__tests__/lauf4/m4-le-cri-compte-les-remises.test.js` — **VERT**.
+
+```
+entrées dans la boîte du 26.11 = 231
+entrées SANS `an`              = 3
+cris pour UNE SEULE remise     = 3        (jet = null : la remise a bien eu lieu)
+336 / 3                        = 112 remises
+```
+
+**`sendeAlle` appelle `pruefeEmpfaenger` sur CHAQUE entrée du lot**
+(`src/modules/notifications/repository.js:1511`), et `banc/sandkasten.mjs:78`
+**repose la boîte ENTIÈRE à chaque geste** (`sendeAlle(kopie(z.meldungen))`).
+Donc le nombre de cris vaut **(entrées sans `an`) × (nombre de remises)** : il
+mesure **le nombre de gestes joués**, jamais l'effet du geste sous mesure. Mes
+336 comptaient **112 remises**.
+
+**Vérifié sur mon arbre, et non recopié :**
+`grep -c notificationsRepository scripts/v10/lauf4/banc/aufrufer.mjs` → **0** :
+il n'existe **aucun adaptateur** pour `notificationsRepository`, donc l'enveloppe
+d'appel fusionnée arrive comme **premier argument positionnel** de `sende(n)` —
+et l'avis véritable se retrouve **imbriqué sous `n`**. Les trois entrées fautives
+de la boîte le montrent à la clef :
+
+```
+akteur,created_at,drole,id,n,prioritaet,rolle,schreibRechte
+_zweitesOnglet,akteur,created_at,drole,id,n,prioritaet,rolle,schreibRechte
+akteur,created_at,drole,id,mitarbeiter,now,prioritaet,rolle,schreibRechte
+```
+
+**La troisième n'a même pas de `n`** : elle porte
+`mitarbeiter: "{les quinze Mitarbeiter des Stammdaten, m01 à m15}"` — **une
+PROSE là où une valeur allait**, présente dans **3 fichiers du Drehbuch**
+(`2026-11-26`, `2026-11-30`, `2026-12-04`, tous `.kontrolle.json`).
+
+**LE TRI, par mes trois sorties :**
+
+| ce qui est en cause | sortie | chez qui |
+|---|---|---|
+| l'adaptateur `notificationsRepository` absent de `banc/aufrufer.mjs`, et la boîte reposée à chaque geste par `banc/sandkasten.mjs:78` | **bruit d'instrument** | **K2** (fichiers du banc — je n'y touche pas) |
+| `mitarbeiter: "{les quinze Mitarbeiter…}"`, une prose à la place d'une valeur | **défaut de Drehbuch** | l'écrivain du jour / K4 selon la nature du geste |
+| le code de l'app | **aucun défaut** | — |
+
+> **UN NOMBRE N'APPARTIENT PAS À LA LIGNE OÙ ON L'ÉCRIT.** Mes 336 étaient
+> justes et placés dans une colonne qui prétendait mesurer un geste. Personne
+> n'avait besoin de les contester : **il suffisait de les lire là où je les
+> avais mis pour conclure faux.** La leçon est la même que celle du nom de la
+> façade et du `grund` coupé — **ce qui trompe n'est pas la mesure, c'est le
+> cadre où elle est posée.**

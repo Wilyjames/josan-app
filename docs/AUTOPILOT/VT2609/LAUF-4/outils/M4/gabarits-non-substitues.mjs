@@ -33,13 +33,44 @@
 //  Lecture seule. Sort à 1 si un gabarit n'entre dans aucun mécanisme : l'outil
 //  refuse de deviner, comme les autres.
 // ============================================================
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { RACINE } from "../../../../../../scripts/v10/lauf4/geste-schema.mjs";
 
 const EXPOSEES = new Set(JSON.parse(readFileSync(
   join(import.meta.dirname, "portes-exposees-K8.json"), "utf8")).portes);
 const g = JSON.parse(readFileSync(join(RACINE, "src/diagnose/gate-sweep.json"), "utf8"));
+
+// ── LA VALEUR SE LIT À SA SOURCE, PAS DANS LE RAPPORT QUI LA CITE.
+//  LE FAUX QUE CECI RÉPARE, ET QUI ÉTAIT PUBLIÉ : le `grund` du registre est
+//  COUPÉ À 150 CARACTÈRES. Sur les 605 cellules, **200** portent un `…`, et je
+//  classais ces 200 sur le texte mutilé. Conséquences mesurées, toutes dans le
+//  même sens — contre mon chiffre :
+//    · un gabarit qui disait « posée par kanalRepository.senden » perdait son
+//      « par … » dans la coupe, donc il tombait en MONDE au lieu de CHAÎNE :
+//      **59 cellules** basculent, et AUCUNE dans l'autre sens ;
+//    · la coupe FUSIONNAIT des gabarits distincts qui partagent leurs 150
+//      premiers caractères : 59 gabarits comptés, **62** en réalité ;
+//    · et l'un de mes 13 « SANS-SOURCE » n'était qu'une valeur plus longue
+//      coupée en son milieu : ils sont **12**.
+//  Le Drehbuch, lui, porte la valeur ENTIÈRE (`geste.eingabe[champ]`). On la
+//  lit là, et le rapport ne sert plus qu'à désigner le champ.
+//  CE QUE CELA DIT DE MA MÉTHODE : le registre est un RAPPORT. Je l'avais pris
+//  pour la source parce qu'il est commode et qu'il ne prévient pas qu'il coupe.
+const GESTE_DU_DREHBUCH = new Map();
+{
+  const dir = join(RACINE, "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch");
+  for (const f of readdirSync(dir).filter((x) => x.endsWith(".json"))) {
+    const j = JSON.parse(readFileSync(join(dir, f), "utf8"));
+    for (const x of j.gesten || []) if (x && x.id) GESTE_DU_DREHBUCH.set(x.id, x);
+  }
+}
+/** La valeur entière du champ, lue au Drehbuch ; `null` si elle n'y est pas. */
+function valeurEntiere(idGeste, champ) {
+  const ge = GESTE_DU_DREHBUCH.get(idGeste);
+  const v = ge && ge.eingabe ? ge.eingabe[champ] : undefined;
+  return typeof v === "string" ? v : null;
+}
 
 /** La porte source, quand le gabarit la nomme. */
 const SOURCE = /\b(?:rendue? par|posée? par|tenue? par|par)\s+([a-zA-Z]+[a-zA-Z.]*)/;
@@ -55,9 +86,14 @@ for (const t of g.tore || []) {
     const gr = String(w.grund || "").replace(/\s+/g, " ").trim();
     if (!gr.includes("décrit sa donnée au lieu de la porter")) continue;
     const m = /ne la rend pas ?: (\S+) = (.+)$/.exec(gr);
+    const champ = m ? m[1] : null;
+    const cite = m ? m[2] : null;          // ce que le RAPPORT montre, parfois coupé
+    const entier = champ ? valeurEntiere(w.geste, champ) : null;
     cel.push({ porte: t.porte, modul: t.modul || null, kontrolle: nom, geste: w.geste,
-      expose: EXPOSEES.has(t.porte),
-      champ: m ? m[1] : null, gabarit: m ? m[2] : null });
+      expose: EXPOSEES.has(t.porte), champ,
+      gabarit: entier || cite,             // LA SOURCE D'ABORD
+      citeCoupe: cite, luAuDrehbuch: !!entier,
+      leRapportCoupait: !!(cite && cite.includes("\u2026")) });
   }
 }
 
