@@ -87,6 +87,19 @@ const _anschlaegeRepositoryRoh = {
     const items = alle.slice(-MAX);
     const neu = { ...store, items };
     await sSet(ANSCHLAEGE_KEY, neu);
+    // 15.10.2026 (LAUF 4, D-JOURNAL-MUET, part d'app) — LA CRÉATION ÉTAIT LE
+    // SEUL CHEMIN MUET DU MODULE : l'éviction, la correction, la suppression
+    // parlaient au journal, la naissance d'un Aushang non. Un écran qui
+    // réclame une Lesebestätigung à toute la maison doit pouvoir dire QUI l'a
+    // publié et QUAND sans rouvrir le magasin (doctrine n°158 : pas
+    // d'écriture muette). Même famille d'acte que anschlag_geaendert.
+    await logEreignis({
+      domaene: "anschlaege", aktion: "anschlag_erstellt", akteur: von || null,
+      rolle: vonRolle || null, ref: a.id,
+      nachher: a.titel || null,
+      details: { zielgruppe: a.zielgruppe || null, gueltigBis: a.gueltigBis || null,
+        mitDatei: !!dateiId },
+    });
     // R16 A10 (02.09.2026, agents) — « LA RÉTENTION ÉVINÇAIT UNE ANNONCE ET
     // ABANDONNAIT SES QUITTANCES ». `.slice(-MAX)` coupait la tête de la liste
     // sans toucher aux lectures et sans un mot : les signatures « gelesen und

@@ -1072,6 +1072,7 @@ export const AKTION_LABEL = {
   //  plus (elle rougit aussi bien sur le mort non déclaré que sur
   //  l'historique ressuscité).
   // ----------------------------------------------------------
+  anschlag_erstellt: "Aushang veröffentlicht",
   anschlag_geaendert: "Aushang geändert",
   // 05.09 — S35 (régime documentaire) et S68 (demande au porteur) : les deux
   // codes sont nés dans la nuit des 100 scénarios, K-1676 ② les a réclamés.
