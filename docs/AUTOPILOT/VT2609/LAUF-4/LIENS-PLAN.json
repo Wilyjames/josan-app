@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-15T08:53:15.120Z",
+ "erzeugtAm": "2026-10-15T09:11:12.582Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -66427,7 +66427,7 @@
    },
    "resoluParSonEcrivainSigne": "App.savePassword",
    "definiEn": [
-    "src/legacy/App.jsx:21538"
+    "src/legacy/App.jsx:21573"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.savePassword), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -66678,10 +66678,10 @@
     "kv:foto:d:*"
    ],
    "orte": [
-    "src/legacy/App.jsx:17664",
-    "src/legacy/App.jsx:17665",
-    "src/legacy/App.jsx:21529",
-    "src/legacy/App.jsx:21532"
+    "src/legacy/App.jsx:17672",
+    "src/legacy/App.jsx:17673",
+    "src/legacy/App.jsx:21564",
+    "src/legacy/App.jsx:21567"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.upFoto), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -66831,8 +66831,8 @@
    },
    "resoluParSonEcrivainSigne": "Stammdaten.schreibListe",
    "definiEn": [
-    "src/legacy/App.jsx:18948",
-    "src/legacy/App.jsx:18995"
+    "src/legacy/App.jsx:18956",
+    "src/legacy/App.jsx:19003"
    ],
    "parCeQuElleAppelle": [
     "mitarbeiterAlphabetisch",
@@ -66932,7 +66932,7 @@
     "schreiber": "App.mutiereStammdaten"
    },
    "definiEn": [
-    "src/legacy/App.jsx:18461"
+    "src/legacy/App.jsx:18469"
    ],
    "parCeQuElleAppelle": [
     "akteurPerson",
@@ -66962,7 +66962,7 @@
     "schreiber": "App.setStammdaten"
    },
    "definiEn": [
-    "src/legacy/App.jsx:18377"
+    "src/legacy/App.jsx:18385"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
@@ -66994,7 +66994,7 @@
     "schreiber": "App.setStammdaten"
    },
    "definiEn": [
-    "src/legacy/App.jsx:18380"
+    "src/legacy/App.jsx:18388"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
