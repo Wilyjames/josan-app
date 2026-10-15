@@ -2891,3 +2891,65 @@ describe("les portes d'avis · l'enveloppe n'est pas la cloche", () => {
     ]);
   });
 });
+
+// ------------------------------------------------------------
+//  LES QUATORZE REFUS D'OUTIL, RELEVÉS EN CLASSANT LES BLOCKED (15.10.2026)
+// ------------------------------------------------------------
+//  Sur 1 963 cellules « le geste a été refusé », 1 949 portaient un motif de la
+//  maison et QUATORZE une erreur JS. Un refus causé par mon outil n'est pas un
+//  refus de l'app. Ces témoins gardent les trois formes.
+describe("les refus d'OUTIL · trois formes, trois réponses", () => {
+  const bauen = async (tor, eingabe) => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    await zustandSetzen(JSON.parse(JSON.stringify(JSON.parse(readFileSync(
+      join(LAUF4_DIR, "SCHNAPPSCHUSS-BANC-2026-11-28.json"), "utf8")).zustand)));
+    return argumenteBauen(tor, eingabe, { tag: "2026-11-29",
+      akteur: { name: "Marek Wolf", drole: "einsatzleiter", maId: null },
+      tor: await torAufloesen(tor, {}), geste: { tor, eingabe } });
+  };
+
+  it("UN INSTANT ISO DEVIENT UNE DATE : `jetzt` cesse de tuer rueckRepository.erinnern", async () => {
+    const b = await bauen("rueckRepository.erinnern",
+      { tag: "30.11-06.12.26", namen: ["Emre Kaya"], jetzt: "2026-11-29T09:00:00.000Z" });
+    expect(b.modus).toBe("signature");
+    const jetzt = b.args.find((a) => a instanceof Date);
+    expect(jetzt, "un paramètre `jetzt` doit arriver en Date").toBeTruthy();
+    expect(jetzt.toISOString()).toBe("2026-11-29T09:00:00.000Z");
+  });
+
+  it("LE BORD : une date SANS heure reste une chaîne, parce que c'est une chaîne qu'on attend", async () => {
+    const { argumenteNachSignatur } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // La règle ne doit mordre que sur un horodatage complet. Sans ce bord, tout
+    // `datum: "2026-11-29"` de la maison deviendrait une Date et casserait
+    // ailleurs — la panne que ce correctif est censé réparer, déplacée.
+    const fn = (datum, jetzt) => [datum, jetzt];
+    const r = argumenteNachSignatur(fn, { datum: "2026-11-29", jetzt: "2026-11-29" }, { akteur: {} });
+    expect(typeof r[0]).toBe("string");
+    expect(typeof r[1]).toBe("string");
+  });
+
+  it("une PROSE là où un tableau va rend un injouable qui NOMME, et ne balaye rien", async () => {
+    const b = await bauen("baustelleCascade.verwaisteBaustellendatenBereinigen",
+      { weeks: "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran", wer: "Wilfrid Nya" });
+    expect(b.unspielbar).toBeTruthy();
+    expect(b.args).toBeUndefined();
+    // Le motif doit rappeler POURQUOI le banc ne choisit pas : ce geste efface.
+    expect(b.unspielbar).toContain("EFFACE");
+  });
+
+  it("et il JOUE quand le geste porte vraiment ses semaines", async () => {
+    const b = await bauen("baustelleCascade.verwaisteBaustellendatenBereinigen", { weeks: [] });
+    expect(b.unspielbar).toBeUndefined();
+    expect(b.args[0]).toEqual([]);
+    expect(b.args[1].drole).toBe("einsatzleiter");
+  });
+
+  it("une saisie d'écran décrite en champs rend un injouable qui renvoie à l'écran", async () => {
+    const b = await bauen("lohnsaetze.stammdatenSchreiben",
+      { mitarbeiter: "M13 Piotr Zieliński", feld: "Telefon", neu: "0151 2604 1313" });
+    expect(b.unspielbar).toBeTruthy();
+    expect(b.unspielbar).toContain("recette d'écran");
+    expect(b.unspielbar).toContain("mitarbeiter");
+  });
+});

@@ -1092,10 +1092,37 @@ export function argumenteNachSignatur(fn, eingabe, ctx) {
   const args = [];
   for (const n of namen) {
     if (SITZUNGSFELD[n]) { args.push(SITZUNGSFELD[n](ctx)); continue; }
-    if (Object.prototype.hasOwnProperty.call(eingabe, n)) { args.push(gabaritAufloesen(eingabe[n], ctx)); continue; }
+    if (Object.prototype.hasOwnProperty.call(eingabe, n)) { args.push(uhrWert(n, gabaritAufloesen(eingabe[n], ctx))); continue; }
     return null;
   }
   return args;
+}
+
+// ------------------------------------------------------------
+//  UN INSTANT SE PORTE EN TEXTE ET S'APPELLE EN DATE (15.10.2026)
+// ------------------------------------------------------------
+//  Trois cellules de contrôle mouraient sur `jetzt.toISOString is not a
+//  function` — `rueckRepository.erinnern`, en mode `signature`, aux essais
+//  GOOD ACTOR, AUDIT et STALE VERSION/CAS du 29.11. Ce n'est PAS la faute du
+//  geste : un Drehbuch est du JSON, et le JSON ne porte pas de Date. Il écrit
+//  donc `"jetzt": "2026-11-29T09:00:00.000Z"`, ce qu'il peut écrire de plus
+//  juste. L'ÉCRAN, lui, passe `new Date()`. Le banc est le seul endroit où la
+//  conversion peut vivre, et il ne la faisait pas : il tendait la chaîne à une
+//  porte qui appelle `.toISOString()` dessus.
+//
+//  ÉTROIT PAR CONSTRUCTION, parce qu'une règle large casserait ailleurs : SEUL
+//  un paramètre qui s'appelle `jetzt` ou `now` est converti, et SEULEMENT si sa
+//  valeur est un horodatage ISO COMPLET (date + heure + fuseau). Un `datum:
+//  "2026-11-29"` reste une chaîne, car c'est une chaîne que les portes de date
+//  attendent — vérifié en jouant le lot et les jours.
+const UHRFELD = new Set(["jetzt", "now"]);
+const ISO_AUGENBLICK = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
+function uhrWert(name, wert) {
+  if (!UHRFELD.has(name) || typeof wert !== "string" || !ISO_AUGENBLICK.test(wert)) return wert;
+  const d = new Date(wert);
+  // Une date que le moteur refuse de lire n'est pas une date : on rend la
+  // chaîne, et la porte dira elle-même ce qu'elle en pense.
+  return Number.isNaN(d.getTime()) ? wert : d;
 }
 
 // ------------------------------------------------------------
@@ -2333,6 +2360,46 @@ export const AUFRUFER = {
   //
   //  Quatre des cinq sont des contrôles `ohne-s3` : c'est une règle du
   //  générateur, pas cinq accidents, et c'est là que le correctif de fond va.
+  // ------------------------------------------------------------
+  //  DEUX PORTES QUI MOURAIENT D'UN ROUGE D'OUTIL (15.10.2026)
+  // ------------------------------------------------------------
+  //  Relevées en classant les BLOCKED : sur 1 963 cellules « le geste a été
+  //  refusé », 1 949 portaient un motif de la maison et QUATORZE une erreur JS.
+  //  Un refus causé par mon outil n'est pas un refus de l'app, et le compter
+  //  juste aurait blanchi une faute d'instrument. En voici deux familles ; je
+  //  ne leur invente PAS leur donnée, je nomme ce qui manque.
+  //
+  //  ① `verwaisteBaustellendatenBereinigen(weeks = [], { wer, drole })` — quatre
+  //  cellules sur `(weeks || []).flatMap is not a function`. Le geste écrit :
+  //      "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par
+  //                l'écran au moment du clic (DiagnoseView.jsx:902), pas
+  //                nécessairement toute l'histoire du plan"
+  //  DE LA PROSE LÀ OÙ UN TABLEAU VA — et une prose qui dit elle-même qu'elle
+  //  n'est PAS toute l'histoire du plan. Lire le plan du monde à sa place
+  //  serait choisir un ensemble que le geste a explicitement refusé de nommer,
+  //  et ce geste EFFACE les données de chantiers orphelins : se tromper
+  //  d'ensemble ici n'est pas une imprécision. Le banc le dit et ne joue pas.
+  //
+  //  ② `stammdatenSchreiben(sd, { schreiben, drole })` — deux cellules sur
+  //  « Cannot destructure property 'schreiben' of 'undefined' ». Le geste porte
+  //  `{ mitarbeiter: "M13 Piotr Zieliński", feld: "Telefon", neu: "…" }` : la
+  //  DESCRIPTION D'UNE SAISIE À L'ÉCRAN, pas les deux arguments de la porte.
+  //  Bâtir `sd` reviendrait à relire tout le blob Stammdaten, y appliquer le
+  //  champ et le réécrire — c'est-à-dire REFAIRE L'ÉCRAN dans le banc. Ce
+  //  geste appartient à une recette d'écran, pas à un appel de porte, et le
+  //  motif le dit pour que son auteur le range là.
+  "baustelleCascade.verwaisteBaustellendatenBereinigen": async (eingabe, ctx) => {
+    const w = eingabe.weeks;
+    if (Array.isArray(w)) return { args: [w, { wer: ctx.akteur.name, drole: ctx.akteur.drole }], objekt: { wochen: w.length } };
+    return { unspielbar: `le geste décrit les semaines au lieu de les porter (« weeks » vaut ${typeof w === "string" ? `« ${String(w).slice(0, 60)}… »` : JSON.stringify(w)}), et ce geste EFFACE des données : le banc ne choisit pas à sa place l'ensemble des semaines à balayer.` };
+  },
+  "lohnsaetze.stammdatenSchreiben": async (eingabe) => {
+    const sd = eingabe.sd;
+    if (sd && typeof sd === "object") return { args: [sd, { schreiben: true, drole: eingabe.drole || null }], objekt: { felder: Object.keys(sd).length } };
+    const champs = Object.keys(eingabe || {}).filter((k) => k !== "basis" && k !== "_zweitesOnglet");
+    return { unspielbar: `le geste décrit une saisie à l'écran (${champs.map((c) => `« ${c} »`).join(", ") || "aucun champ"}) au lieu de porter le bloc « sd » que la porte écrit : bâtir ce bloc reviendrait à refaire l'écran dans le banc. Ce geste demande une recette d'écran, pas un appel de porte.` };
+  },
+
   "notificationsRepository.sende": async (eingabe) => avisTor(eingabe, "n", (v) => v && typeof v === "object" && !Array.isArray(v)),
   "notificationsRepository.sendeAlle": async (eingabe) => avisTor(eingabe, "liste", Array.isArray),
 
