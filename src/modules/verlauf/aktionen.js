@@ -1168,6 +1168,14 @@ export const AKTION_LABEL = {
   // chantiers réels : le Verlauf doit dire QUOI en clair (K-1676).
   material_verbrauchsart_gesetzt: "Verbrauchsart eines Artikels festgelegt",
   material_verlust: "Material als verloren gemeldet",
+  // 15.10.2026 · LOT D3 — LE SEMIS DU CATALOGUE A SA PORTE, ET IL SE DIT.
+  // L'écran Material SEMAIT le catalogue standard à son ouverture, sans un
+  // mot au Verlauf et HORS de la file d'écritures de sa clef (mesure : banc
+  // d3-10 §⑥ et d3-14). Le semis est maintenant une porte déclarée
+  // (`material/stammdaten.js#stammdatenSaen`), appelée UNE FOIS à la
+  // migration — et une écriture qui crée les fiches dont dépendent trente
+  // portes est un ACTE : elle a son libellé, comme tout le reste (K-1676).
+  material_stammdaten_gesaet: "Material-Stammdaten in den Bestand übernommen",
   // 01.10.2026 · S7 — « Machbarkeit prüfen » : la variante tracée au projet.
   machbarkeit_variante_gespeichert: "Machbarkeit: Variante gespeichert",
   machbarkeit_variante_angenommen: "Machbarkeit: Auftrag unter Bedingungen angenommen",
