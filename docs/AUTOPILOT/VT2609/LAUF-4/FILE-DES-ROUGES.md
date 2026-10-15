@@ -1072,3 +1072,56 @@ lot ne sera exclu que pour ce qu'il AJOUTE.** Sinon je passe mes nuits à accuse
 **Ce qu'il faut, et rien d'autre : que K7 et K12 disent lequel des deux instruments fait foi.**
 L'implémentation ou la façade. **Les deux ne seront JAMAIS verts ensemble** — ce n'est pas un
 réglage, c'est une contradiction, et elle bloque le zéro FAIL que Wilfrid a fixé comme cible.
+
+---
+
+## R30 — **LA GARDE DE LA SIGNATURE ACCUSE LA SIGNATURE QU'ELLE PROTÈGE**
+
+**Ouvert le 15.10.2026, 14 h 15, par A2. Propriétaire : K1. Trois lignes dans son propre fichier.**
+
+**Mesuré** sur socle `33d4dfc0c` + `l4c-k1 9a5faca37` + `phases-bcde 6ffe64f45`, résolution prenant
+le côté `phases-bcde` (la re-signature de Wilfrid, 591 lignes, **sans champ `empreinteSignee`** —
+il a signé avant que le champ existe), chaîne rejouée :
+
+```
+liste SIGNATURE PÉRIMÉE (signée 591 lignes empreinte undefined ;
+                         mesuré 591 lignes empreinte b82fd9a816f27b9d
+                         — MÊME NOMBRE, AUTRE LISTE)
+```
+
+**« MÊME NOMBRE, AUTRE LISTE » est la phrase que K1 a écrite exprès pour attraper une liste
+SUBSTITUÉE sous une signature. Elle se déclenche ici contre la VRAIE re-signature de Wilfrid** —
+non parce que la liste a changé, mais parce que `undefined` n'est pas une empreinte et que
+`sig.lignesSignees === emp.lignes` est vrai (591 = 591), ce qui arme le suffixe.
+
+**L'instrument n'écarte pas la signature : il l'accuse de fraude.** C'est la cinquième fois
+aujourd'hui qu'un témoin accuse le passant (R20, R25, R26, R27, celui-ci) — et la première fois
+que la victime est un être humain, sur l'acte le plus formel qu'on lui demande.
+
+**Remède, chez K1, dans `liens.mjs` :** une signature **sans** `empreinteSignee` n'est pas une
+liste substituée, c'est une signature **d'ancienne forme**. Le message doit la distinguer :
+« signature d'ancienne forme, empreinte non donnée — à redemander », et **jamais**
+« MÊME NOMBRE, AUTRE LISTE ». Le suffixe ne doit s'armer que si **les deux** signatures portent
+une empreinte et qu'elles diffèrent.
+
+**Ce n'est pas un détail cosmétique.** Ce message est ce qu'un relecteur lira pour décider s'il
+fait confiance à la liste. Lui faire dire « on a changé la liste sous ta signature » quand la
+vérité est « tu as signé avant qu'on sache l'empreinter », c'est transformer une formalité en
+soupçon.
+
+---
+
+## NOTE DE MÉTHODE — **CE QU'UNE FUSION N'A PAS LE DROIT DE RÉSOUDRE**
+
+Le conflit de `liens.mjs` entre `l4c-k1` et `phases-bcde` porte sur `SIGNATURE_PHASE_B` : les
+`mots`, le `canal`, la date et le compte **de Wilfrid**, dans deux versions prises à deux moments.
+
+**Un conflit de fusion sur la signature d'une personne ne se résout pas par un `--ours` ni par un
+`--theirs`.** Choisir un côté, c'est réécrire ses mots. Les `mots` des deux versions portent
+d'ailleurs chacun leur trace d'humain — une faute de frappe d'un côté, un double espace de
+l'autre : **personne ne les a retouchés, et personne ne doit.**
+
+**Règle que je pose pour moi et que je demande au train :** si un conflit touche
+`SIGNATURE_PHASE_B` ou tout autre bloc qui contient les mots d'une personne, **on n'arbitre pas,
+on s'arrête et on redemande la signature sur la tête posée.** C'est exactement l'ordre que le
+boss avait déjà verrouillé ; je ne fais que dire pourquoi il n'a pas de variante.
