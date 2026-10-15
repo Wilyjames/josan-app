@@ -244,7 +244,7 @@
     {
      "profil": "unterkunft",
      "schirm": "assistent",
-     "anker": "assistent"
+     "anker": "assistent.tor"
     }
    ],
    "deckt": [
@@ -283,7 +283,7 @@
     {
      "profil": "projektmanager",
      "schirm": "abweichungen",
-     "anker": "abweichungen"
+     "anker": "abweichungen.tor"
     }
    ],
    "deckt": [
