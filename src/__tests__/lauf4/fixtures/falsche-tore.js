@@ -109,6 +109,23 @@ const _lax = {
     return neu;
   },
 
+  /** LES QUATRE CONTRÔLES DU PASSAGE : elle rend un SUCCÈS SANS RIEN ÉCRIRE.
+   *
+   *  C'est la forme du faux vert mesuré au rejeu du 15.10.2026 :
+   *  `notificationsRepository.zurueckziehenAlle` recevait une enveloppe au
+   *  lieu d'un tableau, `Array.isArray` était faux, et la porte rendait
+   *  `{ entfernt: 0 }` sans lever. Le banc lisait « ok », le registre dit
+   *  « l'écriture passe encore », et le vert tombait — alors que RIEN n'avait
+   *  été écrit et que l'affirmation du registre n'était ni confirmée ni
+   *  démentie.
+   *
+   *  Elle est donc « fautive » au sens du banc sans l'être au sens de l'app :
+   *  une porte a le droit de ne rien avoir à faire. C'est au CONTRÔLE de ne
+   *  pas conclure. */
+  async stillSchweigend() {
+    return { entfernt: 0 };
+  },
+
   /** AUDIT : elle écrit, et ne dit rien au journal. */
   async ohneJournal(a) {
     const alt = await liste();
