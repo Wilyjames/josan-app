@@ -377,6 +377,28 @@ redemander.
 - **La dixieme espece de fausse accusation, la pire parce qu elle ne contient
   aucune erreur : un fait juste, et la question d apres qui n est pas posee.**
 
+## 8 bis. LA PORTE DES PHASES E/F NOMMAIT UNE VARIABLE QUI N EXISTE PAS
+
+**15.10.2026, mesure de l etabli du cloud, verifiee par la coordination.** La
+condition d ouverture des phases E et F exigeait `SUPABASE_URL_STAGING`. **Ce nom
+n existe nulle part** : le nom reel est `VITE_SUPABASE_URL_STAGING`, et **elle EST
+posee** (40 caracteres, environnement ou naissent les fenetres d aujourd hui).
+**Telle qu ecrite, la porte ne pouvait jamais s ouvrir.**
+
+Et la mesure qui ferme le dossier pour de bon :
+
+```
+grep -rniE 'supabase' scripts/v10/lauf4/ | grep -iE 'process\.env'   AUCUNE LIGNE
+```
+
+**AUCUN outil du LAUF 4 ne lit une variable Supabase, sous aucun nom.**
+`SUPABASE_ACCESS_TOKEN` n est lu que par `scripts/v10/balayage/sql-mondes.mjs`,
+hors LAUF 4, dont la cascade de trois (variable, fichier `~/.supabase/access-token`,
+pont Credential Manager) marche sans variable sur le poste de Wilfrid. **Il n y a
+RIEN a poser pour le LAUF 4**, et les relances d E1 sur ce motif etaient sans objet.
+La porte E/F se lit donc : le mot de passe de campagne, le staging qui repond, et
+la machine de Wilfrid — rien d autre.
+
 ## 9. CE QUI ATTEND WILFRID
 
 1. ~~**La ligne de `hosts`** pour `lauf4.staging.localhost`~~ **RETIREE le 15.10 :

@@ -153,6 +153,14 @@ Arbre d'intégration : `C:\Users\wilfr\AppData\Local\Temp\josan-int` (réutilise
    ⚠ AVANT tout train : les scripts train<N>.sh ouvrent par `git checkout
    -- .` — toute édition de doc NON COMMISE est avalée. Commettre d'abord,
    toujours (payé trois fois le 15.10).
+6 bis. LE MESSAGE DU TRAIN PORTE DEUX LIGNES QUE K2 ATTEND, et sans elles le
+   ticker coute une heure douze par passe au lieu de quelques minutes :
+   · LA TETE DE DEPART de la vague fondue (un avant/apres n a de sens qu entre
+     deux tetes nommees) ;
+   · LA LISTE DES GESTES OU DES PORTES que la vague emporte — avec elle K2
+     DEDUIT les jours a rejouer ; sans elle elle rejoue les 28.
+   Et le ticker des FAIL s affiche a chaque train, avec sa tete et son
+   instrument (la file de M4), jamais un chiffre nu.
 7. AU JALON (avant tout signal de quittance), en plus de la suite complète :
    `npm run test:m4-avis-les-six` (15.10, décision coordination : le contrôle
    lourd des avis — 577 s — vit hors de l'include par défaut pour que la
