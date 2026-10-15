@@ -1905,3 +1905,53 @@ socle n'ont ajouté AUCUNE ancre littérale** (`literal` et `k16` identiques ava
 fusion). **L'écart de ⑬ est à moi entier, à la tête du socle, et il le reste.** C'est exactement
 ce que la procédure décrit : un artefact n'est cohérent qu'à la tête depuis laquelle il a été
 engendré, et c'est l'étape 4 du train qui le refera.
+
+### LE DOSSIER APRÈS FONTE — ET IL RÉVÈLE UN DOUZIÈME ROUGE QUI N'EST PAS LE MIEN
+
+```
+avant fonte (après le retrait) :  108 fichiers · 1 324 essais · 11 rouges
+APRÈS FONTE                     :  133 fichiers · 1 513 essais · 12 rouges
+                                   +25 fichiers, +189 essais du socle — tous verts sauf UN
+```
+
+Les onze premiers sont inchangés (⑬, les neuf de décisions signées, le littéral K16). **Le
+douzième est neuf, il arrive avec le socle, et la fonte est ce qui l'a rendu visible** :
+
+```
+ecran-p5.test.js:87   « ⑤ la cloche est sur chaque écran, et sa ligne porte sa preuve »
+   attendu : /App\.jsx:5536/
+   reçu    : "… (NotificationBell, src/legacy/App.jsx:5542)"
+```
+
+**Ce n'est pas le mien, et je ne le dis pas : je le prouve.**
+
+```
+p5.mjs AVANT ma fonte (sur ma branche)  →  "App.jsx:5536"
+p5.mjs AU SOCLE 8a7c0a57e               →  "App.jsx:5542"      ← le socle l'a recalibré
+le banc, au socle ET chez moi           →  /App\.jsx:5536/      ← identiques, octet pour octet
+git diff --stat 8a7c0a57e HEAD -- scripts/v10/lauf4/ecran/p5.mjs src/__tests__/lauf4/ecran-p5.test.js
+   →  (vide)  : JE N'AI TOUCHÉ NI L'UN NI L'AUTRE
+qui a déplacé le nombre : 1898c66f2  « Merge commit 'cdd7ae912' into train-97 »
+```
+
+**Le même numéro de ligne était codé en dur à DEUX endroits ; l'urgence Lohnmanager a décalé
+`App.jsx` de +6, le train 97 a recalibré l'instrument, et personne n'a touché le banc qui
+l'épingle.** C'est exactement le `+6` de la première zone — celui qui fait passer ma propre
+pose de `3637` à `3643`.
+
+> **ET LE DERNIER COMMIT DU BANC DIT, DE SA PROPRE MAIN :**
+> `fef1f43fd — « LAUF 4, lot K9 : train 10 intégré, tout remesuré, et mes bancs ne recopient
+> plus de chiffres. »`
+> **Il en recopiait encore un. C'est celui-là qui a cassé.** Toute la journée a tourné autour
+> d'un chiffre qui ne vaut qu'à sa tête ; en voici la forme la plus pure — **un numéro recopié
+> dans deux fichiers, déplacé dans un seul.**
+
+**À rendre à K9** (`ecran-p5.test.js` est son banc, « LAUF 4 · K9 » dans son titre) : un jeton,
+`5536` → `5542` — **ou mieux, et c'est ce que son propre message promettait : ne plus épingler
+le numéro du tout.** Je ne touche pas au banc d'un autre lot, ni à `p5.mjs` qui est un
+instrument.
+
+**BILAN DU LOT APRÈS FONTE : 12 rouges, et aucun n'est à poser chez moi.** ⑬ laissée rouge et
+déclarée (`k16 = 133`) ; neuf de décisions signées (23 ré-signatures, `--resigner` ×3,
+fichiers d'autres lots) ; le littéral `"data-tag={dd}"` (K16, un jeton) ; et ce douzième
+(K9, un jeton). **Mes huit fichiers : 50 lignes remplacées pour 50, eslint 0, dérive zéro.**
