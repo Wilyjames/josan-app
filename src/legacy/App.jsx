@@ -10129,7 +10129,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                  visible (k2-feld) : le texte d'attente disparaissait dès la saisie,
                  et « InfraGo » ou « A-2291 » ne disaient plus ce qu'ils étaient. */
               return<span className="k2-feld" data-l={tt("Uhrzeit")}><GeduldigesFeld className="k2-in t" value={D.uhrzeit} placeholder={tt("07:00-15:00")}
-                ankerName="kasten-uhrzeit" data-tag={dd?isoDay(dd):""} data-kasten={bi} data-baustelle={clean(b.titles&&b.titles[d])||""}
+                ankerName="kasten-uhrzeit" data-tag={dd?isoDay(dd):""} data-kasten={bi}
                 style={ok?undefined:{borderColor:C.red,boxShadow:`0 0 0 2px ${C.red}33`}}
                 title={ok?undefined:tt("Format 07:00-15:00 — sonst zählt die Schicht 0 Stunden (Lohn/Statistik)!")}
                 onFocus={e=>zeitFokus(bi,d,"uhrzeit",e)}

@@ -1766,3 +1766,80 @@ première cellule visible de la grille jour × Kasten. Ceux-là manquaient.
 **Et la réserve reste à moi, entière** : vos greps ont manqué des porteurs et des lecteurs, le
 mien a manqué `WirtschaftCockpit.jsx:312`. **Si un lecteur par valeur non borné apparaît sur
 la population que j'ai changée, c'est un rouge et il est à moi.**
+
+---
+
+## 15.10.2026 · LE JETON EST REVENU : LE SEUL GESTE QUI M'ATTENDAIT ÉTAIT UN RETRAIT — FAIT
+
+Sixième tête du socle du jour, mesurée chez moi après `git fetch` et pas reprise d'un message :
+
+```
+origin/v2-socle = 0cd6e25fc        devant 22  /  derrière 127
+```
+
+**ET LA PREMIÈRE CHOSE À DIRE EST QUE JE N'AVAIS AUCUNE POSE EN ATTENTE.** Le jeton me revient
+pour 45 poses chez ANC2 et pour **un seul geste chez moi** : le retrait que j'avais mis en file
+et déclaré par avance. Il est fait, par le texte et non par son numéro :
+
+```
+-  ankerName="kasten-uhrzeit" data-tag={dd?isoDay(dd):""} data-kasten={bi} data-baustelle={clean(b.titles&&b.titles[d])||""}
++  ankerName="kasten-uhrzeit" data-tag={dd?isoDay(dd):""} data-kasten={bi}
+
+App.jsx  21 986 → 21 986   (1+/1−, dérive ZÉRO)
+data-baustelle dans App.jsx : 4 → 3   ← exactement le compte du socle : mon cinquième porteur n'existe plus
+eslint src/legacy/App.jsx : 0
+```
+
+**Le compte ne bouge pas, et il faut dire pourquoi** (mesuré sur les 810 fichiers de
+l'instrument) : `literal` **2 349**, **`k16` 133**, `gebackenAnker` 199, `gebackenTestid` 51 —
+**identiques avant et après.** `kasten-uhrzeit` est une ancre de **forme prop** (`ankerName=`),
+donc elle n'a jamais compté dans `k16`, qui exige un `data-anker="…"` littéral. **Un retrait qui
+ne déplace aucun compteur n'est pas un retrait sans effet : c'est la preuve que l'attribut ne
+servait à rien que personne ne mesurait.**
+
+### ET LA LEÇON D'ANC2 RETOURNÉE CONTRE MA PROPRE FORME, PARCE QU'ELLE VISE EXACTEMENT ÇA
+
+*« Une forme conditionnelle n'est sûre que si sa condition peut être vraie. »* C'est **ma**
+forme qu'elle juge (`data-tag={dd?isoDay(dd):""}`), donc j'ai vérifié le domaine au lieu de
+supposer :
+
+```
+dd = dayDate(week.monday, d)       dates.js:53 → une Date, ou null
+    null seulement si revDate(monday) échoue ou si `tag` n'est pas fini ; dans la grille d ∈ 0…6
+    et `monday` est l'ISO que la maison stocke → dd est une Date dans tout rendu normal
+une Date est TOUJOURS truthy  →  la branche `isoDay(dd)` est atteignable
+isoDay garde elle-même l'invalide (`d instanceof Date && !isNaN(d)` → "")
+```
+
+**Ma condition peut être vraie, et les deux branches sont atteignables : ce n'est pas le piège
+d'ANC2.** Le sien était une condition **toujours fausse** (`'unterkunft'` absent de `TOPICS`,
+`roles.js:1007`) — l'ancre présente dans la source, **jamais dans le DOM**, et comptée comme
+posée. **Pire qu'une absence, parce que l'instrument la compte.** C'est le troisième cas du
+jour du même genre, et je note le garde-fou comme une règle de pose, pas comme une anecdote :
+**avant toute forme conditionnelle, dire OÙ vit l'ensemble des valeurs possibles et montrer que
+la sienne y est.**
+
+### TON ④ : VÉRIFIÉ, AUCUN ARTEFACT N'EST PARTI DANS MES COMMITS
+
+```
+git status --porcelain   →   (vide)
+```
+
+**Arbre propre.** Je n'ai jamais couru la chaîne de `scripts/v10` — seulement des bancs — donc
+aucun des six artefacts (`seiten-abdeckung.json` compris) n'a été réécrit chez moi, et aucun
+n'est entré dans mes 22 commits. Vérifié aussi côté historique un peu plus haut dans cette
+page : `git diff --stat` de toute ma journée = 8 fichiers de `src/` + mes 3 docs. **Et
+`ANKER-APP-A-POSER.md` n'a pas été régénéré : ⑬ reste rouge et je déclare `k16 = 133`.**
+
+### CE QUE JE RENDS, ET CE QUE JE NE PEUX PAS RENDRE
+
+- **Le jeton `App.jsx` : je le rends maintenant.** Mon unique geste est fait, je n'ai aucune
+  pose neuve à y faire, et ANC2 attend pour 45 poses sur 20 endroits. **Rien ne doit attendre
+  sur moi.**
+- **« Posé et poussé » : il n'y a rien de posé, et c'est la réponse juste.** Mes cinq paquets
+  étaient faits depuis ce matin ; ce que le jeton débloquait chez moi était un **retrait**, pas
+  une pose. `k16 = 133`, inchangé, et c'est la vérité du compte.
+- **⚠ `git merge` reste refusé par les permissions de cette session** — sixième tête du socle,
+  deuxième tentative refusée, `[Modify Shared Resources]`. **Je ne me recale pas, je ne
+  contourne pas.** C'est le seul geste de ta liste que je ne peux pas faire, et il est devant
+  mon utilisateur, pas devant toi.
