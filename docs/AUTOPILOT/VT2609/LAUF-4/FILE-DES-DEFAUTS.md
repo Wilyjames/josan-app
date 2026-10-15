@@ -1801,3 +1801,79 @@ pour `dokumentationRepository.archivMitBelegen` et `postfachArchiv`, où
 **Rien n'entre dans la file de ce chef**, et D1 n'a rien à corriger : **elle a
 bien fait de me le passer sans le ranger elle-même**, et je lui réponds que ce
 n'est pas un défaut plutôt que de lui donner un nom de plus.
+
+---
+
+## LA CLAUSE DE PREUVE QUI ÉTAIT CREUSE — **D1 a trouvé la garde qui manquait à mon outil, et c'est ma propre règle retournée contre moi**
+
+D1 a fait tourner **mon** `registre-facade-ou-corps.mjs` sur **son** arbre et m'a
+rendu deux colonnes :
+
+| | façades | corps ailleurs | médiane | `kraftstoff` |
+|---|---|---|---|---|
+| chez moi, socle `6e8e33a85` | 197 | 191 | 796 | **28** |
+| chez elle, sa tête | 169 | 163 | 750 | **ABSENT** |
+| verdict rendu, **dans les deux cas** | | | | **« LECTEUR PROUVÉ »** |
+
+> **VINGT-HUIT PORTES D'UN MODULE ENTIER SORTAIENT DU TABLEAU SANS UNE PLAINTE,
+> ET MON VERDICT DISAIT TOUJOURS QUE LE DÉNOMBREMENT VALAIT.**
+
+### ① LA GARDE QUI MANQUAIT, ET POURQUOI C'EST LE PIRE CHEMIN POSSIBLE
+
+La ligne fautive était à moi :
+
+```js
+const nom = (l.match(/^\s*async\s+(\w+)\s*\(/) || [])[1] || String(t.porte).split(".").pop();
+```
+
+Le **rabattement** sur le nom de la porte faisait que `nom` n'était **jamais**
+vide → `portesSansNomReconnu` restait `[]` → mon compte de lecture disait
+« **672 noms reconnus** » → la porte était ensuite éprouvée **contre la mauvaise
+ligne**, `estFacade` rendait faux, **et elle sortait du compte sans entrer
+nulle part.**
+
+> **J'AVAIS ÉCRIT : « AVANT DE CONCLURE D'UN ZÉRO, PROUVER QUE LE LECTEUR VOIT
+> QUELQUE CHOSE. » ET MON LECTEUR PROUVAIT VOIR 672 NOMS DONT UNE PARTIE ÉTAIT
+> FABRIQUÉE PAR LE REPLI.**
+>
+> **UNE CLAUSE DE PREUVE QUE L'ON PEUT SATISFAIRE AVEC UNE VALEUR DE REPLI NE
+> PROUVE RIEN.** C'est la règle du jour, et je l'avais truquée moi-même sans le
+> savoir, dans l'outil qui la porte.
+
+### ② ET LA CAUSE, SUR MON ARBRE, ÉTAIT MON DÉTECTEUR — PAS LE REGISTRE
+
+La garde posée, **12 portes** sont tombées hors mesure chez moi. **Et leurs 12
+citations étaient toutes JUSTES** : mon motif ne connaissait **qu'une forme de
+déclaration sur quatre**.
+
+| la forme | exemple mesuré |
+|---|---|
+| `async nom(a) {` — **la seule que je lisais** | — |
+| `nom(a) {` — méthode **non-async** | `offeneKonflikte(tag) {` · `fuerEmpfaenger(r, an) {` |
+| `export async function nom(a) {` — fonction de module | `globalDemoAktivieren` · `adminProtokolleLoeschen` · `backupWiederherstellen` · `dashboardsZuruecksetzen` · `verwaisteBaustellendatenBereinigen` · `dokumentRegelSetzen` |
+| `const nom = async (a) => {` — flèche assignée | `const sakraAnschreiben = async (e, text) => {` |
+
+**Et un nom peut être PRÉFIXÉ par son module** — `unterkunft.problemMelden` est
+déclarée `unterkunftProblemMelden` : le nom de la porte est alors un **suffixe**
+du nom déclaré, **et c'est une convention, pas une faute.**
+
+### ③ CE QUE LA CORRECTION DONNE
+
+| | avant | après |
+|---|---|---|
+| noms reconnus par une **vraie** déclaration | 672 *(dont une part fabriquée par le repli)* | **672** |
+| portes **écartées et nommées** | 0 *(silencieusement perdues)* | **0** |
+| façades · corps ailleurs · médiane | 197 · 191 · 796 | **197 · 191 · 796** |
+
+> **LE NOMBRE NE BOUGE PAS D'UN POINT, ET IL EST POURTANT DEVENU VRAI.** Avant,
+> il portait sur 660 portes examinées plus 12 perdues en silence ; maintenant
+> sur **672 réellement examinées.** C'est la différence entre un chiffre juste
+> par chance et un chiffre juste par mesure — et **rien dans ma sortie ne la
+> montrait.**
+
+**ET LA GARDE SERT D'ABORD À D1, PAS À MOI** : sur un arbre où des citations du
+sweep sont **périmées** — elle en a mesuré **146 sur 672 dues à ses propres
+poses** —, les portes concernées sont désormais **nommées une par une** avec leur
+cause (« *la ligne citée déclare « X », qui ne finit pas par « Y » * ») au lieu de
+disparaître. **L'outil sort à 1 dès qu'une seule porte est hors mesure**, et dit
+alors que le chiffre des façades est un plancher **pour cette raison aussi**.

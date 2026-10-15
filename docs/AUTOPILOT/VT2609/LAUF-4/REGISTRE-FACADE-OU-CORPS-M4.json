@@ -8,6 +8,7 @@
   "fichiersLisibles": 672,
   "nomsReconnus": 672
  },
+ "portesEcarteesFauteDeDeclaration": 0,
  "resume": {
   "facadesTrouvees": 197,
   "dontLeCorpsEstAilleursDansLeMemeFichier": 191,
@@ -1776,7 +1777,7 @@
    "facade": "src/modules/todo/repository.js:41"
   }
  ],
- "portesSansNomReconnu": [],
+ "portesEcartees": [],
  "ecarts": [],
  "verdict": "LECTEUR PROUVÉ — le dénombrement vaut"
 }
