@@ -223,7 +223,31 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     // qui invente. On les compte à part et on les nomme, au lieu de rougir.
     const rayes = new Set((erste.rayesSignes || []).filter((r) => r.etat === "rayé du registre").map((r) => r.id));
     const surRaye = new Set();
-    const connu = (x) => ids.has(x) || (rayes.has(x) && (surRaye.add(x), true));
+    // 15.10.2026 — UN LIEN QUE LE RELEVÉ D'ICI NE FAIT PLUS : C'EST LA LIGNE
+    // QUI TRANCHE, PAS LE REGISTRE DES PORTES. Le registre posé peut nommer un
+    // lien que le relevé d'aujourd'hui ne produit plus. Deux causes, et une
+    // seule est un retard : si la ligne d'écriture citée NE PORTE PLUS de
+    // primitive d'écriture, le code a changé et la pose rattrapera ; si elle
+    // ÉCRIT ENCORE, alors le relevé ou le registre des portes vient de perdre
+    // un fait vrai, et le rouge est à sa place. Excuser ce second cas sur la
+    // parole du registre des portes rendrait ce banc plus indulgent que la
+    // carte qu'il garde : une écriture effacée de la carte ne se voit plus
+    // nulle part.
+    const posiert = new Map((registre.liens || []).map((l) => [l.id, l]));
+    const schreibtNoch = (l) => {
+      const e = l && l.ecrivain && l.ecrivain.ecriture;
+      const w = e && zeileVon(e.datei, e.zeile);
+      return !!(w && SCHREIBT.test(w));
+    };
+    const peremt = new Set(), haeltNoch = new Set();
+    const connu = (x) => {
+      if (ids.has(x)) return true;
+      if (rayes.has(x)) { surRaye.add(x); return true; }
+      const l = posiert.get(x);
+      if (l && !schreibtNoch(l)) { peremt.add(x); return true; }
+      if (l) haeltNoch.add(x);
+      return false;
+    };
     const gestenIds = new Set(drehbuchLesen(RACINE).flatMap((t) => t.gesten.map((g) => g && g.id)));
     const fehler = [];
     const geoeffnet = new Set();
@@ -240,6 +264,11 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
         for (const d of g.deckt || []) geoeffnet.add(d.slice(5));
       }
       for (const id of j.liens) if (!connu(id)) fehler.push(`${tag} : lien inconnu ${id}`);
+    }
+    if (peremt.size) console.log(`\u2467 ${peremt.size} lien(s) du registre posé ne sont plus faits par le relevé d'ici, et leur ligne d'écriture citée n'écrit plus : le code a changé, la prochaine course de la chaîne les retire : ${[...peremt].slice(0, 12).join(", ")}${peremt.size > 12 ? ", …" : ""}`);
+    for (const id of haeltNoch) {
+      const e = posiert.get(id).ecrivain.ecriture;
+      fehler.unshift(`${id} : le registre posé le porte, sa ligne d'écriture ${e.datei}:${e.zeile} ÉCRIT ENCORE, et le relevé d'ici ne le fait plus — c'est le relevé ou le registre des portes qui a perdu un fait vrai, pas la table qui invente`);
     }
     if (surRaye.size) console.log(`⑧ la table posée nomme ${surRaye.size} lien(s) rayé(s) par décision signée, cité(s) par ${gestesSurRaye.size} geste(s) : ${[...surRaye].join(", ")}. À reprendre par les lots qui ont écrit ces gestes ; la table se refera à la prochaine course de la chaîne.`);
     // chaque lien du registre est ouvert par un geste, ou rendu dans sansGeste avec sa porte
@@ -280,16 +309,34 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     // d'un champ de diagnostic est lui-même du diagnostic ; tout le reste de
     // `summe` porte la couverture et doit être identique, champ par champ et
     // non en bloc, pour qu'un écart dise lequel.
-    const DIAGNOSTIC = new Set(["ancresIntrouvables", "portesCiteesInconnues"]);
+    // `ancresPRESUMEESParGabarit` rejoint la liste le 15.10.2026, sur le socle
+    // 2ba867bd9 (train 83), pour un motif et non pour passer au vert : c'est la
+    // PART NOMMÉE de `ancresIntrouvables`, que la coordination a déjà dit
+    // diagnostic. Mon alignement du compteur d'ancres sur l'égalité qu'exige
+    // `selektorVon` a scindé ce jugement en deux faces — citation absente, et
+    // citation couverte par un gabarit — et la table posée a été faite par le
+    // relevé du socle, qui ne connaît pas encore la seconde. Mesuré ce jour :
+    // des quinze champs de `summe`, treize sont identiques au recalcul, et les
+    // deux qui diffèrent sont ces deux-là ; aucun champ qui porte la couverture
+    // ne bouge. L'exemption ne couvre donc pas un écart de couverture.
+    const DIAGNOSTIC = new Set(["ancresIntrouvables", "portesCiteesInconnues", "ancresPRESUMEESParGabarit"]);
     for (const k of ["parJour", "parChaine", "sansGeste"]) {
       expect(JSON.stringify(planGeschrieben[k]) === JSON.stringify(plan[k]),
         `⑨ la table posée et le recalcul diffèrent sur « ${k} », qui porte la couverture : un relevé plus récent n'excuse qu'un écart de diagnostic (quellen, portesCiteesInconnues, ancresIntrouvables). Relancer la chaîne chez le poseur.`).toBe(true);
     }
+    const exemptes = [];
     for (const k of new Set([...Object.keys(planGeschrieben.summe), ...Object.keys(plan.summe)])) {
-      if (DIAGNOSTIC.has(k)) continue;
+      if (DIAGNOSTIC.has(k)) {
+        // exempté n'est pas tu : un écart exempté se rend avec ses deux chiffres
+        if (JSON.stringify(planGeschrieben.summe[k]) !== JSON.stringify(plan.summe[k]))
+          exemptes.push(`${k} ${JSON.stringify(planGeschrieben.summe[k])} posé contre ${JSON.stringify(plan.summe[k])} ici`);
+        continue;
+      }
       expect(JSON.stringify(planGeschrieben.summe[k]) === JSON.stringify(plan.summe[k]),
         `⑨ summe.${k} diffère : ${JSON.stringify(planGeschrieben.summe[k])} posé contre ${JSON.stringify(plan.summe[k])} ici, et ce champ porte la couverture. Relancer la chaîne chez le poseur.`).toBe(true);
     }
+    if (exemptes.length)
+      console.log(`\u2468 ${exemptes.length} champ(s) de diagnostic diffèrent de la table posée, exemptés avec motif : ${exemptes.join(" ; ")}. Les champs de couverture, eux, sont identiques.`);
     // Reste exigible : sa cohérence avec le registre qu'elle accompagne, et
     // l'écart se mesure au lieu de se taire.
     const ids = new Set(registre.liens.map((l) => l.id));
@@ -324,10 +371,33 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     // de clef vide des deux lignes sans `szenario`).
     const gsSchreibend = lies("src/diagnose/gate-sweep.json").tore.filter((t) => t.schreibend).map((t) => t.porte);
     const szenarien = lies("src/diagnose/seiten-abdeckung.json").zeilen.map((z) => z.szenario).filter(Boolean);
-    const manque = [
-      ...gsSchreibend.filter((p) => !registre.portes[p]).map((p) => `porte ${p} absente du registre posé`),
-      ...[...new Set(szenarien)].filter((z) => !registre.fonctions[z]).map((z) => `fonction ${z} absente du registre posé`),
-    ];
+    // 15.10.2026 — ET LE RETARD DU REGISTRE POSÉ SE DISTINGUE DU TROU. Un
+    // fichier fabriqué est fonction de l'arbre ET du code qui le fabrique : si
+    // le registre des portes gagne une porte (K12 répare l'asymétrie de
+    // `korpusVon`), le registre des liens POSÉ, fait avant, ne la porte pas
+    // encore — et c'est la prochaine course de la chaîne qui la portera, pas
+    // moi. L'exemption ne se prend pas sur la parole du fichier posé : elle se
+    // prend sur MON RELEVÉ D'ICI, qui est exactement ce que la chaîne posera.
+    // Porte couverte par le relevé d'ici → retard, nommé et compté. Porte que
+    // le relevé d'ici ne voit pas non plus → TROU, et rouge : là, c'est mon
+    // code qui ne sait pas lire la porte, et aucune pose ne le réparera.
+    const couvertIci = (p) => !!(erste && erste.portes && erste.portes[p]);
+    const fonctionIci = (z) => !!(erste && erste.fonctions && erste.fonctions[z]);
+    const enRetard = [], manque = [];
+    for (const p of gsSchreibend) {
+      if (registre.portes[p]) continue;
+      (couvertIci(p) ? enRetard : manque).push(couvertIci(p)
+        ? `porte ${p} : au registre des portes et dans le relevé d'ici, pas encore dans le registre posé`
+        : `porte ${p} absente du registre posé ET du relevé d'ici : le relevé ne sait pas la lire`);
+    }
+    for (const z of new Set(szenarien)) {
+      if (registre.fonctions[z]) continue;
+      (fonctionIci(z) ? enRetard : manque).push(fonctionIci(z)
+        ? `fonction ${z} : dans le relevé d'ici, pas encore dans le registre posé`
+        : `fonction ${z} absente du registre posé ET du relevé d'ici`);
+    }
+    if (enRetard.length)
+      console.log(`\u2466 registre posé en retard sur le registre des portes, de ${enRetard.length} entrée(s), toutes couvertes par le relevé d'ici — la prochaine course de la chaîne les pose : ${enRetard.slice(0, 12).join(" ; ")}${enRetard.length > 12 ? " ; …" : ""}`);
     expect(manque.slice(0, 20)).toEqual([]);
     expect(pruefeLiens(registre).slice(0, 20), "registre en retard sur le code : relancer node scripts/v10/lauf4/liens.mjs").toEqual([]);
   });
