@@ -37,57 +37,18 @@
 //  avec, il refuse — et c'est lui qui a toujours eu le dernier mot.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import fs from "node:fs";
-import path from "node:path";
 import { MEM, setDemo, setGlobalDemo } from "../../lib/storage.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";
 import { _resetDemo } from "../../modules/notifications/repository.js";
 import { distanzRepository, faelleRepository } from "../../modules/einsatzsteuerung/repository.js";
 import { fallBeantworten } from "../../modules/einsatzsteuerung/logic.js";
+import { appelants } from "../../../scripts/v10/lauf4/d1-appelants-reels.mjs";
 
-const RACINE = path.resolve(import.meta.dirname, "../../..");
 /** L'enveloppe que le banc pose dans le premier paramètre — la forme qui a
  *  produit les deux motifs, reprise de `BEWEIS-BANC-2026-11-27.jsonl`. */
 const ENVELOPPE = Object.freeze({ woche: "23.11-29.11.26", schichtKey: "b5:t3:p0", name: "Lukas Brandt" });
 const FALL = Object.freeze({ schluessel: "VT2609-B01|2026-11-26", baustelle: "VT2609-B01 Frankfurt",
   datum: "2026-11-26", zielBereich: "Einsatztabelle", antwort: [] });
-
-/** Les APPELANTS d'une porte dans le code de l'app — jamais les bancs, jamais
- *  les instruments. On compte l'APPEL, et on garde son texte : un site dont
- *  on ne sait pas dire s'il passe ses arguments fait rougir la clause ③
- *  plutôt que d'être compté du bon côté.
- *
- *  La fenêtre est de 3 lignes : un appel de l'app tient sur une à trois
- *  lignes (mesuré : App.jsx:11592 en tient trois). */
-function appelants(nom) {
-  const out = [];
-  const marche = (dir) => {
-    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-      const p = path.join(dir, e.name);
-      if (e.isDirectory()) { if (!/^(__tests__|node_modules)$/.test(e.name)) marche(p); continue; }
-      if (!/\.(js|jsx)$/.test(e.name)) continue;
-      const rel = path.relative(RACINE, p);
-      const lignes = fs.readFileSync(p, "utf8").split("\n");
-      for (let i = 0; i < lignes.length; i++) {
-        const j = lignes[i].indexOf("." + nom + "(");
-        if (j < 0) continue;
-        // la définition de la porte elle-même n'est pas un appel
-        if (/^\s*(async\s+)?\w+\s*\(/.test(lignes[i])) continue;
-        out.push({ ort: `${rel}:${i + 1}`, texte: lignes.slice(i, i + 3).join(" ").slice(j, j + 220) });
-      }
-    }
-  };
-  marche(path.join(RACINE, "src"));
-  return out;
-}
-/** L'appel passe-t-il quelque chose dans SA parenthèse ? On regarde ce qui
- *  suit IMMÉDIATEMENT la parenthèse de CET appel, et rien d'autre.
- *
- *  Première écriture de cette ligne : `/\(\s*\)/` cherché dans tout le texte.
- *  Elle a rougi sur `setzenViele(saatDistanzen(), akteur)` — le « () » qu'elle
- *  trouvait était celui de l'appel IMBRIQUÉ. UN MOTIF QUI CHERCHE « À VIDE »
- *  N'IMPORTE OÙ DANS LA LIGNE ACCUSE L'APPEL DU VOISIN. */
-const aVide = (texte) => /^\(\s*\)/.test(texte.slice(texte.indexOf("(")));
 
 async function welt() {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -120,13 +81,26 @@ describe("D1 · D-PORTE-CASSE-A-VIDE : la forme de l'accusation, et les appelant
   });
 
   it("③ AUCUN APPELANT DE L'APP n'appelle ces portes à vide — comptés, pas crus", () => {
-    const sites = { setzenViele: appelants("setzenViele"), antworten: appelants("antworten") };
-    // anti-creux : une clause qu'aucun site ne traverse ne prouve rien.
-    expect(sites.setzenViele.length).toBeGreaterThan(0);
-    expect(sites.antworten.length).toBeGreaterThan(0);
-    for (const [nom, liste] of Object.entries(sites))
-      for (const s of liste)
-        expect(aVide(s.texte), `${nom} appelée à vide en ${s.ort} : ${s.texte}`).toBe(false);
+    // L'INSTRUMENT VIT DANS `scripts/v10/lauf4/d1-appelants-reels.mjs` ET CE
+    // BANC L'IMPORTE — doctrine S-072, une liste par fait. Première écriture
+    // de cette clause : une copie du chercheur dans le banc, et elle comptait
+    // par NOM DE MÉTHODE (`.antworten(`), ce qui ramassait les quatre portes
+    // homonymes de quatre modules. L'instrument rend les deux passes à part :
+    // je ne juge QUE la passe exacte, celle qui désigne CETTE porte.
+    for (const tor of ["distanzRepository.setzenViele", "faelleRepository.antworten"]) {
+      const { exacts } = appelants(tor);
+      // anti-creux : une clause qu'aucun site ne traverse ne prouve rien.
+      expect(exacts.length, `aucun appelant trouvé pour ${tor}`).toBeGreaterThan(0);
+      for (const s of exacts)
+        expect(s.aVide, `${tor} appelée à vide en ${s.ort} : ${s.texte}`).toBe(false);
+    }
+    // Et les appelants sont NOMMÉS, pas seulement comptés : un chiffre sans
+    // les noms ne se vérifie pas.
+    expect(appelants("distanzRepository.setzenViele").exacts.map((s) => s.ort).sort())
+      .toEqual(["src/modules/einsatzsteuerung/components/GeoLauf.jsx:192",
+        "src/modules/einsatzsteuerung/saat.js:297"]);
+    expect(appelants("faelleRepository.antworten").exacts.map((s) => s.ort))
+      .toEqual(["src/legacy/App.jsx:11592"]);
   });
 
   it("④ `antworten` SANS SON OBJET DOIT REFUSER COMME SA COUCHE LOGIQUE REFUSE, pas lever", async () => {
