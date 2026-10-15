@@ -1,0 +1,10 @@
+{
+  "familie": "tor-lohnExportRepository-hinterlegen",
+  "schirm": "lohnauto",
+  "braucht": [],
+  "toren": ["lohnExportRepository.hinterlegen"],
+  "schritte": [
+    { "klick": "button[data-anker=\"lohn-export-datev\"]" }
+  ],
+  "anmerkung": "LohnBereich.jsx:46,220-245,963 (daté 15.10). Le bouton DATEV (data-anker=\"lohn-export-datev\", confirmé déjà posé pour une autre porte de ce fichier) construit le CSV puis appelle exportSpur(...), qui en queue de fonction (:240-243) appelle lohnExportAblegen(\"datev\",ref,{inhalt,akteur,drole}) (lohnexport.js:407-412), lequel appelle lohnExportRepository.hinterlegen(lohnExportEintrag(...), {akteur,drole}). eingabe.eintrag est ENTIÈREMENT calculé par l'app (pruefsumme = somme FNV du CSV réel, non interpolable) — comme dokumentAblage.exportieren, rien à fournir : le clic suffit, l'app fabrique son propre eintrag. braucht=[] : akteur/drole viennent de la session, monat du mois affiché par défaut. Écran lohnauto (LohnBereich — PAS lohnmonat/LohnMonatView, DÉSACCORD avec la vue nommée par la répartition : grep sur tout src/ confirme une seule occurrence de l'ancre, dans LohnBereich.jsx), profils gf/lohn/master pour l'export (darfExportieren)."
+}

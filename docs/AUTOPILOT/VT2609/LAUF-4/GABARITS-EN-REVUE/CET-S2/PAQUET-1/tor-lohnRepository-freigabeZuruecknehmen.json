@@ -1,0 +1,12 @@
+{
+  "familie": "tor-lohnRepository-freigabeZuruecknehmen",
+  "schirm": "lohnauto",
+  "braucht": ["mitarbeiterId", "grund"],
+  "toren": ["lohnRepository.freigabeZuruecknehmen"],
+  "schritte": [
+    { "klick": "button[data-anker=\"lohn-freigabe-zurueck\"][data-id=\"${eingabe.mitarbeiterId}\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "LohnBereich.jsx:1203-1205 (daté 15.10, même FragmentRow que lohnRepository.freigeben déjà posé) : bouton data-anker=\"lohn-freigabe-zurueck\" + data-id={lohnMaId(sd,A.name)} (idem freigeben, même format que eingabe.mitarbeiterId), rendu quand frei est vrai. onFreigabeZurueck→freigabeZurueck(name) (:688-699) ouvre frage({eingabe:{label:\"Grund (Pflicht)\",pflicht:true,mehrzeilig:true}}) → textarea.frage-voll (Bestaetigen.jsx, mehrzeilig=true) → lohnRepository.freigabeZuruecknehmen({monat,mitarbeiterId,grund,akteur,drole,schreibRechte}). Sélecteur .frage-box .frage-voll, idiome déjà posé (tor-anschlaegeRepository-loeschen, tor-bueroRepository-loeschen)."
+}
