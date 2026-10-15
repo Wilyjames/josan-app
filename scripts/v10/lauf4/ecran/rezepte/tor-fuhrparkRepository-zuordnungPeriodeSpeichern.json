@@ -1,0 +1,33 @@
+{
+  "familie": "tor-fuhrparkRepository-zuordnungPeriodeSpeichern",
+  "schirm": "fzzuord",
+  "braucht": [
+    "fahrzeugId",
+    "mitarbeiterId",
+    "von"
+  ],
+  "toren": [
+    "fuhrparkRepository.zuordnungPeriodeSpeichern"
+  ],
+  "schritte": [
+    {
+      "warte": "[data-anker=\"fzzuord\"]"
+    },
+    {
+      "klick": "[data-anker=\"fuhrpark-zuordnen-periode\"][data-id=\"${eingabe.fahrzeugId}\"] .kf-lt-form:not([data-anker]) > button.linkbtn",
+      "nav": true
+    },
+    {
+      "waehle": "[data-anker=\"fuhrpark-zuordnen-periode\"][data-id=\"${eingabe.fahrzeugId}\"] .fp-periode-form > .inp",
+      "wert": "$eingabe.mitarbeiterId"
+    },
+    {
+      "fuelle": "[data-anker=\"fuhrpark-zuordnen-periode\"][data-id=\"${eingabe.fahrzeugId}\"] .fp-periode-form .rowbtns label.lbl:nth-of-type(1) input[type=\"date\"]",
+      "wert": "$eingabe.von"
+    },
+    {
+      "klick": "[data-anker=\"fuhrpark-zuordnen-periode\"][data-id=\"${eingabe.fahrzeugId}\"] [data-anker=\"fuhrpark.fuhrpark.zuordnung-periode-speichern\"]"
+    }
+  ],
+  "anmerkung": "Vue `fzzuord` › la carte du véhicule › ➕ « Neue Periode (von–bis) ». Lignes lues sur **0f75b08b8** (train 90). La carte est `<div className=\"kf-item\" data-anker=\"fuhrpark-zuordnen-periode\" data-id={f.id}>` (`src/modules/fuhrpark/components/FuhrparkBereich.jsx:802`) — **la clef du véhicule est sur la carte, et tous les pas se scopent dessous** : sans cela les 42 véhicules du parc rendraient 42 formulaires identiques.\n**DEUX DES QUATRE PAS N'ONT AUCUNE ANCRE À VISER, ET JE LES VISE PAR LA STRUCTURE, PAS PAR UN MOT ALLEMAND.** ① Le bouton « ➕ Neue Periode » est un `.linkbtn` nu (`:827`). La carte en porte d'autres — le bascule « 🕓 Historie » (`:813`), « Abbrechen » (`:846`), et deux par ligne d'Historie (`:870-871`). Le discriminant est que son `div.kf-lt-form` est le SEUL **sans** `data-anker` : celui du dessus porte `fuhrpark-zuordnen-sofort` (`:817`). D'où `.kf-lt-form:not([data-anker]) > button.linkbtn`. ② Les deux dates sont des `DatumFeld`, dont la classe `inp` va sur le `<span>` ENVELOPPE et non sur le `<input type=\"date\"></input>` (`src/components/DatumFeld.jsx:85-92`) : `Von` est le 1er `label.lbl` du `.rowbtns`, `Bis` le 2e (`:836-837`).\n**ÉPROUVÉ À PLAYWRIGHT** sur une réplique fidèle de `:802-877` : « Neue Periode » → **1** (la carte fermée), Fahrer (enfant DIRECT du formulaire, pour ne pas prendre les `.inp` des DatumFeld) → **1**, `Von` → **1** et c'est bien le champ Von, `Bis` → **1** et c'est bien le champ Bis, l'ancre de Speichern → **1**. **CONTRE-ÉPREUVE faite exprès** : `button.linkbtn` nu sous la carte rend **2** éléments — c'est pourquoi le pas ne l'emploie pas.\nLa liste du Fahrer est une JosanWahl à options `value={m.id}` (`:718-720`, `:832-834`), rendues en `data-wert` (`JosanWahl.jsx:217`) : égalité stricte sur l'id. Le bouton final porte une ancre FIXE, `data-anker=\"fuhrpark.fuhrpark.zuordnung-periode-speichern\"` (`:845`), et appelle `periodeSpeichern` (`:735-754`) → `zuordnenPeriode({fahrzeugId, mitarbeiterId, mitarbeiterName, von, bis, akteur})` (`:749`). `mitarbeiterName` et `akteur` ne sont pas des champs (relus dans l'écran et le profil) : hors de `braucht`.\n**ET VOICI CE QUE CE GABARIT ÉCRIT DE DIFFÉRENT DE CE QUE LE GESTE DEMANDE — je le nomme au lieu de l'encaisser. LE PAS `Bis` EST VOLONTAIREMENT ABSENT.** La raison est une mesure, pas un goût : 5 des gestes de cette porte portent `bis: null` (passage, falscher-akteur, veraltet, recht-entzogen, ohne-r2) et **`null` EST une absence pour `fehlendeWerte`** (`ecran/rezepte.mjs:105` : seuls `undefined` et `null` comptent). Citer `${eingabe.bis}` ferait donc tomber ces CINQ gestes en « exige des valeurs » pour gagner les trois qui portent une date. En laissant `Bis` vide, les cinq se jouent JUSTE — l'écran dit lui-même « leer = laufend », « Offene Periode = neuer aktueller Fahrer » (`:839-841`) — **mais les trois autres écrivent une période OUVERTE là où le geste demande une période BORNÉE** : `2026-12-04|fuhrpark|ohne-m2` (`bis: \"2026-12-05\"`), `2026-12-11|fuhrpark|fahrzeug-behalten|MA-VT2602-B08#woche3` (`bis: \"2027-01-08\"`), et `2026-12-11|fahrgemeinschaft|fahrzeug-refus|MA-VT2602#woche3` (un refus, donc indifférent). Leur `erwartet` compte des ÉCRITURES : ils passeront VERT avec une autre valeur écrite. **C'est la forme même du faux vert que ce catalogue s'interdit, et le DSL ne me permet pas de la lever** : il n'a pas de `fuelle` OPTIONNEL, et deux gabarits ne peuvent pas se partager une porte (`rezeptFuerGeste` refuse d'apparier quand deux gabarits la déclarent). **Deux levées propres, aucune de mon côté : un `fuelle` qui saute quand la valeur est nulle, ou un `rezept.familie` posé sur les gestes bornés pour qu'ils appellent un second gabarit. ROUTÉ À LA COORDINATION le 15.10 ; en attendant je prends 5 gestes justes plutôt que 3, et la divergence est ÉCRITE ici et au registre.**"
+}

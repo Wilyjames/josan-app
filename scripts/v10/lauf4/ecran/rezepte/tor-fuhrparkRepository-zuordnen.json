@@ -1,0 +1,21 @@
+{
+  "familie": "tor-fuhrparkRepository-zuordnen",
+  "schirm": "fzzuord",
+  "braucht": [
+    "fahrzeugId",
+    "mitarbeiterId"
+  ],
+  "toren": [
+    "fuhrparkRepository.zuordnen"
+  ],
+  "schritte": [
+    {
+      "warte": "[data-anker=\"fzzuord\"]"
+    },
+    {
+      "waehle": "[data-anker=\"fuhrpark-zuordnen-sofort\"][data-id=\"${eingabe.fahrzeugId}\"] .inp",
+      "wert": "$eingabe.mitarbeiterId"
+    }
+  ],
+  "anmerkung": "Vue `fzzuord` (Zuordnung Auto ↔ Mitarbeiter) › la carte du véhicule › la liste « Aktueller Fahrer (sofort) ». Lignes lues sur **0f75b08b8** (train 90).\n**CETTE PORTE ÉTAIT DÉCLARÉE INJOUABLE, ET C'EST UNE PRISE DU SOCLE QUI LA LIBÈRE.** Le Drehbuch dit encore, au geste `2026-11-26|fuhrpark|zuordnen|F-VT2601-M03#v3` : « son unique déclencheur est le JosanWahl … Ce contrôle ne porte ni data-anker, ni data-testid, ni id : aucune ancre réelle à donner à un pas waehle ». C'était vrai avant le train 90. Le socle a posé `data-anker=\"fuhrpark-zuordnen-sofort\" data-id={f.id}` sur le `div.kf-lt-form` qui ENVELOPPE la liste — `src/modules/fuhrpark/components/FuhrparkBereich.jsx:817` — et l'enveloppe suffit : la liste est son `.inp` (`:819-823`). **L'idiome est au complet** : l'ancre est FIXE sur l'enveloppe, la clef du véhicule est sur la MÊME balise. La note du Drehbuch est périmée, pas fausse — je la nomme pour qu'on la retire du geste `#v3`.\nLa liste est une JosanWahl (`src/modules/gemeinsam/JosanWahl.jsx:231` : `div.jw.inp` > `button.jw-knopf`), donc `waehle` et non `fuelle`. Les options portent `value={m.id}` (`FuhrparkBereich.jsx:718-720`), rendu en `data-wert` (`JosanWahl.jsx:217`) : la sélection est une **égalité stricte sur l'id**, jamais sur un libellé — `fahrerOptionLabel` y colle l'état du permis, un libellé serait donc fragile autant que traduit. La feuille part dans un portail vers `document.body` (`JosanWahl.jsx:227-228`) ; mon pas vise un chemin du DOM sans `data-anker`, donc `waehlen` la retrouve par l'`aria-controls` du bouton ouvert (`ecran/seite.mjs`, branche de repli) — vérifié avant d'écrire.\n**ÉPROUVÉ À PLAYWRIGHT** sur une réplique fidèle de `:802-877` (deux cartes, une fermée une ouverte) : le sélecteur rend **1** élément, celui de la carte visée.\nLe clic appelle `tuZuordnen` (`:820-821` → `:722`), qui envoie `zuordnen({fahrzeugId, mitarbeiterId, mitarbeiterName, akteur, erwartetMaId: f.mitarbeiterId})` (`:731`). **Trois de ces cinq clefs ne sont PAS des champs** et n'entrent donc pas dans `braucht` : `mitarbeiterName` est relu dans la liste des Mitarbeiter, `akteur` vient du profil, et `erwartetMaId` est **le conducteur que l'écran voyait au moment du geste** — c'est le verrou optimiste, et c'est tout l'objet du contrôle `veraltet`. Le gabarit ne le pose donc pas : il laisse l'écran le dire, ce qui est le comportement même qu'on mesure.\n**CE QUE CE GABARIT NE SERT PAS, NOMMÉ :** `2026-12-11|fuhrpark|fahrzeuge-freigeben|flotte#woche3` ne porte ni `fahrzeugId` ni `mitarbeiterId` (il décrit SEPT véhicules à rendre en prose) — un geste de synthèse, qui demande sept passages là où un gabarit en joue un : à découper au Drehbuch, pas à deviner ici. Le `#deckung` du 12.12 est un essai interdit, exempté de `braucht` (`ecran/pruefen.mjs:130`) et qui ne joue que l'ancre d'action."
+}
