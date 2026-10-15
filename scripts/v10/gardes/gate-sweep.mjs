@@ -1124,6 +1124,36 @@ export function kontrollenVon(tor) {
     return eigeneParameter.some((p) => new RegExp("\\b" + p + "\\b").test(m[1]));
   });
 
+  // 15.10.2026 (K12) — LE CHEMIN D'ÉCRITURE, ET NON LE SIMPLE CORPUS.
+  //
+  //  MESURE QUI A POSÉ CE PRÉDICAT. Mon correctif du matin a élargi le corpus
+  //  (asymétrie de l'étage 3 levée, prédicat de l'appel). 67 cellules ont
+  //  bougé, dont 52 `ohne → gruen` — et HUIT de ces verts citaient une ligne
+  //  qui ne fait pas le travail du contrôle : une CONSTRUCTION D'ERREUR
+  //  (`planungRepository.writeWeek`), une NORMALISATION de liste
+  //  (`kraftstoffRepository.verbrauchRegelnSpeichern`), un DIFF D'AUDIT
+  //  (`notationRepository.regelnSpeichern` et `.regelnZuruecksetzen`), une
+  //  garde de MOIS CLOS (`statistikRepository` × 4). Les huit étaient « pas
+  //  vert » au socle : c'est l'élargissement qui a créé la condition.
+  //
+  //  ET LES HUIT ONT LA MÊME SIGNATURE, MESURÉE UNE À UNE : la ligne citée
+  //  vit dans un segment `stufe: 3` avec `vomEigenen: false` — une fonction
+  //  de MODULE ramassée dans le corps assemblé, que le corps PROPRE de la
+  //  porte n'appelle pas. Un motif générique y ressemble à une garde sans
+  //  l'être (`if (…) return`, une comparaison, un `throw`).
+  //
+  //  POURQUOI SEULEMENT CES DEUX CONTRÔLES. DOUBLE CLICK et IDEMPOTENCE
+  //  demandent « CETTE porte refuse-t-elle le second geste », une question
+  //  sur SON chemin d'écriture. GOOD ACTOR, WRONG ACTOR, AUDIT ou
+  //  NOTIFICATION demandent « la maison le fait-elle quelque part sur ce
+  //  passage » : une garde d'export ou une cloche envoyée depuis un helper
+  //  commun COMPTE, et les restreindre ferait perdre des verts justes.
+  //
+  //  CE N'EST PAS UN AFFAIBLISSEMENT : rien n'est exempté, la preuve est
+  //  exigée PLUS PRÈS. Un vert retiré ici retombe sur son code d'absence
+  //  (I0, D1…), donc il redevient visible au lieu d'être affirmé.
+  const aufDemSchreibweg = (z) => !(z.stufe === 3 && !z.vomEigenen);
+
   // ⑦ DOUBLE CLICK — le deuxième clic trouve l'état déjà posé. Le refus
   //    compté est celui qui vient APRÈS la relecture de l'état et AVANT
   //    l'écriture : un refus de DROIT, posé avant la lecture, ne dit rien
@@ -1167,6 +1197,9 @@ export function kontrollenVon(tor) {
   for (const seg of [...new Set(korpus.map((z) => z.seg || 0))]) {
     const von = korpus.findIndex((z) => (z.seg || 0) === seg);
     const bis = korpus.findLastIndex((z) => (z.seg || 0) === seg);
+    // Le segment entier est HORS DU CHEMIN D'ÉCRITURE : un refus trouvé là
+    // n'est pas celui de cette porte (voir la mesure des huit, plus haut).
+    if (von >= 0 && !aufDemSchreibweg(korpus[von])) continue;
     let lies = -1, schreib = -1;
     for (let i = von; i <= bis; i++) {
       if (lies < 0 && liestZustand(korpus[i].code)) lies = i;
@@ -1230,7 +1263,7 @@ export function kontrollenVon(tor) {
 
   // ⑧ IDEMPOTENCE — l'écrit est adressé par un identifiant stable, donc un
   //    rejeu remplace au lieu d'empiler.
-  const kennWo = suche(korpus, IDIOM.kennung);
+  const kennWo = suche(korpus.filter(aufDemSchreibweg), IDIOM.kennung);
   k["IDEMPOTENCE"] = !schreibend ? ohne(nichtSchreibend)
     : (kennWo ? gruen("", kennWo) : (haeuftAn ? rot("I1") : ohne("I0")));
 
@@ -1790,8 +1823,16 @@ export const KRITERIEN = JSON.stringify({
   // 2 gruen → rot), 672 portes au relevé avant comme après, aucune nouvelle,
   // aucune disparue, AUCUNE écrivante perdue, et les colonnes BANC et ÉCRAN
   // inchangées cellule par cellule sur les 7 392.
+  // 15.10.2026 — `schreibwegNah` : DOUBLE CLICK et IDEMPOTENCE n'acceptent
+  // plus une preuve venue d'un segment `stufe: 3` que le corps PROPRE de la
+  // porte n'appelle pas. Mesuré : 8 verts du matin citaient une construction
+  // d'erreur, une normalisation de liste, un diff d'audit ou une garde de
+  // mois clos — et faisaient jeter `kontrollen.mjs:779`. Le changement est
+  // DÉCLARÉ ici parce qu'il RETIRE des verts : la garde de mémoire refuse
+  // une perte muette, et c'est elle qui m'a obligée à passer par ce chemin.
   gelernt: ["wacheAlias", "fremdRecht", "nurRepli", "nurLesenKommentiert",
-    "durchgereichterKorpus", "einzeilerGrenze", "aufrufDesEigenenKoerpers"],
+    "durchgereichterKorpus", "einzeilerGrenze", "aufrufDesEigenenKoerpers",
+    "schreibwegNah"],
 });
 
 // ------------------------------------------------------------
