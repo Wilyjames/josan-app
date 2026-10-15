@@ -880,3 +880,90 @@ sans qu'une seule clause soit réécrite — c'est à cela qu'ils ont été tail
 Si la forme retenue est (a), `bueroRepository.eintragen` (l.208) devra PRENDRE
 la clef dans sa signature : c'est la seule des treize qui n'a aujourd'hui aucun
 chemin par lequel un appelant puisse se nommer.
+---
+
+# ⬛ 15.10.2026, 10 h 40 — DEUX FENÊTRES DE D-IDEM ONT TOURNÉ EN PARALLÈLE
+
+## BLOQUÉ `539368c94` — LA LIVRAISON TIENT, MAIS CINQ PORTES VONT PORTER DEUX VERROUS
+
+**CE QUI S'EST PASSÉ, DIT SANS L'ARRONDIR.** La coordination a ouvert une
+seconde fenêtre D-IDEM (`session_01P86EJCf5bECkRKF9MciAmi`) sur un brief
+périmé de seize trains — il annonçait « socle 81, 13 bancs, 26 ROUGES,
+code 1 », alors que la branche portait déjà le socle 90 et 16 bancs verts.
+Les deux fenêtres ont donc instruit **les mêmes entrées restantes en même
+temps**, chacune jusqu'à son RENDU. La fenêtre
+`session_019VhQA8s5CXuwfRr4c2eGQN` a poussé la première (`539368c94`,
+34 entrées, 10 correctifs). **Sa livraison est celle qui reste**, et la
+seconde fenêtre a **retiré ses propres correctifs en double** : deux verrous
+sur une porte est exactement l'erreur que ce lot a apprise sur ②
+`berichtSpeichern`. Rien n'a été écrasé, rien n'a été poussé de force.
+
+**VÉRIFIÉ PAR LA MESURE, pas sur parole** — la livraison en place est saine :
+```
+npx vitest run src/__tests__/lauf4/didem- --no-file-parallelism
+→ 20 fichiers, 124 clauses, code de sortie nu 0        (socle 2e0f72388, train 90)
+```
+
+## ⚠ LE FAIT QUE NI L'UNE NI L'AUTRE DES DEUX FENÊTRES N'AVAIT VU, ET QUI EST POUR LE TRAIN
+
+**CINQ DES DIX CORRECTIFS POSÉS ICI SONT DÉJÀ POSÉS PAR D1, SUR `l4c-d1`,
+DANS SES PROPRES FICHIERS, ET SOUS UNE AUTRE FORME.** Mesuré en lisant son
+diff (`git diff origin/v2-socle...origin/l4c-d1`), et en comparant les
+plages de lignes des deux branches — jamais supposé :
+
+| porte | fichier | ici | chez D1 |
+|---|---|---|---|
+| `zeitbefundRepository.abwesenheitEintragen` | `zeitbefund/repository.js` | forme (a) | **garde de CONTENU** |
+| `zeitbefundRepository.abrechnungNachtragen` | `zeitbefund/repository.js` | forme (a) | **garde de CONTENU** (7 champs) |
+| `nichtkonformitaetenRepository.massnahmeHinzufuegen` | `lib/audit/nichtkonformitaeten.js` | forme (a) | **garde de CONTENU** (4 champs) |
+| `nichtkonformitaetenRepository.erklaerungAnfordern` | `lib/audit/nichtkonformitaeten.js` | forme (a) | **garde de CONTENU** |
+| `kraftstoffRepository.tankbelegDirektAnlegen` | `kraftstoff/repository.js` | forme (a) | **garde de CONTENU** (cas SANS fichier) |
+
+**ET LES PLAGES SE RECOUVRENT, donc ce n'est pas seulement sémantique : ce
+sera un CONFLIT DE TEXTE au train.** Les hunks de D1 (`@@ -436`, `@@ -825`)
+tombent à l'INTÉRIEUR des hunks posés ici (`431-465`, `801-861`). Les
+`lib/audit/nichtkonformitaeten.js` et `kraftstoff/repository.js` sont des
+fichiers que **D1 écrit**, et deux lots n'écrivent jamais le même fichier.
+**Seule `zeitbefundRepository.korrigieren` est à D-IDEM seul** : D1 n'y
+touche pas.
+
+**UN FAIT DE PLUS SUR LA CINQUIÈME, et il dit que les deux correctifs ne sont
+PAS redondants là** : la garde de D1 sur `tankbelegDirektAnlegen` conserve la
+branche `dateiId ? b.dateiId === dateiId`. Or le Baustellen-Postfach envoie
+**TOUJOURS** un fichier, et il frappait `uid()` à chaque essai : le chemin du
+Postfach restait donc ouvert APRÈS le correctif de D1. Mesuré :
+**241 € pour un plein de 120,50 €** avec une clef de fichier neuve par essai,
+**120,50 €** avec la clef tenue. Sur cette porte, il faut l'un OU l'autre,
+mais la question du doublon de verrou reste.
+
+### LA QUESTION, UNE SEULE, POUR LA COORDINATION
+**Sur ces cinq portes, laquelle des deux formes reste — la forme (a) posée ici,
+ou la garde de contenu de D1 — et qui retire la sienne ?** D-IDEM ne retire
+rien dans les fichiers de D1 et n'arbitre pas à sa place ; la réponse
+appartient à la coordination, et elle est à donner **avant** la fusion des
+deux branches, sinon le train la découvrira en conflit.
+
+### ⚠ ET UNE COLLISION DE PLUS, SUR UN AUTRE LOT
+**Le lot D3 écrit la MÊME FONCTION** que ce lot : `anschlaegeRepository.erstellen`
+— il y ajoute une ligne `logEreignis` après le `sSet` (son entrée est le
+défaut de TRACE : publier un Aushang ne laissait aucune ligne), là où ce lot
+pose la garde de la clef d'envoi avant la construction de l'annonce. Les deux
+changements sont indépendants et à des lignes différentes, **mais dans un même
+corps de fonction** : le train le saura avant de fusionner.
+
+### CE QUI RESTE OUVERT, ET CHEZ QUI (inchangé)
+1. ~~**L'émetteur ④**~~ — **FERMÉ entre-temps** par la fenêtre `…eGQN`
+   (`1dd907232`) : la porte répondait elle-même. Cet item de ma liste est
+   donc PÉRIMÉ, et je le barre au lieu de le laisser traîner — c'est
+   exactement le genre de ligne qui survit à sa vérité.
+2. **Les onze émetteurs des lots ANC** : jeton, ou départ avec les lots ANC.
+3. **La ligne 137** (`notifications/logic.js`) est **à K2**, déjà renvoyée.
+4. **Trois registres fabriqués en retard sur le code** : artefacts, ils
+   naissent à la pose, chez la coordinatrice.
+
+**ET UNE DEMANDE DE MÉNAGE, POUR QUE ÇA NE SE REPAYE PAS** : cette page porte
+désormais quatre « lignes d'état » de quatre fenêtres, empilées par le haut
+puis par le bas — la seule en vigueur est la dernière, en fin de page. Et
+**deux fenêtres d'un même lot ne doivent pas tourner ensemble** : la seconde
+a coûté une journée de mesures en double, et son brief était périmé de seize
+trains. Un brief qui nomme un socle doit nommer celui du jour.
