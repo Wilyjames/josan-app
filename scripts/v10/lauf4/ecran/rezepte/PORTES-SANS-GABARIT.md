@@ -708,6 +708,37 @@ ne se comblent donc pas par un gabarit : elles tomberaient si l'app donnait un d
 juge cessait d'exiger une ancre d'action là où la porte n'a pas de geste. Ce n'est pas ma décision : c'est dit ici
 pour qu'on cesse de les lire comme un reste de mon travail.
 
+**ET UN CINQUIÈME CAS, TROUVÉ LE 15.10 DANS UN GABARIT POSÉ : UNE PÉRIODE QUE LA RECETTE NE RÈGLE NI NE VÉRIFIE.**
+Né d'un défaut que j'ai failli poser (la proposition de S2 pour `lohnRepository.freigeben` écrivait le mois où
+l'écran ATTERRIT, pas celui du geste), j'ai cherché la même forme ailleurs avec un instrument neuf,
+`_outils/periode-non-citee.mjs` : sur **1 034 gestes servis par le catalogue, 9 gabarits** servent des gestes qui
+nomment une période que leur recette ne cite JAMAIS (45 gestes). L'instrument ne rend pas de verdict — seule la
+source de l'appelant dit si la période est tenue par l'ÉCRAN. Lus un par un :
+
+- **sans danger, la période VOYAGE AVEC L'OBJET cliqué** : `lnManagementRepository.entkoppeln` (7),
+  `.neuZuordnen` (6), `.boxNeuZuordnen` (6) — `monat: monatVon(e)` / `e.dd` (`src/modules/ln/hooks.js:333, 370-371,
+  530-534`) : viser la bonne ligne donne le bon mois.
+- **sans danger, la période est CALCULÉE par l'app** : `dokumentAblage.nachfuehren` (6) — le `zeitraum` vient de
+  `checklisteEntwurf(bund, …)` (`PhaseCSchirme.jsx:330-335`), aucune recette ne pourrait le poser.
+- **sans danger, la période n'est PAS un argument de la porte** : `unterkunft.problemMelden` (6) — l'appelant
+  n'envoie que `{unterkunftId, text}` (`App.jsx:20039-20040`) ; `kraftstoffRepository.lohnabzugVorschlagen` (1) —
+  `{maId, maName, bearbeiter}` (`LeitstandBelege.jsx:531`).
+- **réserve DÉJÀ écrite dans son anmerkung** : `koordinationRepository.berichtSpeichern` (5) — la période est un champ
+  du formulaire dont le défaut d'ouverture est « tag » (`TodoEcke.jsx:151-152`), et les 5 gestes servis portent tous
+  « tag » ; l'anmerkung dit déjà qu'un futur geste « woche » serait écrit en Tagesbericht.
+- **FAUX VERT RÉEL, et il est à moi** : `lohnkostenRepository.hinterlegen` (7). Ses 7 gestes nomment un mois
+  (6 en `periodeKey`, 1 en `monat`) ; l'écran rentab s'ouvre sur la période mémorisée de l'onglet, « **Jahr** tant que
+  personne n'a choisi » (`StatistikBereich.jsx:1835-1837`), ancrée sur `new Date()` (`:1839`), et `ankerKey` vient de
+  cette période (`:319`). La recette ne fait qu'ARRIVER : l'effet écrit la clef de l'ANNÉE, et le geste passe quand même
+  parce que son `erwartet` compte des ÉCRITURES, pas une clef. **Demande d'app, une ligne** : `data-periode={periodenKey(anker,
+  periode)}` sur `<b className="tnum">` (`:216`) — l'idiome exact du `span.mp-l title={mk}` de la barre du Lohn-Monat
+  (`LohnBereich.jsx:939`) — et la garde s'écrit alors comme celle de l'abschluss. Le détail, et ce que je refuse de poser
+  sans banc, sont dans l'anmerkung du gabarit.
+- **hors de portée du catalogue, point K4** : `rz-dok-lohn-senden` (1, `dokumentationRepository.erstellen`). La porte reçoit
+  `datum` du champ de l'écran, par défaut `heuteIso()` (`DokumentationBereich.jsx:67, 97-101`), et le geste
+  `2026-12-09|lohn|t11-6-dokumentation-chronique|2026-11#v3` ne porte AUCUN `datum` — seulement `monat: "2026-11"`,
+  un libellé. Rien à interpoler : c'est au geste de porter son `datum`.
+
 - `abschlussRepository.oeffnen` (0 fautes) †
 - `abschlussRepository.schliessen` (0 fautes)
 - `aktenRepository.konsolidieren` (0 fautes)
