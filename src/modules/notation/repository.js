@@ -238,8 +238,21 @@ const kv = {
     // qui existe déjà.
     const schon = e.id && S.bewertungEreignisse.find((x) => x && x.id === e.id);
     if (schon) return schon;
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LE MEME
+    // POINT, POSE DEUX FOIS, NE COMPTE PLUS DOUBLE. La garde du dessus n'est
+    // armee que « quand l'appelant nomme son ecriture » (l.233-238) — et
+    // l'ecran ne la nommait pas. Mesure du banc rouge : deux poses du meme -3
+    // retiraient -6 points a m05 pour un seul LN en retard, et le journal
+    // l'ecrivait deux fois avec deux totaux differents. L'envoi porte donc sa
+    // propre clef, frappee par l'EMETTEUR a chaque envoi (`clientRequestId`,
+    // l'idiome de sa voisine `stellungnahmeSpeichern` l.521) : une clef deja
+    // vue rend l'ecriture deja faite, sans erreur et sans second effet.
+    const clientRequestId = !e.id ? (clean(e.clientRequestId) || null) : null;
+    const gleicherRuf = clientRequestId
+      && S.bewertungEreignisse.find((x) => x && x.clientRequestId === clientRequestId);
+    if (gleicherRuf) return gleicherRuf;
     const neu = {
-      id: e.id || uid(), mitarbeiterId: e.mitarbeiterId,
+      id: e.id || uid(), clientRequestId, mitarbeiterId: e.mitarbeiterId,
       quelle: e.quelle || "manuell", delta: +e.delta || 0,
       refTabelle: e.refTabelle || null, refId: e.refId || null,
       notiz: clean(e.notiz) || null, erstelltVon: e.erstelltVon || null,

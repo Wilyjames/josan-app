@@ -144,11 +144,16 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
       // 04.09.2026 — RÈGLE (1) : la boîte demande maintenant un MOTIF avant
       // d'effacer. Un motif qui s'arrête à l'écran n'est pas une trace : il
       // traverse la porte et devient la colonne `grund` du Verlauf (n°158).
-      loeschen: async (id, grund) => {
+      // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — cet adaptateur TRANSPORTE la
+      // clef de l'envoi, il ne la fabrique pas : il est traverse a chaque
+      // livraison, donc une clef frappee ici serait neuve a chaque clic et la
+      // porte ne verrait jamais rien. Elle vient de l'ecran, qui l'a frappee
+      // une fois.
+      loeschen: async (id, grund, clientRequestId = null) => {
         const { leser: L } = ref.current;
         await anschlaegeRepository.loeschen({ id, grund: grund || null,
           von: (L && L.name) || null, vonRolle: (L && L.drole) || null,
-          schreibRechte: (L && L.schreibRechte) || null });
+          schreibRechte: (L && L.schreibRechte) || null, clientRequestId });
         refetch();
       },
       alsGelesen: async (id) => {

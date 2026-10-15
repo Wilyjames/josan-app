@@ -10,7 +10,7 @@
 //      (0–100 : bestätigt-Quote + Pünktlichkeit) + Gesamt-Zuverlässigkeit.
 //      Sichtbar nur für Disposition/Leitung — NIE für den Mitarbeiter (§3.4).
 // ============================================================
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -715,10 +715,20 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
   };
   // Composante objective (LN verspätet / Tankbeleg fehlt / Dokument spät) — baisse
   // la note de fiabilité de façon transparente (Wortlaut §2.6, note de fiabilité).
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI, UNE PAR
+  // (HOMME, MOTIF). Chaque bouton est un envoi a lui : une clef unique pour
+  // tout l'ecran ferait passer le point d'un second homme pour un doublon du
+  // premier. Frappee au premier clic et gardee tant que l'envoi n'a pas
+  // reussi — un double clic retirait deux fois les memes points.
+  const objRufRef = useRef({});
+  const objRuf = (k) => (objRufRef.current[k] = objRufRef.current[k]
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const objektivBuchen = async (mId, a) => {
+    const rufKey = `${mId}|${a.quelle}`;
     try {
       await no.bewertungHinzufuegen({ mitarbeiterId: mId, quelle: a.quelle, delta: a.delta,
-        notiz: quelleLabel(a.quelle), erstelltVon: akteur });
+        notiz: quelleLabel(a.quelle), erstelltVon: akteur, clientRequestId: objRuf(rufKey) });
+      delete objRufRef.current[rufKey];
       toast && toast("✓ " + tt(quelleLabel(a.quelle)) + " (" + a.delta + ")");
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
