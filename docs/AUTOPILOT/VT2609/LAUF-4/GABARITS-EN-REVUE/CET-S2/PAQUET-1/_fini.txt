@@ -59,3 +59,27 @@ d'hier soir. CE QUI RESTE À VÉRIFIER PAR CET AVANT DE REPRODUIRE CE TRAVAIL : 
 écrits pour la famille fahrgemeinschaftenRepository n'utilisent PAS eingabe.datum (contrairement à la
 recette que CET a jugée ce soir) — ils restent mesurés à 0 régression, détail dans _registre.txt sous
 chacune des trois portes.
+
+ADDENDUM 2 (15.10.2026, brief de CET elle-même) : mon paquet a changé une troisième fois — 9 portes
+imprimées, 5 à travailler (les 4 autres déjà réglées par CET : todoLoeschen/todoNachricht/
+todoOrganisation TOMBÉES, berichtLoeschen RETENUE). CET donne un nouvel idiome, confirmé valide par
+seite.mjs:64-78 : data-<module>-key={x.id} sur CHAQUE LIGNE + data-anker="<module>.<module>.<geste>"
+FIXE à l'intérieur, composables en [data-<module>-key="${eingabe.id}"] [data-anker="..."]. 3 gabarits
+écrits avec cet idiome (ou son équivalent data-testid/data-id+data-anker déjà posé par l'app) :
+koordinationRepository.berichtStatusSetzen (data-koordination-key + data-testid="bericht-setz-"+statut,
+généralise à TOUS les statuts car le mot du bouton EST le statut), sonstigeAntraegeRepository.
+antragBearbeiten (data-anker="antrag."+id, déjà posé, câblé pour status="genehmigt" seulement — le mot
+du bouton ne reprend pas le statut), koordinationRepository.todoStatus (écran « todos », data-anker
+fixe + data-id={t.id}, câblé pour status="erledigt" seulement, même limite). 1 porte motivée (NON
+ÉCRIT) : entscheidungRepository.statusSetzen — eingabe.id est un remplacement accolade ET
+eingabe.baustelle est absent, deux inconnues empilées pour trouver la bonne carte (écran rentab,
+ENTSCHEIDUNGSCENTER monté une fois par Baustelle ouverte) ; le fallback data-wert (porte le statut
+cible en clair, sans besoin d'id) ne suffit pas à lui seul tant que la Baustelle à ouvrir reste
+inconnue. koordinationRepository.todoPruefungAufheben (déjà motivée les soirs précédents) :
+ré-ouverte et re-vérifiée sur la tête de ce soir à la demande de CET — .taa-zeile (TeamleiterBereich.
+jsx:711) porte toujours AUCUN attribut DOM pour l'id, conclusion inchangée. essai-pose.mjs sur les 7
+gabarits de ce paquet (les 4 d'hier + les 3 de ce soir) : 3941 → 3982 jouables (+41), 0 DEVENU FAUTIF.
+22 gestes gagnés n'attendent pas « ok » (acteur faux / droit retiré / version périmée) : vérifiés un à
+un contre le code (garde côté porte ou carte entière masquée par un précédent catalogue déjà accepté,
+jamais un bouton désactivé qu'on force) — détail par porte dans _registre.txt. npm run build vérifié
+vert avant de produire. Je m'arrête : plus rien dans ma file de ce soir.
