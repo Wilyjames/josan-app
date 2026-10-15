@@ -1,0 +1,10 @@
+{
+  "familie": "tor-lnManagementRepository-akzeptieren",
+  "schirm": "ln",
+  "braucht": ["key"],
+  "toren": ["lnManagementRepository.akzeptieren"],
+  "schritte": [
+    { "klick": "[data-anker=\"ln.ln-management.akzeptieren\"][data-ln-management-key=\"${eingabe.key}\"]" }
+  ],
+  "anmerkung": "LnManagementView.jsx:564-566 (daté 15.10). Idiome clef+ancre SUR LE MÊME ÉLÉMENT : button[data-anker=\"ln.ln-management.akzeptieren\"][data-ln-management-key={e.key}], rendu si e.lnStatus===\"eingereicht\" et pas mussOeffnen(e) (le fichier doit déjà avoir été ouvert). Appel direct akzeptieren(e), pas de frage(). eingabe.key réel au format \"23.11-29.11.26|2|3\" (weekTag|bi|pi), non un remplacement. Écran ln (schirmHints : lnb/qm/gf)."
+}

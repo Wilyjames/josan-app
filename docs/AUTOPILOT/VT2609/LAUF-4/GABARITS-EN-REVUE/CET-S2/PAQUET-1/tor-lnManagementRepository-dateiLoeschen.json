@@ -1,0 +1,12 @@
+{
+  "familie": "tor-lnManagementRepository-dateiLoeschen",
+  "schirm": "ln",
+  "braucht": ["key", "grund"],
+  "toren": ["lnManagementRepository.dateiLoeschen"],
+  "schritte": [
+    { "klick": "[data-anker=\"ln.ln-management.datei-loeschen\"][data-ln-management-key=\"${eingabe.key}\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "LnManagementView.jsx:571 (idiome clef+ancre sur le même élément, daté 15.10) → dateiLoeschenFragen(e) (:198-208) → frage({gefahr:true,eingabe:{label:\"Grund (Pflicht)\",pflicht:true}}) → input.frage-voll (pas mehrzeilig) → mgmt.dateiLoeschen(e,a.text). .frage-box .frage-voll, idiome déjà posé. eingabe.key réel (même format que akzeptieren). Écran ln."
+}

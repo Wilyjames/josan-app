@@ -1,0 +1,12 @@
+{
+  "familie": "tor-lnManagementRepository-tankbelegZuordnungVerwerfen",
+  "schirm": "ln",
+  "braucht": ["belegId", "grund"],
+  "toren": ["lnManagementRepository.tankbelegZuordnungVerwerfen"],
+  "schritte": [
+    { "klick": "[data-ln-management-key=\"${eingabe.belegId}\"] button[data-anker=\"ln.ln-management.tankbeleg-zuordnung-verwerfen\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Même scoping composable que tankbelegZuordnungFreigeben (LnManagementView.jsx:1667,1685). Rendu seulement si b.vorschlagOffen && darfFreigeben. hooks.js:902-913 : frage({gefahr:true,eingabe:{label:\"Grund\",pflicht:true}}) → input.frage-voll → lnManagementRepository.tankbelegZuordnungVerwerfen. eingabe.belegId réel. Écran ln."
+}

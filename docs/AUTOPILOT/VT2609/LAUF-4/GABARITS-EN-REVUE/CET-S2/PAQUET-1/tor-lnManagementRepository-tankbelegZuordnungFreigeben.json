@@ -1,0 +1,10 @@
+{
+  "familie": "tor-lnManagementRepository-tankbelegZuordnungFreigeben",
+  "schirm": "ln",
+  "braucht": ["belegId"],
+  "toren": ["lnManagementRepository.tankbelegZuordnungFreigeben"],
+  "schritte": [
+    { "klick": "[data-ln-management-key=\"${eingabe.belegId}\"] button[data-anker=\"ln.ln-management.tankbeleg-zuordnung-freigeben\"]" }
+  ],
+  "anmerkung": "LnManagementView.jsx:1667,1683 (daté 15.10) : clef sur le <div className=\"drow\" data-ln-management-key={b.belegId}> parent (section « Tankbelege pro Baustellenkasten »), ancre sur le bouton descendant, idiome composable comme documenté (seite.mjs). Rendu seulement si b.vorschlagOffen && darfFreigeben. Appel direct tankbelegZuordnungFreigeben(b) (hooks.js:896-901), AUCUNE frage() — « tout ce qui se fait automatiquement doit être freigegeben par l'homme » (commentaire :883-895), le clic suffit. eingabe.belegId réel. Écran ln."
+}

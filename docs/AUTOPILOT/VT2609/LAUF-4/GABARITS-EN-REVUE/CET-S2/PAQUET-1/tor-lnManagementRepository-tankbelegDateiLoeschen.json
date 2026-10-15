@@ -1,0 +1,12 @@
+{
+  "familie": "tor-lnManagementRepository-tankbelegDateiLoeschen",
+  "schirm": "ln",
+  "braucht": ["belegId", "grund"],
+  "toren": ["lnManagementRepository.tankbelegDateiLoeschen"],
+  "schritte": [
+    { "klick": "[data-anker=\"ln.ln-management.tankbeleg-datei-loeschen\"][data-ln-management-key=\"${eingabe.belegId}\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "LnManagementView.jsx:1406/1636 (idiome clef+ancre sur le même élément, deux rendus possibles — Tankbelege ohne Kasten et Dateien abgeleitet — daté 15.10) → mgmt.tankbelegDateiLoeschen(b) (hooks.js:822-837) → frage({gefahr:true,eingabe:{label:\"Grund\",pflicht:true}}) → input.frage-voll. eingabe.belegId réel (\"tankbeleg-anfrage-nr-6\"). Écran ln. eingabe.dateiId non interpolé (convention RueckwegKnopf, l'app le lit par fermeture sur b.dateiId)."
+}

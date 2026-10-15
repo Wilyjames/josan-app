@@ -1,0 +1,12 @@
+{
+  "familie": "tor-lnManagementRepository-tankbelegAufheben",
+  "schirm": "ln",
+  "braucht": ["belegId", "grund"],
+  "toren": ["lnManagementRepository.tankbelegAufheben"],
+  "schritte": [
+    { "klick": "button[data-anker=\"ln.ln-management.tankbeleg-aufheben\"][data-ln-management-key=\"${eingabe.belegId}\"], [data-ln-management-key=\"${eingabe.belegId}\"] button[data-anker=\"ln.ln-management.tankbeleg-aufheben\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "DEUX rendus possibles de ce bouton (daté 15.10) : LnManagementView.jsx:1634 (clef+ancre sur LE MÊME <button>, section « Tankbelege ohne Kasten ») OU :1686 (ancre seule sur le <button>, clef portée par le <div className=\"drow\"> parent, :1667, section « Tankbelege pro Baustellenkasten »). Sélecteur double (virgule = OU) pour couvrir les deux sans savoir à l'avance dans laquelle des deux sections se trouve le Beleg visé. → hooks.js:863-881 frage({gefahr:true,eingabe:{label:\"Grund\",pflicht:true}}) → input.frage-voll → lnManagementRepository.tankbelegAufheben. eingabe.belegId réel. Écran ln."
+}
