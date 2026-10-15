@@ -1080,3 +1080,54 @@ en exigeant un `kosten` que la marche n'a pas, soit en cliquant un bouton absent
 ⟶ **Ce qui ferme cette porte est un `rezept.familie` par variante dans le Drehbuch** (le catalogue le
 lit déjà en priorité, `rezepte.mjs:111-115`), ou trois `tor` distincts. **Décision de Drehbuch, pas
 de catalogue.**
+
+## 16.10.2026 — QUATRE PORTES `fahrgemeinschaft` QUE JE N'ÉCRIS PAS : ELLES N'ONT PAS DE GESTE D'ÉCRAN, ET LES DEUX PORTES QUI LES DÉCLENCHENT SONT DÉJÀ ÉCRITES
+
+Elles arrivaient dans la tranche rendue à CET-S1 (tableau `ÉCRIRE`, 3 fautes
+chacune, **12 fautes en tout**), avec une ancre nommée qui résout :
+
+- `fahrgemeinschaftRepository.fahrerAusgefallen`
+- `fahrgemeinschaftenRepository.fahrerAusgefallen`
+- `fahrgemeinschaftRepository.fahrerZurueck`
+- `fahrgemeinschaftenRepository.fahrerZurueck`
+
+**AUCUN COMPOSANT NE LES APPELLE.** Mesuré sur tout `src/` hors essais : les
+seuls fichiers qui prononcent ces deux noms sont
+`src/modules/fahrgemeinschaft/repository.js` (qui les définit, l.447/478 et
+l.1037/1074, plus les deux façades l.1369/1374) et
+`src/modules/durchfuehrung/repository.js` (qui les importe l.32). **Zéro `.jsx`.**
+
+Dans `durchfuehrung`, elles sont enveloppées par deux fonctions **privées au
+fichier** — `fahrerAusfall` (l.99) et `fahrerWiederDa` (l.105) — appelées en
+best-effort depuis trois endroits, tous à l'intérieur d'un AUTRE geste :
+
+| appel | depuis | quand |
+|---|---|---|
+| `fahrerAusfall` | `durchfuehrungRepository.setzen` (l.413) | le statut devient `nicht_durchgefuehrt` |
+| `fahrerWiederDa` | `durchfuehrungRepository.setzen` (l.474) | on dément un `nicht_durchgefuehrt` |
+| `fahrerWiederDa` | `durchfuehrungRepository.alleDurchgefuehrt` (l.586) | le démenti en lot |
+
+Le fichier le dit lui-même (l.85-97, S63) : *« l'homme de S63 n'est pas supprimé
+— il n'est simplement PAS VENU »*, et *« best-effort comme `melde` : un
+transport muet ne fait pas échouer le constat lui-même »*. Ce n'est pas une
+porte qu'un humain pousse, c'est la conséquence d'un constat.
+
+**ET LES DEUX PORTES QUI LES DÉCLENCHENT ONT DÉJÀ LEUR GABARIT DANS CE
+CATALOGUE** : `durchfuehrung-setzen-nicht-durchgefuehrt` et
+`tor-durchfuehrungRepository-alleDurchgefuehrt`. Jouer l'un de ces deux
+gabarits exécute déjà le code de ces quatre portes.
+
+**MOTIF DU REFUS.** Écrire un gabarit ici reviendrait à inventer un geste
+d'écran qui n'existe pas : l'ancre nommée dans le tableau,
+`einsatzleiter-fg-fahrer-fehlt` (`FgProbleme.jsx:68`), est un
+`<div className="drow">` qui **AFFICHE** un problème — un lecteur, pas un
+bouton. Les deux seuls boutons de ce fichier (`fg-problem-klaeren` l.72,
+`fg-problem-wieder-oeffnen` l.97) appartiennent à `fgProblemRepository`, le
+domaine de K2. Un gabarit qui cliquerait l'ancre de la ligne cliquerait un
+conteneur, et un gabarit qui cliquerait un de ces deux boutons écrirait dans
+le lot d'un autre.
+
+**CE QUI RESTE À FAIRE, ET CE N'EST PAS UN GABARIT.** Si l'on veut que ces
+quatre portes comptent comme couvertes, c'est à l'instrument de le dire : les
+deux gabarits de `durchfuehrung` les exécutent. La demande va à qui tient le
+compte des portes, pas au catalogue.

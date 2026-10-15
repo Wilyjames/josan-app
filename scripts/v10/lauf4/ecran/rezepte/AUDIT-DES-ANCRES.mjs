@@ -48,6 +48,40 @@ export const LEGITIMES = Object.freeze({
     "data-testid passé par un prop nommé `testId`, que le relevé ne suit pas : RueckwegKnopf.jsx:72 ← VerwaltungBereich.jsx:1782",
 });
 
+/**
+ * LA CINQUIÈME CÉCITÉ, ET ELLE ÉTAIT DANS CET INSTRUMENT-CI. `auditDerAnker`
+ * ne relevait que les `[data-anker="…"]` et les noms nus : un sélecteur peut
+ * viser N'IMPORTE QUEL attribut (`[data-anummer=…]`, `[data-fuhrpark-key=…]`,
+ * `[data-nk=…]`), et un attribut que l'app ne porte pas donne un pas MORT
+ * sans que rien ne le dise. Mesuré le 16.10 : les 17 attributs visés par le
+ * catalogue existent tous dans `src/`, ZÉRO orphelin — mais il fallait un
+ * banc pour le savoir, pas une relecture.
+ *
+ * Rend [{ attribut, familien, dateien }] pour ceux que `src/` NE porte pas.
+ */
+export function auditDerAttribute(dir = ICI) {
+  const vu = new Map();
+  for (const datei of readdirSync(dir).filter((n) => n.endsWith(".json")).sort()) {
+    const r = JSON.parse(readFileSync(join(dir, datei), "utf8"));
+    for (const s of r.schritte || []) {
+      for (const art of ANKER_ARTEN) {
+        const v = s[art];
+        if (typeof v !== "string") continue;
+        for (const m of v.matchAll(/\[(data-[a-z0-9-]+)[=\]]/g)) {
+          if (!vu.has(m[1])) vu.set(m[1], new Set());
+          vu.get(m[1]).add(r.familie);
+        }
+      }
+    }
+  }
+  const out = [];
+  for (const [attribut, familien] of [...vu].sort()) {
+    const dateien = grep(`${attribut}=`, "src");
+    out.push({ attribut, familien: [...familien].sort(), dateien: dateien.length });
+  }
+  return out;
+}
+
 export function auditDerAnker(dir = ICI) {
   const code = codeAnker();
   const register = ankerRegister();
@@ -83,30 +117,6 @@ export function auditDerAnker(dir = ICI) {
   return { anzahl: cites.size, gut, interpoliert, legitim, fehlt, releve: code.size };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const r = auditDerAnker();
-  console.log(`relevé du code : ${r.releve} ancres`);
-  console.log(`ancres citées par le catalogue : ${r.anzahl}`);
-  console.log(`  résolues                                  : ${r.gut.length}`);
-  console.log(`  interpolées (une par valeur du geste)     : ${r.interpoliert.length}`);
-  console.log(`  composées ou par prop, vérifiées à la main: ${r.legitim.length}`);
-  console.log(`  NE RÉSOLVENT PAS                          : ${r.fehlt.length}`);
-  for (const x of r.interpoliert) console.log(`   ~ ${x.anker}   <- ${x.familien.join(", ")}`);
-  for (const x of r.legitim) console.log(`   = ${x.anker}   <- ${x.familien.join(", ")}\n       ${x.grund}`);
-  // UN ROUGE NE DIT RIEN DE L'APP TANT QUE LES TROIS CÉCITÉS NE SONT PAS
-  // FERMÉES : on les ferme ICI, et le rapport dit laquelle a parlé.
-  let mort = 0;
-  for (const x of r.fehlt) {
-    const c = cecite(x.anker);
-    if (!c) { mort++; console.log(`   ✗ MORTE  ${x.anker}   <- ${x.familien.join(", ")}`); continue; }
-    const quoi = { id: "existe comme `id` — le PAS a la mauvaise forme", klasse: "existe comme classe — le PAS a la mauvaise forme",
-      gebaut: "attribut CALCULÉ : l'ancre est réelle, le relevé ne la suit pas", prop: "littéral passé en prop : réelle, le relevé suit `anker` et pas `testId`",
-      rezept: "clef de RECETTE de la maison, pas une ancre du DOM" }[c.art];
-    console.log(`   ? ${x.anker}   <- ${x.familien.join(", ")}\n       ${c.art} : ${quoi}\n       ${c.ort}${c.remede ? `   remède : ${c.remede}` : ""}`);
-  }
-  // Seul un nom qu'AUCUNE cécité n'explique fait rougir ce banc.
-  process.exitCode = mort ? 1 : 0;
-}
 
 // ============================================================
 //  LES TROIS CÉCITÉS D'UN ROUGE (16.10.2026, sur la mesure de K2
@@ -234,4 +244,82 @@ export function cecite(nom) {
   const ailleurs = grep(n, "scripts", false).concat(grep(n, "src", false).filter((f) => !QUELLE(f)));
   if (ailleurs.length) return { art: "rezept", ort: ailleurs[0], remede: null };
   return null;
+}
+
+// ============================================================
+//  LE PLI FERMÉ — L'ANGLE MORT DU VERT (16.10.2026).
+//
+//  UNE ANCRE QUI RÉSOUT N'EST PAS UNE ANCRE ATTEIGNABLE. La coordination l'a
+//  mesuré sur deux ancres `erfahrung.*` qui vivent dans un `<details>` SANS
+//  `open` (ErfahrungAbschnitt.jsx:243 et :335), et K2 a buté dessus sur TROIS
+//  gabarits sur sept : ce n'est pas un cas particulier, c'est une classe, et
+//  aucune carte ne la porte. Un `<summary>` est un PÉAGE : il faut le cliquer
+//  avant, et le pas qui manque ne se voit sur aucun relevé d'ancres.
+//
+//  L'APPROXIMATION EST NOMMÉE, parce qu'elle ne remplace pas la lecture : on
+//  compte les `<details` ouverts et les `</details>` fermés AVANT la ligne de
+//  l'ancre, dans LE MÊME fichier. Plus d'ouverts que de fermés = l'ancre est
+//  sous un pli. Ce compte ne suit ni un composant imbriqué, ni un péage d'une
+//  autre forme (« Inhalt anzeigen », un onglet, un volet). Il signale, il ne
+//  tranche pas — comme `cecite`.
+// ============================================================
+import { existsSync } from "node:fs";
+
+/** Rend { plis, ouvertAn } quand l'ancre est sous un pli fermé, sinon null. */
+export function pliUeber(anker, ortMitZeile) {
+  const datei = String(ortMitZeile || "").split(":")[0];
+  if (!datei || !existsSync(join(RACINE, datei))) return null;
+  const zeilen = readFileSync(join(RACINE, datei), "utf8").split("\n");
+  const bis = zeilen.findIndex((z) => z.includes(anker));
+  if (bis < 0) return null;
+  let auf = 0, zu = 0; const offen = [];
+  for (let k = 0; k < bis; k++) {
+    for (const m of zeilen[k].matchAll(/<details([^>]*)>/g)) { auf++; if (!/\bopen\b/.test(m[1])) offen.push(k + 1); }
+    zu += (zeilen[k].match(/<\/details>/g) || []).length;
+  }
+  const drin = auf - zu;
+  return drin > 0 && offen.length ? { plis: drin, ouvertAn: offen.slice(-drin) } : null;
+}
+
+// ------------------------------------------------------------
+//  LE RAPPORT, EN DERNIER : il appelle `cecite` et `grep`, déclarés
+//  plus haut en `const`. Placé au milieu du fichier, il levait
+//  « Cannot access 'grep' before initialization » — le bloc CLI
+//  s'exécute PENDANT l'évaluation du module, pas après.
+// ------------------------------------------------------------
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const r = auditDerAnker();
+  console.log(`relevé du code : ${r.releve} ancres`);
+  console.log(`ancres citées par le catalogue : ${r.anzahl}`);
+  console.log(`  résolues                                  : ${r.gut.length}`);
+  console.log(`  interpolées (une par valeur du geste)     : ${r.interpoliert.length}`);
+  console.log(`  composées ou par prop, vérifiées à la main: ${r.legitim.length}`);
+  console.log(`  NE RÉSOLVENT PAS                          : ${r.fehlt.length}`);
+  for (const x of r.interpoliert) console.log(`   ~ ${x.anker}   <- ${x.familien.join(", ")}`);
+  for (const x of r.legitim) console.log(`   = ${x.anker}   <- ${x.familien.join(", ")}\n       ${x.grund}`);
+  // UN ROUGE NE DIT RIEN DE L'APP TANT QUE LES TROIS CÉCITÉS NE SONT PAS
+  // FERMÉES : on les ferme ICI, et le rapport dit laquelle a parlé.
+  let mort = 0;
+  for (const x of r.fehlt) {
+    const c = cecite(x.anker);
+    if (!c) { mort++; console.log(`   ✗ MORTE  ${x.anker}   <- ${x.familien.join(", ")}`); continue; }
+    const quoi = { id: "existe comme `id` — le PAS a la mauvaise forme", klasse: "existe comme classe — le PAS a la mauvaise forme",
+      gebaut: "attribut CALCULÉ : l'ancre est réelle, le relevé ne la suit pas", prop: "littéral passé en prop : réelle, le relevé suit `anker` et pas `testId`",
+      rezept: "clef de RECETTE de la maison, pas une ancre du DOM" }[c.art];
+    console.log(`   ? ${x.anker}   <- ${x.familien.join(", ")}\n       ${c.art} : ${quoi}\n       ${c.ort}${c.remede ? `   remède : ${c.remede}` : ""}`);
+  }
+  // LE PLI FERMÉ : une ancre qui résout et qu'un `<summary>` garde.
+  const plis = [];
+  for (const x of r.gut) { const q = pliUeber(x.anker, x.ort); if (q) plis.push({ ...x, ...q }); }
+  console.log(`\nancres résolues sous un pli <details> sans open : ${plis.length}`);
+  for (const x of plis) console.log(`   ⚠ ${x.anker}   <- ${x.familien.join(", ")}\n       ${x.ort} — pli ouvert l.${x.ouvertAn.join(",")} : le pas doit cliquer le <summary> AVANT`);
+
+  // LES ATTRIBUTS, cinquième cécité de cet instrument lui-même.
+  const attrs = auditDerAttribute();
+  const orphelins = attrs.filter((a) => !a.dateien);
+  console.log(`\nattributs visés par les sélecteurs : ${attrs.length} ; orphelins (absents de src/) : ${orphelins.length}`);
+  for (const a of orphelins) console.log(`   ✗ ${a.attribut}   <- ${a.familien.join(", ")}`);
+  // Seul un nom qu'AUCUNE cécité n'explique, ou un attribut orphelin, fait
+  // rougir ce banc.
+  process.exitCode = mort || orphelins.length ? 1 : 0;
 }
