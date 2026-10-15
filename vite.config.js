@@ -107,6 +107,18 @@ export default defineConfig({
   //  Garde : src/__tests__/n285-der-pool-den-niemand-begrenzte.test.js
   // ----------------------------------------------------------------
   test: {
+    // 15.10.2026 (K1, mesure du LAUF 4, feu de la coordination) — CE QU UN BANC
+    // VERT IMPRIME DOIT SE LIRE. Mesure : sonde d une ligne, un test qui PASSE
+    // avec un `console.log`, sortie redirigee — ZERO occurrence. Seuls les
+    // tests ROUGES parlaient. Or la campagne a pris l habitude de NOMMER un
+    // ecart au lieu de rougir (liens.test.js (2), (3), (7), (8), (9), et les
+    // temoins d autres lots qui disent « nomme sans rougir ») : tout cela se
+    // disait dans le vide. Un ecart qui ne se lit nulle part ne mesure rien.
+    // `onConsoleLog: () => true` ne suffit pas (mesure : toujours zero) ; c est
+    // l interception elle-meme qui retient la sortie d un test vert. Cote a
+    // payer, dit ici : plus de prefixe « stdout | fichier > test », et les
+    // lignes des 4 workers peuvent s entrelacer.
+    disableConsoleIntercept: true,
     testTimeout: 20000,
     hookTimeout: 20000,
     maxWorkers: 4,
