@@ -51,7 +51,70 @@ git checkout l4c-didem && git merge origin/v2-socle   # on AMÈNE le socle à so
 et jamais `checkout -B l4c-didem origin/v2-socle`. Si `src/` entre en conflit :
 `merge --abort` et le dire, c'est une exclusion motivée, pas un arbitrage.
 
-### LE VOLUME RÉEL, MESURÉ AVANT DE TRAVAILLER (ce que COORD demande d'abord)
+### LE VOLUME RÉEL DE MA PART DE LA FILE — DEUX CHIFFRES, AVANT DE PLANIFIER
+Compté sur `BEFUNDE-M4-PART-D-APP.jsonl` du socle `ddb4f1d77`, champ `chez` :
+93 lignes, **D-IDEM 36**, (à attribuer) 17, D3 16, D2 15, D1 9. Les 36 sont donc
+bien à moi, plus du double de n'importe quel autre lot. **Mais la part NEUVE est
+beaucoup plus petite que 36, et c'est le chiffre qui compte :**
+
+| | |
+|---|---|
+| lignes `chez: D-IDEM` | **36** |
+| dont **déjà VERTES** (les 13 portes de cette fenêtre) | **13** |
+| dont **retirée à D-IDEM** par COORD (`lnAnfrageRepository.anfordern` → D2) | **1** |
+| **restant à instruire** | **22** |
+| **défauts établis parmi ces 22** | **0** — aucune n'a encore été rejouée |
+
+Les 13 déjà vertes, nommées pour qu'on ne les réinstruise pas :
+`kfzKostenSpeichern`, `bueroRepository.eintragen`, `berichtSpeichern`,
+`zielSpeichern`, `rueckRepository.erfassen`, `eigeneKostenSpeichern`,
+`dokumentSpeichern`, `kostenSpeichern`, `inventarSpeichern`,
+`ereignisSpeichern`, `lnHochladen`, `bewertungHinzufuegen`,
+`anschlaegeRepository.loeschen`.
+
+**Les 22 restantes** : `anschlaegeRepository.erstellen`,
+`fuhrparkRepository.fahrzeugAnfrageStellen`, `abschlussRepository.schliessen`,
+`fgProblemRepository.melden`, `materialRepository.qrEinzelKategorieSetzen`,
+`zeitbefundRepository.korrigieren`, `fuhrparkRepository.panneMelden`,
+`fuhrparkRepository.fahrzeugDokumentAnlegen`, `dokumentAblage.papierLnAnlegen`,
+`dossierRepository.ketteVermerken`, `zeitbefundRepository.abwesenheitEintragen`,
+`nichtkonformitaetenRepository.erklaerungAnfordern`,
+`kraftstoffRepository.tankbelegDirektAnlegen`,
+`nichtkonformitaetenRepository.massnahmeHinzufuegen`,
+`zeitbefundRepository.abrechnungNachtragen`, `dokumentationRepository.archivieren`,
+`dokumentationRepository.erstellen`, `dokumentationRepository.senden`,
+`dokumentAblage.nachfuehren`, `global.globalDemoAktivieren`,
+`backup.adminProtokolleLoeschen`, `backup.dashboardsZuruecksetzen`.
+
+> **TROIS DE CES 22 NE RESSEMBLENT PAS À DES PORTES D'APP** et sont les
+> premières candidates au « pas un défaut » que COORD attend :
+> `global.globalDemoAktivieren` (l'activation de la démo),
+> `backup.adminProtokolleLoeschen` et `backup.dashboardsZuruecksetzen` (des
+> remises à zéro d'administration). Un rejeu y est peut-être le geste MÊME que
+> la maison autorise — c'est la seconde question (« ce qui passe, est-il
+> AUTORISÉ à passer ? »), pas un garde à bâtir.
+> Et `dokumentationRepository.senden` est la porte que M4 citait comme le
+> PATRON de la forme (a) : elle prend déjà une clef d'appelant. La réinstruire
+> comme un défaut serait répéter l'erreur de ② `berichtSpeichern`.
+
+### ⚠ MON PROPRE CHIFFRE DE 50 EST À RETIRER, PAS À CITER
+COORD tranche : « ne cite NI 39, NI 48, NI 72 : D1-B a obtenu les trois, tous
+faux, plus 58 sites d'appel indécidables où l'objet passe par une variable ».
+**Mon compte de 50 ci-dessous appartient à cette même famille et ne doit pas
+être cité non plus** — il a la faiblesse exacte que D1-B a trouvée : un parse
+statique ne voit pas l'objet qui arrive par une variable. Je le laisse écrit
+pour mémoire, avec son outil, et non comme un résultat.
+
+**LA FORMULATION EST CORRIGÉE PAR D1-B, ET LA MIENNE ÉTAIT TROP LARGE** :
+réfutée sur `kraftstoffRepository.belegErgaenzen`
+(`kraftstoff/repository.js:1267`) — redéposer LE MÊME fichier ne change rien au
+magasin, et l'avis REPART quand même : deux avis, deux `id` fabriqués. Donc ce
+n'est pas « la porte peut rejouer » (ma classe ① mesurait l'ÉCRITURE) mais :
+**un avis empile si sa porte peut être RAPPELÉE, même quand elle n'écrit rien.**
+La mesure doit donc compter **les lignes d'avis**, pas les lignes du magasin —
+c'est un banc différent de celui que j'avais prévu.
+
+### LE VOLUME DES AVIS, MESURÉ — GARDÉ POUR MÉMOIRE, PAS COMME RÉSULTAT
 Parse par équilibrage d'accolades sur tout `src/` hors `__tests__`, chaque appel
 `melde({…})` / `.sende({…})`, `id:` cherché **au premier niveau** de l'objet (un
 `id:` imbriqué, dans `ref:` par exemple, n'est pas la clef d'identité de l'avis) :
@@ -74,6 +137,38 @@ Têtes : `kraftstoff/repository.js` 8, `legacy/App.jsx` 6,
 > Construire le sous-ensemble sur deux définitions différentes le bâtirait sur
 > du sable. **Étape 0 : reprendre la liste de D1 nommément et dire, site par
 > site, lesquels des 50 elle retient et pourquoi.**
+
+### LE DÉCOUPAGE EST PAR FONCTION, PAS PAR FICHIER — VÉRIFIÉ, RIEN À RENDRE
+COORD tranche que `lnAnfrageRepository.anfordern` (`anfrageRepository.js:57`)
+est **à D2, un seul propriétaire** : elle figurait sous deux `chez` dans la
+file. Et dans `src/modules/lohn/buero.js`, `eintragen` est à moi tandis que
+`loeschen` et `wiederherstellen` sont à D2.
+
+**Mesuré sur mon diff, et rien n'est à rendre :**
+- `git diff origin/v2-socle...HEAD --name-only | grep anfrage` → **aucun
+  fichier** : D-IDEM n'a jamais écrit cette porte ;
+- dans `buero.js`, la seule signature touchée est **`eintragen`** ;
+  `loeschen` et `wiederherstellen` ne sont pas dans mon diff.
+
+Si je vois un vrai défaut d'idempotence sur une porte de D2, **je le lui écris
+et c'est elle qui pose** — sauf que cette fenêtre ne peut écrire à personne
+(voir l'adresse plus bas), donc ça passe par cette page et par COORD.
+
+### LES RÈGLES QUE LES AUTRES LOTS ONT PAYÉES CETTE NUIT
+- **DEUX questions avant de corriger, et c'est la seconde qui sauve** : « qui,
+  dans l'app réelle, appelle la porte de cette façon ? » ET « ce qui passe,
+  est-il AUTORISÉ à passer ? ». **« Ça passe » n'est pas « il manque un
+  garde »** : D3 bis a sauvé `kastenNachPlanZuruecknehmen` d'un garde qui
+  aurait cassé la correction tardive que le §9.3 autorise.
+- **Un geste de masse SAUTE au lieu de refuser** (il ne peut pas porter de
+  motif par ligne) : la question est « rien ne passe, ou ça passe ? », jamais
+  « y a-t-il un motif de refus ? ». Si la porte saute déjà, l'entrée de la file
+  est FAUSSE et bâtir une garde casserait le geste.
+- **NEUF gestes de la famille du faux vert sont des GARDES QUI MARCHENT**,
+  désarmées par le repli du banc : `clean(grund)` est vrai sur un objet, donc
+  « Grund ist Pflicht » ne part jamais, le banc lit « ok » contre « refus
+  attendu » et marque FAIL. **Ça ressemble à un défaut d'app, c'est l'inverse
+  exact.** Un rouge de cette forme ne se corrige pas : il se signale.
 
 ### LA MÉTHODE QUE COORD A POSÉE, À SUIVRE TELLE QUELLE
 1. **Parcourir les sites et mesurer si la porte PEUT REJOUER** — pas déduire :
