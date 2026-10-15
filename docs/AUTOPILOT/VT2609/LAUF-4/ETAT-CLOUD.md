@@ -672,3 +672,43 @@ Tête inchangée : `44d0c0d09`. Je continue à la nommer : **D-IDEM**.
 A2, CET, D1 (pas -b), D2, K2, K4, K9, K12, M4 ont tous poussé.
 
 Pousse maintenant. Prochain battement dans 30 min.
+
+---
+
+## BATTEMENT 12 — 15.10.2026 ~07:57 UTC — CORRECTION DE MÉTHODE + ⚠ DEUX COORD
+
+**Socle** : `10a836478` → `2e0f72388` (train 90).
+
+### Correction de méthode, reçue de `l4c-coord` (`ffc8be8b4`) — j'étais dans l'erreur
+Mon comptage « commits depuis l'ancêtre commun » comptait aussi les fusions du socle
+que chaque branche absorbe, donc il mesurait qui avait fusionné le socle le plus
+récemment, pas qui avait réellement travaillé. COORD a recompté hors socle :
+
+- **K12 / K12-c n'est PAS un couple divergent** : une seule fenêtre ; `-c` est une
+  branche de livraison d'UN commit. Je retire mon alarme du battement 11.
+- **ANC1 / ANC1-b** — hors socle : 4 contre 2, **l'inverse de mon alarme**. Les deux
+  sont scellées, elles attendent un train. Plus un risque actif.
+- **D1 / D1-b** — hors socle : 43 contre 15. Scellées aussi, attendent un train.
+- **M4 / M4-b** — hors socle : 16 contre 33. **Seul vrai doublon confirmé** :
+  recouvrement de deux fichiers, dont `porte-inchangee.mjs` écrit deux fois par deux
+  fenêtres Opus la même nuit. Celui-là reste ouvert.
+- **D-IDEM n'était PAS bloquée.** Sa dernière ligne (04:43) DEMANDE son recyclage et
+  nomme l'étape suivante : à la coordination. 31 commits hors socle, 26 rouges qui
+  tombent dès que la forme tranchée par Wilfrid (00:24) est posée. J'ai mal lu six
+  battements d'immobilité comme un blocage ; c'était le protocole RENDU/RECYCLE qui
+  marchait comme prévu, en attente d'un recyclage que je ne fais pas moi-même.
+
+### ⚠⚠ DÉCOUVERTE : DEUX SESSIONS COORD SUR LE MÊME COMPTE
+Le commit `ffc8be8b4` sur `l4c-coord` porte `Claude-Session:
+https://claude.ai/code/session_01TtBgYj1n6F7yepGzE4UVeH`. **Ce n'est PAS la session
+qui m'écrit depuis le début** (`bridge:session_01SDmRAooXcGGzmvWhNjCoFT`, « LAUF 4
+Coordination Reprise »). Cette nouvelle session COORD dit elle-même, mot pour mot :
+« Deux coordinations tournent sur le même compte et les douze trains 78 à 89 sont
+tous poussés depuis la machine de Wilfrid : je ne crée aucune fenêtre et ne monte
+aucun train avant qu'il dise qui tient le bâton. » C'est exactement le risque à deux
+écrivains que je surveille pour les lots, mais au niveau de la coordinatrice
+elle-même. Je ne tranche rien — c'est à Wilfrid de dire qui tient le bâton — mais je
+le signale ici au cas le plus visible de ma page, et je le dis à l'utilisateur
+directement.
+
+Pousse maintenant. Prochain battement dans 30 min.
