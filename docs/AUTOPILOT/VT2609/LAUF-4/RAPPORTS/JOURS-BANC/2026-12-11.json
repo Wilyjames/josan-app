@@ -17,19 +17,21 @@
   },
   "gespielt": 129,
   "summe": {
-    "MONDE": 49,
+    "MONDE": 40,
     "FAIL": 40,
-    "PASS": 38,
+    "PASS": 39,
+    "NICHT_SPIELBAR": 8,
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 635,
-    "gesten_ms": 120113,
-    "gesamt_ms": 120747
+    "aufbau_ms": 519,
+    "gesten_ms": 115319,
+    "gesamt_ms": 115838
   },
   "klassen": {
-    "MONDE": 49,
+    "MONDE": 40,
     "FAIL": 40,
+    "NICHT_SPIELBAR": 8,
     "FEHLER": 2
   },
   "ecarts": [
@@ -99,9 +101,9 @@
     {
       "id": "2026-12-11|einsatzleiter|baustelle-anlegen|B08#woche3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
+      "zitat": "Schicht setzen : le geste ne désigne aucun Mitarbeiter, et la session n'en porte pas"
     },
     {
       "id": "2026-12-11|projektmanager|baustelle-uebernehmen|B08#woche3",
@@ -113,16 +115,16 @@
     {
       "id": "2026-12-11|lohn|vorschuss-entscheiden-refus|M09#woche3",
       "tor": "sonstigeAntraegeRepository.antragBearbeiten",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "Antrag : aucun Mitarbeiter désigné"
+      "zitat": "Antrag : le geste ne désigne aucun Mitarbeiter, et la session n'en porte pas"
     },
     {
       "id": "2026-12-11|gf|vorschuss-entscheiden|M09#woche3",
       "tor": "sonstigeAntraegeRepository.antragBearbeiten",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "Antrag : aucun Mitarbeiter désigné"
+      "zitat": "Antrag : le geste ne désigne aucun Mitarbeiter, et la session n'en porte pas"
     },
     {
       "id": "2026-12-11|verwaltung|dokumente-erfassen|M16#woche3",
@@ -155,9 +157,9 @@
     {
       "id": "2026-12-11|einsatzleiter|woche-planen|KW01-2027-B08#woche3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
+      "zitat": "Schicht setzen : le geste ne désigne aucun Mitarbeiter, et la session n'en porte pas"
     },
     {
       "id": "2026-12-11|teamleiter|koord-cockpit|onboarding-M16#woche3",
@@ -283,7 +285,7 @@
       "tor": "unterkunftRepository.belegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Cannot destructure property 'maId' of 'undefined' as it is undefined."
+      "zitat": "relecture en échec : unterkunft (4 ligne(s) au registre des logements, aucune ne porte « VT2609-U01 Mannheim · Bett M16 · 2 Belegungen » (états vus : frei)) ; unterkunft (4 ligne(s) au registre des logements, aucune ne porte « Bett doppelt belegt » (états vus : frei))"
     },
     {
       "id": "2026-12-11|unterkunft|glocke-lesen|bett-doppelt#stoerung",
@@ -328,13 +330,6 @@
       "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 Unterkunft » (états vus : Defizit) ; 1 ligne(s) au pilotage du Statistiker, aucune ne porte « U01 » (états vus : summe)"
     },
     {
-      "id": "2026-12-11|k10-unterkunft-refus-bestaetigung#deckung",
-      "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "Bestätigung : aucun Mitarbeiter désigné"
-    },
-    {
       "id": "2026-12-11|gf|urlaub-entscheiden|M13#woche3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
@@ -346,7 +341,7 @@
       "tor": "fuhrparkRepository.zuordnen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "Fuhrpark : le geste ne nomme pas le véhicule"
+      "zitat": "aucun Mitarbeiter « undefined » dans le monde"
     },
     {
       "id": "2026-12-11|mitarbeiter|urlaub-lesen|M05-2026-12-21#woche3",
@@ -407,9 +402,9 @@
     {
       "id": "2026-12-11|einsatzleiter|material-planen|B08#woche3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
+      "zitat": "Schicht setzen : le geste ne désigne aucun Mitarbeiter, et la session n'en porte pas"
     },
     {
       "id": "2026-12-11|material|woche-lesen|B08#woche3",
@@ -458,7 +453,7 @@
       "tor": "dokumentAblage.nachfuehren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : IDEMPOTENCE (le geste rejoué change le monde : state:dokumente : [{\"akte\":\"<id>\",\"anr\":null,\"ausgabe\":null,\"baustelle\":\"23.11-29.11.26|0\",\"eingan → [{\"akte\":\"<id>\",\"anr\":null,\"ausgabe\":null,\"baustelle\":\"23.11-29.11.26|0\",\"eingan)"
+      "zitat": "contrôle(s) en échec : IDEMPOTENCE (le geste rejoué change le monde : state:dokumente : [{\"akte\":\"<id>\",\"anr\":null,\"ausgabe\":null,\"baustelle\":\"30.11-06.12.26|0\",\"eingan → [{\"akte\":\"<id>\",\"anr\":null,\"ausgabe\":null,\"baustelle\":\"30.11-06.12.26|0\",\"eingan)"
     },
     {
       "id": "2026-12-11|einsatzleiter|kontrollbogen-senden|B03-qm#woche3",
@@ -498,9 +493,9 @@
     {
       "id": "2026-12-11|statistiker|kostenzuordnung|KA-VT2603-ohne-baustelle#woche3",
       "tor": "statistikRepository.zuordnungSetzen",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "le geste ne nomme ni id ni désignation de position"
+      "zitat": "Statistik : le geste ne nomme ni id ni désignation de position de coûts"
     },
     {
       "id": "2026-12-11|statistiker|wirkung-refus|B04#woche3",
@@ -533,9 +528,9 @@
     {
       "id": "2026-12-11|qm|abnahme-geprueft|sieben#woche3",
       "tor": "koordinationRepository.todoStatus",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "le geste ne nomme ni id ni titre d'Aufgabe"
+      "zitat": "Koordination : le geste ne nomme ni id ni titre d'Aufgabe"
     },
     {
       "id": "2026-12-11|qm|qm-uebersicht|B03-abnahme#woche3",
@@ -549,14 +544,14 @@
       "tor": "koordinationRepository.berichtSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1172 → 1175 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2 → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1172 → 1175 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2 → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1240 → 1243 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2 → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1240 → 1243 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2 → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":\"Marek Wolf\",\"baustelle\":\"VT2)"
     },
     {
       "id": "2026-12-11|unterkunft|zahlung|U03-2026-12#woche3",
       "tor": "unterkunftRepository.zahlungErfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Cannot destructure property 'monat' of 'undefined' as it is undefined."
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:unterkunft.unterkuenfte[2].zahlungen : [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"monat\":\"2026-11\",\" → [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"monat\":\"2026-11\",\") ; IDEMPOTENCE (le geste rejoué change le monde : state:unterkunft.unterkuenfte[2].zahlungen : [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"monat\":\"2026-11\",\" → [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"monat\":\"2026-11\",\")"
     },
     {
       "id": "2026-12-11|teamleiter|bericht-lesen|B03-abschluss#woche3",
@@ -598,7 +593,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "85 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : ungelesen, gelesen) ; 85 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : ungelesen, gelesen) ; 60 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : ungelesen, gelesen)"
+      "zitat": "85 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : ungelesen, gelesen) ; 85 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : ungelesen, gelesen) ; 61 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-11|statistiker|rentab-lesen|B03#woche3",
@@ -617,9 +612,9 @@
     {
       "id": "2026-12-11|projektmanager|plan-refus|B08-M16#woche3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
+      "zitat": "Schicht setzen : le geste ne désigne aucun Mitarbeiter, et la session n'en porte pas"
     },
     {
       "id": "2026-12-11|fahrgemeinschaft|nicht-optimiert|KW01-2027#woche3",
@@ -633,7 +628,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "469 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt) ; 469 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt) ; 469 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert, unterkunft_kandidat_angelegt)"
+      "zitat": "451 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, belegt) ; 451 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, belegt) ; 451 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, belegt)"
     },
     {
       "id": "2026-12-11|mitarbeiter|vorschuss-lesen|abzug-dezember-M14#woche3",
@@ -677,11 +672,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 40,
+    "A": 36,
     "B": 0,
     "C": 0,
+    "K": 4,
     "I": 2,
-    "M": 49,
-    "OFFEN": 38
+    "M": 40,
+    "OFFEN": 47
   }
 }

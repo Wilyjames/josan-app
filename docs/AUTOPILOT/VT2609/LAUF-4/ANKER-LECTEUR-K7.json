@@ -1146,13 +1146,11 @@
    "vocabulaire": "fiche"
   },
   "material-rueckgabe-freigeben": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le journal est ancre (`material.journal.liste`) mais pas la PRUEFUNG : le bouton « Freigeben » d'une restitution soumise et l'etat « in Pruefung » n'ont pas de surface dans MaterialVerfolgung.jsx.",
-   "poser": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
-    "komponente": "MaterialVerfolgung / Pruefung",
-    "quoi": "la ligne d'une restitution en attente, son etat et le bouton « Freigeben »"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/material/components/MaterialVerfolgung.jsx:1088), passée de « ancre à poser » à « resolu ».] Le journal est ancre (`material.journal.liste`) mais pas la PRUEFUNG : le bouton « Freigeben » d'une restitution soumise et l'etat « in Pruefung » n'ont pas de surface dans MaterialVerfolgung.jsx.",
+   "anker": [
+    "material-rueckgabe-freigeben"
+   ],
    "vocabulaire": "fiche"
   },
   "material-lage-cout-pour-rien": {
