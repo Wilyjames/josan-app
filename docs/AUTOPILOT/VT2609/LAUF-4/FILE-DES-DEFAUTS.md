@@ -310,6 +310,50 @@ champs `raisonEcrite` et `soeursPareil`) :
 > huit lignes ouvertes et nommées valent mieux que huit lignes closes sur une
 > lecture.
 
+### LES AVIS SANS `id` — **44 nets, 9 portes qui peuvent rejouer, et le remède nommé par cause** (mesure de D1, citée)
+
+Le chiffre de « 39 avis sans `id` » qui circulait est remplacé. **La mesure est
+celle de D1, pas la mienne ; je la cite et je ne la recopie pas** (S-072) :
+l'instrument est **`scripts/v10/lauf4/avis-ohne-id.mjs`** sur sa tête
+`l4c-d1 = 058d6ccf9`, lecture nue **« 44 nets · R 1 sur 1 porte · N 40 · C 3 ·
+NON CLASSÉS 0 », EXIT=0** — et il **refuse de deviner** : un site non classé fait
+sortir 1.
+
+**39 était faux dans les deux sens, et les deux pièges valent d'être connus** :
+le raccourci `{ …, id }` (`verwaltung/repository.js:2417`) **est** une clef, qu'un
+scan en `id:` compte absente (faux négatif) ; et la variable `id` dans une
+**valeur** (`an: "ma:" + id`, `ln/hooks.js:208`) n'en est pas une, qu'un scan en
+texte compte présente (faux positif). Lu à l'**arbre de syntaxe** : 208 avis en
+littéral, 161 avec identité, 47 sans, dont 3 la tiennent d'un étalement →
+**44 nets**.
+
+**ET LA QUESTION QUI DÉCIDE N'EST PAS « COMBIEN », C'EST « LA PORTE PEUT-ELLE
+REJOUER ? »** Des 44 : **9 portes (13 appels)** pouvaient rejouer ; **31 appels
+étaient déjà gardés** et **3 créent une pièce neuve**. **8 des 9 sont corrigées**
+sur la tête de D1 (banc rouge EXIT=1, 8 rouges, 4 témoins gardés verts → vert
+EXIT=0, 22 clauses), *sept par la garde que leurs voisines avaient déjà, une par
+le câblage*. La 9ᵉ est `App.jsx:11805` (le message groupé de la simulation) :
+**rouge nommé, propriétaire nommé — ANC1**, parce que le remède est une pose dans
+`App.jsx`.
+
+> **ET LA PHRASE DE D1 EST LA DÉMONSTRATION QUE LE REMÈDE SE NOMME PAR CAUSE,
+> JAMAIS PAR FAMILLE** : *« poser un id pour les 39 aurait inventé 44 clefs pour
+> 13 empilements, et — pire — aurait fait TAIRE la cloche là où c'est la SECONDE
+> ÉCRITURE qu'il fallait empêcher. »* C'est la même erreur que celle que cette
+> file commet quand elle compte des causes et dit « gestes » : **un chiffre juste
+> au mauvais niveau fabrique un faux travail.**
+
+**ET SON RELEVÉ CONFIRME MON `D-TRANSPORT-SANS-ID`, PAR L'AUTRE BOUT.** Deux des
+FAIL que K12 lui donne sont `notificationsRepository.sende`, DOUBLE CLICK et
+IDEMPOTENCE, « 226 → 227 avis » : le geste appelle `sende` **sans `id`**, et
+empiler est **le contrat écrit** de la porte. Nous concluons la même chose —
+**pas un défaut d'app** — et je garde ma nuance sur le propriétaire : ces deux
+gestes sont de la famille `passage`, donc **fabriqués par le générateur de
+contrôles à partir du registre**, pas écrits à la main pour un jour. La charge
+sans `id` vient de la table d'adaptation : **K2 et K4**, pas l'écrivain du jour.
+Si un geste `sende` écrit à la main apparaît dans un jour, celui-là ira à
+l'écrivain, et il sera rangé à part.
+
 ### AUCUNE LIGNE DE CETTE FILE NE CITE PLUS UNE FAÇADE SEULE
 
 > **AUCUNE LIGNE DE LA FILE NE CITE UNE FAÇADE. ELLE CITE LES DEUX : « FAÇADE X,
