@@ -149,11 +149,39 @@ describe("④ un nom, une colonne de verdicts", () => {
         }
       }
     }
-    expect(parNom.ln, "le lecteur nommé par sa clef").toEqual({ PASS: 1, FAIL: 0 });
+    // MON geste, inchangé : son lecteur est nommé par le LIBELLÉ de l'écran,
+    // la table n'a pas cette clef, donc zéro lecteur, donc FAIL.
     expect(parNom.Leistungsnachweise, "celui nommé par son écran").toEqual({ PASS: 0, FAIL: 1 });
-    // Et c'est le SEUL FAIL de tout le contrôle RÜCKWEG sur les 28 jours :
-    // la famille entière tient dans ce nom.
-    const totalFail = Object.values(parNom).reduce((n, c) => n + c.FAIL, 0);
-    expect(totalFail, "un seul FAIL, et c'est celui-là").toBe(1);
+
+    // 15.10.2026 — CE QUI A CHANGÉ AVEC LE SOCLE, ET IL FAUT LE DIRE PLUTÔT
+    // QUE DE LE RATTRAPER. Cette clause affirmait « et c'est le SEUL FAIL du
+    // contrôle RÜCKWEG sur les 28 jours ». C'ÉTAIT VRAI quand elle a été
+    // écrite ; les preuves ont grandi depuis, et ce n'est plus vrai. Trois
+    // FAIL de plus sont arrivés, et leurs lecteurs sont CORRECTEMENT nommés
+    // (`ln`, `ma:heute`) : ma cause ne les explique donc PAS. Les rattraper
+    // en relevant un chiffre attendu aurait caché une famille neuve.
+    const echecs = [];
+    for (const f of readdirSync(PREUVES).filter((x) => /^BEWEIS-BANC-.*\.jsonl$/.test(x))) {
+      for (const ligne of readFileSync(new URL(f, PREUVES), "utf8").split("\n")) {
+        if (!ligne.trim()) continue;
+        let o; try { o = JSON.parse(ligne); } catch { continue; }
+        const k = (o.kontrollen || []).find((x) => x.kontrolle === "RÜCKWEG");
+        if (!k || k.verdict !== "FAIL") continue;
+        for (const l of o.lesen || []) echecs.push({ tor: o.tor, lecteur: l.schirm });
+      }
+    }
+    // Un seul FAIL porte un lecteur mal nommé, et c'est le mien.
+    expect(echecs.filter((e) => !/^(ln|ma:|dispo:)/.test(e.lecteur)),
+      "le mal-nommé est unique").toEqual([{ tor: "lnAnfrageRepository.anfordern", lecteur: "Leistungsnachweise" }]);
+    // Les autres sont TOUS sur `dokumentAblage.*` — hors du domaine de D2
+    // (Lohn, Finanzen, Büro, LN, i18n) — et leur lecteur est bien nommé.
+    const autres = echecs.filter((e) => e.lecteur !== "Leistungsnachweise");
+    expect(autres.length, "une famille neuve, et elle n'est pas à moi").toBeGreaterThan(0);
+    for (const e of autres) {
+      expect(e.tor, `FAIL hors de ma cause : ${e.tor}`).toMatch(/^dokumentAblage\./);
+      expect(e.lecteur, "et son lecteur est correctement nommé").toMatch(/^(ln|ma:|dispo:)/);
+    }
+    // DONC : ma cause tient pour mon geste, et elle ne couvre pas ceux-là.
+    // Qui tient `dokumentAblage` doit les mesurer ; D2 ne les prend pas.
   });
 });
