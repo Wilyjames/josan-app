@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-15T05:18:35.463Z",
+ "erzeugtAm": "2026-10-15T05:59:10.327Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -36,7 +36,7 @@
   "portesEcriture": 513,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13343,
+  "lectures": 13319,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -67329,11 +67329,6 @@
    "2026-12-04|gf|ohne-m2|koordinationRepository.todoOrganisationZurueckziehen#kontrolle"
   ],
   "chefin-pruefung-aufheben": [
-   "2026-11-28|einsatzleiter|falscher-akteur|koordinationRepository.todoPruefungAufheben#kontrolle",
-   "2026-11-28|gf|ohne-grund|koordinationRepository.todoPruefungAufheben#kontrolle",
-   "2026-11-28|gf|passage|koordinationRepository.todoPruefungAufheben#kontrolle",
-   "2026-11-28|gf|veraltet|koordinationRepository.todoPruefungAufheben#kontrolle",
-   "2026-11-28|gf|veraltet|koordinationRepository.todoPruefungAufheben#kontrolle",
    "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-pruefung-aufheben#v3"
   ],
   "chefin-rentab-defizit": [

@@ -2784,17 +2784,17 @@
   "a_lire": "0 noms / 0 citation — le lot est a 100 % de decide.",
   "retrait_k4": "K4 a retire 243 citations « sans ecran » PAR CITATION (tete 7ae787d45) : objekt 228, material-mitarbeiter-entfernt 8, master-personalakte-trennen 7. La relecture du 14.10 au soir, qui lit aussi le `ort` de chaque citation, en trouve SEPT de plus chez objekt (Unterkunft › Vertraege & Zahlungen, « aucun bouton n'appelle cette porte ») : 235 sans ecran et non 228. Les 30 qui restent a objekt nomment un vrai chemin et passent a « ancre a poser »."
  },
- "erzeugtAm": "2026-10-15T05:19:24.242Z",
+ "erzeugtAm": "2026-10-15T06:01:57.890Z",
  "gesten": 7283,
  "releve": 2689,
- "noms": 161,
- "citations": 1363,
+ "noms": 160,
+ "citations": 1356,
  "parProposition": {
-  "resolu": 77,
+  "resolu": 76,
   "ancre-a-poser": 84
  },
  "citationsParProposition": {
-  "resolu": 682,
+  "resolu": 675,
   "ancre-a-poser": 681
  },
  "zeilen": [
@@ -21407,170 +21407,6 @@
    "vocabulaire": "fiche",
    "sansEcran": 0,
    "surEcranReel": 7
-  },
-  {
-   "nom": "chefin-pruefung-aufheben",
-   "n": 7,
-   "lots": [
-    "kontrolle"
-   ],
-   "valeurs": [],
-   "zustands": [],
-   "estFiche": true,
-   "fiche": {
-    "profil": "gf",
-    "funktion": "Koordination › Prüfung d'une tâche — l'annuler",
-    "input": "Vue Überwachung ou Koordination → « Prüfung aufheben ». darfPruefungAufheben laisse passer la GF systématiquement. Trace : aufgabe_pruefung_aufgehobe…",
-    "tore": [
-     "koordinationRepository.todoPruefungAufheben"
-    ]
-   },
-   "ecrans": [
-    {
-     "schirm": "todosall",
-     "n": 7,
-     "ohneOrt": 0,
-     "art": "sicht",
-     "id": "todosall",
-     "wurzeln": [
-      "src/modules/koordination/components/TeamleiterBereich.jsx"
-     ],
-     "fichiers": [
-      "src/modules/koordination/components/TeamleiterBereich.jsx",
-      "src/modules/koordination/components/BerichtLeser.jsx",
-      "src/modules/koordination/components/BerichtChips.jsx",
-      "src/modules/koordination/components/EntscheidungsSicht.jsx",
-      "src/modules/gemeinsam/JosanWahl.jsx",
-      "src/components/DatumFeld.jsx",
-      "src/modules/kraftstoff/components/DateiLink.jsx",
-      "src/modules/todo/components/Kalender.jsx",
-      "src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx",
-      "src/components/DateiVorschau.jsx"
-     ],
-     "ancres": [
-      "-luecke@src/modules/koordination/components/BerichtLeser.jsx:101[ausdruck]",
-      ".blatt@src/modules/gemeinsam/JosanWahl.jsx:212[ausdruck]",
-      "bericht-leser-accuse@src/modules/koordination/components/BerichtLeser.jsx:526",
-      "bericht-leser-anlage-entfernen@src/modules/koordination/components/BerichtLeser.jsx:401",
-      "bericht-leser-anlage-entwurf@src/modules/koordination/components/BerichtLeser.jsx:442",
-      "bericht-leser-anlage-nachgereicht@src/modules/koordination/components/BerichtLeser.jsx:391",
-      "bericht-leser-anlage-neu@src/modules/koordination/components/BerichtLeser.jsx:423",
-      "bericht-leser-anlage-senden@src/modules/koordination/components/BerichtLeser.jsx:456",
-      "bericht-leser-anlage-verwerfen@src/modules/koordination/components/BerichtLeser.jsx:448",
-      "bericht-leser-anlage-waehlen@src/modules/koordination/components/BerichtLeser.jsx:426",
-      "bericht-leser-anlage@src/modules/koordination/components/BerichtLeser.jsx:387",
-      "bericht-leser-anlagen@src/modules/koordination/components/BerichtLeser.jsx:380",
-      "bericht-leser-aufgabe-neu@src/modules/koordination/components/BerichtLeser.jsx:488",
-      "bericht-leser-aufgabe-unbekannt@src/modules/koordination/components/BerichtLeser.jsx:475",
-      "bericht-leser-aufgabe-verweis@src/modules/koordination/components/BerichtLeser.jsx:506",
-      "bericht-leser-aufgabe-wahl@src/modules/koordination/components/BerichtLeser.jsx:494",
-      "bericht-leser-aufgabe-zeile@src/modules/koordination/components/BerichtLeser.jsx:482",
-      "bericht-leser-aufgabe@src/modules/koordination/components/BerichtLeser.jsx:471",
-      "bericht-leser-baustelle@src/modules/koordination/components/BerichtLeser.jsx:347",
-      "bericht-leser-bearbeitet@src/modules/koordination/components/BerichtLeser.jsx:324",
-      "bericht-leser-bearbeitung@src/modules/koordination/components/BerichtLeser.jsx:518[prop]",
-      "bericht-leser-befehle@src/modules/koordination/components/BerichtLeser.jsx:534",
-      "bericht-leser-breite@src/modules/koordination/components/BerichtLeser.jsx:551",
-      "bericht-leser-fakten@src/modules/koordination/components/BerichtLeser.jsx:339",
-      "bericht-leser-fehler@src/modules/koordination/components/BerichtLeser.jsx:530",
-      "bericht-leser-gelesen@src/modules/koordination/components/BerichtLeser.jsx:321",
-      "bericht-leser-kennzahlen@src/modules/koordination/components/BerichtLeser.jsx:362",
-      "bericht-leser-kopf@src/modules/koordination/components/BerichtLeser.jsx:314",
-      "bericht-leser-leer@src/modules/koordination/components/BerichtLeser.jsx:184",
-      "bericht-leser-lesehistorie@src/modules/koordination/components/BerichtLeser.jsx:515[prop]",
-      "bericht-leser-schicht@src/modules/koordination/components/BerichtLeser.jsx:350",
-      "bericht-leser-schliessen@src/modules/koordination/components/BerichtLeser.jsx:332",
-      "bericht-leser-status-@src/modules/koordination/components/BerichtLeser.jsx:537[ausdruck]",
-      "bericht-leser-status@src/modules/koordination/components/BerichtLeser.jsx:545",
-      "bericht-leser-text@src/modules/koordination/components/BerichtLeser.jsx:355",
-      "bericht-leser@src/modules/koordination/components/BerichtLeser.jsx:183",
-      "bericht-status@src/modules/koordination/components/BerichtChips.jsx:41",
-      "koordination.koordination.bericht-als-gelesen@src/modules/koordination/components/TeamleiterBereich.jsx:320",
-      "koordination.koordination.bericht-status-setzen@src/modules/koordination/components/TeamleiterBereich.jsx:322",
-      "koordination.koordination.todo-nachricht@src/modules/koordination/components/TeamleiterBereich.jsx:864",
-      "koordination.koordination.todo-pruefung-aufheben@src/modules/koordination/components/TeamleiterBereich.jsx:821",
-      "kraftstoff-abweichungen@src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx:25",
-      "teamleiter-aufgabe-statut@src/modules/koordination/components/TeamleiterBereich.jsx:947",
-      "teamleiter-koord-cockpit-alle@src/modules/koordination/components/TeamleiterBereich.jsx:449[tabelle]",
-      "teamleiter-ueberwachung-abteilungen-fakten@src/modules/koordination/components/TeamleiterBereich.jsx:1556[tabelle]",
-      "teamleiter-ueberwachung-abteilungen-filter@src/modules/koordination/components/TeamleiterBereich.jsx:1533[tabelle]"
-     ]
-    }
-   ],
-   "citations": [
-    {
-     "geste": "2026-11-28|gf|ohne-grund|koordinationRepository.todoPruefungAufheben#kontrolle",
-     "tag": "2026-11-28",
-     "lot": "kontrolle",
-     "profil": "gf",
-     "schirm": "todosall",
-     "ort": "Alle Aufgaben › Prüfung aufheben"
-    },
-    {
-     "geste": "2026-11-28|gf|passage|koordinationRepository.todoPruefungAufheben#kontrolle",
-     "tag": "2026-11-28",
-     "lot": "kontrolle",
-     "profil": "gf",
-     "schirm": "todosall",
-     "ort": "Alle Aufgaben › Prüfung aufheben"
-    },
-    {
-     "geste": "2026-11-28|einsatzleiter|falscher-akteur|koordinationRepository.todoPruefungAufheben#kontrolle",
-     "tag": "2026-11-28",
-     "lot": "kontrolle",
-     "profil": "einsatzleiter",
-     "schirm": "todosall",
-     "ort": "Alle Aufgaben › Prüfung aufheben"
-    },
-    {
-     "geste": "2026-11-28|gf|veraltet|koordinationRepository.todoPruefungAufheben#kontrolle",
-     "tag": "2026-11-28",
-     "lot": "kontrolle",
-     "profil": "gf",
-     "schirm": "todosall",
-     "ort": "Alle Aufgaben › Prüfung aufheben"
-    },
-    {
-     "geste": "2026-11-28|gf|veraltet|koordinationRepository.todoPruefungAufheben#kontrolle",
-     "tag": "2026-11-28",
-     "lot": "kontrolle",
-     "profil": "gf",
-     "schirm": "todosall",
-     "ort": "Alle Aufgaben › Prüfung aufheben"
-    },
-    {
-     "geste": "2026-12-04|gf|ohne-m2|koordinationRepository.todoPruefungAufheben#kontrolle",
-     "tag": "2026-12-04",
-     "lot": "kontrolle",
-     "profil": "gf",
-     "schirm": "todosall",
-     "ort": "Alle Aufgaben › Prüfung aufheben"
-    },
-    {
-     "geste": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoPruefungAufheben#kontrolle",
-     "tag": "2026-12-08",
-     "lot": "kontrolle",
-     "profil": "einsatzleiter",
-     "schirm": "todosall",
-     "ort": "Alle Aufgaben › Prüfung aufheben"
-    }
-   ],
-   "proposition": "resolu",
-   "anker": [
-    "koordination.koordination.todo-pruefung-aufheben"
-   ],
-   "motif": "L'APP PORTE DEJA CETTE ANCRE : le bouton qui leve l'Endabnahme d'une tache (« Die Aufgabe gilt danach wieder als nicht geprüft ») (src/modules/koordination/components/TeamleiterBereich.jsx:821). La fiche du lecteur (« Aufgaben › Endabnahme aufheben ») nomme exactement ce geste. CONSTAT DU MODULE KOORDINATION : les ancres y sont posees par GESTE et non par ecran (`koordination.koordination.bericht-als-gelesen`, `.bericht-status-setzen`, `.bericht-loeschen`, `.todo-pruefung-aufheben`, `.todo-nachricht`), ce qui est la bonne forme — mais elles s'arretent a mi-chemin : l'archivage et la restauration d'un rapport, la suppression d'une tache et l'ouverture du fil de commentaires n'en ont pas.",
-   "vocabulaire": "fiche",
-   "sansEcran": 0,
-   "surEcranReel": 7,
-   "preuveVerifiee": [
-    {
-     "anker": "koordination.koordination.todo-pruefung-aufheben",
-     "quelle": "src/modules/koordination/components/TeamleiterBereich.jsx:821",
-     "wie": "attribut",
-     "par": "relevé"
-    }
-   ]
   },
   {
    "nom": "einsatzleiter-durch-alle-bestaetigen",
