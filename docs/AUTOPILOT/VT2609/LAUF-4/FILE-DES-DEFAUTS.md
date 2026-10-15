@@ -1741,3 +1741,63 @@ C'est **par là** qu'il faut commencer — pas par `kraftstoff`, que j'avais
 recommandé, et dont les plus gros gabarits (`{belegId}` 42, `{anfrageId}` 37,
 `{transaktionId}` 27) sont **tous du mécanisme SANS-SOURCE**, c'est-à-dire ceux
 qui attendent une décision et non du code.
+
+---
+
+## CE QUI RESSEMBLE À UN DÉFAUT ET N'EN EST PAS — **le cas `S3`, où un instrument a suivi le délégué AVANT NOUS TOUS**
+
+D1 m'a signalé, en passant et sans la chercher, une anomalie qui avait toutes les
+apparences d'un défaut de générateur : **quatre gestes engendrés dont le `tor`
+vaut `notificationsRepository.sende` alors que leur `id` nomme une AUTRE porte.**
+
+| geste engendré | le `tor` joué |
+|---|---|
+| `2026-11-26\|verwaltung\|ohne-s3\|verwaltungRepository.dokumentAblaufMelden` | `notificationsRepository.sende` |
+| `2026-11-29\|verwaltung\|ohne-s3\|datencenterRepository.unterlageAnfordern` | `notificationsRepository.sende` |
+| `2026-11-30\|lohn\|ohne-s3\|lohnRepository.nachweisErzeugt` | `notificationsRepository.sende` |
+| `2026-12-03\|mitarbeiter\|ohne-s3\|kraftstoffRepository.tuevAbweisen` | `notificationsRepository.sende` |
+
+Elle m'a demandé si c'était **l'espèce ⑦ sous un autre jour, ou un dixième nom.**
+**C'est ni l'un ni l'autre : c'est juste, et c'est déclaré champ par champ.** Le
+squelette du registre porte, pour `datencenterRepository.unterlageAnfordern` :
+
+```
+"STALE VERSION/CAS": {
+  "essai": "S3 : la porte n'écrit pas elle-même, elle fait écrire la cloche et
+            la ligne de Verlauf ; deux onglets qui réclament deux pièces
+            différentes de m06 se rejouent dans notificationsRepository.sende
+            et les deux cloches subsistent",
+  "ergebnis": "ok",
+  "tor": "notificationsRepository.sende"
+}
+```
+
+> **LE CODE `S3` SIGNIFIE « LA VERSION EST TENUE PAR LA PORTE QUI ÉCRIT
+> VRAIMENT », ET LE CHAMP `tor` LA NOMME.** Le générateur joue donc la porte qui
+> écrit, et l'`id` garde la porte DONT c'est le cas. Les deux noms sont voulus.
+
+**ET C'EST LE SEUL ENDROIT DE CETTE NUIT OÙ UN INSTRUMENT A SUIVI LE DÉLÉGUÉ
+AVANT NOUS.** Cinq instruments s'y sont trompés — ma citation à la main,
+l'extraction de D2, le corps de K12, la sonde de K1, ma liste des portes
+inchangées — et moi quatre fois de plus. **Ici le registre avait non seulement
+suivi la délégation, mais l'avait écrite dans un champ dédié.**
+
+**ET LE SQUELETTE PORTE MÊME SA PROPRE RÉSERVE LÀ OÙ LE CODE NE S'APPLIQUE PAS**,
+ce que ni D1 ni moi n'avions à trouver puisque son auteur l'avait déjà écrit —
+pour `dokumentationRepository.archivMitBelegen` et `postfachArchiv`, où
+`"tor": null` :
+
+> « *le code `S3` suppose une AUTRE porte qui « écrit vraiment » ;
+> `archivMitBelegen` ne délègue à aucune porte du magasin des documents […] le
+> code `S0`/sans-objet conviendrait peut-être mieux que `S3` ici* »
+
+**LEÇON, ET ELLE EST DE L'AUTRE CÔTÉ DE TOUTES LES AUTRES DE CETTE NUIT :**
+
+> **UNE ÉTIQUETTE QUI NOMME DEUX PORTES N'EST PAS FORCÉMENT UNE CONFUSION : ELLE
+> PEUT ÊTRE LA SEULE FAÇON HONNÊTE D'ÉCRIRE UNE DÉLÉGATION.** J'ai passé la nuit
+> à prouver que les instruments confondent façade et corps ; celui-ci les
+> distingue, et c'est pour cela qu'il a l'air faux.
+
+**Rien n'entre dans la file de ce chef**, et D1 n'a rien à corriger : **elle a
+bien fait de me le passer sans le ranger elle-même**, et je lui réponds que ce
+n'est pas un défaut plutôt que de lui donner un nom de plus.
