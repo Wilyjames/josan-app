@@ -1,9 +1,11 @@
 # CE QU'UNE FENÊTRE DE LOT DOIT AVOIR POUR TRAVAILLER
 
 Une page, mesurée, pas supposée. Lot ENV, LAUF 4. Dernière mesure :
-14/15.10.2026, sur `origin/v2-socle` = `352cd8aa4` (train 78), depuis un
+15.10.2026, sur `origin/v2-socle` = `c925412a2` (train 81), depuis un
 CLONE FRAIS (pas la session qui l'écrit — pour que la mesure vaille pour
-TOI, pas seulement pour elle).
+TOI, pas seulement pour elle). Revérifié depuis le train 78 (`352cd8aa4`) :
+les chiffres bougent avec la charge machine, pas avec le code — même
+ordre de grandeur, même verdict.
 
 ---
 
@@ -39,11 +41,15 @@ que TOI tu joues en cours de session — ce sont tes gestes, pas les siens.
 Trois scénarios rejoués à la commande (`bash .claude/hooks/session-start.sh`,
 chronométré) :
 
-| Scénario | Durée du hook | Ce qui se passe |
-|---|---|---|
-| A — fenêtre vraiment neuve (rien d'installé, `dist/` absent) | **23,53 s** | `npm ci` + `npm run build` |
-| B — dépendances déjà prêtes, `dist/` absent | **4,89 s** | seulement `npm run build` |
-| C — dépendances déjà prêtes, `dist/` déjà présent | **0,004 s** | un seul test de fichier, rien de plus |
+| Scénario | Durée (train 78) | Durée (train 81) | Ce qui se passe |
+|---|---|---|---|
+| A — fenêtre vraiment neuve (rien d'installé, `dist/` absent) | 23,53 s | **17,38 s** | `npm ci` + `npm run build` |
+| B — dépendances déjà prêtes, `dist/` absent | 4,89 s | **3,78 s** | seulement `npm run build` |
+| C — dépendances déjà prêtes, `dist/` déjà présent | 0,004 s | **0,003 s** | un seul test de fichier, rien de plus |
+
+(Les deux premières colonnes bougent avec la charge de la machine au
+moment de la mesure, pas avec le code — revérifié sur deux trains, même
+ordre de grandeur, jamais « trois minutes ».)
 
 Les 3 essais de `src/__tests__/v10.oeil-sol-propre-port-libre.test.js`
 sont VERTS après le scénario A, sans rien écarter à la main — vérifié dans
@@ -114,9 +120,14 @@ lire ni à nommer ici, et ce lot ne le fait pas.
 |---|---|---|
 | 3× `OEIL: dist/ absent` (`v10.oeil-sol-propre-port-libre.test.js`) | `dist/` gitignoré, hook ne le bâtissait pas | **corrigé** (train 78, §3) |
 | 6× chemins Windows (`:\src\…`, coupes sur `/` après `join()`) | banc du train sous Windows, lots sous Linux | **corrigé** (nuit du 14.10) |
-| `leser-anker.mjs:102`, `resolve("/"+…)` natif | casse `aufl()` sous Windows, même famille | **mesuré, diff rendu à K7, pas encore posé** — rouge nommé dans `src/__tests__/v10.chemins-portables.test.js` |
+| `leser-anker.mjs:102`, `resolve("/"+…)` natif | casse `aufl()` sous Windows, même famille | **corrigé** (K7, train 78/81 — `posix.resolve` + `basename`, diff posé exactement comme proposé) |
 | essai de `gate-sweep.test.js` relisant 2,2 Go de fichiers | lecture répétée sans cache | **corrigé** par K12 (`register-spalten.mjs`/`beweisZeilen`, 11 s → 350 ms) |
 | 3 fichiers de banc les plus lents (`gate-sweep.test.js`, `leser-anker-uebertragen.test.js`, `ecran-befehle.test.js`) | même famille, lecture répétée sans cache (fichiers, arbre `src/`, Drehbuch) | **mesuré, causes tracées, diffs rendus à K12/K7/coordinatrice** — détail : `RAPPORTS/ENV.md` |
+| `dist/` présent mais PÉRIMÉ (une source change après le build du hook, en cours de session) | le hook ne teste qu'une présence, jamais une fraîcheur, et ne tourne qu'au démarrage | **mord, reproduit, remède proposé** (`git rev-parse HEAD:src` plutôt que `find -newer`, voir `RAPPORTS/ENV-REPONSE-COORD-TRAIN-78.md` §1) — pas posé, `.claude/` n'est pas mon fichier |
+| `banc-spielen.test.js:2204` eslint `no-control-regex` | témoin DÉLIBÉRÉ du bug \x08/\b que K2 vient de corriger — pas une faute | **mesuré, remède = un commentaire + `eslint-disable-next-line`, pas un changement de motif** — rendu à K2/coordinatrice |
+| `banc-spielen.test.js:2232-2233` eslint `no-undef`/directive inutile | `require("node:fs")` au lieu d'importer `readdirSync` en tête, et le disable vise la mauvaise règle | **mesuré, remède = importer `readdirSync`, supprimer le contournement** — rendu à K2/coordinatrice |
+| `porte6-maigrir.test.js:260` eslint `no-undef` sur `process` | `process` utilisé sans import, alors que le fichier voisin (même nuit) l'importe déjà (`import process from "node:process"`) | **mesuré, remède = la même ligne d'import** — rendu à Wilfrid/coordinatrice ; **pas** un réglage `eslint.config.js` (casserait la convention « toujours importer », vérifiée tenir sur 152 autres usages) |
+| `woche3.test.js:87` eslint `no-unused-vars` sur `SIGNIERT` | calcul mort, jamais relu dans le fichier | **mesuré, remède = retirer les 5 lignes** — rendu à K7/coordinatrice |
 
 ---
 
