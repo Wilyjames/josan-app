@@ -1,0 +1,15 @@
+{
+ "_pourquoi": "15.10.2026 · D3 → K4. LE TROISIEME BASCULEMENT DU REGISTRE, CELUI QUI NE CRIE PAS. Mon correctif 2b6ebfefd fait passer le controle DOUBLE CLICK de `unterkunft.problemMelden` de `ohne` a `gruen` dans le gate-sweep regenere (somme posee gruen 4086 / ohne 3295 -> regeneree 4089 / 3292 : trois controles changent, les trois sont les miens). Contrairement aux deux blocs `monat`, la fiche a DEJA son bloc `doppel`, donc le generateur NE JETTE PAS — mais son `zaehlt` decrit le monde d AVANT le correctif, et le generateur emettrait un geste qui affirme le defaut corrige. Rien n avertirait. La plume de kontrollen.mjs est a K4 : voici la seule substance qui change.",
+ "unterkunft.problemMelden": {
+  "doppel": {
+   "ergebnis": "ok",
+   "quelle": "src/modules/unterkunft/repository.js:2222",
+   "zaehlt": "deux appels en vol font DEUX lignes de Verlauf — une trace ne se deduplique pas — et TROIS cloches, une par destinataire de UNTERKUNFT_PROBLEM_EMPFAENGER (l.2132), pas six : depuis le 15.10 chaque avis nait avec un identifiant DETERMINISTE, unterkunftProblemGlockeId(drole, unterkunftId, tag, text) (l.2193), donc la seconde emission est identique et remplace la premiere (regle 19 de la maison, notifications/repository.js:319)"
+  },
+  "_avant": {
+   "zaehlt": "deux appels en vol font DEUX lignes de Verlauf et SIX cloches : la boucle sur UNTERKUNFT_PROBLEM_EMPFAENGER (l.2001) appelle melde sans aucun identifiant, donc chaque avis nait neuf",
+   "_note": "le texte que la fiche porte aujourd hui. Il etait JUSTE avant mon correctif, et ses deux numeros de ligne sont ceux d un fichier qui a grossi de 274 lignes depuis (voir le bloc `prise ②` du tableau D3)."
+  },
+  "beleg": "mesure CAPTUREE a l execution, pas recopiee : src/__tests__/lauf4/d3-01-unterkunft-problem-ohne-identitaet.test.js, clause ① « deux appels identiques laissent TROIS cloches, une par destinataire — pas six » (l.92) et clause ① « le JOURNAL, lui, garde les DEUX actes — une trace ne se deduplique pas » (l.132). Cause du basculement : gate-sweep regenere, DOUBLE CLICK `ohne` -> `gruen`."
+ }
+}
