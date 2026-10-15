@@ -35,7 +35,7 @@ import { fileURLToPath } from "node:url";
 import { liesDrehbuch, DREHBUCH_DIR, KONTROLLEN, RACINE } from "../geste-schema.mjs";
 import { ordneTag, testTage, ohneJ0Fensterfehler } from "./tagesplan.mjs";
 import { schirmAdresse, schirmForm, ZUSTAND_WOERTER } from "./seite.mjs";
-import { schritteVon, schritteFuer, pruefeSchritte, aktionsAnker, trockenAnker, trockenSchritte, ankerGegenBanc, nurTrockenSpielbar, blindeSchritte, blindeLast } from "./schritte.mjs";
+import { schritteVon, schritteFuer, pruefeSchritte, schreibt, schrittArt, aktionsAnker, trockenAnker, trockenSchritte, ankerGegenBanc, nurTrockenSpielbar, blindeSchritte, blindeLast } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
 import { inventarLesen as invLesen, istP5, p5Tuer } from "./p5.mjs";
 import { kameraFolien } from "./kamera.mjs";
@@ -209,6 +209,17 @@ export function pruefeGesteAmSchirm(g, { bancAnker = null, inventar = null, kata
  * `ohneAnkerPruefung` compte ce qu'aucun relevé statique ne peut juger : les
  * ancres, faute du balisage du banc. On ne le déclare pas vert.
  */
+/**
+ * CE QU'UN ROUGE DEVIENT QUAND SEUL UN ÉCRAN PEUT LE FERMER (décision de la
+ * coordination, 15.10.2026, sur une question d'A2) : il se requalifie en
+ * DÉPENDANCE DE LA PORTE D, nommée et datée — il ne se tait pas, et il ne
+ * passe pas en vert. Ce juge disait DEUX de ces relevés en TOTAL seulement, et
+ * le geste restait muet : un lot qui lisait le jugement de SON geste n'y
+ * voyait rien. Chaque geste porte maintenant sa dépendance.
+ */
+export const PORTE_D_AM = "15.10.2026";
+const warteD = (quoi) => `dépendance de la porte D (requalifiée le ${PORTE_D_AM}) : ${quoi}`;
+
 export function pruefeTag(gesten, tag, opts = {}) {
   const { plan, fehler: ordnung } = ordneTag(gesten, tag);
   const fehler = ordnung.map((m) => ({ id: "(ordre du jour)", fehler: [m] }));
@@ -226,12 +237,22 @@ export function pruefeTag(gesten, tag, opts = {}) {
   // arrive, une phrase presque jamais. Ce que ce juge ne peut pas trancher
   // sans écran, il le COMPTE au lieu de le déclarer vert ou rouge.
   let zustandPhrasen = 0;
+  // LA PORTE D, LE COMPTE QUE CE JUGE PEUT TENIR SANS ÉCRAN : un geste dont la
+  // recette ne fait qu'ARRIVER (geh, warte, un clic nav) et qui nomme pourtant
+  // une porte. Ce n'est PAS une faute ici — huit gabarits du catalogue sont
+  // dans ce cas et sont justes, leur porte partant au montage (`useEffect`,
+  // sans bouton) ; mais leur preuve est alors sur le FIL et non dans les pas,
+  // et c'est le joueur qui l'exige (`gesteBezeugt`, spielen.mjs). Ce juge
+  // COMPTE, pour que personne ne prenne un PASS d'arrivée pour un geste.
+  let ohneAktion = 0;
+  const wartetAufD = [];
   // Les lectures d'ABSENCE, et celles qui n'ont pas de témoin : une absence
   // est vraie sur un écran vide, donc un vert sans témoin vaut moins qu'un
   // vert avec. Le compte le dit au lieu de le laisser croire.
   const ohne = { lecteurs: 0, ohneZeuge: 0 };
   for (const g of plan) {
     if (g.ecran && g.ecran.spielbar === false) { uebersprungen++; continue; }
+    const warum = [];                      // ce que seul l'écran peut fermer, pour CE geste
     const f = pruefeGesteAmSchirm(g, opts);
     if (f.length) {
       fehler.push({ id: g.id, fehler: f });
@@ -246,14 +267,29 @@ export function pruefeTag(gesten, tag, opts = {}) {
       if (l.ohne !== undefined) { ohne.lecteurs++; if (l.ohne === true && !l.zeuge) ohne.ohneZeuge++; }
       if (l.zustand === undefined || l.zustand === null) continue;
       const z = String(l.zustand).trim().toLowerCase();
-      if (!ZUSTAND_WOERTER.includes(z) && /\s/.test(z)) zustandPhrasen++;
+      if (!ZUSTAND_WOERTER.includes(z) && /\s/.test(z)) {
+        zustandPhrasen++;
+        warum.push(warteD(`le lecteur ${l.profil} attend l'état « ${String(l.zustand).trim()} », hors du vocabulaire déclaré`
+          + " : il se juge par le status, une classe, le libellé ou le title de l'élément, donc à l'écran et pas ici"));
+      }
+    }
+    if (g.tor !== null && g.tor !== undefined && !(g.erwartet && g.erwartet.ergebnis === "refus")) {
+      const t = schritteFuer(g, opts.katalog, rezeptFuerGeste);
+      const pas = (t && t.schritte) || [];
+      if (pas.length && !pas.some(schreibt)) {
+        ohneAktion++;
+        warum.push(warteD(`aucun pas de sa recette n'agit (${pas.map((x) => schrittArt(x) || "?").join("+")})`
+          + " : si sa porte part au montage du composant, la trace de ce geste est SUR LE FIL (une écriture mesurée)"
+          + " et non dans ses pas — le joueur l'exige avant tout PASS (gesteBezeugt), et elle ne se mesure qu'à l'écran"));
+      }
     }
     const bl = blindeLast(g, opts.katalog, rezeptFuerGeste);
     if (bl.gespielt.length) blind.spielt++;
     if (bl.versucht) blind.versucht++;
+    if (warum.length) wartetAufD.push({ id: g.id, warum });
   }
   return {
-    tag, anzahl: plan.length, spielbar, uebersprungen, fehler, ohneAnkerPruefung, nurTrocken, blindeBefehle: blind, zustandPhrasen, ohneLesungen: ohne,
+    tag, anzahl: plan.length, spielbar, uebersprungen, fehler, ohneAnkerPruefung, nurTrocken, blindeBefehle: blind, zustandPhrasen, ohneLesungen: ohne, ohneAktion, wartetAufD,
     profile: [...profile].filter(Boolean).sort(), schirme: [...schirme].sort(), kontrollen: [...kontrollen].sort(),
   };
 }
@@ -268,6 +304,8 @@ export function pruefeFenster(dir = DREHBUCH_DIR, { tag = null, ...opts } = {}) 
     anzahl: tage.reduce((n, r) => n + r.anzahl, 0),
     spielbar: tage.reduce((n, r) => n + r.spielbar, 0),
     nurTrocken: tage.reduce((n, r) => n + r.nurTrocken, 0),
+    ohneAktion: tage.reduce((n, r) => n + r.ohneAktion, 0),
+    wartetAufD: tage.reduce((n, r) => n + r.wartetAufD.length, 0),
     blindeBefehle: {
       spielt: tage.reduce((n, r) => n + r.blindeBefehle.spielt, 0),
       versucht: tage.reduce((n, r) => n + r.blindeBefehle.versucht, 0),
@@ -297,7 +335,17 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     for (const e of t.fehler) for (const m of e.fehler) console.error(`  ${e.id} : ${m}`);
   }
   const ohne = r.tage.reduce((n, t) => n + t.ohneAnkerPruefung, 0);
-  if (ohne) console.log(`  ${ohne} geste(s) dont les ancres ne sont pas confrontées (sans --banc-anker, elles se mesurent à l'écran)`);
+  if (ohne) console.log(`  ${ohne} geste(s) dont les ancres ne sont pas confrontées : dépendance de la porte D`
+    + ` (requalifiée le ${PORTE_D_AM}) — elles se mesurent à l'écran, ou avec --banc-anker dès que le banc rend sa table`);
+  // LE GESTE LE DIT, PAS SEULEMENT LE TOTAL (décision du 15.10) : chaque geste
+  // qui attend la porte D est nommé avec son motif. La liste est bornée pour
+  // que la sortie reste courte, et le total est toujours dit.
+  const warten = r.tage.flatMap((t) => t.wartetAufD);
+  if (warten.length) {
+    console.log(`  ${warten.length} geste(s) ATTENDENT LA PORTE D (ni faute, ni vert — requalifiés le ${PORTE_D_AM})`);
+    for (const w of warten.slice(0, 12)) for (const m of w.warum) console.log(`    ${w.id} : ${m}`);
+    if (warten.length > 12) console.log(`    … et ${warten.length - 12} autre(s) ; la liste entière est dans pruefeFenster().tage[].wartetAufD`);
+  }
   if (r.zustandPhrasen) console.log(`  ${r.zustandPhrasen} lecteur(s) dont le zustand est une PHRASE : hors du vocabulaire déclaré, `
     + "l'état attendu doit être contenu dans le status, une classe, le libellé ou le title de l'élément ; cela se mesure à l'écran, pas ici");
   if (r.ohneLesungen.lecteurs) console.log(`  ${r.ohneLesungen.lecteurs} lecture(s) d'absence, dont ${r.ohneLesungen.ohneZeuge} sans témoin nommé `
@@ -305,6 +353,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const bl = r.blindeBefehle;
   if (bl.spielt || bl.versucht) console.log(`  commandes sans question (${BLINDE_ANKER.join(", ")}) : ${bl.spielt} geste(s) en jouent une, `
     + `${bl.versucht} essai(s) interdit(s) en visent une — un clic y écrit sans confirmation à annuler`);
+  if (r.ohneAktion) console.log(`  ${r.ohneAktion} geste(s) dont la recette ne fait qu'ARRIVER (aucun pas qui agit) : leur porte doit partir au montage, et l'écriture se mesure sur le fil — le joueur exige cette trace avant tout PASS (porte D)`);
   console.log(`LAUF 4 · écran · pruefen : ${r.anzahl} geste(s), ${r.spielbar} jouable(s) pour de bon, ${r.nurTrocken} de plus à blanc (recette à écrire), ${r.fehler} à reprendre, ${r.schema.length} faute(s) de schéma.`);
   process.exit(r.fehler || r.schema.length ? 1 : 0);
 }

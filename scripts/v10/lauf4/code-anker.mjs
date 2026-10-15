@@ -76,6 +76,15 @@ const RE_RENDERT_PROP = /data-anker=\{\s*anker\b/;
 //  du composant, retrouvé par le nom de la balise qui porte le prop. Ce que cela
 //  n'admet toujours pas : les tables gelées (`REF_TABELLEN`, `D4_ANKER`…), qui
 //  ne sont pas des props de composant — la frontière du push 18 tient.
+//  15.10.2026 — LE PROP LITTÉRAL « anker » Y ENTRE AUSSI (trouvé par ANC1).
+//  Une première version excluait `prop === "anker"`, croyant la preuve locale
+//  du push 18 (`rendertPropLokal`) suffisante : elle ne l'est que quand
+//  l'appel ET le rendu vivent dans le MÊME fichier. Un composant PARTAGÉ
+//  (`RueckwegKnopf`, `RevisionKnopf`…) rend `data-anker={anker}` dans SON
+//  fichier et reçoit la valeur depuis un AUTRE, qui ne rend rien lui-même —
+//  exactement le cas que voie ② existe pour couvrir, et « anker » est le
+//  SEUL nom de prop que la forme K16 recommande, donc le seul qu'il ne
+//  fallait pas exclure.
 const RE_RENDERT_IRGENDEIN_PROP = /(?:data-anker=\{\s*|"data-anker":\s*)([A-Za-z_$][\w$]*)/g;
 const RE_PROP_ALLGEMEIN = /\b([A-Za-z_$][\w$]*)=\{?"([^"]+)"\}?/g;
 const UEBERSPRINGEN = new Set(["node_modules", "__tests__", "__snapshots__"]);
@@ -324,7 +333,17 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
       for (const d2 of text.matchAll(/^(?:export\s+)?(?:default\s+)?function\s+([A-Z][A-Za-z0-9_]*)/gm)) namen.add(d2[1]);
       while ((m = RE_RENDERT_IRGENDEIN_PROP.exec(text))) {
         const prop = m[1];
-        if (prop === "anker") continue;                 // déjà couvert par la preuve locale du push 18
+        // PAS D'EXCLUSION SUR « anker » LITTÉRAL (trouvé par ANC1, 15.10) : la
+        //  preuve locale du push 18 (`rendertPropLokal`) ne couvre que le
+        //  fichier qui DÉFINIT le composant — un composant PARTAGÉ (son nom
+        //  propre prop est le plus souvent `anker` tout court, la forme K16)
+        //  est appelé depuis un AUTRE fichier, qui ne rend rien lui-même et
+        //  que `rendertPropLokal` ne voit donc jamais. Exclure « anker » ici
+        //  revenait à exclure la voie ② précisément pour le nom de prop que
+        //  la doctrine recommande le plus (`RueckwegKnopf`/`RevisionKnopf`
+        //  rendent `data-anker={anker}` ; leurs appelants passent
+        //  `anker="…"`, invisibles sans cette ligne — 13 noms aujourd'hui,
+        //  jusqu'à 35 une fois les sept composants partagés posés).
         if (!/^anker/i.test(prop)) continue;            // on ne lit que des props qui se NOMMENT ancre
         if (!rendertProp.has(prop)) rendertProp.set(prop, new Set());
         for (const n of namen) rendertProp.get(prop).add(n);

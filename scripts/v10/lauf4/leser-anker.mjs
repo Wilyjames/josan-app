@@ -473,6 +473,11 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
   };
 
   const portees = [];
+  // CE QUE L'APP POSE DÉSORMAIS, STRUCTURÉ ET NON SEULEMENT DIT : `--resigner`
+  //  (15.10, demande de la coordination sur la mesure d'ANC1) lit cette liste
+  //  pour RÉ-ÉCRIRE la décision, au lieu qu'un humain la recopie à la main
+  //  depuis le texte d'un `fehler`. Le message reste inchangé pour qui le lit.
+  const aPoserResolu = [];
   for (const n of Object.keys(entscheidungen)) {
     if (noms.has(n)) continue;
     if (entscheidungen[n].proposition === "resolu") {
@@ -504,7 +509,10 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
       //  maintenant, c'est que L'APP L'A POSÉ : la décision a gagné, il ne reste
       //  qu'à la passer à « resolu ». Sinon le geste a bougé, et c'est autre chose.
       const r = ankerPruefen(n);
-      if (!r.vorschlag) fehler.push(`décision « ancre à poser » que L'APP POSE DÉSORMAIS (${r.quelle}) : la passer à « resolu » — ${n}`);
+      if (!r.vorschlag) {
+        fehler.push(`décision « ancre à poser » que L'APP POSE DÉSORMAIS (${r.quelle}) : la passer à « resolu » — ${n}`);
+        aPoserResolu.push({ nom: n, anker: r.anker, quelle: r.quelle });
+      }
       else fehler.push(`décision « ancre à poser » dont le nom a quitté le tas sans être résolu : ${n}`);
     }
   }
@@ -625,10 +633,54 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
     } else fehler.push(`${x.nom} : proposition inconnue « ${e.proposition} »`);
     zeilen.push(zeile);
   }
-  return { zeilen, fehler, abweichungen, portees, gesten: d.gesten, releve: d.releve };
+  return { zeilen, fehler, abweichungen, portees, aPoserResolu, gesten: d.gesten, releve: d.releve };
+}
+
+/**
+ * LA RE-SIGNATURE (15.10.2026, commande de la chaîne demandée par la
+ * coordination sur la mesure d'ANC1). Le même rouge — une décision « ancre à
+ * poser » que l'app pose désormais — ne s'efface jamais tout seul : `--tabelle`
+ * régénère la table DÉRIVÉE, pas les décisions SIGNÉES, donc `--pruefen`
+ * resterait rouge de plus en plus fort à chaque fonte d'un lot ANC, pour un
+ * nombre croissant de noms. CE QUE CETTE FONCTION FAIT, ET RIEN DE PLUS :
+ * pour chaque nom qu'`aPoserResolu` nomme (la MÊME liste que le texte du
+ * `fehler`, structurée), elle réécrit SA décision en `resolu`, avec l'`anker`
+ * que `ankerPruefen` a trouvé — jamais une décision qu'elle n'a pas mesurée
+ * elle-même, jamais une autre proposition. Le motif d'origine n'est jamais
+ * perdu : il reste, précédé d'une marque datée et attribuée, pour qui relit
+ * pourquoi ce nom a changé de camp. Mute `decisions` en place et rend la
+ * liste des noms touchés — IDEMPOTENTE : un nom déjà `resolu` ne repasse
+ * jamais ici (`aPoserResolu` ne contient que des `ancre-a-poser` encore lues).
+ */
+export function resigner(decisions, aPoserResolu) {
+  const touches = [];
+  for (const { nom, anker, quelle } of aPoserResolu) {
+    const e = decisions[nom];
+    if (!e || e.proposition !== "ancre-a-poser") continue;     // jamais une autre proposition
+    const marque = `[RE-SIGNÉ AUTOMATIQUEMENT, ${new Date().toISOString().slice(0, 10)}, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (${quelle}), passée de « ancre à poser » à « resolu ».] `;
+    decisions[nom] = {
+      proposition: "resolu",
+      motif: marque + (e.motif || ""),
+      anker,
+      ...(e.vocabulaire ? { vocabulaire: e.vocabulaire } : {}),
+    };
+    touches.push(nom);
+  }
+  return touches;
 }
 
 if (process.argv[1] && process.argv[1].endsWith("leser-anker.mjs")) {
+  if (process.argv.includes("--resigner")) {
+    const iL0 = process.argv.indexOf("--lots");
+    const LOTS0 = iL0 >= 0 && process.argv[iL0 + 1] ? process.argv[iL0 + 1].split(",") : LOTS_K7;
+    const DATEIEN0 = dateienFuer(LOTS0);
+    const signe = JSON.parse(readFileSync(DATEIEN0.signe, "utf8"));
+    const { aPoserResolu } = pruefeTabelle(signe.decisions || {}, LOTS0, signe.encours === true);
+    const touches = resigner(signe.decisions, aPoserResolu);
+    if (touches.length) writeFileSync(DATEIEN0.signe, `${JSON.stringify(signe, null, 1)}\n`);
+    console.log(`LAUF 4 · re-signature (lots ${LOTS0.join("+")}) : ${touches.length} décision(s) « ancre à poser » devenue(s) « resolu »${touches.length ? ` — ${touches.join(", ")}` : ""}.`);
+    process.exit(0);
+  }
   const iL = process.argv.indexOf("--lots");
   const LOTS = iL >= 0 && process.argv[iL + 1] ? process.argv[iL + 1].split(",") : LOTS_K7;
   const DATEIEN = dateienFuer(LOTS);
