@@ -1,0 +1,12 @@
+{
+  "familie": "tor-lohnRepository-konditionenZuruecknehmen",
+  "schirm": "loehne",
+  "braucht": ["id", "grund"],
+  "toren": ["lohnRepository.konditionenZuruecknehmen"],
+  "schritte": [
+    { "klick": "[data-testid=\"kge-zurueck-${eingabe.id}\"]" },
+    { "fuelle": "[data-anker=\"kondition.grund\"]", "wert": "$eingabe.grund" },
+    { "klick": "[data-anker=\"kondition.ruecknahme-los\"]" }
+  ],
+  "anmerkung": "KonditionenGueltigAb.jsx:299-311 (data-anker=\"kondition.zuruecknehmen\", data-testid={\"kge-zurueck-\"+v.id}) → ouvre le panneau kondition.ruecknahme (:326-342) avec data-anker=\"kondition.ruecknahme-los\" bien réel (vérifié, ne figure pas que dans abbildung-seiten.json). data-testid porte directement v.id, qui correspond au format exact de eingabe.id (dossier.mjs : \"m03|grundlohn||2026-12-01\") — scoping précis par id, pas une hypothèse de ligne unique. GeduldigesFeld ankerName=\"kondition.grund\" pose data-anker sur l'input réel. Bouton désactivé si grund vide (ligne 338) — fuelle avant klick. drole (vu dans l'eingabe, ex. \"lohn\") est interne au contexte de l'acteur connecté, pas un champ d'écran."
+}

@@ -383,9 +383,9 @@
   },
   "lohnKlaerungRepository.antworten": {
     "etat": "non",
-    "cause": "iv",
-    "note": "DurchfuehrungBoard.jsx:417-448 (deux variantes dans le MÊME fichier, Bloc 12 LN-Management et Bloc 13 Lohnbüro — toutes deux .btn-mini sans ancre, texte \"Antworten\"). Même constat que les 6 ci-dessus, fichier différent, même absence totale d'attribut stable.",
-    "recette": "dès que l'app pose une ancre+une clef de ligne sur ces deux blocs (DurchfuehrungBoard.jsx)"
+    "cause": "iii",
+    "note": "RE-VÉRIFIÉ (contredit la carte qui le liste ÉCRIRE avec ancre einsatzleiter-durch-klaerung-lohn) : DurchfuehrungBoard.jsx:417-418 (ouverture 💬 Antworten) et :409-414 (confirmation, textarea+bouton Antworten) — AUCUN data-anker nulle part dans ce bloc « KLÄRUNGEN DES LOHNBÜROS », ni de data-*-key sur <div key={f.id}>. Grep complet pour \"einsatzleiter-durch-klaerung-lohn\" : trouvé UNIQUEMENT dans src/diagnose/abbildung-seiten.json + commentaires de test qui CITENT ce nom conceptuel — jamais en attribut réel. 7e cas de la même racine probable (table d'ancres venant d'une spec PDF, pas du DOM — voir TABLEAU/CET-S2.md 12:10) après les 6 autres lohnKlaerungRepository déjà signalés + les 5 ln/ma de ce tour. eingabe.id est d'ailleurs un PLACEHOLDER littéral dans dossier.mjs (\"<id du cas au statut...>\"), cohérent avec l'absence totale de clef DOM.",
+    "recette": "à reprendre dès qu'un data-anker (ouverture+confirmation) et un data-*-key sont posés sur ce bloc."
   },
   "zeitbefundRepository.durchfuehrungSetzen": {
     "etat": "non",
