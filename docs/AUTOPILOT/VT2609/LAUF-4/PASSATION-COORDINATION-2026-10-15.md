@@ -392,15 +392,42 @@ redemander.
   fenetres fixes : **toutes disent qu une clause ne doit pas dependre d un
   etat que le voisin a le droit de changer.**
 - **UNE SIGNATURE NE SE REPORTE PAS D UN OBJET A UN AUTRE, MEME QUAND LES
-  DEUX SE RESSEMBLENT** (15.10, mesure de la coordination). La liste des
-  exclusions faisait **590 lignes / 370 fonctions** au socle `b450252e0` et en
-  fait **591 / 371** aujourd hui : le compte concorde avec ce qu on allait lui
-  presenter, et l identite du contenu NE SE PROUVE PAS — « meme nombre, autre
-  liste », le cas meme que la garde existe pour attraper, rencontre sur la
-  liste qu il s agissait de faire signer. **La signature et son objet naissent
-  dans le MEME geste** : la course imprime la liste, son compte ET son
-  empreinte, et c est CELA qui se signe. Aucune empreinte calculee apres coup
-  n entre dans le bloc, et si le compte a change depuis, le document le DIT.
+  DEUX SE RESSEMBLENT** (15.10). **La signature et son objet naissent dans le
+  MEME geste** : la course imprime la liste, son compte ET son empreinte, et
+  c est CELA qui se signe. Aucune empreinte calculee apres coup n entre dans
+  le bloc, et si le compte a change depuis, le document le DIT.
+
+  **⚠ CORRECTION DE MA PROPRE MESURE, 15.10 AU SOIR — J AVAIS ECRIT ICI QUE
+  « MEME NOMBRE, AUTRE LISTE » AVAIT ETE RENCONTRE POUR DE VRAI. C EST FAUX,
+  ET LA FAUTE EST EXACTEMENT CELLE QUE J INSCRIS TROIS PUCES PLUS HAUT :
+  J AI ATTACHE UN COMPTE A UNE TETE QUI N ETAIT PAS LA SIENNE.** J avais ecrit
+  « 590 lignes / 370 fonctions au socle b450252e0 ». **Le 590/370 est le compte
+  du train 81 (`c925412a2`), pas celui de `b450252e0`** : A2 mesure 371/591 a
+  cette tete-la, deux fois, et le commentaire de K1 du 15.10 07:48 y lit les
+  memes chiffres, chiffre pour chiffre.
+
+  **ET MA PROPRE VERIFICATION VA PLUS LOIN QUE SA CORRECTION**, mesuree ici :
+  ```
+  git show <tete>:docs/AUTOPILOT/VT2609/LAUF-4/EXCLUSIONS-PHASE-B.md | wc -l
+    c925412a2 (train 81)  666      git diff c925412a2 b450252e0 -- <f>  : VIDE
+    b450252e0 (train 88)  666      git diff b450252e0 origin/v2-socle   : VIDE
+    origin/v2-socle       666
+  ```
+  **LE FICHIER N A JAMAIS BOUGE, SUR LES TROIS TETES, PAS D UN OCTET.** Ce qui
+  a bouge de 590 a 591, c est la liste **CALCULEE PAR LA CHAINE** en relisant
+  le code. Donc le cas rencontre n est pas « meme nombre, autre liste » : c est
+  **AUTRE NOMBRE, MEME FICHIER** — et la lecon est plus dure que celle que
+  j avais tiree. **LE COMPTE NE VIENT PAS DU DOCUMENT, IL VIENT DU CODE QUI
+  RELIT LE CODE** ; regarder le fichier pour savoir si la liste a derive ne
+  repond pas a la question posee.
+
+  **CE QUE LA CORRECTION CHANGE POUR LA SIGNATURE, ET C EST UN ALLEGEMENT :**
+  rien n a ete substitue sous la main de Wilfrid. Le 591 qu on lui a montre et
+  le 591 d aujourd hui designent la meme liste ; il ne manque que la FORME
+  (l empreinte non donnee), ce que R30 repare dans `5689d7432`. La liste n a
+  pas derive depuis sept trains : **Wilfrid signe une fois sur la tete posee,
+  et la garde la couvre durablement.** Le soupcon tombe, et il tombe sur une
+  mesure.
 - **DEUX ENDROITS QUI FABRIQUENT LE MEME VERDICT FINISSENT TOUJOURS PAR LE
   FABRIQUER DIFFEREMMENT** (K1, R30 : la ligne de `--porte-b` et le bloc du
   document calculaient le verdict de signature chacun a sa facon ; source
