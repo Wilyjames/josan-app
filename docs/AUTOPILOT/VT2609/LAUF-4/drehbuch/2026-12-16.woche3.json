@@ -1619,7 +1619,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "lohn › buero-kalender",
+     "schirm": "lohnauto › buero-kalender",
      "anker": "bk-fehler",
      "zustand": "refus nommé, rien écrit"
     },
@@ -4853,7 +4853,7 @@
     },
     {
      "profil": "lohn",
-     "schirm": "lohn › buero-kalender",
+     "schirm": "lohnauto › buero-kalender",
      "anker": "bk-hinweis-abwesenheit",
      "zustand": "absence posée"
     }
@@ -4949,7 +4949,7 @@
     },
     {
      "profil": "lohn",
-     "schirm": "lohn › buero-kalender",
+     "schirm": "lohnauto › buero-kalender",
      "anker": "bk-hinweis-abwesenheit",
      "zustand": "absence posée"
     }

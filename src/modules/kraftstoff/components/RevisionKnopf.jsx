@@ -20,7 +20,7 @@ import { clean } from "../../../lib/format.js";
 
 export default function RevisionKnopf({
   darf = false, label, titel = "", platzhalter = "", bestaetigen = null,
-  tun, toast, erfolg = "", zeichen = "↩",
+  tun, toast, erfolg = "", zeichen = "↩", anker, datenId,
 }) {
   const [offen, setOffen] = useState(false);
   const [grund, setGrund] = useState("");
@@ -40,7 +40,7 @@ export default function RevisionKnopf({
 
   if (!offen)
     return (
-      <button className="btn-ghost sm" title={titel} onClick={() => setOffen(true)}>
+      <button className="btn-ghost sm" data-anker={anker} data-id={datenId} title={titel} onClick={() => setOffen(true)}>
         {zeichen} {tt(label)}
       </button>
     );
@@ -52,7 +52,7 @@ export default function RevisionKnopf({
         placeholder={platzhalter ? tt(platzhalter) : tt("Begründung")}
         onChange={(e) => setGrund(e.target.value)} />
       <div className="kf-lt-akt">
-        <button className="bst-ok" disabled={busy || !clean(grund)}
+        <button className="bst-ok" data-anker={anker} data-id={datenId} disabled={busy || !clean(grund)}
           title={clean(grund) ? "" : tt("Grund ist Pflicht")} onClick={los}>
           {zeichen} {tt(bestaetigen || label)}
         </button>

@@ -146,8 +146,44 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     // ce qui reste à reprendre est donc une liste courte, pas un brouillard.
     // 13.10 train 8 : l'échelle éteint debut-de-titre, titre-ambigu et
     // onglet-sous-un-autre-profil ; restent 190 inconnus de l'app et 7 sections.
-    expect([...warum.keys()].sort()).toEqual(["inconnu de l'app", "section-du-menu"]);
-    expect(warum.get("inconnu de l'app")).toBeGreaterThan(warum.get("section-du-menu"));
+    //
+    // 15.10 train 76 : `section-du-menu` n'a PLUS AUCUNE OCCURRENCE, et ce
+    // n'est pas l'échelle qui l'a éteinte — c'est que sa CAUSE n'existe plus.
+    // K4 a retiré du lot `kontrolle` les 243 citations « sans écran », et
+    // c'étaient elles qui portaient ce motif. Recompté sur le Drehbuch de la
+    // fonte (socle + l4c-k4, mesuré ici et non recopié) : 17 382 noms,
+    // 17 374 résolus, 8 refusés, 99,95 % ; les 8 tiennent dans la SEULE raison
+    // « inconnu de l'app » ; 3 noms refusés distincts, dont les deux mêmes
+    // vrais identifiants (`anmeldung`, `session`). Avant la fonte : 17 632
+    // noms, 197 refusés, 190 + 7. Un banc qui garde un chiffre périmé ne
+    // dénonce pas un défaut, il bloque un train.
+    //
+    // ET LA LEÇON DE LA BANNIÈRE CI-DESSUS EST APPLIQUÉE PLUTÔT QUE RÉPÉTÉE :
+    // le second essai ne recopie plus un nombre que le travail d'un autre lot
+    // déplacera encore. Il tient l'INVARIANT qui a du sens — tout refus tombe
+    // dans la seule raison nommée — et il rougira fort si une raison neuve
+    // apparaît ou si `section-du-menu` revient.
+    // 15.10, SECONDE PASSE, et c'est la mesure qui l'impose : le train 78 est
+    // « socle + ANC1 + D2 + CET + K1 + K12 + K7 + M4 » — SANS K4. Une attente
+    // épinglée sur l'état d'APRÈS le retrait des 243 citations rougirait donc
+    // ce train-là, et une attente épinglée sur l'état d'AVANT rougirait le
+    // train qui prendra K4. Le compte de ce motif n'appartient pas à ce lot :
+    // il appartient au Drehbuch de `kontrolle`. Ce qui est tenu ici est donc
+    // l'INVARIANT, et il est plus fort que le littéral qu'il remplace :
+    //   · aucune raison HORS de la liste courte et nommée (sinon : brouillard) ;
+    //   · les trois raisons que l'échelle a éteintes ne reviennent JAMAIS ;
+    //   · la somme des raisons ferme exactement sur le nombre de refus, donc
+    //     aucun refus ne s'échappe sans raison ;
+    //   · « inconnu de l'app » reste la raison majoritaire.
+    // Mesuré dans les deux états, et vrai dans les deux : socle nu 190 + 7 sur
+    // 197 refus ; socle + K4 8 + 0 sur 8 refus.
+    const VIVANTES = ["inconnu de l'app", "section-du-menu"];
+    const ETEINTES = ["debut-de-titre", "titre-ambigu", "onglet-sous-un-autre-profil"];
+    expect([...warum.keys()].filter((k) => !VIVANTES.includes(k))).toEqual([]);
+    for (const morte of ETEINTES) expect(warum.get(morte), morte).toBeUndefined();
+    expect([...warum.values()].reduce((a, b) => a + b, 0)).toBe(refus);
+    expect(warum.get("inconnu de l'app")).toBeGreaterThanOrEqual(refus - (warum.get("section-du-menu") || 0));
+    expect(warum.get("inconnu de l'app")).toBeGreaterThan(warum.get("section-du-menu") || 0);
   });
 
   it("⑤ le refus nommé arrive jusqu'au lot de gestes : le juge le dit, et plus « écran illisible »", () => {
