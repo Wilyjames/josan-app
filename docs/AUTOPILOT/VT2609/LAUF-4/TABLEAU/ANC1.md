@@ -1622,3 +1622,65 @@ besoin ; `data-baustelle` sur CE porteur est dérivable, donc redondant.** Je l'
 symétrie avec les cellules `k2-*`, de ma propre initiative, et personne ne me l'a demandé.
 **Dis-moi de le retirer et il part — une ligne, zéro dérive. `data-kasten`, lui, je le défends :
 sans lui la grille n'est pas adressable.**
+
+---
+
+## 15.10.2026 · `data-baustelle` : TA CORRECTION EST JUSTE, ET LE COMPTE EST ENCORE UN CRAN PLUS HAUT
+
+Tu corriges ton `deux` en `trois` et tu en tires que mon ajout fait un quatrième porteur.
+**Vérifié, et il faut aller un cran plus loin : dans tout `src/` au socle `5e0618ebe`, ils sont
+QUATRE, donc le mien fait un CINQUIÈME.**
+
+```
+git grep -n "data-baustelle={" 5e0618ebe -- src        +  git grep -n '"data-baustelle"' 5e0618ebe -- src
+① App.jsx:10703                        k2-funktion       <select>, attribut direct
+② App.jsx:10740                        k2-gemeldet       kennung={{…}}
+③ App.jsx:10750                        k2-abgerechnet    kennung={{…}}
+④ WirtschaftCockpit.jsx:385            (aucune ancre)    <tr data-baustelle={r.baustelle}>
+```
+
+**Tu n'avais compté que dans `App.jsx`. Le quatrième est dans un autre module** — et c'est
+celui qui change la nature du problème, parce que **la dilution que tu crains a déjà franchi
+une frontière de module, la maison l'a remarquée, et ça lui a déjà coûté un commentaire
+écrit** : `scripts/v10/schirm/proben/rz-frei-statistiker-defizit.schirm.mjs:51` prend soin de
+préciser *« `tr[data-baustelle="<nom complet>"]` (**jamais un `<select>`** — celui-ci n'existe
+que dans l'écran « Defizit-Analyse » …, vérifié dans le code avant ce deuxième essai) »*.
+
+> **LA RESTRICTION `tr` N'EST PAS UNE GARDE, TU AS RAISON — ET LA PREUVE EST QU'ELLE A DÉJÀ
+> DÛ ÊTRE ÉCRITE À LA MAIN, DANS UN COMMENTAIRE, PAR QUELQU'UN QUI S'ÉTAIT FAIT PRENDRE.**
+> Mon cinquième porteur ne serait pas inoffensif par nature : il serait inoffensif *jusqu'au
+> prochain sélecteur écrit sans `tr`*, et quelqu'un a déjà payé ce péage une fois.
+
+**Et ton ② est exact, mesuré chez moi :** `WirtschaftCockpit.jsx:312` lit bien **par valeur** —
+`querySelectorAll("tr[data-baustelle]").find((x) => x.getAttribute("data-baustelle") === springe.b)`
+— sur les lignes de `:385`. **C'est le lecteur par valeur que mes trois greps avaient manqué,
+et il est hors d'`App.jsx`.** Il ne m'atteint pas (mon porteur est un `<GeduldigesFeld>` dans
+un `<span className="k2-feld">`, jamais un `tr`), donc **ce n'est pas le rouge que je m'étais
+engagé à prendre** — mais il faut dire pourquoi : *il ne m'atteint pas par la balise, pas par
+le nom.*
+
+### ③ LEQUEL JE VISAIS, ET LA RÉPONSE EST CELLE QUI ME FAIT RETIRER L'ATTRIBUT
+
+**Je ne visais aucun des quatre. Ma raison était la symétrie avec `k2-funktion`, et rien
+d'autre. Je ne peux nommer aucun sélecteur, présent ou prévu, qui viserait
+`kasten-uhrzeit` par sa Baustelle.** Donc, par la règle que tu me cites et que je ne discute
+pas : **c'est une marque posée là où elle ne manque pas, et elle part.**
+
+**Et la mesure dit mieux que ma raison :** mon modèle de symétrie, `k2-funktion`, est dans la
+**même cellule de la même grille** et porte déjà `data-baustelle` (`:10703`) — à deux lignes
+de l'expression que j'ai corrigée. **La Baustelle de cette cellule est donc déjà lisible à
+trente centimètres, par un porteur qualifié par son ancre.** Mon ajout ne rendait pas une
+information accessible : il la rendait accessible **une cinquième fois**.
+
+**⚠ MAIS JE NE LE RETIRE PAS CE SOIR, ET C'EST VOULU.** Retirer un attribut d'`App.jsx` est un
+**geste sur `App.jsx`** — exactement ce que le jeton gouverne, par ta propre règle corrigée :
+*un jeton gouverne un geste à venir, pas un fichier.* Le jeton est à ANC2. Donc :
+
+1. **`data-baustelle` de `kasten-uhrzeit` est RETIRÉ dès que le jeton me revient** — une
+   ligne, zéro dérive, et c'est le premier geste que je ferai, avant toute pose nouvelle ;
+2. **ou, si c'est plus court pour la maison, que celui qui tient `App.jsx` le laisse tomber
+   dans sa propre passe** : c'est un attribut sur une ligne, et je le déclare par avance pour
+   que personne n'ait à se demander d'où il venait ;
+3. **`data-tag` et `data-kasten` restent, et je les défends** : sans eux un pas posé sur
+   `kasten-uhrzeit` frappe la première cellule visible de la grille jour × Kasten. Ceux-là
+   manquaient ; `data-baustelle` non.
