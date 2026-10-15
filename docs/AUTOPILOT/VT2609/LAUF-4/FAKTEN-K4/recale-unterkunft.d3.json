@@ -1,0 +1,139 @@
+{
+ "_pourquoi": "15.10.2026 · D3 → K4. Les citations de la table FAKTEN vers src/modules/unterkunft/repository.js que mes huit commits du 14-15.10 (+274 lignes) ont périmées. La clause ⑦ de kontrollen.test.js les voit une par une (elle s'arrête à la première). Pour chacune : la ligne CITÉE, le morceau de motif qui n'y est plus, et la ligne VRAIE d'aujourd'hui trouvée par le TEXTE — jamais par un décalage supposé, comme recale-un-passage.mjs l'exige. La plume de kontrollen.mjs est à K4.",
+ "fichier": "src/modules/unterkunft/repository.js",
+ "mesureSur": "l4c-d3 @ dce2b4939 (socle c81e37c9b fusionné)",
+ "citations": [
+  {
+   "citee": 512,
+   "vraie": 546,
+   "candidates": [
+    546
+   ],
+   "texte": "Grund der Löschung ist Pflicht — eine kassierte Miete verschwindet nie stumm.",
+   "portes": [
+    "unterkunftRepository.zahlungLoeschen"
+   ]
+  },
+  {
+   "citee": 586,
+   "vraie": 644,
+   "candidates": [
+    644
+   ],
+   "texte": "Grund der Wiedereröffnung ist Pflicht.",
+   "portes": [
+    "unterkunftRepository.belegungWiederOeffnen"
+   ]
+  },
+  {
+   "citee": 1161,
+   "vraie": 1292,
+   "candidates": [
+    1292
+   ],
+   "texte": "Grund der Wiedereröffnung ist Pflicht — eine Zuordnung entscheidet über die Miete der Baustelle.",
+   "portes": [
+    "unterkunftZuordnungRepository.wiederOeffnen"
+   ]
+  },
+  {
+   "citee": 1267,
+   "vraie": 1398,
+   "candidates": [
+    1398
+   ],
+   "texte": "Grund der Wiedereröffnung ist Pflicht — ein Vertrag entscheidet über die Miete.",
+   "portes": [
+    "unterkunftVertragRepository.wiederOeffnen"
+   ]
+  },
+  {
+   "citee": 1452,
+   "vraie": 1583,
+   "candidates": [
+    1583
+   ],
+   "texte": "Grund der Korrektur ist Pflicht — ein Euro ändert sich nie stumm.",
+   "portes": [
+    "unterkunftZahlungRepository.korrigieren"
+   ]
+  },
+  {
+   "citee": 1490,
+   "vraie": 1621,
+   "candidates": [
+    1621
+   ],
+   "texte": "Grund der Löschung ist Pflicht — eine Forderung verschwindet nie stumm.",
+   "portes": [
+    "unterkunftZahlungRepository.loeschen"
+   ]
+  },
+  {
+   "citee": 1664,
+   "vraie": 1795,
+   "candidates": [
+    1795
+   ],
+   "texte": "Ein Entfernen braucht einen Grund.",
+   "portes": [
+    "unterkunftEntscheidungRepository.kandidatEntfernen"
+   ]
+  },
+  {
+   "citee": 1671,
+   "vraie": 1802,
+   "candidates": [
+    1802
+   ],
+   "texte": "Dieser Kandidat wurde bereits entfernt.",
+   "portes": [
+    "unterkunftEntscheidungRepository.kandidatEntfernen"
+   ]
+  },
+  {
+   "citee": 1695,
+   "vraie": 1826,
+   "candidates": [
+    1826
+   ],
+   "texte": "„Nicht wieder“ braucht einen Grund.",
+   "portes": [
+    "unterkunftEntscheidungRepository.rueckblickSetzen"
+   ]
+  },
+  {
+   "citee": 1857,
+   "vraie": 1988,
+   "candidates": [
+    1988
+   ],
+   "texte": "Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen.",
+   "portes": [
+    "unterkunftEntscheidungRepository.entscheidungZuruecknehmen"
+   ]
+  },
+  {
+   "citee": 1862,
+   "vraie": 1993,
+   "candidates": [
+    1993
+   ],
+   "texte": "Diese Entscheidung wurde bereits zurückgenommen.",
+   "portes": [
+    "unterkunftEntscheidungRepository.entscheidungZuruecknehmen"
+   ]
+  },
+  {
+   "citee": 2041,
+   "vraie": 2197,
+   "candidates": [
+    2197
+   ],
+   "texte": "Beschreibung ist Pflicht.",
+   "portes": [
+    "unterkunft.problemMelden"
+   ]
+  }
+ ]
+}

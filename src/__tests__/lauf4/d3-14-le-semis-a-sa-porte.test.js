@@ -203,8 +203,15 @@ describe("⑤ l'appel de la migration, et le prix qu'il ne coûte pas", () => {
     expect(lignes[i]).toContain('console.warn("[material] Stammdaten-Semis"');
     // Et il n'y a qu'UN appel dans tout le fichier : pas de semis à l'écran.
     expect(APP.split("materialRepository.stammdatenSaen()").length - 1).toBe(1);
-    // Le fichier garde son compte de lignes — c'est tout l'objet de la forme.
-    expect(lignes.length - 1, "21 986 lignes, comme avant").toBe(21986);
+    // 15.10.2026, APRÈS LA FUSION DU SOCLE — LE CHIFFRE ABSOLU EST RETIRÉ, ET
+    // C'EST MA PROPRE LEÇON QUI L'EXIGE. Cette clause tenait « 21 986 lignes,
+    // comme avant » ; le socle du 15.10 en a porté le fichier à 22 021 par les
+    // lignes D'AUTRES LOTS, et ma clause est devenue rouge pour un défaut qui
+    // n'était pas le mien — elle AURAIT ACCUSÉ AUTRUI. L'invariant est déjà
+    // mesuré trois lignes plus haut, et il est plus fort que le compte : le
+    // semis PARTAGE la ligne de la sœur, donc il n'a pas ajouté de ligne, quel
+    // que soit ce que le fichier devient ailleurs. Une clause tient
+    // l'invariant, pas le chiffre (même leçon que `d3-08` le 15.10).
   });
 
   it("et la porte existe, elle : l'appel ne trouve rien qui manque", async () => {

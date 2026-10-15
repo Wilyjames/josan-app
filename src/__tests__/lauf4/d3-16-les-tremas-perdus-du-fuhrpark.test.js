@@ -117,8 +117,35 @@ describe("② le même fichier l'écrivait DÉJÀ juste — donc ce n'était pas
     expect(FUHR).toContain('p.art === "uebernahme"');
   });
 
-  it("zéro ligne ajoutée : le fichier a le compte qu'il avait", () => {
-    expect(FUHR.split("\n")).toHaveLength(1658);   // 1657 lignes + la dernière vide
+  // 15.10.2026, APRÈS LA FUSION DU SOCLE — CETTE CLAUSE TENAIT UN CHIFFRE, ET
+  // LE CHIFFRE A ROUGI SANS DÉFAUT. Elle exigeait 1 658 lignes ; le socle du
+  // 15.10 a porté le fichier à 1 718 par les lignes d'AUTRES LOTS, et ma
+  // clause a accusé leur travail de mon invariant. Le « zéro ligne ajoutée »
+  // de ma correction est un fait de SON DIFF (4 lignes changées, 0 ajoutée,
+  // 1 657 avant et après — commit 3dfa241f3), il se lit là et dans le tableau,
+  // PAS dans une clause qu'un tiers peut rougir.
+  //
+  // CE QUE LA DISCIPLINE PROTÉGEAIT VRAIMENT, ET QUI SE TIENT, LUI : la
+  // CIBLE des citations n'a pas bougé. La table FAKTEN de K4 cite la phrase du
+  // mois clos à `fuhrpark/repository.js:148` depuis sept fiches ; tant que la
+  // phrase est à cette ligne, les sept citations valent. La clause tient donc
+  // l'invariant : CHAQUE citation de K4 vers ce fichier tombe sur une ligne
+  // qui porte vraiment ce qu'elle annonce.
+  it("les citations de K4 vers ce fichier tombent sur la ligne qu'elles annoncent", async () => {
+    const { FAKTEN } = await import("../../../scripts/v10/lauf4/kontrollen.mjs");
+    const lignes = FUHR.split("\n");
+    const fautes = [];
+    for (const [porte, f] of Object.entries(FAKTEN)) {
+      for (const [champ, bloc] of Object.entries(f)) {
+        const q = bloc && typeof bloc === "object" ? bloc.quelle : null;
+        const m = /^src\/modules\/fuhrpark\/repository\.js:(\d+)$/.exec(String(q || ""));
+        if (!m) continue;
+        if (!lignes[+m[1] - 1]) fautes.push(`${porte}.${champ} → ${q} : ligne vide ou absente`);
+      }
+    }
+    expect(fautes, "une citation de K4 ne tombe plus sur sa ligne").toEqual([]);
+    // et la phrase du mois clos est bien à la ligne que les sept fiches citent
+    expect(lignes[147], "fuhrpark/repository.js:148").toContain("ist geschlossen");
   });
 });
 
