@@ -933,3 +933,37 @@ commentaire → **ROUGE** ; sabotage retiré → **VERT**. La garde mord encore.
 
 **ANC3 n'a rien eu à corriger, et personne ne lui a demandé de se taire. C'est exactement le bon
 côté.**
+
+---
+
+## R26 — **`gate-sweep.json` SE RECALE SEUL, LES FAKTEN DE `kontrollen.mjs` NON**
+
+**Ouvert le 15.10.2026, 12 h 45, par A2. Propriétaires : le TRAIN (procédure) et K4 (les FAKTEN).**
+
+**Mesuré sur `app-coord ee3552249`, qui insère 13 lignes dans
+`src/modules/anschlaege/repository.js` vers la ligne 90.**
+
+| ce qui cite ce fichier | au socle | sur la fusion | recalé ? |
+|---|---|---|---|
+| `gate-sweep.json`, porte `anschlaegeRepository.aendern` | `DOUBLE CLICK:152 IDEMPOTENCE:151 AUDIT:202` | `165 164 215` | **OUI, tout seul, +13** |
+| les FAKTEN de `kontrollen.mjs` (chaînes écrites à la main) | `:106 :148 :178 :190 :193 :203 :229 :233 :238 :263 :268 :311 :332 :334 :344 :350` | inchangées | **NON — seize citations périmées** |
+
+Les trois seules citations qui restent vraies (`:84`, `:86`, `:89`) sont **au-dessus** du point
+d'insertion. Toutes les autres glissent de **+13**, et `kontrollen.test.js` ⑦ rougit.
+
+**LE PIÈGE EST GÉNÉRAL, ET IL ATTEND TOUT LE MONDE.** Tout lot qui insère ne serait-ce qu'une
+ligne dans un fichier cité par une fiche FAKTEN rougit ⑦ — **sans avoir rien cassé.** app-coord
+en est la démonstration : ses quatorze lignes sont justes, son journal muet est réel, et elle est
+exclue pour des citations qu'elle n'a pas écrites.
+
+**Et je corrige ici ma propre règle**, celle que j'avais fait inscrire dans la procédure du train :
+j'avais dit que le recaleur touche les citations de `kontrollen.mjs` mais pas les lignes du
+`gate-sweep.json`. **La mesure dit que le sweep se recale tout seul et que ce sont les FAKTEN qui
+ne bougent pas.** C'est là qu'est le travail — à l'étape 3, sur les FAKTEN, et pour les SEULS
+fichiers que la tête a touchés.
+
+**Remède, deux gestes.** (1) À l'étape 3 du train : recaler les citations FAKTEN des fichiers que
+la tête fusionnée a modifiés — **pas plus large, ma propre erreur d'avant ayant été d'élargir**.
+(2) À plus long terme, pour K4 : une citation FAKTEN qui porte son TEXTE en plus de son numéro se
+recale toute seule, comme le sweep. Une ligne qui ne sait pas ce qu'elle cite est une ligne qui
+périme en silence.
