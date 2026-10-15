@@ -12,6 +12,28 @@ longs documents à chaque train.
 ## Avant
 - Il n'y a qu'UNE poseuse : toi. Jamais la production (guichet, ordre de Wilfrid seul).
 - Ne fusionne que ce que l'assistante de contrôle a dit « BON POUR TRAIN ».
+- UN BON SANS `devant` ET `derrière` N'EST PAS UN BON. Deux nombres, une commande :
+  `git rev-list --left-right --count origin/v2-socle...<branche>` (gauche = `derrière`,
+  droite = `devant`). `derrière` dit ce que la branche IGNORE ; **`devant` dit ce qu'elle
+  PORTE, et c'est la case que personne ne lit.** Sans elle on ne peut pas répondre à la
+  seule question qui compte avant de toucher une branche en retard : recaler, ou fusionner ?
+  · `devant = 0` — BRANCHE ANCÊTRE STRICTE. Elle ne porte rien. Sa base de fusion est sa
+    propre tête, donc la fusionner est littéralement *Already up to date* : elle ne peut
+    IMPOSER aucun fichier, et son `derrière` est ce qu'elle MANQUE, pas ce qu'elle ferait
+    voyager. Son danger est l'autre, et il suffit : ses morceaux sont calculés sur un
+    `App.jsx` plus court et s'appliquent PAR CONTEXTE. Elle se recale en avance rapide,
+    sans rien perdre. (Mesuré le 15.10 : deux lots travaillaient sur une branche ancêtre
+    stricte, dix heures, sans que personne le voie.)
+  · `devant > 0` — ELLE FUSIONNE, ELLE NE SE RECALE PAS. Une avance rapide y efface son
+    travail SANS CONFLIT ET SANS BRUIT (mesuré : onze commits d'ANC1 à un cheveu de
+    partir ainsi).
+  **UN REMÈDE JUSTE CHEZ UN LOT EST DESTRUCTEUR CHEZ UN AUTRE**, et les deux lots se
+  ressemblent dans tous les relevés qui ne portent que `derrière`.
+- Et un BON dit « AU MOINS n rouges », jamais « n rouges » : les assertions tombent dans
+  l'ordre, donc un deuxième défaut sur le même cas ne se voit qu'après la chute du
+  premier. TOUT COMPTE DE ROUGES EST UN MINORANT, et il est d'autant plus bas que la
+  clause est bien écrite (mesuré : cinq annoncées, six retirées, la sixième masquée par
+  la première sur le même geste).
 - Une branche qui fait tourner un rejeu (K2) ne monte pas.
 - `w477-kontoid-wert` ne se fusionne jamais : elle est périmée.
 
