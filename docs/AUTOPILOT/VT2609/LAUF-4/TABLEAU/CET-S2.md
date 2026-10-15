@@ -124,3 +124,45 @@ LnwBearbeiten.jsx, LnPostfach.jsx), contrairement au cluster ln/ma ci-dessus : c
 domaine n'est pas touché par le défaut d'ancre fantôme.
 
 Reste de mon ÉCRIRE(34) après ce tour : les 12 `dokumentAblage` (en cours).
+
+## 13:05 — dokumentAblage (12 portes) : ancres réelles, mais navigation non scopée
+
+Agent Explore en retour : les anchors d'action des 12 portes `dokumentAblage` sont
+TOUTES réelles (DokumentAnsicht.jsx, LnwBearbeiten.jsx, LnPostfach.jsx) — ce domaine
+n'est PAS touché par le défaut d'ancre fantôme signalé à 12:10. Le blocage est
+différent et plus profond, vérifié par moi ensuite (Checkliste.jsx:488,
+LnPostfach.jsx:618/704, PhaseCSchirme.jsx:782-801) :
+
+- `DokumentAnsicht` est un écran single-document (confirmé à ses 4 hôtes), ouvert en
+  panneau depuis une LISTE d'un écran parent — et CETTE liste n'a, à chaque entrée
+  trouvée, **aucun `data-id`** sur sa ligne (`checkliste.version-oeffnen`,
+  `ln-postfach.annehmen`/`.zuordnen` se répètent identiques par ligne). L'eingabe
+  réelle (dossier.mjs) montre plusieurs Baustellen distinctes dans le même lot
+  (B01/B02/B05/B06/B07) : l'hypothèse « une seule ligne au scénario », qui tient
+  ailleurs dans mon lot, ne tient PAS ici — un clic nu risquerait le mauvais document.
+- 3 portes ont en PLUS leur propre blocage distinct : `rueckgabe` (upload de fichier
+  réel), `unterschreiben` (signature tracée sur canvas), `exportieren` (son ancre est
+  partagée avec `heruntergeladen`, et ce dernier l'emporte toujours — chemin mort sous
+  le câblage actuel des hôtes).
+
+Les 12 versées au registre en motif (cause iii, ancre réelle mais navigation non
+scopée documentée porte par porte). Pas un gabarit écrit sans preuve de la bonne cible.
+
+## Chiffre cumulé de la session (reprise après réattribution de lot)
+
+Gabarits posés et mesurés : 15 (tour précédent, +90) + 4 (ce tour, +7) = **19 gabarits,
++97 jouables cumulés, 0 régression**. Mon ÉCRIRE(34) est maintenant entièrement
+traité : soit posé-mesuré, soit motif justifié par lecture directe (anchor réel
+absent du DOM, limite de capacité du DSL, ou navigation non scopée vers un document
+précis). Rien n'est resté sans verdict.
+
+Écarts signalés à CET/COORD, en attente de leur lecture :
+1. 9 portes déjà posées-mesurées par moi (6 ln + 3 buero) reclassées à tort
+   « ANCRE À POSER » dans le tableau raffiné.
+2. Racine probable des ancres fantômes : `abbildung-seiten.json` est une table
+   FONCTION→PAGE PDF (spec), pas un relevé DOM — 7 cas trouvés ce tour
+   (sakraAnschreiben, boxManuellZuordnen, zeitraumAlleZuordnen, checkinBuchen,
+   tauschKollegeAntwort, lohnKlaerungRepository.antworten + les 6 lohnKlaerungRepository
+   déjà connus).
+3. Nouveau blocage distinct, propre à dokumentAblage : navigation vers un document
+   précis non scopée par data-id à aucune des listes trouvées.
