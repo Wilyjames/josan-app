@@ -1056,3 +1056,76 @@ de cette section vient de payer.
 et le restent ; la branche est posable **dès que les trois instruments sont
 re-calés**, et sous « 0 FAILS PARTOUT » elle ne l'est **pas avant**. J'attends
 le mot de COORD sur qui porte le re-calage, et je ne bouge pas d'ici là.
+
+---
+
+# ⬛ 15.10.2026, 11 h 30 — LE RECOMPTE, UN QUATRIÈME INSTRUMENT, ET DEUX ATTRIBUTIONS CORRIGÉES
+
+## ⚠ QUATRE INSTRUMENTS, PAS TROIS — 6 CLAUSES, PAS 5
+`lauf4/invarianten-register.test.js` tombe aussi (1 clause), et c'est le
+TROISIÈME que cette page avait nommé d'avance (« 4 ancres dont la ligne citée a
+glissé »). Même mesure que les trois autres : **VERT sur le socle NU
+`2e0f72388` (9 essais, EXIT_NU=0)**, ROUGE sur la tête. **Non bissecté — ce
+n'est donc pas affirmé, c'est mesuré aux deux bouts seulement.**
+
+| instrument | clauses | socle NU `2e0f72388` | tête | premier rouge |
+|---|---|---|---|---|
+| `lauf4/liens.test.js` | 2 | 11 essais, **EXIT 0** | ROUGE | non bissecté |
+| `lauf4/kontrollen.test.js` | ① ⑦ | 8 essais, **EXIT 0** | ROUGE | **`0c0438711`** |
+| `lauf4/profile.test.js` | ⑦ (51 entrées) | 8 essais, **EXIT 0** | ROUGE | **`1e213f485`** |
+| `lauf4/invarianten-register.test.js` | 1 | 9 essais, **EXIT 0** | ROUGE | non bissecté |
+
+## DEUX ATTRIBUTIONS DE CETTE PAGE ÉTAIENT FAUSSES — CORRIGÉES PAR COORD
+Ma table « TROIS REGISTRES SONT EN RETARD SUR LE CODE » (plus haut) donnait
+`liens.mjs` à **COORD** : **c'est faux, il est à K1**, le lot des liens — COORD
+l'a corrigé et se l'est passé à elle-même par erreur avant de le router. La
+même table donne `invarianten-register` à COORD (§5.3) : **cette attribution-là
+n'est pas vérifiée non plus, et après la première elle ne doit pas être prise
+pour acquise.** `kontrollen.mjs` reste à **K4** (c'est le ③ de sa file de D3).
+Le propriétaire de `profile.test.js` n'est pas établi : COORD le demande avant
+de router, et refuse de l'attribuer au hasard. **Deux attributions fausses dans
+une table de trois lignes : ce n'est pas un détail d'écriture, c'est la même
+faute que les numéros de ligne — un nom recopié au lieu d'être vérifié.**
+
+## LE RECOMPTE DES LIGNES, SUR LA TÊTE `82d3ca178` — ET « +173 DANS 10 » ÉTAIT FAUX DEUX FOIS
+```
+git diff --numstat origin/v2-socle...HEAD -- 'src/**' | grep -v __tests__
+→ 27 fichiers de source, net +602 lignes
+```
+Et découpé comme le re-calage en a besoin, **parce que tout n'est pas cité** :
+
+| | fichiers | net | re-calage |
+|---|---|---|---|
+| **PORTES CITÉES** (repositories + `lib/`) | 14 | **+324** | **OUI** |
+| `src/legacy/App.jsx` | 1 | **+35** | **OUI** — `profile.test.js:43` lit `NAVG` dedans |
+| **ÉCRANS ÉMETTEURS** | 12 | +243 | **NON — non cités** |
+
+Détail des 14 portes citées : fuhrpark +60, zeitbefund +54,
+anschlaege/repository +41, `lib/audit/nichtkonformitaeten` +36, verwaltung +24,
+bestaetigung +16, kraftstoff +15, lohn/buero +14, notation +13,
+koordination +12, material +12, statistik +12, ln/managementRepository +10,
+anschlaege/hooks +5.
+
+> **L'ANCIEN « +173 LIGNES DANS 10 FICHIERS » ÉTAIT FAUX DEUX FOIS : périmé,
+> ET plus étroit que la réalité** — il ne comptait que les 10 repositories des
+> 13 portes, ni `lib/audit`, ni `bestaetigung`, ni `kraftstoff`, ni
+> `zeitbefund`, ni `App.jsx`. **À ne plus relayer.** Et **les 12 écrans ne sont
+> pas cités : 15 fichiers à re-caler, pas 27** — ça réduit le travail de
+> moitié. Si la tête bouge, le chiffre bouge : **il se recompte, il ne se
+> recopie pas.**
+
+## ET LE REMÈDE EST PLUS PETIT QU'IL N'Y PARAÎT — UNE BORNE À ENLEVER, PAS UN INSTRUMENT À ÉCRIRE
+`profile.test.js` fait **DÉJÀ les deux** choses, et c'est ce qui le prouve :
+```js
+if (wa.beleg && /torWache\(/.test(wa.beleg)) {                       // l.86 — PAR LE TEXTE : juste
+  const txt = zeilen(t.datei).slice(wa.zeile - 1, wa.zeile + 40)...  // l.87 — PAR LE NUMÉRO : faux
+```
+La recherche par le TEXTE est correcte ; **c'est la fenêtre de 40 lignes ouverte
+au NUMÉRO qui la rend fausse.** Le remède n'est donc pas d'écrire un instrument
+neuf, c'est **d'enlever la borne à un balayage qui existe déjà**. D-IDEM ne
+l'écrit pas — ce n'est pas son fichier — mais la correction est d'une ligne, et
+ça valait d'être dit avant qu'on ouvre un chantier pour ça.
+
+**ÉTAT : ne pose pas, ne corrige rien ici. La branche reste posable dès que les
+instruments sont re-calés ; ses 22 correctifs et ses 20 bancs sont verts et le
+restent. Sous « 0 FAILS PARTOUT » elle ne l'est pas avant.**
