@@ -392,3 +392,102 @@ trois instruments sous drapeau : `ORAKEL_SOIR` 2, `ORAKEL_ABLEITEN` 2,
 le monde du sol ; `ORAKEL_ABLEITEN=orakel` EXIT=0 ; `ORAKEL_ADAPTER=1` EXIT=0 ;
 `_orakel-28-abende.mjs` EXIT=1, 3 sur 28, R8 : 11 rouges, 11 déclarés, 0
 silencieux ; lint EXIT=0.
+
+---
+
+# 11. DEUX FAUSSES ACCUSATIONS RETIRÉES, ET UNE ERREUR CORRIGÉE À LA CAUSE (15.10.2026)
+
+Ordre de Wilfrid relayé par la coordination : « tous les agents actifs doivent
+corriger les FAILS, BLOCKED, erreurs », cible zéro, et tout écart que je porte
+finit corrigé, fausse accusation avec l'instrument corrigé, ou exclusion signée.
+Rien ne reste « connu ». En appliquant cela à MES propres sorties, j'ai trouvé
+deux accusations fausses — les deux portées par moi, contre d'autres.
+
+## 11.1 L'accusation contre `src/lib/geld.js:183` était la mienne
+
+**Ce que j'avais publié** (§ précédents, `TABLEAU/K3.md` du 14.10, et le motif
+R8 de `orakel-soir.mjs`) : « 4 soirs illisibles par `src/lib/geld.js:183`,
+défaut d'app, triage M4 », le moteur d'argent jetant un TypeError « au lieu de
+lire une semaine vide ».
+
+**Ce que la mesure dit.** `readWeek` rend `null` PAR CONTRAT pour une semaine
+absente (`src/data/repositories/planung.js:118` : `return p ? unpackWeek(p) :
+null`). Mon propre lecteur, `messung.js#mondeAusSpeicher`, empilait ce `null`
+dans `weeks` :
+
+```js
+for (const tag of index || []) weeks.push(await planungRepository.readWeek(tag));
+```
+
+puis tendait le tableau troué à `buildGeld`, qui fait
+`data.weeks.forEach((w) => w.blocks…)`. **Le moteur d'argent de l'app n'a jamais
+été en cause** : le reste de la maison garde déjà ce cas de la même façon
+(`src/modules/dokumentation/repository.js:754`, « semaine illisible »).
+
+**Corrigé à la cause**, pas contourné : le lecteur saute la semaine absente ET
+la NOMME dans `W.fehlendeWochen`. Sauter en silence aurait été pire que le
+TypeError : les compteurs d'argent auraient porté sur moins de semaines que le
+sol et rendu un nombre faux sans le dire. `abendUrteilMessen` refuse donc de
+juger un soir qui porte une semaine manquante — troisième état motivé, comme un
+jour sans jalon. Les quatre soirs passent d'« ILLISIBLE, défaut d'app » à
+« TRONQUÉ, rien à juger », et **un défaut sort de la file de M4 : il n'existe
+pas**.
+
+## 11.2 La cause des 24 écarts n'était pas le 04.12
+
+**Ce que mon instrument affirmait** : « 24 soirs en écart, dont la cause mesurée
+est le monde détruit par un contrôle du Gate Sweep le 04.12 à 19 h 31 (classe I,
+lot K2) ». **Faux par sa date** : les écarts commencent le **30.11**, quatre
+jours plus tôt. Un événement du 04.12 ne peut pas être la cause d'un écart du
+30.11, et j'avais reprise cette phrase sans la confronter aux jours.
+
+**Ce que la mesure met à la place**, lue dans ce que les instantanés du banc
+déclarent d'eux-mêmes (`summe`, écrite par le joueur du banc) : 24 soirs en
+écart à partir du 30.11, portant **1 598 gestes FAIL, 394 NICHT_SPIELBAR et 487
+MONDE (classe I) contre 1 472 PASS**. La dépendance est celle des gestes en
+échec, chez les lots qui les tiennent, et non un incident unique.
+
+**Et ce n'est PAS une erreur de catégorie** — j'ai vérifié avant de l'écrire,
+parce que j'ai failli publier cette troisième accusation : le Drehbuch porte
+bien les gestes qui exécutent ce que le jalon attend (182
+`durchfuehrungRepository.setzen`, 13 `alleDurchgefuehrt`, 39
+`bueroRepository.eintragen`, 15 `rechnungRepository.bestaetigen`). Le monde du
+banc part du sol au J0 et c'est aux gestes de l'avancer ; l'écart MESURE leurs
+échecs, il n'en ajoute aucun.
+
+## 11.3 Mon propre banc exigeait l'erreur
+
+Deux assertions de `src/__tests__/lauf4/orakel-soir.test.js` canonisaient la
+fausse accusation : elles EXIGEAIENT `/geld\.js:183/` et `/M4/` dans le motif.
+Un banc qui exige une erreur la rend permanente. Retournées dans le sens de la
+mesure, et deux gardes neuves posées : le motif doit maintenant dire « ce n'est
+PAS un défaut d'app », nommer le lecteur corrigé, **et l'anecdote du 04.12 est
+interdite** (`not.toMatch(/19 h 31/)`). Un essai neuf (⑥ bis) garde la cause à
+sa racine : `mondeAusSpeicher` doit rendre un monde lisible, ne laisser entrer
+aucune semaine nulle, et porter la liste des semaines absentes. **Les deux
+mordent** : guard retiré → 2 rouges, EXIT=1, vérifié.
+
+## 11.4 Le compte, mesuré, et ce qu'il ne dit pas
+
+| ce que ce tour retire | compte |
+| --- | --- |
+| défaut d'app faussement imputé (`geld.js:183`, file M4) | **1** (couvrant 4 soirs) |
+| cause faussement imputée au lot K2 (incident du 04.12) | **1** (couvrant 24 soirs) |
+| erreur réelle corrigée à la cause (`mondeAusSpeicher`, chemin de l'argent) | **1** |
+| assertions de mon banc qui exigeaient l'erreur | **2** |
+| témoins neufs qui mordent | **2** (⑥ bis, règle de résolution) |
+| FAIL de la campagne retirés du compte | **0** |
+
+**Le dernier chiffre est le plus important et je ne l'habille pas** : ce tour ne
+ferme aucun soir et ne retire aucun FAIL du compte de la campagne.
+`_orakel-28-abende.mjs` sort toujours 1 — 3 soirs fermés sur 28, 4 ouverts, 21
+muets. Ce qu'il retire, ce sont deux accusations fausses adressées à d'autres et
+une erreur qui était chez moi. Compter cela comme un FAIL fermé serait
+exactement le faux vert que R8 interdit.
+
+**BANCS À CETTE TÊTE** : `src/__tests__/vt2609/` **224 verts, 7 sautés** EXIT=0 ;
+`src/__tests__/lauf4/` **1 278 verts, 1 sauté sur 105 fichiers** EXIT=0 ;
+`ORAKEL_SOIR=28` EXIT=0 ; `ORAKEL_ABLEITEN=orakel` EXIT=0 ; `ORAKEL_ADAPTER=1`
+EXIT=0 ; `orakel-soir.mjs` EXIT=1 (0 soir à 23/23, 24 en écart, 4 au monde
+tronqué) ; `_orakel-28-abende.mjs` EXIT=1 (3 sur 28, R8 : 11 rouges, 11
+déclarés, 0 silencieux) ; lint EXIT=0.

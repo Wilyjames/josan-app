@@ -70,18 +70,40 @@ export async function mondeJusqua(bis, { vorKalender = null, nachKalender = null
  *  `mondeJusqua`, le soir du banc par `mondeAusSpeicher` après avoir chargé `MEM`. Cette fonction
  *  n'écrit rien et ne rejoue rien ; elle ne fait que demander aux moteurs ce qu'ils voient. */
 export async function mondeAusSpeicher() {
+  // ------------------------------------------------------------
+  //  15.10.2026 — UNE SEMAINE QUE L'INDEX NOMME ET QUE LE MAGASIN N'A PAS.
+  //
+  //  CE LECTEUR POUSSAIT LE `null`. `readWeek` rend `null` par contrat pour
+  //  une semaine absente (`data/repositories/planung.js:118`), et la boucle
+  //  l'empilait dans `weeks` ; `buildGeld` recevait un trou et jetait
+  //  « Cannot read properties of null (reading 'blocks') ». J'ai publié ce
+  //  TypeError comme un DÉFAUT D'APP de `src/lib/geld.js:183` et mis quatre
+  //  soirs au compte de l'app. C'ÉTAIT MA FAUTE, pas la sienne : le reste de
+  //  la maison garde déjà ce cas de la même façon
+  //  (`modules/dokumentation/repository.js:754`, « semaine illisible »).
+  //
+  //  ET LE TROU NE SE TAIT PAS. Sauter la semaine suffirait aux moteurs, mais
+  //  un oracle qui compte l'argent sur MOINS de semaines que le sol rendrait un
+  //  nombre faux sans le dire — pire que le TypeError, qui au moins criait.
+  //  Les semaines absentes sont donc NOMMÉES dans `W.fehlendeWochen`, et
+  //  `abendUrteilMessen` refuse de juger un soir qui en porte.
+  // ------------------------------------------------------------
   const index = await planungRepository.listWeeks();
   const weeks = [];
-  for (const tag of index || []) weeks.push(await planungRepository.readWeek(tag));
+  const fehlendeWochen = [];
+  for (const tag of index || []) {
+    const w = await planungRepository.readWeek(tag);
+    if (w) weeks.push(w); else fehlendeWochen.push(tag);
+  }
   const sd = await stammdatenLesenNorm();
-  const data = { weeks, stammdaten: sd };
+  const data = { weeks, stammdaten: sd, fehlendeWochen };
   const einsaetze = allEinsaetze(data)
     .map((e) => ({ ...e, date: dayDate(e.monday, e.tag) })).filter((e) => e.date);
   const u = await verwaltungRepository.uebersicht();
   const stat = await statistikRepository.uebersicht();
   const fp = await sGet("state:fuhrpark", {});
   const W = {
-    weeks, sd, data, einsaetze, uebersichtV: u, stat, fuhrpark: fp,
+    weeks, sd, data, einsaetze, uebersichtV: u, stat, fuhrpark: fp, fehlendeWochen,
     ist: await sGet("state:ist", {}),
     konfig: await sGet("state:lohnkonfig", {}),
     merk: await sGet("state:nachweis", {}),
@@ -794,6 +816,17 @@ export async function abendUrteilMessen(tag, orakel, { W = null } = {}) {
   if (!soll) return { art: "orakel", tag, geprueft: 0, gleich: 0, geschlossen: null,
     grund: "l'oracle ne porte aucun jalon pour ce jour", abweichungen: [] };
   const welt = W || await mondeJusqua(tag);
+  // 15.10.2026 — UN MONDE INCOMPLET NE SE JUGE PAS, ET NE S'ACCUSE PAS. Si
+  // `plan:index` nomme une semaine que le magasin n'a pas, les compteurs
+  // d'argent portent sur moins de semaines que le sol : l'écart qui en sort
+  // n'est pas un écart de l'oracle, c'est un monde tronqué. Troisième état,
+  // comme pour un jour sans jalon — ni vert optimiste ni rouge menteur.
+  const fehlend = (welt && welt.fehlendeWochen) || [];
+  if (fehlend.length) return { art: "orakel", tag, geprueft: 0, gleich: 0, geschlossen: null,
+    grund: `le monde de ce soir est TRONQUÉ : plan:index nomme ${fehlend.length} semaine(s) `
+      + `sans leur clef plan:week (${fehlend.join(", ")}), donc les compteurs d'argent `
+      + "porteraient sur moins de semaines que le sol. Rien à juger tant que le monde est incomplet.",
+    fehlendeWochen: fehlend, abweichungen: [] };
   const ist = await weltZaehlerMessen(welt, tag);
   const plat = (x, p = "") => Object.entries(x).flatMap(([k, v]) =>
     (v && typeof v === "object" && !Array.isArray(v)) ? plat(v, `${p}${k}.`) : [[`${p}${k}`, v]]);

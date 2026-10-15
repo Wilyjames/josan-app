@@ -135,22 +135,33 @@ export async function abendWeltAusMem(mem) {
   return mondeAusSpeicher();
 }
 
-/** Ce que le monde du soir a de cassé AVANT qu'on le mesure, nommé plutôt que
- *  deviné. Aujourd'hui un seul cas, et il est réel : `plan:index` nomme une semaine
- *  dont la clef `plan:week:<semaine>` est absente. Les quatre premiers soirs du
- *  Drehbuch (26.11 au 29.11) sont dans cet état — l'index porte « 30.11-06.12.26 »
- *  dès le J0, la semaine n'est écrite qu'au 30.11 —, et le moteur d'argent de l'app
- *  (`src/lib/geld.js:183`, `buildGeld` : `data.weeks.forEach((w) => w.blocks…`) ne
- *  s'en protège pas : il JETTE un TypeError au lieu de traiter la semaine comme
- *  vide. Un écran qui chiffre dans cet état plante. Le dire ici ne le corrige pas
- *  (le moteur est de l'app, pas de l'oracle) : c'est un défaut à ranger par le lot
- *  M4, et la mesure du soir doit rester un INCONNU motivé, jamais un zéro. */
+/** Ce que le monde du soir a de TRONQUÉ avant qu'on le mesure, nommé plutôt que
+ *  deviné : `plan:index` nomme une semaine dont la clef `plan:week:<semaine>` est
+ *  absente. Les quatre premiers soirs du Drehbuch (26.11 au 29.11) sont dans cet
+ *  état — l'index porte « 30.11-06.12.26 » dès le J0, la semaine n'est écrite
+ *  qu'au 30.11.
+ *
+ *  CORRECTION DU 15.10.2026, ET ELLE EST CONTRE MOI. Ce commentaire accusait
+ *  `src/lib/geld.js:183` de jeter un TypeError « au lieu de lire une semaine
+ *  vide », et rangeait quatre soirs au compte d'un défaut d'app chez M4. FAUX,
+ *  mesuré : `readWeek` rend `null` par contrat pour une semaine absente
+ *  (`src/data/repositories/planung.js:118`), et c'est MON lecteur
+ *  (`messung.js#mondeAusSpeicher`) qui empilait ce `null` dans `weeks` avant de
+ *  le tendre à `buildGeld`. Le moteur d'argent de l'app n'a jamais été en
+ *  cause ; le reste de la maison garde déjà ce cas de la même façon
+ *  (`src/modules/dokumentation/repository.js:754`, « semaine illisible »).
+ *  Le lecteur est corrigé et NOMME désormais les semaines absentes.
+ *
+ *  CE QUI RESTE, ET QUI N'EST PAS UN DÉFAUT D'APP : un monde tronqué ne se juge
+ *  pas. Les compteurs d'argent porteraient sur moins de semaines que le sol, donc
+ *  l'écart qui en sortirait ne serait pas un écart de l'oracle. Troisième état,
+ *  motivé — jamais un zéro, jamais un rouge menteur. */
 export function weltBruch(mem) {
   const index = mem["plan:index"];
   if (!Array.isArray(index)) return null;
   const fehlend = index.filter((w) => mem[`plan:week:${w}`] === undefined);
   if (!fehlend.length) return null;
-  return `le monde du soir porte un index de semaines incomplet : plan:index nomme ${fehlend.map((w) => `« ${w} »`).join(", ")} sans la clef plan:week correspondante, et le moteur d'argent de l'app (src/lib/geld.js:183, buildGeld) jette un TypeError au lieu de lire une semaine vide`;
+  return `le monde du soir est TRONQUÉ : plan:index nomme ${fehlend.map((w) => `« ${w} »`).join(", ")} sans la clef plan:week correspondante, donc les compteurs d'argent porteraient sur moins de semaines que le sol. Ce n'est pas un défaut de l'app — le lecteur de l'oracle saute la semaine absente et la nomme (messung.js#mondeAusSpeicher) — et ce n'est pas jugeable tant que le monde est incomplet`;
 }
 
 /**
@@ -226,13 +237,38 @@ export const R8 = Object.freeze({
   ecran: "dépend de la porte D (14.10.2026) : aucun écran du Drehbuch n'est joué, donc aucune valeur d'écran ne peut être confrontée à l'oracle aux quatre jalons — il manque un écran joué, et K9 tient la porte D",
 });
 
-/** Ce qui manque à la colonne BANC, mesuré sur les soirs qu'on vient de juger. */
+/** Ce qui manque à la colonne BANC, mesuré sur les soirs qu'on vient de juger.
+ *
+ *  CORRECTION DU 15.10.2026, CONTRE MOI AUSSI. Ce motif imputait les écarts à
+ *  « le monde détruit par un contrôle du Gate Sweep le 04.12 à 19 h 31 ». Un
+ *  événement unique ne peut pas être la cause d'écarts qui COMMENCENT LE 30.11,
+ *  quatre jours plus tôt : l'affirmation était fausse par sa date, et je l'avais
+ *  reprise sans la confronter aux jours. La cause se lit maintenant dans ce que
+ *  l'instantané du banc DÉCLARE DE LUI-MÊME, soir par soir (`summe` : PASS,
+ *  FAIL, NICHT_SPIELBAR, MONDE), et le premier soir en écart est nommé.
+ *
+ *  POURQUOI CE N'EST NI UN DÉFAUT DE L'ORACLE NI UNE ERREUR DE CATÉGORIE, et je
+ *  l'ai vérifié avant de l'écrire : le Drehbuch porte bien les gestes qui
+ *  exécutent ce que le jalon attend — 182 `durchfuehrungRepository.setzen`, 13
+ *  `alleDurchgefuehrt`, 39 `bueroRepository.eintragen`, 15
+ *  `rechnungRepository.bestaetigen`. Le monde du banc part du sol au J0 et c'est
+ *  aux gestes de l'avancer ; quand ils échouent, les compteurs du soir restent en
+ *  arrière. L'écart MESURE ces échecs, il ne les invente pas. */
 export function motifDuRouge(urteile) {
-  const illisibles = urteile.filter((u) => u.geschlossen === null && u.grund && /moteurs de l'app/.test(u.grund)).map((u) => u.tag);
-  const ecarts = urteile.filter((u) => u.geschlossen === false).length;
+  const illisibles = urteile.filter((u) => u.geschlossen === null && u.grund
+    && /(moteurs de l'app|TRONQUÉ|tronqué)/.test(u.grund)).map((u) => u.tag);
+  const enEcart = urteile.filter((u) => u.geschlossen === false);
+  const ecarts = enEcart.length;
   const parts = [`la colonne BANC ne dépend pas de la porte ${R8.porte} : le joueur du banc juge le soir sans écran`];
-  if (ecarts) parts.push(`${ecarts} soir(s) en écart, dont la cause mesurée est le monde détruit par un contrôle du Gate Sweep le 04.12 à 19 h 31 (classe I, lot K2)`);
-  if (illisibles.length) parts.push(`${illisibles.length} soir(s) illisible(s) (${illisibles.join(", ")}) : index de semaines incomplet et TypeError de src/lib/geld.js:183, défaut d'app au triage M4`);
+  if (ecarts) {
+    const n = (c) => enEcart.reduce((t, u) => t + (((u.bankSumme || {})[c]) || 0), 0);
+    const premier = enEcart.map((u) => u.tag).sort()[0];
+    parts.push(`${ecarts} soir(s) en écart, à partir du ${premier}, et la cause est déclarée par les instantanés du banc eux-mêmes sur ces soirs : `
+      + `${n("FAIL")} geste(s) FAIL, ${n("NICHT_SPIELBAR")} NICHT_SPIELBAR et ${n("MONDE")} MONDE (classe I) contre ${n("PASS")} PASS. `
+      + "Le monde du banc part du sol au J0 et c'est aux gestes de l'avancer : ces écarts MESURENT leurs échecs, ils n'en ajoutent aucun. "
+      + "La dépendance est donc celle des gestes en échec, chez les lots qui les tiennent, et non un événement unique du 04.12");
+  }
+  if (illisibles.length) parts.push(`${illisibles.length} soir(s) au monde TRONQUÉ (${illisibles.join(", ")}) : plan:index nomme une semaine sans sa clef plan:week, donc rien à juger — ce n'est PAS un défaut d'app, et l'accusation portée le 14.10 contre src/lib/geld.js:183 était la mienne, corrigée le 15.10 dans messung.js#mondeAusSpeicher`);
   return { ecran: R8.ecran, banc: parts.join(" ; ") };
 }
 
@@ -245,16 +281,22 @@ export async function soirsLaufen({ orakelDatei = ORAKEL_STANDARD, instantane = 
   const urteile = [];
   for (const tag of liste) {
     const datei = instantaneDatei(instantane, tag);
-    let mem = null, grund = null;
+    let mem = null, grund = null, bankSumme = null;
     if (!existsSync(datei)) grund = `instantané absent : ${relative(RACINE, datei)}`;
     else {
-      try { mem = memDesSchnappschusses(JSON.parse(readFileSync(datei, "utf8"))); }
-      catch (e) { grund = `instantané illisible : ${relative(RACINE, datei)} (${e.message})`; }
+      try {
+        const snap = JSON.parse(readFileSync(datei, "utf8"));
+        mem = memDesSchnappschusses(snap);
+        // Ce que le banc déclare de SON propre jour : la cause d'un écart se lit
+        // là, pas dans une anecdote. `summe` est écrite par le joueur du banc.
+        bankSumme = (snap && typeof snap.summe === "object" && snap.summe) || null;
+      } catch (e) { grund = `instantané illisible : ${relative(RACINE, datei)} (${e.message})`; }
       if (!grund && !mem) grund = `instantané sans zustand.mem : ${relative(RACINE, datei)}`;
     }
     const u = await abendUrteil({ tag, orakel, mem,
       quellen: { orakel: relative(RACINE, orakelDatei), instantane: existsSync(datei) ? relative(RACINE, datei) : null } });
-    urteile.push(grund && u.grund === undefined ? { ...u, grund } : grund ? { ...u, grund } : u);
+    const mitGrund = grund ? { ...u, grund } : u;
+    urteile.push(bankSumme ? { ...mitGrund, bankSumme } : mitGrund);
   }
   const fermes = urteile.filter((u) => u.geschlossen === true).length;
   const ouverts = urteile.filter((u) => u.geschlossen === false).length;
@@ -275,10 +317,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     if (a.includes("--zeilen")) for (const u of urteile) console.log(JSON.stringify(urteilAlsBeweisZeile(u)));
     else {
       for (const u of urteile) {
-        const etat = u.geschlossen === true ? "SANS ÉCART" : u.geschlossen === false ? "ÉCART" : "ILLISIBLE";
+        const etat = u.geschlossen === true ? "SANS ÉCART" : u.geschlossen === false ? "ÉCART"
+          : (u.grund && /(TRONQUÉ|tronqué)/.test(u.grund)) ? "TRONQUÉ" : "SANS JALON";
         console.log(`${u.tag} ${etat} ${u.geprueft === null ? u.grund : `${u.gleich}/${u.geprueft}`}${u.ecarts && u.ecarts.length ? ` · ${u.ecarts.map((e) => `${e.compteur} ${JSON.stringify(e.orakel)}≠${JSON.stringify(e.banc)}`).join(" · ")}` : ""}`);
       }
-      console.log(`LAUF 4 · écart du soir : ${summe.fermes} soir(s) sur ${summe.soirs} à 23 compteurs sur 23, ${summe.ouverts} avec écart, ${summe.inconnus} illisible(s). Le compte des « soirs fermés » reste celui de bilan.mjs §9 (_orakel-28-abende.mjs).`);
+      console.log(`LAUF 4 · écart du soir : ${summe.fermes} soir(s) sur ${summe.soirs} à 23 compteurs sur 23, ${summe.ouverts} avec écart, ${summe.inconnus} au monde tronqué. Le compte des « soirs fermés » reste celui de bilan.mjs §9 (_orakel-28-abende.mjs).`);
       const m = motifDuRouge(urteile);
       console.log(`ROUGE REQUALIFIÉ (R8, tranché le ${R8.date}) · à l'écran : ${m.ecran}.`);
       console.log(`ROUGE REQUALIFIÉ (R8) · au banc : ${m.banc}.`);

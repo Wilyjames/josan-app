@@ -98,20 +98,50 @@ describe("LAUF 4 · l'oracle du soir (K3)", () => {
     expect(e.chemin).toBe("orakel.json#tagesJalon.tage.2026-12-16.schichten");
   });
 
-  it("⑥ le monde cassé des quatre premiers soirs est nommé, pas avalé", async () => {
-    // Mesuré le 14.10.2026 : `plan:index` nomme « 30.11-06.12.26 » dès le J0, la
-    // semaine n'est écrite qu'au 30.11, et `buildGeld` (src/lib/geld.js:183) jette.
+  it("⑥ le monde tronqué des quatre premiers soirs est nommé, pas avalé — et l'app n'en est pas accusée", async () => {
+    // Mesuré le 14.10.2026 : `plan:index` nomme « 30.11-06.12.26 » dès le J0 et la
+    // semaine n'est écrite qu'au 30.11. CE QUE J'EN AVAIS CONCLU ÉTAIT FAUX, et ce
+    // banc l'avait canonisé en EXIGEANT `geld.js:183` dans le motif : le TypeError
+    // ne venait pas du moteur d'argent de l'app mais de mon propre lecteur, qui
+    // empilait dans `weeks` le `null` que `readWeek` rend par contrat pour une
+    // semaine absente (`src/data/repositories/planung.js:118`). Corrigé le
+    // 15.10.2026 dans `messung.js#mondeAusSpeicher`, qui saute la semaine et la NOMME.
     const mem = memDe("2026-11-26");
     expect(mem, "l'instantané du 26.11 manque : ce banc n'a plus de sujet").toBeTruthy();
     const b = weltBruch(mem);
     expect(b).toMatch(/plan:index/);
     expect(b).toMatch(/30\.11-06\.12\.26/);
-    expect(b).toMatch(/geld\.js:183/);
+    expect(b, "le défaut est le monde tronqué, pas un moteur de l'app").toMatch(/TRONQUÉ/);
+    expect(b, "et l'app ne doit plus être accusée").toMatch(/pas un défaut de l'app/);
+    expect(b, "le lecteur corrigé est nommé").toMatch(/mondeAusSpeicher/);
+
+    // LE LECTEUR NE JETTE PLUS, et c'est ce qui fait la différence : le soir rend
+    // un troisième état motivé au lieu d'un plantage attribué à autrui.
     const u = await abendUrteil({ tag: "2026-11-26", orakel: ORAKEL, mem });
-    expect(u.geschlossen).toBeNull();
-    expect(u.grund).toMatch(/n'ont pas pu lire le monde du soir/);
+    expect(u.geschlossen, "un monde tronqué ne se juge pas").toBeNull();
+    expect(u.grund, "et il le dit par le tronquage, non par un défaut d'app").toMatch(/tronqué|TRONQUÉ/);
+    expect(u.grund).toMatch(/plan:week/);
+    expect(u.grund, "le plantage de l'ancienne version ne doit pas revenir")
+      .not.toMatch(/n'ont pas pu lire le monde du soir/);
+
     // Et un monde dont l'index est complet n'est jamais accusé de ce défaut-là.
     expect(weltBruch(memDe("2026-11-30"))).toBeNull();
+  });
+
+  it("⑥ bis le lecteur de l'oracle nomme les semaines absentes au lieu de jeter", async () => {
+    // La cause, prise à sa racine et gardée là où elle vit : `mondeAusSpeicher`
+    // doit rendre un monde LISIBLE et porter `fehlendeWochen`. Le jour où ce
+    // lecteur empilera de nouveau un `null`, ce banc rougit au lieu qu'un rapport
+    // accuse l'app une deuxième fois.
+    const { abendWeltAusMem } = await import("../../../scripts/v10/lauf4/orakel-soir.mjs");
+    const W = await abendWeltAusMem(memDe("2026-11-26"));
+    expect(Array.isArray(W.fehlendeWochen), "le monde porte la liste des semaines absentes").toBe(true);
+    expect(W.fehlendeWochen, "et elle nomme la semaine que l'index annonce sans la porter").toContain("30.11-06.12.26");
+    expect(W.weeks.every(Boolean), "aucune semaine nulle n'entre dans le monde").toBe(true);
+    expect(W.geld, "et les moteurs d'argent ont pu lire ce monde").toBeTruthy();
+    // Le monde complet du 30.11, lui, ne porte aucune semaine absente.
+    const W2 = await abendWeltAusMem(memDe("2026-11-30"));
+    expect(W2.fehlendeWochen).toEqual([]);
   });
 
   it("⑦ un soir mesuré rend un verdict arithmétiquement entier", async () => {
@@ -169,11 +199,38 @@ describe("LAUF 4 · l'oracle du soir (K3)", () => {
     const { urteile } = await soirsLaufen({ tage: ["2026-11-26", "2026-11-30"] });
     const m = motifDuRouge(urteile);
     expect(m.banc).toMatch(/ne dépend pas de la porte D/);
-    // Et ce qui manque est MESURÉ, pas récité : le soir du 26.11 est illisible, et le
-    // motif doit le nommer avec sa cause et son propriétaire.
+    // Et ce qui manque est MESURÉ, pas récité. CE BANC A ÉTÉ RETOURNÉ LE 15.10.2026
+    // parce qu'il canonisait une fausse accusation : il EXIGEAIT que le motif nomme
+    // `geld.js:183` et le lot M4, c'est-à-dire qu'il exigeait l'erreur. Mesuré :
+    // `readWeek` rend `null` par contrat pour une semaine absente, et c'était le
+    // lecteur de l'oracle (`messung.js#mondeAusSpeicher`) qui empilait ce `null`
+    // avant de le tendre à `buildGeld`. Le moteur d'argent de l'app était innocent.
     expect(m.banc).toMatch(/2026-11-26/);
-    expect(m.banc).toMatch(/geld\.js:183/);
-    expect(m.banc).toMatch(/M4/);
+    expect(m.banc).toMatch(/TRONQUÉ/);
+    expect(m.banc, "le motif doit retirer l'accusation, pas la répéter").toMatch(/n'est PAS un défaut d'app/);
+    expect(m.banc, "et nommer où la faute a été corrigée").toMatch(/mondeAusSpeicher/);
+
+    // LA SECONDE FAUSSE ACCUSATION, retirée elle aussi : le motif imputait les
+    // écarts au « monde détruit par un contrôle du Gate Sweep le 04.12 à 19 h 31 ».
+    // Les écarts commencent le 30.11, quatre jours plus tôt : un événement unique
+    // ne peut pas en être la cause. Le motif lit maintenant ce que l'instantané du
+    // banc déclare de lui-même, et l'essai interdit le retour de l'anecdote.
+    expect(m.banc, "l'événement unique du 04.12 ne doit plus être donné pour cause").not.toMatch(/19 h 31/);
+    expect(m.banc).toMatch(/à partir du 2026-11-30/);
+    expect(m.banc).toMatch(/FAIL/);
+    expect(m.banc).toMatch(/NICHT_SPIELBAR/);
+    expect(m.banc).toMatch(/MONDE/);
+
+    // Et le soir tronqué porte les semaines manquantes, nommées une à une : un
+    // troisième état muet ne vaudrait pas mieux qu'un rouge menteur.
+    const tronque = urteile.find((u) => u.tag === "2026-11-26");
+    expect(tronque.geschlossen, "un monde tronqué ne se juge pas").toBe(null);
+    expect(tronque.grund).toMatch(/TRONQUÉ/);
+    expect(tronque.grund).toMatch(/plan:week/);
+    // Et ce que le banc déclare de son propre jour est porté par le verdict.
+    const enEcart = urteile.find((u) => u.tag === "2026-11-30");
+    expect(enEcart.bankSumme, "le verdict porte la somme que le banc a écrite").toBeTruthy();
+    expect(Number(enEcart.bankSumme.FAIL), "et elle est non nulle ce jour-là").toBeGreaterThan(0);
     // Un rouge ne se tait jamais : le motif n'est pas vide même sans soir en écart.
     expect(motifDuRouge([]).banc.length).toBeGreaterThan(20);
   });
