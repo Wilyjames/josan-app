@@ -1,0 +1,308 @@
+{
+  "_beleg": "15.10.2026 · LOT D3 — PRISE ③. Les 14 gestes des quatre lignes `D-PORTE-CASSE-A-VIDE` (quatre durcissements), REJOUÉS un jour entier à la fois par `tagSpielen({tag, aus, schreiben:false, start, gesten})`, et chaque contrôle traduit par `standVon(roh, grund)` (`scripts/v10/lauf4/register-spalten.mjs:177`) — la traduction FINE, pas `verdictVon` que K12 a documentée comme une erreur. Ce fragment remplace un banc : la mesure prend quinze minutes, elle n'a pas à être rejouée par la suite complète.",
+  "_tete": "3bfbb78ce (socle c81e37c9b fusionné dans l4c-d3)",
+  "_lecture": "BLOCKED n'est pas un demi-FAIL : c'est « cet essai ne se joue pas ici » (NICHT_SPIELBAR|MONDE|FEHLER → BLOCKED). Un contrôle BLOCKED ne retire rien au verdict du geste et n'accuse pas la porte ; un FAIL, si.",
+  "_gesten": {
+    "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentAblaufMelden#kontrolle": {
+      "tor": "verwaltungRepository.dokumentAblaufMelden",
+      "verdict": "FAIL",
+      "kontrollen": {
+        "GOOD ACTOR": {
+          "stand": "BLOCKED",
+          "roh": "NICHT_SPIELBAR",
+          "motif": "la porte a refusé pour une raison qui ne parle pas de droits : Mitarbeiterliste fehlt — l'entrée du geste est en cause, pas le rôle"
+        },
+        "AUDIT": {
+          "stand": "BLOCKED",
+          "roh": "NICHT_SPIELBAR",
+          "motif": "code P3 : la porte n'écrit pas elle-même au journal"
+        },
+        "NOTIFICATION": {
+          "stand": "BLOCKED",
+          "roh": "NICHT_SPIELBAR",
+          "motif": "la porte a refusé le geste (Mitarbeiterliste fehlt) : un acte refusé n'écrit rien, il n'y a ni trace ni avis à exiger de lui. Le refus est jugé par l'issue du geste."
+        },
+        "DOUBLE CLICK": {
+          "stand": "BLOCKED",
+          "roh": "NICHT_SPIELBAR",
+          "motif": "le geste est refusé : il n'y a pas d'écriture à doubler"
+        },
+        "IDEMPOTENCE": {
+          "stand": "BLOCKED",
+          "roh": "NICHT_SPIELBAR",
+          "motif": "le geste est refusé : rien à rejouer"
+        },
+        "MISSING REASON": {
+          "stand": "FAIL",
+          "roh": "FAIL",
+          "motif": "G0 affirmé, mais le geste sans motif est refusé : Mitarbeiterliste fehlt"
+        }
+      }
+    },
+    "2026-11-27|verwaltung|passage|verwaltungRepository.urlaubSpeichern#kontrolle": {
+      "tor": "verwaltungRepository.urlaubSpeichern",
+      "verdict": "FAIL",
+      "kontrollen": {
+        "GOOD ACTOR": {
+          "stand": "PASS",
+          "roh": "PASS",
+          "motif": "accepté pour verwaltung"
+        },
+        "AUDIT": {
+          "stand": "PASS",
+          "roh": "PASS",
+          "motif": "urlaubkonto_korrigiert au nom de VT2609 Verwaltung · Petra Sommer"
+        },
+        "NOTIFICATION": {
+          "stand": "PASS",
+          "roh": "PASS",
+          "motif": "N0 : aucun avis ne part"
+        },
+        "DOUBLE CLICK": {
+          "stand": "FAIL",
+          "roh": "FAIL",
+          "motif": "deux appels en vol n'égalent pas un appel : state:verwaltung.urlaubKonto.m15.anspruch : 30 → 32"
+        },
+        "IDEMPOTENCE": {
+          "stand": "FAIL",
+          "roh": "FAIL",
+          "motif": "le geste rejoué change le monde : state:verwaltung.urlaubKonto.m15.anspruch : 30 → 32"
+        },
+        "MISSING REASON": {
+          "stand": "PASS",
+          "roh": "PASS",
+          "motif": "G0 : l'écriture du geste, sans motif, est passée"
+        }
+      }
+    },
+    "2026-11-27|gf|veraltet|verwaltungRepository.urlaubSpeichern#kontrolle": {
+      "tor": "verwaltungRepository.urlaubSpeichern",
+      "verdict": "PASS",
+      "kontrollen": {
+        "STALE VERSION/CAS": {
+          "stand": "BLOCKED",
+          "roh": "NICHT_SPIELBAR",
+          "motif": "la seconde écriture passe : en MEM la version du magasin est inerte (storage.js:691), l'essai se juge à l'écran"
+        }
+      }
+    },
+    "2026-11-27|verwaltung|ohne-r2|verwaltungRepository.urlaubSpeichern#kontrolle": {
+      "tor": "verwaltungRepository.urlaubSpeichern",
+      "verdict": "PASS",
+      "kontrollen": {
+        "RÜCKWEG": {
+          "stand": "PASS",
+          "roh": "PASS",
+          "motif": "verwaltungRepository.urlaubSpeichern remet ce que les 1 lecteur(s) relisaient avant (le magasin garde une trace dans state:verwaltung)"
+        }
+      }
+    },
+    "2026-11-28|unterkunft|passage|unterkunftRepository.belegen#kontrolle": {
+      "tor": "unterkunftRepository.belegen",
+      "verdict": "FAIL",
+      "kontrollen": {
+        "GOOD ACTOR": {
+          "stand": "PASS",
+          "roh": "PASS",
+          "motif": "accepté pour unterkunft"
+        },
+        "AUDIT": {
+          "stand": "PASS",
+          "roh": "PASS",
+          "motif": "belegt au nom de VT2609 Unterkunft · Rita Falk"
+        },
+        "NOTIFICATION": {
+          "stand": "PASS",
+          "roh": "PASS",
+          "motif": "avis pour ma:m05 (destinataire non dit par le geste)"
+        },
+        "DOUBLE CLICK": {
+          "stand": "FAIL",
+          "roh": "FAIL",
+          "motif": "deux appels en vol n'égalent pas un appel : <meldungen> : 488 → 490 avis ; state:unterkunft.unterkuenfte[0].belegungen : [{\"bett\":\"M08\",\"bis\":\"2026-12-09\",\"maId\":\"m08\",\"name\":\"Léa Martin\",\"von\":\"2026-"
+        },
+        "IDEMPOTENCE": {
+          "stand": "FAIL",
+          "roh": "FAIL",
+          "motif": "le geste rejoué change le monde : <meldungen> : 488 → 490 avis ; state:unterkunft.unterkuenfte[0].belegungen : [{\"bett\":\"M08\",\"bis\":\"2026-12-09\",\"maId\":\"m08\",\"name\":\"Léa Martin\",\"von\":\"2026-1 → [{\"bet"
+        },
+        "MISSING REASON": {
+          "stand": "PASS",
+          "roh": "PASS",
+          "motif": "G0 : l'écriture du geste, sans motif, est passée"
+        }
+      }
+    },
+    "2026-11-28|gf|veraltet|unterkunftRepository.belegen#kontrolle": {
+      "tor": "unterkunftRepository.belegen",
+      "verdict": "PASS",
+      "kontrollen": {
+        "STALE VERSION/CAS": {
+          "stand": "BLOCKED",
+          "roh": "NICHT_SPIELBAR",
+          "motif": "la seconde écriture passe : en MEM la version du magasin est inerte (storage.js:691), l'essai se juge à l'écran"
+        }
+      }
+    },
+    "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungErfassen#kontrolle": {
+      "tor": "unterkunftRepository.zahlungErfassen",
+      "verdict": "FAIL",
+      "kontrollen": {
+        "GOOD ACTOR": {
+          "stand": "PASS",
+          "roh": "PASS",
+          "motif": "accepté pour unterkunft"
+        },
+        "AUDIT": {
+          "stand": "PASS",
+          "roh": "PASS",
+          "motif": "zahlung_erfasst au nom de VT2609 Unterkunft · Rita Falk"
+        },
+        "NOTIFICATION": {
+          "stand": "PASS",
+          "roh": "PASS",
+          "motif": "N0 : aucun avis ne part"
+        },
+        "DOUBLE CLICK": {
+          "stand": "FAIL",
+          "roh": "FAIL",
+          "motif": "deux appels en vol n'égalent pas un appel : state:unterkunft.unterkuenfte[1].zahlungen : [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"monat\":\"2026-11\",\" → [{\"akteur\":\"Rita Falk\",\"betr"
+        },
+        "IDEMPOTENCE": {
+          "stand": "FAIL",
+          "roh": "FAIL",
+          "motif": "le geste rejoué change le monde : state:unterkunft.unterkuenfte[1].zahlungen : [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"monat\":\"2026-11\",\" → [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"b"
+        },
+        "MISSING REASON": {
+          "stand": "PASS",
+          "roh": "PASS",
+          "motif": "G0 : l'écriture du geste, sans motif, est passée"
+        }
+      }
+    },
+    "2026-11-28|gf|veraltet|unterkunftRepository.zahlungErfassen#kontrolle": {
+      "tor": "unterkunftRepository.zahlungErfassen",
+      "verdict": "PASS",
+      "kontrollen": {
+        "STALE VERSION/CAS": {
+          "stand": "BLOCKED",
+          "roh": "NICHT_SPIELBAR",
+          "motif": "la seconde écriture passe : en MEM la version du magasin est inerte (storage.js:691), l'essai se juge à l'écran"
+        }
+      }
+    },
+    "2026-12-01|verwaltung|dokument-anfordern|M06#v3": {
+      "tor": "verwaltungRepository.dokumentAblaufMelden",
+      "verdict": "FAIL",
+      "kontrollen": {
+        "GOOD ACTOR": {
+          "stand": "BLOCKED",
+          "roh": "NICHT_SPIELBAR",
+          "motif": "la porte a refusé pour une raison qui ne parle pas de droits : Mitarbeiterliste fehlt — l'entrée du geste est en cause, pas le rôle"
+        },
+        "NOTIFICATION": {
+          "stand": "BLOCKED",
+          "roh": "NICHT_SPIELBAR",
+          "motif": "la porte a refusé le geste (Mitarbeiterliste fehlt) : un acte refusé n'écrit rien, il n'y a ni trace ni avis à exiger de lui. Le refus est jugé par l'issue du geste."
+        },
+        "DOUBLE CLICK": {
+          "stand": "BLOCKED",
+          "roh": "NICHT_SPIELBAR",
+          "motif": "le geste est refusé : il n'y a pas d'écriture à doubler"
+        },
+        "IDEMPOTENCE": {
+          "stand": "BLOCKED",
+          "roh": "NICHT_SPIELBAR",
+          "motif": "le geste est refusé : rien à rejouer"
+        }
+      }
+    },
+    "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentAblaufMelden#kontrolle": {
+      "tor": "verwaltungRepository.dokumentAblaufMelden",
+      "verdict": "FAIL",
+      "kontrollen": {
+        "CLOSED MONTH": {
+          "stand": "FAIL",
+          "roh": "FAIL",
+          "motif": "M2 affirmé, mais la porte juge l'écriture et la refuse après la clôture : Mitarbeiterliste fehlt"
+        }
+      }
+    },
+    "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.urlaubSpeichern#kontrolle": {
+      "tor": "verwaltungRepository.urlaubSpeichern",
+      "verdict": "PASS",
+      "kontrollen": {
+        "CLOSED MONTH": {
+          "stand": "PASS",
+          "roh": "PASS",
+          "motif": "M2 : la porte n'écrit ni date ni montant, elle écrit encore après la clôture de 2026-12"
+        }
+      }
+    },
+    "2026-12-04|unterkunft|ohne-m2|unterkunftRepository.belegen#kontrolle": {
+      "tor": "unterkunftRepository.belegen",
+      "verdict": "PASS",
+      "kontrollen": {
+        "CLOSED MONTH": {
+          "stand": "PASS",
+          "roh": "PASS",
+          "motif": "M2 : la porte n'écrit ni date ni montant, elle écrit encore après la clôture de 2026-12"
+        }
+      }
+    },
+    "2026-12-11|unterkunft|bett-doppelt|U01-M16-fuer-M10#stoerung": {
+      "tor": "unterkunftRepository.belegen",
+      "verdict": "FAIL",
+      "kontrollen": {
+        "GOOD ACTOR": {
+          "stand": "PASS",
+          "roh": "PASS",
+          "motif": "accepté pour unterkunft"
+        },
+        "AUDIT": {
+          "stand": "PASS",
+          "roh": "PASS",
+          "motif": "belegt au nom de VT2609 Unterkunft · Rita Falk"
+        },
+        "NOTIFICATION": {
+          "stand": "PASS",
+          "roh": "PASS",
+          "motif": "avis pour ma:m10 (destinataire non dit par le geste)"
+        }
+      }
+    },
+    "2026-12-11|unterkunft|zahlung|U03-2026-12#woche3": {
+      "tor": "unterkunftRepository.zahlungErfassen",
+      "verdict": "FAIL",
+      "kontrollen": {
+        "GOOD ACTOR": {
+          "stand": "PASS",
+          "roh": "PASS",
+          "motif": "accepté pour unterkunft"
+        },
+        "AUDIT": {
+          "stand": "PASS",
+          "roh": "PASS",
+          "motif": "zahlung_erfasst au nom de VT2609 Unterkunft · Rita Falk"
+        },
+        "DOUBLE CLICK": {
+          "stand": "FAIL",
+          "roh": "FAIL",
+          "motif": "deux appels en vol n'égalent pas un appel : state:unterkunft.unterkuenfte[2].zahlungen : [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"monat\":\"2026-11\",\" → [{\"akteur\":\"Rita Falk\",\"betr"
+        },
+        "IDEMPOTENCE": {
+          "stand": "FAIL",
+          "roh": "FAIL",
+          "motif": "le geste rejoué change le monde : state:unterkunft.unterkuenfte[2].zahlungen : [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"monat\":\"2026-11\",\" → [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"b"
+        }
+      }
+    }
+  },
+  "_summe": {
+    "gesten": 14,
+    "kontrollen": 42,
+    "PASS": 20,
+    "FAIL": 10,
+    "BLOCKED": 12
+  }
+}
