@@ -1,19 +1,19 @@
 {
   "herkunft": {
-    "kopf": "69d24d8b57fcd1fdae76700f3b43f6cde2e07e31",
-    "kopfKurz": "69d24d8b5",
+    "kopf": "74fdce5d3487c7414d82a2c275ce033679ce5fd3",
+    "kopfKurz": "74fdce5d3",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
-    "geschrieben": "2026-10-14T09:45:33.506Z"
+    "geschrieben": "2026-12-10T22:59:00.000Z"
   },
   "tag": "2026-12-10",
-  "erzeugt": "2026-10-14T09:45:33.475Z",
+  "erzeugt": "2026-12-10T22:59:00.000Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-10.jsonl",
-    "ecran": null,
+    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
     "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
   "klassen": {
@@ -27,15 +27,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 37,
+    "A": 34,
     "B": 0,
     "C": 0,
     "K": 5,
     "I": 0,
-    "M": 26,
-    "OFFEN": 49
+    "M": 24,
+    "OFFEN": 54
   },
-  "offen": 68,
+  "offen": 63,
   "ohneGeste": [],
   "gesten": [
     {
@@ -872,11 +872,11 @@
       "id": "2026-12-10|projektmanager|kunde-lesen|InfraGO-Suedwest#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « DB InfraGO · RB Südwest · InfraGO 2.1 · iso_woche » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « iso_woche » (états vus : vollzeit_168, stamm, teilzeit_100) ; 0 ligne(s) au registre des projets, aucune ne porte « aucun projet pour ce Kunde »",
+      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « DB InfraGO · RB Südwest · InfraGO 2.1 · iso_woche » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « iso_woche » (états vus : vollzeit_168, stamm, teilzeit_100) ; 1 ligne(s) au registre des projets, aucune ne porte « aucun projet pour ce Kunde » (états vus : offen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "120 ligne(s) au données de base, aucune ne porte « DB InfraGO · RB Südwest · InfraGO 2.1 · iso_woche » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « iso_woche » (états vus : vollzeit_168, stamm, teilzeit_100) ; 0 ligne(s) au registre des projets, aucune ne porte « aucun projet pour ce Kunde »"
+        "motif": "120 ligne(s) au données de base, aucune ne porte « DB InfraGO · RB Südwest · InfraGO 2.1 · iso_woche » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « iso_woche » (états vus : vollzeit_168, stamm, teilzeit_100) ; 1 ligne(s) au registre des projets, aucune ne porte « aucun projet pour ce Kunde » (états vus : offen)"
       },
       "ecran": null,
       "orakel": {
@@ -903,11 +903,11 @@
       "id": "2026-12-10|projektmanager|katalog-preis|IGO-150#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes)) ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : projekte (1 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes)) ; projekte (1 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes)) ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes))"
+        "motif": "relecture en échec : projekte (1 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes)) ; projekte (1 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes))"
       },
       "ecran": null,
       "orakel": {
@@ -934,11 +934,11 @@
       "id": "2026-12-10|projektmanager|katalog-preis|IGO-175#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes)) ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : projekte (1 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes)) ; projekte (1 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes)) ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes))"
+        "motif": "relecture en échec : projekte (1 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes)) ; projekte (1 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes))"
       },
       "ecran": null,
       "orakel": {
@@ -965,11 +965,11 @@
       "id": "2026-12-10|projektmanager|katalog-preis|IGO-200#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes)) ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : projekte (1 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes)) ; projekte (1 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes)) ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes))"
+        "motif": "relecture en échec : projekte (1 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes)) ; projekte (1 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes))"
       },
       "ecran": null,
       "orakel": {
@@ -1030,11 +1030,11 @@
       "id": "2026-12-10|projektmanager|projekt-anlegen|B08#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : projekte (1 ligne(s) au registre des projets, aucune ne porte « VT2609-B08 Ludwigshafen · 14 500,00 € » (états vus : offen)) ; projekte (1 ligne(s) au registre des projets, aucune ne porte « aucune Baustelle avant le Kasten du 11.12 » (états vus : offen)) ; projekte (1 ligne(s) au registre des projets, aucune ne porte « lecture seule » (états vus : offen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : projekte (2 ligne(s) au registre des projets, aucune ne porte « VT2609-B08 Ludwigshafen · 14 500,00 € » (états vus : offen)) ; projekte (2 ligne(s) au registre des projets, aucune ne porte « aucune Baustelle avant le Kasten du 11.12 » (états vus : offen)) ; projekte (2 ligne(s) au registre des projets, aucune ne porte « lecture seule » (états vus : offen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : projekte (1 ligne(s) au registre des projets, aucune ne porte « VT2609-B08 Ludwigshafen · 14 500,00 € » (états vus : offen)) ; projekte (1 ligne(s) au registre des projets, aucune ne porte « aucune Baustelle avant le Kasten du 11.12 » (états vus : offen)) ; projekte (1 ligne(s) au registre des projets, aucune ne porte « lecture seule » (états vus : offen))"
+        "motif": "relecture en échec : projekte (2 ligne(s) au registre des projets, aucune ne porte « VT2609-B08 Ludwigshafen · 14 500,00 € » (états vus : offen)) ; projekte (2 ligne(s) au registre des projets, aucune ne porte « aucune Baustelle avant le Kasten du 11.12 » (états vus : offen)) ; projekte (2 ligne(s) au registre des projets, aucune ne porte « lecture seule » (états vus : offen))"
       },
       "ecran": null,
       "orakel": {
@@ -1169,13 +1169,12 @@
     },
     {
       "id": "2026-12-10|projektmanager|machbarkeit-variante|B08#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Projekt nicht gefunden)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : Projekte : le geste ne nomme aucun « projektId », que la porte exige en première position",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Projekt nicht gefunden"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "Projekte : le geste ne nomme aucun « projektId », que la porte exige en première position"
       },
       "ecran": null,
       "orakel": {
@@ -1196,17 +1195,18 @@
             "soll": "Der Wochenplan ändert sich erst nach der genehmigten Entscheidung, in einem eigenen Schritt."
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-10|statistiker|projekte-lesen|B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au registre des projets, aucune ne porte « 14 500,00 € » (aucun montant sur ces lignes) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 sans Ist » (états vus : Defizit)",
+      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au registre des projets, aucune ne porte « 14 500,00 € » (aucun montant sur ces lignes) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 sans Ist » (états vus : Defizit)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "1 ligne(s) au registre des projets, aucune ne porte « 14 500,00 € » (aucun montant sur ces lignes) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 sans Ist » (états vus : Defizit)"
+        "motif": "2 ligne(s) au registre des projets, aucune ne porte « 14 500,00 € » (aucun montant sur ces lignes) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 sans Ist » (états vus : Defizit)"
       },
       "ecran": null,
       "orakel": {
@@ -1398,13 +1398,12 @@
     },
     {
       "id": "2026-12-10|projektmanager|variante-annehmen-refus|B08#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: ein Auftrag wird nur von der Geschäftsführung unter Bedingungen angenommen (projektmanager) », obtenu « Keine Berechtigung: ein Auftrag wird nur von der Geschäftsführung unter Bedingungen angenommen (ohne Rolle) »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : Projekte : le geste ne nomme aucun « projektId », que la porte exige en première position",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: ein Auftrag wird nur von der Geschäftsführung unter Bedingungen angenommen (projektmanager) », obtenu « Keine Berechtigung: ein Auftrag wird nur von der Geschäftsführung unter Bedingungen angenommen (ohne Rolle) »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "Projekte : le geste ne nomme aucun « projektId », que la porte exige en première position"
       },
       "ecran": null,
       "orakel": {
@@ -1425,7 +1424,8 @@
             "soll": "aucune"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-10|k10-teamleiter-material#deckung",
@@ -1452,7 +1452,7 @@
       "banc": {
         "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : WRONG ACTOR"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -1463,13 +1463,12 @@
     },
     {
       "id": "2026-12-10|gf|variante-annehmen|B08#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Keine Berechtigung: ein Auftrag wird nur von der Geschäftsführung unter Bedingungen angenommen (ohne Rolle))",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : Projekte : le geste ne nomme aucun « projektId », que la porte exige en première position",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung: ein Auftrag wird nur von der Geschäftsführung unter Bedingungen angenommen (ohne Rolle)"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "Projekte : le geste ne nomme aucun « projektId », que la porte exige en première position"
       },
       "ecran": null,
       "orakel": {
@@ -1497,7 +1496,8 @@
             "soll": "inchangé"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-10|lohn|nachtrag-lesen|M14-2026-11#woche3",
@@ -1541,11 +1541,11 @@
       "id": "2026-12-10|lohn|nachtrag-versuch|M14-2026-11-30#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (482 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (485 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (482 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
+        "motif": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (485 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
       },
       "ecran": null,
       "orakel": {
@@ -1565,11 +1565,11 @@
       "id": "2026-12-10|teamleiter|cloche-machbarkeit|B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au registre des projets, aucune ne porte « angenommen » (états vus : offen)",
+      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au registre des projets, aucune ne porte « angenommen » (états vus : offen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "1 ligne(s) au registre des projets, aucune ne porte « angenommen » (états vus : offen)"
+        "motif": "2 ligne(s) au registre des projets, aucune ne porte « angenommen » (états vus : offen)"
       },
       "ecran": null,
       "orakel": {
@@ -1775,7 +1775,7 @@
       "banc": {
         "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : WRONG ACTOR"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -2193,18 +2193,20 @@
     },
     {
       "id": "2026-12-10|k10-teamleiter-refus-lohn#deckung",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucun Mitarbeiter « undefined » dans le monde",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "aucun Mitarbeiter « undefined » dans le monde"
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-10|fuhrpark|fahrzeug-freigeben|KA-VT2603-B03#woche3",
@@ -2687,11 +2689,11 @@
       "id": "2026-12-10|mitarbeiter|unterkunft-lesen|M08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 10 ligne(s) au profil de Léa Martin, aucune ne porte « beendet » (états vus : fahrgemeinschaft, stamm)",
+      "motif": "le monde ne porte pas l'objet du geste : 11 ligne(s) au profil de Léa Martin, aucune ne porte « beendet » (états vus : fahrgemeinschaft, stamm)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "10 ligne(s) au profil de Léa Martin, aucune ne porte « beendet » (états vus : fahrgemeinschaft, stamm)"
+        "motif": "11 ligne(s) au profil de Léa Martin, aucune ne porte « beendet » (états vus : fahrgemeinschaft, stamm)"
       },
       "ecran": null,
       "orakel": {
@@ -2798,18 +2800,20 @@
     },
     {
       "id": "2026-12-10|k10-einsatzleiter-refus-lohn#deckung",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucun Mitarbeiter « undefined » dans le monde",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "aucun Mitarbeiter « undefined » dans le monde"
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-10|kraftstoff|verbrauch-woche|KW50#woche3",

@@ -10,7 +10,7 @@
 //    · statkosten  — Kostenmodell : Kosten propres (flexible) + remontées
 //    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
 // ============================================================
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
@@ -1290,6 +1290,13 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
   // n°84 : la règle affichée est celle qui S'APPLIQUE — donc le modèle réglé
   // fait partie de la lecture, pas seulement le champ de la position.
   const modell = useMemo(() => kostenmodell(st.einstellungen), [st.einstellungen]);
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
+  // premier clic, gardee tant que l'envoi n'a pas reussi : un double clic, un
+  // F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec la MEME
+  // clef, et la porte rend la ligne deja ecrite. Apres un succes elle retombe.
+  const rufRef = useRef(null);
+  const ruf = () => (rufRef.current = rufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
 
   const speichern = async () => {
     const fehler = eigeneKostenFehler({ ...form, betrag: zahl(form.betrag) });
@@ -1308,7 +1315,8 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
     }
     try {
       await st.eigeneKostenSpeichern({ ...form, betrag: zahl(form.betrag),
-        akteur: akteurName(drole), drole, grund });
+        akteur: akteurName(drole), drole, grund, clientRequestId: ruf() });
+      rufRef.current = null;
       setForm(leer);
       toast && toast(form.id ? tt("Kosten korrigiert") : tt("Kosten erfasst"));
     } catch (e) { toast && toast(String(e.message || e), "err"); }

@@ -214,16 +214,18 @@ describe("R24 · A5 — les bords de la coquille", () => {
     expect(sw.gesagt.join(" | ")).toContain("/favicon.svg (403)");
   });
 
-  it("A5⑧ LA MISE A JOUR : le worker prend la main et recharge les fenêtres sans question", async () => {
+  it("A5⑧ LA MISE A JOUR : le worker prend la main, et ANNONCE la version — la page se recharge après la saisie (14.10.2026)", async () => {
     expect(SW_QUELLE, "aucun rechargement force depuis le worker").not.toMatch(/location\s*\.\s*reload/);
-    const navigations = [];
-    const fenster = [{ url: abs("/planung"), navigate: async (u) => { navigations.push(u); } }];
+    expect(SW_QUELLE, "14.10.2026 : plus de `client.navigate` sous les doigts").not.toContain("client.navigate(");
+    const navigations = []; const nachrichten = [];
+    const fenster = [{ url: abs("/planung"), navigate: async (u) => { navigations.push(u); }, postMessage: (m) => { nachrichten.push(m); } }];
     const sw = coquille(brave, { active: true, fenster });
     await sw.feuere("install");
     await sw.feuere("activate");
     expect(sw.beruehrt).toContain("skipWaiting");
     expect(sw.beruehrt).toContain("claim");
-    expect(navigations, "chaque fenêtre ouverte recharge son URL courante").toEqual([abs("/planung")]);
+    expect(navigations, "aucune fenêtre n'est rechargée par le worker").toEqual([]);
+    expect(nachrichten.map((m) => m && m.typ), "chaque fenêtre ouverte est prévenue").toEqual(["neue-version"]);
   });
 });
 

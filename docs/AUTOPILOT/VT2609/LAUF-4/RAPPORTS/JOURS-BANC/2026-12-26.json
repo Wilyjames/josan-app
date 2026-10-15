@@ -20,9 +20,9 @@
     "MONDE": 1
   },
   "dauer": {
-    "aufbau_ms": 695,
-    "gesten_ms": 133,
-    "gesamt_ms": 827
+    "aufbau_ms": 658,
+    "gesten_ms": 130,
+    "gesamt_ms": 788
   },
   "klassen": {
     "MONDE": 1
@@ -45,6 +45,7 @@
     "A": 0,
     "B": 0,
     "C": 0,
+    "K": 0,
     "I": 0,
     "M": 1,
     "OFFEN": 0

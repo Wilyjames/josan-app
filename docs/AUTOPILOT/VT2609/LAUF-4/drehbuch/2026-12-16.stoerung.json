@@ -68,7 +68,7 @@
    "herkunft": "K7 stoerung S21",
    "modul": "rechte",
    "tor": "stammdaten.rechtUmschalten",
-   "torOrt": "src/legacy/App.jsx:18145",
+   "torOrt": "src/legacy/App.jsx:18377",
    "eingabe": {
     "bereich": "Kosten-Zuordnung",
     "rolle": "Statistiker",
@@ -342,7 +342,7 @@
    "herkunft": "K7 stoerung S21",
    "modul": "rechte",
    "tor": "stammdaten.rechteStandard",
-   "torOrt": "src/legacy/App.jsx:18148",
+   "torOrt": "src/legacy/App.jsx:18380",
    "eingabe": {
     "bereich": "Kosten-Zuordnung",
     "geste": "Standard"

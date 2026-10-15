@@ -111,7 +111,7 @@ import Bestaetigen from "../components/Bestaetigen.jsx";
 import FrageHost from "../components/FrageHost.jsx";
 import { frage } from "../lib/frage.js";
 // Wortlaut 531 : la rafale du temps réel et le relevé quand le canal est mort.
-import { echtzeitSammler, relesenAuftrag, aenderungsAbgleich, abgleichNoetig, ABGLEICH_MS } from "../lib/echtzeitAbgleich.js";
+import { echtzeitSammler, relesenAuftrag, aenderungsAbgleich, abgleichNoetig, ABGLEICH_MS, invalidierungFuer } from "../lib/echtzeitAbgleich.js";
 import { kanalZustand } from "../lib/kanalstatus.js";
 import OfflineLeiste from "../components/OfflineLeiste.jsx";
 // 07.10.2026 · CLAUSE 395 — le garde de la session : vingt-cinq minutes sans
@@ -1804,7 +1804,13 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // Tous les repositories (Material, Fuhrpark, Kraftstoff, Verwaltung,
       // notifications, statistiques…) recalculent leurs projections à partir
       // de leur source unique après chaque changement partagé.
-      queryClient.invalidateQueries();
+      // 15.10.2026 (urgence « plus Echtzeit, très lente ») : SEULEMENT les
+      // requêtes que la rafale concerne. Un geste de n'importe qui écrivait le
+      // journal, et ce journal faisait relire toutes les requêtes de tous les
+      // navigateurs ouverts. Règle ③ dans lib/echtzeitAbgleich.js.
+      const inv=invalidierungFuer({tout,keys:[...keys]});
+      if(inv.alle)queryClient.invalidateQueries();
+      else for(const qk of inv.queryKeys)queryClient.invalidateQueries({queryKey:qk});
     };
     // Wortlaut 531 ① : la rafale garde TOUTES ses clés (avant : la dernière
     // seulement, les autres attendaient le filet de deux minutes).
@@ -6358,7 +6364,7 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
   const oeffneWarnung=async(w)=>{
     if(w&&w.ziel&&w.ziel.view)return goto(w.ziel.view,w.ziel.view==="plan"?twi:undefined);
     await frage({titel:tt("Warnung"),text:w&&w.t,gefahr:false,okLabel:tt("Schließen")});};
-  return(<div>
+  return(<div data-anker="cockpit">
     <div className="cock-head">
       <div><div className="cock-date">{now.toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}</div>
         <div className="cock-sub">{week?weekLabel(week):tt("Keine Woche für heute angelegt")}</div></div>
@@ -6379,7 +6385,7 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
       <Kpi l="Kritisch" v={S?S.kritisch:0} c={S&&S.kritisch?C.red:C.slate} ic={I.alert}/>
       <Kpi l="Warnungen" v={uw.length} c={uw.length?C.red:C.green}/>
     </div>
-    <div className="cock-cols">
+    <div className="cock-cols" data-anker="einsatzleiter-cockpit-accueil">
       <Sec n="☀" t="HEUTE IM EINSATZ" actions={week&&<button className="linkbtn" onClick={()=>goto("plan",twi)}>{tt("Woche öffnen →")}</button>}>
         {heute.length?heute.map((e,i)=>(<div key={i} className="drow">
           <span className="time-pill">{e.uhrzeit||"—"}</span><span className="b w150">{e.name}</span>
@@ -8157,6 +8163,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const u=uebertragbares(b,von);
     return [...u.infos,...u.team,...u.material].map(x=>x.posten).filter(p=>{
       if(s.has(p))return true;
+      if(p.startsWith("materialweg:"))return s.has("matweg:"+p.slice("materialweg:".length));
       if(!p.startsWith("material:"))return false;
       const m=(b.mat||[])[+p.split(":")[1]];return !!m&&s.has("matname:"+clean(m.name).toLowerCase());});};
   const uebOeffnen=(bi,von)=>{if(nurLesen)return;const b=week.blocks[bi];if(!b)return;
@@ -8165,19 +8172,23 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     setUebBogen({bi,von,posten:zuletzt,zuletzt,ziele,modus:UEB_MODUS.UEBERSCHREIBEN});};
   const uebAusfuehren=(bogen)=>{if(nurLesen||!bogen)return;
     const {bi,von,modus}=bogen;if(!week.blocks[bi])return;
-    const posten=bogen.posten.filter(p=>kannMaterial||!p.startsWith("material:"));
+    const posten=bogen.posten.filter(p=>kannMaterial||!p.startsWith("material"));
     const ziele=bogen.ziele.filter(d=>d!==von&&!monatUrteil(d));
     if(!posten.length||!ziele.length){setUebBogen(null);return;}
     // Tout se calcule DANS l'écriture, sur le Kasten tel que la porte du plan
     // le tient (même chemin que la duplication du même Kasten) : l'annulation
     // compare ensuite la forme stockée à la forme stockée. Mesuré au navigateur
     // le 14.10 : calculé sur la forme affichée, « Rückgängig » se refusait.
-    let vorher=null,nachher=null;const raus=[];const ids=new Map();const geschrieben=[];const rep={infos:0,personen:0,material:0};
+    let vorher=null,nachher=null;const raus=[];const ids=new Map();const geschrieben=[];const rep={infos:0,personen:0,material:0,geloescht:0};
+    // 15.10.2026 — les personnes que la Löschung retire d'un jour cible : prévenues
+    // comme par la corbeille (`meldeEntfernt`), hors de la porte du plan.
+    const entfernt=[];
     mut(w=>{let b=w.blocks[bi];if(!b)return;vorher=JSON.parse(JSON.stringify(b));
-      raus.length=0;ids.clear();geschrieben.length=0;rep.infos=0;rep.personen=0;rep.material=0;
+      raus.length=0;ids.clear();geschrieben.length=0;entfernt.length=0;rep.infos=0;rep.personen=0;rep.material=0;rep.geloescht=0;
       for(const d of ziele){const r=aenderungUebertragen(b,von,d,{posten,modus});if(r.refus)continue;b=r.block;
-        const n=r.bericht.infos+r.bericht.personen.length+r.bericht.material;if(!n)continue;
-        geschrieben.push(d);rep.infos+=r.bericht.infos;rep.personen+=r.bericht.personen.length;rep.material+=r.bericht.material;
+        const n=r.bericht.infos+r.bericht.personen.length+r.bericht.material+(r.bericht.geloescht||0);if(!n)continue;
+        geschrieben.push(d);rep.infos+=r.bericht.infos;rep.personen+=r.bericht.personen.length;rep.material+=r.bericht.material;rep.geloescht+=(r.bericht.geloescht||0);
+        for(const e of (r.bericht.entfernt||[]))entfernt.push({...e,tag:d});
         for(const pi of r.bericht.personen){const pd=b.pers[pi]&&b.pers[pi].perDay[d];if(!pd)continue;
           for(const x of kopieDurchDieTuer(pd,(nm)=>tuerFuerName(nm,dayDate(week.monday,d),clean(pd.funktion),clean(pd.zweitfunktion))))
             raus.push({name:x.name,tag:d,gruende:x.gruende});
@@ -8188,12 +8199,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     setUebBogen(null);
     if(!geschrieben.length||!vorher||!nachher){toast(tt("Nichts übertragen: die gewählten Tage haben das schon."),"warn");return;}
     const baustelle=clean((vorher.titles||[])[von])||clean((vorher.titles||[]).find(Boolean))||"—";
+    for(const e of entfernt){const eff=effektivePerson(e,data.stammdaten);
+      meldeEntfernt(bi,e.pi,e.tag,eff.name,eff.maId);
+      if(eff.name)zuweisNotifFreigeben(bi,e.pi,e.tag,eff.name);}
     ids.forEach((tage,id)=>{const key=`${week.tag}:${bi}:ueb:${id}:${tage.join(",")}`;
       if(zuweisNotifiziert.current.has(key))return;zuweisNotifiziert.current.add(key);
       melde({...schichtZuweisungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:tage[0]}),
         text:`${baustelle} · ${tage.map(t=>tt(DAYS_S[t])).join(", ")} — ${tt("bitte bestätigen.")}`});});
     logEreignis({domaene:"plan",aktion:"aenderung_uebertragen",ref:week.tag,vorher:null,nachher:baustelle,
-      details:{woche:week.tag,block:bi,von,nach:geschrieben,posten,modus,infos:rep.infos,personen:rep.personen,material:rep.material,
+      details:{woche:week.tag,block:bi,von,nach:geschrieben,posten,modus,infos:rep.infos,personen:rep.personen,material:rep.material,geloescht:rep.geloescht,
+        entfernt:entfernt.map(e=>({tag:e.tag,name:effektivePerson(e,data.stammdaten).name||null})),
         abgewiesen:raus.map(a=>({name:a.name,tag:a.tag,gruende:a.gruende}))}}).catch(()=>{});
     const refus=[...new Map(raus.map(a=>[a.name+"|"+a.tag,a])).values()].map(a=>{const gr=sperrText(a.gruende,tt,dateLabel);
       return "⛔ "+a.name+" ("+tt(DAYS_S[a.tag])+") "+tt("kann nicht eingeplant werden")+(gr?" — "+gr:"");}).join(" · ");
@@ -9753,6 +9768,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       logEreignis({domaene:"plan",aktion:"schicht_entfernt",ref:week.tag,vorher:altName,nachher:null,
         details:{woche:week.tag,block:bi,tag:d,baustelle,funktion:zelle.funktion||null,zweitfunktion:zelle.zweitfunktion||null,quelle:"zelle_geleert"}}).catch(()=>{});
     }
+    // 15.10.2026 — une cellule vidée est une modification qui s'übertragen (Löschung).
+    uebMerken(bi,d,"person:"+pi);
     mut(w=>{const b=w.blocks[bi];Object.assign(b.pers[pi].perDay[d],leereZelle());
     // JAMAIS de splice au milieu : les Bestätigungen (conf2) sont clées par
     // POSITION de ligne (b{bi}:t{d}:p{pi}) — décaler les lignes suivantes
@@ -9793,6 +9810,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       text:[clean(m.name)||tt("(ohne Namen)"),m.menge?`${m.menge} ${m.einheit||""}`.trim():""].filter(Boolean).join(" · "),
       details:tt("Die Zeile verschwindet aus der Planung dieses Tages."),
       gefahr:true,okLabel:tt("Ja, löschen")}))return;
+    // 15.10.2026 — la ligne supprimée se note par son nom : « Zuletzt geändert »
+    // propose alors sa Löschung aux autres jours.
+    if(clean(m.name))uebMerken(bi,+(m.tag??0),"matweg:"+clean(m.name).toLowerCase());
     mutMat(w=>{w.blocks[bi].mat.splice(mi,1);},matTagVon(bi,mi));};
   const renderKasten=(b,bi)=>{
     const hk=`${wi}_${bi}`;const title=b.titles.find(Boolean)||"";
@@ -10467,7 +10487,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     <span className="v">{`${wegSumme.betrag.toFixed(1)} km`}</span></span>}
                   </>;
                 })()}
-                <span className="wchip slate">🚗 {autos}/{team.length} {tt("mit Auto")}</span>
+                <span className="wchip slate" data-anker="einsatzleiter-plan-material-auto" data-tag={d}>🚗 {autos}/{team.length} {tt("mit Auto")}</span>
                 <FgSchichtIndikator datumIso={dd?isoDay(dd):""} baustelle={b.titles[d]||b.titles.find(Boolean)||""}
                   mitarbeiterZahl={team.length} autoNamen={team.filter(p=>isX(p.perDay[d].auto)).map(p=>p.perDay[d].abgerechnet||p.perDay[d].gemeldet).filter(Boolean)}
                   fahrgemeinschaften={fgQ.isSuccess?fgListe:null} vorschlaege={fgVorQ.isSuccess?fgVorschlaegeListe:null}/>
@@ -11900,7 +11920,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       const titel=clean((b.titles||[])[bg.von])||clean((b.titles||[]).find(Boolean))||tt("Baustelle");
       const u=uebertragbares(b,bg.von);
       const gruppen=[["infos","Infos der Baustelle",u.infos],["team","Team",u.team],["material","Material",u.material]];
-      const alle=[...u.infos,...u.team,...u.material].map(x=>x.posten).filter(p=>kannMaterial||!p.startsWith("material:"));
+      // 15.10.2026 — une Löschung (🗑) ne se coche qu'à la main, ou par « Zuletzt
+      // geändert » quand c'est ce qu'on vient de faire : « Alles » et « Nur
+      // Unterschiede » ne vident rien chez les autres jours.
+      const darfPosten=(p)=>kannMaterial||!p.startsWith("material");
+      const alle=[...u.infos,...u.team,...u.material].filter(x=>!x.geloescht).map(x=>x.posten).filter(darfPosten);
       const gewaehlt=new Set(bg.posten);
       const setPosten=(ps)=>setUebBogen(x=>({...x,posten:[...new Set(ps)]}));
       const setZiele=(zs)=>setUebBogen(x=>({...x,ziele:[...new Set(zs)].filter(d=>!monatUrteil(d)).sort((p,q)=>p-q)}));
@@ -11925,7 +11949,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             </div>
             {gruppen.map(([k,l,liste])=>{if(!liste.length)return null;
               const gesperrt=k==="material"&&!kannMaterial;
-              const ids=liste.map(x=>x.posten);const anz=ids.filter(p=>gewaehlt.has(p)).length;
+              const ids=liste.filter(x=>!x.geloescht).map(x=>x.posten);const anz=ids.filter(p=>gewaehlt.has(p)).length;
               return(<div key={k} className="ueb-gruppe" data-anker={"kasten.uebertragen-"+k}>
                 <label className="ueb-gruppe-kopf"><input type="checkbox" disabled={gesperrt} checked={!!anz&&anz===ids.length}
                   ref={el=>{if(el)el.indeterminate=anz>0&&anz<ids.length;}}
@@ -11936,8 +11960,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   return(<label key={x.posten} className={"ueb-posten"+(gewaehlt.has(x.posten)?" an":"")}>
                     <input type="checkbox" disabled={gesperrt} checked={gewaehlt.has(x.posten)}
                       onChange={e=>setPosten(e.target.checked?[...bg.posten,x.posten]:bg.posten.filter(p=>p!==x.posten))}/>
-                    <span className="ueb-text"><span className="ueb-label">{tt(x.label)}{frisch?<span className="ueb-frisch">✎ {tt("geändert")}</span>:null}</span>
-                      {x.wert?<span className="ueb-wert">{x.wert}</span>:null}</span>
+                    <span className="ueb-text"><span className="ueb-label">{tt(x.label)}{x.geloescht?<span className="ueb-frisch">🗑 {tt("gelöscht")}</span>:frisch?<span className="ueb-frisch">✎ {tt("geändert")}</span>:null}</span>
+                      {x.geloescht?<span className="ueb-wert">{x.wert?x.wert+" · ":""}{tt("wird an den Zieltagen entfernt")}</span>:x.wert?<span className="ueb-wert">{x.wert}</span>:null}</span>
                     {bg.ziele.length>0&&<span className={"ueb-stand"+(ab?" ab":"")}>{ab?`≠ ${ab} ${tt(ab===1?"Tag":"Tage")}`:`= ${tt("überall gleich")}`}</span>}
                   </label>);})}
               </div>);})}
@@ -12082,7 +12106,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     </>),
   };
 
-  return(<div>
+  return(<div data-anker="plan">
     {/* ============================================================
         UPDATE 2 · 29.09.2026 — LE PANNEAU PLEIN D'UNE CELLULE.
         Il vit hors du tableau, en modale : sous 430 px il prend toute la
@@ -13061,9 +13085,14 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   // n°96 : la DÉCISION appartient à la GF (chefin) ou au Teamleiter (master
   // en secours). Exception : la KRANKMELDUNG reste décidable par
   // l'Einsatzleitung — il faut remplacer quelqu'un le matin même.
+  // 15.10.2026, Wilfrid : « le Lohnmanager doit pouvoir également entscheiden
+  // pour les Urlaub ». Le congé touche le solde et la paie : la décision
+  // d'URLAUB s'ouvre au profil `lohn`, et à lui seul parmi les nouveaux.
   const darfEntscheiden=(t)=>t==="krank"
     ?["einsatzleiter","chefin","teamleiter","master"].includes(drole)
-    :["chefin","teamleiter","master"].includes(drole);
+    :t==="urlaub"
+      ?["chefin","teamleiter","master","lohn"].includes(drole)
+      :["chefin","teamleiter","master"].includes(drole);
   const[seenAU,setSeenAU]=useState(new Set());
   // Effets d'un Urlaub GENEHMIGT — décompte du solde (CORRECTION 25.07) +
   // libération Einsatzleitung si des Schichten sont touchées (Wortlaut 33).
@@ -13393,7 +13422,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   // une perte. Le groupe est placé JUSTE APRÈS « In Prüfung » — c'est un état
   // de travail, pas une archive : il se lit avant les décisions finies.
   const groups=[["eingereicht","Offen"],["in_pruefung","In Prüfung"],["rueckfrage","Rückfrage"],["genehmigt","Genehmigt"],["abgelehnt","Abgelehnt"],["storniert","Storniert"]];
-  return(<div>
+  return(<div data-anker="antr">
     {limited&&<div className="hint" style={{marginBottom:12}}>{tt("Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin.")}</div>}
     {/* n°103 : la saisie BUREAU — quelqu'un appelle malade / empêché. */}
     <Sec anker="verwaltung-abwesenheit-telefonisch" n="☎" t={tt("TELEFONISCH GEMELDET — ABSENZ ERFASSEN")}
@@ -13426,7 +13455,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     {groups.map(([st,label])=>{const list=antraege.filter(a=>a.status===st&&sees(a));
       return(<Sec key={st} n={st==="eingereicht"?"!":"·"} t={`${label.toUpperCase()} (${list.length})`}>
         {list.length?list.map(a=>{const M=ANTRAG_META[a.typ]||ANTRAG_META.urlaub;const locked=a.fileId&&!seenAU.has(a.id);
-          return(<div key={a.id} className="antrag-row">
+          return(<div key={a.id} className="antrag-row" data-anker="teamleiter-antrag-urlaub" data-id={a.id} data-typ={a.typ}>
             <span className="antrag-ic" style={{background:M.c}}>{M.ic}</span>
             <div className="antrag-body"><div className="antrag-t"><b>{a.name}</b> · {tt(M.label)}</div>
               {/* n°475 (constat VT2609 n°10) : le TYPE est une clef de
@@ -13448,7 +13477,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
                     datum:e.date?isoDay(e.date):null,status:e.status})),
                 });
                 if(!imp.anzahl)return null;
-                return(<div className="ln-panel" style={{marginTop:6}}>
+                return(<div className="ln-panel" style={{marginTop:6}} data-anker="einsatzleiter-antr-krank-decider" data-id={a.id} data-anzahl={imp.anzahl}>
                   <div className="fns"><b>⚠ {tt("Auswirkungen")}:</b> {imp.betroffen.map(b=>tt(b.text)).join(" · ")}</div>
                   {imp.vorschlaege.map((v,vi)=>(
                     <div key={vi} className="fns" style={{opacity:.85}}>→ {tt(v.text)}</div>))}
@@ -13491,7 +13520,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
               <button className="no" disabled={locked} title={locked?tt("📎 zuerst öffnen"):""} onClick={()=>antragAblehnen(a)}>{tt("Ablehnen")}</button></div>
               // n°96 : les autres Abteilungen VOIENT tout — la décision, elle,
               // attend la GF ou le Teamleiter.
-              :<span className="fns" style={{alignSelf:"center"}}>⏳ {tt("Entscheidung: Geschäftsführung / Teamleiter")}</span>)
+              :<span className="fns" style={{alignSelf:"center"}} data-anker="einsatzleiter-antr-urlaub-voir" data-id={a.id}>⏳ {tt("Entscheidung: Geschäftsführung / Teamleiter")}</span>)
               :<div className="antrag-btns" style={{flexDirection:"column",alignItems:"flex-end",gap:4}}>
                 <span className={"stpill "+(st==="genehmigt"?"g":"r")}>{tt(label)}</span>
                 {darfEntscheiden(a.typ)&&<span className="no-print" style={{display:"flex",gap:6}}>
@@ -15432,7 +15461,15 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     return bedarfPrognose({baustelleTyp:titel,teamGroesse:team,tage},historie,{});};
   const[invForm,setInvForm]=useState(null); // null | {id?,name,kategorie,gruppe,einheit,bestand,mindest,preis,standort,notiz,lager,qrAnzahl}
   const[invLager,setInvLager]=useState("alle"); // filtre 2-Lager : alle | baustelle | buero
-  const invSpeichern=async()=>{try{await mat.inventarSpeichern(invForm);toast("✓ "+tt("Artikel gespeichert"));setInvForm(null);}catch(e){toast(tt(e.message),"err");}};
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
+  // premier clic, gardee tant que l'envoi n'a pas reussi : un double clic, un
+  // F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec la MEME
+  // clef, et la porte rend l'article deja pose. Dix pieces posees deux fois
+  // annoncaient un Bestand de 20 — et c'est sur l'inventaire qu'on decide
+  // d'acheter. Apres un succes la clef retombe.
+  const invRufRef=useRef(null);
+  const invRuf=()=>(invRufRef.current=invRufRef.current||("r-"+Math.random().toString(36).slice(2,12)+"-"+Date.now().toString(36)));
+  const invSpeichern=async()=>{try{await mat.inventarSpeichern({...invForm,clientRequestId:invRuf()});toast("✓ "+tt("Artikel gespeichert"));invRufRef.current=null;setInvForm(null);}catch(e){toast(tt(e.message),"err");}};
   // n°391 (29.08) — LA BOÎTE NOMME SA CIBLE ET CE QU'ELLE EMPORTE.
   // Elle ne disait que « Artikel wirklich aus dem Inventar entfernen? » dans
   // un tableau de 25 corbeilles identiques. La portée se calcule AVANT la
@@ -20128,7 +20165,7 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
       toast&&toast("✓ "+tt("Gemeldet — informiert:")+" "
         +FG_PROBLEM_EMPFAENGER.map(d=>tt(DROLE_LABEL[d]||d)).join(", "));
     }catch(e){toast&&toast(tt(e.message),"err");}};
-  return(<Sec n="🚗" t={tt("MEINE FAHRGEMEINSCHAFT")}
+  return(<Sec anker="mitarbeiter-fahrgemeinschaft" n="🚗" t={tt("MEINE FAHRGEMEINSCHAFT")}
     sub={tt("Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.")}>
     {/* 05.09 · FORME — même famille que la fiche Unterkunft juste au-dessus :
         pendant le chargement, une liste vide annonçait « Aktuell bist du in
@@ -20265,8 +20302,17 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
     if(fp.fahrzeuge&&fp.fahrzeuge.length)onFzConsumed&&onFzConsumed();
   },[fzDeepId,fp.laedt,fp.fahrzeuge]);
   const meins=(fp.fahrzeuge||[]).find(f=>f.mitarbeiterId===me?.id)||null;
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DU SIGNALEMENT DE PANNE.
+  // UN geste = UNE clef : elle se frappe quand la boite a dit oui, elle sert a
+  // tous les essais de CE signalement, et elle retombe a son succes comme a
+  // l'OUVERTURE d'une boite neuve — sinon une seconde panne, apres un echec
+  // reseau, repartirait sous la clef de la premiere et serait avalee.
+  const panneRufRef=useRef(null);
+  const panneRuf=()=>(panneRufRef.current=panneRufRef.current
+    ||("r-"+Math.random().toString(36).slice(2,12)+"-"+Date.now().toString(36)));
   const panneMelden=async(fz)=>{
     if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
+    panneRufRef.current=null;
     // 24.09.2026 — UN GARDE-FOU QUI CACHAIT LE MANQUE. Cette ligne lisait
     // `fz.modell` : un champ qui n'existe NULLE PART dans le modèle du
     // Fuhrpark (`fahrzeugFehler`, le seed, `protokollAnlegen` et la carte
@@ -20281,7 +20327,15 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
       okLabel:tt("Melden")});
     if(!a.ok)return;
     const b=a.text;
-    try{await fp.panneMelden({fahrzeugId:fz.id,maId:me?.id,maName:me?.name,beschreibung:b});
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CE SIGNALEMENT.
+    // Frappee ici, gardee tant que l'envoi n'a pas reussi : un F5 pendant
+    // l'envoi ou un rejeu de la file hors-ligne repart avec la MEME clef, et
+    // la porte rend la panne deja ecrite (fuhrpark/repository.js:1300) — une
+    // voiture cassee, UNE panne, UN cycle, UNE facture.
+    const r=panneRuf();
+    try{await fp.panneMelden({fahrzeugId:fz.id,maId:me?.id,maName:me?.name,beschreibung:b,
+        clientRequestId:r});
+      panneRufRef.current=null;
       toast&&toast("✓ "+tt("Panne gemeldet — der Fuhrpark wurde benachrichtigt"));}
     catch(e){toast&&toast(tt(e.message),"err");}};
   // Wortlaut 23.07 (10) : le MA peut DEMANDER un véhicule au Fuhrpark.
@@ -20297,8 +20351,17 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
   // Le véhicule reste FACULTATIF : la demande générale (« brauche ein Auto
   // für Montag ») part sans lien, exactement comme avant.
   const[anfrage,setAnfrage]=useState(null); // {fahrzeugId,grund,busy} ou null
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Elle vit
+  // dans la boite, frappee a son ouverture : tant que CETTE demande-la n'est
+  // pas partie, chaque depart en reprend la MEME, et la porte rend la demande
+  // deja ecrite (fuhrpark/repository.js:1070). La boite se referme sur un
+  // succes, donc la clef s'en va avec elle : la demande suivante est neuve.
+  const anfrageRufRef=useRef(null);
+  const anfrageRuf=()=>(anfrageRufRef.current=anfrageRufRef.current
+    ||("r-"+Math.random().toString(36).slice(2,12)+"-"+Date.now().toString(36)));
   const fahrzeugAnfragen=()=>{
     if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
+    anfrageRufRef.current=null; // une boite neuve, une clef neuve
     setAnfrage({fahrzeugId:"",grund:"",busy:false});};
   const anfrageSchliessen=()=>setAnfrage(a=>(a&&a.busy?a:null));
   const anfrageSenden=async()=>{
@@ -20307,12 +20370,13 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
     if(!g)return; // le motif reste Pflicht — la porte le refuse aussi
     setAnfrage(a=>a&&{...a,busy:true});
     try{await fp.fahrzeugAnfrageStellen({maId:me?.id,maName:me?.name,grund:g,
-        fahrzeugId:anfrage.fahrzeugId||null});
+        fahrzeugId:anfrage.fahrzeugId||null,clientRequestId:anfrageRuf()});
+      anfrageRufRef.current=null;
       setAnfrage(null);
       toast&&toast("✓ "+tt("Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich"));}
     catch(e){setAnfrage(a=>a&&{...a,busy:false});toast&&toast(tt(e.message),"err");}};
   return(<>
-    {sichtbar&&<Sec n="🚗" t={tt("MEIN FAHRZEUG")}
+    {sichtbar&&<Sec anker="fuhrpark-qr-selfservice-ma" n="🚗" t={tt("MEIN FAHRZEUG")}
       sub={tt("Übernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen.")}>
       {/* 05.09 · FORME — troisième fiche de la même famille : tant que le
           Fuhrpark charge, l'écran affirmait « Aktuell ist dir kein Fahrzeug
@@ -20784,7 +20848,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
             const kollegen=[...new Set(all.filter(x=>x.block===e.block&&x.tag===d&&!gleicherName(x.name,name)).map(x=>x.name))];
             const sak=sakraOf(week,e.block,d,data.stammdaten,all);
             const bst=best.statusVon(e);
-            return(<div key={e.id} id={`mcard-${e.block}-${e.tag}`} className={"mcard"+(!e.wirk.zaehlt?" storno":"")+(e.wirk.zaehlt&&bst.st==="geaendert"?" bst-geaendert":e.wirk.zaehlt&&bst.st==="abgelehnt"?" bst-abgelehnt":"")}>
+            return(<div key={e.id} id={`mcard-${e.block}-${e.tag}`} className={"mcard"+(!e.wirk.zaehlt&&!e.unbestaetigt?" storno":"")+ /* 14.10.2026, Wilfrid : « nicht bestätigt » ist nicht « storniert » — kein durchgestrichener Titel */(e.wirk.zaehlt&&bst.st==="geaendert"?" bst-geaendert":e.wirk.zaehlt&&bst.st==="abgelehnt"?" bst-abgelehnt":"")}>
               <div className="mc-t"><b>{e.baustelle}</b><span className="mc-time">{e.uhrzeit}</span>
                 {e.wirk.label&&<span className={"wchip "+(e.status==="Ausfallschicht bezahlt"?"amber":"red")}>{tt(e.wirk.label)}</span>}</div>
               <div className="mc-r"><span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span><span className="mc-k">{e.kunde}{e.anr?` · ${e.anr}`:""}</span></div>
@@ -20987,7 +21051,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                       l'heure déjà déclarée reste lue juste à gauche. */}
                   <button className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setIstOpen({...istOpen,[e.id]:!istOpen[e.id]});}}>{istOpen[e.id]?tt("schließen"):tt("Zeiten erfassen")}</button>
                   {istOpen[e.id]&&(()=>{let v=(rec&&rec.von)||e.von||"";let b2=(rec&&rec.bis)||e.bis||"";
-                    return(<span className="ist-form">
+                    return(<span className="ist-form" data-anker="mitarbeiter-ist-zeit" data-id={e.id}>
                       {/* 04.09.2026, règle (3) : ni <label> ni en-tête de colonne ici —
                           le placeholder était la SEULE étiquette, et il disparaît à
                           la frappe. `aria-label` la rend permanente. */}
@@ -21010,7 +21074,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                 <button className={"acc "+(open[ok+"p"]?"open":"")} onClick={()=>setOpen({...open,[ok+"p"]:!open[ok+"p"]})}>
                   {tt("🦺 PSA & Kleidung")} <i>{psaFuer(data.stammdaten,e.funktion,e.zweitfunktion).length}</i><span className="chev">▾</span></button>
                 {open[ok+"p"]&&<><ul className="acc-list">{psaFuer(data.stammdaten,e.funktion,e.zweitfunktion).map((x,i)=><li key={i}>{tt(x)}</li>)}</ul>
-                  <label className="chk" style={{padding:"4px 0 2px 6px"}} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined}><input type="checkbox" checked={!!psaq[e.id]} disabled={nurLesen}
+                  <label className="chk" style={{padding:"4px 0 2px 6px"}} data-anker="mitarbeiter-psa" data-id={e.id} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined}><input type="checkbox" checked={!!psaq[e.id]} disabled={nurLesen}
                     onChange={ev=>{if(nurLesen)return sperrHinweis();setPsaq({...psaq,[e.id]:ev.target.checked?{ts:new Date().toISOString(),name}:undefined});}}/>
                     {tt("PSA vollständig — hiermit bestätigt")}  {psaq[e.id]&&"✓"}</label></>}
                 <button className={"acc "+(open[ok+"s"]?"open":"")} onClick={()=>setOpen({...open,[ok+"s"]:!open[ok+"s"]})}>
@@ -21057,7 +21121,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       if(best.geaenderte.length)return<div className="cbar-hint">⚠ {tt("Geänderte Schichten bitte neu bestätigen")}</div>;
       return<div className="cbar-hint rot">✕ {best.abgelehnte.length} {tt("abgelehnt")} — {tt("Einsatzleitung ist informiert")}</div>;})()}
     </div>
-    <div className="notfall no-print">
+    <div className="notfall no-print" data-anker="mitarbeiter-notfall">
       <b>🚨 {tt("Notfall")}</b>
       <a href="tel:112" className="btn-wa" style={{background:C.red}}>112</a>
       {data.stammdaten.chefTel&&<a href={"tel:+"+normTel(data.stammdaten.chefTel)} className="btn-ghost sm">{tt("Geschäftsführung anrufen")}</a>}
@@ -21141,7 +21205,7 @@ function MaStunden({data,name}){
   const proMonat=useMemo(()=>{const m={};all.forEach(e=>{const k=monthKey(e.date);
     const o=m[k]=m[k]||{mk:k,net:0,n:0};o.net+=e.net;o.n++;});
     return Object.values(m).sort((a,b)=>b.mk.localeCompare(a.mk));},[all]);
-  return(<div>
+  return(<div data-anker="mitarbeiter-stunden">
     <div className="geld-hero">
       <div className="gh-l" data-anker="ma-stunden-kopf">{tt("NETTO-ARBEITSSTUNDEN")} · {monthLabel(mkNow)}</div>
       <div className="gh-v">{fmtH(mNet)} h</div>
@@ -21403,14 +21467,14 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurS
           silence, et seul « Sonstiger Antrag » se laissait viser. */}
       <button {...gesperrt} onClick={()=>setModal("urlaub")} data-testid="antrag-urlaub" data-anker="ma-antrag-urlaub">🏖<span>{tt("Urlaub")}</span></button>
       <button {...gesperrt} onClick={()=>setModal("krank")} data-testid="antrag-krank">🤒<span>{tt("Krankmeldung")}</span></button>
-      <button {...gesperrt} onClick={()=>setModal("gespraech")} data-testid="antrag-gespraech">💬<span>{tt("Gespräch")}</span></button>
+      <button {...gesperrt} onClick={()=>setModal("gespraech")} data-testid="antrag-gespraech" data-anker="mitarbeiter-gespraech">💬<span>{tt("Gespräch")}</span></button>
       {/* 05.09.2026 · S37 — le huitième bouton, celui de tout le reste.
           Mesuré : sept entrées, et rien pour « il me manque un pantalon de
           travail depuis deux semaines ». Il porte le même verrou `gesperrt`
           que ses voisins : la vue empruntée REGARDE, elle ne dépose pas. */}
       <button {...gesperrt} onClick={()=>setModal("sonstige")} data-testid="antrag-sonstige">
-        📝<span>{tt("Sonstiger Antrag")}</span></button>
-      <button className="kf-entry antr-tausch" onClick={()=>setBereich("tausch")}>🔄<span>{tt("Schicht-Tausch")}</span><small>{tt("Eigener Bereich")}</small></button>
+        📝<span data-anker="mitarbeiter-sonstige">{tt("Sonstiger Antrag")}</span></button>
+      <button className="kf-entry antr-tausch" data-anker="mitarbeiter-tausch" onClick={()=>setBereich("tausch")}>🔄<span>{tt("Schicht-Tausch")}</span><small>{tt("Eigener Bereich")}</small></button>
       <button className="kf-entry antr-vorschuss" onClick={()=>setBereich("vorschuss")}>💶<span>{tt("Vorschuss")}</span><small>{tt("Eigener Bereich")}</small></button>
       <button className="kf-entry antr-checkin" onClick={()=>setBereich("checkin")}>📍<span>{tt("Check-in")}</span><small>{tt("Ich bin vor Ort")}</small></button></div>
     {/* Wortlaut 24.07 (16) : une reclamation de LN est une ANFRAGE — elle

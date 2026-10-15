@@ -625,7 +625,7 @@
    "herkunft": "K7 woche3",
    "modul": "material",
    "tor": "planungRepository.writeWeek",
-   "torOrt": "src/data/repositories/planung.js:787",
+   "torOrt": "src/data/repositories/planung.js:122",
    "eingabe": {
     "woche": "04.01-10.01.27",
     "baustelle": "VT2609-B08 Ludwigshafen",

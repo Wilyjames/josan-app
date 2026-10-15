@@ -165,13 +165,17 @@ describe("Le réel tranché, et le prévu marqué", () => {
 });
 
 describe("Un code sans correspondance bloque, et reste visible", () => {
-  it("300 SAS sur un FWD : case blanche, entrée PFLICHT, blocage", () => {
+  // 14.10.2026, Wilfrid : SAS = Schaltantragsteller → « O » sur le FWD est juste.
+  it("300 SAS sur un FWD : « O », sans blocage (14.10.2026) ; 275 MO LF reste sans lettre", () => {
     const r = lnwZeile(e({ datum: "2026-09-28", name: "Dora Beispiel", funktion: "300 SAS" }), { kunde: FWD });
-    expect(r.zeile.taetigkeit).toBeNull();
-    expect(r.blockiert).toBe(true);
-    const eintrag = r.offen.find((o) => o.feld === "funktion_300");
+    expect(r.zeile.taetigkeit).toBe("O");
+    expect(r.blockiert).toBe(false);
+    const r2 = lnwZeile(e({ datum: "2026-09-28", name: "Dora Beispiel", funktion: "275 MO LF" }), { kunde: FWD });
+    expect(r2.zeile.taetigkeit).toBeNull();
+    expect(r2.blockiert).toBe(true);
+    const eintrag = r2.offen.find((o) => o.feld === "funktion_275");
     expect(eintrag.pflicht).toBe(true);
-    expect(eintrag.grund).toMatch(/Schaltantragsteller/);
+    expect(eintrag.grund).toMatch(/Lokführer/);
   });
 
   it("la double fonction s'écrit avec une barre oblique quand les DEUX sont sûres", () => {
@@ -195,9 +199,9 @@ describe("Un code sans correspondance bloque, et reste visible", () => {
 
   it("le même code manquant ne se répète pas soixante fois dans la liste", () => {
     const liste = [];
-    for (let i = 0; i < 20; i += 1) liste.push(e({ datum: "2026-09-28", name: `P-${i}`, funktion: "300 SAS" }));
+    for (let i = 0; i < 20; i += 1) liste.push(e({ datum: "2026-09-28", name: `P-${i}`, funktion: "275 MO LF" }));
     const r = lnwZeilen(liste, { kunde: FWD });
-    expect(r.offen.filter((o) => o.feld === "funktion_300")).toHaveLength(1);
+    expect(r.offen.filter((o) => o.feld === "funktion_275")).toHaveLength(1);
     expect(r.blockiert).toBe(true);
   });
 });

@@ -44,12 +44,17 @@ describe("Décision du 06.09 · la mise à jour prend la main automatiquement", 
     expect(install.slice(0, fin)).toContain("await self.skipWaiting();");
   });
 
-  it("l'activation recharge les fenêtres ouvertes, mais pas une première installation", () => {
+  it("l'activation PRÉVIENT les fenêtres ouvertes (pas une première installation) ; la page se recharge après la saisie — 14.10.2026", () => {
     const src = fs.readFileSync(SW_DATEI, "utf8");
     expect(src).toContain('const istUpdate = !!self.registration.active;');
     expect(src).toContain('await c.put(UPDATE_MARKER, new Response(istUpdate ? "1" : "0"));');
     expect(src).toContain('if (istUpdate) {');
-    expect(src).toContain("await client.navigate(client.url);");
+    // 14.10.2026, Wilfrid : « quand on fait un update pendant que quelqu'un travaille, ça le déconnecte ».
+    expect(src, "le worker ne recharge plus personne sous les doigts").not.toContain("client.navigate(");
+    expect(src).toContain('client.postMessage({ typ: "neue-version", build: BUILD })');
+    const main = fs.readFileSync(new URL("../../../main.jsx", import.meta.url), "utf8");
+    expect(main, "la page écoute l'annonce").toContain('e.data.typ !== "neue-version"');
+    expect(main, "et se recharge seulement après la saisie").toContain("nachDerEingabe(() => saisieLaeuftIrgendwo(), () => window.location.reload())");
   });
 
   it("l'application ne monte plus de bannière ni de bouton de confirmation", () => {

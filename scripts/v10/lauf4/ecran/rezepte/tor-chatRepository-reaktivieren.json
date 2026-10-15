@@ -1,0 +1,11 @@
+{
+  "familie": "tor-chatRepository-reaktivieren",
+  "schirm": "msgs",
+  "braucht": ["konvId"],
+  "toren": ["chatRepository.reaktivieren"],
+  "schritte": [
+    { "klick": "[data-anker=\"postfach.zeige-archiv\"]", "nav": true },
+    { "klick": "[data-anker=\"postfach.fil-reaktivieren.${eingabe.konvId}\"]" }
+  ],
+  "anmerkung": "DispoPosteingang.jsx:110 (bouton data-anker=\"postfach.zeige-archiv\", onClick setZeigeArchiv(true)) ouvre la vue Archiv, où seuls les fils archiviert=true rendent le bouton data-anker={\"postfach.fil-reaktivieren.\"+f.konvId} (:153-154), onClick=()=>hole(f) → chatRepository.reaktivieren(f.konvId,{akteur,drole}) directement, sans confirmation. Clef konvId réelle sur les gestes en faute. Catalogue vérifié sans doublon."
+}

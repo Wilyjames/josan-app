@@ -69,7 +69,7 @@
    "herkunft": "K7 stoerung S02",
    "modul": "stammdaten",
    "tor": "lohnsaetze.stammdatenSchreiben",
-   "torOrt": "src/lib/lohnsaetze.js:460",
+   "torOrt": "src/lib/lohnsaetze.js:521",
    "eingabe": {
     "mitarbeiter": "M13 Piotr Zieliński",
     "feld": "Telefon",
@@ -138,7 +138,7 @@
    "herkunft": "K7 stoerung S02",
    "modul": "lohn",
    "tor": "lohnsaetze.stammdatenSchreiben",
-   "torOrt": "src/lib/lohnsaetze.js:460",
+   "torOrt": "src/lib/lohnsaetze.js:521",
    "eingabe": {
     "mitarbeiter": "M13 Piotr Zieliński",
     "feld": "Steuerklasse",

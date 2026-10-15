@@ -83,7 +83,8 @@ const SHEET = readFileSync(
 const I18N = readFileSync(new URL("../i18n.auto.js", import.meta.url), "utf8");
 
 /** Le mot du bandeau — celui du n°410-suite, inchangé depuis le 02.09. */
-const MOT = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe wartet im Banner auf dein OK.";
+// 14.10.2026, Wilfrid : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — une saisie refusée par une session morte repart SEULE dès qu'une session est là (sa version lue voyage avec elle : une collision reste retenue).
+const MOT = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.";
 
 /** La VRAIE session morte, telle que le serveur l'a rendue le 22.08 (n°339). */
 const ERR_ABGELAUFEN = {
@@ -141,8 +142,8 @@ describe("S41/KONF2 SOURCE — le mot du bandeau et le fait qu'il raconte", () =
       .toContain('if(istSitzungTot(e)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");zurueckgehalten++;');
     expect(SPEICHER, "et le motif de l'arrêt sort par la porte, pas seulement au Verlauf")
       .toContain("abbruchGrund:abbruch?abbruch.grund:null");
-    expect(SPEICHER, "« sitzung » est bien l'un des motifs qui RETIENNENT")
-      .toContain('const HALTEGRUENDE=new Set(["sitzung"');
+    expect(SPEICHER, "« sitzung » n'est PLUS l'un des motifs qui RETIENNENT (14.10.2026)")
+      .toContain('const HALTEGRUENDE=new Set(["kollision","verweigert"])');
   });
 });
 
@@ -168,10 +169,11 @@ describe("S41/KONF2 KETTE — la session meurt PENDANT le geste, et le geste le 
     // 20:41, la sortie de matériel est saisie — la session est déjà morte.
     welt.wirf(ERR_ABGELAUFEN);
     await S.sSet(KEY, { ausgabe: { artikel: "P-ART-ROTLICHT", menge: 1 } });
-    expect(S.ausstehendeSchreibungen()[0].wartetAufBestaetigung, "la file porte la cause").toBe(true);
+    expect(S.ausstehendeSchreibungen()[0].grund, "la file porte la cause").toBe("sitzung");
+    expect(S.ausstehendeSchreibungen()[0].wartetAufBestaetigung, "14.10 : sans OK à donner").toBe(false);
 
-    // La personne relit, dit oui — et la session n'est pas revenue pour autant.
-    expect(S.ausstandBestaetigen(KEY), "la reconfirmation est un geste explicite").toBe(true);
+    // Rien à confirmer — et la session n'est pas revenue pour autant.
+    expect(S.ausstandBestaetigen(KEY), "14.10 : rien à confirmer").toBe(false);
     const r = await S.ausstandSenden();
 
     expect(r.gesendet, "rien n'est parti").toBe(0);
@@ -183,7 +185,7 @@ describe("S41/KONF2 KETTE — la session meurt PENDANT le geste, et le geste le 
     expect(r.zurueckgehalten, "la saisie est retenue, et comptée comme telle").toBe(1);
   });
 
-  it("⑤ la promesse du mot est VRAIE : la saisie attend de nouveau un OK", async () => {
+  it("⑤ la promesse du mot est VRAIE : la saisie repart seule après la connexion (14.10.2026)", async () => {
     welt.wirf(ERR_ABGELAUFEN);
     await S.sSet(KEY, { ausgabe: { menge: 1 } });
     S.ausstandBestaetigen(KEY);
@@ -195,38 +197,29 @@ describe("S41/KONF2 KETTE — la session meurt PENDANT le geste, et le geste le 
     const f = S.ausstehendeSchreibungen()[0];
     expect(f.key).toBe(KEY);
     expect(f.grund, "regarée avec SA cause").toBe("sitzung");
-    expect(f.wartetAufBestaetigung, "sinon la phrase promet un bouton qui n'existe plus").toBe(true);
+    expect(f.wartetAufBestaetigung, "la phrase promet un envoi SEUL : aucun bouton").toBe(false);
   });
 
-  it("⑥ n°339 tenu des deux côtés : elle ne repart pas seule, même la session revenue", async () => {
+  it("⑥ 14.10.2026 : chaque rejeu la retente, et la session revenue, elle part SEULE", async () => {
     welt.wirf(ERR_ABGELAUFEN);
     await S.sSet(KEY, { ausgabe: { menge: 1 } });
-    S.ausstandBestaetigen(KEY);
-    await S.ausstandSenden();                     // la session meurt pendant le rejeu
+    await S.ausstandSenden();                     // la session est toujours morte
 
-    // Le rejeu automatique suivant ne la MARTÈLE pas : elle n'est plus tentée.
+    // Le rejeu suivant la retente (la file ne retient plus une session morte) ;
+    // chaque échec se dit, une fois par tour, et `sitzungTotMelden` renouvelle
+    // d'abord la session dans la vraie app (supabase.js) avant de fermer.
     const r2 = await S.ausstandSenden();
     expect(r2.gesendet).toBe(0);
-    expect(r2.abbruchGrund, "sautée, pas tentée : aucun geste n'a échoué ce tour-ci").toBe(null);
-    // DEUX tentatives en tout sur cette clef — la saisie, puis le geste — et
-    // pas une de plus : c'est exactement ce que le n°339 exige (« marteler une
-    // session morte ne renvoie rien »). Avant KONF2, la clef repartait à
-    // chaque `online` parce qu'elle restait marquée « bestaetigt ».
-    expect(welt.setKeys.filter((k) => k === KEY),
-      "le rejeu automatique n'en fait pas une troisième").toHaveLength(2);
+    expect(r2.abbruchGrund, "tentée, refusée : le fait se dit").toBe("sitzung_tot");
+    expect(welt.setKeys.filter((k) => k === KEY), "la saisie, puis deux rejeux").toHaveLength(3);
 
-    // Et même le réseau revenu, elle attend un humain — c'est le n°404.
+    // La session revenue, elle part sans aucun geste — c'est la règle du 14.10.
     welt.heile();
     const r3 = await S.ausstandSenden();
-    expect(r3.gesendet, "elle ne repart JAMAIS seule").toBe(0);
-    expect(r3.zurueckgehalten).toBe(1);
-    expect(welt.lager.has(KEY)).toBe(false);
-
-    // Le geste, lui, passe.
-    expect(S.ausstandBestaetigen(KEY)).toBe(true);
-    const r4 = await S.ausstandSenden();
-    expect(r4.gesendet, "reconfirmée, elle part").toBe(1);
-    expect(r4.abbruchGrund).toBe(null);
+    expect(r3.gesendet, "elle repart SEULE").toBe(1);
+    expect(r3.zurueckgehalten).toBe(0);
+    expect(r3.abbruchGrund).toBe(null);
+    expect(welt.lager.has(KEY)).toBe(true);
     expect(S.ausstehendeSchreibungen(), "la file est vide").toHaveLength(0);
   });
 
@@ -239,8 +232,8 @@ describe("S41/KONF2 KETTE — la session meurt PENDANT le geste, et le geste le 
 
     const r = await S.ausstandSenden();             // « Jetzt senden », sans reconfirmation
 
-    expect(r.gesendet, "le tunnel repart seul").toBe(1);
-    expect(r.zurueckgehalten, "la garée est sautée — et comptée, comme avant").toBe(1);
+    expect(r.gesendet, "le tunnel ET la session morte repartent seuls (14.10)").toBe(2);
+    expect(r.zurueckgehalten, "plus rien n'est garé pour une session morte").toBe(0);
     // LES DEUX FAITS SONT DISTINCTS, et c'est tout le correctif : sur ce
     // tour-ci le bandeau criait « Nicht gesendet — die Sitzung war
     // abgelaufen » pour une saisie que personne n'avait touchée.

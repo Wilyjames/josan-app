@@ -62,7 +62,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/0",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:812",
+   "torOrt": "src/data/repositories/planung.js:836",
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-26",
@@ -136,7 +136,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/1",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:812",
+   "torOrt": "src/data/repositories/planung.js:836",
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-26",
@@ -210,7 +210,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/2",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:812",
+   "torOrt": "src/data/repositories/planung.js:836",
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-26",
@@ -284,7 +284,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/3",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:812",
+   "torOrt": "src/data/repositories/planung.js:836",
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-26",
@@ -358,7 +358,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/4",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:812",
+   "torOrt": "src/data/repositories/planung.js:836",
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-26",
@@ -432,7 +432,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/5",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:812",
+   "torOrt": "src/data/repositories/planung.js:836",
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-26",
@@ -506,7 +506,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/6",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:812",
+   "torOrt": "src/data/repositories/planung.js:836",
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-26",
@@ -580,7 +580,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/7",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:812",
+   "torOrt": "src/data/repositories/planung.js:836",
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-26",
@@ -654,7 +654,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/8",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:812",
+   "torOrt": "src/data/repositories/planung.js:836",
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-26",
@@ -728,7 +728,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/9",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:812",
+   "torOrt": "src/data/repositories/planung.js:836",
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-26",
@@ -802,7 +802,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/10",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:812",
+   "torOrt": "src/data/repositories/planung.js:836",
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-26",
@@ -951,7 +951,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/11",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:812",
+   "torOrt": "src/data/repositories/planung.js:836",
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-26",
@@ -1025,7 +1025,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/12",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:812",
+   "torOrt": "src/data/repositories/planung.js:836",
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-26",
@@ -1099,7 +1099,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/13",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:812",
+   "torOrt": "src/data/repositories/planung.js:836",
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-26",
@@ -1173,7 +1173,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/14",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:812",
+   "torOrt": "src/data/repositories/planung.js:836",
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-26",
@@ -1247,7 +1247,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/15",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:812",
+   "torOrt": "src/data/repositories/planung.js:836",
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-26",
@@ -3463,7 +3463,7 @@
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/18",
    "tor": "psa.melden",
    "torImSweep": false,
-   "torOrt": "src/legacy/App.jsx:20513",
+   "torOrt": "src/legacy/App.jsx:2092",
    "eingabe": {
     "psa": "vollständig"
    },
@@ -5780,7 +5780,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/19",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:592",
+   "torOrt": "src/modules/chat/repository.js:221",
    "aufruf": "src/modules/chat/hooks.js:46",
    "eingabe": {
     "konversation": "Schicht B06 2026-11-26 06:00-18:00",
@@ -6098,7 +6098,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/19",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:592",
+   "torOrt": "src/modules/chat/repository.js:221",
    "aufruf": "src/modules/chat/hooks.js:46",
    "eingabe": {
     "konversation": "Schicht B06 2026-11-26 06:00-18:00",
@@ -6489,7 +6489,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/19",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:592",
+   "torOrt": "src/modules/chat/repository.js:221",
    "aufruf": "src/modules/chat/hooks.js:46",
    "eingabe": {
     "konversation": "M07 ↔ M14",
@@ -6584,7 +6584,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/19",
    "tor": "chatRepository.nachrichtBearbeiten",
-   "torOrt": "src/modules/chat/repository.js:782",
+   "torOrt": "src/modules/chat/repository.js:305",
    "aufruf": "src/modules/chat/hooks.js:56",
    "eingabe": {
     "nachricht": "privat",
@@ -6712,7 +6712,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/19",
    "tor": "chatRepository.nachrichtZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:786",
+   "torOrt": "src/modules/chat/repository.js:347",
    "aufruf": "src/modules/chat/hooks.js:62",
    "eingabe": {
     "nachricht": "gruppe"
@@ -7717,7 +7717,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/19",
    "tor": "chatRepository.nachrichtBearbeiten",
-   "torOrt": "src/modules/chat/repository.js:782",
+   "torOrt": "src/modules/chat/repository.js:305",
    "aufruf": "src/modules/chat/hooks.js:56",
    "eingabe": {
     "nachricht": "privat",
@@ -8129,7 +8129,7 @@
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/28",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:812",
+   "torOrt": "src/data/repositories/planung.js:836",
    "aufruf": "src/legacy/App.jsx:11013",
    "eingabe": {
     "woche": "KW 49",
@@ -8986,7 +8986,7 @@
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/master/4",
    "tor": "global.globalDemoAktivieren",
    "torImSweep": false,
-   "torOrt": "src/modules/demo/global.js:62",
+   "torOrt": "src/modules/demo/global.js:68",
    "aufruf": "src/modules/diagnose/components/DiagnoseView.jsx:932",
    "eingabe": {
     "datum": "2026-11-26",
@@ -9875,7 +9875,7 @@
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/master/4",
    "tor": "global.globalDemoDeaktivieren",
    "torImSweep": false,
-   "torOrt": "src/modules/demo/global.js:213",
+   "torOrt": "src/modules/demo/global.js:244",
    "aufruf": "src/modules/diagnose/components/DiagnoseView.jsx:927",
    "eingabe": {
     "datum": "2026-11-26",
@@ -9998,7 +9998,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/lohn/4",
    "tor": "bueroRepository.bearbeiten",
-   "torOrt": "src/modules/lohn/buero.js:311",
+   "torOrt": "src/modules/lohn/buero.js:317",
    "aufruf": "src/modules/lohn/components/BueroTab.jsx:721",
    "eingabe": {
     "datum": "2026-11-26",
@@ -10060,7 +10060,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/verwaltung/2",
    "tor": "verwaltungRepository.dokumentTypPflichtUmschalten",
-   "torOrt": "src/modules/verwaltung/repository.js:3032",
+   "torOrt": "src/modules/verwaltung/repository.js:623",
    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:563",
    "eingabe": {
     "datum": "2026-11-26",
@@ -10594,7 +10594,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/lohn/4",
    "tor": "bueroRepository.pruefen",
-   "torOrt": "src/modules/lohn/buero.js:373",
+   "torOrt": "src/modules/lohn/buero.js:379",
    "aufruf": "src/modules/lohn/components/BueroTab.jsx:650",
    "eingabe": {
     "datum": "2026-11-26",
@@ -10661,7 +10661,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/verwaltung/2",
    "tor": "verwaltungRepository.dokumentTypSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3000",
+   "torOrt": "src/modules/verwaltung/repository.js:523",
    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:542",
    "eingabe": {
     "datum": "2026-11-26",
@@ -10773,7 +10773,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/8",
    "tor": "kraftstoffRepository.anfrageWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2551",
+   "torOrt": "src/modules/kraftstoff/repository.js:1407",
    "aufruf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:183",
    "eingabe": {
     "datum": "2026-11-26",
@@ -11198,7 +11198,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/lohn/4",
    "tor": "bueroRepository.pruefungAufheben",
-   "torOrt": "src/modules/lohn/buero.js:463",
+   "torOrt": "src/modules/lohn/buero.js:477",
    "aufruf": "src/modules/lohn/components/BueroTab.jsx:640",
    "eingabe": {
     "datum": "2026-11-26",
@@ -11260,7 +11260,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/verwaltung/2",
    "tor": "verwaltungRepository.dokumentTypLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3016",
+   "torOrt": "src/modules/verwaltung/repository.js:636",
    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:593",
    "eingabe": {
     "datum": "2026-11-26",
@@ -11367,7 +11367,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/8",
    "tor": "kraftstoffRepository.freigabeKorrigieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:2552",
+   "torOrt": "src/modules/kraftstoff/repository.js:1447",
    "aufruf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:196",
    "eingabe": {
     "datum": "2026-11-26",
@@ -11735,7 +11735,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/teamleiter/6",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:812",
+   "torOrt": "src/data/repositories/planung.js:836",
    "aufruf": "src/legacy/App.jsx:8014",
    "eingabe": {
     "datum": "2026-11-26",
@@ -11801,7 +11801,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/lohn/4",
    "tor": "bueroRepository.loeschen",
-   "torOrt": "src/modules/lohn/buero.js:244",
+   "torOrt": "src/modules/lohn/buero.js:250",
    "aufruf": "src/modules/lohn/components/BueroTab.jsx:678",
    "eingabe": {
     "datum": "2026-11-26",
@@ -11862,7 +11862,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/verwaltung/3",
    "tor": "verwaltungRepository.psaArtikelSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3126",
+   "torOrt": "src/modules/verwaltung/repository.js:2765",
    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2371",
    "eingabe": {
     "datum": "2026-11-26",
@@ -12352,7 +12352,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "buero-kalender",
+     "schirm": "lohnauto › buero-kalender",
      "anker": "U-BK-01"
     },
     {
@@ -12403,7 +12403,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/verwaltung/3",
    "tor": "verwaltungRepository.psaBestellungSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3129",
+   "torOrt": "src/modules/verwaltung/repository.js:2854",
    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2392",
    "eingabe": {
     "datum": "2026-11-26",
@@ -12515,7 +12515,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/8",
    "tor": "kraftstoffRepository.pruefungWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2556",
+   "torOrt": "src/modules/kraftstoff/repository.js:1849",
    "aufruf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:356",
    "eingabe": {
     "datum": "2026-11-26",
@@ -12871,7 +12871,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/lohn/4",
    "tor": "bueroRepository.monatSchliessen",
-   "torOrt": "src/modules/lohn/buero.js:582",
+   "torOrt": "src/modules/lohn/buero.js:599",
    "aufruf": "src/modules/lohn/components/BueroTab.jsx:856",
    "eingabe": {
     "monat": "2026-11",
@@ -12884,7 +12884,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "buero-kalender",
+     "schirm": "lohnauto › buero-kalender",
      "anker": "U-BK-05"
     },
     {
@@ -12936,7 +12936,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/verwaltung/3",
    "tor": "verwaltungRepository.psaBestellungLiefern",
-   "torOrt": "src/modules/verwaltung/repository.js:3175",
+   "torOrt": "src/modules/verwaltung/repository.js:2891",
    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2399",
    "eingabe": {
     "datum": "2026-11-26",
@@ -13069,7 +13069,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/8",
    "tor": "kraftstoffRepository.erinnern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2537",
+   "torOrt": "src/modules/kraftstoff/repository.js:2091",
    "aufruf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:225",
    "eingabe": {
     "datum": "2026-11-26",
@@ -13341,7 +13341,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/verwaltung/3",
    "tor": "verwaltungRepository.psaBestellungLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3141",
+   "torOrt": "src/modules/verwaltung/repository.js:2969",
    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2416",
    "eingabe": {
     "datum": "2026-11-26",
@@ -13469,7 +13469,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/8",
    "tor": "kraftstoffRepository.belegverlustErfassen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2385",
+   "torOrt": "src/modules/kraftstoff/repository.js:1282",
    "aufruf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:215",
    "eingabe": {
     "datum": "2026-11-26",
@@ -13783,7 +13783,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/verwaltung/4",
    "tor": "verwaltungRepository.funktionenSetzen",
-   "torOrt": "src/modules/verwaltung/repository.js:3123",
+   "torOrt": "src/modules/verwaltung/repository.js:2723",
    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:940",
    "eingabe": {
     "maId": "m01",
@@ -14043,7 +14043,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/verwaltung/4",
    "tor": "verwaltungRepository.dokumentSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3098",
+   "torOrt": "src/modules/verwaltung/repository.js:734",
    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:968",
    "eingabe": {
     "datum": "2026-11-26",
@@ -14361,7 +14361,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/verwaltung/4",
    "tor": "verwaltungRepository.dokumentPruefen",
-   "torOrt": "src/modules/verwaltung/repository.js:3069",
+   "torOrt": "src/modules/verwaltung/repository.js:1158",
    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1023",
    "eingabe": {
     "datum": "2026-11-26",
@@ -14621,7 +14621,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/verwaltung/4",
    "tor": "verwaltungRepository.dokumentLoeschen",
-   "torOrt": "src/modules/verwaltung/repository.js:3063",
+   "torOrt": "src/modules/verwaltung/repository.js:829",
    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:992",
    "eingabe": {
     "datum": "2026-11-26",
@@ -15153,7 +15153,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/lohn/0",
    "tor": "bueroRepository.pruefen",
-   "torOrt": "src/modules/lohn/buero.js:373",
+   "torOrt": "src/modules/lohn/buero.js:379",
    "aufruf": "src/modules/lohn/components/BueroTab.jsx:650",
    "eingabe": {
     "maId": "m01",
@@ -15285,7 +15285,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/lohn/1",
    "tor": "bueroRepository.pruefen",
-   "torOrt": "src/modules/lohn/buero.js:373",
+   "torOrt": "src/modules/lohn/buero.js:379",
    "aufruf": "src/modules/lohn/components/BueroTab.jsx:650",
    "eingabe": {
     "maId": "m03",
@@ -15417,7 +15417,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/lohn/2",
    "tor": "bueroRepository.pruefen",
-   "torOrt": "src/modules/lohn/buero.js:373",
+   "torOrt": "src/modules/lohn/buero.js:379",
    "aufruf": "src/modules/lohn/components/BueroTab.jsx:650",
    "eingabe": {
     "maId": "m05",
@@ -15549,7 +15549,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/lohn/3",
    "tor": "bueroRepository.pruefen",
-   "torOrt": "src/modules/lohn/buero.js:373",
+   "torOrt": "src/modules/lohn/buero.js:379",
    "aufruf": "src/modules/lohn/components/BueroTab.jsx:650",
    "eingabe": {
     "maId": "m10",
@@ -18611,7 +18611,7 @@
    },
    "ecran": {
     "spielbar": false,
-    "motif": "porte hors Sweep profil.fotoAendern (src/legacy/App.jsx:21027, devenu un commentaire : le fichier a glisse) : revérifié le 15.10 par son nom, pas par la ligne morte - le vrai site est src/legacy/App.jsx:21529 (upFoto) rendu :21547 (le label « Foto ändern » et son input file) et :21551-21554 (« Foto entfernen ») ; aucun des deux ne porte data-anker, confirmé par ankerPruefen sur le nom de la porte. Toujours écrite par un setter d'état brut sans data-anker."
+    "motif": "porte hors Sweep profil.fotoAendern : revérifié le 15.10 par son nom, pas par la ligne morte, puis RE-REVERIFIE le 15.10 (fusion socle origin/v2-socle=5f7a959bc) parce que le fichier a de nouveau glisse entre-temps - le vrai site aujourd'hui est src/legacy/App.jsx:21593 (upFoto, vue ma-tab self-service) rendu :21611 (le label « Foto ändern » et son input file) et :21618 (« Foto entfernen ») ; aucun des deux ne porte data-anker, confirmé au code. Toujours écrite par un setter d'état brut sans data-anker."
    },
    "id": "2026-11-26|mitarbeiter|funktion|mitarbeiter-foto#v3",
    "uhr": "2026-11-26T20:34",
@@ -18622,8 +18622,8 @@
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/28",
    "tor": "profil.fotoAendern",
    "torImSweep": false,
-   "torOrt": "src/legacy/App.jsx:21027",
-   "aufruf": "src/legacy/App.jsx:21547",
+   "torOrt": "src/legacy/App.jsx:21593",
+   "aufruf": "src/legacy/App.jsx:21611",
    "eingabe": {
     "datum": "2026-11-26",
     "mitarbeiter": "M01",
@@ -18708,7 +18708,7 @@
    },
    "ecran": {
     "spielbar": false,
-    "motif": "porte hors Sweep stammdaten.mitarbeiterKontaktAendern (src/legacy/App.jsx:2399) : revérifié le 15.10, aufruf corrigé - l'ancien (:21132) est devenu un commentaire, le vrai site des deux champs (Startpunkt/Adresse et Telefon, tous deux onBlur) est :21637 et :21640, ni l'un ni l'autre ne porte data-anker, confirmé au code. Toujours écrite par un setter d'état brut sans data-anker."
+    "motif": "porte hors Sweep stammdaten.mitarbeiterKontaktAendern : revérifié le 15.10, puis RE-REVERIFIE le 15.10 (fusion socle origin/v2-socle=5f7a959bc) parce que torOrt pointait deja, avant meme la fusion, un endroit sans rapport (code de debounce de sauvegarde de semaine) - ni le precedent torOrt ni l'ancien aufruf n'etaient plus justes. Le vrai site des deux champs (Startpunkt/Adresse et Telefon, tous deux onBlur, tous deux via `updMe`) est :21701 et :21704, torOrt corrige sur la definition de `updMe` (:21527) ; ni l'un ni l'autre champ ne porte data-anker, confirmé au code. Toujours écrite par un setter d'état brut sans data-anker."
    },
    "id": "2026-11-26|mitarbeiter|funktion|mitarbeiter-meine-daten#v3",
    "uhr": "2026-11-26T20:36",
@@ -18719,8 +18719,8 @@
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/28",
    "tor": "stammdaten.mitarbeiterKontaktAendern",
    "torImSweep": false,
-   "torOrt": "src/legacy/App.jsx:2399",
-   "aufruf": "src/legacy/App.jsx:21637",
+   "torOrt": "src/legacy/App.jsx:21527",
+   "aufruf": "src/legacy/App.jsx:21701",
    "eingabe": {
     "datum": "2026-11-26",
     "mitarbeiter": "M01",
@@ -18775,7 +18775,7 @@
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/28",
    "tor": "qualifikation.registrieren",
    "torImSweep": false,
-   "torOrt": "src/legacy/App.jsx:1948",
+   "torOrt": "src/legacy/App.jsx:1994",
    "aufruf": "src/legacy/App.jsx:21005",
    "eingabe": {
     "datum": "2026-11-26",
@@ -18831,7 +18831,7 @@
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/28",
    "tor": "stammdaten.mitarbeiterProfilAendern",
    "torImSweep": false,
-   "torOrt": "src/legacy/App.jsx:2399",
+   "torOrt": "src/legacy/App.jsx:2443",
    "aufruf": "src/legacy/App.jsx:21211",
    "eingabe": {
     "datum": "2026-11-26",
@@ -18887,7 +18887,7 @@
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/28",
    "tor": "verfuegbarkeit.setzen",
    "torImSweep": false,
-   "torOrt": "src/legacy/App.jsx:2024",
+   "torOrt": "src/legacy/App.jsx:2071",
    "aufruf": "src/legacy/App.jsx:21231",
    "eingabe": {
     "datum": "2026-11-26",

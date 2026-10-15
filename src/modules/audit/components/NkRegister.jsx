@@ -31,7 +31,7 @@
 //  AUCUN NOMBRE DANS UNE PHRASE. Les comptes vivent dans leur pastille, à
 //  côté du mot ; les phrases restent nues et traduisibles.
 // ============================================================
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -161,15 +161,35 @@ export default function NkRegister({
   /** Le chemin UNIQUE vers une porte. Un seul endroit qui appelle, un seul
    *  qui lit le refus : c'est ce qui permet que tous les refus se ressemblent
    *  et qu'aucun ne se perde. */
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LA CLEF DE
+  // L'ENVOI, UNE PAR GESTE OUVERT. Deux portes de ce registre EMPILAIENT sur
+  // un second depart du meme clic : `massnahmeHinzufuegen` posait `-M01` ET
+  // `-M02` pour une decision (donc deux echeances a tenir pour une promise),
+  // `erklaerungAnfordern` posait `-E01` ET `-E02` pour une question (donc la
+  // personne la recevait deux fois sans savoir a laquelle repondre).
+  //  La clef est frappee au premier depart, GARDEE tant que le geste n'a pas
+  // reussi — un second clic, un F5 pendant l'envoi, un rejeu de la file
+  // hors-ligne repartent avec la MEME, et la porte rend ce qui est deja ecrit.
+  // Elle retombe au succes (le panneau se ferme) et quand on referme le
+  // panneau a la main : un geste neuf est un envoi neuf.
+  //  Elle ne part QU'AUX DEUX PORTES QUI LA LISENT : passer une clef a une
+  // porte qui ne la connait pas la ferait voyager dans un argument muet.
+  const rufeRef = useRef({});
   const porte = useCallback(async (nom, args) => {
     setBusy(true);
     setRefus(null);
+    const avecClef = nom === "massnahmeHinzufuegen" || nom === "erklaerungAnfordern";
+    const ruf = avecClef
+      ? (rufeRef.current[nom] = rufeRef.current[nom]
+        || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)))
+      : null;
     try {
-      const r = await REGISTER[nom](args);
+      const r = await REGISTER[nom](ruf ? { ...args, clientRequestId: ruf } : args);
       if (r && r.refus) {
         setRefus({ ...r.refus, geste: nom });
         return null;
       }
+      if (ruf) delete rufeRef.current[nom];
       await qc.invalidateQueries({ queryKey: NK_QK });
       setPanel(null);
       return r;
@@ -183,7 +203,10 @@ export default function NkRegister({
     }
   }, [qc]);
 
-  const schliessenPanel = useCallback(() => { setPanel(null); setRefus(null); }, []);
+  const schliessenPanel = useCallback(() => {
+    rufeRef.current = {}; // panneau referme : le prochain geste est un envoi neuf
+    setPanel(null); setRefus(null);
+  }, []);
 
   return (
     <div className="nk" data-anker="nk.schirm">

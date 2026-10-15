@@ -88,7 +88,8 @@ const I18N = readFileSync(new URL("../../../i18n.auto.js", import.meta.url), "ut
 const VERW = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
 
 /** Le mot du bandeau — celui du n°410-suite, inchangé depuis le 02.09. */
-const MOT_SITZUNG = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe wartet im Banner auf dein OK.";
+// 14.10.2026, Wilfrid : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — une saisie refusée par une session morte repart SEULE dès qu'une session est là (sa version lue voyage avec elle : une collision reste retenue).
+const MOT_SITZUNG = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus.";
 /** La VRAIE session morte, telle que le serveur l'a rendue le 22.08 (n°339). */
 const ERR_ABGELAUFEN = {
   code: "42501", details: null,
@@ -143,7 +144,7 @@ describe("S41/KONF2-2 REGEL — une saisie garée AVANT n'est pas l'échec de ce
 
   it("④ les TROIS motifs qui retiennent ont chacun LEUR phrase, et aucune n'est neuve", () => {
     const dit = {
-      sitzung: "Die Sitzung war abgelaufen — die Eingabe wartet auf dein OK.",
+      sitzung: "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.",
       kollision: "Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK.",
       verweigert: "Der Server hat diese Eingabe abgelehnt — sie wird nie von allein gesendet.",
     };
@@ -252,9 +253,11 @@ describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistr
     /** Ce que la file retient SUR LES DEUX CLEFS de cet écran. (Le journal,
      *  `state:eventlog`, est garé lui aussi — il n'appartient pas à ce garde :
      *  c'est le n°429, « des CLEFS, jamais des écrans ».) */
+    // 14.10.2026 : une session morte ne RETIENT plus (pas d'OK) ; les clefs sont
+    // dans la file, avec leur cause, et repartent seules.
     const meine = () => S.ausstehendeSchreibungen()
-      .filter((x) => x.wartetAufBestaetigung && KEYS.includes(x.key)).map((x) => x.key).sort();
-    expect(meine(), "les deux clefs du geste sont garées").toEqual(["state:personalakte", "state:verwaltung"]);
+      .filter((x) => x.grund === "sitzung" && KEYS.includes(x.key)).map((x) => x.key).sort();
+    expect(meine(), "les deux clefs du geste sont dans la file").toEqual(["state:personalakte", "state:verwaltung"]);
 
     // La session revient. La personne corrige les Funktionen : ce geste-là
     // n'écrit QUE `state:verwaltung` — il ne balaie donc PAS la Personalakte,
@@ -266,11 +269,11 @@ describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistr
     await VW.verwaltungRepository.funktionenSetzen("P-KETTE-S41-MA", ["150 SA"]);
     expect(lager.has("state:verwaltung"), "les Funktionen sont AU SERVEUR").toBe(true);
 
-    expect(meine(), "la Personalakte attend toujours son OK dans le bandeau").toEqual(["state:personalakte"]);
+    expect(meine(), "la Personalakte est encore dans la file (elle partira au prochain rejeu)").toEqual(["state:personalakte"]);
     // L'ANCIENNE question aurait répondu OUI ici — ⛔ sur un geste réussi, et
     // `setFnEdit(false)` sauté. L'instantané la fait répondre non, à raison.
     expect(S.ausstehendeSchreibungen()
-      .some((x) => x.wartetAufBestaetigung && KEYS.includes(x.key)),
+      .some((x) => x.grund === "sitzung" && KEYS.includes(x.key)),
     "l'ancienne question, posée à l'ÉTAT de la file : OUI").toBe(true);
     expect(neuZurueckgehalten(S.ausstehendeSchreibungen(), KEYS, vorher),
       "la nouvelle : rien de ce geste-ci n'a été retenu").toBe(null);
@@ -283,7 +286,7 @@ describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistr
     expect(a.wort, "le mot qui nomme le bandeau où « Prüfen & senden » attend").toBe(MOT_SITZUNG);
     const f = S.ausstehendeSchreibungen();
     expect(f.every((x) => x.grund === "sitzung"), "les deux clefs sont garées").toBe(true);
-    expect(f.every((x) => x.wartetAufBestaetigung), "la promesse de la phrase est vraie").toBe(true);
+    expect(f.every((x) => !x.wartetAufBestaetigung), "la promesse de la phrase est vraie : elles repartent seules (14.10)").toBe(true);
   });
 
   it("⑨ un refus de DROITS ne renvoie plus se reconnecter", async () => {

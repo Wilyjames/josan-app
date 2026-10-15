@@ -224,7 +224,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole, 
                   {v.akteur ? " · " + v.akteur : ""}
                 </div>))}
               <div className="kf-lt-akt no-print">
-                <RevisionKnopf darf={darfRevidieren} toast={toast}
+                <RevisionKnopf darf={darfRevidieren} toast={toast} anker="kraftstoff-rueckzahlung-wieder-oeffnen" datenId={r.id}
                   label="Rückzahlung wieder öffnen"
                   titel={tt("Die Forderung wird wieder offen — der Mitarbeiter wird erneut benachrichtigt.")}
                   platzhalter="z. B. Überweisung ist nie eingegangen …"

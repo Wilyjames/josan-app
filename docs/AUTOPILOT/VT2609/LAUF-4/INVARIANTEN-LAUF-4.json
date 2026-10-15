@@ -1,6 +1,7 @@
 {
   "titel": "LAUF 4 · Die Invarianten des Abends",
-  "erzeugtAm": "2026-10-12", "nachgefuehrtAm": "2026-10-14",
+  "erzeugtAm": "2026-10-12",
+  "nachgefuehrtAm": "2026-10-14",
   "stand": "35af54be4 (train 60 — die Zeilen sind GEGEN DIESEN Baum geprueft)",
   "los": "M7",
   "regel": "Jeder Satz ist aus dem HEUTIGEN Code gezogen (Klausel 546: alte Tests sind Spuren, nie Erwartungen). Ein Satz ohne nachgewiesenen Leser ist kein Invariant und steht unter `verworfen`.",
@@ -287,7 +288,7 @@
         {
           "tor": "planungRepository.writeWeek",
           "datei": "src/data/repositories/planung.js",
-          "zeile": 787,
+          "zeile": 811,
           "schreibt": "plan:week:<tag> — die geplante Spanne (uhrzeit)",
           "anker": "async writeWeek"
         }
@@ -445,14 +446,14 @@
           "modul": "notation",
           "was": "Schuldfrage",
           "datei": "src/modules/notation/repository.js",
-          "zeile": 920,
+          "zeile": 933,
           "anker": "istGeschlossen(monat"
         },
         {
           "modul": "legacy",
           "was": "PlanEdit — der Plan selbst",
           "datei": "src/legacy/App.jsx",
-          "zeile": 7580,
+          "zeile": 7586,
           "anker": "istGeschlossen"
         }
       ],
@@ -558,7 +559,7 @@
         {
           "tor": "verwaltungRepository.mitarbeiterEntfernt",
           "datei": "src/modules/verwaltung/repository.js",
-          "zeile": 1009,
+          "zeile": 1021,
           "schreibt": "die Kaskade des Austritts (Dokumente und Nachweise archiviert, Freigaben entfallen, Antraege archiviert, Fuhrpark und Fahrgemeinschaft benachrichtigt)",
           "anker": "async mitarbeiterEntfernt"
         }
@@ -616,7 +617,7 @@
         {
           "tor": "planungRepository.writeWeek",
           "datei": "src/data/repositories/planung.js",
-          "zeile": 787,
+          "zeile": 811,
           "schreibt": "plan:week:<tag>.blocks[].pers[].perDay[] = { funktion, gemeldet, abgerechnet, auto, maId, abMaId, ... }",
           "anker": "async writeWeek"
         },
@@ -675,7 +676,7 @@
         {
           "tor": "fuhrparkRepository.mitarbeiterEntfernt",
           "datei": "src/modules/fuhrpark/repository.js",
-          "zeile": 886,
+          "zeile": 940,
           "schreibt": "state:fuhrpark — `fahrzeuge[].mitarbeiterId = null`, offene `zuordnungen` mit `bis`, `beendetVon`, `beendetAm`, `beendetGrund: \"Mitarbeiter entfernt\"`; Verlauf `fahrzeug_freigegeben` und `fahrzeug_zuordnungen_beendet`",
           "anker": "async mitarbeiterEntfernt"
         }
@@ -736,7 +737,7 @@
         {
           "tor": "verwaltungRepository.mitarbeiterEntfernt (die Kaskade)",
           "datei": "src/modules/verwaltung/repository.js",
-          "zeile": 1137,
+          "zeile": 1149,
           "schreibt": "ruft den Zweig der Unterkunft; ein Zweig, der faellt, wird in der Spur genannt und haelt die Kaskade nicht auf",
           "anker": "const { unterkunftRepository"
         }
@@ -1176,7 +1177,7 @@
         {
           "tor": "planungRepository.writeWeek / writeWeekZusammengefuehrt",
           "datei": "src/data/repositories/planung.js",
-          "zeile": 787,
+          "zeile": 811,
           "schreibt": "plan:week:<tag> — Kaesten, Tage, Zuweisungen",
           "anker": "async writeWeek"
         }
@@ -1227,7 +1228,7 @@
         {
           "tor": "planungRepository.writeWeek (Backend `dual`/`tables`)",
           "datei": "src/data/repositories/planung.js",
-          "zeile": 787,
+          "zeile": 811,
           "schreibt": "plan:week:<tag> UND plan_wochen/plan_bloecke/schichten/schicht_zeilen ueber `weekToRows` (Z. 157)",
           "anker": "async writeWeek"
         }
@@ -1244,7 +1245,7 @@
           "modul": "data",
           "was": "tabellenAbgleichen — die Regel der App fuer den Vergleich (`gleichwertig(ohneStand(.))`)",
           "datei": "src/data/repositories/planung.js",
-          "zeile": 486,
+          "zeile": 510,
           "anker": "tabellenAbgleichen"
         }
       ],

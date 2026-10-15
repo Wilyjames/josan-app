@@ -418,10 +418,34 @@ export const PLAN_TABELLEN_REFUS = Object.freeze({
   woche_ohne_montag: "Diese Woche hat keinen Montag und kann nicht in die Tabellen geschrieben werden.",
 });
 
-/** La semaine dépliée relue des tables, ou `null` si elle n'y est pas encore. */
+/** 14.10.2026 · URGENCE — LE MITARBEITER N'AVAIT PLUS AUCUNE SCHICHT.
+ *  Mesuré au staging sous l'identité d'un compte `mitarbeiter` (même code et
+ *  même interrupteur que la production, `read_from.planung = tables` depuis
+ *  le 10.10) : `plan_woche_lesen` refuse en 42501 (« Keine Berechtigung, den
+ *  Wochenplan zu lesen ») quiconque n'a ni plan.select ni plan.write — et
+ *  le Mitarbeiter n'a AUCUN droit dans role_permissions. `readWeek` levait,
+ *  l'appelant jetait la semaine (`.catch(() => null)`), et les 71 comptes
+ *  salariés voyaient « keine Schicht », à l'écran comme dans la Tank-Anfrage.
+ *  Or la copie KV de la semaine (`plan:week:<tag>`, écrite dans le même geste
+ *  que la table, `kvKopie`) LUI RESTE LISIBLE (`app_state_lesbar`, 9 semaines
+ *  mesurées). La règle était déjà écrite sous `tabellenAbgleichen` — « une
+ *  LECTURE ne lève jamais pour cela : sans droit… elle rend la semaine du
+ *  KV » — mais la lecture des tables, elle, ne la tenait pas. Désormais : un
+ *  refus de DROIT du serveur vaut « pas de semaine dans les tables », et
+ *  `readWeek` rend la copie KV. Toute autre erreur remonte comme avant. */
+export function istRechtRefus(error) {
+  if (!error) return false;
+  const code = String(error.code || "");
+  const text = String(error.message || error || "");
+  return code === "42501" || /Keine Berechtigung/i.test(text);
+}
+
+/** La semaine dépliée relue des tables, ou `null` si elle n'y est pas encore
+ *  — ou si le serveur refuse le droit de la lire (Mitarbeiter, Statistiker). */
 async function tabellenLesen(tag) {
   const supabase = await sb();
   const { data, error } = await supabase.rpc("plan_woche_lesen", { p_tag: tag });
+  if (istRechtRefus(error)) { _gelesen.delete(tag); return null; }
   wurf(error, "plan_woche_lesen");
   if (!data || !data.woche) { _gelesen.delete(tag); return null; }
   _gelesen.set(tag, data.gelesen || null);

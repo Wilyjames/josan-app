@@ -20,10 +20,11 @@ const I18N = readFileSync(new URL("../../i18n.auto.js", import.meta.url), "utf8"
 
 describe("n°404-suite — le bandeau nomme ce qui attend une confirmation", () => {
   it("① il compte à part ce qui attend un OK, et le dit", () => {
-    expect(LEISTE).toContain("setWartend(ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung).length)");
+    expect(LEISTE).toContain("const w = ausstehendeSchreibungen().filter((x) => x.wartetAufBestaetigung); setWartend(w.length);");
     expect(LEISTE, "et il compte toujours des CLÉS, comme n°429 l exige").toContain("ausstehendeSchreibungen().length");
     expect(LEISTE).toContain('tt("warten auf dein OK")');
-    expect(LEISTE).toContain('tt("(die Sitzung war abgelaufen, als du sie eingegeben hast)")');
+    // 14.10.2026 : la session morte ne retient plus ; le bandeau dit la cause RÉELLE (collision, refus) avec la phrase de la maison.
+    expect(LEISTE).toContain("gruende.map((g) => haltGrundSatz(g)).join(\" \")");
   });
 
   it("② le geste existe : confirmer PUIS envoyer, jamais l'inverse", () => {
@@ -87,7 +88,7 @@ describe("n°410-suite — le formulaire ne dit plus « gespeichert » quand rie
 
   it("④ les cinq langues portent les mots neufs", () => {
     for (const k of ["wartet auf dein OK", "warten auf dein OK", "Prüfen & senden",
-      "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe wartet im Banner auf dein OK."]) {
+      "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus."]) {
       expect(I18N.split(JSON.stringify(k) + ": ").length - 1, k).toBe(5);
     }
   });

@@ -58,7 +58,8 @@ function stubLocalStorage() {
   return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k), _m: m };
 }
 
-describe("n°404 — UNIT/KETTE : ce qu'une session morte a refusé ne repart pas seul", () => {
+// 14.10.2026, Wilfrid : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — une saisie refusée par une session morte repart SEULE dès qu'une session est là (sa version lue voyage avec elle : une collision reste retenue).
+describe("n°404 — UNIT/KETTE : ce qu'une session morte a refusé repart seul dès qu'une session est là (14.10.2026)", () => {
   let welt, ls, S;
   beforeEach(async () => {
     welt = stubWelt(); ls = stubLocalStorage();
@@ -80,14 +81,14 @@ describe("n°404 — UNIT/KETTE : ce qu'une session morte a refusé ne repart pa
 
     const file = Object.fromEntries(S.ausstehendeSchreibungen().map((x) => [x.key, x]));
     expect(file["state:lohnsaetze"].grund, "refusée par une session morte").toBe("sitzung");
-    expect(file["state:lohnsaetze"].wartetAufBestaetigung).toBe(true);
+    expect(file["state:lohnsaetze"].wartetAufBestaetigung, "14.10 : elle n'attend plus d'OK").toBe(false);
     expect(file["state:tankbeleg"].grund, "retenue par un tunnel").toBe("netz");
     expect(file["state:tankbeleg"].wartetAufBestaetigung).toBe(false);
     // RIEN N'EST PERDU : les deux saisies sont là, c'est la promesse du P8.
     expect(Object.keys(file)).toHaveLength(2);
   });
 
-  it("② au rejeu, le tunnel repart seul — la session morte est RETENUE, visible, jamais envoyée", async () => {
+  it("② au rejeu, le tunnel ET la saisie de la session morte repartent seuls (14.10.2026)", async () => {
     welt.wirf(ERR_ABGELAUFEN);
     await S.sSet("state:lohnsaetze", { std: 18 });
     welt.wirf(TUNNEL());
@@ -96,27 +97,27 @@ describe("n°404 — UNIT/KETTE : ce qu'une session morte a refusé ne repart pa
 
     const r = await S.ausstandSenden();
 
-    expect(r.gesendet, "le tunnel, lui, repart").toBe(1);
-    expect(r.zurueckgehalten, "la saisie refusée est retenue").toBe(1);
-    expect(r.offen, "et elle n'est pas perdue").toBe(1);
+    expect(r.gesendet, "les deux repartent").toBe(2);
+    expect(r.zurueckgehalten, "rien n'est retenu").toBe(0);
+    expect(r.offen, "rien n'est perdu, rien n'attend").toBe(0);
     expect(welt.lager.has("state:tankbeleg")).toBe(true);
-    expect(welt.lager.has("state:lohnsaetze"), "c'est exactement le défaut mesuré : std 17 → 18 sans personne").toBe(false);
-    expect(S.ausstehendeSchreibungen().map((x) => x.key)).toEqual(["state:lohnsaetze"]);
+    expect(welt.lager.has("state:lohnsaetze"), "14.10 : la saisie est au serveur sans geste").toBe(true);
+    expect(S.ausstehendeSchreibungen().map((x) => x.key)).toEqual([]);
   });
 
-  it("③ le rejeu automatique du montage (`ausstandBeimStart`) ne l'envoie pas non plus", async () => {
+  it("③ le rejeu automatique du montage (`ausstandBeimStart`) l'envoie aussi (14.10.2026)", async () => {
     welt.wirf(ERR_ABGELAUFEN);
     await S.sSet("state:lohnsaetze", { std: 18 });
     welt.heile();
 
     const r = await S.ausstandBeimStart();
 
-    expect(r.gesendet).toBe(0);
-    expect(r.offen).toBe(1);
-    expect(welt.lager.has("state:lohnsaetze")).toBe(false);
+    expect(r.gesendet).toBe(1);
+    expect(r.offen).toBe(0);
+    expect(welt.lager.has("state:lohnsaetze")).toBe(true);
   });
 
-  it("④ la reconfirmation est un GESTE explicite, et lui seul libère la saisie", async () => {
+  it("④ la reconfirmation ne concerne plus la session morte : rien à confirmer, tout part", async () => {
     welt.wirf(ERR_ABGELAUFEN);
     await S.sSet("state:lohnsaetze", { std: 18 });
     welt.wirf(TUNNEL());
@@ -125,10 +126,10 @@ describe("n°404 — UNIT/KETTE : ce qu'une session morte a refusé ne repart pa
 
     expect(S.ausstandBestaetigen("state:inconnue"), "rien à confirmer").toBe(false);
     expect(S.ausstandBestaetigen("state:tankbeleg"), "un tunnel n'a rien à confirmer").toBe(false);
-    expect(S.ausstandBestaetigen("state:lohnsaetze"), "la saisie refusée, si").toBe(true);
+    expect(S.ausstandBestaetigen("state:lohnsaetze"), "14.10 : une session morte n'a rien à confirmer non plus").toBe(false);
 
     const r = await S.ausstandSenden();
-    expect(r.gesendet, "les deux partent : le tunnel, et la saisie CONFIRMÉE").toBe(2);
+    expect(r.gesendet, "les deux partent, sans geste").toBe(2);
     expect(r.zurueckgehalten).toBe(0);
     expect(r.offen).toBe(0);
     expect(JSON.parse(welt.lager.get("state:lohnsaetze"))).toEqual({ std: 18 });
@@ -160,7 +161,8 @@ describe("n°404 — UNIT/KETTE : ce qu'une session morte a refusé ne repart pa
     // la file, et le rejeu la lit — elle se dit avec `HALTEGRUENDE`.
     expect(src, "sSet transmet la cause à la file").toContain('ausstandMerken(key,json,tot?"sitzung":verweigert?"verweigert":"netz")');
     expect(src, "le rejeu retient ce qu'une session morte a refusé").toContain('HALTEGRUENDE.has(o[key].grund)){zurueckgehalten++;continue;}');
-    expect(src, "…et « sitzung » est bien l'un de ces motifs retenus").toContain('const HALTEGRUENDE=new Set(["sitzung"');
+    expect(src, "…et « sitzung » n'est PLUS l'un de ces motifs retenus (14.10.2026)").toContain('const HALTEGRUENDE=new Set(["kollision","verweigert"])');
+    expect(src, "mais la cause reste écrite dans la file").toContain('const BEKANNTE_GRUENDE=new Set(["sitzung","kollision","verweigert"])');
     expect(src, "la reconfirmation est exportée").toContain("export function ausstandBestaetigen(key)");
   });
 });

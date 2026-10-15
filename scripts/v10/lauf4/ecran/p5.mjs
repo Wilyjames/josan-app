@@ -71,7 +71,7 @@ export function p5TuerenLesen(datei = P5_DATEI) {
  * LES ÉCRANS QUI SONT SUR CHAQUE ÉCRAN, et que le registre des P5 ne nomme
  * pas. Mesuré le 12.10 : 162 lecteurs nomment l'écran « cloche » et visent
  * l'ancre `schale-glocke`. La cloche est rendue DANS LA COQUE de l'app
- * (`NotificationBell`, src/legacy/App.jsx:5536 ; son enveloppe porte
+ * (`NotificationBell`, src/legacy/App.jsx:5542 ; son enveloppe porte
  * `data-anker="schale-glocke"`, NotificationBell.jsx:227, et son bouton
  * `schale-glocke-knopf`, :238) : elle est donc partout, et « cloche » veut
  * dire « aucune arrivée, le panneau s'ouvre par son bouton ». Chaque ligne de
@@ -80,7 +80,7 @@ export function p5TuerenLesen(datei = P5_DATEI) {
 export const UEBERALL = Object.freeze({
   cloche: Object.freeze({
     voletAnker: ["schale-glocke-knopf"],
-    weg: "la coque de l'app : la cloche est sur chaque écran (NotificationBell, src/legacy/App.jsx:5536)",
+    weg: "la coque de l'app : la cloche est sur chaque écran (NotificationBell, src/legacy/App.jsx:5542)",
   }),
 });
 
@@ -111,6 +111,48 @@ export function p5Tuer(id, { inventar = null, tueren = null } = {}) {
   if (t.sicht === "ma") return { schirm: "ma/heute", ...gemein };   // l'app du Mitarbeiter arrive sur « heute »
   if (MA_ADRESS_TABS.includes(tab)) return { schirm: `ma/${tab}`, ...gemein };
   return { fehlt: `la porte de « ${id} » nomme « ${t.sicht} », qui n'est ni une vue ni un onglet : le lecteur doit nommer sa vue hôte (« <vue> › ${id} »)` };
+}
+
+/**
+ * LA PORTE QUE LE LECTEUR NOMME LUI-MÊME (« lohnauto › buero-kalender »,
+ * « ln › zeiterfassung »). L'en-tête de ce module la dit prioritaire sur la
+ * table depuis le premier jour ; elle ne pouvait pas échouer, et pourtant le
+ * plan de lecture ne la lisait pas (rouge du §2, corrigé le 14.10).
+ *
+ * La vue nommée EST l'arrivée : aucune faute n'est possible ici. La table ne
+ * sert plus qu'à donner LES BONNES ancres de volet :
+ *   · une porte dont `sicht` est cette vue → ses ancres (c'est ce qui fait
+ *     que « ln › zeiterfassung » ouvre « Präsenz » et non le volet de
+ *     `durchfuehrung`, alors que l'écran a cinq portes) ;
+ *   · un onglet du Mitarbeiter précise la porte « ma » de la table ;
+ *   · une porte « * » (partout) sert pour toute vue ;
+ *   · aucune porte utilisable (mesuré : `buero-kalender` seul) → la vue tient
+ *     seule, et `tuerQuelle` le dit au lieu de le taire.
+ */
+export function p5TuerFuerVue(id, vue, { tueren = null } = {}) {
+  const alle = (tueren || p5TuerenLesen()).get(id) || [];
+  const v = String(vue || "");
+  const genau = alle.find((t) => t.sicht === v);
+  const maTab = /^ma\//.test(v) ? alle.find((t) => t.sicht === "ma" || /^ma[-:/]/.test(String(t.sicht))) : null;
+  const stern = alle.find((t) => t.sicht === "*");
+  // UNE SEULE PORTE, dont la `sicht` n'est pas une vue (mesuré : seul
+  // `buero-kalender`, dont la porte nomme l'onglet « kalender ») : ses ancres
+  // sont bien celles du volet à ouvrir, et c'est l'ARRIVÉE qui manquait — le
+  // lecteur vient de la donner. Plusieurs portes et aucune qui s'accorde :
+  // aucune ancre n'est prise au hasard (mesuré le 14.10 : zéro cas).
+  const einzige = !genau && !maTab && !stern && alle.length === 1 ? alle[0] : null;
+  const t = genau || maTab || stern || einzige;
+  const wie = genau ? `accordée à la table (sicht « ${t.sicht} »)`
+    : maTab ? `l'onglet précise la porte « ${t.sicht} » de la table`
+      : stern ? "la table dit « partout »"
+        : einzige ? `la seule porte de la table nomme « ${einzige.sicht} », qui n'est pas une vue : le lecteur donne l'arrivée, la table donne les ancres du volet`
+          : alle.length ? `la table n'a pour cet écran aucune porte vers cette vue (${alle.map((x) => `« ${x.sicht} »`).join(", ")}) : aucune ancre de volet n'est prise au hasard`
+            : "la table ne connaît aucune porte pour cet écran";
+  return {
+    schirm: v, volet: t ? (t.weg || null) : null, voletAnker: t ? [...t.anker] : [],
+    weg: t ? t.weg : null, tuerenZahl: alle.length,
+    tuerQuelle: `vue hôte nommée par le lecteur : ${wie}`,
+  };
 }
 
 /** Cet id est-il un écran P5 (et pas une vue qui porte le même nom) ? */

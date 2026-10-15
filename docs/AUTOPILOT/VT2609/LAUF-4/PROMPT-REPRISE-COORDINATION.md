@@ -1,5 +1,10 @@
 # REPRISE DE LA COORDINATION LAUF 4 — version du 14.10, après le train 56
 
+> **14.10 au soir, train 73 (`b49e2f53e`) : la suite se lance depuis un autre compte,
+> dans le cloud, par `LANCEMENT-CLOUD-LAUF-4.md`** (le stand à jour, les agents, les
+> vagues, l'économie de tokens, « tous les rouges se corrigent »). Ce document-ci
+> reste la loi du train et de la doctrine ; son stand ci-dessous date du train 56.
+
 Tu es la nouvelle fenêtre de coordination du LAUF 4 (Vollunternehmenstest
 26.11–16.12.2026, Wilyjames/josan-app, branche `v2-socle`). La coordination
 peut être tenue depuis N'IMPORTE QUEL compte Claude Code : tout l'état est
@@ -128,12 +133,62 @@ Arbre d'intégration : `C:\Users\wilfr\AppData\Local\Temp\josan-int` (réutilise
    `node scripts/v10/lauf4/refus-motif-leer.mjs` (un refus à motif vide =
    défaut — il lit la SORTIE, le banc producteur de M7 tient le générateur).
 5. vitest sur ecran-schirmnamen, kontrollen, liens, ecran-befehle — VERDICT
-   AU CODE DE SORTIE NU (`> log 2>&1; $?`), jamais à travers un grep.
+   AU CODE DE SORTIE NU (`> log 2>&1; $?`), jamais à travers un grep, et
+   TOUJOURS avec `--no-file-parallelism` (train 86 : 4 faux rouges en
+   parallèle, les fichiers se disputent les artefacts que la chaîne réécrit).
 6. Commit, push `HEAD:v2-socle`. Les COMPTEURS des bancs partagés se
    recalibrent À LA POSE, au recompte indépendant, jamais en branche de lot ;
-   après toute fonte touchant src/, recale les citations avec
-   `node scripts/v10/lauf4/recale-un-passage.mjs <racine> <fichier-rel>
-   <base-git>` — UN SEUL passage par (fichier, base), jamais deux.
+   après toute fonte touchant src/, LE RECALAGE NE SE JOUE PAS EN AVEUGLE
+   (correction A2 du 15.10, mesurée sur D1 : un recalage de tous les
+   fichiers bougés a réparé un essai et en a cassé deux — le recaleur ne
+   déplace que la MOITIÉ des pointeurs, le herkunft/torOrt du générateur
+   vient de src/diagnose/gate-sweep.json et doit bouger AVEC les citations
+   de kontrollen.mjs, et aucun instrument ne les bouge ensemble) :
+   joue la chaîne, lis les pointeurs que le BANC nomme encore périmés,
+   recale CEUX-LÀ (`recale-un-passage.mjs <racine> <fichier-rel> <base-git>`,
+   UN SEUL passage par (fichier, base) ; `recale-invarianten.mjs` pour les
+   invariants), puis REMESURE — un recalage qui répare un essai et en casse
+   deux a déplacé le problème. Et la leçon d'A2 au couple : UN DIAGNOSTIC
+   EXACT N'EST PAS UNE PRESCRIPTION — on nomme la cause, pas le geste.
+   ⚠ AVANT tout train : les scripts train<N>.sh ouvrent par `git checkout
+   -- .` — toute édition de doc NON COMMISE est avalée. Commettre d'abord,
+   toujours (payé trois fois le 15.10).
+6 ter. LA CIBLE EST ZERO FAIL (Wilfrid, 15.10 : « on doit avoir 0 fails
+   partout », avec « toutes mes signatures »). CE QUE CA CHANGE : un FAIL ne
+   peut plus rester CONNU. Chacun finit dans UN de trois etats, et aucun
+   autre :
+   · CORRIGE, avec son diff et son banc ;
+   · FAUSSE ACCUSATION, avec sa forme et sa preuve — ET ALORS L INSTRUMENT
+     QUI L ACCUSE SE CORRIGE, sinon le FAIL revient au rejeu suivant ;
+   · EXCLUSION SIGNEE, avec son motif, dans la liste et couverte par
+     l empreinte.
+   La deuxieme est celle qui change tout : corriger l instrument qui accuse
+   a tort n est PAS du polissage, c est la seule voie vers zero — un FAIL
+   ne de l instrument ne peut etre corrige dans l app par personne.
+   ⚠ ET CE QUE « TOUTES MES SIGNATURES » NE COUVRE PAS, parce qu une
+   autorisation generale ne peut pas remplacer la chose meme : UNE
+   SIGNATURE EN BLANC N EST PAS UNE SIGNATURE DE LA LISTE. Toute la raison
+   d etre de `empreinteSignee` (garde de K1) est qu une signature couvre la
+   liste qu elle a LUE. L ordre tient : K1 posee, course
+   `--porte-b --exclusions` sur la tete posee, UNE signature sur l empreinte
+   imprimee par CETTE course. De meme la PRODUCTION reste au guichet sur
+   l ordre expres et nomme de Wilfrid, et UN REFUS DE CLASSIFIEUR SE REMONTE
+   ET NE SE CONTOURNE JAMAIS.
+6 bis. LE MESSAGE DU TRAIN PORTE DEUX LIGNES QUE K2 ATTEND, et sans elles le
+   ticker coute une heure douze par passe au lieu de quelques minutes :
+   · LA TETE DE DEPART de la vague fondue (un avant/apres n a de sens qu entre
+     deux tetes nommees) ;
+   · LA LISTE DES GESTES OU DES PORTES que la vague emporte — avec elle K2
+     DEDUIT les jours a rejouer ; sans elle elle rejoue les 28 ;
+   · LE CHIFFRE DE FAIL APRES, avec la tete sur laquelle il est mesure
+     (regime de compte rendu pose avec Wilfrid le 15.10). Le ticker reste
+     la file de M4, seul instrument, jamais un chiffre nu.
+7. AU JALON (avant tout signal de quittance), en plus de la suite complète :
+   `npm run test:m4-avis-les-six` (15.10, décision coordination : le contrôle
+   lourd des avis — 577 s — vit hors de l'include par défaut pour que la
+   suite reste jouable par les lots ; sorti de l'include, il échapperait à la
+   suite complète, donc la liste d'avant-quittance le nomme EXPLICITEMENT.
+   Un contrôle qu'on abandonne est un contrôle qui n'existe pas).
 
 ## LES LOIS QUI GOUVERNENT (la doctrine complète : P5-ARRIERE-PLAN-DE-LECTURE.md)
 Le thermomètre est le JOUBAR, publié en TRIPLET (nombre + tête + instrument) ;

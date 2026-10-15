@@ -206,6 +206,59 @@ describe("V10 · G8 ② la tolérance ne se croit pas sur parole", () => {
 });
 
 describe("V10 · G8 ③ les briques, une par une", () => {
+  it("une LECTURE déclarée `nurLesen` est lue MÊME si un commentaire la sépare de l'accolade", () => {
+    // 15.10.2026 (K12, sur une mesure de K1) — LE TÉMOIN QUI MANQUAIT.
+    // La forme (a) exigeait `{` IMMÉDIATEMENT suivi de `nurLesen`
+    // (`\{\s*nurLesen`), et `\s*` ne franchit pas un commentaire. Le témoin
+    // de ce banc écrivait la déclaration SUR UNE LIGNE, donc le défaut ne
+    // pouvait pas s'y voir. La vraie source, elle, commente ses décisions :
+    // `src/modules/chat/repository.js:1132` pose NEUF lignes de commentaire
+    // entre l'accolade et son `nurLesen`, et les quatre lectures déclarées
+    // étaient perdues — `chatRepository.abteilungPosteingang` était comptée
+    // porte d'ÉCRITURE. Elle ne portait PAS pour autant un faux rouge, et je
+    // l'avais d'abord écrit de travers : son FAIL au banc (LIVE RIGHT
+    // REMOVED) est une mesure NOMMÉE par la preuve, que la loi garde même sur
+    // une lecture. Le défaut était LATENT — portes d'écriture 513 → 512,
+    // lectures 159 → 160, zéro cellule de colonne changée.
+    //
+    // La forme (a bis) de ce même fichier (`reWache`) ne tombait pas dans ce
+    // trou : elle capture une QUEUE puis cherche `nurLesen` dedans. La
+    // correction est donc l'idiome que ce fichier possédait déjà, appliqué à
+    // sa forme sœur — pas une technique neuve, et surtout pas une seconde
+    // vérité sur la même source.
+    const quelle = [
+      'export const kommentiertesRepository = seriellesRepository("state:k", _kRoh, {',
+      "  // Une décision se commente, et le commentaire ne doit pas effacer la",
+      "  // décision : les deux lectures ci-dessous sont déclarées, donc elles",
+      "  // font autorité.",
+      '  nurLesen: ["liste", "bilanz"],',
+      "});",
+      "const _kRoh = {",
+      "  async liste() { return sGet(K); },",
+      "  async bilanz() { return sGet(K); },",
+      "  async schreiben(x) { await sSet(K, x); },",
+      "};",
+    ].join("\n");
+    const rs = repositoriesVon(quelle, "src/modules/k/repository.js");
+    const r = rs.find((x) => x.exportName === "kommentiertesRepository");
+    expect(r, "la déclaration n'est plus vue du tout").toBeTruthy();
+    expect([...r.nurLesen].sort(), "le commentaire a effacé le `nurLesen` déclaré").toEqual(["bilanz", "liste"]);
+
+    // ET SUR LA VRAIE SOURCE, parce que mon premier témoin a été VERT pendant
+    // que le cas réel restait cassé : il était COURT. La première correction
+    // prenait une fenêtre de 600 caractères, et l'appel réel en fait 1 107
+    // avec son `nurLesen` au caractère 649 — le témoin synthétique passait,
+    // la seule porte qui portait le défaut restait fausse. Un témoin qui ne
+    // ressemble pas au cas réel ne prouve rien : celui-ci EST le cas réel.
+    const echt = repositoriesVon(
+      readFileSync(join(RACINE, "src", "modules", "chat", "repository.js"), "utf8"),
+      "src/modules/chat/repository.js",
+    ).find((x) => x.exportName === "chatRepository");
+    expect(echt, "`chatRepository` n'est plus vu du tout").toBeTruthy();
+    expect([...echt.nurLesen].sort(), "les quatre lectures déclarées à chat/repository.js:1132 sont perdues")
+      .toEqual(["abteilungPosteingang", "bilanz", "meineAbteilungsFaeden", "nachrichten"]);
+  });
+
   it("`nurLesen` fait autorité ; un nom de lecture qui écrit reste une écriture", () => {
     const nl = new Set(["liste"]);
     expect(schreibt({ name: "liste", koerper: "" }, nl)).toBe(false);

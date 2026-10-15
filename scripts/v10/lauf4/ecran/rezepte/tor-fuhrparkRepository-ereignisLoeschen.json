@@ -1,0 +1,25 @@
+{
+  "familie": "tor-fuhrparkRepository-ereignisLoeschen",
+  "schirm": "fzereignis",
+  "braucht": [
+    "id",
+    "grund"
+  ],
+  "toren": [
+    "fuhrparkRepository.ereignisLoeschen"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-fuhrpark-key=\"${eingabe.id}\"] [data-anker=\"fuhrpark.fuhrpark.ereignis-loeschen\"]",
+      "nav": true
+    },
+    {
+      "fuelle": ".frage-box .frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Écran fzereignis (Fahrzeug › Ereignisse), src/modules/fuhrpark/components/FuhrparkBereich.jsx sur le socle 4f70dd84c : la carte de l'Ereignis est `:1691` <div key={e.id} className={\"kf-item \" + info.farbe} data-fuhrpark-key={e.id}>, et le 🗑 est à l'intérieur, `:1701`, ancre FIXE `fuhrpark.fuhrpark.ereignis-loeschen`. La carte porte aussi un ✎ sans ancre (`:1700`) et parfois un 📎 (`:1699`) : c'est l'ancre qui sépare, pas le pictogramme. La boîte : loeschen(e) (`:1560-1578`) appelle frage({titel:\"Ereignis wirklich entfernen?\", …, eingabe:{label:\"Grund (Pflicht)\", pflicht:true}}) puis `fp.ereignisLoeschen({id: e.id, grund: String(antwortEr.text||\"\").trim()})` — les DEUX clefs du geste, et rien d'autre. `id` et `grund` réels dans chacun des 6 gestes en faute. Le relevé de mon registre nommait la prise `:1139` : c'est la table des PROTOKOLLE, pas celle-ci — l'instrument montrait le bon module et le mauvais endroit, et c'est le fichier ouvert qui a tranché. ———— SOURCE NOMMÉE LE 15.10.2026 (attente « 13 gabarits SANS-SOURCE » routée par la coordination ; relue à la source, pas recopiée) : src/modules/fuhrpark/components/FuhrparkBereich.jsx — la LIGNE porte la clef, <div key={e.id} className=\"kf-item …\" data-fuhrpark-key={e.id}> (:1691) ; l'ANCRE est fixe dans la ligne, <button className=\"linkbtn no-print\" data-anker=\"fuhrpark.fuhrpark.ereignis-loeschen\" onClick={() => loeschen(e)}>🗑</button> (:1701) — les deux moitiés de l'idiome, et c'est pourquoi le pas se scope par la clef. La boîte de question : src/components/Bestaetigen.jsx, input.inp.frage-voll (:115) ou textarea.inp.frage-voll si la question est multiligne (:111)."
+}

@@ -233,7 +233,14 @@
    ],
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-09|gf|veraltet|auditMappeRepository.anlegen#kontrolle",
@@ -601,7 +608,14 @@
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-09|gf|veraltet|auditMappeRepository.befundSetzen#kontrolle",
@@ -939,7 +953,14 @@
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-09|gf|veraltet|auditMappeRepository.gleisSetzen#kontrolle",
@@ -961,7 +982,15 @@
      "erwartet": "V10",
      "vorhanden": "V10"
     },
-    "posten": [],
+    "posten": [
+     {
+      "id": "p1",
+      "name": "Jonas Weber",
+      "funktion": "SAS",
+      "fortbildung": "2026-03-01",
+      "nachweisArt": "ELBA"
+     }
+    ],
     "_zweitesOnglet": {
      "gelesenVor": "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
     }
@@ -1321,7 +1350,14 @@
    ],
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-09|gf|veraltet|auditMappeRepository.umfangSetzen#kontrolle",
@@ -1348,7 +1384,10 @@
      }
     ],
     "auswahl": {
-     "zeitraum": null,
+     "zeitraum": {
+      "von": "2026-11-26",
+      "bis": "2026-12-09"
+     },
      "kunde": "",
      "stichprobe": 0,
      "graine": ""
@@ -1444,7 +1483,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18205 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -1561,7 +1600,12 @@
    ],
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "audit_mappe"
+    }
+   }
   },
   {
    "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.befundSetzen#kontrolle",
@@ -1633,7 +1677,12 @@
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "audit_mappe"
+    }
+   }
   },
   {
    "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.gleisSetzen#kontrolle",
@@ -1715,7 +1764,12 @@
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "audit_mappe"
+    }
+   }
   },
   {
    "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.umfangSetzen#kontrolle",
@@ -1818,7 +1872,12 @@
    ],
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "audit_mappe"
+    }
+   }
   },
   {
    "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.wiederherstellen#kontrolle",
@@ -1886,7 +1945,12 @@
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "audit_mappe"
+    }
+   }
   },
   {
    "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.zurueckziehen#kontrolle",
@@ -1955,7 +2019,12 @@
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "audit_mappe"
+    }
+   }
   },
   {
    "id": "2026-12-09|master|rechte-rueckgabe|audit_mappe|qm#kontrolle",
@@ -1966,7 +2035,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18205 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -2664,7 +2733,12 @@
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle",
     "2026-12-09|qm|ohne-grund|auditMappeRepository.zurueckziehen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "auditMappeRepository.anlegen"
+    }
+   }
   },
   {
    "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.zurueckziehen#kontrolle",
@@ -2733,7 +2807,14 @@
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.zurueckziehen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-09|gf|veraltet|auditMappeRepository.zurueckziehen#kontrolle",
@@ -2983,6 +3064,11 @@
      "auditmappe.wiederherstellen"
     ],
     "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:319 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.wiederherstellen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen »"
+   },
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "auditMappeRepository.zurueckziehen"
+    }
    }
   },
   {
@@ -3051,7 +3137,14 @@
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.wiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-09|gf|veraltet|auditMappeRepository.wiederherstellen#kontrolle",
@@ -3212,7 +3305,20 @@
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "auditMappeRepository.befundSetzen",
+     "eingabe": {
+      "id": "AM-20261209-0001",
+      "basis": 3,
+      "aNummer": "A9001001",
+      "glied": "psa",
+      "stand": "nicht_gemessen",
+      "hinweis": ""
+     }
+    }
+   }
   },
   {
    "id": "2026-12-09|qm|ohne-r2|auditMappeRepository.gleisSetzen#kontrolle",
@@ -3281,7 +3387,22 @@
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "auditMappeRepository.gleisSetzen",
+     "eingabe": {
+      "id": "AM-20261209-0001",
+      "basis": 4,
+      "aNummer": "A9001001",
+      "sicherungsplan": {
+       "erwartet": "",
+       "vorhanden": ""
+      },
+      "posten": []
+     }
+    }
+   }
   },
   {
    "id": "2026-12-09|qm|ohne-r2|auditMappeRepository.umfangSetzen#kontrolle",
@@ -3376,7 +3497,45 @@
    ],
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "auditMappeRepository.umfangSetzen",
+     "eingabe": {
+      "id": "AM-20261209-0001",
+      "basis": 2,
+      "baustellen": [
+       {
+        "aNummer": "A9001001",
+        "name": "VT2609-B01 Frankfurt",
+        "kunde": "DB InfraGO · RB Mitte",
+        "von": "2026-11-26",
+        "bis": "2026-12-09"
+       },
+       {
+        "aNummer": "A9001002",
+        "name": "VT2609-B02 Mannheim",
+        "kunde": "DB InfraGO · RB Südwest",
+        "von": "2026-11-26",
+        "bis": "2026-12-09"
+       },
+       {
+        "aNummer": "A9001003",
+        "name": "VT2609-B03 Karlsruhe",
+        "kunde": "AVG Karlsruhe",
+        "von": "2026-11-26",
+        "bis": "2026-12-09"
+       }
+      ],
+      "auswahl": {
+       "zeitraum": null,
+       "kunde": "",
+       "stichprobe": 0,
+       "graine": ""
+      }
+     }
+    }
+   }
   }
  ]
 }

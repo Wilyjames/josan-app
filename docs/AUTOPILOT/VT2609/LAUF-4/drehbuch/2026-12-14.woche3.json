@@ -2019,7 +2019,7 @@
    "herkunft": "K7 woche3",
    "modul": "planung",
    "tor": "planungRepository.writeWeek",
-   "torOrt": "src/data/repositories/planung.js:787",
+   "torOrt": "src/data/repositories/planung.js:122",
    "eingabe": {
     "woche": "04.01-10.01.27",
     "baustelle": "VT2609-B08 Ludwigshafen",
@@ -2588,7 +2588,7 @@
    "herkunft": "K7 woche3",
    "modul": "stammdaten",
    "tor": "stammdaten.mitarbeiterEntfernen",
-   "torOrt": "src/legacy/App.jsx:2416",
+   "torOrt": "src/legacy/App.jsx:2451",
    "eingabe": {
     "maId": "u310-b",
     "name": "U310 Person B",
@@ -2820,7 +2820,7 @@
    "herkunft": "K7 woche3",
    "modul": "stammdaten",
    "tor": "lohnsaetze.stammdatenSchreiben",
-   "torOrt": "src/lib/lohnsaetze.js:460",
+   "torOrt": "src/lib/lohnsaetze.js:521",
    "eingabe": {
     "ziel": "U310 Person A (u310-a)",
     "weg_1": "lien profond vers la vue stamm",

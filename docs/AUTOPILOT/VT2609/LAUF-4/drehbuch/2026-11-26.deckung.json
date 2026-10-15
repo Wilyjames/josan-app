@@ -245,7 +245,7 @@
     {
      "profil": "kraftstoff",
      "schirm": "abweichungen",
-     "anker": "abweichungen"
+     "anker": "abweichungen.tor"
     }
    ],
    "deckt": [
@@ -527,7 +527,7 @@
     {
      "profil": "fahrgemeinschaft",
      "schirm": "assistent",
-     "anker": "assistent"
+     "anker": "assistent.tor"
     }
    ],
    "deckt": [
@@ -686,7 +686,7 @@
     {
      "profil": "statistiker",
      "schirm": "abweichungen",
-     "anker": "abweichungen"
+     "anker": "abweichungen.tor"
     }
    ],
    "deckt": [
@@ -1282,7 +1282,7 @@
     {
      "profil": "lnb",
      "schirm": "abweichungen",
-     "anker": "abweichungen"
+     "anker": "abweichungen.tor"
     }
    ],
    "deckt": [

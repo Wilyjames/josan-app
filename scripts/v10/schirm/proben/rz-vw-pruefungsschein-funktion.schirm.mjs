@@ -272,7 +272,7 @@ export const KATALOG = [
   { code: "225", kuerzel: "ARB W", name: "Arbeiter Weiche" },
   { code: "250", kuerzel: "BAE", name: "Bahnerder" },
   { code: "275", kuerzel: "MO LF", name: "Monteur / Lokführer" },
-  { code: "300", kuerzel: "SAS", name: "Sakra Selbstsicherung" },
+  { code: "300", kuerzel: "SAS", name: "Schaltantragsteller" },   // 14.10.2026, Wilfrid : SAS = Schaltantragsteller
   { code: "325", kuerzel: "BÜP", name: "Bahnübergangsposten" },
   { code: "350", kuerzel: "HBÜP", name: "Hilfs-Bahnübergangsposten" },
   { code: "375", kuerzel: "HIB", name: "Hilfsbediener" },

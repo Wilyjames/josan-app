@@ -275,14 +275,15 @@ describe("Ce que la chaîne refuse de faire toute seule", () => {
   });
 
   it("un code sans correspondance bloque l'ENVOI par la porte de C1", () => {
-    const einsaetze = dreiTageZwanzig().map((x) => ({ ...x, funktion: "300 SAS" }));
+    // 14.10.2026, Wilfrid : SAS = Schaltantragsteller, « O » est sûr sur le FWD ; 275 MO LF reste sans lettre.
+    const einsaetze = dreiTageZwanzig().map((x) => ({ ...x, funktion: "275 MO LF" }));
     const v = lnwVorbereiten({ kunde: FWD, einsaetze, ist: istAlle(einsaetze), kopf: KOPF }).vorbereitungen[0];
     const dok = neuesDokument({ id: "dok-p-block", jetzt: "2026-09-30T06:00:00.000Z", ...v.entwurf });
     expect(v.blockiert).toBe(true);
     expect(offenePflicht(dok).length).toBeGreaterThan(0);
     const r = zustandSetzen(dok, Z_GESENDET, { jetzt: "2026-09-30T07:00:00.000Z" });
     expect(r.refus.code).toBe("pflichtfelder_offen");
-    expect(r.refus.felder.join(" ")).toMatch(/Funktionscode 300/);
+    expect(r.refus.felder.join(" ")).toMatch(/Funktionscode 275/);
   });
 
   it("un brouillon marqué geplant part au Sakra, et la porte vers le client AVERTIT avec le compte (514)", () => {
