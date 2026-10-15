@@ -208,5 +208,47 @@
     "cause": "iv",
     "note": "PapierkorbKarte (SonstigeAntraegeBereich.jsx:316-348) : la carte racine (div.kf-item.grau) ne porte AUCUN data-anker ni data-id — seul key={a.id} au montage (:484), jamais rendu au DOM. Contrairement à AntragKarte (même fichier, data-anker=\"antrag.\"+id), le Papierkorb n'a pas reçu cet attribut.",
     "recette": "geh antr ; fuelle [data-anker=\"antrag-papierkorb.${eingabe.id}\"] textarea $eingabe.grund ; klick … button:has-text(\"Wiederherstellen\") — dès que l'app pose data-anker={\"antrag-papierkorb.\"+a.id} sur la carte (SonstigeAntraegeBereich.jsx:328), même idiome que AntragKarte juste au-dessus dans le même fichier"
+  },
+  "rechnungRepository.aufheben": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "DÉSACCORD avec la liste nominative de CET (cause annoncée : 'i' seule, interpolation). BaustellenPostfach.jsx:932-951 (delRechnung) : le bouton est <button className=\"linkbtn\" style={{color:C.red}} onClick={delRechnung}>🗑 {tt(\"Rechnungs-Zuordnung entfernen\")}</button> (:1242) — AUCUN data-anker, AUCUN data-id, classe 'linkbtn' partagée par d'autres liens de suppression du même fichier (pas exclusive), texte dans tt() (réserve ① du soir : jamais un libellé traduit). Rien à interpoler : il n'y a rien à cibler de façon stable. frage() exige un motif (eingabe.grund, pas un remplacement) avant l'appel réel (key=weekTag|bi, akteur, baustelle, grund). Je crois que 'i' ne couvre pas ce cas — le blocage n'est pas l'interpolation d'une valeur, c'est l'absence totale d'ancre sur le bouton lui-même.",
+    "recette": "geh <l'écran Baustelle/Postfach, navigation non identifiée ici> ; klick [data-anker=\"postfach.rechnung.aufheben\"] nav ; fuelle [données du frage] input $eingabe.grund ; klick OK — dès que l'app pose data-anker=\"postfach.rechnung.aufheben\" sur ce bouton (BaustellenPostfach.jsx:1242)"
+  },
+  "notationRepository.regelnSpeichern": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "DÉSACCORD avec la liste nominative de CET (cause annoncée : 'i' seule). StellungnahmeBereich.jsx:736-738 passe onSave={async (r)=>{await no.regelnSpeichern(r); ...}} à RegelnPanel (défini plus bas dans le même fichier). Le bouton Speichern réel est à :233-236 : <button className=\"btn-prim fp-einst-btn\" onClick={...}>{tt(\"Speichern\")}</button> — AUCUN data-anker, classe 'fp-einst-btn' (préfixe 'fp-', probablement partagée ailleurs), texte traduit. Le bouton bascule le panneau (⚙ Bewertungsregeln, :174-176) n'a lui non plus aucune ancre. eingabe.deltas est un objet librement formé (pas un remplacement), donc rien à interpoler non plus côté eingabe — le blocage est, comme pour aufheben ci-dessus, l'absence d'ancre sur le bouton, pas 'i'.",
+    "recette": "geh notation ; klick [data-anker=\"notation.regeln.ouvrir\"] nav ; (remplir les champs deltas/puenktlichkeit/stufen selon eingabe.deltas — nécessite un idiome par clé, pas un seul data-anker) ; klick [data-anker=\"notation.regeln.speichern\"] — dès que l'app pose ces deux ancres (StellungnahmeBereich.jsx:174, :233)"
+  },
+  "dokumentregisterZeigerRepository.vorschlagBestaetigen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "DÉSACCORD avec la liste nominative de CET (cause annoncée : 'i' seule). DatencenterSituationen.jsx:112-127 (seul appelant écran, s.vorschlaege.map) : la ligne <li key={v.zeiger.id} className=\"dc-zeile\" data-anker=\"datencenter.vorschlag\"> porte une ancre FIXE (même valeur sur toutes les lignes, aucune clef par id — key={} est React, jamais le DOM) ; le bouton Bestätigen porte lui aussi une ancre fixe data-anker=\"datencenter.vorschlag.bestaetigen\" (:124-125), sans aucune valeur interpolée dans l'itération. PRISE DE GROUPE si plus d'une proposition est en file (cas normal : §10 dit explicitement 'détecter les conflits', plusieurs vorschläge attendus). De plus, l'eingabe du soir ({id,von,jetzt,basis}) ne porte ni le nom affiché (v.eintrag.name / v.zeiger.wurzel) ni aucun autre texte lisible pour discriminer par :has-text — rien à interpoler qui distinguerait une ligne. Même porte d'architecture que notationRepository.bewertungHinzufuegen (CET l'a déjà confirmée prise de groupe le 15.10 07h10).",
+    "recette": "geh datencenter ; klick li.dc-zeile[data-zeiger-id=\"${eingabe.id}\"] [data-anker=\"datencenter.vorschlag.bestaetigen\"] — dès que l'app pose data-zeiger-id={v.zeiger.id} sur le <li> (DatencenterSituationen.jsx:113), idiome clef+ancre déjà posé ailleurs dans le même module"
+  },
+  "dokumentregisterZeigerRepository.vorschlagVerwerfen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "Même porte d'architecture que vorschlagBestaetigen ci-dessus (même <li>, même absence de clef) : DatencenterSituationen.jsx:113/126-127, bouton data-anker=\"datencenter.vorschlag.verwerfen\" fixe. En plus : frage() exige un grund (eingabe en porte un), mais la prise de groupe empêche déjà de cibler la bonne ligne avant d'ouvrir ce dialogue. DÉSACCORD avec CET (cause annoncée 'i').",
+    "recette": "geh datencenter ; klick li.dc-zeile[data-zeiger-id=\"${eingabe.id}\"] [data-anker=\"datencenter.vorschlag.verwerfen\"] nav ; fuelle [la boîte frage] input $eingabe.grund ; klick OK — même correctif que vorschlagBestaetigen"
+  },
+  "dokumentregisterZeigerRepository.zeigerSetzen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "DÉSACCORD plus large avec CET (cause annoncée 'i' ; je crois 'v', aucun appelant écran). registerRepository.zeigerSetzen (impl réelle, registerRepository.js:348) n'est appelé avec herkunft:\"hand\" que par planAusfuehrung.js:62 (exécution d'un pas de plan) — grep sur src/modules entier : AUCUN composant .jsx n'importe planAusfuehrung.js ni n'appelle registerRepository.zeigerSetzen directement depuis un onClick. lib/dokument/aktionsplan.js (les constantes TOR.ZEIGER_SETZEN etc.) n'est référencé QUE par planAusfuehrung.js et un fichier de test — aucune UI. La seule UI du module (DatencenterSituationen.jsx, DokumentFiche.jsx) affiche des zeiger déjà posés (lecture), jamais un formulaire manuel wurzel/ziel/rolle. Autrement dit : la porte existe, le moteur d'exécution de plan existe, mais rien à l'écran ne déclenche ce moteur — c'est une porte qui n'a pas encore de bouton, pas une interpolation à faire.",
+    "recette": "aucune recette possible avant qu'un écran n'expose 'Plan ausführen' (ou un formulaire manuel de rattachement) et n'appelle planAusfuehrung.js ou registerRepository.zeigerSetzen depuis un clic — à vérifier avec CET avant de reclasser cette porte"
+  },
+  "lohnRepository.konditionenZuruecknehmen": {
+    "etat": "non",
+    "cause": "ii+iii",
+    "note": "DÉSACCORD partiel avec CET (cause annoncée 'i' seule). KonditionenGueltigAb.jsx:298-313 : <li key={v.id} data-anker=\"kondition.version\"> (pas de clef DOM) MAIS le bouton Zurücknehmen porte data-testid={\"kge-zurueck-\"+v.id} (:308) — UNE VRAIE PRISE PAR INTERPOLATION, [data-testid=\"kge-zurueck-${eingabe.id}\"] fonctionnerait SI la ligne était déjà visible. Le blocage réel : cette <li> ne se rend que si la série parente est dépliée (auf&&, :296), et le bouton qui déplie une série (:289-294) porte data-testid={\"kge-serie-\"+serie.schluessel} — schluessel est une clef de série (konditionen.js:321-323, konditionSchluessel(k)), PAS le même texte que l'id de version (ex. id observé 'm03|grundlohn||2026-12-01'). L'eingabe du soir ne porte pas de champ 'schluessel' séparé, et le DSL n'a pas de fonction pour l'extraire de id par découpage de chaîne. Il manque un second remplacement (eingabe.schluessel) pour pouvoir déplier la bonne série avant de cliquer sur la version.",
+    "recette": "geh kondition ; klick [data-testid=\"kge-serie-${eingabe.schluessel}\"] nav ; klick [data-testid=\"kge-zurueck-${eingabe.id}\"] nav ; fuelle [data-anker=\"kondition.grund\"] $eingabe.grund ; klick [data-anker=\"kondition.ruecknahme-los\"] — dès que K4 ajoute eingabe.schluessel (konditionSchluessel(k), pas le même texte que id)"
+  },
+  "befundRepository.befundAnlegen": {
+    "etat": "non",
+    "cause": "iii",
+    "note": "Wirtschaft.jsx:264-273+538-574 : le formulaire a de vraies ancres pour titel/besitzerRolle/frist/nachweis (data-anker=\"wirtschaft.befund.{titel,besitzer,frist,nachweis}\") et le bouton final data-anker=\"wirtschaft.befund.anlegen\" (:570) est solide. MAIS l'eingabe de passage porte aussi betrag (2400) et belege ([{art,id}]) : aucun champ de saisie directe pour ces deux-là n'est visible dans ce formulaire (ni dans les lignes lues) — ils n'arrivent, à l'écran, QUE via vorschlagen(b) (:256-262), un clic sur une suggestion précalculée (b.betrag/b.belege), jamais par une valeur tapée. Un gabarit générique ne peut donc couvrir que le sous-cas 'hypothèse sans belege/betrag' (ausVergleich, mais la case ausVergleich elle-même n'a pas d'ancre vue ici). Écran : data-anker=\"wirtschaft.schirm\" — à vérifier si le schirm du Drehbuch est bien 'wirtschaft' et pas 'defizit' (schirmHints du dossier citent 'statistiker: defizit' en tête) avant toute pose.",
+    "recette": "geh <wirtschaft ou defizit, à trancher> ; fuelle [data-anker=\"wirtschaft.befund.titel\"] $eingabe.titel ; waehle [data-anker=\"wirtschaft.befund.besitzer\"] $eingabe.besitzerRolle ; fuelle [data-anker=\"wirtschaft.befund.frist\"] $eingabe.frist ; fuelle [data-anker=\"wirtschaft.befund.nachweis\"] $eingabe.nachweis ; klick [data-anker=\"wirtschaft.befund.anlegen\"] — couvre seulement titel/besitzer/frist/nachweis ; betrag/belege/ausVergleich restent sans prise directe"
   }
 }
