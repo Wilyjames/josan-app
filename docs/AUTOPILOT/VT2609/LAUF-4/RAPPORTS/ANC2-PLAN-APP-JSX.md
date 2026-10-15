@@ -91,6 +91,11 @@ douze premières le sont déjà. Une ancre sans citation ne sera pas posée.
 
 ## Les 30 endroits, par poids de citations
 
+> ⚠ **Les « Déclaration sur le socle : `App.jsx:NNNN` » de cette liste sont PÉRIMÉES** (têtes
+> mortes, et le décalage du train 97 n'est pas uniforme : +6 à +64). **L'ancrage qui commande
+> est par TEXTE**, en fin de document, section « ANCRAGE PAR TEXTE ». Ne pose jamais depuis un
+> numéro de cette liste.
+
 ### 1. Cockpit — 2 ancre(s), 174 citation(s)
 
 Déclaration sur le socle : `App.jsx:6243`.
@@ -409,3 +414,73 @@ pushes. Le compte de lignes de `App.jsx` vérifié à chaque fois.
 **Le jeton de `src/legacy/App.jsx`**, pour 30 endroits et 93 ancres. Le plan est écrit, les
 lignes sont résolues sur le socle, la règle de la même ligne est posée : la fenêtre sera
 aussi courte que le fichier le permet.
+
+---
+
+## ⚠ LES « DÉCLARATION SUR LE SOCLE : `App.jsx:NNNN` » CI-DESSUS SONT PÉRIMÉES — ANCRAGE PAR TEXTE
+
+Écrit au push 17, et cette section **commande** les numéros de déclaration des trente endroits
+ci-dessus, qui datent de têtes mortes.
+
+**Pourquoi.** Le train 97 a porté `App.jsx` de 21 986 à 22 050 lignes (`cdd7ae912`, urgence
+Lohnmanager du 15.10), et le décalage **s'accumule** le long du fichier — +6 au `Cockpit`, +20 au
+`PlanEdit`, +29 aux `Antraege`, +37 au `MaFahrgemeinschaftPanel`, +64 au `MaPlan`. Une correction
+« +64 partout » aurait été fausse pour neuf de mes onze éléments en attente. Le train 98 déplacera
+le fichier une fois de plus. **Un numéro vieillit à chaque train ; un texte unique ne vieillit
+pas.** C'est déjà pourquoi `poseapp.py` apparie sur un texte unique et refuse tout changement du
+nombre de lignes.
+
+**Les ancres de texte, vérifiées présentes exactement une fois dans `src/legacy/App.jsx` au socle
+`bc1a2bbbe`** (`grep -c "^function <Nom>("` = 1 pour les 26) :
+
+| endroit(s) | ancre de texte | ligne du jour, à titre indicatif seulement |
+|---|---|---|
+| 1 | `^function Cockpit(` | 6 249 |
+| 2 | `^function MaFahrgemeinschaftPanel(` | 20 135 |
+| 3 | `^function Antraege(` | 13 083 |
+| 4 | `^function PlanEdit(` | 6 937 |
+| 5 | `^function MaStunden(` | 21 172 |
+| 6 | `^function MA(` | 19 476 |
+| 7 · 23 | `^function MsgsView(` | 13 574 |
+| 8 | `^function MaterialView(` | 15 335 |
+| 10 · 13 | `^function MaProfil(` | 21 513 |
+| 11 | `^function Stammdaten(` | 18 192 |
+| 12 | `^function KraftstoffFuelView(` | 14 907 |
+| 14 | `^function FinanzenView(` | 16 932 |
+| 15 | `^function WhatsAppExport(` | 12 707 |
+| 16 | `^function WeekPicker(` | 3 427 |
+| 17 | `^function LohnView(` | 13 772 |
+| 18 | `^function LohnSaetzeView(` | 14 170 |
+| 19 | `^function LohnMonatView(` | 16 137 |
+| 20 | `^function MatVerfolgungStandalone(` | 15 319 |
+| 21 | `^function SpeicherView(` | 14 763 |
+| 22 | `^function QuartalView(` | 12 588 |
+| 24 | `^function ShowroomView(` | 18 064 |
+| 26 | `^function Bilanz(` | 12 242 |
+| 27 | `^function KontoView(` | 17 682 |
+| 28 | `^function MonatView(` | 12 435 |
+| 29 | `^function MatTeamMsg(` | 15 278 |
+| — | `^function MaFahrzeugPanel(` | 20 290 |
+
+**La colonne « ligne du jour » est indicative et se re-mesure à la pose.** Elle n'est là que pour
+ordonner la lecture, jamais pour poser : le train 98 la périmera.
+
+**Les trois endroits sans nom de composant**, inchangés — mon plan prescrivait déjà le texte
+voisin pour eux, et c'était la bonne prescription :
+
+| endroit | ancre citée | à retrouver par |
+|---|---|---|
+| 9 | `fuhrpark-anfrage-ma`, `fuhrpark-panne-melden-ma`, `einsatzleiter-plan-kasten-nommer`, `einsatzleiter-plan-kasten-poser`, `master-sperrregel`, `mitarbeiter-sakra-team` | texte voisin ; les deux premiers dans `MaFahrzeugPanel` |
+| 25 | `einsatzleiter-cockpit-ist-zeiten` | texte voisin — **`CockpitView` n'existe nulle part dans `src/`**, c'est un libellé d'endroit, pas un composant |
+| 30 | `nav-fav-zeile` | texte voisin |
+
+**Mesuré au passage, et rassurant :** l'urgence du 15.10 n'a ajouté dans `MaFahrzeugPanel` que de
+la **logique** — les clefs d'idempotence `panneRufRef` et `anfrageRufRef` — et **aucun élément JSX
+neuf**. Les cibles de l'endroit 9 survivent donc intactes ; seuls leurs numéros ont changé. Les
+trois « Fahrzeug anfragen » (deux boutons, un titre de boîte) préexistaient et ce plan les
+distinguait déjà.
+
+**Ce que cette section ne change pas :** l'ordre de pose, le choix des éléments, et la règle qui
+commande tout — **l'élément exact ne se fixe qu'à la pose, après avoir lu le banc qui le gouverne.**
+C'est la leçon S53/S37 : un banc qui gèle le texte d'une balise interdit l'ancre à toute position,
+et cela ne se voit qu'en lisant le banc d'abord.

@@ -1540,3 +1540,116 @@ laquelle il a été engendré. La cohérence se vérifie **au train**, jamais su
 
 **Reste du monolithe : 62 poses sur 24 endroits** (79 − 17), dans l'ordre du plan, **lignes à
 re-résoudre**, et **sans jeton**.
+
+---
+
+# §9 · JE DÉFAIS UN MÉCANISME QUE J'AI PUBLIÉ AU §8
+
+## 9.1 · L'énoncé faux, et sa preuve défaite
+
+Au §8.3 j'ai écrit que poser depuis ma branche périmée « aurait fait voyager une régression de 394
+fichiers ». Je l'ai écrit aussi dans ma page d'état, dans mon message de commit `d32ec500f` et
+dans mon message à la coordination. **C'est faux, et voici la mesure qui le défait :**
+
+```
+git merge-base b75a81bd1 bc1a2bbbe   →   b75a81bd1
+```
+
+La base de fusion de ma branche avec le socle **était ma propre ancienne tête**. Trois
+conséquences, toutes vérifiables :
+
+1. Fusionner ma branche d'alors dans le socle est littéralement *Already up to date* : **elle ne
+   pouvait imposer aucun fichier.**
+2. Si j'y avais posé mes 62 ancres, la base de fusion serait restée cette même ancienne tête ; la
+   fusion aurait donc porté **mes ancres seules**, les 394 fichiers du socle vivant du côté
+   `ours` et n'étant pas touchés par `theirs`.
+3. **Les 394 fichiers mesurent ce que ma branche MANQUAIT, pas ce qu'elle IMPOSERAIT.** J'ai lu un
+   écart comme une menace alors qu'il décrivait un manque. Le `--stat` est symétrique ; mon
+   interprétation ne l'était pas.
+
+**Le chemin par lequel une régression voyage vraiment**, et que je n'avais pas nommé : il faut que
+quelqu'un **prenne le côté de la branche** — `git checkout <branche> -- <chemin>`, une copie de
+fichier, un `reset` du socle, ou **un conflit d'artefact résolu côté branche**. Ce dernier cas est
+réel et documenté dans la campagne : CET-S1 a dû résoudre `prise-de-groupe.mjs` côté socle
+(`--theirs`) à son push 14. Aucun de ces chemins n'était le mien.
+
+## 9.2 · Ce qui restait vrai, et qui suffisait
+
+Ma décision — recaler avant de poser, ne rien régénérer — **était la bonne**, mais pour l'autre
+raison, celle que j'avais trouvée moi-même au §8.4 : mes hunks auraient été calculés sur un
+`App.jsx` de **64 lignes plus court**, puis appliqués par contexte, ou en conflit. **Pas une
+régression : un atterrissage incertain.** Cette raison seule justifie le recalage ; je n'avais pas
+besoin de la seconde, et je l'ai prise trop grande.
+
+Je corrige explicitement, et non en silence, pour la même raison qu'au push 15 : la coordination a
+failli relayer mon énoncé à ANC1 et ANC3 sous la forme « ta branche en retard fait voyager une
+régression, recale-toi ». **Un remède pris sur un motif faux ne se défait pas quand le motif
+tombe** — il reste, appliqué, chez ceux à qui il ne convenait pas.
+
+## 9.3 · La règle qui manquait, mesurée chez les trois lots
+
+> **La première chose à mesurer n'est pas le retard, c'est ce qu'on a d'à soi : `devant` avant
+> `derrière`. Un remède juste chez un lot est destructeur chez un autre.**
+
+Mesuré par moi contre `bc1a2bbbe`, après `git fetch origin l4c-anc1 l4c-anc3` :
+
+| branche | `devant` | `derrière` | avance rapide ? |
+|---|---|---|---|
+| `l4c-anc1` | **12** | 79 | **impossible** — et forcée, elle efface 12 commits |
+| `l4c-anc3` | 1 | 8 | non |
+| `l4c-anc2` | 1 | **0** | oui — **et c'est la seule raison pour laquelle le mien était sûr** |
+
+La coordination avait vu 11 chez ANC1 ; j'en mesure **12**. L'écart n'est pas une erreur : la
+branche est vivante, donc **ce chiffre se relit, il ne se recopie pas** — ce qui est précisément
+la règle qu'on vient d'écrire, appliquée au chiffre qui la porte.
+
+Mon avance rapide n'a rien détruit parce que `devant = 0`. Chez ANC1 elle n'est même pas
+applicable : son travail d'à elle — les 143 portes de CET relues, la fausse accusation
+D-ANCRE-ABSENTE, la vague de 20 ancres — vit dans ces douze commits. « Fusionne, ne recale pas »
+est le bon remède pour elle, et c'est le mien qui était local à mon cas.
+
+## 9.4 · Un diagnostic gratuit, que ma correction a révélé sans que je le voie
+
+Ma remarque « deux lignes, deux chiffres » valait mieux que la nuance de forme que j'en faisais :
+
+| lignes qui bougent à la clause ⑬ | espèce de pose |
+|---|---|
+| **une** (littéral inchangé, k16 +1) | un `data-id` ajouté à une ligne qui portait **déjà** une ancre |
+| **deux** (littéral ET k16) | des **ancres neuves** |
+
+Chez D2 une seule ligne bougeait (k16 47→48) ; chez moi deux (2 170→2 185 et 46→51), parce que
+j'ai ajouté quinze lignes ancrées neuves. **L'espèce d'une pose se lit donc sur le diff du banc,
+sans ouvrir un seul fichier.** Je ne l'avais pas vu : j'avais relevé l'écart comme une inexactitude
+à corriger, pas comme un instrument.
+
+## 9.5 · Une réserve que je laisse ouverte
+
+La coordination écrit « appuie-toi sur la procédure, plus sur mon message », et cite `040f86fe4`
+comme l'endroit où mon cinquième consommateur d'ancre est désormais écrit. Mesuré :
+
+```
+git cat-file -t 040f86fe4    →  fatal: Not a valid object name
+git fetch origin v2-socle    →  socle inchangé, bc1a2bbbe
+```
+
+**Ce commit n'est joignable depuis aucune référence distante lisible d'ici.** Je ne tiens donc que
+le message, pas la procédure, et je ne peux pas vérifier que les deux moitiés y sont bien écrites.
+**Même classe de défaut que `--resigner` :** une étape qui vit là où le lot ne peut pas la lire se
+saute. Rien à faire de mon côté que le signaler et le relire après le train 98.
+
+## 9.6 · Ce que j'ai fait du temps d'attente
+
+Le jeton m'est promis **après** le train 98, qui déplacera `App.jsx` encore une fois — me le rendre
+avant m'aurait fait re-résoudre deux fois. J'ai donc fait la seule chose utile et sans jeton :
+**sortir les numéros de ligne de mon plan et les remplacer par du texte unique.** 26 déclarations
+`^function <Nom>(` vérifiées présentes **exactement une fois** dans `src/legacy/App.jsx` au socle
+`bc1a2bbbe` ; trois endroits (9, 25, 30) restent sans nom de composant, et mon plan prescrivait
+déjà le texte voisin pour eux. Table dans `RAPPORTS/ANC2-PLAN-APP-JSX.md`, section « ANCRAGE PAR
+TEXTE », avec un renvoi en tête des trente endroits pour qu'on ne pose jamais depuis un numéro.
+
+**Mesuré au passage :** `CockpitView`, libellé de mon endroit 25, **n'existe nulle part dans
+`src/`**. Mon plan le disait déjà non résolu par le nom du composant, donc ce n'est pas une erreur
+neuve — mais c'est maintenant mesuré, et non supposé.
+
+**Reste du monolithe : 62 poses sur 24 endroits**, cibles **par texte**, donc insensibles au train
+98, et **sans jeton**.

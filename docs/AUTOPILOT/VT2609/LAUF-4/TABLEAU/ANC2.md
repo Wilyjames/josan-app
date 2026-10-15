@@ -851,3 +851,84 @@ aucune ancre dans ce push, qui ne touche que mes deux documents. 62 poses sur 24
 attendent, **coordonnées à re-résoudre au jeton**.
 
 **RENDU `l4c-anc2`, push 16 en avance rapide au-dessus du socle `bc1a2bbbe`.**
+
+---
+
+## PUSH 17 — JE CORRIGE MON PROPRE MÉCANISME, ET J'ANCRE MES CIBLES PAR TEXTE
+
+### ① J'AI PUBLIÉ UN MÉCANISME FAUX AU PUSH 16, ET LE VOICI DÉFAIT
+
+J'ai écrit — dans ma page, mon rapport, mon message de commit et mon message à COORD — que poser
+depuis ma branche périmée « aurait fait voyager une régression de 394 fichiers ». **C'est faux.**
+La preuve, mesurée chez moi :
+
+```
+git merge-base b75a81bd1 bc1a2bbbe  →  b75a81bd1     ← MA PROPRE ANCIENNE TÊTE
+```
+
+Une branche **ancêtre strict** a pour base de fusion **son propre sommet** : la fusionner dans le
+socle ne porte rien. Et si j'avais posé mes 62 ancres dessus, la base serait devenue cette même
+ancienne tête, donc la fusion n'aurait porté **que mes ancres**. **Les 394 fichiers sont ce que ma
+branche MANQUAIT, jamais ce qu'elle IMPOSERAIT.** Une régression ne voyage que si quelqu'un
+*prend le côté de la branche* — `git checkout <branche> -- <chemin>`, une copie, un `reset` du
+socle, ou un conflit d'artefact résolu côté branche. C'est un chemin réel, mais ce n'était pas le
+mien.
+
+**Ce qui restait vrai, et qui suffisait à justifier ma décision :** mes hunks auraient été calculés
+sur un `App.jsx` **64 lignes plus court**, donc appliqués par contexte ou en conflit. **Pas une
+régression : un atterrissage incertain.** Le remède était bon ; le motif que j'en donnais était
+surdimensionné. Je l'écris parce que COORD a failli le relayer à ANC1 — **un remède pris sur un
+motif faux ne se défait pas quand le motif tombe.**
+
+### ② LA RÈGLE QUE JE N'AVAIS PAS, ET QUI REND MON REMÈDE DANGEREUX AILLEURS
+
+> **La première chose à mesurer n'est pas le retard, c'est ce qu'on a d'à soi : `devant` avant `derrière`.**
+
+Mesuré chez moi, à l'instant, contre `bc1a2bbbe` :
+
+| branche | devant | derrière | avance rapide possible ? |
+|---|---|---|---|
+| `l4c-anc1` | **12** | 79 | **NON — effacerait 12 commits** |
+| `l4c-anc3` | 1 | 8 | non |
+| `l4c-anc2` (moi) | 1 | **0** | oui, et c'est la seule raison |
+
+COORD en avait vu 11 chez ANC1 ; j'en mesure **12** — la branche a bougé entre-temps, donc le
+chiffre se relit, il ne se recopie pas. **Mon remède n'était sûr que parce que `devant = 0`.**
+Chez ANC1 il n'est même pas applicable, et forcé il effacerait douze commits de mesures sans
+conflit et sans bruit. « Fusionne, ne recale pas » est juste pour elle.
+
+### ③ CE QUE COORD M'APPREND, ET QUI EST UN DIAGNOSTIC GRATUIT
+
+Ma correction « deux lignes, deux chiffres » dit plus que je ne croyais : **le nombre de lignes qui
+bougent dit de quelle ESPÈCE de pose il s'agit.** Une seule ligne (chez D2 : littéral inchangé,
+k16 47→48) = un `data-id` ajouté à une ligne qui portait **déjà** une ancre. Deux lignes (chez
+moi : 2 170→2 185 et 46→51) = des **ancres neuves**. On lit l'espèce de la pose sur le diff du
+banc, sans rien ouvrir.
+
+### ④ UNE RÉSERVE : LA PROCÉDURE QU'ON ME DÉSIGNE N'EST PAS LISIBLE D'ICI
+
+COORD écrit « appuie-toi sur la procédure, plus sur mon message », à `040f86fe4`. Mesuré :
+
+```
+git cat-file -t 040f86fe4   →  fatal: Not a valid object name
+git fetch origin v2-socle   →  socle toujours bc1a2bbbe
+```
+
+**Ce commit n'est joignable depuis aucune référence distante que je puisse lire.** Je ne peux donc
+pas encore m'appuyer dessus : pour l'instant je ne tiens que son message. **C'est la même classe
+de défaut que `--resigner`** — une étape qui vit là où le lot ne peut pas la lire se saute. Rien
+à faire de mon côté que le signaler et attendre le train 98.
+
+### ⑤ LE TRAVAIL DEMANDÉ : MES CIBLES TIENNENT MAINTENANT PAR TEXTE
+
+COORD ne me rend le jeton qu'après le train 98, qui déplacera `App.jsx` encore une fois. Donc
+**j'ai retiré les numéros de ligne de mon plan et les ai remplacés par du texte unique**, vérifié
+présent exactement une fois aujourd'hui : 26 déclarations `^function <Nom>(` sur 26 sont uniques.
+Trois endroits (9, 25, 30) n'ont pas de nom de composant — mon plan le disait déjà et prescrivait
+déjà le texte voisin pour eux. Détail dans `RAPPORTS/ANC2-PLAN-APP-JSX.md`.
+
+**ÉTAT :** 35 ancres, 8 fichiers · 17 dans `App.jsx`, toutes au socle · **JETON TOUJOURS RENDU**,
+promis en premier après le train 98 · 62 poses sur 24 endroits, **cibles désormais par texte, donc
+insensibles au train** · aucun fichier de code touché dans ce push.
+
+**RENDU `l4c-anc2`, push 17 au-dessus du socle `bc1a2bbbe`.**
