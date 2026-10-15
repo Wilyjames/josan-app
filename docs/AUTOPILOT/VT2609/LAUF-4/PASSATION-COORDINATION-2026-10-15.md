@@ -688,7 +688,8 @@ gagne. **UN DELTA ENTRE DEUX COMPTES N EST UN TRANSFERT QUE SI LES COMPTES PARTI
 2. **ANC1 fusionne** — elle porte quatorze commits, **elle ne se recale JAMAIS** — et
    **declare ses quatre lignes** : `data-tag={dd}` devient `data-tag={dd?isoDay(dd):""}`,
    c est une correction d app faite sous un mandat d ancres.
-3. **`corr-citations-cloche 2da42ab5f`** (fenetre Lohnmanager). **ATTENTION, ET C EST MA
+3. **`corr-citations-cloche c1866c35f`** (fenetre Lohnmanager) — **PAS `2da42ab5f`,
+   qui etait la tete de 20h et que ce document a nommee pendant une heure.** **ATTENTION, ET C EST MA
    PROPRE CLAUSE RETOURNEE SUR MOI : je l ai annonce comme « un retrait de 15 lignes,
    diff 15-/0+ ». C est vrai pour `App.jsx` et LE COMMIT EN PORTE TROIS :**
 
@@ -704,6 +705,16 @@ gagne. **UN DELTA ENTRE DEUX COMPTES N EST UN TRANSFERT QUE SI LES COMPTES PARTI
    ecrire. Les six coordonnees du decalage sont dans le message de ce commit, a reprendre
    telles quelles : apres 1807 (-4), 8183 (-2), 9771 (-1), 9813 (-2), 11923 (-3),
    13088 (-3).
+
+   **ET LA BRANCHE A PRIS UN SECOND COMMIT APRES CETTE ANNONCE, `c1866c35f`** (23+/7-
+   `p5.mjs`, 34+/2- son banc, **`App.jsx` NON TOUCHE** : verifie, identique a `2da42ab5f`).
+   Il corrige un defaut du patron que K1 s apprete a copier 32 fois : `clocheZeile()`
+   rendait **un seul `null` pour deux causes** — le texte a disparu (le vrai signal) et la
+   mesure n a pas eu lieu. Trois etats maintenant, et le motif voyage avec l echec :
+   `gefunden` / `fehlt` (App.jsx LU et sans la cloche -> va voir LE CODE) / `ungelesen`
+   (App.jsx pas lu -> va voir L ETABLI). Toujours aucun litteral `App.jsx:<n>`.
+   **UN PATRON JUSTE DEVIENT FAUX EN SE MULTIPLIANT**, et c est pour ca qu il a ete relu
+   avant les 32 copies et pas apres.
 4. **`l4c-k1`** : conflit sur **`SIGNATURE_PHASE_B` seulement**. **PERSONNE NE LE TRANCHE.**
    Le MECANISME d empreinte peut entrer, **la VALEUR non** : champ vide, verdict
    « a signer » tant qu il est vide. Son exclusion sur la clause 9 (`liens.mjs:6684`)
