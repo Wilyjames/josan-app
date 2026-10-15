@@ -215,9 +215,28 @@ function erklaerungsText(text, von) {
   return naechste ? rest.slice(0, naechste.index + 1) : rest;
 }
 
-export function repositoriesVon(text, datei) {
-  const zeilen = text.split("\n");
-  const nz = nacktAlle(zeilen);
+/**
+ * 15.10.2026 (K12, sur une MESURE de M4) — LE TEXTE NU EST REPAYÉ PAR CHAQUE
+ * APPELANT, et ce troisième argument est la seule chose qui change ici.
+ *
+ *  M4 a mesuré la forme : cette fonction appelait `nacktAlle(zeilen)` EN
+ *  INTERNE et ne le rendait pas, donc tout appelant qui a ensuite besoin de
+ *  `nz` le repaie — chez elle deux passes par fichier sur ~3 100 fichiers et
+ *  deux commits, chez moi le balayage le payait DEUX FOIS sur les 137
+ *  fichiers qui passent le pré-filtre. MESURÉ ICI : 137 fichiers,
+ *  146 705 lignes, UNE passe de `nacktAlle` = 129,3 ms, donc ~129 ms et un
+ *  `split` de plus par balayage. Sur mon banc (11 386 ms) c'est ~1,1 % : je
+ *  donne le chiffre pour qu'il ne soit pas pris pour plus que ça.
+ *
+ *  LA FORME EST ADDITIVE À DESSEIN. Les deux arguments d'origine suffisent
+ *  toujours et calculent comme avant (les bancs l'appellent ainsi) ; un
+ *  appelant qui a DÉJÀ `zeilen` et `nz` les prête. Rien n'est déduit du
+ *  nombre d'arguments, et aucun verdict ne dépend de ce chemin : c'est la
+ *  MÊME donnée, prêtée au lieu d'être recalculée.
+ */
+export function repositoriesVon(text, datei, geliehen = null) {
+  const zeilen = (geliehen && geliehen.zeilen) || text.split("\n");
+  const nz = (geliehen && geliehen.nz) || nacktAlle(zeilen);
   const raus = [];
   // (a) export const xRepository = seriellesRepository(KEY, _roh, { nurLesen: [...] })
   //     15.10.2026 (K12, sur une mesure de K1) — UN COMMENTAIRE N'EFFACE PLUS

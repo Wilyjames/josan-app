@@ -1568,7 +1568,7 @@ export function balayen(wurzel = SRC, opt = {}) {
     const wacheAlias = wacheAliasVon(nz);
     const fremdRecht = fremdRechtVon(text, p, rechtePruefer);
     const rel = relSrc(p);
-    for (const repo of repositoriesVon(text, p)) {
+    for (const repo of repositoriesVon(text, p, { zeilen, nz })) {
       // 01.10.2026 · clause 301 ④ — LE NOM NE FAIT PLUS LE MAGASIN. Le filtre
       // écartait tout ce qui ne finit pas en `Repository`/`Tor`, et avec lui
       // les vingt-cinq portes de `dokumentAblage` (six lectures, dix-neuf
