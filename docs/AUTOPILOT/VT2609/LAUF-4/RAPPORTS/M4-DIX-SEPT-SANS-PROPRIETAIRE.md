@@ -1,0 +1,180 @@
+# M4 · LES 17 LIGNES SANS PROPRIÉTAIRE, ATTRIBUÉES — ET QUATRE QUI SORTENT
+
+> Déposé sur `l4c-m4-b`. **Je n'écris pas `FILE-DES-DEFAUTS.md`** : la
+> coordination m'a retiré l'écriture sur `l4c-m4`, et la fenêtre vivante de M4
+> la tient. Ce fichier est donc ce qu'il faut RECOPIER dans la file, pas la
+> file. Chaque ligne porte sa mesure et son chemin, pour que personne n'ait à
+> me croire.
+
+## CE QUE CE RAPPORT NE CASSE PAS — d'abord, par la règle de K2
+
+Aucune de mes attributions ne change un verdict du banc, ne corrige une porte,
+ni ne retire un geste du JOUBAR. **Le compte de la file ne bouge pas** : les
+2 579 gestes FAIL restent rangés, l'outil rend toujours `EXIT=0` sur le socle
+`ddb4f1d77`. Ce que ce rapport change est uniquement **qui ouvre quoi**, plus
+quatre lignes qui ne doivent être ouvertes par personne.
+
+---
+
+## 0. LA RÈGLE, ÉCRITE AVANT LES ATTRIBUTIONS
+
+> **Une ligne va au lot dont un des douze mots du §3 nomme le MÉTIER dans
+> lequel la porte écrit**, lu dans la source au `fichier:ligne` que la file
+> cite — **pas** d'après le dossier où le module habite. Quand aucun des douze
+> mots ne nomme ce métier, **je ne tranche pas** : j'écris une proposition et
+> je la marque comme telle.
+
+Les douze mots, du §3 : **D1** plan, Schicht, Kraftstoff, notifications ·
+**D2** Lohn, Finanzen, Büro, LN, i18n · **D3** Koordination, Verwaltung,
+Material, Fuhrpark, Unterkunft.
+
+**CHEMIN DE LA MESURE** : `node docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/file-des-defauts.mjs`
+sur le socle, puis les lignes `chez == "(à attribuer)"` de son propre relevé
+`BEFUNDE-M4-PART-D-APP.jsonl`. **Mesuré : 17 lignes, 53 gestes-défauts.** C'est
+exactement le compte que la coordination nomme, et je ne l'ai pas cherché.
+
+---
+
+## 1. QUATRE LIGNES SORTENT, ET AUCUNE N'EST UN DÉFAUT D'APP
+
+Les trois que D3 bis a mesurées fausses, reprises telles quelles, **plus une
+quatrième que sa propre méthode fait tomber** :
+
+| ligne | ce que la source dit | sort parce que |
+|---|---|---|
+| `fahrgemeinschaftenRepository.aktualitaetPruefen` · `fahrgemeinschaft/repository.js:1297` | mesuré par D3 bis | **elle SAUTE** |
+| `zeitbefundRepository.kastenNachPlan` · `zeitbefund/repository.js:878` | mesuré par D3 bis | **elle SAUTE** |
+| `zeitbefundRepository.kastenNachPlanZuruecknehmen` · `zeitbefund/repository.js:1008` | mesuré par D3 bis | **elle passe PAR DOCTRINE** (§9.3, correction tardive autorisée sous condition de motif) |
+| **`zeitbefundRepository.abrechnungNachtragen`** · `zeitbefund/repository.js:787` | **trouvée ici** | **elle EXIGE le mois clos** |
+
+**LA QUATRIÈME, ET C'EST L'INVERSE EXACT D'UN DÉFAUT.** La file lui donne
+`D-MOIS-CLOS-SANS-GARDE`, « le mois est clos et l'écriture datée dans ce mois
+passe ». Or la porte fait ceci, dans cet ordre :
+
+```js
+zeitbefund/repository.js:790   const rFehler = nachtragRolleFehler(rolle);            // qui a le droit
+:794   if (!clean(grund)) throw new Error(NACHTRAG_OHNE_GRUND);                       // le motif est exigé
+:800   const kontext = await abschlussKontext({ tag, rolle, grund });
+:801   await abschlussWachePruefen(kontext);                                          // la garde du §5.2
+:802   if (!kontext || !kontext.nachMonatsabschluss) throw new Error(NACHTRAG_MONAT_OFFEN);
+```
+
+**La dernière ligne refuse quand le mois est ENCORE OUVERT.** Un *Nachtrag* est
+par définition l'acte tardif : écrire dans un mois clos **est son métier**, il
+est gardé par un droit de rôle, par un motif obligatoire et par la garde du
+§5.2. La garde existe, elle a fonctionné, et le contrôle a lu son succès comme
+un manque. **Un garde bâti ici casserait la correction tardive.**
+
+> **ET LA MÊME QUESTION RESTE OUVERTE POUR LES DOUZE AUTRES LIGNES DE
+> `D-MOIS-CLOS-SANS-GARDE`**, qui ont un propriétaire et que je ne touche pas :
+> huit d'entre elles sont des portes de **suppression** (`fuhrparkRepository.ereignisLoeschen`,
+> `kfzKostenLoeschen`, `unterkunftRepository.zahlungLoeschen`,
+> `unterkunftZahlungRepository.loeschen`, `mitarbeiterEntfernt`,
+> `statistikRepository.zuordnungenZuruecksetzen`, `lnManagementRepository.neuZuordnen`,
+> `rechnungRepository.zeitraumZuordnen` ×2). **D1, D2 et D3 doivent poser les
+> deux questions avant d'en garder une seule** : qui, dans l'app réelle, appelle
+> cette porte ainsi, et ce qui passe est-il AUTORISÉ à passer ? Sur quatre
+> lignes sur seize, la réponse était « oui ». Je n'ai pas mesuré les douze.
+
+**Reste donc à attribuer : 13 lignes, 49 gestes-défauts.**
+
+---
+
+## 2. CE QUE LA RÈGLE DU DOMAINE ATTRIBUE VRAIMENT : **UNE LIGNE SUR TREIZE**
+
+C'est le résultat, et il est maigre : **des treize lignes, UNE SEULE est nommée
+par un des douze mots.**
+
+| gestes | ligne | lot | lecture |
+|---|---|---|---|
+| 1 | `lohnsaetze.stammdatenSchreiben` · `src/lib/lohnsaetze.js` (hors registre du Gate Sweep) | **D2** | les taux de paie : **Lohn**, mot du §3. Lecture, pas jugement. |
+
+Les douze autres lignes **ne sont nommées par aucun des douze mots**. Le §3
+nomme douze domaines ; le registre range 672 portes dans 31 modules. **M4 ne
+s'attribue pas un domaine** — alors voici des PROPOSITIONS, avec leur raison,
+que la coordination ratifie ou change d'un mot dans `DOMAINE`
+(`outils/M4/file-des-defauts.mjs:254`) :
+
+| gestes | ligne | défaut | proposition | raison — et c'est un JUGEMENT |
+|---|---|---|---|---|
+| **19** | `fahrgemeinschaftenRepository.empfangBestaetigen` · `fahrgemeinschaft/repository.js:1141` | `D-AVIS-QUI-NE-PART-PAS` | **D3** | une Fahrgemeinschaft met des hommes dans une voiture : c'est de la **Koordination**, et le véhicule est du **Fuhrpark**. Deux mots du §3 la frôlent, aucun ne la nomme. |
+| **5** | `anschlaegeRepository.erstellen` · `anschlaege/repository.js:72` | `D-JOURNAL-MUET` | **D3** | un Aushang au Schwarzes Brett est un acte de **Verwaltung**. Le mot « Schwarzes Brett » n'est pas au §3. |
+| **5** | `distanzRepository.setzenViele` · `einsatzsteuerung/repository.js:263` | `D-PORTE-CASSE-A-VIDE` | **D1** | la matrice des distances sert le **plan** et le **Kraftstoff**. Jugement : « Einsatzsteuerung » n'est pas un mot du §3. |
+| **3** | `faelleRepository.antworten` · `einsatzsteuerung/repository.js:149` | `D-PORTE-CASSE-A-VIDE` | **D1** | même module, même raison, même réserve. |
+| **4** | `baustelleCascade.verwaisteBaustellendatenBereinigen` · `lib/baustelleCascade.js:1796` | `D-PORTE-CASSE-A-VIDE` | **D3** | le ménage des données de chantier est de la **Verwaltung**. Et la porte est la plus dangereuse de la maison (« 215 chantiers RÉELS d'une seule pression ») : **son refus de droit part avant toute lecture** (`darfKaskade`, `lib/baustelleCascade.js:1801`), donc le défaut est bien un trou de robustesse et non un trou de droit. |
+| **1** | `datencenterRepository.einstellungenSpeichern` · `datencenter/repository.js:102` | `D-JOURNAL-MUET` | **D3** | les réglages du centre de données : **Verwaltung**, par défaut et sans conviction. |
+| **5** | `chatRepository.senden` · `chat/repository.js:705` | `D-AVIS-QUI-NE-PART-PAS` | **AUCUN LOT — K2/K4** | voir §3 : c'est le **transport**, et le registre lui demande un avis que la maison n'a jamais promis à tout fil. |
+| **2** | `chatRepository.dispoSenden` · `chat/repository.js:784` | `D-PORTE-CASSE-A-VIDE` | **AUCUN LOT — K2/K4** | idem. |
+| **1** | `nichtkonformitaetenRepository.sofortmassnahme` · `lib/audit/nichtkonformitaeten.js:518` | `D-AVIS-QUI-NE-PART-PAS` | **AUCUN LOT — à décider** | l'audit et le **Qualitätsmanagement** n'ont **aucun lot** au §3, et ces portes portent déjà deux questions de fond pour Wilfrid (§C de la file). Les attribuer à D1/D2/D3 serait inventer un propriétaire. |
+| **1** | `nichtkonformitaetenRepository.ursacheFesthalten` · `:531` | idem | idem | idem |
+| **1** | `nichtkonformitaetenRepository.massnahmeHinzufuegen` · `:548` | idem | idem | idem |
+| **1** | `nichtkonformitaetenRepository.erklaerungZurueckziehen` · `:755` | idem | idem | idem |
+
+**Récapitulé** : **D3 proposé 29** gestes-défauts (19 + 5 + 4 + 1) · **D1
+proposé 8** (5 + 3) · **D2 attribué 1** · **transport, aucun lot, 7** (5 + 2) ·
+**audit sans lot 4**. 29 + 8 + 1 + 7 + 4 = **49.**
+
+> **LA VRAIE TROUVAILLE DE CE TRI N'EST PAS UNE ATTRIBUTION, C'EST UN MANQUE** :
+> le §3 ne nomme **ni Fahrgemeinschaft, ni Schwarzes Brett, ni Einsatzsteuerung,
+> ni chat, ni Datencenter, ni Qualitätsmanagement**. Treize modules du registre
+> n'ont pas de mot. Tant que la coordination n'en donne pas un, ces lignes ne
+> sont pas « en attente » : elles sont **invisibles**, et c'est la remarque de K2
+> qui a raison.
+
+---
+
+## 3. LES 19 DE LA TÊTE : UNE HYPOTHÈSE QUE JE PUBLIE RÉFUTÉE
+
+`fahrgemeinschaftenRepository.empfangBestaetigen` porte 19 des 53 gestes, et
+c'est la tête de `D-AVIS-QUI-NE-PART-PAS`. **J'ai cru tenir l'explication qui
+les innocentait**, et la source la propose elle-même :
+
+```js
+fahrgemeinschaft/repository.js:1147
+// 17.09.2026 (Gate Sweep ⑦) — « ich komme » deux fois n'est pas deux
+// réponses : la seconde rend la pièce telle quelle, sans trace de plus.
+if (fg.empfangen && fg.empfangen[wer]) return fg;
+```
+
+Si les 19 étaient des **secondes** confirmations, la porte sautait par
+construction, aucun avis ne partait, et la garde fonctionnait. **MESURÉ : c'est
+FAUX.** Sur les 45 gestes de cette porte au relevé, les 19 sans avis sont tous
+une **PREMIÈRE** confirmation de leur couple (pièce, homme) — 0 sur 19 sont des
+répétitions, 44 clefs distinctes pour 45 gestes.
+
+**ET LA MESURE DONNE MIEUX QU'UNE INNOCENTATION, ELLE DONNE UNE ASYMÉTRIE** :
+
+| sur les 45 gestes de la porte | avec contrôle NOTIFICATION |
+|---|---|
+| **un avis est parti** | **21** |
+| **aucun avis n'est parti** | **19** |
+
+La même porte, le même jour, notifie dans 21 cas et pas dans 19. Donc ce n'est
+ni « la porte ne notifie jamais » ni « le registre invente un avis » : **c'est
+une condition qui sépare les deux moitiés, et personne ne l'a encore nommée.**
+Elle vaut un garde si elle est dans la porte, et une correction de registre si
+elle est dans l'oracle. **Je ne l'ai pas mesurée** : c'est la prochaine chose à
+faire sur cette ligne, et elle décide de 19 gestes-défauts sur 49.
+
+**Un cas voisin montre que la porte SAIT notifier** — le même `tor`, un autre
+geste, `NOTIFICATION` vert : `avis = [{ an: "ma:m14", typ: "fahrgemeinschaft_empfang",
+titel: "Mitfahrer bestätigt" }]`, l'acteur étant `m07`. **L'avis va à l'AUTRE
+homme**, celui qui attend le passager, pas à celui qui confirme. Quiconque
+instruira les 19 doit donc lire la cloche de `m14`, pas celle de `m07` : ce
+geste-là échoue sur sa **relecture**, à la cloche du mauvais homme, et pas sur
+son avis.
+
+---
+
+## 4. CE QUE JE N'AI PAS MESURÉ, ET QUI RESTE À QUELQU'UN
+
+- **La condition qui sépare les 21 des 19** (§3). 19 gestes-défauts en dépendent.
+- **Les douze lignes de `D-MOIS-CLOS-SANS-GARDE` qui ont un propriétaire** : la
+  même inversion que `abrechnungNachtragen` peut en tenir plusieurs, les huit
+  portes de suppression d'abord.
+- **Les 5 gestes de `chatRepository.senden`** : la source dit « LE FIL D'UNE
+  ABTEILUNG SONNE CHEZ ELLE, ET NULLE PART AILLEURS » (`chat/repository.js:708`).
+  Si les 5 fils ne sont pas des fils d'Abteilung, l'absence d'avis est voulue et
+  le défaut est au registre. **Je n'ai pas lu les 5 `konvId`.**
+- **Les quatre portes de l'audit** : elles attendent un mot du §3, pas une
+  mesure.

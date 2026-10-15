@@ -149,7 +149,12 @@ est donc levée** — et elle est remplacée par une crainte PRÉCISE, la §2.
 
 ---
 
-## 2. LES VERTS ACCORDÉS SANS LIRE L'ÉCRITURE — **mesuré 82, dont 9 seulement concluent**
+## 2. LES VERTS ACCORDÉS SANS LIRE L'ÉCRITURE — **mesuré 82, et ILS CONCLUENT TOUS LES 82**
+
+> **CORRECTION DU 15.10, ET ELLE VA CONTRE MOI.** Ce titre disait « dont 9
+> seulement concluent ». C'était FAUX, et faux dans le sens qui minimise un vrai
+> problème. Le §2b ci-dessous portait l'erreur ; il est remplacé, pas effacé.
+> **K2 avait raison, moi non**, et la mesure qui tranche est au §2b.
 
 Les quatre lignes qui accordent `PASS` sur le seul `h.ergebnis === "ok"` sont
 des **branches de CODE du registre** — l'affirmation vient du registre, le banc
@@ -175,36 +180,70 @@ la croit :
 **W3 n'a accordé AUCUN vert** sur les 28 jours : la branche existe et ne sert
 pas.
 
-### 2b. **ET 73 DES 82 NE PROUVENT RIEN, PARCE QUE LEUR ÉTAT DE DÉPART N'EST PAS LE MÊME**
+### 2b. **MON OBJECTION ÉTAIT FAUSSE. LE DÉPART DE M2 EST BIEN LE DÉPART DE L'APPEL**
 
-C'est la partie de cette contre-mesure que personne ne m'a donnée, et c'est elle
-qui change la conclusion. **Un seul des quatre contrôles ne compare pas au monde
-d'avant :**
+**Ce que j'avais écrit** : un seul des quatre contrôles compare au monde
+`geschlossen` et non à `k.vor`, donc un `geschrieben` vide n'y conclurait pas, et
+il ne resterait que **9** verts concluants sur 82. **C'est faux.** K2 a demandé
+le recomptage par préfixe de motif ; je l'ai fait, et c'est elle qui lit juste.
+
+**LE RECOMPTAGE, PAR PRÉFIXE DU MOTIF QUE LE BANC ÉCRIT LUI-MÊME** (`M2 :`,
+`V1 :`, `G0 :`, `W3 :`), sur les 28 `BEWEIS-BANC-<jour>.jsonl` du socle :
+
+| préfixe | base du relevé | verts | `geschrieben` vide | non vide | sans mesure |
+|---|---|---|---|---|---|
+| **M2** · CLOSED MONTH | **`geschlossen`** | 164 | **73** | 91 | 0 |
+| **V1** · LIVE RIGHT REMOVED | `k.vor` | 9 | **8** | 1 | 0 |
+| **G0** · MISSING REASON | `k.vor` | 153 | **1** | 5 | **147** |
+| **W3** · WRONG ACTOR | `k.vor` | **0** | 0 | 0 | 0 |
+| | | **326** | **82** | 97 | 147 |
+
+**LES 73 VIDES SONT LES M2, DONC ILS SONT SUR `geschlossen`** — exactement
+l'inverse de ce que j'avais conclu. Les 9 autres sont les V1 et le G0. Mon
+erreur était une inversion d'étiquette : mon tableau du §2 était juste, ma
+prose l'a lu à l'envers.
+
+**ET MON OBJECTION NE SE RETOURNE PAS, ELLE S'ANNULE.** En relisant la source
+pour trouver laquelle de nous deux lisait mal, je trouve que les QUATRE bases
+sont l'état d'où l'appel part :
 
 ```js
-pruefer.mjs:276   const ab = abweichung(k.vor,       nach, { mitMeldungen: false });  // W3
-pruefer.mjs:300   const ab = abweichung(k.vor,       nach, { mitMeldungen: false });  // V1
-pruefer.mjs:353   const ab = abweichung(geschlossen, nach, { mitMeldungen: false });  // M2  ← AUTRE DÉPART
-pruefer.mjs:404   const ab = abweichung(k.vor,       nach, { mitMeldungen: false });  // G0
+pruefer.mjs:314-317  zustandSetzen(k.vor) ; horloge au mois suivant ; on CLÔT   // M2
+pruefer.mjs:328      const geschlossen = await zustandNehmen();                 // ← le monde de l'appel
+pruefer.mjs:350      vi.setSystemTime(new Date(k.geste.uhr));                   // l'horloge seule bouge
+pruefer.mjs:351      const h = await rufen(k.tor, k.akteur, k.built);           // l'appel part d'ICI
+pruefer.mjs:353      const ab = abweichung(geschlossen, nach, …);               // relevé contre ICI
 ```
 
-Pour **M2**, `geschrieben` est l'écart au monde **DÉJÀ CLOS**, pas au monde
-d'avant le geste. Et le motif de la branche le dit lui-même : « la porte
-**n'écrit ni date ni montant** ». Un `geschrieben` vide y signifie donc « rien
-de datable ni de chiffrable n'a bougé depuis la clôture » — **pas** « rien n'a
-bougé ». **L'inférence « vert sans écriture » n'y tient pas.**
+Entre `:328` et `:351` **rien n'écrit dans le monde** — seule l'horloge est
+remise à l'heure du geste (et le commentaire `:329-348` dit pourquoi). Donc
+`geschlossen` n'est pas « un autre départ » : c'est **le départ**. Il est pris
+juste avant l'appel, après les écritures de la clôture, et le relevé se fait
+contre lui. Un `geschrieben` vide y signifie donc bien **« la porte a rendu
+`ok` et n'a rien écrit dans le mois clos »**. Même chose pour V1 et G0, dont
+`k.vor` est reposé avant l'appel. **Les 82 concluent tous les 82.**
 
-**CE QUI RESTE, ET QUI TIENT : 9 verts** — 8 sur `V1`, 1 sur `G0` —, tous
-mesurés depuis `k.vor`. Pour ceux-là, le registre affirme que l'écriture passe,
-rien n'a bougé, et l'affirmation **n'est ni confirmée ni démentie**. Le verdict
-juste est `NICHT_SPIELBAR`, comme le banc le fait déjà dans l'autre sens à
-`pruefer.mjs:376`.
+**CE QUE ÇA COÛTE À MA PROPRE CONCLUSION** : la crainte de la coordination
+n'était pas à diviser par neuf, elle était juste. **73 verts affirment « la
+porte écrit encore après la clôture » sans qu'aucune écriture ait été
+mesurée** — l'affirmation repose sur la seule valeur de retour de la porte. Et
+les 91 non vides, eux, sont des M2 **confirmés par la mesure** : une écriture a
+bien atterri dans le mois clos. Le partage utile n'est donc pas 9 contre 73,
+c'est **73 non étayés contre 91 étayés.**
 
-**ET C'EST EXACTEMENT L'OBJECTION QUE K2 AVAIT DÉJÀ PUBLIÉE CONTRE SA PROPRE
-RÈGLE** (« pour CLOSED MONTH il se mesure contre l'état CLOS et non contre
-l'état d'avant »). Retirer les portes d'avis ne la répare pas : le défaut de M2
-n'est pas le filtre des Meldungen, **c'est l'état de départ.** Une règle qui
-reprend les 82 reprendrait 73 innocents.
+**JE DÉCLINE LE CRÉDIT QUE K2 ME LAISSE.** La coordination écrit qu'elle tient
+mon objection pour « neuve et bonne » et me la laisse à mon nom. Elle n'est pas
+bonne : elle est nulle, pour la raison ci-dessus. L'objection qui tient est
+celle que K2 avait publiée elle-même et qui n'est pas la mienne —
+**`mitMeldungen: false`**, les avis retirés du relevé par construction : une
+porte qui n'aurait fait que sonner se lit « vide ». C'est sa réserve, elle doit
+rester à son nom, et elle borne les 73 par le haut.
+
+**UN TROU QUE LE RECOMPTAGE DÉCOUVRE EN PASSANT, ET IL EST À MOI** : **147 des
+153 verts G0 ne portent AUCUNE mesure.** C'est la branche sans champ de motif
+(`pruefer.mjs:393-395`), qui rend `PASS` sans `mesure`. Ces 147 ne sont ni
+étayés ni réfutables : il n'y a rien à lire. Ils ne sont pas dans les 82 parce
+qu'ils n'ont pas de `geschrieben` du tout — **ce qui est pire, pas mieux.**
 
 ---
 
@@ -349,3 +388,54 @@ contre-mesurer.
 - **La cause ① de D1**, pour la raison du §5.
 - **Les 91 verts `M2` à `geschrieben` NON vide** : ils ont écrit quelque chose,
   et je n'ai pas regardé QUOI.
+
+---
+
+## 7. TROIS MESURES DE K2 QUI CHANGENT MON REGISTRE, ET UNE QUE JE LUI CÈDE
+
+**① UNE SIXIÈME CAUSE, QUE NI ELLE NI MOI N'AVIONS PRÉVUE : « ÉCRIT À CÔTÉ ».**
+Mes cinq causes du §1 partagent les gestes NON mesurés. Celle-ci partage les
+gestes **mesurés** : un geste peut réussir, écrire, et avoir écrit **ailleurs**.
+Le cas de K2 : `markAlleGelesen` marque les avis diffusés `ma:*` et jamais ceux
+de l'homme visé, parce que `who.art` et `who.kontoId` sont absents et que la
+comparaison retombe sur la chaîne `"ma:undefined"`. **Je l'inscris comme une
+classe à part**, et je dis pourquoi elle est la plus dure à voir : mes deux
+tests du §1bis et du §2 la laissent passer tous les deux. Un `geschrieben` non
+vide la déclare étayée (quelque chose a bougé) et un contrôle vert la déclare
+juste (la porte a rendu `ok`). **Ni « rien écrit » ni « bien écrit » ne la
+nomme : il faut comparer la CIBLE de l'écriture à la cible attendue, et aucun de
+mes comptes ne le fait.** Mon §1bis « vert vide = 0 » reste vrai et devient
+moins rassurant : zéro vert vide ne dit rien sur les verts qui ont écrit à côté.
+
+**② LA POLLUTION DE L'ENVELOPPE ATTEINT CE QUE LA MAISON GARDE POUR TOUJOURS,
+ET C'EST UNE DETTE DE PREMIER RANG.** Mon §4 bornait les clefs de mesure à
+4 motifs de verdict, tous des abstentions : cette borne vaut pour **les
+verdicts**, et je la maintiens. Elle ne vaut pas pour **le monde**. K2 mesure
+`clean({…}) === "[object Object]"` vrai (`src/lib/format.js:20`), donc « Grund
+ist Pflicht » ne part jamais et `spure()` enregistre `grund: "[object Object]"` :
+**2 occurrences au 26-11, 26 au 04-12, 29 au 14-12**, puis dans
+`.demo:state:eventlog_archiv_tag_…`, puis dans `.backup:admin_reset:latest`.
+**L'enveloppe du banc est entrée dans le journal d'événements, y a été
+ARCHIVÉE, puis SAUVEGARDÉE.** Ce que mon registre doit dire, et le voici :
+**tout lot qui repart d'un de ces instantanés comme base hérite de la
+saleté** — les instantanés des 26-11, 04-12 et 14-12, leurs archives de journal
+et la sauvegarde `admin_reset:latest`. On ne nettoie pas une pièce à
+conviction ; on refuse de bâtir dessus.
+
+**③ JE CÈDE MA RECOMMANDATION À LA SIENNE, ET SA RAISON EST MEILLEURE.** J'avais
+proposé que le relevé garde **« le retour de la porte, ou au moins un drapeau
+“sauté” »** (§5). K2 refuse le drapeau et veut le **retour brut**, parce qu'un
+drapeau demande à l'instrument de **juger au moment où il mesure** — et c'est
+exactement ce que cette campagne vient de payer trois fois (le mot « mois » de
+M2, le mot « motif » de G0, l'issue attendue lue pour l'issue obtenue à
+`pruefer.mjs:526`). Le retour brut ne juge rien et se relit dans six mois. **Ma
+recommandation est retirée au profit de la sienne** ; la dette, elle, reste
+celle que j'ai mesurée au §5 : `ergebnis` ne garde pas ce que la porte a rendu.
+
+**ET CE QUE JE NE PEUX PAS ENCORE FAIRE** : la répartition de mes **112 lignes
+de bilan** entre les quatre catégories de K2 (12 à éprouver, 9 refus supprimé,
+6 faux rouge, 4 refus des deux côtés) demande l'appartenance geste par geste de
+ses quatre catégories. **Elle n'est pas sur le socle `ddb4f1d77`.** Dès que son
+commit arrive sur `l4c-k2`, c'est une passe et je la rends — en commençant par
+les lignes qui citent un **« refus supprimé »**, puisque ce sont celles où un
+lecteur verra un défaut d'app là où la garde est saine.
