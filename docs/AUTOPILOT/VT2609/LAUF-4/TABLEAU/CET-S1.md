@@ -180,3 +180,13 @@ kontrollen.mjs lui-même). Trois leçons de CET notées pour la suite (role-voit
 corrigé, prise-de-groupe confirmée à l'échelle du catalogue, et le piège du "mauvais
 bouton" : vérifier sous quelle condition de statut un bloc se rend avant de citer son
 bouton). Détail dans `CET-S1/_fini.txt`.
+
+**RECYCLE** : `context_usage.used_tokens` = 420 062 (get_session), au-delà du seuil de
+300 000. Cette fenêtre pousse et s'arrête ici. Reste à faire pour la suivante :
+continuer le groupe IV sur les 99 portes nommées (`LISTES-PAR-FENETRE.md` § CET-S1) —
+modules restants non encore relus ligne ouverte : chatRepository, dateienRepository,
+fahrgemeinschaftRepository, fuhrparkRepository, lnManagementRepository,
+lnPostfachRepository, materialRepository, notificationsRepository (hors les 4 déjà
+motivés), dokumentkatalogRepository. Groupes II/I/III/V/VI de ces mêmes 99 portes pas
+encore commencés. `verwaltungRepository` n'est plus mien (cédé à S3) : ne pas y
+retoucher.
