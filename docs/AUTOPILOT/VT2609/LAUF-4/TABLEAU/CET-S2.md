@@ -166,3 +166,31 @@ précis). Rien n'est resté sans verdict.
    déjà connus).
 3. Nouveau blocage distinct, propre à dokumentAblage : navigation vers un document
    précis non scopée par data-id à aucune des listes trouvées.
+
+## 14:20 — réponse à l'alerte COORD (4e famille de faux vert : vert de schéma)
+
+COORD signale que `essai-pose.mjs` ne contrôle qu'une forme valide, jamais une vraie
+correspondance DOM — et que S1 a dû retirer `unterkunftZuordnungRepository.beenden`
+après l'avoir cru vert (+4, 0 fautif) sur un id en prose du Drehbuch. Les portes citées
+(`unterkunft*`, `dossier.geste`) sont hors de mon lot (domaine Unterkunft, pas le mien).
+Audit fait quand même sur mes 19 gabarits posés :
+
+- Les 16 gabarits qui interpolent un champ eingabe dans un sélecteur (klick/doppelklick)
+  ont chacun été recontrôlés contre un `dossier.mjs` frais ce soir, pas contre ma mémoire
+  du dossier généré plus tôt. Dans les 16, le champ interpolé (`id`, `key`, `belegId`,
+  `mitarbeiterId`) est à chaque fois une clé réelle structurée
+  (ex. `vt2609-bericht-lohn-01`, `23.11-29.11.26|2|3`, `tankbeleg-anfrage-nr-1`, `m01`),
+  jamais une prose `<...>`. Les 2 champs en prose trouvés dans ce même lot de dossiers
+  (`abrechnungId` chez `abrechnungZuruecknehmen`, `korrekturId` chez
+  `korrekturAlsGelesen`) ne sont PAS ceux que mes gabarits interpolent — déjà écartés à
+  l'écriture par la convention RueckwegKnopf (ces deux portes s'ancrent sur `eingabe.id`,
+  qui lui est réel). Aucun cas chez moi de la 4e famille.
+- En relisant pour ce contrôle, j'ai trouvé un AUTRE défaut, réel mais distinct (Réserve
+  ①, pas la famille signalée par COORD) : `tor-sonstigeAntraegeRepository-antragBearbeiten.json`
+  ciblait `button:has-text("Genehmigen")` — texte traduit (`tt()`, SonstigeAntraegeBereich.jsx:215).
+  Corrigé par le glyphe littéral non traduit `✓` (unique parmi les `<button>` de la carte,
+  vérifié par grep — les deux autres `✓` du fichier sont dans des `<div class="fns">`,
+  jamais un bouton). Remesuré : jouables 3941→3948 (+7), 0 fautif, identique à avant
+  correction — le fautif n'était pas la mesure mais la fragilité de l'ancre. Poussé.
+
+Rien d'autre à retirer de mon paquet. Les 19 gabarits tiennent.
