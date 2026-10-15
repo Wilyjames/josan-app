@@ -2636,3 +2636,36 @@ describe("correctif ⑥ — un seul paramètre déclaré, et le geste le nomme",
     expect(einzelArgument(roh, { sid: "s1" }, ctx)).toBeNull();
   });
 });
+
+// ============================================================
+//  `alleAnker` — LE VOCABULAIRE DE LA TABLE `--banc-anker` EST CELUI QUI LA LIT.
+//
+//  `ankerGegenBanc` (ecran/schritte.mjs:374) compare les ancres d'un geste au
+//  tableau que le banc rend, PAR ÉGALITÉ DE CHAÎNE. Si le banc écrivait
+//  « kf-item » là où le Drehbuch écrit « .kf-item », chaque ancre de classe
+//  serait déclarée ABSENTE alors qu'elle est là. Ces témoins tiennent les
+//  trois formes dans l'écriture exacte que `ankerFinden` cherche déjà.
+// ============================================================
+describe("alleAnker — les trois formes d'ancre, dans l'écriture qui les cherche", () => {
+  it("rend data-anker, la classe avec son point et l'id avec son dièse", async () => {
+    const { alleAnker, ankerFinden } = await import("../../../scripts/v10/lauf4/banc/schirme.mjs");
+    const html = '<div data-anker="bestaetigung.zeile" class="kf-item gross" id="zeile-1">'
+      + '<button data-anker="bestaetigung.ja">Ja</button></div>';
+    const a = alleAnker(html);
+    expect(a).toContain("bestaetigung.zeile");
+    expect(a).toContain("bestaetigung.ja");
+    expect(a).toContain(".kf-item");
+    expect(a).toContain(".gross");
+    expect(a).toContain("#zeile-1");
+    // LE CONTRAT : tout ce que `alleAnker` nomme, `ankerFinden` le retrouve.
+    for (const x of a) expect(ankerFinden(html, x).length, x).toBeGreaterThan(0);
+  });
+
+  it("ne rend rien d'un balisage vide, et ne double pas une ancre répétée", async () => {
+    const { alleAnker } = await import("../../../scripts/v10/lauf4/banc/schirme.mjs");
+    expect(alleAnker("")).toEqual([]);
+    expect(alleAnker(null)).toEqual([]);
+    const deux = '<i data-anker="a.b"></i><i data-anker="a.b"></i>';
+    expect(alleAnker(deux)).toEqual(["a.b"]);
+  });
+});
