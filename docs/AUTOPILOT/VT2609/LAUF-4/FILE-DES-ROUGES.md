@@ -919,3 +919,17 @@ est précédé de `//` sur la même ligne. Une poignée de lignes, dans le fichi
 **Et ANC3 n'a rien à corriger. Son commentaire est juste, sa décision est juste, et c'est
 l'instrument qui lit mal. Je le dis ici pour que personne ne lui demande de se taire pour faire
 verdir un banc.**
+
+### R25 — **FERMÉ le 15.10.2026 à 10 h 52, `163a6bed5`, du bon côté**
+
+Corrigé **dans l'instrument**, pas dans le commentaire d'ANC3. Je le vérifie et je le dis parce
+qu'un rouge fermé du mauvais côté serait pire que le rouge.
+
+Le lecteur neutralise les commentaires **en remplaçant leurs caractères par des espaces, jamais en
+les retirant** — donc les numéros de ligne restent ceux du fichier et `zeile` continue de désigner
+la vraie ligne ; et il suit les chaînes et les gabarits pour ne pas prendre le `//` d'une URL pour
+un commentaire. **Et la garde a été resabotée** : une VRAIE section sans `sec-b` posée hors
+commentaire → **ROUGE** ; sabotage retiré → **VERT**. La garde mord encore.
+
+**ANC3 n'a rien eu à corriger, et personne ne lui a demandé de se taire. C'est exactement le bon
+côté.**
