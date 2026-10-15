@@ -52,6 +52,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { repositoriesVon, nacktAlle } from "../../../../../../scripts/v10/gardes/g8-bildschirm-je-tuer.mjs";
 import { korpusVon, hilfsObjekte, hilfsFunktionen } from "../../../../../../scripts/v10/gardes/gate-sweep.mjs";
+import { entree, poser } from "./herkunft.mjs";
 
 const RACINE = execFileSync("git", ["rev-parse", "--show-toplevel"], { encoding: "utf8" }).trim();
 const git = (...a) => { try { return execFileSync("git", a, { encoding: "utf8", cwd: RACINE, maxBuffer: 1 << 28 }); } catch { return null; } };
@@ -158,6 +159,8 @@ function rendement() {
 }
 
 let rouge = 0;
+const verdicts = {};
+let rendu = null;
 console.log("LA CONDITION COMPOSITE — la porte immobile ET son graphe d'appel immobile");
 console.log("  graphe = `korpusVon` de la garde partagée : un niveau d'objets, un second dans");
 console.log("  le même objet, six fonctions de module au plus. BORNE DÉCLARÉE, pas le graphe entier.");
@@ -173,6 +176,7 @@ for (const c of CAS) {
   console.log(`   FAÇADE     ${a.fassade} → ${b.fassade}   (${a.nF} → ${b.nF} lignes)`);
   console.log(`   COMPOSITE  ${a.compo} → ${b.compo}   (${a.nC} → ${b.nC} lignes, ${a.segs} → ${b.segs} délégations suivies)`);
   console.log(`   ${verdict}`);
+  verdicts[c.quoi] = verdict;
   if (verdict !== c.attendu) { console.log(`   DÉRIVE  attendu « ${c.attendu} »`); rouge++; }
 }
 console.log("");
@@ -188,6 +192,7 @@ if (process.argv.includes("--rendement")) {
   console.log("");
   console.log(`LE RENDEMENT   paire NOMMÉE ${RENDEMENT.avant} → ${RENDEMENT.apres}  (quelques minutes)`);
   const r = rendement();
+  rendu = r;
   console.log(`  portes du relevé                        ${r.portes}`);
   console.log(`  FAÇADE immobile · COMPOSITE immobile    ${r.immobileImmobile}`);
   console.log(`  FAÇADE immobile · COMPOSITE A BOUGÉ     ${r.facadeImmobileCompoBouge}   <- ce que le composite AJOUTE`);
@@ -204,6 +209,34 @@ if (process.argv.includes("--rendement")) {
   console.log("  Et mon exposition de 225 portes / 2 214 gestes ne rend, sur cette paire, QU'UN");
   console.log("  SEUL verdict faux — celui du témoin. Le grand nombre était l'exposition ; le");
   console.log("  petit est la faute. C'est ma règle, appliquée à ma propre trouvaille du matin.");
+}
+
+// ── POSER LE RÉSULTAT, pour qu'une garde RAPIDE puisse le vérifier.
+//  La voie est de K12 : la garde lente pose, la garde rapide vérifie la
+//  PROVENANCE. Et les entrées qui comptent ici sont les deux gardes
+//  partagées — `gate-sweep.mjs` et `g8-bildschirm-je-tuer.mjs` — parce que
+//  ce sont elles qui BOUGENT : son correctif de `hilfsFunktionen` a fait
+//  passer le composite du témoin de 121 à 136 lignes. Une pose aurait rougi
+//  ce jour-là ; elle rougira la prochaine fois.
+if (process.argv.includes("--poser")) {
+  const ICI = "docs/AUTOPILOT/VT2609/LAUF-4/outils/M4";
+  const entrees = [
+    entree("HEAD", "scripts/v10/gardes/gate-sweep.mjs"),
+    entree("HEAD", "scripts/v10/gardes/g8-bildschirm-je-tuer.mjs"),
+    entree("HEAD", `${ICI}/condition-composite.mjs`),
+    ...[...new Set(CAS.flatMap((c) => [`${c.avant}|${c.datei}`, `${c.apres}|${c.datei}`]))]
+      .map((x) => entree(x.split("|")[0], x.split("|")[1])),
+  ];
+  const bloc = poser(`${RACINE}/${ICI}/POSE-M4-CONDITION-COMPOSITE.json`, {
+    outil: "condition-composite.mjs",
+    commande: `node ${ICI}/condition-composite.mjs --rendement --poser`,
+    pose: { verdicts, rendement: rendu },
+    fenster: { avant: RENDEMENT.avant, apres: RENDEMENT.apres },
+    entrees,
+  });
+  console.log("");
+  console.log(`POSÉ   ${ICI}/POSE-M4-CONDITION-COMPOSITE.json`);
+  console.log(`       ${bloc.herkunft.gelesen.dateien} entrées, ${bloc.herkunft.gelesen.bytes} octets, empreintes sur LES FICHIERS LUS`);
 }
 
 if (rouge) {

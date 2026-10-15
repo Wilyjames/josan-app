@@ -1,0 +1,97 @@
+{
+ "outil": "condition-composite.mjs",
+ "commande": "node docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/condition-composite.mjs --rendement --poser",
+ "pose": {
+  "verdicts": {
+   "éveil 2026-11-26": "FAÇADE immobile · COMPOSITE immobile",
+   "éveil 2026-12-04": "FAÇADE immobile · COMPOSITE immobile",
+   "éveil 2026-12-06": "FAÇADE immobile · COMPOSITE immobile",
+   "éveil 2026-12-16": "FAÇADE immobile · COMPOSITE immobile",
+   "TÉMOIN (cas prouvé)": "FAÇADE a bougé"
+  },
+  "rendement": {
+   "portes": 559,
+   "immobileImmobile": 511,
+   "facadeImmobileCompoBouge": 0,
+   "facadeBouge": 1,
+   "nonMesurable": 47,
+   "fichiersSrcChanges": 94,
+   "fichiersHotes": 2,
+   "portesDansHotes": 19
+  }
+ },
+ "herkunft": {
+  "fenster": {
+   "avant": "3fe5969a0",
+   "apres": "225584301"
+  },
+  "gelesen": {
+   "dateien": 10,
+   "zeilen": null,
+   "bytes": 372247
+  },
+  "entrees": [
+   {
+    "rev": "HEAD",
+    "chemin": "scripts/v10/gardes/gate-sweep.mjs",
+    "blob": "ff8b7ebe17c08d179d65903d6f1bccd949d5585a",
+    "bytes": 104970
+   },
+   {
+    "rev": "HEAD",
+    "chemin": "scripts/v10/gardes/g8-bildschirm-je-tuer.mjs",
+    "blob": "70bbac0f42302a2ebede31d56f498d0c7f22552c",
+    "bytes": 39307
+   },
+   {
+    "rev": "HEAD",
+    "chemin": "docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/condition-composite.mjs",
+    "blob": "a833bddb1a4440fa7dc954ac59a5d7d9162e86f9",
+    "bytes": 13059
+   },
+   {
+    "rev": "b78be1761",
+    "chemin": "src/modules/dateien/lohnexport.js",
+    "blob": "84a0b876a361aeefaf2ec8addc257cd31353fd76",
+    "bytes": 23268
+   },
+   {
+    "rev": "225584301",
+    "chemin": "src/modules/dateien/lohnexport.js",
+    "blob": "84a0b876a361aeefaf2ec8addc257cd31353fd76",
+    "bytes": 23268
+   },
+   {
+    "rev": "27219d975",
+    "chemin": "src/modules/dateien/lohnexport.js",
+    "blob": "84a0b876a361aeefaf2ec8addc257cd31353fd76",
+    "bytes": 23268
+   },
+   {
+    "rev": "d105fba55",
+    "chemin": "src/modules/dateien/lohnexport.js",
+    "blob": "84a0b876a361aeefaf2ec8addc257cd31353fd76",
+    "bytes": 23268
+   },
+   {
+    "rev": "3fe5969a0",
+    "chemin": "src/modules/dateien/lohnexport.js",
+    "blob": "84a0b876a361aeefaf2ec8addc257cd31353fd76",
+    "bytes": 23268
+   },
+   {
+    "rev": "b78be1761",
+    "chemin": "src/modules/bestaetigung/repository.js",
+    "blob": "2f677328a8b5be41f11ca04bd2d303f66c0db79a",
+    "bytes": 49271
+   },
+   {
+    "rev": "225584301",
+    "chemin": "src/modules/bestaetigung/repository.js",
+    "blob": "04c14103daf90393dbe8feda5d8059b4a668df44",
+    "bytes": 49300
+   }
+  ],
+  "note": "empreinte sur LES FICHIERS LUS, jamais sur la tete git (piege nomme par K12)"
+ }
+}

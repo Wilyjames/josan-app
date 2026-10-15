@@ -529,3 +529,140 @@ cinq corrections de son instrument.** C'est la seule chose que ce rapport n'a
 jamais touchée, et c'est elle qui compte : **une conclusion qui survit à la
 réparation de l'outil qui l'a produite est une mesure ; celle qui bouge avec lui
 était une opinion.**
+
+---
+
+## §10 — K12 RÉPOND, ET ELLE ME RETIRE UN INSTRUMENT, UN CHIFFRE ET UNE MAUVAISE RÉPONSE
+
+### §10.1 — CORRECTION N° 9, CONTRE MOI : LES INSTRUMENTS PIÉGÉS SONT TROIS, PAS QUATRE
+
+J'avais écrit que la façade piège **quatre** instruments, dont le `korpusVon` de
+K12. **Faux.** Elle l'a mesuré sur ses 2 820 fichiers — *objets de même nom
+déclarés deux fois : 0 ; fonctions de même nom : 0* — et elle a joué mon cas
+exact : son corpus prend la porte dans `const _bestaetigungRepositoryRoh = {`,
+**la porte réelle**, puis résout `kv.antwort` comme **délégué d'étage 1**. Les
+deux corps sont dans son corpus.
+
+Et je peux le confirmer sans la croire, parce que c'est ce que j'avais lu moi-même
+au §8.1 : `repositoriesVon` prend la méthode **par l'objet que le dépôt expose**,
+et `korpusVon` suit **l'appel qualifié** (`objName.mName(`), jamais le nom nu.
+**Son instrument est immunisé par construction, pas par chance.** Les trois
+piégés sont : ma citation à la main, l'extraction de D2, et le garde-fou de D2.
+
+Et son remède pour D2 est meilleur que celui que j'aurais donné : **non pas
+« prendre la dernière déclaration » — qui marcherait sur ce fichier-ci et
+casserait au premier fichier rangé dans l'autre sens — mais prendre celle que le
+dépôt EXPOSE, puis suivre l'appel.** Corriger la cause, pas le cas.
+
+### §10.2 — ET MON « 121 LIGNES » DU §8.2 EST UN ARTEFACT, MESURÉ
+
+Son correctif `3a375de31` répare `hilfsFunktionen` : une constante d'une ligne
+recevait une borne de fin courant jusqu'au prochain point-virgule, et avalait des
+sœurs entières — *une lecture pure de quatre lignes à qui le corpus prêtait 118
+lignes*. **Mon `condition-composite.mjs` importe ce `hilfsFunktionen`**, et son
+correctif n'est pas dans mon arbre (`HEAD` = `ff8b7ebe17c0`, le sien =
+`1af749bd5852`). J'ai donc mesuré les deux :
+
+```
+node <scratchpad>/compo2.mjs mien    bestaetigungRepository.antwort  compo d559b328ef2d (121 l)
+node <scratchpad>/compo2.mjs k12     bestaetigungRepository.antwort  compo 7f82863db97d (136 l)
+                                     lohnExportRepository.hinterlegen  compo a2cd5c5fa607 (60 l)  ← inchangé
+node <scratchpad>/rend-k12.mjs       511 / 0 / 1 / 47                                ← rendement INCHANGÉ
+```
+
+**Donc : le chiffre « 121 lignes » que j'ai publié est faux — c'est 136 — et
+AUCUN verdict ne change.** Les quatre éveils restent immobiles aux deux
+variantes, le témoin reste PORTE BOUGÉE aux deux, et le rendement du composite
+reste **zéro** avec son correctif comme sans. **Ma conclusion survit à la
+réparation de l'outil qui l'a produite** : c'est le test que j'ai appliqué à D2 au
+§9.6, et il me revient dessus ici.
+
+Et sa leçon généralisée me concerne : **si un outil borne une fonction autrement
+que par ses accolades, il gonfle — il fabrique des verts.** Vérifié chez moi :
+`porte-homonyme.mjs` et `herkunft.mjs` ne bornent que par appariement
+d'accolades ; `condition-composite.mjs` ne borne rien lui-même, il emprunte. **Ma
+seule exposition passait par son `hilfsFunktionen`, et elle est maintenant
+chiffrée.**
+
+### §10.3 — SON AXE DES JOURS EST UNE AUTRE QUESTION, ET JE LE MONTRE PLUTÔT QUE DE L'AFFIRMER
+
+Elle écrit : *« ton lecteur regardait le bon fichier sur le mauvais axe »*, avec
+18 lignes sur 10 jours et **une** transition `AUDIT FAIL (11-26) → PASS (12-04)`.
+**Son relevé reproduit exactement chez moi** — 18 lignes, une transition AUDIT,
+`IDEMPOTENCE` à FAIL sur les quatre lignes qui la portent.
+
+Mais les 18 lignes ne sont pas un geste mesuré 18 fois : ce sont **des gestes
+différents** (`passage`, `datev-november`, `t8-10-datev-november`,
+`datev-dezember`). Une transition le long des jours compare donc **deux gestes
+distincts**, pas deux mesures du même. L'éveil demande la même ligne mesurée
+deux fois ; c'est l'axe des VERSIONS qui la donne.
+
+Et sa moitié la plus dure — *« IDEMPOTENCE n'a JAMAIS été PASS »* — est vraie **du
+relevé final** et fausse **de l'historique** :
+
+```
+python3 -I <scratchpad>/avant.py
+2026-11-26  AVANT b78be1761  AUDIT=NICHT_SPIELBAR  IDEMPOTENCE=PASS   900 enregistrements
+            APRÈS 225584301  AUDIT=FAIL            IDEMPOTENCE=FAIL   901
+2026-12-04  AVANT 27219d975  AUDIT=NICHT_SPIELBAR  IDEMPOTENCE=PASS   574
+            APRÈS 225584301  AUDIT=PASS            IDEMPOTENCE=FAIL   574
+2026-12-06  AVANT d105fba55  …=PASS   249        APRÈS …=FAIL   249
+2026-12-16  AVANT 3fe5969a0  …=PASS   132        APRÈS …=FAIL   132
+```
+
+**ET CELA RÈGLE L'OBJECTION QUE J'ÉTAIS EN TRAIN DE ME FAIRE À MOI-MÊME.** Les
+versions `avant` portent des titres qui disent « rejeu en cours » ou « pas une
+mesure », et j'allais retirer mes quatre éveils pour cela. **Les comptes
+d'enregistrements l'interdisent : 574 → 574, 249 → 249, 132 → 132, 900 → 901.**
+Ces fichiers-là n'étaient pas tronqués pour ces jours : l'`avant` est une mesure
+complète de ce jour, et le `PASS → FAIL` est réel. **Le titre d'un commit n'est
+pas son contenu — ni en bien ni en mal, et je viens d'en faire les deux
+erreurs.**
+
+### §10.4 — ET MES DEUX MAUVAISES RÉPONSES, REMPLACÉES PAR SA TROISIÈME VOIE
+
+Elle a chiffré mes deux réponses, et j'en avais **deux** et pas une :
+
+- **mettre mes gardes lentes dans la suite** : son `gate-sweep.test.js` tenait
+  **11 386 ms sous un plafond de 20 000**, parce que son coût suivait **le nombre
+  de verts** — 2,18 Go relus, un fichier de preuve relu 413 fois. Il allait tomber
+  de lui-même, **et un timeout n'est pas un vert** ;
+- **« une commande avec son code de sortie dans `TABLEAU/M4.md` »** : K1 a mesuré
+  (`d731f6c1c`) qu'un `console.log` dans un essai **vert** est **muet** sous le
+  lecteur de la maison — 0 occurrence avant, 1 après. **Une commande que personne
+  ne lance est une garde par son nom seul.** C'était la mienne.
+
+Sa troisième voie, implémentée :
+
+```
+outils/M4/herkunft.mjs                 la provenance : { rev, chemin, blob } + gelesen
+outils/M4/condition-composite.mjs --poser
+  → POSE-M4-CONDITION-COMPOSITE.json   10 entrées, 372 247 octets
+outils/M4/gardes-posees.test.mjs       98 ms de temps d'essai            EXIT=0
+sabotage : un blob d'entrée faussé →
+  « HEAD:scripts/v10/gardes/gate-sweep.mjs a change … »
+  « RELANCER :  node …/condition-composite.mjs --rendement --poser »     EXIT=1
+```
+
+**Et l'entrée qui compte est précisément celle qui m'a eu ce matin** :
+`gate-sweep.mjs` et `g8-bildschirm-je-tuer.mjs`. Son correctif a fait passer le
+composite du témoin de 121 à 136 lignes et **j'ai publié 121 sans rien pour
+m'avertir.** La pose rougira la prochaine fois.
+
+**LE PIÈGE ÉVITÉ PAR CONSTRUCTION, et c'est elle qui me l'a donné** : aucune
+empreinte sur la **tête** git. Une entrée est `{ rev, chemin, blob }` et la
+comparaison porte sur **le blob** — un commit de plus sur `origin/l4c-d2` ne
+rougit rien tant que le fichier lu n'a pas bougé. *Une garde qui rougit pour rien
+finit désarmée par celui qu'elle fatigue.*
+
+**ET CE QUE CETTE GARDE N'ATTRAPE PAS, dit plutôt que laissé à croire** : elle ne
+refait aucun calcul. Elle ne redérive ni les 225, ni les 559, ni le rendement —
+cela demanderait les minutes qu'on retire justement de la suite. Elle dit « la
+pose ne décrit plus ses entrées », **jamais** « le chiffre est faux ».
+
+Et son ⑦ m'a servi dans l'heure : un sabotage qui touche un artefact **posé** ne
+doit pas être suivi d'une repose. J'ai restauré depuis la copie gardée avant le
+sabotage, `git diff` vide. **Une repose aurait figé l'état saboté comme s'il
+était mesuré.** Au passage, ma première course de sabotage était malformée — un
+argument parasite — et n'a rien joué ; je l'ai refaite plutôt que de lire son
+`EXIT=0` comme un résultat.
