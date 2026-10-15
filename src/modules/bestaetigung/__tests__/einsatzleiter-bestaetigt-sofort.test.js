@@ -39,7 +39,16 @@ describe("la saisie de l'Einsatzleitung s'applique tout de suite", () => {
     const iVal = k.indexOf("rueckmeldungValidieren(");
     expect(iErf).toBeGreaterThan(-1);
     expect(iVal).toBeGreaterThan(iErf);
-    expect(k).toMatch(/id:\s*rueckmeldung\.id/);
+    // 15.10.2026 (LAUF 4, D-IDEM) — LE REPÈRE SUIT LE SITE D'APPEL, ET IL
+    // DEMANDE DÉSORMAIS PLUS QU'AVANT. Il pinglait `id: rueckmeldung.id`,
+    // l'objet LOCAL. Depuis que `erfassen` dédoublonne l'envoi
+    // (`bestaetigung/repository.js:517`, forme (a)), cet objet peut désigner
+    // un retour qui n'a JAMAIS été rangé : sur un envoi rejoué la porte rend
+    // le PREMIER retour, et valider l'id local viserait un introuvable. Ce
+    // que ce banc doit tenir, c'est « le MÊME retour » — donc celui que la
+    // porte a rangé, et c'est ce qu'on exige ici, repli compris.
+    expect(k).toMatch(/const\s*\{\s*ergebnis:\s*erfasst\s*\}\s*=\s*await\s+rueckmeldungErfassen\(/);
+    expect(k).toMatch(/id:\s*\(erfasst\s*&&\s*erfasst\.id\)\s*\|\|\s*rueckmeldung\.id/);
     expect(k).toMatch(/entschiedenVon:\s*wer/);
   });
 

@@ -824,7 +824,19 @@ const kv = {
       // d'avant ce soir sont tous nés de l'écran `ziele`, celui du Teamleiter.
       gesetztVon: uebernehmen("gesetztVon", ZIEL_POSEUR_STANDARD),
     };
-    const neu = alt ? { ...alt, ...felder } : { id: z.id || uid(), ...felder, createdAt: jetzt() };
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
+    // ENVOI N'EST PAS DEUX OBJECTIFS. La garde du dessus est armee par l'id : elle
+    // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
+    // seul chemin qu'un double clic emprunte. Mesure du banc rouge : deux envois du meme objectif posaient 2 objectifs dans la semaine 48, et le taux d'atteinte comptait deux fois le meme objectif.
+    // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
+    // (`clientRequestId`, l'idiome de la maison : `todoSpeichern` l.334 et
+    // `berichtSpeichern` l.1152) : une clef deja vue rend l'ecriture deja
+    // faite, sans erreur rendue a l'appelant et sans second effet.
+    const clientRequestId = !z.id ? (clean(z.clientRequestId) || null) : null;
+    const gleicherRuf = clientRequestId
+      && S.ziele.find((x) => x && x.clientRequestId === clientRequestId);
+    if (gleicherRuf) return gleicherRuf;
+    const neu = alt ? { ...alt, ...felder } : { id: z.id || uid(), ...felder, clientRequestId, createdAt: jetzt() };
     await sSet(KOORD_KEY, {
       ...S,
       ziele: alt ? S.ziele.map((x) => x.id === neu.id ? neu : x) : [...S.ziele, neu],

@@ -418,7 +418,7 @@ const _roh = {
   //  chevauchement (`abwesenheitUeberschneidung`) et sa propre porte.
   // ============================================================
   async abwesenheitEintragen({ person, von, bis, art, grund = "", akteur, rolle,
-    kanal = "einsatzleiter", maId = null } = {}) {
+    kanal = "einsatzleiter", maId = null, clientRequestId = null } = {}) {
     const kFehler = quelleFehler(kanal);
     if (kFehler) throw new Error(kFehler);
     const name = clean(person && typeof person === "object" ? person.name : person);
@@ -431,11 +431,23 @@ const _roh = {
     if (!a) throw new Error(ABWESENHEIT_OHNE_ART);
     await abschlussWachePruefen(await abschlussKontext({ tag: v, rolle, grund }));
 
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX ABSENCES.
+    // Mesure du banc rouge : deux departs du meme clic posaient 2 absences
+    // `status: "genehmigt"` sur la MEME periode pour la meme personne — deux
+    // conges accordes pour un seul demande.
+    // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
+    // (`clientRequestId`, l'idiome de la maison) : une clef deja vue rend
+    // l'ecriture deja faite, sans erreur rendue a l'appelant et sans second
+    // effet. Le premier envoi fait foi, et deux envois DELIBERES restent deux
+    // envois : ils portent deux clefs. La clef passe APRES toutes les gardes
+    // de la maison (role, mois clos, validateurs) : elle ne transforme jamais
+    // un geste refuse en geste accepte.
+    const ruf = clean(clientRequestId) || null;
     const ts = jetztIso();
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const eintrag = { id: rid(), name, maId, typ: a, von: v, bis: b,
       status: "genehmigt", quelle: "buero", akteur: clean(akteur) || null, ts,
-      grund: clean(grund) || null };
+      clientRequestId: ruf, grund: clean(grund) || null };
     // 15.10.2026 · D1 (LAUF 4, domaine Schicht, cellules DOUBLE CLICK et
     //  IDEMPOTENCE — `abweichung: ["state:antraege"]`) — LA MÊME ABSENCE NE
     //  S'INSCRIT PAS DEUX FOIS.
@@ -445,6 +457,20 @@ const _roh = {
     //  absence — même homme, même période, même type, même canal — et la paie
     //  lisait deux absences là où il y en avait une. L'identité venait de
     //  `rid()` : rien ne pouvait la reconnaître.
+    //
+    //  15.10.2026 (fusion du socle 95) — DEUX GARDES ICI, ET ELLES NE
+    //  RECONNAISSENT PAS LE MÊME GESTE. D-IDEM a posé la CLEF D'ENVOI
+    //  (`clientRequestId`, frappée par l'émetteur) ; la mienne reconnaît le
+    //  CONTENU. Une clef d'envoi n'attrape que les appelants qui en frappent
+    //  une ; un appelant muet — le geste du Drehbuch, l'écran qui n'en pose
+    //  pas — passerait à travers. Les deux restent, et L'ORDRE N'EST PAS
+    //  ARBITRAIRE : la maison l'a déjà tranché à `antraege/repository.js`
+    //  (`antragStellen`) — « un identifiant explicite est une identité
+    //  AFFIRMÉE par l'appelant. Deux id différents sont deux dépôts, et c'est
+    //  à l'id — pas à la ressemblance — de trancher quand on l'a. »
+    //  Donc : la clef d'abord, le contenu comme filet de ceux qui n'en
+    //  nomment aucune.
+    //
     //  LA RECONNAISSANCE EST DANS LA MÊME FILE QUE L'ÉCRITURE (`sSeriell` sur
     //  la clé) : la chercher dehors laisserait passer deux appels en vol.
     //  CE QUE LA GARDE NE FERME PAS : une autre période, un autre type. Le
@@ -454,11 +480,13 @@ const _roh = {
     const posiert = await sSeriell("state:antraege", async () => {
       const frisch = await sGet("state:antraege", []);
       const liste = Array.isArray(frisch) ? frisch : [];
+      const perRuf = ruf && liste.find((x) => x && x.clientRequestId === ruf);
+      if (perRuf) return { ...perRuf, unveraendert: true };
       const schon = liste.find((x) => x && x.name === name && x.von === v && x.bis === b
         && x.typ === a && x.quelle === "buero" && !x.zurueckgenommen);
       if (schon) return { ...schon, unveraendert: true };
       await sSet("state:antraege", [...liste, eintrag]);
-      return eintrag;
+      return { eintrag };
     });
     if (posiert && posiert.unveraendert) return posiert;
     // Un Zeitbefund de JOUR par jour couvert : c'est là que la provenance se
@@ -539,18 +567,35 @@ const _roh = {
   //  s'ajoute à la liste, elle n'écrase jamais la précédente (garde n°158).
   // ============================================================
   async korrigieren({ sid, tag, person, ort, kategorie, text, akteur, rolle,
-    feld = null } = {}) {
+    feld = null, clientRequestId = null } = {}) {
     const kFehler = korrekturFehler({ kategorie, text });
     if (kFehler) throw new Error(kFehler);
     const id = zeitbefundId({ sid, tag, person });
     if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX CORRECTIONS.
+    // Mesure du banc rouge : deux departs du meme clic posaient 2 corrections identiques
+    // sur le meme Zeitbefund, et la chefin voyait deux fois la meme remarque a
+    // viser (`korrekturAlsGelesen` en demande une par ligne).
+    // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
+    // (`clientRequestId`, l'idiome de la maison) : une clef deja vue rend
+    // l'ecriture deja faite, sans erreur rendue a l'appelant et sans second
+    // effet. Le premier envoi fait foi, et deux envois DELIBERES restent deux
+    // envois : ils portent deux clefs. La clef passe APRES toutes les gardes
+    // de la maison (role, mois clos, validateurs) : elle ne transforme jamais
+    // un geste refuse en geste accepte.
+    const ruf = clean(clientRequestId) || null;
+    if (ruf) {
+      const zAlt = (await sGet(ZEITBEFUND_KEY, {}))[id] || null;
+      const schon = ((zAlt && zAlt.korrekturen) || []).find((k) => k && k.clientRequestId === ruf);
+      if (schon) return schon;
+    }
     // Le motif de la correction EST le texte : la garde du mois clos le reçoit,
     // et ne peut donc plus refuser « ohne Grund » sur une correction motivée.
     const kontext = await abschlussKontext({ tag, rolle, grund: text });
     await abschlussWachePruefen(kontext);
 
     const eintrag = { id: rid(), kategorie: clean(kategorie), text: clean(text),
-      feld: clean(feld) || null, akteur: clean(akteur) || null,
+      feld: clean(feld) || null, akteur: clean(akteur) || null, clientRequestId: ruf,
       rolle: clean(rolle) || null, ts: jetztIso(), gesehen: null };
     await zusatzSchreiben(id, (alt) => {
       const z = leeresZusatz(alt, { sid, tag, person, ort });
@@ -805,7 +850,7 @@ const _roh = {
   // ============================================================
   async abrechnungNachtragen({ sid, tag, person, ort, minuten, kategorie, text,
     grund, beleg = null, vorschlagMinuten = null, satzCentProStunde = null,
-    akteur, rolle } = {}) {
+    akteur, rolle, clientRequestId = null } = {}) {
     const rFehler = nachtragRolleFehler(rolle);
     if (rFehler) throw new Error(rFehler);
     const aFehler = abrechnungFehler({ kategorie, text, minuten });
@@ -819,6 +864,26 @@ const _roh = {
     const kontext = await abschlussKontext({ tag, rolle, grund });
     await abschlussWachePruefen(kontext);
     if (!kontext || !kontext.nachMonatsabschluss) throw new Error(NACHTRAG_MONAT_OFFEN);
+
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX NACHTRAEGE. ET CELUI-CI PORTE DE L'ARGENT.
+    // Mesure du banc rouge : deux departs du meme clic posaient 2 Nachtraege sur le meme
+    // Zeitbefund — donc les MEMES minutes payees deux fois, au tarif
+    // `satzCentProStunde`, dans un mois DEJA CLOS que personne ne relira.
+    // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
+    // (`clientRequestId`, l'idiome de la maison) : une clef deja vue rend
+    // l'ecriture deja faite, sans erreur rendue a l'appelant et sans second
+    // effet. Le premier envoi fait foi, et deux envois DELIBERES restent deux
+    // envois : ils portent deux clefs. La clef passe APRES toutes les gardes
+    // de la maison (role, mois clos, validateurs) : elle ne transforme jamais
+    // un geste refuse en geste accepte.
+    const ruf = clean(clientRequestId) || null;
+    if (ruf) {
+      const zAlt = (await sGet(ZEITBEFUND_KEY, {}))[id] || null;
+      // Le Nachtrag se range dans `korrekturen`, avec `art: ABRECHNUNG_ART` —
+      // c'est la meme liste que les corrections, et `version` s'y compte.
+      const schon = ((zAlt && zAlt.korrekturen) || []).find((n) => n && n.clientRequestId === ruf);
+      if (schon) return schon;
+    }
 
     const abr = minutenZahl(minuten);
     const vor = minutenZahl(vorschlagMinuten);
@@ -841,7 +906,7 @@ const _roh = {
       minuten: abr, vorschlagMinuten: vor, satzCentProStunde: satz,
       abweichungMinuten: abw ? abw.minuten : null,
       abweichungCent: abw ? abw.euroCent : null,
-      version, akteur: wer, rolle: clean(rolle) || null,
+      version, akteur: wer, rolle: clean(rolle) || null, clientRequestId: ruf,
       ts, gesehen: null, gesehenVon: null, zurueckgenommen: null,
       nachtrag: { grund: clean(grund), von: wer, ts, monat } };
     // 15.10.2026 · D1 (LAUF 4, domaine Schicht, cellules DOUBLE CLICK et

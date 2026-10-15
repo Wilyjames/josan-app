@@ -153,11 +153,38 @@ describe("ANSCHLÄGE · le Brett dit ce qui part et ce qui reste", () => {
   });
 
   it("le MOTIF traverse la porte jusqu'au Verlauf (n°158)", () => {
-    expect(BRETT).toMatch(/an\.loeschen\(a\.id, r\.text\)/);
-    expect(lis("../../anschlaege/hooks.js")).toMatch(/loeschen: async \(id, grund\)/);
+    // 15.10.2026 · D1 — CES TROIS ASSERTIONS ÉTAIENT COLLÉES À L'ARITÉ EXACTE
+    //  DES APPELS, ET UN TROISIÈME ARGUMENT LÉGITIME LES A CASSÉES. D-IDEM a
+    //  ajouté `clientRequestId` à la chaîne entière (écran → hook → porte) :
+    //  `an.loeschen(a.id, r.text)` est devenu
+    //  `an.loeschen(a.id, r.text, delRuf(a.id))`, et le `\)` que ces regex
+    //  exigeaient juste après le motif n'y est plus. **Le motif traverse
+    //  toujours** — la claim de cette clause est intacte, c'est sa FORME de
+    //  mesure qui était trop serrée. Même famille que la fenêtre de 1 200
+    //  caractères d'`agenten-r17` et que les instruments à numéro de ligne :
+    //  UNE ASSERTION QUI ÉPOUSE L'ARITÉ MESURE L'ARITÉ, PAS LA PROMESSE.
+    //  On exige donc que le motif soit LÀ, À SA PLACE, sans interdire qu'on
+    //  passe davantage après lui — et chaque forme est suivie de son TÉMOIN
+    //  CONTRAIRE, pour qu'un relâchement ne devienne pas un vert vide.
+    const PASSE_LE_MOTIF = /an\.loeschen\(\s*a\.id\s*,\s*r\.text\b/;
+    expect(BRETT, "l'écran passe l'id ET le motif").toMatch(PASSE_LE_MOTIF);
+    expect(PASSE_LE_MOTIF.test("await an.loeschen(a.id)"),
+      "TÉMOIN : un appel sans motif ne passerait pas").toBe(false);
+
+    const HOOK_PREND_LE_MOTIF = /loeschen: async \(\s*id\s*,\s*grund\b/;
+    expect(lis("../../anschlaege/hooks.js"), "le hook prend le motif en second")
+      .toMatch(HOOK_PREND_LE_MOTIF);
+    expect(HOOK_PREND_LE_MOTIF.test("loeschen: async (id) => {"),
+      "TÉMOIN : un hook sans motif ne passerait pas").toBe(false);
+
     const repo = lis("../../anschlaege/repository.js");
     // 05.09 (S72) : la porte reçoit aussi les surcharges des Schreibrechte.
-    expect(repo).toMatch(/async loeschen\(\{ id, von, vonRolle, grund = null, schreibRechte = null \}\)/);
+    const PORTE_NOMME_SES_CHAMPS = /async loeschen\(\{[^}]*\bvonRolle\b[^}]*\bgrund = null\b[^}]*\bschreibRechte = null\b/;
+    expect(repo, "la porte nomme le motif et les surcharges dans ses champs")
+      .toMatch(PORTE_NOMME_SES_CHAMPS);
+    expect(PORTE_NOMME_SES_CHAMPS.test("async loeschen({ id, von, vonRolle })"),
+      "TÉMOIN : une porte sans `grund` ne passerait pas").toBe(false);
+
     expect(repo, "un motif qui s'arrête à l'écran n'est pas une trace")
       .toMatch(/grund: \(typeof grund === "string" && grund\.trim\(\)\) \|\| null/);
   });

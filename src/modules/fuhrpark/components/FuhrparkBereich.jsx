@@ -1006,6 +1006,17 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
   const fileRef = useRef(null);
   const dokumente = (fp.dokumente || []).filter((d) => d.fahrzeugId === f.id)
     .sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CE DEPOT. Frappee au
+  // premier essai, gardee tant que le depot n'a pas reussi : un second choix
+  // du meme fichier, un F5 pendant l'envoi ou un rejeu de la file hors-ligne
+  // repart avec la MEME clef, et la porte rend la piece deja rangee. Elle
+  // retombe apres un succes : le prochain fichier est un depot neuf.
+  //  POURQUOI LA CLEF NE PEUT PAS ETRE `dateiId` : il est frappe LIGNE SUIVANTE,
+  //  a chaque essai. Un nouvel essai presenterait une clef neuve, et une garde
+  //  posee sur lui ne verrait jamais le doublon. La clef juge l'ENVOI.
+  const dokRufRef = useRef(null);
+  const dokRuf = () => (dokRufRef.current = dokRufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const upload = async (e) => {
     const file = e.target.files && e.target.files[0];
     e.target.value = "";
@@ -1015,7 +1026,9 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
       const prep = await prepFile(file);
       const dateiId = "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
       await saveFile(dateiId, prep);
-      await fp.fahrzeugDokumentAnlegen({ fahrzeugId: f.id, art, titel: prep.name, dateiId, dateiName: prep.name, wer });
+      await fp.fahrzeugDokumentAnlegen({ fahrzeugId: f.id, art, titel: prep.name, dateiId, dateiName: prep.name, wer,
+        clientRequestId: dokRuf() });
+      dokRufRef.current = null;
       toast && toast("✓ " + tt(dokArtLabel(art)) + " " + tt("im Fahrzeugpostfach abgelegt"));
     } catch (err) { toast && toast(tt(err.message), "err"); }
     setBusy(false);
@@ -1549,11 +1562,20 @@ function EreignisseTab({ fp, toast }) {
   const list = useMemo(() => ereignisseAngereichert(fp.ereignisse, fp.fahrzeuge, fzFilter || null),
     [fp.ereignisse, fp.fahrzeuge, fzFilter]);
   const summe = ereignisseKosten(fp.ereignisse);
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
+  // premier clic, gardee tant que l'envoi n'a pas reussi : un double clic, un
+  // F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec la MEME
+  // clef, et la porte rend la ligne deja ecrite. Apres un succes elle retombe,
+  // et le prochain formulaire est une piece neuve.
+  const rufRef = useRef(null);
+  const ruf = () => (rufRef.current = rufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
 
   const speichern = async () => {
     try {
-      await fp.ereignisSpeichern({ ...form, kosten: zahl(form.kosten) });
+      await fp.ereignisSpeichern({ ...form, kosten: zahl(form.kosten), clientRequestId: ruf() });
       toast && toast("✓ " + tt("Ereignis gespeichert"));
+      rufRef.current = null;
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -1855,7 +1877,16 @@ function VersicherungTab({ fp, toast }) {
   const byId=useMemo(()=>new Map(fp.fahrzeuge.map((f)=>[f.id,f])),[fp.fahrzeuge]);
   const rows=useMemo(()=>[...(fp.versicherungen||[])].sort((a,b)=>String(a.kennzeichen||"").localeCompare(String(b.kennzeichen||""))),[fp.versicherungen]);
   const summe=rows.reduce((s,v)=>s+(Number(v.beitrag)||0)+(Number(v.beitragBisJanuar)||0),0);
-  const speichern=async()=>{try{await fp.versicherungSpeichern({...form,beitrag:zahl(form.beitrag),beitragBisJanuar:zahl(form.beitragBisJanuar)});setForm(null);toast&&toast("✓ "+tt("Versicherung gespeichert"));}catch(e){toast&&toast(tt(e.message),"err");}};
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
+  // premier clic, gardee tant que la police n'a pas ete ecrite : un double
+  // clic, un F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec
+  // la MEME clef, et la porte rend la police deja ecrite. Elle retombe au
+  // SUCCES, la ou le formulaire se vide — un contrat suivant (changement
+  // d'assureur) est donc un envoi neuf, et reste un second contrat.
+  const vsRufRef=useRef(null);
+  const vsRuf=()=>(vsRufRef.current=vsRufRef.current
+    ||("r-"+Math.random().toString(36).slice(2,12)+"-"+Date.now().toString(36)));
+  const speichern=async()=>{try{await fp.versicherungSpeichern({...form,beitrag:zahl(form.beitrag),beitragBisJanuar:zahl(form.beitragBisJanuar),clientRequestId:vsRuf()});vsRufRef.current=null;setForm(null);toast&&toast("✓ "+tt("Versicherung gespeichert"));}catch(e){toast&&toast(tt(e.message),"err");}};
   // 04.09.2026 (règle 1) — audit A2-15 : `titel` seul pour un CONTRAT qui porte
   // des cotisations. La boîte nomme le véhicule, le numéro et le montant.
   const loeschen=async(v)=>{
@@ -1908,11 +1939,20 @@ function KfzKostenTab({ fp, toast }) {
   const summe = kfzKostenSumme(fp.kfzKosten);
   const nachArt = useMemo(() => kfzKostenNachArt(fp.kfzKosten), [fp.kfzKosten]);
   const rows = useMemo(() => kfzKostenAngereichert(fp.kfzKosten, fp.fahrzeuge), [fp.kfzKosten, fp.fahrzeuge]);
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
+  // premier clic, gardee tant que l'envoi n'a pas reussi : un double clic, un
+  // F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec la MEME
+  // clef, et la porte rend la ligne deja ecrite. Apres un succes elle retombe,
+  // et le prochain formulaire est une piece neuve.
+  const rufRef = useRef(null);
+  const ruf = () => (rufRef.current = rufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
 
   const speichern = async () => {
     try {
-      await fp.kfzKostenSpeichern({ ...form, betrag: zahl(form.betrag) });
+      await fp.kfzKostenSpeichern({ ...form, betrag: zahl(form.betrag), clientRequestId: ruf() });
       toast && toast("✓ " + tt("Kfz-Kosten gespeichert"));
+      rufRef.current = null;
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };

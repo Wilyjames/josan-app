@@ -286,6 +286,151 @@ redemander.
 - **Un chiffre tire d un `git log` sans revision nommee est un chiffre de SA
   branche, pas du depot** (M4, correction n°10 contre elle-meme, tete 545b6b17a :
   la meme marge mesuree rang 1, 14 et 62 sur trois branches).
+- **UN INSTRUMENT QUI DEFINIT UN MOT AUTREMENT QUE LE PROGRAMME QU IL MESURE NE
+  MESURE PAS CE PROGRAMME** (7e forme de fausse accusation, D2 et coordination
+  cloud, 15.10) : le controle comptait les avis par IDENTIFIANT NEUF alors que
+  la maison REMPLACE sa cloche par son issue sur la MEME clef (Gate Sweep ⑩,
+  23.09) — satisfaire le controle cote app aurait fait sonner deux cloches
+  contradictoires, un RECUL. Le remede n invente aucune semantique : l app
+  tranche deja par le contenu (`sende`, notifications/repository.js, garde
+  l entree d origine a contenu identique, la remplace a contenu change ;
+  `meldungUnveraendert`, exportee pour cela, `NICHT_VERGLEICHEN` n ignore que
+  created_at). Et la citation se donne par le TEXTE de la fonction : TROIS commentaires de
+  la maison citent un « :295 » qui tombe sur une ligne vide (abwesenheit
+  logic.js:328, kraftstoff logic.js:642 et :689 ; le « cinq » comptait des
+  occurrences du NOM publiees comme un compte de NUMEROS).
+- **8e forme, la famille des homonymes, troisieme fois : un index par CLEF
+  d ecran filtre en silence un geste cite par son TITRE AFFICHE**
+  (pruefer.mjs filtre par LESER[l.schirm] indexe « plan », « bestaetigung »…
+  quand le geste dit « Leistungsnachweise » — le lecteur est ecarte et la
+  regle stricte s applique a une trace que le Rueckweg garde expres).
+- **Un mur se mesure, ne se declare pas, et ne se cable jamais dans une
+  garde ; un COMPTE se declare et rougit a la derive** (K12, 15.10). Sa
+  paire, M4 : un mur ne dit pas avec qui il l a partage. Et D2 : un chiffre
+  d une seule course ne dit pas son bruit — avant de publier un ecart,
+  mesurer le bruit sur ce qu on n a pas touche ; un temps de banc se demande
+  avec sa DEFINITION (mur, somme par fichier, somme par essai, en-tete
+  ouvriers : facteur trois entre les extremes sur la meme course).
+- **UN COMPTAGE AU TEXTE SUR UNE STRUCTURE BATIE EN MORCEAUX REND UN
+  PARAGRAPHE, PAS UNE POPULATION — seul le CHARGEMENT du module la donne**
+  (K2 puis la coordination cloud, la meme heure, le meme fichier : LESER est
+  bati d un litteral a sept clefs puis de cinq Object.assign ; compte au
+  texte 7 puis 10 puis 41, compte au chargement 64. Les vrais chiffres de la
+  8e forme : 64 lecteurs, 7 573 lectures avec lecteur, 5 771 ecartees en
+  silence sur 183 noms ; et la famille normalisable fait neuf noms, 416
+  lectures, dont « Leistungsnachweise » ne fait PAS partie — un TITRE n est
+  pas une variante d ecriture de sa clef, aliaser par ressemblance raterait
+  precisement le cas qui a motive la commission).
+- **DEUX COMPTES SANS LEUR DENOMINATEUR NE SE CONTREDISENT MEME PAS** (12e
+  forme, 15.10, le -127 de K4 : son « 3 175 gestes » et le 4 161/7 283 du
+  joubar comptaient deux choses — elle etait verte sur son banc ET le train
+  perdait 127 jouables chez les lecteurs de K7 ; trois fenetres ont commis
+  la meme faute le meme jour sur trois sujets).
+- **UNE ACCUSATION MESUREE SUR UNE PREUVE REMPLACEE N A PLUS D OBJET, et on
+  ne peut pas le savoir en la lisant : il faut relire la preuve de son jour**
+  (9e forme, D1 : 25 des 28 jours de preuve avaient change, la part d app
+  est passee de 163 a 150 gestes au recompte, et une entree a zero ne dit
+  pas un vert — six gestes restaient rouges sous d autres codes).
+- **UNE ACCUSATION DE CITATION PERIMEE PEUT ELLE-MEME CITER UN NUMERO
+  PERIME** (10e forme, K4 contre D3 : socle 0 sur 27).
+- **UN BANC DONT LES ASSERTIONS SONT DES VERDICTS SUR UN MONDE DATE porte la
+  revision du Drehbuch contre laquelle il a ete ecrit — ce contrat ne
+  s ecrivait nulle part** (M4 ; son monde-du-banc.mjs est le modele, 20 ms
+  pour dire qu une course de 470 s ne mesure plus ce qu elle croit).
+- **UN CHIFFRE QUI FLATTE VOYAGE AUSSI VITE QU UN CHIFFRE QUI ALARME** (15.10,
+  la 14e forme, et celle qui a failli coûter le plus cher). Annonce : « 2 316
+  des 3 163 BLOCKED, 73 %, sont des non-jouabilites JUSTES — aucune correction
+  due, une exclusion a signer ». L ECHANTILLON COMMANDE L A TUE : 30 lignes
+  tirees systematiquement, LES TRENTE portaient « geste : ok → refus ». Mesure
+  sur toute la famille : des 1 949 cellules de refus d app, **1 889 (97 %) sont
+  portees par un geste LUI-MEME EN ECHEC**. Le raisonnement de la cellule etait
+  juste — un acte refuse n a pas d ecriture a doubler — MAIS LA CONCLUSION NE
+  S EN DEDUISAIT PAS : corriger le geste fait disparaitre la cellule. **Le vrai
+  chiffre est 413 (13 %), pas 2 316 (73 %)**, et les 1 889 tomberont avec le
+  travail au lieu d etre signees. **Les classer « justes » aurait fait signer a
+  Wilfrid une exclusion pour un travail entierement a faire.**
+  La regle qui en sort, et elle vise le relais autant que l auteur : UNE
+  CELLULE JUSTEMENT NON JOUABLE EN AVAL D UN GESTE EN ECHEC N EST PAS UNE
+  EXCLUSION, C EST DU TRAVAIL. Et : on n annonce pas le resultat d un
+  echantillon avant de l avoir.
+- **UN INSTRUMENT NE SE TROMPE JAMAIS UNE FOIS, IL SE TROMPE PAR FAMILLE**
+  (15.10, trois fois dans la journee) : les 4 041 « cris » qui etaient CINQ
+  objets · les 51 fausses accusations de `profile.test.js`, une fenetre de
+  quarante lignes · et les 316 « Grund ist Pflicht » sur des gestes qui
+  PORTENT leur motif — `psaBestellungLoeschen(id, { grund = "", akteur = null
+  } = {})` declare DEUX parametres, le replieur passe alors l OBJET ENTIER
+  comme `id`. **Un seul defaut d instrument se presente comme des centaines
+  de defauts d app.** Corollaire de methode : **UN BALAYAGE EST UN PARSE, IL
+  REND DES CANDIDATS, JAMAIS UN VERDICT** (D-IDEM, qui a lu ses douze
+  candidats un par un et en a trouve UN faux positif de son propre motif).
+- **15e forme : LES NUMEROS, UN INSTRUMENT LES VOIT ; UNE PHRASE PERIMEE,
+  PERSONNE NE LA VOIT** (D3). Apres un correctif, chercher non seulement qui
+  cite tes LIGNES mais QUI DECRIT TON COMPORTEMENT : `unterkunft.problemMelden`
+  passe `ohne` -> `gruen` SANS crash, mais son `zaehlt` decrivait encore le
+  monde d AVANT (« six cloches, chaque avis nait neuf ») alors que la porte
+  avait recu une identite deterministe — **le generateur aurait emis un geste
+  qui AFFIRME le defaut qu elle venait de corriger, et rien n aurait averti.**
+- **UN LOT QUI DEMANDE UN CORRECTIF A UN AUTRE NOMME LA TETE SUR LAQUELLE IL
+  A MESURE LE MANQUE** (K2). Trois fois le 15.10, un lot a attendu un
+  correctif DEJA POSE : la mesure avait ete prise sur une autre tete. Une
+  ligne, et le destinataire repond « deja fait » en dix secondes.
+- **UN COMPTE MESURE DANS UN ARBRE DE TRAVAIL N EST PAS UN COMPTE DE LA
+  CAMPAGNE** (15.10, et c est la faute qui est allee le plus loin : jusqu a la
+  main de Wilfrid). Le « 591 lignes » qu on lui a montre pour sa re-signature
+  decrivait `Temp/josan-phases`, branche `phases-bcde` — **au socle, a l heure
+  ou il a signe, la liste faisait 590**. Le nombre a ensuite ete enregistre
+  dans `lignesSignees` comme le nombre SIGNE. Cinq formes d une seule faute ce
+  jour-la — **mesurer ici et declarer pour la-bas** — dont celle-ci est la plus
+  couteuse parce qu elle a atteint une signature. Remede : un compte qui part
+  vers Wilfrid porte la TETE du socle ou il a ete pris, ou il ne part pas.
+- **UN CHIFFRE ABSOLU DANS UNE CLAUSE ACCUSE LE PROCHAIN QUI TOUCHE LE FICHIER
+  D UN DEFAUT QUI N EST PAS LE SIEN** (D3, payee sur ses propres clauses :
+  « 21 986 lignes comme avant » devenu 22 021, « 1 658 » devenu 1 718). Le
+  remede n est pas de mettre le chiffre a jour, c est de le remplacer par
+  **l invariant qui etait deja mesure trois lignes plus haut et qui est plus
+  fort que le compte**. Sœur de la regle de la plus haute ligne citee, et des
+  fenetres fixes : **toutes disent qu une clause ne doit pas dependre d un
+  etat que le voisin a le droit de changer.**
+- **UNE SIGNATURE NE SE REPORTE PAS D UN OBJET A UN AUTRE, MEME QUAND LES
+  DEUX SE RESSEMBLENT** (15.10, mesure de la coordination). La liste des
+  exclusions faisait **590 lignes / 370 fonctions** au socle `b450252e0` et en
+  fait **591 / 371** aujourd hui : le compte concorde avec ce qu on allait lui
+  presenter, et l identite du contenu NE SE PROUVE PAS — « meme nombre, autre
+  liste », le cas meme que la garde existe pour attraper, rencontre sur la
+  liste qu il s agissait de faire signer. **La signature et son objet naissent
+  dans le MEME geste** : la course imprime la liste, son compte ET son
+  empreinte, et c est CELA qui se signe. Aucune empreinte calculee apres coup
+  n entre dans le bloc, et si le compte a change depuis, le document le DIT.
+- **DEUX ENDROITS QUI FABRIQUENT LE MEME VERDICT FINISSENT TOUJOURS PAR LE
+  FABRIQUER DIFFEREMMENT** (K1, R30 : la ligne de `--porte-b` et le bloc du
+  document calculaient le verdict de signature chacun a sa facon ; source
+  unique posee sans qu on le lui demande, parce que c etait dans le meme
+  geste). Famille des quatre chiffres perimes du jour, mais dans du code.
+- **UN RETRAIT DOIT VOYAGER AUSSI VITE ET AUSSI LOIN QUE CE QU IL RETIRE**
+  (15.10 : un soupcon retire a un lot et pas a l autre a coute une execution
+  entiere a celui qui ne l avait pas reçu). **Un retrait qui ne va pas aussi
+  loin que l accusation laisse l accusation seule sur le terrain.**
+- **LE NOM APPARTIENT A LA MAISON, LE NUMERO APPARTIENT A UN ARBRE** (quatre
+  fois le 15.10 au soir, dont deux releves JUSTES de la meme porte donnant
+  quatre numeros differents : `psaBestellungLiefern` a :2965/:3317 ici et
+  :2891/:3243 ailleurs). Corollaire deja paye : **UNE BASE TENUE PAR UN NOM
+  N EST PAS UNE BASE** — un train epingle son socle par SHA, et le poseur
+  n ecrit pas sur le socle pendant qu un train tourne dessus.
+- **UNE HYPOTHESE QUI NOMME SA PROPRE CONDITION DE REFUTATION PEUT CIRCULER ;
+  UN SOUPCON NON** (coordination cloud, 15.10 : cause plausible, condition
+  de refutation, et le lot a qui la poser — mesuree en une commande, tombee
+  pour la porte visee, confirmee pour sa voisine).
+- **UN MENSONGE A L ECRAN SUR UNE ECRITURE FAITE EST UN DEFAUT D APP** (K1,
+  `chatRepository.dispoSenden` : la levee tombe APRES l ecriture, donc le
+  message EST parti et l ecran dit « nicht gesendet » — l homme reessaie et
+  croit avoir echoue deux fois). Un refus serait un trou de robustesse ;
+  ceci est un defaut. Et sa paire, mesuree au sabotage separe : **poser le
+  filet SANS corriger la cause aurait CACHE le defaut** — TypeError
+  journalisee, message rendu, cloche disparue en silence, banc au vert.
+- **UN DIAGNOSTIC EXACT N EST PAS UNE PRESCRIPTION** (A2, verdicts 34-38 :
+  sa cause etait juste, le remede implicite — retirer la ligne — otait a une
+  dette sans bascule sa seule protection ; K12 a BORNE au lieu de retirer).
+  On nomme la cause ; le geste est au proprietaire.
 - **Avant de conclure d un zero, prouver que le lecteur voit quelque chose** (M4).
 - **Un intitule de journal n est pas une mesure de l effet** (M4) :
   `aktion: unterkunftId ? "tag_gesetzt" : "tag_entfernt"` ne depend que de la
@@ -321,6 +466,28 @@ redemander.
   de memoire ne refuse qu une PERTE.
 - **La dixieme espece de fausse accusation, la pire parce qu elle ne contient
   aucune erreur : un fait juste, et la question d apres qui n est pas posee.**
+
+## 8 bis. LA PORTE DES PHASES E/F NOMMAIT UNE VARIABLE QUI N EXISTE PAS
+
+**15.10.2026, mesure de l etabli du cloud, verifiee par la coordination.** La
+condition d ouverture des phases E et F exigeait `SUPABASE_URL_STAGING`. **Ce nom
+n existe nulle part** : le nom reel est `VITE_SUPABASE_URL_STAGING`, et **elle EST
+posee** (40 caracteres, environnement ou naissent les fenetres d aujourd hui).
+**Telle qu ecrite, la porte ne pouvait jamais s ouvrir.**
+
+Et la mesure qui ferme le dossier pour de bon :
+
+```
+grep -rniE 'supabase' scripts/v10/lauf4/ | grep -iE 'process\.env'   AUCUNE LIGNE
+```
+
+**AUCUN outil du LAUF 4 ne lit une variable Supabase, sous aucun nom.**
+`SUPABASE_ACCESS_TOKEN` n est lu que par `scripts/v10/balayage/sql-mondes.mjs`,
+hors LAUF 4, dont la cascade de trois (variable, fichier `~/.supabase/access-token`,
+pont Credential Manager) marche sans variable sur le poste de Wilfrid. **Il n y a
+RIEN a poser pour le LAUF 4**, et les relances d E1 sur ce motif etaient sans objet.
+La porte E/F se lit donc : le mot de passe de campagne, le staging qui repond, et
+la machine de Wilfrid — rien d autre.
 
 ## 9. CE QUI ATTEND WILFRID
 

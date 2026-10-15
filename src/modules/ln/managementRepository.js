@@ -730,7 +730,7 @@ const _lnManagementRepositoryRoh = {
    *  box) ; le Leistungszeitraum est ensuite posé via boxManuellZuordnen /
    *  boxAkzeptieren. Reste 'hochgeladen' (à prüfen/zuordnen). */
   /** @rueckweg dateiLoeschen — un dépôt se retire (corbeille, puis dateiWiederherstellen). */
-  async lnHochladen({ key, fileId, fname, akteur, baustelle, von, bis, tage }) {
+  async lnHochladen({ key, fileId, fname, akteur, baustelle, von, bis, tage, clientRequestId = null }) {
     const jetzt = new Date().toISOString();
     // ----------------------------------------------------------
     //  Cette porte était la SEULE de ce magasin à écrire un rec NEUF : toutes
@@ -751,6 +751,15 @@ const _lnManagementRepositoryRoh = {
     // déjà posée à la corbeille et écrivait une ligne de plus.
     if (alt && alt.fileId && alt.fileId === fileId && alt.st === "hochgeladen")
       return { ln: ln0, rec: alt };
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — ET QUAND
+    // LE DEPOT NE NOMME PAS SON FICHIER. La garde du dessus est armee par le
+    // `fileId` : un depot SANS fileId — le chemin du Drehbuch, que la mesure de
+    // K2 nomme `state:ln.undefined` — la laissait inerte. Mesure du banc rouge :
+    // 2 lignes `ln_hochgeladen` pour un seul Nachweis, et un bloc `ersetzt` qui
+    // declarait la piece remplacante d'elle-meme. L'envoi porte donc sa propre
+    // clef, frappee par l'EMETTEUR a chaque envoi.
+    const ruf = String(clientRequestId || "").trim() || null;
+    if (ruf && alt && alt.clientRequestId === ruf) return { ln: ln0, rec: alt };
     const korb = alt && alt.dateiPapierkorb && alt.dateiPapierkorb.fileId
       // Le billet déjà posé ne se réécrit pas : deux dépôts successifs ne font
       // pas disparaître la première pièce retirée.
@@ -769,6 +778,7 @@ const _lnManagementRepositoryRoh = {
       ...(bis ? { bis } : {}),
       ...(Array.isArray(tage) && tage.length ? { tage } : {}),
       ...(korb ? { dateiPapierkorb: korb } : {}),
+      ...(ruf ? { clientRequestId: ruf } : {}),
       ...(alt ? { ersetzt: { st: alt.st || null, quelle: alt.quelle || null,
         wer: alt.wer || null, pruefer: alt.pruefer || null,
         fileId: alt.fileId || null, fname: alt.fname || "",

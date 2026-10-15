@@ -445,7 +445,7 @@
           "modul": "notation",
           "was": "Schuldfrage",
           "datei": "src/modules/notation/repository.js",
-          "zeile": 920,
+          "zeile": 933,
           "anker": "istGeschlossen(monat"
         },
         {
@@ -558,7 +558,7 @@
         {
           "tor": "verwaltungRepository.mitarbeiterEntfernt",
           "datei": "src/modules/verwaltung/repository.js",
-          "zeile": 1009,
+          "zeile": 1021,
           "schreibt": "die Kaskade des Austritts (Dokumente und Nachweise archiviert, Freigaben entfallen, Antraege archiviert, Fuhrpark und Fahrgemeinschaft benachrichtigt)",
           "anker": "async mitarbeiterEntfernt"
         }
@@ -675,7 +675,7 @@
         {
           "tor": "fuhrparkRepository.mitarbeiterEntfernt",
           "datei": "src/modules/fuhrpark/repository.js",
-          "zeile": 886,
+          "zeile": 940,
           "schreibt": "state:fuhrpark — `fahrzeuge[].mitarbeiterId = null`, offene `zuordnungen` mit `bis`, `beendetVon`, `beendetAm`, `beendetGrund: \"Mitarbeiter entfernt\"`; Verlauf `fahrzeug_freigegeben` und `fahrzeug_zuordnungen_beendet`",
           "anker": "async mitarbeiterEntfernt"
         }
@@ -736,7 +736,7 @@
         {
           "tor": "verwaltungRepository.mitarbeiterEntfernt (die Kaskade)",
           "datei": "src/modules/verwaltung/repository.js",
-          "zeile": 1137,
+          "zeile": 1149,
           "schreibt": "ruft den Zweig der Unterkunft; ein Zweig, der faellt, wird in der Spur genannt und haelt die Kaskade nicht auf",
           "anker": "const { unterkunftRepository"
         }

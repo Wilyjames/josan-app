@@ -546,12 +546,16 @@ const _nkRoh = {
   /** ⑤ UNE MESURE, avec son responsable et son délai. Les deux sont exigés :
    *  « des tâches de la file unique » ne se suivent pas sans nom ni date. */
   async massnahmeHinzufuegen({ id, art = "korrektur", text = "", verantwortlich = "", frist = "",
-    aufgabeId = null, von = null, drole = null, jetzt = null } = {}) {
+    aufgabeId = null, von = null, drole = null, jetzt = null, clientRequestId = null } = {}) {
     const a = txt(art);
     if (!NK_MASSNAHME_ART.includes(a)) return nkRefus("unbekannte_art");
     if (!txt(text)) return nkRefus("ohne_titel");
     if (!txt(verantwortlich)) return nkRefus("ohne_verantwortlich");
     if (!txt(frist)) return nkRefus("ohne_frist");
+    // Mesure du banc rouge : deux departs du meme clic posaient DEUX mesures
+    // (`-M01`, `-M02`) pour UNE decision — et chacune porte son `verantwortlich`
+    // et sa `frist`, donc deux echeances a tenir pour une seule promise.
+    const ruf = txt(clientRequestId) || null;
     return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
       // 15.10.2026 · D1 (Gate Sweep ⑦) — LA MÊME MESURE EST UNE SEULE MESURE.
       // Même cause que chez `erklaerungAnfordern` : l'identifiant se dérive du
@@ -561,6 +565,19 @@ const _nkRoh = {
       // quatre champs saisis font la mesure ; une mesure RETIRÉE ne compte
       // plus, car la reposer est un acte neuf (c'est le sens de son chemin de
       // retour, ⑤ bis).
+      //
+      // 15.10.2026 (fusion du socle 95) — DEUX GARDES, ET ELLES NE
+      // RECONNAISSENT PAS LE MÊME GESTE. D-IDEM a posé la CLEF D'ENVOI
+      // (`clientRequestId`, frappée par l'émetteur) ; la mienne reconnaît le
+      // CONTENU. Un appelant qui ne frappe aucune clef — le geste du
+      // Drehbuch, un écran qui n'en pose pas — passerait à travers la sienne.
+      // L'ORDRE N'EST PAS ARBITRAIRE, la maison l'a tranché à
+      // `antraege/repository.js` (`antragStellen`) : « un identifiant
+      // explicite est une identité AFFIRMÉE par l'appelant […] c'est à l'id —
+      // pas à la ressemblance — de trancher quand on l'a. »
+      const perRuf = ruf && liste(n.massnahmen).find((x) => x && x.clientRequestId === ruf);
+      if (perRuf) return { unveraendert: true, art: "massnahme",
+        rolleDesAktes: rolle, zusatz: { massnahme: perRuf } };
       const schon = liste(n.massnahmen).find((x) => x && !x.zurueckgezogenAm
         && txt(x.art) === a && txt(x.text) === txt(text)
         && txt(x.verantwortlich) === txt(verantwortlich) && txt(x.frist) === txt(frist));
@@ -570,6 +587,7 @@ const _nkRoh = {
         id: `${n.id}-M${String(liste(n.massnahmen).length + 1).padStart(2, "0")}`,
         art: a, text: txt(text), verantwortlich: txt(verantwortlich), frist: txt(frist),
         aufgabeId: txt(aufgabeId) || null, erfasstAm: am, erfasstVon: person,
+        clientRequestId: ruf,
         gemeldetAm: null, gemeldetVon: null, gemeldetText: null,
       };
       return {
@@ -726,12 +744,17 @@ const _nkRoh = {
   /** L'EXPLICATION DEMANDÉE. Le profil qui évalue pose UNE question à UNE
    *  personne ; la question entre dans le dossier, la cloche part chez elle
    *  (`ma:<id>`), le Verlauf la garde. Ni question ni personne : refusé. */
-  async erklaerungAnfordern({ id, maId = "", name = "", frage = "", von = null, drole = null, jetzt = null } = {}) {
+  async erklaerungAnfordern({ id, maId = "", name = "", frage = "", von = null, drole = null,
+    jetzt = null, clientRequestId = null } = {}) {
     if (!txt(frage)) return nkRefus("ohne_frage");
     // Le NOM est exigé : c'est sous lui que la personne répondra, et la porte
     // de réponse juge la personne de la session, pas ce qu'on lui passe.
     if (!txt(name)) return nkRefus("ohne_person");
     let anfrage = null;
+    // Mesure du banc rouge : deux departs du meme clic posaient DEUX demandes
+    // (`-E01`, `-E02`) pour UNE question — et la personne recevait deux fois
+    // la meme, sans savoir laquelle repondre.
+    const ruf = txt(clientRequestId) || null;
     const r = await aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
       // 15.10.2026 · D1 (Gate Sweep ⑦) — LA MÊME QUESTION À LA MÊME PERSONNE
       // EST UNE SEULE QUESTION. L'identifiant de la pièce se dérivait du
@@ -743,15 +766,35 @@ const _nkRoh = {
       // on la rend. Une question retirée, ou déjà répondue, ne compte plus —
       // reposer la question après coup est un acte neuf (même règle que
       // `lohnKlaerung#anlegen`).
+      //
+      // 15.10.2026 (fusion du socle 95) — LES DEUX GARDES, CLEF D'ABORD (voir
+      // le long motif chez `massnahmeHinzufuegen`). ET J'ADOPTE SA POSE SUR UN
+      // POINT OÙ ELLE EST MEILLEURE QUE LA MIENNE : elle réaffecte `anfrage`
+      // avant de rendre, si bien que LA CLOCHE REPART telle quelle, avec l'id
+      // DÉTERMINÉ de la demande d'origine — la maison ne réécrit pas une
+      // réémission à l'identique (`meldungUnveraendert`), donc rien ne
+      // s'empile, et une première cloche perdue est rattrapée. Ma version ne
+      // renvoyait aucune cloche sur ce chemin : pas de doublon non plus, mais
+      // rien de rattrapé.
+      const perRuf = ruf && liste(n.erklaerungen).find((x) => x && x.clientRequestId === ruf);
+      if (perRuf) {
+        anfrage = perRuf;
+        return { unveraendert: true, art: "erklaerung_angefordert",
+          rolleDesAktes: rolle, zusatz: { erklaerung: perRuf } };
+      }
       const schon = liste(n.erklaerungen).find((x) => x && !x.zurueckgezogenAm && !x.antwortAm
         && txt(x.frage) === txt(frage)
         && (txt(x.maId) || "") === (txt(maId) || "")
         && (txt(x.name) || "") === (txt(name) || ""));
-      if (schon) return { unveraendert: true, art: "erklaerung_angefordert",
-        rolleDesAktes: rolle, zusatz: { erklaerung: schon } };
+      if (schon) {
+        anfrage = schon;
+        return { unveraendert: true, art: "erklaerung_angefordert",
+          rolleDesAktes: rolle, zusatz: { erklaerung: schon } };
+      }
       const e = {
         id: `${n.id}-E${String(liste(n.erklaerungen).length + 1).padStart(2, "0")}`,
         maId: txt(maId) || null, name: txt(name) || null, frage: txt(frage),
+        clientRequestId: ruf,
         angefordertAm: am, angefordertVon: person, antwort: null, antwortAm: null,
       };
       anfrage = e;
@@ -878,6 +921,20 @@ async function aendern(id, von, drole, jetzt, machen) {
   // Verlauf, ni cloche — et la pièce existante revient à l'appelant, telle
   // qu'elle est. C'est la forme que la maison s'est donnée les 17 et
   // 23.09.2026 sur une vingtaine de portes ; ce registre ne l'avait pas.
+  //
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchée par Wilfrid) — LE MÊME
+  // ENVOI, LIVRÉ DEUX FOIS, EST UN SEUL ACTE. Quand le geste porte la clef de
+  // son envoi (`clientRequestId`) et que cette clef est DÉJÀ au dossier, le
+  // `machen` le dit par `unveraendert: true` : on ne réécrit pas le dossier,
+  // on ne trace pas une seconde fois, on ne fait pas sonner une seconde fois,
+  // et on rend ce qui est déjà écrit — sans erreur à l'appelant. C'est le
+  // chemin du double clic, du F5 pendant l'envoi et du rejeu de la file
+  // hors-ligne ; deux envois DÉLIBÉRÉS, eux, portent deux clefs.
+  //
+  // LES DEUX SE LISENT ENSEMBLE, ET C'EST VOULU : la clef nomme l'ENVOI, le
+  // contenu nomme l'OUVRAGE. Un appelant qui frappe une clef est reconnu par
+  // elle ; un appelant muet est reconnu par ce qu'il a écrit. Aucune des deux
+  // ne couvre l'autre, et c'est pour ça qu'elles restent toutes les deux.
   if (r.unveraendert) {
     return {
       art: r.art,
