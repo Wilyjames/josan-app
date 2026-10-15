@@ -79,11 +79,25 @@ longs documents à chaque train.
   · et parmi les remplacements purs, **sépare « un attribut ajouté sur un élément qui
     existe » de « une expression changée » : la seconde est une CORRECTION D'APP et se
     déclare comme telle, même dans un lot dont le mandat est de poser des ancres.**
-    (Mesuré sur `l4c-anc1` : six remplacements, DEUX poses d'ancre
-    (`konto-passwort-speichern`, `ma-profil-foto-datei`) et QUATRE lignes qui changent
-    `data-tag={dd}` en `data-tag={dd?isoDay(dd):""}` sur `kasten-uhrzeit`, `k2-funktion`,
-    `k2-gemeldet`, `k2-abgerechnet` — une normalisation de date que personne n'a demandée
-    ni relue, et qui n'est pas une pose d'ancre.)
+    (Mesuré sur `l4c-anc1`, six remplacements, et il a fallu DEUX lectures pour les
+    décomposer juste : 2 poses pures (`konto-passwort-speichern`, `ma-profil-foto-datei`),
+    1 ligne qui n'avait que `ankerName="kasten-uhrzeit"` et reçoit TROIS attributs
+    d'identité d'un coup (`data-tag`, `data-kasten`, `data-baustelle`), et 3 expressions
+    changées (`k2-funktion`, `k2-gemeldet`, `k2-abgerechnet` : `data-tag={dd}` devient
+    `data-tag={dd?isoDay(dd):""}`). **UNE DÉCOMPOSITION PARTIELLE SE LIT COMME UNE
+    DÉCOMPOSITION COMPLÈTE** — ma première en couvrait quatre sur six et personne ne
+    pouvait le voir.)
+    Et la correction se juge sur SES LECTEURS, jamais sur sa vraisemblance. Ici deux
+    populations, et la forme tranche : les lecteurs PAR VALEUR sont tous `.wm-fach`
+    (`[data-tag='0']` quinze fois, `[data-tag="${d}"]`, `[data-tag=${jourDepuis(…)}]`),
+    **et ANC1 n'a touché aucun d'eux** ; les lignes qu'elle change ne sont lues que PAR
+    LE NOM (`closest("[data-tag]")`, `querySelectorAll("[data-tag]")`). Mieux : la
+    campagne avait DÉJÀ consigné le défaut qu'elle ferme —
+    `rezepte/tor-kettenRepository-vorbereiten.json` écrit « DOUTE : data-tag de cette même
+    cellule est un objet Date non sérialisé en ISO … donc `${eingabe.kontext.datum}` ne
+    s'y retrouve PAS tel quel ; non utilisé », et cette recette s'était rabattue sur un
+    filtre `:has()` triple qu'elle déclare ambigu. La correction ne ferme pas seulement un
+    doute, elle rend la recette ciblable par valeur.
 - UN JETON GOUVERNE UN GESTE À VENIR, PAS UN FICHIER : « un seul porteur » ne garantit
   jamais un seul auteur, seulement un seul auteur À PARTIR DE MAINTENANT. Avant de lever
   un jeton, mesure qui a DÉJÀ commité dans le fichier (la commande ci-dessus), sinon le
