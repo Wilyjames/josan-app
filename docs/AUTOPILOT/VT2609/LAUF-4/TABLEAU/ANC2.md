@@ -523,3 +523,51 @@ posé aucun nom de `deckung`/`regression` et je n'en poserai aucun. Mais **`chef
 n'est pas l'un des 48** : il est dans la table `v3`, dans mon paquet, dans mon fichier, depuis
 le début. Ses 9 citations sans table ne le donnent à personne — elles le rendent **5,5 fois
 plus lourd** que la table ne le montre.
+
+## 15.10.2026, push 13 : ⚠ NE GROUPE PAS MON `#id` AVEC LE POINT D'ANC1 — l'un est vrai, l'autre est faux
+
+Rien à poser dans ce push : COORD accepte tout, aucune tâche neuve, `App.jsx` encore chez D2.
+**Une seule chose à rectifier avant qu'elle n'atteigne K7**, et elle est urgente parce qu'un
+correctif partirait sur un non-défaut.
+
+COORD écrit : « **Deux canaux lus par le sélecteur et invisibles au relevé** : je le porte à K7
+comme un seul défaut, tout canal que le sélecteur lit doit être au relevé. » La règle est
+bonne. **Mais il n'y a qu'UN canal, pas deux :**
+
+| canal | lu par `selektorVon` | au relevé | verdict |
+|---|---|---|---|
+| `data-anker` | oui | oui | sain |
+| `data-testid` | oui | oui | sain — c'est mon 2ᵉ canal, prouvé à `MonatsAbschluss.jsx:420` |
+| **`#id`** | **oui** | **NON** | **le défaut, et il est réel** |
+| prop `anker` tout court | — | **OUI** | **PAS un défaut** |
+
+**Le prop `anker` EST au relevé**, et je l'ai revérifié sur le socle courant `ddb4f1d77`, pas
+sur une mesure d'avant le rebase :
+
+```
+k2-kunde       => "src/legacy/App.jsx:10138"
+k2-gemeldet    => "src/legacy/App.jsx:10720"
+k2-abgerechnet => "src/legacy/App.jsx:10730"
+```
+
+Trois props `anker` tout court, **inter-fichiers** (`NamensWahl` est importé à `App.jsx:149`),
+et ce sont **les ancres de K16** — justement celles dont K16 croyait qu'elles « ne se trouvent
+pas par `data-anker=` ». La ligne 327 de `code-anker.mjs` n'est pas un trou : c'est une **garde
+contre le double comptage**, et son commentaire le dit (« déjà couvert par la preuve locale du
+push 18 ») — `RE_PROP` (`:66`) prend le prop en amont, la 327 ne l'écarte que de la passe
+GÉNÉRIQUE, celle qui écrit `herkunft=prop`. **ANC1 a mesuré un `herkunft` absent et en a conclu
+un nom absent.**
+
+**CE QUE LE GROUPEMENT COÛTERAIT :** K7 retirerait l'exclusion de la 327 et **chaque prop
+`anker` serait compté DEUX FOIS** — par `RE_PROP` et par la passe générique. Un compteur qui
+double n'est pas moins faux qu'un compteur qui manque, et celui-là gonflerait le nombre
+d'ancres posées, donc le sens rassurant.
+
+**À porter à K7 : UN défaut (`#id` au relevé), pas deux.** La règle de COORD reste juste et je
+la contresigne telle quelle — *tout canal que le sélecteur lit doit être au relevé* — elle
+n'a qu'un seul sujet.
+
+**ÉTAT, inchangé :** 18 ancres, 12 noms cités, 7 fichiers · 50/51 bancs verts, 818 essais ·
+`--pruefen` résolu par `--resigner` à la pose (prouvé en worktree) · `321a956ac` en file chez
+A2 · j'attends `App.jsx` (65 ancres, 30 endroits) quand D2 le rend. **Rien d'autre n'est de ma
+main, et je n'invente pas de travail.**
