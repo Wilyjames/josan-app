@@ -10,7 +10,7 @@
 //  passent avant le gabarit.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { katalogLesen, pruefeRezept, rezeptFuerGeste, fehlendeWerte, rezeptFehlt, REZEPTE_DIR } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
@@ -244,5 +244,39 @@ describe("LAUF 4 · K9 · les gabarits de recette, par famille", () => {
     // et le geste reste refusé plutôt que joué à moitié (le mécanisme du ④)
     const treffer = rezeptFuerGeste({ tor: "w.x", eingabe: {} }, new Map([["rz-woerterbuch", rez]]));
     expect(treffer.fehlt).toEqual(["id"]);
+  });
+
+  it("⑨ un `null` ÉCRIT DANS UN CHAMP est une décision, pas un oubli — et le cas vient du gabarit lui-même", () => {
+    // DEMANDE DE COORD, 15.10 au soir. Elle visait « Bis (leer = laufend) » de
+    // `fuhrparkRepository.zuordnungPeriodeSpeichern`, dont le gabarit n'existe
+    // pas encore. Mais le défaut vit DÉJÀ, dans un gabarit du dépôt qui porte
+    // le doute écrit à la main par son auteur — on tient donc le cas réel, et
+    // pas un cas d'école.
+    const rez = JSON.parse(readFileSync(join(REZEPTE_DIR, "tor-fuhrparkRepository-einstellungenSpeichern.json"), "utf8"));
+    expect(rez.anmerkung).toMatch(/Doute : la variante ok ohne-r2 porte null\/null/);
+    // le geste est celui du Drehbuch, lu dans son fichier : son RÜCKWEG R2 pose
+    // 7,5 et 10,5 puis REPOSE les valeurs d'origine par la même porte, et
+    // « les valeurs d'origine » sont nulles
+    const tag = JSON.parse(readFileSync(join(REZEPTE_DIR, "..", "..", "..", "..", "..", "docs", "AUTOPILOT", "VT2609", "LAUF-4", "drehbuch", "2026-11-30.kontrolle.json"), "utf8"));
+    const gesten = Array.isArray(tag) ? tag : (tag.gesten || tag.plan || []);
+    const r2 = gesten.find((g) => g.tor === "fuhrparkRepository.einstellungenSpeichern" && /\|ohne-r2\|/.test(g.id));
+    expect(r2.eingabe).toEqual({ verbrauchAuto: null, verbrauchBus: null });
+    expect(r2.erwartet.ergebnis).toBe("ok");
+    expect(r2.pruefungen[0].erwartung).toMatch(/reposer les valeurs d'origine \(Standard, null\)/);
+    // AVANT : les deux clefs étaient comptées manquantes, et le geste tombait en
+    // « exige des valeurs » — un BLOCKED dû à mon compteur, sur un geste dont la
+    // remise à zéro EST l'acte attendu.
+    expect(fehlendeWerte(rez, r2)).toEqual([]);
+    // ET LE PÉRIMÈTRE TIENT : la clef ABSENTE reste un oubli (c'est le cas des
+    // refus #deckung à `eingabe: {basis}`, que ce gabarit cite dans sa note)
+    expect(fehlendeWerte(rez, { eingabe: { basis: "x" } }).sort()).toEqual(["verbrauchAuto", "verbrauchBus"]);
+    // et un `null` cité AILLEURS que dans un champ reste une absence
+    const ancre = { familie: "f", toren: ["t"], braucht: [], schritte: [{ klick: "$eingabe.ziel" }] };
+    expect(fehlendeWerte(ancre, { eingabe: { ziel: null } })).toEqual(["ziel"]);
+    const liste = { familie: "f", toren: ["t"], braucht: [], schritte: [{ waehle: ".l", wert: "$eingabe.ziel" }] };
+    expect(fehlendeWerte(liste, { eingabe: { ziel: null } })).toEqual(["ziel"]);
+    // `braucht` ne vote pas contre : il dit « la clef doit être PRÉSENTE », et
+    // elle l'est — c'est le gabarit réel ci-dessus qui le prouve
+    expect(rez.braucht).toEqual(["verbrauchAuto", "verbrauchBus"]);
   });
 });

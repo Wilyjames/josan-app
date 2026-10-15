@@ -213,6 +213,42 @@ export const zitiertePfade = (v) => {
  * nommée, et `pruefeSchritte` la rend sans jouer (une ancre à trou cliquerait
  * la mauvaise ligne, ou rien, et appellerait ça un vert).
  */
+/**
+ * LES CHEMINS QU'UN `null` EXPLICITE PEUT VIDER, et c'est tout le périmètre de
+ * la loi écrite au-dessous (`fuellen`, seite.mjs ; `fehlendeWerte`,
+ * rezepte.mjs) : un chemin que le gabarit ne cite QUE comme la valeur d'un
+ * `fuelle`, sous la forme ENTIÈRE `$eingabe.x`.
+ *
+ * Pourquoi si étroit. Un `null` résolu ne veut pas dire la même chose partout :
+ *   · dans la valeur d'un `fuelle`, il dit « ce champ doit finir VIDE » — c'est
+ *     une décision écrite par l'auteur du geste, pas un oubli (R2 de
+ *     `fuhrparkRepository.einstellungenSpeichern` : « reposer les valeurs
+ *     d'origine (Standard, null) par la même porte ») ;
+ *   · dans une ANCRE, dans un `waehle`, dans le nom d'un fichier déposé, il ne
+ *     désigne rien du tout, et le geste doit rester REFUSÉ avec sa cause plutôt
+ *     que de cliquer la mauvaise ligne ou de chercher l'option « null ».
+ * Une interpolation est hors du périmètre elle aussi : `${eingabe.x}` lève déjà
+ * sur un `null` (vingt lignes plus bas), et il est juste qu'elle lève — une
+ * ancre à trou n'est pas une ancre.
+ *
+ * Une clef ABSENTE n'est jamais concernée : `pfadLesen` lève, et c'est l'oubli
+ * que le juge doit nommer. Seul le `null` écrit vaut une décision.
+ */
+export function leerbarePfade(schritte) {
+  const gefuellt = new Set(), anderswo = new Set();
+  for (const s of schritte || []) {
+    const art = artVon(s);
+    for (const k of Object.keys(s || {})) {
+      for (const p of zitiertePfade(s[k])) {
+        const wurzel = String(p).split(".")[0];
+        if (art === "fuelle" && k === "wert" && s[k] === `$eingabe.${p}`) gefuellt.add(wurzel);
+        else anderswo.add(wurzel);
+      }
+    }
+  }
+  return new Set([...gefuellt].filter((x) => !anderswo.has(x)));
+}
+
 export function wertAufloesen(v, eingabe) {
   if (typeof v !== "string") return v;
   if (v.startsWith("$eingabe.") && !INTERPOL.test(v)) return pfadLesen(v.slice("$eingabe.".length), eingabe, v);

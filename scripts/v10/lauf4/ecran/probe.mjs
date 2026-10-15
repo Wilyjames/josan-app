@@ -116,7 +116,11 @@ export function szenenVonTag(plan, { katalog = null } = {}) {
       const name = ankerVonSchritt(x);
       if (!name) continue;
       const el = {};
-      if (x.wert !== undefined) el.wert = String(x.wert);
+      // `null` est une décision — « ce champ doit finir vide » (`fuellen`,
+      // seite.mjs) — et non une valeur à attendre : `String(null)` aurait posé
+      // « null » comme valeur exigée dans la table de la sonde. La ligne des
+      // lecteurs, douze lignes plus bas, écarte déjà `null` de la même façon.
+      if (x.wert !== undefined && x.wert !== null) el.wert = String(x.wert);
       if (x.text !== undefined) el.text = String(x.text);
       ankerSetzen(konto, name, el);
       if (x.geh) { const v = vueVon(x.geh, g.tag, g.akteur.profil); if (v) s.menue.add(v); }

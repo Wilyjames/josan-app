@@ -38,7 +38,7 @@
 //  avec sa note d'origine.
 // ============================================================
 import { readdirSync, readFileSync, existsSync } from "node:fs";
-import { zitiertePfade } from "./schritte.mjs";
+import { zitiertePfade, leerbarePfade } from "./schritte.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -100,8 +100,27 @@ export function fehlendeWerte(rezept, geste) {
   // UNE CHAÎNE VIDE N'EST PAS UNE ABSENCE : un contrôle MISSING REASON porte
   // exprès `grund: ""` pour prouver que l'app refuse sans motif. La compter
   // comme manquante faisait tomber ces gestes de jouables à fautifs (mesure
-  // de CET, 12.10 au soir). Seuls `undefined` et `null` sont des absences.
-  return alle.filter((k) => e[k] === undefined || e[k] === null);
+  // de CET, 12.10 au soir).
+  //
+  // 15.10 au soir — ET UN `null` ÉCRIT DANS UN CHAMP NE L'EST PAS NON PLUS.
+  // Même faute d'un étage au-dessus : `null` était compté comme l'absence de
+  // la valeur alors que, sur un champ, il EST la valeur — « ce champ doit finir
+  // vide ». Le cas qui l'a montré est écrit dans le gabarit lui-même
+  // (`rezepte/tor-fuhrparkRepository-einstellungenSpeichern.json`, note
+  // « Doute : la variante ok ohne-r2 porte null/null (remise au standard) et
+  // tomberait en « exige des valeurs » ») : le RÜCKWEG R2 de cette porte pose
+  // 7,5 et 10,5, puis repose les valeurs d'origine PAR LA MÊME PORTE. Sa
+  // remise à zéro est le geste, et mon compteur la refusait comme un oubli.
+  // Mesuré sur la fenêtre : UN geste change (181 « exige des valeurs » → 180),
+  // et c'est exactement celui-là.
+  //
+  // Le périmètre est celui de `leerbarePfade` : un chemin que les pas ne citent
+  // QUE comme la valeur d'un `fuelle`. Ailleurs — une ancre, un `waehle`, une
+  // interpolation — `null` ne désigne rien, et reste une absence. Une clef
+  // ABSENTE reste une absence partout : seul le `null` écrit vaut une décision.
+  const leerbar = leerbarePfade(rezept.schritte || []);
+  // (`e[k] === null` dit déjà que la clef EST là : `undefined` couvre l'oubli.)
+  return alle.filter((k) => e[k] === undefined || (e[k] === null && !leerbar.has(k)));
 }
 
 /**

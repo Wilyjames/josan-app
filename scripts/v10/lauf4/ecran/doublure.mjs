@@ -194,7 +194,13 @@ function dokumentBauen(szene, page) {
       const el = new Elt(d.tag || "button", {
         attrs: { "data-anker": name, ...(d.attrs || {}), ...(d.wert != null ? { "data-wert": d.wert } : {}), ...(d.titel ? { title: d.titel } : {}) },
         klassen: d.klassen || [], text: d.text || "", sichtbar: d.sichtbar !== false, disabled: !!d.aus,
-        value: d.value, onClick: d.onClick || null, stil: d.stil || {},
+        // LA VALEUR TAPÉE SURVIT AU RE-RENDU, et c'est la loi de la porte D
+        // dans la doublure : « valeur relue après le geste ». Le document se
+        // reconstruit à chaque lecture, donc sans cette ligne un `fill` était
+        // perdu avant qu'on puisse relire le champ — l'instrument ne pouvait
+        // pas se prouver à lui-même qu'il avait écrit ce qu'il croyait.
+        value: szene.felder && Object.prototype.hasOwnProperty.call(szene.felder, name) ? szene.felder[name] : d.value,
+        onClick: d.onClick || null, stil: d.stil || {},
         // LES ENFANTS, parce qu'une ancre de porte est souvent un CONTENEUR
         // dont le geste est un enfant (`assistent.reiter` est un `nav`,
         // AssistentFrage.jsx:600-603). Chaque enfant se décrit comme une

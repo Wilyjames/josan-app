@@ -646,14 +646,49 @@ export async function zeichnen(page, anker, { timeoutMs = 8000 } = {}) {
   return { ok: true, art: "strich" };
 }
 
+/**
+ * Remplir un champ. `wert` à `null` VIDE le champ, et ce n'est pas un détail de
+ * forme : c'est la seule lecture qui ne fabrique rien.
+ *
+ * 15.10 au soir, demande de COORD (un `fuelle` qui saute sur une valeur nulle)
+ * — RÉPONDUE PAR UN VIDAGE, ET NON PAR UN SAUT, parce qu'un saut y aurait posé
+ * un faux vert à la place d'un faux rouge. Les trois états :
+ *   · AVANT : `String(null)` tapait les quatre lettres « null » dans le champ.
+ *     Mesuré au Chromium de ce conteneur, les trois réponses diffèrent et AUCUNE
+ *     n'est acceptable : `input[type=text]` écrit « null » et le geste passe
+ *     vert sur une valeur que personne n'a demandée ; `input[type=number]` lève
+ *     « Cannot type text into input[type=number] » et rend un ROUGE dont la
+ *     cause est mon instrument et non l'app — c'est le cas des deux champs du
+ *     R2 ci-dessous (l/100 km) ; `input[type=date]` lève « Malformed value »
+ *     après avoir vidé le champ, donc un rouge sur un champ déjà vidé.
+ *   · LE SAUT PROPOSÉ : ne rien toucher. Il tient sur un formulaire qui s'ouvre
+ *     vide (« Bis (leer = laufend) » d'une nouvelle période), et il MENT sur un
+ *     champ déjà rempli — le RÜCKWEG R2 de `fuhrparkRepository.einstellungenSpeichern`
+ *     pose 7,5 et 10,5 puis « repose les valeurs d'origine (Standard, null) par
+ *     la même porte » : sauter, là, c'est laisser 7,5 en place et appeler ça
+ *     une remise à zéro réussie. Son lecteur ne relit aucune valeur : RIEN ne
+ *     l'aurait rattrapé.
+ *   · LE VIDAGE : l'état final demandé est le même dans les deux cas — le champ
+ *     est vide. Sur un champ déjà vide il ne change rien ; sur un champ rempli
+ *     il fait le geste. Mesuré au Chromium de ce conteneur sur une page écrite
+ *     pour l'occasion : `fill("")` vide un `input[type=date]`, un `[type=number]`
+ *     et un `[type=text]`, et émet `input` puis `change` dans les quatre cas.
+ * Un champ absent ou désactivé continue de se dire absent ou désactivé : le
+ * vidage ne couvre rien.
+ *
+ * `undefined` n'est pas `null` : c'est un `wert` que le gabarit a oublié
+ * (`pruefeSchritte` le nomme déjà, schritte.mjs), et le fabriquer en vidage
+ * serait inventer une décision que personne n'a écrite.
+ */
 export async function fuellen(page, anker, wert, { timeoutMs = 8000 } = {}) {
+  if (wert === undefined) return { ok: false, art: "ohne-wert", grund: `champ ${anker} : « fuelle » sans valeur (un vidage se demande par null)` };
   const el = await sichtbaresElement(page, anker, timeoutMs);
   if (!el) return { ok: false, art: "absent", grund: `champ ${anker} absent ou invisible` };
   const z = await el.evaluate((e) => ({ jw: e.classList.contains("jw-knopf") || !!e.querySelector(".jw-knopf"), tag: e.tagName, aus: !!e.disabled }));
   if (z.jw) return { ok: false, art: "hauswahl", grund: `${anker} est une JosanWahl : « waehle », pas « fuelle »` };
   if (z.tag === "SELECT") return { ok: false, art: "nativ", grund: `${anker} est une liste native : « waehle », pas « fuelle »` };
   if (z.aus) return { ok: false, art: "deaktiviert", grund: "champ désactivé" };
-  await el.fill(String(wert), { timeout: timeoutMs });
+  await el.fill(wert === null ? "" : String(wert), { timeout: timeoutMs });
   await el.blur();                 // les onBlur de l'app écrivent (NamensWahl, Kasten)
   return { ok: true, art: "feld" };
 }

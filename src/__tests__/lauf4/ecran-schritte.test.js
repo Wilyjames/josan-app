@@ -20,7 +20,7 @@ import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  SCHRITT_ARTEN, schrittArt, schritteVon, pruefeSchritte, schreibt, wertAufloesen, schritteAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, zitiertePfade,
+  SCHRITT_ARTEN, schrittArt, schritteVon, pruefeSchritte, schreibt, wertAufloesen, schritteAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, zitiertePfade, leerbarePfade,
 } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
 import { rezeptFuerGeste, fehlendeWerte } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
 import { pruefeGesteAmSchirm } from "../../../scripts/v10/lauf4/ecran/pruefen.mjs";
@@ -578,5 +578,36 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     // les trois attributs sont là, et dans cet ordre, pour toute ancre nommée
     const ordre = ankerSelektor("x-y", {}).split(",");
     expect(ordre.map((o) => o.replace(/[="].*/, ""))).toEqual(["[data-anker", "[data-testid", "#x-y", "[data-geste"]);
+  });
+
+  it("㉑ LE PÉRIMÈTRE DU `null` ÉCRIT : un champ se vide, une ancre ne se devine pas", () => {
+    // Demande de COORD du 15.10 au soir : « un `fuelle` qui saute quand la
+    // valeur résolue est nulle ». Ce banc tient le PÉRIMÈTRE de la réponse —
+    // le vidage ne vaut que là où `null` veut dire quelque chose.
+    //
+    // ① la valeur d'un `fuelle`, forme entière : `null` y dit « ce champ doit
+    //    finir vide », et le chemin est VIDABLE
+    expect([...leerbarePfade([{ fuelle: ".a input", wert: "$eingabe.bis" }])]).toEqual(["bis"]);
+    // ② le MÊME chemin cité ailleurs ne l'est plus : dans une ancre, dans un
+    //    `waehle`, dans le nom d'un fichier déposé, `null` ne désigne rien
+    expect([...leerbarePfade([
+      { fuelle: ".a input", wert: "$eingabe.bis" },
+      { klick: "$eingabe.bis" },
+    ])]).toEqual([]);
+    expect([...leerbarePfade([
+      { fuelle: ".a input", wert: "$eingabe.v" },
+      { waehle: ".b", wert: "$eingabe.v" },
+    ])]).toEqual([]);
+    expect([...leerbarePfade([{ lade: ".b", name: "$eingabe.v" }])]).toEqual([]);
+    // ③ l'INTERPOLÉE est hors du périmètre, et c'est voulu : `${eingabe.x}`
+    //    lève déjà sur un `null` (une ancre à trou n'est pas une ancre), et
+    //    une valeur interpolée fabrique une chaîne, jamais un vide
+    expect([...leerbarePfade([{ fuelle: ".a input", wert: "${eingabe.bis}" }])]).toEqual([]);
+    expect(() => wertAufloesen("${eingabe.bis}", { bis: null })).toThrow(/valeur introuvable/);
+    // ④ et la forme ENTIÈRE, elle, rend le `null` tel quel — c'est sur ce
+    //    `null` que `fuellen` (seite.mjs) vide le champ
+    expect(wertAufloesen("$eingabe.bis", { bis: null })).toBe(null);
+    // ⑤ une clef ABSENTE reste un oubli partout : elle lève, elle ne se vide pas
+    expect(() => wertAufloesen("$eingabe.bis", {})).toThrow(/valeur introuvable/);
   });
 });

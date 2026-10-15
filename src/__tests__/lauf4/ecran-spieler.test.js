@@ -22,7 +22,7 @@ import { klasseVon } from "../../../scripts/v10/lauf4/ecran/ursache.mjs";
 import { KontextPool } from "../../../scripts/v10/lauf4/ecran/konten.mjs";
 import { FakeBrowser, neueSzene, fakeState, fakeStateFs } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
 import { beweisZeile, pruefeBeweisZeile } from "../../../scripts/v10/lauf4/ecran/beweis.mjs";
-import { ankommen, voletOeffnen } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
+import { ankommen, voletOeffnen, ankerLesen, fuellen } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { ankerImCode } from "../../../scripts/v10/lauf4/ecran/ankren-im-code.mjs";
 
 const BASIS = "http://lauf4.staging.localhost:4609";
@@ -703,5 +703,66 @@ describe("LAUF 4 · K9 · la porte D : un PASS exige une trace mesurée du geste
     expect(r.grund).toMatch(/recette sans geste/);
     // et la preuve ne pose AUCUNE couverture
     expect(beweisZeile(sansGeste, r).be).toEqual([]);
+  });
+
+  it("⑤ octies LE `null` D'UN CHAMP VIDE LE CHAMP, et la valeur est RELUE après le geste", async () => {
+    // DEMANDE DE COORD, 15.10 au soir : « un `fuelle` qui saute quand la valeur
+    // résolue est nulle ». La demande est juste, le saut ne l'est pas, et ce
+    // banc tient la différence sur le cas réel qui l'a décidée.
+    //
+    // Le RÜCKWEG R2 de `fuhrparkRepository.einstellungenSpeichern` (Drehbuch
+    // 2026-11-30) pose Auto 7,5 et Bus 10,5, puis « repose les valeurs
+    // d'origine (Standard, null) PAR LA MÊME PORTE ». Le champ est donc REMPLI
+    // quand ce geste joue.
+    //   · `String(null)` y tapait « null » : mesuré au Chromium de ce
+    //     conteneur, un `input[type=number]` lève « Cannot type text into
+    //     input[type=number] » — un ROUGE dû à mon instrument ;
+    //   · un SAUT laisserait 7,5 en place et appellerait ça une remise à zéro
+    //     réussie — un VERT sur un geste qui n'a rien écrit. Le lecteur de ce
+    //     geste ne relit aucune valeur : rien ne l'aurait rattrapé.
+    //   · le VIDAGE fait le geste, et le champ se relit vide.
+    const ANKER = "fuhrpark-verbrauch-einstellungen";
+    const geste = (wert) => ({
+      ...GESTE, id: `2026-11-30|fuhrpark|r2|${wert === null ? "null" : wert}`,
+      akteur: { profil: "fuhrpark", konto: "p-rolle-fuhrpark" },
+      tor: "fuhrparkRepository.einstellungenSpeichern", eingabe: { verbrauchAuto: wert },
+      rezept: { schirm: "fzliste", schritte: [{ fuelle: ANKER, wert: "$eingabe.verbrauchAuto" }, { klick: "fp.speichern" }] },
+      lesen: [], kontrollen: [], deckt: [], erwartet: { ergebnis: "ok" },
+    });
+    const scene = () => neueSzene({
+      menue: ["fzliste"], felder: {},
+      anker: {
+        [ANKER]: [{ tag: "input", attrs: { type: "number" }, value: "7.5" }],
+        "fp.speichern": [{ text: "Verbrauch speichern" }],
+      },
+    });
+
+    // ① LA REMISE À ZÉRO : le champ portait 7,5, il finit VIDE, et c'est la
+    //    page qu'on relit — pas le journal du joueur
+    const b1 = buehne({ szenen: { "p-rolle-fuhrpark": scene() } });
+    const r1 = await b1.spieler.geste(geste(null));
+    expect(r1.statut).toBe("PASS");
+    const e1 = await b1.spieler.pool.fuer("p-rolle-fuhrpark");
+    const nach = await ankerLesen(e1.page, ANKER);
+    expect(nach.elemente[0].wert).toBe("");
+    // et le geste a bien TAPÉ (il n'a pas sauté) : la doublure garde l'acte
+    expect(e1.page.journal.filter((j) => j.tat === "fill")).toEqual([
+      expect.objectContaining({ anker: ANKER, wert: "" }),
+    ]);
+    await b1.spieler.pool.alleSchliessen();
+
+    // ② LA VALEUR PRÉSENTE S'ÉCRIT TOUJOURS — c'est la moitié que COORD
+    //    demandait de tenir debout : un saut qui avalerait aussi une valeur
+    //    présente remplacerait un faux vert par un geste qui ne joue plus
+    const b2 = buehne({ szenen: { "p-rolle-fuhrpark": scene() } });
+    const r2 = await b2.spieler.geste(geste(10.5));
+    expect(r2.statut).toBe("PASS");
+    const e2 = await b2.spieler.pool.fuer("p-rolle-fuhrpark");
+    expect((await ankerLesen(e2.page, ANKER)).elemente[0].wert).toBe("10.5");
+    // ③ et `undefined` n'est pas `null` : un gabarit qui a OUBLIÉ son `wert` se
+    //    dit, il ne se vide pas (inventer un vidage serait inventer une
+    //    décision que personne n'a écrite)
+    expect(await fuellen(e2.page, ANKER, undefined)).toMatchObject({ ok: false, art: "ohne-wert" });
+    await b2.spieler.pool.alleSchliessen();
   });
 });
