@@ -6,9 +6,9 @@ vérifiées par `node scripts/v10/lauf4/leser-anker-poser.mjs`. Il remplace
 
 | table | tête de la mesure | noms | citations |
 |---|---|---|---|
-| `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 89 | 414 |
-| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 264 | 3 263 |
-| `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 602 | 3 472 |
+| `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 85 | 406 |
+| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 258 | 3 219 |
+| `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 595 | 3 450 |
 
 Verdict : `node scripts/v10/lauf4/leser-anker.mjs --pruefen` (puis `--lots kontrolle`, `--lots v3`),
 **au code de sortie nu**.
@@ -33,8 +33,8 @@ l’ancre (`[data-anker="antrag"][data-id="…"]`), ce que `selektorVon` accepte
 
 | forme | lignes |
 |---|---|
-| `data-anker="…"` littéral | 2 152 |
-| dont au schéma K16 (`data-id` à côté) | 33 |
+| `data-anker="…"` littéral | 2 170 |
+| dont au schéma K16 (`data-id` à côté) | 46 |
 | `data-anker={… + …}` **cuite** | 199 |
 | `data-testid={… + …}` **cuite** | 51 |
 
@@ -46,15 +46,15 @@ dans une pose neuve.
 
 | | |
 |---|---|
-| lignes dans les trois tables | 955 |
-| noms distincts | 728 |
-| dont cités dans plus d’un lot | 195 |
-| **ancres d’app à poser** | **378 noms, 4 724 citations** |
-| dont sur un écran que le Drehbuch ne déclare pas sans écran | **4 482** |
-| sur | 53 fichiers, **108 endroits** |
+| lignes dans les trois tables | 938 |
+| noms distincts | 717 |
+| dont cités dans plus d’un lot | 189 |
+| **ancres d’app à poser** | **367 noms, 4 650 citations** |
+| dont sur un écran que le Drehbuch ne déclare pas sans écran | **4 408** |
+| sur | 48 fichiers, **103 endroits** |
 
-Un nom cité dans deux lots est **une seule pose**. Les 378 noms à poser ne font que
-**108 endroits** : c’est le volume réel de la fenêtre, pas le nombre de lignes.
+Un nom cité dans deux lots est **une seule pose**. Les 367 noms à poser ne font que
+**103 endroits** : c’est le volume réel de la fenêtre, pas le nombre de lignes.
 
 ## `hoch474-*` n’est pas une ancre : c’est l’id d’une recette (69 nom(s) dans ce tas)
 
@@ -81,7 +81,7 @@ Il n’en reste aucun. Les dix que `ENTSCHEIDUNG_ANKER` (`src/lib/entscheidungen
 `REF_TABELLEN` (`src/modules/todo/aufgabe.js:102-120`) nommaient sans qu’aucun composant les
 rende sont posés dans `src/` par la fenêtre « Ancres d’app ».
 
-## ① D’abord : les 7 composants **partagés** — 7 poses pour 35 noms
+## ① D’abord : les 7 composants **partagés** — 7 poses pour 33 noms
 
 Un composant qui a son propre fichier et qui est rendu depuis plusieurs endroits : **la pose y est
 une seule ligne**, et c’est précisément là que l’identité doit voyager à côté de l’ancre, sinon la
@@ -94,7 +94,7 @@ même prise désigne tous ses appels à la fois. Les appels sont comptés dans `
 | `src/modules/todo/components/AufgabeSchirm.jsx` | 2 | 0 | 1 | 1 |
 | `src/modules/dateien/components/BaustellenPostfach.jsx` | 2 | 0 | 5 | 311 |
 | `src/modules/material/components/MaterialVerfolgung.jsx` | 2 | 0 | 10 | 52 |
-| `src/modules/abschluss/components/MonatsAbschluss.jsx` | 2 | 0 | 3 | 19 |
+| `src/modules/abschluss/components/MonatsAbschluss.jsx` | 2 | 0 | 1 | 2 |
 | `src/modules/verlauf/components/VerlaufView.jsx` | 2 | 0 | 3 | 537 |
 
 ### `RueckwegKnopf` — 11 appel(s), 8 nom(s), 135 citation(s)
@@ -201,12 +201,10 @@ Appels :
 
 Ce qu’il faut pouvoir lire : le bouton « ✖ Verlust » du journal, et son voisin « Schaden » (l.1503) — les deux seuls boutons nus d'une rangee dont les cinq autres sont ancres
 
-### `MonatsAbschluss` — 2 appel(s), 3 nom(s), 19 citation(s)
+### `MonatsAbschluss` — 2 appel(s), 1 nom(s), 2 citation(s)
 
 | nom cité | cit. | lots |
 |---|---|---|
-| `master-mois-reouvrir` | 12 | K7, KONTROLLE |
-| `lohn-abschluss-oeffnen` | 5 | K7, V3 |
 | `chefin-monat-oeffnen` | 2 | V3 |
 
 Appels :
@@ -214,7 +212,7 @@ Appels :
 - `src/legacy/App.jsx:12557`
 - `src/modules/lohn/components/LohnBereich.jsx:1113`
 
-Ce qu’il faut pouvoir lire : le bouton de reouverture ET la ligne d'etat du mois (offen / geschlossen) qui l'accompagne
+Ce qu’il faut pouvoir lire : la REOUVERTURE du mois : la fermeture est ancree deux fois (`lohn-abschluss-schliessen` l.313, `lohn-abschluss-erzwungen` l.315), le retour ne l'est pas — c'est la meme pose que `master-mois-reouvrir` du lot `kontrolle`, et la meme question de Drehbuch l'accompagne (le lecteur nomme `lohnmonat`, l'ecran qui rend est `monat` ou `lohnauto`)
 
 ### `VerlaufView` — 2 appel(s), 3 nom(s), 537 citation(s)
 
@@ -800,14 +798,6 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `kraftstoff-rueckzahlung-erledigen` | 9 | KONTROLLE, V3 | LeitstandRueckzahlungen (193+) | les deux boutons de solde, « ✓ Zurückgezahlt » (l.193) et « ⚖ Mit Lohn aufgerechnet » (l.194) — la fiche les nomme ensemble |
 | `kraftstoff-rueckzahlung-anfordern` | 7 | KONTROLLE | LeitstandRueckzahlungen (116+) | le bouton « ↩ Rückzahlung anfordern » |
 
-### `src/modules/unterkunft/components/UnterkunftZuordnungen.jsx` — 3 ancre(s), 22 citation(s)
-
-| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|---|
-| `unterkunft-zuordnung-beenden` | 8 | KONTROLLE | UnterkunftZuordnungen (226+) | le bouton « ⏹ beenden » d'une Zuordnung |
-| `unterkunft-zuordnung-anlegen` | 7 | KONTROLLE | UnterkunftZuordnungen (294+) | le bouton « Anlegen » du formulaire de Zuordnung, et ses champs « von / bis (leer = offen) » (l.283) et « tatsächlich untergebracht » (l.291) |
-| `unterkunft-zuordnung-wieder-oeffnen` | 7 | KONTROLLE | UnterkunftZuordnungen (260+) | le bouton « ↺ wieder öffnen » d'une Zuordnung beendete : un `data-anker` stable a cote du `data-testid={"zuordnung-wieder-" + z.id}` deja present |
-
 ### `src/modules/chat/components/DispoChatFaeden.jsx` — 2 ancre(s), 21 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
@@ -821,14 +811,6 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 |---|---|---|---|---|
 | `lohn-klaerung-verwerfen` | 14 | KONTROLLE | KlaerungTab (445+) | le bouton « Fall verwerfen » (l.445), sa confirmation « Fall verworfen » (l.455) et le « Fall wieder öffnen » qui le reprend (l.482) — la corbeille de la Klaerung, dans un fichier qui ne porte AUCUN `data-anker` |
 | `lohn-klaerung-freigabe-zurueck` | 7 | KONTROLLE | KlaerungTab (512+) | le bouton « Entscheidung zurücknehmen » qui reprend une liberation (« für Lohn freigegeben » → « geklärt »), et sa confirmation (l.521) |
-
-### `src/modules/abschluss/components/MonatsAbschluss.jsx` — 3 ancre(s), 19 citation(s)
-
-| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|---|
-| `master-mois-reouvrir` ① | 12 | K7, KONTROLLE | MonatsAbschluss (220+) | le bouton de reouverture ET la ligne d'etat du mois (offen / geschlossen) qui l'accompagne |
-| `lohn-abschluss-oeffnen` ① | 5 | K7, V3 | MonatsAbschluss (220+) | le bouton « Monat wieder oeffnen », son motif obligatoire et le point de restauration |
-| `chefin-monat-oeffnen` ① | 2 | V3 | MonatsAbschluss (313+) | la REOUVERTURE du mois : la fermeture est ancree deux fois (`lohn-abschluss-schliessen` l.313, `lohn-abschluss-erzwungen` l.315), le retour ne l'est pas — c'est la meme pose que `master-mois-reouvrir` du lot `kontrolle`, et la meme question de Drehbuch l'accompagne (le lecteur nomme `lohnmonat`, l'ecran qui rend est `monat` ou `lohnauto`) |
 
 ### `src/modules/datencenter/components/DatencenterView.jsx` — 2 ancre(s), 18 citation(s)
 
@@ -853,13 +835,6 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `kraftstoff-freigabe-korrigieren` | 8 | KONTROLLE | LeitstandAnfragen (395+) | le bouton « ✎ Korrigieren » d'une Anfrage deja freigegeben, et les champs « Betrag € » / « Grund (Pflicht) » du panneau (l.401) |
 | `chefin-fuel-annehmen` | 1 | V3 | LeitstandAnfragen (441+) | le bouton « Annehmen » d'une Anfrage — IL EST ANCRE (`kraftstoff.anfrage.annehmen`), mais le lecteur de CE lot le lit sous le nom de la CHEFIN alors que la fiche de `kontrolle` le lit sous `kraftstoff-annehmen` : meme bouton, deux noms de fiche. Je le range a poser plutot que de resoudre deux fiches vers une seule ancre sans que la passerelle soit signee |
 
-### `src/modules/lohn/components/LohnabzuegeTab.jsx` — 2 ancre(s), 16 citation(s)
-
-| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|---|
-| `lohn-abzuege-kraftstoff-storno` | 15 | KONTROLLE, V3 | LohnabzuegeTab (164+) | le bouton « Entscheidung zurücknehmen » d'une retenue carburant confirmee et son panneau « Grund ist Pflicht / Zurücknehmen » (l.171-173). Le storno du VORSCHUSS, lui, est ancre (`lohn-abzuege.storno-*`, l.567-577) : deux stornos cote a cote, un seul nomme |
-| `chefin-lohn-abzuege` | 1 | V3 | LohnabzuegeTab (139+) | l'inscription d'une retenue — « Abzug bestätigen » (l.139) et « Ablehnen » (l.141), nus ; seul le storno du Vorschuss est ancre dans ce fichier (l.567-577) |
-
 ### `src/modules/material/components/MaterialVorschlaege.jsx` — 1 ancre(s), 14 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
@@ -872,12 +847,6 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 |---|---|---|---|---|
 | `mitarbeiter-ganze-woche` | 12 | K7, KONTROLLE, V3 | GanzeWocheLeiste | la barre « ganze Woche », son compte de Schichten restantes et son bouton |
 
-### `src/modules/anschlaege/components/SchwarzesBrett.jsx` — 1 ancre(s), 9 citation(s)
-
-| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|---|
-| `pm-aushang-veroeffentlichen` | 9 | KONTROLLE, V3 | SchwarzesBrett (266+) | le bouton « Veröffentlichen » d'un Aushang du Schwarzes Brett |
-
 ### `src/modules/datencenter/components/DokumentPruefDialog.jsx` — 1 ancre(s), 7 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
@@ -889,13 +858,6 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|---|
 | `fg-regeln` | 7 | KONTROLLE | FgStatistik (170+) | le bouton « Regeln ändern » et les sept champs du panneau qu'il ouvre — « Umweg-Grenze (km) », « Start-Distanz max. », « Verbrauch (L/100 km) », « Kraftstoffpreis (€/L) », « Mindest-Mitfahrer », « Dienstwagen zuerst » — plus son « Speichern » (l.175-204). `FgStatistik.jsx` ne porte aucune ancre |
-
-### `src/modules/material/components/MaterialLageVerbrauch.jsx` — 2 ancre(s), 6 citation(s)
-
-| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|---|
-| `material-lage-cout-pour-rien` | 5 | K7, V3 | MaterialLageVerbrauch | le bloc des pertes et immobilisations, avec son total |
-| `material-lage-reutilisation` | 1 | V3 | MaterialLageVerbrauch (1+) | le bloc « Vor dem Neu-Ausgeben » de Lage & Analyse (la reutilisation de ce qui est deja dehors). NOTE : ce fichier porte DEJA une derive connue de ma table — `material-lage-cout-pour-rien` l'y pose et l'ecran `lage` ne le rend pas dans son arbre ; la meme question se posera pour celui-ci, et elle est de Drehbuch |
 
 ### `src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx` — 1 ancre(s), 5 citation(s)
 
@@ -911,11 +873,11 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `kraftstoff-zuordnung-aufheben` | 1 | V3 | LeitstandZuordnung (157+) | le bouton « ✕ Zuordnung aufheben » |
 | `kraftstoff-zuordnung-auto` | 1 | V3 | LeitstandZuordnung (148+) | « 🔗 Vorschlag übernehmen » (l.148) et « Alle automatischen Vorschläge übernehmen » (l.196) |
 
-### `src/modules/kraftstoff/components/KraftstoffLeitstand.jsx` — 1 ancre(s), 4 citation(s)
+### `src/modules/abschluss/components/MonatsAbschluss.jsx` — 1 ancre(s), 2 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|---|
-| `kraftstoff-abweichungen` | 4 | K7, V3 | Leitstand / Bericht | le bloc des ecarts Vorschlag vs gesendet, la ligne d'un conflit et l'etat « kein Konflikt » |
+| `chefin-monat-oeffnen` ① | 2 | V3 | MonatsAbschluss (313+) | la REOUVERTURE du mois : la fermeture est ancree deux fois (`lohn-abschluss-schliessen` l.313, `lohn-abschluss-erzwungen` l.315), le retour ne l'est pas — c'est la meme pose que `master-mois-reouvrir` du lot `kontrolle`, et la meme question de Drehbuch l'accompagne (le lecteur nomme `lohnmonat`, l'ecran qui rend est `monat` ou `lohnauto`) |
 
 ### `docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json` — 1 ancre(s), 1 citation(s)
 
@@ -943,11 +905,11 @@ glouton déterministe : le fichier le plus lourd d'abord, toujours au paquet le 
 
 | paquet | fichiers | endroits | noms | citations |
 |---|---|---|---|---|
-| **ANC1** | 25 | 36 | 134 | 2 315 |
-| **ANC2** | 7 | 36 | 105 | 1 041 |
-| **ANC3** | 21 | 36 | 139 | 1 368 |
+| **ANC1** | 23 | 34 | 128 | 2 287 |
+| **ANC2** | 6 | 35 | 103 | 1 017 |
+| **ANC3** | 19 | 34 | 136 | 1 346 |
 
-### ANC1 — 25 fichier(s), 36 endroit(s), 2 315 citation(s)
+### ANC1 — 23 fichier(s), 34 endroit(s), 2 287 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
@@ -973,14 +935,12 @@ section ③ ci-dessus.
 | `src/modules/lohn/components/NachweisTab.jsx` | 1 | 38 |
 | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx` | 1 | 29 |
 | `src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx` | 1 | 25 |
-| `src/modules/lohn/components/KlaerungTab.jsx` | 1 | 21 |
-| `src/modules/kraftstoff/components/LeitstandAnfragen.jsx` | 1 | 18 |
+| `src/modules/datencenter/components/DatencenterView.jsx` | 1 | 18 |
 | `src/modules/bestaetigung/components/GanzeWocheLeiste.jsx` | 1 | 12 |
-| `src/modules/fahrgemeinschaft/components/FgStatistik.jsx` | 1 | 7 |
-| `src/modules/kraftstoff/components/LeitstandZuordnung.jsx` | 1 | 5 |
-| `src/modules/todo/components/AufgabeSchirm.jsx` | 1 | 1 |
+| `src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx` | 1 | 5 |
+| `docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json` | 1 | 1 |
 
-### ANC2 — 7 fichier(s), 36 endroit(s), 1 041 citation(s)
+### ANC2 — 6 fichier(s), 35 endroit(s), 1 017 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
@@ -988,14 +948,13 @@ section ③ ci-dessus.
 | fichier | endroits | citations |
 |---|---|---|
 | `src/legacy/App.jsx` | 30 | 965 |
-| `src/modules/unterkunft/components/UnterkunftZuordnungen.jsx` | 1 | 22 |
-| `src/modules/abschluss/components/MonatsAbschluss.jsx` | 1 | 19 |
-| `src/modules/lohn/components/LohnabzuegeTab.jsx` | 1 | 16 |
-| `src/modules/anschlaege/components/SchwarzesBrett.jsx` | 1 | 9 |
-| `src/modules/material/components/MaterialLageVerbrauch.jsx` | 1 | 6 |
-| `src/modules/kraftstoff/components/KraftstoffLeitstand.jsx` | 1 | 4 |
+| `src/modules/chat/components/DispoChatFaeden.jsx` | 1 | 21 |
+| `src/modules/kraftstoff/components/LeitstandAnfragen.jsx` | 1 | 18 |
+| `src/modules/datencenter/components/DokumentPruefDialog.jsx` | 1 | 7 |
+| `src/modules/kraftstoff/components/LeitstandZuordnung.jsx` | 1 | 5 |
+| `src/modules/todo/components/AufgabeSchirm.jsx` | 1 | 1 |
 
-### ANC3 — 21 fichier(s), 36 endroit(s), 1 368 citation(s)
+### ANC3 — 19 fichier(s), 34 endroit(s), 1 346 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
@@ -1017,10 +976,8 @@ section ③ ci-dessus.
 | `src/modules/dokumentation/components/DokumentationBereich.jsx` | 1 | 38 |
 | `src/modules/anschlaege/components/MaAnschlaege.jsx` | 1 | 32 |
 | `src/modules/abwesenheit/components/AbwesenheitenView.jsx` | 1 | 25 |
-| `src/modules/chat/components/DispoChatFaeden.jsx` | 1 | 21 |
-| `src/modules/datencenter/components/DatencenterView.jsx` | 1 | 18 |
+| `src/modules/lohn/components/KlaerungTab.jsx` | 1 | 21 |
 | `src/modules/material/components/MaterialVorschlaege.jsx` | 1 | 14 |
-| `src/modules/datencenter/components/DokumentPruefDialog.jsx` | 1 | 7 |
-| `src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx` | 1 | 5 |
-| `docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json` | 1 | 1 |
+| `src/modules/fahrgemeinschaft/components/FgStatistik.jsx` | 1 | 7 |
+| `src/modules/abschluss/components/MonatsAbschluss.jsx` | 1 | 2 |
 
