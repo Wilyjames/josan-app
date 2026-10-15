@@ -3634,7 +3634,7 @@ function PasswordModal({onClose,toast,demo}){
       <button type="button" className="linkbtn" onClick={()=>setShow(s=>!s)}>{show?"🙈 "+tt("verbergen"):"👁 "+tt("Passwort anzeigen")}</button>
       {err&&<div className="hint" style={{color:C.red}}>{err}</div>}
       <div className="m-actions"><button className="btn-ghost" onClick={onClose} disabled={busy}>{tt("Abbrechen")}</button>
-        <button className="btn-prim" style={{width:"auto"}} disabled={busy} onClick={save}>{busy?"…":tt("Passwort speichern")}</button></div>
+        <button className="btn-prim" data-anker="konto-passwort-speichern" style={{width:"auto"}} disabled={busy} onClick={save}>{busy?"…":tt("Passwort speichern")}</button></div>
     </div></div>);
 }
 
@@ -21545,7 +21545,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
       <div className="prof-photo" key={bump}>
         <Avatar id={me.id} name={me.name} size={84}/>
         <label className={"btn-ghost filebtn"+(nurLesen?" is-gesperrt":"")} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined}>{I.camera}<span>{tt("Foto ändern")}</span>
-          <input type="file" accept="image/*" style={{display:"none"}} disabled={nurLesen} onChange={upFoto}/></label>
+          <input type="file" accept="image/*" data-anker="ma-profil-foto-datei" style={{display:"none"}} disabled={nurLesen} onChange={upFoto}/></label>
         {/* 04.09.2026, règle (1) — A1-37, troisième porte du même geste. */}
         {FOTO[me.id]&&<button className="btn-ghost" style={{color:C.red}} {...gesperrt} onClick={async()=>{if(nurLesen)return sperrHinweis();
           if(!await frage({titel:tt("Profilfoto entfernen?"),text:me.name||"",

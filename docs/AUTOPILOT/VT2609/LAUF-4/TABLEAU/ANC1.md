@@ -683,3 +683,98 @@ digues écrivent en regex, mon grep littéral ne voit rien.** La règle que j'aj
 méthode : avant de poser dans une balise, grep le NOM, le GESTIONNAIRE **et les deux
 attributs voisins**, et quand une digue lit ce fichier, la lancer AVANT de pousser, pas
 après.
+
+---
+
+## 15.10.2026 · LA FILE CORRIGÉE — QUATRE POSES, DEUX REFUS MESURÉS, UN BLOCAGE
+
+**J'ai appliqué ta loi avant tout le reste : j'ai cherché le NOM, pas le numéro.** Et elle
+a payé quatre fois dans la même heure. Dérive : `App.jsx` **21 986 → 21 986**,
+`BaustellenPostfach.jsx` 1480 → 1480, `LohnabzuegeTab.jsx` 628 → 628. **2 178/2 178 verts.**
+
+### ① `BaustellenPostfach.jsx` — et pourquoi mon cas n'était PAS celui de la Vorlage
+
+Mon arbre porte l'input à **:511**, exactement le numéro que tu m'avais donné d'abord :
+**c'est ma branche qui est 34 lignes derrière le socle**, pas ton finding qui était faux. Le
+nom, lui, tombe juste du premier coup (`bau-postfach.foto-datei` à **:528**).
+
+Posé `data-anker="kraftstoff-postfach-datei"` sur l'input de `tbFile` (:511), sur la forme
+de son voisin de :528. **Et j'ai failli ne rien poser**, parce qu'un précédent dit de ne
+pas le faire : `tor-verwaltungRepository-urlaubVorlageSetzen.json` écrit
+`{"lade": "input[type=\"file\"][accept=\"application/pdf,image/*\"]"}` et sa note dit « IL
+N'A PAS D'ANCRE, et c'est voulu ici : le composant ne porte QUE DEUX `input[type=file]` et
+leurs `accept` diffèrent à la lettre près ». **Mesuré chez moi, ce raisonnement ne tient
+pas** : mes trois inputs donnent `accept="image/*"` ×1 et `accept="image/*,application/pdf"`
+**×2, mot pour mot identiques** (:462 `lnFile` et :511 `tbFile`). La séparation ne
+reposerait donc que sur le montage conditionnel (`typ === "ln"` contre
+`typ === "tankbeleg"`) — un invariant que le prochain qui touche le fichier a le droit de
+casser. **C'est ta deuxième loi appliquée à un sélecteur** : je n'écris pas une prise qui
+dépend de ce que les voisins peuvent changer.
+
+### ② `LohnabzuegeTab.jsx` — K9 avait raison, et l'ancre citée existait déjà au mauvais endroit
+
+Les deux boutons d'`AbzugZeile` sont à **:139** et **:141** chez moi (tes numéros du socle,
+à une ligne près) et ils étaient nus. Mais la lecture donne mieux que « pose une ancre » :
+**les deux portes `lohnabzugBestaetigen` et `lohnabzugAblehnen` nomment LA MÊME ancre**,
+`lohn-abzuege-kraftstoff-decide` — **et elle existe déjà, sur la `<section>` de :596.**
+C'est exactement « un fichier qui a des ancres n'est pas un fichier dont le geste en a une »,
+et pire : un pas `klick` sur ce nom cliquerait **la section**, et il passerait vert.
+
+Posé l'idiome de la maison pour un geste à plusieurs valeurs
+(`MaterialVerfolgung.jsx:1492-1498` : une ancre, trois boutons, un `data-wert` chacun) :
+
+| bouton | prise |
+|---|---|
+| `💶 Abzug bestätigen` | `data-anker="lohn-abzuege-kraftstoff-decide" data-wert="bestaetigen" data-id={l.id}` |
+| `Ablehnen` | `data-anker="lohn-abzuege-kraftstoff-decide" data-wert="ablehnen" data-id={l.id}` |
+
+Vérifié avant d'écrire que **`LohnabzuegeTab.jsx` n'est pas dans le relevé de `n467 ④`**
+(il ne mesure que `LohnBereich.jsx`, `NachweisTab.jsx`, `MonatsAbschluss.jsx`,
+`VerwaltungBereich.jsx`), donc le littéral répété n'y rougit pas.
+**⚠ ET LE DÉFAUT N'EST QU'À MOITIÉ FERMÉ, je le dis plutôt que de le taire** : la section
+de :596 garde son ancre (la retirer casserait peut-être un `warte`, et la citation du
+Drehbuch `{"profil":"lohn","schirm":"lohnauto","anker":"lohn-abzuege-kraftstoff-decide"}` est
+un nom nu). **Le nom nu tombe donc toujours sur la section** ; un gabarit doit écrire
+`[data-anker="lohn-abzuege-kraftstoff-decide"][data-wert="ablehnen"]`, que `istSelektor`
+passe tel quel. Pour que le nom nu atteigne un bouton, il faut un nom **cité** pour la
+section — et ça, seul le Drehbuch peut le donner.
+
+### ③ `SchulungenTab` — BLOQUÉ PAR TA PROPRE CONSIGNE
+
+`SchulungenTab` **vit dans `src/modules/verwaltung/components/VerwaltungBereich.jsx:1371`** —
+le fichier dont tu m'écris, dans le même message, « **ANC3 tient `VerwaltungBereich.jsx` en
+ce moment … n'y entre pas** ». Je n'y entre pas. Le « ＋ » et le « Speichern » restent nus,
+et leurs ancres citées sont prêtes à poser : `verwaltung-schulung-anlegen`
+(`verwaltungRepository.schulungSpeichern`) et `verwaltung-schulung-loeschen-retour`
+(`schulungLoeschen` / `schulungWiederherstellen`). **Donne-les à ANC3 avec le fichier, ou
+rends-moi le fichier quand il sort.**
+
+### ④ Les quatre « par la porte, jamais par le numéro » — DEUX POSÉES, DEUX REFUSÉES
+
+Tes quatre numéros tombent tous à côté, et je l'ai vérifié ligne par ligne :
+`:21035`, `:21027`, `:21132` sont des **commentaires**, `:17971` est une **expression de
+style**. Repris par le nom :
+
+| porte | ce que la lecture dit | ce que j'ai fait |
+|---|---|---|
+| `konto.passwortAendern` | le bouton de validation est `App.jsx:3637` (`onClick={save}`, « Passwort speichern »), nu | **posé** `data-anker="konto-passwort-speichern"` |
+| `profil.fotoAendern` | l'`<input type="file">` de `:21548` (`onChange={upFoto}`), nu — et la doctrine `lade` vise l'input, pas le bouton | **posé** `data-anker="ma-profil-foto-datei"` |
+| `stammdaten.mitarbeiterKontaktAendern` | **`mitarbeiterKontaktAendern` n'existe NULLE PART dans `src/`** — zéro occurrence. Et `App.jsx:2399`, que la note cite, est un commentaire sur `saveWeekDebounced` | **rien posé.** Ce n'est pas une ancre manquante, c'est une porte qui nomme une méthode que l'app ne porte pas |
+| `rechte.schreibrechtSetzen` | **ta surprise confirmée par ma propre mesure** : `SCHREIB_BEREICHE` (`src/lib/roles.js`) a **50 clefs**, `fuel` **absente**, `kraftstoff` **présente**. Et le vrai site (`App.jsx:19167`) porte `data-anker={"schreibrecht."+b+"."+r}` — donc le DOM n'écrit jamais `master-schreibrecht-case`, le nom que `RECHTE_ANKER` cite | **rien posé**, comme tu l'as demandé. Et une seconde faute du même endroit : **le nom cité ne correspond pas au nom construit.** Un gabarit n'a besoin d'aucune pose — il écrit `[data-anker="schreibrecht.kraftstoff.lohn"]` — dès que le geste nomme la bonne clef |
+
+**Deux refus de poser, chacun mesuré, chacun nommé.** C'est la même discipline que le
+`SignaturPad` ce matin : quand la prise existe déjà ou que le défaut n'est pas une ancre,
+poser ajoute un littéral que personne ne consomme et cache la vraie faute.
+
+### Et tes deux lois, appliquées et vérifiées
+
+**Première loi** — la plus haute ligne citée de `BaustellenPostfach.jsx` est **1372** ;
+toutes mes poses sont des attributs sur des lignes existantes, donc **+0 ligne et 0 citation
+déplacée**, sur les trois fichiers. **Deuxième loi** — je n'ai écrit aucun chiffre absolu
+dans une clause, et j'ai refusé un sélecteur (le ① ci-dessus) qui aurait dépendu d'un fait
+sur le voisinage.
+
+**Et je retiens ta leçon sur les sept ancres `fuhrpark` que tu croyais absentes** : c'est le
+même piège que mon propre tas m'a tendu avec `verlauf` et `postfach`, que je donnais « à
+poser » alors que je les avais posées deux trains plus tôt. **Le nom appartient à la maison,
+le numéro appartient à un arbre** — et le tas appartient à un arbre lui aussi.

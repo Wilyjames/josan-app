@@ -136,9 +136,9 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
           ils lisent désormais le domaine « lohn_abzuege ». Le refus se LIT :
           un bouton absent sans un mot oblige à deviner ce qu'il fallait être. */}
       {l.status === "vorgeschlagen" && darfAbzug && <>
-        <button className="btn-prim sm no-print" disabled={busy} onClick={ok}>
+        <button className="btn-prim sm no-print" data-anker="lohn-abzuege-kraftstoff-decide" data-wert="bestaetigen" data-id={l.id} disabled={busy} onClick={ok}>
           💶 {tt("Abzug bestätigen")}</button>
-        <button className="btn-ghost sm no-print" disabled={busy}
+        <button className="btn-ghost sm no-print" data-anker="lohn-abzuege-kraftstoff-decide" data-wert="ablehnen" data-id={l.id} disabled={busy}
           onClick={() => setAblOffen((v) => !v)}>{tt("Ablehnen")}</button>
       </>}
       {/* 05.09.2026 · S19 — le refus NOMME le droit. « Nur die Lohnbuchhaltung
