@@ -7,18 +7,18 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-10-15T02:29:56.912Z",
- "kopf": "eb8af7bd8711a853db1ea671aa4b4b11331172e6",
- "sockel": "ddb4f1d779f1d831cd7db5a80382afa3d0747bfd",
- "ligneEtat": "3995 des 7283 gestes jouables, 54,9 %, socle ddb4f1d779f1d831cd7db5a80382afa3d0747bfd",
+ "gemessenAm": "2026-10-15T03:17:33.148Z",
+ "kopf": "d257a6bde83068b59aa6b1bb7b28593562241d43",
+ "sockel": "c925412a27e0409d06ec570acb7a1c2dd27987b0",
+ "ligneEtat": "3999 des 7283 gestes jouables, 54,9 %, socle c925412a27e0409d06ec570acb7a1c2dd27987b0",
  "synthese": {
-  "text": "jouables 3995/7283 (54,9 %), à blanc 238 de plus (recette à écrire), écartés 1390, fautifs 1898, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
+  "text": "jouables 3999/7283 (54,9 %), à blanc 238 de plus (recette à écrire), écartés 1390, fautifs 1894, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
   "gesamt": 7283,
-  "spielbar": 3995,
+  "spielbar": 3999,
   "prozent": 54.9,
   "nurTrocken": 238,
   "ausgeschlossen": 1390,
-  "fehlerhaft": 1898,
+  "fehlerhaft": 1894,
   "schema": 0,
   "ordnung": 0,
   "tageGesamt": 28,
@@ -31,9 +31,8 @@
    "basis fautif": 62,
    "WRONG ACTOR sans basis": 46,
    "valeur de gabarit absente du geste": 20,
-   "gabarit sans valeurs": 8,
-   "autre": 3,
-   "schirm hors inventaire": 1
+   "gabarit sans valeurs": 4,
+   "autre": 1
   },
   "topObstacles": [
    {
@@ -81,15 +80,10 @@
    {
     "cause": "gabarit sans valeurs",
     "jours": 4,
-    "fautifs": 8
+    "fautifs": 4
    },
    {
     "cause": "autre",
-    "jours": 2,
-    "fautifs": 3
-   },
-   {
-    "cause": "schirm hors inventaire",
     "jours": 1,
     "fautifs": 1
    }
@@ -550,9 +544,9 @@
    },
    "kontrolle": {
     "gesamt": 3175,
-    "spielbar": 1064,
+    "spielbar": 1068,
     "ausgeschlossen": 213,
-    "fehlerhaft": 1898,
+    "fehlerhaft": 1894,
     "nurTrocken": 238,
     "schema": 0,
     "ursachen": {
@@ -561,9 +555,8 @@
      "basis fautif": 62,
      "WRONG ACTOR sans basis": 46,
      "valeur de gabarit absente du geste": 20,
-     "gabarit sans valeurs": 8,
-     "autre": 3,
-     "schirm hors inventaire": 1
+     "gabarit sans valeurs": 4,
+     "autre": 1
     }
    },
    "regression": {
@@ -739,9 +732,9 @@
   {
    "tag": "2026-11-26",
    "gesamt": 984,
-   "spielbar": 371,
+   "spielbar": 374,
    "ausgeschlossen": 259,
-   "fehlerhaft": 354,
+   "fehlerhaft": 351,
    "nurTrocken": 31,
    "schema": 0,
    "ordnung": 0,
@@ -750,8 +743,8 @@
     "essai interdit sans ancre": 128,
     "WRONG ACTOR sans basis": 9,
     "basis fautif": 9,
-    "gabarit sans valeurs": 4,
-    "valeur de gabarit absente du geste": 2
+    "valeur de gabarit absente du geste": 2,
+    "gabarit sans valeurs": 1
    },
    "quellen": {
     "v3": {
@@ -774,9 +767,9 @@
     },
     "kontrolle": {
      "gesamt": 620,
-     "spielbar": 215,
+     "spielbar": 218,
      "ausgeschlossen": 51,
-     "fehlerhaft": 354,
+     "fehlerhaft": 351,
      "nurTrocken": 31,
      "schema": 0,
      "ursachen": {
@@ -784,8 +777,8 @@
       "essai interdit sans ancre": 128,
       "WRONG ACTOR sans basis": 9,
       "basis fautif": 9,
-      "gabarit sans valeurs": 4,
-      "valeur de gabarit absente du geste": 2
+      "valeur de gabarit absente du geste": 2,
+      "gabarit sans valeurs": 1
      }
     },
     "deckung": {
@@ -802,9 +795,9 @@
   {
    "tag": "2026-11-27",
    "gesamt": 541,
-   "spielbar": 217,
+   "spielbar": 218,
    "ausgeschlossen": 202,
-   "fehlerhaft": 122,
+   "fehlerhaft": 121,
    "nurTrocken": 23,
    "schema": 0,
    "ordnung": 0,
@@ -813,7 +806,7 @@
     "essai interdit sans ancre": 38,
     "WRONG ACTOR sans basis": 7,
     "basis fautif": 7,
-    "gabarit sans valeurs": 2
+    "gabarit sans valeurs": 1
    },
    "quellen": {
     "v3": {
@@ -836,9 +829,9 @@
     },
     "kontrolle": {
      "gesamt": 234,
-     "spielbar": 83,
+     "spielbar": 84,
      "ausgeschlossen": 29,
-     "fehlerhaft": 122,
+     "fehlerhaft": 121,
      "nurTrocken": 23,
      "schema": 0,
      "ursachen": {
@@ -846,7 +839,7 @@
       "essai interdit sans ancre": 38,
       "WRONG ACTOR sans basis": 7,
       "basis fautif": 7,
-      "gabarit sans valeurs": 2
+      "gabarit sans valeurs": 1
      }
     },
     "deckung": {
@@ -1985,9 +1978,7 @@
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 14,
-    "autre": 2,
-    "schirm hors inventaire": 1
+    "aucune recette": 14
    },
    "quellen": {
     "kontrolle": {
@@ -1998,9 +1989,7 @@
      "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 14,
-      "autre": 2,
-      "schirm hors inventaire": 1
+      "aucune recette": 14
      }
     },
     "regression": {

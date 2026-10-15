@@ -3795,7 +3795,7 @@
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
      "ergebnis": "ok",
-     "erwartung": "N0 selon le registre, N1 selon la source : cette porte ne sonne CHEZ PERSONNE (zéro appel à notificationsRepository entre les lignes 1240 et 1320), alors que sa carte voisine dashboardsZuruecksetzen sonne la chefin (src/lib/backup.js:1153) et que le simple téléchargement d une photo la sonne aussi. Les deux boutons de la même carte effacent la même mémoire ; un seul le dit à celle qui répond de l entreprise. À instruire comme défaut."
+     "erwartung": "ohne N0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     },
     {
      "porte": "backup.adminProtokolleLoeschen",
