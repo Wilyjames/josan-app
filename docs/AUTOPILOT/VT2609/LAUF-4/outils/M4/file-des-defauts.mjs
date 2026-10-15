@@ -226,8 +226,21 @@ export function defautDe(c, o) {
     // `durchfuehrung/repository.js:531` : `if (!zuSetzen.length) return
     // { anzahl: 0, uebersprungen }`). Relevé par D1, vérifié ici au champ du
     // contrôle lui-même : 16 des 17 causes sortent de la part d'app.
+    // ET « UNE CLEF NOMMÉE » NE SUFFIT PAS : IL FAUT AUSSI QUE L'ÉCRITURE AIT
+    // ÉTÉ INTERDITE. Le seul cas où le contrôle nommait une clef écrite
+    // (`state:zeitbefunde`) est `zeitbefundRepository.abrechnungNachtragen` —
+    // et cette porte **EXIGE** le mois clos : `if (!kontext ||
+    // !kontext.nachMonatsabschluss) throw new Error(NACHTRAG_MONAT_OFFEN);`
+    // (`zeitbefund/repository.js:802`), après la garde du §5.2
+    // (`abschlussWachePruefen`) et avec un motif obligatoire. **Écrire dans un
+    // mois clos est son métier** : c'est un NACHTRAG. Posé par COORD le 15.10,
+    // vérifié ici à la source. La leçon est pour moi : mon critère attrapait
+    // les contrôles qui jugent le vide, mais une écriture MESURÉE peut être
+    // parfaitement AUTORISÉE — « ce qui passe, est-il autorisé à passer ? »
+    // est la seconde question, et elle ne se déduit pas d'un champ.
     if (c.fam === 'CLOSED MONTH' && /clos, l'écriture datée de .* passe/.test(m))
-      return rienEcrit(c) ? 'D-CONTROLE-SANS-ECRITURE' : 'D-MOIS-CLOS-SANS-GARDE';
+      return PORTES_DU_NACHTRAG.has(c.tor) ? 'D-PORTE-DU-NACHTRAG'
+        : rienEcrit(c) ? 'D-CONTROLE-SANS-ECRITURE' : 'D-MOIS-CLOS-SANS-GARDE';
     if (c.fam === 'CLOSED MONTH' && /M2 affirmé, mais la porte juge l'écriture et la refuse/.test(m)) return 'D-REGISTRE-M2';
     // ③ LA PORTE N'EXIGE PAS CE QUE LA MAISON EXIGE, OU NE REFAIT PAS LE CHEMIN.
     // MÊME CRITÈRE POUR LE MOTIF, et il emporte le seul cas qui restait.
@@ -297,6 +310,7 @@ export const DEFAUTS = {
   // ---- INSTRUITS LE 15.10.2026 SUR LE RELEVÉ DE D1, chaque ligne relue en
   //      source par M4. Ce ne sont pas des erreurs de D1 : ce sont des ENTRÉES
   //      FAUSSES DE MA FILE, et elles sortent de la part d app.
+  'D-PORTE-DU-NACHTRAG':  { classe: 'C',  chez: 'K4 · K2',                  quoi: 'un contrôle CLOSED MONTH posé sur une porte QUI EXIGE le mois clos : zeitbefundRepository.abrechnungNachtragen refuse quand le mois est OUVERT (if (!kontext || !kontext.nachMonatsabschluss) throw new Error(NACHTRAG_MONAT_OFFEN), zeitbefund/repository.js:802), après la garde du §5.2 et avec un motif obligatoire. Écrire dans un mois clos est son métier : c est un NACHTRAG. Posé par COORD le 15.10, vérifié à la source' },
   'D-CONTROLE-SANS-ECRITURE': { classe: 'C', chez: 'K2 · pruefer.mjs',        quoi: 'le contrôle conclut « l écriture passe » et son propre champ `geschrieben` est VIDE : il juge l absence d un refus, pas la présence d une écriture. Mesuré : 86 des 88 CLOSED MONTH en échec n ont vu changer aucune clef. Une porte de masse SAUTE les lignes d un mois clos et le DIT (uebersprungen, §5.2 Wortlaut 136)' },
   'D-TRANSPORT-SANS-ID':  { classe: 'C',  chez: 'K2 · K4',                   quoi: 'le banc appelle le TRANSPORT des avis (notificationsRepository.sende) deux fois sans `id` : un avis sans id est un avis NOUVEAU, et la maison tient déjà la réémission à l identique (notifications/repository.js:277-281, mesurée en production le 08.08). Le doublon est à la porte APPELANTE qui peut rejouer sans id' },
   'D-REGISTRE-AVIS-REFUSE': { classe: 'C', chez: 'K4 · le registre',         quoi: 'le registre promet un avis que la MAISON A REFUSÉ, mot pour mot : « confirmer trente Schichten d un clic enverrait trente cloches que personne n a demandées » (durchfuehrung/repository.js:433-436). alleDurchgefuehrt ne contient aucun melde()' },
@@ -358,6 +372,11 @@ export const PORTES_IDEM = new Set([
 ]);
 // Les 3 portes de la cause ①b : même écart « <meldungen> » que l'avis sans
 // identité, mais leurs avis ne naissent pas d'un constructeur d'ereignisse.js.
+/** Les portes DONT LE MÉTIER EST d'écrire après la clôture — elles EXIGENT le
+ *  mois clos et refusent quand il est ouvert. Un contrôle CLOSED MONTH posé
+ *  dessus juge l'inverse du contrat. */
+const PORTES_DU_NACHTRAG = new Set(['zeitbefundRepository.abrechnungNachtragen']);
+
 /** LE CONTRÔLE A-T-IL VU UNE ÉCRITURE ? `mesure.geschrieben` est le champ du
  *  contrôle lui-même : la liste des clefs qu'il a vues changer. Vide, il n'a
  *  rien vu changer — et conclure « l'écriture passe » sur une liste vide, c'est

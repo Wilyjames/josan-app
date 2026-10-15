@@ -166,12 +166,12 @@ l'application est celui-ci :
 
 | | gestes |
 |---|---|
-| gestes FAIL portant **AU MOINS UN défaut d'app** | **293** |
-| gestes FAIL n'en portant **AUCUN** | **2 286** |
+| gestes FAIL portant **AU MOINS UN défaut d'app** | **292** |
+| gestes FAIL n'en portant **AUCUN** | **2 287** |
 
-**2 286 des 2 579 gestes rouges — 89 % — tomberont sans que l'application ait
+**2 287 des 2 579 gestes rouges — 89 % — tomberont sans que l'application ait
 changé d'une ligne.** Qui citera cette chute comme un progrès de l'app la citera
-à faux. Et il reste **293 gestes** qui, eux, disent quelque chose : ce sont ceux
+à faux. Et il reste **292 gestes** qui, eux, disent quelque chose : ce sont ceux
 de la §A.
 
 > **ET CES 293 ÉTAIENT 349 LE MATIN DU 15.10.** Les 56 qui en sont sortis ne
@@ -187,16 +187,16 @@ porter plusieurs) :
 
 | classe | ce que c'est | gestes |
 |---|---|---|
-| **C** | **bruit d'instrument** — le banc ou le registre juge à faux ; l'app est innocente | **1 248** |
+| **C** | **bruit d'instrument** — le banc ou le registre juge à faux ; l'app est innocente | **1 249** |
 | **RIEN** | **rien à corriger** — un contrôle `NICHT_SPIELBAR` : l'exécuteur dit lui-même qu'il n'a rien pu éprouver | **1 129** |
 | **DB** | **défaut du Drehbuch** — le geste attend ce qui ne peut pas arriver | **1 011** |
-| **A** | **défaut d'app** — la porte fait autre chose que ce qu'elle doit | **293** |
+| **A** | **défaut d'app** — la porte fait autre chose que ce qu'elle doit | **292** |
 | **CONS** | **conséquence** — la lecture ne trouve rien parce que le geste n'a pas eu lieu : se corrige avec la cause du refus, jamais seule | **288** |
 | **M** | **l'objet manque au monde** (§2 : « l'objet est mis dans le monde ou dans l'outil ») | **255** |
 
 ---
 
-## A. LA PART D'APP — **293 gestes**, 327 gestes-défauts, 64 lignes
+## A. LA PART D'APP — **292 gestes**, 326 gestes-défauts, 63 lignes
 
 **Pièce à ouvrir : `BEFUNDE-M4-PART-D-APP.jsonl`.** Chaque ligne porte `chez`,
 `defaut`, `tor`, `ort`, **`gestes` ET `defauts`** — et, quand il y a lieu, `clos`.
@@ -219,7 +219,7 @@ Règle du mandat : **banc ROUGE d'abord, puis la correction, puis le banc vert.*
 | **D3** — Koordination, Verwaltung, Material, Fuhrpark, Unterkunft, trajets partagés, administration | **20** | 20 | `verwaltungRepository.urlaubSpeichern` 4 ; `unterkunftRepository.belegen` 4 ; `verwaltungRepository.dokumentAblaufMelden` 3 ; `unterkunftRepository.zahlungErfassen` 3 — **robustesse pour l'essentiel** |
 | **ANC1-3 · K7** — la pose d'ancre | **27** | 27 | `D-ANCRE-ABSENTE` : l'ancre manque au COMPOSANT, pas au repository. **Ce n'est pas chez D1**, et D1 a eu raison de me le faire corriger le 15.10 |
 | **COORD** — les 7 modules qui résistent à la règle | **11** | 11 | `anschlaegeRepository.erstellen` 5 ; `baustelleCascade.verwaisteBaustellendatenBereinigen` 4 ; `chatRepository.dispoSenden` 2 |
-| **D2** — Lohn, Finanzen, Büro, LN, i18n, Zeiterfassung | **8** | 10 | 8 portes à 1 geste (LN pour l'essentiel) ; `zeitbefundRepository.abrechnungNachtragen` est le **seul** mois-clos qui reste |
+| **D2** — Lohn, Finanzen, Büro, LN, i18n, Zeiterfassung | **7** | 9 | 7 portes à 1 geste, LN pour l'essentiel. **Plus un seul mois-clos : la famille est entièrement sortie** |
 | **D1** — plan, Schicht, Kraftstoff, notifications | **10** | 10 | `distanzRepository.setzenViele` 5 ; `faelleRepository.antworten` 3 (robustesse) ; `durchfuehrungRepository.setzen` 1 avis + 1 journal |
 | **(hors registre)** | **1** | 1 | `lohnsaetze.stammdatenSchreiben` — porte absente du registre du Gate Sweep : à K12 d'abord |
 
@@ -250,7 +250,7 @@ suit entre parenthèses quand il diffère. Les deux sont dans
 | **`D-IDEM-CREATION`** | **49** (31 gestes) | queue des portes de création sans clef, 14 portes | **MESURÉ — REJOUÉ un à un le 15.10** : 49 causes sur 49 **CONFIRMÉES**, 0 infirmée. Voir §LE REJEU |
 | **`D-IDEM-SANS-GARDE`** | **30** (15 gestes) | `bueroRepository.eintragen` (porte `src/modules/lohn/buero.js:208`, la ligne inerte `buero.js:227` : `const ein = { id: rid(), … }`, elle ne relit rien) : **aucune garde du tout** | **mesuré** : 8 h payables au lieu de 4 — même BLOQUÉ |
 | **`D-ANCRE-ABSENTE`** | **27** | l'ancre que la lecture cite est absente du composant (`wochenplan.besetzung`, `wochenplan.zeile` dans `SchichtBestaetigung`) | mesuré au balisage — **chez ANC1-3 et K7**, pas chez D* |
-| **`D-MOIS-CLOS-SANS-GARDE`** | **1** | le mois est clos et l'écriture datée dans ce mois **passe** — `zeitbefundRepository.abrechnungNachtragen`, et le contrôle **nomme la clef écrite** : `state:zeitbefunde` | mesuré en jouant — **1 sur 17** : les 16 autres étaient des entrées fausses, voir §LES SIX ENTRÉES FAUSSES |
+| ~~**`D-MOIS-CLOS-SANS-GARDE`**~~ | **0** | ~~le mois est clos et l'écriture datée dans ce mois **passe**~~ | **LA FAMILLE EST ENTIÈREMENT SORTIE, 17 sur 17.** 16 parce que le contrôle n'avait vu changer aucune clef ; **la 17ᵉ parce que l'écriture était AUTORISÉE** — `zeitbefundRepository.abrechnungNachtragen` **exige** le mois clos. Voir §LA SECONDE QUESTION |
 | **`D-JOURNAL-MUET`** | **11** | la porte a accepté et n'a rien écrit au journal, ou son motif n'y est pas | mesuré |
 | **`D-AVIS-SANS-IDENTITE-AUTRES`** | **4** (2 gestes) | même forme que le premier, sur 3 portes dont les avis **ne passent pas** par `ereignisse.js` : la correction du train 66 ne les touche pas | **MESURÉ — REJOUÉ le 15.10** : 6 sur 6 **CONFIRMÉES**, écart exactement `["<meldungen>"]` sur les trois portes. Voir §LE REJEU |
 | **`D-PORTE-CASSE-A-VIDE`** | **29** | appelée sans ses arguments, la porte **LÈVE une TypeError** au lieu de refuser — 9 portes (`(weeks \|\| []).flatMap is not a function`, `Cannot destructure property …`) | mesuré — **NON prouvé en production** : l'écran passe toujours un objet. Trou de robustesse d'une ligne. **Trouvaille de la seconde fenêtre M4**, reprise telle quelle |
@@ -308,6 +308,91 @@ prenne ces quatre-là pour acquis.
 > id ; « le doute ne refuse jamais » (règle écrite, l.440-445), donc la demande
 > passe. L'écran, lui, porte bien `fahrzeugId` (`KraftstoffAnfrage.jsx:263`) :
 > **l'app est cohérente**.
+
+### LA SECONDE QUESTION — **« une clef nommée » ne suffit pas : il faut aussi que l'écriture ait été INTERDITE**
+
+Mon critère du 15.10 (« une clef nommée, ou rien ») a sorti 16 des 17
+`D-MOIS-CLOS-SANS-GARDE`. **Il a gardé la dix-septième, et il avait tort** : le
+contrôle y nommait bien une clef écrite (`state:zeitbefunde`), mais l'écriture
+était **autorisée**. `zeitbefundRepository.abrechnungNachtragen` **EXIGE** le
+mois clos :
+
+```js
+// src/modules/zeitbefund/repository.js:802 — après la garde du §5.2
+// (abschlussWachePruefen) et avec un motif obligatoire
+if (!kontext || !kontext.nachMonatsabschluss) throw new Error(NACHTRAG_MONAT_OFFEN);
+```
+
+**La porte refuse quand le mois est OUVERT.** Écrire après la clôture est son
+métier : c'est un **Nachtrag**. Un contrôle CLOSED MONTH posé dessus juge
+l'inverse du contrat → `D-PORTE-DU-NACHTRAG`, classe C, **K4 et K2**.
+*(Posé par COORD le 15.10 ; vérifié ici à la source, ligne par ligne.)*
+
+> **LA LEÇON, ET ELLE EST CONTRE MON PROPRE CRITÈRE.** « Une clef nommée » dit
+> seulement que **quelque chose a été écrit**. Il faut poser la seconde question
+> — **« ce qui passe, est-il AUTORISÉ à passer ? »** — et celle-là ne se déduit
+> d'aucun champ : elle se lit dans le contrat de la porte. Les deux questions
+> ensemble font sortir **17 causes sur 17**. `D-MOIS-CLOS-SANS-GARDE` n'a plus
+> un seul membre, et la famille du mois clos ne porte **aucun défaut d'app**.
+
+### LA CONDITION QUI SÉPARE LES DEUX MOITIÉS DE `empfangBestaetigen` — **nommée, et vérifiée DANS LES DEUX SENS : 40 sur 40**
+
+COORD, le 15.10 : *« la même porte notifie dans 21 cas et pas dans 19, et
+personne n'a nommé la condition qui sépare les deux moitiés. »* **La voici, et
+elle ne souffre aucune exception.**
+
+```js
+// src/modules/fahrgemeinschaft/repository.js:1161
+if (fg.fahrer && fg.fahrer.maId && fg.fahrer.maId !== maId)
+  await melde({ id: `fg-empfang:${id}:${wer}`, an: "ma:" + fg.fahrer.maId, … });
+```
+
+**L'avis va AU CONDUCTEUR, et seulement quand ce n'est pas lui qui confirme.**
+Mesuré sur les **40** contrôles NOTIFICATION de cette porte dans la campagne, en
+comparant le `maId` du confirmeur au `fahrer.maId` de la Fahrgemeinschaft **du
+jour** :
+
+| | avis | condition |
+|---|---|---|
+| **21 PASS** | `avis > 0` | **confirmeur ≠ conducteur** |
+| **19 FAIL** | `avis = 0` | **confirmeur = conducteur** |
+
+**Séparation totale, zéro exception, dans les deux sens.** Ce n'est donc pas une
+condition à chercher : c'est une décision de la maison — **on ne sonne pas un
+homme pour sa propre confirmation** — et les 19 rouges sont une promesse du
+registre, pas un défaut de la porte. **D3 n'a rien à chercher ici.**
+
+La commande qui refait les 40 lignes :
+
+```
+node docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/avis-fahrgemeinschaft.mjs
+```
+
+### COMMENT REFAIRE CHAQUE CHIFFRE DE CETTE FILE — **la règle de la maison, et elle vaut pour moi d'abord**
+
+> **« Un chiffre publié sans sa commande a bloqué une fenêtre une nuit entière.
+> Toute ligne qui porte un compte porte la commande qui le refait. »**
+
+**Aucun nombre de cette file n'est tapé à la main.** Tous sortent du même outil,
+sur les 28 `BEWEIS-BANC-<jour>.jsonl` du dernier passage entier :
+
+```
+node docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/file-des-defauts.mjs
+```
+Il écrit `BEFUNDE-M4-FILE-DES-DEFAUTS.jsonl` (une ligne par geste FAIL) et
+`BEFUNDE-M4-PART-D-APP.jsonl` (la part d'app, porte par porte), affiche les
+causes par défaut, les gestes par classe et la part d'app par lot, et **sort à 0
+si et seulement si zéro FAIL n'est non rangé**. Les tables qu'il applique sont
+écrites et citées : `avis-conditions.json` (la condition de l'avis, porte par
+porte), `portes-exposees-K8.json` (la mesure de K8, reprise telle quelle),
+`cas-presumes.json` et `ecart.mjs` (le rejeu).
+
+| ce qui est compté | la commande |
+|---|---|
+| la file entière, toutes les classes, la part d'app par lot | `node …/outils/M4/file-des-defauts.mjs` |
+| le rejeu des 55 présumés | `TZ=Europe/Berlin npx vitest run src/__tests__/lauf4/m4-rejeu-des-presumes.test.js` |
+| les 40 de `empfangBestaetigen` | `node …/outils/M4/avis-fahrgemeinschaft.mjs` |
+| les 88 CLOSED MONTH et leur `geschrieben` | `node …/outils/M4/mois-clos-geschrieben.mjs` |
 
 ### LES SIX ENTRÉES FAUSSES — **23 causes, 22 gestes, sortis de la part d'app le 15.10**
 
