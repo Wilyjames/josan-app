@@ -1,4 +1,11 @@
 {
+ "arbre": {
+  "tete": "18dd40d40",
+  "branche": "l4c-k9",
+  "socle": "b450252e0",
+  "pourquoi": "un numero de ligne sans son arbre n'est pas une mesure (lecon du 15.10 20h00)"
+ },
+ "lu_dans": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/*.json + scripts/v10/lauf4/ecran/rezepte/*.json",
  "mesure": "15.10.2026",
  "quoi": "essais interdits bloqués par « pas non résolus » : la source de valeurs de chacun",
  "lignes": [

@@ -1,4 +1,11 @@
 {
+ "arbre": {
+  "tete": "18dd40d40",
+  "branche": "l4c-k9",
+  "socle": "b450252e0",
+  "pourquoi": "un numero de ligne sans son arbre n'est pas une mesure (lecon du 15.10 20h00)"
+ },
+ "lu_dans": "src/diagnose/gate-sweep.json",
  "mesure": "15.10.2026",
  "source": "src/diagnose/gate-sweep.json (erzeugtAm 2026-10-15T04:10:01.635Z)",
  "quoi": "chaque paire porte×contrôle que le banc rend FAIL, classée par ce que son motif dit vraiment",
