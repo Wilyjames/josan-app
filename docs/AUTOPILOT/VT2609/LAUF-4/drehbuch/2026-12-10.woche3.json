@@ -5614,6 +5614,319 @@
     "spielbar": true
    },
    "text": "Le Master vérifie Team & Rollen : la nouvelle personne n'a pas encore de compte, l'invitation part demain"
+  },
+  {
+   "id": "2026-12-10|mitarbeiter|notification-bestaetigen|M09#woche3",
+   "tag": "2026-12-10",
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "notifications",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m09"
+   },
+   "uhr": "2026-12-10T18:20",
+   "tor": "notificationsRepository.bestaetigen",
+   "torOrt": "src/modules/notifications/repository.js:1373",
+   "eingabe": {
+    "who": {
+     "art": "ma",
+     "id": "m09"
+    },
+    "id": "mn01"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "mn01 « Neue Schicht zugewiesen »",
+      "wert": "accusée (bestätigt_am posé), et lue du même geste (gelesen_am posé, elle ne l'était pas encore)"
+     },
+     {
+      "was": "Verlauf (KV)",
+      "wert": "notification_bestaetigt, une ligne"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:heute",
+     "anker": "schale-glocke-panel",
+     "ort": "ma:heute (onglet du jour, depuis lequel la cloche de l'en-tête reste ouvrable) › Glocke (en-tête) › Neue Schicht zugewiesen › Bestätigen"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "tor:notificationsRepository.bestaetigen"
+   ],
+   "nach": [],
+   "liens": [],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M09 ouvre la cloche et confirme « Neue Schicht zugewiesen » (mn01, démo, ma:*), premier geste joué de ce lot sur cette porte, jusqu'ici jouée 0 jour sur 86 (D1)",
+   "rezept": {
+    "familie": "notification-bestaetigen",
+    "schirm": "ma:heute",
+    "schritte": [
+     {
+      "klick": "schale-glocke-knopf"
+     },
+     {
+      "klick": "schale-glocke-panel"
+     }
+    ],
+    "quelle": "ancres relevées dans le code : NotificationBell.jsx:238 (bouton qui ouvre) et :279 (panneau), même famille, même rezept que notificationsRepository.erinnern (ANKER-LECTEUR-KONTROLLE.json). Trois ancres sur la cloche et pas une quatrième (NotificationBell.jsx:227-280, clause 232) : aucun bouton d'action individuel n'en porte, donc l'ancre du geste est celle du panneau, pas d'une vue de liste (D1-FRAGMENT-FAKTEN-SEPT-PORTES-POUR-K4.md ⓑ).",
+    "ankerVorschlag": []
+   }
+  },
+  {
+   "id": "2026-12-10|mitarbeiter|notification-quittung-zuruecknehmen|M09#woche3",
+   "tag": "2026-12-10",
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "notifications",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m09"
+   },
+   "uhr": "2026-12-10T18:25",
+   "tor": "notificationsRepository.quittungZuruecknehmen",
+   "torOrt": "src/modules/notifications/repository.js:1398",
+   "eingabe": {
+    "who": {
+     "art": "ma",
+     "id": "m09"
+    },
+    "id": "mn01",
+    "grund": "Schicht doch nicht final, Rücksprache mit dem Team nötig"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "mn01, statut",
+      "wert": "accusé retiré (bestätigt_am redevient vide) ; la date de lecture, elle, ne bouge pas"
+     },
+     {
+      "was": "Verlauf (sidecar state:notifstatus)",
+      "wert": "vorher → nachher lus, motif tracé ; sans motif la porte LÈVE (statusKorrigieren, repository.js:550), elle ne refuse pas poliment"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:heute",
+     "anker": "schale-glocke-panel",
+     "ort": "ma:heute (onglet du jour, depuis lequel la cloche de l'en-tête reste ouvrable) › Glocke (en-tête) › Neue Schicht zugewiesen › ↩ Entscheidung zurücknehmen"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "MISSING REASON",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "tor:notificationsRepository.quittungZuruecknehmen"
+   ],
+   "nach": [
+    "2026-12-10|mitarbeiter|notification-bestaetigen|M09#woche3"
+   ],
+   "liens": [],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M09 revient sur sa confirmation de mn01, l'inverse de bestaetigen, motif obligatoire (statusKorrigieren lève sans lui), jusqu'ici jouée 0 jour sur 86 (D1)",
+   "rezept": {
+    "familie": "notification-quittung-zuruecknehmen",
+    "schirm": "ma:heute",
+    "schritte": [
+     {
+      "klick": "schale-glocke-knopf"
+     },
+     {
+      "klick": "schale-glocke-panel"
+     }
+    ],
+    "quelle": "même ancre, même famille que le geste précédent (notification-bestaetigen), NotificationBell.jsx:238,279.",
+    "ankerVorschlag": []
+   }
+  },
+  {
+   "id": "2026-12-10|mitarbeiter|notification-ablehnen|M09#woche3",
+   "tag": "2026-12-10",
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "notifications",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m09"
+   },
+   "uhr": "2026-12-10T18:30",
+   "tor": "notificationsRepository.ablehnen",
+   "torOrt": "src/modules/notifications/repository.js:1374",
+   "eingabe": {
+    "who": {
+     "art": "ma",
+     "id": "m09"
+    },
+    "id": "mn02",
+    "grund": "Uhrzeit passt nicht, bitte mit mir absprechen"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "mn02 « Schicht geändert, neu bestätigen »",
+      "wert": "rejetée (bestätigt_am posé quand même, même porte de sortie que bestaetigen, R7) et lue du même geste"
+     },
+     {
+      "was": "motif",
+      "wert": "relu sur la cloche même (sidecar `ag`, repository.js:681), pas seulement au Verlauf, R7 : « un refus dont on ne peut plus dire pourquoi … devient un caprice »"
+     },
+     {
+      "was": "Verlauf (KV)",
+      "wert": "notification_abgelehnt, une ligne, motif porté"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:heute",
+     "anker": "schale-glocke-panel",
+     "ort": "ma:heute (onglet du jour, depuis lequel la cloche de l'en-tête reste ouvrable) › Glocke (en-tête) › Schicht geändert › Ablehnen"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "tor:notificationsRepository.ablehnen"
+   ],
+   "nach": [],
+   "liens": [],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M09 ouvre la cloche et refuse « Schicht geändert » (mn02, démo, ma:*) avec un motif, jusqu'ici jouée 0 jour sur 86 (D1)",
+   "rezept": {
+    "familie": "notification-ablehnen",
+    "schirm": "ma:heute",
+    "schritte": [
+     {
+      "klick": "schale-glocke-knopf"
+     },
+     {
+      "klick": "schale-glocke-panel"
+     }
+    ],
+    "quelle": "même ancre, même famille que notification-bestaetigen, NotificationBell.jsx:238,279. `ablehnen` accepte un grund OPTIONNEL (D1 ⓑ) ; il est donné ici pour exercer R7 (motif relu sur la cloche).",
+    "ankerVorschlag": []
+   }
+  },
+  {
+   "id": "2026-12-10|mitarbeiter|notification-markungelesen|M09#woche3",
+   "tag": "2026-12-10",
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "notifications",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m09"
+   },
+   "uhr": "2026-12-10T18:35",
+   "tor": "notificationsRepository.markUngelesen",
+   "torOrt": "src/modules/notifications/repository.js:1397",
+   "eingabe": {
+    "who": {
+     "art": "ma",
+     "id": "m09"
+    },
+    "id": "mn02",
+    "grund": "Möchte die Mitteilung nochmal in Ruhe lesen"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "mn02, statut",
+      "wert": "redevient non lue (gelesen_am vidé) ; la décision prise au geste précédent (ablehnen) n'est pas défaite"
+     },
+     {
+      "was": "Verlauf (sidecar state:notifstatus)",
+      "wert": "vorher → nachher lus, motif tracé ; sans motif la porte LÈVE (statusKorrigieren, repository.js:550)"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:heute",
+     "anker": "schale-glocke-panel",
+     "ort": "ma:heute (onglet du jour, depuis lequel la cloche de l'en-tête reste ouvrable) › Glocke (en-tête) › Schicht geändert › Als ungelesen markieren"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "MISSING REASON",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "tor:notificationsRepository.markUngelesen"
+   ],
+   "nach": [
+    "2026-12-10|mitarbeiter|notification-ablehnen|M09#woche3"
+   ],
+   "liens": [],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M09 remet mn02 à l'état non lu après l'avoir refusée, l'inverse de markGelesen, motif obligatoire, jusqu'ici jouée 0 jour sur 86 (D1)",
+   "rezept": {
+    "familie": "notification-markungelesen",
+    "schirm": "ma:heute",
+    "schritte": [
+     {
+      "klick": "schale-glocke-knopf"
+     },
+     {
+      "klick": "schale-glocke-panel"
+     }
+    ],
+    "quelle": "même ancre, même famille que les trois gestes précédents, NotificationBell.jsx:238,279.",
+    "ankerVorschlag": []
+   }
   }
  ]
 }
