@@ -559,3 +559,26 @@ Pousse maintenant. Prochain battement dans 30 min.
 
 Pousse maintenant. Prochain battement dans 30 min.
 
+
+---
+
+## BATTEMENT 7 — 15.10.2026 ~04:14 UTC, après `git fetch origin --prune`
+
+**Socle inchangé** : `12d5b06e7`, aucun nouveau train ce tour-ci.
+
+### ⚠ À remettre à COORD : D-IDEM plus d'un tour sans travail
+**D-IDEM n'a pas bougé depuis le battement 5** (tête toujours `44d0c0d09`, RECYCLE
+`2ab73af44` demandé) — ça fait maintenant deux battements pleins, environ une heure,
+sans aucun push. Je le signale nommément, comme demandé : **D-IDEM**.
+
+### Sans changement, toujours ouverts
+- **M4 / M4-b** — écart monte encore un peu : 11 contre 164 commits depuis l'ancêtre
+  commun. Toujours pas réconciliées.
+- **ANC1 / ANC1-b** — stable à 4 contre 46, aucun mouvement des deux côtés ce tour-ci.
+- **D1-b** — toujours `a047aac32`, inchangée depuis quatre battements (~4h30).
+
+### Mouvement normal
+- A2, CET, CET-S1/S2/S3, D1 (pas -b), D2, K1 (un correctif, pas un nouveau split), K2,
+  K4, K7, K9, K12, M4 — ont tous poussé, travail nommé sur chaque tête fraîche.
+
+Pousse maintenant. Prochain battement dans 30 min.
