@@ -1,0 +1,10 @@
+{
+  "familie": "tor-notationRepository-stellungnahmeStatus",
+  "schirm": "notation",
+  "braucht": ["id", "status"],
+  "toren": ["notationRepository.stellungnahmeStatus"],
+  "schritte": [
+    { "klick": "[data-notation-key=\"${eingabe.id}\"] [data-anker=\"notation.notation.stellungnahme-status\"][data-wert=\"${eingabe.status}\"]" }
+  ],
+  "anmerkung": "StellungnahmeBereich.jsx:749-750 (liste des Stellungnahmen OFFENES, offen.map) : data-notation-key={s.id}, idiome clef+ancre, id réel (confirmé par le dossier). Bouton :766 : data-anker=\"notation.notation.stellungnahme-status\" + data-wert=\"erledigt\" — le statut cible est posé en clair par l'app, PAS un libellé traduit (data-wert, jamais tt()). erledigen(id) (:659-662) appelle no.stellungnahmeStatus({id,status:\"erledigt\"}) directement au clic, sans frage() ni formulaire : un seul pas qui agit. braucht=[id,status] : status=\"erledigt\" dans l'eingabe du soir (6/6, pas d'autre valeur possible — la carte ne porte qu'un seul bouton d'état). Catalogue vérifié sans doublon."
+}

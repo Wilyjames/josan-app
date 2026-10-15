@@ -1,0 +1,115 @@
+{
+ "tor": "notationRepository.stellungnahmeStatus",
+ "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeStatus (src/modules/notation/repository.js:1014)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "status": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "gf: notation",
+  "gf: verlauf",
+  "gf: glocke",
+  "statistiker: notation",
+  "teamleiter: notation",
+  "einsatzleiter: notation"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|gf|passage|notationRepository.stellungnahmeStatus#kontrolle",
+  "akteur": {
+   "profil": "gf",
+   "konto": "p-rolle-chefin"
+  },
+  "eingabe": {
+   "id": "st-vt2609-b05-2026-11-28",
+   "status": "erledigt",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:notation"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Bettina Rau : le statut d'une Stellungnahme (offen ou erledigt) (notationRepository.stellungnahmeStatus), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|gf|passage|notationRepository.stellungnahmeStatus#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|statistiker|falscher-akteur|notationRepository.stellungnahmeStatus#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|teamleiter|veraltet|notationRepository.stellungnahmeStatus#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.stellungnahmeStatus#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|ohne-r2|notationRepository.stellungnahmeStatus#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status"
+   ]
+  },
+  {
+   "id": "2026-12-04|gf|ohne-m2|notationRepository.stellungnahmeStatus#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}
