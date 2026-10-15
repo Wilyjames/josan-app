@@ -420,11 +420,6 @@
    },
    "lesen": [
     {
-     "profil": "verwaltung",
-     "schirm": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)",
-     "anker": "objekt"
-    },
-    {
      "profil": "master",
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
@@ -480,11 +475,6 @@
     ]
    },
    "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)",
-     "anker": "objekt"
-    },
     {
      "profil": "master",
      "schirm": "verlauf",
@@ -618,11 +608,6 @@
     ]
    },
    "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material",
-     "anker": "material-mitarbeiter-entfernt"
-    },
     {
      "profil": "master",
      "schirm": "verlauf",

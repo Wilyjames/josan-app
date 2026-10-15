@@ -8015,7 +8015,7 @@
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
    "torOrt": "src/modules/kraftstoff/repository.js:2566",
    "eingabe": {
-    "id": "{lohnabzugId}",
+    "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "bearbeiter": "Lohnbuchhaltung",
     "basis": {
      "art": "rest",
@@ -8180,7 +8180,7 @@
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
    "torOrt": "src/modules/kraftstoff/repository.js:2566",
    "eingabe": {
-    "id": "{lohnabzugId}",
+    "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "bearbeiter": "Lohnbuchhaltung",
     "basis": {
      "art": "rest",
@@ -8259,7 +8259,7 @@
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
    "torOrt": "src/modules/kraftstoff/repository.js:2566",
    "eingabe": {
-    "id": "{lohnabzugId}",
+    "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "bearbeiter": "Lohnbuchhaltung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-29|lohn|passage|kraftstoffRepository.lohnabzugBestaetigen#kontrolle"
@@ -20672,13 +20672,7 @@
     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "aucun bouton : effet automatique à l'ouverture du Wochenplan (Einsatzleitung)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "LIVE RIGHT REMOVED"
    ],
@@ -23366,13 +23360,7 @@
     "motif": "Keine Berechtigung: Rolle „{Rolle}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
     "quelle": "src/data/repositories/planung.js:627"
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "aucun écran propre : cascade du statut « Storniert » de la Einsatztabelle (Status de la Schicht)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "LIVE RIGHT REMOVED"
    ],
@@ -23511,13 +23499,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "aucun écran : cascade de Durchführung › « Feststellung zurücknehmen » (durchfuehrungRepository.setzen, l.470)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "LIVE RIGHT REMOVED"
    ],
@@ -25843,18 +25825,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "aucun écran propre : cascade du statut « Storniert » de la Einsatztabelle (Status de la Schicht)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "gf",
-     "schirm": "aucun écran propre : cascade du statut « Storniert » de la Einsatztabelle (Status de la Schicht)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -25921,13 +25892,7 @@
     "motif": "Keine Berechtigung: Rolle „{Rolle}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
     "quelle": "src/data/repositories/planung.js:627"
    },
-   "lesen": [
-    {
-     "profil": "fahrgemeinschaft",
-     "schirm": "aucun écran propre : cascade du statut « Storniert » de la Einsatztabelle (Status de la Schicht)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -27047,11 +27012,6 @@
     ]
    },
    "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)",
-     "anker": "objekt"
-    },
     {
      "profil": "master",
      "schirm": "verlauf",
@@ -28751,7 +28711,7 @@
    "tor": "kraftstoffRepository.lohnabzugStornieren",
    "torOrt": "src/modules/kraftstoff/repository.js:2577",
    "eingabe": {
-    "id": "{lohnabzugId}",
+    "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "LAUF 4, essai : retenue posée sur la mauvaise ligne",
     "bearbeiter": "Lohnbuchhaltung",
     "rolle": "lohn",
@@ -32730,18 +32690,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "aucun écran : cascade de Durchführung › « Feststellung zurücknehmen » (durchfuehrungRepository.setzen, l.470)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "gf",
-     "schirm": "aucun écran : cascade de Durchführung › « Feststellung zurücknehmen » (durchfuehrungRepository.setzen, l.470)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -32818,13 +32767,7 @@
     "motif": "darf im Bereich „{Bereich}“ nicht schreiben",
     "quelle": "src/lib/torwache.js:81"
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "aucun écran : cascade de Durchführung › « Feststellung zurücknehmen » (durchfuehrungRepository.setzen, l.470)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -38007,7 +37950,7 @@
    "tor": "kraftstoffRepository.lohnabzugStornieren",
    "torOrt": "src/modules/kraftstoff/repository.js:2577",
    "eingabe": {
-    "id": "{lohnabzugId}",
+    "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "LAUF 4, essai : retenue posée sur la mauvaise ligne",
     "bearbeiter": "Lohnbuchhaltung",
     "rolle": "lohn",
@@ -38713,7 +38656,7 @@
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
    "torOrt": "src/modules/kraftstoff/repository.js:2566",
    "eingabe": {
-    "id": "{lohnabzugId}",
+    "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "LAUF 4, essai : retenue posée sur la mauvaise ligne",
     "bearbeiter": "Lohnbuchhaltung"
    },

@@ -4900,11 +4900,6 @@
    },
    "lesen": [
     {
-     "profil": "lnb",
-     "schirm": "Aucun écran : seuls les semis de démonstration appellent la porte (dokumente.demodata.js:69), l'écran LNW passe par nachfuehren",
-     "anker": "objekt"
-    },
-    {
      "profil": "master",
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
@@ -5043,13 +5038,7 @@
     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "Aucun écran : seuls les semis de démonstration appellent la porte (dokumente.demodata.js:69), l'écran LNW passe par nachfuehren",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -5130,18 +5119,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "lnb",
-     "schirm": "Aucun écran : seuls les semis de démonstration appellent la porte (dokumente.demodata.js:69), l'écran LNW passe par nachfuehren",
-     "anker": "objekt"
-    },
-    {
-     "profil": "gf",
-     "schirm": "Aucun écran : seuls les semis de démonstration appellent la porte (dokumente.demodata.js:69), l'écran LNW passe par nachfuehren",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -5979,11 +5957,6 @@
    },
    "lesen": [
     {
-     "profil": "lnb",
-     "schirm": "Aucun écran : l'enregistrement d'un brouillon passe par nachfuehren (Checkliste › Entwurf speichern)",
-     "anker": "objekt"
-    },
-    {
      "profil": "master",
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
@@ -6109,13 +6082,7 @@
     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "Aucun écran : l'enregistrement d'un brouillon passe par nachfuehren (Checkliste › Entwurf speichern)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -6183,18 +6150,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "lnb",
-     "schirm": "Aucun écran : l'enregistrement d'un brouillon passe par nachfuehren (Checkliste › Entwurf speichern)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "gf",
-     "schirm": "Aucun écran : l'enregistrement d'un brouillon passe par nachfuehren (Checkliste › Entwurf speichern)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -8473,11 +8429,6 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "aucun bouton : la porte est exposée par useWoerterbuch.vorschlagen, aucun écran ne l'appelle encore (le Wörterbuch ne montre que annehmen et ablehnen)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "master",
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "woerterbuch_vorgeschlagen"
@@ -8608,13 +8559,7 @@
     "motif": "Nur die Administration schreibt im Wörterbuch.",
     "quelle": "src/modules/smart/woerterbuchRepository.js:49"
    },
-   "lesen": [
-    {
-     "profil": "teamleiter",
-     "schirm": "aucun bouton : la porte est exposée par useWoerterbuch.vorschlagen, aucun écran ne l'appelle encore (le Wörterbuch ne montre que annehmen et ablehnen)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -8688,18 +8633,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "aucun bouton : la porte est exposée par useWoerterbuch.vorschlagen, aucun écran ne l'appelle encore (le Wörterbuch ne montre que annehmen et ablehnen)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "master",
-     "schirm": "aucun bouton : la porte est exposée par useWoerterbuch.vorschlagen, aucun écran ne l'appelle encore (le Wörterbuch ne montre que annehmen et ablehnen)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -13255,13 +13189,7 @@
     "motif": "Nur die Administration schreibt im Wörterbuch.",
     "quelle": "src/modules/smart/woerterbuchRepository.js:49"
    },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "aucun bouton : la porte est exposée par useWoerterbuch.vorschlagen, aucun écran ne l'appelle encore (le Wörterbuch ne montre que annehmen et ablehnen)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "LIVE RIGHT REMOVED"
    ],
@@ -16887,6 +16815,8 @@
    "torOrt": "src/modules/projekte/repository.js:265",
    "eingabe": {
     "id": "<id du projet VT2609-B09 LAUF 4 Essai>",
+    "titel": "VT2609-B09 LAUF 4 Essai",
+    "pnr": "VT2609-B09",
     "akteur": "Bettina Rau",
     "grund": "second onglet",
     "_zweitesOnglet": {
@@ -21749,13 +21679,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "aucun bouton : la porte est exposée par useWoerterbuch.vorschlagen, aucun écran ne l'appelle encore (le Wörterbuch ne montre que annehmen et ablehnen)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "RÜCKWEG"
    ],
@@ -22792,7 +22716,7 @@
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
    "torOrt": "src/modules/kraftstoff/repository.js:2395",
    "eingabe": {
-    "verlustId": "{verlustId}",
+    "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : reprise",
     "bearbeiter": "Hakan Öz",
     "rolle": "kraftstoff",
@@ -22862,7 +22786,7 @@
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
    "torOrt": "src/modules/kraftstoff/repository.js:2408",
    "eingabe": {
-    "verlustId": "{verlustId}",
+    "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : reprise",
     "bearbeiter": "Hakan Öz",
     "rolle": "kraftstoff",
@@ -22939,14 +22863,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "lnb",
-     "schirm": "Aucun écran : seuls les semis de démonstration appellent la porte (dokumente.demodata.js:69), l'écran LNW passe par nachfuehren",
-     "anker": "objekt",
-     "zustand": "l'état d'avant le passage"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "RÜCKWEG"
    ],
@@ -23074,14 +22991,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "lnb",
-     "schirm": "Aucun écran : l'enregistrement d'un brouillon passe par nachfuehren (Checkliste › Entwurf speichern)",
-     "anker": "objekt",
-     "zustand": "l'état d'avant le passage"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "RÜCKWEG"
    ],
