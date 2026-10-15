@@ -1753,3 +1753,86 @@ passer par le composant.
 | quand | état | quoi |
 |---|---|---|
 | 15.10.2026 12:10 | **RENDU `l4c-cet`** | **L'écart 241/247 de S1 est fermé, et son chiffre était le bon** : `_outils/ecart-de-socle.mjs` (neuf) passe la même fonction `groupesDansSource` sur les deux versions de chaque `.jsx` que `origin/v2-socle` change — **8 fichiers changés, 2 changent de compte, +1 et +5, total +6, donc 241 + 6 = 247.** Les six ancres sont nommées et **aucune n'est citée par le catalogue** : mon « 4 occurrences nues, toutes dans `gleisSetzen` » tient aussi sur le socle. **Et la détection est désormais une seule fonction exportée** (`groupesDansSource`), importée par `groupe-au-catalogue.mjs` et par la réconciliation : plus aucune copie. Catalogue **155**, jouables **4057**, `src/` **0 fichier modifié**. |
+
+## LES 43 DE K9 SONT DÉJÀ NOMMÉES — SON CONTRÔLE EST PLUS STRICT QUE LE RÉSOLVEUR DE LA MAISON
+
+K9 a réparé la `.frage-box` et trouvé, sur son chemin, que **`verbotSpielen` cherchait le bouton sur
+l'ancre de l'ESSAI — le dernier pas, celui qui écrit — quand le bouton à chercher est celui qui OFFRE,
+le premier clic.** Sa mesure pour mon catalogue : **44 essais interdits à ancre de boîte, sur 14 portes,
+dont 40 × l'ancre qui offre est `roh` (pas dans la table du code), 3 × un `name` hors table
+(`urlaubvorlage-entfernen`), 1 seule jouable aujourd'hui.** Et son garde les met en BLOCKED à dessein —
+*l'instrument ne devine pas un bouton*, et il a raison de ne pas deviner.
+
+**MAIS J'AI OUVERT LA SOURCE, ET LES 43 SONT DÉJÀ NOMMÉES : c'est son contrôle qui est plus strict que
+le résolveur de la maison.** `selektorVon` (`scripts/v10/schirm/proben/_hauswahl.mjs:76-80`) fait
+exactement deux choses :
+
+```
+if (istSelektor(cible)) return String(cible);                              // :77
+return `[data-anker="${a}"],[data-testid="${a}"],#${CSS_id(a)}`;          // :79
+```
+
+- **Les 40 « roh » sont des sélecteurs ÉCRITS, et c'est la seule forme correcte** : le bouton qui offre
+  est **dans une rangée**, donc les deux moitiés de l'idiome —
+  `[data-<mod>-key="${eingabe.id}"] [data-anker="<geste>"]` — **ne peuvent pas s'écrire comme un nom de
+  table.** La ligne `:77` les accepte telles quelles, et `ankerSelektor` (`ecran/seite.mjs:64-69`) est
+  écrit pour ça : « l'app pose déjà l'attribut, c'est l'exécuteur qui ne le lisait pas ». **Exiger un
+  nom de table pour l'ancre qui offre interdirait la seule forme qui désigne une rangée.**
+- **Les 3 `urlaubvorlage-entfernen` sont un nom RÉEL, posé en `data-testid` et non en `data-anker`** :
+  `RueckwegKnopf.jsx:72` rend `data-testid={testId} data-anker={anker}`, et le site d'appel
+  `VerwaltungBereich.jsx:1761` passe **`testId="urlaubvorlage-entfernen"` sans `anker`** — donc
+  `data-anker` y est `undefined` et le nom ne peut pas être dans la table des ancres. La ligne `:79`
+  le résout quand même, **par `data-testid`**. **C'est le quatrième cas du même angle mort** : la
+  fenêtre d'ancres a prouvé le 14.10 que `code-anker.mjs` ne lit ni `data-testid={…}` interpolé (52
+  dans `src/`) ni `data-geste` (10), et la table de K9 hérite de la même cécité.
+
+**DONC JE NE CHANGE AUCUN GABARIT, ET JE DIS POURQUOI PLUTÔT QUE D'ATTENDRE SA LISTE** : les 43
+attendent une ancre **qu'elles portent déjà**, sous une forme que `selektorVon` résout et que sa table
+ne connaît pas. **Ce qu'il faut est que `angebotsAnker` passe par `selektorVon` comme le reste de la
+maison** — un sélecteur écrit est accepté, un nom est étendu à `data-anker` + `data-testid` + `#id`.
+S'il le fait, les 43 tombent d'un coup, sans que j'écrive une ligne.
+
+### Et mon propre compte de cette famille, posé AVANT sa liste pour que la comparaison ne soit pas ajustée après
+
+`_outils/nav-qui-ecrit.mjs` ① rend **11 portes, 45 gestes de refus** (38 dont l'ancre d'action tombe sur
+le champ de la boîte, 7 sans ancre d'action du tout). Lui : **14 portes, 44 gestes**. **Les deux chiffres
+sont probablement justes et ne mesurent pas la même population** — je ne compte que les gabarits dont un
+`nav` est suivi d'une boîte, lui compte les essais interdits que son garde bloque. **L'écart est une
+donnée, pas un désaccord**, et il se réconciliera comme celui de S1 : la même fonction sur les deux
+définitions. Mon classement par poids, pour prendre les plus lourdes d'abord :
+
+| porte | gestes de refus |
+|---|---|
+| `fuhrparkRepository.kfzKostenLoeschen` | 6 |
+| `verwaltungRepository.uebertragVerfallAufheben` · `fuhrparkRepository.ereignisLoeschen` · `bueroRepository.konditionEntfernen` | 5 chacune |
+| `zeitbefundRepository.korrigieren` · `verwaltungRepository.psaBestellungLoeschen` · `bueroRepository.monatSchliessen` | 4 chacune |
+| `verwaltungRepository.urlaubVorlageEntfernen` · `.psaBestellungLiefern` · `.psaArtikelLoeschen` · `notationRepository.stellungnahmeLoeschen` | 3 chacune |
+
+## LE CANAL MUET DE K1 NE TOUCHE AUCUN DE MES CHIFFRES — VÉRIFIÉ, PAS SUPPOSÉ
+
+K1 a mesuré qu'un `console.log` d'un test **VERT** était muet sous le rapporteur de la maison, et l'a
+réparé d'une ligne (`disableConsoleIntercept: true`, `d731f6c1c`, seul sur `vite.config.js`). Sa
+conséquence, telle qu'elle me l'a été transmise : *toutes les fenêtres qui ont écrit « mon témoin le
+nomme sans rougir » avaient nommé dans le vide.*
+
+**J'ai pris son commit SEUL dans mon arbre de travail, sans le commettre, relancé le banc, lu, puis
+rendu le fichier** (`git checkout -- vite.config.js`, arbre propre) : `vite.config.js` n'est pas mon
+fichier, et un emprunt de dix minutes n'est pas une fusion.
+
+- **Aucun de mes chiffres ne venait d'un témoin de banc.** Tous sortent de `node` lancé directement sur
+  `pruefen.mjs` ou sur mes `_outils/*`, dont la sortie n'a jamais été interceptée. Vérifié aussi qu'il
+  n'y a **aucun `console.log`** dans `scripts/v10/lauf4/banc/` ni sous `ecran/`.
+- **`liens.test.js` ⑧ est resté SILENCIEUX**, et c'est la bonne nouvelle : `surRaye.size === 0`, donc
+  **la table posée ne nomme aucun lien rayé**, et aucun geste du catalogue n'en cite. C'était le seul
+  témoin muet qui pouvait m'annoncer du travail.
+- **Et le seul des 46 liens sans écran dont l'hypothèse est « jouable » est à moi** :
+  `lohnRepository.vmaRegelSetzen > kv:state:lohnsaetze`. Son motif dit « un composant appelle le
+  lecteur, survit aux gardes du relevé, et la remontée ne nomme pourtant pas l'écran », et son
+  hypothèse : « l'écran existe et c'est mon relevé qui ne le nomme pas encore ; **rien à rayer** ».
+  Mesuré dans ses lecteurs : `stammdatenLesen` (`src/lib/lohnsaetze.js:221`) a **5 appelants d'écran**
+  et `stammdatenSchreiben` (`:586`) en a **3**, par `chemin: "aufruf"`. **Le fait EST lu par des écrans,
+  indirectement : rien à corriger au catalogue, et surtout rien à rayer.**
+
+| quand | état | quoi |
+|---|---|---|
+| 15.10.2026 12:45 | **RENDU `l4c-cet`** | **Les 43 essais interdits que K9 attend « nommés dans leur gabarit » le sont déjà** : `selektorVon` (`_hauswahl.mjs:76-80`) accepte un sélecteur écrit tel quel (`:77`) et étend un nom à `data-anker` + **`data-testid`** + `#id` (`:79`). Les 40 « roh » sont des sélecteurs écrits **par nécessité** (les deux moitiés de l'idiome ne s'écrivent pas comme un nom de table) ; les 3 `urlaubvorlage-entfernen` sont un nom réel posé en `testId` (`RueckwegKnopf.jsx:72`, appelé sans `anker` à `VerwaltungBereich.jsx:1761`) — **quatrième cas du même angle mort que la fenêtre d'ancres a prouvé le 14.10 sur `code-anker.mjs`**. Si `angebotsAnker` passe par `selektorVon`, **les 43 tombent sans que j'écrive une ligne**. Mon compte de cette famille est posé **avant** sa liste : **11 portes, 45 gestes** contre ses 14/44 — deux populations, pas un désaccord. **Et le canal muet de K1 ne touche aucun de mes chiffres** (tous sortent de `node`, jamais d'un témoin de banc) : emprunté `d731f6c1c` seul, relancé `liens.test.js`, **⑧ silencieux (aucun lien rayé cité)**, rendu le fichier. Le seul lien sans écran « jouable » est `vmaRegelSetzen`, à moi, et son fait est lu par 5+3 appelants d'écran en `aufruf` : **rien à rayer**. Catalogue **155**, jouables **4057**, `src/` **0 fichier modifié**. |
