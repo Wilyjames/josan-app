@@ -1,0 +1,62 @@
+{
+  "_": "LE RELIQUAT DU JOUR 1 DU LAUF 3 QUI N'A PAS DE RÜCKWEG — les quatre objets qui restent en place SCIEMMENT. Écrit par K3 (l'oracle) le 15.10.2026 sur la décision 3 du §12 du concept (ligne 396) : « Ce qui a un Rückweg est défait par lui à l'écran, et compte comme preuve de RÜCKWEG ; le reste est inscrit dans l'oracle avec une note écrite. Motif : ne rien effacer à la main, et ne rien laisser que l'oracle ignore. » CE FICHIER EST LA SOURCE DE CES NOTES, ET IL EST ÉCRIT À LA MAIN — c'est voulu : une note est un jugement, pas un nombre dérivé. L'oracle du LAUF 4 (src/__tests__/vt2609/welt/orakel.json) la PORTE par dérivation (`reliquatOhneRueckweg`), ce qui tient les deux moitiés du motif : l'oracle n'ignore rien, et aucun nombre n'est posé à la main dans un fichier qui se dit dérivé.",
+  "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/M2-PHASE-E.md §4 (« Le reliquat du jour 1 du LAUF 3, et le Rückweg de chaque objet »), tableau lignes 93-105 et phrase de répartition ligne 108. Aucune valeur n'est recomptée ici : elles sont reprises du relevé de M2, qui les a mesurées sur le staging.",
+  "pourquoi_pas_dans_ORAKEL-2026-10-07": "Son propre en-tête dit « dérivé par les moteurs (jamais posé) ». Une note écrite à la main y contredirait son contrat, et la prochaine dérivation l'effacerait. La note vit donc ici, et l'oracle la porte.",
+  "moitie_ecran_deja_faite": {
+    "registre": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-2026-11-25.jsonl",
+    "lignes": 10,
+    "quoi": "4 retraits de ligne hors Drehbuch (Kasten 0 M01, Kasten 1 M03, Kasten 1 M05, Kasten 5 M06), 5 reprises de Bestätigung de Schicht (M01 à M05), et le rejet motivé du Vorschuss de 300 € de M01 (id i50wzu2) par la GF.",
+    "note": "Ces objets-là ne sont PAS dans ce fichier : ils ont été défaits par leur Rückweg et comptent comme preuve de RÜCKWEG."
+  },
+  "pas_a_moi_et_pas_note_ici": {
+    "objets": ["Cloche", "Lohnkosten"],
+    "motif": "Le relevé de M2 leur donne un Rückweg DANS SON TABLEAU (l'avis se retire seul quand sa cause disparaît, `statusKorrigieren` avec motif ; et pour les Lohnkosten, ressaisir l'ancienne valeur dans l'écran de la Statistik) mais sa phrase de répartition finale (ligne 108) ne les cite NI dans la moitié écran NI dans la moitié oracle. Un objet qu'un relevé compte dans son tableau et oublie dans sa synthèse n'est pas un objet oublié : c'est un relevé à corriger. Écrire une note pour eux figerait à l'oracle une répartition que personne n'a tranchée. La coordination les garde.",
+    "decide_par": "coordination, 15.10.2026"
+  },
+  "notes": [
+    {
+      "objet": "Statuts de déplacement",
+      "ou": "state:anwesen",
+      "valeur_mesuree": "M01 « vorort », M02 « vorort », M03 « unterwegs », M04 « feierabend »",
+      "heure": "25.11.2026, 05:00 à 13:00",
+      "ce_que_c_est": "Le statut de présence que chaque personne pose elle-même depuis son écran : où elle est, et si sa journée est finie. Quatre personnes en portent un du jour 1 du LAUF 3.",
+      "pourquoi_sans_rueckweg": "Aucune porte ne les défait. Ils restent à l'ancienne plume — `mutiereAnwesen` (App.jsx l. 2090 à 2130) écrit le magasin sans passer par un repository et sans ligne au Verlauf. Il n'existe donc ni bouton de retrait, ni trace à annuler : SEUL le bouton suivant de la personne remplace la valeur.",
+      "reste_en_place_sciemment": "Oui. Les effacer à la main contredirait le motif de la décision 3 (« ne rien effacer à la main »), et aucun geste du Drehbuch ne les lit comme un attendu. Une course future qui les trouve doit les lire comme un reliquat NOMMÉ, pas comme une dérive.",
+      "ce_que_l_oracle_en_dit": "L'oracle ne porte aucun compteur de `state:anwesen` : ces quatre valeurs ne faussent aucun de ses nombres. C'est pourquoi une note suffit, et c'est aussi pourquoi elle est nécessaire — sans elle, l'objet serait hors de toute lecture.",
+      "une_reserve_sur_le_releve": "Le tableau de M2 écrit « ces trois statuts » et en liste QUATRE (M01, M02, M03, M04). Les deux lectures se tiennent : trois VALEURS distinctes (`vorort`, `unterwegs`, `feierabend`) pour quatre PERSONNES. Je note l'ambiguïté plutôt que de la recopier : la note porte sur les quatre personnes."
+    },
+    {
+      "objet": "Documents dérivés",
+      "ou": "state:dokumente",
+      "valeur_mesuree": "37 versions le 26.11 (17 LN, 20 Checklisten) et 8 Checklisten le 30.11",
+      "heure": "25.11.2026, 05:00 à 06:02, puis 30.11 à 18:00",
+      "ce_que_c_est": "Les versions de documents que le suiveur de plan (`planFolger`) relie quand le plan change : un Leistungsnachweis ou une Checkliste neuve est enchaînée, et les anciennes restent dans la chaîne comme son passé.",
+      "pourquoi_sans_rueckweg": "Aucune porte ne RETIRE une version. La chaîne est volontairement append-only : c'est elle qui prouve l'ordre des états du plan. « archivieren » avec motif (`ablage.js` l. 1484) SORT un document du dossier, ce qui n'est pas la même chose et ne défait pas une version.",
+      "reste_en_place_sciemment": "Oui, et retirer une version serait pire que la garder : la chaîne perdrait la propriété qui la rend lisible. Les 45 versions sont le passé du plan du jour 1, et elles sont datées.",
+      "ce_que_l_oracle_en_dit": "L'oracle du LAUF 4 compte les documents par sa clef `nachweis` et par `welt`. Ces 45 versions sont ANTÉRIEURES à la fenêtre du LAUF 4 (26.11 au 16.12) pour celles du 26.11 au sens du LAUF 3, et un comparateur qui compte les versions sans soustraire le passé les comptera. C'est la même mise en garde que M2 donne pour le journal et la cloche au point 7 de son relevé, et elle vaut ici.",
+      "a_verifier_par_qui_compare": "Si un compteur de versions du LAUF 4 diffère de l'oracle d'un nombre proche de 45, regarder ici AVANT de chercher un défaut d'app."
+    },
+    {
+      "objet": "Journal",
+      "ou": "state:eventlog, plus les archives du jour du 26.11 et du 30.11",
+      "valeur_mesuree": "252 entrées (162 dans le journal vif, 81 et 9 dans les archives du jour)",
+      "heure": "26.11 et 30.11.2026",
+      "ce_que_c_est": "Les lignes de Verlauf écrites par les gestes du jour 1 du LAUF 3 : qui a fait quoi, à quelle heure, avec quel motif.",
+      "pourquoi_sans_rueckweg": "Aucun, PAR CONSTRUCTION, et c'est le relevé de M2 qui le dit en ces mots. Un journal qui se laisse défaire ne prouve plus rien : son absence de Rückweg n'est pas un manque, c'est sa propriété.",
+      "reste_en_place_sciemment": "Oui, et il n'y a pas d'autre choix possible. Le seul chemin qui l'effacerait est une remise à zéro, que la décision 3 interdit explicitement (« ne rien effacer à la main »).",
+      "ce_que_l_oracle_en_dit": "C'est l'objet dont la note compte le plus pour le LAUF 4, parce qu'il est LU par des contrôles : M2 l'écrit au point 7 de son relevé — « le passé du 26.11 est déjà au journal et à la cloche : 252 entrées et 174 avis ouverts. Les contrôles AUDIT et NOTIFICATION du jour 1 les compteront si le comparateur ne les soustrait pas. » Un contrôle AUDIT qui trouve une ligne de trop doit donc regarder ici avant de nommer un défaut d'app.",
+      "a_verifier_par_qui_compare": "Tout écart AUDIT du jour 1 du LAUF 4 de l'ordre de 252 lignes, ou NOTIFICATION de l'ordre de 174 avis, est à confronter à ce reliquat d'abord."
+    },
+    {
+      "objet": "Semaine vide KW 49",
+      "ou": "plan:week:30.11-06.12.26 et plan:index",
+      "valeur_mesuree": "0 Kasten ; index à 9 semaines",
+      "heure": "30.11.2026, 23:59",
+      "ce_que_c_est": "Une semaine de plan SANS AUCUN Kasten, créée au seul chargement de l'app par la règle de la semaine courante (`src/lib/laufendeWoche.js`). Elle entre dans `plan:index` sans qu'aucun geste ne l'ait demandée, et sans ligne `woche_angelegt` au journal.",
+      "pourquoi_sans_rueckweg": "Aucune porte ne retire une semaine. Le relevé de M2 le dit deux fois : « Aucune porte pour une semaine » pour le plan du 26.11, et « Aucune porte » ici.",
+      "reste_en_place_sciemment": "Oui, et la défaire n'aurait aucun sens : M2 écrit « Le LAUF 4 créera la même ». Un objet que la course à venir recrée de toute façon ne se défait pas, il se nomme.",
+      "ce_que_l_oracle_en_dit": "ET C'EST LA NOTE QUI SERT LE PLUS À MA PROPRE MISSION, parce qu'elle explique une mesure que j'avais faite sans en connaître la cause : au §11 de `RAPPORTS/K3-ORACLE-28-SOIRS.md` j'ai mesuré que, les quatre premiers soirs du Drehbuch du LAUF 4 (26.11 au 29.11), `plan:index` NOMME « 30.11-06.12.26 » sans que la clef `plan:week` correspondante existe. Mon calendrier n'a pas pu l'écrire : il bâtit l'index et les semaines du MÊME ensemble (`wochenBauen`, `index = [...wochen.keys()]`), donc il ne peut pas nommer une semaine qu'il n'écrit pas. L'entrée vient de la règle de la semaine courante, exactement comme ici. C'est aussi le mur sur lequel butait le moteur d'argent, et ce que mon lecteur traite désormais comme un monde TRONQUÉ au lieu de l'imputer à un défaut d'app.",
+      "a_verifier_par_qui_compare": "Un `plan:index` plus long que la liste des clefs `plan:week` n'est pas un défaut : c'est cette règle. Un soir dont le monde est tronqué ainsi ne se juge pas (troisième état), il se nomme."
+    }
+  ]
+}

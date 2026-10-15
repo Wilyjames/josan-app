@@ -5,7 +5,7 @@
 //  ce que le cahier complet ajoute : les Kfz-Kosten du ledger (hooks.js) et
 //  les répartitions d'Unterkunft par Baustelle.
 // ============================================================
-import { sGet, sSet, MEM } from "../../../lib/storage.js";
+import { sGet, sSet, MEM, setGlobalDemo } from "../../../lib/storage.js";
 import { allEinsaetze, weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, weekTagFor } from "../../../lib/dates.js";
 import { normFin, buildGeld } from "../../../lib/geld.js";
@@ -70,6 +70,27 @@ export async function mondeJusqua(bis, { vorKalender = null, nachKalender = null
  *  `mondeJusqua`, le soir du banc par `mondeAusSpeicher` après avoir chargé `MEM`. Cette fonction
  *  n'écrit rien et ne rejoue rien ; elle ne fait que demander aux moteurs ce qu'ils voient. */
 export async function mondeAusSpeicher() {
+  // ------------------------------------------------------------
+  //  15.10.2026 — LE MONDE DIT LUI-MÊME DANS QUEL MONDE IL EST.
+  //
+  //  `storage.js` tient un drapeau de MODULE, `GLOBAL_DEMO`, qui préfixe
+  //  `demo:` devant chaque clef d'exploitation (`inDemoWelt`). Charger `MEM`
+  //  depuis un instantané ne le restaure PAS : il garde la valeur que le
+  //  processus lui a laissée. Or les instantanés du banc portent LES DEUX
+  //  dépôts, et ils ne disent pas la même chose — au 30.11, `state:conf2`
+  //  porte 27 clefs et `demo:state:conf2` en porte 14 ; au 06.12, 15 contre 29.
+  //  Mesuré : selon le drapeau, le même instantané rend un plan différent
+  //  (des semaines entières deviennent ABSENTES) et des compteurs différents.
+  //
+  //  UNE MESURE QUI DÉPEND DE L'ORDRE D'EXÉCUTION N'EST PAS UNE MESURE. Le
+  //  drapeau se reprend donc du monde lui-même : `app:demoglobal.aktiv`, que
+  //  la maison écrit dans le RÉEL quel que soit l'état de la page (le drapeau
+  //  ne prend pas le préfixe — `demo/global.js`, banc R25). Faute de clef, le
+  //  monde réel est la lecture juste, et c'est la valeur par défaut.
+  // ------------------------------------------------------------
+  const dg = await sGet("app:demoglobal", null);
+  setGlobalDemo(!!(dg && dg.aktiv));
+
   // ------------------------------------------------------------
   //  15.10.2026 — UNE SEMAINE QUE L'INDEX NOMME ET QUE LE MAGASIN N'A PAS.
   //

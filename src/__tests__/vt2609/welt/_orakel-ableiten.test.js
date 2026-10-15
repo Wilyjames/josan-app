@@ -17,7 +17,7 @@
 // ============================================================
 import process from "node:process";
 import { describe, it, expect, vi, afterAll } from "vitest";
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
 import { nachweisReihe, kategorienAusDaten } from "../../../modules/lohn/nachweis.js";
@@ -906,6 +906,38 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(vk.ohneSatz[MONATE[1]].map((x) => x.maId), "le seizième homme n'a pas de taux : la paie le dit").toEqual([DATENSATZ.woche3.k7.neuerMann.maId]);
 
     await weltBauen();
+
+    // ------------------------------------------------------------
+    //  15.10.2026 — LE RELIQUAT DU JOUR 1 DU LAUF 3 QUI N'A PAS DE RÜCKWEG.
+    //
+    //  Décision 3 du §12 du concept (ligne 396) : « Ce qui a un Rückweg est
+    //  défait par lui à l'écran, et compte comme preuve de RÜCKWEG ; LE RESTE
+    //  EST INSCRIT DANS L'ORACLE AVEC UNE NOTE ÉCRITE. Motif : ne rien effacer
+    //  à la main, et ne rien laisser que l'oracle ignore. »
+    //
+    //  UNE NOTE EST UN JUGEMENT, PAS UN NOMBRE DÉRIVÉ, et c'est pourquoi elle
+    //  ne s'écrit pas ici : elle vit dans sa source relue,
+    //  `docs/AUTOPILOT/VT2609/LAUF-4/RELIQUAT-SANS-RUECKWEG.json`, et l'oracle
+    //  la PORTE. Les deux moitiés du motif tiennent alors ensemble : l'oracle
+    //  n'ignore plus ces quatre objets, et aucune ligne n'est posée à la main
+    //  dans un fichier dont l'en-tête dit « DÉRIVÉ, jamais posé ».
+    //
+    //  POURQUOI PAS DANS `ORAKEL-2026-10-07.json`, que la coordination nommait :
+    //  son propre en-tête dit « dérivé par les moteurs (jamais posé) ». Une
+    //  note à la main y contredirait son contrat, et la dérivation suivante
+    //  l'effacerait. Dit à la coordination plutôt que fait en silence.
+    // ------------------------------------------------------------
+    const reliquatPfad = fileURLToPath(new URL(
+      "../../../../docs/AUTOPILOT/VT2609/LAUF-4/RELIQUAT-SANS-RUECKWEG.json", import.meta.url));
+    const reliquat = JSON.parse(readFileSync(reliquatPfad, "utf8"));
+    expect(reliquat.notes.length, "les quatre objets sans Rückweg de la décision 3").toBe(4);
+    for (const note of reliquat.notes) {
+      for (const champ of ["objet", "ou", "valeur_mesuree", "pourquoi_sans_rueckweg",
+        "reste_en_place_sciemment", "ce_que_l_oracle_en_dit"]) {
+        expect(note[champ], `${note.objet} : une note incomplète ne vaut rien (${champ})`).toBeTruthy();
+      }
+    }
+    o.reliquatOhneRueckweg = reliquat;
 
     writeFileSync(ORAKEL_PFAD, JSON.stringify(o, null, 2) + "\n");
     console.log(`VT2609 · orakel.json écrit (${ORAKEL_PFAD})`);

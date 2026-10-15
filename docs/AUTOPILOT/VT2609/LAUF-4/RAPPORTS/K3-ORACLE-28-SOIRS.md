@@ -692,3 +692,131 @@ lignes de `profile.test.js`. La même maladie vit dans un second instrument, et
 elle n'y est pas traitée. Ce n'est pas mon lot : je le mesure, je le nomme, et je
 le passe à qui tient K6. **Un instrument qui rougit quand l'app guérit empêche de
 corriger l'app** — et la cible de l'ordre du jour est zéro.
+
+---
+
+# 14. LES DEUX DÉPÔTS DE CONFIRMATIONS, ET UN DÉFAUT DANS MON PROPRE LECTEUR (15.10.2026)
+
+Socle `46ff9699e` intégré (un cran après le `8d25a78a9` nommé par la
+coordination). En cherchant la contradiction du §13.2, j'ai trouvé la cause de
+la contradiction — et elle était chez moi.
+
+## 14.1 Le même instantané porte DEUX mondes, et le lecteur choisissait au hasard
+
+`storage.js` tient un drapeau de **module**, `GLOBAL_DEMO`, qui préfixe `demo:`
+devant chaque clef d'exploitation (`inDemoWelt`). **Charger `MEM` depuis un
+instantané ne le restaure pas.** Et les instantanés du banc portent les deux
+dépôts, avec des contenus différents :
+
+| jour | `app:demoglobal.ts` | `state:conf2` | `demo:state:conf2` |
+| --- | --- | --- | --- |
+| 26.11 | 26.11 17:33 | 12 | 14 |
+| 30.11 | 26.11 17:33 | **27** | **14** |
+| 03.12 | 26.11 17:33 | 29 | 14 |
+| **04.12** | **04.12 18:08** | **0** | **29** |
+| 06.12 | 04.12 18:08 | 15 | 29 |
+| 09.12 | 04.12 18:08 | 29 | 29 |
+| 16.12 | 04.12 18:08 | 30 | 29 |
+
+**Mesuré : selon le drapeau, le même instantané rend un PLAN différent** — avec
+`GLOBAL_DEMO` levé, les semaines `30.11-06.12.26` et `07.12-13.12.26` deviennent
+**ABSENTES** — et d'autres compteurs. **Une mesure qui dépend de l'ordre
+d'exécution n'est pas une mesure.**
+
+**MA CONTRADICTION DU §13.2 EST EXPLIQUÉE, ET ELLE ÉTAIT À MOI** : mes deux
+lectures étaient justes, chacune sur un dépôt différent, et c'est ma
+**comparaison** qui était fautive. Aucune des deux ne mentait.
+
+**Corrigé à la cause** : `mondeAusSpeicher` reprend le drapeau **du monde
+lui-même** (`app:demoglobal.aktiv`, que la maison écrit dans le réel quel que
+soit l'état de la page). Témoin ⑥ ter dans `orakel-soir.test.js` : le drapeau
+laissé **à l'envers** par ce qui a tourné avant ne doit rien changer au plan, aux
+semaines manquantes ni à l'argent. **Il mord : garde retirée → 3 rouges.**
+
+## 14.2 Et ma table du §13.2 n'est PAS contaminée — vérifié, pas supposé
+
+J'avais annoncé à la coordination que ma table jour par jour était suspecte.
+**Elle ne l'est pas**, et je l'ai éprouvé de la seule façon qui tranche : **un
+jour par PROCESSUS**, trois processus séparés. Les nombres sont identiques au
+caractère près (30.11 `offen=33, bestaetigt=26` et `offen=14` ; 06.12 `offen=59`
+et `offen=78` ; 09.12 avec `bestaetigt=27`). La fuite que je soupçonnais était
+dans mon essai à deux modes, pas dans la table. **Je retire ma propre alerte.**
+
+## 14.3 Le 04.12 a un nom, et quatre causes candidates sont réfutées
+
+Le Drehbuch joue ce jour-là **`global.globalDemoAktivieren` à 19:07 et
+`globalDemoDeaktivieren` à 19:08** (`2026-12-04.kontrolle.json`), et
+l'horodatage du drapeau passe à 18:08 UTC — la même minute. `demo:state:conf2`
+saute de 14 à **29**, exactement ce que le dépôt réel portait le 03.12 : c'est la
+**photographie** du réel dans la copie. Et `state:conf2` tombe à **0**.
+
+**Ce qui a vidé le réel reste non tranché par moi, et quatre candidats sont
+réfutés par lecture du code** : la désactivation n'écrit que le drapeau ;
+`demoRaumLeeren` écrit `sSet("demo:" + k, null)` avec le **préfixe explicite**,
+donc ne touche jamais le réel ; `bloeckeVerschieben` **remappe** les clefs
+(`b{n}` → `b{n+1}`) et préserve toutes les entrées ; et **aucun geste de remise à
+zéro n'existe le 04.12** (524 gestes relevés, un seul `materialRepository.bewegungenLeeren`).
+
+**Donc la phrase « `state:conf2` est vidé le 04.12 » est vraie et incomplète** :
+elle l'est **pendant la fenêtre de démo globale du Drehbuch**, et le mécanisme
+exact reste à nommer. Je le dis ainsi plutôt que de livrer une cause de plus à
+réfuter.
+
+## 14.4 Sept hypothèses à moi, tombées à la mesure en une journée
+
+Dérive des indices de blocs ; bloc hors de portée ; erreur de catégorie de la
+comparaison ; fausse accusation périmée des quatre soirs ; `demoRaumLeeren` qui
+viderait le réel ; `bloeckeVerschieben` qui effacerait `conf2` ; et ma propre
+alerte de contamination du §13.2. **Aucune n'a été publiée comme un fait.**
+
+---
+
+# 15. LES QUATRE NOTES DU RELIQUAT, ÉCRITES (15.10.2026)
+
+Décision 3 du §12 du concept (ligne 396) : « Ce qui a un Rückweg est défait par
+lui à l'écran, et compte comme preuve de RÜCKWEG ; **le reste est inscrit dans
+l'oracle avec une note écrite.** Motif : ne rien effacer à la main, et ne rien
+laisser que l'oracle ignore. » La moitié écran était faite
+(`BEWEIS-2026-11-25.jsonl`, 10 lignes) ; **la moitié oracle ne l'était pas.**
+
+**Les quatre objets, de la phrase de répartition de M2 elle-même**
+(`RAPPORTS/M2-PHASE-E.md` ligne 108) : les **statuts de déplacement**
+(`state:anwesen`, 4 personnes), les **documents dérivés** (`state:dokumente`,
+37 + 8 versions), le **journal** (252 entrées) et la **semaine vide KW 49**
+(`plan:week:30.11-06.12.26`, 0 Kasten). Chaque note dit ce que l'objet est,
+pourquoi il n'a pas de Rückweg, qu'il reste en place sciemment, et ce que
+l'oracle en dit — plus, pour trois d'entre elles, **ce qu'un comparateur doit
+regarder ici avant de nommer un défaut d'app**.
+
+**OÙ ELLES VIVENT, ET POURQUOI PAS LÀ OÙ ON ME LE DEMANDAIT.** La coordination
+nommait `ORAKEL-2026-10-07.json`. **Son propre en-tête dit « dérivé par les
+moteurs (jamais posé) »** : une note écrite à la main y contredirait son
+contrat, et la dérivation suivante l'effacerait. Les notes vivent donc dans leur
+source relue, `docs/AUTOPILOT/VT2609/LAUF-4/RELIQUAT-SANS-RUECKWEG.json`, et
+**l'oracle du LAUF 4 les PORTE par dérivation** (`reliquatOhneRueckweg`, ajouté
+par `_orakel-ableiten.test.js`). Les deux moitiés du motif tiennent alors
+ensemble : l'oracle n'ignore plus rien, et **aucune ligne n'est posée à la main
+dans un fichier qui se dit dérivé**. Mesuré : 65 lignes ajoutées à l'oracle,
+**aucun nombre existant touché**.
+
+**CLOCHE ET LOHNKOSTEN NE SONT PAS NOTÉS**, sur la décision de la coordination,
+et l'abstention est **écrite** dans le registre plutôt que tacite : leur
+répartition n'a été tranchée par personne, et une note les figerait.
+
+**ET UNE NOTE M'A RENDU LA PIÈCE QUI MANQUAIT À MON §11** : la semaine vide KW 49
+**est** `plan:week:30.11-06.12.26`, et M2 a mesuré qu'elle est créée **au seul
+chargement** par la règle de la semaine courante (`src/lib/laufendeWoche.js`),
+sans geste et sans ligne au journal. Mon calendrier ne pouvait pas en être la
+cause — il bâtit l'index et les semaines du **même** ensemble — et je le savais
+sans savoir d'où venait l'entrée. **C'est de là qu'elle vient**, et M2 écrit
+« Le LAUF 4 créera la même ».
+
+**UNE RÉSERVE SUR LE RELEVÉ, notée plutôt que recopiée** : le tableau de M2 écrit
+« ces trois statuts » et en liste **quatre** (M01, M02, M03, M04). Les deux
+lectures se tiennent — trois **valeurs** distinctes pour quatre **personnes** —
+et la note porte sur les quatre.
+
+**BANC GARDIEN** : `src/__tests__/lauf4/k3-reliquat-notes.test.js`, 4 essais,
+EXIT=0. Il tient le lien source → oracle, exige que chaque note soit complète,
+et interdit que Cloche et Lohnkosten y entrent. **Il mord** : note retirée de
+l'oracle → 1 rouge, et la dérivation la remet.

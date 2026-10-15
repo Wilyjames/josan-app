@@ -144,6 +144,37 @@ describe("LAUF 4 · l'oracle du soir (K3)", () => {
     expect(W2.fehlendeWochen).toEqual([]);
   });
 
+  it("⑥ ter le lecteur reprend le drapeau du monde : la mesure ne dépend pas de l'ordre d'exécution", async () => {
+    // MESURÉ le 15.10.2026, et c'est pourquoi ce banc existe : `storage.js` tient
+    // un drapeau de MODULE, `GLOBAL_DEMO`, qui préfixe `demo:` devant chaque clef
+    // d'exploitation. Charger `MEM` depuis un instantané ne le restaure pas, et les
+    // instantanés du banc portent LES DEUX dépôts avec des contenus DIFFÉRENTS —
+    // au 30.11 `state:conf2` porte 27 clefs et `demo:state:conf2` en porte 14.
+    // Selon le drapeau laissé par ce qui a tourné avant, le même instantané rendait
+    // un plan différent (des semaines entières ABSENTES) et d'autres compteurs.
+    // UNE MESURE QUI DÉPEND DE L'ORDRE D'EXÉCUTION N'EST PAS UNE MESURE.
+    const { setGlobalDemo, istGlobalDemo } = await import("../../lib/storage.js");
+    const { abendWeltAusMem } = await import("../../../scripts/v10/lauf4/orakel-soir.mjs");
+    const mem = memDe("2026-11-30");
+    const attendu = !!((mem["app:demoglobal"] || {}).aktiv);
+
+    // Le drapeau laissé À L'ENVERS par ce qui a tourné avant ne doit rien changer.
+    setGlobalDemo(!attendu);
+    const W1 = await abendWeltAusMem(mem);
+    expect(istGlobalDemo(), "le lecteur reprend le drapeau que le monde porte").toBe(attendu);
+
+    setGlobalDemo(attendu);
+    const W2 = await abendWeltAusMem(mem);
+    expect(istGlobalDemo()).toBe(attendu);
+
+    // Et la mesure elle-même est la même des deux côtés : c'est cela qui compte.
+    expect(W1.weeks.length, "le même instantané rend le même plan").toBe(W2.weeks.length);
+    expect(W1.fehlendeWochen).toEqual(W2.fehlendeWochen);
+    expect(JSON.stringify(W1.geld && W1.geld.erloes), "et le même argent")
+      .toBe(JSON.stringify(W2.geld && W2.geld.erloes));
+    setGlobalDemo(false);
+  });
+
   it("⑦ un soir mesuré rend un verdict arithmétiquement entier", async () => {
     const mem = memDe("2026-11-30");
     expect(mem).toBeTruthy();
