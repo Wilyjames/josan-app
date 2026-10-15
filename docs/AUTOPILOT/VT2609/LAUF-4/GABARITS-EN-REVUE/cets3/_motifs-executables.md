@@ -1,0 +1,161 @@
+# CET-S3 · motifs exécutables — paquet de 116 portes (liste de CET, `LISTES-PAR-FENETRE.md`)
+
+Format demandé par le COORD : clef de rangée (avec sa ligne), nom exact de l'ancre (existante ou à
+poser, dans la convention du fichier), ligne du bouton, gabarit prêt en commentaire. Chaque porte est
+vérifiée directement sur le socle train 83 (`2ba867bd9`) et sur le Drehbuch courant — jamais sur la
+seule foi de `PLAN-COMBLEMENT.md`, même quand ce dernier cite déjà la ligne.
+
+Avant toute lecture ci-dessous : `role-voit-ecran.mjs` a été relancé (version réparée de CET,
+`origin/l4c-cet` `d4acc0c2d`, copiée en scratch — mon propre dépôt porte encore l'ancienne version
+bogguée, et je n'écris jamais dans `_outils/`) sur les 116 portes du paquet : 544 gestes examinés,
+26 hors écran confirmés (id unique, pas de table dupliquée), 21 portes avec au moins un geste « à
+écarter ou à relire » par ambiguïté de table (liste complète dans mon scratch, pas reproduite ici —
+aucune des 9 portes ci-dessous n'en fait partie).
+
+## kraftstoffRepository — grappe LeitstandAnfragen.jsx (idiome COMPLET à la rangée, posé par K16)
+
+Le commentaire `src/modules/kraftstoff/components/LeitstandAnfragen.jsx:220-227` documente que K16 a
+déjà posé l'idiome complet sur ce fichier : `data-anfrage={a.id}` (vrai id, ligne 229) sur la carte,
+`data-anker="kraftstoff.anfrage"` sur la carte elle-même, et une ancre FIXE par geste à l'intérieur.
+
+### `kraftstoffRepository.annehmen` — IV · 6 fautes · cause i+ii+iii+iv
+### `kraftstoffRepository.ablehnen` — IV · 7 fautes · cause i+ii+iii+iv
+
+Clef de rangée : `data-anfrage={a.id}` (ligne 229, vrai `a.id`). Ancre fixe du geste : déjà posée,
+`data-anker="kraftstoff.anfrage.annehmen"` (ligne 443) / `"kraftstoff.anfrage.ablehnen"` (ligne 446).
+**L'idiome est complet côté app pour CE chemin — la cause iv ne porte pas sur lui.** Vérifié
+directement (`geste-schema.mjs`, train 83) : les 6/7 gestes `#kontrolle` de chaque porte portent
+`eingabe.anfrageId = "{anfrageId}"` — un JETON LITTÉRAL NON REMPLACÉ (pas même une prose descriptive,
+le nom du champ entre accolades), jamais le vrai `a.id`. **Cause réelle : ii seul, à K4** — poser le
+vrai id (ou tout `anfrageId` réel de l'état de test) dans `eingabe`. Les causes i/iii restent
+possibles sur d'autres gestes non examinés ici (ex. variantes avec Baustellen multiples, ligne 449).
+
+```
+// gabarit prêt dès que K4 pose un eingabe.anfrageId réel (ou un nr lisible mappé côté juge) :
+{
+  "familie": "tor-kraftstoffRepository-ablehnen",
+  "schirm": "kraftstoff",
+  "braucht": ["anfrageId", "grund"],
+  "toren": ["kraftstoffRepository.ablehnen"],
+  "schritte": [
+    { "klick": "[data-anfrage=\"${eingabe.anfrageId}\"] [data-anker=\"kraftstoff.anfrage.ablehnen\"]" },
+    { "fuelle": ".kf-lt-akt textarea", "wert": "$eingabe.grund" },
+    { "klick": "[data-anfrage=\"${eingabe.anfrageId}\"] .bst-nein" }
+  ]
+}
+// annehmen : même carte, data-anker="kraftstoff.anfrage.annehmen" ; la confirmation (notiz Pflicht,
+// §473) ouvre un second champ — la famille complète dépend de l'écart au betragVorschlag (l.468-474),
+// à motiver séparément si elle entre dans un futur paquet.
+```
+
+### `kraftstoffRepository.anfrageWiederOeffnen` — II · 7 fautes · cause ii
+### `kraftstoffRepository.freigabeKorrigieren` — II · 6 fautes · cause ii
+
+Clef de rangée : **la même**, `data-anfrage={a.id}` (ligne 229) — déjà posée pour tout le fichier.
+Ancre fixe du geste : **MANQUANTE, à poser.** Le bouton de confirmation unique des deux gestes
+(`src/modules/kraftstoff/components/LeitstandAnfragen.jsx:410-416`, `className="bst-ok"`, dispatché
+par `onClick={a.status === "abgelehnt" ? tuWiederOeffnen : tuKorrigieren}`) ne porte AUCUN
+`data-anker`, à la différence de ses deux voisins (lignes 443/446). **Nom exact à poser, dans la
+convention déjà établie du fichier (`kraftstoff.anfrage.<geste>`) : `data-anker="kraftstoff.anfrage.revision-ok"`
+sur la ligne 410.** Le statut (`abgelehnt` vs correctif) décide déjà laquelle des deux portes s'exécute
+— un seul nom suffit, la bonne branche est game par la rangée visée.
+Sous-cause confirmée en plus (K4, cause ii, les deux) : `eingabe.anfrageId` est, pour
+`anfrageWiederOeffnen`, le même jeton littéral `"{anfrageId}"` que ci-dessus ; pour
+`freigabeKorrigieren`, une PROSE de remplacement (`"{Anfrage nr 1 de Camille Perrin (m03), ...}"`).
+
+```
+// gabarit prêt dès que (a) l'app pose data-anker="kraftstoff.anfrage.revision-ok" ligne 410,
+// ET (b) K4 pose un eingabe.anfrageId réel :
+{
+  "familie": "tor-kraftstoffRepository-anfrageWiederOeffnen",
+  "schirm": "kraftstoff",
+  "braucht": ["anfrageId", "grund"],
+  "toren": ["kraftstoffRepository.anfrageWiederOeffnen"],
+  "schritte": [
+    { "klick": "[data-anfrage=\"${eingabe.anfrageId}\"] [data-anker=\"kraftstoff.anfrage.revision-ok\"]" },
+    { "fuelle": ".kf-lt-akt textarea", "wert": "$eingabe.grund" },
+    { "klick": "[data-anfrage=\"${eingabe.anfrageId}\"] .bst-ok" }
+  ]
+}
+```
+
+## kraftstoffRepository — grappe LeitstandBelege.jsx / `RevisionKnopf` (idiome COMPLET au bouton)
+
+`RevisionKnopf.jsx:43,55` rend `data-anker={anker} data-id={datenId}` — un VRAI id (pas un index de
+rangée séparé : l'id est directement sur le bouton, donc PAS besoin d'une clef de rangée en plus).
+
+### `kraftstoffRepository.belegverlustZuruecknehmen` — II · 9 fautes · cause ii+iii
+### `kraftstoffRepository.bewegungStornieren` — IV · 7 fautes · cause ii+iv
+### `kraftstoffRepository.pruefungWiederOeffnen` — IV · 7 fautes · cause ii+iv
+
+Ancre+id déjà posés, RIEN À AJOUTER CÔTÉ APP pour le chemin direct : `anker="kraftstoff-belegverlust-zuruecknehmen"
+datenId={verlust.id}` (LeitstandBelege.jsx:290), `anker="kraftstoff-buchung-zuruecknehmen"
+datenId={fehlBuchung.id}` (ligne 307), `anker="kraftstoff-pruefung-wieder-oeffnen" datenId={a.beleg.id}`
+(ligne 355). **La cause iv affichée (bewegungStornieren/pruefungWiederOeffnen) ne porte pas sur CE
+chemin — à vérifier sur un autre geste que je n'ai pas ouvert ici (deux causes listées, une seule
+expliquée).** VÉRIFIÉ (`geste-schema.mjs`, train 83) : `eingabe.verlustId`/`bewegungId`/`belegId` sont
+tous des remplacements — prose complète pour `belegverlustZuruecknehmen` (`"{Belegverlust de Piotr
+Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}"`), jeton littéral
+non substitué pour les deux autres (`"{bewegungId}"`, `"{belegId}"`). **Cause réelle du chemin direct :
+ii seul, à K4.**
+
+```
+// même gabarit pour les trois, SEULS l'ancre et le champ eingabe changent — prêt dès que K4 pose le
+// vrai id. Le bouton ouvre un formulaire inline (PAS la frage() de la maison) : le second klick sur
+// LE MÊME sélecteur touche le bouton de confirmation qui a remplacé le déclencheur dans le DOM.
+{
+  "familie": "tor-kraftstoffRepository-belegverlustZuruecknehmen",
+  "schirm": "kraftstoff",
+  "braucht": ["verlustId", "grund"],
+  "toren": ["kraftstoffRepository.belegverlustZuruecknehmen"],
+  "schritte": [
+    { "klick": "[data-anker=\"kraftstoff-belegverlust-zuruecknehmen\"][data-id=\"${eingabe.verlustId}\"]" },
+    { "fuelle": ".kf-revision textarea", "wert": "$eingabe.grund" },
+    { "klick": "[data-anker=\"kraftstoff-belegverlust-zuruecknehmen\"][data-id=\"${eingabe.verlustId}\"]" }
+  ]
+}
+// bewegungStornieren : anker="kraftstoff-buchung-zuruecknehmen", braucht bewegungId.
+// pruefungWiederOeffnen : anker="kraftstoff-pruefung-wieder-oeffnen", braucht belegId (= a.beleg.id).
+```
+
+### `kraftstoffRepository.erinnern` — II · 6 fautes · cause ii
+
+**PAS le même idiome que ses voisins ci-dessus — bouton nu, pas un `RevisionKnopf`.** Bouton
+`LeitstandBelege.jsx:317` : `<button className="btn-ghost sm" data-anker="kraftstoff.beleg-erinnern"
+disabled={busy} onClick={erinnere}>` — ancre FIXE, générique, SANS id. La carte parente
+(`TransaktionsKarte`, ligne 243) ne porte elle non plus aucune clef. **À la différence des portes
+ci-dessus, cette porte n'a NI clef de rangée NI id sur le bouton — mais la carte affiche un texte
+lisible, `<b className="kf-item-t">{a.name || a.maId}</b>` (ligne 245), le même genre de clef
+textuelle que `VerwaltungBereich.jsx` (mon propre `typName`).** Classement « II » cohérent sur cette
+base : K4 doit poser un `eingabe.maName` réel qui correspond à ce texte, pas une clef id qui n'existe
+nulle part dans le DOM. Réserve à poser : deux transactions du même Mitarbeiter en attente de Beleg
+donneraient deux cartes au même texte (ambiguïté de même nature que ma propre réserve ouverte avec
+CET sur `typName`) — un gabarit ici est un vrai gain, mais fragile tant qu'aucune seconde clef (date,
+Baustelle) n'est ajoutée au sélecteur.
+
+```
+// gabarit possible dès que K4 pose un eingabe.maName réel — fragile si deux Belege en attente du
+// même Mitarbeiter (à vérifier avant de poser) :
+{
+  "familie": "tor-kraftstoffRepository-erinnern",
+  "schirm": "kraftstoff",
+  "braucht": ["maName"],
+  "toren": ["kraftstoffRepository.erinnern"],
+  "schritte": [
+    { "klick": ".kf-item:has(.kf-item-t:has-text(\"${eingabe.maName}\")) [data-anker=\"kraftstoff.beleg-erinnern\"]" }
+  ]
+}
+```
+
+## `verwaltungRepository.urlaubStornieren` / `dokumentPruefen` / `kraftstoffRepository.anfrageWiederOeffnen`
+
+Déjà confirmées MOTIF par CET elle-même (`BRIEFS-S1-S2-S3.md`, affinage du 15.10 matin) — non repris
+ici en détail, voir `_registre.txt` (entrées déjà posées, verdict inchangé par cette relecture : la
+nouvelle preuve ci-dessus sur `anfrageWiederOeffnen` PRÉCISE sa cause (ancre manquante en ligne 410,
+pas seulement K4) sans changer le verdict motif.
+
+## Reste du paquet (109 portes restantes de la liste de CET)
+
+Non ouvertes à ce tour — priorité donnée à la grappe `kraftstoffRepository` (la plus dense dans mon
+module, 27 portes). RECYCLE probable avant de poursuivre ; voir `TABLEAU/CET-S3.md` pour la suite
+annoncée (prochaine grappe : les 47 portes du groupe II, puis le groupe IV).

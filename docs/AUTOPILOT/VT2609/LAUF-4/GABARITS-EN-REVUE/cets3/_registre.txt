@@ -630,5 +630,37 @@
   "cause": "i+ii",
   "note": "Même obstacle exact que korrekturAlsGelesen (même composant, même <tr data-anker=\"ze-zeile\"> sans id, même id composite opaque « t:<date>|p:<slug> ») — confirmé sur les 6 gestes #kontrolle (eingabe.abrechnungId est de même non pertinent pour le sélecteur, un seul `a` par ligne, Zeiterfassung.jsx:407-418). Non écrivable.",
   "recette": "voir korrekturAlsGelesen — même navigation manquante sur la ligne"
+ },
+ "kraftstoffRepository.ablehnen": {
+  "etat": "non", "cause": "ii (confirmé ; i+iii non ouverts)",
+  "note": "MOTIF EXÉCUTABLE dans `_motifs-executables.md`. Idiome COMPLET côté app (LeitstandAnfragen.jsx:220-227, K16) : data-anfrage={a.id} (l.229, vrai id) + ancre fixe data-anker=\"kraftstoff.anfrage.ablehnen\" (l.446). VÉRIFIÉ (geste-schema.mjs, train 83) : eingabe.anfrageId = jeton littéral \"{anfrageId}\" sur tous les gestes #kontrolle, jamais substitué. Seul obstacle du chemin direct : K4 (cause ii)."
+ },
+ "kraftstoffRepository.annehmen": {
+  "etat": "non", "cause": "ii (confirmé ; i+iii non ouverts)",
+  "note": "Même idiome complet et même obstacle que ablehnen (ancre data-anker=\"kraftstoff.anfrage.annehmen\", l.443). Voir `_motifs-executables.md`."
+ },
+ "kraftstoffRepository.anfrageWiederOeffnen": {
+  "etat": "non", "cause": "ii+iv",
+  "note": "PRÉCISION DE CAUSE (remplace ma note du tour précédent, verdict motif inchangé) : clef de rangée déjà posée (data-anfrage={a.id}) MAIS le bouton de confirmation unique (LeitstandAnfragen.jsx:410-416, dispatché par a.status) ne porte AUCUN data-anker, à la différence de ses voisins annehmen/ablehnen. Nom proposé : data-anker=\"kraftstoff.anfrage.revision-ok\" sur la ligne 410. Plus K4 (eingabe.anfrageId = jeton littéral). Détail et gabarit prêt dans `_motifs-executables.md`."
+ },
+ "kraftstoffRepository.freigabeKorrigieren": {
+  "etat": "non", "cause": "ii+iv",
+  "note": "Même bouton, même ancre manquante que anfrageWiederOeffnen (même ligne 410-416). eingabe.anfrageId est une PROSE de remplacement ici (pas le jeton littéral). Voir `_motifs-executables.md`."
+ },
+ "kraftstoffRepository.belegverlustZuruecknehmen": {
+  "etat": "non", "cause": "ii (confirmé ; iii non ouverte)",
+  "note": "Idiome COMPLET au bouton (RevisionKnopf.jsx:43/55 rend data-anker={anker} data-id={datenId}, vrai id) : anker=\"kraftstoff-belegverlust-zuruecknehmen\" datenId={verlust.id} (LeitstandBelege.jsx:290). VÉRIFIÉ : eingabe.verlustId est une PROSE de remplacement complète. Seul obstacle du chemin direct : K4. Gabarit prêt dans `_motifs-executables.md`."
+ },
+ "kraftstoffRepository.bewegungStornieren": {
+  "etat": "non", "cause": "ii (confirmé sur ce chemin ; iv affichée mais non retrouvée ici)",
+  "note": "Même idiome complet (anker=\"kraftstoff-buchung-zuruecknehmen\" datenId={fehlBuchung.id}, LeitstandBelege.jsx:307). eingabe.bewegungId = jeton littéral \"{bewegungId}\". La cause iv listée par CET ne porte pas sur CE chemin — à chercher sur un autre geste non ouvert ici. Gabarit prêt dans `_motifs-executables.md`."
+ },
+ "kraftstoffRepository.pruefungWiederOeffnen": {
+  "etat": "non", "cause": "ii (confirmé sur ce chemin ; iv affichée mais non retrouvée ici)",
+  "note": "Même idiome complet (anker=\"kraftstoff-pruefung-wieder-oeffnen\" datenId={a.beleg.id}, LeitstandBelege.jsx:355). eingabe.belegId = jeton littéral \"{belegId}\". Même réserve sur la cause iv que bewegungStornieren. Gabarit prêt dans `_motifs-executables.md`."
+ },
+ "kraftstoffRepository.erinnern": {
+  "etat": "non", "cause": "ii",
+  "note": "Idiome DIFFÉRENT de ses voisins RevisionKnopf : bouton nu data-anker=\"kraftstoff.beleg-erinnern\" (LeitstandBelege.jsx:317) SANS id, carte parente sans clef non plus — mais la carte affiche un texte lisible {a.name || a.maId} (l.245). K4 doit poser un eingabe.maName réel qui matche ce texte (même genre de clef que mon propre typName). Réserve : ambiguïté si deux Belege en attente du même Mitarbeiter — non vérifiée. Gabarit possible mais fragile, détail dans `_motifs-executables.md`."
  }
 }
