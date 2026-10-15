@@ -345,3 +345,38 @@ table ne couvrait la citation**. Le chiffre de planification reste **329**.
 4. **Et les 52 ids de règle confirment la famille des `hoch474-*`** : le Drehbuch range dans
    la colonne `anker` trois choses qui n'en sont pas — ids de recette P5, ids de règle de
    sonde, et noms de vue. Un champ distinct les sortirait des comptes pour de bon.
+
+---
+
+# §6 · TROIS PIÈGES DE MESURE RENCONTRÉS EN UNE NUIT, ET LEUR SIGNE COMMUN
+
+Les trois ont coûté un faux chiffre à quelqu'un, et aucun n'était un défaut de code. Ils
+sont écrits ici parce que le prochain lot les rencontrera dans le même ordre.
+
+**① LE COMPTEUR QUI TOLÈRE** (§5). `liens.mjs:7218` juge une citation portée si une ancre
+**commence par**, **finit par**, ou **est un préfixe de** elle. Le joueur exige l'égalité.
+Conséquence : 867 citations que le joueur manquera sont **hors** de son chiffre, et
+`objekt` (265 cit.) est compté « porté » par coïncidence avec `verbunden-kein-objekt`.
+**Signe** : le chiffre ne bouge pas quand le dépôt bouge. Mes 60 redatages n'ont pas changé
+« 715 » d'une unité.
+
+**② LE PÉRIMÈTRE VIDE LU COMME UN TOTAL.** `leser-anker.mjs --lots k7 --pruefen` rend
+**« 0 nom au tas, 0 citation ; 77 faute(s) »**. `k7` est le nom de la TABLE ; les LOTS sont
+`woche3` et `stoerung` (`:44`), et le nom de fichier venant de `lots.join("-")` (`:50`), le
+bon fichier s'ouvre et le filtre ne retient rien : chaque décision devient alors une faute.
+Les « 77 » sont le nombre de décisions. **Signe** : la ligne dit elle-même que sa population
+est vide, **dans la même phrase que le total**. Il suffisait de la lire en entier.
+**La bonne invocation est `--pruefen` sans `--lots`, ou `--lots woche3,stoerung`.**
+
+**③ L'INSTRUMENT VOISIN PRIS POUR LE MÊME.** Sur le prop `anker` inter-fichiers,
+`codeAnker().get(nom)` rendait un `fichier:ligne` tandis que `ankerPruefen(nom)` rendait
+ABSENT — deux fenêtres ont mesuré chacune l'un des deux et ont conclu l'une contre l'autre.
+Les deux mesures étaient justes ; **elles ne portaient pas sur le même objet**, et le
+verdict n'écoute que la seconde. **Signe** : deux mesures contraires, toutes deux
+reproductibles.
+
+**LE SIGNE COMMUN, et c'est la seule leçon à retenir** : un total ne prouve jamais sa
+population. Il faut ouvrir ce qu'il compte — le périmètre (②), la règle d'appariement (①),
+l'instrument (③). La coordination l'a dit de son côté dans les mêmes heures, par un autre
+chemin : **28+11+7+4+4+15 = 69 ET 29+11+6+4+4+15 = 69** — deux répartitions, un seul total.
+**Un total qui tombe juste ne prouve pas sa répartition.**
