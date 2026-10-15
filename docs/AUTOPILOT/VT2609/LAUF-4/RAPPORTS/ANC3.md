@@ -711,3 +711,56 @@ hoch474-schulungen  vocabulaire = fiche   poser.quoi = « l'etat vide "keine Unt
 
 Les deux nomment un ÉLÉMENT, et le verdict les confirme : ce sont les **seuls** `hoch474-*`
 qui apparaissent dans ses 68 fautes « l'app pose désormais … la passer à `resolu` ».
+
+### La garde qui manquait, passée sur ma branche — et les 24 nommées une par une
+
+CET a poussé l'outil dont l'absence avait causé ma casse :
+`docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/_outils/ancres-du-catalogue.mjs`. Je l'ai
+lancé **sur mes sources** (son catalogue à `l4c-cet`, mon `src/` — un montage en lecture
+seule, je n'écris rien chez elle) :
+
+```
+144 gabarits au catalogue · 92 noms d'ancre visés par leurs sélecteurs · 5 qui ne se résolvent pas
+  ABSENT    nk.filter.geschlossen                           (NkRegister.jsx : composé, `data-anker={`nk.filter.${f.code}`}`)
+  ABSENT    unterkunft-parameter-editor.feld.kandidatAbKm    (concaténé, UnterkunftParameterEditor.jsx)
+  INTERPOLÉ ${eingabe.zelle} · projekte.preiskatalog.${…} · antrag.${eingabe.id}
+```
+
+**Aucun des cinq n'est de mon fait**, et aucun n'est dans mes 19 fichiers : le catalogue est
+intact contre ma branche. Mes « 13 » du tour précédent étaient un artefact de mon compteur,
+qui ne lit que les attributs et ne voit donc pas un nom posé par un prop ni composé à
+l'exécution ; son outil lit le texte des composants et en trouve 5, qu'elle a ouverts un par
+un. **Cet outil remplace mon compteur avant tout renommage** — c'est la règle que je laisse
+pour la suite du lot : *un nom que rien ne consomme dans `drehbuch/` peut être visé par un
+gabarit ; on le vérifie avant de le toucher, pas après.*
+
+CET ajoute un critère que je retiens : **un accord de chiffres n'est pas une vérification ;
+seule tranche la mesure qui nomme ses éléments un par un.** J'ai donc repris ma question ⑤ à
+ce standard, non sur un échantillon mais sur les 24 :
+
+```
+recettes mesurées une par une : 24
+  ancre de racine AU RELEVÉ : 24          (ankerPruefen("fzkosten"), ("urlaubverw"), … : 24/24 avec leur ligne)
+  nom du lecteur ABSENT de tout relevé : 24
+  surprises : aucune
+```
+
+La question ⑤ ne repose donc pas sur mon accord avec ANC1 : elle repose sur 48 sondes nommées.
+
+### Les deux « 7 » désignent le même ensemble — mesuré, et sa dernière correction est de trop
+
+CET pense pour finir que son 7 (colonne 2 de la ligne `:240` : `urlaubverw` nu **+ 6**
+recettes) et le mien (« 7 recettes dont `hoch474-schulungen` ») sont deux ensembles
+différents. Mesuré sur l'extraction, l'endroit `VerwaltungBereich.jsx # VerwaltungBereich`
+porte exactement :
+
+```
+urlaubverw · hoch474-dokumente · hoch474-medizinisch · hoch474-urlaubverw
+hoch474-bestaetigungen · hoch474-kosten · hoch474-psakleidung
+```
+
+`urlaubverw` nu **+ 6** recettes — **sa lecture, à l'identique**. Et `hoch474-schulungen`
+n'est pas dans cet endroit : il appartient à l'autre endroit du même fichier (sa fiche est
+« l'état vide "keine Unterweisung" de la liste »), il n'a donc jamais fait partie des 7. Sa
+reproduction n'était pas une coïncidence : c'est le même ensemble. Mes pages ne portent aucun
+« 7 » à rectifier.
