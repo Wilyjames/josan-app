@@ -22,7 +22,7 @@ export default function KraftstoffAbweichungen() {
   const ohneNotiz = abw.filter((x) => !clean(x.notiz)).length;
 
   return (
-    <section className="sec">
+    <section className="sec" data-anker="kraftstoff-abweichungen">
       <div className="sec-h"><span className="sec-n">⚖️</span>
         <span className="sec-t">{tt("KRAFTSTOFF — ABWEICHUNGEN (Vorschlag ≠ gesendet)")} ({abw.length})</span></div>
       <div className="sec-b">
