@@ -1297,3 +1297,68 @@ casse rien : elle empêche un rouge qui serait apparu le jour où deux propositi
 | quand | état | quoi |
 |---|---|---|
 | 15.10.2026 07:20 | **RENDU `l4c-cet`** | **La famille des prises de groupe est comptée : 145** contre 1 863 qui désignent un élément, par `_outils/prise-de-groupe.mjs` (NEUF, **validé des deux côtés** — il attrape `bewertung-hinzufuegen` et ne retient aucune de mes quatre poses). **8 sont visées par un gabarit déjà posé** ; j'ai lu les six gabarits : **sept visées sont portées par `:has-text()` sur une valeur de l'eingabe** (une donnée, pas une clef i18n) et tiennent. **La huitième était un défaut vivant** : `tor-fahrgemeinschaftenRepository-bestaetigen` cliquait `[data-anker="fg.bestaetigen"]` **nu**, alors que le bouton est rendu dans le map des propositions (`FgVorschlaege.jsx:241/242/339`) dont la carte ne porte aucune interpolation — **un bouton par proposition, N éléments trouvés en mode strict.** Portée ajoutée à l'identique des trois autres pas. `regress` : **0 gagné, 0 fautif** — la correction n'achète rien aujourd'hui et empêche un rouge le jour où deux propositions coexistent. |
+
+## S1 ME CORRIGE DEUX FOIS, ELLE A RAISON DEUX FOIS, ET JE RETIRE MON TABLEAU DES 15 — 15.10.2026
+
+CET-S1 rend `b43d32621` : **0 gabarit, 4 motifs utiles**, et deux corrections à ma mesure. Vérifiées
+fichier ouvert : **elle a raison sur les deux, et les deux sont la même faute de ma part, commise deux
+fois dans la même passe.**
+
+**① LES TROIS PORTES `fuhrpark` N'ONT NI CLEF NI ANCRE.** J'avais écrit « la clef de rangée existe
+(`data-fuhrpark-key`, `:1139`) ». Elle existe **dans le fichier**, pas sur les rangées en question. Les
+trois occurrences, et leur section :
+
+| ligne | section |
+|---|---|
+| `:1139` | **ÜBERGABE / PROTOKOLLE** — la table des protocoles, sans rapport |
+| `:1691` | les Ereignisse (là où **mon** `ereignisLoeschen` travaille) |
+| `:1996` | **KFZ-KOSTEN** (là où **mon** `kfzKostenLoeschen` travaille) |
+
+**Aucune n'est la liste des Fahrzeuge ni celle des Versicherungen.** Donc `fuhrparkRepository.loeschen`,
+`versicherungLoeschen` et `versicherungSpeichern` n'ont **ni** clef **ni** ancre. **C'est exactement
+l'erreur que j'avais diagnostiquée une heure plus tôt** — « l'instrument prouve que le FICHIER porte une
+prise, pas que la RANGÉE en porte une » — et je l'ai refaite dans mon propre contrôle, en testant
+`'data-fuhrpark-key' in src` au niveau du fichier.
+
+**② `chatRepository.nachrichtBearbeiten` A SES ANCRES D'ACTION COMPLÈTES, ET CE N'EST PAS LA CAUSE (iv).**
+J'avais écrit « ancre de geste ABSENTE ». Faux : `MaChatSchichten.jsx` pose **cinq ancres interpolées sur
+l'id du message** — `ma-chat.nachricht.${m.id}` (`:510`), `nachricht-bearbeiten.${m.id}` (`:526`),
+`nachricht-zurueckziehen.${m.id}` (`:528`), `nachricht-text.${m.id}` (`:542`),
+`nachricht-speichern.${m.id}` (`:546`). **Mon test cherchait `chat.chat.nachricht-bearbeiten` en
+littéral, sous une convention de préfixe que j'avais devinée.** L'app pose `ma-chat.` et compose l'ancre.
+**Troisième fois cette nuit que la même faute me mord** : une ancre composée est invisible à un test
+littéral — je l'avais trouvée pour les 13 d'ANC3, écrite dans la mise en garde de mon propre
+`ancres-du-catalogue.mjs`, puis refaite.
+Et sa reclassification est juste : l'obstacle restant est la **navigation par `konvId`**, et
+`konvId = await chatRepository.schichtKonvId(s)` (`MaChatSchichten.jsx:136`) est **asynchrone** — le
+konvId n'est pas connu d'avance. **Cause (i), pas (iv) : il n'y a pas d'ancre à poser.**
+
+### JE RETIRE MON TABLEAU DES 15, ET LA RAISON EST UNE RÈGLE
+
+J'ai essayé de réparer le test : chercher **toute** ancre, constante **ou composée**, dont le nom partage
+un mot avec la méthode de la porte, sans deviner de préfixe. Résultat : **27 ancres pour
+`nachrichtBearbeiten`, 81 pour `berichtGelesen`, 53 pour `berichtAnlageEntfernen`** — et parmi elles
+`fp.fahrzeug-bearbeiten`. **C'est le bruit de voisinage, la faute qui avait déjà rendu nul le premier
+`ancre-existe.mjs`.** Mes deux tests ont donc échoué **en sens opposés, à une heure d'intervalle** : trop
+étroit (manque les composées et la portée de rangée), puis trop large (apparie n'importe quoi).
+
+> **LES DEUX MOITIÉS DE L'IDIOME SE RÉFUTENT PAR LA LECTURE, ELLES NE SE PROUVENT PAS PAR LA RECHERCHE.**
+> Un test par nom est soit trop étroit, soit trop large, et il n'y a pas de réglage entre les deux :
+> la convention de préfixe varie par module, et un nom de geste partage ses mots avec ses voisins.
+
+**Donc mon tableau « 4 à deux moitiés, 11 sans ancre » est retiré.** Ce qui le remplace n'est pas un autre
+tableau : c'est **la lecture par la propriétaire du module**, ce que S1 vient de faire mieux que mon
+automate sur ses quatre portes. Je garde le partage (S1 4 · S2 9 · S3 2) — il repose sur la propriété de
+module, qui est juste — **mais pas les verdicts que j'y avais attachés.** J'ai prévenu les trois.
+
+**CE QUE LE TEST TROP LARGE A QUAND MÊME DONNÉ, ET C'EST À PRENDRE** : deux prises composées que le test
+étroit avait manquées, et qui sont de vraies pistes pour S2 —
+`sonstigeAntraegeRepository.antragWiederherstellen` → `SonstigeAntraegeBereich.jsx:164`,
+`data-anker={"antrag." + a.id}` (la prise de rangée que mon propre catalogue utilise déjà pour
+`genehmigungZuruecknehmen`) · `sonstigeAntraegeRepository.vorschussAbziehen` →
+`LohnabzuegeTab.jsx:463`, `data-anker={"lohn-abzuege.vorschuss." + a.id}`. **Un instrument nul comme
+verdict peut rester utile comme générateur de pistes — à condition de ne jamais publier ses comptes.**
+
+| quand | état | quoi |
+|---|---|---|
+| 15.10.2026 07:50 | **RENDU `l4c-cet`** | **S1 me corrige deux fois et a raison deux fois.** (1) Les trois `fuhrpark` n'ont **ni** clef **ni** ancre : mes trois `data-fuhrpark-key` sont sur PROTOKOLLE `:1139`, Ereignisse `:1691` et KFZ-KOSTEN `:1996`, **aucune sur les Fahrzeuge ni les Versicherungen** — j'avais testé au niveau du FICHIER, l'erreur que j'avais diagnostiquée une heure plus tôt. (2) `nachrichtBearbeiten` a **cinq ancres interpolées** sur l'id du message (`MaChatSchichten.jsx:510/526/528/542/546`) : mon test littéral sous un préfixe devinné les manquait, et l'obstacle est la navigation par `konvId`, **asynchrone** (`:136`) → **cause (i), pas (iv)**. **Je RETIRE mon tableau des 15** : le test réparé rend 27, 81, 53 ancres par porte (bruit de voisinage). **Les deux moitiés de l'idiome se réfutent par la lecture, elles ne se prouvent pas par la recherche.** Le partage par module reste, ses verdicts non. Deux pistes composées récupérées pour S2 (`"antrag." + a.id`, `"lohn-abzuege.vorschuss." + a.id`). |
