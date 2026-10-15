@@ -705,3 +705,46 @@ bonne question. Le fait qui tranche : **`chat.abteilungPosteingang` écrit vraim
 `@recht-folgt-tatsache`, donc **513**. Mesuré indépendamment sur le socle `6e8e33a85`
 **sans K12 dans l'arbre** : `liens.mjs` imprime `513 portes sur 513`. **Le 512 est retiré de
 tout ce que j'ai écrit, et K4 avait raison de défendre son seuil.**
+
+---
+
+## R21 — `liens.test.js` ⑨ : un champ attaché APRÈS le calcul ne peut jamais être recalculé
+
+**Classe I** (outil), **propriétaire K1**, **ouvert**. Mesuré sur le socle `6e8e33a85` + K1
+`0ef974359` + K12 `cb18c97b1` : banc **1 rouge sur 177**, et c'est celui-là.
+
+`liens.mjs:6591-6592` attache `plan.quellen.ancrageParNomCite` **après** le retour de
+`planBerechnen()`. Le champ entre donc dans le fichier écrit et jamais dans le recalcul, et
+⑨ compare les deux objets entiers quand l'empreinte du relevé est la même. **L'écart est de
+337 octets sur un champ de diagnostic ; la couverture est identique au geste près.**
+
+### LA FORME GÉNÉRALE DU PIÈGE, ET ELLE VA SE REPRODUIRE
+
+**Un artefact fabriqué est une FONCTION de l'arbre. Tout ce que l'écrivain ajoute hors de
+cette fonction est invisible au recalcul, donc impossible à vérifier, donc un rouge
+permanent dès que quelqu'un compare les deux.** Le contrôle de cohérence ne peut pas
+distinguer « enrichi par l'écrivain » de « périmé » : il voit deux objets différents.
+
+**La règle** : ce qu'un artefact porte est produit par la fonction qui le calcule, ou il est
+nommé exempté *explicitement, des deux côtés de la comparaison*. Jamais attaché entre les
+deux.
+
+### ET LE PIÈGE SECONDAIRE, QUI EST LE PLUS COÛTEUX POUR LA CAMPAGNE
+
+**Un lot qui ne rejoue pas la chaîne avant de mesurer voit un vert que le train détruira.**
+Mesuré :
+
+| `LIENS-PLAN.json` | porte `ancrageParNomCite` ? |
+|---|---|
+| posé sur `origin/l4c-k1` | **non** |
+| posé sur le socle | **non** |
+| après la chaîne | **oui** |
+
+K1 rend un banc **14/14** sincère ; le train rejoue la chaîne (étape 4) **avant** le banc
+(étape 6) et voit **13/14**. **Les deux mesures sont honnêtes et une seule compte.**
+
+**CONSÉQUENCE POUR MOI, ET JE L'INSCRIS COMME RÈGLE DE MÉTHODE** : quand un lot touche le
+CODE qui fabrique un artefact, son relevé à lui ne vaut que s'il a **rejoué la chaîne**
+avant de mesurer. Sinon il compare l'artefact d'hier au code d'aujourd'hui. **Je rejoue donc
+la chaîne avant chaque banc, sans exception — c'est déjà l'ordre du skill, et voici le
+premier rouge qui prouve que l'ordre n'est pas décoratif.**
