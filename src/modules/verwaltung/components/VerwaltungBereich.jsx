@@ -1493,7 +1493,17 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
             </div>
           </div>
         )}
-        {!list.length && <div className="empty vw-leer" data-anker="hoch474-schulungen"><span className="empty-ic">🎓</span>{tt("Noch keine Schulungen erfasst.")}</div>}
+        {/* 15.10.2026, ANC3 — ICI SE LIT `hoch474-schulungen` (4 cit.), dont la
+            décision dit « l'état vide de la liste » de CET onglet. RIEN N'EST POSÉ
+            SOUS CE NOM : `leser-anker-poser.test.js` ⑲ (K7, 15.10) interdit tout
+            `data-anker`/`data-testid` littéral contenant `hoch474` — c'est l'id
+            d'une RECETTE d'écran, pas un nom d'ancre. Et le libellé que sa décision
+            cite, « keine Unterweisung », n'est pas ici : il vit à `App.jsx:21665`
+            (`data-uw-stand="keine"`), une AUTRE liste, sur un AUTRE écran — cet
+            onglet-ci dit « Noch keine Schulungen erfasst. », et ses Unterweisungen
+            ne sont pas chargées (voir le commentaire de la l. 927). Question ⑥ de
+            TABLEAU/ANC3.md : à K7 de trancher ce que ce nom doit lire. */}
+        {!list.length && <div className="empty vw-leer"><span className="empty-ic">🎓</span>{tt("Noch keine Schulungen erfasst.")}</div>}
         {/* 05.09.2026, premium — SEPT COLONNES NE TIENNENT PAS DANS 360 px.
             Sous 620 px chaque formation devient une carte nommee (`tbl-karten`
             + `data-lbl` par cellule) ; au poste de travail, rien ne bouge. */}

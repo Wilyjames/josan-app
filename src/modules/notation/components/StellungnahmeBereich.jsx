@@ -839,13 +839,17 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
               // total se refasse a la main.
               const gruende = Object.entries(n.posten || {}).filter(([, d]) => d !== 0);
               return (
-              /* 14.10.2026, ANC3 — `hoch474-notation` (7 cit.) : « la ligne de
-                 note d'une personne (nom, points, motif) ». ⚠ Ce nom n'est PAS
-                 une racine d'écran — sa fiche ne dit pas « l'élément racine » —
-                 il se pose donc tel qu'il est cité, préfixe compris, et non
-                 raccourci en `notation` (qui est, lui, la racine, posée plus
-                 haut sur `.kf-lt`). */
-              <div key={m.id} className={"kf-item " + (NOTE_FARBE[noteStufe100(n.gesamt, regeln)] || "grau")} data-notation-key={m.id} data-anker="hoch474-notation" data-id={m.id}>
+              /* 15.10.2026, ANC3 — ICI SE LIT `hoch474-notation` (7 cit.) : « la
+                 ligne de note d'une personne (nom, points, motif) ». RIEN N'EST
+                 POSÉ SOUS CE NOM, ET C'EST VOULU : `leser-anker-poser.test.js`
+                 ⑲ (K7, 15.10) interdit tout `data-anker`/`data-testid` littéral
+                 contenant `hoch474` dans `src/` — un `hoch474-*` est l'id d'une
+                 RECETTE d'écran, jamais un nom d'ancre. La ligne garde sa clef
+                 `data-notation-key={m.id}` et son `data-id`, par quoi un
+                 sélecteur l'atteint ; la racine de l'écran porte `notation`,
+                 posée plus haut sur `.kf-lt`. Le nom du lecteur attend que K7
+                 tranche ce qu'il doit lire (question ⑥ de TABLEAU/ANC3.md). */
+              <div key={m.id} className={"kf-item " + (NOTE_FARBE[noteStufe100(n.gesamt, regeln)] || "grau")} data-notation-key={m.id} data-id={m.id}>
                 <div className="kf-item-h"><b className="kf-item-t">{m.name}</b>
                   <span className="grow" />
                   {/* n°201 : la note objective CALCULÉE passe devant celle

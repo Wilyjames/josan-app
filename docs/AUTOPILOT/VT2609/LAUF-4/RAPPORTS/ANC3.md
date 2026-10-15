@@ -764,3 +764,107 @@ n'est pas dans cet endroit : il appartient à l'autre endroit du même fichier (
 « l'état vide "keine Unterweisung" de la liste »), il n'a donc jamais fait partie des 7. Sa
 reproduction n'était pas une coïncidence : c'est le même ensemble. Mes pages ne portent aucun
 « 7 » à rectifier.
+
+## TRAIN 81 : LE REBASE, LA CHAÎNE ENTIÈRE, ET DEUX POSES QUE LE BANC ⑲ DE K7 INTERDIT
+
+### La ligne de base d'abord, dans un worktree du socle nu
+
+« La chaîne est à zéro » est une affirmation sur LE SOCLE, pas sur ma branche. Mesuré sur
+`origin/v2-socle` = `c925412a2` (train 81), worktree détaché, rien écrit nulle part :
+
+```
+--lots v3 --pruefen         EXIT=0   0 faute(s), 0 dérive(s)
+--lots kontrolle --pruefen  EXIT=0   0 faute(s), 3 dérive(s)
+--lots k7 --pruefen         EXIT=1   77 faute(s), 0 dérive(s)   ← LE SOCLE, pas moi
+npx vitest run src/__tests__/lauf4   EXIT=0   102 fichiers, 1259 essais, 1 ignoré
+```
+
+**Le socle est vert sur ses 102 bancs et rend quand même 77 fautes en `--lots k7 --pruefen`**,
+toutes de la forme « décision *ancre à poser* dont le nom a quitté le tas sans être résolu ».
+Aucun banc ne couvre ce verdict-là : c'est une question pour K7, et elle n'est pas de ma pose.
+
+### Ma branche, après la chaîne entière (dont les trois `--resigner`)
+
+Rebase sur `c925412a2` sans un conflit — le fichier de mesure de K3 qu'un `git add -A` avait
+emporté au push 4 a été rendu au socle au rebase précédent. Puis la chaîne du train, dans
+l'ordre, chaque commande au code de sortie nu : `kontrollen`, `liens` (+`--plan`,
+`--tabellen`, `--ancres`), `profil-tage`, `joubar`, `ecran/leseplan`, les trois `--resigner`
+(**24 + 66 + 67 décisions** passées de « ancre à poser » à « resolu »), les trois `--tabelle`,
+`leser-anker-poser` — **tous à 0**.
+
+```
+            socle nu (c925412a2)      ma branche après la chaîne
+v3          0 faute,  0 dérive        0 faute,  0 dérive
+kontrolle   0 faute,  3 dérives       0 faute,  2 dérives   (ma pose en efface une)
+k7          77 fautes                 53 fautes             (ma pose en efface 24)
+```
+
+Les **48 fautes** que la coordination me signalait sont donc absorbées : `--resigner` les
+porte, et je n'ai rien corrigé chez moi pour cela. Les artefacts que la chaîne refabrique ont
+été REVERTÉS : ma branche ne livre que des sources (`git status` propre hors mes 19 fichiers
+et mes 2 pages).
+
+### LE BANC ⑲ DE K7 INTERDIT MES DEUX POSES `hoch474-*` — JE LES RETIRE
+
+`src/__tests__/lauf4/leser-anker-poser.test.js` ⑲ (K7, 15.10) affirme, sur tout l'arbre des
+sources : `expect(texte).not.toMatch(/data-(?:anker|testid)=\{?["`][^"'`]*hoch474/)`. Mes deux
+poses sous leur propre nom le violaient — et elles étaient les SEULES de tout `src/` :
+
+| retiré | où | ce que sa décision demandait |
+|---|---|---|
+| `data-anker="hoch474-notation"` | `StellungnahmeBereich.jsx:848` | « la ligne de note d'une personne (nom, points, motif) et le bloc Stellungnahme » |
+| `data-anker="hoch474-schulungen"` | `VerwaltungBereich.jsx:1496` | « l'état vide « keine Unterweisung » de la liste » |
+
+**Je ne remonte pas le banc, je retire la pose** : un `hoch474-*` est l'id d'une RECETTE
+d'écran, et le banc de K7 est la loi écrite la plus récente. Les deux éléments gardent ce qui
+les atteint déjà — la ligne de note garde `data-notation-key={m.id}` et son `data-id`, l'état
+vide garde sa classe —, et un commentaire à chaque endroit dit ce qui se lit là, pourquoi rien
+n'y est posé, et renvoie à la question ⑥. `leser-anker-poser` ⑲ passe au vert.
+
+**Et la mesure qui a fait sortir un défaut chez K7** : la décision de `hoch474-schulungen`
+nomme `poser.datei = VerwaltungBereich.jsx`, `komponente = « onglet Schulungen »` — vérifié
+dans les tables K7 ET V3 — et `SchulungenTab` est bien une fonction de MON fichier (`:1371`,
+pas un fichier séparé : la piste d'un « troisième fichier mal rangé » n'existe pas). Mais le
+libellé que sa décision cite, « keine Unterweisung », **n'est pas dans mon fichier** :
+`grep -c` rend 0, et il vit à `App.jsx:21665` (`data-uw-stand="keine"`), une autre liste sur un
+autre écran — mon onglet dit « Noch keine Schulungen erfasst. », et `VerwaltungBereich.jsx:927`
+écrit noir sur blanc que les Unterweisungen **ne sont pas chargées dans cet écran**. Le
+`poser.quoi` désigne donc un élément d'un autre écran que la racine qu'il nomme.
+
+### Les quatre rouges qui restent sont UN SEUL cas, et il a un propriétaire
+
+3 fichiers, 4 essais, et les quatre sont des bancs de K7 **dont le témoin est un nom que ma
+pose rend désormais**. Mesuré, avec le remède pour chacun :
+
+| banc | témoin devenu invalide | remède mesuré |
+|---|---|---|
+| `code-anker-register` ⑮ et `woche3` ⑭ | la paire `["teamleiter-ln-anfordern", "verwaltung-kosten-erfassen"]` | Des **9** ancres de `REF_TABELLEN` (`aufgabe.js:102+`), **8 sont maintenant rendues** ; le seul témoin encore valide est **`teamleiter-ln-anfordern`**. Retirer `verwaltung-kosten-erfassen` de la paire est un changement d'une ligne, dans leur banc. |
+| `leser-anker` ⑯ | `verwaltung-radare-dokumente`, choisi parce qu'« entièrement sans écran » | Deux témoins encore non posés : **`material-mitarbeiter-entfernt`** (8 cit., 8 sans écran) — mais il tombera quand ANC1 posera `MaterialVerfolgung` — et **`jg-root`** (1 cit.), le nom d'un ARTEFACT, qu'aucune pose DOM ne pourra jamais prendre. |
+| `leser-anker` ⑰ | `urlaubverw` : ma pose le résout, il quitte le tas, et `r.zeilen.find(...)` rend `undefined` | Mesuré sur les trois tables régénérées : **ZÉRO** nom encore au tas ne satisfait le motif de ⑰ (« sans bouton » dans tous ses `ort`, sur écran réel). Le remède n'est donc pas un autre témoin vivant : **le banc gagnerait à se bâtir sur une rangée FABRIQUÉE**, comme son voisin `leser-anker-poser` ⑳ le fait déjà. |
+
+La leçon commune, et c'est la seule chose à retenir des quatre : **un banc qui prend pour
+témoin un nom du Drehbuch vivant est l'otage de la prochaine pose.** Les quatre ont été
+choisis quand rien ne posait ces noms ; poser est précisément ce que le LAUF 4 demande.
+
+### Le compte du paquet après ce retrait
+
+```
+noms du paquet : 139   posés : 117   non posés : 22
+  dont 93 sous leur propre nom, que l'instrument crédite
+  dont 24 recettes d'écran posées par l'ancre de racine que leur décision exige
+endroits : 36 — 27 entièrement posés, 4 partiels, 5 sans aucune pose
+```
+
+### Un rouge de plus, et il est par construction : `leser-anker-poser` ⑬
+
+Mesuré dans les deux états, pour qu'il ne surprenne personne :
+
+| état de ma branche | bancs du LAUF 4 |
+|---|---|
+| après la chaîne, artefacts régénérés (NON livrés) | **3 fichiers / 4 essais** : `code-anker-register` ⑮, `woche3` ⑭, `leser-anker` ⑯ et ⑰ |
+| telle que je la livre, artefacts reverté | les mêmes **plus `leser-anker-poser` ⑬** — « l'artefact sur disque est au niveau de son générateur » |
+
+⑬ est rouge **parce que** je ne livre pas les artefacts : `ANKER-APP-A-POSER.md` sur disque est
+celui du socle, et le générateur en rend un autre dès que mes sources bougent. C'est la règle du
+train — « un lot qui pose un artefact fabrique un conflit ET un rouge d'artefact en retard ; il
+mesure, puis il REVERTE » — et ⑬ redevient vert à la première chaîne, ce que je viens de vérifier.
