@@ -61,7 +61,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   beweiseLaden, spaltenFuerFunktionen, gruenMitBeweis, SPALTEN_SEITEN, SEITEN, STAENDE, FOLGE_STAENDE, PASS, OFFEN, herkunftVon,
-  FOLGEN, LAUF4_DIR, DATEI_MUSTER,
+  FOLGEN, LAUF4_DIR, DATEI_MUSTER, beweisTraegtSeinGeste,
 } from "../../scripts/v10/lauf4/register-spalten.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
@@ -776,11 +776,6 @@ describe("SEITEN-ABDECKUNG · le registre", () => {
 // ------------------------------------------------------------
 //  ④ WORTLAUT 541 — LE BANC ET L'ÉCRAN DU LAUF 4, FONCTION PAR FONCTION.
 // ------------------------------------------------------------
-/** L'id du geste que porte une ligne de preuve, ou null si la ligne n'en porte pas. */
-function idDerZeile(zeile) {
-  try { return JSON.parse(zeile).id; } catch { return null; }
-}
-
 describe("SEITEN-ABDECKUNG · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", () => {
   it("chaque fonction porte banc et écran dans un état connu, et ses quatre suites des deux côtés", () => {
     const mauvais = [];
@@ -822,15 +817,36 @@ describe("SEITEN-ABDECKUNG · les colonnes banc et écran du LAUF 4 (Wortlaut 54
     for (const z of alte) expect(z.ecran.stand, `${z.anker} vert en septembre, jamais rejoué`).toBe(OFFEN);
   });
 
+  it("PHASE G — une couverture se compte PAR ANCRE, jamais par mot : le canal du mot est clos", () => {
+    // 14.10.2026, K12 — LE REGISTRE A ATTEINT SA VOCATION, ON LA FERME. Le
+    // calcul de `kanal` retombe sur un MOT PARTAGÉ quand aucune ancre de
+    // recette ne nomme la fonction (l. 313 : `nachAnker.length ? … : pool
+    // .filter(mot)`). Cette colonne « a vocation à tomber à zéro », dit le
+    // registre lui-même ; elle y est : durchWort = 0, durchAnker = 765.
+    //
+    // Sans garde, une recette qui PERD son ancre glisserait en silence sur le
+    // canal du mot, et la ligne resterait comptée couverte : le total ne
+    // bougerait pas d'une unité, et le registre dirait « couvert » pour un
+    // indice. Ce qui dérive est donc NOMMÉ, jamais avalé.
+    const parMot = ZEILEN.filter((z) => z.kanal === "wort");
+    expect(parMot.map((z) => z.anker), "ces lignes tiennent leur couleur d'un mot partagé, pas d'une ancre")
+      .toEqual([]);
+    expect(SUMME.durchWort).toBe(0);
+    // Et le compte se recoupe : tout ce qui est touché l'est PAR UNE ANCRE.
+    const beruehrt = ZEILEN.filter((z) => z.kanal !== "");
+    expect(SUMME.durchAnker).toBe(beruehrt.length);
+    expect(SUMME.durchAnker + ZEILEN.filter((z) => z.kanal === "").length).toBe(SUMME.funktionen);
+  });
+
   it("un vert du banc ou de l'écran cite son geste, son fichier et sa ligne, et la ligne porte bien ce geste", () => {
     const faux = [];
     const pruefe = (wo, c, s) => {
       if (!c || c.stand !== PASS) return;
       if (!gruenMitBeweis(c)) { faux.push(`${wo} : vert sans preuve`); return; }
       if (!DATEI_MUSTER[s].test(c.beweis.datei)) faux.push(`${wo} : ${c.beweis.datei} n'est pas un fichier du côté ${s}`);
-      const zeile = readFileSync(join(LAUF4_DIR, c.beweis.datei), "utf8").split("\n")[c.beweis.zeile - 1] || "";
-      const id = idDerZeile(zeile);
-      if (id !== c.beweis.geste) faux.push(`${wo} : ${c.beweis.datei}:${c.beweis.zeile} ne porte pas ${c.beweis.geste}`);
+      // La MÊME vérification ; chaque fichier n'est lu qu'une fois, et non
+      // une fois par cellule (register-spalten.mjs, bloc du 13.10).
+      if (!beweisTraegtSeinGeste(c.beweis)) faux.push(`${wo} : ${c.beweis.datei}:${c.beweis.zeile} ne porte pas ${c.beweis.geste}`);
     };
     for (const z of LAUF4.zeilen) for (const s of SEITEN) {
       pruefe(`${z.anker} · ${s}`, z[s], s);

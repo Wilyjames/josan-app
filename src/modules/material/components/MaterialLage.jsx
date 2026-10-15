@@ -111,7 +111,7 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
       </section>
 
       {/* ---------- 6.2 ---------- */}
-      <section className="sec">
+      <section className="sec" data-anker="material-lage-reutilisation">
         <div className="sec-h"><span className="sec-n">♻</span>
           <span className="sec-t">{tt("VOR DEM NEU-AUSGEBEN")}</span></div>
         <div className="sec-b">
@@ -141,7 +141,7 @@ export default function MaterialLage({ positionen = [], bestand = [] }) {
       </section>
 
       {/* ---------- 6.6 ---------- */}
-      <section className="sec">
+      <section className="sec" data-anker="material-lage-cout-pour-rien">
         <div className="sec-h"><span className="sec-n">📉</span>
           <span className="sec-t">{tt("WAS DAS MATERIAL UMSONST KOSTET")}</span>
           <span className="sec-act fns">{tt(analyse.text)}</span>

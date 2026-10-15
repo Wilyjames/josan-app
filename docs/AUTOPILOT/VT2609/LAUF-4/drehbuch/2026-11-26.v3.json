@@ -12349,7 +12349,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "buero-kalender",
+     "schirm": "lohnauto › buero-kalender",
      "anker": "U-BK-01"
     },
     {
@@ -12881,7 +12881,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "buero-kalender",
+     "schirm": "lohnauto › buero-kalender",
      "anker": "U-BK-05"
     },
     {

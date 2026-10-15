@@ -765,34 +765,12 @@
    }
   },
   "master-mois-reouvrir": {
-   "proposition": "ancre-a-poser",
-   "motif": "Meme geste que lohn-abschluss-oeffnen, lu depuis `lohnmonat` et `monat` : la reouverture n'a pas d'ancre alors que ses deux freres en ont une (MonatsAbschluss.jsx:313 et :315). Verifie en plus : `MonatView` (App.jsx:12395-12547) ne porte AUCUNE ancre. Les etats lus (« 2026-11 geschlossen », « Oktober nie geschlossen ») sont la ligne d'etat du mois. Une seule pose sert les deux noms.",
-   "poser": {
-    "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "komponente": "MonatsAbschluss",
-    "von": 220,
-    "quoi": "le bouton de reouverture ET la ligne d'etat du mois (offen / geschlossen) qui l'accompagne"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "kontrolle",
-    "citations": 7,
-    "ecrans": [
-     "lohnmonat"
-    ],
-    "verifie": "TRANSPORTÉE AVEC SA DÉRIVE : la preuve se rejoue, mais la pose ne tient pas sur l'écran que ce lot cite. À trancher au Drehbuch, pas ici."
-   },
-   "derive": "le fichier de pose « src/modules/abschluss/components/MonatsAbschluss.jsx » n'est pas dans l'arbre de rendu de lohnmonat — ou la pose nomme le mauvais fichier, ou le lecteur nomme un écran qui ne rend pas ce qu'il lit",
-   "deriveSchirme": [
-    "sicht:lohnauto — profondeur 1, portée 13 fichiers (lu « lohnauto »)",
-    "sicht:loehne — profondeur 1, portée 14 fichiers (lu « loehne »)",
-    "sicht:cockpit — profondeur 1, portée 41 fichiers (lu « cockpit »)",
-    "sicht:monat — profondeur 1, portée 49 fichiers (lu « monat »)",
-    "ma-tab:heute — profondeur 1, portée 179 fichiers (lu « ma:heute › mobbar »)",
-    "p5:menue — profondeur 1, portée 179 fichiers (lu « menue »)",
-    "… et 5 écran(s) de plus grande portée, laissés"
-   ]
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/abschluss/components/MonatsAbschluss.jsx:420), passée de « ancre à poser » à « resolu ».] Meme geste que lohn-abschluss-oeffnen, lu depuis `lohnmonat` et `monat` : la reouverture n'a pas d'ancre alors que ses deux freres en ont une (MonatsAbschluss.jsx:313 et :315). Verifie en plus : `MonatView` (App.jsx:12395-12547) ne porte AUCUNE ancre. Les etats lus (« 2026-11 geschlossen », « Oktober nie geschlossen ») sont la ligne d'etat du mois. Une seule pose sert les deux noms.",
+   "anker": [
+    "master-mois-reouvrir"
+   ],
+   "vocabulaire": "fiche"
   },
   "material-nicht-angekommen": {
    "proposition": "resolu",
@@ -1749,36 +1727,27 @@
    "vocabulaire": "fiche"
   },
   "unterkunft-zuordnung-beenden": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ⏹ beenden » d'une Zuordnung — src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:226, sans aucun attribut d'ancre. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
-   "poser": {
-    "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx",
-    "komponente": "UnterkunftZuordnungen",
-    "von": 226,
-    "quoi": "le bouton « ⏹ beenden » d'une Zuordnung"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:226), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ⏹ beenden » d'une Zuordnung — src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:226, sans aucun attribut d'ancre. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "anker": [
+    "unterkunft-zuordnung-beenden"
+   ],
    "vocabulaire": "fiche"
   },
   "unterkunft-zuordnung-anlegen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Anlegen » du formulaire de Zuordnung, et ses champs « von / bis (leer = offen) » (l.283) et « tatsächlich untergebracht » (l.291) — src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:294, sans aucun attribut d'ancre. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
-   "poser": {
-    "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx",
-    "komponente": "UnterkunftZuordnungen",
-    "von": 294,
-    "quoi": "le bouton « Anlegen » du formulaire de Zuordnung, et ses champs « von / bis (leer = offen) » (l.283) et « tatsächlich untergebracht » (l.291)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:297), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Anlegen » du formulaire de Zuordnung, et ses champs « von / bis (leer = offen) » (l.283) et « tatsächlich untergebracht » (l.291) — src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:294, sans aucun attribut d'ancre. CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "anker": [
+    "unterkunft-zuordnung-anlegen"
+   ],
    "vocabulaire": "fiche"
   },
   "unterkunft-zuordnung-wieder-oeffnen": {
-   "proposition": "ancre-a-poser",
-   "motif": "UNE ANCRE EXISTE ET NE PORTE PAS LE NOM DU LECTEUR, ce qui n'est pas la meme chose qu'une ancre manquante — et le joueur ne trouvera NI L'UNE NI L'AUTRE. Le bouton « ↺ wieder öffnen » (src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:260) rend `data-testid={\"zuordnung-wieder-\" + z.id}` : une ancre CLEE PAR LA LIGNE, construite a l'execution, et dont le nom n'a rien a voir avec `unterkunft-zuordnung-wieder-oeffnen`. Un joueur qui cherche le nom du lecteur ne trouve rien ; un joueur qui cherche `zuordnung-wieder-` trouve autant d'elements qu'il y a de lignes. C'est le seul `data-testid` des deux fichiers (zero `data-anker` sur les deux). PROPOSITION : poser un `data-anker` STABLE a cote du `data-testid` clee, sur le meme bouton — l'un nomme le geste, l'autre nomme la ligne, et la maison fait deja ce couple ailleurs (`data-anker=\"bestaetigung.entschieden\" data-id={r.id}`, UnbestaetigtBoard.jsx:662). CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
-   "poser": {
-    "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx",
-    "komponente": "UnterkunftZuordnungen",
-    "von": 260,
-    "quoi": "le bouton « ↺ wieder öffnen » d'une Zuordnung beendete : un `data-anker` stable a cote du `data-testid={\"zuordnung-wieder-\" + z.id}` deja present"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:260), passée de « ancre à poser » à « resolu ».] UNE ANCRE EXISTE ET NE PORTE PAS LE NOM DU LECTEUR, ce qui n'est pas la meme chose qu'une ancre manquante — et le joueur ne trouvera NI L'UNE NI L'AUTRE. Le bouton « ↺ wieder öffnen » (src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:260) rend `data-testid={\"zuordnung-wieder-\" + z.id}` : une ancre CLEE PAR LA LIGNE, construite a l'execution, et dont le nom n'a rien a voir avec `unterkunft-zuordnung-wieder-oeffnen`. Un joueur qui cherche le nom du lecteur ne trouve rien ; un joueur qui cherche `zuordnung-wieder-` trouve autant d'elements qu'il y a de lignes. C'est le seul `data-testid` des deux fichiers (zero `data-anker` sur les deux). PROPOSITION : poser un `data-anker` STABLE a cote du `data-testid` clee, sur le meme bouton — l'un nomme le geste, l'autre nomme la ligne, et la maison fait deja ce couple ailleurs (`data-anker=\"bestaetigung.entschieden\" data-id={r.id}`, UnbestaetigtBoard.jsx:662). CONSTAT DU MODULE, mesure faite en relevant tous les `<button>/<input>` de ses huit composants avec leur etiquette : `UnterkunftHaeuser.jsx` ancre SIX de ses commandes (`unterkunft.haeuser.karte.*`, `.neu.anlegen`, les trois `.speichern`) et laisse les autres nues ; `UnterkunftVertraege.jsx` et `UnterkunftZuordnungen.jsx` ne portent AUCUN `data-anker` — zero sur les deux fichiers — alors que l'ecran `unterkunft` compte 134 citations de lecteur.",
+   "anker": [
+    "unterkunft-zuordnung-wieder-oeffnen"
+   ],
    "vocabulaire": "fiche"
   },
   "kraftstoff-annehmen": {
@@ -2063,14 +2032,11 @@
    "vocabulaire": "fiche"
   },
   "lohn-abzuege-kraftstoff-storno": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Entscheidung zurücknehmen » d'une retenue carburant confirmee et son panneau « Grund ist Pflicht / Zurücknehmen » (l.171-173). Le storno du VORSCHUSS, lui, est ancre (`lohn-abzuege.storno-*`, l.567-577) : deux stornos cote a cote, un seul nomme — src/modules/lohn/components/LohnabzuegeTab.jsx:164. CONSTAT DU MODULE LOHN, mesure faite en relevant tous les `<button>/<input>` de ses huit composants : `BueroTab.jsx` ancre 9 de ses 36 commandes, `LohnabzuegeTab.jsx` 5 sur 18, et `KlaerungTab.jsx` ZERO sur 23 — pas un seul `data-anker` dans tout le fichier, alors que la Klaerung porte 21 citations de lecteur.",
-   "poser": {
-    "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
-    "komponente": "LohnabzuegeTab",
-    "von": 164,
-    "quoi": "le bouton « Entscheidung zurücknehmen » d'une retenue carburant confirmee et son panneau « Grund ist Pflicht / Zurücknehmen » (l.171-173). Le storno du VORSCHUSS, lui, est ancre (`lohn-abzuege.storno-*`, l.567-577) : deux stornos cote a cote, un seul nomme"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/lohn/components/LohnabzuegeTab.jsx:165), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Entscheidung zurücknehmen » d'une retenue carburant confirmee et son panneau « Grund ist Pflicht / Zurücknehmen » (l.171-173). Le storno du VORSCHUSS, lui, est ancre (`lohn-abzuege.storno-*`, l.567-577) : deux stornos cote a cote, un seul nomme — src/modules/lohn/components/LohnabzuegeTab.jsx:164. CONSTAT DU MODULE LOHN, mesure faite en relevant tous les `<button>/<input>` de ses huit composants : `BueroTab.jsx` ancre 9 de ses 36 commandes, `LohnabzuegeTab.jsx` 5 sur 18, et `KlaerungTab.jsx` ZERO sur 23 — pas un seul `data-anker` dans tout le fichier, alors que la Klaerung porte 21 citations de lecteur.",
+   "anker": [
+    "lohn-abzuege-kraftstoff-storno"
+   ],
    "vocabulaire": "fiche"
   },
   "lohn-konfig-auto": {
@@ -3089,14 +3055,11 @@
    "vocabulaire": "fiche"
   },
   "pm-aushang-veroeffentlichen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Veröffentlichen » d'un Aushang du Schwarzes Brett — src/modules/anschlaege/components/SchwarzesBrett.jsx:266.",
-   "poser": {
-    "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
-    "komponente": "SchwarzesBrett",
-    "von": 266,
-    "quoi": "le bouton « Veröffentlichen » d'un Aushang du Schwarzes Brett"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/anschlaege/components/SchwarzesBrett.jsx:266), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Veröffentlichen » d'un Aushang du Schwarzes Brett — src/modules/anschlaege/components/SchwarzesBrett.jsx:266.",
+   "anker": [
+    "pm-aushang-veroeffentlichen"
+   ],
    "vocabulaire": "fiche"
   },
   "verwaltung-medizinisch-oeffnen": {
@@ -3261,10 +3224,13 @@
    "vocabulaire": "fiche"
   },
   "objekt": {
-   "proposition": "ohne-schirm",
-   "motif": "SANS ECRAN PAR DESSEIN — decision de la coordination du 14.10.2026 : « un geste que le Drehbuch declare lui-meme sans ecran se joue AU BANC SEUL ; il ne porte aucun `lesen[].anker`, le joueur d'ecran n'a rien a lire la ou il n'y a pas d'ecran ». Ce n'est donc NI une ancre a poser NI une ancre resolue : c'est une lecture qui n'aurait pas du etre ecrite, et son retrait est une ecriture du GENERATEUR du Drehbuch, confiee a K4. Ma table la compte a part, et la PROUVE comme les deux autres propositions : pour chaque ecran du lecteur, ou il ne resout aucune racine, ou son libelle dit lui-meme qu'il n'y en a pas. ICI, ET C'EST UNE NUANCE QUI COMPTE POUR LE RETRAIT : `objekt` est le deuxieme nom le plus cite du lot (265 citations) et IL N'EST PAS UNIFORMEMENT SANS ECRAN. Mesure de l'instrument : 228 citations sans ecran — ou l'ecran ne resout aucune racine, ou son libelle dit lui-meme qu'aucun ecran n'appelle la porte (« porte sans bouton », « la porte n'a pas d'appelant dans l'app », « montage de l'ecran … sans bouton ») — ET 37 SUR UN ECRAN REEL QUI NE DIT RIEN DE TEL : Unterkunft (14), Wochenplan (8), Leistungsnachweise (8), Antraege (7). LE RETRAIT DOIT DONC SE FAIRE PAR CITATION ET NON PAR NOM : retirer les 265 d'un bloc emporterait 37 lectures legitimes, sur des ecrans qui existent et que le joueur sait ouvrir.",
-   "sansEcran": 228,
-   "surEcranReel": 37,
+   "proposition": "ancre-a-poser",
+   "motif": "LA DECISION DU 14.10 AU MATIN ETAIT « SANS ECRAN » ; LA MESURE DU SOIR LA RETOURNE, ET C'EST MON INSTRUMENT QUI AVAIT TORT, PAS LE LOT. `objekt` est un NOM DU CODE : le generateur du lot kontrolle ecrit `anker: \"objekt\"` pour toute lecture qui dit « l'objet que la porte a ecrit ». 265 citations, des dizaines de portes differentes. La premiere mesure donnait 228 sans ecran / 37 sur ecran reel, en ne lisant QUE `lesen[].schirm`. Or le Drehbuch ecrit le meme refus dans DEUX champs : derriere une glose du `schirm` (« Datencenter (porte de retour sans bouton) ») ET dans le `ort` de la citation (« Unterkunft › Vertraege & Zahlungen (aucun bouton n'appelle cette porte) »). En lisant les deux, PAR CITATION : 235 sans ecran / 30 sur un ecran reel. SEPT citations de plus sont a retirer, et K4 ne pouvait pas les voir : ma mesure les lui disait « sur ecran reel ». CE QUI RESTE N'EST PAS « SANS ECRAN », ET C'EST POURQUOI LA PROPOSITION CHANGE : les 30 citations restantes nomment un VRAI CHEMIN, bouton compris — Wochenplan › Kasten › « Baustelle entiere supprimer » (8), Leistungsnachweise › « Uploader lui-meme un LN » (8), Unterkunft › Vertraege & Zahlungen › « Zahlungsplan erzeugen » (7), Antraege › Papierkorb (7, ou le lot ecrit lui-meme « la corbeille SE LIT dans Antraege › Papierkorb »). L'ecran existe, le geste se joue, et ce que `objekt` nomme — l'objet ecrit par la porte — n'a aucune surface. C'est la definition d'une ancre a poser. UNE RESERVE QUE JE NE CACHE PAS : CE NOM COUVRE QUATRE POSES, PAS UNE. La table ne porte qu'un `poser` par nom ; celui-ci nomme la plus dense (la cascade de la Baustelle supprimee, lisible au Baustellen-Postfach). Les trois autres sont `src/modules/ln/components/LnManagementView.jsx` (la reclamation refermee au depot), `src/modules/unterkunft/components/UnterkunftVertraege.jsx` (les echeances du plan engendre) et `src/modules/antraege/components/SonstigeAntraegeBereich.jsx` (le Papierkorb). LA VRAIE REPARATION EST CHEZ LE GENERATEUR : `objekt` est un bouche-trou, et chaque citation devrait porter le nom de ce qu'elle lit vraiment. Tant qu'il ne le fait pas, un nom unique pointe quatre endroits, et aucune table ne sait dire cela proprement.",
+   "poser": {
+    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+    "komponente": "BaustellenPostfach",
+    "quoi": "la piece archivee d'une Baustelle supprimee (son entree dans state:dateien_archiv, avec entfallenGrund), et les trois poses soeurs nommees au motif : la reclamation refermee (LnManagementView), les echeances du plan engendre (UnterkunftVertraege), l'Antrag en corbeille (SonstigeAntraegeBereich)"
+   },
    "vocabulaire": "nom-du-code"
   },
   "material-mitarbeiter-entfernt": {
@@ -3272,14 +3238,28 @@
    "motif": "SANS ECRAN PAR DESSEIN — decision de la coordination du 14.10.2026 : « un geste que le Drehbuch declare lui-meme sans ecran se joue AU BANC SEUL ; il ne porte aucun `lesen[].anker`, le joueur d'ecran n'a rien a lire la ou il n'y a pas d'ecran ». Ce n'est donc NI une ancre a poser NI une ancre resolue : c'est une lecture qui n'aurait pas du etre ecrite, et son retrait est une ecriture du GENERATEUR du Drehbuch, confiee a K4. Ma table la compte a part, et la PROUVE comme les deux autres propositions : pour chaque ecran du lecteur, ou il ne resout aucune racine, ou son libelle dit lui-meme qu'il n'y en a pas. ICI LA MESURE EST NETTE : les 8 citations tombent toutes sur un ecran qui ne resout aucune racine — « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material », qui est une PHRASE et non un ecran. La fiche le dit elle aussi : « un Mitarbeiter est retire du Datencenter alors qu'il porte du materiel » — une cascade de porte, pas un geste d'ecran.",
    "sansEcran": 8,
    "surEcranReel": 0,
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "retire": {
+    "par": "K4",
+    "tete": "7ae787d454c9565040c03c83691c2d49c3616af4",
+    "quand": "2026-10-14",
+    "citations": 8,
+    "quoi": "les citations « sans ecran » de ce nom sont retirees du Drehbuch par le lot K4 ; la preuve de la proposition ne pourra plus se rejouer une fois le retrait fusionne, et cette marque est ce qui la remplace."
+   }
   },
   "master-personalakte-trennen": {
    "proposition": "ohne-schirm",
    "motif": "SANS ECRAN PAR DESSEIN — decision de la coordination du 14.10.2026 : « un geste que le Drehbuch declare lui-meme sans ecran se joue AU BANC SEUL ; il ne porte aucun `lesen[].anker`, le joueur d'ecran n'a rien a lire la ou il n'y a pas d'ecran ». Ce n'est donc NI une ancre a poser NI une ancre resolue : c'est une lecture qui n'aurait pas du etre ecrite, et son retrait est une ecriture du GENERATEUR du Drehbuch, confiee a K4. Ma table la compte a part, et la PROUVE comme les deux autres propositions : pour chaque ecran du lecteur, ou il ne resout aucune racine, ou son libelle dit lui-meme qu'il n'y en a pas. ICI AUSSI LA MESURE EST NETTE : les 7 citations tombent toutes sur « Verwaltung (montage de l'ecran, migration sans bouton) », qui ne resout aucune racine. Et la fiche l'ecrit sans detour : « Personalakte trennen (migration automatique, PAS un bouton) ».",
    "sansEcran": 7,
    "surEcranReel": 0,
-   "vocabulaire": "fiche"
+   "vocabulaire": "fiche",
+   "retire": {
+    "par": "K4",
+    "tete": "7ae787d454c9565040c03c83691c2d49c3616af4",
+    "quand": "2026-10-14",
+    "citations": 7,
+    "quoi": "les citations « sans ecran » de ce nom sont retirees du Drehbuch par le lot K4 ; la preuve de la proposition ne pourra plus se rejouer une fois le retrait fusionne, et cette marque est ce qui la remplace."
+   }
   }
  },
  "ce_qui_reste": {
@@ -3288,6 +3268,7 @@
   "transport": "62 decision(s) reprises d'un autre lot et REJOUEES sur celui-ci ; 2 avec une derive ecrite.",
   "lues_a_la_main": "199 noms, lus ecran par ecran : tous les boutons et champs releves avec leur etiquette visible ET l'ancre qu'ils portent, puis confrontes a la fiche du lecteur.",
   "sans_ecran": "3 noms / 280 citations, « sans ecran par dessein » (decision de la coordination). ATTENTION POUR LE RETRAIT : `objekt` n'est pas uniformement sans ecran — 228 de ses 265 citations le sont, 37 tombent sur un ecran REEL (Unterkunft 14, Wochenplan 8, Leistungsnachweise 8, Antraege 7). LE RETRAIT DOIT SE FAIRE PAR CITATION, PAS PAR NOM.",
-  "a_lire": "0 noms / 0 citation — le lot est a 100 % de decide."
+  "a_lire": "0 noms / 0 citation — le lot est a 100 % de decide.",
+  "retrait_k4": "K4 a retire 243 citations « sans ecran » PAR CITATION (tete 7ae787d45) : objekt 228, material-mitarbeiter-entfernt 8, master-personalakte-trennen 7. La relecture du 14.10 au soir, qui lit aussi le `ort` de chaque citation, en trouve SEPT de plus chez objekt (Unterkunft › Vertraege & Zahlungen, « aucun bouton n'appelle cette porte ») : 235 sans ecran et non 228. Les 30 qui restent a objekt nomment un vrai chemin et passent a « ancre a poser »."
  }
 }
