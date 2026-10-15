@@ -77,3 +77,75 @@ classement par expression régulière serait exactement le genre de vert fabriqu
 que ce lot refuse depuis le début. Les familles sont des **familles de motif**,
 pas des verdicts ; chacune demande une relecture de son échantillon avant d'être
 signée. Ce document dit où regarder, pas ce qu'il faut conclure.
+
+---
+
+# ⚠ RECTIFICATION — « 2 316 JUSTES, AUCUNE CORRECTION DUE » EST FAUX
+
+**Cette section prévaut sur tout ce qui précède.** Écrite une heure après, après
+avoir fait ce que la coordination demandait : tirer un échantillon et lire les
+motifs un par un au lieu de m'arrêter au classement.
+
+## Ce que l'échantillon a montré
+
+Trente lignes de la famille A, tirage systématique (un pas de 65 dans la
+population de 1 949). **Les trente portaient `geste : ok → refus`.** Pas une
+exception. Le geste lui-même avait été refusé alors que son oracle attendait
+« ok ».
+
+Mesuré ensuite sur toute la famille, et non sur l'échantillon :
+
+```
+cellules A (refus de l'APP)                               1 949
+   dont le GESTE qui les porte est lui-même FAIL          1 889   (97 %)
+   dont le GESTE qui les porte est PASS                      60   ( 3 %)
+```
+
+## Pourquoi ma conclusion était fausse
+
+Le raisonnement de la cellule est juste : **un acte refusé n'a pas d'écriture à
+doubler.** Je l'ai vérifié et je le maintiens. Mais j'en ai tiré « aucune
+correction due », et c'est un saut que rien ne portait.
+
+**La cellule est justement NON JOUABLE ; le geste qui la porte, lui, est en
+échec.** Corriger ce geste fait disparaître la cellule. Donc ces 1 889 ne sont
+pas un reliquat à signer : ce sont **1 889 cellules qui tomberont toutes seules
+quand les FAIL qui les portent seront corrigés**, et les classer « justes »
+reviendrait à signer une exclusion pour un travail qui reste entièrement à
+faire.
+
+C'est exactement la forme que la coordination m'avait décrite ce matin : *une
+file juste sur ce qu'elle a mesuré peut être fausse sur ce qu'elle en conclut.*
+Mon classement était juste. Ma conclusion ne l'était pas.
+
+## Le chiffre corrigé
+
+```
+JUSTES, exclusion signable                  60 + 273 (B) + 80 (F)  =   413   13 %
+EN AVAL D'UN FAIL — tombent avec lui                               = 1 889   60 %
+MANQUE DU DREHBUCH (D + E)                                         =   521   16 %
+LIMITE DU MONDE MEM (C)                                            =   266    8 %
+À CLASSER (Z)                                                      =    60    2 %
+```
+
+**413 et non 2 316.** Je n'ai pas 73 % de justes, j'en ai 13 %.
+
+## Et pourquoi ces 1 889 gestes sont refusés
+
+Lu sur le motif de la porte, pour toute la famille :
+
+```
+ 929   ② L'OBJET N'EXISTE PAS dans le monde  (« Bericht nicht gefunden », …)
+ 431   ⑤ autre
+ 316   ① UN CHAMP OBLIGATOIRE MANQUE à la porte  (« Titel ist Pflicht », « Kategorie fehlt », …)
+ 165   ③ le mois est clos
+  48   ④ un droit refuse
+```
+
+Les **316 de la famille ①** sont ceux que je regarde en premier, et je le dis
+sans l'avoir encore prouvé : « Titel ist Pflicht » sur un geste qui porte un
+titre est la signature de **la même faute d'argument que j'ai fermée quatre fois
+aujourd'hui** — une porte qui reçoit l'enveloppe, ou le mauvais champ, là où
+elle attend sa valeur. Si c'est bien ça, ce ne sont pas 316 défauts d'app : c'en
+est un, chez moi. **C'est une hypothèse et je vais la mesurer** ; elle est écrite
+ici comme une hypothèse.
