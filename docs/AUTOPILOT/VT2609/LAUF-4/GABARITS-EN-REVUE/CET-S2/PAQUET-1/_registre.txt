@@ -411,12 +411,6 @@
     "note": "Zeiterfassung.jsx:857-861 (daté 15.10) : button[data-anker=\"ze-nach-plan\"] est par KASTEN (groupe de personnes d'une même Baustelle/jour), pas par personne. Le conteneur <div key={k.id} className=\"ze-kasten\" data-anker=\"ze-kasten\"> (:848) porte une ancre FIXE sans aucune valeur interpolée — prise de groupe si plusieurs kaesten sont visibles dans la fenêtre (cas normal : plusieurs Baustellen/jours à la fois). Le tag/baustelle sont du texte réel affiché (berlinDatum(k.tag), g.baustelle) mais berlinDatum formate la date, que le DSL ne sait pas reproduire — même famille de blocage que les trois ci-dessus.",
     "recette": "klick div[data-anker=\"ze-gruppe\"]:has-text(\"${eingabe.baustelle}\") div[data-anker=\"ze-kasten\"]:has-text(\"${eingabe.tagAffiche}\") [data-anker=\"ze-nach-plan\"] nav ; bestaetige — dès que K4 ajoute eingabe.tagAffiche (déjà formaté JJ.MM) OU que l'app pose data-kasten-id={k.id}"
   },
-  "zeitbefundRepository.abrechnungZurueck": {
-    "etat": "non",
-    "cause": "vi",
-    "note": "Zeiterfassung.jsx:1505-1509 (bouton data-anker=\"ze-abr-zurueck\", AbrechnungZelle, même scoping tr:has([data-zelle=...]) que korrekturAlsGelesen serait possible). NON ÉCRIT faute de preuve : dossier.mjs rend un dossier VIDE pour cette porte (schirmHints:[], eingabeKeysFrequence:{}) — aucune mesure de gate-sweep ne l'exerce actuellement, donc aucune eingabe réelle à vérifier contre (règle 2 : je ne devine pas une forme d'eingabe sans preuve).",
-    "recette": "à reprendre dès qu'un passage de scénario exerce cette porte (dossier.mjs rendrait alors une forme d'eingabe à vérifier)"
-  },
   "lnPostfachRepository.kwOeffnen": {
     "etat": "non",
     "cause": "ii",
@@ -446,5 +440,9 @@
     "cause": "iii",
     "note": "MaSonstigeAntraege.jsx:390-393 (boutons ✓ « Ich tausche mit dir » / ✕ « Geht bei mir nicht », onClick=kollegeAntwort(a,\"ja\"/\"nein\"), AUCUN data-anker, englobant .kf-lt-akt sans data-*-key non plus). Grep complet pour \"mitarbeiter-tausch-antwort\" : trouvé UNIQUEMENT dans src/diagnose/abbildung-seiten.json (table spec FONCTION→PAGE PDF, pas un relevé DOM — même défaut de source que checkinBuchen/sakraAnschreiben/boxManuellZuordnen/zeitraumAlleZuordnen, 5 cas identiques ce tour). eingabe réelle (id, mitarbeiterId, antwort, grund — dossier.mjs) correcte et suffisante ; seule l'ancre manque. Pour antwort=nein, le code attend aussi une frage-box (grund obligatoire, frage.js:294-306) — à vérifier une fois l'ancre posée.",
     "recette": "à reprendre dès qu'un data-anker (et un data-*-key sur la carte) est posé sur les deux boutons."
+  },
+  "zeitbefundRepository.abrechnungZuruecknehmen": {
+    "etat": "oui",
+    "note": "Posé (tor-zeitbefundRepository-abrechnungZuruecknehmen.json), mesuré +1/0 régression. L'ancienne entrée 'abrechnungZurueck' (nom tronqué, dossier.mjs rendait alors un dossier vide) est remplacée : dossier.mjs rend maintenant une eingabe réelle, et l'anchor ze-abr-zurueck est confirmée (Zeiterfassung.jsx:1505-1509)."
   }
 }

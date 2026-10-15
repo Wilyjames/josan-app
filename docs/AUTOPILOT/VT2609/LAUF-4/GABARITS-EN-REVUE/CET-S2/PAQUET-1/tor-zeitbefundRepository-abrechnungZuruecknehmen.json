@@ -1,0 +1,12 @@
+{
+  "familie": "tor-zeitbefundRepository-abrechnungZuruecknehmen",
+  "schirm": "lohnmonat",
+  "braucht": ["id", "grund"],
+  "toren": ["zeitbefundRepository.abrechnungZuruecknehmen"],
+  "schritte": [
+    { "klick": "tr:has([data-zelle=\"${eingabe.id}::durchfuehrung\"]) [data-anker=\"ze-abr-zurueck\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Zeiterfassung.jsx:996-1188 (<tr data-anker=\"ze-zeile\">) contient à la fois la cellule durchfuehrung (data-zelle={zellId(z.id,\"durchfuehrung\")}, ligne 1122) ET AbrechnungZelle (ligne 1066, bouton ze-abr-zurueck ligne 1505-1509) — AUCUN data-zelle propre à l'Abrechnung, donc même idiome d'ancrage-par-ligne que korrekturAlsGelesen (déjà posé), en réutilisant la cellule durchfuehrung de LA MÊME ligne comme point d'ancrage, pas pour sa colonne. abrechnungZurueck() (lignes 407-418) ouvre frage({eingabe:{label:Grund,pflicht:true,mehrzeilig:true}}) — boîte simple (pas de retype-word) → .frage-box .frage-voll. abrechnungId vient de z.doppel.abrechnung.id en closure (placeholder prose dans dossier.mjs : \"<id du décompte posé par abrechnungSetzen>\") — pas un id à interpoler, même convention RueckwegKnopf que tor-anschlaegeRepository-loeschen. eingabe.id déjà au format zeitbefundId exact (dossier.mjs : \"t:2026-11-26|p:jonas-weber\")."
+}
