@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-15T04:09:50.210Z",
+ "erzeugtAm": "2026-10-15T04:19:19.568Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7278
+   "gestes": 7283
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,16 +27,16 @@
   "liens": 1669,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7278,
-  "gestesPorteurs": 5377,
-  "liensOuverts": 1667,
+  "gestes": 7283,
+  "gestesPorteurs": 5382,
+  "liensOuverts": 1669,
   "liensFermes": 0,
-  "liensSansGeste": 2,
-  "portesSansGeste": 1,
+  "liensSansGeste": 0,
+  "portesSansGeste": 0,
   "portesEcriture": 513,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13336,
+  "lectures": 13344,
   "ancresIntrouvables": 744
  },
  "parJour": {
@@ -50240,6 +50240,15 @@
      ]
     },
     {
+     "id": "2026-12-05|lohn|ohne-m2|chatRepository.abteilungPosteingang#kontrolle",
+     "tor": "chatRepository.abteilungPosteingang",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:chatRepository.abteilungPosteingang>kv:state:chatindex",
+      "lien:chatRepository.abteilungPosteingang>kv:state:eventlog"
+     ]
+    },
+    {
      "id": "2026-12-05|lohn|ohne-m2|chatRepository.archivieren#kontrolle",
      "tor": "chatRepository.archivieren",
      "akteur": "lohn",
@@ -50267,6 +50276,15 @@
      ]
     },
     {
+     "id": "2026-12-05|lohn|passage|chatRepository.abteilungPosteingang#kontrolle",
+     "tor": "chatRepository.abteilungPosteingang",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:chatRepository.abteilungPosteingang>kv:state:chatindex",
+      "lien:chatRepository.abteilungPosteingang>kv:state:eventlog"
+     ]
+    },
+    {
      "id": "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle",
      "tor": "chatRepository.archivieren",
      "akteur": "lohn",
@@ -50282,6 +50300,15 @@
      "deckt": [
       "lien:chatRepository.reaktivieren>kv:chat:konv:*",
       "lien:chatRepository.reaktivieren>kv:state:eventlog"
+     ]
+    },
+    {
+     "id": "2026-12-05|lohn|recht-entzogen|chatRepository.abteilungPosteingang#kontrolle",
+     "tor": "chatRepository.abteilungPosteingang",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:chatRepository.abteilungPosteingang>kv:state:chatindex",
+      "lien:chatRepository.abteilungPosteingang>kv:state:eventlog"
      ]
     },
     {
@@ -50361,6 +50388,15 @@
      ]
     },
     {
+     "id": "2026-12-05|lohn|veraltet|chatRepository.abteilungPosteingang#kontrolle",
+     "tor": "chatRepository.abteilungPosteingang",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:chatRepository.abteilungPosteingang>kv:state:chatindex",
+      "lien:chatRepository.abteilungPosteingang>kv:state:eventlog"
+     ]
+    },
+    {
      "id": "2026-12-05|mitarbeiter|falscher-akteur|chatRepository.archivieren#kontrolle",
      "tor": "chatRepository.archivieren",
      "akteur": "mitarbeiter",
@@ -50431,6 +50467,15 @@
       "lien:nichtkonformitaetenRepository.korrekturMelden>kv:state:nichtkonformitaeten",
       "lien:nichtkonformitaetenRepository.korrekturMelden>kv:state:notifv2",
       "lien:nichtkonformitaetenRepository.korrekturMelden>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-05|statistiker|falscher-akteur|chatRepository.abteilungPosteingang#kontrolle",
+     "tor": "chatRepository.abteilungPosteingang",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:chatRepository.abteilungPosteingang>kv:state:chatindex",
+      "lien:chatRepository.abteilungPosteingang>kv:state:eventlog"
      ]
     },
     {
@@ -51623,6 +51668,8 @@
     "bueroRepository.bearbeiten>kv:state:eventlog",
     "bueroRepository.bearbeiten>kv:state:notifv2",
     "bueroRepository.bearbeiten>tabelle:notifications",
+    "chatRepository.abteilungPosteingang>kv:state:chatindex",
+    "chatRepository.abteilungPosteingang>kv:state:eventlog",
     "chatRepository.alsGelesen>kv:chat:konv:*",
     "chatRepository.alsGelesen>kv:state:notifv2",
     "chatRepository.alsGelesen>tabelle:notifications",
@@ -65759,53 +65806,7 @@
    ]
   }
  },
- "sansGeste": [
-  {
-   "porte": "chatRepository.abteilungPosteingang",
-   "modul": "chat",
-   "datei": "src/modules/chat/repository.js",
-   "zeile": 957,
-   "profile": [
-    "master",
-    "gf",
-    "teamleiter",
-    "einsatzleiter",
-    "lohn",
-    "verwaltung",
-    "material",
-    "fuhrpark",
-    "kraftstoff",
-    "unterkunft",
-    "fahrgemeinschaft",
-    "statistiker",
-    "lnb",
-    "projektmanager",
-    "qm"
-   ],
-   "ecrans": [
-    {
-     "datei": "src/modules/chat/components/DispoPosteingang.jsx",
-     "zeile": 43,
-     "ecran": "DispoPosteingang",
-     "ansichten": [
-      "msgs"
-     ],
-     "ancres": [
-      "postfach.fil-archivieren.",
-      "postfach.fil-reaktivieren.",
-      "postfach.fil.",
-      "postfach.zeige-archiv",
-      "postfach.zeige-offen"
-     ],
-     "durch": "src/modules/chat/hooks.js#useAbteilungPosteingang"
-    }
-   ],
-   "liens": [
-    "chatRepository.abteilungPosteingang>kv:state:chatindex",
-    "chatRepository.abteilungPosteingang>kv:state:eventlog"
-   ]
-  }
- ],
+ "sansGeste": [],
  "portesCiteesInconnues": {
   "admin-accounts.invite": {
    "gestes": [
