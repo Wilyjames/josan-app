@@ -13,7 +13,7 @@
 //  Mode DÉMO : backend 'kv' EN MÉMOIRE (sGet/sSet → MEM), seedé par
 //  seedeDemoChat(data) — même convention que le Sakra-Kanal (ln/kanalRepository).
 // ============================================================
-import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, seriellesRepository, sSeriell } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { backendFuer } from "../../data/backendFlag.js";
@@ -1005,19 +1005,42 @@ const _chatRepositoryRoh = {
       // durable, puisque l'index est le seul chemin du backup vers les blobs.
       if (!imIndex.has(konvId)) {
         imIndex.add(konvId);
-        const repariert = await chatIndexEintragen(konvId);
-        // 23.09.2026 (Gate Sweep ⑨) — ET LA RÉPARATION SE DIT. Elle écrit
-        // l'index de la sauvegarde ; elle n'arrive qu'une fois par fil manqué,
-        // et c'est exactement la ligne qu'on cherchera le jour où un backup
-        // aura oublié une conversation (n°442). Seule une VRAIE réparation
-        // écrit (`neu`) : un fil déjà inscrit ne raconte rien.
-        if (repariert && repariert.neu) {
-          try {
-            await logEreignis({ domaene: "chat", aktion: "chatindex_repariert", ref: konvId,
-              vorher: "fehlt", nachher: "im Index",
-              details: { konvId, abteilung: t.abteilung || null } });
-          } catch (e) { console.warn("[chat] Verlauf", e); }
-        }
+        // 15.10.2026 (LAUF 4 · K1, défaut mesuré) — LA RÉPARATION RENTRE DANS
+        // LA FILE, ET LA LECTURE NE L'ATTEND PAS. Les deux contraintes sont
+        // vraies en même temps, et le code ne tenait que la seconde :
+        //  · `abteilungPosteingang` est déclarée `nurLesen` (`:1141`), donc
+        //    HORS de la file `chat:schreiben` — décision du 23.09, juste : une
+        //    lecture très fréquente ne doit pas attendre derrière `alsGelesen`
+        //    et les cloches (banc `be-2309-die-lesungen-stehen-nicht-in-der-schlange`) ;
+        //  · mais `chatIndexEintragen` (`:123-137`) fait `sGet` puis `sSet` sur
+        //    `state:chatindex` SANS sérialisation propre, et son autre appelant
+        //    `senden` (`:235`) est DANS la file. Deux chemins, une seule clef,
+        //    lecture-modification-écriture entrelaçable : une entrée d'index
+        //    pouvait se PERDRE — exactement le dommage que le n°442 nomme, « l'index
+        //    est le seul chemin du backup vers les blobs ».
+        // La réparation passe donc PAR LA FILE, et on l'attend : le banc du
+        // n°442 exige qu'elle soit faite au retour de la lecture (« le bureau
+        // répare l'index AU PASSAGE »), et la différer rendrait ce banc faux.
+        // Le coût est borné et il ne touche pas la décision du 23.09 : seule la
+        // branche de RÉPARATION entre dans la file — une fois par fil manqué —
+        // et le chemin ordinaire reste hors file, mesuré par le banc be-2309.
+        // `nurLesen` est une décision de FILE pour l'appelante, pas une
+        // promesse que rien ne s'écrit.
+        await sSeriell("chat:schreiben", async () => {
+          const repariert = await chatIndexEintragen(konvId);
+          // 23.09.2026 (Gate Sweep ⑨) — ET LA RÉPARATION SE DIT. Elle écrit
+          // l'index de la sauvegarde ; elle n'arrive qu'une fois par fil manqué,
+          // et c'est exactement la ligne qu'on cherchera le jour où un backup
+          // aura oublié une conversation (n°442). Seule une VRAIE réparation
+          // écrit (`neu`) : un fil déjà inscrit ne raconte rien.
+          if (repariert && repariert.neu) {
+            try {
+              await logEreignis({ domaene: "chat", aktion: "chatindex_repariert", ref: konvId,
+                vorher: "fehlt", nachher: "im Index",
+                details: { konvId, abteilung: t.abteilung || null } });
+            } catch (e) { console.warn("[chat] Verlauf", e); }
+          }
+        }).catch((e) => console.warn("[chat] index non réparé pour " + konvId + " :", e && e.message));
       }
       const letzte = messages[messages.length - 1];
       const bilanz = chatBilanz({ messages }, michId);

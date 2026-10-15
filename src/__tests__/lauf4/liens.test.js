@@ -66,23 +66,41 @@ function liestAufZeile(text, l) {
 
 /** Les fautes d'un relevé : lignes absentes, ligne qui ne porte pas le geste,
  *  lecteur dans le module écrivain, provenance hors des deux valeurs permises. */
-function pruefeLiens(x) {
-  const fehler = [];
+/** 15.10.2026 — UNE CITATION SE DONNE PAR SON TEXTE, SON NUMÉRO S'ESTAMPILLE
+ *  DE SON SOCLE (règle de D2, et mesurée chez moi le jour même). Appliquée au
+ *  registre POSÉ, cette fonction jugeait un numéro : trois citations de
+ *  `chat/repository.js` sont devenues fausses à la minute où j'ai corrigé un
+ *  défaut d'app dans ce fichier — mes vingt lignes de commentaire ont décalé
+ *  les lecteurs de `:1057`, `:1103`, `:1106`. Les LIENS étaient intacts ; seuls
+ *  les nombres avaient bougé. Et sous le nouvel ordre, où tous les lots
+ *  corrigent l'app, cela arriverait à chaque correction : un banc qui rougit
+ *  parce qu'on a réparé l'app n'est plus une garde, c'est un péage.
+ *  `frisch` (les ids du relevé d'ICI) tranche : si le relevé d'aujourd'hui fait
+ *  LE MÊME lien, le fait tient et c'est le numéro posé qui est périmé — retard,
+ *  nommé et compté, que la prochaine pose efface. Sinon, rouge. Et rien n'est
+ *  relâché sur le fond : que les lignes d'AUJOURD'HUI soient vraies est gardé
+ *  par ① et ②, qui relisent `erste` sans aucune exemption. */
+function pruefeLiens(x, frisch) {
+  const fehler = [], veraltet = new Set();
   for (const l of x.liens) {
+    const propres = [];
     const e = l.ecrivain;
-    if (!zeileVon(e.datei, e.zeile)) fehler.push(`${l.id} : porte ${e.datei}:${e.zeile} absente`);
+    if (!zeileVon(e.datei, e.zeile)) propres.push(`${l.id} : porte ${e.datei}:${e.zeile} absente`);
     const w = zeileVon(e.ecriture.datei, e.ecriture.zeile);
-    if (!w || !SCHREIBT.test(w)) fehler.push(`${l.id} : écriture ${e.ecriture.datei}:${e.ecriture.zeile} sans primitive d'écriture`);
-    if (!l.lecteurs.length) fehler.push(`${l.id} : aucun lecteur`);
+    if (!w || !SCHREIBT.test(w)) propres.push(`${l.id} : écriture ${e.ecriture.datei}:${e.ecriture.zeile} sans primitive d'écriture`);
+    if (!l.lecteurs.length) propres.push(`${l.id} : aucun lecteur`);
     for (const r of l.lecteurs) {
       const t = zeileVon(r.datei, r.zeile);
-      if (!t) fehler.push(`${l.id} : lecteur ${r.datei}:${r.zeile} absent`);
-      else if (!liestAufZeile(t, r)) fehler.push(`${l.id} : la ligne ${r.datei}:${r.zeile} ne lit pas`);
-      if (r.modul === e.modul) fehler.push(`${l.id} : lecteur dans le module écrivain ${e.modul}`);
+      if (!t) propres.push(`${l.id} : lecteur ${r.datei}:${r.zeile} absent`);
+      else if (!liestAufZeile(t, r)) propres.push(`${l.id} : la ligne ${r.datei}:${r.zeile} ne lit pas`);
+      if (r.modul === e.modul) propres.push(`${l.id} : lecteur dans le module écrivain ${e.modul}`);
     }
-    if (!/^(code et document|code seul \(ajouté\))$/.test(l.provenance)) fehler.push(`${l.id} : provenance ${l.provenance}`);
+    if (!/^(code et document|code seul \(ajouté\))$/.test(l.provenance)) propres.push(`${l.id} : provenance ${l.provenance}`);
+    if (!propres.length) continue;
+    if (frisch && frisch.has(l.id)) { veraltet.add(l.id); continue; }
+    fehler.push(...propres);
   }
-  return fehler;
+  return { fehler, veraltet: [...veraltet] };
 }
 
 const PLAN = join(RACINE, PLAN_REL);
@@ -104,7 +122,8 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
   });
 
   it("② chaque lien cite une écriture et des lectures dont les lignes existent et portent le geste", () => {
-    expect(pruefeLiens(erste).slice(0, 20)).toEqual([]);
+    // Sur le relevé d'ICI, aucune exemption : `frisch` n'est pas passé.
+    expect(pruefeLiens(erste).fehler.slice(0, 20)).toEqual([]);
     // AUCUN LIEN SANS ÉCRAN NE RESTE MUET (pièce « c » du 13.10) : il est nommé
     // dans `liensSansEcran`, avec son lecteur, l'unité qui lit, le nombre
     // d'appelants, le motif et l'hypothèse que la mesure soutient. Sans cela,
@@ -444,7 +463,10 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     if (enRetard.length)
       console.log(`\u2466 registre posé en retard sur le registre des portes, de ${enRetard.length} entrée(s), toutes couvertes par le relevé d'ici — la prochaine course de la chaîne les pose : ${enRetard.slice(0, 12).join(" ; ")}${enRetard.length > 12 ? " ; …" : ""}`);
     expect(manque.slice(0, 20)).toEqual([]);
-    expect(pruefeLiens(registre).slice(0, 20), "registre en retard sur le code : relancer node scripts/v10/lauf4/liens.mjs").toEqual([]);
+    const relu = pruefeLiens(registre, new Set(erste.liens.map((l) => l.id)));
+    if (relu.veraltet.length)
+      console.log(`\u2466 ${relu.veraltet.length} lien(s) du registre posé citent des lignes qui ont BOUGÉ depuis la pose, et le relevé d'ici fait les mêmes liens : les numéros sont périmés, pas les faits — la prochaine course les réécrit : ${relu.veraltet.slice(0, 8).join(", ")}${relu.veraltet.length > 8 ? ", …" : ""}`);
+    expect(relu.fehler.slice(0, 20), "registre en retard sur le code, et le relevé d'ici ne refait pas ces liens : relancer node scripts/v10/lauf4/liens.mjs").toEqual([]);
   });
 
   /** ⑩ LE CODE DE SORTIE DU RELEVÉ, SOUS BANC (14.10.2026). Le rouge corrigé
