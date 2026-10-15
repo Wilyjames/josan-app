@@ -618,3 +618,51 @@ refait dans le même passage ») est donc **déjà la lettre de l'étape 4** ; c
 plus, est de le dire dans l'étape 6 pour les bancs des lots. Je le nomme, je ne l'écris pas :
 le fichier du train n'est pas à moi.
 
+
+---
+
+# §11 · LA FAMILLE `rolle`/`drole` DE D1 : MON PÉRIMÈTRE NE PEUT PAS L'HÉBERGER, ET C'EST STRUCTUREL
+
+Socle `bc1a2bbbe` fusionné d'abord (cette mesure lit du code d'app). Le défaut que D1 balaie :
+un banc qui pose l'acteur dans le champ que `torWache` ne lit pas. La ligne qui fait le faux
+vert est `src/lib/torwache.js:69` — **`if (!drole) return null;`**, « hors session : rien à
+juger ». Un acteur posé sans `drole` rend donc la garde MUETTE, et la porte paraît innocente
+sans avoir été essayée.
+
+## 11.1 · MON CHEMIN D'ÉCRAN : AUCUN ACTEUR CONSTRUIT, DONC AUCUN CHAMP À MANQUER
+
+**`setVerlaufAkteur` n'apparaît pas une seule fois dans `scripts/v10/lauf4/ecran/` (0
+occurrence).** Mon joueur ne fabrique pas l'acteur : il **se connecte**, et c'est l'app qui pose
+sa session (`src/legacy/App.jsx`). La seule mention d'un `drole` chez moi est
+`ecran/konten.mjs:45`, qui s'en sert pour choisir **l'adresse mail du compte** avec lequel
+ouvrir la session — jamais pour décrire un acteur. Un geste d'écran ne porte pas son rôle dans
+un champ : **il le porte par sa session**, et c'est ce qui le rend immune à cette famille.
+
+## 11.2 · ET L'ESSAI PAR LA BASE NON PLUS : IL N'Y A PAS D'ACTEUR DANS CE CHEMIN
+
+La moitié « base » d'un essai interdit (`eingabe.basis`, `ecran/verbot.mjs`) part en REST ou RPC
+avec le **jeton de la session réelle**, lu dans la page (`ecran/spielen.mjs:477-484`, le
+`sb-…-auth-token` du `localStorage`). **`torWache` est une garde de client** (52 fichiers de
+`src/` l'importent) et n'est pas du tout dans ce chemin : ce que cet essai mesure est le refus du
+SERVEUR. Il n'y a donc aucun objet acteur à mal remplir, ni ici ni au §11.1.
+
+**Conséquence utile pour D1 : mes 7 283 gestes sortent de son espace de recherche**, et ce n'est
+pas un avis — c'est 0 occurrence d'un côté et un jeton de session de l'autre.
+
+## 11.3 · ET L'INSTRUMENT QUI, LUI, CONSTRUIT L'ACTEUR EST CORRECT — MESURÉ, PAS SUPPOSÉ
+
+`scripts/v10/lauf4/banc/akteure.mjs` (K2) fabrique bien l'acteur de session, et il le fait
+**juste** : `{ name, rolle: a.rolle, drole: a.drole }` (ligne 53), avec `rolle: drole` pour un
+profil de bureau et `rolle: "mitarbeiter"`/`drole: "mitarbeiter"` pour un homme — mot pour mot
+`App.jsx:1314-1316`, que son en-tête cite. **Les deux champs y sont.** Ce n'est pas mon lot, et
+je le dis parce qu'une famille de faux verts qu'on ouvre fait regarder tout le monde de travers.
+
+## 11.4 · CE QUE JE NE MESURE PAS, ET POURQUOI JE M'ARRÊTE ICI
+
+`setVerlaufAkteur` est appelé **511 fois** dans `src/` et `scripts/`, dont 136 avec un `drole`
+sur la même ligne. **Ce 374 n'est PAS un compte du défaut**, et le publier comme tel serait la
+faute d'unité que nous venons de nommer : un appel sans `drole` n'est un faux vert que si
+l'essai qui suit **conclut quelque chose d'une porte**. Beaucoup ne concluent rien (journal,
+session d'un Mitarbeiter, appel sur plusieurs lignes). Ce jugement, un par un, est celui de
+**D1** ; je rends la ligne du défaut, les deux chemins de mon périmètre, et le dénombrement
+brut comme borne supérieure, pas comme mesure.
