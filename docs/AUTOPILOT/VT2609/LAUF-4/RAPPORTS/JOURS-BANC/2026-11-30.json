@@ -25,19 +25,19 @@
   },
   "gespielt": 662,
   "summe": {
-    "PASS": 247,
-    "FAIL": 281,
+    "PASS": 249,
+    "FAIL": 279,
     "NICHT_SPIELBAR": 111,
     "MONDE": 22,
     "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 40,
-    "gesten_ms": 83567,
-    "gesamt_ms": 83607
+    "aufbau_ms": 34,
+    "gesten_ms": 86803,
+    "gesamt_ms": 86837
   },
   "klassen": {
-    "FAIL": 281,
+    "FAIL": 279,
     "NICHT_SPIELBAR": 111,
     "MONDE": 22,
     "FEHLER": 1
@@ -1049,7 +1049,7 @@
       "tor": "fahrgemeinschaftenRepository.aendern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 677 → 681 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 677 → 681 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 678 → 682 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 678 → 682 avis)"
     },
     {
       "id": "2026-11-30|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.statusSetzen#kontrolle",
@@ -1189,7 +1189,7 @@
       "tor": "lohnRepository.vmaRegelSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 690 → 690 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 690 → 690 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 691 → 691 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 691 → 691 avis)"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M10-B02-0600#v3",
@@ -1210,7 +1210,7 @@
       "tor": "materialRepository.inventarSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (N0 affirmé, mais 1 avis partent) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 692 → 693 avis ; state:material.inventar : [{\"bestand\":4,\"einheit\":\"Set\",\"gruppe\":\"Sonstiges\",\"kategorie\":\"technik\",\"lager\" → [{\"bestand\":4,\"einheit\":\"Set\",\"gruppe\":\"Sonstiges\",\"kategorie\":\"technik\",\"lager\") ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 692 → 693 avis ; state:material.inventar : [{\"bestand\":4,\"einheit\":\"Set\",\"gruppe\":\"Sonstiges\",\"kategorie\":\"technik\",\"lager\" → [{\"bestand\":4,\"einheit\":\"Set\",\"gruppe\":\"Sonstiges\",\"kategorie\":\"technik\",\"lager\")"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (N0 affirmé, mais 1 avis partent) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 693 → 694 avis ; state:material.inventar : [{\"bestand\":4,\"einheit\":\"Set\",\"gruppe\":\"Sonstiges\",\"kategorie\":\"technik\",\"lager\" → [{\"bestand\":4,\"einheit\":\"Set\",\"gruppe\":\"Sonstiges\",\"kategorie\":\"technik\",\"lager\") ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 693 → 694 avis ; state:material.inventar : [{\"bestand\":4,\"einheit\":\"Set\",\"gruppe\":\"Sonstiges\",\"kategorie\":\"technik\",\"lager\" → [{\"bestand\":4,\"einheit\":\"Set\",\"gruppe\":\"Sonstiges\",\"kategorie\":\"technik\",\"lager\")"
     },
     {
       "id": "2026-11-30|material|passage|materialRepository.rueckgabeEntscheiden#kontrolle",
@@ -1280,28 +1280,21 @@
       "tor": "notificationsRepository.ablehnungGrundKorrigieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Ohne Begründung ist keine Korrektur möglich », obtenu « Meldung fehlt »"
+      "zitat": "refus attendu pour « Ohne Begründung ist keine Korrektur möglich », obtenu « Der neue Grund darf nicht leer sein »"
     },
     {
       "id": "2026-11-30|mitarbeiter|passage|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
       "tor": "notificationsRepository.ablehnungGrundKorrigieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Meldung fehlt"
-    },
-    {
-      "id": "2026-11-30|einsatzleiter|falscher-akteur|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
-      "tor": "notificationsRepository.ablehnungGrundKorrigieren",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Diese Meldung wurde nicht abgelehnt », obtenu « Meldung fehlt »"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Meldung wurde nicht abgelehnt"
     },
     {
       "id": "2026-11-30|mitarbeiter|veraltet|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
       "tor": "notificationsRepository.ablehnungGrundKorrigieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Meldung fehlt"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Meldung wurde nicht abgelehnt"
     },
     {
       "id": "2026-11-30|einsatzleiter|durchfuehrung-feststellen|M10-B02-0600#v3",
@@ -1315,7 +1308,7 @@
       "tor": "befundRepository.aufgabeVerknuepfen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:statistik_befunde.befunde[0].verlauf[1].notiz : \"Aufgabe verknüpft (beda047d-bd1a-4a8b-a734-3410cbee23d6)\" → \"Aufgabe verknüpft (a7144b9d-c5ef-4f64-b9f4-b1f175fde0fd)\")"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:statistik_befunde.befunde[0].verlauf[1].notiz : \"Aufgabe verknüpft (adb24b8d-c565-4cbe-ba0d-58b2da547037)\" → \"Aufgabe verknüpft (8432b3b3-46f0-4ee6-8ea8-a20d688dfcea)\")"
     },
     {
       "id": "2026-11-30|statistiker|ohne-g0|befundRepository.befundAbschliessen#kontrolle",
@@ -1420,7 +1413,7 @@
       "tor": "unterkunftVertragRepository.beenden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 707 → 709 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 707 → 709 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 708 → 710 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 708 → 710 avis)"
     },
     {
       "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.erfassen#kontrolle",
@@ -1665,7 +1658,7 @@
       "tor": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben », obtenu « Fahrgemeinschaft nicht gefunden. »"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.empfangBestaetigen#kontrolle",
@@ -1903,7 +1896,7 @@
       "tor": "fuhrparkRepository.loeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben », obtenu « Grund ist Pflicht »"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.panneMelden#kontrolle",
@@ -1931,7 +1924,7 @@
       "tor": "fuhrparkRepository.protokollWiderrufen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben », obtenu « Nur der Fuhrpark darf ein unterschriebenes Protokoll widerrufen »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Fuhrpark“ nicht schreiben », obtenu « Protokoll nicht gefunden »"
     },
     {
       "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.speichern#kontrolle",
@@ -2050,7 +2043,7 @@
       "tor": "statistikRepository.eigeneKostenLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben », obtenu « Löschen braucht einen Grund — er bleibt im Verlauf. »"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.eigeneKostenSpeichern#kontrolle",
@@ -2379,7 +2372,7 @@
       "tor": "materialRepository.bewegungMengeKorrigieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben », obtenu « Nur die Materialverwaltung darf eine Buchung korrigieren »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben », obtenu « Buchung nicht gefunden »"
     },
     {
       "id": "2026-11-30|material|recht-entzogen|materialRepository.fehlschlagAufheben#kontrolle",
@@ -2428,7 +2421,7 @@
       "tor": "materialRepository.nichtErhaltenZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben », obtenu « Ohne Grund wird eine Meldung nicht zurückgezogen »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben », obtenu « Meldung nicht gefunden »"
     },
     {
       "id": "2026-11-30|material|recht-entzogen|materialRepository.qrEinzelKategorieSetzen#kontrolle",
@@ -2463,7 +2456,7 @@
       "tor": "materialRepository.stornoAufheben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben », obtenu « Nur die Materialverwaltung darf eine Buchung korrigieren »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben », obtenu « Ausgabe nicht gefunden »"
     },
     {
       "id": "2026-11-30|material|recht-entzogen|materialRepository.transferBuchen#kontrolle",
@@ -2491,14 +2484,14 @@
       "tor": "materialRepository.verbrauchsartSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben », obtenu « Nur die Materialverwaltung darf die Verbrauchsart eines Artikels festlegen »"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-11-30|material|recht-entzogen|materialRepository.verbrauchZuruecknehmen#kontrolle",
       "tor": "materialRepository.verbrauchZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben », obtenu « Nur die Materialverwaltung darf einen Verbrauch bestätigen »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Material“ nicht schreiben », obtenu « Diesen Verbrauch gibt es nicht — er wurde bereits entfernt oder nie erfasst »"
     },
     {
       "id": "2026-11-30|material|recht-entzogen|materialRepository.verlustBuchen#kontrolle",
@@ -2533,7 +2526,7 @@
       "tor": "notificationsRepository.ablehnungGrundKorrigieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben », obtenu « Meldung fehlt »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben », obtenu « Diese Meldung wurde nicht abgelehnt »"
     },
     {
       "id": "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.erinnern#kontrolle",
@@ -2547,7 +2540,7 @@
       "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben », obtenu « Ohne Begründung ist keine Korrektur möglich »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben », obtenu « Keine Lesemarkierung zum Zurücknehmen »"
     },
     {
       "id": "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.markAlleGelesen#kontrolle",
@@ -2625,13 +2618,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Dieser Abzug existiert nicht"
-    },
-    {
-      "id": "2026-11-30|gf|veraltet|fuhrparkRepository.loeschen#kontrolle",
-      "tor": "fuhrparkRepository.loeschen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
     },
     {
       "id": "2026-11-30|fuhrpark|passage|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle",
@@ -2715,7 +2701,7 @@
       "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 769 → 770 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 769 → 770 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 770 → 771 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 770 → 771 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell)"
     },
     {
       "id": "2026-11-30|material|ohne-grund|materialRepository.ausgabeStornieren#kontrolle",
@@ -2743,7 +2729,7 @@
       "tor": "befundRepository.aufgabeTrennen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (488 ligne(s) au journal, aucune ne porte « befund_aufgabe_getrennt » (états vus : artikel_geloescht, zugriff_verweigert, fahrzeug_anfrage_gestellt, datei_geloescht, zuordnung_periode_geloescht, abgelehnt))"
+      "zitat": "relecture en échec : verlauf (495 ligne(s) au journal, aucune ne porte « befund_aufgabe_getrennt » (états vus : artikel_geloescht, zugriff_verweigert, fahrzeug_anfrage_gestellt, datei_geloescht, zuordnung_periode_geloescht, fahrzeug_geloescht))"
     },
     {
       "id": "2026-11-30|statistiker|ohne-g0|befundRepository.befundWiedereroeffnen#kontrolle",
@@ -2869,14 +2855,14 @@
       "tor": "materialRepository.stornoAufheben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Der Grund der Aufhebung ist Pflicht », obtenu « Nur die Materialverwaltung darf eine Buchung korrigieren »"
+      "zitat": "refus attendu pour « Der Grund der Aufhebung ist Pflicht », obtenu « Ausgabe nicht gefunden »"
     },
     {
       "id": "2026-11-30|gf|veraltet|materialRepository.stornoAufheben#kontrolle",
       "tor": "materialRepository.stornoAufheben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur die Materialverwaltung darf eine Buchung korrigieren"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ausgabe nicht gefunden"
     },
     {
       "id": "2026-11-30|einsatzleiter|ohne-r2|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
@@ -2981,12 +2967,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 242,
+    "A": 240,
     "B": 0,
     "C": 0,
     "K": 39,
     "I": 1,
     "M": 22,
-    "OFFEN": 424
+    "OFFEN": 426
   }
 }
