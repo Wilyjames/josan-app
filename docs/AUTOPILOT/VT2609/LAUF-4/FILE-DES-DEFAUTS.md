@@ -2128,3 +2128,78 @@ PROSE là où une valeur allait**, présente dans **3 fichiers du Drehbuch**
 > avais mis pour conclure faux.** La leçon est la même que celle du nom de la
 > façade et du `grund` coupé — **ce qui trompe n'est pas la mesure, c'est le
 > cadre où elle est posée.**
+
+## LA FILE REPUBLIÉE SUR LA PREUVE DU 15.10 — **et deux FAIL que personne n'avait encore nommés**
+
+**La preuve avait vieilli sous ma publication.** K2 a repris son rejeu **après**
+que j'aie publié ; la file portait donc une accusation sur une preuve qui
+n'existait plus. Relancée sur la preuve d'aujourd'hui :
+
+```
+TÊTE DU REJEU   origin/v2-socle = b87239cad (15.10.2026 10:20)
+preuve          28 jours · 6 784 gestes · 2 313 FAIL      (ma version : 6 783 · 2 579)
+file            2 313 lus · 2 313 entièrement rangés · 0 NON RANGÉ · EXIT=0
+part d app      161 gestes   (D-IDEM 93 · ANC1-3 27 · D3 14 · COORD 12 · D2 11 · D1 7 · D1·CLOS 3 · hors registre 1)
+```
+
+> **UNE ENTRÉE TOMBÉE À ZÉRO NE DIT PAS QUE LE GESTE EST VERT** : elle dit qu'il
+> n'est plus accusé **sous ce code**. Sans republication, six gestes encore
+> rouges quittaient la file **en silence** — c'est l'inverse d'une fausse
+> accusation : **une accusation vraie qui perd son nom.**
+
+### ① LE PREMIER PASSAGE SUR LA PREUVE NEUVE A LAISSÉ **DEUX FAIL NON RANGÉS** — et c'est la première fois
+
+Mon invariant a cassé : `2 311 rangés sur 2 313`, **EXIT=1**. Les deux sont des
+contrôles `RÜCKWEG` du 28.11 où **le geste inverse REFUSE** — ce qui n'est ni
+« ne remet pas l'état d'avant » ni « sans paramètre » : **il ne joue même pas.**
+Les deux portent `modus: "adaptateur"`, la forme même que la reprise de K2 a
+changée. Et ils ont **deux causes différentes**, vérifiées à la source :
+
+| geste | ce que le banc dit | la cause, relue dans `src/lib/dokument/ablage.js` |
+|---|---|---|
+| `dokumentAblage.zuordnen` | `korrigieren refuse : Dieses Dokument gibt es nicht` | **le registre a INVENTÉ l'inverse** : il affirme `Symmetrisches Tor: korrigieren`, or le fichier **ne contient AUCUNE ligne `Symmetrisches Tor`** (grep : zéro) et `zuordnen` **ne porte aucun `@rueckweg`**. La porte dit même d'elle-même (`:1199-1201`) qu'elle est **HORS DU CHAMP du Gate Sweep** : « *le balayage n'énumère que les objets nommés `…Repository`, et `dokumentAblage` n'en est pas un* » → **K4**, aucun défaut d'app |
+| `dokumentAblage.korrekturAnfordern` | `akzeptieren refuse : … nichts_zu_pruefen` | **l'inverse vient du CODE** (`@rueckweg akzeptieren`, `:928`) et `akzeptieren` déclare en retour `@rueckweg korrekturAnfordern` (`:1376`) — mais **ce sont les DEUX ISSUES d'une relecture, pas deux inverses** : accepter ne défait pas une demande de correction. `akzeptieren` **TROUVE** le document (il franchit `unbekanntes_dokument`) et refuse sur sa précondition **documentée** `nichts_zu_pruefen` (`:1388` : aucune signature, aucun retour papier). **Le refus est correct ; c'est la symétrie annoncée qui est fausse** |
+
+**Et j'ai posé un troisième code pour ce que je ne sais pas encore** :
+`D-RUECKWEG-REFUSE-A-INSTRUIRE`, classe **TROU**, qui attrape tout autre refus
+du geste inverse. **Un FAIL sans nom se perd ; un FAIL nommé TROU revient.**
+
+### ② DEUX PORTES QUE JE NE RENVERRAI PLUS SOUS UN CODE D'IDEMPOTENCE
+
+Mesure de D-IDEM, **les deux faits relus à la source chez moi** :
+
+- **`materialRepository.qrEinzelKategorieSetzen`** — poser la forme (a) (« ne rien
+  écrire au second clic ») **rendrait rouge un banc vert** :
+  `agenten-material-stille-entscheidungen.test.js` exige
+  `alle[0].details.unveraendert === true` au second clic et `false` au premier.
+  Décision du **17.09**, doctrine K1690, **nommée et non effacée du récit**.
+- **`dokumentationRepository.senden`** — la forme (a) **est déjà posée des deux
+  côtés** : `dokumentation/repository.js:1124` calcule `unveraendert`,
+  `:1126-1127` le porte **au journal et au résultat**. Rien à poser.
+
+Elles restent dans la file sous **`D-IDEM-DEJA-TRANCHE`** — *chez* **PERSONNE —
+NE PAS CORRIGER** — et **hors de la part d'app** : **3 causes**, D-IDEM passe de
+95 à **93** gestes et la part d'app de 163 à **161**.
+
+> **C'EST LA FORME ⑤ DE MA PROPRE LISTE : UNE ACCUSATION PÉRIMÉE PAR UNE
+> DÉCISION DATÉE.** Un FAIL ne disparaît jamais de la file — mais il peut
+> changer de nom pour dire **« ne corrige pas »**, et c'est le seul endroit où
+> ce mot arrête un lot avant qu'il casse un vert de bonne foi.
+
+### ③ ET UN `git log` N'EST PAS UN HISTORIQUE — la leçon de K12, payée dans l'heure
+
+Pour nommer la tête de la preuve, j'ai demandé le commit qui publie un
+`BEWEIS-BANC` :
+
+```
+git log -1          -- <fichier>   →  225584301  02:18   « K2 : REJEU LIVRÉ »
+git log --full-history -3 -- <fichier> →  1738d14b5  07:56  Merge … train-89
+                                          8afc9324a  06:38  Merge … train-86
+```
+
+**L'histoire simplifiée nommait 02:18 ; le fichier a bougé à 06:38 et 07:56, par
+les trains.** J'aurais daté ma preuve de cinq heures trop tôt — et c'est
+exactement l'erreur que je viens de corriger chez moi. **Je cite donc la tête que
+je peux vérifier** (`b87239cad`) et non le commit qu'on m'a nommé
+(`cd4c3f077`) : **`git cat-file -t cd4c3f077` → `Not a valid object name`**, il
+n'est pas dans mon dépôt. **On ne cite pas un commit qu'on ne peut pas ouvrir.**

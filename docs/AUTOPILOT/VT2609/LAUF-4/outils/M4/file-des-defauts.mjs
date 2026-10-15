@@ -171,6 +171,22 @@ export function defautDe(c, o) {
       // Les cinq causes de RAPPORTS/M4-DOUBLE-CLICK.md et M4-IDEMPOTENCE.md.
       // Elles n'ont NI la même classe NI le même propriétaire : les garder sous
       // un seul nom enverrait à D* 157 cas qui sont du bruit de banc.
+      // 15.10 — DEUX PORTES QUE LA MAISON A DÉJÀ TRANCHÉES, et qu'un code
+      // d'idempotence ferait « corriger » en bonne foi au prix d'un VERT.
+      // Mesure de D-IDEM, les deux faits relus À LA SOURCE chez moi :
+      //   · `materialRepository.qrEinzelKategorieSetzen` — le second clic DOIT
+      //     écrire et se NOMMER : `agenten-material-stille-entscheidungen.test.js`
+      //     exige `alle[0].details.unveraendert === true` (et `alle[1]` false).
+      //     Poser la forme (a), « ne rien écrire au second clic », REND CE BANC
+      //     ROUGE. Décision du 17.09, doctrine K1690, nommée et non effacée.
+      //   · `dokumentationRepository.senden` — elle a DÉJÀ la forme (a) des deux
+      //     côtés : `dokumentation/repository.js:1124` calcule `unveraendert` et
+      //     `:1126-1127` le porte au journal ET au résultat. Rien à poser.
+      // C'est la forme ⑤ de ma propre liste : UNE ACCUSATION PÉRIMÉE PAR UNE
+      // DÉCISION DATÉE. Elles restent dans la file — un FAIL ne disparaît
+      // jamais — mais sous un nom qui dit de NE PAS corriger, et hors de la
+      // part d'app.
+      if (PORTES_TRANCHEES_PAR_LA_MAISON.has(c.tor)) return 'D-IDEM-DEJA-TRANCHE';
       if (c.tor === 'bestaetigungRepository.antwort') return 'D-AVIS-SANS-IDENTITE';
       if (c.tor === 'sonstigeAntraegeRepository.checkinBuchen') return 'D-LANGUE-D-ECRAN';
       if (c.tor === 'bueroRepository.eintragen') return 'D-IDEM-SANS-GARDE';
@@ -273,6 +289,31 @@ export function defautDe(c, o) {
     if (c.fam === 'MISSING REASON' && /l'écriture passe/.test(m))
       return rienEcrit(c) ? 'D-CONTROLE-SANS-ECRITURE' : 'D-MOTIF-NON-EXIGE';
     if (c.fam === 'RÜCKWEG' && /ne remet pas l'état d'avant/.test(m)) return 'D-RUECKWEG-INCOMPLET';
+    // 15.10 — LES DEUX DERNIERS FAIL NON RANGÉS DE LA PREUVE DU 15.10 (reprise
+    // de K2). Le geste inverse REFUSE, ce qui n'est ni « ne remet pas » ni
+    // « sans paramètre » : il n'arrive même pas à jouer. Deux causes, et elles
+    // ne sont pas chez le même propriétaire — vérifiées à la source toutes les
+    // deux, et c'est ce qui les sépare :
+    //   · `dokumentAblage.zuordnen` → le registre affirme `Symmetrisches Tor:
+    //     korrigieren` alors que `src/lib/dokument/ablage.js` NE CONTIENT
+    //     AUCUNE ligne `Symmetrisches Tor` (grep : zéro) et que `zuordnen` n'a
+    //     AUCUN `@rueckweg` ; la porte dit même d'elle-même, en commentaire
+    //     (`:1199-1201`), qu'elle est HORS DU CHAMP du Gate Sweep, « le
+    //     balayage n'énumère que les objets nommés …Repository ». Le registre
+    //     a donc inventé l'inverse, et `korrigieren(id, …)` ne trouve rien.
+    //   · `dokumentAblage.korrekturAnfordern` → là l'inverse vient bien du
+    //     CODE (`@rueckweg akzeptieren`, `:928`), et `akzeptieren` déclare en
+    //     retour `@rueckweg korrekturAnfordern` (`:1376`). Mais ces deux portes
+    //     sont les DEUX ISSUES d'une relecture, pas deux inverses : accepter
+    //     ne défait pas une demande de correction. `akzeptieren` TROUVE le
+    //     document (il passe `unbekanntes_dokument`) et refuse plus loin sur
+    //     sa précondition documentée `nichts_zu_pruefen` (`:1388` : aucune
+    //     signature et aucun retour papier).
+    if (c.fam === 'RÜCKWEG' && /korrigieren refuse : Dieses Dokument gibt es nicht/.test(m))
+      return 'D-RUECKWEG-INVENTE-PAR-LE-REGISTRE';
+    if (c.fam === 'RÜCKWEG' && /akzeptieren refuse : .*nichts_zu_pruefen/.test(m))
+      return 'D-RUECKWEG-EST-L-AUTRE-ISSUE';
+    if (c.fam === 'RÜCKWEG' && / refuse : /.test(m)) return 'D-RUECKWEG-REFUSE-A-INSTRUIRE';
   }
   return null; // pas encore rangé : M4 doit l'instruire
 }
@@ -289,6 +330,8 @@ export const DEFAUTS = {
   'D-LANGUE-D-ECRAN':     { classe: 'C',  chez: 'K2 · aufrufer.mjs',         quoi: 'le banc appelle checkinBuchen en langue d écran : sa clef d idempotence n arrive jamais. L app est innocente' },
   'D-IDEM-PATRON':        { classe: 'A',  chez: 'D-IDEM',                    quoi: 'la garde d idempotence est armée par l id et reste inerte à la CRÉATION — 12 portes, 4 portent de l argent. BLOQUÉ sur la forme du correctif' },
   'D-IDEM-SANS-GARDE':    { classe: 'A',  chez: 'D-IDEM',                    quoi: 'bueroRepository.eintragen : aucune garde du tout, 8 h payables au lieu de 4. Même racine que D-IDEM-PATRON, même BLOQUÉ' },
+  'D-IDEM-DEJA-TRANCHE':  { classe: 'C',  chez: 'PERSONNE — NE PAS CORRIGER',
+    quoi: 'l idempotence de cette porte est DÉJÀ TRANCHÉE par une décision datée de la maison, et la « corriger » casserait un vert. materialRepository.qrEinzelKategorieSetzen : le second clic DOIT écrire et se nommer, agenten-material-stille-entscheidungen.test.js exige details.unveraendert === true au second clic et false au premier (décision du 17.09, doctrine K1690) — la forme (a) rendrait ce banc rouge. dokumentationRepository.senden : la forme (a) est DÉJÀ posée des deux côtés, dokumentation/repository.js:1124 calcule unveraendert et :1126-1127 le porte au journal et au résultat (23.09). Mesuré par D-IDEM, les deux faits relus à la source par moi. LE FAIL RESTE DANS LA FILE, hors de la part d app' },
   'D-IDEM-CREATION':      { classe: 'A',  chez: 'D-IDEM',                    quoi: 'queue des portes de CRÉATION sans clef — REJOUÉ un à un le 15.10 : 49 causes sur 49 CONFIRMÉES, 0 infirmée (BEFUNDE-M4-REJEU-DES-PRESUMES.jsonl, banc m4-rejeu-des-presumes)' },
   'D-AVIS-SANS-IDENTITE-AUTRES': { classe: 'A', chez: 'par domaine',           quoi: 'même forme que D-AVIS-SANS-IDENTITE sur 3 autres portes, mais leurs avis ne passent pas par ereignisse.js : la correction du train 66 ne les touche pas. REJOUÉ le 15.10 : 6 causes sur 6 CONFIRMÉES, écart exactement « <meldungen> »' },
   'D-APPEL-PAR-OBJET':    { classe: 'C',  chez: 'K2 · aufrufer.mjs',         quoi: 'porte EXPOSÉE (déclaration à 2 arguments ou plus) appelée avec un objet unique : le refus vient de la forme de l appel. Mesure de K8, objet-exposition.mjs' },
@@ -321,6 +364,12 @@ export const DEFAUTS = {
   'D-VALEUR-ABSENTE':     { classe: 'DB', chez: 'écrivain du jour',          quoi: 'la valeur que le geste annonce ne se retrouve pas sur les lignes qui existent' },
   'D-REGISTRE-N0':        { classe: 'C',  chez: 'K4 · le registre',          quoi: 'le registre affirme N0 (aucun avis) et des avis partent : c est le registre qui se trompe' },
   'D-RUECKWEG-INCOMPLET': { classe: 'A',  chez: 'par domaine (voir la file)', quoi: 'le geste inverse ne remet pas l état d avant' },
+  'D-RUECKWEG-INVENTE-PAR-LE-REGISTRE': { classe: 'C', chez: 'K4 · le registre',
+    quoi: 'le registre affirme `Symmetrisches Tor: korrigieren` pour dokumentAblage.zuordnen alors que src/lib/dokument/ablage.js ne contient AUCUNE ligne `Symmetrisches Tor` et que zuordnen ne porte AUCUN `@rueckweg` : l inverse est une invention du registre. Et la porte se dit elle-même HORS DU CHAMP du Gate Sweep (ablage.js:1199-1201 : « le balayage n énumère que les objets nommés …Repository, et dokumentAblage n en est pas un »). Le geste inverse ne trouve donc rien : korrigieren(id, …) rend `unbekanntes_dokument`. AUCUN défaut d app' },
+  'D-RUECKWEG-EST-L-AUTRE-ISSUE': { classe: 'C', chez: 'le module dokument (annotation) · K4 pour le contrôle',
+    quoi: 'l annotation du CODE nomme un inverse qui est en réalité l AUTRE ISSUE du même acte : korrekturAnfordern déclare `@rueckweg akzeptieren` (ablage.js:928) et akzeptieren déclare `@rueckweg korrekturAnfordern` (:1376) — ce sont les deux issues d une relecture, pas deux inverses. Accepter ne défait pas une demande de correction. Mesuré : akzeptieren TROUVE le document (il franchit unbekanntes_dokument) et refuse sur sa précondition documentée nichts_zu_pruefen (:1388, aucune signature et aucun retour papier). Le refus est CORRECT ; c est la symétrie annoncée qui est fausse' },
+  'D-RUECKWEG-REFUSE-A-INSTRUIRE': { classe: 'TROU', chez: 'M4 — à instruire',
+    quoi: 'le geste inverse REFUSE (il ne joue pas), et son motif n est pas encore l un des deux cas instruits. Ce code existe pour que la file dise « je ne sais pas encore » au lieu de laisser le geste NON RANGÉ : un FAIL sans nom se perd, un FAIL nommé TROU revient' },
   'D-CONTROLE-INJOUABLE': { classe: 'RIEN', chez: 'personne',               quoi: 'un contrôle NICHT_SPIELBAR : l exécuteur dit lui-même qu il n a rien pu éprouver. RIEN À CORRIGER — compté pour ne pas le perdre, jamais mêlé à un défaut' },
   'D-PORTE-CASSE-A-VIDE': { classe: 'A',  chez: 'par domaine (robustesse)', quoi: 'appelée sans ses arguments, la porte LÈVE une TypeError au lieu de refuser — 9 portes. NON prouvé en production : l écran passe toujours un objet. Trou de robustesse d une ligne' },
   'D-NOTIF-ERWARTET':     { classe: 'C',  chez: 'K2 · pruefer.mjs:526',      quoi: 'le contrôle lit l issue ATTENDUE et non l issue OBTENUE : il appelle « un refus » une acceptation' },
@@ -387,6 +436,15 @@ export const DOMAINE = {
 export const MODULES_A_COORD = Object.freeze(['anschlaege', 'antraege', 'chat', 'demo', 'lib', 'notation', 'projekte']);
 // Les 12 portes du patron d'idempotence et `bueroRepository.eintragen` vont à
 // D-IDEM, jamais à D1/D2/D3 : le correctif est un PATRON, pas une porte.
+/** LES PORTES DONT L'IDEMPOTENCE EST DÉJÀ TRANCHÉE PAR UNE DÉCISION DATÉE.
+ *  Les corriger casserait un vert décidé : voir le commentaire au site d'usage,
+ *  et les deux faits sont relus à la source (le banc du 17.09 et la porte du
+ *  23.09), jamais recopiés d'un message. */
+export const PORTES_TRANCHEES_PAR_LA_MAISON = new Set([
+  'materialRepository.qrEinzelKategorieSetzen',
+  'dokumentationRepository.senden',
+]);
+
 export const PORTES_IDEM = new Set([
   'fuhrparkRepository.kfzKostenSpeichern', 'bueroRepository.eintragen',
   'koordinationRepository.berichtSpeichern', 'koordinationRepository.zielSpeichern',
