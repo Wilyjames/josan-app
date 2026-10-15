@@ -145,10 +145,18 @@ export function ankerArt(anker) {
  * rendent un BLOCKED qui NOMME ce qui manque. Une ancre nommée absente reste un
  * refus prouvé, comme avant.
  */
-export function uiUrteil(befund, erwartetMotif = "", { anker = null, imBanc = null } = {}) {
+export function uiUrteil(befund, erwartetMotif = "", { anker = null, imBanc = null, imCode = null } = {}) {
   if (!befund || !befund.schirm) return { verweigert: null, art: "schirm-fehlt", motif: "l'écran de l'essai n'est pas présent" };
   const a = befund.aktion || {};
   if (!a.da || a.sichtbar === false) {
+    // L'ANCRE QUE L'APP NE PORTE NULLE PART (table du code, `ankren-im-code.mjs`,
+    // relevée par `liens.mjs --ancres` et non par moi). Mesuré le 15.10 : 41
+    // essais interdits de la fenêtre et 5 du bloc des sept jours tombaient dans
+    // ce cas et auraient rendu un refus PROUVÉ sur une ancre inexistante.
+    if (imCode === false)
+      return { verweigert: null, art: "aktion-fehlt-ankre-nicht-im-code",
+        motif: `l'action est introuvable, et l'app ne porte l'ancre « ${String(anker).slice(0, 60)} » nulle part`
+          + " (table du code) : une absence ne prouve un refus que si l'ancre existe" };
     // LA SECONDE MOITIÉ DE LA MÊME GARDE, quand la table d'ancres du banc (K2,
     // `--banc-anker`) est posée : une ancre que le banc ne connaît PAS pour cet
     // écran et ce profil n'est pas une ancre absente, c'est une ancre qui

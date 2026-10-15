@@ -22,6 +22,7 @@ import { KontextPool } from "../../../scripts/v10/lauf4/ecran/konten.mjs";
 import { FakeBrowser, neueSzene, fakeState, fakeStateFs } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
 import { beweisZeile, pruefeBeweisZeile } from "../../../scripts/v10/lauf4/ecran/beweis.mjs";
 import { ankommen, voletOeffnen } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
+import { ankerImCode } from "../../../scripts/v10/lauf4/ecran/ankren-im-code.mjs";
 
 const BASIS = "http://lauf4.staging.localhost:4609";
 
@@ -162,8 +163,15 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
       ...GESTE, id: "2026-11-26|statistiker|lohn-schreiben|wrong-actor", akteur: { profil: "statistiker", konto: "p-rolle-statistiker" },
       tor: "lohnRepository.speichern", erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" }, kontrollen: ["WRONG ACTOR"],
       eingabe: { basis: { art: "rest", tabelle: "app_state", methode: "PATCH", filter: { key: "eq.state:lohn" }, body: { value: {} } } },
-      rezept: { schirm: "statistik", schritte: [{ klick: "lohn.speichern" }] }, lesen: [],
+      // 15.10 : cette recette portait « lohn.speichern », une ancre que l'app NE
+      // PORTE PAS. La garde posée ce jour-là l'a attrapée — une absence ne
+      // prouve un refus que si l'ancre existe — et elle a eu raison : ce décor
+      // prouvait la loi du refus sur une ancre inventée. Elle joue maintenant
+      // une ancre réelle du code, et l'épreuve ci-dessous interdit qu'elle
+      // redevienne une fiction.
+      rezept: { schirm: "statistik", schritte: [{ klick: "lohn.buero.pruefen" }] }, lesen: [],
     };
+    expect(ankerImCode("lohn.buero.pruefen"), "le décor doit jouer une ancre que l'app porte vraiment").toBe(true);
     const sz = { "p-rolle-statistiker": neueSzene({ menue: ["statistik"], anker: {} }) };
     let b = buehne({ szenen: sz });
     let r = await b.spieler.geste(VERBOT);

@@ -91,6 +91,15 @@ describe("LAUF 4 · K9 · l'essai interdit", () => {
     expect(verbotVerdikt(inconnue, { verweigert: true, art: "rls-42501" })).toMatchObject({ status: "BLOCKED", klasse: "I" });
     expect(uiUrteil({ schirm: true, aktion: { da: false } }, "", { anker: "lohn-stundenloehne", imBanc: true }))
       .toMatchObject({ art: "aktion-fehlt", verweigert: true });
+    // ET LA MÊME GARDE SUR LA TABLE DU CODE, qui elle EXISTE déjà (relevée par
+    // `liens.mjs --ancres`, pas par moi) : une ancre que l'app ne porte nulle
+    // part ne prouve aucun refus par son absence.
+    const pasDansLeCode = uiUrteil({ schirm: true, aktion: { da: false } }, "", { anker: "mitarbeiter-vorschuss", imCode: false });
+    expect(pasDansLeCode).toMatchObject({ art: "aktion-fehlt-ankre-nicht-im-code", verweigert: null });
+    expect(verbotVerdikt(pasDansLeCode, { verweigert: true, art: "rls-42501" })).toMatchObject({ status: "BLOCKED", klasse: "I" });
+    expect(uiUrteil({ schirm: true, aktion: { da: false } }, "", { anker: "lnb-rechnung-abgleich", imCode: true }))
+      .toMatchObject({ art: "aktion-fehlt", verweigert: true });
+
     // sans troisième argument, rien ne change : les verdicts d'avant tiennent
     expect(uiUrteil({ schirm: true, aktion: { da: false } })).toMatchObject({ art: "aktion-fehlt", verweigert: true });
     expect(uiUrteil({ schirm: true, aktion: { da: false } }, "", { anker: "lohn-stundenloehne" }))

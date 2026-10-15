@@ -40,7 +40,7 @@ import { uhrQuelle, versatzFuer, uhrSetzen, PRAESENZ_QUELLE, PRAESENZ_TAKT_MS } 
 import { KontextPool, stateDir, statePfad, stateBefund, stateSchreiben, kontenFilter, kontoFuerLeser, kontoPruefen, originVon } from "./konten.mjs";
 import { ursacheBenennen, klasseVon } from "./ursache.mjs";
 import { beweisZeile, beweisSchreiben, beweisDatei, statusLesen, herkunftBlock } from "./beweis.mjs";
-import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt } from "./verbot.mjs";
+import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, ankerArt, verbotVerdikt, basisNoetig, loeschenErlaubt } from "./verbot.mjs";
 import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
   refusInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen,
@@ -49,6 +49,7 @@ import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt,
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
 import { kameraFolien, kameraVorbereiten, barcodeQuelle } from "./kamera.mjs";
 import { basisPruefen } from "./anmelden.mjs";
+import { ankerImCode } from "./ankren-im-code.mjs";
 import { gardeSetzen, netzBericht, abgewiesenDatei, abgewiesenSchreiben } from "./netz.mjs";
 import { STANDARD_HOST, STANDARD_PORT, MANIFEST, standardKopieWurzel, serviertePruefen } from "./kopie.mjs";
 import { resoudreCheminChromium } from "./chromium-resoudre.mjs";
@@ -413,7 +414,7 @@ export class Spieler {
     const aktion = await aktionLesen(e.page, anker, { timeoutMs: Math.min(this.timeoutMs, 8000) });
     let ui;
     if (!aktion.da || !aktion.sichtbar || aktion.deaktiviert || this.trocken) {
-      ui = uiUrteil({ schirm: true, aktion, geklickt: false }, "", { anker, imBanc: this.ankerImBanc(g, anker) });
+      ui = uiUrteil({ schirm: true, aktion, geklickt: false }, "", { anker, imBanc: this.ankerImBanc(g, anker), imCode: ankerArt(anker) === "name" ? ankerImCode(anker) : null });
     } else {
       await toastsHolen(e.page);
       const schritte = schritteVon(g);
