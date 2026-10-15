@@ -2275,3 +2275,91 @@ describe("LAUF 4 · banc · la limite de mot, et non l'octet de recul", () => {
     expect(aveugle).toBeLessThanOrEqual(507);
   });
 });
+
+// ============================================================
+//  L'ENVELOPPE DE LA GARDE CACHAIT LA SIGNATURE DÉCLARÉE
+//  (15.10.2026, après le rejeu — trouvaille de la première fenêtre)
+// ============================================================
+//  `mitWache` (src/lib/torwache.js:93) remplace CHAQUE fonction écrivante
+//  d'un repository par une enveloppe `(...a) => { … }`. Le joueur prenait
+//  bien soin de lire « la fonction BRUTE, pas l'enveloppe que `torAufloesen`
+//  rend » — mais la seule enveloppe qu'il savait éviter était la SIENNE. Celle
+//  de la garde est posée par le module lui-même, à l'export, et c'est elle que
+//  `ctx.tor.objekt[methode]` rend.
+//
+//  Donc `parameterNamen` rendait null (`...a` n'est pas un nom simple),
+//  `argumenteNachSignatur` déclinait, et le joueur passait UN SEUL OBJET à une
+//  porte à quatre places. `projekteRepository.katalogSetzen` en est le cas
+//  pur : elle DÉCLARE `(kunde, code, preis, akteur)`, le geste porte les
+//  quatre noms, et elle recevait l'objet entier en premier argument — `clean`
+//  en faisait « [object Object] », qui devenait la CLEF du catalogue. La porte
+//  rendait « ok ». Le banc lisait vert. Le prix du client visé n'avait jamais
+//  bougé.
+//
+//  C'EST LE MÊME PIÈGE QUE `fn.length`, QUE J'AVAIS NOMMÉ ET MAL APPLIQUÉ :
+//  je l'avais vérifié pour la table statique, qui lit la DÉCLARATION, et pas
+//  pour l'appelant, qui lit la fonction D'EXÉCUTION. La leçon ne valait pas
+//  pour un seul de mes deux instruments.
+describe("LAUF 4 · banc · l'enveloppe de la garde cachait la signature déclarée", () => {
+  const ctx = () => ({ tag: "2026-12-10", geste: { id: "essai-enveloppe", uhr: "2026-12-10T10:00" },
+    akteur: { profil: "master", konto: "p-rolle-master", name: "Wilfrid Nya",
+      drole: "master", maId: null } });
+  const mitTor = async (name) => {
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    return { ...ctx(), tor: await torAufloesen(name) };
+  };
+
+  it("ⓠ LA CAUSE : la fonction que l'appelant tient est l'enveloppe de la garde", async () => {
+    const { parameterNamen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const c = await mitTor("projekteRepository.katalogSetzen");
+    const vive = c.tor.objekt[c.tor.methode];
+    expect(typeof vive).toBe("function");
+    // L'enveloppe : un reste, donc aucun nom simple, donc null.
+    expect(String(vive)).toMatch(/\(\s*\.\.\./);
+    expect(parameterNamen(vive)).toBeNull();
+    // La DÉCLARATION, au même endroit que le registre l'annonce, en porte quatre.
+    expect(c.tor.datei).toBe("src/modules/projekte/repository.js");
+    expect(c.tor.zeile.zeile).toBe(422);
+  });
+
+  it("① la signature déclarée remplit les quatre places, et l'acteur vient de la SESSION", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const c = await mitTor("projekteRepository.katalogSetzen");
+    const r = await argumenteBauen("projekteRepository.katalogSetzen",
+      { kunde: "DB InfraGO · RB Mitte", code: "ARB", preis: 1200 }, c);
+    expect(r.modus).toBe("signature");
+    expect(r.args).toEqual(["DB InfraGO · RB Mitte", "ARB", 1200, "Wilfrid Nya"]);
+  });
+
+  it("② CE QUE LA RÈGLE NE TOUCHE PAS : une porte à UNE place garde le passage par objet", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const c = await mitTor("fuhrparkRepository.speichern");
+    const r = await argumenteBauen("fuhrparkRepository.speichern",
+      { fahrzeug: { id: "f1", kennzeichen: "KA-JS-101" } }, c);
+    // `argumenteNachSignatur` décline sous deux noms : la règle de la
+    // coïncidence de nom (paramètre unique « X », clef unique « X ») est une
+    // AUTRE règle, et elle n'est pas posée ici.
+    expect(r.modus).toBe("objet");
+  });
+
+  it("③ UN REGISTRE QUI MENT NE DICTE PAS UNE SIGNATURE : la ligne doit nommer la méthode", async () => {
+    const { parameterNamenErklaert } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    expect(parameterNamenErklaert("src/modules/projekte/repository.js", 422, "katalogSetzen"))
+      .toEqual(["kunde", "code", "preis", "akteur"]);
+    // La même ligne, un autre nom de méthode : on décline au lieu de lire la
+    // signature du voisin.
+    expect(parameterNamenErklaert("src/modules/projekte/repository.js", 422, "nachtragErfassen")).toBeNull();
+    // Une ligne hors du fichier, un fichier absent : on décline.
+    expect(parameterNamenErklaert("src/modules/projekte/repository.js", 999999, "katalogSetzen")).toBeNull();
+    expect(parameterNamenErklaert("src/modules/projekte/nexistepas.js", 422, "katalogSetzen")).toBeNull();
+    expect(parameterNamenErklaert(null, null, "katalogSetzen")).toBeNull();
+  });
+
+  it("④ RIEN NE S'INVENTE : une place que le geste ne nomme pas laisse le passage par objet", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const c = await mitTor("projekteRepository.katalogSetzen");
+    const r = await argumenteBauen("projekteRepository.katalogSetzen",
+      { kunde: "DB InfraGO · RB Mitte", preis: 1200 }, c);
+    expect(r.modus).toBe("objet");
+  });
+});
