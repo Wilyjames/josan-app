@@ -1,0 +1,138 @@
+// ============================================================
+//  LAUF 4 · D1 · LES CITATIONS DU SWEEP QUE MES CORRECTIONS ONT PÉRIMÉES.
+//
+//  CE QUE CE MODULE NE REFAIT PAS. M4 a mesuré le 15.10.2026 que le registre
+//  nomme la FAÇADE pour 191 portes sur 672, et son outil
+//  (`outils/M4/registre-facade-ou-corps.mjs`) est LA liste de ce fait : je ne
+//  la recopie pas (doctrine S-072, une liste par fait, importée jamais
+//  recopiée). J'ai écrit une recopie, je l'ai mesurée moins bonne que la
+//  sienne (23 puis 26 paires contre ses 28), et je l'ai RETIRÉE.
+//
+//  CE QUE CE MODULE MESURE, ET QUE RIEN D'AUTRE NE MESURE. En faisant tourner
+//  SON outil sur MON arbre, il rend 163 façades au lieu de 191 — et le module
+//  `kraftstoff` DISPARAÎT entièrement de son tableau, ses 28 portes avec,
+//  sans une plainte, pendant que son verdict dit encore « le dénombrement
+//  vaut ». La cause n'est pas son détecteur : c'est que `gate-sweep.json`
+//  cite `datei`+`zeile`, et que MES PROPRES CORRECTIONS ont ajouté 85 lignes
+//  et retiré 4 à `src/modules/kraftstoff/repository.js`. La ligne 2345 était
+//  `async uebersicht(maId) { return kv.uebersicht(maId); }` sur le socle ;
+//  sur ma tête elle tombe au milieu d'une projection.
+//
+//  POURQUOI ÇA NE CRIE PAS. Son détecteur se rabat sur le nom de la porte
+//  quand la ligne citée ne porte pas `async <nom>(` :
+//      const nom = (l.match(/^\s*async\s+(\w+)\s*\(/) || [])[1]
+//                  || String(t.porte).split(".").pop();
+//  donc `nom` n'est jamais vide, donc rien n'entre dans `portesSansNomReconnu`,
+//  donc la porte sort du compte EN SILENCE. Ce n'est pas une faute de son
+//  outil : c'est la faute de TOUT instrument qui lit un numéro de ligne
+//  enregistré. Le sien l'a juste rendue visible, parce qu'il compte.
+//
+//  LA RÈGLE QUE ÇA DONNE : UNE LIGNE CITÉE N'EST PAS UNE ADRESSE, C'EST UNE
+//  PHOTO. Elle vaut jusqu'à la prochaine pose dans le fichier, et la clause
+//  546 veut la ligne d'aujourd'hui. Un instrument qui lit `zeile` doit donc
+//  COMPARER le nom trouvé à la ligne au nom de la porte, et crier quand ils
+//  diffèrent — c'est la seule garde qui transforme une dérive silencieuse en
+//  défaut nommé.
+//
+//  LA COLONNE TÉMOIN, SANS LAQUELLE LE CHIFFRE NE VAUT RIEN. Une citation qui
+//  ne tombe pas sur la déclaration attendue n'est pas forcément périmée : le
+//  sweep peut citer, à dessein, la ligne d'une ÉCRITURE à l'intérieur de la
+//  porte. Ma première version comptait 155 citations « périmées » sur 672 en
+//  mélangeant les deux populations — un chiffre sur lequel on ne peut rien
+//  faire. Chaque citation est donc lue DEUX FOIS : sur ma tête et sur
+//  `origin/v2-socle`. Seule compte comme PÉRIMÉE PAR MA POSE celle qui tombe
+//  juste sur le socle et faux chez moi. C'est la loi des deux colonnes, et je
+//  l'applique à mon propre instrument avant de l'appliquer à l'app.
+//
+//  LA GARDE DE CE MODULE. Sortie 1 dès qu'une citation est périmée PAR MA POSE :
+//  c'est un défaut, et il est à moi. Sortie 1 aussi si le sweep est illisible
+//  ou vide, ou si le socle n'est pas lisible — un instrument qui n'a pas lu son
+//  objet, ou qui a perdu sa colonne témoin, doit le dire au lieu de rendre
+//  « 0 périmée ».
+//
+//  Usage : node scripts/v10/lauf4/d1-citations-du-sweep-perimees.mjs
+// ============================================================
+import { readFileSync, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const RACINE = fileURLToPath(new URL("../../../", import.meta.url));
+const SWEEP = RACINE + "src/diagnose/gate-sweep.json";
+
+const fehler = [];
+let sweep = null;
+try { sweep = JSON.parse(readFileSync(SWEEP, "utf8")); }
+catch (e) { fehler.push(`gate-sweep.json illisible : ${e.message}`); }
+const tore = (sweep && Array.isArray(sweep.tore) ? sweep.tore : []);
+if (!fehler.length && !tore.length) fehler.push("le sweep ne porte aucune porte : rien n'a été mesuré");
+
+const cache = new Map();
+function zeilen(f) {
+  if (!cache.has(f)) {
+    const p = RACINE + f;
+    cache.set(f, existsSync(p) ? readFileSync(p, "utf8").split("\n") : null);
+  }
+  return cache.get(f);
+}
+
+/** La MÊME ligne sur le socle : la colonne témoin. */
+const socleCache = new Map();
+function socleZeilen(f) {
+  if (!socleCache.has(f)) {
+    try {
+      socleCache.set(f, execFileSync("git", ["show", `origin/v2-socle:${f}`],
+        { cwd: RACINE, maxBuffer: 1 << 28 }).toString().split("\n"));
+    } catch { socleCache.set(f, null); }
+  }
+  return socleCache.get(f);
+}
+
+/** Le nom de méthode que porte RÉELLEMENT la ligne citée, s'il y en a un. */
+const nomDeLaLigne = (l) =>
+  ((l || "").match(/^\s*(?:async\s+)?([A-Za-z_$][\w$]*)\s*\(/) || [])[1] || null;
+
+const vu = { portes: 0, citees: 0, lisibles: 0, socleLisible: 0 };
+const classe = { justeDesDeuxCotes: 0, fausseDesDeuxCotes: 0, perimeeParMaPose: [], reparreeParMaPose: 0 };
+for (const t of tore) {
+  vu.portes++;
+  if (!t.datei || !t.zeile) continue;
+  vu.citees++;
+  const a = zeilen(t.datei);
+  if (!a) continue;
+  vu.lisibles++;
+  const s = socleZeilen(t.datei);
+  if (!s) { fehler.push(`colonne témoin absente : ${t.datei} illisible sur origin/v2-socle`); continue; }
+  vu.socleLisible++;
+  const attendu = String(t.porte).split(".").pop();
+  const chezMoi = nomDeLaLigne(a[t.zeile - 1]) === attendu;
+  const surSocle = nomDeLaLigne(s[t.zeile - 1]) === attendu;
+  if (chezMoi && surSocle) classe.justeDesDeuxCotes++;
+  else if (!chezMoi && !surSocle) classe.fausseDesDeuxCotes++;
+  else if (!chezMoi && surSocle) classe.perimeeParMaPose.push({ porte: t.porte, ort: `${t.datei}:${t.zeile}`,
+    attendu, trouve: nomDeLaLigne(a[t.zeile - 1]) || "(aucune déclaration)" });
+  else classe.reparreeParMaPose++;
+}
+
+const parFichier = new Map();
+for (const p of classe.perimeeParMaPose) {
+  const f = p.ort.replace(/:\d+$/, "");
+  parFichier.set(f, (parFichier.get(f) || 0) + 1);
+}
+
+console.log(`portes du sweep : ${vu.portes} · citées (datei+zeile) : ${vu.citees}`);
+console.log(`fichiers lisibles chez moi : ${vu.lisibles} · et sur le socle : ${vu.socleLisible}`);
+console.log("");
+console.log(`juste des deux côtés              : ${classe.justeDesDeuxCotes}`);
+console.log(`fausse des deux côtés (PAS à moi) : ${classe.fausseDesDeuxCotes}`);
+console.log(`réparée par ma pose               : ${classe.reparreeParMaPose}`);
+console.log(`PÉRIMÉE PAR MA POSE               : ${classe.perimeeParMaPose.length}`);
+console.log("");
+for (const [f, n] of [...parFichier].sort((a, b) => b[1] - a[1]))
+  console.log(`${String(n).padStart(5)}  ${f}`);
+if (classe.perimeeParMaPose.length) {
+  console.log("\nchacune, nommée :");
+  for (const p of classe.perimeeParMaPose)
+    console.log(`  ${p.ort.padEnd(52)} attendu « ${p.attendu} » · trouvé « ${p.trouve} »`);
+}
+if (fehler.length) { console.log("\nL'INSTRUMENT N'A PAS LU SON OBJET :"); for (const f of fehler) console.log("  · " + f); }
+process.exit(fehler.length || classe.perimeeParMaPose.length ? 1 : 0);

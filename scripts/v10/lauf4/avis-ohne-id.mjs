@@ -141,8 +141,17 @@ export const TABELLE = [
     motif: "GARDE DE CONTENU POSÉE le 15.10.2026 (D1). Sa garde de transition ne tenait PAS : `alt.status !== \"eingereicht\"` surveille un statut que le succès de cette porte ne déplace pas. Le même fichier redéposé n'écrivait rien (`new Set`, somme inchangée, `delta` 0) et rappelait pourtant le gestionnaire sur un dossier non modifié. Mesuré : le magasin IDENTIQUE, deux cloches. C'est le cas qui a resserré la règle de cet instrument" },
   { datei: "modules/kraftstoff/repository.js", porte: "ablehnen", klasse: "N",
     motif: "`a.status !== \"eingereicht\" → « Anfrage bereits bearbeitet »` — relu le 15.10 : le succès pose « abgelehnt »" },
-  { datei: "modules/kraftstoff/repository.js", porte: "belegPruefen", klasse: "N",
-    motif: "`b.status !== \"eingereicht\" → « Tankbeleg nicht prüfbar »` — relu le 15.10 : le succès pose « geprueft »" },
+  // LIGNE RETIRÉE le 15.10.2026 (D1), et la trace reste ici plutôt que dans un
+  //  silence. Elle disait : « modules/kraftstoff/repository.js :: belegPruefen,
+  //  klasse N, `b.status !== "eingereicht" → « Tankbeleg nicht prüfbar »` —
+  //  relu le 15.10 : le succès pose « geprueft » ». Elle n'a plus d'objet :
+  //  MA PROPRE CORRECTION de la dette du compteur 477, le même jour, a donné
+  //  aux DEUX branches de cette cloche l'id `tankbeleg-pruefung:<belegId>`, donc
+  //  il n'y a plus ici d'avis sans identité à classer. La clause ⑦ de mon banc
+  //  `d1-09` l'a dit avant moi — « la table ne garde aucune ligne sans site :
+  //  elle ne parle pas d'un code disparu » — et c'est elle qui a raison : une
+  //  ligne gardée après la correction qu'elle décrit ferait dire à la table
+  //  qu'un défaut vit encore là où il est payé.
   // ---- modules/ln ----
   { datei: "modules/ln/hooks.js", porte: "notifySakra", klasse: "N",
     motif: "CÂBLAGE REFAIT le 15.10.2026 (D1) : la porte se gardait déjà (`if (schonGeprueft) return`) mais l'écran sonnait APRÈS, sans condition. La porte rend maintenant `schonSo: true` (drapeau additif) et l'écran n'appelle `notifySakra` que si l'acte a eu lieu. Des deux avis, seul `ln_akzeptiert` a un appelant : `notifySakra(e, false)` ne se lit nulle part" },

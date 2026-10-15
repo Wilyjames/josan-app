@@ -1,6 +1,6 @@
 {
   "titel": "LAUF 4 · Die Invarianten des Abends",
-  "erzeugtAm": "2026-10-12", "nachgefuehrtAm": "2026-10-14",
+  "erzeugtAm": "2026-10-12", "nachgefuehrtAm": "2026-10-15",
   "stand": "35af54be4 (train 60 — die Zeilen sind GEGEN DIESEN Baum geprueft)",
   "los": "M7",
   "regel": "Jeder Satz ist aus dem HEUTIGEN Code gezogen (Klausel 546: alte Tests sind Spuren, nie Erwartungen). Ein Satz ohne nachgewiesenen Leser ist kein Invariant und steht unter `verworfen`.",
@@ -130,7 +130,7 @@
           "modul": "zeitbefund",
           "was": "zeitbefundBauen — die Herkunft der Zelle am Schirm",
           "datei": "src/modules/zeitbefund/adapter.js",
-          "zeile": 140,
+          "zeile": 195,
           "anker": "durchfuehrung = null, conf"
         },
         {
@@ -189,7 +189,7 @@
           "modul": "zeitbefund",
           "was": "zb.versprechen — die Zusage im Zeitbefund des Tages",
           "datei": "src/modules/zeitbefund/adapter.js",
-          "zeile": 166,
+          "zeile": 221,
           "anker": "Elle voyage"
         }
       ],
@@ -249,7 +249,7 @@
           "modul": "zeitbefund",
           "was": "zb.versprechen — die Zusage im Zeitbefund des Tages",
           "datei": "src/modules/zeitbefund/adapter.js",
-          "zeile": 166,
+          "zeile": 221,
           "anker": "Elle voyage"
         }
       ],
