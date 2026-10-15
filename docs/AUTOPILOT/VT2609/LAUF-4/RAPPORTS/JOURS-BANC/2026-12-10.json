@@ -17,20 +17,20 @@
   },
   "gespielt": 116,
   "summe": {
-    "FAIL": 42,
-    "MONDE": 26,
-    "PASS": 46,
-    "NICHT_SPIELBAR": 2
+    "FAIL": 39,
+    "MONDE": 24,
+    "PASS": 48,
+    "NICHT_SPIELBAR": 5
   },
   "dauer": {
-    "aufbau_ms": 603,
-    "gesten_ms": 122251,
-    "gesamt_ms": 122853
+    "aufbau_ms": 569,
+    "gesten_ms": 108856,
+    "gesamt_ms": 109425
   },
   "klassen": {
-    "FAIL": 42,
-    "MONDE": 26,
-    "NICHT_SPIELBAR": 2
+    "FAIL": 39,
+    "MONDE": 24,
+    "NICHT_SPIELBAR": 5
   },
   "ecarts": [
     {
@@ -225,9 +225,9 @@
     {
       "id": "2026-12-10|projektmanager|machbarkeit-variante|B08#woche3",
       "tor": "projekteRepository.varianteSpeichern",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Projekt nicht gefunden"
+      "zitat": "Projekte : le geste ne nomme aucun « projektId », que la porte exige en première position"
     },
     {
       "id": "2026-12-10|statistiker|projekte-lesen|B08#woche3",
@@ -267,16 +267,16 @@
     {
       "id": "2026-12-10|projektmanager|variante-annehmen-refus|B08#woche3",
       "tor": "projekteRepository.varianteAnnehmen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: ein Auftrag wird nur von der Geschäftsführung unter Bedingungen angenommen (projektmanager) », obtenu « Keine Berechtigung: ein Auftrag wird nur von der Geschäftsführung unter Bedingungen angenommen (ohne Rolle) »"
+      "zitat": "Projekte : le geste ne nomme aucun « projektId », que la porte exige en première position"
     },
     {
       "id": "2026-12-10|gf|variante-annehmen|B08#woche3",
       "tor": "projekteRepository.varianteAnnehmen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung: ein Auftrag wird nur von der Geschäftsführung unter Bedingungen angenommen (ohne Rolle)"
+      "zitat": "Projekte : le geste ne nomme aucun « projektId », que la porte exige en première position"
     },
     {
       "id": "2026-12-10|lohn|nachtrag-lesen|M14-2026-11#woche3",
@@ -290,7 +290,7 @@
       "tor": "zeitbefundRepository.abrechnungNachtragen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (482 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
+      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (459 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
     },
     {
       "id": "2026-12-10|teamleiter|cloche-machbarkeit|B08#woche3",
@@ -363,13 +363,6 @@
       "zitat": "relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
     },
     {
-      "id": "2026-12-10|k10-teamleiter-refus-lohn#deckung",
-      "tor": "lohnKlaerungRepository.anlegen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucun Mitarbeiter « undefined » dans le monde"
-    },
-    {
       "id": "2026-12-10|fuhrpark|fahrzeug-freigeben|KA-VT2603-B03#woche3",
       "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
       "verdict": "FAIL",
@@ -438,13 +431,6 @@
       "verdict": "MONDE",
       "klasse": null,
       "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « vollständig, zwei Rechnungen » (états vus : Defizit)"
-    },
-    {
-      "id": "2026-12-10|k10-einsatzleiter-refus-lohn#deckung",
-      "tor": "lohnKlaerungRepository.anlegen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucun Mitarbeiter « undefined » dans le monde"
     },
     {
       "id": "2026-12-10|mitarbeiter|chat-lohn|M06#woche3",
@@ -536,11 +522,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 42,
+    "A": 34,
     "B": 0,
     "C": 0,
+    "K": 5,
     "I": 0,
-    "M": 26,
-    "OFFEN": 49
+    "M": 24,
+    "OFFEN": 54
   }
 }

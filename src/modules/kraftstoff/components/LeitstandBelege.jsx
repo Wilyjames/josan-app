@@ -287,7 +287,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
             transaction, il ne se défaisait pas. */}
         {verlust && !verlust.zurueckgenommenAm &&
           <div className="kf-lt-akt no-print">
-            <RevisionKnopf darf={darfRevidieren} toast={toast}
+            <RevisionKnopf darf={darfRevidieren} toast={toast} anker="kraftstoff-belegverlust-zuruecknehmen" datenId={verlust.id}
               label="Belegverlust zurücknehmen"
               bestaetigen="Zurücknehmen"
               titel={tt("Der Tankbeleg wird wieder erwartet — Erinnerungen laufen weiter.")}
@@ -304,7 +304,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
         ✗ {tt("Fehlendes Geld gebucht")} — <b>{euro(Math.abs(fehlBuchung.betrag))}</b>
         {fehlBuchung.notiz ? " · " + fehlBuchung.notiz : ""}
         <div className="kf-lt-akt no-print">
-          <RevisionKnopf darf={darfRevidieren} toast={toast}
+          <RevisionKnopf darf={darfRevidieren} toast={toast} anker="kraftstoff-buchung-zuruecknehmen" datenId={fehlBuchung.id}
             label="Buchung zurücknehmen"
             bestaetigen="Zurücknehmen"
             titel={tt("Gegenbuchung — die Zeile bleibt lesbar, das Konto wird entlastet.")}
@@ -352,7 +352,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
               nouvelle Prüfung qui rebooke la différence. */}
           <RevisionsVerlauf beleg={a.beleg} />
           <div className="kf-lt-akt no-print">
-            <RevisionKnopf darf={darfRevidieren} toast={toast}
+            <RevisionKnopf darf={darfRevidieren} toast={toast} anker="kraftstoff-pruefung-wieder-oeffnen" datenId={a.beleg.id}
               label="Prüfung wieder öffnen"
               titel={tt("Der geprüfte Betrag wird erneut entschieden — der Mitarbeiter wird benachrichtigt.")}
               platzhalter="z. B. Betrag falsch gelesen — 84,10 € statt 8,41 € …"
@@ -436,7 +436,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                 </div>
                 <div className="kf-lt-akt no-print">
                   {/* S71 (05.09) — la surcharge SCHREIBRECHTE, ici aussi. */}
-                  <RevisionKnopf darf={darfSchreiben("kraftstoff", drole, (lt && lt.schreibRechte) || null)} toast={toast}
+                  <RevisionKnopf darf={darfSchreiben("kraftstoff", drole, (lt && lt.schreibRechte) || null)} toast={toast} anker="kraftstoff-tankbeleg-papierkorb" datenId={b.id}
                     label="Tankbeleg wiederherstellen"
                     bestaetigen="Wiederherstellen"
                     titel={tt("Die Belegzeile kommt zurück in die Prüfung — Betrag und Datei unverändert.")}

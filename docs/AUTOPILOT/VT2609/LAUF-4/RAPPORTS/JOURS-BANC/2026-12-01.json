@@ -22,22 +22,22 @@
   },
   "gespielt": 212,
   "summe": {
-    "FAIL": 77,
-    "NICHT_SPIELBAR": 37,
-    "PASS": 73,
-    "MONDE": 23,
-    "FEHLER": 2
+    "FAIL": 76,
+    "NICHT_SPIELBAR": 49,
+    "PASS": 75,
+    "MONDE": 11,
+    "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 83,
-    "gesten_ms": 41443,
-    "gesamt_ms": 41525
+    "aufbau_ms": 58,
+    "gesten_ms": 37626,
+    "gesamt_ms": 37685
   },
   "klassen": {
-    "FAIL": 77,
-    "NICHT_SPIELBAR": 37,
-    "MONDE": 23,
-    "FEHLER": 2
+    "FAIL": 76,
+    "NICHT_SPIELBAR": 49,
+    "MONDE": 11,
+    "FEHLER": 1
   },
   "ecarts": [
     {
@@ -101,56 +101,56 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 633 → 634 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 633 → 634 avis)"
+      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; unbest (statut lu « offen », attendu « bestätigt »)"
     },
     {
       "id": "2026-12-01|mitarbeiter|schicht-bestaetigen|M04-B07-0600#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 634 → 635 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 634 → 635 avis)"
+      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; unbest (statut lu « offen », attendu « bestätigt »)"
     },
     {
       "id": "2026-12-01|mitarbeiter|schicht-bestaetigen|M06-B02-0600#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 635 → 636 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 635 → 636 avis)"
+      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; unbest (statut lu « offen », attendu « bestätigt »)"
     },
     {
       "id": "2026-12-01|mitarbeiter|schicht-bestaetigen|M08-B03-0600#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 636 → 637 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 636 → 637 avis)"
+      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; unbest (statut lu « offen », attendu « bestätigt »)"
     },
     {
       "id": "2026-12-01|mitarbeiter|schicht-bestaetigen|M09-B02-2200#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 637 → 638 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 637 → 638 avis)"
+      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; unbest (statut lu « offen », attendu « bestätigt »)"
     },
     {
       "id": "2026-12-01|mitarbeiter|schicht-bestaetigen|M10-B02-0600#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 638 → 639 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 638 → 639 avis)"
+      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; unbest (statut lu « offen », attendu « bestätigt »)"
     },
     {
       "id": "2026-12-01|mitarbeiter|schicht-bestaetigen|M10-B03-1300#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 639 → 640 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 639 → 640 avis)"
+      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; unbest (statut lu « offen », attendu « bestätigt »)"
     },
     {
       "id": "2026-12-01|mitarbeiter|schicht-bestaetigen|M13-B04-0600#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 640 → 641 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 640 → 641 avis)"
+      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; unbest (statut lu « offen », attendu « bestätigt »)"
     },
     {
       "id": "2026-12-01|mitarbeiter|anwesenheit-unterwegs|M01-B05-0600#v3",
@@ -260,9 +260,9 @@
     {
       "id": "2026-12-01|mitarbeiter|krank-und-checkin|M05#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+      "zitat": "aucune Schicht de Lukas Brandt le 2026-12-01 au plan"
     },
     {
       "id": "2026-12-01|gf|recht-entziehen|kraftstoff#v3",
@@ -575,23 +575,16 @@
     {
       "id": "2026-12-01|k10-mitarbeiter-refus-chat-chatrepository-senden#deckung",
       "tor": "chatRepository.senden",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "Chat : le geste ne nomme pas la conversation"
+      "zitat": "refus attendu pour « Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : `if (nurLesen || …) return` src/modules/chat/components/MaChatSchichten.jsx:331, champ Disposition désactivé avec le mot src/legacy/App.jsx:20835-20836 », obtenu « message vide : la règle du vide refuse l'envoi »"
     },
     {
       "id": "2026-12-01|einsatzleiter|bett-doppelt|U01#v3",
       "tor": "unterkunftRepository.belegen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « le lit est déjà occupé : l'app avertit et n'écrit rien en silence », obtenu « Cannot destructure property 'maId' of 'undefined' as it is undefined. »"
-    },
-    {
-      "id": "2026-12-01|k10-statistiker-refus-bestaetigung#deckung",
-      "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "Bestätigung : aucun Mitarbeiter désigné"
+      "zitat": "Unterkunft : le geste ne nomme pas « von », que la porte exige"
     },
     {
       "id": "2026-12-01|lohn|lohnabzug-bestaetigen|M11#v3",
@@ -603,86 +596,86 @@
     {
       "id": "2026-12-01|statistiker|kosten-zuordnen|B03-1#v3",
       "tor": "statistikRepository.zuordnungSetzen",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "le geste ne nomme ni id ni désignation de position"
+      "zitat": "Statistik : le geste ne nomme ni id ni désignation de position de coûts"
     },
     {
       "id": "2026-12-01|statistiker|kosten-zuordnen|B03-2#v3",
       "tor": "statistikRepository.zuordnungSetzen",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "le geste ne nomme ni id ni désignation de position"
+      "zitat": "Statistik : le geste ne nomme ni id ni désignation de position de coûts"
     },
     {
       "id": "2026-12-01|statistiker|kosten-zuordnen|B05-3#v3",
       "tor": "statistikRepository.zuordnungSetzen",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "le geste ne nomme ni id ni désignation de position"
+      "zitat": "Statistik : le geste ne nomme ni id ni désignation de position de coûts"
     },
     {
       "id": "2026-12-01|statistiker|kosten-zuordnen|B05-4#v3",
       "tor": "statistikRepository.zuordnungSetzen",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "le geste ne nomme ni id ni désignation de position"
+      "zitat": "Statistik : le geste ne nomme ni id ni désignation de position de coûts"
     },
     {
       "id": "2026-12-01|statistiker|kosten-zuordnen|B02-5#v3",
       "tor": "statistikRepository.zuordnungSetzen",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "le geste ne nomme ni id ni désignation de position"
+      "zitat": "Statistik : le geste ne nomme ni id ni désignation de position de coûts"
     },
     {
       "id": "2026-12-01|statistiker|kosten-zuordnen|B02-6#v3",
       "tor": "statistikRepository.zuordnungSetzen",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "le geste ne nomme ni id ni désignation de position"
+      "zitat": "Statistik : le geste ne nomme ni id ni désignation de position de coûts"
     },
     {
       "id": "2026-12-01|statistiker|kosten-zuordnen|B07-7#v3",
       "tor": "statistikRepository.zuordnungSetzen",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "le geste ne nomme ni id ni désignation de position"
+      "zitat": "Statistik : le geste ne nomme ni id ni désignation de position de coûts"
     },
     {
       "id": "2026-12-01|statistiker|kosten-zuordnen|B07-8#v3",
       "tor": "statistikRepository.zuordnungSetzen",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "le geste ne nomme ni id ni désignation de position"
+      "zitat": "Statistik : le geste ne nomme ni id ni désignation de position de coûts"
     },
     {
       "id": "2026-12-01|statistiker|kosten-zuordnen|B01-9#v3",
       "tor": "statistikRepository.zuordnungSetzen",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "le geste ne nomme ni id ni désignation de position"
+      "zitat": "Statistik : le geste ne nomme ni id ni désignation de position de coûts"
     },
     {
       "id": "2026-12-01|statistiker|kosten-zuordnen|B01-10#v3",
       "tor": "statistikRepository.zuordnungSetzen",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "le geste ne nomme ni id ni désignation de position"
+      "zitat": "Statistik : le geste ne nomme ni id ni désignation de position de coûts"
     },
     {
       "id": "2026-12-01|statistiker|kosten-zuordnen|B04-11#v3",
       "tor": "statistikRepository.zuordnungSetzen",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "le geste ne nomme ni id ni désignation de position"
+      "zitat": "Statistik : le geste ne nomme ni id ni désignation de position de coûts"
     },
     {
       "id": "2026-12-01|statistiker|kosten-zuordnen|B04-12#v3",
       "tor": "statistikRepository.zuordnungSetzen",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "le geste ne nomme ni id ni désignation de position"
+      "zitat": "Statistik : le geste ne nomme ni id ni désignation de position de coûts"
     },
     {
       "id": "2026-12-01|k10-mitarbeiter-refus-profil-fuhrparkrepository-pannemelden#deckung",
@@ -986,13 +979,6 @@
       "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
     },
     {
-      "id": "2026-12-01|mitarbeiter|unterkunft-problem|M09#v3",
-      "tor": "unterkunft.problemMelden",
-      "verdict": "FEHLER",
-      "klasse": null,
-      "zitat": "src/modules/unterkunft/repository.js n'exporte pas unterkunft"
-    },
-    {
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r2#v3",
       "tor": "nichtkonformitaetenRepository.erfassen",
       "verdict": "FAIL",
@@ -1046,11 +1032,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 77,
+    "A": 54,
     "B": 0,
     "C": 0,
-    "I": 2,
-    "M": 23,
-    "OFFEN": 115
+    "K": 22,
+    "I": 1,
+    "M": 11,
+    "OFFEN": 129
   }
 }

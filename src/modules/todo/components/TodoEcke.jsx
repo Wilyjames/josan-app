@@ -144,7 +144,7 @@ function BerichtBox({ drole, toast, akteur = "" }) {
     .sort((a, b) => String(b.datum || b.createdAt || "").localeCompare(String(a.datum || a.createdAt || "")))
     .slice(0, 3);
   return (
-    <section className="sec">
+    <section className="sec" data-anker="einsatzleiter-todos-ziele-bericht">
       <div className="sec-h"><span className="sec-n">📤</span>
         <span className="sec-t">{tt("BERICHT AN DIE LEITUNG")}</span>
         <span className="grow" />
@@ -158,7 +158,7 @@ function BerichtBox({ drole, toast, akteur = "" }) {
         <div className="hint">{tt("Meine Berichte")}</div>
         <div className="kf-liste" data-testid="meine-berichte">
           {meine.map((b) => (
-            <div key={b.id} className="kf-item">
+            <div key={b.id} className="kf-item" data-id={b.id}>
               <div className="kf-item-h"><b className="kf-item-t">📄 {b.titel}</b>
                 <span className="grow" /><BerichtChips b={b} /></div>
               <BerichtAnlagen b={b} akteur={akteur} drole={drole}
