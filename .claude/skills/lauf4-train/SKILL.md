@@ -153,6 +153,18 @@ longs documents à chaque train.
      `*.kontrolle.json`, `ecran-schirmnamen.test.js`) ou sur
      `scripts/v10/lauf4/kontrollen.mjs` : `git checkout --ours`, la chaîne le refabrique.
    - Conflit de CODE : `git merge --abort`, branche EXCLUE, avec son motif.
+   - **ET SUR UN FICHIER QUI TIENT UNE ATTESTATION, UN SEUIL, UN COMPTE SIGNÉ OU UN
+     ARTEFACT ENGENDRÉ : NE COMBINE PAS. PRENDS UN CÔTÉ ET DÉCLARE-LE.** Le réflexe de
+     garder les deux apports fabrique une affirmation que **ni l'un ni l'autre côté ne
+     porte**. Mesuré le 15.10 par K1 sur `SIGNATURE_PHASE_B`, trois issues :
+     ```
+     son côté seul         590 + empreinte de 590   -> liste-changee
+     LA RÉSOLUTION         591 + champ vide         -> sans-empreinte, aucune accusation
+     LE RÉFLEXE DE FUSION  591 + empreinte de 590   -> LISTE SUBSTITUÉE
+     ```
+     Le troisième aurait fait imprimer à l'instrument que **Wilfrid a substitué la liste
+     qu'il venait de signer** — une fausse accusation née de la résolution, portée par
+     aucune des deux versions.
 3. Si `src/` a bougé :
    `node scripts/v10/lauf4/recale-un-passage.mjs <racine> <fichier-rel> <base>`, UN
    passage par (fichier, base). Puis compare à la main `INVARIANTEN-LAUF-4.json`.
