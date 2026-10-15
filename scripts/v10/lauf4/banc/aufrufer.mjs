@@ -51,8 +51,6 @@
 //  c'est un Mitarbeiter.
 // ============================================================
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import { RACINE } from "../geste-schema.mjs";
 import { isoDay, weekTagFor, dayDate } from "../../../../src/lib/dates.js";
 import { weekEinsaetze, schnappschuss } from "../../../../src/lib/woche.js";
 import { schichtStartIso } from "../../../../src/modules/antraege/logic.js";
@@ -872,16 +870,6 @@ export function parameterNamen(fn) {
   const txt = String(fn);
   const auf = txt.indexOf("(");
   if (auf < 0) return null;
-  return namenAusKlammern(txt, auf);
-}
-
-/** Les noms déclarés entre la parenthèse `auf` et sa fermeture, ou null si l'un
- *  n'est pas un nom simple. UN SEUL analyseur pour les deux lecteurs (la
- *  fonction vive et la déclaration lue au fichier) : deux copies de cette
- *  règle seraient deux occasions de divergence, et c'est précisément une
- *  divergence entre deux lecteurs qui a coûté la nuit du 14.10. */
-function namenAusKlammern(txt, auf) {
-  if (typeof txt !== "string" || !(auf >= 0) || txt[auf] !== "(") return null;
   let tiefe = 0; let ende = -1;
   for (let i = auf; i < txt.length; i++) {
     const c = txt[i];
@@ -906,77 +894,6 @@ function namenAusKlammern(txt, auf) {
     namen.push(nom);
   }
   return namen;
-}
-
-// ------------------------------------------------------------
-//  L'ENVELOPPE DE LA GARDE CACHAIT LA SIGNATURE (15.10.2026)
-// ------------------------------------------------------------
-//  `mitWache` (src/lib/torwache.js:93) remplace CHAQUE fonction écrivante d'un
-//  repository par `(...a) => { … }`, à l'export, dans le module lui-même. La
-//  fonction que l'appelant tient n'est donc PAS celle qui déclare les
-//  paramètres : `parameterNamen` rend null, `argumenteNachSignatur` décline, et
-//  une porte à quatre places reçoit UN SEUL OBJET.
-//
-//  Le joueur prenait déjà soin de lire « la fonction BRUTE, pas l'enveloppe
-//  que `torAufloesen` rend » — mais la seule enveloppe qu'il savait éviter
-//  était la SIENNE. L'objet brut du module (`_xRepositoryRoh`) n'est pas
-//  exporté (vérifié : une maison sur sept l'expose), donc la fermeture est
-//  hors d'atteinte et la DÉCLARATION est la seule source qui reste.
-//
-//  C'EST LE PIÈGE DE `fn.length`, APPLIQUÉ TROP ÉTROITEMENT. Il avait été
-//  nommé et vérifié pour la table statique, qui lit la déclaration, et PAS
-//  pour l'appelant, qui lit la fonction d'exécution. Une leçon ne vaut pas
-//  pour un seul de deux instruments.
-//
-//  DEUX PRUDENCES, parce qu'un registre peut avoir bougé :
-//    · la ligne annoncée doit DÉCLARER cette méthode — sinon on décline au
-//      lieu de lire la signature du voisin ;
-//    · tous les noms doivent rester des noms simples, comme pour la fonction
-//      vive : l'analyseur est le MÊME (`namenAusKlammern`).
-// ------------------------------------------------------------
-const ERKLAERT = new Map();
-
-/** Les noms des paramètres tels que le FICHIER les déclare, à la ligne que le
- *  registre annonce, ou null. */
-export function parameterNamenErklaert(datei, zeile, methode) {
-  if (!datei || !zeile || !methode || !/^[A-Za-z_$][\w$]*$/.test(methode)) return null;
-  const cle = `${datei}|${zeile}|${methode}`;
-  if (ERKLAERT.has(cle)) return ERKLAERT.get(cle);
-  let namen = null;
-  try {
-    const text = readFileSync(join(RACINE, datei), "utf8");
-    const lignes = text.split("\n");
-    const ligne = lignes[zeile - 1];
-    if (typeof ligne === "string") {
-      // Deux formes de déclaration, et aucune autre : la méthode abrégée
-      // (`async nom(…) {`) et la propriété (`nom: async (…) =>`). Un APPEL ne
-      // passe pas, puisque la forme est ancrée au début de la ligne.
-      const m = new RegExp(`^\\s*(?:static\\s+)?(?:async\\s+)?(?:function\\s*\\*?\\s*)?(?:get\\s+|set\\s+)?${methode}\\s*\\(`).exec(ligne)
-        || new RegExp(`^\\s*["']?${methode}["']?\\s*:\\s*(?:async\\s*)?(?:function\\s*\\*?\\s*)?\\(`).exec(ligne);
-      if (m) {
-        // La déclaration peut s'étendre sur plusieurs lignes : on repart du
-        // texte ENTIER, à la position de cette parenthèse.
-        const avant = lignes.slice(0, zeile - 1).reduce((n, l) => n + l.length + 1, 0);
-        namen = namenAusKlammern(text, avant + m[0].length - 1);
-      }
-    }
-  } catch { namen = null; }
-  ERKLAERT.set(cle, namen);
-  return namen;
-}
-
-/** Les arguments positionnels pour des noms DÉJÀ connus, ou null si l'un ne se
- *  remplit pas. Le corps de `argumenteNachSignatur`, partagé avec le lecteur
- *  de la déclaration. */
-export function argumenteNachNamen(namen, eingabe, ctx) {
-  if (!namen || namen.length < 2) return null;
-  const args = [];
-  for (const n of namen) {
-    if (SITZUNGSFELD[n]) { args.push(SITZUNGSFELD[n](ctx)); continue; }
-    if (Object.prototype.hasOwnProperty.call(eingabe, n)) { args.push(gabaritAufloesen(eingabe[n], ctx)); continue; }
-    return null;
-  }
-  return args;
 }
 
 // ------------------------------------------------------------
@@ -1061,8 +978,83 @@ async function mitFahrzeug(x) {
 
 /** Les arguments positionnels d'une porte, ou null si sa signature ne se
  *  remplit pas entièrement (le joueur garde alors le passage par objet). */
+// ------------------------------------------------------------
+//  L'ENVELOPPE CACHE LA DÉCLARATION (15.10.2026, mesuré sur le rejeu)
+// ------------------------------------------------------------
+//  Une porte gardée n'est pas la fonction du fichier : c'est l'enveloppe que
+//  `mitWache` rend, `(...a) => …`. `parameterNamen` y rend donc null, et
+//  l'appel positionnel était abandonné MÊME quand le geste porte exactement
+//  les noms que la porte déclare — `katalogSetzen(kunde, code, preis, akteur)`
+//  en est le cas pur. Sur les 28 jours du rejeu : 428 gestes sur 78 portes,
+//  282 rouges et 146 verts, tous non mesurés, et le repli écrivait
+//  « [object Object] » jusque dans le journal d'événements.
+//
+//  `torAufloesen` donne déjà `datei` : la déclaration se lit donc au fichier,
+//  et c'est le MÊME `parameterNamen` qui la découpe — on ne recopie pas le
+//  parseur. Les quatre formes de déclaration ci-dessous sont en revanche les
+//  mêmes que `objet-exposition.mjs:deklarationen` ; elles doivent finir dans
+//  une seule maison, et c'est la prochaine dette de ce fichier.
+// ------------------------------------------------------------
+const DEKLARATION_FORMEN = (m) => [
+  new RegExp(`(?:export\\s+)?(?:async\\s+)?function\\s+${m}\\s*\\(`, "g"),
+  new RegExp(`^[ \\t]*(?:async\\s+)?${m}\\s*\\(`, "gm"),
+  new RegExp(`\\b${m}\\s*:\\s*(?:async\\s*)?(?:function\\s*)?\\(`, "g"),
+  new RegExp(`(?:export\\s+)?(?:const|let|var)\\s+${m}\\s*=\\s*(?:async\\s*)?\\(`, "g"),
+];
+const QUELLEN = new Map();
+/** Les noms des paramètres tels que le FICHIER les déclare, ou null.
+ *  Rend null dès que le fichier porte plusieurs déclarations qui ne
+ *  s'accordent pas : deviner y serait pire que se replier. */
+export function namenAusDeklaration(datei, methode) {
+  if (!datei || !methode) return null;
+  if (!QUELLEN.has(datei)) {
+    try { QUELLEN.set(datei, readFileSync(new URL(`../../../../${datei}`, import.meta.url), "utf8")); }
+    catch { QUELLEN.set(datei, null); }
+  }
+  const txt = QUELLEN.get(datei);
+  if (!txt) return null;
+  const m = methode.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const stellen = new Set();
+  for (const re of DEKLARATION_FORMEN(m)) { let t; while ((t = re.exec(txt))) stellen.add(t.index + t[0].length - 1); }
+  const gefunden = [];
+  for (const i of stellen) {
+    const namen = parameterNamen({ toString: () => txt.slice(i, i + 4000) });
+    if (namen) gefunden.push(namen.join(","));
+  }
+  const einzig = [...new Set(gefunden)];
+  return einzig.length === 1 ? einzig[0].split(",").filter(Boolean) : null;
+}
+
+/** Le banc ajoute ses propres clefs au geste pour se mesurer lui-même :
+ *  `basis` (la base REST d'un essai interdit) et `_zweitesOnglet`
+ *  (kontrollen.mjs:784). `_outils/fakten-manque.mjs:73` les déclare techniques
+ *  depuis longtemps ; l'appelant, lui, les passait à l'app, et une porte qui
+ *  étale son paramètre les enregistrait — 57 enregistrements du monde rejoué,
+ *  jusque dans le journal d'audit. On ne les retire QUE si la porte ne les
+ *  déclare pas : `readWeek(tag, { basis })` a le droit d'avoir un `basis`. */
+function ohneMessschluessel(eingabe, ctx) {
+  const e = eingabe || {};
+  const declares = new Set(namenAusDeklaration(ctx && ctx.tor && ctx.tor.datei,
+    ctx && ctx.tor && ctx.tor.methode) || []);
+  const weg = Object.keys(e).filter((k) => (k === "basis" || k.startsWith("_")) && !declares.has(k));
+  if (!weg.length) return e;
+  const sortie = { ...e };
+  for (const k of weg) delete sortie[k];
+  return sortie;
+}
+
 export function argumenteNachSignatur(fn, eingabe, ctx) {
-  return argumenteNachNamen(parameterNamen(fn), eingabe, ctx);
+  // La fonction d'exécution d'abord ; si c'est une enveloppe, la déclaration.
+  const namen = parameterNamen(fn)
+    || namenAusDeklaration(ctx && ctx.tor && ctx.tor.datei, ctx && ctx.tor && ctx.tor.methode);
+  if (!namen || namen.length < 2) return null;
+  const args = [];
+  for (const n of namen) {
+    if (SITZUNGSFELD[n]) { args.push(SITZUNGSFELD[n](ctx)); continue; }
+    if (Object.prototype.hasOwnProperty.call(eingabe, n)) { args.push(gabaritAufloesen(eingabe[n], ctx)); continue; }
+    return null;
+  }
+  return args;
 }
 
 // ------------------------------------------------------------
@@ -2498,13 +2490,7 @@ export async function argumenteBauen(torName, eingabe, ctx) {
   // La fonction BRUTE, pas l'enveloppe que `torAufloesen` rend : c'est elle
   // qui porte les noms des paramètres.
   const roh = ctx.tor && ctx.tor.objekt ? ctx.tor.objekt[ctx.tor.methode] : null;
-  let nachSig = typeof roh === "function" ? argumenteNachSignatur(roh, e, ctx) : null;
-  // ET QUAND LA FONCTION VIVE EST UNE ENVELOPPE, LA DÉCLARATION LE DIT.
-  // `mitWache` rend `(...a) => …` : la fonction vive ne porte aucun nom, et
-  // c'est le fichier, à la ligne que le registre annonce, qui les porte.
-  if (!nachSig && ctx.tor && ctx.tor.datei)
-    nachSig = argumenteNachNamen(
-      parameterNamenErklaert(ctx.tor.datei, ctx.tor.zeile && ctx.tor.zeile.zeile, ctx.tor.methode), e, ctx);
+  const nachSig = typeof roh === "function" ? argumenteNachSignatur(roh, e, ctx) : null;
   if (nachSig) return { args: nachSig, modus: "signature", aufgeloest: aufl.aufgeloest };
-  return { args: [await mitFahrzeug(mitSitzung(gabaritAufloesen(e, ctx), ctx))], modus: "objet", aufgeloest: aufl.aufgeloest };
+  return { args: [await mitFahrzeug(mitSitzung(gabaritAufloesen(ohneMessschluessel(e, ctx), ctx), ctx))], modus: "objet", aufgeloest: aufl.aufgeloest };
 }
