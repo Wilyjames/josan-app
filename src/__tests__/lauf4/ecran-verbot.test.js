@@ -10,7 +10,9 @@
 import { describe, it, expect } from "vitest";
 import {
   pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, verbotVerdikt, loeschenErlaubt, basisNoetig, ankerArt,
+  ankerImWaehler, ankerName,
 } from "../../../scripts/v10/lauf4/ecran/verbot.mjs";
+import { ankerImCode } from "../../../scripts/v10/lauf4/ecran/ankren-im-code.mjs";
 
 const PATCH = { art: "rest", tabelle: "app_state", methode: "PATCH", filter: { key: "eq.state:lohn" }, body: { value: {} } };
 
@@ -104,6 +106,53 @@ describe("LAUF 4 · K9 · l'essai interdit", () => {
     expect(uiUrteil({ schirm: true, aktion: { da: false } })).toMatchObject({ art: "aktion-fehlt", verweigert: true });
     expect(uiUrteil({ schirm: true, aktion: { da: false } }, "", { anker: "lohn-stundenloehne" }))
       .toMatchObject({ art: "aktion-fehlt", verweigert: true });
+  });
+
+  it("③ ter L'ANCRE QU'UN CHEMIN PORTE QUAND MÊME, ET CE QUE SON ABSENCE VAUT SELON LA FORME", () => {
+    // 15.10.2026 — né d'une mesure qui m'a donné tort. Après la réparation de
+    // la boîte de question, mon juge rendait « chemin brut, donc on ne sait
+    // rien » sur 20 essais interdits dont le gabarit NOMME pourtant l'ancre,
+    // dans un `[data-anker="…"]`. C'était un reproche à CET qu'elle n'avait pas
+    // mérité : l'ancre est là, et les six ancres ainsi écrites sont toutes dans
+    // la table du code. Ce banc garde les DEUX moitiés de la correction, parce
+    // que lire l'ancre sans lire la FORME rouvrirait le faux vert.
+
+    // ① le sélecteur qui EST l'ancre : son absence prouve le refus, comme un nom
+    const seule = '[data-anker="fg.reiter-vorschlaege"]';
+    expect(ankerImWaehler(seule)).toMatchObject({ anker: "fg.reiter-vorschlaege", allein: true });
+    expect(ankerName(seule)).toBe("fg.reiter-vorschlaege");
+    expect(uiUrteil({ schirm: true, aktion: { da: false } }, "", { anker: seule, imCode: ankerImCode(ankerName(seule)) }))
+      .toMatchObject({ art: "aktion-fehlt", verweigert: true });
+
+    // ② LA MÊME ANCRE SOUS UN FILTRE : elle est réelle, mais ce qui peut ne rien
+    // trouver est le FILTRE (la ligne n'est pas là, le titre a changé). Alors
+    // « rien trouvé » ne distingue plus le bouton retiré de la ligne absente :
+    // BLOCKED, et le motif nomme ce qui manque — un témoin de PORTÉE.
+    const sousFiltre = '[data-fuhrpark-key="x7"] [data-anker="fuhrpark.fuhrpark.ereignis-loeschen"]';
+    expect(ankerImWaehler(sousFiltre)).toMatchObject({ anker: "fuhrpark.fuhrpark.ereignis-loeschen", allein: false });
+    expect(ankerName(sousFiltre)).toBe(null);
+    const filtre = uiUrteil({ schirm: true, aktion: { da: false } }, "", { anker: sousFiltre });
+    expect(filtre).toMatchObject({ art: "aktion-fehlt-ankre-unter-filter", verweigert: null });
+    expect(filtre.motif).toMatch(/portée/);
+    expect(verbotVerdikt(filtre, { verweigert: true, art: "rls-42501" })).toMatchObject({ status: "BLOCKED", klasse: "I" });
+    // la dernière ancre du chemin est celle du BOUTON : la première nomme le cadre
+    expect(ankerImWaehler('[data-anker="df.zeile"] [data-anker="df.bst-ok"]').anker).toBe("df.bst-ok");
+    // un filtre collé à l'ancre elle-même en est un aussi (`[data-id="…"]`, `:has(…)`)
+    expect(ankerImWaehler('[data-anker="bestaetigung.rueck-verwerfen"][data-id="7"]').allein).toBe(false);
+    expect(ankerImWaehler('[data-anker="projekte.projekt"]:has(b:has-text("Nord"))').allein).toBe(false);
+
+    // ③ et un chemin SANS aucune ancre reste ce qu'il était : la garde d'avant
+    expect(ankerImWaehler('.lohn-bar .seg2 button:has-text("Büro")')).toBe(null);
+    expect(ankerName('.lohn-bar .seg2 button:has-text("Büro")')).toBe(null);
+    expect(uiUrteil({ schirm: true, aktion: { da: false } }, "", { anker: '.lohn-bar .seg2 button:has-text("Büro")' }))
+      .toMatchObject({ art: "aktion-fehlt-roher-waehler", verweigert: null });
+
+    // ET LES ANCRES CITÉES ICI SONT VRAIES, lues dans la table du code et non
+    // dans ma tête : ma leçon du 15.10, où mon propre banc jouait une ancre que
+    // l'app ne porte pas (`lohn.speichern`) et où ma garde l'a rougi.
+    for (const a of ["fg.reiter-vorschlaege", "fuhrpark.fuhrpark.ereignis-loeschen", "notation.notation.stellungnahme-loeschen",
+      "fuhrpark.fuhrpark.kfz-kosten-loeschen", "projekte.projekt", "bestaetigung.rueck-verwerfen"])
+      expect(ankerImCode(a), a).toBe(true);
   });
 
   it("④ le verdict : vert seulement si les deux refusent ; la base qui accepte est une classe C", () => {

@@ -40,7 +40,7 @@ import { uhrQuelle, versatzFuer, uhrSetzen, PRAESENZ_QUELLE, PRAESENZ_TAKT_MS } 
 import { KontextPool, stateDir, statePfad, stateBefund, stateSchreiben, kontenFilter, kontoFuerLeser, kontoPruefen, originVon } from "./konten.mjs";
 import { ursacheBenennen, klasseVon } from "./ursache.mjs";
 import { beweisZeile, beweisSchreiben, beweisDatei, statusLesen, herkunftBlock } from "./beweis.mjs";
-import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, ankerArt, verbotVerdikt, basisNoetig, loeschenErlaubt } from "./verbot.mjs";
+import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, ankerName, verbotVerdikt, basisNoetig, loeschenErlaubt } from "./verbot.mjs";
 import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
   refusInDerSeite, frageOffen, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen,
@@ -507,7 +507,12 @@ export class Spieler {
     const aktion = await aktionLesen(e.page, angebot, { timeoutMs: Math.min(this.timeoutMs, 8000) });
     let ui, frage = null;
     if (!aktion.da || !aktion.sichtbar || aktion.deaktiviert || this.trocken) {
-      ui = uiUrteil({ schirm: true, aktion, geklickt: false }, "", { anker: angebot, imBanc: this.ankerImBanc(g, angebot), imCode: ankerArt(angebot) === "name" ? ankerImCode(angebot) : null });
+      // 15.10 : la table du code se lit sur le NOM que le geste désigne sans
+      // ambiguïté (`ankerName`) — un nom, ou un `[data-anker="x"]` seul. Un
+      // chemin sous filtre n'en a pas : on n'y confronte rien, parce que la
+      // question qu'il pose porte sur la portée et non sur l'existence.
+      const name = ankerName(angebot);
+      ui = uiUrteil({ schirm: true, aktion, geklickt: false }, "", { anker: angebot, imBanc: this.ankerImBanc(g, angebot), imCode: name ? ankerImCode(name) : null });
     } else {
       await toastsHolen(e.page);
       const r = pas.length ? await this.schritteSpielen(e, g, pas) : await klicken(e.page, angebot, { timeoutMs: this.timeoutMs });

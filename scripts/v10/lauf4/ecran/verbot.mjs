@@ -122,6 +122,53 @@ export function ankerArt(anker) {
 }
 
 /**
+ * L'ANCRE QU'UN SÉLECTEUR BRUT PORTE QUAND MÊME, et si elle y est SEULE.
+ *
+ * 15.10.2026 — mesuré après la réparation de la boîte de question : sur les 44
+ * essais interdits dont l'ancre d'action est un champ de boîte, 20 désignent
+ * l'offre par un chemin du DOM qui CONTIENT une ancre de la maison —
+ * `[data-fuhrpark-key="${eingabe.id}"] [data-anker="fuhrpark.fuhrpark.ereignis-loeschen"]`
+ * — et les six ancres ainsi écrites sont TOUTES dans la table du code. Les
+ * traiter comme « un chemin brut, donc on ne sait rien » était un reproche à
+ * CET qu'elle n'avait pas mérité : l'ancre est là, écrite par le gabarit.
+ *
+ * MAIS L'ABSENCE N'Y VAUT PAS LA MÊME CHOSE SELON LA FORME, et c'est pourquoi
+ * cette fonction rend DEUX choses et non une :
+ *   · `[data-anker="fg.reiter-vorschlaege"]` seul : le sélecteur EST l'ancre.
+ *     Son absence prouve que la garde retire le bouton, comme un nom.
+ *   · `[data-x="${eingabe.id}"] [data-anker="…"]`, ou la même ancre suivie d'un
+ *     `:has-text("${eingabe.titel}")` : l'ancre est réelle, mais elle est PORTÉE
+ *     PAR UN FILTRE qui peut, lui, ne rien trouver — la ligne du tableau n'est
+ *     pas là, le titre a changé. Alors « rien trouvé » ne distingue plus « le
+ *     bouton est retiré » de « la ligne n'existe pas », et c'est exactement le
+ *     faux vert. Celui-là reste BLOCKED, sous un nom qui dit ce qui manque : un
+ *     TÉMOIN DE PORTÉE, pas une ancre.
+ *
+ * L'ancre rendue est la DERNIÈRE du chemin : dans un chemin de portée, la
+ * première nomme le cadre (la ligne, l'onglet) et la dernière le bouton.
+ */
+export function ankerImWaehler(waehler) {
+  const s = String(waehler || "").trim();
+  const tous = [...s.matchAll(/\[data-anker="([^"]+)"\]/g)].map((m) => m[1]);
+  if (!tous.length) return null;
+  const anker = tous[tous.length - 1];
+  return { anker, allein: tous.length === 1 && s === `[data-anker="${anker}"]` };
+}
+
+/**
+ * LE NOM D'ANCRE QU'UN GESTE DÉSIGNE SANS AMBIGUÏTÉ, ou `null` quand il n'y en
+ * a pas : un nom l'est, un `[data-anker="x"]` seul l'est, un chemin sous filtre
+ * ne l'est PAS. C'est ce nom-là, et lui seul, qu'on a le droit de confronter à
+ * la table du code — confronter l'ancre d'un chemin sous filtre reviendrait à
+ * répondre « elle existe » à une question qui portait sur la portée.
+ */
+export function ankerName(anker) {
+  if (ankerArt(anker) === "name") return String(anker).trim();
+  const innen = ankerImWaehler(anker);
+  return innen && innen.allein ? innen.anker : null;
+}
+
+/**
  * Le jugement de l'interface, d'après ce que la page montre de l'action.
  * `befund` = { schirm: bool, aktion: { da, sichtbar, deaktiviert, titel } ,
  *              meldung: texte d'un refus affiché après le clic, ou null, geklickt: bool }
@@ -167,7 +214,19 @@ export function uiUrteil(befund, erwartetMotif = "", { anker = null, imBanc = nu
       return { verweigert: null, art: "aktion-fehlt-unbekannte-ankre",
         motif: `l'action est introuvable, et la table du banc ne connaît pas l'ancre « ${String(anker).slice(0, 60)} »`
           + " pour cet écran : une absence ne se prouve pas sur une ancre que l'app ne porte pas" };
-    if (anker !== null && ankerArt(anker) === "roh")
+    // L'ANCRE RÉELLE MAIS PORTÉE PAR UN FILTRE (voir `ankerImWaehler`) : ce qui
+    // manque ici n'est pas une ancre, c'est un témoin de portée — la ligne que
+    // le filtre vise existe-t-elle ? Tant qu'on ne le lit pas, « rien trouvé »
+    // ne distingue pas le bouton retiré de la ligne absente.
+    if (anker !== null && ankerArt(anker) === "roh") {
+      const innen = ankerImWaehler(anker);
+      if (innen && !innen.allein)
+        return { verweigert: null, art: "aktion-fehlt-ankre-unter-filter",
+          motif: `l'action est introuvable ; le geste nomme bien l'ancre « ${innen.anker} », mais sous un filtre`
+            + ` (« ${String(anker).slice(0, 80)} ») : sans témoin de portée, une absence ne distingue pas`
+            + " le bouton retiré de la ligne qui n'est pas là" };
+    }
+    if (anker !== null && ankerArt(anker) === "roh" && !ankerImWaehler(anker))
       return { verweigert: null, art: "aktion-fehlt-roher-waehler",
         motif: "l'action est introuvable, mais le geste la désigne par un chemin dans le DOM"
           + ` (« ${String(anker).slice(0, 80)} ») et non par une ancre : son absence ne prouve pas que la garde retire le bouton`
