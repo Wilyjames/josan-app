@@ -96,8 +96,16 @@ longs documents à chaque train.
     `rezepte/tor-kettenRepository-vorbereiten.json` écrit « DOUTE : data-tag de cette même
     cellule est un objet Date non sérialisé en ISO … donc `${eingabe.kontext.datum}` ne
     s'y retrouve PAS tel quel ; non utilisé », et cette recette s'était rabattue sur un
-    filtre `:has()` triple qu'elle déclare ambigu. La correction ne ferme pas seulement un
-    doute, elle rend la recette ciblable par valeur.
+    filtre `:has()` triple qu'elle déclare ambigu. La correction ne ferme donc pas
+    seulement un doute : elle RENDRA la recette ciblable par valeur.
+    **ET CE FUTUR EST LA CLAUSE, PAS UNE NUANCE DE STYLE.** Au socle l'app produit encore
+    la date brute (`App.jsx:10740` et `:10750`, `kennung={{"data-tag":dd, …}}`), donc
+    simplifier la recette AVANT la fonte la ferait cibler une valeur que l'app ne produit
+    pas — l'écrivain avant le lecteur, la faute que l'ordre « lecteur tolérant → écrivain
+    → lecteur strict » existe pour empêcher, et qui se refait par bonne intention un étage
+    plus loin. **UN GAIN QUI DÉPEND D'UNE FONTE SE DATE DE LA FONTE**, et la dette
+    s'écrit dans le fichier concerné, pas dans un rapport. (Ici : `rezepte/` et sa copie
+    candidate `GABARITS-EN-REVUE/S2/W28/`, qui porte le même filtre.)
 - UN JETON GOUVERNE UN GESTE À VENIR, PAS UN FICHIER : « un seul porteur » ne garantit
   jamais un seul auteur, seulement un seul auteur À PARTIR DE MAINTENANT. Avant de lever
   un jeton, mesure qui a DÉJÀ commité dans le fichier (la commande ci-dessus), sinon le
