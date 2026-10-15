@@ -16,7 +16,7 @@
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
    "torOrt": "src/modules/unterkunft/repository.js:1687",
    "eingabe": {
-    "id": "<id de la Entscheidung wahl unterkunft au schritt beendet>",
+    "id": "<id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>",
     "wieder": false,
     "notiz": "",
     "istUnterkunftEuro": 540,
@@ -68,7 +68,10 @@
      "unterkunft-entscheidung.fall.rueckblick.speichern"
     ],
     "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1254 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
-   }
+   },
+   "nach": [
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
+   ]
   },
   {
    "id": "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
@@ -83,7 +86,7 @@
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
    "torOrt": "src/modules/unterkunft/repository.js:1687",
    "eingabe": {
-    "id": "<id de la Entscheidung wahl unterkunft au schritt beendet>",
+    "id": "<id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>",
     "wieder": true,
     "notiz": "Pension gut, Preis wie Angebot",
     "istUnterkunftEuro": 540,
@@ -209,7 +212,8 @@
     "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1254 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
    },
    "nach": [
-    "2026-12-07|unterkunft|ohne-g0|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle"
+    "2026-12-07|unterkunft|ohne-g0|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
    ]
   },
   {
@@ -225,7 +229,7 @@
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
    "torOrt": "src/modules/unterkunft/repository.js:1687",
    "eingabe": {
-    "id": "<id de la Entscheidung wahl unterkunft au schritt beendet>",
+    "id": "<id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>",
     "wieder": true,
     "notiz": "Pension gut, Preis wie Angebot",
     "istUnterkunftEuro": 540,
@@ -288,8 +292,16 @@
     "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1254 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
    },
    "nach": [
-    "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle"
-   ]
+    "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-07|gf|veraltet|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
@@ -304,7 +316,7 @@
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
    "torOrt": "src/modules/unterkunft/repository.js:1687",
    "eingabe": {
-    "id": "<id de la Entscheidung wahl unterkunft au schritt beendet>",
+    "id": "<id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>",
     "wieder": false,
     "notiz": "Zimmer zu laut",
     "istUnterkunftEuro": 560,
@@ -381,7 +393,8 @@
     "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1254 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
    },
    "nach": [
-    "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle"
+    "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
    ]
   },
   {
@@ -593,7 +606,12 @@
    ],
    "nach": [
     "2026-12-07|verwaltung|ohne-grund|verwaltungRepository.mitarbeiterEntfernt#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "aucune"
+    }
+   }
   },
   {
    "id": "2026-12-07|teamleiter|falscher-akteur|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
@@ -675,7 +693,14 @@
    ],
    "nach": [
     "2026-12-07|verwaltung|passage|verwaltungRepository.mitarbeiterEntfernt#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "teamleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-07|gf|veraltet|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
@@ -902,7 +927,12 @@
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|gf#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet_abschluss"
+    }
+   }
   },
   {
    "id": "2026-12-07|gf|recht-entzogen|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
@@ -983,7 +1013,12 @@
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|gf#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet_abschluss"
+    }
+   }
   },
   {
    "id": "2026-12-07|master|rechte-rueckgabe|nichtkonformitaet_abschluss|gf#kontrolle",
@@ -1168,7 +1203,12 @@
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle",
@@ -1263,7 +1303,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
@@ -1278,7 +1323,7 @@
    "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
    "torOrt": "src/modules/unterkunft/repository.js:1853",
    "eingabe": {
-    "id": "<id de la décision tenue par entscheidungFesthalten>",
+    "id": "<id de la décision posée par entscheidungFesthalten>",
     "grund": "LAUF 4, essai : Entscheidung zurückgenommen",
     "akteur": "Rita Falk",
     "basis": {
@@ -1342,8 +1387,14 @@
     "U|unterkunft-entscheidung|ue-r2"
    ],
    "nach": [
-    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
@@ -1418,7 +1469,12 @@
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
     "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
@@ -1502,7 +1558,12 @@
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
@@ -1517,7 +1578,7 @@
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
    "torOrt": "src/modules/unterkunft/repository.js:1687",
    "eingabe": {
-    "id": "<id de la Entscheidung wahl unterkunft au schritt beendet>",
+    "id": "<id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>",
     "wieder": true,
     "notiz": "Pension gut, Preis wie Angebot",
     "istUnterkunftEuro": 540,
@@ -1580,8 +1641,14 @@
     "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1254 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
    },
    "nach": [
-    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
@@ -1596,7 +1663,7 @@
    "tor": "unterkunftEntscheidungRepository.schrittSetzen",
    "torOrt": "src/modules/unterkunft/repository.js:1714",
    "eingabe": {
-    "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt>",
+    "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt, posée par entscheidungFesthalten>",
     "schritt": "gebucht",
     "grund": "",
     "akteur": "Rita Falk",
@@ -1658,8 +1725,14 @@
     "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1297 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
    },
    "nach": [
-    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRegelnRepository.setzen#kontrolle",
@@ -1740,7 +1813,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.aendern#kontrolle",
@@ -1825,7 +1903,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.anlegen#kontrolle",
@@ -1917,7 +2000,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.belegen#kontrolle",
@@ -2006,7 +2094,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.belegungAendern#kontrolle",
@@ -2090,7 +2183,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.belegungWiederOeffnen#kontrolle",
@@ -2172,7 +2270,12 @@
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
     "2026-11-28|unterkunft|passage|unterkunftRepository.freigeben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.freigeben#kontrolle",
@@ -2253,7 +2356,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.loeschen#kontrolle",
@@ -2327,7 +2435,12 @@
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
     "2026-11-28|unterkunft|passage|unterkunftRepository.anlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.nachfassBestaetigen#kontrolle",
@@ -2408,7 +2521,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.tagSetzen#kontrolle",
@@ -2484,7 +2602,12 @@
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.zahlungErfassen#kontrolle",
@@ -2571,7 +2694,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.zahlungLoeschen#kontrolle",
@@ -2653,7 +2781,12 @@
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
     "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungErfassen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.aendern#kontrolle",
@@ -2668,7 +2801,7 @@
    "tor": "unterkunftVertragRepository.aendern",
    "torOrt": "src/modules/unterkunft/repository.js:1228",
    "eingabe": {
-    "id": "<id du contrat de vt2609-uk-03>",
+    "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "patch": {
      "betrag": 720
     },
@@ -2687,14 +2820,7 @@
     "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "unterkunft",
-     "schirm": "Unterkunft",
-     "anker": "objekt",
-     "ort": "Unterkunft › Verträge & Zahlungen (aucun bouton n'appelle cette porte)"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "LIVE RIGHT REMOVED"
    ],
@@ -2728,8 +2854,14 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.aendern : ansicht « aucune », chemin « Unterkunft › Verträge & Zahlungen (aucun bouton n'appelle cette porte) »"
    },
    "nach": [
-    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.anlegen#kontrolle",
@@ -2818,7 +2950,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.beenden#kontrolle",
@@ -2833,7 +2970,7 @@
    "tor": "unterkunftVertragRepository.beenden",
    "torOrt": "src/modules/unterkunft/repository.js:1294",
    "eingabe": {
-    "id": "<id du contrat de vt2609-uk-03>",
+    "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bis": "2026-11-30",
     "akteur": "Rita Falk",
     "grund": "LAUF 4, essai : Vertrag irrtümlich beendet",
@@ -2898,8 +3035,14 @@
     "BE|unterkunft|unterkunft-vertrag-beenden"
    ],
    "nach": [
-    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.wiederOeffnen#kontrolle",
@@ -2980,7 +3123,12 @@
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
     "2026-11-30|unterkunft|passage|unterkunftVertragRepository.beenden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.erfassen#kontrolle",
@@ -2995,7 +3143,7 @@
    "tor": "unterkunftZahlungRepository.erfassen",
    "torOrt": "src/modules/unterkunft/repository.js:1398",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-11",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "zahlung": {
      "betrag": 350,
      "bezahltAm": "2026-11-30",
@@ -3066,7 +3214,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.klaerung#kontrolle",
@@ -3081,7 +3234,7 @@
    "tor": "unterkunftZahlungRepository.klaerung",
    "torOrt": "src/modules/unterkunft/repository.js:1420",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "an": true,
     "akteur": "Rita Falk",
     "grund": "Rechnung der Hausverwaltung unklar",
@@ -3144,7 +3297,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.korrigieren#kontrolle",
@@ -3159,7 +3317,7 @@
    "tor": "unterkunftZahlungRepository.korrigieren",
    "torOrt": "src/modules/unterkunft/repository.js:1448",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-11",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "patch": {
      "betragIst": 300
     },
@@ -3227,7 +3385,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.loeschen#kontrolle",
@@ -3242,7 +3405,7 @@
    "tor": "unterkunftZahlungRepository.loeschen",
    "torOrt": "src/modules/unterkunft/repository.js:1486",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "akteur": "Rita Falk",
     "grund": "LAUF 4, essai : Fälligkeit doppelt geplant",
     "basis": {
@@ -3307,7 +3470,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.planen#kontrolle",
@@ -3324,7 +3492,7 @@
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-03",
-     "vertragId": "<id du contrat de vt2609-uk-03>",
+     "vertragId": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
      "monat": "2026-12",
      "faelligAm": "2026-12-01",
      "betragSoll": 700
@@ -3388,8 +3556,14 @@
     "BE|einsatzleiter|einsatzleiter-uk-vertraege"
    ],
    "nach": [
-    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.planErzeugen#kontrolle",
@@ -3404,7 +3578,7 @@
    "tor": "unterkunftZahlungRepository.planErzeugen",
    "torOrt": "src/modules/unterkunft/repository.js:1367",
    "eingabe": {
-    "vertragId": "<id du contrat de vt2609-uk-03>",
+    "vertragId": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bisMonat": "2026-12",
     "akteur": "Rita Falk",
     "basis": {
@@ -3465,8 +3639,14 @@
     "BE|einsatzleiter|einsatzleiter-uk-vertraege"
    ],
    "nach": [
-    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.aendern#kontrolle",
@@ -3542,7 +3722,12 @@
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.anlegen#kontrolle",
@@ -3628,7 +3813,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.beenden#kontrolle",
@@ -3709,7 +3899,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
@@ -3790,7 +3985,12 @@
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
     "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-12-07|master|rechte-rueckgabe|unterkunft|unterkunft#kontrolle",
@@ -4011,7 +4211,12 @@
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|funktionenRepository.funktionenZuruecknehmen#kontrolle",
@@ -4092,7 +4297,12 @@
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltung.dokumentRegelSetzen#kontrolle",
@@ -4167,7 +4377,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentAnfordern#kontrolle",
@@ -4238,7 +4453,12 @@
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
@@ -4314,7 +4534,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentLoeschen#kontrolle",
@@ -4384,10 +4609,10 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentLoeschen : refus",
    "rezept": {
     "schirm": "dokumente",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-dokument-entfernen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentLoeschen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › 🗑 retirer un document » ; ancre non trouvée dans le code : « verwaltung-dokument-entfernen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentLoeschen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › 🗑 retirer un document »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokument-entfernen-retour",
@@ -4395,7 +4620,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentPruefen#kontrolle",
@@ -4461,14 +4691,19 @@
     "anker": [
      "verwaltung-dokument-pruefen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1268 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentPruefen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › ✓ geprüft / ? unklar / ✕ ungültig »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentPruefen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › ✓ geprüft / ? unklar / ✕ ungültig »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokument-pruefen"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentSpeichern#kontrolle",
@@ -4548,7 +4783,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypEndgueltigLoeschen#kontrolle",
@@ -4620,17 +4860,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentTypEndgueltigLoeschen : refus",
    "rezept": {
     "schirm": "dokumente",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-dokumenttyp-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentTypEndgueltigLoeschen : ansicht « dokumente », chemin « Dokumente & Scheine › Dokumenttypen-Register › Papierkorb › endgültig löschen » ; ancre non trouvée dans le code : « verwaltung-dokumenttyp-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:843 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentTypEndgueltigLoeschen : ansicht « dokumente », chemin « Dokumente & Scheine › Dokumenttypen-Register › Papierkorb › endgültig löschen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokumenttyp-loeschen-retour"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypLoeschen#kontrolle",
@@ -4701,17 +4946,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentTypLoeschen : refus",
    "rezept": {
     "schirm": "dokumente",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-dokumenttyp-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentTypLoeschen : ansicht « dokumente », chemin « Dokumente & Scheine › Dokumenttypen-Register › 🗑 supprimer un type » ; ancre non trouvée dans le code : « verwaltung-dokumenttyp-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:843 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentTypLoeschen : ansicht « dokumente », chemin « Dokumente & Scheine › Dokumenttypen-Register › 🗑 supprimer un type »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokumenttyp-loeschen-retour"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle",
@@ -4790,7 +5040,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypSpeichern#kontrolle",
@@ -4873,7 +5128,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypWiederherstellen#kontrolle",
@@ -4945,17 +5205,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentTypWiederherstellen : refus",
    "rezept": {
     "schirm": "dokumente",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-dokumenttyp-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentTypWiederherstellen : ansicht « dokumente », chemin « Dokumente & Scheine › Dokumenttypen-Register › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-dokumenttyp-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:843 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentTypWiederherstellen : ansicht « dokumente », chemin « Dokumente & Scheine › Dokumenttypen-Register › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokumenttyp-loeschen-retour"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentWiederherstellen#kontrolle",
@@ -5029,17 +5294,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentWiederherstellen : refus",
    "rezept": {
     "schirm": "dokumente",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-dokument-entfernen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentWiederherstellen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › archivierte Dokumente › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-dokument-entfernen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentWiederherstellen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › archivierte Dokumente › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokument-entfernen-retour"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.funktionenSetzen#kontrolle",
@@ -5115,17 +5385,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.funktionenSetzen : refus",
    "rezept": {
     "schirm": "dokumente",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-funktionen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.funktionenSetzen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › Funktionen bearbeiten » ; ancre non trouvée dans le code : « verwaltung-funktionen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1120 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.funktionenSetzen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › Funktionen bearbeiten »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-funktionen"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.kostenLoeschen#kontrolle",
@@ -5187,17 +5462,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.kostenLoeschen : refus",
    "rezept": {
     "schirm": "kosten",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen » ; ancre non trouvée dans le code : « verwaltung-kosten-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2278 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.kostenSpeichern#kontrolle",
@@ -5273,10 +5553,10 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.kostenSpeichern : refus",
    "rezept": {
     "schirm": "kosten",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-kosten-erfassen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenSpeichern : ansicht « kosten », chemin « Kosten › ＋ Kostenposition / Verpflegung je Baustelle » ; ancre non trouvée dans le code : « verwaltung-kosten-erfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2150 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenSpeichern : ansicht « kosten », chemin « Kosten › ＋ Kostenposition / Verpflegung je Baustelle »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-erfassen",
@@ -5284,7 +5564,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.kostenWiederherstellen#kontrolle",
@@ -5348,17 +5633,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.kostenWiederherstellen : refus",
    "rezept": {
     "schirm": "kosten",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-kosten-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2278 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.medizinischOeffnen#kontrolle",
@@ -5427,17 +5717,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.medizinischOeffnen : refus",
    "rezept": {
     "schirm": "medizinisch",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-medizinisch-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.medizinischOeffnen : ansicht « medizinisch », chemin « Medizinische Unterlagen › 🔓 Öffnen (protokolliert) » ; ancre non trouvée dans le code : « verwaltung-medizinisch-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2455 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.medizinischOeffnen : ansicht « medizinisch », chemin « Medizinische Unterlagen › 🔓 Öffnen (protokolliert) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-medizinisch-oeffnen"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
@@ -5519,7 +5814,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelLoeschen#kontrolle",
@@ -5589,17 +5889,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaArtikelLoeschen : refus",
    "rezept": {
     "schirm": "psakleidung",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-psa-artikel"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaArtikelLoeschen : ansicht « psakleidung », chemin « PSA & Kleidung › PSA-Artikel › 🗑 (Papierkorb) » ; ancre non trouvée dans le code : « verwaltung-psa-artikel » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2766 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaArtikelLoeschen : ansicht « psakleidung », chemin « PSA & Kleidung › PSA-Artikel › 🗑 (Papierkorb) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-artikel"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelSpeichern#kontrolle",
@@ -5672,17 +5977,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaArtikelSpeichern : refus",
    "rezept": {
     "schirm": "psakleidung",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-psa-artikel"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaArtikelSpeichern : ansicht « psakleidung », chemin « PSA & Kleidung › ＋ PSA-Artikel » ; ancre non trouvée dans le code : « verwaltung-psa-artikel » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2766 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaArtikelSpeichern : ansicht « psakleidung », chemin « PSA & Kleidung › ＋ PSA-Artikel »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-artikel"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
@@ -5753,17 +6063,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaArtikelWiederherstellen : refus",
    "rezept": {
     "schirm": "psakleidung",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-psa-artikel"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaArtikelWiederherstellen : ansicht « psakleidung », chemin « PSA & Kleidung › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-psa-artikel » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2766 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaArtikelWiederherstellen : ansicht « psakleidung », chemin « PSA & Kleidung › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-artikel"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungLiefern#kontrolle",
@@ -5831,17 +6146,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaBestellungLiefern : refus",
    "rezept": {
     "schirm": "psakleidung",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-psa-livraison"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungLiefern : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ✓ Buchen » ; ancre non trouvée dans le code : « verwaltung-psa-livraison » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2738 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungLiefern : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ✓ Buchen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-livraison"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungLoeschen#kontrolle",
@@ -5911,17 +6231,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaBestellungLoeschen : refus",
    "rezept": {
     "schirm": "psakleidung",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-psa-bestellung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungLoeschen : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › 🗑 (Papierkorb) » ; ancre non trouvée dans le code : « verwaltung-psa-bestellung-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2790 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungLoeschen : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › 🗑 (Papierkorb) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-bestellung-loeschen-retour"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungSpeichern#kontrolle",
@@ -5995,17 +6320,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaBestellungSpeichern : refus",
    "rezept": {
     "schirm": "psakleidung",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-psa-bestellung-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungSpeichern : ansicht « psakleidung », chemin « PSA & Kleidung › ＋ Bestellung » ; ancre non trouvée dans le code : « verwaltung-psa-bestellung-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2668 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungSpeichern : ansicht « psakleidung », chemin « PSA & Kleidung › ＋ Bestellung »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-bestellung-anlegen"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
@@ -6076,17 +6406,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaBestellungWiederherstellen : refus",
    "rezept": {
     "schirm": "psakleidung",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-psa-bestellung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungWiederherstellen : ansicht « psakleidung », chemin « PSA & Kleidung › Papierkorb › ↩ wiederherstellen (Bestellung) » ; ancre non trouvée dans le code : « verwaltung-psa-bestellung-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2790 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungWiederherstellen : ansicht « psakleidung », chemin « PSA & Kleidung › Papierkorb › ↩ wiederherstellen (Bestellung) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-bestellung-loeschen-retour"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaLieferungStornieren#kontrolle",
@@ -6157,17 +6492,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaLieferungStornieren : refus",
    "rezept": {
     "schirm": "psakleidung",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-psa-livraison"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaLieferungStornieren : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung) » ; ancre non trouvée dans le code : « verwaltung-psa-livraison » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2738 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaLieferungStornieren : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-livraison"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.schulungLoeschen#kontrolle",
@@ -6237,17 +6577,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.schulungLoeschen : refus",
    "rezept": {
     "schirm": "schulungen",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) » ; ancre non trouvée dans le code : « verwaltung-schulung-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.schulungSpeichern#kontrolle",
@@ -6320,10 +6665,10 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.schulungSpeichern : refus",
    "rezept": {
     "schirm": "schulungen",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-schulung-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung » ; ancre non trouvée dans le code : « verwaltung-schulung-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1525 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-anlegen",
@@ -6331,7 +6676,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.schulungWiederherstellen#kontrolle",
@@ -6402,17 +6752,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.schulungWiederherstellen : refus",
    "rezept": {
     "schirm": "schulungen",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-schulung-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
@@ -6483,17 +6838,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.uebertragVerfallAufheben : refus",
    "rezept": {
     "schirm": "urlaubverw",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-verfall-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben » ; ancre non trouvée dans le code : « verwaltung-verfall-aufheben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2007 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-verfall-aufheben"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.uebertragVerfallBuchen#kontrolle",
@@ -6583,7 +6943,12 @@
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubJahrUebernehmen#kontrolle",
@@ -6657,7 +7022,12 @@
    },
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubSpeichern#kontrolle",
@@ -6740,14 +7110,19 @@
     "anker": [
      "verwaltung-urlaubskonto-bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1983 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-urlaubskonto-bearbeiten"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubStornieren#kontrolle",
@@ -6818,17 +7193,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.urlaubStornieren : refus",
    "rezept": {
     "schirm": "antr",
-    "ankerVorschlag": [
+    "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubStornieren : ansicht « antr », chemin « Anträge › Urlaub storniert ou abgelehnt après coup » ; ancre non trouvée dans le code : « teamleiter-antrag-urlaub » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubStornieren : ansicht « antr », chemin « Anträge › Urlaub storniert ou abgelehnt après coup »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubVerbuchen#kontrolle",
@@ -6900,17 +7280,22 @@
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.urlaubVerbuchen : refus",
    "rezept": {
     "schirm": "antr",
-    "ankerVorschlag": [
+    "anker": [
      "teamleiter-antrag-urlaub"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubVerbuchen : ansicht « antr », chemin « Anträge › Urlaub genehmigen » ; ancre non trouvée dans le code : « teamleiter-antrag-urlaub » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:13429 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubVerbuchen : ansicht « antr », chemin « Anträge › Urlaub genehmigen »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
@@ -6991,7 +7376,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
@@ -7071,7 +7461,12 @@
    ],
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|master|rechte-rueckgabe|verwaltung|verwaltung#kontrolle",
@@ -7234,7 +7629,12 @@
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|ohne-v1|materialRepository.mitarbeiterEntfernt#kontrolle",
@@ -7268,13 +7668,7 @@
     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material",
-     "anker": "material-mitarbeiter-entfernt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "LIVE RIGHT REMOVED"
    ],
@@ -7305,14 +7699,19 @@
    },
    "text": "LIVE RIGHT REMOVED (V1) de materialRepository.mitarbeiterEntfernt : V1 : la porte ne juge pas le droit, retirer le droit `material` ne change rien ici ; le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt : après avoir retiré le droit `verwaltung` au profil Verwaltung, la cascade est refusée avant le Material",
    "rezept": {
-    "ankerVorschlag": [
+    "anker": [
      "material-mitarbeiter-entfernt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material » ; ancre non trouvée dans le code : « material-mitarbeiter-entfernt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1210 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
    },
    "funktion": [
     "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|verwaltung|ohne-v1|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
@@ -7392,7 +7791,12 @@
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen",
     "BE|verwaltung|verwaltung-unterkunft-vertrag"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-07|unterkunft|monat-zu|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
@@ -7407,7 +7811,7 @@
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
    "torOrt": "src/modules/unterkunft/repository.js:1687",
    "eingabe": {
-    "id": "<id d'une Entscheidung au schritt beendet dont le von tombe en novembre>",
+    "id": "<id d'une Entscheidung au schritt beendet dont le von tombe en novembre, posée par entscheidungFesthalten>",
     "wieder": true,
     "notiz": "Rückblick nach Abschluss",
     "istUnterkunftEuro": 520,
@@ -7460,7 +7864,8 @@
     "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1254 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
    },
    "nach": [
-    "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle"
+    "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
    ]
   },
   {
@@ -7690,13 +8095,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material",
-     "anker": "material-mitarbeiter-entfernt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -7725,10 +8124,10 @@
    },
    "text": "CLOSED MONTH (M3) de materialRepository.mitarbeiterEntfernt : M3 : le monatsschloss appartiendrait à l'appelante, mais verwaltungRepository.mitarbeiterEntfernt ne pose aucun verrou de mois ; un départ tenté après la clôture de novembre passe, et les positions du partant sont marquées",
    "rezept": {
-    "ankerVorschlag": [
+    "anker": [
      "material-mitarbeiter-entfernt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material » ; ancre non trouvée dans le code : « material-mitarbeiter-entfernt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1210 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
    },
    "funktion": [
     "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"
@@ -8188,7 +8587,14 @@
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-07|gf|veraltet|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
@@ -8308,13 +8714,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material",
-     "anker": "material-mitarbeiter-entfernt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "MISSING REASON"
    ],
@@ -8343,10 +8743,10 @@
    },
    "text": "MISSING REASON (G3) de materialRepository.mitarbeiterEntfernt : G3 : la cause est le départ lui-même ; elle est exigée par l'appelante (« Grund ist Pflicht », src/modules/verwaltung/repository.js:993) et la ligne de Verlauf de cette porte porte « Mitarbeiter entfernt » dans sa propre ligne",
    "rezept": {
-    "ankerVorschlag": [
+    "anker": [
      "material-mitarbeiter-entfernt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material » ; ancre non trouvée dans le code : « material-mitarbeiter-entfernt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1210 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
    },
    "funktion": [
     "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"
@@ -8387,18 +8787,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material",
-     "anker": "material-mitarbeiter-entfernt"
-    },
-    {
-     "profil": "gf",
-     "schirm": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material",
-     "anker": "material-mitarbeiter-entfernt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -8432,10 +8821,10 @@
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit materialRepository.mitarbeiterEntfernt depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
-    "ankerVorschlag": [
+    "anker": [
      "material-mitarbeiter-entfernt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material » ; ancre non trouvée dans le code : « material-mitarbeiter-entfernt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1210 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
    },
    "funktion": [
     "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"
@@ -8476,13 +8865,7 @@
     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material",
-     "anker": "material-mitarbeiter-entfernt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -8513,10 +8896,10 @@
    },
    "text": "WRONG ACTOR (W0) de materialRepository.mitarbeiterEntfernt : W0 : la porte n'est jamais appelée seule ; le départ est décidé par verwaltungRepository.mitarbeiterEntfernt (domaine verwaltung : master, gf, verwaltung), qui refuse l'Einsatzleitung avant d'atteindre le Material et laisse les positions de M15 non marquées",
    "rezept": {
-    "ankerVorschlag": [
+    "anker": [
      "material-mitarbeiter-entfernt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material » ; ancre non trouvée dans le code : « material-mitarbeiter-entfernt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1210 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material »"
    },
    "funktion": [
     "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"
@@ -8716,7 +9099,7 @@
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
    "torOrt": "src/modules/unterkunft/repository.js:1687",
    "eingabe": {
-    "id": "<id de la Entscheidung wahl unterkunft au schritt beendet>",
+    "id": "<id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>",
     "wieder": false,
     "notiz": "Zimmer zu laut",
     "istUnterkunftEuro": 560,
@@ -8766,8 +9149,21 @@
     "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1254 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
    },
    "nach": [
-    "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle"
-   ]
+    "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
+     "eingabe": {
+      "id": "<id de la Entscheidung wahl unterkunft au schritt beendet, posée par entscheidungFesthalten>",
+      "wieder": false,
+      "notiz": "Zimmer zu laut",
+      "istUnterkunftEuro": 560,
+      "akteur": "Rita Falk"
+     }
+    }
+   }
   }
  ]
 }

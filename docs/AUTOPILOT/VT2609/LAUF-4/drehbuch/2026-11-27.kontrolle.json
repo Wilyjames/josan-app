@@ -63,10 +63,10 @@
    "text": "MISSING REASON (G0) de sonstigeAntraegeRepository.tauschKollegeAntwort : le code G0 dit qu'aucun motif n'est dû ; la source exige pourtant un motif pour une Absage : antwort nein sans grund, refus (un ja sans grund passe)",
    "rezept": {
     "schirm": "ma:antr",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-tausch-antwort"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) » ; ancre non trouvée dans le code : « mitarbeiter-tausch-antwort » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:375 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-tausch-antwort"
@@ -296,17 +296,24 @@
    "text": "Jonas Reuter (sans le droit) tente sonstigeAntraegeRepository.tauschKollegeAntwort : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ma:antr",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-tausch-antwort"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) » ; ancre non trouvée dans le code : « mitarbeiter-tausch-antwort » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:375 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-tausch-antwort"
    ],
    "nach": [
     "2026-11-27|mitarbeiter|passage|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|mitarbeiter|veraltet|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle",
@@ -699,7 +706,14 @@
    },
    "nach": [
     "2026-11-27|einsatzleiter|passage|distanzRepository.setzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|distanzRepository.setzen#kontrolle",
@@ -1068,7 +1082,14 @@
    },
    "nach": [
     "2026-11-27|einsatzleiter|passage|distanzRepository.setzenViele#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|distanzRepository.setzenViele#kontrolle",
@@ -1319,10 +1340,10 @@
    "text": "mitarbeiter : la Zusage « Ich komme » d'une personne, horodatée dans empfangen de la Fahrgemeinschaft Bestätigt (fahrgemeinschaftenRepository.empfangBestaetigen), passage du geste",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -1399,17 +1420,24 @@
    "text": "Jonas Reuter (sans le droit) tente fahrgemeinschaftenRepository.empfangBestaetigen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
    ],
    "nach": [
     "2026-11-27|mitarbeiter|passage|fahrgemeinschaftenRepository.empfangBestaetigen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|mitarbeiter|veraltet|fahrgemeinschaftenRepository.empfangBestaetigen#kontrolle",
@@ -1496,10 +1524,10 @@
    "text": "mitarbeiter, second onglet ouvert avant le passage, écrit fahrgemeinschaftenRepository.empfangBestaetigen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -1805,7 +1833,14 @@
    ],
    "nach": [
     "2026-11-27|mitarbeiter|passage|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|mitarbeiter|veraltet|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle",
@@ -2147,7 +2182,14 @@
    ],
    "nach": [
     "2026-11-27|mitarbeiter|passage|fuhrparkRepository.panneMelden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|mitarbeiter|veraltet|fuhrparkRepository.panneMelden#kontrolle",
@@ -2395,10 +2437,10 @@
    "text": "Marek Wolf : la Rückmeldung de l'Abteilung visée (status gemeldet, gemeldetAm/Von/Notiz) sur un Ziel. Suppose le Ziel vt2609-ziel-einsatzleiter-01 (rolle einsatzleiter, gesetztVon teamleiter, status offen, posé avant par zielSpeichern avec cet id) (koordinationRepository.zielRueckmelden), passage du geste",
    "rezept": {
     "schirm": "todos",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielRueckmelden : ansicht « todos », chemin « Meine Aufgaben › Ziele & Bericht › Rückmeldung » ; ancre non trouvée dans le code : « einsatzleiter-todos-ziele-bericht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielRueckmelden : ansicht « todos », chemin « Meine Aufgaben › Ziele & Bericht › Rückmeldung »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht"
@@ -2472,17 +2514,24 @@
    "text": "Sabine Krug (sans le droit) tente koordinationRepository.zielRueckmelden : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "todos",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielRueckmelden : ansicht « todos », chemin « Meine Aufgaben › Ziele & Bericht › Rückmeldung » ; ancre non trouvée dans le code : « einsatzleiter-todos-ziele-bericht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielRueckmelden : ansicht « todos », chemin « Meine Aufgaben › Ziele & Bericht › Rückmeldung »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht"
    ],
    "nach": [
     "2026-11-27|einsatzleiter|passage|koordinationRepository.zielRueckmelden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "lohn"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|einsatzleiter|veraltet|koordinationRepository.zielRueckmelden#kontrolle",
@@ -2570,10 +2619,10 @@
    "text": "Marek Wolf, second onglet ouvert avant le passage, écrit koordinationRepository.zielRueckmelden depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "todos",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielRueckmelden : ansicht « todos », chemin « Meine Aufgaben › Ziele & Bericht › Rückmeldung » ; ancre non trouvée dans le code : « einsatzleiter-todos-ziele-bericht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielRueckmelden : ansicht « todos », chemin « Meine Aufgaben › Ziele & Bericht › Rückmeldung »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht"
@@ -2819,7 +2868,14 @@
    ],
    "nach": [
     "2026-11-27|teamleiter|passage|koordinationRepository.zielStatus#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "einsatzleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|teamleiter|veraltet|koordinationRepository.zielStatus#kontrolle",
@@ -3170,7 +3226,14 @@
    ],
    "nach": [
     "2026-11-27|mitarbeiter|passage|kraftstoffRepository.belegEinreichen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|mitarbeiter|veraltet|kraftstoffRepository.belegEinreichen#kontrolle",
@@ -3525,7 +3588,14 @@
    ],
    "nach": [
     "2026-11-27|mitarbeiter|passage|kraftstoffRepository.belegErgaenzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|mitarbeiter|veraltet|kraftstoffRepository.belegErgaenzen#kontrolle",
@@ -3795,7 +3865,7 @@
      "grund": "N0",
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
      "ergebnis": "ok",
-     "erwartung": "N0 selon le registre, N1 selon la source : cette porte ne sonne CHEZ PERSONNE (zéro appel à notificationsRepository entre les lignes 1240 et 1320), alors que sa carte voisine dashboardsZuruecksetzen sonne la chefin (src/lib/backup.js:1153) et que le simple téléchargement d une photo la sonne aussi. Les deux boutons de la même carte effacent la même mémoire ; un seul le dit à celle qui répond de l entreprise. À instruire comme défaut."
+     "erwartung": "ohne N0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     },
     {
      "porte": "backup.adminProtokolleLoeschen",
@@ -4114,7 +4184,12 @@
    },
    "funktion": [
     "BE|master|master-backup-mois-reouvert"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "backup.letzteWiederherstellungRueckgaengig"
+    }
+   }
   },
   {
    "id": "2026-11-27|master|veraltet|backup.backupWiederherstellen#kontrolle",
@@ -4430,7 +4505,12 @@
    ],
    "nach": [
     "2026-11-27|master|ohne-grund|backup.dashboardsZuruecksetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "backup.letztesResetBackupWiederherstellen"
+    }
+   }
   },
   {
    "id": "2026-11-27|master|veraltet|backup.dashboardsZuruecksetzen#kontrolle",
@@ -4755,7 +4835,14 @@
    ],
    "nach": [
     "2026-11-27|master|passage|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "einsatzleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|master|veraltet|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle",
@@ -4900,11 +4987,6 @@
    },
    "lesen": [
     {
-     "profil": "lnb",
-     "schirm": "Aucun écran : seuls les semis de démonstration appellent la porte (dokumente.demodata.js:69), l'écran LNW passe par nachfuehren",
-     "anker": "objekt"
-    },
-    {
      "profil": "master",
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
@@ -5043,13 +5125,7 @@
     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "Aucun écran : seuls les semis de démonstration appellent la porte (dokumente.demodata.js:69), l'écran LNW passe par nachfuehren",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -5081,7 +5157,14 @@
    "text": "Jonas Reuter (sans le droit) tente dokumentAblage.entwurfAnlegen : refus, l'action est absente de son écran",
    "nach": [
     "2026-11-27|lnb|passage|dokumentAblage.entwurfAnlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|dokumentAblage.entwurfAnlegen#kontrolle",
@@ -5130,18 +5213,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "lnb",
-     "schirm": "Aucun écran : seuls les semis de démonstration appellent la porte (dokumente.demodata.js:69), l'écran LNW passe par nachfuehren",
-     "anker": "objekt"
-    },
-    {
-     "profil": "gf",
-     "schirm": "Aucun écran : seuls les semis de démonstration appellent la porte (dokumente.demodata.js:69), l'écran LNW passe par nachfuehren",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -5829,7 +5901,14 @@
    ],
    "nach": [
     "2026-11-27|lnb|passage|dokumentAblage.nachfuehren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|dokumentAblage.nachfuehren#kontrolle",
@@ -5979,11 +6058,6 @@
    },
    "lesen": [
     {
-     "profil": "lnb",
-     "schirm": "Aucun écran : l'enregistrement d'un brouillon passe par nachfuehren (Checkliste › Entwurf speichern)",
-     "anker": "objekt"
-    },
-    {
      "profil": "master",
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
@@ -6109,13 +6183,7 @@
     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "Aucun écran : l'enregistrement d'un brouillon passe par nachfuehren (Checkliste › Entwurf speichern)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -6147,7 +6215,14 @@
    "text": "Jonas Reuter (sans le droit) tente dokumentAblage.speichern : refus, l'action est absente de son écran",
    "nach": [
     "2026-11-27|lnb|passage|dokumentAblage.speichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|dokumentAblage.speichern#kontrolle",
@@ -6183,18 +6258,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "lnb",
-     "schirm": "Aucun écran : l'enregistrement d'un brouillon passe par nachfuehren (Checkliste › Entwurf speichern)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "gf",
-     "schirm": "Aucun écran : l'enregistrement d'un brouillon passe par nachfuehren (Checkliste › Entwurf speichern)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -6509,7 +6573,14 @@
    ],
    "nach": [
     "2026-11-27|mitarbeiter|passage|dokumentAblage.unterschreiben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "lnb"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|mitarbeiter|veraltet|dokumentAblage.unterschreiben#kontrolle",
@@ -6865,7 +6936,14 @@
    },
    "nach": [
     "2026-11-27|material|passage|materialRepository.verbrauchBuchen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|materialRepository.verbrauchBuchen#kontrolle",
@@ -7115,10 +7193,10 @@
    "text": "Ruben Alt : les champs d'un Projekt existant (budget, Soll-Stunden, Soll-Material, Zeitraum, Preise) dans state:projekte (projekteRepository.aendern), passage du geste",
    "rezept": {
     "schirm": "projekte",
-    "ankerVorschlag": [
+    "anker": [
      "pm-projekt-bearbeiten"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.aendern : ansicht « projekte », chemin « Projekte › fiche du projet › Soll, Budget, Preise » ; ancre non trouvée dans le code : « pm-projekt-bearbeiten » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:614 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.aendern : ansicht « projekte », chemin « Projekte › fiche du projet › Soll, Budget, Preise »"
    },
    "funktion": [
     "BE|projektmanager|pm-projekt-bearbeiten"
@@ -7199,10 +7277,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente projekteRepository.aendern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "projekte",
-    "ankerVorschlag": [
+    "anker": [
      "pm-projekt-bearbeiten"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.aendern : ansicht « projekte », chemin « Projekte › fiche du projet › Soll, Budget, Preise » ; ancre non trouvée dans le code : « pm-projekt-bearbeiten » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:614 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.aendern : ansicht « projekte », chemin « Projekte › fiche du projet › Soll, Budget, Preise »"
    },
    "funktion": [
     "BE|projektmanager|pm-projekt-bearbeiten"
@@ -7210,7 +7288,14 @@
    "nach": [
     "2026-11-27|projektmanager|passage|projekteRepository.aendern#kontrolle",
     "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|projekteRepository.aendern#kontrolle",
@@ -7296,10 +7381,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit projekteRepository.aendern depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "projekte",
-    "ankerVorschlag": [
+    "anker": [
      "pm-projekt-bearbeiten"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.aendern : ansicht « projekte », chemin « Projekte › fiche du projet › Soll, Budget, Preise » ; ancre non trouvée dans le code : « pm-projekt-bearbeiten » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:614 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.aendern : ansicht « projekte », chemin « Projekte › fiche du projet › Soll, Budget, Preise »"
    },
    "funktion": [
     "BE|projektmanager|pm-projekt-bearbeiten"
@@ -7467,10 +7552,10 @@
    "text": "Ruben Alt : un Projekt (Maßnahme) ajouté à state:projekte, avec son Soll, son budget et son Zeitraum (projekteRepository.anlegen), passage du geste",
    "rezept": {
     "schirm": "projekte",
-    "ankerVorschlag": [
+    "anker": [
      "pm-projekt-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.anlegen : ansicht « projekte », chemin « Projekte › ➕ Neues Projekt » ; ancre non trouvée dans le code : « pm-projekt-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:450 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.anlegen : ansicht « projekte », chemin « Projekte › ➕ Neues Projekt »"
    },
    "funktion": [
     "BE|projektmanager|pm-projekt-anlegen"
@@ -7560,17 +7645,24 @@
    "text": "Qualitätsmanagement (sans le droit) tente projekteRepository.anlegen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "projekte",
-    "ankerVorschlag": [
+    "anker": [
      "pm-projekt-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.anlegen : ansicht « projekte », chemin « Projekte › ➕ Neues Projekt » ; ancre non trouvée dans le code : « pm-projekt-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:450 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.anlegen : ansicht « projekte », chemin « Projekte › ➕ Neues Projekt »"
    },
    "funktion": [
     "BE|projektmanager|pm-projekt-anlegen"
    ],
    "nach": [
     "2026-11-27|projektmanager|passage|projekteRepository.anlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|projekteRepository.anlegen#kontrolle",
@@ -7663,10 +7755,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit projekteRepository.anlegen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "projekte",
-    "ankerVorschlag": [
+    "anker": [
      "pm-projekt-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.anlegen : ansicht « projekte », chemin « Projekte › ➕ Neues Projekt » ; ancre non trouvée dans le code : « pm-projekt-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:450 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.anlegen : ansicht « projekte », chemin « Projekte › ➕ Neues Projekt »"
    },
    "funktion": [
     "BE|projektmanager|pm-projekt-anlegen"
@@ -7906,7 +7998,14 @@
    ],
    "nach": [
     "2026-11-27|projektmanager|passage|projekteRepository.katalogSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|projekteRepository.katalogSetzen#kontrolle",
@@ -8333,7 +8432,14 @@
    },
    "nach": [
     "2026-11-27|master|passage|woerterbuchRepository.annehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "teamleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|master|veraltet|woerterbuchRepository.annehmen#kontrolle",
@@ -8473,11 +8579,6 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "aucun bouton : la porte est exposée par useWoerterbuch.vorschlagen, aucun écran ne l'appelle encore (le Wörterbuch ne montre que annehmen et ablehnen)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "master",
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "woerterbuch_vorgeschlagen"
@@ -8608,13 +8709,7 @@
     "motif": "Nur die Administration schreibt im Wörterbuch.",
     "quelle": "src/modules/smart/woerterbuchRepository.js:49"
    },
-   "lesen": [
-    {
-     "profil": "teamleiter",
-     "schirm": "aucun bouton : la porte est exposée par useWoerterbuch.vorschlagen, aucun écran ne l'appelle encore (le Wörterbuch ne montre que annehmen et ablehnen)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -8646,7 +8741,14 @@
    "text": "Marco Lenz (sans le droit) tente woerterbuchRepository.vorschlagen : refus, l'action est absente de son écran",
    "nach": [
     "2026-11-27|master|passage|woerterbuchRepository.vorschlagen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "teamleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|master|veraltet|woerterbuchRepository.vorschlagen#kontrolle",
@@ -8688,18 +8790,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "aucun bouton : la porte est exposée par useWoerterbuch.vorschlagen, aucun écran ne l'appelle encore (le Wörterbuch ne montre que annehmen et ablehnen)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "master",
-     "schirm": "aucun bouton : la porte est exposée par useWoerterbuch.vorschlagen, aucun écran ne l'appelle encore (le Wörterbuch ne montre que annehmen et ablehnen)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -9029,7 +9120,14 @@
    "nach": [
     "2026-11-27|teamleiter|passage|entscheidungRepository.statusSetzen#kontrolle",
     "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|entscheidungRepository.statusSetzen#kontrolle",
@@ -9358,7 +9456,14 @@
    "nach": [
     "2026-11-27|teamleiter|passage|entscheidungRepository.wirkungErfassen#kontrolle",
     "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|entscheidungRepository.wirkungErfassen#kontrolle",
@@ -9983,7 +10088,14 @@
    ],
    "nach": [
     "2026-11-27|unterkunft|passage|unterkunftRepository.nachfassBestaetigen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|unterkunftRepository.nachfassBestaetigen#kontrolle",
@@ -10375,7 +10487,14 @@
    },
    "nach": [
     "2026-11-27|verwaltung|passage|funktionenRepository.funktionenBestaetigen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "teamleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|funktionenRepository.funktionenBestaetigen#kontrolle",
@@ -10704,7 +10823,14 @@
    ],
    "nach": [
     "2026-11-27|master|passage|verwaltung.dokumentRegelSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "einsatzleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|master|ohne-s3|verwaltung.dokumentRegelSetzen#kontrolle",
@@ -10924,10 +11050,10 @@
    "text": "Petra Sommer : une Kostenposition (catégorie, montant, date, chantier, règle de répartition) : saisie ou correction (verwaltungRepository.kostenSpeichern), passage du geste",
    "rezept": {
     "schirm": "kosten",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-kosten-erfassen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenSpeichern : ansicht « kosten », chemin « Kosten › ＋ Kostenposition / Verpflegung je Baustelle » ; ancre non trouvée dans le code : « verwaltung-kosten-erfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2150 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenSpeichern : ansicht « kosten », chemin « Kosten › ＋ Kostenposition / Verpflegung je Baustelle »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-erfassen",
@@ -11008,10 +11134,10 @@
    "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.kostenSpeichern : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "kosten",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-kosten-erfassen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenSpeichern : ansicht « kosten », chemin « Kosten › ＋ Kostenposition / Verpflegung je Baustelle » ; ancre non trouvée dans le code : « verwaltung-kosten-erfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2150 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenSpeichern : ansicht « kosten », chemin « Kosten › ＋ Kostenposition / Verpflegung je Baustelle »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-erfassen",
@@ -11019,7 +11145,14 @@
    ],
    "nach": [
     "2026-11-27|verwaltung|passage|verwaltungRepository.kostenSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|verwaltungRepository.kostenSpeichern#kontrolle",
@@ -11109,10 +11242,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.kostenSpeichern depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "kosten",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-kosten-erfassen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenSpeichern : ansicht « kosten », chemin « Kosten › ＋ Kostenposition / Verpflegung je Baustelle » ; ancre non trouvée dans le code : « verwaltung-kosten-erfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2150 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenSpeichern : ansicht « kosten », chemin « Kosten › ＋ Kostenposition / Verpflegung je Baustelle »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-erfassen",
@@ -11271,10 +11404,10 @@
    "text": "Petra Sommer : une Schulung (thème, période von-bis, coût, statut de paiement) dans state:verwaltung.schulungen ; elle ferme les journées du Mitarbeiter à la planification (verwaltungRepository.schulungSpeichern), passage du geste",
    "rezept": {
     "schirm": "schulungen",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-schulung-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung » ; ancre non trouvée dans le code : « verwaltung-schulung-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1525 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-anlegen",
@@ -11352,10 +11485,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.schulungSpeichern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "schulungen",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-schulung-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung » ; ancre non trouvée dans le code : « verwaltung-schulung-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1525 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-anlegen",
@@ -11363,7 +11496,14 @@
    ],
    "nach": [
     "2026-11-27|verwaltung|passage|verwaltungRepository.schulungSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|verwaltungRepository.schulungSpeichern#kontrolle",
@@ -11451,10 +11591,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.schulungSpeichern depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "schulungen",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-schulung-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung » ; ancre non trouvée dans le code : « verwaltung-schulung-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1525 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-anlegen",
@@ -11619,7 +11759,7 @@
     "anker": [
      "verwaltung-urlaubskonto-bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1983 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-urlaubskonto-bearbeiten"
@@ -11706,14 +11846,21 @@
     "anker": [
      "verwaltung-urlaubskonto-bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1983 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-urlaubskonto-bearbeiten"
    ],
    "nach": [
     "2026-11-27|verwaltung|passage|verwaltungRepository.urlaubSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|verwaltungRepository.urlaubSpeichern#kontrolle",
@@ -11810,7 +11957,7 @@
     "anker": [
      "verwaltung-urlaubskonto-bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1983 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-urlaubskonto-bearbeiten"
@@ -12048,7 +12195,14 @@
    ],
    "nach": [
     "2026-11-27|verwaltung|passage|verwaltungRepository.urlaubVorlageSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
@@ -12427,7 +12581,14 @@
    },
    "nach": [
     "2026-11-27|einsatzleiter|passage|zeitbefundRepository.kastenNachPlan#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|zeitbefundRepository.kastenNachPlan#kontrolle",
@@ -12882,7 +13043,12 @@
    ],
    "nach": [
     "2026-11-27|mitarbeiter|passage|unterkunft.problemMelden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
   },
   {
    "id": "2026-11-27|master|recht-entzogen|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle",
@@ -13255,13 +13421,7 @@
     "motif": "Nur die Administration schreibt im Wörterbuch.",
     "quelle": "src/modules/smart/woerterbuchRepository.js:49"
    },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "aucun bouton : la porte est exposée par useWoerterbuch.vorschlagen, aucun écran ne l'appelle encore (le Wörterbuch ne montre que annehmen et ablehnen)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "LIVE RIGHT REMOVED"
    ],
@@ -13428,7 +13588,12 @@
    "nach": [
     "2026-11-27|master|rechte-entzug|entscheidung|gf#kontrolle",
     "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "entscheidung"
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|recht-entzogen|entscheidungRepository.wirkungErfassen#kontrolle",
@@ -13509,7 +13674,12 @@
    "nach": [
     "2026-11-27|master|rechte-entzug|entscheidung|gf#kontrolle",
     "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "entscheidung"
+    }
+   }
   },
   {
    "id": "2026-11-27|master|rechte-rueckgabe|entscheidung|gf#kontrolle",
@@ -13695,7 +13865,12 @@
    ],
    "nach": [
     "2026-11-27|master|rechte-entzug|ziele|gf#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ziele"
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|recht-entzogen|koordinationRepository.zielSpeichern#kontrolle",
@@ -13779,7 +13954,12 @@
    ],
    "nach": [
     "2026-11-27|master|rechte-entzug|ziele|gf#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ziele"
+    }
+   }
   },
   {
    "id": "2026-11-27|master|rechte-rueckgabe|ziele|gf#kontrolle",
@@ -14070,7 +14250,12 @@
    "nach": [
     "2026-11-27|mitarbeiter|passage|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle",
     "2026-11-27|einsatzleiter|ohne-grund|sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "sonstigeAntraegeRepository.tauschKollegeAntwort"
+    }
+   }
   },
   {
    "id": "2026-11-27|statistiker|falscher-akteur|sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen#kontrolle",
@@ -14145,7 +14330,14 @@
    },
    "nach": [
     "2026-11-27|einsatzleiter|passage|sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen#kontrolle",
@@ -14383,7 +14575,14 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|sonstigeAntraegeRepository.tauschZurueckziehen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|sonstigeAntraegeRepository.tauschZurueckziehen#kontrolle",
@@ -14688,7 +14887,12 @@
    },
    "nach": [
     "2026-11-27|master|ohne-grund|distanzRepository.entfernenWo#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "distanzRepository.setzenViele"
+    }
+   }
   },
   {
    "id": "2026-11-27|statistiker|falscher-akteur|distanzRepository.entfernenWo#kontrolle",
@@ -14762,7 +14966,14 @@
    },
    "nach": [
     "2026-11-27|master|passage|distanzRepository.entfernenWo#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|distanzRepository.entfernenWo#kontrolle",
@@ -14922,10 +15133,10 @@
    "text": "mitarbeiter tente fahrgemeinschaftenRepository.empfangZurueckziehen sans motif : refus (le retrait de la Zusage d'une personne (rangé dans empfangZurueckgezogen avec son horodatage d'origine, son motif et son auteur))",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15122,10 +15333,10 @@
    "text": "mitarbeiter : le retrait de la Zusage d'une personne (rangé dans empfangZurueckgezogen avec son horodatage d'origine, son motif et son auteur) (fahrgemeinschaftenRepository.empfangZurueckziehen), passage du geste",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15133,7 +15344,12 @@
    "nach": [
     "2026-11-27|mitarbeiter|passage|fahrgemeinschaftenRepository.empfangBestaetigen#kontrolle",
     "2026-11-27|mitarbeiter|ohne-grund|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fahrgemeinschaftenRepository.empfangBestaetigen"
+    }
+   }
   },
   {
    "id": "2026-11-27|statistiker|falscher-akteur|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle",
@@ -15207,17 +15423,24 @@
    "text": "Jonas Reuter (sans le droit) tente fahrgemeinschaftenRepository.empfangZurueckziehen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
    ],
    "nach": [
     "2026-11-27|mitarbeiter|passage|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|mitarbeiter|veraltet|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle",
@@ -15309,10 +15532,10 @@
    "text": "mitarbeiter, second onglet ouvert avant le passage, écrit fahrgemeinschaftenRepository.empfangZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15391,10 +15614,10 @@
    "text": "mitarbeiter tente fahrgemeinschaftenRepository.mitfahrtAbsagen sans motif : refus (l'absence d'un passager : la Fahrgemeinschaft passe en Problem, sa Zusage est retirée, son motif est rangé dans absagen, l'équipage est prévenu)",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15586,10 +15809,10 @@
    "text": "mitarbeiter : l'absence d'un passager : la Fahrgemeinschaft passe en Problem, sa Zusage est retirée, son motif est rangé dans absagen, l'équipage est prévenu (fahrgemeinschaftenRepository.mitfahrtAbsagen), passage du geste",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15597,7 +15820,12 @@
    "nach": [
     "2026-11-27|mitarbeiter|passage|fahrgemeinschaftenRepository.empfangBestaetigen#kontrolle",
     "2026-11-27|mitarbeiter|ohne-grund|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fahrgemeinschaftenRepository.empfangBestaetigen"
+    }
+   }
   },
   {
    "id": "2026-11-27|statistiker|falscher-akteur|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle",
@@ -15671,17 +15899,24 @@
    "text": "Jonas Reuter (sans le droit) tente fahrgemeinschaftenRepository.mitfahrtAbsagen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
    ],
    "nach": [
     "2026-11-27|mitarbeiter|passage|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|mitarbeiter|veraltet|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle",
@@ -15769,10 +16004,10 @@
    "text": "mitarbeiter, second onglet ouvert avant le passage, écrit fahrgemeinschaftenRepository.mitfahrtAbsagen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -15932,7 +16167,14 @@
    ],
    "nach": [
     "2026-11-26|teamleiter|passage|koordinationRepository.zielLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|koordinationRepository.zielLoeschen#kontrolle",
@@ -16403,7 +16645,12 @@
    "nach": [
     "2026-11-27|material|passage|materialRepository.verbrauchBuchen#kontrolle",
     "2026-11-27|material|ohne-grund|materialRepository.verbrauchZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "materialRepository.verbrauchBuchen"
+    }
+   }
   },
   {
    "id": "2026-11-27|qm|falscher-akteur|materialRepository.verbrauchZuruecknehmen#kontrolle",
@@ -16479,7 +16726,14 @@
    },
    "nach": [
     "2026-11-27|material|passage|materialRepository.verbrauchZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|materialRepository.verbrauchZuruecknehmen#kontrolle",
@@ -16584,7 +16838,7 @@
    "tor": "projekteRepository.loeschen",
    "torOrt": "src/modules/projekte/repository.js:265",
    "eingabe": {
-    "id": "<id du projet VT2609-B08 LAUF 4 Essai>",
+    "id": "<id du projet VT2609-B08 LAUF 4 Essai, posé par projekteRepository.anlegen>",
     "titel": "VT2609-B08 LAUF 4 Essai",
     "pnr": "VT2609-B08",
     "akteur": "Ruben Alt",
@@ -16631,13 +16885,16 @@
    "text": "Ruben Alt tente projekteRepository.loeschen sans motif : refus (supprime un Projekt de state:projekte avec tous ses Nachträge (state:nachtraege), sous motif, et trace projekt_geloescht)",
    "rezept": {
     "schirm": "projekte",
-    "ankerVorschlag": [
+    "anker": [
      "pm-projekt-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.loeschen : ansicht « projekte », chemin « Projekte › fiche du projet › Projekt löschen » ; ancre non trouvée dans le code : « pm-projekt-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:680 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.loeschen : ansicht « projekte », chemin « Projekte › fiche du projet › Projekt löschen »"
    },
    "funktion": [
     "BE|projektmanager|pm-projekt-loeschen"
+   ],
+   "nach": [
+    "2026-11-27|projektmanager|passage|projekteRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -16653,7 +16910,7 @@
    "tor": "projekteRepository.loeschen",
    "torOrt": "src/modules/projekte/repository.js:265",
    "eingabe": {
-    "id": "<id du projet VT2609-B08 LAUF 4 Essai>",
+    "id": "<id du projet VT2609-B08 LAUF 4 Essai, posé par projekteRepository.anlegen>",
     "titel": "VT2609-B08 LAUF 4 Essai",
     "pnr": "VT2609-B08",
     "akteur": "Ruben Alt",
@@ -16786,10 +17043,10 @@
    "text": "Ruben Alt : supprime un Projekt de state:projekte avec tous ses Nachträge (state:nachtraege), sous motif, et trace projekt_geloescht (projekteRepository.loeschen), passage du geste",
    "rezept": {
     "schirm": "projekte",
-    "ankerVorschlag": [
+    "anker": [
      "pm-projekt-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.loeschen : ansicht « projekte », chemin « Projekte › fiche du projet › Projekt löschen » ; ancre non trouvée dans le code : « pm-projekt-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:680 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.loeschen : ansicht « projekte », chemin « Projekte › fiche du projet › Projekt löschen »"
    },
    "funktion": [
     "BE|projektmanager|pm-projekt-loeschen"
@@ -16797,7 +17054,12 @@
    "nach": [
     "2026-11-27|projektmanager|passage|projekteRepository.anlegen#kontrolle",
     "2026-11-27|projektmanager|ohne-grund|projekteRepository.loeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "projekteRepository.anlegen"
+    }
+   }
   },
   {
    "id": "2026-11-27|qm|falscher-akteur|projekteRepository.loeschen#kontrolle",
@@ -16812,7 +17074,7 @@
    "tor": "projekteRepository.loeschen",
    "torOrt": "src/modules/projekte/repository.js:265",
    "eingabe": {
-    "id": "<id du projet VT2609-B08 LAUF 4 Essai>",
+    "id": "<id du projet VT2609-B08 LAUF 4 Essai, posé par projekteRepository.anlegen>",
     "titel": "VT2609-B08 LAUF 4 Essai",
     "pnr": "VT2609-B08",
     "akteur": "Qualitätsmanagement",
@@ -16861,17 +17123,25 @@
    "text": "Qualitätsmanagement (sans le droit) tente projekteRepository.loeschen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "projekte",
-    "ankerVorschlag": [
+    "anker": [
      "pm-projekt-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.loeschen : ansicht « projekte », chemin « Projekte › fiche du projet › Projekt löschen » ; ancre non trouvée dans le code : « pm-projekt-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:680 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.loeschen : ansicht « projekte », chemin « Projekte › fiche du projet › Projekt löschen »"
    },
    "funktion": [
     "BE|projektmanager|pm-projekt-loeschen"
    ],
    "nach": [
-    "2026-11-27|projektmanager|passage|projekteRepository.loeschen#kontrolle"
-   ]
+    "2026-11-27|projektmanager|passage|projekteRepository.loeschen#kontrolle",
+    "2026-11-27|projektmanager|passage|projekteRepository.anlegen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|projekteRepository.loeschen#kontrolle",
@@ -16887,6 +17157,8 @@
    "torOrt": "src/modules/projekte/repository.js:265",
    "eingabe": {
     "id": "<id du projet VT2609-B09 LAUF 4 Essai>",
+    "titel": "VT2609-B09 LAUF 4 Essai",
+    "pnr": "VT2609-B09",
     "akteur": "Bettina Rau",
     "grund": "second onglet",
     "_zweitesOnglet": {
@@ -16955,10 +17227,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit projekteRepository.loeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "projekte",
-    "ankerVorschlag": [
+    "anker": [
      "pm-projekt-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.loeschen : ansicht « projekte », chemin « Projekte › fiche du projet › Projekt löschen » ; ancre non trouvée dans le code : « pm-projekt-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:680 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.loeschen : ansicht « projekte », chemin « Projekte › fiche du projet › Projekt löschen »"
    },
    "funktion": [
     "BE|projektmanager|pm-projekt-loeschen"
@@ -17297,7 +17569,12 @@
    },
    "nach": [
     "2026-11-27|master|ohne-grund|woerterbuchRepository.ablehnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "woerterbuchRepository.vorschlagen"
+    }
+   }
   },
   {
    "id": "2026-11-27|teamleiter|falscher-akteur|woerterbuchRepository.ablehnen#kontrolle",
@@ -17376,7 +17653,14 @@
    },
    "nach": [
     "2026-11-27|master|passage|woerterbuchRepository.ablehnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "teamleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|master|veraltet|woerterbuchRepository.ablehnen#kontrolle",
@@ -17761,7 +18045,14 @@
    },
    "nach": [
     "2026-11-27|verwaltung|passage|funktionenRepository.funktionenZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "teamleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|funktionenRepository.funktionenZuruecknehmen#kontrolle",
@@ -17915,10 +18206,10 @@
    "text": "Petra Sommer tente verwaltungRepository.kostenLoeschen sans motif : refus (une Kostenposition retirée vers le Papierkorb avec son motif ; sa Zuordnung du Statistiker (state:statistik) est gardée sous le bras pour le retour)",
    "rezept": {
     "schirm": "kosten",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen » ; ancre non trouvée dans le code : « verwaltung-kosten-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2278 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
@@ -18068,17 +18359,22 @@
    "text": "Petra Sommer : une Kostenposition retirée vers le Papierkorb avec son motif ; sa Zuordnung du Statistiker (state:statistik) est gardée sous le bras pour le retour (verwaltungRepository.kostenLoeschen), passage du geste",
    "rezept": {
     "schirm": "kosten",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen » ; ancre non trouvée dans le code : « verwaltung-kosten-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2278 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
    ],
    "nach": [
     "2026-11-27|verwaltung|ohne-grund|verwaltungRepository.kostenLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.kostenSpeichern"
+    }
+   }
   },
   {
    "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.kostenLoeschen#kontrolle",
@@ -18140,17 +18436,24 @@
    "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.kostenLoeschen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "kosten",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen » ; ancre non trouvée dans le code : « verwaltung-kosten-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2278 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
    ],
    "nach": [
     "2026-11-27|verwaltung|passage|verwaltungRepository.kostenLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|verwaltungRepository.kostenLoeschen#kontrolle",
@@ -18234,10 +18537,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.kostenLoeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "kosten",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen » ; ancre non trouvée dans le code : « verwaltung-kosten-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2278 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
@@ -18312,10 +18615,10 @@
    "text": "Petra Sommer tente verwaltungRepository.schulungLoeschen sans motif : refus (une Schulung : elle quitte schulungen pour schulungenPapierkorb avec son coût, sa période et le motif)",
    "rezept": {
     "schirm": "schulungen",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) » ; ancre non trouvée dans le code : « verwaltung-schulung-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
@@ -18463,10 +18766,10 @@
    "text": "Petra Sommer : une Schulung : elle quitte schulungen pour schulungenPapierkorb avec son coût, sa période et le motif (verwaltungRepository.schulungLoeschen), passage du geste",
    "rezept": {
     "schirm": "schulungen",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) » ; ancre non trouvée dans le code : « verwaltung-schulung-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
@@ -18543,17 +18846,24 @@
    "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.schulungLoeschen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "schulungen",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) » ; ancre non trouvée dans le code : « verwaltung-schulung-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
    ],
    "nach": [
     "2026-11-27|verwaltung|passage|verwaltungRepository.schulungLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|verwaltungRepository.schulungLoeschen#kontrolle",
@@ -18637,10 +18947,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.schulungLoeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "schulungen",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) » ; ancre non trouvée dans le code : « verwaltung-schulung-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
@@ -18716,10 +19026,10 @@
    "text": "Petra Sommer tente verwaltungRepository.uebertragVerfallAufheben sans motif : refus (la marque « Verfall gebucht » d'une année est retirée (uebertragVerfallGebucht[jahr]) : le report de congé de l'an passé n'est plus déclaré perdu)",
    "rezept": {
     "schirm": "urlaubverw",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-verfall-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben » ; ancre non trouvée dans le code : « verwaltung-verfall-aufheben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2007 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-verfall-aufheben"
@@ -18794,17 +19104,24 @@
    "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.uebertragVerfallAufheben : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "urlaubverw",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-verfall-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben » ; ancre non trouvée dans le code : « verwaltung-verfall-aufheben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2007 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-verfall-aufheben"
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.uebertragVerfallAufheben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
@@ -18893,10 +19210,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.uebertragVerfallAufheben depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "urlaubverw",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-verfall-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben » ; ancre non trouvée dans le code : « verwaltung-verfall-aufheben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2007 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-verfall-aufheben"
@@ -19181,7 +19498,14 @@
    ],
    "nach": [
     "2026-11-27|verwaltung|passage|verwaltungRepository.urlaubVorlageEntfernen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
@@ -19444,7 +19768,12 @@
    },
    "nach": [
     "2026-11-27|einsatzleiter|passage|zeitbefundRepository.kastenNachPlan#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "zeitbefundRepository.kastenNachPlan"
+    }
+   }
   },
   {
    "id": "2026-11-27|lohn|ohne-g0|zeitbefundRepository.korrigieren#kontrolle",
@@ -19612,7 +19941,14 @@
    },
    "nach": [
     "2026-11-26|lohn|passage|zeitbefundRepository.korrigieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|zeitbefundRepository.korrigieren#kontrolle",
@@ -19873,7 +20209,14 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizierungZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|zeitbefundRepository.qualifizierungZuruecknehmen#kontrolle",
@@ -20123,7 +20466,14 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
@@ -20284,10 +20634,10 @@
    "text": "MISSING REASON (G0) de verwaltungRepository.kostenWiederherstellen : G0 contredit la source : rendre une position sans motif est refusé (le motif de retour est obligatoire, rueckwegGrundWache)",
    "rezept": {
     "schirm": "kosten",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-kosten-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2278 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
@@ -20436,10 +20786,10 @@
    "text": "Petra Sommer : une Kostenposition du Papierkorb remise dans la rentabilité, avec sa Zuordnung du Statistiker, son motif et sa date d'origine (verwaltungRepository.kostenWiederherstellen), passage du geste",
    "rezept": {
     "schirm": "kosten",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-kosten-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2278 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
@@ -20447,7 +20797,12 @@
    "nach": [
     "2026-11-27|verwaltung|passage|verwaltungRepository.kostenLoeschen#kontrolle",
     "2026-11-27|verwaltung|ohne-g0|verwaltungRepository.kostenWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.kostenLoeschen"
+    }
+   }
   },
   {
    "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.kostenWiederherstellen#kontrolle",
@@ -20511,17 +20866,24 @@
    "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.kostenWiederherstellen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "kosten",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-kosten-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2278 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
    ],
    "nach": [
     "2026-11-27|verwaltung|passage|verwaltungRepository.kostenWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|verwaltungRepository.kostenWiederherstellen#kontrolle",
@@ -20537,6 +20899,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3234",
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B02 Mannheim · LAUF 4 essai, au Papierkorb}",
+    "bezeichnung": "Verpflegung VT2609-B02 Mannheim · LAUF 4 essai",
     "grund": "LAUF 4, second onglet : autre position remise",
     "akteur": "Wilfrid Nya",
     "drole": "master",
@@ -20606,10 +20969,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.kostenWiederherstellen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "kosten",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-kosten-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2278 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
@@ -20678,10 +21041,10 @@
    "text": "MISSING REASON (G0) de verwaltungRepository.schulungWiederherstellen : le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif au retour : sans motif, refus",
    "rezept": {
     "schirm": "schulungen",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-schulung-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
@@ -20826,10 +21189,10 @@
    "text": "Petra Sommer : une Schulung retirée : elle revient du Papierkorb dans schulungen avec son coût et sa période (verwaltungRepository.schulungWiederherstellen), passage du geste",
    "rezept": {
     "schirm": "schulungen",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-schulung-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
@@ -20908,17 +21271,24 @@
    "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.schulungWiederherstellen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "schulungen",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-schulung-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
    ],
    "nach": [
     "2026-11-27|verwaltung|passage|verwaltungRepository.schulungWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|gf|veraltet|verwaltungRepository.schulungWiederherstellen#kontrolle",
@@ -21007,10 +21377,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.schulungWiederherstellen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "schulungen",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-schulung-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
@@ -21080,17 +21450,28 @@
    "text": "RÜCKWEG (R2) de sonstigeAntraegeRepository.tauschKollegeAntwort : R2 : après un ja, tenter de reposer l'ancienne valeur (nein) par la même porte, refus car le statut n'est plus kollege ; la parole du collègue ne se reprend que par tauschKollegeAntwortZuruecknehmen, qui remet l'Antrag à kollege",
    "rezept": {
     "schirm": "ma:antr",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-tausch-antwort"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) » ; ancre non trouvée dans le code : « mitarbeiter-tausch-antwort » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:375 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.tauschKollegeAntwort : ansicht « ma », chemin « Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-tausch-antwort"
    ],
    "nach": [
     "2026-11-27|mitarbeiter|passage|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
+     "eingabe": {
+      "id": "vt2609-av-m09-tausch",
+      "mitarbeiterId": "m10",
+      "antwort": "nein",
+      "grund": "LAUF 4, essai R2 : retour à l'ancienne valeur"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|einsatzleiter|ohne-r2|distanzRepository.setzen#kontrolle",
@@ -21161,7 +21542,27 @@
    },
    "nach": [
     "2026-11-27|einsatzleiter|passage|distanzRepository.setzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "distanzRepository.setzen",
+     "eingabe": {
+      "kriterien": {
+       "art": "ma_bau",
+       "von": "Rheinstr. 5, 64293 Darmstadt",
+       "nach": "Im Hauptbahnhof, 60329 Frankfurt"
+      },
+      "eintrag": {
+       "km": 31.4,
+       "quelle": "route",
+       "lage": "gemessen",
+       "am": "2026-11-26T08:00:00.000Z"
+      },
+      "akteur": "einsatzleiter",
+      "grund": "LAUF 4, essai R2 : retour à l'ancienne valeur"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|einsatzleiter|ohne-r2|distanzRepository.setzenViele#kontrolle",
@@ -21235,7 +21636,30 @@
    },
    "nach": [
     "2026-11-27|einsatzleiter|passage|distanzRepository.setzenViele#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "distanzRepository.setzenViele",
+     "eingabe": {
+      "paare": [
+       {
+        "kriterien": {
+         "art": "ma_bau",
+         "von": "Rheinstr. 5, 64293 Darmstadt",
+         "nach": "Im Hauptbahnhof, 60329 Frankfurt"
+        },
+        "eintrag": {
+         "km": 31,
+         "quelle": "luftlinie",
+         "lage": "geschaetzt",
+         "am": "2026-11-26"
+        }
+       }
+      ],
+      "akteur": "geo"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|mitarbeiter|ohne-r2|fahrgemeinschaftenRepository.empfangBestaetigen#kontrolle",
@@ -21297,17 +21721,31 @@
    "text": "RÜCKWEG (R2) de fahrgemeinschaftenRepository.empfangBestaetigen : R2 : la porte ne peut pas reposer « aucune Zusage » ; la reprise passe par empfangZurueckziehen : poser la Zusage de m07, la retirer avec motif, relire : le bouton « Ich komme » est de nouveau offert",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
    ],
    "nach": [
     "2026-11-27|mitarbeiter|passage|fahrgemeinschaftenRepository.empfangBestaetigen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fahrgemeinschaftenRepository.empfangZurueckziehen",
+     "eingabe": {
+      "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27}",
+      "person": {
+       "maId": "m07",
+       "name": "Kamil Nowak"
+      },
+      "grund": "LAUF 4, essai R2 : la Zusage est reprise",
+      "akteur": "Kamil Nowak"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|mitarbeiter|ohne-r2|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle",
@@ -21375,7 +21813,16 @@
    ],
    "nach": [
     "2026-11-27|mitarbeiter|passage|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
+     "eingabe": {
+      "id": "<id de l'Anfrage de m10 rendue par fahrzeugAnfrageStellen>",
+      "antwort": "LAUF 4, essai : demande retirée"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|einsatzleiter|ohne-r2|koordinationRepository.zielRueckmelden#kontrolle",
@@ -21434,17 +21881,28 @@
    "text": "RÜCKWEG (R2) de koordinationRepository.zielRueckmelden : R2 : poser gemeldet, puis rendre le Ziel à son état d'avant (offen) ; la même porte ne le peut pas (rejouée elle refuse), c'est le poseur qui le fait par zielStatus ; l'écran Ziele relit offen",
    "rezept": {
     "schirm": "todos",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielRueckmelden : ansicht « todos », chemin « Meine Aufgaben › Ziele & Bericht › Rückmeldung » ; ancre non trouvée dans le code : « einsatzleiter-todos-ziele-bericht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielRueckmelden : ansicht « todos », chemin « Meine Aufgaben › Ziele & Bericht › Rückmeldung »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht"
    ],
    "nach": [
     "2026-11-27|einsatzleiter|passage|koordinationRepository.zielRueckmelden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "koordinationRepository.zielStatus",
+     "eingabe": {
+      "id": "vt2609-ziel-einsatzleiter-01",
+      "status": "offen",
+      "wer": "Marco Lenz",
+      "rolle": "teamleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|teamleiter|ohne-r2|koordinationRepository.zielStatus#kontrolle",
@@ -21514,7 +21972,18 @@
    ],
    "nach": [
     "2026-11-27|teamleiter|passage|koordinationRepository.zielStatus#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "koordinationRepository.zielStatus",
+     "eingabe": {
+      "id": "vt2609-ziel-einsatzleiter-01",
+      "status": "offen",
+      "wer": "Marco Lenz",
+      "rolle": "teamleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|projektmanager|ohne-r2|projekteRepository.aendern#kontrolle",
@@ -21575,10 +22044,10 @@
    "text": "RÜCKWEG (R2) de projekteRepository.aendern : R2 : poser le budget 36000, reposer l'ancienne valeur lue avant le geste par la même porte et relire : le budget est revenu",
    "rezept": {
     "schirm": "projekte",
-    "ankerVorschlag": [
+    "anker": [
      "pm-projekt-bearbeiten"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.aendern : ansicht « projekte », chemin « Projekte › fiche du projet › Soll, Budget, Preise » ; ancre non trouvée dans le code : « pm-projekt-bearbeiten » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:614 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.aendern : ansicht « projekte », chemin « Projekte › fiche du projet › Soll, Budget, Preise »"
    },
    "funktion": [
     "BE|projektmanager|pm-projekt-bearbeiten"
@@ -21586,7 +22055,21 @@
    "nach": [
     "2026-11-27|projektmanager|passage|projekteRepository.aendern#kontrolle",
     "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "projekteRepository.aendern",
+     "eingabe": {
+      "id": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
+      "patch": {
+       "budget": {
+        "gesamt": "<budget lu avant le geste>"
+       }
+      },
+      "akteur": "Ruben Alt"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|projektmanager|ohne-r2|projekteRepository.katalogSetzen#kontrolle",
@@ -21654,7 +22137,18 @@
    ],
    "nach": [
     "2026-11-27|projektmanager|passage|projekteRepository.katalogSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "projekteRepository.katalogSetzen",
+     "eingabe": {
+      "kunde": "AVG Karlsruhe",
+      "code": "250",
+      "preis": "",
+      "akteur": "Ruben Alt"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|master|ohne-r2|woerterbuchRepository.annehmen#kontrolle",
@@ -21725,7 +22219,19 @@
    },
    "nach": [
     "2026-11-27|master|passage|woerterbuchRepository.annehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "woerterbuchRepository.ablehnen",
+     "eingabe": {
+      "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
+      "wer": "Wilfrid Nya",
+      "grund": "LAUF 4, essai R2 : acceptation reprise",
+      "rolle": "master",
+      "zeit": "2026-11-27T10:30:00.000Z"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|master|ohne-r2|woerterbuchRepository.vorschlagen#kontrolle",
@@ -21749,13 +22255,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "aucun bouton : la porte est exposée par useWoerterbuch.vorschlagen, aucun écran ne l'appelle encore (le Wörterbuch ne montre que annehmen et ablehnen)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "RÜCKWEG"
    ],
@@ -21785,7 +22285,19 @@
    "text": "RÜCKWEG (R2) de woerterbuchRepository.vorschlagen : R2 : proposer le mot puis l'écarter par ablehnen, avec motif, et relire : la proposition est « abgelehnt » (aucune porte ne retire une proposition autrement)",
    "nach": [
     "2026-11-27|master|passage|woerterbuchRepository.vorschlagen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "woerterbuchRepository.ablehnen",
+     "eingabe": {
+      "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
+      "wer": "Wilfrid Nya",
+      "grund": "LAUF 4, essai R2 : proposition retirée",
+      "rolle": "master",
+      "zeit": "2026-11-27T10:30:00.000Z"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|teamleiter|ohne-r2|entscheidungRepository.statusSetzen#kontrolle",
@@ -21854,7 +22366,18 @@
    "nach": [
     "2026-11-27|teamleiter|passage|entscheidungRepository.statusSetzen#kontrolle",
     "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "entscheidungRepository.statusSetzen",
+     "eingabe": {
+      "id": "{id de la proposition posée par vorschlagen}",
+      "status": "Vorgeschlagen",
+      "akteur": "Marco Lenz",
+      "notiz": "LAUF 4, essai R2 : ancien statut reposé"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|teamleiter|ohne-r2|entscheidungRepository.wirkungErfassen#kontrolle",
@@ -21921,7 +22444,22 @@
    "nach": [
     "2026-11-27|teamleiter|passage|entscheidungRepository.wirkungErfassen#kontrolle",
     "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "entscheidungRepository.wirkungErfassen",
+     "eingabe": {
+      "id": "{id de la proposition posée par vorschlagen}",
+      "erreicht": 350,
+      "akteur": "Marco Lenz",
+      "notiz": "LAUF 4, essai R2 : ancienne mesure reposée",
+      "optionen": {
+       "erreichtKosten": 300,
+       "erreichtErloes": 50
+      }
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|mitarbeiter|ohne-r2|unterkunft.problemMelden#kontrolle",
@@ -21990,7 +22528,12 @@
    ],
    "nach": [
     "2026-11-27|mitarbeiter|passage|unterkunft.problemMelden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunft.problemMelden"
+    }
+   }
   },
   {
    "id": "2026-11-27|unterkunft|ohne-r2|unterkunftRepository.nachfassBestaetigen#kontrolle",
@@ -22066,7 +22609,12 @@
    ],
    "nach": [
     "2026-11-27|unterkunft|passage|unterkunftRepository.nachfassBestaetigen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftRepository.nachfassBestaetigen"
+    }
+   }
   },
   {
    "id": "2026-11-27|verwaltung|ohne-r2|funktionenRepository.funktionenBestaetigen#kontrolle",
@@ -22137,7 +22685,24 @@
    },
    "nach": [
     "2026-11-27|verwaltung|passage|funktionenRepository.funktionenBestaetigen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "funktionenRepository.funktionenBestaetigen",
+     "eingabe": {
+      "maId": "m03",
+      "codes": [
+       "150 SA",
+       "200 ARB",
+       "275 MO LF",
+       "325 BÜP",
+       "400 ATWS BED"
+      ],
+      "von": "Petra Sommer",
+      "grund": "LAUF 4, essai R2 : ancienne liste reposée"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|master|ohne-r2|verwaltung.dokumentRegelSetzen#kontrolle",
@@ -22207,7 +22772,12 @@
    ],
    "nach": [
     "2026-11-27|master|passage|verwaltung.dokumentRegelSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltung.dokumentRegelSetzen"
+    }
+   }
   },
   {
    "id": "2026-11-27|verwaltung|ohne-r2|verwaltungRepository.urlaubSpeichern#kontrolle",
@@ -22272,14 +22842,29 @@
     "anker": [
      "verwaltung-urlaubskonto-bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1983 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-urlaubskonto-bearbeiten"
    ],
    "nach": [
     "2026-11-27|verwaltung|passage|verwaltungRepository.urlaubSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.urlaubSpeichern",
+     "eingabe": {
+      "maId": "m15",
+      "konto": {
+       "anspruch": 28,
+       "genommen": 6,
+       "uebertrag": 1,
+       "jahr": 2026
+      },
+      "akteur": "Petra Sommer"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|verwaltung|ohne-r2|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
@@ -22346,7 +22931,17 @@
    ],
    "nach": [
     "2026-11-27|verwaltung|passage|verwaltungRepository.urlaubVorlageSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.urlaubVorlageSetzen",
+     "eingabe": {
+      "fileId": "urlaubvorlage-vt2609-01",
+      "fname": "Urlaubsantrag-Vorlage-2026.pdf",
+      "akteur": "Petra Sommer"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|lnb|ohne-r0|lnManagementRepository.tankbelegDateiLoeschen#kontrolle",
@@ -22420,7 +23015,12 @@
    },
    "funktion": [
     "BE|lnb|lnb-tankbeleg"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kraftstoffRepository.belegEinreichen"
+    }
+   }
   },
   {
    "id": "2026-11-27|verwaltung|ohne-r0|funktionenRepository.funktionenZuruecknehmen#kontrolle",
@@ -22488,7 +23088,12 @@
    },
    "nach": [
     "2026-11-27|verwaltung|passage|funktionenRepository.funktionenZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "funktionenRepository.funktionenBestaetigen"
+    }
+   }
   },
   {
    "id": "2026-11-27|verwaltung|ohne-r0|verwaltungRepository.schulungLoeschen#kontrolle",
@@ -22554,17 +23159,22 @@
    "text": "RÜCKWEG (R0) de verwaltungRepository.schulungLoeschen : R0 : la porte défait la pose de la Schulung par schulungSpeichern ; l'écran Schulungen relit la liste sans elle, et la pièce reste lisible au Papierkorb avec son coût et sa période",
    "rezept": {
     "schirm": "schulungen",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) » ; ancre non trouvée dans le code : « verwaltung-schulung-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
    ],
    "nach": [
     "2026-11-27|verwaltung|passage|verwaltungRepository.schulungLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.schulungSpeichern"
+    }
+   }
   },
   {
    "id": "2026-11-27|verwaltung|ohne-r0|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
@@ -22632,7 +23242,12 @@
    ],
    "nach": [
     "2026-11-27|verwaltung|passage|verwaltungRepository.urlaubVorlageEntfernen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.urlaubVorlageSetzen"
+    }
+   }
   },
   {
    "id": "2026-11-27|verwaltung|ohne-r0|verwaltungRepository.schulungWiederherstellen#kontrolle",
@@ -22699,17 +23314,22 @@
    "text": "RÜCKWEG (R0) de verwaltungRepository.schulungWiederherstellen : R0 : la porte défait le retrait posé par schulungLoeschen ; l'écran Schulungen relit la Schulung dans la liste avec son coût et sa période d'origine",
    "rezept": {
     "schirm": "schulungen",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-schulung-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
    ],
    "nach": [
     "2026-11-27|verwaltung|passage|verwaltungRepository.schulungWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.schulungLoeschen"
+    }
+   }
   },
   {
    "id": "2026-11-27|mitarbeiter|rueckweg|fuhrparkRepository.panneMelden#kontrolle",
@@ -22792,7 +23412,7 @@
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
    "torOrt": "src/modules/kraftstoff/repository.js:2395",
    "eingabe": {
-    "verlustId": "{verlustId}",
+    "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : reprise",
     "bearbeiter": "Hakan Öz",
     "rolle": "kraftstoff",
@@ -22862,7 +23482,7 @@
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
    "torOrt": "src/modules/kraftstoff/repository.js:2408",
    "eingabe": {
-    "verlustId": "{verlustId}",
+    "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : reprise",
     "bearbeiter": "Hakan Öz",
     "rolle": "kraftstoff",
@@ -22939,14 +23559,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "lnb",
-     "schirm": "Aucun écran : seuls les semis de démonstration appellent la porte (dokumente.demodata.js:69), l'écran LNW passe par nachfuehren",
-     "anker": "objekt",
-     "zustand": "l'état d'avant le passage"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "RÜCKWEG"
    ],
@@ -23074,14 +23687,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "lnb",
-     "schirm": "Aucun écran : l'enregistrement d'un brouillon passe par nachfuehren (Checkliste › Entwurf speichern)",
-     "anker": "objekt",
-     "zustand": "l'état d'avant le passage"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "RÜCKWEG"
    ],

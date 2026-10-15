@@ -679,7 +679,7 @@
     {
      "profil": "master",
      "schirm": "qmcockpit",
-     "anker": "qmcockpit"
+     "anker": "qmcockpit.tor"
     }
    ],
    "deckt": [
@@ -787,7 +787,7 @@
     {
      "profil": "statistiker",
      "schirm": "assistent",
-     "anker": "assistent"
+     "anker": "assistent.tor"
     }
    ],
    "deckt": [
@@ -982,7 +982,7 @@
     {
      "profil": "material",
      "schirm": "abweichungen",
-     "anker": "abweichungen"
+     "anker": "abweichungen.tor"
     }
    ],
    "deckt": [

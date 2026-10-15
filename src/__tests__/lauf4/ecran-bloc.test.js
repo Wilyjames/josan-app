@@ -86,6 +86,21 @@ describe("LAUF 4 · K9 · le dossier de jeu d'un bloc de jours mûrs", () => {
     ] });
     expect(ne.unbekannteKonten[0].konto).toBe("p-vt2609-m99");
     expect(ne.unbekannteKonten[0].geburt).toEqual(["2026-12-10|naissance"]);
+
+    // ET LE GESTE RESTE AU BLOC AVEC SA DÉPENDANCE NOMMÉE (décision de la
+    // coordination du 15.10) : il n'est ni écarté, ni compté comme une faute.
+    // Un geste qui nomme ce qui lui manque est honnête ; un geste retiré
+    // disparaît des comptes et on l'oublie.
+    // (le geste de naissance de ce décor porte une porte sans recette, donc il
+    // compte UNE faute qui est la sienne ; ce qui est tenu ici est que le geste
+    // de M99, lui, reste au bloc et compte parmi les jouables.)
+    expect(ne.tage[0].uebersprungen).toBe(0);
+    expect(ne.tage[0].spielbar).toBe(1);
+    expect(ne.tage[0].wartetAufKonto.map((w) => w.id)).toEqual(["2026-12-10|w"]);
+    expect(ne.tage[0].wartetAufKonto[0].warum).toMatch(/NAÎT dans le bloc/);
+    expect(ne.summe.wartetAufKonto).toBe(1);
+    // et un compte de la campagne n'attend rien
+    expect(propre.tage[0].wartetAufKonto).toEqual([]);
   });
 
   it("④ un lecteur mitarbeiter sans compte se compte, il ne fait pas tomber le dossier", () => {
