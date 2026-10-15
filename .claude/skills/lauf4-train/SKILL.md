@@ -36,6 +36,24 @@ longs documents à chaque train.
     commit de train, celle-là n'avait vraiment rien poussé.)
     **UN COMPTE JUSTE PEUT PORTER UNE EXPLICATION COHÉRENTE ET FAUSSE : la cause n'est
     jamais DANS le compte, elle se mesure à côté.**
+    **ET LA PORTÉE AVANT TOUT : `devant 0` N'EST UNE ALERTE QUE POUR UNE BRANCHE QU'UN
+    LOT VIVANT DIT TRAVAILLER.** Mesuré le 15.10 : 196 branches du dépôt sont à
+    `devant 0`, et filtrer par date n'aide pas (53 ont moins de deux jours, dont
+    `phases-bcde` et `konversion`, que le train 98 venait d'absorber). Un filtre de NOM
+    (`l4c-*`) est une référence indirecte, mais balayer TOUT est pire : la liste des lots
+    vivants ne se dérive pas de git, **elle vient de la coordination**, et c'est elle, pas
+    un motif, qui dit sur quelles branches la question se pose.
+    Et la limite de l'instrument, à dire avec lui : `git log -1` répond **« la branche
+    est-elle vide de son propre travail commité ? »**, jamais **« quelque chose est-il
+    perdu ? »** — l'historique ne voit pas un arbre de travail, et cette seconde question
+    n'a qu'un témoin : la fenêtre qui tient l'arbre.
+  · ET POUR « CETTE BRANCHE IMPOSE-T-ELLE QUELQUE CHOSE ? », qui n'est ni `devant` ni
+    `derrière` : `git merge-tree --write-tree origin/v2-socle <branche>`, puis
+    `git diff --name-only origin/v2-socle <arbre>`. Sortie 0 = pas de conflit, et la liste
+    est EXACTEMENT ce que la fusion changerait. Sortie 1 = conflit, et il le nomme avant
+    le train. (Mesuré : `l4c-a2`, 61 commits d'avance et 478 fichiers d'écart, ne
+    changerait que TROIS fichiers, les siens ; `l4c-k1` sort 1 — conflit de contenu sur
+    `scripts/v10/lauf4/liens.mjs`, su avant de fondre et non pendant.)
   · `devant > 0` — ELLE FUSIONNE, ELLE NE SE RECALE PAS. Une avance rapide y efface son
     travail SANS CONFLIT ET SANS BRUIT (mesuré : onze commits d'ANC1 à un cheveu de
     partir ainsi).
