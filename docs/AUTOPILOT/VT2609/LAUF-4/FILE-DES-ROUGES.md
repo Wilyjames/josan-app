@@ -798,3 +798,63 @@ bon.**
 rejoué le banc isolément », parce qu'un instrument qui plante accuse le passant. **R18 dit
 comment ne pas se tromper de coupable ; R22 dit comment faire en sorte que la question ne
 se pose plus.**
+
+---
+
+## R23 — **LE THERMOMÈTRE DE LA CAMPAGNE RETARDE DE TROIS TRAINS, ET PERSONNE NE LE VOIT**
+
+**Ouvert le 15.10.2026, 10 h 50, par A2. Propriétaire : le TRAIN (coordination).**
+
+**Mesuré.** `docs/AUTOPILOT/VT2609/LAUF-4/JOUBAR-TABELLE.json`, **au socle `b87239cad`
+(train 92)**, porte :
+
+```
+"gemessenAm": "2026-10-15T06:12:41.635Z",
+"sockel":     "10a836478…",          ← le socle du TRAIN 89
+"ligneEtat":  "4288 des 7283 gestes jouables, 58,9 %, socle 10a836478…"
+```
+
+Le fichier est **identique octet pour octet** entre `2e0f72388` (train 90) et `b87239cad`
+(train 92). **L'étape 4 de la procédure du train fait tourner `joubar.mjs`, qui le réécrit — mais
+les trains 90, 91 et 92 ne l'ont pas commité.**
+
+**Conséquence.** Le seul chiffre que toute la campagne cite pour dire où elle en est est une
+**valeur stockée au train 89**. Moi le premier : j'ai cité « 58,9 % » dans trois verdicts sans
+l'avoir remesuré. **Je l'ai refabriqué sur le socle nu : il vaut bien 4288 / 58,9 %, donc le socle
+ne dérivait pas — mais c'est de la chance.** Si un train avait coûté des gestes, le tableau aurait
+continué d'afficher le chiffre d'avant, et **le lot suivant aurait été accusé de la perte du
+précédent.** C'est exactement la faute que R20 décrit, sur l'instrument qui la mesure.
+
+**Remède, deux gestes.** (1) Le train **commite** les artefacts que l'étape 4 refabrique,
+`JOUBAR-TABELLE.json` en tête. (2) Quiconque cite un chiffre JOUBAR le **refabrique d'abord** —
+moi compris, et c'est désormais ma règle : **je refabrique avant de citer.**
+
+---
+
+## R24 — **LE JUMEAU DE M4 : LE TRAIN PAIE LE PRIX D'AVANT, ET LE REMÈDE OUVRE UN TROU**
+
+**Ouvert le 15.10.2026, 10 h 50, par A2. Propriétaires : M4 et le TRAIN.**
+
+**Mesuré sur le socle `b87239cad` + `l4c-m4-b` `820cde084`, par empreinte de blob.**
+
+`l4c-m4-b` **ajoute** `src/__tests__/lauf4/m4-avis-les-six.banc.mjs` et
+`m4-rejeu-des-presumes.banc.mjs` ; elle **ne supprime pas** les `.test.js` du même nom, **et elle
+ne le peut pas** : sa base de fusion `c925412a2` est antérieure aux deux `.test.js`, que le SOCLE
+a posés après. Après fusion, **les quatre fichiers coexistent.**
+
+- `m4-rejeu-des-presumes` : `.banc.mjs` et `.test.js` sont **le même blob `b86492969`**.
+  Duplication pure, inoffensive.
+- `m4-avis-les-six` : les deux **ont divergé**. `.banc.mjs` (`d0a58b3f1`) est la réécriture à
+  **2 767 → 1 973 gestes, −28,7 %**, un plafond de 1 800 000 ms **au lieu de six**. `.test.js`
+  (`2669be3f1`) est **la version d'avant**.
+
+**Le banc du train, `npx vitest run src/__tests__`, ramasse `*.test.js` et PAS `*.banc.mjs`.
+Donc le train joue la version chère et ignore la version économe. Le gain mesuré n'atteint pas le
+banc.**
+
+**Et le remède doit être posé d'un seul tenant.** `git rm` des deux `.test.js` **sur l'arbre
+fusionné** (seul endroit possible) sort **17 cas** du banc principal ; ils ne sont alors plus joués
+que par `npm run test:m4-avis-les-six` et `npm run test:m4-rejeu-des-presumes`. **Si l'étape 6 du
+train n'appelle pas ces deux scripts, 17 cas cessent d'être vérifiés. Le `git rm` et l'ajout des
+deux scripts à l'étape 6 sont UN SEUL GESTE** ; séparés, le premier est une perte de couverture
+que rien ne signale en rouge.
