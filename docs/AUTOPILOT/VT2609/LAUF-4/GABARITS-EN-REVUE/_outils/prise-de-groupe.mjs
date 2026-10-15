@@ -36,10 +36,13 @@ const fichiers = [];
 
 const ANCRE_CONST = /data-anker="([^"]+)"/g;
 const INTERPOLE = /(data-[a-z-]+|testId)=\{/;
-export const groupe = []; export const elementaire = new Set();
-for (const f of fichiers) {
-  const src = readFileSync(join(R, f), "utf8");
-  // les blocs `.map(` : de l'occurrence jusqu'à la fermeture de sa parenthèse
+
+// LA DÉTECTION, PAR SOURCE, ET EXPORTÉE — une seule définition pour toute la maison. Les autres
+// outils l'importent (`groupe-au-catalogue.mjs`) et la réconciliation d'un écart entre deux arbres
+// s'en sert aussi : CET-S1 a mesuré 247 là où j'avais 241, sur un socle plus avancé que ma base.
+// Comparer deux arbres exige la MÊME fonction appliquée aux deux, pas deux copies qui divergent.
+export function groupesDansSource(src) {
+  const trouves = [], elems = new Set();
   const blocs = [];
   for (let i = 0; (i = src.indexOf(".map(", i)) !== -1; i += 5) {
     let d = 0, j = i + 4;
@@ -47,39 +50,43 @@ for (const f of fichiers) {
       if (c === "(") d++; else if (c === ")") { d--; if (d === 0) break; } }
     blocs.push([i, j]);
   }
+  // Le discriminant doit être SUR LA BALISE DE L'ANCRE ou sur la RACINE de l'itération — les seuls
+  // endroits qui distinguent une copie dans le DOM. Le test portait d'abord sur TOUT le corps de
+  // l'itération : UNE seule valeur interpolée n'importe où dedans blanchissait toutes ses ancres, et
+  // il a laissé passer `auditmappe.gleis.person` (AuditMappe.jsx:138, un `<li>` qui n'a que
+  // `key={p.id || i}`, clef REACT, quand deux `data-stand={…}` vivent plus bas, :162-163) que le
+  // catalogue cite quatre fois. Même faute d'un cran que celle que CET-S1 m'a signalée au niveau du
+  // FICHIER, et que S1 et S2 ont retrouvée au niveau du COMPOSANT ENFANT.
+  const baliseDe = (txt, k) => {
+    let deb = k;
+    while (deb > 0 && !(txt[deb] === "<" && /[A-Za-z]/.test(txt[deb + 1] || ""))) deb--;
+    let d = 0;
+    for (let i = deb; i < txt.length; i++) {
+      if (txt[i] === "{") d++; else if (txt[i] === "}") d--;
+      else if (txt[i] === ">" && d === 0) return txt.slice(deb, i + 1);
+    }
+    return txt.slice(deb, Math.min(txt.length, deb + 600));
+  };
   ANCRE_CONST.lastIndex = 0; let m;
   while ((m = ANCRE_CONST.exec(src))) {
     const pos = m.index;
-    // l'itération la PLUS INTÉRIEURE qui contient l'ancre
     const dedans = blocs.filter(([a, b]) => a < pos && pos < b).sort((x, y) => (y[1] - y[0]) - (x[1] - x[0])).pop();
-    if (!dedans) { elementaire.add(m[1]); continue; }   // hors map : une seule occurrence rendue
-    // RÉPARATION CET 15.10.2026 — CE TEST ÉTAIT TROP GROS D'UN CRAN, ET IL A LAISSÉ PASSER UNE
-    // PRISE DE GROUPE QUE LE CATALOGUE CITE SIX FOIS. Il testait l'interpolation sur TOUT le corps
-    // de l'itération : UNE SEULE valeur interpolée n'importe où dedans blanchissait toutes les
-    // ancres de la boucle. Mesuré sur `auditmappe.gleis.person` (AuditMappe.jsx:138) : le `<li>`
-    // qui la porte n'a que `key={p.id || i}` — une clef REACT, pas un attribut DOM — mais deux
-    // `data-stand={…}` vivent plus bas dans la même itération (:162-163), et l'ancre passait pour
-    // élémentaire. C'est la MÊME faute d'un cran que CET-S1 m'a signalée sur le niveau du FICHIER,
-    // et que CET-S1 et CET-S2 ont retrouvée d'un autre côté (l'ancre fixe posée dans un composant
-    // enfant instancié N fois). Le discriminant doit être SUR LA BALISE DE L'ANCRE ou sur la
-    // RACINE de l'itération — les seuls endroits qui distinguent une copie dans le DOM.
-    const baliseDe = (txt, k) => {
-      let deb = k;
-      while (deb > 0 && !(txt[deb] === "<" && /[A-Za-z]/.test(txt[deb + 1] || ""))) deb--;
-      let d = 0;
-      for (let i = deb; i < txt.length; i++) {
-        if (txt[i] === "{") d++; else if (txt[i] === "}") d--;
-        else if (txt[i] === ">" && d === 0) return txt.slice(deb, i + 1);
-      }
-      return txt.slice(deb, Math.min(txt.length, deb + 600));
-    };
+    if (!dedans) { elems.add(m[1]); continue; }          // hors map : une seule occurrence rendue
     const corps = src.slice(dedans[0], dedans[1]);
     const racine = baliseDe(corps, corps.indexOf("<"));
-    if (INTERPOLE.test(baliseDe(src, pos)) || INTERPOLE.test(racine)) { elementaire.add(m[1]); continue; }
-    const ligne = src.slice(0, pos).split("\n").length;
-    groupe.push({ f, ligne, ancre: m[1] });
+    if (INTERPOLE.test(baliseDe(src, pos)) || INTERPOLE.test(racine)) { elems.add(m[1]); continue; }
+    trouves.push({ ancre: m[1], ligne: src.slice(0, pos).split("\n").length });
   }
+  return { groupe: trouves, elementaire: elems };
 }
+
+export const groupe = []; export const elementaire = new Set();
+for (const f of fichiers) {
+  const r = groupesDansSource(readFileSync(join(R, f), "utf8"));
+  for (const g of r.groupe) groupe.push({ f, ...g });
+  for (const e of r.elementaire) elementaire.add(e);
+}
+
 export const parAncre = new Map();
 for (const g of groupe) { const l = parAncre.get(g.ancre) || []; l.push(g); parAncre.set(g.ancre, l); }
 

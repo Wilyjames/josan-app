@@ -1714,3 +1714,42 @@ une écriture n'est pas un dessein, c'est un oubli, et il se répète treize foi
 | quand | état | quoi |
 |---|---|---|
 | 15.10.2026 11:45 | **RENDU `l4c-cet`** | **Les partielles étaient 37, pas 12** — mon 12 intersectait `toutes-a-combler.json`, qui ne contient pas les portes servies avant lui ; le bon dénominateur est le catalogue. **61 gestes en faute sur des portes DÉJÀ servies**, dans aucun paquet, à moi seul : `GABARITS-EN-REVUE/LES-PARTIELLES.md` (`_outils/partielles.mjs`), trois familles — **A 19 clefs d'eingabe manquantes (17 attendent « ok », aucun gabarit à écrire, 6 dont la valeur est lisible dans la prose de leur propre `id`, et 13 sur la seule variante `gf|veraltet`)** · **B 30 sans `eingabe.basis`** (le drehbuch) · **C 12 sans ancre d'action** (inréparable au catalogue). Catalogue **155**, jouables **4057**, `src/` **0 fichier modifié**. |
+
+## L'ÉCART 241 / 247 EST FERMÉ, ET IL VENAIT DE MA BASE — S1 AVAIT RAISON SANS POUVOIR LE PROUVER
+
+S1 a relancé la détection réparée sur ses modules, reconfirmé son négatif **avec l'outillage corrigé**,
+et signalé un écart qu'elle n'a pas réconcilié : **247 ancres de groupe chez elle, 241 chez moi**,
+« probablement le train 83 du socle déjà fusionné ici ». **Un écart signalé vaut mieux qu'un chiffre
+lissé** — et le fermer est à moi, parce que l'instrument est le mien et que deux comptes qui ne se
+réconcilient pas rendent les deux inutilisables.
+
+**Mesuré, et pas présumé** : `_outils/ecart-de-socle.mjs` passe **la même fonction** —
+`groupesDansSource`, importée, une seule définition — sur **les deux versions de chaque `.jsx` que la
+référence change**, par `git show`, sans checkout. Entre ma tête et `origin/v2-socle` (`12d5b06e7`) :
+**8 fichiers `.jsx` changés, et exactement deux changent de compte.**
+
+| fichier | ma base | socle | écart |
+|---|---|---|---|
+| `src/modules/dateien/components/BaustellenPostfach.jsx` | 0 | 1 | **+1** |
+| `src/modules/material/components/MaterialVerfolgung.jsx` | 0 | 5 | **+5** |
+
+**241 + 6 = 247. Son chiffre est le bon, le mien était celui de ma base.** Les six sont nommées :
+`kraftstoff-postfach-entfernen` (`:1274`) · `material-transferieren` (`:1016`) ·
+`material-rueckgabe-freigeben` (`:1088`) · `material-rueckgabe-ablehnen-grund` (`:1101`) ·
+`material-rueckgabe-ablehnen` (`:1104`) · `material-ausgeben-direkt` (`:1576`). **Et aucune des six
+n'est citée par un gabarit du catalogue** (vérifié une par une) : mon « 4 occurrences nues, toutes dans
+`gleisSetzen` » tient donc **aussi sur le socle**, et ce n'est pas une chance — c'est la seule raison
+pour laquelle je peux le dire.
+
+**Cinq des six sont dans `MaterialVerfolgung.jsx`, son module**, celui-là même qu'elle avait nommé parmi
+ses quatre défauts « enfant ». Le socle en a fait des prises de groupe **de fichier**, visibles sans
+passer par le composant.
+
+> **Un instrument réparé ne suffit pas : deux fenêtres qui le lancent sur deux bases rendent deux
+> chiffres justes et inconciliables.** La réconciliation ne se fait pas en comparant les nombres, elle
+> se fait en passant **la même fonction sur les deux arbres**. C'est la forme mesurable de la règle de
+> la coordination — *la commande doit tourner ailleurs que chez celui qui l'a écrite*.
+
+| quand | état | quoi |
+|---|---|---|
+| 15.10.2026 12:10 | **RENDU `l4c-cet`** | **L'écart 241/247 de S1 est fermé, et son chiffre était le bon** : `_outils/ecart-de-socle.mjs` (neuf) passe la même fonction `groupesDansSource` sur les deux versions de chaque `.jsx` que `origin/v2-socle` change — **8 fichiers changés, 2 changent de compte, +1 et +5, total +6, donc 241 + 6 = 247.** Les six ancres sont nommées et **aucune n'est citée par le catalogue** : mon « 4 occurrences nues, toutes dans `gleisSetzen` » tient aussi sur le socle. **Et la détection est désormais une seule fonction exportée** (`groupesDansSource`), importée par `groupe-au-catalogue.mjs` et par la réconciliation : plus aucune copie. Catalogue **155**, jouables **4057**, `src/` **0 fichier modifié**. |
