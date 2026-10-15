@@ -1,0 +1,310 @@
+{
+ "_quoi": "LE PARTAGE DES 3 042 CELLULES BLOCKED : ce qui est une vraie non-jouabilité, et ce qui est un trou qu'on peut fermer. Instruit le 15.10.2026 par M4.",
+ "_monHypotheseEtaitFausse": "Je cherchais « les BLOCKED sans raison nommée », persuadé qu'un trou silencieux était la grosse famille. Mesuré : le grund est NON VIDE 3 042 fois sur 3 042, et un geste est nommé 3 042 fois. LE BANC NE BLOQUE JAMAIS EN SILENCE. La famille que je cherchais a ZÉRO membre, et c'est à l'honneur de l'instrument.",
+ "ceQueLeLecteurVoit": {
+  "cellulesBLOCKED": 3042,
+  "avecStatutNichtSpielbar": 2905,
+  "avecUnGrundNonVide": 3042,
+  "avecUnGrundVide": 0,
+  "portantUnGeste": 3042,
+  "controlesTouches": 11,
+  "portesTouchees": 517
+ },
+ "familles": [
+  {
+   "famille": "GESTE-REFUSE",
+   "cellules": 1277,
+   "portes": 245,
+   "controles": {
+    "STALE VERSION/CAS": 215,
+    "IDEMPOTENCE": 199,
+    "AUDIT": 197,
+    "NOTIFICATION": 195,
+    "DOUBLE CLICK": 194,
+    "GOOD ACTOR": 184,
+    "CLOSED MONTH": 80,
+    "RÜCKWEG": 13
+   },
+   "verdict": "NON-JOUABILITÉ JUSTE — le banc a raison de ne rien conclure",
+   "quoi": "la porte a REFUSÉ le geste : il n'y a ni écriture à juger, ni rejeu à faire. Le banc a raison de ne rien conclure"
+  },
+  {
+   "famille": "ENTREE-QUI-DECRIT",
+   "cellules": 605,
+   "portes": 82,
+   "controles": {
+    "RÜCKWEG": 76,
+    "MISSING REASON": 66,
+    "STALE VERSION/CAS": 66,
+    "LIVE RIGHT REMOVED": 57,
+    "CLOSED MONTH": 54,
+    "NOTIFICATION": 53,
+    "WRONG ACTOR": 53,
+    "DOUBLE CLICK": 47,
+    "IDEMPOTENCE": 46,
+    "AUDIT": 44,
+    "GOOD ACTOR": 43
+   },
+   "verdict": "TROU QUI SE FERME",
+   "ferme": "réécrire l'entrée du geste pour qu'elle PORTE sa donnée",
+   "chez": "K2 · écrivain du jour",
+   "quoi": "l'entrée du geste DÉCRIT sa donnée au lieu de la porter : la porte ne reçoit rien à écrire. C'est la plus grosse famille, et elle se ferme geste par geste"
+  },
+  {
+   "famille": "RUCKWEG-SANS-INVERSE",
+   "cellules": 406,
+   "portes": 406,
+   "controles": {
+    "RÜCKWEG": 406
+   },
+   "verdict": "TROU QUI SE FERME",
+   "ferme": "nommer la porte inverse dans `kontrollParameter.RÜCKWEG`",
+   "chez": "K4 · le registre",
+   "quoi": "le contrôle du chemin de retour ne sait pas QUELLE porte défait celle-ci : le registre ne la nomme pas. UN CHAMP DE REGISTRE PAR PORTE, et le contrôle devient mesurable"
+  },
+  {
+   "famille": "VERSION-INERTE-EN-MEM",
+   "cellules": 199,
+   "portes": 199,
+   "controles": {
+    "STALE VERSION/CAS": 199
+   },
+   "verdict": "TROU QUI SE FERME",
+   "ferme": "l'essai se juge à l'écran, pas au banc (famille déjà écrite dans la file : §TROU)",
+   "chez": "K9 à l'écran · K2 · K12",
+   "quoi": "la garde de collision vit derrière `if(!DEMO && istTeamModus())` (storage.js:682) et le banc pose `setDemo(true)` : elle ne peut JAMAIS être atteinte. Couverture NULLE, jamais verte ni rouge"
+  },
+  {
+   "famille": "CODE-QUI-RECLAME-UN-ESSAI",
+   "cellules": 17,
+   "portes": 17,
+   "controles": {
+    "MISSING REASON": 14,
+    "NOTIFICATION": 3
+   },
+   "verdict": "TROU QUI SE FERME",
+   "ferme": "écrire l'essai propre à ce code",
+   "chez": "K12 · K2",
+   "quoi": "le registre déclare un code dont le banc n'a pas l'essai : le contrôle est reconnu inapplicable TEL QUEL, et un essai particulier est dû"
+  },
+  {
+   "famille": "CODE-DECLARE-AU-REGISTRE",
+   "cellules": 34,
+   "portes": 27,
+   "controles": {
+    "STALE VERSION/CAS": 8,
+    "CLOSED MONTH": 7,
+    "AUDIT": 7,
+    "WRONG ACTOR": 5,
+    "DOUBLE CLICK": 5,
+    "RÜCKWEG": 2
+   },
+   "verdict": "NON-JOUABILITÉ JUSTE — le banc a raison de ne rien conclure",
+   "quoi": "le registre DÉCLARE que ce contrôle ne porte pas sur cette porte, et dit pourquoi : la porte EST le verrou, elle n'écrit pas elle-même au journal, le refus appartient à la porte qui l'appelle, la version est tenue ailleurs. Le banc a raison de ne rien conclure"
+  },
+  {
+   "famille": "TOUS-LES-PROFILS-ECRIVENT",
+   "cellules": 21,
+   "portes": 21,
+   "controles": {
+    "WRONG ACTOR": 21
+   },
+   "verdict": "NON-JOUABILITÉ JUSTE — le banc a raison de ne rien conclure",
+   "quoi": "le contrôle du MAUVAIS acteur sur un domaine où TOUT profil a le droit d'écrire : il n'existe pas de mauvais acteur à jouer"
+  },
+  {
+   "famille": "MODULE-SANS-L-EXPORT-ATTENDU",
+   "cellules": 22,
+   "portes": 2,
+   "controles": {
+    "GOOD ACTOR": 2,
+    "WRONG ACTOR": 2,
+    "LIVE RIGHT REMOVED": 2,
+    "CLOSED MONTH": 2,
+    "MISSING REASON": 2,
+    "STALE VERSION/CAS": 2,
+    "DOUBLE CLICK": 2,
+    "IDEMPOTENCE": 2,
+    "AUDIT": 2,
+    "NOTIFICATION": 2,
+    "RÜCKWEG": 2
+   },
+   "verdict": "TROU QUI SE FERME",
+   "ferme": "nommer au registre l'export réel du module, ou l'ajouter au module",
+   "chez": "K4 · K2",
+   "quoi": "le banc cherche dans le module un export que le module ne porte pas : la porte n'est pas atteignable par le nom que le registre lui donne"
+  },
+  {
+   "famille": "GESTE-QUI-PORTE-UNDEFINED",
+   "cellules": 35,
+   "portes": 7,
+   "controles": {
+    "RÜCKWEG": 6,
+    "MISSING REASON": 5,
+    "STALE VERSION/CAS": 5,
+    "WRONG ACTOR": 4,
+    "NOTIFICATION": 4,
+    "LIVE RIGHT REMOVED": 3,
+    "CLOSED MONTH": 3,
+    "IDEMPOTENCE": 2,
+    "GOOD ACTOR": 1,
+    "DOUBLE CLICK": 1,
+    "AUDIT": 1
+   },
+   "verdict": "TROU QUI SE FERME",
+   "ferme": "le geste porte le texte « undefined » là où un identifiant est attendu : corriger le geste",
+   "chez": "écrivain du jour",
+   "quoi": "le geste nomme son objet par le mot « undefined » : rien dans le monde ne peut lui répondre. Ce n'est pas un monde incomplet, c'est un geste fautif"
+  },
+  {
+   "famille": "REFUS-QUI-NE-PARLE-PAS-DU-MOIS",
+   "cellules": 51,
+   "portes": 51,
+   "controles": {
+    "CLOSED MONTH": 51
+   },
+   "verdict": "NON-JOUABILITÉ JUSTE — le banc a raison de ne rien conclure",
+   "quoi": "la porte a refusé pour une AUTRE raison que la clôture : le verrou du mois n'est ni confirmé ni démenti, et le banc a raison de ne pas trancher"
+  },
+  {
+   "famille": "GESTE-EST-UN-REFUS-ATTENDU",
+   "cellules": 3,
+   "portes": 3,
+   "controles": {
+    "GOOD ACTOR": 3
+   },
+   "verdict": "NON-JOUABILITÉ JUSTE — le banc a raison de ne rien conclure",
+   "quoi": "le geste attend un refus : le bon acteur se joue dans un autre geste, pas dans celui-ci"
+  },
+  {
+   "famille": "MONDE-SANS-L-OBJET-DU-GESTE",
+   "cellules": 35,
+   "portes": 8,
+   "controles": {
+    "CLOSED MONTH": 6,
+    "LIVE RIGHT REMOVED": 4,
+    "MISSING REASON": 4,
+    "STALE VERSION/CAS": 4,
+    "DOUBLE CLICK": 3,
+    "IDEMPOTENCE": 3,
+    "WRONG ACTOR": 3,
+    "RÜCKWEG": 2,
+    "GOOD ACTOR": 2,
+    "AUDIT": 2,
+    "NOTIFICATION": 2
+   },
+   "verdict": "TROU QUI SE FERME",
+   "ferme": "porter dans le monde du jour l'objet que le geste nomme, ou nommer dans le geste un objet qui existe",
+   "chez": "K3 · écrivain du jour",
+   "quoi": "le geste nomme un objet que le monde du jour ne porte pas : le contrôle n'a rien sur quoi se poser"
+  },
+  {
+   "famille": "DROIT-INRETIRABLE-PAR-DESSEIN",
+   "cellules": 8,
+   "portes": 8,
+   "controles": {
+    "LIVE RIGHT REMOVED": 8
+   },
+   "verdict": "NON-JOUABILITÉ JUSTE — le banc a raison de ne rien conclure",
+   "quoi": "le contrôle du DROIT RETIRÉ EN VOL sur un droit que la maison déclare INRETIRABLE (src/lib/roles.js, `unentziehbar`, décision Q9) : il n'y a rien à retirer. L'app est juste PAR DESSEIN ÉCRIT, et le contrôle n'avait pas à être posé là"
+  },
+  {
+   "famille": "REFUS-POUR-UNE-AUTRE-RAISON",
+   "cellules": 12,
+   "portes": 12,
+   "controles": {
+    "MISSING REASON": 5,
+    "STALE VERSION/CAS": 4,
+    "AUDIT": 3
+   },
+   "verdict": "NON-JOUABILITÉ JUSTE — le banc a raison de ne rien conclure",
+   "quoi": "la porte a refusé pour une raison ÉTRANGÈRE à ce que le contrôle éprouve (ni collision, ni motif, ni droit) : l'essai n'a pas d'objet, et le banc a raison de ne pas trancher"
+  },
+  {
+   "famille": "MONDE-SANS-L-OBJET-NOMME",
+   "cellules": 114,
+   "portes": 105,
+   "controles": {
+    "MISSING REASON": 95,
+    "CLOSED MONTH": 5,
+    "WRONG ACTOR": 4,
+    "LIVE RIGHT REMOVED": 3,
+    "DOUBLE CLICK": 2,
+    "IDEMPOTENCE": 2,
+    "STALE VERSION/CAS": 1,
+    "RÜCKWEG": 1,
+    "NOTIFICATION": 1
+   },
+   "verdict": "TROU QUI SE FERME",
+   "ferme": "porter dans le monde du jour l'objet que le geste nomme, ou nommer dans le geste un objet qui existe",
+   "chez": "K3 · écrivain du jour",
+   "quoi": "le geste nomme un objet absent du monde du jour — une Aufgabe, un Mitarbeiter, une Zahlung, une semaine du plan, un fil. Plusieurs motifs le chiffrent eux-mêmes (« 5 au registre », « 0 en tout ») : l'objet est AU REGISTRE et pas AU MONDE"
+  },
+  {
+   "famille": "GESTE-SANS-EFFET",
+   "cellules": 101,
+   "portes": 79,
+   "controles": {
+    "AUDIT": 79,
+    "NOTIFICATION": 22
+   },
+   "verdict": "NON-JOUABILITÉ JUSTE — le banc a raison de ne rien conclure",
+   "quoi": "le geste rend « ok » sans rien écrire : il n'y a pas d'acte à juger"
+  },
+  {
+   "famille": "DREHBUCH-CHAMP-MANQUANT",
+   "cellules": 56,
+   "portes": 10,
+   "controles": {
+    "STALE VERSION/CAS": 9,
+    "LIVE RIGHT REMOVED": 8,
+    "CLOSED MONTH": 7,
+    "MISSING REASON": 7,
+    "WRONG ACTOR": 6,
+    "NOTIFICATION": 5,
+    "IDEMPOTENCE": 4,
+    "AUDIT": 4,
+    "DOUBLE CLICK": 2,
+    "RÜCKWEG": 2,
+    "GOOD ACTOR": 2
+   },
+   "verdict": "TROU QUI SE FERME",
+   "ferme": "ajouter au geste le champ que le contrôle juge",
+   "chez": "écrivain du jour",
+   "quoi": "le geste ne porte pas le champ sur lequel le contrôle porte : c'est le Drehbuch, pas l'app"
+  },
+  {
+   "famille": "GARDE-DE-DOMAINE-INCONNU",
+   "cellules": 33,
+   "portes": 26,
+   "controles": {
+    "WRONG ACTOR": 23,
+    "LIVE RIGHT REMOVED": 10
+   },
+   "verdict": "TROU QUI SE FERME",
+   "ferme": "nommer le domaine de la garde au registre",
+   "chez": "K4 · le registre",
+   "quoi": "le contrôle de droits ne sait pas quel domaine la garde de cette porte juge"
+  },
+  {
+   "famille": "MONDE-SANS-LA-CONDITION",
+   "cellules": 13,
+   "portes": 13,
+   "controles": {
+    "CLOSED MONTH": 13
+   },
+   "verdict": "TROU QUI SE FERME",
+   "ferme": "porter la condition dans le monde du jour",
+   "chez": "K3 · K2",
+   "quoi": "le monde du banc ne porte pas l'état que le contrôle exige pour être jouable"
+  }
+ ],
+ "resume": {
+  "trousQuiSeFerment": 1535,
+  "nonJouabiliteJuste": 1507,
+  "total": 3042
+ },
+ "nonClassees": 0,
+ "ecarts": [],
+ "verdict": "PARTAGE COMPLET — les 3 042 sont dans une famille nommée"
+}

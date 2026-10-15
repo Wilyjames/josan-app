@@ -1338,3 +1338,111 @@ Drehbuch** :
 *(Les comptes sont ceux des défauts portés par les gestes de ces 223 cellules ;
 un geste peut en porter plusieurs.)* **Il n'y a donc pas de propriétaire d'app à
 signer pour ces 223 : il n'y a pas de défaut d'app à attribuer.**
+
+---
+
+## LES 3 042 CELLULES `BLOCKED`, PARTAGÉES — **la moitié se ferme, et mon hypothèse de départ avait zéro membre**
+
+C'est la plus grosse masse non jugée de la campagne : **3 042 cellules** du
+registre dont le banc n'a rendu **ni vert ni rouge**, sur **517 portes** et
+**11 contrôles**. Un BLOCKED se lit facilement comme « rien à signaler », et il
+ne dit rien du tout. **Instrument : `outils/M4/blocked-partage.mjs`, EXIT=0,
+sortie dans `BLOCKED-PARTAGE-M4.json`.**
+
+### ① MON HYPOTHÈSE ÉTAIT FAUSSE, ET JE L'ÉCRIS AVANT LE RÉSULTAT
+
+J'avais annoncé que je chercherais **« les BLOCKED sans raison nommée »**, en
+écrivant qu'*« un BLOCKED sans raison nommée est un trou de couverture qui se lit
+comme un vert »*. Mesuré :
+
+| ce que le lecteur voit | mesuré |
+|---|---|
+| cellules `BLOCKED` | **3 042** · 517 portes · 11 contrôles |
+| … dont statut `NICHT_SPIELBAR` | **2 905** |
+| … avec un `grund` **non vide** | **3 042** |
+| … avec un `grund` **VIDE** | **0** |
+| … portant un geste nommé | **3 042** |
+
+> **LE BANC NE BLOQUE JAMAIS EN SILENCE.** La famille que je cherchais a **zéro
+> membre**, et c'est **à l'honneur de l'instrument.** Ce qui restait à faire
+> n'était pas de trouver des trous muets, c'était **le partage** — et l'outil
+> **refuse de deviner** : une seule cellule hors famille le fait sortir à 1.
+
+### ② LE PARTAGE — **19 familles, 3 042 sur 3 042, zéro non classée**
+
+**MOITIÉ-MOITIÉ : 1 535 trous qui se ferment · 1 507 non-jouabilités justes.**
+
+| cellules | famille | se ferme chez | quoi |
+|---|---|---|---|
+| **605** | `ENTREE-QUI-DECRIT` | **K2 · écrivain du jour** | l'entrée du geste DÉCRIT sa donnée au lieu de la porter : la porte ne reçoit rien à écrire |
+| **406** | `RUCKWEG-SANS-INVERSE` | **K4 · le registre** | le contrôle du chemin de retour ne sait pas QUELLE porte défait celle-ci. **UN CHAMP DE REGISTRE PAR PORTE** (`kontrollParameter.RÜCKWEG`) et 406 cellules deviennent mesurables |
+| **199** | `VERSION-INERTE-EN-MEM` | K9 à l'écran · K2 · K12 | la garde de collision derrière `if(!DEMO && istTeamModus())` (`storage.js:682`) contre `setDemo(true)` — famille déjà écrite (§TROU) |
+| **114** | `MONDE-SANS-L-OBJET-NOMME` | K3 · écrivain | le geste nomme une Aufgabe, un Mitarbeiter, une Zahlung, une semaine absents du monde. **Plusieurs motifs le chiffrent eux-mêmes** (« 5 au registre », « 0 en tout ») : l'objet est **au registre et pas au monde** |
+| **56** | `DREHBUCH-CHAMP-MANQUANT` | écrivain du jour | le geste ne porte pas le champ sur lequel le contrôle porte |
+| **35** | `GESTE-QUI-PORTE-UNDEFINED` | écrivain du jour | le geste nomme son objet **par le mot « undefined »** : rien ne peut lui répondre. Ce n'est pas un monde incomplet, c'est un geste fautif |
+| **35** | `MONDE-SANS-L-OBJET-DU-GESTE` | K3 · écrivain | idem, sur conducteur / Schicht / Rückgabe |
+| **33** | `GARDE-DE-DOMAINE-INCONNU` | **K4 · le registre** | le contrôle de droits ne sait pas quel domaine la garde juge |
+| **22** | `MODULE-SANS-L-EXPORT-ATTENDU` | K4 · K2 | le banc cherche un export que le module ne porte pas : la porte n'est pas atteignable par le nom que le registre lui donne |
+| **17** | `CODE-QUI-RECLAME-UN-ESSAI` | K12 · K2 | le registre déclare un code dont le banc n'a pas l'essai : un essai particulier est **dû** |
+| **13** | `MONDE-SANS-LA-CONDITION` | K3 · K2 | le monde ne porte pas l'état que le contrôle exige |
+
+**ET LES NON-JOUABILITÉS JUSTES — 1 507 cellules où le banc a RAISON de ne rien
+conclure, et qui ne doivent jamais être comptées comme un manque :**
+
+| cellules | famille | pourquoi c'est juste |
+|---|---|---|
+| **1 277** | `GESTE-REFUSE` | la porte a REFUSÉ : ni écriture à juger, ni rejeu à faire |
+| **101** | `GESTE-SANS-EFFET` | le geste rend « ok » sans rien écrire : pas d'acte à juger |
+| **51** | `REFUS-QUI-NE-PARLE-PAS-DU-MOIS` | refus pour une AUTRE raison : le verrou du mois n'est ni confirmé ni démenti |
+| **34** | `CODE-DECLARE-AU-REGISTRE` | le registre **déclare** que le contrôle ne porte pas ici, et dit pourquoi (la porte EST le verrou, elle n'écrit pas elle-même au journal, le refus appartient à la porte qui l'appelle, la version est tenue ailleurs) |
+| **21** | `TOUS-LES-PROFILS-ECRIVENT` | contrôle du MAUVAIS acteur sur un domaine où tout profil a le droit : **il n'existe pas de mauvais acteur à jouer** |
+| **12** | `REFUS-POUR-UNE-AUTRE-RAISON` | refus étranger à ce que le contrôle éprouve (ni collision, ni motif, ni droit) |
+| **8** | `DROIT-INRETIRABLE-PAR-DESSEIN` | contrôle du DROIT RETIRÉ EN VOL sur un droit que la maison déclare **`unentziehbar`** (`src/lib/roles.js`, décision Q9) : **il n'y a rien à retirer, l'app est juste par dessein écrit**, et le contrôle n'avait pas à être posé là |
+| **3** | `GESTE-EST-UN-REFUS-ATTENDU` | le bon acteur se joue dans un autre geste |
+
+> **CE QUE CE PARTAGE DIT DU THERMOMÈTRE.** La moitié de la masse `BLOCKED` se
+> ferme, et **les deux plus gros leviers ne sont pas dans l'app** : 605 entrées
+> de geste à réécrire, et **406 cellules qu'un seul champ de registre par porte
+> rend mesurables.** Les 1 507 autres ne sont pas un manque : **un contrôle que
+> le registre déclare inapplicable, ou posé sur un geste refusé, est juste.**
+> Les compter comme un trou gonflerait le travail à faire d'exactement moitié.
+
+---
+
+## LES PORTES INCHANGÉES — **la liste que K9 attendait, et son fichier n'existait nulle part**
+
+COORD a demandé que je pousse `porte-inchangee.mjs`, K9 refusant — **à juste
+titre** — de chiffrer sur un fichier absent. **Mesuré : ce fichier n'existait sur
+AUCUNE branche ni dans le socle.** Ce n'était donc pas un fichier de moi qui
+manquait au socle, **c'était un fichier à écrire.** Il est écrit, avec **sa
+définition avant ses nombres**, et la liste est dans `PORTES-INCHANGEES-M4.json`.
+
+**LA DÉFINITION, corrigeable en une ligne** (`M4_PORTE_FENETRE` change la
+fenêtre) : une porte est **inchangée** quand le fichier que le registre lui
+attribue (`datei`) n'a reçu **aucun commit** dans les 7 derniers jours, **comptés
+depuis le dernier commit de la branche et NON depuis l'heure de la machine** —
+une liste qui bougerait selon l'heure où on la lit ne serait pas une mesure.
+
+| | mesuré |
+|---|---|
+| fenêtre | 7 jours, `2026-10-08T04:25:09Z` → `2026-10-15T06:25:09+02:00` |
+| commits dans la fenêtre · fichiers bougés | **2 942** · **2 467** |
+| portes du registre · portant un fichier · fichier absent du disque | **672** · **672** · **0** |
+| **portes INCHANGÉES** | **331** |
+| portes changées | **341** |
+| modules inchangés **entièrement** | **16** |
+
+**ET CE QUE CETTE LISTE N'EST PAS, dit avant que quelqu'un s'en serve :**
+
+> **« LE FICHIER N'A PAS BOUGÉ » N'EST PAS « LA PORTE N'A PAS BOUGÉ ».** Une
+> porte peut **déléguer** son corps à un autre fichier — c'est la leçon que
+> `belegPruefen` et les quatre lignes « aucun envoi dans le corps » m'ont
+> apprise **trois fois** cette nuit. Le `datei` du registre est la **façade** ;
+> ce qu'elle appelle vit souvent ailleurs. **La liste est juste sur le fichier
+> qu'elle nomme, et seulement sur lui** — et qui l'utilise pour conclure sur la
+> porte doit suivre le délégué, comme j'ai dû le faire quatre fois.
+
+L'outil **sort à 1** si le dépôt ne rend aucun commit dans la fenêtre (auquel cas
+« inchangée » ne distinguerait rien et **toutes** les portes le seraient), si
+aucune porte ne nomme de fichier, ou si le registre nomme un fichier **absent du
+disque** — « inchangé » y serait un artefact.
