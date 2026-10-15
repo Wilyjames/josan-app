@@ -1190,6 +1190,16 @@ async function bueroEintrag(eingabe, ctx) {
   return e ? { e, ma, datum } : { monde: `aucune entrée Büro de ${ma.name} le ${datum}` };
 }
 
+/** Les deux portes d'avis : le geste porte son avis sous un nom précis, ou il
+ *  ne porte pas d'avis du tout — et alors on le DIT au lieu de ranger son
+ *  formulaire dans la boîte aux lettres. */
+function avisTor(eingabe, feld, estAvis) {
+  const v = eingabe && eingabe[feld];
+  if (estAvis(v)) return { args: [v], objekt: { [feld]: Array.isArray(v) ? v.length : (v.id || null) } };
+  const champs = Object.keys(eingabe || {}).filter((k) => k !== "basis" && k !== "_zweitesOnglet");
+  return { unspielbar: `le geste nomme une porte d'avis mais ne porte pas d'avis sous « ${feld} » : il porte ${champs.length ? champs.map((c) => `« ${c} »`).join(", ") : "aucun champ"}. Le banc ne fabrique pas une cloche à partir du formulaire d'une autre porte.` };
+}
+
 export const AUFRUFER = {
   "planungRepository.writeWeekZusammengefuehrt": schichtSetzen,
   "planungRepository.writeWeek": schichtSetzen,
@@ -2289,6 +2299,43 @@ export const AUFRUFER = {
   //  ET UN GESTE QUI S'EST EXPRIMÉ GARDE SA VOIX : s'il porte déjà des fiches
   //  (des objets à `.id`), elles passent verbatim. Même règle que
   //  `checkinBuchen` plus haut.
+  // ------------------------------------------------------------
+  //  LES PORTES D'AVIS : L'ENVELOPPE N'EST PAS LA CLOCHE (15.10.2026)
+  // ------------------------------------------------------------
+  //  Demandé par la coordination sur la mesure de D1 (`l4c-d1`, `2965e9032`),
+  //  qui propose UNE LIGNE : `"notificationsRepository.sende": (e) => [e.n]`.
+  //  MESURÉ AVANT DE LA POSER, sur cette tête, geste par geste du 26.11 :
+  //
+  //    sende     {n} · {n,basis} · {n,_zweitesOnglet}  modus=einzig
+  //              arg[0] = { id, an, typ, prioritaet, titel, text, ziel }
+  //    sendeAlle {liste} · {liste,basis} · {liste,_…}  modus=einzig
+  //              arg[0] = le tableau d'avis
+  //    sende     {mitarbeiter, now}                    modus=objet
+  //              arg[0] = { mitarbeiter, now, akteur, drole, rolle, schreibRechte }
+  //
+  //  DONC L'ENVELOPPE N'ATTEINT PLUS `sende` DEPUIS LE CORRECTIF ⑥ : les six
+  //  gestes bien formés reçoivent l'avis NU, avec son `an`. La ligne proposée
+  //  serait sans effet sur eux — et NUISIBLE sur le septième, dont l'eingabe ne
+  //  porte aucun `n` : `[e.n]` lui passerait `undefined`, c'est-à-dire la perte
+  //  de l'information de ce que le geste avait envoyé. La mesure de D1 a dû
+  //  être prise sur une tête sans ⑥ ; sa CAUSE était juste, son remède est en
+  //  retard d'un correctif.
+  //
+  //  CE QUE CET ADAPTATEUR AJOUTE, ET QUI N'EST PAS UN DOUBLON DE ⑥ : ⑥ est une
+  //  règle GÉNÉRALE qui tombe juste ici par chance de forme ; elle ne dit rien
+  //  quand la forme manque. Les gestes qui NOMMENT une porte d'avis en portant
+  //  l'eingabe d'une AUTRE porte tombaient en `objet`, et l'app rangeait
+  //  l'enveloppe sous un identifiant fabriqué (`nx-<temps>-<hasard>`) — un
+  //  geste compté « ok » alors que RIEN de ce qu'il prétendait mesurer n'avait
+  //  été mesuré. Ils reçoivent désormais un INJOUABLE NOMMÉ : le banc ne
+  //  fabrique pas une cloche à partir du formulaire d'une autre porte, et il
+  //  dit lequel, pour que l'auteur du geste le corrige au lieu de le découvrir.
+  //
+  //  Quatre des cinq sont des contrôles `ohne-s3` : c'est une règle du
+  //  générateur, pas cinq accidents, et c'est là que le correctif de fond va.
+  "notificationsRepository.sende": async (eingabe) => avisTor(eingabe, "n", (v) => v && typeof v === "object" && !Array.isArray(v)),
+  "notificationsRepository.sendeAlle": async (eingabe) => avisTor(eingabe, "liste", Array.isArray),
+
   "verwaltungRepository.dokumentAblaufMelden": async (eingabe, ctx) => {
     const jetzt = eingabe.now || eingabe.jetzt || (ctx.geste && ctx.geste.uhr) || null;
     const now = jetzt ? new Date(jetzt) : new Date();

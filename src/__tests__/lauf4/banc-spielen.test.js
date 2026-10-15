@@ -348,6 +348,14 @@ describe("LAUF 4 · banc · le Drehbuch RÉEL du 26.11, joué depuis le J0", () 
       // GESTE que la donnée manque, et le motif porte la phrase pour que son
       // auteur la nomme.
       { re: /décrit sa donnée au lieu de la porter/, tor: false },
+      // 15.10.2026 — UNE CAUSE NEUVE, et ce témoin l'a attrapée avant moi : un
+      // geste qui NOMME une porte d'avis en portant l'eingabe d'une AUTRE
+      // porte. Avant, il tombait en `objet` et l'app rangeait son formulaire
+      // dans la boîte aux lettres sous un identifiant fabriqué — compté « ok »
+      // alors que rien n'avait été mesuré. C'est la même cause que ses
+      // voisines (l'eingabe ne dit pas ce que la porte exige), avec ses mots :
+      // le banc ne fabrique pas une cloche à partir du formulaire d'une autre.
+      { re: /nomme une porte d'avis mais ne porte pas d'avis/, tor: false },
       // 14.10.2026 — les adaptateurs de FAMILLE (le fil de chat, l'Ablage)
       // disent « le geste ne nomme aucun fil / aucun document ». C'est la même
       // cause que les voisines — l'eingabe ne dit pas ce que la porte exige —
@@ -2607,16 +2615,22 @@ describe("correctif ⑥ — un seul paramètre déclaré, et le geste le nomme",
     expect(r.wert).toEqual(["n1", "n2"]);
   });
 
+  // 15.10.2026 — CE TÉMOIN VISAIT `sende`, QUI A MAINTENANT SON ADAPTATEUR.
+  // Il rendait donc « adaptateur » et non « einzig » : il ne mesurait plus ⑥
+  // du tout, il mesurait l'adaptateur. Un témoin qui change de sujet sans le
+  // dire est pire qu'un témoin absent. Il vise désormais `zurueckziehen`, qui
+  // dépend ENCORE de ⑥ — vérifié : aucune entrée AUFRUFER ne la nomme.
   it("et le constructeur d'arguments le pose vraiment ainsi", async () => {
-    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
-    const ctx = await ctxDe("notificationsRepository.sende");
-    const avis = { id: "x:1", an: "ma:m03", typ: "schicht_zuweisung", titel: "T", text: "…" };
-    const { args, modus } = await argumenteBauen("notificationsRepository.sende", { n: avis }, ctx);
+    const { argumenteBauen, AUFRUFER } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const TOR = "notificationsRepository.zurueckziehen";
+    expect(AUFRUFER[TOR], "la porte du témoin ne doit PAS avoir d'adaptateur").toBeUndefined();
+    const ctx = await ctxDe(TOR);
+    const { args, modus } = await argumenteBauen(TOR, { id: "schicht-zuweisung:m03:23.11-29.11.26:2:3" }, ctx);
     expect(modus).toBe("einzig");
     expect(args).toHaveLength(1);
-    // L'avis lui-même, et SANS clef de session ajoutée : ce qui part dans le
-    // monde est ce que le geste a écrit, rien de plus.
-    expect(args[0]).toEqual(avis);
+    // La valeur elle-même, et SANS clef de session ajoutée : ce qui part dans
+    // le monde est ce que le geste a écrit, rien de plus.
+    expect(args[0]).toBe("schicht-zuweisung:m03:23.11-29.11.26:2:3");
   });
 
   it("LE BORD : plusieurs clefs métier, et le sac repart entier", async () => {
@@ -2766,5 +2780,114 @@ describe("③ · l'adaptateur de dokumentAblaufMelden", () => {
       tor, geste: { tor: TOR, eingabe: {}, uhr: "2026-12-01T08:00:00+01:00" } });
     expect(b.monde).toBeTruthy();
     expect(b.args).toBeUndefined();
+  });
+});
+
+// ------------------------------------------------------------
+//  LES PORTES D'AVIS : L'ENVELOPPE N'EST PAS LA CLOCHE (15.10.2026)
+// ------------------------------------------------------------
+//  La coordination proposait UNE LIGNE — `(e) => [e.n]`. Mesuré d'abord : les
+//  gestes bien formés passaient DÉJÀ en `einzig` depuis le correctif ⑥, et la
+//  ligne aurait passé `undefined` au seul geste qui tombait encore en `objet`.
+//  Ces témoins gardent les deux faits : l'avis nu pour qui en porte un, un
+//  INJOUABLE NOMMÉ pour qui n'en porte pas — jamais une cloche fabriquée.
+describe("les portes d'avis · l'enveloppe n'est pas la cloche", () => {
+  const monde = () => JSON.parse(readFileSync(
+    join(LAUF4_DIR, "SCHNAPPSCHUSS-BANC-2026-11-25.json"), "utf8")).zustand;
+  const bauen = async (tor, eingabe) => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    await zustandSetzen(JSON.parse(JSON.stringify(monde())));
+    return argumenteBauen(tor, eingabe, { tag: "2026-11-26",
+      akteur: { name: "T", drole: "einsatzleiter", maId: null },
+      tor: await torAufloesen(tor, {}), geste: { tor, eingabe } });
+  };
+  const AVIS = { id: "schicht-zuweisung:m03:23.11-29.11.26:2:3", an: "ma:m03",
+    typ: "schicht_zuweisung", titel: "T", text: "t" };
+
+  it("passe l'avis NU, jamais l'enveloppe qui le contient", async () => {
+    const b = await bauen("notificationsRepository.sende", { n: AVIS, basis: { art: "rest" } });
+    expect(b.args[0]).toEqual(AVIS);
+    // LE CŒUR DU TÉMOIN : pas de `n` imbriqué, pas de champ de session collé
+    // à côté. C'est ce mélange que l'app rangeait sous un id fabriqué.
+    expect("n" in b.args[0]).toBe(false);
+    for (const k of ["akteur", "drole", "rolle", "schreibRechte"]) expect(k in b.args[0]).toBe(false);
+    expect(b.args[0].an).toBe("ma:m03");
+  });
+
+  it("passe la liste telle quelle à sendeAlle", async () => {
+    const b = await bauen("notificationsRepository.sendeAlle", { liste: [AVIS, AVIS] });
+    expect(Array.isArray(b.args[0])).toBe(true);
+    expect(b.args[0]).toHaveLength(2);
+  });
+
+  it("rend INJOUABLE NOMMÉ le geste qui nomme la porte d'avis sans porter d'avis", async () => {
+    // L'eingabe d'une AUTRE porte (le contrôle `ohne-s3` de dokumentAblaufMelden).
+    const b = await bauen("notificationsRepository.sende", { mitarbeiter: "{les quinze…}", now: "2026-11-26T08:00:00+01:00" });
+    expect(b.unspielbar).toBeTruthy();
+    expect(b.args).toBeUndefined();
+    // Le motif NOMME les champs : sans eux, l'auteur du geste ne sait pas quoi
+    // corriger, et c'est la différence entre un injouable et un haussement
+    // d'épaules.
+    expect(b.unspielbar).toContain("mitarbeiter");
+    expect(b.unspielbar).toContain("now");
+  });
+
+  // MESURÉ EN ÉCRIVANT CE TÉMOIN, et gardé parce que c'est une vraie limite :
+  // un geste qui ne porte QUE `basis` n'atteint JAMAIS l'adaptateur. Le
+  // constructeur le coupe avant, en `sondage` (aufrufer.mjs, « un sondage muet
+  // ne se compte plus comme un appel objet fusionné »). C'est juste, et mon
+  // premier témoin le disait faux : il attendait un injouable.
+  it("laisse au sondage muet son chemin : la clef de mesure seule n'atteint pas l'adaptateur", async () => {
+    const b = await bauen("notificationsRepository.sende", { basis: { art: "rest" } });
+    expect(b.modus).toBe("sondage");
+    expect(b.unspielbar).toBeUndefined();
+  });
+
+  it("aucun geste de sende/sendeAlle ne dépose plus un objet sans destinataire", async () => {
+    const { verwaltungRepository: _ } = await import("../../modules/verwaltung/repository.js");
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    const { liesDrehbuch: _l } = await import("../../../scripts/v10/lauf4/geste-schema.mjs");
+    const { readdirSync } = await import("node:fs");
+    const gs = [];
+    for (const f of readdirSync(DREHBUCH_DIR).filter((x) => x.endsWith(".json"))) {
+      const j = JSON.parse(readFileSync(join(DREHBUCH_DIR, f), "utf8"));
+      for (const g of [].concat(j.gesten || [], j.kontrollen || []))
+        if (/^notificationsRepository\.(sende|sendeAlle)$/.test(g.tor || "")) gs.push(g);
+    }
+    expect(gs.length).toBeGreaterThan(15);
+    const tors = {};
+    const deposes = [];
+    for (const g of gs) {
+      if (!tors[g.tor]) tors[g.tor] = await torAufloesen(g.tor, {});
+      await zustandSetzen(JSON.parse(JSON.stringify(monde())));
+      const avant = new Set(((await zustandNehmen()).meldungen || []).map((n) => n && n.id));
+      const b = await argumenteBauen(g.tor, g.eingabe || {}, { tag: g.tag || "2026-11-26",
+        akteur: { name: "T", drole: "Verwaltung", maId: null }, tor: tors[g.tor], geste: g });
+      if (!b.args) continue;
+      try { await tors[g.tor].objekt[tors[g.tor].methode](...b.args); } catch { /* la porte parle */ }
+      for (const n of (await zustandNehmen()).meldungen || [])
+        // Le GESTE, pas l'identifiant fabriqué : `nx-<temps>-<hasard>` est
+        // justement ce que ce témoin dénonce, et l'épingler le rendrait rouge
+        // à chaque passage pour la mauvaise raison. Mesuré en l'écrivant.
+        if (n && !avant.has(n.id) && !n.an) deposes.push(g.id);
+    }
+    // LA LISTE ET PAS LE COMPTE : un compteur qui tombe ne dit pas QUI tombe.
+    //
+    // CINQ DEVIENNENT UN, ET LE DERNIER N'EST PAS À MOI. Le geste qui reste
+    // ne porte QUE `basis`, donc le constructeur le coupe en `sondage` AVANT
+    // tout adaptateur — « le banc passe ce que le geste porte, rien, et laisse
+    // la porte parler ». Ici la porte « parle » en rangeant l'enveloppe sous un
+    // identifiant fabriqué. Je ne tords pas la règle du sondage, qui est
+    // partagée par toutes les portes, pour une seule : ce geste de couverture
+    // ATTEND un refus (`…refus-profil…`), et le correctif d'app de D1 — un
+    // objet qui n'est pas un avis se refuse au lieu de s'écrire — le lui donne.
+    // Mon adaptateur en ferme quatre, le sien ferme le cinquième, et NI L'UN NI
+    // L'AUTRE SEUL NE LES FERME TOUS. Le jour où son correctif est au socle,
+    // cette liste tombe à vide et le témoin le dira.
+    expect(deposes).toEqual([
+      "2026-12-05|k10-mitarbeiter-refus-profil-notificationsrepository-sende#deckung",
+    ]);
   });
 });
