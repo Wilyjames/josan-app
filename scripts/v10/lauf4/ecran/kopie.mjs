@@ -41,7 +41,8 @@
 //  ressource). Un fichier absent sous /assets/ rend 404 et non index.html :
 //  un morceau manquant doit se voir, pas se lire comme du HTML.
 // ============================================================
-import { createServer } from "node:http";
+import { createServer, request as httpAnfrage } from "node:http";
+import { request as httpsAnfrage } from "node:https";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, cpSync, renameSync, rmSync } from "node:fs";
@@ -359,12 +360,81 @@ export async function paketHolen({ von, ziel, erwartet, holen, max = 6000, log =
   return { eintritt, dateien: n, fehlend };
 }
 
+/**
+ * UN SOUS-DOMAINE DE `.localhost` NE SE RÉSOUT PAS CHEZ NODE, ET C'EST CE QUI A
+ * ARRÊTÉ LA PHASE F LE 15.10.2026.
+ *
+ * Le pré-contrôle de `spielen.mjs` demande le morceau d'entrée AVANT d'ouvrir un
+ * navigateur, et il le demandait PAR NOM :
+ *   « le morceau d'entrée ne se charge pas
+ *     (http://lauf4.staging.localhost:4609/assets/index-B5qs7fIN.js) : fetch failed »
+ * alors que `curl` sur la MÊME adresse au MÊME instant rendait 200. Mon README
+ * disait pourtant la cause sans savoir qu'elle mordrait ici : « Chrome envoie
+ * `*.localhost` sur la machine elle-même ». CHROME, oui — le résolveur que node
+ * utilise, NON : il connaît `localhost` et refuse ses sous-domaines. Mesuré dans
+ * ce conteneur Linux, donc ce n'est même pas une affaire de Windows :
+ *   dns.lookup("lauf4.staging.localhost") → ENOTFOUND
+ *   fetch("http://lauf4.staging.localhost:4697/") → fetch failed (cause ENOTFOUND)
+ *
+ * ET LE REMÈDE NE DOIT PAS AFFAIBLIR LA GARDE. Demander `127.0.0.1:4609` tout
+ * court rend **421 Misdirected Request**, et c'est VOULU : le serveur refuse un
+ * hôte qui ne mène pas au staging (`umgebungVonHost`), parce que
+ * `http://localhost:4609` brancherait l'app sur la PRODUCTION. On parle donc au
+ * serveur PAR L'ADRESSE en lui posant l'en-tête `Host` du nom d'origine : il voit
+ * le bon hôte, la garde reste entière, et c'est bien la copie figée qu'on relit.
+ *
+ * DEUX CHOSES MESURÉES QUI DÉCIDENT DE LA FORME :
+ *  · `fetch` de node JETTE l'en-tête `Host` en silence (c'est un en-tête
+ *    interdit) : vérifié, le serveur reçoit `127.0.0.1:4699`. Le repli passe donc
+ *    par `node:http`, où `headers.host` est honoré ;
+ *  · le repli ne se déclenche QUE sur un échec de résolution d'un nom en
+ *    `.localhost`, et il le DIT (`ueberIp`). Un repli muet cacherait un serveur
+ *    éteint derrière un succès.
+ */
+const DNS_FEHLER = new Set(["ENOTFOUND", "EAI_AGAIN", "EAI_NODATA", "EAI_NONAME"]);
+
+/** Le nom est-il un sous-domaine de `.localhost`, que la norme réserve à la boucle locale ? */
+export function unterLocalhost(url) {
+  try { const u = new URL(url); return /\.localhost$/i.test(u.hostname); } catch { return false; }
+}
+
+/** La même adresse, demandée à la boucle locale avec l'en-tête `Host` d'origine. */
+export function ueberBoucle(url, { ip = "127.0.0.1", anfrage = null } = {}) {
+  const u = new URL(url);
+  const senden = anfrage || (u.protocol === "https:" ? httpsAnfrage : httpAnfrage);
+  const port = u.port || (u.protocol === "https:" ? 443 : 80);
+  return new Promise((loes, weise) => {
+    const req = senden({
+      host: ip, port, path: `${u.pathname}${u.search}`, method: "GET",
+      headers: { host: u.host }, rejectUnauthorized: false,
+    }, (r) => {
+      const stuecke = [];
+      r.on("data", (c) => stuecke.push(c));
+      r.on("end", () => loes({
+        status: r.statusCode, headers: Object.fromEntries(Object.entries(r.headers).map(([k, v]) => [k.toLowerCase(), Array.isArray(v) ? v.join(", ") : v])),
+        body: Buffer.concat(stuecke), ueberIp: ip,
+      }));
+      r.on("error", weise);
+    });
+    req.on("error", weise);
+    req.end();
+  });
+}
+
 /** Le `holen` réel : fetch de Node (avec NODE_USE_ENV_PROXY=1 derrière le proxy du cloud). */
 export async function holenMitFetch(url) {
-  const r = await fetch(url, { redirect: "follow" });
-  const headers = {};
-  r.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });
-  return { status: r.status, headers, body: Buffer.from(await r.arrayBuffer()) };
+  try {
+    const r = await fetch(url, { redirect: "follow" });
+    const headers = {};
+    r.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });
+    return { status: r.status, headers, body: Buffer.from(await r.arrayBuffer()) };
+  } catch (e) {
+    const code = (e && e.code) || (e && e.cause && e.cause.code) || null;
+    if (!DNS_FEHLER.has(code) || !unterLocalhost(url)) throw e;
+    // le nom ne se résout pas ET c'est un `.localhost` : on parle à la boucle
+    // locale en portant le nom dans `Host`, et le résultat le dit.
+    return await ueberBoucle(url);
+  }
 }
 
 /**

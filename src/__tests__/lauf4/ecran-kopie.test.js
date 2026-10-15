@@ -21,6 +21,7 @@ import { Buffer } from "node:buffer";
 import {
   eintrittAusIndex, headersParsen, headersFuer, hostErlaubt, pfadAufloesen, manifestBauen, manifestPruefen, servieren, einfrieren,
   paketHolen, verweiseFinden, MANIFEST, serviertePruefen, baumHash,
+  holenMitFetch, ueberBoucle, unterLocalhost,
 } from "../../../scripts/v10/lauf4/ecran/kopie.mjs";
 
 const INDEX = '<!doctype html><html><head><script type="module" crossorigin src="/assets/index-B5qs7fIN.js"></script><link rel="stylesheet" href="/assets/index-Ab.css"></head><body><div id="root"></div></body></html>';
@@ -119,6 +120,46 @@ describe("LAUF 4 · K9 · la copie figée", () => {
       } finally { await s.schliessen(); }
       writeFileSync(join(kopie, "assets", "chunk-1.js"), "touché");
       expect(() => servieren({ kopie, port: 0, adressen: ["127.0.0.1"], log: () => {} })).toThrow(/non figée/);
+    } finally { rmSync(quelle, { recursive: true, force: true }); rmSync(wurzel, { recursive: true, force: true }); }
+  });
+
+  it("⑤ bis LE NOM QUI NE SE RÉSOUT PAS : le pré-contrôle parle par l'adresse, en portant l'hôte", async () => {
+    // 15.10.2026 — ce banc est né d'une phase F arrêtée. Le pré-contrôle de
+    // `spielen.mjs` demandait le morceau d'entrée PAR NOM et rendait
+    // « fetch failed » alors que `curl` sur la même adresse rendait 200 :
+    // Chrome envoie `*.localhost` sur la machine elle-même, le résolveur que
+    // node utilise connaît `localhost` et REFUSE ses sous-domaines. Mesuré dans
+    // ce conteneur, donc ce n'est pas une affaire de Windows.
+    expect(unterLocalhost("http://lauf4.staging.localhost:4609/x")).toBe(true);
+    expect(unterLocalhost("http://localhost:4609/x")).toBe(false);
+    expect(unterLocalhost("http://127.0.0.1:4609/x")).toBe(false);
+
+    const quelle = distBauen();
+    const wurzel = mkdtempSync(join(tmpdir(), "lauf4-kopie-dns-"));
+    try {
+      const kopie = einfrieren({ von: quelle, nach: wurzel, erwartet: "index-B5qs7fIN.js", log: () => {} });
+      const s = servieren({ kopie, port: 0, adressen: ["127.0.0.1"], log: () => {} });
+      const port = await s.bereit;
+      try {
+        const base = `http://lauf4.staging.localhost:${port}`;
+        // ① LA GARDE RESTE ENTIÈRE : l'adresse nue est refusée, parce qu'un
+        // `localhost` nu brancherait l'app sur la PRODUCTION. Ce 421 n'est pas
+        // un obstacle à contourner, c'est la raison pour laquelle on porte
+        // l'en-tête `Host` au lieu de changer d'adresse.
+        const nu = await ueberBoucle(`http://127.0.0.1:${port}/index.html`, {});
+        expect(nu.status).toBe(421);
+        // ② l'adresse AVEC l'hôte d'origine : le serveur voit le staging
+        const porte = await ueberBoucle(`${base}/index.html`);
+        expect(porte.status).toBe(200);
+        expect(porte.ueberIp).toBe("127.0.0.1");
+        expect(porte.body.toString("utf8")).toContain("index-B5qs7fIN.js");
+        // ③ et le chemin complet du pré-contrôle marche sur le nom qui ne se
+        // résout pas : c'est ce qui rouvre la phase F.
+        const manifest = JSON.parse(readFileSync(join(kopie, MANIFEST), "utf8"));
+        const v = await serviertePruefen({ basis: base, manifest, holen: holenMitFetch });
+        expect(v.ok, v.grund).toBe(true);
+        expect(v.grund).toMatch(/copie figée confirmée/);
+      } finally { await s.schliessen(); }
     } finally { rmSync(quelle, { recursive: true, force: true }); rmSync(wurzel, { recursive: true, force: true }); }
   });
 
