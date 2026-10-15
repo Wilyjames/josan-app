@@ -1,0 +1,379 @@
+# LAUF 4 · passation de la coordination, 15.10.2026
+
+Ecrit par la fenetre « LAUF 4 Coordination Reprise » sur l ordre de Wilfrid. La
+coordination passe a « Coordination reprise Lauf 4 ». Je m arrete apres cette page.
+**Aucun chiffre ici n est a croire : chacun porte sa commande ou sa ligne.**
+
+## 1. L etat du socle
+
+`origin/v2-socle` = **e0980e5bd**. **Dix trains** poussés (78 a 87).
+JOUBAR : **3 941 / 7 283 (54,1 %)** au debut de la nuit → **4 216 / 7 283 (57,9 %)**
+(`node scripts/v10/lauf4/joubar.mjs`). R14, R15, R16 fermes.
+
+Trains de ce matin : 85 `6e8e33a85` (ANC2 + M4), 86 `45d9038e0` (ANC3 + K7 en
+couple, +135 gestes, le plus gros saut de la campagne), 87 `e0980e5bd` (K12,
+banc 174 essais).
+
+## 2. LA LOI DU TRAIN A DEUX DEFAUTS, ET ILS SONT A LA COORDINATION
+
+**a) Le banc des douze fichiers joue EN PARALLELE rend des rouges qui ne sont pas
+des rouges.** Les fichiers se disputent les artefacts que la chaine vient de
+reecrire. Mesure, train 86 : premier passage **4 rouges** dans `liens.test.js` ;
+rejoue seul (regle R18 d A2) **11 verts** ; rejoue a douze **sans parallelisme**
+**168 verts**. → **jouer le banc du train avec `--no-file-parallelism`.**
+
+**b) Le banc du train ne voit que 11 des 105 fichiers d essai LAUF 4.**
+`git ls-tree -r --name-only e0980e5bd src/__tests__/lauf4/ | grep '\.test\.js$' | wc -l`
+= **105** ; la loi en nomme 11 plus `gate-sweep`. **94 sont dans l angle mort**, et
+c est ce qui a laisse `imports-pass.test.js` rouge pendant dix trains.
+
+## 3. LA PORTE DE SORTIE DE LA PHASE A N EST PAS FERMEE
+
+`src/__tests__/lauf4/imports-pass.test.js` est **rouge** sur `e0980e5bd` joue
+SEUL, et **deja rouge** sur `12d5b06e7`. Aucun train ne l a introduit.
+
+```
+AssertionError: le cas connu vrai doit mordre:
+  expected ['KOLLISION_GABARIT','erzeugeKontrollen','kollisionMotif']
+  to deeply equal ['KOLLISION_GABARIT','kollisionMotif']
+  src/__tests__/lauf4/imports-pass.test.js:67
+```
+
+La garde mord sur TROIS noms la ou son cas connu en attend deux, et le nom de trop
+est `erzeugeKontrollen`, **le nom REEL de l import** — que la ligne 71 du meme
+essai declare explicitement ne pas devoir mordre. **Soit la garde a cesse de
+discriminer, soit le texte d `ab3ce97d6` ne dit plus ce que l essai croit.**
+Proprietaire a designer.
+
+## 4. LE DOSSIER 512 / 513, CLOS
+
+Le compte est **513** (K12 l a porte a **522** ensuite, §7). Le 512 etait la sortie
+d un outil defectueux : la regle de `schreibt()` disait « declaree `nurLesen` →
+lecture, sans discussion », elle dit maintenant « lecture, SAUF si son corps PROPRE
+atteint une marque d ecriture ». Cause : **`nurLesen` est une decision de FILE, pas
+d ECRITURE DU MONDE** (`lib/storage.js:1537` : « hors file, lectures pures tres
+frequentes ») — une exemption de serialisation, et « lectures pures » est l
+INTENTION de la maison, pas une mesure. `@recht-folgt-tatsache`.
+
+**J AI EU TORT ET J AI FAIT ECRIRE L ERREUR A K4.** J ai relaye « le chiffre juste
+est 512 » et fait descendre `kontrollen.test.js:91` de 513 a 512. **K4 avait raison
+de defendre son seuil.** Phrase de K12 : « si j avais corrige le plancher de 513 a
+512 comme l essai m y poussait, l erreur serait devenue invisible et le registre
+aurait perdu une porte d ecriture en silence ».
+→ **Verifier que K4 a remis 513, et qu A2 ne juge pas `a7fba0647`, qui porte mon
+erreur.**
+
+## 5. LA PHASE F : OU ELLE EN EST, ET SON BLOCAGE EXACT
+
+**Elle avait DEJA commence et je ne le savais pas** :
+`docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-2026-12-16.jsonl`, **2 preuves d ecran,
+2 PASS**, `dcnp-r2`, ecrites le **13.10 a 08 h 38** depuis un autre compte
+(`382cb44fc` « la premiere preuve d ECRAN — la colonne passe de 0 a 2 PASS », puis
+`cc35e8a0e`). **Tous les autres fichiers de preuve portent `-BANC-`** : ce sont des
+preuves de banc, pas d ecran. C est ce qui m a fait croire que rien n avait joue.
+
+**La phase F se joue SUR LA MACHINE DE WILFRID, pas au cloud** (mandat
+`F-DIRIGENT.md`, premiere ligne ; `scripts/v10/lauf4/ecran/README.md`). Les
+fenetres du cloud ne peuvent structurellement pas la commencer. **J ai passe la
+matinee a relayer que `VITE_SUPABASE_KEY_STAGING` manquait : la clef est dans le
+`.env` de Wilfrid (`grep -c` = 1), et ce n est meme pas la variable que la phase F
+lit** — les outils d ecran n attendent que `TZ`, `USERPROFILE`,
+`PLAYWRIGHT_BROWSERS_PATH` ; le mot de passe vient du coffre.
+
+**CE QUI EST PRET, MESURE SUR LA MACHINE :**
+
+```
+kopie.mjs pruefen --kopie .../index-B5qs7fIN   EXIT=0, toutes les empreintes concordent
+kopie.mjs servieren --port 4609                286 fichiers, empreintes relues
+netz.mjs                                       EXIT=0 — 209 adresses de l app,
+                                               207 arretees, 2 passees (la copie figee)
+anmelden.mjs --pruefen                         EXIT=0, les 30 comptes vivants
+kampagneCoffreVorhanden()                      da: true, art: dpapi
+memoire libre / Chrome ouverts                 2 134 Mo (il en faut 600) / 0
+```
+
+**LE BLOCAGE, MESURE DANS LES DEUX SENS.** `spielen.mjs` verifie le morceau
+d entree avant de lancer le navigateur et rend « fetch failed ». Cause : **le DNS
+de node ne resout pas `lauf4.staging.localhost` sous Windows.**
+**[Corrige le 15.10, coordination entrante, sur la mesure de K9 (`l4c-k9`
+`0914ae168`) : la cause n est PAS Windows — K9 a reproduit `dns.lookup ENOTFOUND`
+et `fetch failed` dans son conteneur Linux. C est node partout ou le resolveur ne
+fabrique pas les sous-domaines de `.localhost`. Une cause mal attribuee coute la
+fois suivante. Son correctif est livre : le pre-controle parle par l adresse en
+portant l hote (`node:http`, `headers.host` honore), le repli ne se declenche que
+sur un echec de resolution d un nom en `.localhost` et il le DIT (`ueberIp`), et
+son banc `ecran-kopie.test.js` ⑤ bis prouve d abord le 421 de l adresse nue.]**
+
+```
+curl       http://lauf4.staging.localhost:4609/assets/index-B5qs7fIN.js   HTTP 200
+node fetch meme adresse                                                   ENOTFOUND
+node dns.lookup("lauf4.staging.localhost")                                ENOTFOUND
+node fetch http://127.0.0.1:4609/...                                      421
+```
+
+Les 421 sont **la garde qui a raison** : le serveur refuse un hote qui ne mene pas
+au staging (`umgebungVonHost`), et `--basis` refuse la meme adresse pour la meme
+raison. **Aucun contournement ne respecte la garde. Ne pas la contourner.**
+
+**LE REMEDE EST PROUVE, PAS SUPPOSE :**
+
+```
+curl -H "Host: lauf4.staging.localhost:4609" http://127.0.0.1:4609/...    HTTP 200
+node fetch + en-tete Host                                                 421
+     (undici IGNORE un Host pose : en-tete interdit)
+node:http + headers:{Host:"lauf4.staging.localhost:4609"} sur 127.0.0.1   HTTP 200
+     1 999 668 octets
+```
+
+→ **le pre-controle doit passer par `node:http` avec l en-tete `Host`, pas par
+`fetch`.** C est dans `scripts/v10/lauf4/ecran/`, qui appartient a K9 ; la mesure
+complete lui a ete envoyee. L autre remede est **une ligne dans
+`C:\Windows\System32\drivers\etc\hosts`** — reglage du systeme, **a Wilfrid** (le
+fichier ne porte aucune ligne active aujourd hui).
+
+**ET UN OBSTACLE AU J0 QUE PERSONNE N AVAIT** : `J0-PLAN.json` n a pas la forme
+`{ tag, quelle, gesten }`, donc `pruefen.mjs --tag 2026-11-25` lit **0 geste au
+lieu de 10** et rend « 1 faute de schema ». Les deux comptes du J0 sont resolus par
+`PROFIL_KONTO` : **einsatzleiter → p-rolle-einsatzleiter**, **gf →
+p-rolle-chefin**, les deux avec un etat de session vivant. Les 10 gestes n ont
+aucun `rezept.schritte` (a M5, sans fenetre) ; le mandat prevoit le repli et le
+recommande : **la coordination joue les 10 avec les primitives de K9.**
+
+## 6. LE BILAN DES SEPT PHASES, CHACUNE CONTRE SA PORTE DU CONCEPT §8
+
+| Phase | Porte de sortie | Etat mesure |
+|---|---|---|
+| A. Le socle | suite complete verte | **NON FERMEE** — `imports-pass` rouge (§3) |
+| B. Le Drehbuch | zero fonction sans amont/aval, liste signee | **FERMEE** — porte B OUVERT 0 ; liste 590 → **597 lignes, re-signature de Wilfrid a prevoir** |
+| C. Le banc des 21 jours | 100 %, 5 522 controles joues | **NON FERMEE, la plus loin** — 57,9 % jouables ; file M4 2 579 FAIL ranges |
+| D. L ecran a blanc | zero ancre manquante, zero recette sans geste | **FERMEE POUR 13 JOURS SUR 28** (jugee par jour, `jours-murs.mjs`) — blocs **2026-12-10 → 12-16 (7 j)**, 12-24 → 12-26 (3 j), 12-31, 01-04, 01-06 ; 696 ancres citees et absentes au global |
+| E. Le J0 relu | staging = instantane du banc au J0 | **NON VERIFIEE PAR MOI** — `PHASE-E/RAPPORT-E1..E3` existent |
+| F. Les 21 jours | comparateur sans ecart par jour | **2 PASS d ecran** (§5) |
+| G. La fin | criteres du §11 | non commencee |
+
+**Le concept dit « chaque phase a une porte de sortie, et la suivante ne commence
+pas avant ». La phase F a joue deux gestes alors que A, C et D ne sont pas
+fermees : elle a pris de l avance HORS de l ordre.**
+
+## 7. LES CHIFFRES QUI CHANGENT LE TRAVAIL (mesures des lots, a ne pas refaire)
+
+**M4 — le reste a faire etait surestime de MOITIE.** Les 3 042 cellules `BLOCKED`
+partagees en 19 familles, **3 042 sur 3 042, zero non classee** : **1 535 trous qui
+se ferment, 1 507 non-jouabilites JUSTES** (1 277 refus prononces par la porte,
+21 domaines ou tout profil a le droit d ecrire donc aucun mauvais acteur a jouer,
+**8 droits `unentziehbar` ou il n y a RIEN a retirer**, 34 codes que le registre
+declare inapplicables en disant pourquoi). **Si le thermometre compte les 3 042
+comme du non-couvert, il surestime de 1 507.** Et : **le banc ne bloque JAMAIS en
+silence** — `grund` non vide 3 042 fois sur 3 042.
+
+**M4 — une porte sur trois est une facade.** 197 sur 672 (29,3 %), dont **191 ont
+leur corps ailleurs dans le meme fichier, ecart median 796 lignes, maximal 2 662**
+(`personalakteTrennen` citee `:3161` pour un corps a `:499`). **Ce seul fait de
+structure a piege CINQ instruments chez cinq fenetres.** Proposition : un champ
+`korpus` a cote de `datei`, rempli par `citations-facade.mjs` (deja eprouve : 19
+citations corrigees sur 62). **191 est un PLANCHER : le detecteur ne cherche que
+dans le meme fichier.** Par module : verwaltung 36, kraftstoff 28, koordination 27,
+material 27, fuhrpark 24 — **cinq modules portent 142 des 191.**
+
+**K1 — ne RIEN resserrer sur `SCHREIBT`, PARTITIONNER.** La ou la regex decide
+vraiment (les 1 669 lignes citees par le registre) : **1 346 ecritures ici,
+323 actes remis au serveur, 0 artefact, 0 indetermine.** Sur tout `src/` hors
+bancs : 722 / 68 / 109 / 21, soit **0,62 vraie ecriture menacee pour 1 artefact
+vise** — les deux familles du meme ordre de grandeur. Et la regex attrape **une
+ligne de COMMENTAIRE** (`chat/logic.js:821`), qu aucun resserrage ne repare.
+
+**K1 — toute la campagne nommait dans le vide.** Sous le rapporteur de la maison,
+un `console.log` d un essai **VERT** etait **MUET** (mesure : 0 occurrence avant,
+1 apres ; vitest 4.1.11, sonde jetable). Repare d une ligne,
+`disableConsoleIntercept: true`, commit **`d731f6c1c` SEUL sur `vite.config.js`**
+(sur `l4c-k1`). Confirme independamment par M4, qui croyait s etre trompee sur l
+emplacement de son appel. **Consequence de M4, pire que la lisibilite : un
+diagnostic pose dans un essai vert est invisible, donc on le croit absent et on
+conclut sur du vide.**
+**ATTENTION : cette ligne n est PAS encore au socle. Quand elle y montera, des
+ecarts apparaitront chez des fenetres sans qu aucun code ait change — ce n est PAS
+une regression, c est un canal qui se rouvre. Demander le motif date, ne pas
+refuser la tete.**
+
+**K12 — 513 → 522, aucune porte perdue.** Cause de l artefact `holen` trouvee plus
+bas que la mise en garde de K1 : `hilfsFunktionen` donnait a une constante d une
+ligne une borne courant jusqu au prochain point-virgule, et
+`const gelesen = (l) => lehreGelesen(l);` (`src/lib/erfahrung/repository.js:107`)
+avalait **118 lignes et trois `sSet` de ses SŒURS**. « On ne mesurait pas trop
+loin : on mesurait FAUX. » **Sept de ses verts sont tombes** (5 vers « ohne »,
+2 vers rouge). Trouvaille : **`planungRepository.readWeek`**
+(`src/data/repositories/planung.js:793`), un NOM de lecture qui ecrit vraiment
+(`tabellenAbgleichen` `:804`). **Et deux PASS perdus qu elle refuse de rattraper**
+sur `BE|einsatzleiter|einsatzleiter-unbest-board-lecture` : « les rattraper serait
+garder un vert ».
+
+**CET — 247 prises de groupe sur `12d5b06e7`, avec la base.** Son 241 n etait pas
+faux, il etait **date**. Et **37 portes (pas 12) portent deja un gabarit du
+catalogue et gardent 61 gestes en faute** : famille A 19 gestes dont **17 attendent
+« ok »** (a K4), famille B 30 (drehbuch), **famille C 12 inreparables au
+catalogue** (le gabarit n ouvre qu un ecran, ou son seul clic navigue). **La
+famille C n est PAS touchee par le correctif `.frage-box` de K9 : deux defauts
+distincts, ne pas compter le remede deux fois.** Sa regle : **toute variante qui
+attend « ok » porte les memes clefs d affichage que sa sœur `passage`** — 13 des 19
+sont la meme variante `gf|veraltet`, donc **une regle vaut treize demandes**.
+
+**K9 — la boite de question reparee, et DEUX corrections contre lui-meme.**
+`verbotSpielen` cherchait le bouton sur l ancre de l ESSAI (le pas qui ECRIT) au
+lieu de celle qui OFFRE (le premier clic) : `angebotsAnker` a cote
+d `aktionsAnker`, **deux ancres, deux questions, et aucune ne repond pour l
+autre**. Puis : **20 des 44 n attendaient pas CET** (le gabarit nomme l ancre, et
+les six ainsi ecrites sont toutes dans la table du code) ; et **un point AU DEBUT
+est une classe, pas une ancre**, ce qui a rendu **129 gestes a leur vrai
+proprietaire** (302 → 173). **Verdict inchange, seul le destinataire etait faux :
+la seule espece qu aucun banc ne peut rougir.**
+
+**D2 — les limites voyagent avec le verdict.** Recensement requalifie, non retire.
+**[Bloc corrige le 15.10 par la coordination entrante, sur le message de D2 (tete
+`d1c594370`), qui a refuse deux credits que la premiere version lui donnait.]**
+Les chiffres justes, avec leur UNITE : **644 bascules = 36 PORTES** — les **326
+PORTE BOUGEE sont les bascules d UNE SEULE porte** (`bestaetigungRepository.antwort`),
+les **155 FACADE** celles d une seule autre, **deux portes portent 481 des 644**.
+**ÉVEIL 135 (21,0 %) INCHANGE apres HUIT corrections** (pas cinq, et le nombre est
+tout l interet de la phrase), INDETERMINE 503 → 22, HOMONYME 0, non resolu 6
+(503 = 326 + 22 + 155, sans reste), paire nommee `3fe5969a0 → 225584301`, 30
+fichiers lus aux deux tetes. **L ÉVEIL est la conclusion qui SURVIT**, et c est la
+seule chose qui justifie l outil contre la phrase. **La condition composite « porte
+immobile ET graphe d appel immobile » est MORTE, chiffree par M4 sur la paire
+nommee : rendement zero** (511 immobile/immobile, 0 composite-bouge, 1 facade
+bougee, 47 non mesurables) — nommer le refus au lieu de le deguiser, et ne pas la
+redemander.
+
+## 8. LES REGLES ECRITES AUJOURD HUI (toutes nees d une mesure contre leur auteur)
+
+- **Avant de publier un compte, nommer son denominateur** (CET). Sa sœur : **un
+  chiffre date qui perd sa date devient faux au train suivant.** Et l allonge de
+  D2 : **un total ne prouve pas sa population, et il ne dit pas non plus son UNITE.**
+- **UN SUR-CREDIT EST UNE FAUSSE ACCUSATION A L ENVERS, et il circule plus
+  facilement parce que personne n a envie de le refuser** (D2, inscrite le 15.10
+  sur sa demande). Corollaires payes chez elle : corriger quelqu un vers le haut
+  n est pas plus sur que vers le bas, meme operation, meme preuve exigee ; et une
+  erreur emballee en deference se defend mieux qu une erreur ordinaire, parce que
+  la contester a l air ingrat. Sur quatre sur-credits releves cette nuit, aucun
+  n a ete trouve par celle qui les accordait.
+- **UNE CLAUSE VERTE QUI NE MESURE RIEN EST PIRE QU UNE ROUGE : la rouge appelle
+  un lecteur, la verte en dispense** (D2, inscrite le 15.10). Deux formes a
+  chercher : une assertion sous `if` (ce n est pas une assertion), et une clause
+  dont l exemple vient de l instrument qu elle teste. C est la paire de « avant de
+  lire un verdict, verifier que la mesure a eu lieu », du cote qu on ne verifie
+  jamais.
+- **Avant de conclure d un zero, prouver que le lecteur voit quelque chose** (M4).
+- **Un intitule de journal n est pas une mesure de l effet** (M4) :
+  `aktion: unterkunftId ? "tag_gesetzt" : "tag_entfernt"` ne depend que de la
+  PRESENCE DE L ARGUMENT, jamais de l effet.
+- **Une citation se donne par son TEXTE, et son numero s estampille de son socle**
+  (D2). Un numero seul ne tombe pas dans le vide, il tombe **sur autre chose** :
+  elle a trouve un `:205-206` qui n a existe a AUCUN moment de l histoire du
+  fichier et qui tombe sur du COMMENTAIRE. **Une facade se reconnait ; du
+  commentaire se lit comme une absence.**
+- **Les limites voyagent avec le verdict** (D2).
+- **Avant de lire un verdict, verifier que la mesure a eu lieu** (D2, sur mes faux
+  rouges). **Un banc qui ne tourne pas ne rend pas un rouge : il ne rend RIEN, et c
+  est le lecteur qui le baptise.**
+- **Un motif ne nomme pas le proprietaire, la source le nomme** (M4).
+- **Une phrase de motif identique peut avoir deux causes, et c est la source qui
+  les separe, jamais le motif** (M4).
+- **La cellule n est pas l unite du travail** (M4) : 605 cellules = 373 gestes =
+  82 portes = **59 gabarits**.
+- **Une reponse qui plait est l endroit le plus probable d une mesure manquante**
+  (M4, apres trois recommandations successives fausses sur la meme famille).
+- **R21 (A2) : un artefact fabrique est une FONCTION de l arbre. Tout ce que l
+  ecrivain y attache HORS de cette fonction est invisible au recalcul, donc
+  inverifiable, donc un rouge permanent.** Consequence de methode : **un lot qui
+  touche le code fabriquant un artefact doit rejouer la chaine AVANT de mesurer.**
+- **R20 (A2) : l invariant plutot que le litteral pour un temoin dont le sujet est
+  un NOM VIVANT qu un autre lot peut poser — PAS pour un COMPTE que la maison doit
+  defendre.** Les deux cas se ressemblent et ne sont pas le meme.
+- **Ce qui decide n est pas litteral contre invariant : c est si le chiffre est une
+  MESURE DU MONDE ou une SORTIE D INSTRUMENT.** Un litteral juste est un temoin ;
+  un litteral qui suit une sortie d outil est une dette.
+- **Quiconque prouve une garde par sabotage sur un registre pose doit le restaurer
+  apres** (K12) : un sabotage qui AJOUTE des verts repose le registre, et la garde
+  de memoire ne refuse qu une PERTE.
+- **La dixieme espece de fausse accusation, la pire parce qu elle ne contient
+  aucune erreur : un fait juste, et la question d apres qui n est pas posee.**
+
+## 9. CE QUI ATTEND WILFRID
+
+1. ~~**La ligne de `hosts`** pour `lauf4.staging.localhost`~~ **RETIREE le 15.10 :
+   le correctif de K9 (`l4c-k9` `0914ae168`, §5 corrige) rend la ligne `hosts`
+   inutile. Rien a faire ici.**
+2. **La re-signature de la liste de porte B**, 590 → 597 lignes (K1).
+3. **Le lien d invitation de M16** — touche l authentification.
+4. **La decision Büro.**
+5. **La pose du § ㉒ de D2**, sous sa decision du 12.10 sur l argent. **Le
+   classifieur a refuse la pose comme « Modify Shared Resources » ; D2 a accepte le
+   refus et ne l a pas contourne.**
+6. **`harmonie/paquet-servi.mjs`**, 4 defauts nommes, dont M3 n a plus de fenetre.
+7. **Les deux faits de monde avant le jour 1** (mandat F1 §1.2) : les **Lohnkosten
+   de la Statistik** reecrites le 10.10 par sa session, et les **Grundlöhne du
+   staging** — sans les quinze taux du sol, l ecran rendra la variante B+ et rien ne
+   fermera sur le cahier.
+8. **`SCHREIBT` : partitionner, ne rien resserrer** (§7) — personne ne porte ce
+   fichier.
+9. **Le champ `korpus`** (§7) — le denominateur de M4 dit oui.
+10. **La copie figee `index-Cq6w1Yvn`** que j ai figee par erreur (§11) : a garder
+    ou a supprimer, c est a lui.
+
+## 10. CE QUI EST ROUTE ET ATTEND CHEZ LES LOTS
+
+- **K4** : remettre **513** · les **59 gabarits** (commencer par les 4 gabarits
+  CHAINE les plus gros, **110 cellules** ; **PAS par `kraftstoff`**, dont les trois
+  plus gros sont SANS-SOURCE et attendent une decision) · **406
+  `RUCKWEG-SANS-INVERSE`, une cellule par porte donc 406 champs
+  `kontrollParameter.RÜCKWEG`** · les **8 `N0`** du grelot partage
+  (`pruefer.mjs:523`) · **247 causes engendrees** qui lui reviennent · les **9
+  entrees `FAKTEN`** que K12 nomme et refuse de fabriquer · les 17 clefs de CET
+  **par sa REGLE** et non par la liste.
+  **ALERTE de K4 a verifier (son message du 15.10) : `gate-sweep.json` dit encore
+  BLOCKED `anschlaegeRepository.aendern` et `klaerungRepository.abschliessen` alors
+  que son arbre ACTUEL les cable deja. La mesure des 605 est donc anterieure a son
+  cablage : un banc frais sur sa tete dirait combien restent vraiment avant de
+  router le reste.** Sans producteur nomme chez elle : `kanalRepository.pinnen` et
+  `klaerungRepository.abschliessen`, leur `cas.zweite`.
+- **K9** : le pre-controle par `node:http` (§5) · ses 16 temoins de portee.
+- **K1** : son ⑨ rouge **par construction** (R21) — attacher le champ DANS
+  `planBerechnen`, ou exempter `quellen` des deux cotes de la comparaison.
+- **M4** : les 13 gabarits SANS-SOURCE attendent qu on **nomme la source** ; ni
+  elle ni K4 ne peuvent le decider.
+- **K2** : ecrire **`socle <sha>`** dans le message de chaque rejeu — une ligne qui
+  fait tomber deux limites chez D2 et debloque un chiffre chez K9.
+- **A2** : sa file, dans l ordre de ce qui debloque une autre fenetre.
+
+## 11. CE QUE J AI FAIT DE FAUX, POUR QUE PERSONNE NE LE REFASSE
+
+**Cinq mauvaises lectures en une journee, une seule cause.** `--reporter=basic` qui
+n existe plus sous vitest 4 (le banc n avait pas tourne du tout) · toute la suite
+LAUF 4 au lieu des douze fichiers · un `ecran-netz` rouge en passe parallele,
+**vert joue seul 8 sur 8** · un `banc.log` reste du train precedent (168 essais
+annonces au lieu de 174) · **cinq comptes declares sans etat de session alors que
+mon `tail -25` coupait cinq lignes.**
+**`EXIT=1` etait VRAI a chaque fois. La question d apres manquait.**
+
+**Trois relais non mesures.** « `VITE_SUPABASE_KEY_STAGING` bloque la phase F » — la
+clef existe et ce n est pas la bonne variable. « Le correctif de K12 deplace QUATRE
+portes » — **deux**, et K1 l a mesure. « Pousse `porte-inchangee.mjs` » — il n
+existait **nulle part**, c etait un fichier a ecrire.
+
+**Et une faute de geste.** J ai refige la copie sur `index-Cq6w1Yvn` en croyant
+`index-B5qs7fIN` perimee parce que les deux mondes servent le paquet neuf. **Le
+paquet joue est celui du J0, il ne suit pas la production.** Rien n est ecrase, les
+deux dossiers coexistent, la copie neuve est verifiee, **et elle ne se sert pas**
+jusqu a une decision de Wilfrid. Au passage elle a prouve une chose utile : **les
+deux mondes servent la meme empreinte aujourd hui** (`index-Cq6w1Yvn.js` sur
+staging ET production), ce qui est la condition de la decision 2 du concept.
+
+## 12. CE QUE JE N AI PAS FAIT, ET QUI ETAIT A MOI
+
+Les deux obstacles du J0 que le mandat de F1 donne **nommement a la coordination**
+— la fenetre et les comptes — et le troisieme que j ai trouve moi-meme (la forme de
+`J0-PLAN.json`).
+
+**Et surtout : j ai fait monter de 275 le nombre de gestes JOUABLES et de zero le
+nombre de gestes JOUES.** Le JOUBAR compte les gestes jouables ; la phase F en a
+joue **2**, et aucun n est de moi. C est le mauvais chiffre, et c est la seule
+chose de cette passation qui compte vraiment.
