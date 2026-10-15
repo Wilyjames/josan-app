@@ -57,7 +57,7 @@ const S = await import("../../lib/storage.js");
 S.setDemo(true);
 const { verlaufListe, setVerlaufAkteur } = await import("../../lib/verlauf.js");
 const { abschlussRepository, ABSCHLUSS_KEY } = await import("../../modules/abschluss/repository.js");
-const { fuhrparkRepository } = await import("../../modules/fuhrpark/repository.js");
+const { fuhrparkRepository, FUHRPARK_KEY } = await import("../../modules/fuhrpark/repository.js");
 
 const SRC = readFileSync(new URL("../../modules/fuhrpark/repository.js", import.meta.url), "utf8");
 const MONAT_ZU = "2026-11";
@@ -79,6 +79,8 @@ const police = (fahrzeugId) => fuhrparkRepository.versicherungSpeichern({
   fahrzeugId, versicherungsnummer: "POL-2604", von: "2026-11-01", beitrag: 120 });
 
 const spur = async (aktion) => (await verlaufListe()).filter((e) => e.aktion === aktion);
+/** Le module n'expose aucune porte de lecture des polices : on relit le magasin. */
+const policen = async () => ((await S.sGet(FUHRPARK_KEY, null)) || {}).versicherungen || [];
 
 beforeEach(() => {
   for (const k of Object.keys(S.MEM)) delete S.MEM[k];
@@ -193,5 +195,73 @@ describe("② `D-MOIS-CLOS-SANS-GARDE` : les deux portes refusent déjà", () =>
       .toMatch(/await monatsWache\(alt\.datum \|\| alt\.ts, "Ereignis loeschen"\)/);
     expect(corps("kfzKostenLoeschen", "versicherungSpeichern"))
       .toMatch(/await monatsWache\(alt\.datum, "Kfz-Kosten loeschen"\)/);
+  });
+});
+
+// ------------------------------------------------------------
+//  ③ L'ASYMÉTRIE DE LA POLICE — l'entrée garde le mois, la SORTIE non
+//
+//  Trouvée par la seconde fenêtre D3 (banc `contre-d3b-fuhrpark-loeschen`
+//  sur `l4c-d3-b`, clause ③) et reprise ici parce que `fuhrpark/repository.js`
+//  est le fichier de cette fenêtre : deux fenêtres n'écrivent jamais le même.
+//
+//  La file de M4 ne range `versicherungLoeschen` que sous `D-JOURNAL-MUET` ;
+//  cette seconde moitié n'y figure pas. Elle se mesure pourtant comme le
+//  constat ① de M4 — `freigeben` écrivait là où `belegungWiederOeffnen`
+//  refusait — sur une autre porte : `versicherungSpeichern` REFUSE une prime
+//  dont le début tombe dans un mois clos, `versicherungLoeschen` retirait la
+//  même prime du même mois sans rien demander. Une prime est un coût que la
+//  Statistik répartit : la retirer d'un mois arrêté retire de l'argent d'un
+//  mois DÉJÀ réparti.
+// ------------------------------------------------------------
+describe("③ `versicherungLoeschen` : la prime ne sort plus d'un mois clos", () => {
+  it("TÉMOIN CONTRAIRE : l'ENTRÉE garde déjà le mois", async () => {
+    const f = await fahrzeug();
+    await monatSchliessen(MONAT_ZU);
+    await expect(fuhrparkRepository.versicherungSpeichern({
+      fahrzeugId: f.id, versicherungsnummer: "POL-2605", von: "2026-11-01", beitrag: 120,
+    })).rejects.toThrow(/Monat 2026-11 ist geschlossen/);
+  });
+
+  it("LE DÉFAUT : la SORTIE le garde maintenant aussi", async () => {
+    const f = await fahrzeug();
+    const p = await police(f.id);
+    expect(p.von).toBe("2026-11-01");
+    await monatSchliessen(MONAT_ZU);
+    await expect(fuhrparkRepository.versicherungLoeschen({ id: p.id, grund: GRUND }))
+      .rejects.toThrow(/Monat 2026-11 ist geschlossen/);
+    // Rien n'est passé : la police est toujours au dossier, rien n'est tracé.
+    expect(await spur("versicherung_geloescht")).toHaveLength(0);
+    expect((await policen()).map((x) => x.id)).toContain(p.id);
+  });
+
+  it("un mois OUVERT reste ouvert : la garde ne ferme pas la porte", async () => {
+    const f = await fahrzeug();
+    const p = await police(f.id);
+    await monatSchliessen("2026-10");
+    await fuhrparkRepository.versicherungLoeschen({ id: p.id, grund: GRUND });
+    expect(await spur("versicherung_geloescht")).toHaveLength(1);
+    expect(await policen()).toHaveLength(0);
+  });
+
+  it("la garde lit la MÊME date que l'entrée, et le repli n'est pas atteignable à vide", async () => {
+    // `versicherungSpeichern` range la prime par son DÉBUT (`von || datum`) :
+    // la sortie doit lire le même champ, sinon les deux portes ne parlent pas
+    // du même mois. Et une police SANS date du tout ne se supprime pas en
+    // silence par le repli de `monatsWache` : elle n'a aucun mois à juger,
+    // donc rien à protéger — c'est le cas de la seconde ligne de preuve de ②.
+    const corps = SRC.slice(SRC.indexOf("async versicherungLoeschen(a) {"),
+      SRC.indexOf("async fuehrerscheinSetzen("));
+    expect(corps).toMatch(/await monatsWache\(alt\.von \|\| alt\.datum, "Versicherung loeschen"\)/);
+    // posée AVANT l'écriture, comme chez `ereignisLoeschen`.
+    expect(corps.indexOf("monatsWache")).toBeLessThan(corps.indexOf("await sSet("));
+  });
+
+  it("le motif reste exigé AVANT le mois : la porte ne change pas d'ordre", async () => {
+    const f = await fahrzeug();
+    const p = await police(f.id);
+    await monatSchliessen(MONAT_ZU);
+    await expect(fuhrparkRepository.versicherungLoeschen({ id: p.id, grund: "  " }))
+      .rejects.toThrow("Grund ist Pflicht");
   });
 });

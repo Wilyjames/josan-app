@@ -918,7 +918,7 @@ const kv = {
     // voiture rouler sans couverture au dossier. Qui l'a retirée doit se lire.
     const alt = (S.versicherungen || []).find((x) => x.id === id) || null;
     if (!alt) return { id, schon: true };
-    await sSet(FUHRPARK_KEY,{...S,versicherungen:(S.versicherungen||[]).filter((x)=>x.id!==id)});
+    await monatsWache(alt.von || alt.datum, "Versicherung loeschen"); await sSet(FUHRPARK_KEY,{...S,versicherungen:(S.versicherungen||[]).filter((x)=>x.id!==id)});
     await spure({ aktion: "versicherung_geloescht", ref: id, grund: clean(a.grund),
       // `versicherungSpeichern` écrit `versicherungsnummer`, `von` et `bis` —
       // jamais `gesellschaft`/`nummer`/`gueltigBis`, que seuls d'anciens
@@ -1613,3 +1613,45 @@ export function seedeDemoFuhrpark(jetzt = new Date()) {
     queryClient.invalidateQueries({ queryKey: ["kraftstoff", "fahrzeuge"] });
   } catch { /* hors React */ }
 }
+
+/* ============================================================
+ *  15.10.2026 · LAUF 4, lot D3 — LA PRIME SORTAIT D'UN MOIS CLOS ALORS
+ *  QU'ELLE NE POUVAIT PAS Y ENTRER.
+ *
+ *  Trouvée par la seconde fenêtre D3 (banc `contre-d3b-fuhrpark-loeschen`),
+ *  mesurée et corrigée ici parce que ce fichier est celui de cette fenêtre —
+ *  deux fenêtres n'écrivent jamais le même. La file de M4 ne range
+ *  `versicherungLoeschen` que sous `D-JOURNAL-MUET` (motif corrigé le
+ *  14.10) : cette seconde moitié n'y figure pas.
+ *
+ *  MESURÉ (banc `d3-03-fuhrpark-loeschen-motif-et-mois.test.js`, clause ③) :
+ *    · `versicherungSpeichern` — une prime dont le `von` tombe dans un mois
+ *      clos est REFUSÉE depuis le 17.09 : « Monat 2026-11 ist geschlossen —
+ *      Versicherung speichern nicht mehr möglich ».
+ *    · `versicherungLoeschen` — la MÊME prime, du MÊME mois, avec son motif :
+ *      elle passait. Supprimée, zéro police au dossier.
+ *
+ *  L'ENTRÉE GARDAIT LE MOIS, LA SORTIE NON. C'est exactement l'asymétrie du
+ *  constat ① de M4 — `freigeben` écrivait là où `belegungWiederOeffnen`
+ *  refusait — sur une autre porte. Et ce n'est pas une écriture sans
+ *  conséquence : une prime est un coût que la Statistik RÉPARTIT, donc
+ *  retirer une police d'un mois arrêté retire de l'argent d'un mois déjà
+ *  réparti et déjà lu.
+ *
+ *  LA GARDE est celle de la maison, à la place exacte où `ereignisLoeschen`
+ *  met la sienne — après la relecture de l'enregistrement (la trace doit
+ *  pouvoir nommer ce qui disparaît, n°129) et AVANT l'écriture. Elle lit
+ *  `alt.von || alt.datum`, c'est-à-dire LE MÊME champ que
+ *  `versicherungSpeichern` : si les deux portes ne lisaient pas la même
+ *  date, elles ne parleraient pas du même mois. Une police sans aucune date
+ *  n'a pas de mois à juger : `monatsWache` se taît alors par dessein (« une
+ *  date inconnue ne se transforme JAMAIS en refus »), et il n'y a rien à
+ *  protéger — c'est le même raisonnement que la seconde ligne de preuve des
+ *  deux portes mesurées saines juste au-dessus.
+ *
+ *  Le motif reste exigé AVANT le mois : l'ordre des refus ne change pas, et
+ *  une clause du banc le tient. La garde entre EN LIGNE sur l'écriture : les
+ *  fiches du Gate Sweep citent ce fichier à la ligne, et une ligne de plus
+ *  avant une porte citée ferait mentir les citations sans rien changer au
+ *  code.
+ * ============================================================ */
