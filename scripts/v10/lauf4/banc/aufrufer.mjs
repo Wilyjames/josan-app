@@ -50,6 +50,7 @@
 //  `datum` vaut par défaut le jour du geste ; `maId` celui de l'acteur quand
 //  c'est un Mitarbeiter.
 // ============================================================
+import { readFileSync } from "node:fs";
 import { isoDay, weekTagFor, dayDate } from "../../../../src/lib/dates.js";
 import { weekEinsaetze, schnappschuss } from "../../../../src/lib/woche.js";
 import { schichtStartIso } from "../../../../src/modules/antraege/logic.js";
@@ -977,8 +978,75 @@ async function mitFahrzeug(x) {
 
 /** Les arguments positionnels d'une porte, ou null si sa signature ne se
  *  remplit pas entièrement (le joueur garde alors le passage par objet). */
+// ------------------------------------------------------------
+//  L'ENVELOPPE CACHE LA DÉCLARATION (15.10.2026, mesuré sur le rejeu)
+// ------------------------------------------------------------
+//  Une porte gardée n'est pas la fonction du fichier : c'est l'enveloppe que
+//  `mitWache` rend, `(...a) => …`. `parameterNamen` y rend donc null, et
+//  l'appel positionnel était abandonné MÊME quand le geste porte exactement
+//  les noms que la porte déclare — `katalogSetzen(kunde, code, preis, akteur)`
+//  en est le cas pur. Sur les 28 jours du rejeu : 428 gestes sur 78 portes,
+//  282 rouges et 146 verts, tous non mesurés, et le repli écrivait
+//  « [object Object] » jusque dans le journal d'événements.
+//
+//  `torAufloesen` donne déjà `datei` : la déclaration se lit donc au fichier,
+//  et c'est le MÊME `parameterNamen` qui la découpe — on ne recopie pas le
+//  parseur. Les quatre formes de déclaration ci-dessous sont en revanche les
+//  mêmes que `objet-exposition.mjs:deklarationen` ; elles doivent finir dans
+//  une seule maison, et c'est la prochaine dette de ce fichier.
+// ------------------------------------------------------------
+const DEKLARATION_FORMEN = (m) => [
+  new RegExp(`(?:export\\s+)?(?:async\\s+)?function\\s+${m}\\s*\\(`, "g"),
+  new RegExp(`^[ \\t]*(?:async\\s+)?${m}\\s*\\(`, "gm"),
+  new RegExp(`\\b${m}\\s*:\\s*(?:async\\s*)?(?:function\\s*)?\\(`, "g"),
+  new RegExp(`(?:export\\s+)?(?:const|let|var)\\s+${m}\\s*=\\s*(?:async\\s*)?\\(`, "g"),
+];
+const QUELLEN = new Map();
+/** Les noms des paramètres tels que le FICHIER les déclare, ou null.
+ *  Rend null dès que le fichier porte plusieurs déclarations qui ne
+ *  s'accordent pas : deviner y serait pire que se replier. */
+export function namenAusDeklaration(datei, methode) {
+  if (!datei || !methode) return null;
+  if (!QUELLEN.has(datei)) {
+    try { QUELLEN.set(datei, readFileSync(new URL(`../../../../${datei}`, import.meta.url), "utf8")); }
+    catch { QUELLEN.set(datei, null); }
+  }
+  const txt = QUELLEN.get(datei);
+  if (!txt) return null;
+  const m = methode.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const stellen = new Set();
+  for (const re of DEKLARATION_FORMEN(m)) { let t; while ((t = re.exec(txt))) stellen.add(t.index + t[0].length - 1); }
+  const gefunden = [];
+  for (const i of stellen) {
+    const namen = parameterNamen({ toString: () => txt.slice(i, i + 4000) });
+    if (namen) gefunden.push(namen.join(","));
+  }
+  const einzig = [...new Set(gefunden)];
+  return einzig.length === 1 ? einzig[0].split(",").filter(Boolean) : null;
+}
+
+/** Le banc ajoute ses propres clefs au geste pour se mesurer lui-même :
+ *  `basis` (la base REST d'un essai interdit) et `_zweitesOnglet`
+ *  (kontrollen.mjs:784). `_outils/fakten-manque.mjs:73` les déclare techniques
+ *  depuis longtemps ; l'appelant, lui, les passait à l'app, et une porte qui
+ *  étale son paramètre les enregistrait — 57 enregistrements du monde rejoué,
+ *  jusque dans le journal d'audit. On ne les retire QUE si la porte ne les
+ *  déclare pas : `readWeek(tag, { basis })` a le droit d'avoir un `basis`. */
+function ohneMessschluessel(eingabe, ctx) {
+  const e = eingabe || {};
+  const declares = new Set(namenAusDeklaration(ctx && ctx.tor && ctx.tor.datei,
+    ctx && ctx.tor && ctx.tor.methode) || []);
+  const weg = Object.keys(e).filter((k) => (k === "basis" || k.startsWith("_")) && !declares.has(k));
+  if (!weg.length) return e;
+  const sortie = { ...e };
+  for (const k of weg) delete sortie[k];
+  return sortie;
+}
+
 export function argumenteNachSignatur(fn, eingabe, ctx) {
-  const namen = parameterNamen(fn);
+  // La fonction d'exécution d'abord ; si c'est une enveloppe, la déclaration.
+  const namen = parameterNamen(fn)
+    || namenAusDeklaration(ctx && ctx.tor && ctx.tor.datei, ctx && ctx.tor && ctx.tor.methode);
   if (!namen || namen.length < 2) return null;
   const args = [];
   for (const n of namen) {
@@ -2424,5 +2492,5 @@ export async function argumenteBauen(torName, eingabe, ctx) {
   const roh = ctx.tor && ctx.tor.objekt ? ctx.tor.objekt[ctx.tor.methode] : null;
   const nachSig = typeof roh === "function" ? argumenteNachSignatur(roh, e, ctx) : null;
   if (nachSig) return { args: nachSig, modus: "signature", aufgeloest: aufl.aufgeloest };
-  return { args: [await mitFahrzeug(mitSitzung(gabaritAufloesen(e, ctx), ctx))], modus: "objet", aufgeloest: aufl.aufgeloest };
+  return { args: [await mitFahrzeug(mitSitzung(gabaritAufloesen(ohneMessschluessel(e, ctx), ctx), ctx))], modus: "objet", aufgeloest: aufl.aufgeloest };
 }
