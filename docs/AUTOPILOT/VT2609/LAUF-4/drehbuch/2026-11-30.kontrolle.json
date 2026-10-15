@@ -14782,7 +14782,7 @@
    "tor": "fahrgemeinschaftRepository.aendern",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:153",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01)}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}",
     "patch": {
      "abfahrtZeit": "05:45",
      "abfahrtOrt": "Sammelplatz VT2609 Darmstadt",
@@ -14844,7 +14844,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aendern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ✎ Fahrt bearbeiten »"
    },
    "nach": [
-    "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
+    "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle",
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -14952,7 +14953,7 @@
    "tor": "fahrgemeinschaftRepository.aussteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:299",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, m02 à bord}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, m02 à bord, créée par anlegen}",
     "maIdOderName": "m02",
     "akteur": "Nils Broder",
     "rolle": "fahrgemeinschaft",
@@ -15017,7 +15018,8 @@
     "BE|fahrgemeinschaft|fg-aussteigen"
    ],
    "nach": [
-    "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
+    "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle",
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -15033,7 +15035,7 @@
    "tor": "fahrgemeinschaftRepository.einsteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01)}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}",
     "mitfahrer": {
      "maId": "m02",
      "name": "Emre Kaya"
@@ -15101,7 +15103,8 @@
     "BE|fahrgemeinschaft|fg-einsteigen"
    ],
    "nach": [
-    "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
+    "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle",
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -15262,7 +15265,7 @@
    "tor": "fahrgemeinschaftRepository.loeschen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:223",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, créée par anlegen}",
     "akteur": "Nils Broder",
     "grund": "LAUF 4, essai : Fahrt erronée, la Schicht a changé",
     "rolle": "fahrgemeinschaft"
@@ -15319,7 +15322,8 @@
     "BE|fahrgemeinschaft|fg-fahrt-loeschen"
    ],
    "nach": [
-    "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
+    "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle",
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -15335,7 +15339,7 @@
    "tor": "fahrgemeinschaftRepository.wiederherstellen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:346",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, au Papierkorb}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, au Papierkorb, créée par anlegen}",
     "akteur": "Nils Broder",
     "grund": "LAUF 4, essai : suppression à tort",
     "rolle": "fahrgemeinschaft"
@@ -15392,7 +15396,8 @@
     "BE|fahrgemeinschaft|fg-fahrt-wiederherstellen"
    ],
    "nach": [
-    "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
+    "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle",
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {

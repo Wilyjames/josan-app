@@ -4222,7 +4222,7 @@
   {
    "id": "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.aendern#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T18:20",
+   "uhr": "2026-11-29T18:21",
    "akteur": {
     "profil": "fahrgemeinschaft",
     "konto": "p-rolle-fahrgemeinschaft"
@@ -4232,7 +4232,7 @@
    "tor": "fahrgemeinschaftRepository.aendern",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:153",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01)}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}",
     "patch": {
      "abfahrtZeit": "05:45",
      "abfahrtOrt": "Sammelplatz VT2609 Darmstadt",
@@ -4366,12 +4366,15 @@
    "rezept": {
     "schirm": "fahrgemeinschaft",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aendern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ✎ Fahrt bearbeiten »"
-   }
+   },
+   "nach": [
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
+   ]
   },
   {
    "id": "2026-11-29|qm|falscher-akteur|fahrgemeinschaftRepository.aendern#kontrolle",
    "tag": "2026-11-29",
-   "uhr": "2026-11-29T18:20",
+   "uhr": "2026-11-29T18:21",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -4381,7 +4384,7 @@
    "tor": "fahrgemeinschaftRepository.aendern",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:153",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01)}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}",
     "patch": {
      "abfahrtZeit": "05:45",
      "abfahrtOrt": "Sammelplatz VT2609 Darmstadt",
@@ -4443,7 +4446,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aendern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ✎ Fahrt bearbeiten »"
    },
    "nach": [
-    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.aendern#kontrolle"
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.aendern#kontrolle",
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -4459,7 +4463,7 @@
    "tor": "fahrgemeinschaftRepository.aendern",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:153",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, créée par anlegen}",
     "patch": {
      "abfahrtOrt": "Lager Groß-Gerau",
      "rolle": "fahrgemeinschaft"
@@ -4534,7 +4538,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aendern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ✎ Fahrt bearbeiten »"
    },
    "nach": [
-    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.aendern#kontrolle"
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.aendern#kontrolle",
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -4919,7 +4924,7 @@
    "tor": "fahrgemeinschaftRepository.einsteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01)}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}",
     "mitfahrer": {
      "maId": "m02",
      "name": "Emre Kaya"
@@ -5064,6 +5069,9 @@
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-einsteigen"
+   ],
+   "nach": [
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -5079,7 +5087,7 @@
    "tor": "fahrgemeinschaftRepository.einsteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01)}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}",
     "mitfahrer": {
      "maId": "m02",
      "name": "Emre Kaya"
@@ -5147,7 +5155,8 @@
     "BE|fahrgemeinschaft|fg-einsteigen"
    ],
    "nach": [
-    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.einsteigen#kontrolle"
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.einsteigen#kontrolle",
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -5163,7 +5172,7 @@
    "tor": "fahrgemeinschaftRepository.einsteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, créée par anlegen}",
     "mitfahrer": {
      "maId": "m04",
      "name": "Oliver Grant"
@@ -5245,7 +5254,8 @@
     "BE|fahrgemeinschaft|fg-einsteigen"
    ],
    "nach": [
-    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.einsteigen#kontrolle"
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.einsteigen#kontrolle",
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -25940,7 +25950,7 @@
    "tor": "fahrgemeinschaftRepository.aussteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:299",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, m02 à bord}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, m02 à bord, créée par anlegen}",
     "maIdOderName": "m02",
     "akteur": "Nils Broder",
     "rolle": "fahrgemeinschaft",
@@ -26093,6 +26103,9 @@
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-aussteigen"
+   ],
+   "nach": [
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -26108,7 +26121,7 @@
    "tor": "fahrgemeinschaftRepository.aussteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:299",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, m02 à bord}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, m02 à bord, créée par anlegen}",
     "maIdOderName": "m02",
     "akteur": "Qualitätsmanagement",
     "rolle": "qm",
@@ -26173,7 +26186,8 @@
     "BE|fahrgemeinschaft|fg-aussteigen"
    ],
    "nach": [
-    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.aussteigen#kontrolle"
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.aussteigen#kontrolle",
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -26189,7 +26203,7 @@
    "tor": "fahrgemeinschaftRepository.aussteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:299",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, créée par anlegen}",
     "maIdOderName": "m02",
     "akteur": "Bettina Rau",
     "rolle": "chefin",
@@ -26272,7 +26286,8 @@
     "BE|fahrgemeinschaft|fg-aussteigen"
    ],
    "nach": [
-    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.aussteigen#kontrolle"
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.aussteigen#kontrolle",
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -26606,7 +26621,7 @@
    "tor": "fahrgemeinschaftRepository.loeschen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:223",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, créée par anlegen}",
     "akteur": "Nils Broder",
     "grund": "",
     "rolle": "fahrgemeinschaft"
@@ -26659,6 +26674,9 @@
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-loeschen"
+   ],
+   "nach": [
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -26674,7 +26692,7 @@
    "tor": "fahrgemeinschaftRepository.loeschen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:223",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, créée par anlegen}",
     "akteur": "Nils Broder",
     "grund": "LAUF 4, essai : Fahrt erronée, la Schicht a changé",
     "rolle": "fahrgemeinschaft"
@@ -26832,7 +26850,7 @@
    "tor": "fahrgemeinschaftRepository.loeschen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:223",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, créée par anlegen}",
     "akteur": "Qualitätsmanagement",
     "grund": "LAUF 4, essai : Fahrt erronée, la Schicht a changé",
     "rolle": "qm"
@@ -26889,7 +26907,8 @@
     "BE|fahrgemeinschaft|fg-fahrt-loeschen"
    ],
    "nach": [
-    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.loeschen#kontrolle"
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.loeschen#kontrolle",
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -26905,7 +26924,7 @@
    "tor": "fahrgemeinschaftRepository.loeschen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:223",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, créée par anlegen}",
     "akteur": "Bettina Rau",
     "grund": "second onglet, même suppression",
     "rolle": "chefin",
@@ -26984,7 +27003,8 @@
     "BE|fahrgemeinschaft|fg-fahrt-loeschen"
    ],
    "nach": [
-    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.loeschen#kontrolle"
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.loeschen#kontrolle",
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -34825,7 +34845,7 @@
    "tor": "fahrgemeinschaftRepository.wiederherstellen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:346",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, au Papierkorb}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, au Papierkorb, créée par anlegen}",
     "akteur": "Nils Broder",
     "grund": "",
     "rolle": "fahrgemeinschaft"
@@ -34879,6 +34899,9 @@
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-wiederherstellen"
+   ],
+   "nach": [
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -34894,7 +34917,7 @@
    "tor": "fahrgemeinschaftRepository.wiederherstellen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:346",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, au Papierkorb}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, au Papierkorb, créée par anlegen}",
     "akteur": "Nils Broder",
     "grund": "LAUF 4, essai : suppression à tort",
     "rolle": "fahrgemeinschaft"
@@ -35031,7 +35054,8 @@
    ],
    "nach": [
     "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.loeschen#kontrolle",
-    "2026-11-29|fahrgemeinschaft|ohne-g0|fahrgemeinschaftRepository.wiederherstellen#kontrolle"
+    "2026-11-29|fahrgemeinschaft|ohne-g0|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -35047,7 +35071,7 @@
    "tor": "fahrgemeinschaftRepository.wiederherstellen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:346",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, au Papierkorb}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, au Papierkorb, créée par anlegen}",
     "akteur": "Qualitätsmanagement",
     "grund": "LAUF 4, essai : suppression à tort",
     "rolle": "qm"
@@ -35104,7 +35128,8 @@
     "BE|fahrgemeinschaft|fg-fahrt-wiederherstellen"
    ],
    "nach": [
-    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.wiederherstellen#kontrolle"
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -35120,7 +35145,7 @@
    "tor": "fahrgemeinschaftRepository.wiederherstellen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:346",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, créée par anlegen}",
     "akteur": "Bettina Rau",
     "grund": "second onglet, même retour",
     "rolle": "chefin",
@@ -35203,7 +35228,8 @@
     "BE|fahrgemeinschaft|fg-fahrt-wiederherstellen"
    ],
    "nach": [
-    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.wiederherstellen#kontrolle"
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -36304,7 +36330,7 @@
    "tor": "fahrgemeinschaftRepository.aendern",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:153",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01)}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}",
     "patch": {
      "abfahrtZeit": "06:00",
      "abfahrtOrt": "Rheinstr. 5, 64293 Darmstadt",
@@ -36353,7 +36379,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aendern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ✎ Fahrt bearbeiten »"
    },
    "nach": [
-    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.aendern#kontrolle"
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.aendern#kontrolle",
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -36369,7 +36396,7 @@
    "tor": "fahrgemeinschaftRepository.aussteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, créée par anlegen}",
     "maIdOderName": "m02",
     "akteur": "Nils Broder",
     "rolle": "fahrgemeinschaft"
@@ -36422,7 +36449,8 @@
     "BE|fahrgemeinschaft|fg-einsteigen"
    ],
    "nach": [
-    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.einsteigen#kontrolle"
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.einsteigen#kontrolle",
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {

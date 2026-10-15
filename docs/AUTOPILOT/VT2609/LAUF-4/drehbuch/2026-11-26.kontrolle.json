@@ -15858,7 +15858,7 @@
   {
    "id": "2026-11-26|teamleiter|passage|kanalRepository.pinnen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T19:11",
+   "uhr": "2026-11-26T19:13",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -15868,7 +15868,7 @@
    "tor": "kanalRepository.pinnen",
    "torOrt": "src/modules/ln/kanalRepository.js:64",
    "eingabe": {
-    "id": "{id du message posté par kanalRepository.senden}",
+    "id": "{id du message créé par kanalRepository.senden}",
     "on": true,
     "basis": {
      "art": "rest",
@@ -16004,12 +16004,15 @@
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
     "BE|teamleiter|teamleiter-sakra-kanal"
+   ],
+   "nach": [
+    "2026-11-26|teamleiter|passage|kanalRepository.senden#kontrolle"
    ]
   },
   {
    "id": "2026-11-26|qm|falscher-akteur|kanalRepository.pinnen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T19:12",
+   "uhr": "2026-11-26T19:13",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -16019,7 +16022,7 @@
    "tor": "kanalRepository.pinnen",
    "torOrt": "src/modules/ln/kanalRepository.js:64",
    "eingabe": {
-    "id": "{id du message posté par kanalRepository.senden}",
+    "id": "{id du message créé par kanalRepository.senden}",
     "on": true,
     "basis": {
      "art": "rest",
@@ -16083,13 +16086,14 @@
     "BE|teamleiter|teamleiter-sakra-kanal"
    ],
    "nach": [
-    "2026-11-26|teamleiter|passage|kanalRepository.pinnen#kontrolle"
+    "2026-11-26|teamleiter|passage|kanalRepository.pinnen#kontrolle",
+    "2026-11-26|teamleiter|passage|kanalRepository.senden#kontrolle"
    ]
   },
   {
    "id": "2026-11-26|gf|veraltet|kanalRepository.pinnen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T19:12",
+   "uhr": "2026-11-26T19:13",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -36321,7 +36325,7 @@
    "tor": "kanalRepository.pinnen",
    "torOrt": "src/modules/ln/kanalRepository.js:64",
    "eingabe": {
-    "id": "{id du message posté par kanalRepository.senden}",
+    "id": "{id du message créé par kanalRepository.senden}",
     "on": true,
     "basis": {
      "art": "rest",
@@ -36385,7 +36389,8 @@
     "BE|teamleiter|teamleiter-sakra-kanal"
    ],
    "nach": [
-    "2026-11-26|master|rechte-entzug|sakra|einsatzleiter#kontrolle"
+    "2026-11-26|master|rechte-entzug|sakra|einsatzleiter#kontrolle",
+    "2026-11-26|teamleiter|passage|kanalRepository.senden#kontrolle"
    ]
   },
   {
@@ -60180,7 +60185,7 @@
    "tor": "kanalRepository.pinnen",
    "torOrt": "src/modules/ln/kanalRepository.js:64",
    "eingabe": {
-    "id": "{id du message posté par kanalRepository.senden}",
+    "id": "{id du message créé par kanalRepository.senden}",
     "on": false
    },
    "erwartet": {
@@ -60231,7 +60236,8 @@
     "BE|teamleiter|teamleiter-sakra-kanal"
    ],
    "nach": [
-    "2026-11-26|teamleiter|passage|kanalRepository.pinnen#kontrolle"
+    "2026-11-26|teamleiter|passage|kanalRepository.pinnen#kontrolle",
+    "2026-11-26|teamleiter|passage|kanalRepository.senden#kontrolle"
    ]
   },
   {

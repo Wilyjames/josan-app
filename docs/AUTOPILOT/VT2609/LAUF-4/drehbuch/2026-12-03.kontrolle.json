@@ -5997,7 +5997,7 @@
    "tor": "fahrgemeinschaftRepository.aendern",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:153",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01)}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}",
     "patch": {
      "abfahrtZeit": "05:40",
      "rolle": "fahrgemeinschaft"
@@ -6046,7 +6046,10 @@
    "rezept": {
     "schirm": "fahrgemeinschaft",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aendern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ✎ Fahrt bearbeiten »"
-   }
+   },
+   "nach": [
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
+   ]
   },
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.anlegen#kontrolle",
@@ -6140,7 +6143,7 @@
    "tor": "fahrgemeinschaftRepository.einsteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01)}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}",
     "mitfahrer": {
      "maId": "m04",
      "name": "Oliver Grant"
@@ -6196,6 +6199,9 @@
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-einsteigen"
+   ],
+   "nach": [
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -11351,7 +11357,7 @@
    "tor": "fahrgemeinschaftRepository.aussteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:299",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, m02 à bord}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, m02 à bord, créée par anlegen}",
     "maIdOderName": "m02",
     "akteur": "Nils Broder",
     "rolle": "fahrgemeinschaft"
@@ -11404,6 +11410,9 @@
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-aussteigen"
+   ],
+   "nach": [
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -11486,7 +11495,7 @@
    "tor": "fahrgemeinschaftRepository.loeschen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:223",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, créée par anlegen}",
     "akteur": "Nils Broder",
     "grund": "LAUF 4, essai CLOSED MONTH : retirer une Fahrt de novembre après la clôture",
     "rolle": "fahrgemeinschaft"
@@ -11539,6 +11548,9 @@
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-loeschen"
+   ],
+   "nach": [
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -15372,7 +15384,7 @@
    "tor": "fahrgemeinschaftRepository.wiederherstellen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:346",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, au Papierkorb}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, au Papierkorb, créée par anlegen}",
     "akteur": "Nils Broder",
     "grund": "LAUF 4, essai CLOSED MONTH : ressusciter une Fahrt de novembre après la clôture",
     "rolle": "fahrgemeinschaft"
@@ -15425,6 +15437,9 @@
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-wiederherstellen"
+   ],
+   "nach": [
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
