@@ -1,0 +1,126 @@
+{
+ "tor": "koordinationRepository.berichtGelesen",
+ "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtGelesen (src/modules/koordination/repository.js:1764)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "id": 5,
+  "akteur": 5,
+  "rolle": 5,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "teamleiter: koord",
+  "teamleiter: verlauf",
+  "material: glocke",
+  "einsatzleiter: koord"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|teamleiter|passage|koordinationRepository.berichtGelesen#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "id": "vt2609-bericht-material-01",
+   "akteur": "Marco Lenz",
+   "rolle": "teamleiter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:koordination"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : le geste « ouvrir le courrier », nommé : il délègue à berichtAlsGelesen (même marque de lecture, même histoire). Suppose le Bericht vt2609-bericht-material-01 (abteilung material, status neu, jamais ouvert) (koordinationRepository.berichtGelesen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|teamleiter|passage|koordinationRepository.berichtGelesen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "bericht-leser"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|falscher-akteur|koordinationRepository.berichtGelesen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "bericht-leser"
+   ]
+  },
+  {
+   "id": "2026-11-26|teamleiter|veraltet|koordinationRepository.berichtGelesen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "rolle",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "bericht-leser"
+   ]
+  },
+  {
+   "id": "2026-12-04|teamleiter|ohne-m2|koordinationRepository.berichtGelesen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "bericht-leser"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtGelesen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "bericht-leser"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}
