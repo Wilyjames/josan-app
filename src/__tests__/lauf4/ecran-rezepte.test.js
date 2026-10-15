@@ -13,7 +13,7 @@ import { describe, it, expect } from "vitest";
 import { mkdtempSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { katalogLesen, pruefeRezept, rezeptFuerGeste, fehlendeWerte, rezeptFehlt, REZEPTE_DIR } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
+import { katalogLesen, pruefeRezept, rezeptFuerGeste, fehlendeWerte, rezeptFehlt, istFamilienName, REZEPTE_DIR } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
 import { schritteFuer, schritteAufloesen, nurTrockenSpielbar } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
 import { pruefeGesteAmSchirm } from "../../../scripts/v10/lauf4/ecran/pruefen.mjs";
 import { Spieler } from "../../../scripts/v10/lauf4/ecran/spielen.mjs";
@@ -278,5 +278,62 @@ describe("LAUF 4 · K9 · les gabarits de recette, par famille", () => {
     // `braucht` ne vote pas contre : il dit « la clef doit être PRÉSENTE », et
     // elle l'est — c'est le gabarit réel ci-dessus qui le prouve
     expect(rez.braucht).toEqual(["verbrauchAuto", "verbrauchBus"]);
+  });
+
+  it("⑩ un nom EN FORME DE CHEMIN est une citation, pas une famille inconnue — et le témoin contraire : un nom BIEN FORMÉ et absent coupe toujours", () => {
+    // DÉCISION DE LA COORDINATION, 15.10 au soir, après ma mesure des 75 : la
+    // garde reste (530 coupes contre 75 déblocages), mais elle ne doit plus
+    // couper sur ce que `pruefeRezept` déclare, dans le MÊME module, ne pas
+    // pouvoir être une famille. Les deux moitiés se mesurent ici ensemble :
+    // sans le témoin contraire, cette correction désarmerait la garde.
+    const gabarit = { familie: "tor-x-y", toren: ["x.y"], braucht: [], anmerkung: "lu dans rz-x",
+      schritte: [{ klick: "ancre-x" }] };
+    const katalog = new Map([["tor-x-y", gabarit]]);
+    const geste = (familie) => ({ tor: "x.y", eingabe: {}, rezept: { familie, anker: ["ancre-x"] } });
+
+    // ① LA FORME EST UNE SEULE DÉFINITION DANS LE MODULE, et c'est elle qui
+    //    sépare les deux cas : `pruefeRezept` refusait déjà le chemin.
+    expect(istFamilienName("tor-x-y")).toBe(true);
+    expect(istFamilienName("be/mitarbeiter-3.mjs")).toBe(false);
+    expect(istFamilienName("rz-ma-fahrgemeinschaft")).toBe(true);
+    expect(pruefeRezept({ ...gabarit, familie: "be/mitarbeiter-3.mjs" })).toEqual(["familie invalide : be/mitarbeiter-3.mjs"]);
+
+    // ② UN NOM EN FORME DE CHEMIN NE COUPE PLUS : la voie de la porte joue.
+    const parChemin = rezeptFuerGeste(geste("be/mitarbeiter-3.mjs"), katalog);
+    expect(parChemin).not.toBeNull();
+    expect(parChemin.quelle).toBe("katalog:tor-x-y (par la porte x.y)");
+    expect(parChemin.fehlt).toEqual([]);
+    // (la même chose pour un chemin sans dossier, et pour un `_helper.mjs`)
+    expect(rezeptFuerGeste(geste("mitarbeiter-3.mjs"), katalog)).not.toBeNull();
+    expect(rezeptFuerGeste(geste("_master-gemeinsam.mjs"), katalog)).not.toBeNull();
+
+    // ③ LE TÉMOIN CONTRAIRE, et c'est lui qui garde la garde : un nom qui a la
+    //    FORME d'une famille et qui n'existe pas coupe TOUJOURS — sinon le
+    //    geste serait joué par un gabarit qu'il n'a pas demandé.
+    expect(rezeptFuerGeste(geste("rz-ma-fahrgemeinschaft"), katalog)).toBeNull();
+    expect(rezeptFuerGeste(geste("famille-qui-nexiste-pas"), katalog)).toBeNull();
+    // ET LE CHEMIN NOMMÉ NE SE SUBSTITUE PAS NON PLUS À UN NOM CONNU : quand la
+    // famille est au catalogue, c'est elle qui sert, par son nom.
+    expect(rezeptFuerGeste(geste("tor-x-y"), katalog).quelle).toBe("katalog:tor-x-y");
+
+    // ④ ET LA PORTE RESTE LA SEULE VOIE DE SECOURS : un chemin cité sur un
+    //    geste SANS porte, ou dont la porte a deux gabarits, ne donne rien.
+    expect(rezeptFuerGeste({ tor: null, eingabe: {}, rezept: { familie: "be/mitarbeiter-3.mjs" } }, katalog)).toBeNull();
+    const deux = new Map([["tor-x-y", gabarit], ["tor-x-y-bis", { ...gabarit, familie: "tor-x-y-bis" }]]);
+    expect(rezeptFuerGeste(geste("be/mitarbeiter-3.mjs"), deux)).toBeNull();
+
+    // ⑤ LE REFUS NOMMÉ SUIT LA GARDE : il ne réclame plus un fichier
+    //    `rezepte/be/mitarbeiter-3.mjs.json`, qui ne pourrait pas être lu.
+    const vide = new Map();
+    const refusChemin = rezeptFehlt(geste("be/mitarbeiter-3.mjs"), vide);
+    expect(refusChemin.grund).toMatch(/n'a pas la forme d'une famille/);
+    expect(refusChemin.grund).toMatch(/CITATION/);
+    expect(refusChemin.grund).toMatch(/aucun gabarit ne déclare la porte x\.y/);
+    expect(refusChemin.grund).not.toMatch(/rezepte\/be\/mitarbeiter-3\.mjs\.json/);
+    expect(refusChemin.grund).not.toMatch(/n'est pas au catalogue/);
+    // tandis qu'un nom bien formé garde son refus d'avant, mot pour mot
+    const refusFamille = rezeptFehlt(geste("rz-ma-fahrgemeinschaft"), vide);
+    expect(refusFamille.grund).toMatch(/la famille « rz-ma-fahrgemeinschaft » n'est pas au catalogue/);
+    expect(refusFamille.grund).toMatch(/rezepte\/rz-ma-fahrgemeinschaft\.json/);
   });
 });

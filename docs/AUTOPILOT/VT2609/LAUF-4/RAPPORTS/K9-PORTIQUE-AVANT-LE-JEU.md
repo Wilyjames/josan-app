@@ -474,3 +474,84 @@ moi, et `outils/K5/gen.mjs` est à K5. Je n'ai écrit aucune famille, levé aucu
 contre le staging. Données ligne par ligne (avec le verdict de citation, le `tor`, l'`anker` et
 la famille que la porte donnerait) : `RAPPORTS/K9-LES-75-CITATIONS.json`, qui porte son arbre
 en tête.
+
+---
+
+# §9 · LA TROISIÈME SORTIE, ÉCRITE — ET UNE CORRECTION SUR MON PROPRE CHIFFRE DES 75
+
+Décision de la coordination du 15.10 au soir : la garde reste, mais elle ne doit plus couper
+sur ce que le **même module** déclare ne pas pouvoir être une famille. Écrit dans mon
+instrument, avec son témoin contraire. Arbre : tête `l4c-k9`, socle `46ff9699e`.
+
+## 9.1 · D'ABORD LA CORRECTION, PARCE QUE LA COORDINATION A CITÉ CE CHIFFRE
+
+**J'ai écrit « 75 deviendraient jouables ». Le mot était faux ; le chiffre, lui, tient.** Les 75
+sont les gestes qui **gagneraient une recette UTILISABLE** si la garde tombait entièrement.
+**Ils n'étaient pas comptés fautifs pour autant** : mon juge ne réclame une recette que si
+`tor !== null && !schritte` (`pruefen.mjs:175`), donc la plupart des 75 étaient **déjà dans les
+jouables**. Mesure : la table du juge ne bouge pas d'une ligne avec ou sans ma correction —
+**4 290 jouables, 1 030 « aucune recette », identiques avant et après**. Ce qui change est ce
+que le **JOUEUR** peut faire, pas ce que le juge compte. L'arbitrage de la coordination n'est
+pas atteint (il l'est même plus nettement : 530 substitutions silencieuses contre **6** gestes
+réellement débloqués), mais le mot juste est « gagneraient une recette », jamais « deviendraient
+jouables ». Les deux chiffres sont au §9.3.
+
+## 9.2 · CE QUI EST ÉCRIT : UNE SEULE DÉFINITION DU MOT « FAMILLE »
+
+`scripts/v10/lauf4/ecran/rezepte.mjs` — la forme vivait **écrite à la main dans
+`pruefeRezept` seulement**, et `rezeptFuerGeste` coupait sur « familie nommée » **sans la
+consulter**. Deux fonctions du même fichier lisaient la même chaîne avec deux définitions du
+mot. Ce n'est pas une tolérance ajoutée, c'est une **incohérence retirée** :
+
+| | avant | après |
+|---|---|---|
+| la forme d'un nom de famille | une regex littérale dans `pruefeRezept` | **`FAMILIEN_FORM` + `istFamilienName()`**, exportées, lues par les **trois** fonctions |
+| `rezeptFuerGeste`, nom inconnu | `if (familie) return null;` | `if (familie && istFamilienName(familie)) return null;` |
+| `rezeptFehlt`, nom en forme de chemin | « la famille « be/x.mjs » n'est pas au catalogue » + « écrire `rezepte/be/x.mjs.json` » (un fichier **illisible par construction**) | « n'a pas la forme d'une famille : lu comme la **CITATION** de la recette de la maison — la recherche est passée par la porte », et la voie de la porte est expliquée |
+
+**LE TÉMOIN CONTRAIRE EST LA MOITIÉ DU TRAVAIL**, et il est dans le banc (`ecran-rezepte.test.js`
+⑩, cinq volets) : un nom qui a la **forme** d'une famille et qui n'existe pas **coupe
+toujours** (`rz-ma-fahrgemeinschaft`, `famille-qui-nexiste-pas` → `null`), une famille connue
+sert toujours **par son nom**, un chemin cité sur un geste **sans porte** ou sur une porte à
+**deux** gabarits ne donne rien, et le refus nommé ne réclame plus un fichier impossible.
+Sans ce volet, la correction désarmerait la garde que la coordination vient de refuser de
+retirer.
+
+## 9.3 · L'EFFET, MESURÉ DES DEUX CÔTÉS (même tête, catalogue à 158, 7 283 gestes)
+
+| | avant | après |
+|---|---|---|
+| gestes à qui `schritteFuer` donne des pas | 2 291 | **2 463** (+172, **0 perdu**, 0 ligne changée) |
+| dont pas **UTILISABLES** (aucune valeur manquante) | 2 147 | **2 184** (+37) |
+| dont **non déjà écartés par leur auteur** | — | **6** |
+| gestes servis par `rezeptFuerGeste` | 1 232 | 1 496 (+264 : 251 `be/<lot>.mjs`, 13 autre `*.mjs`) |
+| **le juge : jouables** | **4 290** | **4 290 — inchangé** |
+| **le juge : « aucune recette »** | **1 030** | **1 030 — inchangé** |
+
+**Les 135 qui arrivent avec des valeurs manquantes ne deviennent pas verts** : leur refus passe
+de « aucune recette » à « ce gabarit exige des valeurs que le geste ne porte pas », ce qui
+**nomme ce qui manque** au lieu de réclamer un fichier. C'est un gain de précision du refus, et
+il faut le dire ainsi.
+
+**Les 6 vraiment débloqués**, un par un : `vorschuss-antrag` M01 et M14 (26.11), M04 et M07
+(27.11), M12 (30.11) citant `be/mitarbeiter-3.mjs` → `tor-sonstigeAntraegeRepository-antragStellen` ;
+`master-personalakte-trennen` (28.11) citant `be/master-4.mjs` → `rz-verwaltung-personalakte-trennen`.
+
+## 9.4 · LE BANC, ET LE ROUGE QUI N'EST PAS LE MIEN
+
+`ecran-rezepte` · `ecran-schritte` · `ecran-befehle` · `ecran-spieler` · `banc-jourjeu` ·
+`k16-partage-jouables` : **90 verts, 0 rouge** (EXIT=0 sur les six). `joubar.test.js ④` est
+**rouge, et il l'était avant moi** : contre-mesure faite en remisant mes deux fichiers, **même
+rouge, mêmes deux clefs (`tage`, `synthese`)** — c'est la péremption de
+`JOUBAR-TABELLE.json`, que la page de CET note depuis le 14.10, et l'artefact n'est pas à moi.
+
+## 9.5 · LA DETTE QUE CETTE SORTIE NE PAIE PAS, ÉCRITE DANS LE CODE
+
+Le champ `rezept.familie` porte toujours **deux métiers** : « quelle famille de gabarits »
+(ma garde) et « où vit la recette de la maison » (`outils/K5/gen.mjs:543`, qui y écrit le
+chemin). La forme du chemin fait office de discriminant **parce que les deux métiers ont par
+chance des formes disjointes** : `pruefeRezept` refuse le `/` et le `.`. **Le jour où une
+recette de la maison s'appellera sans `/` ni `.mjs`, le discriminant se retrompera.** C'est
+écrit dans le commentaire de `FAMILIEN_FORM`, à l'endroit où quelqu'un le lira avant de toucher
+la forme, et la séparation durable (`rezept.hausrezept` / `rezept.quelle`) est une décision de
+schéma qui ne m'appartient pas.

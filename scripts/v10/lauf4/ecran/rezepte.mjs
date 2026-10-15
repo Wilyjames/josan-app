@@ -44,12 +44,41 @@ import { fileURLToPath } from "node:url";
 
 export const REZEPTE_DIR = join(dirname(fileURLToPath(import.meta.url)), "rezepte");
 
+/**
+ * LA FORME D'UN NOM DE FAMILLE — une seule définition, dans tout le module.
+ *
+ * 15.10.2026 au soir, décision de la coordination après ma mesure des 75.
+ * Cette forme vivait écrite à la main dans `pruefeRezept` seulement, et
+ * `rezeptFuerGeste` coupait sur « familie nommée » SANS la consulter : deux
+ * fonctions du même fichier lisaient la même chaîne avec deux définitions du
+ * mot « famille », et l'instrument refusait comme « famille inconnue » ce que
+ * son propre validateur déclare ne pas pouvoir être une famille du tout
+ * (`be/mitarbeiter-3.mjs` → « familie invalide »). Un instrument qui définit un
+ * mot autrement à deux endroits de lui-même ne mesure ni l'un ni l'autre, donc
+ * la forme est ici, exportée, et les trois fonctions la lisent.
+ *
+ * Le `/` et le `.` sont refusés : c'est ce qui rend la forme d'une famille et
+ * celle d'un CHEMIN disjointes, et c'est ce qui permet au discriminant de
+ * `rezeptFuerGeste` d'exister. DETTE NOMMÉE (coordination, 15.10) : les deux
+ * métiers du champ `rezept.familie` — « quelle famille de gabarits » (ici) et
+ * « où vit la recette de la maison » (`outils/K5/gen.mjs:543`, qui y écrit le
+ * chemin de la recette) — ne se séparent pour de bon que par un champ à part,
+ * et c'est une décision de schéma. Le jour où une recette de la maison
+ * s'appellera sans `/` ni `.mjs`, ce discriminant se retrompera.
+ */
+export const FAMILIEN_FORM = /^[a-z0-9][a-z0-9_-]{0,60}$/i;
+
+/** Vrai si cette chaîne PEUT être une famille du catalogue (forme seule). */
+export function istFamilienName(x) {
+  return FAMILIEN_FORM.test(String(x || ""));
+}
+
 /** Les fautes d'un gabarit (vide = utilisable). */
 export function pruefeRezept(r, datei = "") {
   const f = [];
   const nenne = (m) => f.push(`${datei}${datei ? " : " : ""}${m}`);
   if (!r || typeof r !== "object") { nenne("le gabarit n'est pas un objet"); return f; }
-  if (!/^[a-z0-9][a-z0-9_-]{0,60}$/i.test(String(r.familie || ""))) nenne(`familie invalide : ${r.familie}`);
+  if (!istFamilienName(r.familie)) nenne(`familie invalide : ${r.familie}`);
   if (!Array.isArray(r.schritte) || !r.schritte.length) nenne("schritte est une liste non vide");
   for (const k of ["braucht", "toren"]) if (r[k] !== undefined && !Array.isArray(r[k])) nenne(`${k} est une liste`);
   if (!r.anmerkung) nenne("anmerkung absente : un gabarit dit d'où viennent ses ancres (la recette de la maison, fichier:ligne)");
@@ -135,7 +164,22 @@ export function rezeptFuerGeste(geste, katalog) {
     const r = katalog.get(familie);
     return { rezept: r, quelle: `katalog:${r.familie}`, fehlt: fehlendeWerte(r, geste) };
   }
-  if (familie) return null;                                   // la famille est nommée et inconnue : rien ne se devine
+  // LA GARDE, ET SON PÉRIMÈTRE. Un nom de famille inconnu COUPE : le geste a
+  // nommé sa recette, et lui en substituer une autre rendrait un verdict
+  // fabriqué, vert la plupart du temps. Mesuré sur les 28 jours : retirer cette
+  // garde ferait jouer 530 gestes par un gabarit qu'ils n'ont pas demandé, pour
+  // n'en débloquer que 75 — la coordination l'a refusé, et elle avait raison.
+  //
+  // MAIS UN NOM QUI N'A PAS LA FORME D'UNE FAMILLE N'EST PAS UNE FAMILLE
+  // INCONNUE : c'est une CITATION, celle de la recette de la maison où vit
+  // l'acte métier (`be/<lot>.mjs`, `rz-<recette>`), et `pruefeRezept` refuse
+  // cette forme comme famille, donc aucun gabarit ne pourra JAMAIS porter ce
+  // nom. Couper dessus, c'était attendre un fichier impossible. Mesure du
+  // 15.10 : 858 gestes sur 858 citant un `be/<lot>.mjs` portent un `anker` qui
+  // EST une clef GESTE/SAAT du lot nommé — ces citations sont exactes, elles
+  // font un autre métier. Elles laissent donc la voie de la porte ouverte ;
+  // un nom BIEN FORMÉ et absent du catalogue, lui, coupe toujours.
+  if (familie && istFamilienName(familie)) return null;
   const tor = geste && geste.tor;
   if (!tor) return null;
   const kandidaten = [...katalog.values()].filter((r) => (r.toren || []).includes(tor));
@@ -165,12 +209,21 @@ export function rezeptFehlt(geste, katalog = null) {
   const familie = r.familie || null;
   const n = katalog ? katalog.size : 0;
   const familien = katalog ? [...katalog.keys()] : [];
+  // LE REFUS DIT CE QUI A ÉTÉ ESSAYÉ, DONC IL SUIT LA GARDE (`rezeptFuerGeste`).
+  // Un nom qui n'a pas la forme d'une famille n'a jamais été cherché au
+  // catalogue — aucun gabarit ne peut porter ce nom — et la voie de la porte a
+  // été essayée pour lui : le refus doit le dire ainsi, au lieu de réclamer un
+  // fichier `rezepte/be/<lot>.mjs.json` qui ne pourrait pas être lu.
+  const alsFamilie = !!familie && istFamilienName(familie);
   if (!familie) essais.push("rezept.familie non nommée");
-  else if (!katalog || !katalog.has(familie)) {
+  else if (!alsFamilie) {
+    essais.push(`« ${familie} » n'a pas la forme d'une famille (ni « / » ni « . ») : lu comme la CITATION`
+      + " de la recette de la maison, pas comme un gabarit — la recherche est passée par la porte");
+  } else if (!katalog || !katalog.has(familie)) {
     essais.push(`la famille « ${familie} » n'est pas au catalogue (${n} famille(s) chargée(s)${n ? ` : ${familien.join(", ")}` : ""})`);
   }
   const tor = (geste && geste.tor) || null;
-  if (!familie) {
+  if (!alsFamilie) {
     if (!tor) essais.push("aucune porte : la recherche par la porte ne s'applique pas");
     else {
       const k = katalog ? [...katalog.values()].filter((x) => (x.toren || []).includes(tor)) : [];
@@ -180,9 +233,11 @@ export function rezeptFehlt(geste, katalog = null) {
     }
   }
   const anker = [...new Set([...(r.anker || []), ...((geste && geste.anker) || [])].filter((a) => typeof a === "string" && a.trim()))];
-  const schreiben = familie
+  const schreiben = alsFamilie
     ? `écrire le gabarit scripts/v10/lauf4/ecran/rezepte/${familie}.json (ses ancres se LISENT dans la recette de la maison de cette famille)`
-    : "poser rezept.familie sur le geste, ou ses pas dans rezept.schritte";
+    : familie
+      ? `écrire un gabarit pour la porte ${tor || "(aucune)"} — ses ancres se LISENT dans ${familie}, que le geste cite — ou poser ses pas dans rezept.schritte`
+      : "poser rezept.familie sur le geste, ou ses pas dans rezept.schritte";
   return {
     ursache: "rezept", klasse: "I", anker,
     grund: `aucune recette d'écran : ${essais.join(" ; ")}. L'exécuteur générique ne devine pas un geste`
