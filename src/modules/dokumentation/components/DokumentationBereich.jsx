@@ -238,7 +238,15 @@ export default function DokumentationBereich({ drole = "", akteur = "",
 
   const sommaire = vorschau ? dokumentAbschnitte(vorschau.dok).filter((a) => a.ebene === 1) : [];
 
+  /* 14.10.2026, ANC3 — la racine de l'écran porte le nom de la vue (décision ④,
+     forme K16), comme `BilanzSchirm.jsx:39`. `dokumentation` (37 cit.,
+     KONTROLLE) et `hoch474-dokumentation` (1 cit., V3) demandent la MÊME
+     valeur : une seule pose. Elle ne va PAS dans `Sec`, qui sert aussi la
+     seconde section de ce fichier — une ancre nomme UN élément (banc n°467 ④) —
+     mais sur une enveloppe `.jt-tor`, la classe `display:contents` de la maison
+     (`styles.js:20207`, comme `App.jsx:6174`) : aucune boîte, aucun pixel. */
   return (
+    <div className="jt-tor" data-anker="dokumentation">
     <Sec ic="📘" t="DOKUMENTATION DER ABTEILUNG"
       sub="Alles, was in diesem Zeitraum getan wurde: das Buch der Abteilung — geplant und geschehen, Abweichungen mit Grund, offene Posten, Belege."
       chip={<span className="kf-chip grau">{DROLE_LABEL[drole] || drole}</span>}>
@@ -419,6 +427,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
           </table></div>}
       </details>
     </Sec>
+    </div>
   );
 }
 

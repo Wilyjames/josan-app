@@ -143,7 +143,23 @@ describe("② l'ACTE est un libellé, jamais un code brut", () => {
 
   it("aucun code d'état ni JSON ne s'affiche en clair dans la ligne", () => {
     expect(LIGNE).not.toMatch(/JSON\.stringify/);
-    expect(LIGNE).not.toMatch(/\{e\.aktion\}/);
+    // 15.10.2026 (LAUF 4, ANC1) — L'INVARIANT NE CHANGE PAS D'UN MOT : l'acte
+    //  s'AFFICHE en libellé (`aktionLabel(e.aktion)`, VerlaufView.jsx:547) et
+    //  jamais en code brut. Ce qui change est la LECTURE, parce qu'elle était
+    //  plus large que son propre titre (« ne s'AFFICHE en clair ») : le regex nu
+    //  attrapait aussi un ATTRIBUT, que personne n'affiche.
+    //  POURQUOI UN ATTRIBUT EXISTE MAINTENANT : la rangée porte
+    //  `data-anker="verlauf-zeile" data-wert={e.aktion}` (l.531) parce que les
+    //  527 lecteurs `gesten[].lesen[]` du Drehbuch du LAUF 4 comparent leur
+    //  `wert` au CODE d'action (« anschlag_geaendert », …), et que `wertPasst`
+    //  ne lit que [text, data-wert, anzeige] (scripts/v10/lauf4/ecran/seite.mjs,
+    //  `wertPasst` et l.264). Le libellé traduit ne peut pas servir : sans
+    //  `data-wert`, ces 527 lectures sont aveugles.
+    //  LE LOOKBEHIND NE DÉSARME RIEN : `{e.aktion}` reste interdit partout, SAUF
+    //  en valeur d'attribut (un `=` juste avant). TÉMOIN QUE LA DIGUE MORD
+    //  ENCORE, mesuré le 15.10 : rendre `{e.aktion}` comme TEXTE dans la rangée
+    //  fait rougir cette assertion exacte, et le texte a été retiré ensuite.
+    expect(LIGNE).not.toMatch(/(?<!=)\{e\.aktion\}/);
   });
 });
 

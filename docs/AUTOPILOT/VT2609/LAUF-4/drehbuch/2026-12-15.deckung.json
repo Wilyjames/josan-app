@@ -675,7 +675,7 @@
     {
      "profil": "master",
      "schirm": "abweichungen",
-     "anker": "abweichungen"
+     "anker": "abweichungen.tor"
     }
    ],
    "deckt": [
@@ -1232,7 +1232,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "abweichungen",
-     "anker": "abweichungen"
+     "anker": "abweichungen.tor"
     }
    ],
    "deckt": [

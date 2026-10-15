@@ -26,13 +26,7 @@
     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "LIVE RIGHT REMOVED"
    ],
@@ -61,7 +55,12 @@
     "spielbar": false,
     "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
    },
-   "text": "LIVE RIGHT REMOVED (V1) de fahrgemeinschaftenRepository.mitarbeiterEntfernt : V1 : la porte ne juge pas le droit ; on retire à verwaltung le droit « Personalakte & Verwaltung » dans la Rechte-Matrix, puis Petra Sommer tente l'Austritt : le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt, la cascade ne change pas"
+   "text": "LIVE RIGHT REMOVED (V1) de fahrgemeinschaftenRepository.mitarbeiterEntfernt : V1 : la porte ne juge pas le droit ; on retire à verwaltung le droit « Personalakte & Verwaltung » dans la Rechte-Matrix, puis Petra Sommer tente l'Austritt : le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt, la cascade ne change pas",
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-15|verwaltung|ohne-v1|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
@@ -86,13 +85,7 @@
     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "LIVE RIGHT REMOVED"
    ],
@@ -121,7 +114,12 @@
     "spielbar": false,
     "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
    },
-   "text": "LIVE RIGHT REMOVED (V1) de fahrgemeinschaftRepository.mitarbeiterEntfernt : V1 : la porte ne juge pas le droit ; on retire à verwaltung le droit « Personalakte & Verwaltung » dans la Rechte-Matrix, puis Petra Sommer tente l'Austritt : le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt, la cascade ne change pas"
+   "text": "LIVE RIGHT REMOVED (V1) de fahrgemeinschaftRepository.mitarbeiterEntfernt : V1 : la porte ne juge pas le droit ; on retire à verwaltung le droit « Personalakte & Verwaltung » dans la Rechte-Matrix, puis Petra Sommer tente l'Austritt : le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt, la cascade ne change pas",
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-12-15|verwaltung|ohne-m3|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
@@ -144,13 +142,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -200,13 +192,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -269,18 +255,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "gf",
-     "schirm": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -340,13 +315,7 @@
     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -414,18 +383,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "gf",
-     "schirm": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -485,13 +443,7 @@
     "motif": "Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],

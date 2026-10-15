@@ -343,7 +343,7 @@
     {
      "profil": "verwaltung",
      "schirm": "abweichungen",
-     "anker": "abweichungen"
+     "anker": "abweichungen.tor"
     }
    ],
    "deckt": [
@@ -962,7 +962,7 @@
     {
      "profil": "qm",
      "schirm": "qmcockpit",
-     "anker": "qmcockpit"
+     "anker": "qmcockpit.tor"
     }
    ],
    "deckt": [

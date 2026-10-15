@@ -1281,3 +1281,137 @@ le croyais, pas un nom neuf.
 ## Bancs du push 12
 
 Aucun : **0 fichier de `src/` touché.** Deux mesures et une recommandation.
+
+---
+
+# §7 · `src/legacy/App.jsx` — 17 ancres, 6 endroits, sous jeton (push 14)
+
+Jeton pris puis **rendu**. `17/17` au `git diff --numstat origin/v2-socle`, **décalage nul sur
+chacun des 17 hunks**, `21986` lignes avant comme après. Toute pose est un attribut ajouté
+dans une balise existante, sur la même ligne. Les lignes se retrouvent **par correspondance de
+texte**, jamais par un numéro : elles se re-résolvent après n'importe quel train.
+
+## Les 17, chacune avec la citation qui la consomme
+
+| ancre | `file:line` au relevé | la citation qui la consomme |
+|---|---|---|
+| `cockpit` | `App.jsx:6361` | `2026-11-30|k10-teamleiter-cockpit#deckung` · `lesen[0] = {profil:teamleiter, schirm:cockpit, anker:cockpit}` |
+| `einsatzleiter-cockpit-accueil` | `App.jsx:6382` | `2026-12-11|einsatzleiter|cockpit-heute|2026-12-11#woche3` |
+| `mitarbeiter-fahrgemeinschaft` | `App.jsx:20131` | `2026-12-10|fahrgemeinschaft|fg-aufloesen|B03#woche3` |
+| `mitarbeiter-stunden` | `App.jsx:21144` | `2026-12-10|mitarbeiter|urlaub-lesen|M02#woche3` |
+| `antr` | `App.jsx:13396` | `2026-12-14|lohn|lohnmonat-dezember|absenzen#woche3` |
+| `teamleiter-antrag-urlaub` | `App.jsx:13429` | `2026-12-10|mitarbeiter|urlaub-antrag|M02#woche3` |
+| `einsatzleiter-antr-krank-decider` | `App.jsx:13451` | `2026-12-15|mitarbeiter|krankmeldung|1415-M02#stoerung` |
+| `einsatzleiter-antr-urlaub-voir` | `App.jsx:13494` | `2026-12-10|mitarbeiter|urlaub-antrag|M02#woche3` |
+| `plan` | `App.jsx:12085` | `2026-11-30|k10-verwaltung-refus-plan#deckung` · `lesen[0].anker` **et** `rezept.anker` |
+| `einsatzleiter-plan-material-auto` | `App.jsx:10470` | `2026-11-26|einsatzleiter|plan-lesen|abschnitte#v3` |
+| `mitarbeiter-ist-zeit` | `App.jsx:20990` | `2026-11-26|mitarbeiter|ist-zeit-lesen|M04#v3` |
+| `mitarbeiter-psa` | `App.jsx:21013` | `2026-11-26|mitarbeiter|psa-vollstaendig|M02#v3` |
+| `mitarbeiter-notfall` | `App.jsx:21060` | `2026-12-01|mitarbeiter|gps-fehlt|M10#v3` |
+| `mitarbeiter-gespraech` | `App.jsx:21406` | `2026-11-26|mitarbeiter|antrag-gespraech|M02#v3` |
+| `mitarbeiter-sonstige` | `App.jsx:21412` | `2026-11-26|mitarbeiter|antrag-fortbildung|M02#v3` |
+| `mitarbeiter-tausch` | `App.jsx:21413` | `2026-11-30|mitarbeiter|tausch-antworten|M07-M14#v3` |
+| `fuhrpark-qr-selfservice-ma` | `App.jsx:20315` | `2026-11-28|fuhrpark|funktion|fuhrpark-qr-drucken#v3` |
+
+**632 citations dans les trois tables**, plus 3 + 3 dans `deckung` pour `cockpit` et `plan`,
+que seul le drehbuch porte : **638**.
+
+## Comment chaque élément a été choisi — le `quoi`, puis le code, jamais le numéro
+
+- **`cockpit`** sur `return(<div>` (6361, exactement le `von=6361` de l'extraction) : le `quoi`
+  de `hoch474-cockpit` prescrit mot pour mot « l'ÉLÉMENT RACINE de l'écran, avec le nom de la
+  vue lui-même ». **Ce que cette pose NE fait PAS** : elle ne prouve aucune largeur d'écran.
+  `hoch474-cockpit` reste `ancre-a-poser` tant que K7 n'a pas signé la résolution — poser
+  l'inverse serait faire croire qu'une ancre prouve un 474 px.
+- **`einsatzleiter-cockpit-accueil`** sur `div.cock-cols` (6382) et non sur la racine : le
+  `quoi` nomme « le bloc Heute im Einsatz **et** le bloc Warnungen », et `cock-cols` est
+  exactement le conteneur des deux `<Sec>`.
+- **`mitarbeiter-fahrgemeinschaft`** par le **prop `anker` du `<Sec>`** (20131). `Sec`
+  (`App.jsx:882`) reporte `anker` en `data-anker` : forme relevée, celle que j'ai prouvée sur
+  `k2-kunde`. La section couvre les trois états que le `quoi` nomme — Fahrer, Mitfahrer,
+  **et « aucune Fahrt »**, que le `div.uk-fakten` seul n'aurait pas couvert.
+- **Antraege, quatre éléments et non un** : trois `quoi` disent « la carte d'un Urlaub /
+  Krankmeldung » et auraient pu n'être qu'un seul élément. Le code les sépare :
+  `antrag-row` (la carte, 13429), le `ln-panel` des « ⚠ Auswirkungen » qui EST « son compte de
+  Schichten touchées » (13451, et il ne se rend que si `imp.anzahl`), et le `⏳ Entscheidung:
+  Geschäftsführung / Teamleiter` qui EST « en lecture, sans bouton de décision » (13494).
+- **`plan`** sur la racine de `PlanEdit` (12085) : ici le `quoi` de `plan` **lui-même** dit la
+  racine, et les trois `hoch474-*` de cet endroit disent « LA MÊME POSE ». Une pose, 90
+  citations.
+
+## Ce que je n'ai PAS posé, et la mesure derrière chaque refus
+
+1. **`einsatzleiter-plan-kasten-poser` (7 cit) et `teamleiter-plan-kasten` (1 cit)** — le
+   seul élément qui EST le geste (`{!nurLesen&&<button className="btn-dark" onClick={addB}>`,
+   11029) est **gelé** par `src/__tests__/agenten-phase2-wochenplan-s53-die-baustelle-die-nicht-erschien.test.js:87`,
+   qui en épingle le texte source exact avec son `>`. **Aucun attribut n'y est posable, à
+   aucune position.** Le voisin `plan-toolbar` est toute la barre d'outils : l'y poser serait
+   un faux couvert, et le sélecteur ne désignerait pas le geste. Il faut élargir l'assertion
+   de S53 ; ce n'est pas mon fichier et je ne le toucherai pas.
+2. **Les sept `ma-*`** (`ma-antr`, `-chat`, `-heute`, `-material`, `-plan`, `-profil`,
+   `-stunden`) — **zéro citation dans les six lots**. Leur seul appui est la colonne `quoi`
+   des `hoch474-ma-*`, qui leur a inventé un nom de vue que le drehbuch ne cite jamais.
+3. **`statistiker-socle-lecture` (2 cit)** — son `quoi` l'avoue : « rien ne nomme l'état
+   « lecture seule » ». L'élément qu'il nomme (`k2-werkzeug`, 9932) est gardé par `!nurLesen`
+   et **disparaît** en lecture seule. Poser l'ancre demanderait d'**ajouter un élément**,
+   donc une ligne dans `App.jsx` : interdit, et ce n'est pas le métier d'un poseur d'ancres.
+4. **`einsatzleiter-antr-au-fehlt`, `mitarbeiter-hors-ligne`, `mitarbeiter-neue-version`** —
+   même classe : le `quoi` écrit lui-même « rien ne nomme cet état ».
+5. **`bilanz`** — déjà posé à `BilanzSchirm.jsx:39`. Le poser sur le `Bilanz` d'`App.jsx`
+   (12239) ferait deux porteurs du même nom. L'endroit 26 n'a rien à poser.
+6. **`nk.filter.geschlossen` et `unterkunft-parameter-editor.feld.kandidatAbKm`** — visés par
+   un gabarit du catalogue, **absents de `src/`**, et cités par aucune table. Consommateur
+   invisible aux trois tables, paquet de personne. Signalés, pas posés.
+
+## La classe neuve : un banc qui gèle une balise interdit l'ancre
+
+J'ai cassé deux bancs et je les ai trouvés en lançant la suite **entière** — 2287 fichiers,
+32106 essais, ma leçon n467. 11 rouges, **tous à moi** (les mêmes 7 fichiers rejoués sur un
+worktree de `c925412a2` : 112 essais verts). Deux étaient de vrais défauts :
+
+- `S53 ③` fait `expect(APP).toContain("{!nurLesen&&<button className=\"btn-dark\" onClick={addB}>")`.
+- `S37 ⑤` fait un `match()` dont la regex épingle **toute** la séquence d'attributs du bouton
+  `antrag-sonstige`, de `<button` au `>`.
+
+n467 m'avait appris « les attributs à la fin de la balise ». Faux comme règle générale : ici
+la fin de la balise est précisément ce qui est gelé. **La règle est : lire le banc avant de
+choisir la position.** Pour `mitarbeiter-sonstige`, la regex de S37 tolère 120 caractères de
+contenu : l'ancre est allée sur l'**étiquette intérieure** du bouton, que le clic traverse.
+S37 et S53 **verts**. Pour `addB`, aucune position ne marche : non posé.
+
+## La collision que seule la lecture en avant a trouvée
+
+J'avais posé `teamleiter-plan-kasten` sur `addB` à l'endroit 4. En lisant le `quoi` de
+l'endroit **9** avant de clore l'endroit 4, j'ai vu qu'`einsatzleiter-plan-kasten-poser`
+nomme le même élément — et que le `quoi` de `teamleiter-plan-kasten` le dit lui-même :
+« **même surface** que pour l'Einsatzleiter ». Deux noms, un élément : l'ancre va au plus
+cité. **Lire le `quoi` de l'endroit suivant avant de clore le précédent** est désormais ma
+règle sur ce fichier.
+
+## Le rouge des tables, mesuré des deux côtés et non promis
+
+9 des 11 rouges sont la classe connue : « décision « ancre à poser » que **L'APP POSE
+DÉSORMAIS** (`src/legacy/App.jsx:13429`) : la passer à « resolu » ». `--resigner` dans un
+worktree jetable, **par lot** — la table est par lot, et le séparateur de `--lots` est la
+**virgule** (ma note disait `kontrolle|v3` : c'était faux, et `kontrolle|v3` est lu comme UN
+seul lot, qui plante sur `ANKER-LECTEUR-KONTROLLE|V3.json`).
+
+| | re-signées | `--pruefen` après | dérives socle | dérives moi |
+|---|---|---|---|---|
+| K7 (`woche3+stoerung`) | 7 | exit 0, 0 faute | 1 | 1 |
+| `kontrolle` | 4 | exit 0, 0 faute | 3 | 3 |
+| `v3` | 14 | exit 0, 0 faute | 0 | 0 |
+| | **25** | | | |
+
+**Mes poses n'ajoutent ni faute ni dérive.** Worktree détruit ; les trois
+`ANKER-LECTEUR-*.json` sont **intacts sur `l4c-anc2`** — ils naissent chez la coordinatrice.
+
+## Contrôles
+
+`eslint src/legacy/App.jsx` **exit 0**. **Zéro ancre littérale en double dans tout
+`App.jsx`.** n467 ④ ne lit pas `App.jsx` (son relevé est scopé aux écrans Lohn) ; je l'ai donc
+rejoué chez moi sur le fichier entier. Les quatre artefacts que la suite réécrit en passant
+(`WELT-DUMP.json`, `WORTLAUT-ABDECKUNG.md`, `k3-datencenter-messung.json`,
+`flex-zeilen.json`) sont **rendus au socle**.
+
+**Reste du monolithe : 62 poses sur 24 endroits** (79 − 17), dans l'ordre du plan.

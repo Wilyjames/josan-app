@@ -290,16 +290,45 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
     if (busy) return;
     setBusy(true);
     try {
-      const rueckmeldung = neueRueckmeldung({
-        tag: week.tag, name, umfang, schichtKey: schichtKey || null, antwort,
-        // §3.4 : sur une Schicht passée le motif vaut pour un accord comme
-        // pour un refus — il dit pourquoi c'est inscrit après coup.
-        grund: grund.trim() || null, quelle, erfasstVon: wer });
+      const rueckmeldung = {
+        ...neueRueckmeldung({
+          tag: week.tag, name, umfang, schichtKey: schichtKey || null, antwort,
+          // §3.4 : sur une Schicht passée le motif vaut pour un accord comme
+          // pour un refus — il dit pourquoi c'est inscrit après coup.
+          grund: grund.trim() || null, quelle, erfasstVon: wer }),
+        // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchée par Wilfrid) — LA
+        // CLEF DE CETTE TRANSCRIPTION. `neueRueckmeldung` frappe un id NEUF à
+        // chaque appel : deux transcriptions de la même parole posaient deux
+        // retours dans la file de l'Einsatzleitung, chacun se laissant
+        // valider — la maison croyait avoir reçu deux réponses d'un homme qui
+        // n'avait parlé qu'une fois. La clef, elle, nomme l'ENVOI.
+        //  Elle est frappée PAR GESTE et n'est pas gardée dans un ref : ce
+        // tableau appelle `erfasse` pour des noms et des Schichten
+        // différentes, et réutiliser la clef du clic précédent ferait avaler
+        // une transcription qui concerne QUELQU'UN D'AUTRE. Ce qu'elle couvre,
+        // c'est le même envoi REJOUÉ — la file hors-ligne renvoie la charge
+        // telle quelle, clef comprise.
+        clientRequestId: "r-" + Math.random().toString(36).slice(2, 12)
+          + "-" + Date.now().toString(36),
+      };
       // S38 : la surcharge voyage avec le rôle — la porte juge la MÊME chose
       // que l'écran, sinon l'un ouvre ce que l'autre refuse.
-      await rueckmeldungErfassen({ week, drole, schreibRechte, rueckmeldung });
+      // ------------------------------------------------------------
+      //  15.10.2026 — ET LA VALIDATION REPREND L'ID QUE LA PORTE A RANGÉ,
+      //  PAS CELUI DE L'OBJET LOCAL. C'était la question laissée ouverte par
+      //  D-IDEM, et la porte y répond d'elle-même : `rueckRepository.erfassen`
+      //  rend TOUJOURS le retour tel qu'il est AU MAGASIN — le neuf quand il
+      //  écrit, et le PREMIER quand la clef a déjà été vue
+      //  (`bestaetigung/repository.js:517`). Sur un envoi rejoué, `rueckmeldung.id`
+      //  désigne donc un retour qui n'a jamais été rangé, et la validation qui
+      //  suit viserait un id introuvable : la chaîne erfasse → validiere se
+      //  casserait dans un flux qui écrit de la PRÉSENCE. On lit le retour
+      //  rendu, et le repli garde l'ancien chemin si une porte ne rend rien.
+      // ------------------------------------------------------------
+      const { ergebnis: erfasst } = await rueckmeldungErfassen({ week, drole, schreibRechte, rueckmeldung });
       const { ergebnis: res, auswirkungen } = await rueckmeldungValidieren({
-        week, drole, schreibRechte, id: rueckmeldung.id, entschiedenVon: wer, maId: maIdOf(name) });
+        week, drole, schreibRechte, id: (erfasst && erfasst.id) || rueckmeldung.id,
+        entschiedenVon: wer, maId: maIdOf(name) });
       // 12.10.2026 — sur UNE Schicht, le panneau reste ouvert : la ligne passe
       // au vert sous les yeux de celui qui vient de cliquer, et les suivantes
       // attendent avec le même motif. Il se ferme sur « Ganze Woche ».

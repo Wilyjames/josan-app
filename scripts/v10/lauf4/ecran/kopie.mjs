@@ -41,7 +41,9 @@
 //  ressource). Un fichier absent sous /assets/ rend 404 et non index.html :
 //  un morceau manquant doit se voir, pas se lire comme du HTML.
 // ============================================================
-import { createServer } from "node:http";
+import { createServer, request as httpAnfrage } from "node:http";
+import { request as httpsAnfrage } from "node:https";
+import { lookup as dnsSuchen } from "node:dns";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, cpSync, renameSync, rmSync } from "node:fs";
@@ -359,12 +361,126 @@ export async function paketHolen({ von, ziel, erwartet, holen, max = 6000, log =
   return { eintritt, dateien: n, fehlend };
 }
 
-/** Le `holen` réel : fetch de Node (avec NODE_USE_ENV_PROXY=1 derrière le proxy du cloud). */
+/**
+ * UN SOUS-DOMAINE DE `.localhost` NE SE RÉSOUT PAS CHEZ NODE, ET C'EST CE QUI A
+ * ARRÊTÉ LA PHASE F LE 15.10.2026.
+ *
+ * Le pré-contrôle de `spielen.mjs` demande le morceau d'entrée AVANT d'ouvrir un
+ * navigateur, et il le demandait PAR NOM :
+ *   « le morceau d'entrée ne se charge pas
+ *     (http://lauf4.staging.localhost:4609/assets/index-B5qs7fIN.js) : fetch failed »
+ * alors que `curl` sur la MÊME adresse au MÊME instant rendait 200. Mon README
+ * disait pourtant la cause sans savoir qu'elle mordrait ici : « Chrome envoie
+ * `*.localhost` sur la machine elle-même ». CHROME, oui — le résolveur que node
+ * utilise, NON : il connaît `localhost` et refuse ses sous-domaines. Mesuré dans
+ * ce conteneur Linux, donc ce n'est même pas une affaire de Windows :
+ *   dns.lookup("lauf4.staging.localhost") → ENOTFOUND
+ *   fetch("http://lauf4.staging.localhost:4697/") → fetch failed (cause ENOTFOUND)
+ *
+ * ET LE REMÈDE NE DOIT PAS AFFAIBLIR LA GARDE. Demander `127.0.0.1:4609` tout
+ * court rend **421 Misdirected Request**, et c'est VOULU : le serveur refuse un
+ * hôte qui ne mène pas au staging (`umgebungVonHost`), parce que
+ * `http://localhost:4609` brancherait l'app sur la PRODUCTION. On parle donc au
+ * serveur PAR L'ADRESSE en lui posant l'en-tête `Host` du nom d'origine : il voit
+ * le bon hôte, la garde reste entière, et c'est bien la copie figée qu'on relit.
+ *
+ * DEUX CHOSES MESURÉES QUI DÉCIDENT DE LA FORME :
+ *  · `fetch` de node JETTE l'en-tête `Host` en silence (c'est un en-tête
+ *    interdit) : vérifié, le serveur reçoit `127.0.0.1:4699`. Le repli passe donc
+ *    par `node:http`, où `headers.host` est honoré ;
+ *  · le repli ne se déclenche QUE sur un échec de résolution d'un nom en
+ *    `.localhost`, et il le DIT (`ueberIp`). Un repli muet cacherait un serveur
+ *    éteint derrière un succès.
+ */
+const DNS_FEHLER = new Set(["ENOTFOUND", "EAI_AGAIN", "EAI_NODATA", "EAI_NONAME", "EAI_FAIL", "EAI_NXDOMAIN"]);
+
+/** Le nom est-il un sous-domaine de `.localhost`, que la norme réserve à la boucle locale ? */
+export function unterLocalhost(url) {
+  try { const u = new URL(url); return /\.localhost$/i.test(u.hostname); } catch { return false; }
+}
+
+/**
+ * LE CODE D'UN ÉCHEC DE RÉSOLUTION, CHERCHÉ PARTOUT OÙ NODE LE RANGE.
+ *
+ * 15.10.2026, durcissement — et la raison est que je ne peux PAS mesurer sur la
+ * machine où ça se joue. `fetch` de node (undici) n'enveloppe pas toujours la
+ * même chose : le code est tantôt sur l'erreur, tantôt sur son `cause`, tantôt
+ * dans les `errors` d'un AggregateError quand plusieurs adresses ont été
+ * essayées, et la chaîne peut avoir deux étages. Ma première écriture ne lisait
+ * que `e.code` et `e.cause.code` : sur un Windows qui rend un AggregateError, le
+ * repli ne se serait PAS déclenché et la phase F serait restée bloquée avec le
+ * même message, alors que le remède était là. On cherche donc en profondeur.
+ */
+export function dnsFehlerCode(e, tiefe = 0) {
+  if (!e || tiefe > 4) return null;
+  if (typeof e.code === "string" && DNS_FEHLER.has(e.code)) return e.code;
+  for (const sous of Array.isArray(e.errors) ? e.errors : []) {
+    const c = dnsFehlerCode(sous, tiefe + 1);
+    if (c) return c;
+  }
+  return dnsFehlerCode(e.cause, tiefe + 1);
+}
+
+/** La même adresse, demandée à la boucle locale avec l'en-tête `Host` d'origine. */
+export function ueberBoucle(url, { ip = "127.0.0.1", anfrage = null } = {}) {
+  const u = new URL(url);
+  const senden = anfrage || (u.protocol === "https:" ? httpsAnfrage : httpAnfrage);
+  const port = u.port || (u.protocol === "https:" ? 443 : 80);
+  return new Promise((loes, weise) => {
+    const req = senden({
+      host: ip, port, path: `${u.pathname}${u.search}`, method: "GET",
+      headers: { host: u.host }, rejectUnauthorized: false,
+    }, (r) => {
+      const stuecke = [];
+      r.on("data", (c) => stuecke.push(c));
+      r.on("end", () => loes({
+        status: r.statusCode, headers: Object.fromEntries(Object.entries(r.headers).map(([k, v]) => [k.toLowerCase(), Array.isArray(v) ? v.join(", ") : v])),
+        body: Buffer.concat(stuecke), ueberIp: ip,
+      }));
+      r.on("error", weise);
+    });
+    // UN ÉCHEC DU REPLI DOIT DIRE QU'IL EST UN REPLI, sans quoi la machine de la
+    // phase F lirait « ECONNREFUSED 127.0.0.1 » sans savoir qu'on y est arrivé
+    // parce que le NOM ne se résolvait pas. Le diagnostic coûte une phrase.
+    req.on("error", (err) => {
+      err.message = `par la boucle locale (${ip}, en-tête Host « ${u.host} », le nom ne se résolvant pas) : ${err.message}`;
+      weise(err);
+    });
+    req.end();
+  });
+}
+
+/** Le nom se résout-il ? Posé AVANT de demander, pour ne pas dépendre de la forme d'une erreur. */
+export function nameLoest(hostname) {
+  return new Promise((loes) => dnsSuchen(hostname, (e) => loes(!e)));
+}
+
+/**
+ * Le `holen` réel : fetch de Node (avec NODE_USE_ENV_PROXY=1 derrière le proxy du
+ * cloud), SAUF pour un `.localhost` dont le nom ne se résout pas — celui-là passe
+ * par la boucle locale en portant son nom dans `Host`.
+ *
+ * L'ORDRE EST VOULU : on DEMANDE AU RÉSOLVEUR d'abord, au lieu d'essayer et de
+ * lire le code d'une erreur. C'est le seul test qui ne dépende pas de la façon
+ * dont undici emballe son échec, et je ne peux pas mesurer sur la machine de la
+ * phase F : un repli qui ne se déclenche pas y laisserait le même « fetch failed »
+ * avec le remède déjà écrit à côté. La lecture du code reste en SECOND filet,
+ * pour un nom qui se résout mais dont la connexion échoue quand même.
+ */
 export async function holenMitFetch(url) {
-  const r = await fetch(url, { redirect: "follow" });
-  const headers = {};
-  r.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });
-  return { status: r.status, headers, body: Buffer.from(await r.arrayBuffer()) };
+  if (unterLocalhost(url)) {
+    const u = new URL(url);
+    if (!(await nameLoest(u.hostname))) return await ueberBoucle(url);
+  }
+  try {
+    const r = await fetch(url, { redirect: "follow" });
+    const headers = {};
+    r.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });
+    return { status: r.status, headers, body: Buffer.from(await r.arrayBuffer()) };
+  } catch (e) {
+    if (!dnsFehlerCode(e) || !unterLocalhost(url)) throw e;
+    return await ueberBoucle(url);
+  }
 }
 
 /**

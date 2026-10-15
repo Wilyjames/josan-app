@@ -82,7 +82,7 @@
 // ------------------------------------------------------------
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { parameterNamen } from "./aufrufer.mjs";
+import { parameterNamen, DEKLARATION_FORMEN } from "./aufrufer.mjs";
 import { torAufloesen } from "./tore.mjs";
 
 const RACINE = process.cwd();
@@ -179,12 +179,8 @@ function deklarationen(datei, methode) {
   if (!existsSync(pfad)) return [];
   const txt = readFileSync(pfad, "utf8");
   const m = methode.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const formen = [
-    new RegExp(`(?:export\\s+)?(?:async\\s+)?function\\s+${m}\\s*\\(`, "g"),
-    new RegExp(`^[ \\t]*(?:async\\s+)?${m}\\s*\\(`, "gm"),
-    new RegExp(`\\b${m}\\s*:\\s*(?:async\\s*)?(?:function\\s*)?\\(`, "g"),
-    new RegExp(`(?:export\\s+)?(?:const|let|var)\\s+${m}\\s*=\\s*(?:async\\s*)?\\(`, "g"),
-  ];
+  // Les quatre formes vivent dans `aufrufer.mjs` : une seule maison.
+  const formen = DEKLARATION_FORMEN(m);
   const stellen = new Set();
   for (const re of formen) { let t; while ((t = re.exec(txt))) stellen.add(t.index + t[0].length - 1); }
   const out = [];
