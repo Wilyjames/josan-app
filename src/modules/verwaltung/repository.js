@@ -185,7 +185,7 @@ import {
   // 11.09.2026 (pupitre) — le semis v3 dérive les exemplaires par fonction du
   // Prüfungsschein générique : il lit les fonctions d'un homme et leur clef.
   funktionenVon, funktionsSchluessel,
-  jahresUebergang } from "./logic.js";
+  jahresUebergang, urlaubOpId, urlaubOpSchonGetan, urlaubOpMerken } from "./logic.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { notificationsRepository } from "../notifications/repository.js";
 // 03.09.2026 — la cascade du retrait appelle la porte du voisin, elle ne
@@ -1897,7 +1897,7 @@ const kv = {
     //  comportement : la saisie fait foi — c'est le seul sens possible quand
     //  on ne sait pas ce que l'appelant avait sous les yeux.
     // ------------------------------------------------------------
-    const basis = konto.basis || null;
+    const basis = konto.basis || null; const opId = urlaubOpId(maId, zielJahr, basis, konto); if (urlaubOpSchonGetan(bisher, opId)) return bisher;
     const zahlOderNull = (v) => (v == null || v === "" ? null : +v);
     const feld = (name, frisch) => {
       const saisie = zahlOderNull(konto[name]);
@@ -1918,7 +1918,7 @@ const kv = {
         : feld("genommen", bisher.genommen),
       uebertrag: feld("uebertrag", bisher.uebertrag),
       jahr: zielJahr,
-      ...herkunftFelder(wer),
+      ...herkunftFelder(wer), ...urlaubOpMerken(bisher, opId),
     };
     await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...S.urlaubKonto, [maId]: k } });
     await spure({ aktion: "urlaubkonto_korrigiert", akteur: wer,

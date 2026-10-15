@@ -1419,3 +1419,87 @@ export function psaUnterMindest(psaArtikel) {
 export function psaBestellungenSumme(bestellungen, { nur } = {}) {
   return (bestellungen || []).filter((b) => !nur || b.status === nur).reduce((s, b) => s + (+b.betrag || 0), 0);
 }
+// ============================================================
+//  15.10.2026 · LOT D3 — LA CLEF D'UN ENVOI. Deux fonctions PURES, et une
+//  seule impure, à la seule place où React permet qu'elle le soit.
+//
+//  Mesuré : `react-hooks/purity` accusait `MaDokumente`
+//  (`components/VerwaltungBereich.jsx`) de frapper sa clef d'envoi PENDANT LE
+//  RENDU — `Math.random()` et `Date.now()` dans le corps du composant. Une
+//  référence qui change à chaque appel n'est pas une référence.
+//
+//  POURQUOI ICI ET PAS DANS L'ÉCRAN : l'appel impur descend dans
+//  l'initialiseur paresseux d'un `useState` (tiré UNE FOIS au montage), et la
+//  même expression écrite INLINE dans ce `useState` rendait déjà la règle
+//  verte — le vert ne vient donc pas de ce déplacement. Il a une autre
+//  raison, et une seule : sans lui, aucun banc ne peut JOUER la mécanique de
+//  la clef. Une expression recopiée dans un banc ne prouve rien sur l'écran.
+//  Banc : `src/__tests__/lauf4/d3-18-une-reference-qui-change-nest-pas-une-reference.test.js`.
+// ============================================================
+/** LA SEMENCE d'un écran monté. Tirée UNE FOIS, par l'initialiseur paresseux
+ *  d'un `useState` — jamais dans le corps d'un composant, où un rendu la
+ *  rejouerait. Deux montages ne collisionnent pas. */
+export function rufSaat() {
+  return "r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36);
+}
+/** LE NUMÉRO D'ENVOI collé à la semence. PUR : deux rendus de suite rendent
+ *  la MÊME clef (c'est ce qui fait d'elle une référence), deux envois
+ *  distincts en rendent DEUX DIFFÉRENTES (c'est ce qui empêche la porte de
+ *  prendre le second document pour un doublon du premier). */
+export function envoiRuf(saat, nr) {
+  return `${saat}-${nr | 0}`;
+}
+// ============================================================
+//  15.10.2026 · LOT D3 — L'IDENTITÉ D'UNE OPÉRATION SUR LE COMPTE DE CONGÉS.
+//
+//  CE QUI EST MESURÉ (prise ③, tête `3bfbb78ce` ; banc
+//  `src/__tests__/lauf4/d3-19-une-operation-sans-identite-se-rejoue.test.js`,
+//  rouge avant : 34 au lieu de 32, 37 au lieu de 35, trois lignes de Verlauf
+//  au lieu de deux) : `urlaubSpeichern` écrit une DIFFÉRENCE, et une écriture
+//  en delta est intrinsèquement non idempotente — rejouée, elle ajoute une
+//  deuxième fois.
+//
+//  CE QU'ON NE CORRIGE PAS : l'arithmétique. La décision du 03.09.2026 est
+//  juste et elle protège un fait vrai — une fiche ouverte à 9 h ne doit pas
+//  écraser une approbation passée à 9 h 02. On ne touche donc pas au delta :
+//  ON REND L'OPÉRATION IDENTIFIABLE. Règle 19 de la maison
+//  (`notifications/repository.js:319` : une ré-émission identique rend
+//  l'entrée d'origine), idiome déjà posé pour la cloche d'un problème de
+//  logement et pour la clef d'envoi d'un document.
+//
+//  L'IDENTITÉ EST CE QUE L'OPÉRATION EST : qui, quelle année, ce que l'écran
+//  avait SOUS LES YEUX (`basis`) et ce qu'il a SAISI. Rien de tiré au hasard,
+//  rien d'horodaté — deux envois du même formulaire portent la même identité,
+//  et c'est le but. Une opération NEUVE porte forcément une autre base, parce
+//  que la première a changé la valeur : le même delta resaisi sur un écran
+//  relu s'applique donc (banc, clause ④).
+//
+//  ET SANS `basis`, PAS D'IDENTITÉ : l'appelant ancien, le banc, l'import
+//  retombent sur « la saisie fait foi », qui est DÉJÀ idempotent — écrire deux
+//  fois le même chiffre absolu laisse le même monde. La garde se pose
+//  exactement là où vit la non-idempotence, et nulle part ailleurs.
+// ============================================================
+/** L'IDENTITÉ, PURE. `null` quand l'écran n'a pas dit ce qu'il avait lu :
+ *  sans base il n'y a pas de différence, donc rien à dédoubler. */
+export function urlaubOpId(maId, jahr, basis, saisie) {
+  if (!maId || !basis) return null;
+  const n = (v) => (v == null || v === "" ? "" : String(+v));
+  const champs = ["anspruch", "genommen", "uebertrag"];
+  return ["uk", maId, +jahr || 0,
+    ...champs.map((f) => n(basis[f])), ...champs.map((f) => n((saisie || {})[f]))].join(":");
+}
+/** LA MÉMOIRE DES OPÉRATIONS FAITES, portée par le compte lui-même — comme
+ *  `dokumentSpeichern` porte sa clef d'envoi SUR la pièce créée. Elle retient
+ *  une SÉRIE et non la dernière seule : une file hors-ligne relivre A après B,
+ *  et A doit rester reconnue (banc, clause ⑧). Bornée, parce qu'un registre
+ *  qui ne s'oublie jamais est une fuite. */
+export function urlaubOpsListe(konto) {
+  return Array.isArray(konto && konto.urlaubOps) ? konto.urlaubOps : [];
+}
+export function urlaubOpSchonGetan(konto, opId) {
+  return !!opId && urlaubOpsListe(konto).includes(opId);
+}
+export function urlaubOpMerken(konto, opId) {
+  if (!opId) return {};
+  return { urlaubOps: [...urlaubOpsListe(konto).filter((x) => x !== opId), opId].slice(-20) };
+}

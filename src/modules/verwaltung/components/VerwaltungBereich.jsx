@@ -62,7 +62,7 @@ import {
   urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragVerfaelltAm, uebertragGueltig,
   belegteTageAusFakten, urlaubGenommenEffektiv, urlaubKontoAnzeige,
   kostenSumme, kostenNachKategorie, kostenLabel, istMedizinisch,
-  psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
+  psaStatusInfo, psaUnterMindest, psaBestellungenSumme, rufSaat, envoiRuf,
   // S22 (05.09.2026) — les paliers d'alerte d'un type se SAISISSENT enfin.
   warnungTageParsen, warnungTageText,
 } from "../logic.js";
@@ -1031,10 +1031,10 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
   // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. `dokLaeuft`
   // est un verrou d'ECRAN : il protege ce composant monte, pas le magasin — un
   // F5 ou un rejeu de la file hors-ligne le contourne. La clef, elle, voyage
-  // avec l'envoi et la porte la relit.
-  const dokRufRef = useRef(null);
-  const dokRuf = () => (dokRufRef.current = dokRufRef.current
-    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+  // avec l'envoi et la porte la relit. 15.10 (banc `d3-18`) : SA SEMENCE EST
+  // TIREE AU MONTAGE, et son NUMERO d'envoi avance apres chaque succes.
+  const [dokSaat] = useState(rufSaat); const dokRufNr = useRef(0); const dokRufRef = useRef(null);
+  const dokRuf = () => (dokRufRef.current = dokRufRef.current || envoiRuf(dokSaat, dokRufNr.current));
   const speichernDok = async () => {
     // 05.09.2026, S21 — la porte refuse AVANT d'ecrire quand le type n'a pas
     // ete choisi : un document sans type nomme est un document range au
@@ -1052,7 +1052,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
       const wort = zurueckgehalten(vorher);
       if (wort) { toast && toast("⛔ " + wort, "err"); return; }
       toast && toast("✓ " + tt("Dokument gespeichert"));
-      dokRufRef.current = null;
+      dokRufRef.current = null; dokRufNr.current += 1;
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
     finally { dokLaeuft.current = false; setDokBusy(false); }
