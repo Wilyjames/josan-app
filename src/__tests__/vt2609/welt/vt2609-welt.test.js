@@ -334,11 +334,13 @@ describe("§AJ · Lohn = Statistik au centime, par chantier et par homme", () =>
       for (const a of (m.abzuege || []).filter((x) => x.art === "kraftstoff"))
         attendu[a.monat] = { n: ((attendu[a.monat] || {}).n || 0) + 1, eur: E2(((attendu[a.monat] || {}).eur || 0) + a.betrag) };
     expect(Object.keys(attendu).sort(), "les deux mois de la fenêtre portent des Abzüge").toEqual([...MONATE]);
+    const bereit = [];
     for (const monat of MONATE) {
       // Les abzüge sont PROPOSÉS et attendent le geste du Drehbuch : leur compte et leur somme
       // par mois restent ceux du sol, c'est leur STATUT qui change.
       const alle = await kraftstoffRepository.lohnabzuege(monat) || [];
       const lu = alle.filter((l) => l.status === "vorgeschlagen");
+      bereit.push(...lu);
       expect(lu, `Abzüge ${monat}`).toHaveLength(attendu[monat].n);
       expect(E2(lu.reduce((s, l) => s + l.betrag, 0)), `Abzüge ${monat}`).toBe(attendu[monat].eur);
       expect(alle.filter((l) => l.status === "bestaetigt"),
@@ -354,9 +356,19 @@ describe("§AJ · Lohn = Statistik au centime, par chantier et par homme", () =>
       const A = W.monat[monat].rows.find((x) => x.maId === m.id);
       expect(E2(A.brutto - A.auszahlung), `${m.testRolle} ${monat} · le sol ne coupe rien`).toBe(0);
     }
-    const deklariert = E2(DATENSATZ.mitarbeiter
-      .flatMap((m) => m.abzuege || []).reduce((s, x) => s + x.betrag, 0));
-    expect(deklariert, "les retenues déclarées au sol, à produire par le Drehbuch").toBe(1590);
+    // 15.10.2026 · LAUF 4 (K3) — L'INVARIANT PLUTÔT QUE LE LITTÉRAL, leçon de la nuit du 14 au
+    // 15.10 : six témoins s'étaient asséchés parce qu'un lot avait RÉUSSI. J'avais écrit ici
+    // `toBe(1590)`, un total d'état courant qui aurait rougi au premier changement du sol sans
+    // qu'un seul défaut existe. Ce qui est vérifié maintenant est ce qui compte vraiment : rien
+    // n'a été perdu en laissant l'acte au test, car CHAQUE retenue déclarée au sol a son objet
+    // PRÊT dans le monde, compte pour compte et somme pour somme.
+    const deklariertZeilen = DATENSATZ.mitarbeiter.flatMap((m) => m.abzuege || []);
+    const deklariert = E2(deklariertZeilen.reduce((s, x) => s + x.betrag, 0));
+    const bereitZeilen = [...v, ...bereit];
+    expect(bereitZeilen.length, "un objet prêt par retenue déclarée au sol").toBe(deklariertZeilen.length);
+    expect(E2(bereitZeilen.reduce((s, x) => s + (+x.betrag || 0), 0)),
+      "et les montants s'accordent : rien n'est perdu en laissant l'acte au Drehbuch").toBe(deklariert);
+    expect(deklariert, "le sol déclare bien des retenues à produire").toBeGreaterThan(0);
   });
 });
 

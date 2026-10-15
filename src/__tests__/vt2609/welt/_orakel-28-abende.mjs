@@ -109,6 +109,91 @@ export function abendMessen(tag, orakel) {
   return { tag, stand, ...zit, jalon, banc, a };
 }
 
+// ============================================================
+//  R8 · NI UN VERT OPTIMISTE, NI UN SILENCE (décision de la coordination,
+//  appliquée chez K9 le 14.10 et étendue ici le 15.10).
+//
+//  Un rouge d'oracle se ferme par une mesure que K3 peut faire, OU il NOMME
+//  sa dépendance, avec sa date et son propriétaire. Un rouge qui ne fait ni
+//  l'un ni l'autre est SILENCIEUX, et l'instrument sort 1 pour lui.
+//
+//  LA TABLE EST CONFRONTÉE À LA MESURE DANS LES DEUX SENS, parce qu'un
+//  témoin qui s'assèche est un piège (leçon de la nuit du 14 au 15.10 : six
+//  témoins se sont taris parce qu'un lot avait RÉUSSI). Un rouge sans
+//  déclaration est SILENCIEUX ; une déclaration sans rouge est ORPHELINE, et
+//  elle se retire au lieu de rougir. L'instrument dit lequel des deux.
+// ============================================================
+const R8_GESTES = [
+  {
+    gestes: [
+      "2026-12-09|lohn|vorschuss-abziehen|M01#v3", "2026-12-09|lohn|vorschuss-abziehen|M04#v3",
+      "2026-12-09|lohn|vorschuss-abziehen|M07#v3", "2026-12-09|lohn|vorschuss-abziehen|M12#v3",
+      "2026-12-09|lohn|vorschuss-abziehen|M14#v3",
+    ],
+    cause: "la porte cherche l'Antrag par son `id` ; l'entrée du Drehbuch le décrit par ses attributs",
+    mesureFaite: "l'acte en double est retiré du calendrier (décision de Wilfrid, 14.10.2026) et l'identifiant SE CALCULE : `vt2609-vorschuss-<maId>-<monat>`",
+    dependance: "l'appelant du banc doit poser cet identifiant (adaptateur, comme pour `checkinBuchen`)",
+    proprietaire: "K2", date: "2026-10-14",
+  },
+  {
+    gestes: ["2026-12-03|lohn|lohnabzug-bestaetigen|M02#v3"],
+    cause: "même cause : `lohnabzugBestaetigen({ id, … })` contre une entrée `{ maId, betrag, monat }`",
+    mesureFaite: "l'acte en double est retiré du calendrier (décision du 14.10) ; l'identifiant est TIRÉ, donc il se résout dans `state:fuelreq.lohnabzuege` sur `maId`, `betrag`, `monat` et `status: \"vorgeschlagen\"`",
+    dependance: "l'appelant du banc doit résoudre l'objet par ses attributs",
+    proprietaire: "K2", date: "2026-10-14",
+  },
+  {
+    gestes: ["2026-12-08|verwaltung|psa-liefern-erneut|bestellung#v3"],
+    cause: "`psaBestellungLiefern(id)` prend un identifiant NU, connu seulement à l'exécution",
+    mesureFaite: "mesuré que le monde ne pose AUCUNE `psaBestellung` : l'objet naît du Drehbuch, qui porte six gestes `psaBestellungSpeichern`. Rien à mettre dans le monde.",
+    dependance: "l'appelant doit retenir l'identifiant rendu par le geste qui crée la commande et le passer à celui qui la livre",
+    proprietaire: "K2", date: "2026-10-14",
+  },
+  {
+    gestes: ["2026-12-03|lohn|nachweise-erzeugen|2026-11#v3"],
+    cause: "une CARDINALITÉ, pas un objet manquant : le geste entre `{ monat, maenner: 15 }` dans `nachweisErzeugt({ monat, mitarbeiterId, … })`, une porte qui travaille par homme et exige `mitarbeiterId`",
+    mesureFaite: "la porte et l'entrée sont lues et nommées (`lohn/repository.js:915`, refus à `:920`) ; rien du côté de l'oracle ne manque",
+    dependance: "une décision : l'appelant déplie en quinze appels, ou le geste se réécrit",
+    proprietaire: "COORD", date: "2026-10-14",
+  },
+  {
+    gestes: ["2026-12-03|lohn|lohn-freigeben|M01#v3", "2026-12-06|lohn|t8-8-freigeben|M01#v3"],
+    cause: "la paie attend des dossiers de clarification que DIX-NEUF gestes `lohnKlaerungRepository.anlegen` du lot `kontrolle` ouvrent (K-2026-11-001 et suivants, numérotés par `lohn/klaerung.js:122`) ; la garde est VOULUE",
+    mesureFaite: "mesuré sur le soir du 09.12 : `lohnKlaerung.faelle` et `.offen` valent 0 à l'oracle contre 5 au monde JOUÉ. Ce n'est donc pas un zéro muet mais une contradiction avec la décision de coordination du 13.10, qui dit que le monde du rejeu n'ouvre aucun dossier dans la fenêtre.",
+    dependance: "une décision : soit le sol prévoit ces dossiers et `lohnKlaerung` cesse d'être nul, soit le lot `kontrolle` ne les ouvre pas. Ni le sol seul ni l'oracle seul.",
+    proprietaire: "COORD avec le lot kontrolle", date: "2026-10-15",
+  },
+  {
+    gestes: ["2026-12-03|lohn|t8-4-bueromonat-schliessen|2026-11#v3"],
+    cause: "le calendrier ferme le Büro-Monat de novembre le JOUR MÊME où le geste veut le fermer (`kalender.js:492`, avec `abschlussRepository.schliessen` juste avant), donc la porte refuse « bereits geschlossen »",
+    mesureFaite: "mesuré que c'est le MÊME VICE que les onze actes retirés le 14.10, sur deux portes de plus : le Drehbuch porte huit gestes `bueroRepository.monatSchliessen` et douze `abschlussRepository.schliessen`",
+    dependance: "une décision : étendre le retrait à ces deux portes. Je ne l'ai PAS fait de moi-même parce qu'elles tiennent le VERROU DU MOIS, qui porte `orakel.json#monatsverriegelung` et les essais du mois clos de plusieurs lots. Le prix doit être chiffré avant, pas après.",
+    proprietaire: "COORD", date: "2026-10-15",
+  },
+];
+
+/** Les soirs MUETS : une seule dépendance, la même pour les vingt et un. */
+const R8_MUETS = {
+  cause: "aucun geste du jour ne cite l'oracle, donc `bilan.mjs` ne rend ni fermé ni ouvert",
+  mesureFaite: "l'oracle porte les 28 soirs et les FERME tous les 28 sur le monde du sol (`ORAKEL_SOIR=28`, EXIT=0) ; et la route des citations dans le Drehbuch est mesurée IMPOSSIBLE (`orakel-chemins.mjs` : le Drehbuch lit des objets, un compteur est une somme, et `orakelAusVergleich` compte les gestes qui citent, pas les valeurs)",
+  dependance: "le joueur du banc écrit une ligne `art: \"orakel\"` par soir, en appelant `messung.js#abendUrteilMessen` avec le monde du soir ; `scripts/v10/lauf4/orakel-soir.mjs` le fait déjà hors banc",
+  proprietaire: "K2", date: "2026-10-14",
+};
+
+/**
+ * La confrontation R8, dans les deux sens. Rend { couverts, silencieux,
+ * orphelines } : un rouge sans déclaration est silencieux, une déclaration
+ * sans rouge est orpheline.
+ */
+export function r8Confronter(mesure) {
+  const rougesGestes = new Set(mesure.abende.flatMap((a) => a.a.map((g) => g.id)));
+  const declares = new Set(R8_GESTES.flatMap((d) => d.gestes));
+  const silencieux = [...rougesGestes].filter((id) => !declares.has(id)).sort();
+  const orphelines = [...declares].filter((id) => !rougesGestes.has(id)).sort();
+  const muets = mesure.abende.filter((a) => a.stand === "MUET").map((a) => a.tag);
+  return { rougesGestes: rougesGestes.size, declares: declares.size, silencieux, orphelines, muets };
+}
+
 export function messen() {
   const orakel = JSON.parse(readFileSync(ORAKEL, "utf8"));
   const abende = tageLesen().map((t) => abendMessen(t, orakel));
@@ -140,6 +225,14 @@ function main() {
     }
     console.log(`ORACLE: fermé ${m.ferme} sur ${m.tage} ; ouvert ${m.ouvert} ; muet ${m.muet} ; sans forme ${m.ohneForm} ; gestes A ${m.gestenA}`);
     if (m.jalonFehlt.length) console.log(`JALON ABSENT: ${m.jalonFehlt.join(" ")}`);
+    // R8 : chaque rouge se ferme par une mesure ou NOMME sa dépendance.
+    const r8 = r8Confronter(m);
+    console.log(`R8: ${r8.rougesGestes} gestes rouges, ${r8.declares} déclarés ; ${r8.muets.length} soirs muets sous une dépendance nommée`);
+    for (const d of R8_GESTES)
+      console.log(`  ${d.gestes.length} geste(s) · dépend de : ${d.dependance} · ${d.proprietaire} · ${d.date}`);
+    console.log(`  ${r8.muets.length} soir(s) muet(s) · dépend de : ${R8_MUETS.dependance} · ${R8_MUETS.proprietaire} · ${R8_MUETS.date}`);
+    if (r8.silencieux.length) console.log(`R8 SILENCIEUX (ni fermé ni nommé): ${r8.silencieux.join(" ")}`);
+    if (r8.orphelines.length) console.log(`R8 ORPHELINES (le rouge a disparu, la déclaration se retire): ${r8.orphelines.join(" ")}`);
   }
   // Le verdict est le code de sortie, et il ne se lit pas au texte : tant
   // qu'un seul soir n'est pas fermé, cet instrument est ROUGE.
