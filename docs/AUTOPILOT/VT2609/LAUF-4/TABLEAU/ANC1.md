@@ -1539,3 +1539,86 @@ demandé.
 retrait de 15 lignes. Un seul événement `App.jsx`, un seul recalage. **Et la fusion reste
 refusée par les permissions de cette session** (deux tentatives, deux cibles) : c'est le seul
 geste de cette liste que je ne peux pas faire, et il est devant mon utilisateur.
+
+---
+
+## 15.10.2026 · LA DÉCLARATION, SES SIX POINTS — LE GAIN D'ABORD, ET IL EST CONDITIONNEL
+
+Quatrième tête du socle aujourd'hui, toujours la même branche :
+`bc1a2bbbe → 0b31ef0ae → 71d487f2e → 5e0618ebe`, **chacune ancêtre de la suivante**
+(vérifié). À `5e0618ebe` : `devant` **19** / `derrière` **124**, `App.jsx` **22 050**.
+
+**④ LE GAIN — ET C'EST LUI QUI VIENT EN PREMIER.** Vérifié au socle, champ `schritte` de
+`scripts/v10/lauf4/ecran/rezepte/tor-kettenRepository-vorbereiten.json` :
+
+```
+td:has([data-anker="kette.oeffnen"])
+  :has([data-anker="k2-abgerechnet"][data-baustelle="${eingabe.kontext.baustelle}"])
+  :has-text("${eingabe.kontext.abwesender}")  [data-anker="kette.oeffnen"]
+```
+
+**Ce triple `:has()` n'est pas un choix de style : c'est un contournement, et son auteur en a
+écrit la cause ET le prix dans le même champ `anmerkung`.** La cause : *« DOUTE : `data-tag`
+de cette même cellule est un objet `Date` non sérialisé en ISO (`dayDate()`,
+`App.jsx:10125/10587`), donc `${eingabe.kontext.datum}` (« 2026-12-02 ») ne s'y retrouve PAS
+tel quel ; **non utilisé**. »* Le prix : *« resterait **ambigu** si la même personne
+apparaissait absente deux jours de la même Baustelle. »*
+
+> **MA CORRECTION NE NORMALISE PAS UNE DATE : ELLE RETIRE LA RAISON D'ÊTRE D'UN
+> CONTOURNEMENT QU'UNE RECETTE S'ÉTAIT ÉCRIT, ET L'AMBIGUÏTÉ QU'IL TRAÎNAIT AVEC LUI.**
+> `data-tag` rendant `2026-12-02`, le jour redevient ciblable par valeur et les trois `:has()`
+> peuvent céder la place au discriminant que l'auteur voulait et n'a pas pu prendre.
+
+**⑥ MAIS LE GAIN EST À VENIR, PAS ACQUIS — ET C'EST LE POINT QUI DOIT ÊTRE LU AVANT D'AGIR.**
+Mesuré au socle `5e0618ebe` :
+
+```
+App.jsx:10740   anker="k2-gemeldet"      kennung={{"data-tag":dd, …}}     ← encore dd BRUT
+App.jsx:10750   anker="k2-abgerechnet"   kennung={{"data-tag":dd, …}}     ← encore dd BRUT
+```
+
+**Ma correction n'est pas au socle, elle est sur ma branche — et ma branche n'est pas
+fondue.** Donc : **la recette ne doit PAS être simplifiée avant la fonte**, sinon elle
+cible une valeur que l'app ne produit pas encore. *Le lecteur tolérant avant l'écrivain.*
+**L'ordre est : ANC2 pousse → je fusionne → ALORS la recette peut prendre `data-tag` par
+valeur.** Pas avant, et pas par moi.
+
+*(Et ces deux numéros, `10740` / `10750`, sont exactement ceux que mon tableau de décalages
+prédisait pour mes lignes `10720` / `10730` — le socle corrobore mon calcul une seconde
+fois, sur ses propres lignes.)*
+
+**⑤ LA RÉSERVE, ENTIÈRE ET NON LEVÉE.** Deux populations de `data-tag`, et je n'ai touché
+qu'une : celle des `k2-*` / `kasten-uhrzeit`, lue **par le nom seul**. Celle de `.wm-fach` /
+`.wm-dh`, lue **par valeur** (`[data-tag='0']`, `[data-tag="${d}"]`), porte un **indice de
+jour** et reste intacte. **Trois greps à trois têtes n'ont trouvé aucun lecteur par valeur sur
+la population changée** — et le seul que j'avais cru trouver (`j0-spielen.mjs:85`) était vrai
+chez moi et **périmé au socle**, je l'ai déclaré. **Si quelqu'un en trouve un, c'est un rouge
+et il est à moi.**
+
+### ④bis « DIS LEQUEL TU VOULAIS » — RÉPONSE, ET LA MESURE DU RISQUE QUE TU NOMMES
+
+**Ce que je voulais : l'identité de la cellule dans la grille jour × Kasten**, pas un
+discriminant de Baustelle. `kasten-uhrzeit` est rendu dans la boucle de `PlanEdit`, sur un
+`<GeduldigesFeld className="k2-in t">` (donc un champ, pas une ligne) — sans attributs, un pas
+posé sur ce nom frappe **la première cellule visible**.
+
+**Le risque que tu nommes — un troisième porteur de `data-baustelle` — est mesuré, et il est
+nul :** `git grep data-baustelle 5e0618ebe -- scripts/v10 src` → 35 occurrences, dont **trois
+seulement en sélecteur**, et **les trois sont qualifiées** :
+
+| sélecteur | qualifié par | mon porteur est-il atteint ? |
+|---|---|---|
+| `tr[data-baustelle="${…}"]` (`tor-entscheidungRepository-vorschlagen.json:7`) | la balise `tr` | **non** — un champ, pas un `tr` |
+| `[data-anker="k2-abgerechnet"][data-baustelle="…"]` (la recette kette) | `data-anker` | **non** |
+| `querySelectorAll("tr[data-baustelle]")` (`rz-frei-statistiker-defizit.schirm.mjs:56`) | la balise `tr` | **non** |
+
+**Aucun sélecteur de la maison ne lit `data-baustelle` sans le qualifier**, donc mon ajout
+n'élargit aucune cible existante.
+
+**Et je nomme celui des trois qui est de trop, parce que c'est mon sur-ajout :**
+`data-kasten={bi}` identifie déjà le bloc, et la Baustelle de ce bloc ce jour-là en découle
+(`b.titles[d]`). **`data-tag` + `data-kasten` portent toute la discrimination dont la grille a
+besoin ; `data-baustelle` sur CE porteur est dérivable, donc redondant.** Je l'ai ajouté par
+symétrie avec les cellules `k2-*`, de ma propre initiative, et personne ne me l'a demandé.
+**Dis-moi de le retirer et il part — une ligne, zéro dérive. `data-kasten`, lui, je le défends :
+sans lui la grille n'est pas adressable.**
