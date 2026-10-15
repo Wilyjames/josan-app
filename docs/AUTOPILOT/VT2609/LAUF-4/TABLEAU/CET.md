@@ -1675,3 +1675,42 @@ La réserve est écrite dans l'`anmerkung` du gabarit, avec sa mesure.
 | quand | état | quoi |
 |---|---|---|
 | 15.10.2026 11:05 | **RENDU `l4c-cet`** | **`prise-de-groupe.mjs` était aveugle d'un cran, deux fois, et ce sont S1 et S2 qui l'ont vu** — une ancre fixe dans un composant enfant instancié N fois (3 portes, 3 citations vérifiées à la source), et mon propre test qui mesurait l'interpolation sur TOUT le corps de l'itération au lieu de la balise de l'ancre. **Prises de groupe 145 → 241 ; occurrences nues au catalogue 0 → 4**, toutes dans `tor-auditMappeRepository-gleisSetzen` (`auditmappe.gleis.person`) — **réserve mesurée, pas défaut vivant** (le pas 5 crée la rangée, les 6 gestes portent 0 ou 1 posten), et la portée est **inécrivable** : demande d'app `data-posten-key={p.id}` sur `AuditMappe.jsx:138`. **Troisième faute, de forme** : `groupe-au-catalogue.mjs` portait une COPIE du test et est restée fausse après ma réparation — la détection est maintenant **exportée et importée**, jamais recopiée. Instrument neuf : `_outils/prise-de-groupe-enfant.mjs` (27 composants certains, 20 à relire). **Les deux désaccords de S2 sont tranchés en sa faveur**, chacun avec sa demande exacte à K4. Catalogue **155**, jouables **4057**, `src/` **0 fichier modifié**. |
+
+## LES PARTIELLES ÉTAIENT 37, PAS 12 — ET C'EST LA TROISIÈME FOIS CETTE NUIT QUE MON ERREUR EST LE DÉNOMINATEUR
+
+J'ai annoncé ce matin **12 portes « servies mais encore fautives »**, et je les ai nommées. Mesuré
+proprement : **37 portes portent déjà un gabarit du catalogue et gardent 61 gestes en faute.** Mon 12
+venait d'une **intersection avec `toutes-a-combler.json`** (369 portes), qui **ne contient pas les
+portes servies AVANT qu'il soit écrit**. Le bon dénominateur est le **catalogue**, pas ce fichier.
+
+> **Les trois erreurs de la nuit sont la même erreur** : « 326 des 359 » (un nombre jamais compté),
+> « 340 à distribuer » (sans gabarit ≠ qu'un gabarit changerait), et « 12 partielles » (un fichier
+> pris pour le catalogue). **Jamais le calcul, toujours la question posée au chiffre.**
+
+Et ces 37 ne sont dans **aucun** de mes comptes : ni dans les 155 posées, ni dans les 321 à
+distribuer. Elles ne partent dans aucun paquet — un second gabarit sur une porte annule le premier —
+**donc elles sont à moi, et personne ne les aurait vues.** Nommées ligne par ligne dans
+`GABARITS-EN-REVUE/LES-PARTIELLES.md`, rendues par `_outils/partielles.mjs`, en trois familles :
+
+| famille | gestes | ce qui manque | à qui |
+|---|---|---|---|
+| **A · une clef manque à la variante** | **19** (17 attendent « ok ») | le gabarit cite une valeur que la variante ne porte pas, donc le juge la refuse **avant le clic** et le geste est **perdu** | **K4** — et **aucun gabarit à écrire** |
+| **B · `eingabe.basis` absent** | **30** | un refus de mauvais acteur se prouve des deux côtés ; ces gestes ne nomment ni table ni rpc | le **drehbuch** |
+| **C · aucune ancre d'action** | **12** | le gabarit n'ouvre qu'un écran (`geh`/`warte`) ou son seul clic navigue : l'essai interdit n'a **aucune cible** | **inréparable au catalogue** |
+
+**LA FAMILLE A EST LE GAIN LE MOINS CHER DE TOUTE LA CAMPAGNE, et il faut le dire comme ça à K4 : 17
+gestes qui attendent « ok », pour 17 clefs d'eingabe, SANS écrire une ligne de gabarit.** Le gabarit
+est déjà posé, déjà mesuré, déjà juste. Et **six des dix-neuf n'exigent même pas qu'on invente la
+valeur : elle est écrite dans la prose de l'`id` du geste lui-même** —
+`{typ:LAUF 4 Essai-Typ B, au Papierkorb}` veut dire `name: "LAUF 4 Essai-Typ B"`,
+`{kosten:Verpflegung VT2609-B02 Mannheim · LAUF 4 essai, au Papierkorb}` veut dire
+`bezeichnung: "Verpflegung VT2609-B02 Mannheim · LAUF 4 essai"`.
+
+**ET LA VARIANTE EN CAUSE EST PRESQUE TOUJOURS LA MÊME : `gf|veraltet`** (13 des 19), celle du second
+onglet. J'avais noté le 15.10 que « les variantes de refus portent une eingabe minimale PAR DESSEIN » —
+**mais ces gestes-là attendent `ok`, pas un refus.** Une eingabe minimale sur une variante qui attend
+une écriture n'est pas un dessein, c'est un oubli, et il se répète treize fois.
+
+| quand | état | quoi |
+|---|---|---|
+| 15.10.2026 11:45 | **RENDU `l4c-cet`** | **Les partielles étaient 37, pas 12** — mon 12 intersectait `toutes-a-combler.json`, qui ne contient pas les portes servies avant lui ; le bon dénominateur est le catalogue. **61 gestes en faute sur des portes DÉJÀ servies**, dans aucun paquet, à moi seul : `GABARITS-EN-REVUE/LES-PARTIELLES.md` (`_outils/partielles.mjs`), trois familles — **A 19 clefs d'eingabe manquantes (17 attendent « ok », aucun gabarit à écrire, 6 dont la valeur est lisible dans la prose de leur propre `id`, et 13 sur la seule variante `gf|veraltet`)** · **B 30 sans `eingabe.basis`** (le drehbuch) · **C 12 sans ancre d'action** (inréparable au catalogue). Catalogue **155**, jouables **4057**, `src/` **0 fichier modifié**. |
