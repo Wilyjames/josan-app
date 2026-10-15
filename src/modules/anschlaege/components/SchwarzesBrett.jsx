@@ -263,7 +263,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
               </button>
               <input ref={dateiRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={dateiWaehlen} />
               <span className="grow" />
-              <button className="btn-prim" disabled={busy} onClick={erstellen}>{tt("Veröffentlichen")}</button>
+              <button className="btn-prim" data-anker="pm-aushang-veroeffentlichen" disabled={busy} onClick={erstellen}>{tt("Veröffentlichen")}</button>
             </div>
           </div>
         )}
