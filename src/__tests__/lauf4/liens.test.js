@@ -29,6 +29,7 @@
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, sentinelleEcarts, ancrageParNomCiteMesure, ankerImCode, gabaritQuiCouvre, estGabaritDAncre, empreinteDesExclusions, verdictSignature, signatureKurz, SIGNATURE_PHASE_B, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
@@ -39,13 +40,71 @@ const ZIEL = join(RACINE, ZIEL_REL);
 const lies = (p) => JSON.parse(readFileSync(join(RACINE, p), "utf8"));
 
 const zeilenCache = new Map();
-function zeileVon(datei, zeile) {
+function zeilenVon(datei) {
   if (!zeilenCache.has(datei)) {
     const abs = join(RACINE, datei);
     zeilenCache.set(datei, existsSync(abs) ? readFileSync(abs, "utf8").split("\n") : null);
   }
-  const z = zeilenCache.get(datei);
+  return zeilenCache.get(datei);
+}
+function zeileVon(datei, zeile) {
+  const z = zeilenVon(datei);
   return z && zeile >= 1 && zeile <= z.length ? z[zeile - 1] : null;
+}
+
+/** 15.10.2026 — LA FENÊTRE FIXE EST RETIRÉE : UNE CITATION SE RETROUVE PAR SON
+ *  TEXTE (ligne passée par la coordination après l'épreuve contrôlée de
+ *  D-IDEM — seul l'instrument dont on a RETIRÉ la fenêtre a survécu à une
+ *  insertion de 90 lignes ; ceux qu'on avait seulement re-calés sont retombés).
+ *
+ *  Mesuré chez moi avant d'y toucher : mon banc ne ROUGISSAIT pas, parce que
+ *  l'exemption par le FAIT le tenait debout (épreuve contrôlée du 15.10 :
+ *  90 lignes insérées dans `RichtigstellungMarke.jsx`, **478 citations
+ *  périmées**, banc **15 sur 15**). Le défaut n'était donc pas un rouge, il
+ *  était pire dans son genre : **478 citations exemptées sont 478 citations
+ *  qu'on ne vérifie plus.**
+ *
+ *  Le relevé estampille désormais chaque citation de l'EMPREINTE de sa ligne
+ *  (`ligneEmpreinte`). Trois issues, et le numéro n'en décide plus aucune :
+ *   · la ligne est là où le numéro le dit, et son empreinte concorde → jugée ;
+ *   · l'empreinte se retrouve AILLEURS dans le fichier → **RECALÉE**, et jugée
+ *     sur la ligne retrouvée. La fenêtre n'existe plus ;
+ *   · l'empreinte ne se retrouve nulle part → la ligne a été RÉÉCRITE ou
+ *     supprimée : plus de recalage possible, et le fait doit être rejugé. On
+ *     retombe alors sur l'exemption par le fait (retard nommé), et à défaut
+ *     c'est ROUGE.
+ *
+ *  Et une citation SANS empreinte (un registre posé avant ce train) garde
+ *  l'ancien chemin : c'est dit, compté, et ça disparaît à la première pose. */
+const normLigne = (t) => String(t).replace(/\s+/g, " ").trim();
+const empreinteCache = new Map();
+function empreintenVon(datei) {
+  if (!empreinteCache.has(datei)) {
+    const z = zeilenVon(datei) || [];
+    const m = new Map();
+    for (let i = 0; i < z.length; i++) {
+      const e = createHash("sha256").update(normLigne(z[i])).digest("hex").slice(0, 12);
+      if (!m.has(e)) m.set(e, []);
+      m.get(e).push(i + 1);
+    }
+    empreinteCache.set(datei, m);
+  }
+  return empreinteCache.get(datei);
+}
+/** Rend `{ text, zeile, recale, sansEmpreinte }` — ou `text: null` si la ligne
+ *  citée n'existe plus sous aucun numéro. */
+function zitatAuflosen(datei, zeile, empreinte) {
+  const hier = zeileVon(datei, zeile);
+  if (!empreinte) return { text: hier, zeile, recale: false, sansEmpreinte: true };
+  if (hier !== null && createHash("sha256").update(normLigne(hier)).digest("hex").slice(0, 12) === empreinte)
+    return { text: hier, zeile, recale: false, sansEmpreinte: false };
+  const treffer = empreintenVon(datei).get(empreinte);
+  if (!treffer || !treffer.length) return { text: null, zeile, recale: false, sansEmpreinte: false };
+  // plusieurs lignes peuvent porter le même texte : la plus proche du numéro
+  // posé, pour que le message dise quelque chose d'utile. Le jugement, lui, ne
+  // dépend pas du choix : le texte est le même.
+  const z = treffer.reduce((a, b) => (Math.abs(b - zeile) < Math.abs(a - zeile) ? b : a));
+  return { text: zeileVon(datei, z), zeile: z, recale: true, sansEmpreinte: false };
 }
 
 /** Une écriture se lit sur sa ligne : une primitive d'écriture, ou un appel rpc. */
@@ -81,18 +140,20 @@ function liestAufZeile(text, l) {
  *  relâché sur le fond : que les lignes d'AUJOURD'HUI soient vraies est gardé
  *  par ① et ②, qui relisent `erste` sans aucune exemption. */
 function pruefeLiens(x, frisch) {
-  const fehler = [], veraltet = new Set();
+  const fehler = [], veraltet = new Set(), recale = new Set(), ohneEmpreinte = new Set();
   for (const l of x.liens) {
     const propres = [];
     const e = l.ecrivain;
-    if (!zeileVon(e.datei, e.zeile)) propres.push(`${l.id} : porte ${e.datei}:${e.zeile} absente`);
-    const w = zeileVon(e.ecriture.datei, e.ecriture.zeile);
-    if (!w || !SCHREIBT.test(w)) propres.push(`${l.id} : écriture ${e.ecriture.datei}:${e.ecriture.zeile} sans primitive d'écriture`);
+    const marquer = (z) => { if (z.recale) recale.add(l.id); if (z.sansEmpreinte) ohneEmpreinte.add(l.id); return z; };
+    const zp = marquer(zitatAuflosen(e.datei, e.zeile, e.empreinte));
+    if (zp.text === null) propres.push(`${l.id} : porte ${e.datei}:${e.zeile} absente`);
+    const zw = marquer(zitatAuflosen(e.ecriture.datei, e.ecriture.zeile, e.ecriture.empreinte));
+    if (zw.text === null || !SCHREIBT.test(zw.text)) propres.push(`${l.id} : écriture ${e.ecriture.datei}:${e.ecriture.zeile} sans primitive d'écriture`);
     if (!l.lecteurs.length) propres.push(`${l.id} : aucun lecteur`);
     for (const r of l.lecteurs) {
-      const t = zeileVon(r.datei, r.zeile);
-      if (!t) propres.push(`${l.id} : lecteur ${r.datei}:${r.zeile} absent`);
-      else if (!liestAufZeile(t, r)) propres.push(`${l.id} : la ligne ${r.datei}:${r.zeile} ne lit pas`);
+      const zr = marquer(zitatAuflosen(r.datei, r.zeile, r.empreinte));
+      if (zr.text === null) propres.push(`${l.id} : lecteur ${r.datei}:${r.zeile} absent`);
+      else if (!liestAufZeile(zr.text, r)) propres.push(`${l.id} : la ligne ${r.datei}:${r.zeile} ne lit pas`);
       if (r.modul === e.modul) propres.push(`${l.id} : lecteur dans le module écrivain ${e.modul}`);
     }
     if (!/^(code et document|code seul \(ajouté\))$/.test(l.provenance)) propres.push(`${l.id} : provenance ${l.provenance}`);
@@ -100,7 +161,17 @@ function pruefeLiens(x, frisch) {
     if (frisch && frisch.has(l.id)) { veraltet.add(l.id); continue; }
     fehler.push(...propres);
   }
-  return { fehler, veraltet: [...veraltet] };
+  return {
+    fehler,
+    veraltet: [...veraltet],
+    recale: [...recale],
+    ohneEmpreinte: [...ohneEmpreinte],
+    // UN RETARD N'A PAS LA MÊME CAUSE SELON QU'IL Y AVAIT UNE EMPREINTE OU PAS,
+    // et les confondre serait la faute que je corrige ailleurs toute la journée :
+    // « pas d'empreinte » n'est pas « empreinte introuvable ».
+    reecrit: [...veraltet].filter((id) => !ohneEmpreinte.has(id)),
+    ancienneForme: [...veraltet].filter((id) => ohneEmpreinte.has(id)),
+  };
 }
 
 const PLAN = join(RACINE, PLAN_REL);
@@ -464,8 +535,15 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
       console.log(`\u2466 registre posé en retard sur le registre des portes, de ${enRetard.length} entrée(s), toutes couvertes par le relevé d'ici — la prochaine course de la chaîne les pose : ${enRetard.slice(0, 12).join(" ; ")}${enRetard.length > 12 ? " ; …" : ""}`);
     expect(manque.slice(0, 20)).toEqual([]);
     const relu = pruefeLiens(registre, new Set(erste.liens.map((l) => l.id)));
-    if (relu.veraltet.length)
-      console.log(`\u2466 ${relu.veraltet.length} lien(s) du registre posé citent des lignes qui ont BOUGÉ depuis la pose, et le relevé d'ici fait les mêmes liens : les numéros sont périmés, pas les faits — la prochaine course les réécrit : ${relu.veraltet.slice(0, 8).join(", ")}${relu.veraltet.length > 8 ? ", …" : ""}`);
+    // LA FENÊTRE EST RETIRÉE : ce que l'empreinte RETROUVE est jugé, pas exempté.
+    if (relu.recale.length)
+      console.log(`\u2466 ${relu.recale.length} lien(s) du registre posé citent des lignes QUI ONT BOUGÉ et que leur EMPREINTE a retrouvées : recalées et JUGÉES sur la ligne retrouvée, sans exemption — le numéro s'estampille de son socle, le texte tient : ${relu.recale.slice(0, 6).join(", ")}${relu.recale.length > 6 ? ", …" : ""}`);
+    if (relu.ohneEmpreinte.length)
+      console.log(`\u2466 ${relu.ohneEmpreinte.length} lien(s) du registre posé n'ont AUCUNE empreinte de ligne : pose antérieure au train qui les estampille, donc pas de recalage possible pour eux — ils gardent l'ancien chemin (exemption par le fait), et il disparaît à la première pose.`);
+    if (relu.reecrit.length)
+      console.log(`\u2466 ${relu.reecrit.length} lien(s) du registre posé citent une ligne ESTAMPILLÉE que son empreinte ne retrouve NULLE PART : la ligne a été RÉÉCRITE, pas déplacée. Le relevé d'ici refait les mêmes liens, donc le fait tient et la prochaine course les réécrit : ${relu.reecrit.slice(0, 8).join(", ")}${relu.reecrit.length > 8 ? ", …" : ""}`);
+    if (relu.ancienneForme.length)
+      console.log(`\u2466 ${relu.ancienneForme.length} lien(s) de la pose SANS EMPREINTE citent un numéro qui a bougé, et le relevé d'ici fait les mêmes liens : exemption par le fait, faute de texte à chercher — c'est exactement ce que l'empreinte supprime : ${relu.ancienneForme.slice(0, 8).join(", ")}${relu.ancienneForme.length > 8 ? ", …" : ""}`);
     expect(relu.fehler.slice(0, 20), "registre en retard sur le code, et le relevé d'ici ne refait pas ces liens : relancer node scripts/v10/lauf4/liens.mjs").toEqual([]);
   });
 

@@ -1099,6 +1099,40 @@ export function ankerIn(q, datei, e) {
   return [...raus].sort();
 }
 
+/** L'EMPREINTE D'UNE LIGNE CITÉE — et la fin de la FENÊTRE FIXE.
+ *
+ *  15.10.2026 (LAUF 4 · K1, ligne passée par la coordination après l'épreuve
+ *  contrôlée de D-IDEM). **UNE CITATION SE DONNE PAR SON TEXTE, SON NUMÉRO
+ *  S'ESTAMPILLE DE SON SOCLE** (règle de D2). Jusqu'ici une citation du
+ *  registre ne portait QUE son numéro : tout correctif d'app qui insère des
+ *  lignes au-dessus la rendait fausse, et sous l'ordre « tous les lots
+ *  corrigent l'app » cela se produit à chaque correction. Mesuré chez moi :
+ *  une insertion contrôlée de 90 lignes dans `RichtigstellungMarke.jsx` périme
+ *  **478** des citations posées d'un coup. L'exemption par le FAIT (le relevé
+ *  d'ici refait-il le même lien ?) évitait le rouge — mais **une citation
+ *  exemptée est une citation qui n'est plus vérifiée**, et c'est le trou que
+ *  cette empreinte ferme : la ligne citée se RETROUVE par son texte, où
+ *  qu'elle soit allée dans son fichier, et elle continue d'être jugée.
+ *
+ *  POURQUOI UNE EMPREINTE ET NON LE TEXTE LUI-MÊME, mesuré et non estimé :
+ *  l'empreinte des 22 973 citations coûte **621 013 octets** sur un registre
+ *  de 12 205 044 (12 205 044 → 12 826 057, **+5,1 %**) ; le texte des mêmes
+ *  lignes en coûterait près du triple. Mais le poids n'est pas la raison
+ *  principale : **recopier des lignes de source dans un artefact versionné y
+ *  recopierait tout ce qu'elles portent**, et une empreinte situe la ligne
+ *  sans rien divulguer de son contenu.
+ *
+ *  Normalisation : les blancs se replient, les bords se coupent. Une
+ *  réindentation ne périme donc pas une citation ; une ligne RÉÉCRITE, si, et
+ *  c'est voulu — là, le fait doit être rejugé et non retrouvé. */
+export const ligneEmpreinte = (q, datei, zeile) => {
+  const d = q && q.get(datei);
+  const t = d && d.zeilen[(zeile | 0) - 1];
+  return typeof t === "string"
+    ? createHash("sha256").update(t.replace(/\s+/g, " ").trim()).digest("hex").slice(0, 12)
+    : null;
+};
+
 export function erheben(racine, deps) {
   const q = quelleLesen(racine);
   const sch = new Schluessel(q);
@@ -1182,8 +1216,13 @@ export function erheben(racine, deps) {
         art: faktArt(f.fakt),
         ecrivain: {
           porte: t.porte, modul: t.modul, datei: t.datei, zeile: t.zeile, profile,
+          // l'empreinte de la ligne citée : son numéro s'estampille du socle,
+          // son TEXTE la retrouve au socle suivant (voir `ligneEmpreinte`).
+          ...(() => { const e = ligneEmpreinte(q, t.datei, t.zeile); return e ? { empreinte: e } : {}; })(),
           ...(rechte ? { rechte } : {}),
-          ecriture: { datei: f.stelle.datei, zeile: f.stelle.zeile, ...(f.rpc ? { rpc: f.rpc } : {}), ...(f.ueberTrigger ? { ueberTrigger: true } : {}) },
+          ecriture: { datei: f.stelle.datei, zeile: f.stelle.zeile,
+            ...(() => { const e = ligneEmpreinte(q, f.stelle.datei, f.stelle.zeile); return e ? { empreinte: e } : {}; })(),
+            ...(f.rpc ? { rpc: f.rpc } : {}), ...(f.ueberTrigger ? { ueberTrigger: true } : {}) },
           ...(f.via.length ? { via: f.via.map((v) => (v.porte || v.funktion) + "@" + v.datei + ":" + v.zeile) } : {}),
         },
         ...(domaene ? { domaene } : {}),
@@ -1192,6 +1231,7 @@ export function erheben(racine, deps) {
           modul: modulVon(l.datei),
           [/\.jsx$/.test(l.datei) ? "ecran" : "fonction"]: l.einheit,
           datei: l.datei, zeile: l.zeile,
+          ...(() => { const e = ligneEmpreinte(q, l.datei, l.zeile); return e ? { empreinte: e } : {}; })(),
           profile: p,
           weg: l.weg,
           ...(l.via.length ? { via: l.via } : {}),
