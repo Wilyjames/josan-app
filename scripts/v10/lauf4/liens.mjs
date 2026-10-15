@@ -1327,13 +1327,24 @@ export function notOrte(erg, ankerId) {
  *  qu'un code de sortie qui dépendrait d'une main humaine serait un rouge que
  *  personne ne peut corriger.
  *
- *  À null, la liste est simplement « à signer », et le document le dit. */
+ *  À null, la liste est simplement « à signer », et le document le dit.
+ *
+ *  15.10.2026, SECONDE SIGNATURE, ET LE CHIFFRE QU'ELLE CORRIGE. La première
+ *  couvrait 590 lignes ; la mesure en rendait une de plus, donc la garde
+ *  ci-dessus l'avait périmée, et c'est elle qui a fait redemander la
+ *  signature. Wilfrid l'a redonnée. Le document de passation annonçait
+ *  « 590 → 597 lignes » : ce 597 était un chiffre RELAYÉ et jamais remesuré.
+ *  La mesure du jour sur la tête du socle (train 88, b450252e0) rend
+ *  371 fonctions à un côté vide sur 765, par classe 4 + 273 + 314, hors
+ *  classe 0, OUVERT 0 — donc **591 lignes**, et l'écart avec la signature
+ *  précédente était d'UNE ligne, pas de sept. Un chiffre relayé n'est pas un
+ *  chiffre publié. */
 export const SIGNATURE_PHASE_B = {
   qui: "Wilfrid",
   jour: "2026-10-15",
-  mots: "je siigne sur exclusion-phase",
-  canal: "à la fenêtre K1 des liens (Claude Code), sur la liste mesurée le 15.10.2026",
-  lignesSignees: 590,
+  mots: "je resigne  pour la phase B",
+  canal: "à la fenêtre de coordination du LAUF 4 (Claude Code), sur la liste remesurée le 15.10.2026 : 591 lignes, porte B OUVERT 0",
+  lignesSignees: 591,
 };
 
 /** LA PROSE DE LA LISTE À SIGNER (porte B de la phase B).
