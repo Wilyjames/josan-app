@@ -43,8 +43,10 @@ export const CAS = JSON.parse(readFileSync(join(LAUF4, "outils/M4/cas-presumes.j
  *  tombera — et c'est voulu : la file devra alors être relue, pas le banc
  *  rafistolé. La première ligne du fichier porte `_entete` : ce n'est pas une
  *  cause, on la saute. */
-const ATTENDU = readFileSync(join(LAUF4, "BEFUNDE-M4-REJEU-DES-PRESUMES.jsonl"), "utf8")
-  .trim().split("\n").map((l) => JSON.parse(l)).filter((x) => !x._entete);
+const TOUTES = readFileSync(join(LAUF4, "BEFUNDE-M4-REJEU-DES-PRESUMES.jsonl"), "utf8")
+  .trim().split("\n").map((l) => JSON.parse(l));
+const ENTETE = TOUTES.find((x) => x._entete);
+const ATTENDU = TOUTES.filter((x) => !x._entete);
 const attenduDe = (id) => ATTENDU.filter((x) => x.id === id);
 
 /** CE QUE CE BANC AFFIRME D'UN ÉCART, ET POURQUOI PAS PLUS.
@@ -118,20 +120,40 @@ afterAll(() => {
 });
 
 describe("M4 · le rendu du rejeu", () => {
-  // 15.10.2026, TRAIN 98 — CINQUANTE-QUATRE, ET LA CINQUANTE-CINQUIÈME EST
-  // FERMÉE, PAS PERDUE. Le DOUBLE CLICK de
-  // `2026-11-26|einsatzleiter|passage|notificationsRepository.sende#kontrolle`
-  // retombait PASS après le lot K2. L'auteur de ce banc avait écrit quoi faire
-  // ce jour-là — « la file devra alors être relue, PAS LE BANC RAFISTOLÉ » —
-  // donc la cause sort de la file, et le `_entete` la garde sous `fermees` avec
-  // son avant/après et le motif. Le compte suit la file ; il ne la commande pas.
-  // L'id garde sa ligne IDEMPOTENCE, d'où 34 gestes et 26 portes inchangés :
-  // c'est ce qui prouve qu'on a retiré UNE cause et non un geste.
-  it("54 causes présumées, 34 gestes, 26 portes — et pas une cause orpheline", () => {
-    expect(ATTENDU).toHaveLength(54);
-    expect(new Set(ATTENDU.map((x) => x.id)).size).toBe(34);
-    expect(new Set(ATTENDU.map((x) => x.tor)).size).toBe(26);
-    expect(ATTENDU.filter((x) => x.etat !== "CONFIRMÉ")).toEqual([]);
+  //  15.10.2026, TRAIN 98 — UNE CAUSE INFIRMÉE RESTE DANS LA FILE, ELLE
+  //  N'EN SORT PAS. Les deux familles du geste
+  //  `2026-11-26|einsatzleiter|passage|notificationsRepository.sende#kontrolle`
+  //  retombent PASS après le lot K2. L'auteur avait écrit quoi faire ce jour-là
+  //  — « la file devra alors être relue, PAS LE BANC RAFISTOLÉ ».
+  //
+  //  J'AI D'ABORD RETIRÉ LA LIGNE, ET C'ÉTAIT LA MAUVAISE MAIN : ce geste est
+  //  dans `CAS`, donc l'ôter en faisait une CAUSE ORPHELINE et cassait la garde
+  //  trois lignes plus bas. Le mot juste était déjà dans la maison — l'en-tête
+  //  portait `infirmees: 0` depuis le premier jour. Une cause infirmée se
+  //  CLASSE, elle ne se supprime pas : son avant/après et son motif restent
+  //  lisibles à l'endroit même où elle avait été accusée.
+  //
+  //  ET IL Y EN AVAIT DEUX, PAS UNE. A2 n'avait compté qu'un DOUBLE CLICK :
+  //  l'IDEMPOTENCE du même geste était MASQUÉE, les assertions tombant dans
+  //  l'ordre et la première arrêtant le cas. Un échec en cache un autre, et
+  //  seul le second tour le montre.
+  //
+  //  LE COMPTE NE SE FIGE PLUS ICI : il se lit dans l'en-tête, qui est la
+  //  seule source. Un littéral recopié dans le banc serait un second endroit
+  //  où vit le même chiffre, et les deux finiraient par diverger.
+  it("les causes présumées, leurs gestes et leurs portes — et pas une cause orpheline", () => {
+    expect(ATTENDU).toHaveLength(ENTETE.causes);
+    expect(new Set(ATTENDU.map((x) => x.id)).size).toBe(ENTETE.gestes);
+    expect(new Set(ATTENDU.map((x) => x.tor)).size).toBe(ENTETE.portes);
+    // Le vocabulaire est fermé, et l'en-tête compte ce que la file porte.
+    expect(ATTENDU.filter((x) => !["CONFIRMÉ", "INFIRMÉ"].includes(x.etat))).toEqual([]);
+    expect(ATTENDU.filter((x) => x.etat === "CONFIRMÉ")).toHaveLength(ENTETE.confirmees);
+    expect(ATTENDU.filter((x) => x.etat === "INFIRMÉ")).toHaveLength(ENTETE.infirmees);
+    // Une infirmée dit POURQUOI et depuis quand, sinon c'est un défaut effacé.
+    for (const x of ATTENDU.filter((y) => y.etat === "INFIRMÉ")) {
+      expect(x.rejeu, `${x.famille} sur ${x.id}`).toBe("PASS");
+      expect(String((x.infirmee || {}).motif || "").length, `motif de ${x.id}`).toBeGreaterThan(60);
+    }
     // chaque cause attendue appartient à un cas rejoué, et chaque cas porte au
     // moins une cause : sans cela, le banc affirmerait moins qu'il ne prétend.
     const ids = new Set(CAS.map((c) => c.id));
