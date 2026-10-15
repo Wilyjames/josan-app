@@ -102,6 +102,40 @@ d'écran que la sienne range peut-être ailleurs. **La mesure qui tranche** : jo
 ma définition sur SES 12 jours. Je la jouerai dès que sa branche portera son
 relevé.
 
+### 1ter. **MA PRÉDICTION, ÉCRITE AVANT SON RELEVÉ, POUR QU'ELLE PUISSE ÊTRE RÉFUTÉE**
+
+La coordination me demande de poser la question dans les DEUX sens et non dans
+le mien. Voici donc, **avant de voir ses 12 jours**, ce que mes propres chiffres
+m'obligent déjà à concéder, et ce qu'ils ne concèdent pas.
+
+**CE QUE JE CONCÈDE DÉJÀ : l'hypothèse (b) ne peut pas porter tout l'écart.**
+C'est de l'arithmétique sur des chiffres déjà publiés, pas une mesure neuve. Si
+sa définition rangeait ailleurs la TOTALITÉ de mes 400 gestes d'écran — le cas
+le plus favorable à (b) — mon taux tomberait à **1 106 / 6 783 = 16,3 %**, et
+non à 12,3 %. La cause E vaut **5,9 points** sur un écart de **9,9 points** :
+elle en explique au mieux **60 %**. Il reste **4,0 points, soit environ 271
+gestes**, que (b) seule n'explique pas.
+
+**DONC L'UNE DES TROIS AU MOINS EST VRAIE, et je n'en choisis aucune :**
+
+| | hypothèse | ce qui la confirmerait sur SON relevé |
+|---|---|---|
+| (a) | son rejeu a **RÉPARÉ** des causes que le socle porte encore | les gestes non mesurés chez moi et mesurés chez elle se concentrent dans mes causes **M**, **D** et **O** — et c'est une BONNE nouvelle mesurable : elle dit quelles réparations marchent |
+| (b) | nos **définitions** diffèrent | l'écart se concentre dans ma cause **E** — et il plafonne alors à 5,9 points, donc il en reste |
+| (c) | **la composition des jours diffère** | ses 12 jours ne sont pas un douzième-vingt-huitième représentatif : le taux par jour varie, et je n'ai pas vérifié que mes 28 jours sont homogènes |
+
+**(c) est l'hypothèse que je n'avais pas nommée dans mon premier envoi, et c'est
+la moins flatteuse pour moi** : elle dit que comparer un taux de 28 jours à un
+taux de 12 jours peut être illégitime même si nos définitions coïncident. Je ne
+l'ai pas mesurée — mon taux par jour, je ne l'ai pas regardé. Tant que je ne
+l'ai pas fait, **mon 22,2 % est un taux global et non une prévision pour douze
+jours quelconques.**
+
+**CE QUI ME RÉFUTERAIT** : si, sur ses 12 jours, MA définition rend un taux
+proche de 12,3 %, alors mon chiffre ne décrit pas l'instrument mais le socle, et
+c'est (a) — j'aurai mesuré juste et conclu trop large. J'écris cela maintenant
+pour ne pas pouvoir le réécrire après.
+
 ### 1bis. **LE VERT VIDE : ZÉRO.** Ma définition, puis mon chiffre
 
 > **Est un VERT VIDE un geste `PASS` dont AUCUN contrôle n'a été joué (tous
