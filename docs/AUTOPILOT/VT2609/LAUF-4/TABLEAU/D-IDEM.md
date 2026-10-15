@@ -31,10 +31,21 @@ Branche : `l4c-didem`, partie de `origin/v2-socle` = `4f70dd84c` (train 74),
 
 ## RECYCLE — ET LA PASSATION, ÉCRITE POUR LA FENÊTRE SUIVANTE
 
-**RECYCLE D-IDEM `2046a08be`** — base à reprendre : socle `ddb4f1d77`
-(trois trains cette nuit, chaîne entière à zéro), **à MERGER dans `l4c-didem`,
-jamais à repartir de zéro** (voir le piège ci-dessous). Cette fenêtre a dépassé
-la borne :
+**RECYCLE D-IDEM `2ab73af44`** — **le socle `c925412a2` (train 81) EST DÉJÀ
+FUSIONNÉ ici**, sans conflit, et les 13 bancs rejoués dessus sont verts : la
+fenêtre neuve n'a donc rien à rebaser, elle part de cette tête.
+
+> **LE QUOTA N'EST PAS LE CONTEXTE — DEUX JAUGES, DEUX §.** COORD écrit « le
+> quota est revenu » : c'est la jauge d'usage du **§4 point 6**
+> (`rate_limit_info`), et elle est en effet `allowed`. La borne qui arrête cette
+> fenêtre est l'autre, le **§4 point 1** : `context_usage.used_tokens`, à
+> **plus de 420 000** pour 300 000 — une fenêtre pleine coûte à CHAQUE tour,
+> quota ou pas, et c'est exactement ce que le recyclage existe pour éviter.
+> Cette fenêtre fait donc ce que la règle dit : ce qui est court et sûr, puis
+> elle pousse et s'arrête. **Les 22 portes restantes sont pour la fenêtre
+> neuve**, qui lira cette page et travaillera à bas coût.
+
+Cette fenêtre a dépassé la borne :
 `context_usage.used_tokens` = **416 892**, soit 1,4 fois les 300 000 du §4
 point 1. Elle pousse, écrit sa passation et s'arrête ; elle n'ouvre PAS la
 campagne de mesure des 39 avis, qui est précisément le travail qu'une fenêtre
