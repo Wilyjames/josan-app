@@ -1,0 +1,12 @@
+{
+  "familie": "tor-koordinationRepository-todoStatus",
+  "schirm": "todos",
+  "braucht": ["id"],
+  "toren": ["koordinationRepository.todoStatus"],
+  "schritte": [
+    { "klick": "[data-anker=\"aufgabe-panel-zeile\"][data-id=\"${eingabe.id}\"]", "nav": true },
+    { "klick": "[data-anker=\"aufgabe-panel-erledigen\"]", "nav": true },
+    { "klick": "[data-anker=\"aufgabe-panel-bestaetigen\"]" }
+  ],
+  "anmerkung": "AufgabePanel.jsx (écran « todos », registre : BE|einsatzleiter|einsatzleiter-todos-meine-aufgaben) : ligne Zeile (:88-94) porte le MÊME idiome clef+ancre que CET l'a donné — data-anker=\"aufgabe-panel-zeile\" (fixe) + data-id={t.id} (réel, confirmé par le dossier : id=\"vt2609-aufg-einsatzleiter-01\", pas un remplacement) — composable en [data-anker=\"...\"][data-id=\"${eingabe.id}\"] (seite.mjs:64-78 accepte un sélecteur déjà composé). Le clic ouvre le panneau détail à droite (aktuell=t). LES SIX COMMANDES (aufgabe.js:390-397, BEFEHLE) portent chacune un data-anker FIXE PAR COMMANDE (aufgabe-panel-starten/-blockieren/-erledigen/-zurueckgeben/-pruefen), PAS le mot du statut cible : contrairement à koordinationRepository.berichtStatusSetzen (data-testid=\"bericht-setz-\"+s, où s EST le statut), le DSL ne peut pas construire ${eingabe.status} vers le bon data-anker sans une table de correspondance (interdite, schritte.mjs : pas de transform). CE GABARIT COUVRE DONC SPÉCIFIQUEMENT status=\"erledigt\" (l'eingabe vérifiée ce soir par _outils/dossier.mjs, exemplePassage) : la commande \"erledigen\" a braucht=\"nachweis\" (:394), donc son clic (offenbar=true, :248,259) n'agit pas tout de suite — il ouvre le champ Nachweis (AufgabePanel.jsx:296-326), d'où le second klick nav:true. nachweisPflichtig(t) (aufgabe.js:182-184) n'est vrai que si t.nachweisPflicht — absent de l'eingabe (aucune clef \"nachweis\" dans eingabeKeysFrequence), donc je laisse le champ vide (label sans *, :299) plutôt que d'inventer une valeur ; aufgabeStatusFehler (aufgabe.js:285-288) ne l'exige alors pas, le bouton Bestätigen (:314-318) reste actif. braucht=[id] seulement : status n'est lu par aucun pas (recette câblée pour \"erledigen\", pas interpolée). DOUTE DOCUMENTÉ : un autre statut cible dans une variante ultérieure demanderait un pas 2 différent (ex. data-anker=\"aufgabe-panel-starten\", clic direct sans formulaire, braucht=null) — hors de ce que je peux écrire sans brancher sur une valeur, donc ce gabarit ne couvre QUE ce que l'eingabe d'aujourd'hui demande."
+}

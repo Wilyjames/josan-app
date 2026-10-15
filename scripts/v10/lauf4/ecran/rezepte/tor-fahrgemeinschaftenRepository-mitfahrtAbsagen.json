@@ -1,0 +1,12 @@
+{
+  "familie": "tor-fahrgemeinschaftenRepository-mitfahrtAbsagen",
+  "schirm": "ma/profil",
+  "braucht": ["grund"],
+  "toren": ["fahrgemeinschaftenRepository.mitfahrtAbsagen"],
+  "schritte": [
+    { "klick": "section.sec:has(.sec-t:has-text(\"MEINE FAHRGEMEINSCHAFT\")) .kf-item:has(button:has-text(\"Kann nicht mitfahren\")) button:has-text(\"Kann nicht mitfahren\")" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "App.jsx:20094-20244 (MaFahrgemeinschaftPanel) : bouton ✗ Kann nicht mitfahren (:20237-20244, offert seulement !binFahrer, donc au passager) ouvre frage() (Begründung obligatoire, :20233-20237) ; le clic écrit DEUX portes à la suite — fgProblemRepository.melden (:20240-20241, hors de ma porte) puis fahrgemeinschaftenRepository.mitfahrtAbsagen(f.id,{maId,name},text,name) (:20243) — c'est bien cette seconde écriture qui porte `tor`. braucht=[grund]. Même doute que empfangZurueckziehen : la carte visée est la PREMIÈRE de la liste (.slice(0,4), triée par date) qui offre ce bouton ; eingabe (id, person{maId,name}, grund, akteur, basis) ne porte pas de clef pour en distinguer plusieurs — exact pour le monde mesuré ce soir (même Fahrgemeinschaft VT2609-B06 Nürnberg 27.11 que les deux portes sœurs), à vérifier par CET si un acteur porte plus d'une FG vivante."
+}
