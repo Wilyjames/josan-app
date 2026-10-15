@@ -597,3 +597,59 @@ describe("le bac à sable rendu moins cher rend la même chose", () => {
     expect(fussabdruck(neuf)["state:x"]).not.toBe(un["state:x"]);
   });
 });
+
+// ============================================================
+//  CORRECTIF ⑦ — UN FILTRE SILENCIEUX EST PIRE QU'UN ROUGE.
+//
+//  `LESER` est indexé par la CLEF de l'écran (sept lecteurs) ; le geste nomme
+//  souvent autre chose. La ligne d'avant écartait ces lectures SANS LE DIRE,
+//  puis la règle stricte du magasin s'appliquait à une trace que le Rückweg
+//  garde EXPRÈS. Mesuré : 1 126 lectures ont un lecteur, 12 218 étaient
+//  écartées en silence.
+// ============================================================
+describe("correctif ⑦ — la lecture écartée se DIT", () => {
+  it("la liste des écrans sans lecteur se calcule, et « absent » reste hors du compte", async () => {
+    const { LESER } = await import("../../../scripts/v10/lauf4/banc/leser.mjs");
+    const lesen = [
+      { schirm: "plan" }, { schirm: "Leistungsnachweise" }, { schirm: "lohnmonat" },
+      { schirm: "ln", zustand: "absent" },
+    ];
+    const lesbar = lesen.filter((l) => l.zustand !== "absent");
+    const ohneLeser = [...new Set(lesbar.filter((l) => !LESER[l.schirm]).map((l) => l.schirm))];
+    // « plan » a son lecteur ; les deux autres NON, et il faut le dire.
+    expect(ohneLeser).toEqual(["Leistungsnachweise", "lohnmonat"]);
+    // Une lecture déclarée « absent » n'entre pas dans le compte : le geste
+    // dit lui-même qu'il n'y a rien à relire.
+    expect(ohneLeser).not.toContain("ln");
+  });
+
+  it("LE TÉMOIN QUI MORD : le contrôle NOMME ce qu'il a perdu avant de juger au magasin", async () => {
+    const { readFileSync } = await import("node:fs");
+    const txt = readFileSync("scripts/v10/lauf4/banc/pruefer.mjs", "utf8");
+    // Le filtre ne doit plus jeter en silence : la liste perdue est calculée…
+    expect(txt).toContain("const ohneLeser = [...new Set(lesbar.filter((l) => !LESER[l.schirm])");
+    // …portée dans la mesure, pour qu'un relevé la garde…
+    expect(txt).toContain("mesure.ohneLeser = ohneLeser;");
+    // …et dite dans le motif, avec le nom des écrans.
+    expect(txt).toContain("le banc n'a AUCUN lecteur pour");
+    // Et un rouge jugé au magasin SANS lecteur devient une abstention, jamais
+    // une accusation : c'est la bascule que ce correctif tient.
+    expect(txt).toContain('? r("RÜCKWEG", NS, s.text, `${inverse} ne remet pas l\'état du magasin');
+    // Et la phrase d'origine reste INTACTE quand rien n'a été perdu.
+    expect(txt).toContain('`${inverse} ne remet pas l\'état d\'avant : ${ab.details.join(" ; ")}`');
+  });
+
+  it("les deux VRAIS homonymes sont nommés, et PAS devinés", async () => {
+    const { LESER } = await import("../../../scripts/v10/lauf4/banc/leser.mjs");
+    // Mesuré sur tout le Drehbuch : « lohnmonat » (369 lectures) et
+    // « Wochenplan » (8) sont le même mot qu'une clef, dans une autre
+    // écriture. On ne les ALIASE PAS ici : rapprocher un libellé d'une clef
+    // par ressemblance est exactement le piège de la table `--banc-anker`,
+    // où « plan » désigne deux écrans différents. Le banc DIT qu'il n'a pas
+    // de lecteur ; c'est à l'écrivain du geste de nommer la clef.
+    expect(LESER["lohn-monat"]).toBeTypeOf("function");
+    expect(LESER.wochenplan).toBeTypeOf("function");
+    expect(LESER.lohnmonat).toBeUndefined();
+    expect(LESER.Wochenplan).toBeUndefined();
+  });
+});

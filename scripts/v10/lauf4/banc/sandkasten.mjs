@@ -33,7 +33,7 @@ import { MEM, setDemo, setGlobalDemo } from "../../../../src/lib/storage.js";
 import { setVerlaufAkteur } from "../../../../src/lib/verlauf.js";
 import { setSchreibRechteAktuell } from "../../../../src/lib/roles.js";
 import { lohnsaetzeVergessen } from "../../../../src/lib/lohnsaetze.js";
-import { notificationsRepository, _resetDemo } from "../../../../src/modules/notifications/repository.js";
+import { notificationsRepository, _resetDemo, meldungUnveraendert } from "../../../../src/modules/notifications/repository.js";
 import { planungRepository } from "../../../../src/data/repositories/planung.js";
 import { torenNeuSetzen } from "../../../../src/__tests__/vt2609/welt/kalender.js";
 
@@ -320,19 +320,29 @@ export function neueJournalEintraege(vor, nach) {
 //  qui a bougé a été réémis.
 // ------------------------------------------------------------
 
-/** La forme JUGÉE d'un avis : tout ce que `sende` range sous son id. */
-const avisForm = (n) => JSON.stringify(Object.keys(n || {}).sort().map((k) => [k, n[k]]));
+//  AFFINÉ LE 15.10.2026, SUR UNE REMARQUE DE D2 RELAYÉE PAR LA COORDINATION,
+//  ET C'EST LA BONNE FAÇON DE LE DIRE : « un instrument qui définit un mot
+//  autrement que le programme qu'il mesure ne mesure pas ce programme ».
+//  Ma première version comparait les avis par une forme À MOI. Or l'app a
+//  DÉJÀ sa définition, exportée pour cela : `meldungUnveraendert`
+//  (notifications/repository.js:319), et c'est elle que `sende` consulte
+//  pour trancher entre GARDER l'entrée d'origine et la REMPLACER (:277-285).
+//  Elle nomme aussi ce qu'elle ignore — `created_at`, et rien d'autre.
+//  Le banc emploie donc la fonction de la maison, et non une imitation : si
+//  la maison change d'avis sur ce qu'est « le même avis », le banc suit sans
+//  que personne ait à s'en souvenir.
 
 /** Les avis apparus OU réémis entre deux états. Un avis réémis sous un id
  *  déjà présent porte `wieder: true` : la cloche a sonné, et le relevé dit
  *  laquelle des deux façons. */
 export function neueMeldungen(vor, nach) {
-  const alt = new Map((vor.meldungen || []).filter(Boolean).map((n) => [n.id, avisForm(n)]));
+  const alt = new Map((vor.meldungen || []).filter(Boolean).map((n) => [n.id, n]));
   const raus = [];
   for (const n of nach.meldungen || []) {
     if (!n) continue;
-    if (!alt.has(n.id)) { raus.push(n); continue; }
-    if (alt.get(n.id) !== avisForm(n)) raus.push({ ...n, wieder: true });
+    const avant = alt.get(n.id);
+    if (avant === undefined) { raus.push(n); continue; }
+    if (!meldungUnveraendert(avant, n)) raus.push({ ...n, wieder: true });
   }
   return raus;
 }
