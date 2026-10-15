@@ -775,9 +775,34 @@ const kv = {
     // second clic (réseau lent, double-tap) fabriquait un deuxième Beleg avec
     // le même PDF et le même montant — et le chantier payait son plein deux
     // fois dans `kraftstoffProBaustelle`. On rend celui qui existe déjà.
-    const dubl = dateiId
-      ? (S.belege || []).find((b) => b && b.direkt && !b.geloescht && b.dateiId === dateiId)
-      : null;
+    // 15.10.2026 · D1 — LA GARDE ÉTAIT ACCROCHÉE AU FICHIER, ET LE POSTFACH
+    // EN ENVOIE SANS. La signature laisse `dateiId` absent, et la porte écrit
+    // alors `dateiId: null` : un Tankbeleg du Postfach sans pièce passait donc
+    // DEUX FOIS cette garde, et le chantier payait son plein deux fois dans
+    // `kraftstoffProBaustelle` — exactement le dommage que le commentaire
+    // ci-dessus dit empêcher. Mesuré : avec un fichier 1 Beleg, sans fichier 2.
+    // (Relevé du banc de K12, `BEWEIS-BANC-2026-12-04.jsonl:78`, DOUBLE CLICK
+    // et IDEMPOTENCE : le seul des neuf FAIL de ce lot qui était un défaut
+    // d'app encore ouvert.)
+    //
+    // Faute de fichier, c'est le CONTENU qui identifie le dépôt : le montant,
+    // la période de l'Einsatz, la station, la note. Un second plein réel en
+    // diffère toujours par l'un des quatre — et s'il n'en diffère par aucun,
+    // il est indiscernable d'un double-clic, ce que la maison a déjà tranché
+    // pour la pièce jointe (« un seul justificatif »). Pour qu'un dépôt
+    // vraiment distinct passe, il suffit de ce qui le distingue : son fichier,
+    // son montant, sa période ou sa note.
+    const gleich = (b) => b && b.direkt && !b.geloescht
+      && (dateiId
+        ? b.dateiId === dateiId
+        : !b.dateiId
+          && (b.belegBetrag == null ? null : b.belegBetrag)
+             === (belegBetrag == null ? null : rund2(belegBetrag))
+          && (b.von || null) === (von || null)
+          && (b.bis || null) === (bis || null)
+          && clean(b.tankstelle) === clean(tankstelle)
+          && clean(b.note) === clean(note));
+    const dubl = (S.belege || []).find(gleich);
     if (dubl) return { beleg: dubl };
     // 17.09.2026 (Gate Sweep ④) — ce Beleg n'a pas de transaction, mais il
     // porte un MONTANT que le Baustellenkasten compte dans ses Kosten et que
@@ -1250,6 +1275,19 @@ const kv = {
         });
       })(),
       verbuchtDifferenz: neuDiff };
+    // 15.10.2026 · D1 (Gate Sweep ⑦) — LE MÊME FICHIER REDÉPOSÉ N'EST PAS UN
+    // COMPLÉMENT. La garde du dessus (`alt.status !== "eingereicht" → refus`)
+    // porte sur un statut que le SUCCÈS DE CETTE PORTE NE DÉPLACE PAS : un
+    // Beleg complété reste « eingereicht ». Le second appel passait donc, et
+    // n'écrivait rien — `dateien` est un `new Set`, le même fichier n'y entre
+    // pas deux fois ; sans `belegBetrag` la somme ne bouge pas ; `delta` vaut
+    // 0, donc aucune Bewegung — mais la cloche « bitte erneut prüfen » repartait
+    // au gestionnaire, sans `id`, donc elle S'EMPILAIT : on le rappelait sur un
+    // dossier qui n'avait pas changé. Une garde de transition ne suffit pas à
+    // tenir une porte : il faut qu'elle surveille quelque chose que le succès
+    // déplace. Ici, c'est le CONTENU qui tranche. Un vrai complément (fichier
+    // neuf, montant, ticket OCR) change `beleg` et passe comme avant.
+    if (JSON.stringify(beleg) === JSON.stringify(alt)) return { beleg: alt, korrektur: 0 };
     await sSet(FUELREQ_KEY, {
       ...S,
       belege: S.belege.map((b) => (b.id === alt.id ? beleg : b)),

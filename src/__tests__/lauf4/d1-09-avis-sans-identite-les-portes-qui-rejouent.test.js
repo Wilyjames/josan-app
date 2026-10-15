@@ -20,6 +20,13 @@
 //  `list("ma:" + id)` au lieu d'un `list({art:"ma", id})` avait rendu le
 //  témoin rouge avec le défaut.
 //
+//  LA RÈGLE DE CE BANC A ÉTÉ RESSERRÉE LE 15.10.2026, sur un cas nommé par
+//  une seconde fenêtre D1 : `kraftstoff#belegErgaenzen` (bloc ⑧). Lire la
+//  garde ne suffit pas — il faut demander si LE SUCCÈS DE LA PORTE DÉPLACE CE
+//  QUE LA GARDE SURVEILLE. Une porte peut être RAPPELÉE sans rien écrire, et
+//  sonner quand même. C'est la formulation juste, et elle est plus étroite
+//  que « la porte peut rejouer ».
+//
 //  ET LE REMÈDE N'EST PAS PARTOUT UN ID. Là où la garde ⑦ manque, poser un
 //  id ferait TAIRE la cloche sans empêcher la seconde écriture : la pièce
 //  double resterait, silencieuse. Chaque porte dit donc ici ce qui la
@@ -34,13 +41,14 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import fs from "node:fs";
-import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { MEM, setDemo, setGlobalDemo } from "../../lib/storage.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";
 import { _resetDemo, notificationsRepository } from "../../modules/notifications/repository.js";
 import { fahrgemeinschaftenRepository } from "../../modules/fahrgemeinschaft/repository.js";
 import { klaerungRepository } from "../../modules/ln/klaerung.js";
 import { lnManagementRepository } from "../../modules/ln/managementRepository.js";
+import { kraftstoffRepository, FUELREQ_KEY } from "../../modules/kraftstoff/repository.js";
 import { lohnKlaerungRepository } from "../../modules/lohn/klaerung.js";
 import { entscheidungRepository } from "../../modules/statistik/entscheidungen.js";
 import { unterkunftRepository, unterkunftZuordnungRepository,
@@ -255,10 +263,85 @@ describe("⑤ Unterkunft · `anlegen`, `beenden`, `unterkunftProblemMelden`", ()
 });
 
 // ------------------------------------------------------------
+//  ⑧ KRAFTSTOFF · `belegErgaenzen` — LA PORTE QU'ON PEUT RAPPELER
+//  SANS QU'ELLE ÉCRIVE RIEN.
+//
+//  LA RÈGLE DE CE BANC ÉTAIT TROP LARGE, et c'est une seconde fenêtre D1 qui
+//  l'a montrée sur un cas nommé. Je classais une porte « gardée » dès qu'une
+//  garde de transition refusait le second appel. Mais la garde d'ici
+//  (`alt.status !== "eingereicht" → refus`) porte sur un statut que le SUCCÈS
+//  DE LA PORTE NE CHANGE PAS : un Beleg complété reste « eingereicht ». Le
+//  second appel passe donc la garde, n'écrit RIEN de nouveau — `dateien` est
+//  un `new Set`, le même fichier n'y entre pas deux fois ; sans `belegBetrag`
+//  la somme ne bouge pas ; `delta` vaut 0, donc aucune Bewegung — et la
+//  cloche repart quand même, sans `id`, donc elle S'EMPILE.
+//
+//  LA FORMULATION JUSTE, PLUS ÉTROITE, celle que ce banc suit désormais :
+//  un avis empile si sa porte peut être RAPPELÉE — pas seulement si elle peut
+//  RÉÉCRIRE. Lire la garde ne suffit pas : il faut demander si le succès de
+//  la porte déplace ce que la garde surveille.
+// ------------------------------------------------------------
+const ANFRAGE = {
+  maId: "P-D1-AVIS-MA", name: "Timon Ruf", maName: "Timon Ruf",
+  besonderheit: true, besonderheitGrund: "Sonderfahrt",
+  startAdresse: "Bahnhofstr. 5, Speyer", zielAdresse: "Hauptstr. 12, Mannheim",
+  kmBerechnet: 42.4, betragVorschlag: 61.63, fahrzeugId: "DA-AB 1100",
+};
+
+/** Une Anfrage acceptée, versée, avec son Tankbeleg DÉPOSÉ (« eingereicht »). */
+async function belegEingereicht() {
+  const a = await kraftstoffRepository.einreichen({ ...ANFRAGE });
+  await kraftstoffRepository.annehmen({ anfrageId: a.id, betragFreigegeben: 55,
+    notiz: "Nur Hinfahrt bezahlt", bearbeiter: "Kraftstoff-Manager" });
+  const S = MEM[FUELREQ_KEY];
+  const tx = S.transaktionen.find((t) => t.anfrageId === a.id);
+  await kraftstoffRepository.belegEinreichen({ maId: ANFRAGE.maId,
+    transaktionId: tx.id, dateiId: "d-1", belegBetrag: 48.9 });
+  const beleg = MEM[FUELREQ_KEY].belege.find((b) => b.transaktionId === tx.id);
+  return { tx, beleg };
+}
+
+describe("⑧ Kraftstoff · le même fichier redéposé", () => {
+  it("TÉMOIN GARDÉ : `belegEinreichen` refuse le second dépôt, nommément", async () => {
+    const { tx } = await belegEingereicht();
+    await expect(kraftstoffRepository.belegEinreichen({ maId: ANFRAGE.maId,
+      transaktionId: tx.id, dateiId: "d-1", belegBetrag: 48.9 }))
+      .rejects.toThrow("Tankbeleg bereits eingereicht");
+  });
+
+  it("le même fichier redéposé n'écrit rien — et ne sonne donc qu'UNE fois", async () => {
+    const { tx } = await belegEingereicht();
+    const arg = { transaktionId: tx.id, dateiId: "d-2" };
+    await kraftstoffRepository.belegErgaenzen({ ...arg }, "Mitarbeiter");
+    const apres1 = JSON.stringify(MEM[FUELREQ_KEY]);
+    await kraftstoffRepository.belegErgaenzen({ ...arg }, "Mitarbeiter");
+    // ① le monde est IDENTIQUE : c'est bien un non-geste, pas un acte.
+    expect(JSON.stringify(MEM[FUELREQ_KEY])).toBe(apres1);
+    // ② donc le gestionnaire n'est dérangé qu'une fois.
+    expect(await glocken(DISPO("kraftstoff"), "tankbeleg_ergaenzt")).toHaveLength(1);
+  });
+
+  it("un VRAI complément passe toujours, et sonne", async () => {
+    const { tx } = await belegEingereicht();
+    await kraftstoffRepository.belegErgaenzen(
+      { transaktionId: tx.id, dateiId: "d-2" }, "Mitarbeiter");
+    const r = await kraftstoffRepository.belegErgaenzen(
+      { transaktionId: tx.id, dateiId: "d-3", belegBetrag: 4.1 }, "Mitarbeiter");
+    expect(r.beleg.dateien).toContain("d-3");
+    expect(r.beleg.belegBetrag).toBe(53);
+    expect(await glocken(DISPO("kraftstoff"), "tankbeleg_ergaenzt")).toHaveLength(2);
+  });
+});
+
+// ------------------------------------------------------------
 //  ⑥ LES DEUX PORTES QUI NE MONTENT PAS DANS UN BANC — lues À LA SOURCE,
 //  et la lecture est ANNONCÉE (même règle que le banc de la ronde 7).
 // ------------------------------------------------------------
-const lis = (rel) => fs.readFileSync(path.join(process.cwd(), "src", rel), "utf8");
+/** La racine se prend sur CE fichier, jamais sur le dossier d'ou l'on a lance
+ *  le banc (`process.cwd()`) : c'est l'idiome de la maison
+ *  (`new URL(..., import.meta.url)`), et il tient quel que soit l'appelant. */
+const WURZEL = fileURLToPath(new URL("../../../", import.meta.url));
+const lis = (rel) => fs.readFileSync(new URL("../../" + rel, import.meta.url), "utf8");
 
 describe("⑥ App.jsx et le crochet LN — la cause, lue à la source", () => {
   it("App.jsx · le message groupé ne peut PAS dériver d'id : le ciblage est incomplet", () => {
@@ -308,7 +391,7 @@ describe("⑥ App.jsx et le crochet LN — la cause, lue à la source", () => {
 //  ⑦ L'INSTRUMENT ET CE BANC DISENT LA MÊME CHOSE — une liste par fait.
 // ------------------------------------------------------------
 describe("⑦ L'instrument classe tout, et nomme un remède à chaque rejeu", () => {
-  const r = klassieren(ohneIdentitaet(messen(process.cwd())));
+  const r = klassieren(ohneIdentitaet(messen(WURZEL)));
 
   it("aucun site d'avis sans identité n'échappe à la table", () => {
     expect(r.unbekannt).toEqual([]);
@@ -351,6 +434,25 @@ describe("⑦ L'instrument classe tout, et nomme un remède à chaque rejeu", ()
     // propriétaire NOMMÉ — et ce banc interdit qu'on l'oublie.
     expect([...r.portenR]).toEqual(["legacy/App.jsx::PlanEdit"]);
     expect(r.klassiert.find((k) => k.klasse === "R").heilung).toBe("id");
+  });
+
+  it("l'instrument ne présente JAMAIS un total comme complet", () => {
+    // Le piège du chiffre : trois fenêtres ont obtenu 39, 48 et 72, tous
+    // faux, parce qu'un total d'« avis sans id » mélange des choses qu'il
+    // faut séparer. L'instrument compte les charges NON littérales et les
+    // range en trois, dont une qu'il refuse de juger. Ce qui se cite, ce sont
+    // les PORTES rejouables, mesurées une à une — pas un total.
+    const v = ohneIdentitaet(messen(WURZEL)).variablen;
+    expect(Array.isArray(v)).toBe(true);
+    expect(v.length).toBeGreaterThan(0);
+    const arts = new Set(v.map((x) => x.art));
+    for (const a of arts) expect(["relais", "derive", "variable", "autre"]).toContain(a);
+    // Le RELAIS n'est pas un site d'émission : c'est la plomberie du module
+    // (`async function melde(n) { … sende(n) }`). Son vrai site est l'appelant.
+    expect(v.some((x) => x.art === "relais")).toBe(true);
+    // Et il reste des charges que CET instrument ne peut pas juger : il les
+    // nomme au lieu de les compter comme gardées.
+    expect(v.some((x) => x.art === "variable")).toBe(true);
   });
 
   it("la table ne garde aucune ligne sans site : elle ne parle pas d'un code disparu", () => {

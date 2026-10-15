@@ -20,7 +20,7 @@
 //     sa date de naissance intacte ;
 //   · avec le même id et un contenu neuf → la ligne est REMPLACÉE ;
 //   · SANS id → la ligne S'EMPILE, toujours.
-//  Un avis sans id n'est donc un défaut que si sa porte PEUT REJOUER —
+//  Un avis sans id n'est donc un défaut que si sa porte PEUT ÊTRE RAPPELÉE —
 //  c'est-à-dire si une seconde entrée avec les MÊMES faits n'est ni
 //  refusée ni rendue sans effet, et sonne une seconde fois. Partout
 //  ailleurs, la maison se garde EN AMONT, à la porte, et l'identité ne
@@ -38,6 +38,26 @@
 //                 l'autre — l'identité, ici, se dérive de la PIÈCE ou ne se
 //                 pose pas.
 //   M  MORT     — aucun appelant. Ni défaut d'avis, ni travail d'identité.
+//
+//  LA RÈGLE A ÉTÉ RESSERRÉE LE 15.10.2026, et c'est une seconde fenêtre D1
+//  qui l'a montrée sur un cas nommé — `kraftstoff#belegErgaenzen`. Première
+//  formulation : « la porte peut-elle RÉÉCRIRE ? ». Elle laissait passer la
+//  porte dont la garde de transition surveille un statut que SON PROPRE
+//  SUCCÈS NE DÉPLACE PAS : un Beleg complété reste « eingereicht », le second
+//  appel passe la garde, n'écrit RIEN (le `new Set` des fichiers, la somme
+//  inchangée, `delta` à 0) — et la cloche repart. Formulation juste :
+//  « LA PORTE PEUT-ELLE ÊTRE RAPPELÉE, MÊME SANS RIEN ÉCRIRE ? ». LIRE LA
+//  GARDE NE SUFFIT DONC PAS : il faut demander si le succès de la porte
+//  déplace ce que la garde surveille. Toute la classe N a été relue sous
+//  cette règle le 15.10 ; une seule porte en est sortie, et elle a reçu sa
+//  garde de contenu.
+//
+//  CE QUE CET INSTRUMENT NE MESURE PAS, ET QU'IL FAUT DONC DIRE : les avis
+//  dont la charge passe par une VARIABLE (`melde(n)`, `sende(avis)`) ne sont
+//  pas jugeables à l'arbre de syntaxe sans suivre la variable. Il les COMPTE
+//  et les nomme à part (`--variables`), il ne les classe pas. Un nombre
+//  global d'« avis sans id » est donc toujours INCOMPLET : ce qui se cite,
+//  ce sont LES PORTES REJOUABLES, mesurées une à une, jamais un total.
 //
 //  LA TABLE EST CLASSÉE PAR PORTE, JAMAIS PAR LIGNE : un numéro de ligne
 //  se décale à chaque train, une porte non. Un site qu'elle ne couvre pas
@@ -114,15 +134,15 @@ export const TABELLE = [
   { datei: "modules/kraftstoff/repository.js", porte: "meldeUeberwachung", klasse: "N",
     motif: "appelée depuis `annehmen`, derrière `status !== \"eingereicht\" → refus`" },
   { datei: "modules/kraftstoff/repository.js", porte: "belegEinreichen", klasse: "N",
-    motif: "`alt.status !== \"fehlt\" → « Tankbeleg bereits eingereicht »`" },
+    motif: "`alt.status !== \"fehlt\" → « Tankbeleg bereits eingereicht »` — relu le 15.10 sous la règle resserrée : le succès pose « eingereicht », donc la garde surveille bien ce qu'il déplace" },
   { datei: "modules/kraftstoff/repository.js", porte: "annehmen", klasse: "N",
-    motif: "`a.status !== \"eingereicht\" → « Anfrage bereits bearbeitet »`" },
+    motif: "`a.status !== \"eingereicht\" → « Anfrage bereits bearbeitet »` — relu le 15.10 : le succès pose « angenommen »" },
   { datei: "modules/kraftstoff/repository.js", porte: "belegErgaenzen", klasse: "N",
-    motif: "`alt.status !== \"eingereicht\" → refus nommé`" },
+    motif: "GARDE DE CONTENU POSÉE le 15.10.2026 (D1). Sa garde de transition ne tenait PAS : `alt.status !== \"eingereicht\"` surveille un statut que le succès de cette porte ne déplace pas. Le même fichier redéposé n'écrivait rien (`new Set`, somme inchangée, `delta` 0) et rappelait pourtant le gestionnaire sur un dossier non modifié. Mesuré : le magasin IDENTIQUE, deux cloches. C'est le cas qui a resserré la règle de cet instrument" },
   { datei: "modules/kraftstoff/repository.js", porte: "ablehnen", klasse: "N",
-    motif: "`a.status !== \"eingereicht\" → « Anfrage bereits bearbeitet »`" },
+    motif: "`a.status !== \"eingereicht\" → « Anfrage bereits bearbeitet »` — relu le 15.10 : le succès pose « abgelehnt »" },
   { datei: "modules/kraftstoff/repository.js", porte: "belegPruefen", klasse: "N",
-    motif: "`b.status !== \"eingereicht\" → « Tankbeleg nicht prüfbar »`" },
+    motif: "`b.status !== \"eingereicht\" → « Tankbeleg nicht prüfbar »` — relu le 15.10 : le succès pose « geprueft »" },
   // ---- modules/ln ----
   { datei: "modules/ln/hooks.js", porte: "notifySakra", klasse: "N",
     motif: "CÂBLAGE REFAIT le 15.10.2026 (D1) : la porte se gardait déjà (`if (schonGeprueft) return`) mais l'écran sonnait APRÈS, sans condition. La porte rend maintenant `schonSo: true` (drapeau additif) et l'écran n'appelle `notifySakra` que si l'acte a eu lieu. Des deux avis, seul `ln_akzeptiert` a un appelant : `notifySakra(e, false)` ne se lit nulle part" },
@@ -229,7 +249,7 @@ export function messen(wurzel = WURZEL) {
       else if (/\.(js|jsx)$/.test(e.name) && !/\.test\./.test(e.name)) dateien.push(p);
     }
   })(basis);
-  const sites = [];
+  const sites = []; const variablen = [];
   for (const f of dateien.sort()) {
     const code = fs.readFileSync(f, "utf8");
     const ast = parse(code, { sourceType: "module", plugins: ["jsx"] });
@@ -242,7 +262,36 @@ export function messen(wurzel = WURZEL) {
           if (a.type === "ArrayExpression")
             for (const el of a.elements) if (el && el.type === "ObjectExpression") objs.push(el);
         }
-        if (!objs.length) return;                  // avis porté par une variable
+        if (!objs.length) {
+          // LA CHARGE N'EST PAS UN LITTÉRAL. Un seul nombre mélangerait ici
+          // trois choses très différentes ; on les sépare, sinon le total
+          // trompe plus qu'il n'informe :
+          //  · RELAIS   — l'argument EST le paramètre de la fonction qui
+          //    l'entoure (`async function melde(n) { … sende(n) }`). C'est la
+          //    plomberie du module, pas un site d'émission : le vrai site est
+          //    l'appelant de `melde`, et il est déjà compté ailleurs.
+          //  · DÉRIVÉ   — l'argument est un APPEL (`melde(schichtZuweisungNotif(…))`).
+          //    L'identité existe ou non selon ce que le constructeur rend ;
+          //    c'est décidable, mais en suivant le constructeur, pas ici.
+          //  · VARIABLE — un identifiant quelconque. Non jugeable sans suivre
+          //    la variable : on le NOMME, on ne le classe pas.
+          const arg = p.node.arguments[0] || null;
+          const params = (() => {
+            const q = p.getFunctionParent();
+            return q ? (q.node.params || []).map((x) => x && x.name).filter(Boolean) : [];
+          })();
+          const art = !arg ? "autre"
+            : arg.type === "Identifier"
+              ? (params.includes(arg.name) ? "relais" : "variable")
+              : arg.type === "CallExpression" ? "derive" : "autre";
+          variablen.push({
+            datei: path.relative(basis, f).split(path.sep).join("/"),
+            zeile: p.node.loc.start.line, porte: porteVon(p), art,
+            ausdruck: code.slice(p.node.start, Math.min(p.node.end, p.node.start + 60))
+              .replace(/\s+/g, " "),
+          });
+          return;
+        }
         const porte = porteVon(p);
         for (const o of objs) {
           const { id, etalements } = identite(o, code);
@@ -257,11 +306,14 @@ export function messen(wurzel = WURZEL) {
       },
     });
   }
+  sites.variablen = variablen;                 // comptés, nommés, JAMAIS classés
   return sites;
 }
 
 export function ohneIdentitaet(sites) {
-  return sites.filter((s) => !s.id);
+  const o = sites.filter((s) => !s.id);
+  o.variablen = sites.variablen || [];
+  return o;
 }
 
 /** Le rapprochement site ↔ table, par (fichier, porte). Un site non classé
@@ -295,6 +347,10 @@ if (process.argv[1] && process.argv[1].endsWith("avis-ohne-id.mjs")) {
   const r = klassieren(ohne);
   const mode = process.argv.includes("--liste") ? "liste"
     : process.argv.includes("--tableau") ? "tableau" : "kurz";
+  if (process.argv.includes("--variables")) {
+    for (const v of ohne.variablen || [])
+      console.log(`  ~ ${v.art.padEnd(8)} ${v.datei}:${v.zeile} [${v.porte}] ${v.ausdruck}`);
+  }
   console.log(`avis en littéral remis au dépôt ${sites.length}`
     + `, avec identité ${sites.length - ohne.length}, sans ${ohne.length}`);
   console.log(`  dont identité dérivée I ${r.zahl.I} → SANS IDENTITÉ, net `
@@ -302,6 +358,14 @@ if (process.argv[1] && process.argv[1].endsWith("avis-ohne-id.mjs")) {
   console.log(`  rejouent R ${r.zahl.R} sur ${r.portenR.size} portes`
     + ` · gardés N ${r.zahl.N} · créateurs C ${r.zahl.C} · morts M ${r.zahl.M}`
     + ` · NON CLASSÉS ${r.unbekannt.length}`);
+  const vars = ohne.variablen || [];
+  const parArt = { relais: 0, derive: 0, variable: 0, autre: 0 };
+  for (const v of vars) parArt[v.art]++;
+  console.log(`  charge NON littérale ${vars.length} : relais (plomberie, pas un`
+    + ` site) ${parArt.relais} · dérivée d'un constructeur ${parArt.derive}`
+    + ` · variable NON JUGEABLE ici ${parArt.variable} · autre ${parArt.autre}`);
+  console.log(`  → un total d'« avis sans id » est TOUJOURS incomplet :`
+    + ` ce qui se cite, ce sont les PORTES rejouables, une à une.`);
   console.log(`  remède, par porte : id ${r.portenHeilung.id.size}`
     + ` · garde ⑦ ${r.portenHeilung.garde.size} · câblage ${r.portenHeilung.kabel.size}`);
   if (mode !== "kurz") {
