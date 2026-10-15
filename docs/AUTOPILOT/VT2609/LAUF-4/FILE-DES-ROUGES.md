@@ -1048,3 +1048,27 @@ il ne vient pas d'elle et il ne vient pas d'aujourd'hui.
 l'instruire à moitié. **Mais 307 régressions silencieuses dans l'instrument qui sert à distinguer
 la vraie casse de la dérive, c'est exactement le genre de chose qui fera écarter un vrai rouge
 un jour.** Il faut un propriétaire.
+
+### R27 — **AGGRAVÉ ET EN TÊTE DE FILE le 15.10 à 13 h 45 : la mine a sauté DANS LE SOCLE**
+
+Le train 93 (`68741c706`) a posé D-IDEM. **Mesuré sur le socle NU, rien de fusionné :
+`konversion-8-14.test.js` ② est ROUGE sur SEPT JOURS** (12-03 → 12-09), **128 écarts**, tous de
+la forme `torOrt …:2266 au lieu de :2278`.
+
+Le train a bien fait l'étape 3 (`cb1877c1f` : « 634 citations et 4 ancres d'invariants ») et elle a
+marché — **`kontrollen.test.js` ⑦ et `invarianten-register.test.js` sont VERTS.** Mais l'étape 3
+ne touche pas le `torOrt` des fichiers du jour, **et la commande qui le ferait ne le peut pas** :
+`torort --recaler` écrit l'implémentation (`:707`), le Sweep cite la façade (`:2278`). Mesuré il y
+a une heure sur la tête de didem : le rouge **change de visage** et ne tombe pas.
+
+**CONSÉQUENCE, ET C'EST MOT POUR MOT R25 : aucun lot ne peut plus rendre un banc à 0, et un vrai
+rouge se cachera derrière les sept.** R25 a été ouvert ce matin et fermé par Wilfrid à 10 h 52 ;
+**la même porte s'est rouverte quatre heures plus tard par un autre chemin.**
+
+**Ce que je fais en attendant, et que j'annonce pour qu'on puisse me contredire** : chacun de mes
+verdicts dira désormais « banc à N rouges, **dont les SEPT du socle** », en les nommant, et **un
+lot ne sera exclu que pour ce qu'il AJOUTE.** Sinon je passe mes nuits à accuser des passants.
+
+**Ce qu'il faut, et rien d'autre : que K7 et K12 disent lequel des deux instruments fait foi.**
+L'implémentation ou la façade. **Les deux ne seront JAMAIS verts ensemble** — ce n'est pas un
+réglage, c'est une contradiction, et elle bloque le zéro FAIL que Wilfrid a fixé comme cible.
