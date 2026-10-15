@@ -68,7 +68,7 @@ silencieuse.
 | `todoRepository.aufgabeErinnerungenSenden` | 5 | le geste le dit dans son `rezept.schirm` | **éprouvé** |
 | `todoRepository.aufgabeErinnerungenZuruecknehmen` | 7 | idem | **éprouvé** |
 | `aktenRepository.setzen` | 1 | aucun `schirm` ; l'eingabe est un `register` entier (forme ②) | **lu** |
-| `kettenRepository.abbrechen` | 1 | compté ici faute de bouton propre relevé ; **non éprouvé** | hérité |
+| `kettenRepository.abbrechen` | 1 | aucun appelant : `.abbrechen(` n'apparaît nulle part dans `src/` hors `lib/ketten/repository.js` (le seul autre résultat est un `this.abbrechen` sans rapport, `FaulerBildschirm.jsx:105`), et les deux fichiers qui importent `kettenRepository` prennent l'objet entier sans le déstructurer. `ErsatzKetteHost` câble `starten`, `freigeben`, `schrittAusfuehren` et `schrittZurueckziehen` (:107-112) — **pas `abbrechen`** | **éprouvé** |
 
 ### D — LES CHAÎNES : les deux camps, et deux mots suffisent · 20 fautes · 4 portes
 
@@ -81,11 +81,38 @@ silencieuse.
   (ErsatzVorbereiten.jsx:193), `kette.start` (:303), `kette.fenster`
   (App.jsx:12112), et `${eingabe.schritte.0}` se lit.
 
-### E — LES DEUX CAMPS, sans remède d'un mot · 56 fautes · 12 portes · **hérité, non éprouvé**
+### E — LES DEUX CAMPS, sans remède d'un mot · 56 fautes · 12 portes · **éprouvé le 15.10 au soir**
 
 `klaerungRepository.abschliessen` (7) + `antworten` (6) ; `fgProblemRepository.geklaert` (7) + `wiederOeffnen` (7) + `melden` (5) ; `befundRepository.aufgabeVerknuepfen` (2) + `befundAbschliessen` (2) + `aufgabeTrennen` (1) + `befundWiedereroeffnen` (1) ; `anschlaegeRepository.alsGelesen` (5) + `lesungZuruecknehmen` (6) + `aendern` (7).
 
-Les ids sont en prose DANS LE GESTE (vérifié pour les neuf premières : « {id de la Klärung posée par …} », « {id du Befund posé par befundAnlegen} »), et la ligne de l'app ne les porte pas non plus (`MaAnschlaege.jsx` : 0 ancre sur 148 lignes ; `Wirtschaft.jsx:581-582` : `key={b.id}` sans attribut). **À traiter en dernier : deux réparations pour un gain.**
+**ÉPROUVÉ APRÈS COUP, et la classe tient — contrairement aux deux autres
+classes héritées que j'ai mises à l'épreuve aujourd'hui.** Ce qui est vérifié,
+et ce qui ne l'est pas :
+
+- **le côté geste est vérifié pour les DOUZE** : toutes portent un id en prose
+  — « {id de la Klärung posée par klaerungRepository.fragen} », « {id du Befund
+  posé par befundAnlegen} », « <id de l'Aushang rendu par erstellen> », « {id du
+  cas … rendu par fgProblemRepository.melden} ». **Cela suffit déjà à bloquer**,
+  quel que soit l'état de l'app.
+- **le côté app est vérifié pour DIX** : `klaerungRepository.antworten`
+  (`<div key={k.id} className="ln-panel">`, DurchfuehrungBoard.jsx:400) ;
+  `klaerungRepository.abschliessen` (`<div key={k.id} className="fns">`,
+  LnManagementView.jsx:698) ; les quatre `befund*` (`Wirtschaft.jsx:581-582`,
+  `key={b.id}` + `data-befund-status`, **pas l'id**) ; `anschlaegeRepository.alsGelesen`
+  et `lesungZuruecknehmen` (`MaAnschlaege.jsx` : **0 `data-anker`, 0
+  `data-testid` sur 148 lignes**). Partout le même geste manqué : `key={x.id}`
+  seule.
+- **le côté app n'est PAS vérifié pour deux** : les trois `fgProblem*` (écrans
+  `fahrgemeinschaft` et `ma:profil`) et `anschlaegeRepository.aendern` (écran
+  `msgs`). Leur geste suffit à les bloquer, donc le classement ne change pas ;
+  mais je ne prétends pas savoir si l'app y poserait l'id.
+
+Une précision utile à qui réparera : `anschlaegeRepository.aendern` porte un
+`titel` RÉEL — mais c'est le NOUVEAU titre, celui qu'on va écrire. La ligne à
+cliquer porte l'ANCIEN. Le seul champ réel du geste ne désigne donc pas la
+ligne qu'il faut atteindre.
+
+**À traiter en dernier : deux réparations pour un gain, et aucune ne suffit seule.**
 
 ### F — CAS PARTICULIERS, un par un · 49 fautes · 9 portes
 
@@ -122,8 +149,17 @@ mémoire, là où une addition tenait en une minute.
 - **34 fautes attendent UN MOT, et on sait lequel** : `data-zeiger={v.zeiger.id}`
   (5), `kasten = abBi - 1` dans l'eingabe (6), `rezept.familie` du parent sur
   une variante S3 (3), et les deux mots des chaînes (20).
-- **56 fautes attendent les deux camps**, et elles sont exactement la part
-  **héritée, non éprouvée** de ce registre. Si la journée a une leçon, c'est
-  qu'il faut les éprouver — écrire le gabarit, buter, lire pourquoi — **avant**
-  de les planifier. Deux des trois domaines hérités que j'ai éprouvés
-  aujourd'hui sont tombés.
+- **56 fautes attendent les deux camps.** C'était la part héritée de ce
+  registre ; je l'ai éprouvée avant de le livrer, et **elle tient** — à la
+  différence des deux autres classes héritées mises à l'épreuve aujourd'hui,
+  qui sont tombées. Le côté geste est vérifié pour les douze portes (un id en
+  prose, ce qui suffit à bloquer), le côté app pour dix. Les deux qui restent
+  (`fgProblem*`, `anschlaegeRepository.aendern`) sont bloquées par leur geste
+  de toute façon ; je ne prétends simplement pas savoir si l'app y poserait
+  l'id.
+
+**Il ne reste AUCUNE ligne « hérité » dans ce registre.** La dernière,
+`kettenRepository.abbrechen`, a été éprouvée en deux minutes par la même
+méthode à trois branches : elle n'a pas d'appelant, et `ErsatzKetteHost` câble
+ses quatre sœurs sans elle. Les 60 portes sont donc **lues ou éprouvées**, et
+chaque ligne cite son `fichier:ligne`.
