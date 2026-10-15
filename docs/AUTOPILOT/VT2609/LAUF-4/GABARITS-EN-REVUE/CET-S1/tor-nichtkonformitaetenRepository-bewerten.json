@@ -1,0 +1,14 @@
+{
+  "familie": "tor-nichtkonformitaetenRepository-bewerten",
+  "schirm": "abweichungen",
+  "braucht": ["id", "schwere", "begruendung"],
+  "toren": ["nichtkonformitaetenRepository.bewerten"],
+  "schritte": [
+    { "klick": "[data-anker=\"nk.dossier\"][data-nk=\"${eingabe.id}\"] [data-anker=\"nk.geste.bewerten\"]" },
+    { "waehle": "[data-anker=\"nk.panel.schwere\"] .jw-knopf", "wert": "$eingabe.schwere" },
+    { "waehle": "[data-anker=\"nk.panel.wesentlich\"] .jw-knopf", "wert": "ja" },
+    { "fuelle": "[data-anker=\"nk.panel.begruendung\"] textarea", "wert": "$eingabe.begruendung" },
+    { "klick": "nk.panel.senden" }
+  ],
+  "anmerkung": "NkRegister.jsx:303-304 (li data-anker=\"nk.dossier\" data-nk={n.id}, clef réelle NK-AAAAMMJJ-NNNN, PAS un remplacement) -> :420-423 bouton Geste data-anker=\"nk.geste.bewerten\" -> GestenPanel geste=\"bewerten\" (:528-554) : JosanWahl.jsx:217/232 rend chaque option en bouton data-wert={o.wert} derrière un bascule .jw-knopf (même idiome que durchfuehrung-setzen-nicht-durchgefuehrt déjà posé), donc waehle vise le .jw-knopf scopé par son label (data-anker=nk.panel.schwere / nk.panel.wesentlich). NK_SCHWERE=['gering','mittel','hoch'] (lib/audit/nichtkonformitaeten.js:76) -- eingabe.schwere s'y interpole sans traduction. DOUTE NOMMÉ, à la lettre de la règle (pas de table de correspondance) : eingabe.wesentlich est un booléen (true dans les 5 gestes mesurés de ce tor, aucun false) tandis que le sélecteur n'offre que les options 'ja'/'nein' -- je fixe 'ja' en dur, cas identique à tor-koordinationRepository-todoStatus (status non interpolé) ; une variante wesentlich:false future demanderait un second gabarit, pas celui-ci. Bouton d'envoi nk.panel.senden (:507), actif dès schwere+wesentlich remplis (kannSenden :532). braucht ne porte pas 'wesentlich' (jamais lu depuis l'eingabe par ce gabarit). Catalogue vérifié sans doublon."
+}

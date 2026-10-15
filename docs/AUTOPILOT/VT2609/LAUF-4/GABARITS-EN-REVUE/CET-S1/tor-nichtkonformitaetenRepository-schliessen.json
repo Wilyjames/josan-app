@@ -1,0 +1,12 @@
+{
+  "familie": "tor-nichtkonformitaetenRepository-schliessen",
+  "schirm": "abweichungen",
+  "braucht": ["id", "text"],
+  "toren": ["nichtkonformitaetenRepository.schliessen"],
+  "schritte": [
+    { "klick": "[data-anker=\"nk.dossier\"][data-nk=\"${eingabe.id}\"] [data-anker=\"nk.geste.schliessen\"]" },
+    { "fuelle": "[data-anker=\"nk.panel.schliessen-text\"] textarea", "wert": "$eingabe.text" },
+    { "klick": "nk.panel.senden" }
+  ],
+  "anmerkung": "Même famille que bewerten/erfassen : NkRegister.jsx:303-304 data-nk={n.id} (clef réelle NK-AAAAMMJJ-NNNN) -> :455-459 bouton data-anker=\"nk.geste.schliessen\" (rendu seulement si !geschlossen) -> GestenPanel geste=\"schliessen\" (:720-733) : pas de kannSenden restrictif (contrairement à bewerten), le champ « Anmerkung » (data-anker=\"nk.panel.schliessen-text\") est un simple textarea natif, pas JosanWahl -- fuelle direct, pas de waehle. onSenden appelle onPorte(\"schliessen\",{id,text:eins}) (:724) -> nichtkonformitaetenRepository.schliessen, exactement id+text de l'eingabe. La garde de Wirksamkeit (hint :725-727) est un état du dossier (n.wirksamkeit), pas un champ du formulaire -- hors de la portée de ce gabarit, qui ne pose que le geste, pas l'état préalable. Catalogue vérifié sans doublon."
+}

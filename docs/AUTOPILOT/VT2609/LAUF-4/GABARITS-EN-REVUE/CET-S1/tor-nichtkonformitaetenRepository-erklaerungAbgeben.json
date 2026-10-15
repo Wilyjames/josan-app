@@ -1,0 +1,12 @@
+{
+  "familie": "tor-nichtkonformitaetenRepository-erklaerungAbgeben",
+  "schirm": "ma",
+  "braucht": ["erklaerungId", "antwort"],
+  "toren": ["nichtkonformitaetenRepository.erklaerungAbgeben"],
+  "schritte": [
+    { "klick": "ma-tab-antr", "nav": true },
+    { "fuelle": "[data-anker=\"ma.nk-erklaerung\"][data-erklaerung=\"${eingabe.erklaerungId}\"] [data-anker=\"ma.nk-erklaerung-text\"]", "wert": "$eingabe.antwort" },
+    { "klick": "[data-anker=\"ma.nk-erklaerung\"][data-erklaerung=\"${eingabe.erklaerungId}\"] [data-anker=\"ma.nk-erklaerung-senden\"]" }
+  ],
+  "anmerkung": "App.jsx:19838 data-anker={\"ma-tab-\"+id} -> onglet \"antr\" -> App.jsx:19964 <MaNkErklaerungen>. MaNkErklaerungen.jsx:53 <div data-anker=\"ma.nk-erklaerung\" data-erklaerung={x.erklaerungId}> -- clef RÉELLE (ex. \"NK-20261202-0001-E01\", id de NK + suffixe -E01, confirmé dans les 6 gestes mesurés), PAS un remplacement en prose. Textarea :59-62 (data-anker=\"ma.nk-erklaerung-text\"), bouton :63-68 (data-anker=\"ma.nk-erklaerung-senden\", disabled tant que le texte est vide) -> senden(x) -> nichtkonformitaetenRepository.erklaerungAbgeben({id:x.nkId, erklaerungId:x.erklaerungId, antwort, von:person.name}) : id ET von sont fournis par le contexte (x.nkId résolu par erklaerungenFuer depuis la liste, von par la session), PAS lus depuis l'eingabe de ce chemin -- braucht ne porte donc que erklaerungId/antwort, cohérent avec le module qui 'explique, ne lit pas l'analyse' (commentaire :8-10). Catalogue vérifié sans doublon."
+}

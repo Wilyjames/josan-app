@@ -1,0 +1,16 @@
+{
+  "familie": "tor-nichtkonformitaetenRepository-erfassen",
+  "schirm": "abweichungen",
+  "braucht": ["herkunft", "ziel", "titel", "beschreibung"],
+  "toren": ["nichtkonformitaetenRepository.erfassen"],
+  "schritte": [
+    { "klick": "nk.geste.erfassen" },
+    { "waehle": "[data-anker=\"nk.panel.herkunft\"] .jw-knopf", "wert": "$eingabe.herkunft" },
+    { "waehle": "[data-anker=\"nk.panel.ziel-art\"] .jw-knopf", "wert": "akte" },
+    { "waehle": "[data-anker=\"nk.panel.ziel\"] .jw-knopf", "wert": "${eingabe.ziel.id}" },
+    { "fuelle": "[data-anker=\"nk.panel.titel\"] input", "wert": "$eingabe.titel" },
+    { "fuelle": "[data-anker=\"nk.panel.beschreibung\"] textarea", "wert": "$eingabe.beschreibung" },
+    { "klick": "nk.panel.senden" }
+  ],
+  "anmerkung": "NkRegister.jsx:240-243 bouton data-anker=\"nk.geste.erfassen\" (« Abweichung erfassen », pas scopé à une ligne -- geste de création, pas de data-nk à chercher) ouvre ErfassenPanel (:761-816, panel data-anker=\"nk.panel.erfassen\"). eingabe = {herkunft:\"kontrolle\", ziel:{art:\"baustelle\",id:\"VT2609-B03\"}, titel, beschreibung} -- RIEN EN PROSE, tous les champs sont les mêmes qui alimentent directement onErfassen (:781-783). NK_HERKUNFT (lib/audit/nichtkonformitaeten.js:65-73) a la clef 'kontrolle' telle quelle, pas de traduction. DOUTE NOMMÉ, même règle que bewerten/todoStatus : le vocabulaire de ZIEL_ART (:755-759, code UI 'akte'='Baustelle') diffère de celui du porte (ziel.art='baustelle' dans l'eingabe, confirmé dans les 5 gestes mesurés -- toujours 'baustelle', jamais 'person'/'sache') ; je fixe 'akte' en dur plutôt que d'inventer une table UI<->porte interdite -- une variante ziel.art='person' future casserait ce gabarit, pas les autres portes. zielId choisi dans la même liste JosanWahl (kandidaten, :768-772, valeur = b.id, confirmé 'VT2609-B03' au format baustelle réel). herkunftRef (eingabe) n'est lu par AUCUN champ du formulaire (onErfassen ne l'envoie pas, :781-783) -- absent de braucht. Catalogue vérifié sans doublon."
+}

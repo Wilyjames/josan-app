@@ -400,3 +400,75 @@ des portes à moi non plus investiguées -- ce sont des points de vigilance pour
 posera un gabarit ciblant ces ancres plus tard (le pas trouverait N éléments) ; notés
 ici pour mémoire, pas en `_registre.txt` (ce ne sont pas des "portes" du périmètre des
 99, mais des zones de l'app).
+
+PUSH 14 (15.10) -- NOUVELLE AFFECTATION DE VOLUME, REPARTITION-DES-TROIS.md § CET-S1
+(72 portes, 214 fautes : 25 ÉCRIRE/74, 28 ANCRE À POSER/80, 19 À LIRE À LA SOURCE/60).
+Relayée par COORD (volume, urgence) ; vérifiée authentique à la source sur
+`origin/l4c-cet`@0f75b08b8 avant d'agir (push 13, déjà rendu). Le relais de COORD disait
+« 25/74 + 28 ancres » : c'est un sous-ensemble correct (ÉCRIRE + ANCRE À POSER), il
+omettait seulement les 19 À LIRE À LA SOURCE/60 -- pas une divergence, un relais
+partiel ; mon push 13 (72/214 entier) reste la mesure complète.
+
+5 GABARITS ÉCRITS ET VÉRIFIÉS (essai-pose.mjs, candidats dans CET-S1/, PAS posés au
+catalogue -- CET seule relit et pose) :
+- dossierRepository.anlegen : +4 jouables, 0 fautif. Écran lage, bouton « Dossier
+  öffnen » sur une carte Josan dépliée (data-entscheidung={s.id}=eingabe.fakt.id, clef
+  RÉELLE, vérifiée dans beifahrer.js:satzVon avant d'écrire).
+- nichtkonformitaetenRepository.bewerten : +3 jouables, 0 fautif. Écran abweichungen,
+  carte NK (data-nk={n.id}="NK-20261202-0001", clef RÉELLE, format NK-AAAAMMJJ-NNNN).
+- nichtkonformitaetenRepository.erfassen : +2 jouables, 0 fautif. Porte de création,
+  aucune clef à résoudre (herkunft/ziel/titel/beschreibung tous réels dans l'eingabe).
+- nichtkonformitaetenRepository.erklaerungAbgeben : +2 jouables, 0 fautif. Écran « ma »
+  (Mitarbeiter, onglet antr), PAS abweichungen -- MaNkErklaerungen.jsx, data-erklaerung
+  réel ("NK-20261202-0001-E01").
+- nichtkonformitaetenRepository.schliessen : +2 jouables, 0 fautif. Même famille que
+  bewerten, formulaire plus simple (un textarea natif).
+Total mesuré ensemble (les 5 d'un coup, pas de collision) : +13 jouables, 0 fautif,
+0 faux vert (`essai-pose.mjs` sur les 5 fichiers en une seule commande).
+Deux doutes nommés (pas de transform dans le DSL, donc une valeur fixée en dur plutôt
+qu'une table de correspondance interdite) : bewerten (wesentlich booléen -> option
+'ja', toujours vrai dans les 5 gestes mesurés) et erfassen (zielArt='baustelle' côté
+porte -> option UI 'akte', toujours ce choix dans les 5 gestes mesurés). Une variante
+future (wesentlich:false, ziel.art:"person") casserait CE gabarit précis, pas les
+autres -- à surveiller si le Drehbuch change.
+
+UNE RÉTRACTATION DANS CE MÊME PUSH, ET LA LEÇON QUI VA AVEC. J'ai d'abord écrit
+tor-unterkunftZuordnungRepository-beenden.json sur la seule foi de l'ancre app réelle
+(data-anker="unterkunft-zuordnung-beenden" data-id={z.id}, UnterkunftZuordnungen.jsx:226)
+SANS relire l'eingabe du Drehbuch d'abord -- essai-pose.mjs a répondu +4 jouables, 0
+fautif, donc VERT. En relisant ensuite (réflexe pris sur dossierRepository, voir plus
+bas) : les 7 gestes de ce tor portent TOUS eingabe.id="<id de la Zuordnung B07 de
+vt2609-uk-01>", une prose, jamais la clef réelle -- le sélecteur n'aurait JAMAIS cliqué
+le bon bouton en vrai navigateur. Fichier supprimé avant tout push. C'est très
+exactement la faute du push 1 de cette fenêtre (gabarits dossierRepository retirés
+pour la même raison), reproduite parce que j'avais sauté l'étape de vérification sur
+une porte où l'ancre, elle, se trouvait être réelle -- une ancre réelle ne garantit pas
+un id réel. DÉSORMAIS SYSTÉMATIQUE pour toute porte qui cible une ligne par id : lire
+l'eingabe du Drehbuch AVANT d'écrire le gabarit, jamais seulement vérifier après par
+l'outil (qui ne contrôle que le schéma, jamais une vraie correspondance DOM, exactement
+le mot de CET au push 1/2).
+
+9 PORTES INVESTIGUÉES ET MOTIVÉES (motif dans `_registre.txt`, pas de gabarit, cause
+nommée) -- avec cette vérification d'eingabe cette fois AVANT d'écrire :
+- dossierRepository.wiederOeffnen/aufschieben/entscheiden/weitergeben/ketteVermerken/
+  loesungBestaetigen (6 portes) : famille dossier.geste, cause i. Même id-prose que la
+  RETRACTATION du push 1 de cette fenêtre pour 5 de ces 6 ("<id du dossier du fait
+  beleg_fehlt:VT2609-B04>", confirmé un par un sur 3-9 gestes chacune) -- wiederOeffnen
+  n'était pas dans la liste du push 1, confirmé bloqué pour la même cause ici (extension
+  de la famille connue, pas une redécouverte).
+- unterkunftZuordnungRepository.beenden (rétracté ci-dessus) et .wiederOeffnen (2
+  portes) : même cause i, nouvelle famille (unterkunft, pas dossier) -- la méthode de
+  vérification se transpose, même type d'obstacle ailleurs dans l'app.
+- unterkunftRepository.nachfassBestaetigen (1 porte) : double cause, iv (ancre de
+  groupe sans discriminant, UnterkunftUebersicht.jsx:773) ET i (eingabe.belegungId en
+  prose) -- les deux bloquent indépendamment, l'app seule ne suffirait pas même réparée.
+
+Détail complet (toutes les notes, l'eingabe exacte vérifiée pour chaque porte, les
+commandes essai-pose.mjs) dans `_registre.txt`. Un tiers des portes investiguées (3/14
+en comptant la rétractation, proche de la règle du tiers qui résiste) finit en motif,
+pas en gabarit de complaisance -- conforme à la règle de la répartition. Reste à faire
+pour la suivante : continuer REPARTITION-DES-TROIS.md § CET-S1 sur les portes non
+encore touchées (notationRepository, nichtkonformitaetenRepository.erklaerungAbgeben
+déjà fait -- reste puenktlichkeitBuchen/schuldEntscheiden/bewertungLoeschen,
+unterkunftEntscheidungRepository.*, fahrgemeinschaft(en)Repository.*, ANCRE À POSER (28)
+et À LIRE À LA SOURCE (19) pas encore ouvertes).

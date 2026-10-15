@@ -590,5 +590,70 @@
   "etat": "non",
   "cause": "iv",
   "note": "Groupe IV, DÉFAUT NEUF, hors de la portée de prise-de-groupe.mjs (push 8) -- à signaler à CET pour son outil. Le bouton (AnfordernKnopf, VerwaltungBereich.jsx:120-153) porte `data-anker=\"verwaltung.dokument-anfordern\"` FIXE, SANS AUCUNE valeur interpolée, ET ce composant est instancié au moins trois fois sur le même écran (:296 dans un .map(g), :331, :1285) -- une PRISE DE GROUPE que le scanner textuel de CET ne voit pas parce que l'ancre est posée DANS UN COMPOSANT ENFANT, pas dans le `.map(` lui-même (exactement la réserve qu'elle a écrite dans son propre outil : « un discriminant posé par un composant enfant lui échappe »). Même si l'ancre était unique, kontrollen.mjs porte déjà sa propre réserve, ÉCRITE AVANT CE TOUR (12.10, coordination) : « AUCUN GESTE NE JOUE CETTE PORTE » (grep sur tout le Drehbuch, zéro tor qui la nomme) -- le geste câblé pour ce jour joue encore l'ancienne porte dokumentAblaufMelden, et son repoint est annoncé pour une vague d'après-test, pas pour ce tour. Je ne pose rien : ni l'ancre (groupe, à distinguer par mitarbeiterId+typId) ni le geste ne sont de mon ressort ici."
+ },
+ "dossierRepository.anlegen": {
+  "etat": "ecrit",
+  "note": "PUSH 14, nouveau paquet REPARTITION-DES-TROIS.md (72 portes). eingabe.fakt.id/.regel (ex. \"beleg_fehlt:VT2609-B04\") = s.id/s.regel (beifahrer.js:68-72 satzVon), clef RÉELLE sur l'écran lage (JosanBand.jsx:59-60 data-entscheidung={s.id}), PAS un remplacement -- vérifié AVANT d'écrire, à la différence des 6 voisins dossier.geste ci-dessous. essai-pose.mjs : +4 jouables, 0 fautif, 0 faux vert."
+ },
+ "dossierRepository.wiederOeffnen": {
+  "etat": "non",
+  "cause": "i",
+  "note": "PUSH 14. Ancre réelle (dossier.geste/data-geste=\"wieder\", DossierSchirm.jsx:208), ET POURTANT BLOQUÉ : les 9 gestes mesurés du Drehbuch pour ce tor portent TOUS eingabe.id=\"<id du dossier du fait beleg_fehlt:VT2609-B04>\" -- une description en prose, PAS une clef (même piège nommé au push 1/2 de cette fenêtre, ici reconfirmé sur le tor lui-même). ${eingabe.id} interpolé littéralement ne correspondra JAMAIS à un data-dossier réel. Obstacle du DREHBUCH (le générateur de geste pour toute la famille dossier.geste), pas de l'app ni de l'instrument de pose -- motif, pas gabarit de complaisance. Partagé avec aufschieben/entscheiden/weitergeben/ketteVermerken/loesungBestaetigen (même id prose, vérifié un par un)."
+ },
+ "dossierRepository.aufschieben": {
+  "etat": "non",
+  "cause": "i",
+  "note": "Même famille et même preuve que wiederOeffnen (eingabe.id=\"<id du dossier du fait beleg_fehlt:VT2609-B04>\", 3 gestes vérifiés, tous identiques). Ancre réelle (dossier.geste/data-geste=\"aufschieben\"), chemin déjà connu par un autre lot via koordinationRepository.entscheidungVertagen (tor-koordinationRepository-entscheidungVertagen.json, catalogue posé) MAIS ce gabarit-là cible koordinationRepository.entscheidungVertagen, pas dossierRepository.aufschieben -- deux portes distinctes pour le même clic, et celle-ci reste non résolue par l'id prose."
+ },
+ "dossierRepository.entscheiden": {
+  "etat": "non",
+  "cause": "i",
+  "note": "Même famille, même preuve (eingabe.id=\"<id du dossier du fait beleg_fehlt:VT2609-B04>\", 3 gestes vérifiés). Ancre réelle (dossier.geste/data-geste=\"entscheiden\")."
+ },
+ "dossierRepository.loesungBestaetigen": {
+  "etat": "non",
+  "cause": "i",
+  "note": "Même famille, même preuve (eingabe.id=\"<id du dossier du fait beleg_fehlt:VT2609-B04>\", 3 gestes vérifiés). Ancre réelle (dossier.geste/data-geste=\"loesung\")."
+ },
+ "dossierRepository.weitergeben": {
+  "etat": "non",
+  "cause": "i",
+  "note": "Même famille, même preuve (eingabe.id=\"<id du dossier du fait beleg_fehlt:VT2609-B04>\", 7 gestes vérifiés). Ancre réelle (dossier.geste/data-geste=\"weitergeben\")."
+ },
+ "dossierRepository.ketteVermerken": {
+  "etat": "non",
+  "cause": "i",
+  "note": "Même famille, même preuve (eingabe.id=\"<id du dossier du fait beleg_fehlt:VT2609-B04>\", 6 gestes vérifiés). Ancre réelle (dossier.geste/data-geste=\"kette\")."
+ },
+ "unterkunftZuordnungRepository.beenden": {
+  "etat": "non",
+  "cause": "i",
+  "note": "RETRACTATION (push 14). J'ai d'abord ÉCRIT et VÉRIFIÉ PAR essai-pose.mjs ce gabarit (+4 jouables, 0 fautif annoncé) sur la foi de l'ancre réelle data-anker=\"unterkunft-zuordnung-beenden\" data-id={z.id} (UnterkunftZuordnungen.jsx:226) -- SANS relire le Drehbuch. En relisant ensuite : les 7 gestes mesurés de ce tor portent eingabe.id=\"<id de la Zuordnung B07 de vt2609-uk-01>\", une prose, JAMAIS la clef réelle. essai-pose.mjs ne vérifie que la présence des clefs du schéma, jamais une vraie correspondance DOM -- il a rendu vert un gabarit qui n'aurait jamais cliqué le bon bouton. FICHIER RETIRÉ (`tor-unterkunftZuordnungRepository-beenden.json` supprimé de CET-S1/ avant tout push). LEÇON pour la suite : vérifier l'eingabe du Drehbuch AVANT d'écrire, jamais seulement après via l'outil -- la même faute que le push 1 de cette fenêtre, sur une autre porte."
+ },
+ "unterkunftZuordnungRepository.wiederOeffnen": {
+  "etat": "non",
+  "cause": "i",
+  "note": "Même famille que beenden (prose au lieu d'une clef, eingabe.id=\"<id de la Zuordnung B07 de vt2609-uk-01 close par beenden>\", 2 gestes vérifiés). Ancre réelle existe (unterkunft-zuordnung-wieder-oeffnen, data-id={z.id}, sous <details data-testid=\"zuordnungen-beendete\">) mais inutilisable pour la même raison -- vérifié AVANT d'écrire cette fois, pas de gabarit posé."
+ },
+ "unterkunftRepository.nachfassBestaetigen": {
+  "etat": "non",
+  "cause": "iv+i",
+  "note": "DOUBLE obstacle. (iv, app) UnterkunftUebersicht.jsx:773-776 : le bouton data-anker=\"unterkunft.uebersicht.nachfassen.geste\" est FIXE, posé dans un .map(z) SANS data-id/discriminant (ni hausId ni belegungId) -- une prise de groupe au sens de prise-de-groupe.mjs, non vérifiée par cet outil car hors de mes modules habituels. (i, Drehbuch) même si l'app portait un discriminant, eingabe.belegungId=\"<id d'une Belegung fällig dans vt2609-uk-01>\" reste une prose (seul eingabe.id=\"vt2609-uk-01\", le haus, est réel). Les deux causes bloquent indépendamment -- motif, pas de gabarit tenté."
+ },
+ "nichtkonformitaetenRepository.bewerten": {
+  "etat": "ecrit",
+  "note": "PUSH 14. eingabe.id=\"NK-20261202-0001\" -- clef RÉELLE, format NK-AAAAMMJJ-NNNN généré par nichtkonformitaeten.js:472, vérifiée AVANT d'écrire (5 gestes, toujours ce format, jamais une prose entre <>). NkRegister.jsx:303-304 data-nk={n.id}. Doute nommé dans l'anmerkung : eingabe.wesentlich est booléen (true dans les 5 gestes mesurés) alors que le select n'offre que 'ja'/'nein' -- fixé 'ja' en dur (aucune traduction possible dans le DSL), comme tor-koordinationRepository-todoStatus l'a déjà fait pour un autre champ. essai-pose.mjs : +3 jouables, 0 fautif, 0 faux vert."
+ },
+ "nichtkonformitaetenRepository.erfassen": {
+  "etat": "ecrit",
+  "note": "PUSH 14. Porte de création (nk.geste.erfassen, bouton non scopé à une ligne) : eingabe RÉELLE de part en part (herkunft=\"kontrolle\" clef NK_HERKUNFT, ziel.id=\"VT2609-B03\" baustelle réelle, titel/beschreibung = texte libre). Doute nommé : le vocabulaire UI (ZIEL_ART, code 'akte') diffère du vocabulaire porte (ziel.art='baustelle' dans les 5 gestes, toujours le même) -- fixé 'akte' en dur plutôt qu'une table de traduction interdite. essai-pose.mjs : +2 jouables, 0 fautif, 0 faux vert."
+ },
+ "nichtkonformitaetenRepository.erklaerungAbgeben": {
+  "etat": "ecrit",
+  "note": "PUSH 14. Écran \"ma\" (Mitarbeiter), onglet antr, MaNkErklaerungen.jsx -- PAS NkRegister.jsx (vue clef \"ma\" de la répartition, confirmée). eingabe.erklaerungId=\"NK-20261202-0001-E01\" -- clef RÉELLE (id NK + suffixe -E01), data-erklaerung={x.erklaerungId} (:53), vérifiée AVANT d'écrire (6 gestes, toujours ce format). essai-pose.mjs : +2 jouables, 0 fautif, 0 faux vert."
+ },
+ "nichtkonformitaetenRepository.schliessen": {
+  "etat": "ecrit",
+  "note": "PUSH 14. Même famille que bewerten (data-nk={n.id} réel). Formulaire plus simple : un seul textarea natif (pas JosanWahl), pas de kannSenden restrictif. essai-pose.mjs : +2 jouables, 0 fautif, 0 faux vert."
  }
 }

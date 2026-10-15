@@ -252,3 +252,42 @@ directement sur `REPARTITION-DES-TROIS.md` § CET-S1 :
   une ancre inexistante (ça compte en faute).
 - Pousser sur `l4c-cets1`, ne pas toucher `v2-socle`. Rendre un chiffre à chaque tête :
   gabarits écrits + fautes "aucune recette" qui tombent, mesuré localement.
+
+## 15.10.2026, push 14
+
+**RENDU** push 14 — socle fusionné (`39a32e586`, origin/v2-socle@46ff9699e ; un conflit
+d'artefact fabriqué `GABARITS-EN-REVUE/_outils/prise-de-groupe.mjs`, résolu côté socle
+--theirs, refactor en `groupesDansSource()` réutilisable, même logique que ma version).
+
+**Relais de COORD confronté à mon push 13** : « 25 portes/74 fautes + 28 ancres » vérifié
+= sous-ensemble correct de mon 72/214 (ÉCRIRE 25/74 + ANCRE À POSER 28/80), le relais
+omettait les 19 À LIRE À LA SOURCE/60 restantes. Pas de divergence réelle : mon push 13
+(72 portes, 214 fautes, 5 domaines) reste la mesure complète et fait foi.
+
+**5 gabarits écrits et vérifiés** (`essai-pose.mjs`, ensemble : +13 jouables, 0 fautif,
+0 faux vert) dans `GABARITS-EN-REVUE/CET-S1/`, candidats pour CET (pas posés au
+catalogue) : `dossierRepository.anlegen` (+4), `nichtkonformitaetenRepository.bewerten`
+(+3), `.erfassen` (+2), `.erklaerungAbgeben` (+2, écran « ma », pas « abweichungen »),
+`.schliessen` (+2).
+
+**1 rétractation, même tour** : `unterkunftZuordnungRepository.beenden` écrit puis
+VÉRIFIÉ VERT par essai-pose.mjs (+4, 0 fautif) sur la foi de l'ancre app réelle, SANS
+avoir relu l'eingabe du Drehbuch au préalable — qui porte un id en prose
+(`"<id de la Zuordnung B07 de vt2609-uk-01>"`), jamais une clef. essai-pose.mjs ne
+contrôle que le schéma, jamais une vraie correspondance DOM : faux vert détecté avant
+tout push, fichier supprimé. Règle prise pour la suite : lire l'eingabe du Drehbuch
+AVANT d'écrire un gabarit ciblant une ligne par id, systématiquement.
+
+**9 portes motivées** (cause nommée dans `_registre.txt`, pas de gabarit) : la famille
+`dossier.geste` au complet (wiederOeffnen/aufschieben/entscheiden/weitergeben/
+ketteVermerken/loesungBestaetigen — même id-prose que la rétractation du push 1 de
+cette fenêtre, confirmé un par un) ; `unterkunftZuordnungRepository.wiederOeffnen`
+(même famille que la rétractation) ; `unterkunftRepository.nachfassBestaetigen`
+(double cause : ancre de groupe sans discriminant + id en prose).
+
+Détail complet (eingabe exacte vérifiée pour chacune, commandes de mesure) dans
+`CET-S1/_fini.txt` et `_registre.txt`. Reste à faire pour la suivante : continuer
+REPARTITION-DES-TROIS.md § CET-S1 — `notationRepository.{puenktlichkeitBuchen,
+schuldEntscheiden,bewertungLoeschen}`, `unterkunftEntscheidungRepository.*`,
+`fahrgemeinschaft(en)Repository.{fahrerAusgefallen,fahrerZurueck}`, puis les 28 ANCRE
+À POSER et les 19 À LIRE À LA SOURCE, pas encore ouvertes.
