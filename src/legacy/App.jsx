@@ -12818,7 +12818,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
         status:"offen",grund:a.text,quelle:"dispo-tag",
         alleSchichten:bstAlleSchichten(week,cur)});
       const m=maByName(data.stammdaten,cur);
-      if(m)notificationsRepository.sende({an:"ma:"+m.id,typ:"bestaetigung_zurueckgenommen",
+      if(m)notificationsRepository.sende({id:"bestaetigung-zurueck:"+week.tag+":"+z.tag+":"+m.id,an:"ma:"+m.id,typ:"bestaetigung_zurueckgenommen",
         prioritaet:"wichtig",titel:tt("Bestätigung zurückgenommen"),
         text:`${tt(DAYS[z.tag])} · ${week.tag} — ${tt("bitte diesen Tag erneut bestätigen.")} ${a.text}`,
         ziel:{tab:"plan",wi,weekTag:week.tag,block:z.e.block,tag:z.tag}})

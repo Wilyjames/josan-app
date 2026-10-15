@@ -43,9 +43,13 @@
 //  coordination) ; sans id, le squelette en fabrique un (`nx-…`) et l'avis
 //  S'EMPILE. Deux retraits sur la même journée et la même personne = deux
 //  cloches, pour un seul fait à savoir. C'est la famille que j'ai déjà
-//  corrigée pour la cloche du Sakra (`ln`, 14.10) — et son émetteur est
-//  App.jsx, donc je la MESURE et je la NOMME sans y toucher : le jeton
-//  App.jsx n'est pas chez moi aujourd'hui.
+//  corrigée pour la cloche du Sakra (`ln`, 14.10). Son émetteur est App.jsx :
+//  je l'ai d'abord MESURÉE ET NOMMÉE sans y toucher, puis POSÉE sur ordre de
+//  la coordination, PAR REMPLACEMENT — la même ligne, aucune insérée.
+//  Mesuré avant/après : 27 222 citations identiques une à une, plus haute
+//  ligne citée 21 985 inchangée, 22 021 = 22 021 lignes, numstat 9/9.
+//  La clause ③bis lit l'app et rougit si l'id repart ; la ③ garde la mesure
+//  du défaut (ce que la pose empêche) et la ④ le témoin du remède.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
@@ -114,7 +118,27 @@ describe("D1 · l'avis du retrait de confirmation", () => {
     expect(apres.length, "et il n'en émet aucune autre à la place").toBe(avant);
   });
 
-  it("③ DÉFAUT MESURÉ — SANS `id`, L'AVIS DU RETRAIT S'EMPILE", async () => {
+  it("③bis LA POSE — L'ÉCRAN DONNE MAINTENANT UN `id` DÉTERMINISTE, DÉRIVÉ DU FAIT", () => {
+    // 15.10.2026 · POSÉ DANS App.jsx SUR ORDRE DE LA COORDINATION, et PAR
+    //  REMPLACEMENT : la même ligne, aucune ligne insérée. Mesuré avant/après :
+    //  27 222 citations « App.jsx:<n> » identiques UNE À UNE, plus haute ligne
+    //  citée 21 985 inchangée, 22 021 = 22 021 lignes, numstat 9/9.
+    //  Ce fichier porte le record de citations de la maison : une insertion à
+    //  la ligne 12 821 en aurait déplacé quatorze mille.
+    //  LA CLAUSE LIT L'APP, pas un souvenir : si l'id repart, elle rougit.
+    const app = readFileSync("src/legacy/App.jsx", "utf8");
+    const ligne = app.split("\n").find((l) => l.includes('typ:"' + TYP + '"'));
+    expect(ligne, "ANTI-CREUX : l'émission est bien là").toBeTruthy();
+    expect(ligne, "l'avis porte un id, sinon il s'empile").toMatch(/\bid:\s*"bestaetigung-zurueck:"/);
+    // Et l'id est DÉRIVÉ DU FAIT — la semaine, le jour, l'homme — et non d'un
+    // compteur ni d'une horloge : c'est ce qui fait qu'un second retrait
+    // REMPLACE au lieu de s'ajouter.
+    for (const part of ["week.tag", "z.tag", "m.id"])
+      expect(ligne, `l'id dérive de ${part}`).toContain(part);
+    expect(ligne.includes("Date.now()"), "ni horloge ni compteur dans l'id").toBe(false);
+  });
+
+  it("③ CE QUE LA POSE EMPÊCHE — SANS `id`, L'AVIS DU RETRAIT S'EMPILE", async () => {
     await notificationsRepository.sende({ ...AVIS_DE_L_ECRAN });
     await notificationsRepository.sende({ ...AVIS_DE_L_ECRAN });
     const deux = (await toutes()).filter((n) => n.typ === TYP);
