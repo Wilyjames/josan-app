@@ -54,13 +54,31 @@ const parBase = new Map();
   if (statSync(p).isDirectory()) marche(p);
   else if (/\.(jsx|js)$/.test(e)) { const l = parBase.get(e) || []; l.push(p.slice(R.length + 1)); parBase.set(e, l); } } })(join(R, "src"));
 
-const resous = (cite) => {
+const resous = (cite, modDeLaPorte) => {
   const direct = [cite, `src/${cite}`].find((p) => existsSync(join(R, p)));
   if (direct) return { chemin: direct };
   const c = parBase.get(cite.split("/").pop());
   if (!c) return { absent: true };
-  if (c.length > 1) return { ambigu: c.length };
-  return { chemin: c[0] };
+  if (c.length === 1) return { chemin: c[0] };
+  // DÉFAUT DE MA PROPRE MAIN, CORRIGÉ LE 15.10. La version du 15.10 au matin jetait le dossier de la
+  // citation (`cite.split("/").pop()`) PUIS déclarait la citation ambiguë. Or `ln/hooks.js` n'est
+  // pas ambigu : un seul fichier de src/ finit par `ln/hooks.js`. J'ai écarté 9 portes pour une
+  // ambiguïté que j'avais fabriquée moi-même en perdant l'information que le registre me donnait.
+  // On apparie donc d'abord par SUFFIXE DE CHEMIN, et c'est exact, pas une heuristique.
+  if (cite.includes("/")) {
+    const suf = cite.replace(/^(\.\/|src\/)/, "");
+    const exact = c.filter((p) => p.endsWith("/" + suf) || p === "src/" + suf);
+    if (exact.length === 1) return { chemin: exact[0], parSuffixe: true };
+  }
+  // S'il ne reste qu'un basename nu, le module de la porte le désigne presque toujours :
+  // `logic.js` cité pour `koordinationRepository.berichtLoeschen` est celui de koordination. Ce
+  // n'est PAS exact, donc on le rend comme une PRÉSOMPTION nommée et jamais comme une résolution.
+  const mod = (modDeLaPorte || "").toLowerCase();
+  if (mod) {
+    const pres = c.filter((p) => p.toLowerCase().includes(`/${mod}/`));
+    if (pres.length === 1) return { chemin: pres[0], presume: mod };
+  }
+  return { ambigu: c.length };
 };
 
 // ---- 2. les prises PAR ÉLÉMENT d'un fichier : attribut dont la valeur est une EXPRESSION
@@ -121,7 +139,7 @@ for (const p of portes) {
   const cites = [...new Set([...n.matchAll(/([A-Za-z0-9_\/.-]+\.(?:jsx|js)):\d+/g)].map((m) => m[1]))];
   const trouve = [];
   let amb = false;
-  for (const c of cites) { const r = resous(c);
+  for (const c of cites) { const r = resous(c, p.tor.split(".")[0].replace(/Repository$/, ""));
     if (r.ambigu) { amb = true; continue; }
     if (!r.chemin) continue;
     const pr = prises(r.chemin);

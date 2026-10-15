@@ -735,7 +735,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "lohn › buero-kalender",
+     "schirm": "lohnauto › buero-kalender",
      "anker": "bk-gitter"
     },
     {

@@ -124,7 +124,7 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
   };
 
   return (
-    <div className="kf-saldozeile">
+    <div className="kf-saldozeile" data-anker="chefin-lohn-abzuege" data-id={l.id}>
       <b className="kf-saldozeile-n">{l.maName || l.maId}</b>
       <b className="kf-bew-b neg">{euro(l.betrag)}</b>
       <span className="fns">{l.monat}</span>
@@ -162,6 +162,7 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
       </span>}
       {l.status === "bestaetigt" && darfZurueck && !stoOffen &&
         <button className="btn-ghost sm no-print" disabled={busy}
+          data-anker="lohn-abzuege-kraftstoff-storno" data-id={l.id}
           onClick={() => { setStoOffen(true); setStoGrund(""); }}>
           ↩ {tt("Entscheidung zurücknehmen")}</button>}
       {l.status === "bestaetigt" && stoOffen && (
@@ -169,9 +170,11 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
           {/* 04.09 — RÈGLE (3) : étiquette visible + trois lignes pour un motif. */}
           <label className="lbl grow" style={{ minWidth: 0 }}>{tt("Grund (Pflicht)")}
             <textarea className="inp ta" rows={3} value={stoGrund}
+              data-anker="lohn-abzuege-kraftstoff-storno-grund" data-id={l.id}
               onChange={(e) => setStoGrund(e.target.value)} /></label>
           <button className="btn-ghost sm" disabled={busy || !clean(stoGrund)}
             title={clean(stoGrund) ? "" : tt("Grund ist Pflicht")}
+            data-anker="lohn-abzuege-kraftstoff-storno-bestaetigen" data-id={l.id}
             onClick={storno}>{tt("Zurücknehmen")}</button>
           <button className="linkbtn" onClick={() => setStoOffen(false)}>{tt("Abbrechen")}</button>
         </div>

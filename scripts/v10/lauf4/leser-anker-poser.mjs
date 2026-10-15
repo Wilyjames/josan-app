@@ -344,6 +344,27 @@ export function extraktion(tabellen, baum) {
   L.push(`Un nom cité dans deux lots est **une seule pose**. Les ${nz(U.poses.length)} noms à poser ne font que`);
   L.push(`**${nz(lieux.size)} endroits** : c’est le volume réel de la fenêtre, pas le nombre de lignes.`, "");
 
+  // ---- `hoch474-*` : UN AVERTISSEMENT, PAS UNE POSE À PART. Mesuré par CET
+  //  (15.10) et confirmé ici : ce préfixe ne nomme JAMAIS un attribut du DOM
+  //  — 3 occurrences dans `src/` hors bancs, LES TROIS en commentaire (deux
+  //  écrivent le mot « recette ») ; 77 fois comme `"id"` dans
+  //  `src/diagnose/*.json` ; zéro `data-anker=`/`data-testid=`. C'est l'ID
+  //  d'une RECETTE de l'écran P5 (`register-schirme-p5.mjs`), jamais une
+  //  ancre à chercher dans le code : chaque nom de cette famille, dans ce
+  //  document, partage DÉJÀ la pose de l'écran qu'il vise (① ou ②
+  //  ci-dessous) — chercher « hoch474-X » comme attribut serait chercher ce
+  //  qui n'existe nulle part par construction.
+  const hochN = U.poses.filter((p) => p.nom.startsWith("hoch474-")).length;
+  if (hochN) {
+    L.push(`## \`hoch474-*\` n’est pas une ancre : c’est l’id d’une recette (${hochN} nom(s) dans ce tas)`, "");
+    L.push("Mesuré (CET, 15.10) : **3** occurrences dans `src/` hors bancs, **les trois en commentaire**");
+    L.push("(deux écrivent le mot « recette ») ; **77** fois comme `\"id\"` dans `src/diagnose/*.json` ;");
+    L.push("**zéro** `data-anker=`/`data-testid=`. C’est l’ID d’une **recette** de l’écran P5");
+    L.push("(`scripts/v10/register-schirme-p5.mjs`), pas un attribut du DOM — ne le cherchez pas comme tel.");
+    L.push("Chaque nom `hoch474-*` de ce document **partage déjà** la pose de l’écran qu’il vise (sa ligne");
+    L.push("dans ① ou ② ci-dessous le dit), jamais une pose à lui tout seul.", "");
+  }
+
   // ---- LES DÉSACCORDS : ils passent avant les poses, parce qu'ils se tranchent ailleurs.
   if (U.streit.length) {
     L.push(`## À trancher d’abord : ${U.streit.length} nom(s) à **deux verdicts**`, "");
