@@ -1170,3 +1170,64 @@ propriétaire, et le datage par bissection est exactement mon métier. Je le dat
 à qui que ce soit — **R25 a montré ce que coûte d'accuser un lot d'un rouge d'instrument.**
 
 Jusqu'à ce qu'il soit daté, mes verdicts diront : **« banc à N rouges, DONT R31, du socle. »**
+
+---
+
+## R32 — `band-nennt-was-wartet-n404-suite.test.js` ③ : UN LITTÉRAL D'APPEL QUI SE PÉRIME AU PREMIER ARGUMENT AJOUTÉ
+
+**Mesuré au socle `46ff9699e`, banc complet.** `band-nennt-was-wartet-n404-suite.test.js:72` :
+
+```
+AssertionError: expected -1 to be greater than 0
+  const spe = VERW.indexOf("await vw.dokumentSpeichern({ ...form, mitarbeiterId: maId });");
+```
+
+La vraie ligne, `src/modules/verwaltung/components/VerwaltungBereich.jsx:1051` :
+`await vw.dokumentSpeichern({ ...form, mitarbeiterId: maId, clientRequestId: dokRuf() });`
+
+**Daté : `0837d05ce`, 15.10 01:01** (D-IDEM, « les émetteurs frappent leur clef — argent et dossier
+d'abord »). Le témoin n'a pas bougé depuis le 14.10 20:59. **Quatorze heures de rouge au socle.**
+
+**SIXIÈME instrument de la famille à fenêtre fixe.** La cause est un correctif d'app JUSTE. **Le
+correctif est du côté de l'instrument** : comparer sur le nom de la porte, pas sur la liste
+d'arguments. Attention : le témoin vérifie ensuite une fenêtre de 400 caractères après l'appel —
+mettre le littéral à jour ne suffit peut-être pas, à remesurer.
+
+**Propriétaire : l'auteur du témoin** (n°410-suite, écrit le 02.09 par Wilfrid, dernier passage
+14.10 20:59). Pas D-IDEM : elle a fait ce qu'on lui demandait.
+
+---
+
+## R33 — `agenten-bauD-glocke-brett-chat-fragen.test.js` : MÊME FAMILLE, MÊME NUIT, TREIZE MINUTES PLUS TARD
+
+**Mesuré au socle `46ff9699e`, banc complet.** `…:156`, « le MOTIF traverse la porte jusqu'au
+Verlauf (n°158) » :
+
+```
+AssertionError: expected '// ===…' to match /an\.loeschen\(a\.id, r\.text\)/
+```
+
+La vraie ligne, `src/modules/anschlaege/components/SchwarzesBrett.jsx:191` :
+`await an.loeschen(a.id, r.text, delRuf(a.id));`
+
+**Daté : `4ee8c6b68`, 15.10 01:14** (D-IDEM, « les émetteurs frappent leur clef — 10 fichiers sur
+11 »). L'expression régulière ferme la parenthèse après le deuxième argument ; un troisième est
+arrivé.
+
+**SEPTIÈME de la famille.** Treize minutes après R32, même campagne, même cause, même forme.
+Remède : `/an\.loeschen\(a\.id, r\.text\b/` — ou mieux, vérifier que le motif ARRIVE au Verlauf,
+ce que le témoin prétend vérifier, plutôt que la forme de l'appel. **Même propriétaire que R32 :
+l'auteur du témoin.**
+
+---
+
+## CE QUE R32 ET R33 DISENT DE MA PROPRE MISSION
+
+Les deux coupables, `0837d05ce` et `4ee8c6b68`, sont entrés au socle **sans passer par mon
+contrôle**, et y rougissent depuis quatorze heures. Mon mandat est de contrôler **ce qu'un
+coordinateur me nomme**. Rien, dans la procédure actuelle, ne contrôle ce qui entre au socle sans
+m'être nommé. **Je le signale et je ne me donne pas la permission d'élargir ma mission** : la
+décision est à Wilfrid.
+
+Mesure à l'appui que mon verdict sur didem n'est pas en cause : `e2c81d0cb` ne touche ni l'une ni
+l'autre de ces deux lignes — elles sont identiques à `e2c81d0cb^`.
