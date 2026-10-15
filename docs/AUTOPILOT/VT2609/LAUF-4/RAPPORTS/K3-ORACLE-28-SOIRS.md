@@ -286,3 +286,109 @@ et le 08.12 ne bougent pas : ordre de la chaîne et cascade PSA.
 EXIT=0 ; `buecher.test.js` 29 verts EXIT=0 ; dérivation `ORAKEL_ABLEITEN=orakel` EXIT=0 ;
 `ORAKEL_SOIR=28` EXIT=0, les 28 soirs toujours fermés sur le monde du sol ; lint EXIT=0. Les bancs
 `vt10f` ne sont pas touchés : ils lisent leur propre monde, vérifié.
+
+---
+
+# 10. LA DÉPENDANCE DES ONZE ROUGES CESSE D'ÊTRE UNE AFFIRMATION (15.10.2026)
+
+R8 m'autorise à fermer un rouge par une mesure OU à nommer sa dépendance. Pour
+les onze gestes de mes rouges je nommais la dépendance en AFFIRMANT une règle
+de résolution. C'est trop peu : une règle affirmée dans un rapport se découvre
+fausse au moment où un autre lot la pose. Elle est maintenant **éprouvée sur les
+vraies portes**, et le témoin qui la tient rougit le jour où elle cesse d'être
+vraie : `src/__tests__/vt2609/welt/_orakel-adaptateur.test.js`
+(`ORAKEL_ADAPTER=1`, 3 essais, EXIT=0, 26 s ; règle cassée → 2 rouges, EXIT=1).
+
+## 10.1 Ce qui est mesuré, et pourquoi c'est l'inverse d'un chiffre remonté
+
+Pour chacun des onze gestes, la porte est appelée **deux fois sur le monde de
+son jour** : une fois avec l'entrée du Drehbuch telle quelle, une fois après
+résolution. Les deux résultats sont exigés par le témoin.
+
+| geste | sans la règle | avec la règle |
+| --- | --- | --- |
+| 29.11 · `lohnabzug-bestaetigen` M03 | refus · `Lohnabzug nicht gefunden` | ok · `bestaetigt` |
+| 30.11 · M09, M13, M05 | refus · `Lohnabzug nicht gefunden` | ok · `bestaetigt` |
+| 01.12 · M11 | refus · `Lohnabzug nicht gefunden` | ok · `bestaetigt` |
+| 03.12 · M02 (cite `orakel.json#abzuege.m02`) | refus · `Lohnabzug nicht gefunden` | ok · `bestaetigt` |
+| 09.12 · `vorschuss-abziehen` M01, M04, M07, M12, M14 | refus · `Antrag nicht gefunden` | ok · une retenue écrite, du montant demandé |
+
+Onze sur onze, et la résolution est **unique** : le quadruplet
+`(maId, betrag, monat, status "vorgeschlagen")` ne désigne jamais qu'un seul
+objet, vérifié par une assertion et non par une lecture d'œil.
+
+## 10.2 La règle, dans la forme que l'appelant du banc prend déjà
+
+```js
+// kraftstoffRepository.lohnabzugBestaetigen — l'objet se RETROUVE.
+const ma = String(e.maId || e.mitarbeiter || "").toLowerCase();
+const t = (await kraftstoffRepository.lohnabzuege()).filter((l) =>
+  String(l.maId).toLowerCase() === ma && Number(l.betrag) === Number(e.betrag)
+  && String(l.monat) === String(e.monat) && l.status === "vorgeschlagen");
+// t.length === 1 → { args: [{ id: t[0].id, bearbeiter: …, monat: e.monat }] }
+
+// sonstigeAntraegeRepository.vorschussAbziehen — l'identifiant se CALCULE.
+`vt2609-vorschuss-${ma}-${String(e.monat).slice(0, 7)}`
+```
+
+Deux orthographes pour la même porte dans le Drehbuch — `mitarbeiter` en
+matricule (`"M03"`) pour six gestes, `maId` en identifiant (`"m02"`) pour un —
+d'où la lecture des deux champs et l'abaissement de la casse. C'est exactement
+ce que `maDes(eingabe, ctx)` fait déjà dans `aufrufer.mjs`.
+
+## 10.3 Pourquoi l'identifiant ne peut PAS être écrit dans le Drehbuch
+
+Mesuré, pas supposé, et c'est le point qui tranche :
+
+- `kraftstoff/repository.js:1621` frappe l'identifiant par **`uid()`**. Le même
+  objet vaut `f14284c9-50a7-…` dans une construction du monde et
+  `235cc57b-f40c-…` dans la suivante. **Il n'existe aucun identifiant stable à
+  écrire** : la résolution par attributs n'est pas une commodité, c'est la
+  seule voie possible.
+- Le Drehbuch le dit lui-même : ses sept gestes `#kontrolle` portent
+  littéralement **`"id": "{lohnabzugId}"`**, un gabarit que personne n'a
+  résolu. La substitution côté appelant est donc voulue par l'auteur du
+  Drehbuch, pas une facilité que je réclame pour mes rouges.
+- Pour les avances, à l'inverse, `kalender.js` frappe
+  `vt2609-vorschuss-<maId>-<monat>` : rien à chercher, tout se calcule.
+
+## 10.4 Ce que la règle ne fait pas, et le témoin qui le garde
+
+Elle **ne sème rien** (clause 480) : son troisième essai mesure qu'au 09.12 le
+monde du sol porte déjà les six retenues carburant `vorgeschlagen` et **zéro**
+`bestaetigt`, les cinq avances, et **zéro** retenue d'avance écrite. Les onze
+objets sont au sol AVANT tout geste ; la règle ne fait que les retrouver. Cet
+essai est aussi le garde-fou de la décision du 14.10 : le jour où le calendrier
+recommencerait à poser l'un de ces onze actes, il rougit pour le dire.
+
+## 10.5 Qui pose, et ce que cela change à mes onze rouges
+
+L'entrée est à poser dans `scripts/v10/lauf4/banc/aufrufer.mjs` (**lot K2**),
+où elle rejoint la forme de `sonstigeAntraegeRepository.checkinBuchen` : « un
+geste qui PORTE sa clef garde la sienne, le banc ne complète que celui qui
+s'est tu ». **Je n'ai pas touché ce fichier** — il n'est pas de mon lot — et sa
+table de 2 323 lignes ne porte aujourd'hui aucune entrée pour les cinq portes
+de mes rouges (`vorschussAbziehen`, `lohnabzugBestaetigen`,
+`lohnabzugVorschlagen`, `psaBestellungLiefern`, `nachweisErzeugt`), vérifié.
+
+K2 écrit par ailleurs (`TABLEAU/K2.md`, « JE NE TOUCHE PAS `aufrufer.mjs`
+PENDANT LA PASSE ») qu'une entrée ajoutée en cours de passe serait prise par
+les jours suivants et pas par les précédents. **La dépendance est donc datée
+d'une passe, pas d'une décision** : mes six rouges d'adaptateur attendent la
+fin de sa passe en cours, et c'est une attente légitime que je ne cherche pas à
+raccourcir. Ce que je pouvais retirer de l'attente, je l'ai retiré : la règle
+est écrite, éprouvée, et tient dans quatre lignes.
+
+**Ce que cela ne change pas** : le compte officiel reste **3 soirs fermés sur
+28** (`_orakel-28-abende.mjs`, EXIT=1 : 3 fermés, 4 ouverts, 21 muets). Les 21
+muets ne tiennent pas à cet adaptateur mais à la ligne `art: "orakel"` du
+joueur du banc, et les quatre soirs ouverts tiennent aux onze gestes ci-dessus
+plus les trois décisions du §9. Je ne compte pas un soir fermé parce que sa
+cause est comprise.
+
+**BANCS À CETTE TÊTE** : `src/__tests__/vt2609/` **224 verts, 7 sautés** (les
+trois instruments sous drapeau : `ORAKEL_SOIR` 2, `ORAKEL_ABLEITEN` 2,
+`ORAKEL_ADAPTER` 3) EXIT=0 ; `ORAKEL_SOIR=28` EXIT=0, les 28 soirs fermés sur
+le monde du sol ; `ORAKEL_ABLEITEN=orakel` EXIT=0 ; `ORAKEL_ADAPTER=1` EXIT=0 ;
+`_orakel-28-abende.mjs` EXIT=1, 3 sur 28, R8 : 11 rouges, 11 déclarés, 0
+silencieux ; lint EXIT=0.
