@@ -104,6 +104,14 @@ import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FENSTER, liesDrehbuch, DREHBUCH_DIR } from "./geste-schema.mjs";
+// 15.10.2026 · K12 — LES DEUX SOURCES DES DÉRIVATIONS DE DETTES, importées
+// statiquement. Aucun cycle : ni `gate-sweep.mjs` ni `kontrollen.mjs`
+// n'importe ce fichier (vérifié). Le COÛT reste paresseux là où il est :
+// charger `kontrollen.mjs` ne fait qu'analyser un littéral, tandis que
+// `balayen()` balaie l'arbre — il n'est donc APPELÉ que si le lecteur
+// touche vraiment la dette, et jamais à l'import.
+import { FAKTEN as FAKTEN_K } from "./kontrollen.mjs";
+import { balayen as balayenK } from "../gardes/gate-sweep.mjs";
 
 export const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 /** Le seul dossier dont les preuves colorent les colonnes (clause 541). */
@@ -836,6 +844,126 @@ export const ENTSCHIEDENES_VERHALTEN = Object.freeze([
   }),
 ]);
 
+// ============================================================
+//  LES DEUX DÉRIVATIONS DES DETTES — PARCE QU'UNE LISTE ÉCRITE À LA MAIN
+//  NE DÉCIDE DE RIEN, Y COMPRIS QUAND C'EST MA MAIN
+//
+//  15.10.2026 · K12, sur le verdict A2 `8c066f5df` relayé par la
+//  coordination, ET K2 M'AVAIT PRÉVENUE NOMMÉMENT AVANT DE LIVRER.
+//
+//  Mes deux gardes ⑳ et ⑳ bis REDÉRIVAIENT déjà ces valeurs — et
+//  comparaient la dérivation à un littéral écrit à côté. C'est un cran de
+//  trop : le littéral restait la source que les LECTEURS du registre
+//  lisent, et la garde ne faisait que crier quand il avait décalé. Le nom
+//  de ma propre garde le disait (« une liste écrite à la main ne décide de
+//  rien ») et je gardais la liste.
+//
+//  CE QUE ÇA COÛTAIT À QUELQU'UN D'AUTRE : tant que `jambeBErfuellt` est un
+//  `false` écrit à la main, le rejeu de K2 fait passer sa seconde jambe de
+//  0 à 120 SANS que mon registre bouge — et K2 reste hors du train en
+//  attendant MA main. Une valeur dérivée bascule toute seule.
+//
+//  Les deux dérivations sont MÉMOÏSÉES : le registre est lu par plusieurs
+//  outils dans le même processus, et un balayage par lecture coûterait sans
+//  rien mesurer de plus.
+// ============================================================
+
+/** Les fichiers de preuve du banc, bruts : `beweiseLaden` laisse tomber
+ *  `aufruf`, et c'est précisément lui qu'on cherche ici. */
+function bancDateien() {
+  if (!existsSync(LAUF4_DIR)) return [];
+  return readdirSync(LAUF4_DIR).sort().filter((n) => DATEI_MUSTER.banc.test(n));
+}
+
+let _einzel = null;
+/** LA FAMILLE DE L'ENVELOPPE, DÉRIVÉE DE `FAKTEN` ET DU RELEVÉ.
+ *
+ *  Le critère a DEUX jambes, et les deux sont nécessaires :
+ *   ① une clef de charge unique qui porte le NOM du paramètre unique de la
+ *     porte — c'est elle que l'enveloppe double (`{n: valeur}` arrive dans
+ *     `n`) ; `basis` est écarté PAR MESURE et non par commodité (il est sur
+ *     405 des 516 entrées de FAKTEN et porte un descripteur de magasin) ;
+ *   ② au moins un appel réel en `modus: "objet"` au relevé — car le défaut
+ *     n'existe qu'à cet appel-là : le banc y passe UN SEUL argument,
+ *     l'eingabe entière. En `adaptateur` ou `signature`, rien ne double.
+ *
+ *  Le critère n'est PAS la signature : les onze candidates prennent toutes
+ *  un seul paramètre. C'est le GESTE qui tranche, et il ne vit que dans
+ *  FAKTEN — en mode objet le relevé écrit `aufruf.objekt: null`.
+ *
+ *  `tore` est passé par l'appelant quand il l'a déjà (le banc) ; sinon on
+ *  balaie, parce qu'un registre posé plus vieux que le code dirait le passé.
+ */
+export function einzelparameterTore(tore = null) {
+  if (_einzel && !tore) return _einzel;
+  const FAKTEN = FAKTEN_K;
+  // LE BALAYAGE N'EST FAIT QUE SI PERSONNE NE NOUS A DONNÉ LE RELEVÉ. Et on
+  // ne lit JAMAIS le registre posé à sa place : un registre plus vieux que
+  // le code dirait le passé, et c'est exactement ce que cette dérivation
+  // existe pour empêcher.
+  const portes = tore || balayenK();
+  if (!FAKTEN || !portes) return null;
+  const parPorte = new Map(portes.map((t) => [t.porte, t]));
+  const paramVon = (porte) => {
+    const t = parPorte.get(porte);
+    if (!t || !t.datei || !t.zeile) return null;
+    let texte;
+    try { texte = readFileSync(join(RACINE, t.datei), "utf8").split("\n"); } catch { return null; }
+    const m = /\(\s*([A-Za-z_$][\w$]*)\s*\)/.exec(texte[t.zeile - 1] || "");
+    return m ? m[1] : null;
+  };
+  const objetModus = new Set();
+  for (const datei of bancDateien()) {
+    for (const l of beweisZeilen(datei)) {
+      if (!l.trim()) continue;
+      let o; try { o = JSON.parse(l); } catch { continue; }
+      if (o.aufruf && o.aufruf.modus === "objet" && o.tor) objetModus.add(o.tor);
+    }
+  }
+  const raus = [];
+  for (const [porte, f] of Object.entries(FAKTEN)) {
+    const e = f && f.eingabe;
+    if (!e || typeof e !== "object" || Array.isArray(e)) continue;
+    const pa = paramVon(porte);
+    if (!pa) continue;
+    const last = Object.keys(e).filter((k) => k !== "basis");
+    if (last.length === 1 && last[0] === pa && objetModus.has(porte)) raus.push(porte);
+  }
+  raus.sort();
+  if (!tore) _einzel = Object.freeze(raus);
+  return Object.freeze(raus);
+}
+
+let _bascule = null;
+/** LES DEUX JAMBES DE LA BASCULE, MESURÉES.
+ *
+ *  « Corrigé » et « mesuré » sont deux dates, et entre elles le registre lit
+ *  encore des preuves d'AVANT le correctif.
+ *   (a) le correctif est dans l'arbre — `passageOhneSchrift` dans
+ *       `banc/pruefer.mjs` ;
+ *   (b) un rejeu l'a PRODUIT — une ligne de preuve porte le motif que la
+ *       fonction écrit.
+ *  La jambe (b) se lit DANS LA DONNÉE, jamais sur une date de fichier : une
+ *  date dit quand on a écrit, pas ce qu'on a écrit.
+ */
+export function basculeGemessen(marke = "RIEN n'a été écrit") {
+  if (_bascule && _bascule.marke === marke) return _bascule;
+  let a = false;
+  try {
+    a = readFileSync(join(RACINE, "scripts", "v10", "lauf4", "banc", "pruefer.mjs"), "utf8")
+      .includes("passageOhneSchrift");
+  } catch { a = false; }
+  let b = false;
+  for (const datei of bancDateien()) {
+    if (beweisZeilen(datei).some((l) => l.includes(marke))) { b = true; break; }
+  }
+  _bascule = Object.freeze({ marke, jambeAErfuellt: a, jambeBErfuellt: b, gemessenAm: null });
+  return _bascule;
+}
+
+/** Le cache des deux dérivations, vidé quand les preuves changent sous nous. */
+export function dettenCacheLeeren() { _einzel = null; _bascule = null; }
+
 export const VERTS_EN_DOUTE = Object.freeze([
   Object.freeze({
     id: "EINZELPARAMETER-HUELLE",
@@ -902,15 +1030,13 @@ export const VERTS_EN_DOUTE = Object.freeze([
     // sont donc pas identifiables d'ici, et poser le mauvais marquage serait
     // pire que n'en poser aucun : un faux motif sur un vrai vert, et un faux
     // vert resté debout.
-    tore: Object.freeze([
-      "notationRepository.regelnZuruecksetzen",
-      "notificationsRepository.markAlleGelesen",
-      "notificationsRepository.sende",
-      "notificationsRepository.sendeAlle",
-      "notificationsRepository.zurueckziehen",
-      "notificationsRepository.zurueckziehenAlle",
-      "verwaltungRepository.psaBestellungLiefern",
-    ]),
+    // 15.10.2026 — LA LISTE ÉCRITE À LA MAIN EST PARTIE. Elle portait les
+    // SEPT mesurées, et c'était juste ; mais le nom de ma propre garde disait
+    // « une liste écrite à la main ne décide de rien » pendant que la liste
+    // décidait. Le registre REND MAINTENANT LA DÉRIVATION : la garde ⑳ ne
+    // compare plus un littéral à une mesure, elle vérifie que la dérivation
+    // tient. Mesuré à la pose : les SEPT, identiques à la liste retirée.
+    get tore() { return einzelparameterTore(); },
     // La commande qui refait la liste, parce qu'un compte publié sans sa
     // commande a bloqué une fenêtre une nuit entière (leçon de M4, 15.10).
     herleitung: "la garde ⑳ de src/__tests__/gate-sweep.test.js redérive les SEPT : une clef de charge égale au nom du paramètre unique dans FAKTEN (`basis` écarté comme métadonnée, 405/516), ET au moins un appel en `modus: \"objet\"` au relevé — car le défaut n'existe qu'à cet appel-là",
@@ -985,13 +1111,19 @@ export const VERTS_EN_DOUTE = Object.freeze([
       //  La jambe (b) est mesurée DANS LA DONNÉE et non sur une date de
       //  fichier : une date de fichier dit quand on a écrit, pas ce qu'on a
       //  écrit.
+      // 15.10.2026 — LES DEUX BOOLÉENS ÉCRITS À LA MAIN SONT PARTIS, et
+      // celui-ci coûtait à quelqu'un d'autre : tant que `jambeBErfuellt` est
+      // un `false` de ma main, le rejeu de K2 fait passer sa seconde jambe de
+      // 0 à 120 SANS que mon registre bouge, et K2 reste hors du train en
+      // attendant MA main. Dérivée, la valeur bascule toute seule — et
+      // `offen` avec elle, juste en dessous.
       bascule: Object.freeze({
         jambeA: "`passageOhneSchrift` présent dans scripts/v10/lauf4/banc/pruefer.mjs",
-        jambeAErfuellt: true,
+        get jambeAErfuellt() { return basculeGemessen(this.marke).jambeAErfuellt; },
         jambeB: "au moins une ligne de preuve portant le motif que `passageOhneSchrift` écrit",
-        jambeBErfuellt: false,
+        get jambeBErfuellt() { return basculeGemessen(this.marke).jambeBErfuellt; },
         marke: "RIEN n'a été écrit",
-        gemessenAm: "2026-10-15",
+        gemessenAm: "mesuré à chaque lecture, jamais daté à la main",
       }),
       // ET CE N'EST PAS QU'UNE PROMESSE, C'EST UN AVERTISSEMENT. Un correctif
       // seulement ANNONCÉ peut déjà faire bouger les chiffres, sans être
@@ -1025,7 +1157,16 @@ export const VERTS_EN_DOUTE = Object.freeze([
       ordre: "A2 juge, le train fond, PUIS K2 rejoue — on ne mesure pas un correctif sur des preuves produites avant lui, et le rejeu doit rester unique (ordre tranché par COORD le 15.10)",
 
     }),
-    offen: true,
+    // 15.10.2026 — ET `offen` SE DÉRIVE DES DEUX JAMBES AU LIEU D'ÊTRE POSÉ.
+    // C'est la pièce qui débloque K2 : une dette ouverte à la main reste
+    // ouverte jusqu'à ce que je revienne la fermer, alors que la dette est
+    // ouverte TANT QUE les deux jambes ne sont pas remplies — ni une de
+    // moins, ni « c'est annoncé ». Quand le rejeu de K2 produira le motif,
+    // la jambe (b) devient vraie et cette dette se ferme SANS MA MAIN.
+    get offen() {
+      const b = basculeGemessen(this.korrektivGemeldet.bascule.marke);
+      return !(b.jambeAErfuellt && b.jambeBErfuellt);
+    },
   }),
   Object.freeze({
     id: "RELEVE-SANS-LE-RENDU",
