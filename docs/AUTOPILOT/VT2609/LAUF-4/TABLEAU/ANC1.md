@@ -483,3 +483,129 @@ neuf ci-dessus. Les 230 noms distincts restants se répartissent ainsi :
 fichiers.** Je ne touche pas un fichier d'un autre lot, et je ne pose pas dans `App.jsx`
 sans le jeton. C'est la seule chose qui me bloque : la mesure, la méthode et l'outil sont
 prêts, et chaque pose ci-dessus a pris le temps de LIRE la citation avant d'écrire.
+
+---
+
+## 15.10.2026 · LE JETON `App.jsx` — LA PRISE ÉTAIT JUSTE, SA VALEUR ÉTAIT INUTILISABLE
+
+**Dérive : 21 986 lignes avant, 21 986 après. 4+/4−.** Les seize lignes que six lots
+citent par numéro lisent toutes, après, exactement ce qu'elles citaient avant (vérifié une
+par une : `:9301` `schichtStorniert`, `:6735` `wochenplan.besetzung`, `:6804`
+`wochenplan.zeile`, `:5227`/`:12817`/`:19796` `bestaetigungRepository.antwort`,
+`:1537`/`:1658`/`:1712`/`:1736` `planungRepository.readWeek`, `:3736`, `:607`, `:8544`,
+`:10507`, `:10471`). **Aucune citation à prévenir.**
+
+### Le défaut, mesuré et non supposé
+
+`App.jsx:10681` portait `data-tag={dd}` ; `dd` vaut `dayDate(week.monday,d)` et `dayDate`
+rend un **objet `Date`** (`src/lib/dates.js:53`). React écrit l'attribut par `String(…)`.
+Mesuré en exécutant les deux fonctions de la maison :
+
+| | valeur écrite dans le DOM |
+|---|---|
+| `String(dd)` | `Mon Nov 23 2026 01:00:00 GMT+0100 (Central European Standard Time)` |
+| `isoDay(dd)` | `2026-11-23` |
+
+**Et voici la preuve que la coordinatrice n'avait pas** : sur ma machine la même ligne
+écrit « Central European Standard Time », là où elle lisait « Mitteleuropäische
+Normalzeit ». **Deux machines n'écrivent pas la même valeur** — ce n'est pas une
+conjecture, ce sont deux relevés du même code.
+
+### Les quatre corrections, toutes des changements d'expression sur une ligne existante
+
+| ligne | avant | après |
+|---|---|---|
+| `:10681` `<select data-anker="k2-funktion">` | `data-tag={dd}` | `data-tag={dd?isoDay(dd):""}` |
+| `:10720` `kennung` de `k2-gemeldet` | `"data-tag":dd` | `"data-tag":dd?isoDay(dd):""` |
+| `:10730` `kennung` de `k2-abgerechnet` | `"data-tag":dd` | `"data-tag":dd?isoDay(dd):""` |
+| `:10132` l'Uhrzeit | *aucune identité* | `data-tag={dd?isoDay(dd):""} data-kasten={bi} data-baustelle={…}` |
+
+L'idiome n'est pas inventé : `:10471` l'écrit déjà (`datumIso={dd?isoDay(dd):""}`) et
+`isoDay` est importé en tête (`:38`). Pour l'Uhrzeit, vérifié avant d'écrire que
+`GeduldigesFeld` répand `...rest` sur son `<input>` (`src/components/GeduldigesFeld.jsx:135`)
+— donc **aucune ligne ajoutée et aucun composant à modifier**, et que `dd`, `bi` et `b`
+sont bien en portée à cette ligne (le `b.days.map((D,d)=>{` ouvre l.9947 et se referme
+l.10964, mesuré par appariement d'accolades).
+
+### UN ROUGE, ET IL N'EST PAS À MOI : LE BANC DE K16 EST GELÉ SUR LE DÉFAUT
+
+`src/__tests__/lauf4/k16-anker-fahrtstatus.test.js:118` exige le **littéral**
+`"data-tag={dd}"`. Corriger l'expression le fait donc rougir :
+
+    AssertionError: data-tag={dd} manque à côté de l'ancre du choix de fonction
+
+Les deux assertions **voisines sur la même ligne** sont déjà écrites en préfixe
+(`"data-ma={"`, `"data-baustelle={"`), et le commentaire du banc (`:114-117`) dit son
+intention : « JOUR + CHAMP + LIGNE est le schéma exigé ». **Un seul jeton à changer —
+`"data-tag={dd}"` → `"data-tag={"` — et l'intention est intacte.** C'est le fichier de
+K16 : je ne l'écris pas, je le nomme. **Je demande le jeton pour cette ligne.**
+Tout le reste est vert : 114/115 sur les huit bancs qui lisent ces quatre lignes, et
+`npm run build` passe.
+
+## CE QUE LE TRAIN DES 20 ANCRES A DÉJÀ RETIRÉ, CÔTÉ PORTES
+
+Mesuré en rejouant le critère de CET (« l'ancre que la carte de contrôle NOMME existe-t-elle
+comme littéral ? ») sur les **deux** arbres — `src/` à `1da139d5a`, puis `src/` d'aujourd'hui :
+
+| portes avec une ancre nommée (397) | avant | après |
+|---|---|---|
+| ancre **présente** | 222 | **231** |
+| ancre **absente** | **175** | **166** |
+
+**Neuf portes passent d'absente à présente**, et les quatre que la coordinatrice m'a
+routées en (a) et (b) — 17 fautes par le compte de CET — **en font partie** :
+
+| porte | l'ancre que la carte NOMME | où elle est maintenant |
+|---|---|---|
+| `berichtArchivieren` (3 fautes) | `chefin-bericht-archivieren` | `GfCockpit.jsx:933` |
+| `berichtWiederherstellen` (6) | `chefin-bericht-wiederherstellen` | `GfCockpit.jsx:970` |
+| `zielStatus` (5) | `teamleiter-ziel-pruefung` | `TeamleiterBereich.jsx:1191` |
+| `zielLoeschen` (3) | `teamleiter-ziel-loeschen` | `TeamleiterBereich.jsx:1217` |
+| `zielSpeichern` | `teamleiter-ziel-anlegen` | `TeamleiterBereich.jsx:1285` |
+| `todoLoeschen` | `teamleiter-aufgabe-loeschen` | `TeamleiterBereich.jsx:853` |
+| `todoNachricht` | `teamleiter-aufgabe-kommentare` | `TeamleiterBereich.jsx:832` |
+| `todoOrganisationAkzeptieren` | `teamleiter-aufgabe-organisation` | `TeamleiterBereich.jsx:1614` |
+| `todoOrganisationZurueckziehen` | `chefin-organisation-zuruecknehmen` | `TeamleiterBereich.jsx:1341` |
+
+**⚠ UNE CORRECTION DE NOM À PASSER AUX PRODUCTEURS** : la coordinatrice demandait
+`data-anker="koordination.koordination.bericht-archivieren"`. **Les cartes ne nomment pas
+ça** — elles nomment `chefin-bericht-archivieren` et `chefin-bericht-wiederherstellen`.
+Poser le nom proposé aurait ajouté un littéral que ni une carte ni une citation ne
+consomme, **et laissé la porte absente**. C'est le nom de la carte qui décide, et c'est le
+critère de CET lui-même.
+
+### Et le motif de CET contre un gabarit des cinq verdicts est levé
+
+« Je n'écris pas un gabarit qui viserait cinq boutons par leur mot allemand sur une ligne
+sans clef : il cliquerait le verdict du voisin, et il passerait vert. » Juste — et réparé
+avec l'idiome que la maison emploie déjà pour un geste à plusieurs valeurs (une ancre, un
+`data-wert` par bouton : `MaterialVerfolgung.jsx:1492-1498`,
+`StellungnahmeBereich.jsx:381`) :
+
+| bouton | ce qu'il écrit | sa prise |
+|---|---|---|
+| `✓ Abschließen` | `erreicht` (après la question) | `data-anker="teamleiter-ziel-pruefung" data-wert="erreicht"` |
+| `↩ Unzureichend` | `unzureichend` | `data-wert="unzureichend"` |
+| `✓ erreicht` | `erreicht` | `data-wert="erreicht"` |
+| `✗ verfehlt` | `verfehlt` | `data-wert="verfehlt"` |
+| `↺ offen` | `offen` | `data-wert="offen"` |
+
+**Et la ligne du Ziel porte enfin son id réel** : `data-id={z.id}`
+(`TeamleiterBereich.jsx:1161`) — la valeur était là (`vt2609-ziel-fuhrpark-01`), c'est la
+prise qui manquait, exactement comme CET l'a écrit. Un gabarit peut désormais écrire
+`[data-id="vt2609-ziel-fuhrpark-01"] [data-wert="verfehlt"]` : aucun mot traduit, aucun
+voisin cliquable par erreur. **1734 lignes avant et après, 240/240 verts sur les dix bancs
+qui lisent ces verdicts.** `data-wert` et `data-id` ne sont pas des canaux d'ancre — le
+relevé ne les lit pas — donc rien n'entre au tas qu'une citation ne consomme.
+
+### LES NEUF ROUGES QUE MES POSES ONT RENDUS STALES, ET POURQUOI JE NE LES RÉPARE PAS SEUL
+
+Les neuf bancs `src/__tests__/lauf4/*` rouges disent tous la même chose, et ils le disent
+bien : « l'extraction a bougé sans être régénérée ». Le chiffre le prouve —
+`data-anker` littéraux : **artefact sur disque 2 313, générateur aujourd'hui 2 331**, soit
+exactement mes **+18** (20 poses moins les deux faites par `data-testid`).
+Régénérer les relèverait tous. **Mais régénérer relit l'attribution**, et la règle de la
+maison est celle que la coordinatrice a posée : « l'attribution est gelée par la
+coordinatrice, jamais relue dans l'extraction ». Je ne régénère donc pas : **c'est à K7,
+par `--resigner` dans la chaîne**, et les 55 lignes / 311 citations déjà portées par le
+code sont exactement ce qu'il a à résigner.

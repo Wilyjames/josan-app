@@ -1158,7 +1158,7 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
             // propre fiche le dit) : elle reste offerte telle quelle.
             const darfUrteilen = darfZielPruefen(z, akteur);
             return (
-              <div key={z.id} className={"kf-item " + si.farbe}>
+              <div key={z.id} className={"kf-item " + si.farbe} data-id={z.id}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">{si.ic} {z.titel}</b>
                   <span className="grow" />
@@ -1188,12 +1188,12 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
                       compte. Abschließen clôt ; Unzureichend rend l'objectif
                       AVEC ce qui manque, et la boucle recommence. */}
                   {darfUrteilen && z.status === "gemeldet" && <>
-                    <button className="btn-ghost sm" onClick={() => abschliessen(z)} data-anker="teamleiter-ziel-pruefung" data-koordination-key={z.id}>✓ {tt("Abschließen")}</button>
-                    <button className="btn-ghost sm" onClick={() => zurueckgeben(z)}>↩ {tt("Unzureichend")}</button>
+                    <button className="btn-ghost sm" onClick={() => abschliessen(z)} data-anker="teamleiter-ziel-pruefung" data-koordination-key={z.id} data-wert="erreicht">✓ {tt("Abschließen")}</button>
+                    <button className="btn-ghost sm" onClick={() => zurueckgeben(z)} data-wert="unzureichend">↩ {tt("Unzureichend")}</button>
                   </>}
-                  {darfUrteilen && z.status !== "erreicht" && z.status !== "gemeldet" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "erreicht")}>✓ {tt("erreicht")}</button>}
-                  {darfUrteilen && z.status !== "verfehlt" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "verfehlt")}>✗ {tt("verfehlt")}</button>}
-                  {darfUrteilen && z.status !== "offen" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "offen")}>↺ {tt("offen")}</button>}
+                  {darfUrteilen && z.status !== "erreicht" && z.status !== "gemeldet" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "erreicht")} data-wert="erreicht">✓ {tt("erreicht")}</button>}
+                  {darfUrteilen && z.status !== "verfehlt" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "verfehlt")} data-wert="verfehlt">✗ {tt("verfehlt")}</button>}
+                  {darfUrteilen && z.status !== "offen" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "offen")} data-wert="offen">↺ {tt("offen")}</button>}
                   {/* 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-22 : « Rien du
                       tout »). Un Ziel est l'objectif du jour ou de la semaine
                       d'un service : il disparaît définitivement, et avec lui la
