@@ -32191,10 +32191,10 @@
    "text": "Hakan Öz tente kraftstoffRepository.belegverlustZuruecknehmen sans motif : refus (un Belegverlust marqué zurueckgenommen (zurueckgenommenAm, stornoGrund) et le drapeau belegVerlust retiré de l'Anfrage ; la perte reprise ne compte plus dans la limite du mois)",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-belegverlust-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-belegverlust-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:290 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen"
@@ -32270,10 +32270,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente kraftstoffRepository.belegverlustZuruecknehmen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-belegverlust-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-belegverlust-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:290 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen"
@@ -32370,10 +32370,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kraftstoffRepository.belegverlustZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-belegverlust-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-belegverlust-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:290 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen"
@@ -32450,10 +32450,10 @@
    "text": "Hakan Öz tente kraftstoffRepository.bewegungStornieren sans motif : refus (la contre-écriture (storno_vorschuss_storno) d'une Buchung « fehlendes Geld » posée par erreur, et le drapeau fehlendesGeld retiré de l'Anfrage)",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-buchung-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:307 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
@@ -32611,10 +32611,10 @@
    "text": "Hakan Öz : la contre-écriture (storno_vorschuss_storno) d'une Buchung « fehlendes Geld » posée par erreur, et le drapeau fehlendesGeld retiré de l'Anfrage (kraftstoffRepository.bewegungStornieren), passage du geste",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-buchung-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:307 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
@@ -32693,10 +32693,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente kraftstoffRepository.bewegungStornieren : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-buchung-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:307 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
@@ -32793,10 +32793,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kraftstoffRepository.bewegungStornieren depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-buchung-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:307 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
@@ -33021,10 +33021,10 @@
    "text": "MISSING REASON (G0) de kraftstoffRepository.pruefungWiederOeffnen : le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif : sans motif, refus",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-pruefung-wieder-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:355 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"
@@ -33163,10 +33163,10 @@
    "text": "Hakan Öz : un Tankbeleg geprueft qui repasse à eingereicht (revisionen[]), l'Anfrage abgeschlossen qui repasse à beleg_erhalten, la Zuordnung automatique proposée retirée (kraftstoffRepository.pruefungWiederOeffnen), passage du geste",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-pruefung-wieder-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:355 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"
@@ -33238,10 +33238,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente kraftstoffRepository.pruefungWiederOeffnen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-pruefung-wieder-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:355 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"
@@ -33338,10 +33338,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kraftstoffRepository.pruefungWiederOeffnen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-pruefung-wieder-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:355 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"
@@ -33491,10 +33491,10 @@
    "text": "Hakan Öz : une Rückzahlung erledigt qui repasse à offen (revisionen[]) : la quittance descend dans l'historique de la ligne et la créance est rouverte (kraftstoffRepository.rueckzahlungWiederOeffnen), passage du geste",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-rueckzahlung-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-rueckzahlung-wieder-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:227 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen"
@@ -43111,10 +43111,10 @@
    "text": "RÜCKWEG (R0) de kraftstoffRepository.bewegungStornieren : R0 : vorschussFehlend pose la dette négative au konto, la porte écrit la contre-écriture ; l'écran Belege relit le saldo revenu et la mention « Fehlendes Geld » reprise",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-buchung-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:307 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
@@ -43254,10 +43254,10 @@
    "text": "RÜCKWEG (R0) de kraftstoffRepository.pruefungWiederOeffnen : R0 : belegPruefen fixe le montant, la porte rouvre la Prüfung ; l'écran Belege relit la carte « BELEG ERHALTEN, PRÜFUNG » avec les boutons de la Prüfung et la ligne ↩ de revisionen",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-pruefung-wieder-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:355 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"
@@ -43332,10 +43332,10 @@
    "text": "RÜCKWEG (R0) de kraftstoffRepository.rueckzahlungWiederOeffnen : R0 : rueckzahlungErledigen solde la créance, la porte la rouvre ; l'écran Rückzahlungen relit la ligne dans « OFFENE RÜCKZAHLUNGEN » avec la ligne ↩ de revisionen",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-rueckzahlung-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-rueckzahlung-wieder-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:227 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen"
