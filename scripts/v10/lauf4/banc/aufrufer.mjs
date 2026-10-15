@@ -992,14 +992,18 @@ async function mitFahrzeug(x) {
 //
 //  `torAufloesen` donne déjà `datei` : la déclaration se lit donc au fichier,
 //  et c'est le MÊME `parameterNamen` qui la découpe — on ne recopie pas le
-//  parseur. Les quatre formes de déclaration ci-dessous sont en revanche les
-//  mêmes que `objet-exposition.mjs:deklarationen` ; elles doivent finir dans
-//  une seule maison, et c'est la prochaine dette de ce fichier.
+//  parseur. Les quatre formes de déclaration ci-dessous étaient en second
+//  exemplaire dans `objet-exposition.mjs` ; cette dette est PAYÉE (voir juste
+//  en dessous), et ce commentaire l'annonçait encore comme à venir. Une dette
+//  payée dont l'avis reste affiché envoie le lecteur suivant chercher une
+//  copie qui n'existe plus.
 // ------------------------------------------------------------
-/** Les quatre façons dont ce code déclare une méthode. UNE SEULE MAISON :
- *  `objet-exposition.mjs` les lisait en second exemplaire, et deux copies
- *  d'une même règle divergent — c'est la dette que ce fichier passe ses
- *  commentaires à dénoncer, et que j'avais créée en écrivant le correctif ①. */
+/** Les quatre façons dont ce code déclare une méthode. UNE SEULE MAISON, et
+ *  elle est ici : `objet-exposition.mjs` les lisait en second exemplaire, ce
+ *  qu'avait créé le correctif ① ; il les IMPORTE désormais (`objet-exposition.mjs:85`,
+ *  employées à sa ligne 183), vérifié le 15.10.2026. Deux copies d'une même
+ *  règle divergent, donc toute cinquième forme s'ajoute ICI et nulle part
+ *  ailleurs. */
 export const DEKLARATION_FORMEN = (m) => [
   new RegExp(`(?:export\\s+)?(?:async\\s+)?function\\s+${m}\\s*\\(`, "g"),
   new RegExp(`^[ \\t]*(?:async\\s+)?${m}\\s*\\(`, "gm"),
