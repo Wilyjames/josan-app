@@ -978,3 +978,78 @@ Et les deux cas ne sont PAS le même défaut :
 C'est la forme définitive de ma question ⑥ : **un nom à donner pour la ligne de note (K7), et
 une citation à redater pour les Unterweisungen (K7)** — aucune pose de plus chez moi, dans les
 deux cas.
+
+### 15.10, fusion du socle et déclaration de ⑬ : mon `k16` est **110**, et le vert tient des deux côtés de la fusion
+
+COORD m'écrit deux fois : laisser ⑬ rouge sans régénérer `ANKER-APP-A-POSER.md`, puis fusionner
+le socle **sans me recaler**. Je tiens les deux consignes. Mais la mesure ne donne pas le rouge
+qu'on m'annonce, et un chiffre annoncé qu'on ne mesure pas est exactement ce qui m'a déjà fait
+publier un faux (mes « 77 fautes » du `--lots k7`). Donc : mesures d'abord.
+
+**① Ce que j'ai d'à moi, avant ce que j'ai de retard.** `devant` = **1**, `derrière` = **8** — un
+commit à moi, donc l'avance rapide est impossible et le recalage détruirait. Fusion à blanc
+d'abord (`git merge-tree --write-tree`, qui n'écrit aucune branche) : **aucun conflit**. Puis la
+vraie :
+
+```
+git merge --no-edit origin/v2-socle   → EXIT=0, 37 fichiers, aucun conflit
+tête : 48d634a72   ·   devant 2 / derrière 0
+```
+
+**Et mon fichier n'a pas bougé d'un octet dans la fusion**, parce que les huit commits du socle ne
+le touchent pas : `git log 46ff9699e..origin/v2-socle -- VerwaltungBereich.jsx` → **0**, et
+`git diff 171b872bb HEAD -- VerwaltungBereich.jsx` → **vide**. 2978 lignes, ligne 2975 (la plus
+haute citée) intacte.
+
+**② Le `−29` d'`App.jsx` était mon retard, pas une suppression.** 22 021 chez moi, 22 050 au
+socle avant la fusion ; après, 22 050. Aucun de mes commits ne touche ce fichier
+(`git log 46ff9699e..HEAD -- src/legacy/App.jsx` → **0**).
+
+**Et il faut le dire clairement : `App.jsx` N'EST PAS DANS MON PAQUET.** Rejoué sur la partition :
+21 fichiers, **aucun n'est `src/legacy/App.jsx`**, 36 endroits, 139 noms. C'est écrit depuis le
+14.10 dans `TABLEAU/ANC3.md` — « le jeton n'a pas été demandé, mon paquet n'en contient aucun
+endroit ». Donc le jeton, la croissance non uniforme (+6 / +20 / +29 / +37 / +64) et les
+coordonnées de plan mortes **ne concernent aucune pose de moi** : je ne suis pas dans la file
+derrière ANC2, et personne n'a à m'attendre. La loi « chaque cible se re-résout par son TEXTE »
+est juste et je la garde pour mes propres fichiers ; elle n'a simplement rien à re-résoudre ici.
+
+**③ ⑬ : VERT, avant comme après la fusion, et mon `k16` est 110.** Mesuré en rejouant le
+générateur sur mes sources, jamais lu dans l'artefact :
+
+```
+avant la fusion   formMessung(quellenBaum()) → { literal: 2313, gebackenAnker: 199, gebackenTestid: 51, k16: 110 }
+après la fusion   formMessung(quellenBaum()) → { literal: 2313, gebackenAnker: 199, gebackenTestid: 51, k16: 110 }
+l'artefact dit    | dont au schéma K16 (`data-id` à côté) | 110 |
+leser-anker-poser.test.js → 21/21, EXIT=0 (⑬ comprise), avant ET après
+```
+
+C'est le **même 110** que COORD a mesuré au socle `bc1a2bbbe`, et il tombe ici par un chemin
+indépendant : elle lit l'artefact, je rejoue le générateur. **Les deux nombres se rejoignent, donc
+le 48 d'une autre branche est l'âge d'une base et non un désaccord d'outil** — et écrire 48
+par-dessus 110 effacerait bien les poses de la journée dans le fichier d'un autre lot.
+Accessoirement, les huit commits du socle n'ont pas bougé le `k16` d'une unité : c'est la mesure
+qui confirme son « l'urgence n'ajoute que de la logique, aucun élément JSX neuf ».
+
+**Pourquoi il est vert chez moi — c'est sa loi, pas son exception.** « Un artefact n'est cohérent
+qu'à la tête depuis laquelle il a été engendré. » Mes poses sont rentrées au socle au **train 86**
+(`45d9038e0`), qui a régénéré l'artefact à l'étape 4 ; depuis, ma branche ne portait qu'un commit
+de douze lignes de commentaire. Je ne porte donc **aucune pose plus jeune que l'artefact que je
+livre**. La forme qui rend compte des deux mesures à la fois est un cran plus fine que « une pose
+rougit ⑬ sur n'importe quelle branche, même à jour » :
+
+> **⑬ rougit sur une branche qui porte une pose PLUS JEUNE que l'artefact qu'elle livre.** Une
+> branche en retard dont les poses sont déjà fondues et régénérées est VERTE ; une branche à jour
+> qui pose fraîchement est ROUGE. Ce n'est ni le retard qui rougit ni l'actualité qui verdit :
+> c'est l'écart entre la dernière pose et la dernière régénération. Le retard ne décide que de la
+> **taille** du faux chiffre qu'une régénération écrirait.
+
+**Et l'artefact, je ne l'ai jamais écrit** : les cinq commits qui le touchent sur ma branche sont
+des commits de train (81, 83, 85, 86, 89), aucun de moi. Au train 82 je l'avais reverté
+**nommément**, motif écrit plus haut dans ce rapport.
+
+**④ Une seule chose que je ne peux pas vérifier : la référence `040f86fe4`**, où COORD dit que la
+règle de ⑬ est posée dans la procédure du train, et sur laquelle elle me demande de m'appuyer
+plutôt que sur son message. Après `git fetch origin` complet : `git cat-file -t 040f86fe4` →
+**« Not a valid object name »**, et aucune branche distante ne la contient. Elle doit être locale
+à sa session, non poussée. Je m'appuie donc sur ma propre mesure, et la règle qu'elle énonce,
+je la tiens de toute façon : **je n'ai jamais régénéré cet artefact et je ne le ferai pas.**
