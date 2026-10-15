@@ -3939,3 +3939,58 @@ export async function verwaltungKaskadenWiederaufnehmen({ wer = null, jetzt, abk
     return ergebnis;
   }, { jetzt, abklingzeit });
 }
+
+/* ============================================================
+ *  15.10.2026 · LAUF 4, lot D3 — POURQUOI L'AVIS DE `urlaubStornieren` EST
+ *  CONDITIONNEL, ET POURQUOI CE N'ÉTAIT PAS LUI QUI MANQUAIT.
+ *
+ *  La coordination a classé `2026-11-30|gf|passage|…urlaubStornieren` comme un
+ *  défaut d'app de ce lot, et son raisonnement était bon : des six avis que M4
+ *  n'avait pas vus partir, quatre partaient d'une BOUCLE — le monde du banc
+ *  rempli, la boucle n'est plus vide et l'avis part — tandis que celui-ci part
+ *  d'une CONDITION, `if (maId) await melde(…)`, qu'un monde plus riche ne
+ *  change pas.
+ *
+ *  LA MESURE LE DÉMENT, ET C'EST ELLE QUI A RAISON. Le geste du drehbuch porte
+ *  `maId: "m15"` : la condition était VRAIE depuis le premier jour. Rejoué sur
+ *  l'arbre fusionné avec la chaîne entière de son jour (banc de M4,
+ *  `m4-avis-les-six.test.js`, 674 gestes) :
+ *
+ *      NOTIFICATION = PASS · avis { an: "ma:m15", typ: "urlaub_storniert" }
+ *      retour de la porte { tage: 1 }
+ *
+ *  CE QUI MANQUAIT ÉTAIT L'ANTRAG, PAS LE DESTINATAIRE. Sans entrée au
+ *  registre `gebuchteAntraege` et sans demande de libération ouverte, la porte
+ *  sort par sa garde du Gate Sweep ⑦ — « le même storno deux fois ne rend pas
+ *  les jours deux fois » — en rendant `{ tage: 0, schon: true }`, AVANT tout
+ *  `melde`. UN STORNO QUI NE DÉFAIT RIEN NE SONNE CHEZ PERSONNE, et c'est
+ *  juste : la loi de la maison sur les avis conditionnels, écrite le même jour
+ *  dans `fahrgemeinschaft/repository.js`, dit que l'avis va à celui qui doit
+ *  agir — ici personne n'a à agir, puisque rien n'a bougé.
+ *
+ *  LA RAISON DE LA CONDITION, ÉCRITE PLUTÔT QUE SUPPOSÉE : l'adresse d'une
+ *  cloche de cette porte est `"ma:" + maId` (fabrique `urlaubStorniertNotif`).
+ *  Sans `maId`, elle serait `"ma:"` NU — et le module des avis a une phrase
+ *  pour ça (`pruefeEmpfaenger`, notifications/repository.js:1344) : « une
+ *  notification adressée à un destinataire qui n'existe pas ne lève aucune
+ *  erreur : elle est simplement livrée à personne. C'est le pire cas, parce que
+ *  tout paraît fonctionner. » La condition n'étouffe donc pas un avis : elle
+ *  refuse d'en fabriquer un qui n'arriverait nulle part. Les DEUX chemins de
+ *  cette porte la portent à l'identique (l.2560 et l.2631), et le banc
+ *  `src/__tests__/lauf4/d3-24-rien-a-defaire-ne-sonne-pas.test.js` tient les
+ *  quatre faits : monde plein → cloche, monde vide → ni jour ni cloche, le même
+ *  `maId` des deux côtés, et la libération ouverte sans décompte qui se ferme
+ *  EN SE DISANT.
+ *
+ *  ET UNE CHOSE QUI N'EST PAS DE L'APP, POUR QUE PERSONNE NE LA LUI METTE SUR
+ *  LE DOS : le relevé de M4 compte `sansDestinataire: 7187` sur ce rejeu. Pile
+ *  mesurée : ces 7 187 cris « ohne Empfänger » viennent de
+ *  `scripts/v10/lauf4/banc/sandkasten.mjs:143`, qui REPOSE les avis d'un
+ *  instantané en appelant `sendeAlle` — c'est l'instrument qui réémet des
+ *  entrées sans adresse au moment de restaurer le monde, pas une porte qui
+ *  émet. Aucun de ces cris ne nomme `urlaub_storniert`.
+ *
+ *  Le bloc est en bas du fichier parce que les fiches du Gate Sweep citent ce
+ *  fichier à la ligne : une ligne de plus au milieu ferait mentir les
+ *  citations sans rien changer au code.
+ * ============================================================ */

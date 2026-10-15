@@ -120,7 +120,20 @@ describe("① les quatre gestes de l'instrument ne manquent de rien", () => {
     // Un marqueur de rédaction que rien n'a résolu : c'est lui, et lui seul,
     // qui produit « (mitarbeiter || []).map is not a function ».
     expect(Array.isArray(e.mitarbeiter)).toBe(false);
-    expect(auf).not.toContain('"verwaltungRepository.dokumentAblaufMelden"');
+    // 15.10.2026 · RÉ-MESURÉ SUR L'ARBRE FUSIONNÉ (socle `8a7c0a57e`, train 98).
+    //  Cette clause disait : « rien ne résout ce marqueur — c'est lui, et lui
+    //  seul, qui produit la TypeError », et elle le prouvait par l'ABSENCE
+    //  d'adaptateur. K2 en a posé un depuis (aufrufer.mjs:2583), donc la phrase
+    //  était vraie quand je l'ai écrite et elle est fausse aujourd'hui : le
+    //  délai d'un correctif est une propriété de l'ARBRE où il tombe. Ce qui
+    //  reste vrai, et que la clause tient désormais : le marqueur est TOUJOURS
+    //  dans la fiche (l.117-122 ci-dessus), et l'instrument ne le passe PLUS —
+    //  il remplace un `mitarbeiter` qui n'est pas une liste par l'effectif du
+    //  monde. Le refus nommé que j'ai posé côté app reste la garde de tout
+    //  appelant qui passerait la phrase ; il n'est simplement plus le seul.
+    const bloc = auf.slice(auf.indexOf('"verwaltungRepository.dokumentAblaufMelden"'));
+    expect(bloc.slice(0, 1400)).toContain("Array.isArray(eingabe.mitarbeiter)");
+    expect(bloc.slice(0, 1400)).toContain("stammdatenLesen()");
   });
 });
 
