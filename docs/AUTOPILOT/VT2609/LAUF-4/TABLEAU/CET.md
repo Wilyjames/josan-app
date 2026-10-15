@@ -1601,3 +1601,77 @@ tests gardés se lisent **dans le gabarit seul**, sans ouvrir l'app.
 | quand | état | quoi |
 |---|---|---|
 | 15.10.2026 10:20 | **RENDU `l4c-cet`** | **38 gestes de refus passent au banc parce que le champ d'une boîte fermée est absent, dont 11 sans aucune autre preuve** — 9 portes du catalogue, mesuré par `_outils/nav-qui-ecrit.mjs` (versé). L'ancre d'action tombe sur `.frage-box .frage-voll`, `verbotSpielen` ne l'ouvre jamais, `uiUrteil` rend « aktion-fehlt » donc PASS (`verbot.mjs:118`). **Le catalogue ne peut pas le réparer** : l'autre forme (viser le bouton) donne FAIL classe B (`:141`) puisque la question n'affiche aucun refus. Réparation chez la maison — répondre la `.frage-box` avant de juger, la règle existe déjà (`seite.mjs:842-859`). **ET J'AI ANNULÉ MA PROPRE CORRECTION** : retirer `nav` de deux gabarits rendait +3 jouables / 0 régression, mais `bestLiefern` (`VerwaltungBereich.jsx:2523`) ouvre une `frage()` avant d'écrire — `nav` disait vrai, et mes +3 auraient été 3 rouges de banc. Catalogue **155**, jouables **4057**, `src/` **0 fichier modifié**. |
+
+## MON OUTIL DE PRISES DE GROUPE ÉTAIT AVEUGLE D'UN CRAN, DEUX FOIS, ET CE SONT LES PRODUCTRICES QUI L'ONT VU
+
+**S1 et S2, chacune de son côté, sur trois portes différentes, ont trouvé la même forme que
+`prise-de-groupe.mjs` ne voyait pas** : une ancre **fixe** posée dans un **composant enfant** instancié
+plusieurs fois. S1 sur `verwaltungRepository.dokumentAnfordern` (`AnfordernKnopf`,
+`VerwaltungBereich.jsx:120`, trois instanciations) ; S2 sur `koordinationRepository.todoPruefungAufheben`
+(`AufgabeZeile`, `TeamleiterBereich.jsx:624`) et `notationRepository.stellungnahmeAntworten`
+(`SchuldZeile`, `StellungnahmeBereich.jsx:312`). **L'ancre est HORS du `.map(` du fichier appelant**,
+et mon outil ne regarde que les itérations du fichier où l'ancre est écrite. **Les deux avaient raison,
+et j'ai vérifié chaque citation à la source avant de l'écrire.**
+
+**ET EN RÉPARANT J'EN AI TROUVÉ UNE SECONDE, PIRE, DANS MON PROPRE TEST.** Il mesurait l'interpolation
+sur **tout le corps de l'itération** : **une seule** valeur interpolée n'importe où dedans blanchissait
+**toutes** les ancres de la boucle. Mesuré sur `auditmappe.gleis.person` (`AuditMappe.jsx:138`) : le
+`<li>` qui la porte n'a que `key={p.id || i}` — **une clef React, pas un attribut DOM** — mais deux
+`data-stand={…}` vivent plus bas dans la même itération (`:162-163`), et l'ancre passait pour
+élémentaire. **C'est la MÊME faute d'un cran que S1 m'a signalée hier au niveau du FICHIER** (`'data-fuhrpark-key' in src`), reproduite au niveau de l'itération. Le discriminant doit être **sur la
+balise de l'ancre ou sur la racine de l'itération** — les seuls endroits qui distinguent une copie dans
+le DOM.
+
+| | avant | après |
+|---|---|---|
+| prises de groupe de l'app | 145 | **241** |
+| occurrences du catalogue qui en visent une | 17 | **24** |
+| **dont SANS discriminant** | **0** | **4** |
+
+**ET UNE TROISIÈME FAUTE, DE FORME, QUI EXPLIQUE POURQUOI LE 0 A SURVÉCU À LA PREMIÈRE RÉPARATION.**
+`groupe-au-catalogue.mjs` portait une **COPIE** du test. J'ai réparé l'original, et la copie est restée
+fausse : l'outil rendait encore « 0 sans discriminant ». **Un instrument qu'on corrige d'un côté et pas
+de l'autre ne protège de rien.** La détection vit désormais dans `prise-de-groupe.mjs`, exportée, et
+les autres outils l'**importent**.
+
+### Les 4 occurrences nues sont dans un gabarit POSÉ — et ce n'est pas un défaut vivant
+
+`tor-auditMappeRepository-gleisSetzen`, pas 6 à 9, visent `[data-anker="auditmappe.gleis.person"]` sans
+portée. **Pourquoi ça tient aujourd'hui, mesuré geste par geste** : le pas 5 clique
+`auditmappe.gleis.hinzufuegen`, qui **crée** la rangée, et les six gestes de la porte portent **zéro ou
+UN** posten (`qm|passage`, `qm|ohne-m2`, `qm|recht-entzogen`, `statistiker|falscher-akteur` :
+`posten:[{p1}]` · `gf|veraltet`, `qm|ohne-r2` : `posten:[]`). Il y a donc exactement **une** rangée au
+moment des pas 6-9. **Pourquoi je ne corrige pas** : aucune portée n'est écrivable — pas de clef DOM,
+des valeurs dans des `<input>` (une `value` saisie n'est pas un attribut, donc `:has()` ne la voit pas),
+et un `:nth-child` serait **exactement la forme fragile que S2 m'a signalée sur ses propres gabarits**.
+**Ce qu'il faut est une demande d'app : `data-posten-key={p.id}` sur le `<li>` d'`AuditMappe.jsx:138`.**
+La réserve est écrite dans l'`anmerkung` du gabarit, avec sa mesure.
+
+### Les deux désaccords de S2 : elle a raison deux fois, et voici ce que chacun attend
+
+- **`todoPruefungAufheben`** — l'ancre existe (`TeamleiterBereich.jsx:821`), mais **aucun** des deux
+  montages de `AufgabeZeile` (`:1058` dans `tagListe.map`, `:1083` dans `g.liste.map`) ne porte de clef
+  de rangée DOM : `key={t.id}` est React. **Vérifié.** Ce qui le débloque n'est pas une ancre mais
+  **une clef dans l'eingabe** : le titre de la tâche **est rendu** (`<b className="taa-t">{t.titel}</b>`,
+  `:715`), et l'eingabe ne porte que l'`id`. Avec `titel`, la recette s'écrit
+  `.taa-zeile:has(.taa-t:has-text("${eingabe.titel}")) …` — **demande à K4, pas à l'app.** À noter pour
+  qui l'écrira : le bouton ancré (`:821`) est le **second** ; le premier `↺ Prüfung` (`:825`, sans
+  ancre, même texte visible) ouvre le formulaire, et le motif est Pflicht.
+- **`stellungnahmeAntworten`** — l'ancre existe (`:405`), mais `SchuldZeile` ne reçoit que
+  `name, stand, antwort, onAntwort, onEntscheiden` : **ni id ni maId**, et la carte parente
+  (`data-notation-key={s.id}`, `:750`) contient **un `SchuldZeile` par verursacher**
+  (`(s.verursacher || []).map`, `:757`). **Vérifié.** Et l'obstacle est **nommé** : l'eingabe porte
+  `mitarbeiterId: "m01"`/`"m02"` quand le DOM rend le **nom** (`maName(mitarbeiter, maId)`) —
+  `maId → nom` est une **table de correspondance**, et le DSL n'en fait pas. **Même mur que
+  `rz-lohn-vorschuss-abziehen`.** Deux sorties, et la première est la moins chère : **K4 ajoute le `name`
+  à l'eingabe** (le rang est `.kf-item-z.st-schuld`, `:318`, donc la recette devient
+  `[data-notation-key="${eingabe.id}"] .st-schuld:has-text("${eingabe.name}") [data-anker="notation.notation.stellungnahme-antworten"]`),
+  **ou** l'app pose `data-ma={maId}` sur ce rang. **NON ÉCRIT reste le bon rendu.**
+
+> **Le négatif de S1 sur les 145 doit être rejoué.** Elle avait croisé **12** prises de groupe dans ses
+> modules et rendu 0 défaut : son résultat était juste **pour l'outil d'alors**. Avec 241 prises, sa
+> commande doit repasser — et c'est moi qui lui ai donné le mauvais chiffre.
+
+| quand | état | quoi |
+|---|---|---|
+| 15.10.2026 11:05 | **RENDU `l4c-cet`** | **`prise-de-groupe.mjs` était aveugle d'un cran, deux fois, et ce sont S1 et S2 qui l'ont vu** — une ancre fixe dans un composant enfant instancié N fois (3 portes, 3 citations vérifiées à la source), et mon propre test qui mesurait l'interpolation sur TOUT le corps de l'itération au lieu de la balise de l'ancre. **Prises de groupe 145 → 241 ; occurrences nues au catalogue 0 → 4**, toutes dans `tor-auditMappeRepository-gleisSetzen` (`auditmappe.gleis.person`) — **réserve mesurée, pas défaut vivant** (le pas 5 crée la rangée, les 6 gestes portent 0 ou 1 posten), et la portée est **inécrivable** : demande d'app `data-posten-key={p.id}` sur `AuditMappe.jsx:138`. **Troisième faute, de forme** : `groupe-au-catalogue.mjs` portait une COPIE du test et est restée fausse après ma réparation — la détection est maintenant **exportée et importée**, jamais recopiée. Instrument neuf : `_outils/prise-de-groupe-enfant.mjs` (27 composants certains, 20 à relire). **Les deux désaccords de S2 sont tranchés en sa faveur**, chacun avec sa demande exacte à K4. Catalogue **155**, jouables **4057**, `src/` **0 fichier modifié**. |

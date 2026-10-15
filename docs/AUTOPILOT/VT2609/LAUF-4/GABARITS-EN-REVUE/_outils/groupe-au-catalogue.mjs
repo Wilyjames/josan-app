@@ -19,35 +19,19 @@
 // CE QU'IL NE PRÉTEND PAS. Il hérite de la cécité de `prise-de-groupe.mjs` (texte, pas arbre React) :
 // un discriminant posé par un composant enfant lui fait appeler « de groupe » une prise qui n'en est
 // pas une. Toute sortie est À RELIRE, jamais un verdict.
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 const R = process.cwd();
 
-// ---- 1. les prises de groupe de l'app (même test que prise-de-groupe.mjs) ----
-const jsx = [];
-(function w(d) { for (const e of readdirSync(d)) { const p = join(d, e);
-  if (e === "node_modules" || e === "__tests__" || e === "diagnose") continue;
-  if (statSync(p).isDirectory()) w(p); else if (/\.jsx$/.test(e)) jsx.push(p.slice(R.length + 1)); } })(join(R, "src"));
-const ANCRE_CONST = /data-anker="([^"]+)"/g;
-const INTERPOLE = /(data-[a-z-]+|testId)=\{/;
-const groupeOu = new Map();   // ancre -> [fichier:ligne]
-for (const f of jsx) {
-  const src = readFileSync(join(R, f), "utf8");
-  const blocs = [];
-  for (let i = 0; (i = src.indexOf(".map(", i)) !== -1; i += 5) {
-    let d = 0, j = i + 4;
-    for (; j < src.length; j++) { const c = src[j]; if (c === "(") d++; else if (c === ")") { d--; if (d === 0) break; } }
-    blocs.push([i, j]);
-  }
-  ANCRE_CONST.lastIndex = 0; let m;
-  while ((m = ANCRE_CONST.exec(src))) {
-    const pos = m.index;
-    const dedans = blocs.filter(([a, b]) => a < pos && pos < b).sort((x, y) => (y[1] - y[0]) - (x[1] - x[0])).pop();
-    if (!dedans) continue;
-    if (INTERPOLE.test(src.slice(dedans[0], dedans[1]))) continue;
-    const l = groupeOu.get(m[1]) || []; l.push(`${f}:${src.slice(0, pos).split("\n").length}`); groupeOu.set(m[1], l);
-  }
-}
+// ---- 1. les prises de groupe de l'app : IMPORTÉES, PLUS JAMAIS RECOPIÉES ----
+// Cette section portait une COPIE du test de `prise-de-groupe.mjs`. J'ai réparé l'original le
+// 15.10 (le discriminant doit être sur la balise de l'ancre ou sur la racine de l'itération, pas
+// n'importe où dans son corps) et la copie est restée fausse : l'outil rendait encore « 0 sans
+// discriminant » alors que six pas de `tor-auditMappeRepository-gleisSetzen` visent une prise de
+// groupe. Un instrument corrigé d'un côté et pas de l'autre ne protège de rien.
+const { parAncre } = await import(pathToFileURL(`${R}/docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/_outils/prise-de-groupe.mjs`).href);
+const groupeOu = new Map([...parAncre].map(([a, l]) => [a, l.map((g) => `${g.f}:${g.ligne}`)]));
 
 // ---- 2. chaque occurrence d'ancre dans chaque sélecteur du catalogue ----
 const DISCR = /\$\{|:has\(|:has-text\(|:text-is\(|:nth-|data-wert=/;
