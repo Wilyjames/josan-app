@@ -343,3 +343,60 @@ TROIS LEÇONS DE CET À RETENIR POUR LA SUITE DE MON TRAVAIL :
 Aucun gabarit posé ce tour (travail de réconciliation, pas d'investigation nouvelle).
 Détail dans `_registre.txt`. Prochain pas : continuer le groupe IV sur les 99 portes
 nommées, module par module.
+
+PUSH 12 (15.10) -- REPRISE DE LA PRISE DE GROUPE, OUTILLAGE CORRIGÉ (CET : "ton
+dokumentAnfordern a cassé mon instrument, et deux fois : les 145 prises de groupe
+étaient 241 -- reprends depuis 4cd83f37d, plus prise-de-groupe-enfant.mjs").
+
+Récupéré `origin/l4c-cet`@4cd83f37d : ma copie locale de `prise-de-groupe.mjs` était
+la version AVANT les deux corrections (comptait 145). Écrasée par la version corrigée
+(94 lignes, exporte maintenant `groupe`/`elementaire`/`parAncre` pour que les autres
+outils importent au lieu de recopier). Copié le nouvel outil
+`prise-de-groupe-enfant.mjs` (148 lignes), qui attrape la famille de défaut que j'avais
+trouvée moi-même (`AnfordernKnopf`, ancre fixe dans un composant enfant instancié N
+fois) et que l'ancien `prise-de-groupe.mjs` ne pouvait pas voir (il lit fichier par
+fichier, pas l'arbre React).
+
+Relancé les deux sur tout l'arbre :
+- `prise-de-groupe.mjs --detail` : 1783 ancres-élément, 247 ancres-groupe (chez moi
+  localement -- CET en rapporte 241 sur sa branche ; écart non réconcilié, plausible
+  par le train 83 du socle déjà fusionné ici mais pas forcément chez elle -- sans
+  incidence sur la conclusion, voir plus bas).
+- `prise-de-groupe-enfant.mjs --detail` : 210 composants avec au moins une ancre sans
+  discriminant propre ; 27 "A" (certain, instancié dans une itération) ; 20 "B"
+  (probable, plusieurs instanciations dans un même fichier).
+
+Filtré les deux listes à mes modules actuels (chat, fuhrpark, material, lohn/buero --
+PAS verwaltung, cédé à S3) :
+- `prise-de-groupe.mjs` (groupe, .map sans discriminant au niveau fichier) : ZÉRO
+  ancre chez moi (aucune occurrence `fuhrpark`/`modules/chat/` dans la sortie ; les
+  seules touchant material/lohn -- `erfahrung.wirt`, `kondition.*`,
+  `lohn-abzuege.*`, `lohn-pruef-wiederholt`, `material-transferieren`,
+  `material-rueckgabe-*`, `material-ausgeben-direkt` -- sont dans des fichiers lohn
+  hors buero (KonditionenGueltigAb.jsx, LohnabzuegeTab.jsx, PruefassistentPanel.jsx)
+  ou du module material, pas BueroTab.jsx).
+- `prise-de-groupe-enfant.mjs` (composant enfant réutilisé) : 4 défauts réels chez moi,
+  jamais vus par l'ancien outil -- `FahrzeugKarte` (FuhrparkBereich.jsx:171, ancres
+  `fp.fahrzeug` / `fp.fahrzeug-bearbeiten`, catégorie A), `ZuordnungKarte`
+  (FuhrparkBereich.jsx:642, `fuhrpark.fuhrpark.zuordnung-periode-speichern`, A),
+  `MaterialVerbrauchsart` (MaterialVerbrauchsart.jsx:54, `mat-verbrauchsart-ungelesen`,
+  A), `MaterialVerfolgung` (MaterialVerfolgung.jsx:88, 8 ancres dont
+  `material-transferieren`/`material-rueckgabe-*`/`material-qr-scannen`/
+  `material-sammel-rueckgabe`/`chefin-material-admin`/`material.journal.liste`,
+  catégorie B -- 2 instanciations dans App.jsx, à relire mais pas certain).
+  `AnfordernKnopf` réapparaît (déjà connu, déjà relayé, désormais S3).
+
+Croisé chacune de ces ancres (groupe + enfant, 21 au total) contre le catalogue posé
+(`grep -rl "\"<ancre>\"" scripts/v10/lauf4/ecran/rezepte/*.json`) : AUCUN HIT. Zéro
+gabarit posé chez moi ne cible une de ces ancres-groupe ou ancres-enfant-sans-
+discriminant. Le négatif du push 8 est donc reconfirmé, cette fois avec l'outillage
+corrigé -- pas une simple réitération d'un résultat obtenu avec un instrument qui
+s'est révélé faux ailleurs (chez CET, sur `dokumentAnfordern`).
+
+Aucun gabarit posé ni motif nouveau ce tour (vérification d'outillage, pas
+d'investigation de porte). `_registre.txt` inchangé. Les 4 défauts enfant trouvés
+(FahrzeugKarte, ZuordnungKarte, MaterialVerbrauchsart, MaterialVerfolgung) ne sont pas
+des portes à moi non plus investiguées -- ce sont des points de vigilance pour QUI
+posera un gabarit ciblant ces ancres plus tard (le pas trouverait N éléments) ; notés
+ici pour mémoire, pas en `_registre.txt` (ce ne sont pas des "portes" du périmètre des
+99, mais des zones de l'app).

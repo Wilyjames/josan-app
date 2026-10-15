@@ -190,3 +190,29 @@ lnPostfachRepository, materialRepository, notificationsRepository (hors les 4 d�
 motivés), dokumentkatalogRepository. Groupes II/I/III/V/VI de ces mêmes 99 portes pas
 encore commencés. `verwaltungRepository` n'est plus mien (cédé à S3) : ne pas y
 retoucher.
+
+## 15.10, push 12
+
+**RENDU** push 12 — reprise de la prise de groupe demandée par CET (son outil était
+cassé par mon `dokumentAnfordern`, deux fois : 145→241 prises de groupe). Récupéré
+`prise-de-groupe.mjs` corrigé depuis `4cd83f37d` et copié le nouveau
+`prise-de-groupe-enfant.mjs` (famille "ancre fixe dans un composant enfant réutilisé").
+Relancé les deux sur tout l'arbre (1783 ancres-élément/247 ancres-groupe ;
+210 composants à ancre sans discriminant propre, dont 27 certains). Filtré aux
+modules actuels (chat, fuhrpark, material, lohn/buero — pas verwaltung, cédé à S3) :
+0 ancre de groupe (fichier) chez moi, 4 défauts "enfant" réels (`FahrzeugKarte`,
+`ZuordnungKarte`, `MaterialVerbrauchsart`, `MaterialVerfolgung` — tous dans
+fuhrpark/material). Croisé les 21 ancres (groupe+enfant) contre le catalogue posé :
+**zéro hit**. Le négatif du push 8 est reconfirmé, cette fois avec l'outillage corrigé.
+Aucun gabarit ni motif nouveau (vérification d'outillage, pas investigation de porte).
+Détail dans `CET-S1/_fini.txt`.
+
+**RECYCLE** : `context_usage.used_tokens` = 474 806 (get_session), au-delà du seuil de
+300 000. Cette fenêtre pousse et s'arrête ici. Reste à faire pour la suivante :
+continuer le groupe IV sur les 99 portes nommées (`LISTES-PAR-FENETRE.md` § CET-S1) —
+modules restants non encore relus ligne ouverte : chatRepository, dateienRepository,
+fahrgemeinschaftRepository, fuhrparkRepository, lnManagementRepository,
+lnPostfachRepository, materialRepository, notificationsRepository (hors les 4 déjà
+motivés), dokumentkatalogRepository. Groupes II/I/III/V/VI de ces mêmes 99 portes pas
+encore commencés. `verwaltungRepository` n'est plus mien (cédé à S3) : ne pas y
+retoucher.
