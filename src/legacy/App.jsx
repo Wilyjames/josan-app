@@ -6358,7 +6358,7 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
   const oeffneWarnung=async(w)=>{
     if(w&&w.ziel&&w.ziel.view)return goto(w.ziel.view,w.ziel.view==="plan"?twi:undefined);
     await frage({titel:tt("Warnung"),text:w&&w.t,gefahr:false,okLabel:tt("Schließen")});};
-  return(<div>
+  return(<div data-anker="cockpit">
     <div className="cock-head">
       <div><div className="cock-date">{now.toLocaleDateString(activeLocale(),{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}</div>
         <div className="cock-sub">{week?weekLabel(week):tt("Keine Woche für heute angelegt")}</div></div>
@@ -6379,7 +6379,7 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
       <Kpi l="Kritisch" v={S?S.kritisch:0} c={S&&S.kritisch?C.red:C.slate} ic={I.alert}/>
       <Kpi l="Warnungen" v={uw.length} c={uw.length?C.red:C.green}/>
     </div>
-    <div className="cock-cols">
+    <div className="cock-cols" data-anker="einsatzleiter-cockpit-accueil">
       <Sec n="☀" t="HEUTE IM EINSATZ" actions={week&&<button className="linkbtn" onClick={()=>goto("plan",twi)}>{tt("Woche öffnen →")}</button>}>
         {heute.length?heute.map((e,i)=>(<div key={i} className="drow">
           <span className="time-pill">{e.uhrzeit||"—"}</span><span className="b w150">{e.name}</span>
@@ -10467,7 +10467,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     <span className="v">{`${wegSumme.betrag.toFixed(1)} km`}</span></span>}
                   </>;
                 })()}
-                <span className="wchip slate">🚗 {autos}/{team.length} {tt("mit Auto")}</span>
+                <span className="wchip slate" data-anker="einsatzleiter-plan-material-auto" data-tag={d}>🚗 {autos}/{team.length} {tt("mit Auto")}</span>
                 <FgSchichtIndikator datumIso={dd?isoDay(dd):""} baustelle={b.titles[d]||b.titles.find(Boolean)||""}
                   mitarbeiterZahl={team.length} autoNamen={team.filter(p=>isX(p.perDay[d].auto)).map(p=>p.perDay[d].abgerechnet||p.perDay[d].gemeldet).filter(Boolean)}
                   fahrgemeinschaften={fgQ.isSuccess?fgListe:null} vorschlaege={fgVorQ.isSuccess?fgVorschlaegeListe:null}/>
@@ -12082,7 +12082,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     </>),
   };
 
-  return(<div>
+  return(<div data-anker="plan">
     {/* ============================================================
         UPDATE 2 · 29.09.2026 — LE PANNEAU PLEIN D'UNE CELLULE.
         Il vit hors du tableau, en modale : sous 430 px il prend toute la
@@ -13393,7 +13393,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
   // une perte. Le groupe est placé JUSTE APRÈS « In Prüfung » — c'est un état
   // de travail, pas une archive : il se lit avant les décisions finies.
   const groups=[["eingereicht","Offen"],["in_pruefung","In Prüfung"],["rueckfrage","Rückfrage"],["genehmigt","Genehmigt"],["abgelehnt","Abgelehnt"],["storniert","Storniert"]];
-  return(<div>
+  return(<div data-anker="antr">
     {limited&&<div className="hint" style={{marginBottom:12}}>{tt("Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin.")}</div>}
     {/* n°103 : la saisie BUREAU — quelqu'un appelle malade / empêché. */}
     <Sec anker="verwaltung-abwesenheit-telefonisch" n="☎" t={tt("TELEFONISCH GEMELDET — ABSENZ ERFASSEN")}
@@ -13426,7 +13426,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     {groups.map(([st,label])=>{const list=antraege.filter(a=>a.status===st&&sees(a));
       return(<Sec key={st} n={st==="eingereicht"?"!":"·"} t={`${label.toUpperCase()} (${list.length})`}>
         {list.length?list.map(a=>{const M=ANTRAG_META[a.typ]||ANTRAG_META.urlaub;const locked=a.fileId&&!seenAU.has(a.id);
-          return(<div key={a.id} className="antrag-row">
+          return(<div key={a.id} className="antrag-row" data-anker="teamleiter-antrag-urlaub" data-id={a.id} data-typ={a.typ}>
             <span className="antrag-ic" style={{background:M.c}}>{M.ic}</span>
             <div className="antrag-body"><div className="antrag-t"><b>{a.name}</b> · {tt(M.label)}</div>
               {/* n°475 (constat VT2609 n°10) : le TYPE est une clef de
@@ -13448,7 +13448,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
                     datum:e.date?isoDay(e.date):null,status:e.status})),
                 });
                 if(!imp.anzahl)return null;
-                return(<div className="ln-panel" style={{marginTop:6}}>
+                return(<div className="ln-panel" style={{marginTop:6}} data-anker="einsatzleiter-antr-krank-decider" data-id={a.id} data-anzahl={imp.anzahl}>
                   <div className="fns"><b>⚠ {tt("Auswirkungen")}:</b> {imp.betroffen.map(b=>tt(b.text)).join(" · ")}</div>
                   {imp.vorschlaege.map((v,vi)=>(
                     <div key={vi} className="fns" style={{opacity:.85}}>→ {tt(v.text)}</div>))}
@@ -13491,7 +13491,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
               <button className="no" disabled={locked} title={locked?tt("📎 zuerst öffnen"):""} onClick={()=>antragAblehnen(a)}>{tt("Ablehnen")}</button></div>
               // n°96 : les autres Abteilungen VOIENT tout — la décision, elle,
               // attend la GF ou le Teamleiter.
-              :<span className="fns" style={{alignSelf:"center"}}>⏳ {tt("Entscheidung: Geschäftsführung / Teamleiter")}</span>)
+              :<span className="fns" style={{alignSelf:"center"}} data-anker="einsatzleiter-antr-urlaub-voir" data-id={a.id}>⏳ {tt("Entscheidung: Geschäftsführung / Teamleiter")}</span>)
               :<div className="antrag-btns" style={{flexDirection:"column",alignItems:"flex-end",gap:4}}>
                 <span className={"stpill "+(st==="genehmigt"?"g":"r")}>{tt(label)}</span>
                 {darfEntscheiden(a.typ)&&<span className="no-print" style={{display:"flex",gap:6}}>
@@ -20128,7 +20128,7 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
       toast&&toast("✓ "+tt("Gemeldet — informiert:")+" "
         +FG_PROBLEM_EMPFAENGER.map(d=>tt(DROLE_LABEL[d]||d)).join(", "));
     }catch(e){toast&&toast(tt(e.message),"err");}};
-  return(<Sec n="🚗" t={tt("MEINE FAHRGEMEINSCHAFT")}
+  return(<Sec anker="mitarbeiter-fahrgemeinschaft" n="🚗" t={tt("MEINE FAHRGEMEINSCHAFT")}
     sub={tt("Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.")}>
     {/* 05.09 · FORME — même famille que la fiche Unterkunft juste au-dessus :
         pendant le chargement, une liste vide annonçait « Aktuell bist du in
@@ -20312,7 +20312,7 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
       toast&&toast("✓ "+tt("Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich"));}
     catch(e){setAnfrage(a=>a&&{...a,busy:false});toast&&toast(tt(e.message),"err");}};
   return(<>
-    {sichtbar&&<Sec n="🚗" t={tt("MEIN FAHRZEUG")}
+    {sichtbar&&<Sec anker="fuhrpark-qr-selfservice-ma" n="🚗" t={tt("MEIN FAHRZEUG")}
       sub={tt("Übernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen.")}>
       {/* 05.09 · FORME — troisième fiche de la même famille : tant que le
           Fuhrpark charge, l'écran affirmait « Aktuell ist dir kein Fahrzeug
@@ -20987,7 +20987,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                       l'heure déjà déclarée reste lue juste à gauche. */}
                   <button className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setIstOpen({...istOpen,[e.id]:!istOpen[e.id]});}}>{istOpen[e.id]?tt("schließen"):tt("Zeiten erfassen")}</button>
                   {istOpen[e.id]&&(()=>{let v=(rec&&rec.von)||e.von||"";let b2=(rec&&rec.bis)||e.bis||"";
-                    return(<span className="ist-form">
+                    return(<span className="ist-form" data-anker="mitarbeiter-ist-zeit" data-id={e.id}>
                       {/* 04.09.2026, règle (3) : ni <label> ni en-tête de colonne ici —
                           le placeholder était la SEULE étiquette, et il disparaît à
                           la frappe. `aria-label` la rend permanente. */}
@@ -21010,7 +21010,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                 <button className={"acc "+(open[ok+"p"]?"open":"")} onClick={()=>setOpen({...open,[ok+"p"]:!open[ok+"p"]})}>
                   {tt("🦺 PSA & Kleidung")} <i>{psaFuer(data.stammdaten,e.funktion,e.zweitfunktion).length}</i><span className="chev">▾</span></button>
                 {open[ok+"p"]&&<><ul className="acc-list">{psaFuer(data.stammdaten,e.funktion,e.zweitfunktion).map((x,i)=><li key={i}>{tt(x)}</li>)}</ul>
-                  <label className="chk" style={{padding:"4px 0 2px 6px"}} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined}><input type="checkbox" checked={!!psaq[e.id]} disabled={nurLesen}
+                  <label className="chk" style={{padding:"4px 0 2px 6px"}} data-anker="mitarbeiter-psa" data-id={e.id} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined}><input type="checkbox" checked={!!psaq[e.id]} disabled={nurLesen}
                     onChange={ev=>{if(nurLesen)return sperrHinweis();setPsaq({...psaq,[e.id]:ev.target.checked?{ts:new Date().toISOString(),name}:undefined});}}/>
                     {tt("PSA vollständig — hiermit bestätigt")}  {psaq[e.id]&&"✓"}</label></>}
                 <button className={"acc "+(open[ok+"s"]?"open":"")} onClick={()=>setOpen({...open,[ok+"s"]:!open[ok+"s"]})}>
@@ -21057,7 +21057,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       if(best.geaenderte.length)return<div className="cbar-hint">⚠ {tt("Geänderte Schichten bitte neu bestätigen")}</div>;
       return<div className="cbar-hint rot">✕ {best.abgelehnte.length} {tt("abgelehnt")} — {tt("Einsatzleitung ist informiert")}</div>;})()}
     </div>
-    <div className="notfall no-print">
+    <div className="notfall no-print" data-anker="mitarbeiter-notfall">
       <b>🚨 {tt("Notfall")}</b>
       <a href="tel:112" className="btn-wa" style={{background:C.red}}>112</a>
       {data.stammdaten.chefTel&&<a href={"tel:+"+normTel(data.stammdaten.chefTel)} className="btn-ghost sm">{tt("Geschäftsführung anrufen")}</a>}
@@ -21141,7 +21141,7 @@ function MaStunden({data,name}){
   const proMonat=useMemo(()=>{const m={};all.forEach(e=>{const k=monthKey(e.date);
     const o=m[k]=m[k]||{mk:k,net:0,n:0};o.net+=e.net;o.n++;});
     return Object.values(m).sort((a,b)=>b.mk.localeCompare(a.mk));},[all]);
-  return(<div>
+  return(<div data-anker="mitarbeiter-stunden">
     <div className="geld-hero">
       <div className="gh-l" data-anker="ma-stunden-kopf">{tt("NETTO-ARBEITSSTUNDEN")} · {monthLabel(mkNow)}</div>
       <div className="gh-v">{fmtH(mNet)} h</div>
@@ -21403,14 +21403,14 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurS
           silence, et seul « Sonstiger Antrag » se laissait viser. */}
       <button {...gesperrt} onClick={()=>setModal("urlaub")} data-testid="antrag-urlaub" data-anker="ma-antrag-urlaub">🏖<span>{tt("Urlaub")}</span></button>
       <button {...gesperrt} onClick={()=>setModal("krank")} data-testid="antrag-krank">🤒<span>{tt("Krankmeldung")}</span></button>
-      <button {...gesperrt} onClick={()=>setModal("gespraech")} data-testid="antrag-gespraech">💬<span>{tt("Gespräch")}</span></button>
+      <button {...gesperrt} onClick={()=>setModal("gespraech")} data-testid="antrag-gespraech" data-anker="mitarbeiter-gespraech">💬<span>{tt("Gespräch")}</span></button>
       {/* 05.09.2026 · S37 — le huitième bouton, celui de tout le reste.
           Mesuré : sept entrées, et rien pour « il me manque un pantalon de
           travail depuis deux semaines ». Il porte le même verrou `gesperrt`
           que ses voisins : la vue empruntée REGARDE, elle ne dépose pas. */}
       <button {...gesperrt} onClick={()=>setModal("sonstige")} data-testid="antrag-sonstige">
-        📝<span>{tt("Sonstiger Antrag")}</span></button>
-      <button className="kf-entry antr-tausch" onClick={()=>setBereich("tausch")}>🔄<span>{tt("Schicht-Tausch")}</span><small>{tt("Eigener Bereich")}</small></button>
+        📝<span data-anker="mitarbeiter-sonstige">{tt("Sonstiger Antrag")}</span></button>
+      <button className="kf-entry antr-tausch" data-anker="mitarbeiter-tausch" onClick={()=>setBereich("tausch")}>🔄<span>{tt("Schicht-Tausch")}</span><small>{tt("Eigener Bereich")}</small></button>
       <button className="kf-entry antr-vorschuss" onClick={()=>setBereich("vorschuss")}>💶<span>{tt("Vorschuss")}</span><small>{tt("Eigener Bereich")}</small></button>
       <button className="kf-entry antr-checkin" onClick={()=>setBereich("checkin")}>📍<span>{tt("Check-in")}</span><small>{tt("Ich bin vor Ort")}</small></button></div>
     {/* Wortlaut 24.07 (16) : une reclamation de LN est une ANFRAGE — elle

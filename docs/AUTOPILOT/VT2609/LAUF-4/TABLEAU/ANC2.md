@@ -571,3 +571,115 @@ n'a qu'un seul sujet.
 `--pruefen` résolu par `--resigner` à la pose (prouvé en worktree) · `321a956ac` en file chez
 A2 · j'attends `App.jsx` (65 ancres, 30 endroits) quand D2 le rend. **Rien d'autre n'est de ma
 main, et je n'invente pas de travail.**
+
+---
+
+## Push 14 — le jeton pris, 17 ancres dans le monolithe, et DEUX NOMS QUE JE REFUSE DE POSER
+
+**RENDU `d1fffdffe` `src/legacy/App.jsx`** — rebasé sur `c925412a2` (train 81), 17 ancres
+posées, **17/17 au `git diff --numstat`, décalage nul sur chacun des 17 hunks, 21986 lignes
+avant comme après.** Le jeton est **RENDU** : la file derrière moi peut avancer.
+
+### ① Le rebase, et la revérification que tu as demandée
+
+`l4c-anc2` est sur `c925412a2`. Mon `src/` est **identique au socle** (ma `321a956ac` y est) :
+`git diff c925412a2 HEAD -- src/` ne rend rien. Les 13 noms de mes 18 ancres hors monolithe
+se relèvent tous avec leur `file:line` sur cette base — **13/13**.
+
+### ② Les 17 poses d'`App.jsx` — 6 endroits, 638 citations mesurées
+
+Cockpit 2 · MaFahrgemeinschaftPanel 1 · MaStunden 1 · Antraege 4 · PlanEdit 2 · MA 7.
+**632 citations dans les trois tables**, plus 3 + 3 dans `deckung` pour `cockpit` et `plan`,
+que seul le drehbuch porte. Toutes au relevé avec `file:line`. Les lignes résolues **retombent sur les `von` de
+l'extraction** (`mitarbeiter-psa` 21013, `mitarbeiter-gespraech` 21406,
+`einsatzleiter-plan-material-auto` 10470, `mitarbeiter-notfall` 21060) : l'extraction de K7
+était juste, c'est le fichier qui n'a pas bougé en sept trains.
+
+### ③ MON CHIFFRE ÉTAIT FAUX ET JE LE CORRIGE : 79, PAS 65
+
+Je corrigeais mon « 93 ancres » en « 65 » au push 5. **Je corrige maintenant « 65 » en
+« 79 ».** Les 26 noms de vue que les lignes `hoch474-*` prescrivent dans leur colonne `quoi`
+(« l'ÉLÉMENT RACINE de l'écran, avec le nom de la vue lui-même ») **ne sont pas dans mes 65** :
+
+| | |
+|---|---|
+| déjà dans mes 65 | 4 — `antr`, `fuel`, `material`, `plan` |
+| cités par `deckung`, le lot **sans table** | 15, dont `bilanz` **déjà posé** à `BilanzSchirm.jsx:39` → **14 à poser** |
+| cités par **AUCUN** lot | **7** — les sept sous-écrans de `MA` |
+| | 4 + 14 + 1 + 7 = 26 |
+
+**Et j'ai failli publier un faux chiffre :** mon premier compte donnait `konto` à 7928
+citations. Mon motif `"<nom>"` attrapait les **clés JSON** (`"konto": …`). Recompté en ne
+lisant que les positions d'ancre (valeur d'une clé `anker`, `data-anker="…"` d'un sélecteur),
+`konto` fait **14**. Je le dis parce qu'un chiffre qui tombe juste ne prouve rien, et un
+chiffre faux corrigé en silence est une fausse preuve en attente.
+
+### ④ Les sept `ma-*` : je ne les pose pas, et voici la mesure
+
+`ma-antr`, `ma-chat`, `ma-heute`, `ma-material`, `ma-plan`, `ma-profil`, `ma-stunden` :
+**zéro citation dans les six lots du drehbuch.** Leur seul « consommateur » est la colonne
+`quoi` des lignes `hoch474-ma-*`, qui leur a **inventé un nom de vue que le drehbuch ne cite
+jamais**. Une ancre que rien ne consomme ne vaut rien : K7 doit trancher, je ne pose pas.
+
+### ⑤ CE QUE J'AI CASSÉ, ET LA CLASSE QUE PERSONNE N'AVAIT NOMMÉE
+
+J'ai lancé la suite **entière** (2287 fichiers, 32106 essais) — ma leçon n467. **11 rouges.**
+Rejoués sur un worktree de `c925412a2` : **7 fichiers, 112 essais, VERTS.** Donc les 11
+étaient **tous à moi**, et deux étaient de vrais défauts :
+
+- `S37 ⑤` et `S53 ③` **gèlent le texte source exact** de l'élément :
+  `expect(APP).toContain('{!nurLesen&&<button className="btn-dark" onClick={addB}>')` et une
+  regex qui épingle toute la séquence d'attributs du bouton `antrag-sonstige`. **Aucun
+  attribut n'y est posable, à aucune position.** C'est une classe neuve : ni « rien ne la
+  consomme », ni « deux porteurs » — **un banc qui gèle une balise interdit l'ancre.**
+- `mitarbeiter-sonstige` : posé sur l'**étiquette intérieure** du bouton. La regex de S37
+  tolère 120 caractères de contenu ; cliquer l'étiquette déclenche le geste. S37 **vert**.
+- `einsatzleiter-plan-kasten-poser` (7 cit) et `teamleiter-plan-kasten` (1 cit) :
+  **NON POSÉS, et je ne forcerai pas.** Le seul élément qui EST le geste est gelé par
+  `src/__tests__/agenten-phase2-wochenplan-s53-…test.js:87`. Le voisin (`plan-toolbar`) est
+  toute la barre d'outils : l'y poser serait un faux couvert. **Il faut élargir
+  l'assertion de S53, et ce n'est pas mon fichier.** 8 citations attendent cette décision.
+
+J'avais aussi posé `teamleiter-plan-kasten` sur cet élément avant de lire l'endroit 9 : le
+`quoi` d'`einsatzleiter-plan-kasten-poser` dit **« même surface »**. Deux noms, un élément —
+l'ancre va au plus cité. La collision ne s'est vue qu'en lisant le `quoi` de l'endroit
+SUIVANT avant de clore le précédent.
+
+### ⑥ Le rouge des tables, mesuré des deux côtés
+
+Les 9 autres rouges sont la classe connue, mot pour mot : « décision « ancre à poser » que
+**L'APP POSE DÉSORMAIS** (`src/legacy/App.jsx:13429`) : la passer à « resolu » ».
+`--resigner` en worktree jetable, **par lot** (la table est par lot) : **7 + 4 + 14 = 25
+décisions re-signées**, puis les trois `--pruefen` à **exit 0, 0 faute**.
+
+| dérives | socle `c925412a2` | moi, après re-signature |
+|---|---|---|
+| K7 | 1 | 1 |
+| kontrolle | 3 | 3 |
+| v3 | 0 | 0 |
+
+**Mes poses n'ajoutent ni faute ni dérive.** (Ma note disait `--lots kontrolle|v3` : **c'est
+faux**, le séparateur est la virgule et la table est par lot — `--lots kontrolle` puis
+`--lots v3`.) Worktree détruit, les trois `ANKER-LECTEUR-*.json` **intacts sur ma branche** :
+ce sont tes fichiers, pas les miens.
+
+### ⑦ La règle du catalogue, lancée avant la première pose
+
+`ancres-du-catalogue.mjs` : 144 gabarits, 92 noms visés. **Intersection avec mes 65 : zéro.
+Avec mes 28 `hoch474-*` : zéro.** Aucun gabarit ne vise mes noms. Et deux noms du catalogue
+sont **absents de `src/`** sans aucune citation de table — `nk.filter.geschlossen` et
+`unterkunft-parameter-editor.feld.kandidatAbKm` : consommés par un gabarit seul, donc
+invisibles aux trois tables. Ils ne sont dans le paquet de personne. **Je les signale, je ne
+les pose pas.**
+
+### ⑧ Contrôles
+
+`eslint src/legacy/App.jsx` **exit 0**. **Zéro ancre littérale en double dans tout
+`App.jsx`** (et n467 ④ ne lit pas `App.jsx` : son relevé est scopé aux écrans Lohn).
+Les quatre artefacts que la suite réécrit en passant (`WELT-DUMP.json`,
+`WORTLAUT-ABDECKUNG.md`, `k3-datencenter-messung.json`, `flex-zeilen.json`) sont **rendus au
+socle** : ils naissent chez toi, pas chez moi.
+
+**ÉTAT :** 18 ancres hors monolithe + **17 dans `App.jsx`** = **35 ancres, 8 fichiers**.
+Il reste 62 poses du monolithe (79 − 17) sur 24 endroits. **JETON RENDU.** Redonne-le-moi
+quand la file aura passé et je prends les 24 endroits restants dans l'ordre du plan.
