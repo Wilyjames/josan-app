@@ -47,6 +47,29 @@ longs documents à chaque train.
   clause est bien écrite (mesuré : cinq annoncées, six retirées, la sixième masquée par
   la première sur le même geste).
 - Une branche qui fait tourner un rejeu (K2) ne monte pas.
+- SUR `src/legacy/App.jsx`, AVANT DE FONDRE : **diffe la branche contre SA PROPRE BASE DE
+  FUSION, jamais contre le socle.** `git diff --numstat $(git merge-base origin/v2-socle
+  <branche>) <branche> -- src/legacy/App.jsx`. Un diff contre le socle mesure LE RETARD de
+  la branche (toutes rendent `33+/97−` : les 64 lignes de l'urgence qu'elles n'ont pas) ;
+  un diff contre sa base de fusion mesure SA MAIN. Mesuré le 15.10 : **29 branches contre
+  5.** Puis lis les deux nombres, et les lignes :
+  · `n+/m−` avec **n ≠ m — ELLE A INSÉRÉ**, donc elle a déplacé les 27 222 citations du
+    fichier, et tout ce qui cite `App.jsx` par numéro est périmé chez tout le monde.
+    `n+/n−` est un remplacement pur : rien n'a bougé. (Les cinq du 15.10 étaient toutes
+    des remplacements purs — la règle « remplacer, jamais insérer » tient, et se vérifie
+    en une commande.)
+  · et parmi les remplacements purs, **sépare « un attribut ajouté sur un élément qui
+    existe » de « une expression changée » : la seconde est une CORRECTION D'APP et se
+    déclare comme telle, même dans un lot dont le mandat est de poser des ancres.**
+    (Mesuré sur `l4c-anc1` : six remplacements, DEUX poses d'ancre
+    (`konto-passwort-speichern`, `ma-profil-foto-datei`) et QUATRE lignes qui changent
+    `data-tag={dd}` en `data-tag={dd?isoDay(dd):""}` sur `kasten-uhrzeit`, `k2-funktion`,
+    `k2-gemeldet`, `k2-abgerechnet` — une normalisation de date que personne n'a demandée
+    ni relue, et qui n'est pas une pose d'ancre.)
+- UN JETON GOUVERNE UN GESTE À VENIR, PAS UN FICHIER : « un seul porteur » ne garantit
+  jamais un seul auteur, seulement un seul auteur À PARTIR DE MAINTENANT. Avant de lever
+  un jeton, mesure qui a DÉJÀ commité dans le fichier (la commande ci-dessus), sinon le
+  jeton arrive après la collision qu'il devait empêcher.
 - `w477-kontoid-wert` ne se fusionne jamais : elle est périmée.
 
 ## Les gestes, dans l'ordre
