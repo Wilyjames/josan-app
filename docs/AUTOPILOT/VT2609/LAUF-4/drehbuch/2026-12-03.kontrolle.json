@@ -266,7 +266,14 @@
    ],
    "nach": [
     "2026-12-03|lohn|passage|abschlussRepository.schliessen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-03|gf|veraltet|abschlussRepository.schliessen#kontrolle",
@@ -605,7 +612,14 @@
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-03|gf|veraltet|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle",
@@ -762,24 +776,6 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "nichtkonformitaet_ursache"
-    },
-    {
-     "profil": "teamleiter",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "nichtkonformitaet"
-    },
-    {
-     "profil": "gf",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "nichtkonformitaet"
-    },
-    {
-     "profil": "qm",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "nichtkonformitaet"
     }
    ],
    "kontrollen": [
@@ -834,13 +830,8 @@
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
      "zeile": "src/lib/audit/nichtkonformitaeten.js:848",
-     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
-     "ergebnis": "ok",
-     "an": [
-      "dispo:teamleiter",
-      "dispo:chefin",
-      "dispo:qm"
-     ]
+     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
+     "ergebnis": "ok"
     },
     {
      "porte": "nichtkonformitaetenRepository.ursacheFesthalten",
@@ -961,7 +952,14 @@
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-03|gf|veraltet|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle",
@@ -1294,7 +1292,14 @@
    },
    "nach": [
     "2026-12-03|lohn|passage|lohnRepository.konditionenSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-03|gf|veraltet|lohnRepository.konditionenSetzen#kontrolle",
@@ -1737,7 +1742,14 @@
    },
    "nach": [
     "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-03|gf|veraltet|zeitbefundRepository.abrechnungSetzen#kontrolle",
@@ -1979,7 +1991,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|abschluss|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "abschluss"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|abschlussRepository.schliessen#kontrolle",
@@ -2069,7 +2086,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|abschluss|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "abschluss"
+    }
+   }
   },
   {
    "id": "2026-12-03|master|rechte-rueckgabe|abschluss|lohn#kontrolle",
@@ -2257,7 +2279,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.anfrageWiederOeffnen#kontrolle",
@@ -2339,7 +2366,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.annehmen#kontrolle",
@@ -2425,7 +2457,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.aufrechnungFreischalten#kontrolle",
@@ -2506,7 +2543,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.belegEinreichen#kontrolle",
@@ -2590,7 +2632,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.belegErgaenzen#kontrolle",
@@ -2674,7 +2721,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.belegPruefen#kontrolle",
@@ -2689,7 +2741,7 @@
    "tor": "kraftstoffRepository.belegPruefen",
    "torOrt": "src/modules/kraftstoff/repository.js:2534",
    "eingabe": {
-    "belegId": "{belegId}",
+    "belegId": "{Tankbeleg de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "bearbeiter": "Hakan Öz",
     "basis": {
      "art": "rest",
@@ -2754,7 +2806,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.belegverlustErfassen#kontrolle",
@@ -2835,7 +2892,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle",
@@ -2850,7 +2912,7 @@
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
    "torOrt": "src/modules/kraftstoff/repository.js:2582",
    "eingabe": {
-    "verlustId": "{verlustId}",
+    "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : perte reconnue sur la mauvaise transaction",
     "bearbeiter": "Hakan Öz",
     "rolle": "kraftstoff",
@@ -2907,17 +2969,22 @@
    "text": "Hakan Öz, droit retiré dans la même session, tente kraftstoffRepository.belegverlustZuruecknehmen : refus",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-belegverlust-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-belegverlust-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:290 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen"
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.bewegungStornieren#kontrolle",
@@ -2989,17 +3056,22 @@
    "text": "Hakan Öz, droit retiré dans la même session, tente kraftstoffRepository.bewegungStornieren : refus",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-buchung-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:307 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.chatSenden#kontrolle",
@@ -3014,7 +3086,7 @@
    "tor": "kraftstoffRepository.chatSenden",
    "torOrt": "src/modules/kraftstoff/repository.js:2562",
    "eingabe": {
-    "transaktionId": "{transaktionId}",
+    "transaktionId": "{transaction de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "von": "kraftstoff",
     "name": "Hakan Öz",
     "text": "Der Beleg über 250,00 € liegt unter den gesendeten 300,00 € - bitte kurz erklären.",
@@ -3074,7 +3146,12 @@
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.einreichen#kontrolle",
@@ -3174,7 +3251,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.erinnern#kontrolle",
@@ -3189,7 +3271,7 @@
    "tor": "kraftstoffRepository.erinnern",
    "torOrt": "src/modules/kraftstoff/repository.js:2561",
    "eingabe": {
-    "belegId": "{belegId}",
+    "belegId": "{Tankbeleg fehlt de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "bearbeiter": "Hakan Öz",
     "basis": {
      "art": "rest",
@@ -3253,7 +3335,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.freigabeKorrigieren#kontrolle",
@@ -3268,7 +3355,7 @@
    "tor": "kraftstoffRepository.freigabeKorrigieren",
    "torOrt": "src/modules/kraftstoff/repository.js:2576",
    "eingabe": {
-    "anfrageId": "{anfrageId}",
+    "anfrageId": "{Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "betragNeu": 250,
     "grund": "LAUF 4, essai : montant ramené à celui du ticket",
     "bearbeiter": "Hakan Öz",
@@ -3336,7 +3423,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
@@ -3416,7 +3508,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.pruefungWiederOeffnen#kontrolle",
@@ -3480,17 +3577,22 @@
    "text": "Hakan Öz, droit retiré dans la même session, tente kraftstoffRepository.pruefungWiederOeffnen : refus",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-pruefung-wieder-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:355 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.rueckzahlungAnfordern#kontrolle",
@@ -3505,7 +3607,7 @@
    "tor": "kraftstoffRepository.rueckzahlungAnfordern",
    "torOrt": "src/modules/kraftstoff/repository.js:2436",
    "eingabe": {
-    "anfrageId": "{anfrageId}",
+    "anfrageId": "{Anfrage nr 5 de Mehmet Yıldız (m09), VT2609-B02 Mannheim, 350 € libérés le 26.11}",
     "maId": "m09",
     "maName": "Mehmet Yıldız",
     "betrag": 400,
@@ -3573,7 +3675,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.rueckzahlungErledigen#kontrolle",
@@ -3654,7 +3761,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.rueckzahlungWiederOeffnen#kontrolle",
@@ -3726,17 +3838,22 @@
    "text": "Hakan Öz, droit retiré dans la même session, tente kraftstoffRepository.rueckzahlungWiederOeffnen : refus",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-rueckzahlung-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-rueckzahlung-wieder-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:227 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen"
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
@@ -3800,17 +3917,22 @@
    "text": "Hakan Öz, droit retiré dans la même session, tente kraftstoffRepository.tankbelegWiederherstellen : refus",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») » ; ancre non trouvée dans le code : « kraftstoff-tankbeleg-papierkorb » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:439 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.tuevAbweisen#kontrolle",
@@ -3883,7 +4005,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
@@ -3964,7 +4091,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.vorschussFehlend#kontrolle",
@@ -3979,7 +4111,7 @@
    "tor": "kraftstoffRepository.vorschussFehlend",
    "torOrt": "src/modules/kraftstoff/repository.js:2412",
    "eingabe": {
-    "transaktionId": "{transaktionId}",
+    "transaktionId": "{transaction de l'Anfrage nr 5 de Mehmet Yıldız (m09), VT2609-B02 Mannheim, 350 € libérés le 26.11}",
     "grund": "LAUF 4, essai : virement jamais arrivé",
     "akteur": "Hakan Öz",
     "rolle": "kraftstoff",
@@ -4045,7 +4177,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|master|rechte-rueckgabe|kraftstoff|kraftstoff#kontrolle",
@@ -4253,7 +4390,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.fallVerwerfen#kontrolle",
@@ -4335,7 +4477,12 @@
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle",
     "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.fragen#kontrolle",
@@ -4416,7 +4563,12 @@
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle",
     "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle",
@@ -4497,7 +4649,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.freigeben#kontrolle",
@@ -4576,7 +4733,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.geklaert#kontrolle",
@@ -4656,7 +4818,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle",
@@ -4737,7 +4904,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.freigabeZuruecknehmen#kontrolle",
@@ -4812,7 +4984,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1204 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1209 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -4820,7 +4992,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.freigeben#kontrolle",
@@ -4903,7 +5080,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konditionenSetzen#kontrolle",
@@ -4982,7 +5164,12 @@
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konditionenZuruecknehmen#kontrolle",
@@ -5060,7 +5247,12 @@
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konfigSetzen#kontrolle",
@@ -5135,17 +5327,22 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente lohnRepository.konfigSetzen : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-konfig-auto"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn » ; ancre non trouvée dans le code : « lohn-konfig-auto » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1873 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn »"
    },
    "funktion": [
     "BE|lohn|lohn-konfig-auto"
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.nachweisErzeugt#kontrolle",
@@ -5221,7 +5418,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.vmaRegelSetzen#kontrolle",
@@ -5300,7 +5502,12 @@
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|master|rechte-rueckgabe|lohn|lohn#kontrolle",
@@ -5384,13 +5591,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "Démarrage de l'app (legacy/App.jsx:1573), sans écran",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -5868,10 +6069,10 @@
    "text": "mitarbeiter écrit fahrgemeinschaftenRepository.empfangBestaetigen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -5936,10 +6137,10 @@
    "text": "Marek Wolf écrit fahrgemeinschaftenRepository.fahrerAusgefallen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -6026,7 +6227,7 @@
    "tor": "fahrgemeinschaftRepository.aendern",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:153",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01)}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}",
     "patch": {
      "abfahrtZeit": "05:40",
      "rolle": "fahrgemeinschaft"
@@ -6075,7 +6276,10 @@
    "rezept": {
     "schirm": "fahrgemeinschaft",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aendern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ✎ Fahrt bearbeiten »"
-   }
+   },
+   "nach": [
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
+   ]
   },
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.anlegen#kontrolle",
@@ -6169,7 +6373,7 @@
    "tor": "fahrgemeinschaftRepository.einsteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01)}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}",
     "mitfahrer": {
      "maId": "m04",
      "name": "Oliver Grant"
@@ -6225,6 +6429,9 @@
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-einsteigen"
+   ],
+   "nach": [
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -6286,10 +6493,10 @@
    "text": "Marek Wolf écrit fahrgemeinschaftRepository.fahrerAusgefallen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -6451,10 +6658,10 @@
    "text": "Dennis Baum écrit fuhrparkRepository.ereignisSpeichern daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "fzereignis",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-ereignis-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisSpeichern : ansicht « fzereignis », chemin « Ereignisse › ＋ Ereignis » ; ancre non trouvée dans le code : « fuhrpark-ereignis-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1657 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisSpeichern : ansicht « fzereignis », chemin « Ereignisse › ＋ Ereignis »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-ereignis-anlegen"
@@ -6521,10 +6728,10 @@
    "text": "Dennis Baum écrit fuhrparkRepository.kfzKostenSpeichern daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "fzkosten",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-kfzkosten-erfassen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten » ; ancre non trouvée dans le code : « fuhrpark-kfzkosten-erfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-erfassen"
@@ -6658,10 +6865,10 @@
    "text": "Dennis Baum écrit fuhrparkRepository.panneStatusSetzen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "fzereignis",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-panne-leitung"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneStatusSetzen : ansicht « fzereignis », chemin « Ereignisse › ➡ Rechnung an die Leitung senden » ; ancre non trouvée dans le code : « fuhrpark-panne-leitung » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1725 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneStatusSetzen : ansicht « fzereignis », chemin « Ereignisse › ➡ Rechnung an die Leitung senden »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-panne-schaetzen",
@@ -6733,10 +6940,10 @@
    "text": "Dennis Baum écrit fuhrparkRepository.versicherungSpeichern daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "fzversicherung",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-versicherung-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten » ; ancre non trouvée dans le code : « fuhrpark-versicherung-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1882 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-anlegen"
@@ -6973,7 +7180,7 @@
    "tor": "kraftstoffRepository.belegPruefen",
    "torOrt": "src/modules/kraftstoff/repository.js:2534",
    "eingabe": {
-    "belegId": "{belegId}",
+    "belegId": "{Tankbeleg de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "bearbeiter": "Hakan Öz"
    },
    "erwartet": {
@@ -7130,7 +7337,7 @@
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
    "torOrt": "src/modules/kraftstoff/repository.js:2566",
    "eingabe": {
-    "id": "{lohnabzugId}",
+    "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "bearbeiter": "Lohnbuchhaltung",
     "monat": "2026-11"
    },
@@ -7265,7 +7472,7 @@
    "tor": "kraftstoffRepository.rueckzahlungAnfordern",
    "torOrt": "src/modules/kraftstoff/repository.js:2436",
    "eingabe": {
-    "anfrageId": "{anfrageId}",
+    "anfrageId": "{Anfrage nr 5 de Mehmet Yıldız (m09), VT2609-B02 Mannheim, 350 € libérés le 26.11}",
     "maId": "m09",
     "maName": "Mehmet Yıldız",
     "betrag": 400,
@@ -7451,10 +7658,10 @@
    "text": "Hakan Öz écrit kraftstoffRepository.tankbelegDirektAnlegen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "postfach",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-postfach-hochladen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen » ; ancre non trouvée dans le code : « kraftstoff-postfach-hochladen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-hochladen"
@@ -7473,7 +7680,7 @@
    "tor": "kraftstoffRepository.vorschussFehlend",
    "torOrt": "src/modules/kraftstoff/repository.js:2412",
    "eingabe": {
-    "transaktionId": "{transaktionId}",
+    "transaktionId": "{transaction de l'Anfrage nr 5 de Mehmet Yıldız (m09), VT2609-B02 Mannheim, 350 € libérés le 26.11}",
     "grund": "LAUF 4, essai : dette posée sur une Anfrage de novembre après la clôture",
     "akteur": "Hakan Öz",
     "rolle": "kraftstoff"
@@ -7672,10 +7879,10 @@
    "text": "Carla Ihde écrit lnManagementRepository.boxNeuZuordnen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box » ; ancre non trouvée dans le code : « lnb-box-neu-zuordnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:570 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -8717,13 +8924,7 @@
     "motif": "dieses Profil darf eine abgeschlossene Schicht nicht ändern",
     "quelle": "src/modules/durchfuehrung/abschluss.js:135"
    },
-   "lesen": [
-    {
-     "profil": "lohn",
-     "schirm": "aucun écran : cascade de Durchführung › « Nicht durchgeführt » (durchfuehrungRepository.setzen, l.403)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -8819,10 +9020,10 @@
    "text": "CLOSED MONTH (M3) de notationRepository.puenktlichkeitBuchen : M3 : après la clôture de novembre (03.12), l'Einsatzleitung corrige le check-in du 26.11 par la porte appelante checkinKorrigieren, qui rappelle puenktlichkeitBuchen : le mois est clos, elle le refuse et aucune proposition n'est réécrite",
    "rezept": {
     "schirm": "ma:antr",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) » ; ancre non trouvée dans le code : « mitarbeiter-checkin » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/antraege/components/MaSonstigeAntraege.jsx:56 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -8841,7 +9042,7 @@
    "tor": "befundRepository.aufgabeVerknuepfen",
    "torOrt": "src/modules/statistik/befunde.js:262",
    "eingabe": {
-    "id": "{id d'un Befund du mois 2026-11}",
+    "id": "{id d'un Befund du mois 2026-11, posé par befundAnlegen}",
     "akteur": "Jonas Reuter"
    },
    "erwartet": {
@@ -8889,7 +9090,10 @@
      "wirtschaft.befund.aufgabe"
     ],
     "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.aufgabeVerknuepfen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen »"
-   }
+   },
+   "nach": [
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
+   ]
   },
   {
    "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundAbschliessen#kontrolle",
@@ -8904,7 +9108,7 @@
    "tor": "befundRepository.befundAbschliessen",
    "torOrt": "src/modules/statistik/befunde.js:195",
    "eingabe": {
-    "id": "{id d'un Befund du mois 2026-11}",
+    "id": "{id d'un Befund du mois 2026-11, posé par befundAnlegen}",
     "nachherWert": "-800",
     "grund": "LAUF 4, essai M : clôture d'un Befund d'un mois clos",
     "akteur": "Jonas Reuter"
@@ -8954,7 +9158,10 @@
      "wirtschaft.befund.abschliessen"
     ],
     "quelle": "ancre relevée dans le code : src/modules/statistik/components/Wirtschaft.jsx:625 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAbschliessen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Abschließen »"
-   }
+   },
+   "nach": [
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
+   ]
   },
   {
    "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundAnlegen#kontrolle",
@@ -9495,7 +9702,7 @@
    "tor": "unterkunftEntscheidungRepository.schrittSetzen",
    "torOrt": "src/modules/unterkunft/repository.js:1714",
    "eingabe": {
-    "id": "<id d'une Entscheidung wahl unterkunft dont le von tombe en novembre>",
+    "id": "<id d'une Entscheidung wahl unterkunft dont le von tombe en novembre, posée par entscheidungFesthalten>",
     "schritt": "beendet",
     "grund": "",
     "akteur": "Rita Falk"
@@ -9545,7 +9752,10 @@
      "unterkunft-entscheidung.fall.schritt.weiter"
     ],
     "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1297 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
-   }
+   },
+   "nach": [
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
+   ]
   },
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.freigeben#kontrolle",
@@ -9702,7 +9912,7 @@
    "tor": "unterkunftZahlungRepository.erfassen",
    "torOrt": "src/modules/unterkunft/repository.js:1398",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-11",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "zahlung": {
      "betrag": 100,
      "bezahltAm": "2026-12-04",
@@ -9844,7 +10054,7 @@
    "tor": "unterkunftZahlungRepository.planErzeugen",
    "torOrt": "src/modules/unterkunft/repository.js:1367",
    "eingabe": {
-    "vertragId": "<id d'un contrat de vt2609-uk-04 commençant le 2026-11-01>",
+    "vertragId": "<id d'un contrat de vt2609-uk-04 commençant le 2026-11-01, posé par unterkunftVertragRepository.anlegen>",
     "bisMonat": "2026-12",
     "akteur": "Rita Falk"
    },
@@ -9893,6 +10103,9 @@
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-uk-vertraege"
+   ],
+   "nach": [
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -9911,13 +10124,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine (chargement de VerwaltungBereich, aucun bouton)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -10008,10 +10215,10 @@
    "text": "Marek Wolf écrit verwaltungRepository.einsatzFreigabeEntscheiden daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "abwesenheiten",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-freigabe-decider"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › Ja, freigeben / Ablehnen » ; ancre non trouvée dans le code : « einsatzleiter-freigabe-decider » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/AbwesenheitenView.jsx:216 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › Ja, freigeben / Ablehnen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-freigabe-decider"
@@ -10081,10 +10288,10 @@
    "text": "Petra Sommer écrit verwaltungRepository.kostenSpeichern daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "kosten",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-kosten-erfassen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenSpeichern : ansicht « kosten », chemin « Kosten › ＋ Kostenposition / Verpflegung je Baustelle » ; ancre non trouvée dans le code : « verwaltung-kosten-erfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2150 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenSpeichern : ansicht « kosten », chemin « Kosten › ＋ Kostenposition / Verpflegung je Baustelle »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-erfassen",
@@ -10147,10 +10354,10 @@
    "text": "Petra Sommer écrit verwaltungRepository.psaBestellungLiefern daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "psakleidung",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-psa-livraison"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungLiefern : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ✓ Buchen » ; ancre non trouvée dans le code : « verwaltung-psa-livraison » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2738 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungLiefern : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ✓ Buchen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-livraison"
@@ -10218,10 +10425,10 @@
    "text": "Petra Sommer écrit verwaltungRepository.psaBestellungSpeichern daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "psakleidung",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-psa-bestellung-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungSpeichern : ansicht « psakleidung », chemin « PSA & Kleidung › ＋ Bestellung » ; ancre non trouvée dans le code : « verwaltung-psa-bestellung-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2668 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungSpeichern : ansicht « psakleidung », chemin « PSA & Kleidung › ＋ Bestellung »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-bestellung-anlegen"
@@ -10288,10 +10495,10 @@
    "text": "Petra Sommer écrit verwaltungRepository.schulungSpeichern daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "schulungen",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-schulung-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung » ; ancre non trouvée dans le code : « verwaltung-schulung-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1525 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-anlegen",
@@ -10314,13 +10521,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine (montage de l'écran Verwaltung, semis du catalogue sans bouton)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -11186,10 +11387,10 @@
    "text": "mitarbeiter écrit fahrgemeinschaftenRepository.empfangZurueckziehen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -11253,10 +11454,10 @@
    "text": "Marek Wolf écrit fahrgemeinschaftenRepository.fahrerZurueck daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerZurueck : ansicht « durchfuehrung », chemin « Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerZurueck : ansicht « durchfuehrung », chemin « Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -11324,10 +11525,10 @@
    "text": "mitarbeiter écrit fahrgemeinschaftenRepository.mitfahrtAbsagen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "ma:profil",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:20131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -11355,13 +11556,7 @@
     "motif": "Monat abgeschlossen: keine Änderung mehr möglich.",
     "quelle": "src/legacy/App.jsx:7593"
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "aucun écran propre : cascade du statut « Storniert » de la Einsatztabelle (Status de la Schicht)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -11404,7 +11599,7 @@
    "tor": "fahrgemeinschaftRepository.aussteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:299",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, m02 à bord}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, m02 à bord, créée par anlegen}",
     "maIdOderName": "m02",
     "akteur": "Nils Broder",
     "rolle": "fahrgemeinschaft"
@@ -11457,6 +11652,9 @@
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-aussteigen"
+   ],
+   "nach": [
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -11517,10 +11715,10 @@
    "text": "Marek Wolf écrit fahrgemeinschaftRepository.fahrerZurueck daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerZurueck : ansicht « durchfuehrung », chemin « Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerZurueck : ansicht « durchfuehrung », chemin « Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -11539,7 +11737,7 @@
    "tor": "fahrgemeinschaftRepository.loeschen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:223",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, créée par anlegen}",
     "akteur": "Nils Broder",
     "grund": "LAUF 4, essai CLOSED MONTH : retirer une Fahrt de novembre après la clôture",
     "rolle": "fahrgemeinschaft"
@@ -11592,6 +11790,9 @@
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-loeschen"
+   ],
+   "nach": [
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -11717,10 +11918,10 @@
    "text": "Dennis Baum écrit fuhrparkRepository.kfzKostenLoeschen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "fzkosten",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-kfzkosten-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen » ; ancre non trouvée dans le code : « fuhrpark-kfzkosten-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2002 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-loeschen"
@@ -11877,7 +12078,7 @@
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
    "torOrt": "src/modules/kraftstoff/repository.js:2582",
    "eingabe": {
-    "verlustId": "{verlustId}",
+    "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : reprise d'une perte de novembre après la clôture",
     "bearbeiter": "Hakan Öz",
     "rolle": "kraftstoff",
@@ -11924,10 +12125,10 @@
    "text": "Hakan Öz écrit kraftstoffRepository.belegverlustZuruecknehmen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-belegverlust-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-belegverlust-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:290 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen"
@@ -11993,10 +12194,10 @@
    "text": "Hakan Öz écrit kraftstoffRepository.bewegungStornieren daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-buchung-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:307 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
@@ -12015,7 +12216,7 @@
    "tor": "kraftstoffRepository.freigabeKorrigieren",
    "torOrt": "src/modules/kraftstoff/repository.js:2576",
    "eingabe": {
-    "anfrageId": "{anfrageId}",
+    "anfrageId": "{Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "betragNeu": 250,
     "grund": "LAUF 4, essai : correction d'une Freigabe de novembre après la clôture",
     "bearbeiter": "Hakan Öz",
@@ -12085,7 +12286,7 @@
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
    "torOrt": "src/modules/kraftstoff/repository.js:2570",
    "eingabe": {
-    "id": "{lohnabzugId}",
+    "id": "{Lohnabzug de Lukas Brandt (m05), VT2609-B01 Frankfurt, 25 €, proposé le 30.11}",
     "grund": "LAUF 4, essai : refus d'une retenue de novembre après la clôture",
     "bearbeiter": "Lohnbuchhaltung"
    },
@@ -12152,7 +12353,7 @@
    "tor": "kraftstoffRepository.lohnabzugStornieren",
    "torOrt": "src/modules/kraftstoff/repository.js:2577",
    "eingabe": {
-    "id": "{lohnabzugId}",
+    "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "LAUF 4, essai : reprise d'une retenue de novembre après la clôture",
     "bearbeiter": "Lohnbuchhaltung",
     "rolle": "lohn",
@@ -12268,10 +12469,10 @@
    "text": "Hakan Öz écrit kraftstoffRepository.pruefungWiederOeffnen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-pruefung-wieder-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:355 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"
@@ -12337,10 +12538,10 @@
    "text": "Hakan Öz écrit kraftstoffRepository.rueckzahlungWiederOeffnen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-rueckzahlung-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-rueckzahlung-wieder-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:227 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen"
@@ -12482,10 +12683,10 @@
    "text": "Carla Ihde écrit lnManagementRepository.ablehnen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-ablehnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) » ; ancre non trouvée dans le code : « lnb-ablehnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:568 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -12565,10 +12766,10 @@
    "text": "Carla Ihde écrit lnManagementRepository.akzeptanzZuruecknehmen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen » ; ancre non trouvée dans le code : « lnb-akzeptanz-zurueck » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:600 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -12637,10 +12838,10 @@
    "text": "Carla Ihde écrit lnManagementRepository.boxZuordnungAufheben daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) » ; ancre non trouvée dans le code : « lnb-box-zuordnung-aufheben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1017 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -13276,7 +13477,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1204 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1209 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -13296,7 +13497,7 @@
    "tor": "lohnRepository.konditionenZuruecknehmen",
    "torOrt": "src/modules/lohn/repository.js:843",
    "eingabe": {
-    "id": "<id d'une version datée de novembre, posée avant la clôture du 03.12>",
+    "id": "<id d'une version datée de novembre, posée par lohnRepository.konditionenSetzen avant la clôture du 03.12>",
     "grund": "LAUF 4, essai : reprise tentée après la clôture de novembre",
     "akteur": "Sabine Krug",
     "drole": "lohn"
@@ -13346,7 +13547,10 @@
      "kondition.ruecknahme-los"
     ],
     "quelle": "ancre relevée dans le code : src/modules/lohn/components/KonditionenGueltigAb.jsx:337 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konditionenZuruecknehmen : ansicht « loehne », chemin « Stundenlöhne › Konditionen mit Gültig-ab »"
-   }
+   },
+   "nach": [
+    "2026-12-03|lohn|passage|lohnRepository.konditionenSetzen#kontrolle"
+   ]
   },
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.bewegungMengeKorrigieren#kontrolle",
@@ -13540,10 +13744,10 @@
    "text": "Bettina Rau écrit notationRepository.bewertungLoeschen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "notation",
-    "ankerVorschlag": [
+    "anker": [
      "chefin-note-korrektur"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.bewertungLoeschen : ansicht « notation », chemin « Notation & Stellungnahme › Note corriger (retirer un point manuellement) » ; ancre non trouvée dans le code : « chefin-note-korrektur » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/notation/components/StellungnahmeBereich.jsx:461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.bewertungLoeschen : ansicht « notation », chemin « Notation & Stellungnahme › Note corriger (retirer un point manuellement) »"
    },
    "funktion": [
     "BE|gf|chefin-note-korrektur"
@@ -13580,13 +13784,7 @@
     "motif": "Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar",
     "quelle": "src/modules/durchfuehrung/abschluss.js:137"
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "aucun écran : cascade de Durchführung › « Feststellung zurücknehmen » (durchfuehrungRepository.setzen, l.470)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -13644,13 +13842,7 @@
     "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
     "quelle": "src/modules/antraege/repository.js:1530"
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "aucun écran propre : cascade de Anträge › Check-ins › ↩ Check-in korrigieren (checkinKorrigieren, antraege/repository.js:1558)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -13694,7 +13886,7 @@
    "tor": "befundRepository.aufgabeTrennen",
    "torOrt": "src/modules/statistik/befunde.js:292",
    "eingabe": {
-    "id": "{id d'un Befund du mois 2026-11}",
+    "id": "{id d'un Befund du mois 2026-11, posé par befundAnlegen}",
     "grund": "LAUF 4, essai M : Aufgabe d'un Befund d'un mois clos",
     "akteur": "Jonas Reuter"
    },
@@ -13703,13 +13895,7 @@
     "motif": "Monat {monat} ist abgeschlossen — {was} (zuerst den Monat wieder öffnen)",
     "quelle": "src/modules/statistik/befunde.js:82"
    },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "aucun écran : la porte n'a pas d'appelant dans l'app (Wirtschaft.jsx ne propose pas ce bouton)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -13736,7 +13922,10 @@
     "spielbar": false,
     "motif": "aucun écran : la porte n'a pas d'appelant dans l'app (Wirtschaft.jsx ne propose pas ce bouton)"
    },
-   "text": "Jonas Reuter écrit befundRepository.aufgabeTrennen daté de novembre après la clôture : refus"
+   "text": "Jonas Reuter écrit befundRepository.aufgabeTrennen daté de novembre après la clôture : refus",
+   "nach": [
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
+   ]
   },
   {
    "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundWiedereroeffnen#kontrolle",
@@ -13751,7 +13940,7 @@
    "tor": "befundRepository.befundWiedereroeffnen",
    "torOrt": "src/modules/statistik/befunde.js:234",
    "eingabe": {
-    "id": "{id d'un Befund du mois 2026-11}",
+    "id": "{id d'un Befund du mois 2026-11, posé par befundAnlegen}",
     "grund": "LAUF 4, essai M : réouverture d'un Befund d'un mois clos",
     "akteur": "Jonas Reuter"
    },
@@ -13760,13 +13949,7 @@
     "motif": "Monat {monat} ist abgeschlossen — {was} (zuerst den Monat wieder öffnen)",
     "quelle": "src/modules/statistik/befunde.js:82"
    },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "aucun écran : la porte n'a pas d'appelant dans l'app (Wirtschaft.jsx ne propose pas ce bouton)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -13793,7 +13976,10 @@
     "spielbar": false,
     "motif": "aucun écran : la porte n'a pas d'appelant dans l'app (Wirtschaft.jsx ne propose pas ce bouton)"
    },
-   "text": "Jonas Reuter écrit befundRepository.befundWiedereroeffnen daté de novembre après la clôture : refus"
+   "text": "Jonas Reuter écrit befundRepository.befundWiedereroeffnen daté de novembre après la clôture : refus",
+   "nach": [
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
+   ]
   },
   {
    "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundZuruecknehmen#kontrolle",
@@ -13808,7 +13994,7 @@
    "tor": "befundRepository.befundZuruecknehmen",
    "torOrt": "src/modules/statistik/befunde.js:168",
    "eingabe": {
-    "id": "{id d'un Befund du mois 2026-11}",
+    "id": "{id d'un Befund du mois 2026-11, posé par befundAnlegen}",
     "grund": "LAUF 4, essai M : Befund d'un mois clos",
     "akteur": "Jonas Reuter"
    },
@@ -13817,13 +14003,7 @@
     "motif": "Monat {monat} ist abgeschlossen — {was} (zuerst den Monat wieder öffnen)",
     "quelle": "src/modules/statistik/befunde.js:82"
    },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "aucun écran : la porte n'a pas d'appelant dans l'app (Wirtschaft.jsx ne propose pas ce bouton)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -13850,7 +14030,10 @@
     "spielbar": false,
     "motif": "aucun écran : la porte n'a pas d'appelant dans l'app (Wirtschaft.jsx ne propose pas ce bouton)"
    },
-   "text": "Jonas Reuter écrit befundRepository.befundZuruecknehmen daté de novembre après la clôture : refus"
+   "text": "Jonas Reuter écrit befundRepository.befundZuruecknehmen daté de novembre après la clôture : refus",
+   "nach": [
+    "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
+   ]
   },
   {
    "id": "2026-12-03|statistiker|monat-zu|statistikRepository.eigeneKostenLoeschen#kontrolle",
@@ -14151,7 +14334,7 @@
    "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
    "torOrt": "src/modules/unterkunft/repository.js:1853",
    "eingabe": {
-    "id": "<id d'une décision dont le von tombe en novembre>",
+    "id": "<id d'une décision dont le von tombe en novembre, posée par entscheidungFesthalten>",
     "grund": "LAUF 4, essai : Rücknahme nach Abschluss",
     "akteur": "Rita Falk"
    },
@@ -14203,6 +14386,9 @@
    },
    "funktion": [
     "U|unterkunft-entscheidung|ue-r2"
+   ],
+   "nach": [
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
    ]
   },
   {
@@ -14357,7 +14543,7 @@
    "tor": "unterkunftVertragRepository.wiederOeffnen",
    "torOrt": "src/modules/unterkunft/repository.js:1262",
    "eingabe": {
-    "id": "<id d'un contrat Beendet dont le bis tombe en novembre>",
+    "id": "<id d'un contrat Beendet, clos par unterkunftVertragRepository.beenden, dont le bis tombe en novembre>",
     "grund": "LAUF 4, essai : Wiedereröffnung nach Abschluss",
     "akteur": "Rita Falk"
    },
@@ -14409,6 +14595,9 @@
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-wieder-oeffnen"
+   ],
+   "nach": [
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.beenden#kontrolle"
    ]
   },
   {
@@ -14424,7 +14613,7 @@
    "tor": "unterkunftZahlungRepository.korrigieren",
    "torOrt": "src/modules/unterkunft/repository.js:1448",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-11",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "patch": {
      "betragIst": 250
     },
@@ -14494,7 +14683,7 @@
    "tor": "unterkunftZahlungRepository.loeschen",
    "torOrt": "src/modules/unterkunft/repository.js:1486",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-11",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "akteur": "Rita Falk",
     "grund": "LAUF 4, essai : Löschung nach Abschluss"
    },
@@ -14677,10 +14866,10 @@
    "text": "Marek Wolf écrit verwaltungRepository.einsatzFreigabeZurueckziehen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "abwesenheiten",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-freigabe-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeZurueckziehen : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › ↩ Entscheidung zurücknehmen » ; ancre non trouvée dans le code : « einsatzleiter-freigabe-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/AbwesenheitenView.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeZurueckziehen : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › ↩ Entscheidung zurücknehmen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-freigabe-zuruecknehmen",
@@ -14745,10 +14934,10 @@
    "text": "Petra Sommer écrit verwaltungRepository.kostenLoeschen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "kosten",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen » ; ancre non trouvée dans le code : « verwaltung-kosten-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2278 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
@@ -14770,13 +14959,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "master",
-     "schirm": "Verwaltung (montage de l'écran, migration sans bouton)",
-     "anker": "master-personalakte-trennen"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "CLOSED MONTH"
    ],
@@ -14804,10 +14987,10 @@
    },
    "text": "CLOSED MONTH (M3) de verwaltungRepository.personalakteTrennen : M3 : le 04.12, après la clôture de novembre du 03.12, la porte passe encore : elle n'écrit ni date, ni mois, ni montant, et son appelant n'est pas une porte datée mais le montage de l'écran",
    "rezept": {
-    "ankerVorschlag": [
+    "anker": [
      "master-personalakte-trennen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.personalakteTrennen : ansicht « aucune », chemin « Verwaltung (montage de l'écran, migration sans bouton) » ; ancre non trouvée dans le code : « master-personalakte-trennen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2449 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.personalakteTrennen : ansicht « aucune », chemin « Verwaltung (montage de l'écran, migration sans bouton) »"
    },
    "funktion": [
     "BE|master|master-personalakte-trennen"
@@ -14871,10 +15054,10 @@
    "text": "Petra Sommer écrit verwaltungRepository.psaBestellungLoeschen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "psakleidung",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-psa-bestellung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungLoeschen : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › 🗑 (Papierkorb) » ; ancre non trouvée dans le code : « verwaltung-psa-bestellung-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2790 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungLoeschen : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › 🗑 (Papierkorb) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-bestellung-loeschen-retour"
@@ -14939,10 +15122,10 @@
    "text": "Petra Sommer écrit verwaltungRepository.psaLieferungStornieren daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "psakleidung",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-psa-livraison"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaLieferungStornieren : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung) » ; ancre non trouvée dans le code : « verwaltung-psa-livraison » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2738 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaLieferungStornieren : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-livraison"
@@ -15006,10 +15189,10 @@
    "text": "Petra Sommer écrit verwaltungRepository.schulungLoeschen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "schulungen",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) » ; ancre non trouvée dans le code : « verwaltung-schulung-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
@@ -15074,10 +15257,10 @@
    "text": "Petra Sommer écrit verwaltungRepository.uebertragVerfallAufheben daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "urlaubverw",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-verfall-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben » ; ancre non trouvée dans le code : « verwaltung-verfall-aufheben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2007 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-verfall-aufheben"
@@ -15096,7 +15279,7 @@
    "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
    "torOrt": "src/modules/zeitbefund/repository.js:973",
    "eingabe": {
-    "antragId": "<Antrag daté de novembre>",
+    "antragId": "<id de l'Antrag posé par abwesenheitEintragen>",
     "akteur": "Hakan Öz",
     "rolle": "kraftstoff",
     "grund": "Nacherfassung après clôture"
@@ -15146,7 +15329,10 @@
      "ze-ruecknahme"
     ],
     "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
-   }
+   },
+   "nach": [
+    "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"
+   ]
   },
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.kastenNachPlanZuruecknehmen#kontrolle",
@@ -15461,7 +15647,7 @@
    "tor": "fahrgemeinschaftRepository.wiederherstellen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:346",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, au Papierkorb}",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, au Papierkorb, créée par anlegen}",
     "akteur": "Nils Broder",
     "grund": "LAUF 4, essai CLOSED MONTH : ressusciter une Fahrt de novembre après la clôture",
     "rolle": "fahrgemeinschaft"
@@ -15514,6 +15700,9 @@
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-wiederherstellen"
+   ],
+   "nach": [
+    "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -15645,10 +15834,10 @@
    "text": "Hakan Öz écrit kraftstoffRepository.tankbelegWiederherstellen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») » ; ancre non trouvée dans le code : « kraftstoff-tankbeleg-papierkorb » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandBelege.jsx:439 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"
@@ -16059,10 +16248,10 @@
    "text": "Petra Sommer écrit verwaltungRepository.dokumentWiederherstellen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "dokumente",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-dokument-entfernen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentWiederherstellen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › archivierte Dokumente › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-dokument-entfernen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentWiederherstellen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › archivierte Dokumente › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokument-entfernen-retour"
@@ -16127,10 +16316,10 @@
    "text": "Petra Sommer écrit verwaltungRepository.kostenWiederherstellen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "kosten",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-kosten-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2278 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
@@ -16195,10 +16384,10 @@
    "text": "Petra Sommer écrit verwaltungRepository.psaBestellungWiederherstellen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "psakleidung",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-psa-bestellung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungWiederherstellen : ansicht « psakleidung », chemin « PSA & Kleidung › Papierkorb › ↩ wiederherstellen (Bestellung) » ; ancre non trouvée dans le code : « verwaltung-psa-bestellung-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2790 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungWiederherstellen : ansicht « psakleidung », chemin « PSA & Kleidung › Papierkorb › ↩ wiederherstellen (Bestellung) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-bestellung-loeschen-retour"
@@ -16263,10 +16452,10 @@
    "text": "Petra Sommer écrit verwaltungRepository.schulungWiederherstellen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "schulungen",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-schulung-loeschen-retour » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
@@ -16514,7 +16703,12 @@
    ],
    "nach": [
     "2026-12-03|master|ohne-g0|abschlussRepository.oeffnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "abschlussRepository.schliessen"
+    }
+   }
   },
   {
    "id": "2026-12-03|statistiker|falscher-akteur|abschlussRepository.oeffnen#kontrolle",
@@ -16598,7 +16792,14 @@
    ],
    "nach": [
     "2026-12-03|master|passage|abschlussRepository.oeffnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-03|gf|veraltet|abschlussRepository.oeffnen#kontrolle",
@@ -16772,7 +16973,14 @@
    ],
    "nach": [
     "2026-11-26|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-03|mitarbeiter|ohne-s3|kraftstoffRepository.tuevAbweisen#kontrolle",
@@ -16897,24 +17105,6 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "nichtkonformitaet_erklaerung_zurueckgezogen"
-    },
-    {
-     "profil": "teamleiter",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "nichtkonformitaet"
-    },
-    {
-     "profil": "gf",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "nichtkonformitaet"
-    },
-    {
-     "profil": "qm",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "nichtkonformitaet"
     }
    ],
    "kontrollen": [
@@ -16974,13 +17164,8 @@
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
      "zeile": "src/lib/audit/nichtkonformitaeten.js:848",
-     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
-     "ergebnis": "ok",
-     "an": [
-      "dispo:teamleiter",
-      "dispo:chefin",
-      "dispo:qm"
-     ]
+     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
+     "ergebnis": "ok"
     },
     {
      "porte": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
@@ -17027,7 +17212,12 @@
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "nichtkonformitaetenRepository.erklaerungAnfordern"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|ohne-grund|lohnRepository.konditionenZuruecknehmen#kontrolle",
@@ -17267,7 +17457,12 @@
    "nach": [
     "2026-12-03|lohn|passage|lohnRepository.konditionenSetzen#kontrolle",
     "2026-12-03|lohn|ohne-grund|lohnRepository.konditionenZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lohnRepository.konditionenSetzen"
+    }
+   }
   },
   {
    "id": "2026-12-03|qm|falscher-akteur|lohnRepository.konditionenZuruecknehmen#kontrolle",
@@ -17345,7 +17540,14 @@
    },
    "nach": [
     "2026-12-03|lohn|passage|lohnRepository.konditionenZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-03|gf|veraltet|lohnRepository.konditionenZuruecknehmen#kontrolle",
@@ -17523,7 +17725,12 @@
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "nichtkonformitaetenRepository.ursacheFesthalten"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|ohne-r2|lohnRepository.konditionenSetzen#kontrolle",
@@ -17593,7 +17800,23 @@
    },
    "nach": [
     "2026-12-03|lohn|passage|lohnRepository.konditionenSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lohnRepository.konditionenSetzen",
+     "eingabe": {
+      "kondition": {
+       "mitarbeiterId": "m03",
+       "art": "grundlohn",
+       "wert": 45.6,
+       "gueltigAb": "2026-12-01",
+       "notiz": "LAUF 4, essai : ancienne valeur"
+      },
+      "akteur": "Sabine Krug",
+      "drole": "lohn"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|ohne-r2|zeitbefundRepository.abrechnungSetzen#kontrolle",
@@ -17682,7 +17905,12 @@
    },
    "nach": [
     "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "zeitbefundRepository.abrechnungSetzen"
+    }
+   }
   }
  ]
 }

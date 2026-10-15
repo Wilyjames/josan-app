@@ -17,11 +17,13 @@ import { describe, it, expect } from "vitest";
 import { mkdtempSync, writeFileSync, readFileSync, rmSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { Spieler, tagSpielen, gestenFilter, gesteBezeugt } from "../../../scripts/v10/lauf4/ecran/spielen.mjs";
+import { Spieler, tagSpielen, gestenFilter, gesteBezeugt, geisterAvis, statutVonUrsache, webcryptoBefund } from "../../../scripts/v10/lauf4/ecran/spielen.mjs";
+import { klasseVon } from "../../../scripts/v10/lauf4/ecran/ursache.mjs";
 import { KontextPool } from "../../../scripts/v10/lauf4/ecran/konten.mjs";
 import { FakeBrowser, neueSzene, fakeState, fakeStateFs } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
 import { beweisZeile, pruefeBeweisZeile } from "../../../scripts/v10/lauf4/ecran/beweis.mjs";
 import { ankommen, voletOeffnen } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
+import { ankerImCode } from "../../../scripts/v10/lauf4/ecran/ankren-im-code.mjs";
 
 const BASIS = "http://lauf4.staging.localhost:4609";
 
@@ -162,8 +164,15 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
       ...GESTE, id: "2026-11-26|statistiker|lohn-schreiben|wrong-actor", akteur: { profil: "statistiker", konto: "p-rolle-statistiker" },
       tor: "lohnRepository.speichern", erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" }, kontrollen: ["WRONG ACTOR"],
       eingabe: { basis: { art: "rest", tabelle: "app_state", methode: "PATCH", filter: { key: "eq.state:lohn" }, body: { value: {} } } },
-      rezept: { schirm: "statistik", schritte: [{ klick: "lohn.speichern" }] }, lesen: [],
+      // 15.10 : cette recette portait « lohn.speichern », une ancre que l'app NE
+      // PORTE PAS. La garde posée ce jour-là l'a attrapée — une absence ne
+      // prouve un refus que si l'ancre existe — et elle a eu raison : ce décor
+      // prouvait la loi du refus sur une ancre inventée. Elle joue maintenant
+      // une ancre réelle du code, et l'épreuve ci-dessous interdit qu'elle
+      // redevienne une fiction.
+      rezept: { schirm: "statistik", schritte: [{ klick: "lohn.buero.pruefen" }] }, lesen: [],
     };
+    expect(ankerImCode("lohn.buero.pruefen"), "le décor doit jouer une ancre que l'app porte vraiment").toBe(true);
     const sz = { "p-rolle-statistiker": neueSzene({ menue: ["statistik"], anker: {} }) };
     let b = buehne({ szenen: sz });
     let r = await b.spieler.geste(VERBOT);
@@ -185,6 +194,181 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
     expect(b.api).toEqual([]);
     expect(r.verbot.basis).toMatchObject({ art: "trocken", anfrage: { methode: "PATCH" } });
     await b.spieler.pool.alleSchliessen();
+  });
+
+  it("⑤ bis le monde qui perd ses avis ne rend pas un contrôle NOTIFICATION vert", () => {
+    // 15.10.2026, sur le relevé de la fenêtre M4 : le journal du module des avis
+    // crie « [notif] ohne Empfänger: » avec un `typ` VIDE — 0 le 26.11, puis
+    // 4 527, 5 037, 5 088, 5 166 et 7 187 selon le jour. Le code dit lui-même
+    // pourquoi c'est le pire cas (notifications/repository.js:1339) : « ne lève
+    // aucune erreur : elle est simplement livrée à personne. […] tout paraît
+    // fonctionner. » Mon bloc des sept jours porte 86 gestes à contrôle
+    // NOTIFICATION, donc 86 verdicts qu'un monde bavard fausserait en silence.
+    const notizen = [{ text: "[notif] ohne Empfänger: " }, { text: "[notif] ohne Empfänger: " }];
+    const avec = geisterAvis({ kontrollen: ["NOTIFICATION"] }, notizen);
+    expect(avec.anzahl).toBe(2);
+    expect(avec.fehler).toMatchObject({ ursache: "welt", klasse: "M" });
+    expect(avec.fehler.grund).toMatch(/livre des avis à personne/);
+    // la cause est BLOQUANTE : un doute sur le monde n'est pas un écart de valeur
+    expect(statutVonUrsache("welt")).toBe("BLOCKED");
+    expect(klasseVon("welt")).toBe("M");
+
+    // LA LOI EST ÉTROITE EXPRÈS : un avis perdu ne fausse pas un geste qui ne
+    // prouve rien sur les avis. Il est COMPTÉ quand même, pour que personne
+    // n'ait à me croire sur parole.
+    const sans = geisterAvis({ kontrollen: ["IDEMPOTENCE"] }, notizen);
+    expect(sans).toMatchObject({ anzahl: 2, fehler: null });
+    // et un monde muet ne reproche rien
+    expect(geisterAvis({ kontrollen: ["NOTIFICATION"] }, [])).toMatchObject({ anzahl: 0, fehler: null });
+    // une autre ligne du même journal n'est pas celle-là : « unbekannter
+    // Empfänger » nomme SON adresse, et ce n'est pas le même défaut
+    expect(geisterAvis({ kontrollen: ["NOTIFICATION"] }, [{ text: "[notif] unbekannter Empfänger „dispo:Teamleiter\"" }]))
+      .toMatchObject({ anzahl: 0, fehler: null });
+  });
+
+  it("⑤ ter le témoin WebCrypto : un `null` ne reproche rien, un `false` arrête le geste", async () => {
+    // La méthode de D1, et sa phrase est la règle : « une garde désarmée passe
+    // aussi bien qu'une garde qui tient ». Sans `crypto.subtle`, l'empreinte de
+    // l'app vaut `null`, `null` ne se compare à rien, et la porte dépose comme
+    // avant : le danger n'est pas un faux vert sur un refus, c'est un FAUX
+    // ACQUIS — un « ok » obtenu parce que la garde dormait. Et le piège est
+    // chez moi : `crypto.subtle` n'existe que dans un contexte sûr, et je joue
+    // sur `http://lauf4.staging.localhost:4609`.
+    expect(await webcryptoBefund({ evaluate: async () => true })).toBe(true);
+    expect(await webcryptoBefund({ evaluate: async () => false })).toBe(false);
+    // une page qui ne sait pas répondre ne dit NI oui NI non : null, et le
+    // joueur ne lui reproche rien
+    expect(await webcryptoBefund({ evaluate: async () => undefined })).toBe(null);
+    expect(await webcryptoBefund({ evaluate: async () => { throw new Error("page morte"); } })).toBe(null);
+
+    // ET LA DOUBLURE PORTE LE MÊME OBJET QUE CHROME : elle répondait non, donc
+    // elle prétendait être un navigateur sans WebCrypto — ce qu'aucun
+    // navigateur du jeu n'est. Un bac à sable qui mentirait ainsi apprendrait
+    // au joueur à se méfier d'un monde sain.
+    const b = buehne({ szenen: szenen() });
+    const e = await b.spieler.eintrag("p-rolle-einsatzleiter");
+    expect(await webcryptoBefund(e.page)).toBe(true);
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("⑤ quater le refus ne passe plus parce qu'une BOÎTE est fermée : la question se répond avant de juger", async () => {
+    // RELEVÉ DE CET, 15.10.2026, remesuré ici : l'ancre d'ACTION d'un gabarit
+    // est celle du dernier pas qui ÉCRIT. Avec l'idiome « clic puis
+    // { fuelle: ".frage-box .frage-voll" } » — 14 portes et 44 essais interdits
+    // du socle — cette ancre est le CHAMP D'UNE BOÎTE DE QUESTION. L'essai
+    // interdit la cherchait sur l'écran SANS ouvrir la boîte, ne la trouvait
+    // pas, et « l'action est absente pour ce profil » devenait un refus
+    // PROUVÉ : le refus passait parce qu'une boîte était fermée, pas parce que
+    // la porte refusait. Seize de ces 44 n'ont que la moitié interface : ils
+    // étaient entièrement verts pour rien.
+    //
+    // LA RÉPARATION EST EN DEUX TEMPS, et ce banc tient les deux :
+    //   · ce qui OFFRE l'action (le premier clic) décide de « absent » ;
+    //   · la recette entière se joue, et UNE QUESTION OUVERTE SE RÉPOND
+    //     (seite.mjs:842 : son « × » annulerait la demande).
+    const VERBOT = {
+      ...GESTE, id: "2026-11-26|statistiker|loeschen|boite", akteur: { profil: "statistiker", konto: "p-rolle-statistiker" },
+      tor: "bueroRepository.konditionEntfernen", erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
+      rezept: { schirm: "statistik", schritte: [{ klick: "kondition.aktionen" }, { fuelle: ".frage-box .frage-voll", wert: "LÖSCHEN" }] },
+      lesen: [],
+    };
+    const scene = () => neueSzene({
+      menue: ["statistik"],
+      anker: {
+        "kondition.aktionen": [{
+          text: "Entfernen",
+          onClick: (sz) => {
+            sz.modal = {
+              titel: "Kondition entfernen?", frage: true, wort: "LÖSCHEN",
+              // la porte refuse À LA RÉPONSE, et c'est tout l'objet du geste
+              antwort: (s2) => { s2.modal = null; s2.toastsJetzt = [{ typ: "err", text: "Keine Berechtigung: Rolle „statistiker“" }]; },
+            };
+          },
+        }],
+      },
+    });
+    const b = buehne({ szenen: { "p-rolle-statistiker": scene() } });
+    const r = await b.spieler.geste(VERBOT);
+    // le refus est PROUVÉ par ce que la page a dit APRÈS la réponse, et non par
+    // l'absence d'un champ que personne n'avait ouvert
+    expect(r.statut).toBe("PASS");
+    expect(r.verbot.ui.art).toBe("meldung");
+    expect(r.verbot.ui.motif).toMatch(/Keine Berechtigung/);
+    expect(r.verbot.frage).toMatchObject({ geantwortet: true });
+    // et l'ancre jugée est celle qui OFFRE, pas celle qui écrit
+    expect(r.angebot).toBe("kondition.aktionen");
+    expect(r.anker).toBe(".frage-box .frage-voll");
+    await b.spieler.pool.alleSchliessen();
+
+    // ET LE BOUTON VRAIMENT ABSENT RESTE UN REFUS PROUVÉ : la réparation ne
+    // rend pas l'instrument aveugle à ce qu'il savait déjà voir. (Le décor joue
+    // `kondition.aktionen`, une ancre que l'app porte vraiment — KonditionenGueltigAb.jsx:270 —
+    // parce que ma propre garde du matin refuse de prouver un refus sur une
+    // ancre inventée, et elle a de nouveau attrapé mon premier jet.)
+    const vide = buehne({ szenen: { "p-rolle-statistiker": neueSzene({ menue: ["statistik"], anker: {} }) } });
+    const r2 = await vide.spieler.geste(VERBOT);
+    expect(r2.verbot.ui.art).toBe("aktion-fehlt");
+    expect(r2.verbot.frage).toBe(null);
+    await vide.spieler.pool.alleSchliessen();
+  });
+
+  it("⑤ quinquies LE TÉMOIN DE PORTÉE : trois scènes, et une seule prouve le refus", async () => {
+    // 15.10, seconde passe. Seize essais interdits visent une ancre RÉELLE sous
+    // un filtre de ligne — `[data-fuhrpark-key="${eingabe.id}"]
+    // [data-anker="fuhrpark.fuhrpark.ereignis-loeschen"]` — et « rien trouvé »
+    // ne distinguait pas le bouton RETIRÉ de la ligne ABSENTE. Je les tenais en
+    // BLOCKED pour cette raison. Ce banc prouve que la PAGE sait répondre, et
+    // surtout qu'une seule des trois scènes a le droit de conclure au refus.
+    // (Les deux ancres du décor sont celles de l'app : `fp.fahrzeug` est la
+    // ligne de `FuhrparkBereich.jsx:186`, qui porte aussi `data-fuhrpark-key`
+    // à la ligne 1691 — ma garde du matin refuse de juger sur une ancre
+    // inventée, et elle a déjà attrapé deux de mes décors.)
+    const SEL = '[data-fuhrpark-key="x7"] [data-anker="fuhrpark.fuhrpark.ereignis-loeschen"]';
+    const VERBOT = {
+      ...GESTE, id: "2026-11-26|statistiker|ereignis-loeschen|portee",
+      akteur: { profil: "statistiker", konto: "p-rolle-statistiker" },
+      tor: "fuhrparkRepository.ereignisLoeschen", eingabe: { id: "x7" },
+      erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
+      rezept: { schirm: "fuhrpark", schritte: [{ klick: SEL }, { fuelle: ".frage-box .frage-voll", wert: "LÖSCHEN" }] },
+      lesen: [], kontrollen: [],
+    };
+    const zeile = (key, mitKnopf) => ({
+      tag: "div", klassen: ["kf-item"], attrs: { "data-fuhrpark-key": key }, text: `Fahrzeug ${key}`,
+      kinder: mitKnopf ? [{ anker: "fuhrpark.fuhrpark.ereignis-loeschen", text: "🗑" }] : [],
+    });
+    const scene = (zeilen) => neueSzene({ menue: ["fuhrpark"], anker: zeilen.length ? { "fp.fahrzeug": zeilen } : {} });
+
+    // ① L'ANCRE EST RENDUE AILLEURS : la ligne visée n'est pas là, le bouton si.
+    // Ce n'est pas un refus de droit, c'est une scène qui n'est pas celle du geste.
+    const a = buehne({ szenen: { "p-rolle-statistiker": scene([zeile("autre", true)]) } });
+    const r1 = await a.spieler.geste(VERBOT);
+    expect(r1.verbot.ui.art).toBe("aktion-fehlt-zeile-fehlt");
+    expect(r1.verbot.ui.verweigert).toBe(null);
+    expect(r1.statut).toBe("BLOCKED");
+    expect(r1.verbot.portae).toMatchObject({ familie: "[data-fuhrpark-key]", zahlFamilie: 1 });
+    expect(r1.verbot.portae.zahlAnker).toBeGreaterThan(0);
+    await a.spieler.pool.alleSchliessen();
+
+    // ② DES LIGNES, ET AUCUNE NE PORTE L'ANCRE : la garde retire le bouton, et
+    // c'est le SEUL cas des trois où le refus est prouvé par l'écran.
+    const b = buehne({ szenen: { "p-rolle-statistiker": scene([zeile("x7", false), zeile("x8", false)]) } });
+    const r2 = await b.spieler.geste(VERBOT);
+    expect(r2.verbot.ui.art).toBe("aktion-fehlt");
+    expect(r2.verbot.ui.verweigert).toBe(true);
+    expect(r2.verbot.ui.motif).toMatch(/la garde retire le bouton/);
+    expect(r2.verbot.portae).toMatchObject({ zahlAnker: 0 });
+    expect(r2.verbot.portae.zahlFamilie).toBeGreaterThan(0);
+    await b.spieler.pool.alleSchliessen();
+
+    // ③ AUCUNE LIGNE : la scène est vide, et une absence sans ligne ne prouve
+    // aucun droit. C'est le faux vert que je refusais, et il reste refusé.
+    const c = buehne({ szenen: { "p-rolle-statistiker": scene([]) } });
+    const r3 = await c.spieler.geste(VERBOT);
+    expect(r3.verbot.ui.art).toBe("aktion-fehlt-szene-leer");
+    expect(r3.verbot.ui.verweigert).toBe(null);
+    expect(r3.statut).toBe("BLOCKED");
+    expect(r3.verbot.portae).toMatchObject({ zahlAnker: 0, zahlFamilie: 0 });
+    await c.spieler.pool.alleSchliessen();
   });
 
   it("⑥ un compte de l'autre machine n'est jamais ouvert ici ; un geste non jouable est SKIP avec son motif", async () => {

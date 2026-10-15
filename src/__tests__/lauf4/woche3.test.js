@@ -388,15 +388,16 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
     // et non le DOM, n'est lue que par `refTabelleInfo` — aucune balise ne la
     // consomme, et ses deux ancres que personne ne pose ailleurs restent
     // dehors. Ce n'est plus l'ignorance que le banc exige, c'est la preuve.
-    for (const hors of ["teamleiter-ln-anfordern", "verwaltung-kosten-erfassen"]) {
-      const r = ankerPruefen(hors);
-      expect(r.anker, hors).toBeUndefined();
-      expect(r.grund).toMatch(/soit c'est le vocabulaire des fiches, soit/);
-      // le motif OFFRE les deux possibilités au lieu d'en CONCLURE une, et il
-      // dit l'ignorance QUI RESTE : la chaîne qui traverse une fonction.
-      expect(r.grund).toContain("traverse une FONCTION avant d'atteindre la balise");
-      expect(r.grund).toContain("ce que ce relevé ne suit pas");
-    }
+    // Sur les 9 ancres de REF_TABELLEN, 8 sont désormais rendues ailleurs
+    // (ANC, 15.10 — `verwaltung-kosten-erfassen` compte, posé par ANC3) ; seul
+    // `teamleiter-ln-anfordern` reste un témoin valide de « personne ne la pose ».
+    const r = ankerPruefen("teamleiter-ln-anfordern");
+    expect(r.anker, "teamleiter-ln-anfordern").toBeUndefined();
+    expect(r.grund).toMatch(/soit c'est le vocabulaire des fiches, soit/);
+    // le motif OFFRE les deux possibilités au lieu d'en CONCLURE une, et il
+    // dit l'ignorance QUI RESTE : la chaîne qui traverse une fonction.
+    expect(r.grund).toContain("traverse une FONCTION avant d'atteindre la balise");
+    expect(r.grund).toContain("ce que ce relevé ne suit pas");
     // et une ancre franchement inventée reste refusée
     expect(ankerPruefen("ancre-qui-n-existe-nulle-part").anker).toBeUndefined();
   });

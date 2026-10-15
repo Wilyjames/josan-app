@@ -65,11 +65,11 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
         {offen.map((p) => {
           const fg = fgVon(p.fgId);
           return (
-            <div key={p.id} className="drow">
+            <div key={p.id} className="drow" data-anker="einsatzleiter-fg-fahrer-fehlt" data-id={p.id}>
               <span className="w150 dchip"><span className="wchip red">{tt(TYP_WORT[p.typ] || p.typ)}</span></span>
               <span className="grow">{p.text}
                 {fg ? <span className="fns drow-sub">🚗 {fg.baustelle} {tt("am")} {fg.datum}</span> : null}</span>
-              <button className="linkbtn no-print" onClick={() => klaeren(p)}>✓ {tt("klären")}</button>
+              <button className="linkbtn no-print" data-anker="fg-problem-klaeren" data-id={p.id} onClick={() => klaeren(p)}>✓ {tt("klären")}</button>
             </div>);
         })}
         {/* 05.09.2026, langue de design §7 : l'etat vide a une forme. */}
@@ -94,7 +94,7 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
               <span className="w150 dchip"><span className="wchip green">✓ {tt("Geklärt")}</span></span>
               <span className="grow">{p.text}</span>
               {darfIchSchreiben &&
-                <button className="linkbtn no-print"
+                <button className="linkbtn no-print" data-anker="fg-problem-wieder-oeffnen" data-id={p.id}
                   title={tt("Der Fall ist doch nicht erledigt — er kommt zurück in die Liste")}
                   onClick={() => wiederOeffnen(p)}>↺ {tt("wieder öffnen")}</button>}
             </div>))}
