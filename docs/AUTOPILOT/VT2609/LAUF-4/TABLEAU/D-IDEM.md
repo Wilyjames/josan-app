@@ -277,6 +277,104 @@ c'est la campagne que la fenêtre neuve ouvre).
 
 ---
 
+## LA PART D APP · LES 36 ENTRÉES, UN VERDICT CHACUNE
+
+Socle **`2e0f72388`** (train 90, fusionné dans `l4c-didem` sans conflit).
+Source lue : **`BEFUNDE-M4-PART-D-APP.jsonl`** seule — **36 entrées, 87
+gestes**, recomptées par la commande, jamais à la main :
+
+```
+grep '"chez":"D-IDEM"' docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M4-PART-D-APP.jsonl
+→ 36 entrées, 87 gestes
+```
+
+**AVANT TOUT CORRECTIF, L'ACCUSATION EST VÉRIFIÉE.** Les deux questions, à
+chaque entrée : *qui, dans l'app RÉELLE, appelle la porte de cette façon ?* et
+*ce qui passe, est-il AUTORISÉ à passer ?* « Ça passe » n'est pas « il manque
+une garde ».
+
+### CE QUE LES DEUX CONTRÔLES MESURENT — ET POURQUOI L'ÉCART ENTRE EUX SE LIT
+
+Mesuré sur `scripts/v10/lauf4/banc/pruefer.mjs:527` et `:549`, pas de mémoire :
+
+| contrôle | monde de départ | ce qu'il joue | comparé à |
+|---|---|---|---|
+| DOUBLE CLICK | `k.vor` | **deux appels EN VOL** (`Promise.all`) | `k.nach` |
+| IDEMPOTENCE | `k.nach` | **un appel rejoué** | `k.nach` |
+
+Trois conséquences, et elles tranchent plusieurs entrées :
+
+1. **Une porte qui tombe sur DOUBLE CLICK et PASSE sur IDEMPOTENCE a une garde
+   séquentielle VIVANTE.** Son seul reste est la paire en vol — et
+   `seriellesRepository` (`src/lib/storage.js:1567`) met déjà chaque méthode
+   dans `sSeriell(key, …)`, une file par clé : deux appels en vol s'y
+   **sérialisent**. Le second voit donc l'écriture du premier.
+2. **`zustandSetzen` (`banc/sandkasten.mjs:70`) baisse `setGlobalDemo(false)`**
+   à chaque remise du monde. Une garde armée par un drapeau hors instantané
+   n'est pas armée au banc.
+3. **L'écart se mesure en NOMS DE CLEFS.** Une porte qui dépose un fichier
+   frappe `file:<id>` à l'exécution : les noms du monde enregistré et ceux du
+   rejeu ne coïncident jamais, et le diff les compte comme un doublement. Le
+   fichier du rejeu le concède lui-même (`ecartStable:false`, 7 cas).
+
+### LES VERDICTS
+
+**A · CORRIGÉ, déjà, avec son banc — 13 entrées, 56 gestes.** Ce sont les
+13 portes de la décision de Wilfrid, fermées dans cette branche avant la
+remesure du train 89 ; le registre les a mesurées sur `v2-socle`, où mon
+travail n'est pas encore. Rien à rouvrir : voir la table des 13 portes
+plus bas, chacune avec son `fichier:ligne` et son banc.
+
+| porte | gestes |
+|---|---|
+| `fuhrparkRepository.kfzKostenSpeichern` | 24 |
+| `bueroRepository.eintragen` | 15 |
+| `koordinationRepository.berichtSpeichern` | 5 |
+| `koordinationRepository.zielSpeichern` | 2 |
+| `rueckRepository.erfassen` | 2 |
+| `statistikRepository.eigeneKostenSpeichern` · `verwaltungRepository.dokumentSpeichern` · `verwaltungRepository.kostenSpeichern` · `materialRepository.inventarSpeichern` · `lnManagementRepository.lnHochladen` · `notationRepository.bewertungHinzufuegen` · `anschlaegeRepository.loeschen` · `fuhrparkRepository.ereignisSpeichern` | 1 chacune |
+
+**B · FAUSSE ACCUSATION — 3 entrées, 5 gestes, chacune avec sa preuve.**
+
+| porte | forme | la preuve |
+|---|---|---|
+| `abschlussRepository.schliessen` (3 g) | **② garde désarmée par l'instrument** | La porte **REFUSE** le second appel : `src/modules/abschluss/repository.js:204`, `if (alt && alt.status === "geschlossen") throw new Error("Monat ist bereits geschlossen")`. **MESURÉ** : premier appel `ok` → 15 clefs `file:`, 1 `state:dokumentationen` ; second appel `REFUS: Monat ist bereits geschlossen` → **15 et 1, inchangés**, l'enregistrement du mois inchangé. L'écart publié (`file:doku-* ×30`) est la différence entre DEUX JEUX DE NOMS frappés à l'exécution pour les MÊMES 15 pièces, pas un doublement. |
+| `materialRepository.qrEinzelKategorieSetzen` (1 g) | **⑤ accusation expirée par une décision datée** | **17.09.2026, Gate Sweep ⑦**, écrite dans la porte (`src/modules/material/repository.js:1441-1447`) : « j'ai voulu le refuser ici ; le banc A13 tient la règle en clair : *on n'invente pas un changement qui n'a pas eu lieu, et on ne cache pas l'écriture non plus — elle est nommée `unveraendert`* » (doctrine K1690). Et un banc VERT l'AFFIRME : `src/modules/material/__tests__/agenten-material-stille-entscheidungen.test.js:119` exige `details.unveraendert === true` sur le second clic. Poser la forme (a) ici **ferait rougir ce banc**. Second fait : ce n'est pas une porte de CRÉATION — elle POSE une valeur (`[kategorie]: !!aktiv`), elle n'empile rien ; le nom de la classe décrit mal la porte. |
+| `global.globalDemoAktivieren` (1 g) | **⑤ accusation expirée par une décision datée** | **03.09.2026, Wilfrid tranche (Q2)**, `src/modules/demo/global.js:91-96` : « Le second clic NE REFAIT RIEN tant que le drapeau DURABLE dit déjà *aktiv* … Le geste devient idempotent. » Le drapeau vit hors préfixe (`app:demoglobal`, `global.js:51`) et `inDemoWelt` (`storage.js:245`) ne le redirige pas : la garde est vivante. **Le rejeu le prouve lui-même** — cette porte n'a AUCUNE ligne IDEMPOTENCE au rejeu, seulement DOUBLE CLICK. Reste la paire en vol : elle n'a pas d'émetteur. Un seul bouton l'appelle (`DiagnoseView.jsx:1013`), il porte `disabled={busy6}`, et `setBusy6(true)` est posé AVANT la boîte de confirmation (`:925`). |
+
+**C · HORS DE MON PÉRIMÈTRE — 1 entrée, 1 geste.**
+
+| porte | à qui | pourquoi |
+|---|---|---|
+| `lnAnfrageRepository.anfordern` (1 g) · `src/modules/ln/anfrageRepository.js:57` | **D2** | La propriété se lit par FONCTION, pas par fichier (arbitrage COORD) : `anfordern` est à D2. Aucun fichier `anfrage` n'est dans mon diff, et je n'y touche pas. |
+
+**D · CORRIGÉ dans cette campagne — 9 entrées, 15 gestes.** Chacune est un
+EMPILEMENT nu : `id: uid()`/`rid()` à chaque appel, aucune clef, aucune garde.
+
+| porte | gestes | ce que le second geste double |
+|---|---|---|
+| `anschlaegeRepository.erstellen` · `anschlaege/repository.js:72` | 5 | **MESURÉ : 2 annonces** pour un clic. Chacune réclame sa Lesebestätigung à toute la maison, et chacune pousse la rétention `slice(-MAX)` qui évince une annonce ancienne AVEC ses quittances. |
+| `fuhrparkRepository.fahrzeugAnfrageStellen` · `fuhrpark/repository.js:1065` | 3 | **MESURÉ : 2 demandes** pour un clic, et deux cloches au `dispo:fuhrpark`. |
+| `zeitbefundRepository.abrechnungNachtragen` · `zeitbefund/repository.js:787` | 1 | **DE L'ARGENT** : `minuten` × `satzCentProStunde`, payés deux fois. |
+| `zeitbefundRepository.abwesenheitEintragen` · `zeitbefund/repository.js:420` | 1 | Deux absences `status: "genehmigt"` sur la même période. |
+| `zeitbefundRepository.korrigieren` · `zeitbefund/repository.js:522` | 1 | Deux corrections identiques sur le même Zeitbefund. |
+| `fuhrparkRepository.panneMelden` · `fuhrpark/repository.js:1294` | 1 | Deux pannes, deux cycles qui finissent par une facture. |
+| `fuhrparkRepository.fahrzeugDokumentAnlegen` · `fuhrpark/repository.js:1010` | 1 | Deux pièces au dossier du véhicule pour un seul fichier. |
+| `nichtkonformitaetenRepository.erklaerungAnfordern` · `audit/nichtkonformitaeten.js:716` | 1 | Deux demandes d'explication (`-E01`, `-E02`) pour une question. |
+| `nichtkonformitaetenRepository.massnahmeHinzufuegen` · `audit/nichtkonformitaeten.js:548` | 1 | Deux mesures (`-M01`, `-M02`) pour une décision. |
+
+**E · EN COURS DE MESURE — 10 entrées, 10 gestes.** Ces portes portent DÉJÀ
+une garde : le verdict dépend de ce que la garde couvre, et il se mesure, il ne
+se devine pas. Nommées pour qu'aucune ne se relise comme un défaut sans
+verdict : `fgProblemRepository.melden`, `dossierRepository.ketteVermerken`,
+`dokumentationRepository.archivieren` / `.erstellen` / `.senden`,
+`dokumentAblage.papierLnAnlegen` / `.nachfuehren`,
+`kraftstoffRepository.tankbelegDirektAnlegen`,
+`backup.adminProtokolleLoeschen`, `backup.dashboardsZuruecksetzen`.
+
+**L'ADDITION FERME** : 56 + 5 + 1 + 15 + 10 = **87 gestes**, et
+13 + 3 + 1 + 9 + 10 = **36 entrées**. Même fichier, même commande.
+
 ## LA LIGNE D'ÉTAT
 
 **13/13 VERTES 4ee8c6b68** — les treize portes sont corrigées, chacune avec son
