@@ -1,0 +1,34 @@
+{
+  "familie": "tor-lnManagementRepository-boxZuordnungAufheben",
+  "schirm": "ln",
+  "braucht": [
+    "tag",
+    "bi",
+    "grund"
+  ],
+  "toren": [
+    "lnManagementRepository.boxZuordnungAufheben"
+  ],
+  "schritte": [
+    {
+      "klick": "button:has-text(\"Ohne LN (Zeitraum)\")",
+      "nav": true
+    },
+    {
+      "klick": "details.ln-done summary",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"lnb-box-zuordnung-aufheben\"][data-id=\"${eingabe.tag}|${eingabe.bi}\"]",
+      "nav": true
+    },
+    {
+      "fuelle": ".ln-panel:has(.ln-panel-t:has-text(\"Zeitraum-Zuordnung aufheben\")) input.inp",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "klick": ".ln-panel:has(.ln-panel-t:has-text(\"Zeitraum-Zuordnung aufheben\")) button.btn-mini"
+    }
+  ],
+  "anmerkung": "src/modules/ln/components/LnManagementView.jsx. L'ANCRE ET LA CLEF SUR LE MÊME ÉLÉMENT : <button className=\"linkbtn\" data-anker=\"lnb-box-zuordnung-aufheben\" data-id={box.key}> (:1017). **ET LA CLEF SE RECONSTRUIT, elle ne s'interpole pas telle quelle** : les gestes de cette porte ne portent PAS de `key`, ils portent `tag` (« 23.11-29.11.26 ») et `bi` (un entier), or box.key vaut `${week.tag}|${bi}` — lu à la source, src/modules/ln/management.js:708 (et confirmé par rechnung.js:90 et postfachAdapter.js:114, trois constructions identiques). D'où le data-id interpolé en deux morceaux. LE SEGMENT : ces boîtes vivent sous seg === \"zeitraum\" (:1163), dont l'onglet est « Ohne LN (Zeitraum) » (:1116, un simple setSeg, sans ancre — dette de langue assumée). LE PAS QUI SURPRENDRA, ET POURQUOI IL EST NÉCESSAIRE : `details.ln-done summary`. La section ne rend d'emblée que boxArbeit, les boîtes qui ATTENDENT un LN (:1166) ; celles qui en ont déjà un sont pliées dans <details className=\"ln-done\"> (:1169-1172). Or une boîte dont on RETIRE la Zuordnung en a forcément une : elle est donc dans le pli, et Playwright ne clique pas ce qui est caché. Le bloc <details> existe dès qu'une boîte assignée existe (sa garde, :1169, est exactement celle-là), donc le pas ne vise jamais un élément absent pour les gestes de cette porte. LE PANNEAU : .ln-panel titré « ↩ Zeitraum-Zuordnung aufheben » (:1021-1022), un seul input.inp « Grund (Pflicht) » (:1024), bouton button.btn-mini « Zurücknehmen » désactivé tant que le motif est vide (:1027), .linkbtn « Abbrechen » à côté (:1035) ; l'envoi appelle mgmt.boxZuordnungAufheben(box, zrZurueckGrund, drole, schreibRechte) (:1030-1031), et son rejet part en toast « err ». Le titre distingue ce panneau du voisin « An welche Baustelle gehört dieser LN? » (:1044), rendu sur la même carte. CITATIONS LUES SUR LA BRANCHE FUSIONNÉE AU TRAIN 90 (`1b24d1fc7`, socle `2e0f72388`) — et c'est ce train qui a POSÉ l'ancre dont ce gabarit vit : elle était absente de ma base, la porte était en cause (iv) « ni ancre ni id à l'écran ». Mesure avant la pose (essai-pose.mjs, les deux gabarits ln ensemble) : jouables 4 288 -> 4 296, **8 devenus jouables, 0 DEVENU FAUTIF, et les 8 attendent « ok »** — aucun essai interdit gagné, donc aucun risque de refus accepté au banc."
+}

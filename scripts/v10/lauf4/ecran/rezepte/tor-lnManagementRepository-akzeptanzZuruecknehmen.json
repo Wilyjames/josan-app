@@ -1,0 +1,29 @@
+{
+  "familie": "tor-lnManagementRepository-akzeptanzZuruecknehmen",
+  "schirm": "ln",
+  "braucht": [
+    "key",
+    "grund"
+  ],
+  "toren": [
+    "lnManagementRepository.akzeptanzZuruecknehmen"
+  ],
+  "schritte": [
+    {
+      "klick": "button:has-text(\"Nach Tag\")",
+      "nav": true
+    },
+    {
+      "klick": "[data-anker=\"lnb-akzeptanz-zurueck\"][data-id=\"${eingabe.key}\"]",
+      "nav": true
+    },
+    {
+      "fuelle": ".ln-panel:has(.ln-panel-t:has-text(\"Entscheidung zurücknehmen\")) input.inp",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "klick": ".ln-panel:has(.ln-panel-t:has-text(\"Entscheidung zurücknehmen\")) button.btn-mini"
+    }
+  ],
+  "anmerkung": "src/modules/ln/components/LnManagementView.jsx. L'IDIOME EST COMPLET SUR UN SEUL ÉLÉMENT : <button className=\"linkbtn\" data-anker=\"lnb-akzeptanz-zurueck\" data-id={e.key}> (:600), et eingabe.key porte exactement ce e.key (« 23.11-29.11.26|4|4 », soit tag|bi|jour, lnKey, src/modules/ln/logic.js:29) — aucune portée de ligne à construire. Le bouton n'est rendu que si e.lnStatus === \"akzeptiert\" ET darfEntscheidungZurueck ET le panneau n'est pas déjà ouvert sur cette carte (:599) : il est là ou il n'est pas là, jamais désactivé. Son clic n'appelle que setZurueckZiel/setZurueckGrund — de l'état d'écran, aucune écriture et aucune frage() : d'où nav:true, et le pas suivant peut remplir. LE PANNEAU : <div className=\"ln-panel\"> titré « ↩ Entscheidung zurücknehmen » (:622-623), un seul <input className=\"inp\"> « Grund (Pflicht) » (:624-625), puis deux boutons dans .rowbtns — button.btn-mini « Zurücknehmen », DÉSACTIVÉ tant que le motif est vide (:627), et un .linkbtn « Abbrechen » (:634). Je vise donc `button.btn-mini` dans le panneau : le second bouton est un .linkbtn, il n'y a pas d'ambiguïté. Le titre du panneau est le discriminant qui le distingue de ses deux voisins du même fichier (« Baustelle entfallen — entkoppeln », :640 ; « Ablehnungsgrund wählen », :659) — trois panneaux .ln-panel, trois titres. L'envoi appelle mgmt.akzeptanzZurueck(e, zurueckGrund, drole, schreibRechte) (:630-631) et, en cas de rejet, toast(err.message, \"err\") : le refus affiché EST le message de la porte. Les neuf gestes de cette porte portent tous key ET grund (dont la variante ohne-grund, grund: \"\" — une chaîne vide n'est pas une absence, rezepte.mjs:102-105, et c'est exprès : elle prouve que l'app refuse sans motif, ce que le bouton désactivé fait d'ailleurs sans aller jusqu'à la porte). L'onglet « Nach Tag » n'a toujours pas d'ancre (:1118, un simple setSeg) : je le vise par son libellé, la dette de langue que 77 des 158 gabarits de ce catalogue portent déjà. CITATIONS LUES SUR LA BRANCHE FUSIONNÉE AU TRAIN 90 (`1b24d1fc7`, socle `2e0f72388`) — et c'est ce train qui a POSÉ l'ancre dont ce gabarit vit : elle était absente de ma base, la porte était en cause (iv) « ni ancre ni id à l'écran ». Mesure avant la pose (essai-pose.mjs, les deux gabarits ln ensemble) : jouables 4 288 -> 4 296, **8 devenus jouables, 0 DEVENU FAUTIF, et les 8 attendent « ok »** — aucun essai interdit gagné, donc aucun risque de refus accepté au banc."
+}
