@@ -1450,3 +1450,44 @@ vérifie en une commande. **Il n'a pas besoin d'une fenêtre sans intervalle.**
 **Garde que j'ajoute** : avant d'accepter qu'une valeur « a vieilli », lire la fonction qui la
 produit et nommer ses entrées. **Une explication élégante n'est pas une mesure**, et un « et c'est
 bien ainsi » est le signe qu'on a cessé de chercher.
+
+---
+
+## R36 — `liens.test.js:606`, la clause ⑫ de K1, à la limite de son délai
+
+`Error: Test timed out in 20000ms.` Mesuré sur l'arbre `39970d797` (socle `5f7a959bc` + `l4c-k1
+f5c4f4f23`), **sous trois bancs complets en parallèle**. Même famille que R31.
+
+**Ce n'est pas un rouge de contenu et je ne le compte contre personne.** Mais c'est la clause qui
+éprouve la réparation de mon ⑨ — « le compteur des présomptions se lit après le calcul » — et sa
+fixture refait `liensBerechnen(RACINE)` en entier sous une échéance de 20 s. **Au train, sur Windows,
+elle cédera.**
+
+**Remède, et il appartient à K1** : une échéance propre à cette clause (`it(…, …, 60000)`), comme
+pour R31. **Propriétaire : K1** — et c'est un service qu'on lui rend, pas un reproche.
+
+---
+
+## FAUTE DE MÉTHODE À MOI, LA DEUXIÈME FOIS — L'ÉTAPE 3 IMPRIMÉE ET NON LANCÉE
+
+Mon script de verdict imprimait :
+
+```
+=== ETAPE 3 : fichiers src/ NON-TEST deplaces, et leurs citations ===
+  9 citations  src/modules/chat/repository.js
+```
+
+**…et ne lançait pas `recale-un-passage.mjs`.** Résultat : un rouge de `kontrollen.test.js:61` qui
+n'est pas celui du lot —
+
+```diff
+- (src/modules/chat/repository.js:923)
++ (src/modules/chat/repository.js:884)
+```
+
+**Un diagnostic qui s'affiche sans se traiter est pire que pas de diagnostic : il donne l'impression
+d'avoir regardé.** Et c'est la deuxième fois — ma première course sur K1 seul l'omettait déjà et je
+l'avais tuée pour cela ; **je l'ai réintroduite en généralisant mon script.**
+
+**Garde** : tout script de verdict qui IMPRIME une liste de fichiers déplacés doit la TRAITER dans la
+même course, ou refuser de rendre un chiffre de banc.
