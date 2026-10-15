@@ -454,7 +454,13 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
           onClick: (sz) => {
             // la boîte de l'app : un champ OBLIGATOIRE vide, donc l'OK est
             // éteint et porte son motif. Aucun toast : la porte n'est pas appelée.
-            sz.modal = { titel: "Kondition entfernen?", frage: true, knopf: "OK, löschen", knopfAus: true, knopfTitel: "Bitte das Pflichtfeld ausfüllen" };
+            sz.modal = {
+              titel: "Kondition entfernen?", frage: true, knopf: "OK, löschen", knopfAus: true,
+              knopfTitel: "Bitte das Pflichtfeld ausfüllen",
+              // le libellé que l'app rend pour ce champ (`labelZusatz` y pose
+              // son « (Pflicht) ») : c'est lui que la preuve doit nommer.
+              pflichtLabel: "Grund (Pflicht)", mehrzeilig: true,
+            };
           },
         }],
       },
@@ -470,7 +476,30 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
     // et la ligne de preuve garde le motif de l'app, mot pour mot
     expect(r.verbot.frage).toMatchObject({ geantwortet: false, art: "pflichtfeld" });
     expect(r.verbot.frage.titel).toBe("Bitte das Pflichtfeld ausfüllen");
+    // ET LE CHAMP EST NOMMÉ : « il manque un champ obligatoire » envoie ouvrir
+    // le composant, « il manque « Grund (Pflicht) », plusieurs lignes » s'écrit
+    // dans le gabarit tout de suite. C'est ce qui rend la suite faisable par
+    // CET sans relire l'app, maintenant que la cible est « 0 FAIL partout » et
+    // qu'un BLOCKED reste un geste NON JOUÉ.
+    expect(r.verbot.frage.feld).toMatchObject({ label: "Grund (Pflicht)", mehrzeilig: true });
+    expect(r.verbot.ui.motif).toMatch(/Grund \(Pflicht\)/);
+    expect(r.verbot.ui.motif).toMatch(/plusieurs lignes/);
     await b.spieler.pool.alleSchliessen();
+
+    // ET LE BLOC DU MOT N'EST PAS PRIS POUR LE CHAMP OBLIGATOIRE : une boîte
+    // qui demande les DEUX ne doit pas faire nommer la consigne du mot comme
+    // « le champ à remplir » — c'est le défaut n°55 de l'app, dans l'autre sens.
+    const deux = buehne({ szenen: { "p-rolle-statistiker": neueSzene({
+      menue: ["statistik"],
+      anker: { "kondition.aktionen": [{ text: "Entfernen", onClick: (sz) => {
+        sz.modal = { titel: "Kondition entfernen?", frage: true, wort: "LÖSCHEN", knopf: "OK, löschen",
+          knopfAus: true, knopfTitel: "Bitte das Pflichtfeld ausfüllen", pflichtLabel: "Bemerkung *" };
+      } }] },
+    }) } });
+    const r2 = await deux.spieler.geste(VERBOT);
+    expect(r2.verbot.frage.feld).toMatchObject({ label: "Bemerkung *" });
+    expect(r2.verbot.frage.feld.label).not.toMatch(/Wort/);
+    await deux.spieler.pool.alleSchliessen();
   });
 
   it("⑥ un compte de l'autre machine n'est jamais ouvert ici ; un geste non jouable est SKIP avec son motif", async () => {

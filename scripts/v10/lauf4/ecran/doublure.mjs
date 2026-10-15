@@ -156,9 +156,28 @@ function dokumentBauen(szene, page) {
     // quoi y répondre apprend au joueur à la refermer, ce que l'app interdit
     // (`seite.mjs:842` : son « × » ANNULE la demande).
     if (m.frage) {
+      // 15.10 · LE BLOC DU CHAMP OBLIGATOIRE, dans l'ordre de l'app
+      // (`Bestaetigen.jsx:104-120` : le champ libre AVANT le bloc du mot), avec
+      // son libellé tel que `labelZusatz` le rend. Sans lui, la doublure savait
+      // montrer un OK éteint mais pas DIRE quel champ il attend — et c'est
+      // justement ce que la ligne de preuve doit nommer.
+      if (m.pflichtLabel) {
+        innen.anfuegen(new Elt("div", {
+          klassen: ["frage-blk"],
+          kinder: [
+            new Elt("div", { klassen: ["hint", "frage-lbl"], text: m.pflichtLabel }),
+            new Elt(m.mehrzeilig ? "textarea" : "input", { klassen: ["inp", "frage-voll"], value: "", attrs: m.platzhalter ? { placeholder: m.platzhalter } : {} }),
+          ],
+        }));
+      }
       if (m.wort) {
-        innen.anfuegen(new Elt("div", { klassen: ["frage-lbl"], kinder: [new Elt("b", { text: m.wort })] }));
-        innen.anfuegen(new Elt("input", { klassen: ["frage-voll"], attrs: { placeholder: m.wort }, value: "" }));
+        innen.anfuegen(new Elt("div", {
+          klassen: ["frage-blk"],
+          kinder: [
+            new Elt("div", { klassen: ["hint", "frage-lbl"], kinder: [new Elt("b", { text: m.wort })] }),
+            new Elt("input", { klassen: ["inp", "frage-voll"], attrs: { placeholder: m.wort }, value: "" }),
+          ],
+        }));
       }
       innen.anfuegen(new Elt("div", {
         klassen: ["m-actions"],

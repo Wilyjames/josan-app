@@ -326,11 +326,19 @@ export function uiUrteil(befund, erwartetMotif = "", { anker = null, imBanc = nu
   //
   // Le cas du MOT, lui, est à moi : c'est mon `bestaetigen` qui devait le taper.
   // Un échec de mon instrument ne devient jamais un refus prouvé.
-  if (befund.frage && befund.frage.geantwortet === false && befund.frage.art === "pflichtfeld")
+  if (befund.frage && befund.frage.geantwortet === false && befund.frage.art === "pflichtfeld") {
+    // LE CHAMP EST NOMMÉ QUAND LA PAGE L'A DIT, et seulement alors : « il manque
+    // un champ » envoie ouvrir le composant, « il manque « Grund (Pflicht) » »
+    // s'écrit dans le gabarit tout de suite. Sans libellé lu, on ne l'invente pas.
+    const f = befund.frage.feld;
+    const nomme = f && f.label
+      ? ` Le champ est « ${String(f.label).slice(0, 60)} »${f.mehrzeilig ? " (plusieurs lignes)" : ""} : c'est lui que le gabarit doit remplir.`
+      : "";
     return { verweigert: null, art: "frage-pflichtfeld-offen",
       motif: `la boîte de question garde son OK éteint — « ${String(befund.frage.titel || "champ obligatoire vide").slice(0, 80)} » :`
         + " la porte n'a jamais été appelée, donc le droit sous essai n'est pas éprouvé."
-        + " Ce n'est pas un refus de droit : il manque au geste la valeur du champ que la boîte exige" };
+        + ` Ce n'est pas un refus de droit : il manque au geste la valeur du champ que la boîte exige.${nomme}` };
+  }
   if (befund.frage && befund.frage.geantwortet === false && befund.frage.art === "wort")
     return { verweigert: null, art: "frage-wort-non-tape",
       motif: `la boîte demande son mot de confirmation et il n'a pas été tapé (« ${String(befund.frage.titel || "").slice(0, 60)} ») :`

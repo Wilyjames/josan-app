@@ -434,7 +434,30 @@ export class Spieler {
       //    instrument ne doit jamais devenir un refus prouvé.
       const titel = (await knopf.getAttribute("title")) || "";
       const art = /Wort eingeben/i.test(titel) ? "wort" : "pflichtfeld";
-      return { ok: false, art, titel, grund: `bouton de validation fermé (${titel || "motif non dit"})` };
+      // ET LE CHAMP EST NOMMÉ, pas seulement constaté. 15.10, après la cible
+      // « 0 FAIL partout » : un BLOCKED retire le geste des FAIL mais il reste
+      // NON JOUÉ, et pour qu'il se joue il faut que son gabarit REMPLISSE le
+      // champ. Si ma ligne de preuve dit « un champ obligatoire manque », le
+      // lot qui doit écrire le gabarit ouvre le composant pour savoir lequel ;
+      // si elle dit « Grund (Pflicht) », champ d'une ligne, il l'écrit tout de
+      // suite. Le libellé est celui que l'app rend (`Bestaetigen.jsx:104-120`,
+      // avec `labelZusatz` qui y pose son « * » ou son « (Pflicht) »).
+      const feld = art === "pflichtfeld"
+        ? await box.evaluate((b, w) => {
+          const t = (x) => String(x || "").replace(/\s+/g, " ").trim();
+          for (const blk of Array.from(b.querySelectorAll(".frage-blk"))) {
+            const inp = blk.querySelector(".frage-voll");
+            if (!inp) continue;
+            // le bloc du MOT se reconnaît à son placeholder : ce n'est pas le
+            // champ obligatoire, et son libellé dirait une consigne absurde.
+            if (w && inp.getAttribute("placeholder") === w) continue;
+            if (String(inp.value || "").trim()) continue;
+            return { label: t((blk.querySelector(".frage-lbl") || {}).textContent), mehrzeilig: inp.tagName === "TEXTAREA", platzhalter: inp.getAttribute("placeholder") || null };
+          }
+          return null;
+        }, wort).catch(() => null)
+        : null;
+      return { ok: false, art, titel, feld, grund: `bouton de validation fermé (${titel || "motif non dit"})${feld && feld.label ? ` — champ « ${feld.label} »` : ""}` };
     }
     await knopf.click();
     return { ok: true };
@@ -576,7 +599,7 @@ export class Spieler {
       // et ce pas ne fait rien.
       if (await frageOffen(e.page)) {
         const b = await this.bestaetigen(e.page);
-        frage = { geantwortet: b.ok, art: b.art || null, titel: b.titel || null, grund: b.ok ? "boîte de question répondue avant de juger" : b.grund };
+        frage = { geantwortet: b.ok, art: b.art || null, titel: b.titel || null, feld: b.feld || null, grund: b.ok ? "boîte de question répondue avant de juger" : b.grund };
       }
       await warten(1500);
       const meldung = (await e.page.evaluate(refusInDerSeite).catch(() => null)) || (r && !r.ok ? r.grund : null);
