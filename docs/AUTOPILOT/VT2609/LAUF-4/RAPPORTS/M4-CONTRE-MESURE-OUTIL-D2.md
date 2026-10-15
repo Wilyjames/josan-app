@@ -509,9 +509,16 @@ coïncidence, et elle disparaîtrait si cette porte avait porté 150 ou 170 basc
 
 Un accord obtenu par coïncidence vaut moins qu'un désaccord mesuré. Ce qui reste,
 et qui est vrai sans le chiffre : **la façade dont le corps d'une ligne EST le vrai
-corps piège quatre instruments** — ma citation à la main, son extraction, son
-garde-fou, et le `korpusVon` de K12. **Et son constat le plus dur est sur elle :
-son garde-fou accusait son extraction d'une propriété du code.**
+corps piège ~~quatre~~ TROIS instruments** — ma citation à la main, l'extraction de
+D2, et le garde-fou de D2. **Et le constat le plus dur est sur elle : son garde-fou
+accusait son extraction d'une propriété du code.**
+
+> **CORRIGÉ LE 15.10 — voir le §10.1.** J'avais compté ici le `korpusVon` de K12
+> comme quatrième victime. **Faux.** Elle l'a mesuré sur ses 2 820 fichiers
+> (0 objet homonyme, 0 fonction homonyme) et sur mon cas exact : son corpus prend
+> la porte que le dépôt EXPOSE, puis suit l'appel qualifié. **Son instrument est
+> immunisé par construction**, et c'est ce que j'avais lu moi-même au §8.1 sans en
+> tirer la conséquence. Ils sont trois.
 
 ### §9.6 — ET CE QUI SURVIT AUX CINQ CORRECTIONS
 
