@@ -102,17 +102,7 @@ describe("LAUF 4 · le port des résolus de la table signée", () => {
     // nombre rougit au premier train qui ajoute un geste, et le train 63 en a
     // ajouté un (7 281 -> 7 282). Ce qui doit tenir est un PLANCHER et le
     // schéma, pas une égalité de recensement.
-    // 15.10.2026 (K4, motif daté) — ICI LE PLANCHER DESCEND, PAS MONTE, et
-    // c'est la même règle qui s'applique : un plancher ne baisse pas parce
-    // qu'il dérange, il baisse quand la mesure d'avant comptait un geste
-    // devenu faux. `chatRepository.abteilungPosteingang` est en lecture pure
-    // depuis le 23.09.2026 (nurLesen, chat/repository.js) ; le Gate Sweep ne
-    // l'avait pas vu (un bloc de commentaire casse le découpeur de
-    // g8-bildschirm-je-tuer.mjs, motif daté complet à
-    // src/__tests__/lauf4/kontrollen.test.js:91) et kontrollen.mjs
-    // engendrait encore ses 5 gestes de porte écrivante. Retirés (motif
-    // SWEEP_ECRITURE_PERIMEE, kontrollen.mjs) : 7283 → 7278.
-    expect(gesten.length).toBeGreaterThanOrEqual(7278);
+    expect(gesten.length).toBeGreaterThanOrEqual(7281);
     // Aucun nom porté ne subsiste SANS SA PREUVE dans mes lots. Les cinq dont
     // l'ancre est son propre nom gardent ce nom : ce qui les distingue d'un
     // non-porté est la preuve, et c'est elle qu'on exige.
