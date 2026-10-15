@@ -400,3 +400,86 @@ avant qu'on y touche ») vaut aussi pour l'extraction de K7. Sur **mes seuls fic
 banc : posée à l'aveugle, chacune aurait mis une ancre dans un helper ou sur un onglet, et
 la recette aurait cherché un élément qui ne porte pas le geste. **C'est le genre de faute
 qui ne se voit qu'à l'écran, en phase F.**
+
+---
+
+## 15.10.2026 — LA VAGUE DE VOLUME : 20 ANCRES POSÉES, ET MES FICHIERS SONT ÉPUISÉS
+
+Ordre de Wilfrid relayé par la coordinatrice : « tous les défauts vus dans l'app doivent
+être corrigés urgemment », et **un chiffre à chaque tête — il doit descendre à chaque
+train**. Voici le mien, mesuré des deux côtés avec le même instrument
+(`codeAnker()` lu sur `src/` à HEAD, puis sur `src/` d'aujourd'hui) :
+
+| les cinq tables de lecteur, lignes « ancre-à-poser » | avant ce train | après |
+|---|---|---|
+| déjà portées par le code (à `--resigner`) | 26 lignes / 196 citations | **55 / 311** |
+| **encore absentes du code** | **338 lignes / 1 969 citations** | **309 / 1 854** |
+
+**−29 lignes de tas, −115 citations.** 20 noms distincts sont tombés, sur 20 éléments
+distincts : aucune ancre ne nomme deux choses, et **aucun fichier n'a gagné ni perdu une
+ligne** (1735→1735 pour `TeamleiterBereich.jsx`, 1177→1177 pour `GfCockpit.jsx`).
+
+### Les 20 poses, et la citation qui consomme chacune
+
+**Quatre racines de vue** (`TeamleiterBereich.jsx`, le `switch` de la vue), posées par le
+patron de la maison `.jt-tor{display:contents}` (`src/styles.js:20207`), qui ne produit
+aucune boîte — le même que mes racines Fuhrpark :
+
+| ancre | élément | ce qui la consomme |
+|---|---|---|
+| `todosall` | `<div class="jt-tor">` autour de `<AlleAufgaben>` | `deckung` ×2 + `hoch474-todosall` (V3, 4) |
+| `ziele` | idem autour de `<ZieleTab>` | `deckung` ×2 + `hoch474-ziele` (V3, 4) |
+| `ueberwachung` | idem autour de `<UeberwachungTab>` | `deckung` ×2 + `hoch474-ueberwachung` (V3, 1) |
+| `koord` | idem autour de `<KoordCockpit>` (branche `default`) | `deckung` ×2 + `hoch474-koord` (V3, 4) |
+
+**Douze gestes et lignes de `TeamleiterBereich.jsx`** — chaque élément choisi sur la
+citation, pas sur le nom :
+
+| ancre | élément | preuve de l'élément |
+|---|---|---|
+| `teamleiter-ziel-pruefung` | le bouton `✓ Abschließen` d'un Ziel (l.1191) | les 7 citations `kontrolle` portent `ort: "Ziele › ✓ Abschließen (Prüfung d'une Rückmeldung)"` |
+| `chefin-ziel-pruefen` | le conteneur `.kf-lt-akt` des cinq verdicts (l.1185) | `poser.quoi` nomme les cinq boutons ; un nom = un élément, donc leur conteneur |
+| `teamleiter-ziel-loeschen` | le bouton `🗑 Löschen` (l.1217) | fiche : « 🗑 → question de danger → `ko.zielLoeschen(id)` » |
+| `teamleiter-ziel-anlegen` | le bouton `＋ Ziel anlegen` (l.1285) | fiche : « ＋ Ziel anlegen → formulaire » |
+| `chefin-aufgabe-pruefen` | **la ligne** d'une tâche (l.711) | citations K7 : `zustand: "geprüft" / "erledigt" / "même liste"` — un état lu dans la liste |
+| `teamleiter-aufgabe-pruefung` | le bouton `↩ Unzureichend` (l.784) | citations V3 `aufgabe-unzureichend` / `aufgabe-pruefen-refus`. **Pas** `✓ Abschließen` : ce bouton est écrit DEUX fois (l.783 et l.790, branches exclusives), et une ancre écrite deux fois nomme deux choses |
+| `teamleiter-aufgabe-kommentare` | le bouton `💬 Kommentare` (l.832) | `poser.quoi` : « le champ du fil EST ancré, le bouton qui l'ouvre ne l'est pas » |
+| `teamleiter-aufgabe-loeschen` | le bouton `🗑` (l.853) | fiche : `aufgabeLoeschenMitFrage` → `ko.todoLoeschen` |
+| `teamleiter-aufgabe-organisation` | `✓ Organisation akzeptieren` (l.1614) | fiche : l'ACCEPTATION, écran Überwachung |
+| `teamleiter-aufgabe-organisation-zurueck` | `↺ Organisation` (l.1341) | fiche : « composant `OrganisationRuecknahme` → champ Begründung » |
+| `chefin-organisation-zuruecknehmen` | **le même bouton**, second canal `data-testid` | `poser.quoi` : « trois noms de fiche pour un seul endroit » — et `selektorVon` lit `[data-anker],[data-testid],#id` |
+| `teamleiter-berichte-archiv` | `🗂 Archivieren` (l.322), second canal `data-testid` | la ligne portait déjà `data-anker="…bericht-status-setzen"` : **je ne déplace pas l'ancre d'un autre**, j'ajoute le canal que le lecteur lit aussi |
+
+**Quatre de `GfCockpit.jsx`** : `gfcockpit` (racine de `ZahlenCockpit`, l.453),
+`berichte` (racine de `BerichteTab`, l.862), `chefin-bericht-archivieren` (l.933),
+`chefin-bericht-wiederherstellen` (l.969).
+
+### Ce que je n'ai PAS posé, et pourquoi — neuf noms, neuf motifs nommés
+
+| nom | motif |
+|---|---|
+| `objekt` (30 cit.) | un nom, quatre éléments dans quatre fichiers de lots différents ; `kontrollen.mjs:474` le fabrique en repli. **Attend que K4 nomme l'élément.** |
+| `hoch474-koord/-todosall/-ziele/-ueberwachung/-postfach/-verlauf` | le banc ⑲ (`leser-anker-poser.test.js:272-276`) **interdit** tout littéral contenant `hoch474` dans `src/`. Leur `poser.quoi` demande le nom de la VUE sur la racine : c'est fait (`koord`, `todosall`, `ziele`, `ueberwachung` ce train ; `postfach` l.1045 et `verlauf` l.408 aux trains précédents). |
+| `chefin-ma-ansicht` | **le lecteur se trompe de fichier.** `poser.datei` dit `GfCockpit.jsx:634`, mais la bascule de regard est `MaViewSwitch` dans **`src/legacy/App.jsx:5400-5401`** (`onViewAsMa`). Rien dans `GfCockpit.jsx` ne la porte. Une ancre d'`App.jsx` ne se pose qu'avec le jeton de la coordinatrice, sur la même ligne. **Je la demande, je ne la prends pas.** |
+| `teamleiter-eskalation-aufgabe-fallige` | son propre `poser.quoi` le dit : il est au registre `ENTSCHEIDUNG_ANKER` (`src/lib/entscheidungen.js:885`) et **rendu nulle part**. La fenêtre d'ancres en a posé dix de cette famille au train 65 ; celui-ci est le onzième du même défaut. Ce n'est pas une pose, c'est un signalement. |
+
+### Et la vérité du reste : mes fichiers sont épuisés
+
+Des **309 lignes encore absentes**, il reste **9 noms** dans mes fichiers — exactement les
+neuf ci-dessus. Les 230 noms distincts restants se répartissent ainsi :
+
+| noms | fichier nommé par le lecteur |
+|---|---|
+| **86** | `src/legacy/App.jsx` — jeton de la coordinatrice exigé, et une ligne insérée casse les citations du LAUF 4 |
+| 24 | `StatistikBereich.jsx` |
+| 16 | `DiagnoseView.jsx` |
+| 11 | `FuhrparkBereich.jsx` |
+| 9 | `VerwaltungBereich.jsx` |
+| 7 | `FahrgemeinschaftBereich.jsx` |
+| 6 | `MaterialMaBereich.jsx`, `LohnBereich.jsx`, `UnterkunftVertraege.jsx` (×3) |
+| … | 31 autres fichiers, aucun de mon lot |
+
+**Pour que mon chiffre descende au prochain train, il me faut une attribution de
+fichiers.** Je ne touche pas un fichier d'un autre lot, et je ne pose pas dans `App.jsx`
+sans le jeton. C'est la seule chose qui me bloque : la mesure, la méthode et l'outil sont
+prêts, et chaque pose ci-dessus a pris le temps de LIRE la citation avant d'écrire.

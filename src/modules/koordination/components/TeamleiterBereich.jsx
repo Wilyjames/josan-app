@@ -319,7 +319,7 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
               <div className="kf-lt-akt no-print">
                 <button className="linkbtn" onClick={(e) => { e.stopPropagation(); lesen(b); }} data-anker="koordination.koordination.bericht-als-gelesen">📖 {tt("Lesen")}</button>
                 <BerichtStatusAktionen b={b} aktuell={berichtStatus(b)} onStatus={setzeStatus} />
-                <button className="linkbtn" onClick={(e) => { e.stopPropagation(); archivieren(b); }} data-anker="koordination.koordination.bericht-status-setzen">🗂 {tt("Archivieren")}</button>
+                <button className="linkbtn" onClick={(e) => { e.stopPropagation(); archivieren(b); }} data-anker="koordination.koordination.bericht-status-setzen" data-testid="teamleiter-berichte-archiv">🗂 {tt("Archivieren")}</button>
               </div>
             </div>
           ))}
@@ -708,7 +708,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
     tt(prioInfo(t.prioritaet).label),
   ].filter(Boolean).join(" · ");
   return (
-    <div className={"taa-zeile kf-item " + st.farbe}>
+    <div className={"taa-zeile kf-item " + st.farbe} data-anker="chefin-aufgabe-pruefen" data-koordination-key={t.id}>
       <div className="drow taa-row">
         <span className="w150 dchip"><span className={"wchip " + wf}>{tt(st.label)}</span></span>
         <span className="grow">
@@ -781,7 +781,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
             efface la Rückmeldung sans dire pourquoi ni quoi compléter. */}
         {t.status === "erledigt" && <>
           <button className="btn-ghost sm" onClick={() => setStatus("geprueft")}>✓ {tt("Abschließen (geprüft)")}</button>
-          <button className="btn-ghost sm" onClick={zurueckgeben}>↩ {tt("Unzureichend")}</button>
+          <button className="btn-ghost sm" onClick={zurueckgeben} data-anker="teamleiter-aufgabe-pruefung" data-koordination-key={t.id}>↩ {tt("Unzureichend")}</button>
           <button className="btn-ghost sm" onClick={() => setStatus("offen")}>↺ {tt("Wieder öffnen")}</button>
         </>}
         {/* Rendue à compléter : le porteur remeldera. Le poseur, lui, peut
@@ -829,7 +829,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
           onKeyDown={(e) => { if (e.key === "Enter" && neuUnter.trim()) {
             unterSpeichern([...(t.unteraufgaben || []), { titel: neuUnter }]); setNeuUnter(""); } }} />
         {/* Bloc 26 : commentaires — le fil nachrichten existant, ouvert ici. */}
-        <button className="btn-ghost sm" onClick={() => setMsgOpen((o) => !o)}>
+        <button className="btn-ghost sm" onClick={() => setMsgOpen((o) => !o)} data-anker="teamleiter-aufgabe-kommentare" data-koordination-key={t.id}>
           💬 {tt("Kommentare")}{(t.nachrichten || []).length > 0 ? ` (${(t.nachrichten || []).length})` : ""}</button>
         {/* Bloc 26 : une pièce jointe s'ajoute aussi sur une tâche existante. */}
         <label className="btn-ghost sm taa-anhang">📎 {tt("Anhang")}
@@ -850,7 +850,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
             remonter nue. */}
         <button className="linkbtn" onClick={async () => {
           try { await aufgabeLoeschenMitFrage(t, (grund) => ko.todoLoeschen(t.id, grund)); }
-          catch (err) { toast && toast(tt(err.message), "err"); } }}>🗑</button>
+          catch (err) { toast && toast(tt(err.message), "err"); } }} data-anker="teamleiter-aufgabe-loeschen" data-koordination-key={t.id}>🗑</button>
       </div>
       {msgOpen &&
         <div className="td-thread">
@@ -1182,13 +1182,13 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
                     statut change ensuite, ce qui est la preuve demandée. */}
                 <div className="kf-item-z"><span>📅 {tagLbl(z.datum)}</span>
                   {z.erreichtAm && <span className="fns">✓ {tt("erreicht am")} {tagLbl(z.erreichtAm)}</span>}</div>
-                <div className="kf-lt-akt no-print">
+                <div className="kf-lt-akt no-print" data-anker="chefin-ziel-pruefen" data-koordination-key={z.id}>
                   {/* LA PRÜFUNG — deux gestes, et ils ne s'affichent que là où
                       ils veulent dire quelque chose : quand le service a rendu
                       compte. Abschließen clôt ; Unzureichend rend l'objectif
                       AVEC ce qui manque, et la boucle recommence. */}
                   {darfUrteilen && z.status === "gemeldet" && <>
-                    <button className="btn-ghost sm" onClick={() => abschliessen(z)}>✓ {tt("Abschließen")}</button>
+                    <button className="btn-ghost sm" onClick={() => abschliessen(z)} data-anker="teamleiter-ziel-pruefung" data-koordination-key={z.id}>✓ {tt("Abschließen")}</button>
                     <button className="btn-ghost sm" onClick={() => zurueckgeben(z)}>↩ {tt("Unzureichend")}</button>
                   </>}
                   {darfUrteilen && z.status !== "erreicht" && z.status !== "gemeldet" && <button className="btn-ghost sm" onClick={() => setStatus(z.id, "erreicht")}>✓ {tt("erreicht")}</button>}
@@ -1214,7 +1214,7 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
                       });
                       if (!a || !a.ok) return;
                       loeschen(z.id, a.text);
-                    }}>🗑</button>
+                    }} data-anker="teamleiter-ziel-loeschen" data-koordination-key={z.id}>🗑</button>
                 </div>
               </div>
             );
@@ -1282,7 +1282,7 @@ function ZieleTab({ ko, toast, akteur = "teamleiter" }) {
         <div className="sec-h"><span className="sec-n">＋</span>
           <span className="sec-t">{tt("ZIELE — TAG & WOCHE")}</span>
           <span className="grow" />
-          {!form && <button className="btn-ghost sm no-print koo-sec-btn" onClick={() => setForm({ ...LEER_ZIEL })}>＋ {tt("Ziel anlegen")}</button>}
+          {!form && <button className="btn-ghost sm no-print koo-sec-btn" onClick={() => setForm({ ...LEER_ZIEL })} data-anker="teamleiter-ziel-anlegen">＋ {tt("Ziel anlegen")}</button>}
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Der Teamleiter sorgt dafür, dass die Tages- und Wochenziele erreicht werden — hier festhalten und abhaken.")}</div>
@@ -1338,7 +1338,7 @@ export function OrganisationRuecknahme({ todo, akteur, onZurueck }) {
   if (!offen) {
     return (
       <div className="kf-lt-akt no-print">
-        <button className="btn-ghost sm" onClick={() => setOffen(true)}>
+        <button className="btn-ghost sm" onClick={() => setOffen(true)} data-anker="teamleiter-aufgabe-organisation-zurueck" data-testid="chefin-organisation-zuruecknehmen" data-koordination-key={todo && todo.id}>
           ↺ {tt("Organisation")}</button>
       </div>
     );
@@ -1611,7 +1611,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
                 </div>
                 {t.organisationStatus === "vorgeschlagen" &&
                   <div className="kf-lt-akt no-print">
-                    <button className="btn-prim fp-einst-btn" onClick={() => akzeptieren(t.id)}>✓ {tt("Organisation akzeptieren")}</button>
+                    <button className="btn-prim fp-einst-btn" onClick={() => akzeptieren(t.id)} data-anker="teamleiter-aufgabe-organisation" data-koordination-key={t.id}>✓ {tt("Organisation akzeptieren")}</button>
                   </div>}
                 {/* 04.09.2026 — R6 · LA SECONDE MOITIÉ DE LA DOCTRINE Q34.
                     (audit l.168/l.288 : `koordination/repository.js:225` lève
@@ -1723,12 +1723,12 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
   if (ko.laedt) return <KoordSkelett />;
 
   switch (view) {
-    case "todosall":     return <AlleAufgaben ko={ko} toast={toast} akteur={akteur} startRolle={todosRolle} />;
-    case "ziele":        return <ZieleTab ko={ko} toast={toast} akteur={akteur} />;
-    case "ueberwachung": return <UeberwachungTab ko={ko} toast={toast} akteur={akteur}
+    case "todosall":     return <div className="jt-tor" data-anker="todosall"><AlleAufgaben ko={ko} toast={toast} akteur={akteur} startRolle={todosRolle} /></div>;
+    case "ziele":        return <div className="jt-tor" data-anker="ziele"><ZieleTab ko={ko} toast={toast} akteur={akteur} /></div>;
+    case "ueberwachung": return <div className="jt-tor" data-anker="ueberwachung"><UeberwachungTab ko={ko} toast={toast} akteur={akteur}
       istErreichbar={istErreichbar} welt={welt} goto={goto}
-      onAbteilung={(r) => { setTodosRolle(r); goto("todosall"); }} />;
+      onAbteilung={(r) => { setTodosRolle(r); goto("todosall"); }} /></div>;
     case "koord":
-    default:             return <KoordCockpit ko={ko} kz={kz} welt={welt} istErreichbar={istErreichbar} goto={goto} toast={toast} akteur={akteur} person={person} />;
+    default:             return <div className="jt-tor" data-anker="koord"><KoordCockpit ko={ko} kz={kz} welt={welt} istErreichbar={istErreichbar} goto={goto} toast={toast} akteur={akteur} person={person} /></div>;
   }
 }

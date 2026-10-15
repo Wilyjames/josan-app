@@ -450,7 +450,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
     { jetzt: new Date().toISOString(), aufschuebe: ko ? ko.entscheidungAufschuebe : null });
 
   return (
-    <div className="kf-lt">
+    <div className="kf-lt" data-anker="gfcockpit">
       <section className="sec" data-anker="kompass-gfcockpit">
         <div className="sec-b">
           <Kompass kompass={kompass} titel="Kompass"
@@ -859,7 +859,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
   }
 
   return (
-    <div className="kf-lt">
+    <div className="kf-lt" data-anker="berichte">
       <section className="sec" data-anker="gf.berichte">
         <div className="sec-h"><span className="sec-n">📥</span>
           <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({ko.berichte.length})</span></div>
@@ -930,7 +930,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
                   {/* 🗂 Archivieren — REVERSIBLE, donc sans question de danger :
                       le rapport sort de la liste et garde tout. Il vient AVANT
                       le 🗑, qui reste le seul geste sans retour. */}
-                  <button className="linkbtn" onClick={(e) => { e.stopPropagation(); archivieren(b); }}>🗂 {tt("Archivieren")}</button>
+                  <button className="linkbtn" onClick={(e) => { e.stopPropagation(); archivieren(b); }} data-anker="chefin-bericht-archivieren" data-koordination-key={b.id}>🗂 {tt("Archivieren")}</button>
                   <button className="linkbtn" data-anker="koordination.koordination.bericht-loeschen" data-koordination-key={b.id} onClick={(e) => { e.stopPropagation(); loeschenFragen(b); }}>🗑</button>
                 </div>
               </div>
@@ -967,7 +967,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
                 </div>
                 <div className="kf-lt-akt no-print">
                   <button className="linkbtn" onClick={(e) => { e.stopPropagation(); lesen(b); }}>📖 {tt("Lesen")}</button>
-                  <button className="linkbtn" onClick={(e) => { e.stopPropagation(); wiederherstellen(b); }}>↩ {tt("Wiederherstellen")}</button>
+                  <button className="linkbtn" onClick={(e) => { e.stopPropagation(); wiederherstellen(b); }} data-anker="chefin-bericht-wiederherstellen" data-koordination-key={b.id}>↩ {tt("Wiederherstellen")}</button>
                 </div>
               </div>
             ))}
