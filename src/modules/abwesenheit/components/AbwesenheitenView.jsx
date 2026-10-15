@@ -206,7 +206,14 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
                   </span>))}
               </div>)}
             {darfEntscheiden ? (
-              <div className="fgrid no-print" style={{ marginTop: 6 }}>
+              /* 14.10.2026, ANC3 — `einsatzleiter-freigabe-decider` (14 cit.)
+                 nomme « LES DEUX boutons de décision (Freigeben / Ablehnen) ET
+                 leur champ de motif » : trois éléments, un seul nom, et une
+                 ancre nomme UN élément (banc n°467 ④). C'est donc la feuille
+                 `.fgrid` qui les tient tous les trois qui porte le nom ;
+                 `data-id={f.antragId}` dit DE QUELLE demande, et chaque bouton
+                 se vise en descendant. Ce fichier ne portait aucune ancre. */
+              <div className="fgrid no-print" style={{ marginTop: 6 }} data-anker="einsatzleiter-freigabe-decider" data-id={f.antragId}>
                 {/* 04.09.2026, audit des champs — SEUL enfant du `.fgrid` sans
                     `<label>` (styles.js:3517 en attend un) : le placeholder
                     faisait l'étiquette et disparaissait à la première frappe.
@@ -274,8 +281,17 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
                     hinfällig » et « ⊘ entfallen » ne sont la décision de
                     personne — les rouvrir fabriquerait une question sans
                     objet (voir la porte, verwaltung/repository.js). */}
+                {/* 14.10.2026, ANC3 — DEUX FICHES, UN SEUL BOUTON. Le Drehbuch
+                    nomme ce geste `einsatzleiter-freigabe-zuruecknehmen` (8 cit.,
+                    KONTROLLE + V3) et `chefin-einsatzfreigabe-zurueck` (2 cit.,
+                    V3) — l'extraction le dit : « MÊME POSE ». Un élément ne porte
+                    qu'un `data-anker` : le plus cité le prend, et le second va en
+                    `data-testid`, que `code-anker.mjs` relève aussi comme ancre
+                    du code (« les seuls que Chrome trouvera »). Rien n'est en
+                    double, et les deux lecteurs trouvent leur nom. */}
                 {darfEntscheiden && (f.status === "freigegeben" || f.status === "abgelehnt") && (
                   <button className="btn-ghost sm no-print" style={{ marginLeft: 6 }}
+                    data-anker="einsatzleiter-freigabe-zuruecknehmen" data-testid="chefin-einsatzfreigabe-zurueck" data-id={f.antragId}
                     disabled={busy === f.antragId}
                     onClick={() => zuruecknehmen(f)}>
                     {tt("↩ Entscheidung zurücknehmen")}</button>)}
@@ -437,8 +453,11 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
   }), [antraege, verf, data]);
   const heute = useMemo(() => heuteAbwesend(liste), [liste]);
 
+  /* 14.10.2026, ANC3 — la racine de l'écran porte le nom de la vue
+     (`hoch474-abwesenheiten`, 1 cit., V3 ; décision ④, forme K16), comme
+     `BilanzSchirm.jsx:39`. */
   return (
-    <div className="kf-lt stk">
+    <div className="kf-lt stk" data-anker="abwesenheiten">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">📅</span>
           <span className="sec-t">{tt("ABWESENHEITEN — WER FEHLT WANN")}</span>
