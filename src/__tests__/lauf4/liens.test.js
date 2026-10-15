@@ -31,7 +31,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, sentinelleEcarts, ancrageParNomCiteMesure, ankerImCode, gabaritQuiCouvre, estGabaritDAncre, empreinteDesExclusions, SIGNATURE_PHASE_B, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
+import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, sentinelleEcarts, ancrageParNomCiteMesure, ankerImCode, gabaritQuiCouvre, estGabaritDAncre, empreinteDesExclusions, verdictSignature, signatureKurz, SIGNATURE_PHASE_B, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
 import { balayen } from "../../../scripts/v10/gardes/gate-sweep.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -594,6 +594,61 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     // empreintes doit être écrite dans le relevé
     const src = readFileSync(join(RACINE, "scripts/v10/lauf4/liens.mjs"), "utf8");
     expect(src).toContain("sig.empreinteSignee === emp.empreinte");
+  });
+
+  /** ⑮ R30 — ET LA GARDE N'ACCUSE PLUS UN INNOCENT (15.10.2026, demande de la
+   *  coordination, et elle avait raison).
+   *
+   *  Ma garde n'avait que deux issues : « concorde » ou « MÊME NOMBRE, AUTRE
+   *  LISTE ». Une signature de l'ANCIENNE FORME — vraie, donnée par Wilfrid,
+   *  mais antérieure à l'empreinte — tombait donc dans la branche de
+   *  l'accusation. **« empreinte NON DONNÉE » n'est pas « empreinte
+   *  DIFFÉRENTE »** : l'une dit « je ne peux pas vérifier », l'autre dit « ce
+   *  n'est pas la liste signée ». C'est encore la famille des deux prédicats
+   *  voisins lus l'un pour l'autre.
+   *
+   *  Ce témoin tient les CINQ états sur la même mesure, et surtout les deux qui
+   *  comptent : l'ancienne forme n'est JAMAIS une substitution, même quand le
+   *  compte concorde ; et la substitution reste nommée quand elle est vraie. */
+  it("⑮ une signature SANS empreinte est périmée, jamais accusée de substitution", () => {
+    const emp = empreinteDesExclusions(erste);
+    const sig = (x) => ({ qui: "Wilfrid", jour: "2026-10-15", mots: "je resigne", lignesSignees: emp.lignes, ...x });
+
+    // ① la signature du jour : la seule issue verte.
+    expect(verdictSignature(erste).etat).toBe("signee");
+
+    // ② ANCIENNE FORME, compte identique — L'INNOCENT. Un compte ne prouve
+    //   rien, donc c'est périmé ; mais ce n'est pas une substitution.
+    const vieille = verdictSignature(erste, null, sig({}));
+    expect(vieille.etat).toBe("sans-empreinte");
+    expect(signatureKurz(vieille)).toContain("CE N'EST PAS UNE SUBSTITUTION");
+    expect(signatureKurz(vieille)).not.toContain("SUBSTITUÉE");
+
+    // ③ ANCIENNE FORME et compte différent — le cas réel du 15.10 (591 lignes
+    //   signées, 590 mesurées) : même état, et il DIT que le compte a changé.
+    const v591 = verdictSignature(erste, null, sig({ lignesSignees: emp.lignes + 1 }));
+    expect(v591.etat).toBe("sans-empreinte");
+    expect(signatureKurz(v591)).toContain("le compte a changé");
+    expect(signatureKurz(v591)).not.toContain("SUBSTITUÉE");
+
+    // ④ empreinte DONNÉE et DIFFÉRENTE, MÊME compte : la seule vraie
+    //   accusation, celle que l'épreuve en arbre jetable a fabriquée.
+    const substituee = verdictSignature(erste, null, sig({ empreinteSignee: "0000000000000000" }));
+    expect(substituee.etat).toBe("liste-substituee");
+    expect(signatureKurz(substituee)).toContain("MÊME NOMBRE, AUTRE LISTE");
+
+    // ⑤ empreinte différente ET compte différent : la liste a changé, ce qui
+    //   s'explique sans malice — on ne crie pas « substituée ».
+    const changee = verdictSignature(erste, null,
+      sig({ lignesSignees: emp.lignes + 1, empreinteSignee: "0000000000000000" }));
+    expect(changee.etat).toBe("liste-changee");
+    expect(signatureKurz(changee)).not.toContain("SUBSTITUÉE");
+
+    // Et une empreinte qui n'en est pas une (compte déguisé, chaîne vide, autre
+    // longueur) est traitée comme NON DONNÉE, pas comme différente.
+    for (const faux of [null, undefined, "", "590", "15907A0281A97D27", "15907a0281a97d2"])
+      expect(verdictSignature(erste, null, sig({ empreinteSignee: faux })).etat,
+        String(faux)).toBe("sans-empreinte");
   });
 
   it("⑩ la sentinelle du relevé ne tient qu'à ses sources, et ne porte aucun compte en dur", () => {

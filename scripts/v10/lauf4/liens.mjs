@@ -1374,6 +1374,75 @@ export function empreinteDesExclusions(r) {
   return { lignes: lignes.length, empreinte: createHash("sha256").update(lignes.sort().join("\n")).digest("hex").slice(0, 16) };
 }
 
+/** LE VERDICT DE LA SIGNATURE, EN UN SEUL ENDROIT — et R30, la faute que ma
+ *  garde commettait sur un innocent.
+ *
+ *  15.10.2026, demande de la coordination, et elle a raison. Ma garde n'avait
+ *  que DEUX issues : « concorde » ou « PÉRIMÉE … MÊME NOMBRE, AUTRE LISTE ».
+ *  Or une signature de l'ANCIENNE FORME — donnée avant que j'ajoute l'empreinte
+ *  — ne PORTE PAS d'empreinte. Comparée à la mesure, elle tombait donc dans la
+ *  branche de l'accusation : ma garde disait « liste substituée » devant une
+ *  vraie signature de Wilfrid, pour la seule raison qu'elle était plus ancienne
+ *  que mon instrument. **UNE GARDE QUI ACCUSE UN INNOCENT PERD SON AUTORITÉ LE
+ *  JOUR OÙ ELLE ATTRAPERA UN COUPABLE.**
+ *
+ *  Et c'est ENCORE la même famille que je nomme depuis ce matin : deux
+ *  prédicats voisins lus l'un pour l'autre. **« empreinte NON DONNÉE » n'est
+ *  pas « empreinte DIFFÉRENTE »** — l'une dit « je ne peux pas vérifier »,
+ *  l'autre dit « ce n'est pas la liste signée ». Les confondre, c'est répondre
+ *  à une question qu'on ne s'est pas posée.
+ *
+ *  CINQ ÉTATS, et un seul est une accusation :
+ *   · `a-signer`          — aucune signature en source ;
+ *   · `signee`            — compte ET empreinte concordent : la seule issue verte ;
+ *   · `sans-empreinte`    — ancienne forme : PÉRIMÉE, à redemander sous la forme
+ *                           actuelle, et DIT POURQUOI. Même quand le compte
+ *                           concorde, parce qu'un compte ne prouve rien (c'est
+ *                           la mesure du 15.10) ;
+ *   · `liste-changee`     — empreinte donnée et différente, ET le compte a bougé :
+ *                           la liste a changé, ce qui s'explique sans malice ;
+ *   · `liste-substituee`  — empreinte donnée et différente, MÊME COMPTE : la
+ *                           seule vraie accusation de substitution, celle que
+ *                           mon épreuve en arbre jetable a fabriquée.
+ *
+ *  Un seul calcul pour les deux lecteurs (la ligne de `--porte-b` et le bloc du
+ *  document) : deux fabriques sur le même fait finissent par diverger.
+ *  La signature se passe en argument (par défaut celle de la source) pour que
+ *  les cinq états soient ÉPROUVABLES au banc : une garde à cinq issues dont
+ *  une seule accuse doit se prouver sur les cinq, pas sur celle du jour.
+ */
+export function verdictSignature(r, lignesMesurees = null, signature = SIGNATURE_PHASE_B) {
+  const sig = signature;
+  const emp = empreinteDesExclusions(r);
+  const lignes = lignesMesurees === null ? emp.lignes : lignesMesurees;
+  if (!sig) return { etat: "a-signer", emp, lignes, sig: null };
+  const memeCompte = sig.lignesSignees === lignes;
+  const empreinteDonnee = typeof sig.empreinteSignee === "string" && /^[0-9a-f]{16}$/.test(sig.empreinteSignee);
+  const memeEmpreinte = empreinteDonnee && sig.empreinteSignee === emp.empreinte;
+  if (memeCompte && memeEmpreinte) return { etat: "signee", emp, lignes, sig, memeCompte, empreinteDonnee };
+  if (!empreinteDonnee) return { etat: "sans-empreinte", emp, lignes, sig, memeCompte, empreinteDonnee };
+  if (memeCompte) return { etat: "liste-substituee", emp, lignes, sig, memeCompte, empreinteDonnee };
+  return { etat: "liste-changee", emp, lignes, sig, memeCompte, empreinteDonnee };
+}
+
+/** La même phrase pour les deux lecteurs, courte pour la ligne d'une course. */
+export function signatureKurz(v) {
+  const { sig, emp, lignes } = v;
+  if (v.etat === "a-signer") return "à signer";
+  if (v.etat === "signee") return `signée par ${sig.qui} le ${sig.jour} (empreinte ${emp.empreinte})`;
+  if (v.etat === "sans-empreinte")
+    return `SIGNATURE À REDEMANDER SOUS LA FORME ACTUELLE (${sig.qui}, ${sig.jour}, ${sig.lignesSignees} lignes`
+      + ` — ANCIENNE FORME, SANS EMPREINTE : rien ne prouve que c'est cette liste${memeOuPas(v)}`
+      + ` ; mesuré ${lignes} lignes empreinte ${emp.empreinte}). CE N'EST PAS UNE SUBSTITUTION.`;
+  if (v.etat === "liste-substituee")
+    return `LISTE SUBSTITUÉE (signée ${sig.lignesSignees} lignes empreinte ${sig.empreinteSignee} ;`
+      + ` mesuré ${lignes} lignes empreinte ${emp.empreinte} — MÊME NOMBRE, AUTRE LISTE)`;
+  return `SIGNATURE PÉRIMÉE (signée ${sig.lignesSignees} lignes empreinte ${sig.empreinteSignee} ;`
+    + ` mesuré ${lignes} lignes empreinte ${emp.empreinte} — le nombre de lignes a changé)`;
+}
+
+const memeOuPas = (v) => (v.memeCompte ? ", et le compte concorde, ce qui ne prouve rien" : ", et le compte a changé");
+
 export function exclusionsAlsText(r) {
   const b = r.summe.porteB;
   const parClasse = new Map();
@@ -1475,8 +1544,8 @@ export function exclusionsAlsText(r) {
   const lignesMesurees = [...parClasse.values()].reduce((n, v) => n + v.length, 0);
   const sig = SIGNATURE_PHASE_B;
   const emp = empreinteDesExclusions(r);
-  const memeListe = sig && sig.lignesSignees === lignesMesurees && sig.empreinteSignee === emp.empreinte;
-  if (memeListe) {
+  const verdict = verdictSignature(r, lignesMesurees);
+  if (verdict.etat === "signee") {
     L.push("> **SIGNÉE.** Je, " + sig.qui + ", ai lu les " + lignesMesurees
       + " lignes ci-dessus et je les accepte comme exclusions de la phase B du LAUF 4.");
     L.push(">");
@@ -1488,14 +1557,37 @@ export function exclusionsAlsText(r) {
     L.push("> course. Elle ne couvre que **" + sig.lignesSignees + "** lignes : si la mesure en");
     L.push("> rend un autre nombre, ou une autre empreinte, ce bloc le dit et la signature est");
     L.push("> à redemander. Empreinte de la liste signée : `" + emp.empreinte + "`.");
+  } else if (verdict.etat === "sans-empreinte") {
+    // R30 — L'INNOCENT. Une signature donnée AVANT que la garde porte une
+    // empreinte est une VRAIE signature : elle ne se traite pas en substitution.
+    L.push("> **SIGNATURE DONNÉE, À REDEMANDER SOUS LA FORME ACTUELLE — ET CE N'EST PAS UNE");
+    L.push("> SUBSTITUTION.** " + sig.qui + " a signé une liste de " + sig.lignesSignees
+      + " lignes le " + sig.jour + (sig.mots ? ", mot pour mot : « " + sig.mots + " »" : "")
+      + ". Mais cette signature est de l'**ancienne forme** : elle ne porte **aucune empreinte**,");
+    L.push("> et un compte ne distingue pas " + sig.lignesSignees + " lignes de " + sig.lignesSignees
+      + " AUTRES lignes (mesuré le 15.10.2026 en arbre jetable). "
+      + (verdict.memeCompte
+        ? "Le compte concorde ici — **et il ne prouve rien.**"
+        : "Le compte a changé depuis : celle-ci porte " + lignesMesurees + " lignes.")
+      + " Empreinte de la liste mesurée ici : `" + emp.empreinte + "`.");
+    L.push(">");
+    L.push("> **Ce qui manque n'est pas la décision de " + sig.qui + ", c'est la FORME de sa");
+    L.push("> preuve.** À faire une seule fois : rejouer `--porte-b --exclusions` sur la tête");
+    L.push("> posée, lui faire lire la liste imprimée, et porter DANS `SIGNATURE_PHASE_B`");
+    L.push("> l'empreinte que cette course imprime. **Personne n'écrit une empreinte à sa");
+    L.push("> place** : il signe une liste qu'il a lue.");
+  } else if (verdict.etat === "liste-substituee") {
+    L.push("> **LISTE SUBSTITUÉE — LA SIGNATURE NE COUVRE PAS CETTE LISTE.** " + sig.qui
+      + " a signé " + sig.lignesSignees + " lignes le " + sig.jour + ", empreinte `"
+      + sig.empreinteSignee + "` ; celle-ci en porte " + lignesMesurees + ", empreinte `"
+      + emp.empreinte + "`. **LE NOMBRE EST LE MÊME ET LA LISTE A CHANGÉ** : c'est exactement");
+    L.push("> le cas qu'un compte de lignes laissait passer. La signature est à redemander, et");
+    L.push("> ce qui a bougé se lit au relevé, fonction par fonction.");
   } else if (sig) {
     L.push("> **SIGNATURE PÉRIMÉE — À REDEMANDER.** " + sig.qui + " a signé une liste de "
       + sig.lignesSignees + " lignes le " + sig.jour + ", empreinte `" + sig.empreinteSignee
-      + "` ; celle-ci en porte " + lignesMesurees + ", empreinte `" + emp.empreinte + "`. "
-      + (sig.lignesSignees === lignesMesurees
-        ? "LE NOMBRE EST LE MÊME ET LA LISTE A CHANGÉ : un compte ne distingue pas 590 lignes de 590 autres lignes."
-        : "Le nombre de lignes a changé.")
-      + " Une signature ne couvre que la liste qu'elle a lue.");
+      + "` ; celle-ci en porte " + lignesMesurees + ", empreinte `" + emp.empreinte
+      + "`. Le nombre de lignes a changé. Une signature ne couvre que la liste qu'elle a lue.");
     L.push(">");
     L.push("> Ce qui a bougé depuis se lit au relevé, fonction par fonction. Tant que la");
     L.push("> signature n'est pas redonnée, la liste est **à signer** ; la porte B, elle, reste");
@@ -6658,13 +6750,7 @@ async function main(argv) {
       + ` (sans amont ${r.summe.fonctionsSansAmont}, sans aval ${r.summe.fonctionsSansAval}) ;`
       + ` par classe ${Object.entries(b.parClasse).map(([k, n]) => `${k} ${n}`).join(", ")} ;`
       + ` hors classe ${b.horsClasse} ; OUVERT ${b.ouvert}`
-      + ` ; liste ${(() => {
-        const sig = SIGNATURE_PHASE_B;
-        if (!sig) return "à signer";
-        const emp = empreinteDesExclusions(r);
-        if (sig.lignesSignees === emp.lignes && sig.empreinteSignee === emp.empreinte) return `signée par ${sig.qui} le ${sig.jour} (empreinte ${emp.empreinte})`;
-        return `SIGNATURE PÉRIMÉE (signée ${sig.lignesSignees} lignes empreinte ${sig.empreinteSignee} ; mesuré ${emp.lignes} lignes empreinte ${emp.empreinte}${sig.lignesSignees === emp.lignes ? " — MÊME NOMBRE, AUTRE LISTE" : ""})`;
-      })()}`);
+      + ` ; liste ${signatureKurz(verdictSignature(r))}`);
     if (argv.includes("--liste")) for (const [nom, f] of Object.entries(r.fonctions).sort((a, c) => cmp(a[0], c[0]))) {
       for (const e of f.porteB || []) console.log(`${e.classe}\t${nom}\t${e.cote}\t${e.motif}${e.reserve ? " — " + e.reserve : ""}`);
     }
