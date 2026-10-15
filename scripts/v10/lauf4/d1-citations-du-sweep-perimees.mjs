@@ -87,12 +87,75 @@ function socleZeilen(f) {
   return socleCache.get(f);
 }
 
-/** Le nom de méthode que porte RÉELLEMENT la ligne citée, s'il y en a un. */
-const nomDeLaLigne = (l) =>
-  ((l || "").match(/^\s*(?:async\s+)?([A-Za-z_$][\w$]*)\s*\(/) || [])[1] || null;
+/** Le nom que DÉCLARE réellement la ligne citée, s'il y en a un.
+ *
+ *  LES QUATRE FORMES. Ma première version ne connaissait que la méthode d'objet
+ *  (`async nom(a) {`), et M4 m'a rendu la mesure le 15.10.2026 en posant chez
+ *  elle la garde que je lui proposais : sur SON arbre, cette garde a écarté 12
+ *  portes dont les 12 citations étaient TOUTES JUSTES — son motif ne lisait
+ *  qu'une forme sur quatre. Ce que son détecteur a appris, le mien devait
+ *  l'apprendre : un chiffre de péremption bâti sur une seule forme de
+ *  déclaration compte comme périmé ce qui n'est qu'inconnu de son motif.
+ *
+ *  ET LE NOM PRÉFIXÉ PAR SON MODULE est une CONVENTION, pas une faute :
+ *  `unterkunft.problemMelden` se déclare `unterkunftProblemMelden`. Le nom de
+ *  la porte est donc un SUFFIXE du nom déclaré, et la comparaison est un
+ *  `endsWith` insensible à la casse de la jointure — jamais une égalité. C'est
+ *  la seule nuance que M4 a ajoutée à ma garde, et elle est juste. */
+const FORMEN = [
+  /^\s*export\s+(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(/,   // export async function nom(
+  /^\s*(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(/,             // function nom(
+  /^\s*(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?\(/, // const nom = async (a) =>
+];
+/** La méthode d'objet, qui est la forme la plus difficile à distinguer d'un
+ *  APPEL. Le discriminant n'est pas le nom, c'est ce qui suit la parenthèse
+ *  fermante : une déclaration ouvre un corps (`) {`), un appel ne l'ouvre pas.
+ *  Et la signature peut tenir sur plusieurs lignes — ma première version
+ *  exigeait `([^)]*)` sur la même ligne et perdait celles-là, ce qui a fait
+ *  monter « fausse des deux côtés » de 9 à 40 : une stricture qui perd de
+ *  vraies déclarations est aussi fausse qu'un motif qui en invente. */
+const MOTS = new Set(["if", "for", "while", "switch", "catch", "return", "function",
+  "await", "typeof", "new", "delete", "throw", "else", "do", "try", "expect", "it", "describe"]);
+function methodeDObjet(zeilen, i) {
+  const m = /^\s*(?:async\s+)?([A-Za-z_$][\w$]*)\s*\(/.exec(zeilen[i] || "");
+  if (!m || MOTS.has(m[1])) return null;
+  // équilibrage des parenthèses sur au plus cinq lignes, puis `{` attendu
+  let d = 0, vu = false;
+  // Trente lignes, pas cinq : la dernière irréductible de la mesure était
+  //  `async unterschreiben(id, gabarit, {` (ablage.js), dont la liste de
+  //  paramètres déstructurés court sur une dizaine de lignes. Une borne trop
+  //  courte ne rend pas « inconnu », elle rend « aucune déclaration » — donc
+  //  un faux. Le discriminant reste le même et c'est lui qui protège du
+  //  faux positif : la parenthèse fermante doit être suivie de `{`.
+  for (let j = i; j < Math.min(i + 30, zeilen.length); j++) {
+    const l = zeilen[j];
+    const von = j === i ? (zeilen[i].indexOf("(")) : 0;
+    for (let k = von; k < l.length; k++) {
+      if (l[k] === "(") { d++; vu = true; }
+      else if (l[k] === ")") {
+        d--;
+        if (vu && d === 0) return /^\s*\{/.test(l.slice(k + 1)) ? m[1] : null;
+      }
+    }
+  }
+  return null;
+}
+function nomDeLaLigne(zeilen, i) {
+  for (const re of FORMEN) {
+    const m = re.exec(zeilen[i] || "");
+    if (m) return m[1];
+  }
+  return methodeDObjet(zeilen, i);
+}
+
+/** La ligne citée déclare-t-elle LA porte attendue ? Égalité, ou suffixe pour
+ *  le nom préfixé par son module. */
+const estLaPorte = (declare, attendu) =>
+  !!declare && (declare === attendu
+    || declare.toLowerCase().endsWith(String(attendu).toLowerCase()));
 
 const vu = { portes: 0, citees: 0, lisibles: 0, socleLisible: 0 };
-const classe = { justeDesDeuxCotes: 0, fausseDesDeuxCotes: 0, perimeeParMaPose: [], reparreeParMaPose: 0 };
+const classe = { justeDesDeuxCotes: 0, fausseDesDeuxCotes: 0, fausseNommees: [], perimeeParMaPose: [], reparreeParMaPose: 0 };
 for (const t of tore) {
   vu.portes++;
   if (!t.datei || !t.zeile) continue;
@@ -104,12 +167,16 @@ for (const t of tore) {
   if (!s) { fehler.push(`colonne témoin absente : ${t.datei} illisible sur origin/v2-socle`); continue; }
   vu.socleLisible++;
   const attendu = String(t.porte).split(".").pop();
-  const chezMoi = nomDeLaLigne(a[t.zeile - 1]) === attendu;
-  const surSocle = nomDeLaLigne(s[t.zeile - 1]) === attendu;
+  const chezMoi = estLaPorte(nomDeLaLigne(a, t.zeile - 1), attendu);
+  const surSocle = estLaPorte(nomDeLaLigne(s, t.zeile - 1), attendu);
   if (chezMoi && surSocle) classe.justeDesDeuxCotes++;
-  else if (!chezMoi && !surSocle) classe.fausseDesDeuxCotes++;
+  else if (!chezMoi && !surSocle) {
+    classe.fausseDesDeuxCotes++;
+    classe.fausseNommees.push({ porte: t.porte, ort: `${t.datei}:${t.zeile}`, attendu,
+      trouve: nomDeLaLigne(a, t.zeile - 1) || "(aucune déclaration)" });
+  }
   else if (!chezMoi && surSocle) classe.perimeeParMaPose.push({ porte: t.porte, ort: `${t.datei}:${t.zeile}`,
-    attendu, trouve: nomDeLaLigne(a[t.zeile - 1]) || "(aucune déclaration)" });
+    attendu, trouve: nomDeLaLigne(a, t.zeile - 1) || "(aucune déclaration)" });
   else classe.reparreeParMaPose++;
 }
 
@@ -129,6 +196,11 @@ console.log(`PÉRIMÉE PAR MA POSE               : ${classe.perimeeParMaPose.len
 console.log("");
 for (const [f, n] of [...parFichier].sort((a, b) => b[1] - a[1]))
   console.log(`${String(n).padStart(5)}  ${f}`);
+if (classe.fausseNommees.length) {
+  console.log("\nles fausses des DEUX côtés, nommées (elles ne sont pas à moi, et elles ne se cachent pas) :");
+  for (const p of classe.fausseNommees)
+    console.log(`  ${p.ort.padEnd(52)} attendu « ${p.attendu} » · trouvé « ${p.trouve} »`);
+}
 if (classe.perimeeParMaPose.length) {
   console.log("\nchacune, nommée :");
   for (const p of classe.perimeeParMaPose)
