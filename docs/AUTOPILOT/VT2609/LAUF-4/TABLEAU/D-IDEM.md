@@ -141,6 +141,54 @@ Têtes : `kraftstoff/repository.js` 8, `legacy/App.jsx` 6,
 > du sable. **Étape 0 : reprendre la liste de D1 nommément et dire, site par
 > site, lesquels des 50 elle retient et pourquoi.**
 
+### LA CLASSE NEUVE DE K2 — « ÉCRIT À CÔTÉ » — MESURÉE, ET ELLE N'EST PAS OÙ ON LA CHERCHERAIT
+COORD me demande de chercher dans mes 36 la forme de `markAlleGelesen` : une
+porte idempotente qui écrit **au mauvais destinataire**, pire qu'une porte qui
+écrit deux fois puisque le second tour ne la révèle pas. Relevé fait.
+
+**① LE MÉCANISME EST CONFIRMÉ, À LA LIGNE EXACTE.**
+`src/modules/notifications/logic.js:137`, dernière ligne de la comparaison :
+
+```js
+return n.an === "ma:*" || n.an === "ma:" + who.id;
+```
+
+C'est le repli, atteint quand `who.art` n'est pas `"dispo"` et que l'avis n'est
+pas adressé à un compte. Si `who.id` est absent, le terme devient littéralement
+`"ma:undefined"` : **seule la branche `"ma:*"` matche encore, donc seuls les avis
+DIFFUSÉS sont marqués lus, jamais ceux de l'homme visé.** Le geste réussit, le
+monde bouge, et il a bougé ailleurs. Et deux lignes plus haut,
+`if (istKontoZiel(n.an)) return !!who.kontoId && …` : un `kontoId` absent rend
+de la même façon illisibles les avis adressés à un compte nommé — c'est le
+second champ que COORD nomme.
+
+**② ET VOICI CE QUI ÉVITE UNE GRANDE CAMPAGNE FAUSSE — À LIRE AVANT DE CORRIGER
+QUOI QUE CE SOIT.** J'ai relevé la forme `"ma:" + <variable>` dans tout `src/` :
+**plus de 100 sites d'appel**, dans 25 fichiers (`kraftstoff` 20,
+`antraege` 15, `verwaltung` 9, `notifications/ereignisse.js` 9, `fuhrpark` 8…).
+
+> **CE N'EST PAS LE DÉFAUT. C'EST LA CONVENTION DE LA MAISON POUR ENVOYER.**
+> Le champ `an` d'un avis EST la chaîne `"ma:<id>"` — c'est ce que le magasin
+> range et ce que la comparaison relit. Le piège du descripteur de D1 porte sur
+> la **LECTURE** (`notificationsRepository.list` veut `{ art: "ma", id }`), pas
+> sur l'écriture. Qui prendrait « le descripteur, jamais la chaîne » pour une
+> consigne générale irait « corriger » cent sites d'envoi corrects et casserait
+> la messagerie entière. **Le défaut est dans le `who` INCOMPLET que l'appelant
+> fabrique, jamais dans le `"ma:" + id` de l'envoi.**
+
+**③ CE QUI EST À MOI, ET CE QUI NE L'EST PAS.** La ligne 137 et ses appelants
+sont dans `src/modules/notifications/` — le magasin des avis, pas une de mes
+36 portes. **Je n'y écris pas** : c'est le constat de K2, et le découpage est par
+fonction. Ce que la fenêtre neuve doit faire sur MES 22, c'est la question
+étroite, et seulement elle : *la porte envoie-t-elle un avis dont le
+destinataire dérive d'un id qui peut être absent ?* Le test est le témoin
+contraire de D1 — poser l'avis, puis le relire avec le `who` COMPLET de l'homme
+visé ; s'il ne le voit pas alors qu'un `ma:*` passe, c'est « écrit à côté ».
+Premières candidates parmi mes 22, parce qu'elles adressent un homme nommé :
+`fgProblemRepository.melden`, `fuhrparkRepository.panneMelden`,
+`nichtkonformitaetenRepository.erklaerungAnfordern`,
+`zeitbefundRepository.abwesenheitEintragen`.
+
 ### LE DÉCOUPAGE EST PAR FONCTION, PAS PAR FICHIER — VÉRIFIÉ, RIEN À RENDRE
 COORD tranche que `lnAnfrageRepository.anfordern` (`anfrageRepository.js:57`)
 est **à D2, un seul propriétaire** : elle figurait sous deux `chez` dans la
