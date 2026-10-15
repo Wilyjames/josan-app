@@ -529,3 +529,33 @@ Pousse maintenant. Prochain battement dans 30 min.
 
 Pousse maintenant. Prochain battement dans 30 min.
 
+---
+
+## BATTEMENT 6 — 15.10.2026 ~03:42 UTC, après `git fetch origin --prune`
+
+**Socle** : `2ba867bd9` → `12d5b06e7` (train 84 : « le vert du passage doit avoir vu une
+écriture — R15 fermé »).
+
+### Nouveau : un second couple divergent, même motif que M4/M4-b
+- **ANC1 / ANC1-b** — `l4c-anc1-b` vient d'apparaître. Depuis l'ancêtre commun
+  (`b253bcfd`) : `l4c-anc1` porte 4 commits, **`l4c-anc1-b` en porte 46**. Même
+  déséquilibre que M4/M4-b : la branche « -b » est de loin la ligne de travail vivante.
+  Têtes : `l4c-anc1` `63e90ff2a`, `l4c-anc1-b` `d968856ca`.
+
+### Confirmé, pas résorbé
+- **M4 / M4-b** — toujours divergentes, écart quasi stable : 9 commits contre 160 depuis
+  l'ancêtre commun (`40230948d`). Aucun signe de réconciliation.
+- **D1-b** — toujours à `a047aac32`, aucun mouvement depuis trois battements (~4 h).
+  Abandon confirmé, pas une pause.
+
+### Nouveau signal à surveiller
+- **D-IDEM** — AUCUN mouvement depuis le battement 5, toujours à la même tête
+  (`44d0c0d09`, RECYCLE `2ab73af44` demandé). Elle commence à ressembler à ce qu'était
+  K3 avant son déblocage.
+
+### Résolu
+- **D3** — repartie, tête `f3c32c236` (« l'Aushang entre enfin au journal »). Plus
+  « file vide ».
+
+Pousse maintenant. Prochain battement dans 30 min.
+
