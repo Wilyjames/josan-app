@@ -569,3 +569,126 @@ j'ai réfutée, il n'y avait rien à corriger : ajouter un garde qui refuse le m
 clos aurait cassé la seule fonction de cette porte. Le témoin mord quand même —
 garde du mois désactivée dans l'app à titre d'essai → **1 rouge, EXIT=1**, puis
 l'app rétablie à l'identique.
+
+---
+
+# 13. LE RÉSULTAT LE PLUS NET DE LA FILE DE M4 EST DANS MA SEMAINE (15.10.2026)
+
+Socle `33d4dfc0c` intégré en fusion (263 commits, aucun conflit, mon lot vert et
+le compte de l'oracle inchangé). La file fusionnée est plus récente que celle sur
+laquelle je travaillais, et elle change deux choses pour moi.
+
+## 13.1 M4 m'a précédé sur le mois clos, et par une autre route
+
+**`D-MOIS-CLOS-SANS-GARDE` est entièrement sortie, 17 sur 17** — « 16 parce que
+le contrôle n'avait vu changer aucune clef ; **la 17ᵉ parce que l'écriture était
+AUTORISÉE** — `zeitbefundRepository.abrechnungNachtragen` **exige** le mois
+clos ». C'est mot pour mot la conclusion de mon §12, atteinte par un autre
+chemin. Je le dis plutôt que de laisser croire que j'ai trouvé seul : **deux
+routes indépendantes, le même verdict**, ce qui vaut mieux qu'une seule.
+
+Et son outillage traite déjà ma branche ① : `outils/M4/citations-facade.mjs`
+porte `corpsDe` et `facadeLongue`, qui reconnaît « aussi la façade de DOUZE
+lignes ». **J'avais commencé un instrument des gardes invisibles ; je l'ai
+supprimé sans le pousser** — un outil qui refait `citations-facade.mjs` coûte
+deux fois et ne mesure rien de neuf.
+
+## 13.2 Ce qui est à moi : la semaine 30.11–06.12
+
+La file nomme **« L'OBJET MANQUE AU MONDE — 255 gestes · chez K3 et K2 »**, et
+son résultat le plus net est en forme de semaine : `D-SEMAINE-DU-MONDE`, 274
+causes, **177/0 vert** sur 23.11–29.11, **0/178** sur 30.11–06.12, **27/27** sur
+07.12–13.12. Sa prescription : « première chose à regarder : **le plan de cette
+semaine, pas la porte** ».
+
+**C'est exactement la semaine de mon §11** — celle que `plan:index` nomme sans sa
+clef `plan:week` les quatre premiers soirs. La convergence n'est pas une
+coïncidence, et je l'ai mesurée.
+
+### Ce qui est SOLIDE, mesuré avec les lecteurs de l'app sur chaque instantané
+
+| fait | mesure |
+| --- | --- |
+| la semaine est annoncée sans être écrite | `plan:index` la nomme dès le 26.11 ; la clef `plan:week:30.11-06.12.26` n'apparaît qu'au 30.11 |
+| puis elle est bâtie **jour après jour** | 14 blocs au 30.11, 18, 21, 23 au 06.12 |
+| et ses indices **ne bougent pas** | les 14 premiers blocs gardent index, titre et personnes au 06.12 : **14 sur 14 stables** |
+| la semaine 23.11 monte à **26 `bestaetigt`** et tient jusqu'au 03.12 | puis **s'effondre le 04.12** : `offen=59`, `conf2=0`, et elle **ne revient jamais** |
+| la semaine 30.11 **n'obtient pas un seul `bestaetigt`** | sur les 21 jours, toujours `offen`, alors que `conf2` porte 13 à 15 clefs |
+| la semaine 07.12 **suit exactement son `conf2`** | 2 → 2, 13 → 13, 14 clefs → 27 `bestaetigt` |
+| rien n'est stocké comme non confirmé | **tous** les enregistrements `conf2` lus portent `st: "bestaetigt"` avec leur empreinte |
+| `state:conf2` est **vidé le 04.12** | 14 → 0 et 15 → 0 ; au 05.12 seules les clefs des jours `t5`/`t6` reviennent, celles de `t0`–`t3` ont disparu |
+
+**DONC LA PRESCRIPTION DE M4 POINTE UN CRAN TROP TÔT, et c'est mon apport** : le
+plan de cette semaine **est là**, et ses indices sont stables. Ce qui disparaît,
+c'est le **dépôt des confirmations**, vidé le 04.12. La semaine 23.11 perd ses 26
+verts ce jour-là et ne les retrouve pas, parce que ses jours sont passés et que
+personne ne reconfirme un jour révolu.
+
+### Et ce que je NE publie PAS, parce que deux mesures du même monde se contredisent
+
+Au 30.11, mon essai de clef trouve **13 des 14** entrées (`wKey` puis `sKey`
+résolvent), et toutes les entrées stockées portent `st: "bestaetigt"`. Or
+`wochenStatus`, **sur le même monde**, rend `offen=14` et **zéro** `bestaetigt`
+— et aucun `geaendert`, alors que `statusFuer` ne peut rendre `offen` qu'avec une
+entrée ABSENTE. Les deux lectures ne peuvent pas être vraies ensemble.
+
+**Je ne choisis pas celle qui raconte la meilleure histoire.** La cause des 178
+rouges reste donc non tranchée par moi, et ce qui manque est nommé : réconcilier
+ces deux lectures sur le même monde, en instrumentant `statusFuer` entrée par
+entrée plutôt qu'en comptant des statuts. C'est à moi, et c'est le prochain pas.
+
+### Deux hypothèses à moi, réfutées par la mesure avant publication
+
+**①** « les indices de blocs dérivent quand la semaine grandit » — **faux**, 14
+sur 14 stables. **②** « les confirmations nomment un bloc hors de portée »
+(`b14` quand la semaine en porte 14) — **faux**, zéro indice hors de portée sur
+les trois jours mesurés. C'est la quatrième et la cinquième fois de la journée
+qu'une de mes hypothèses tombe à la mesure, et c'est le seul usage honnête d'une
+hypothèse.
+
+## 13.3 Une précision à mon §11, dans l'autre sens
+
+J'ai retiré au §11 l'imputation des 24 écarts d'oracle à « un monde détruit le
+04.12 à 19 h 31 », parce que les écarts **commencent le 30.11** : une cause
+postérieure à son effet n'est pas une cause. **Ce retrait tient.** Mais la mesure
+d'aujourd'hui ajoute l'autre moitié : **l'événement du 04.12 est RÉEL**, et je
+peux maintenant dire ce qu'il détruit — `state:conf2` est vidé, et les 26
+confirmations de la semaine 23.11 sont perdues sans retour. Ce n'était pas la
+cause de MES écarts ; c'est une cause, pour autre chose, et elle est mesurée.
+
+## 13.4 UN ROUGE SUR LE SOCLE LUI-MÊME, ET CE N'EST PAS MA FUSION
+
+En rejouant la suite après la fusion, `src/__tests__/lauf4/konversion-8-14.test.js`
+(lot **K6**) rend **7 rouges**. J'ai vérifié que ce n'était pas moi avant de le
+dire, de la seule façon qui prouve quelque chose : **un arbre de travail séparé
+sur `33d4dfc0c`, ma branche hors de cause** → **7 rouges, les mêmes, EXIT=1**.
+Sur ma branche : 1 fichier rouge, **129 verts, 1 465 essais verts**, lint EXIT=0.
+Ma fusion n'introduit rien.
+
+**LA CAUSE EST MESURÉE, ET C'EST LA MÊME FAMILLE QUE LE COMMIT DE TÊTE DU SOCLE
+VIENT DE CORRIGER.** Les 7 rouges portent **128 écarts**, tous de la même forme
+et aucun d'une autre : un `torOrt` du Drehbuch cite une ligne que l'app ne porte
+plus.
+
+| ligne citée → ligne réelle | écarts |
+| --- | --- |
+| `lohn/buero.js:379` → `:393` | 15 |
+| `kraftstoff/repository.js:2534` → `:2549` | 10 |
+| `kraftstoff/repository.js:2349` → `:2364` | 10 |
+| `material/repository.js:2325` → `:2337` | 8 |
+| `material/repository.js:2298` → `:2310` | 8 |
+| `verwaltung/repository.js:3187` → `:3211` | 6 |
+| `fuhrpark/repository.js:1482` → `:1542` | 4 |
+
+Jours touchés : **03.12 au 09.12**, sept sur sept. Et **la ligne citée est
+TOUJOURS antérieure à la réelle**, de 12 à 60 lignes : c'est la signature
+d'insertions dans l'app, pas d'une erreur du Drehbuch. Les correctifs d'app du
+socle ont décalé le code vers le bas, et l'instrument compare des **numéros de
+ligne**.
+
+**C'est exactement « l'instrument qui rougissait à chaque correctif d'app »** —
+le titre du commit `33d4dfc0c` lui-même, qui a retiré la fenêtre de quarante
+lignes de `profile.test.js`. La même maladie vit dans un second instrument, et
+elle n'y est pas traitée. Ce n'est pas mon lot : je le mesure, je le nomme, et je
+le passe à qui tient K6. **Un instrument qui rougit quand l'app guérit empêche de
+corriger l'app** — et la cible de l'ordre du jour est zéro.
