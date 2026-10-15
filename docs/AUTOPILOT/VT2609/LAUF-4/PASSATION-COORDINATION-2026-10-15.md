@@ -569,3 +569,33 @@ Les deux obstacles du J0 que le mandat de F1 donne **nommement a la coordination
 nombre de gestes JOUES.** Le JOUBAR compte les gestes jouables ; la phase F en a
 joue **2**, et aucun n est de moi. C est le mauvais chiffre, et c est la seule
 chose de cette passation qui compte vraiment.
+
+## § 9 — Ce qui attend le poseur suivant (15.10, limite d'usage)
+
+**POSABLE, NON POSE : branche `konversion`, tete `723de4322`.**
+Cinquieme et dernier instrument de la famille du peage, et le seul qui
+rougissait SUR LE SOCLE (7 rouges). Cure : la clause ne compare plus le
+`torOrt` d'un geste au `datei:zeile` du registre numero compris, mais au
+seul FICHIER ; le registre regenere fait foi sur l'emplacement. Trois
+mesures faites, pas une deduction : au repos 21 passes ; 90 lignes inserees
+dans `src/data/repositories/planung.js` -> 21 passes (immunite) ; un
+`torOrt` nommant `src/modules/NEANT/inexistant.js` -> 1 echec avec le motif
+attendu (sabotage). **La chaine des 15 commandes n'a PAS ete jouee sur cette
+branche** : elle se pose comme n'importe quel lot, dans l'ordre corrige
+(gate-sweep d'abord, recalage, chaine, portes, banc, build), base epinglee
+par SHA.
+
+Restent en attente, dans cet ordre :
+1. le couple de la signature — `l4c-k1 5689d7432` (avec R30) + `phases-bcde
+   6ffe64f45` — sur le BON d'A2. **Les deux moniteurs qui guettaient A2 ont
+   ete arretes** ; le prochain poseur les rearme ou relit `origin/l4c-a2`
+   a la main.
+2. les quinze Grundloehne (`state:lohnsaetze`), dernier verrou du jour 1 de
+   la phase F. Wilfrid a delegue la decision ; le Vorschlag de la
+   coordination cloud est de prendre les fixtures pour foi et de nommer la
+   direction connue.
+3. K7 a leve les 5 gestes Fuhrpark (`l4c-k7`, `c9f10fd05`) : l'ancre etait
+   la, mais les cinq echouent encore au vrai juge d'ecran parce que leur
+   `rezept.familie` (`be/fuhrpark-1/2/3.mjs`) n'est pas au catalogue des 136
+   familles chargees. **Gabarit BE manquant, pas ancre manquante** — routé
+   pour CET, a ne pas reclasser en defaut d'ancre.
