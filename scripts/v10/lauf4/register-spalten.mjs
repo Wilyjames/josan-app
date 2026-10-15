@@ -101,6 +101,7 @@
 //     été joué : sa preuve ne se reporte pas sur le geste nouveau).
 // ============================================================
 import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FENSTER, liesDrehbuch, DREHBUCH_DIR } from "./geste-schema.mjs";
@@ -614,22 +615,61 @@ export function zelle(treffer) {
 
 const ZEILEN_CACHE = new Map();
 let LESUNGEN = 0;
+let ENTFALTUNGEN = 0;
 
-/** Le nombre de lectures PHYSIQUES faites depuis le début (la garde s'en sert). */
+/** Le nombre de lectures PHYSIQUES d'octets faites depuis le début. */
 export function beweisZeilenLesungen() { return LESUNGEN; }
 
-/** Vide le cache (une garde qui mesure le coût repart de zéro). */
-export function beweisZeilenCacheLeeren() { ZEILEN_CACHE.clear(); LESUNGEN = 0; }
+/** Le nombre de DÉCODAGES+DÉCOUPAGES faits — c'est ce que le cache évite. */
+export function beweisZeilenEntfaltungen() { return ENTFALTUNGEN; }
 
-/** Les lignes d'un fichier de preuve, lues UNE FOIS tant qu'il ne change pas. */
+/** Vide le cache (une garde qui mesure le coût repart de zéro). */
+export function beweisZeilenCacheLeeren() { ZEILEN_CACHE.clear(); LESUNGEN = 0; ENTFALTUNGEN = 0; }
+
+/**
+ * LES LIGNES D'UN FICHIER DE PREUVE, DÉPLIÉES UNE FOIS PAR CONTENU DISTINCT.
+ *
+ * 15.10.2026 (K12, sur une mesure du boss reproduite par la coordination) —
+ * LA CLEF ÉTAIT `taille \u0000 mtimeMs`, ET ELLE NE VOYAIT PAS CERTAINS
+ * CHANGEMENTS. Deux écritures de MÊME TAILLE dans la MÊME MILLISECONDE
+ * rendent une marque IDENTIQUE : le cache servait alors une mesure périmée,
+ * et c'est ma propre garde (« un fichier qui change en cours de course est
+ * relu ») qui disait le contraire. Mesuré rouge sur NTFS, vert sous Linux —
+ * donc aucun des deux établis ne se trompait : LA CLEF ÉTAIT FAUSSE PARTOUT,
+ * et un seul des deux systèmes de fichiers le rendait visible.
+ * Le taux, lui, n'est PAS établi : 19 collisions sur 20 chez le boss, 4 sur
+ * 20 chez la coordination. Un facteur cinq — donc le rouge est INTERMITTENT
+ * et un rejeu vert ne prouverait rien. L'épreuve posée avec ce correctif
+ * FORCE la collision (`utimesSync` repose la même date après chaque
+ * écriture) au lieu de l'espérer.
+ *
+ * LA CLEF EST DÉSORMAIS L'EMPREINTE DU CONTENU, et le marché est mesuré,
+ * pas supposé (29 fichiers de preuve, 11,6 Mo) :
+ *   statSync seul . . . . . . . . . . . . . .   0,6 ms   (ce qu'on abandonne)
+ *   readFileSync en Buffer  . . . . . . . . .  12,1 ms   (ce qu'on paie)
+ *   sha1 des Buffers  . . . . . . . . . . . .  17,5 ms   (ce qu'on paie)
+ *   readFileSync en utf8 (le DÉCODAGE) . . .  216,8 ms   <- ce qu'on garde
+ *   split des chaînes déjà décodées . . . . .   6,7 ms   <- ce qu'on garde
+ * Le décodage utf8 est DIX-HUIT FOIS le coût de la lecture d'octets : c'est
+ * lui que le cache évitait vraiment, et il l'évite encore. Ce qui change,
+ * c'est que les octets sont relus à chaque demande (12,1 ms pour les 29
+ * fichiers) afin que la clef porte sur LE CONTENU et non sur son journal.
+ *
+ * CE N'EST DONC PAS UN AFFAIBLISSEMENT MAIS L'INVERSE : la garde affirmait
+ * une propriété que la clef ne pouvait pas tenir ; la clef la tient
+ * maintenant. Et `LESUNGEN` ne veut plus dire la même chose — les octets
+ * sont lus à chaque demande — donc le compte que la garde du coût mesure est
+ * `ENTFALTUNGEN`, qui est la grandeur que le cache économise réellement.
+ */
 export function beweisZeilen(datei, { dir = LAUF4_DIR } = {}) {
   const pfad = join(dir, datei);
-  const st = statSync(pfad);
-  const marke = `${st.size}\u0000${st.mtimeMs}`;
+  const roh = readFileSync(pfad);
+  LESUNGEN += 1;
+  const marke = createHash("sha1").update(roh).digest("hex");
   const hab = ZEILEN_CACHE.get(pfad);
   if (hab && hab.marke === marke) return hab.zeilen;
-  const zeilen = readFileSync(pfad, "utf8").split("\n");
-  LESUNGEN += 1;
+  const zeilen = roh.toString("utf8").split("\n");
+  ENTFALTUNGEN += 1;
   ZEILEN_CACHE.set(pfad, { marke, zeilen });
   return zeilen;
 }
@@ -934,7 +974,26 @@ export function einzelparameterTore(tore = null) {
   return Object.freeze(raus);
 }
 
-let _bascule = null;
+// 15.10.2026 (K12) — LE MÉMO DE LA BASCULE EST RETIRÉ, ET C'EST LA MÊME
+// FAMILLE QUE LA CLEF DE STAT CORRIGÉE PLUS HAUT. Il gardait son résultat
+// tant que la MARQUE était la même, alors que la jambe (b) se lit DANS LES
+// PREUVES : une preuve qui change en cours de course n'était pas vue, et la
+// valeur rendue était périmée sous une clef inchangée. C'est exactement le
+// défaut que K2 a attrapé le même jour dans la mémoïsation de `fussabdruck`
+// chez la coordination — UN CACHE DONT LA CLEF N'EST PAS LE CONTENU REND UN
+// FAUX VERT SUR LA GARDE MÊME QUI SERT À LES ATTRAPER.
+//
+// ET J'AI MESURÉ POURQUOI JE LE RETIRE AU LIEU DE LE RÉPARER : rendre sa
+// clef saine exige l'empreinte du corpus de preuves, donc de le LIRE —
+// 32,7 ms, c'est-à-dire tout ce que le mémo économisait (22 à 33 ms par
+// appel). Une clef saine n'y coûterait pas moins cher que l'absence de
+// mémo : il n'y a donc rien à sauver, et je paie les ~25 ms.
+//
+// LE MÉMO DE `einzelparameterTore` RESTE, ET C'EST UNE EXPOSITION NOMMÉE,
+// PAS UN OUBLI : sa valeur dérive du balayage entier (`balayen`), donc une
+// clef saine y coûterait ~11 s PAR ACCÈS au lieu de 25 ms. Il est vidé par
+// `dettenCacheLeeren()`, que les gardes appellent entre deux états. Je
+// l'écris ici pour que personne ne le découvre comme une surprise.
 /** LES DEUX JAMBES DE LA BASCULE, MESURÉES.
  *
  *  « Corrigé » et « mesuré » sont deux dates, et entre elles le registre lit
@@ -947,7 +1006,7 @@ let _bascule = null;
  *  date dit quand on a écrit, pas ce qu'on a écrit.
  */
 export function basculeGemessen(marke = "RIEN n'a été écrit") {
-  if (_bascule && _bascule.marke === marke) return _bascule;
+
   let a = false;
   try {
     a = readFileSync(join(RACINE, "scripts", "v10", "lauf4", "banc", "pruefer.mjs"), "utf8")
@@ -957,12 +1016,12 @@ export function basculeGemessen(marke = "RIEN n'a été écrit") {
   for (const datei of bancDateien()) {
     if (beweisZeilen(datei).some((l) => l.includes(marke))) { b = true; break; }
   }
-  _bascule = Object.freeze({ marke, jambeAErfuellt: a, jambeBErfuellt: b, gemessenAm: null });
-  return _bascule;
+  return Object.freeze({ marke, jambeAErfuellt: a, jambeBErfuellt: b, gemessenAm: null });
+
 }
 
 /** Le cache des deux dérivations, vidé quand les preuves changent sous nous. */
-export function dettenCacheLeeren() { _einzel = null; _bascule = null; }
+export function dettenCacheLeeren() { _einzel = null; }
 
 export const VERTS_EN_DOUTE = Object.freeze([
   Object.freeze({

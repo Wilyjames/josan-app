@@ -60,7 +60,7 @@
 //  ce banc.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync, existsSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { readFileSync, existsSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, statSync, utimesSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { repositoriesVon, nacktAlle } from "../../scripts/v10/gardes/g8-bildschirm-je-tuer.mjs";
@@ -71,7 +71,7 @@ import {
 import {
   beweiseLaden, spaltenFuerTore, gruenMitBeweis, SPALTEN_GATE, SEITEN, STAENDE, OFFEN, PASS, FAIL, BLOCKED, herkunftVon,
   LAUF4_DIR, BEWEIS_ORDNER, DATEI_MUSTER,
-  beweisTraegtSeinGeste, beweisZeilen, beweisZeilenLesungen, beweisZeilenCacheLeeren, idDerZeile, kontrollZiele,
+  beweisTraegtSeinGeste, beweisZeilen, beweisZeilenLesungen, beweisZeilenEntfaltungen, beweisZeilenCacheLeeren, idDerZeile, kontrollZiele,
   HORS_BANC, RACINE as RACINE_PROJEKT, VERTS_EN_DOUTE, ENTSCHIEDENES_VERHALTEN,
   einzelparameterTore, basculeGemessen,
 } from "../../scripts/v10/lauf4/register-spalten.mjs";
@@ -386,7 +386,16 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     const demandes = 400;
     for (let i = 0; i < demandes; i += 1) beweisZeilen(dateien[i % dateien.length]);
     const attendu = Math.min(demandes, dateien.length);
-    expect(beweisZeilenLesungen(), `${demandes} demandes sur ${attendu} fichiers : le fichier est relu à chaque demande`).toBe(attendu);
+      expect(beweisZeilenEntfaltungen(),
+        `${demandes} demandes sur ${attendu} fichiers : le contenu est DÉPLIÉ à chaque demande`).toBe(attendu);
+      // 15.10.2026 — ET LE COMPTE QUE CETTE GARDE MESURE A CHANGÉ DE NOM AVEC LA
+      // CLEF. Les octets sont désormais relus à CHAQUE demande (12,1 ms pour les
+      // 29 fichiers de preuve, 11,6 Mo) parce que la clef porte sur le CONTENU ;
+      // ce que le cache économise est le DÉCODAGE utf8 + le découpage (216,8 + 6,7
+      // ms), soit dix-huit fois plus. La garde mesure donc l'économie réelle, et
+      // le coût assumé est écrit ici plutôt que caché derrière l'ancien compte.
+      expect(beweisZeilenLesungen(),
+        "les octets sont lus à chaque demande : c'est le prix d'une clef qui porte sur le contenu").toBe(demandes);
 
     // ET LE CACHE NE SERT JAMAIS UNE MESURE PÉRIMÉE : un fichier qui change
     // en cours de course est relu. Sans cette moitié, l'économie ci-dessus
@@ -397,6 +406,35 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     expect(idDerZeile(beweisZeilen(nom, { dir: bac })[0])).toBe("avant");
     writeFileSync(join(bac, nom), JSON.stringify({ id: "apres" }) + "\n");
     expect(idDerZeile(beweisZeilen(nom, { dir: bac })[0]), "le cache sert une mesure périmée").toBe("apres");
+
+    // 15.10.2026 (mesure du boss sur NTFS, reproduite par la coordination) —
+    // LA COLLISION EST FORCÉE, PAS ESPÉRÉE. L'ancienne clef était
+    // `taille \u0000 mtimeMs` : deux écritures de MÊME TAILLE dans la MÊME
+    // milliseconde rendaient une marque identique et le cache servait une
+    // mesure périmée. Le rouge était INTERMITTENT — 19 collisions sur 20 chez
+    // le boss, 4 sur 20 chez la coordination, un facteur cinq — donc un rejeu
+    // vert n'aurait rien prouvé. Ici la date est REPOSÉE À L'IDENTIQUE après
+    // chaque écriture (`utimesSync`) et les deux contenus font le même nombre
+    // d'octets : la marque de l'ancienne clef est alors identique PAR
+    // CONSTRUCTION, sur tout système de fichiers, à chaque tour. Une garde qui
+    // dépend de la granularité de l'horloge n'est pas une garde.
+    const fest = new Date(1763000000000);
+    const paar = [JSON.stringify({ id: "aaaaa" }) + "\n", JSON.stringify({ id: "bbbbb" }) + "\n"];
+    expect(paar[0].length, "les deux contenus doivent faire la MÊME taille, sinon rien n'est forcé")
+      .toBe(paar[1].length);
+    for (let tour = 0; tour < 25; tour += 1) {
+      const attendu2 = tour % 2 === 0 ? "aaaaa" : "bbbbb";
+      writeFileSync(join(bac, nom), paar[tour % 2]);
+      utimesSync(join(bac, nom), fest, fest);
+      const st = statSync(join(bac, nom));
+      expect(`${st.size}\u0000${st.mtimeMs}`,
+        `tour ${tour} : la collision n'est pas forcée, l'épreuve ne prouverait rien`)
+        .toBe(`${paar[0].length}\u0000${fest.getTime()}`);
+      expect(idDerZeile(beweisZeilen(nom, { dir: bac })[0]),
+        `tour ${tour} : le cache sert une mesure périmée sous une marque de stat IDENTIQUE`)
+        .toBe(attendu2);
+    }
+
     rmSync(bac, { recursive: true, force: true });
   });
 
