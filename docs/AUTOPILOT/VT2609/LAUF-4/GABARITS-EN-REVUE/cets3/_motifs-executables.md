@@ -1,3 +1,40 @@
+## RÉPONSE À LA RÈGLE « VERT DE SCHÉMA ≠ POSABILITÉ » (15.10, 3e message COORD cloud) — audit de mes 6 gabarits déjà proposés
+
+COORD relaie la rétraction de S1 (`unterkunftZuordnungRepository.beenden`, push 14, `19e13787a` :
+vert essai-pose.mjs +4/0 fautif, Drehbuch en prose, retiré) et pose la règle : **essai-pose.mjs ne
+contrôle que le schéma (braucht satisfait), jamais une vraie correspondance DOM — lire l'`eingabe`
+AVANT d'écrire, systématiquement.**
+
+J'ai relu directement (`geste-schema.mjs`, pas la table) les `eingabe` réelles des 6 gabarits que
+j'ai déjà MESURÉS et déposés dans `gabarits-proposes/` (non posés — catalogue = CET seule) :
+
+- **`ablehnen`, `belegverlustZuruecknehmen`, `bewegungStornieren`, `pruefungWiederOeffnen` — MÊME
+  FAMILLE QUE LA RÉTRACTION S1.** `eingabe.anfrageId`/`verlustId`/`bewegungId`/`belegId` sont soit un
+  jeton littéral jamais substitué (`"{bewegungId}"`, `"{belegId}"`, la plupart de `"{anfrageId}"`),
+  soit une phrase de remplacement en prose complète (`verlustId` : `"{Belegverlust de Piotr
+  Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}"`) sur TOUS les
+  gestes #kontrolle. **Déjà caveté dans mon propre `_registre.txt` d'une fenêtre précédente** (« à K4
+  de poser l'id réel », « non posé par moi ») pour 3 des 4 — mais le JSON de `ablehnen` dans
+  `gabarits-proposes/` n'avait PAS encore ce caveat dans sa propre `anmerkung` (seulement dans le
+  registre) : corrigé ce tour. Pour les 4, j'ai renforcé le `_registre.txt` avec un marqueur en tête
+  de note (« ATTENTION VERT DE SCHÉMA SEULEMENT ») pour qu'une lecture rapide ne retienne pas
+  seulement le chiffre « +15 jouables, 0 fautif » sans le caveat qui le relativise. **Conclusion
+  inchangée : ces 4 gabarits restent corrects dans leur FORME (idiome DOM complet et vérifié,
+  anchor réel, sélecteur correct) — mais ne sont pas POSABLES tant que K4 n'a pas posé un id réel
+  dans le Drehbuch. Je ne les pose pas (catalogue = CET), je ne les retire pas non plus (un gabarit
+  juste dont le gain n'est pas mesurable aujourd'hui n'est pas un faux vert — règle de CET).**
+- **`rueckzahlungAnfordern`, `lohnabzugVorschlagen` — HORS DE CETTE FAMILLE, confirmé.**
+  `eingabe.maId` ET `eingabe.maName` sont des valeurs réelles (ex. « Mehmet Yıldız », « Camille
+  Perrin »), jamais un jeton ni une prose de remplacement, sur tous les gestes #kontrolle relus. Ces
+  deux gabarits sélectionnent par TEXTE visible (`:has-text("${eingabe.maName}")`), pas par id — la
+  seule réserve déjà notée est une ambiguïté possible si deux Fälle portent le même nom visible chez
+  `rueckzahlungAnfordern` (LeitstandRueckzahlungen.jsx n'a aucune ancre ni clef de rangée), pas un
+  problème d'id fabriqué.
+
+Chiffre pour COORD : sur mon propre paquet, 4/6 gabarits déjà mesurés portent cette 4e famille de
+faux vert (déjà connue et neutralisée par mes propres notes avant ce message, mais la règle n'était
+pas encore formulée aussi clairement — renforcement fait, aucun gabarit faux livré à CET).
+
 ## AFFINAGE DU PAQUET (15.10, 2e message COORD cloud, `l4c-cet` 463119a4d) — liste ÉCRIRE/27, crible id-fabriqué
 
 **Le fichier source de vérité est désormais la table ÉCRIRE/ANCRE À POSER/À LIRE de
