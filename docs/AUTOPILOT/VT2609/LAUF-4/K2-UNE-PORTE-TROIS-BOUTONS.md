@@ -81,3 +81,42 @@ portent des ids RÉELS (`schicht-zuweisung:m03:30.11-06.12.26:2:0`) : **elles so
 candidates sérieuses du reste de mon lot**, et elles dépendent de ce que le panneau de la cloche rend.
 **Je ne les tranche pas sans avoir lu son balisage** — c'est précisément ce que je me suis fait
 reprocher quatre fois aujourd'hui.
+
+---
+
+# ⚠ CORRECTION DE PORTÉE — LE `wenn` A DEUX CAS, PAS UN. ET CELLE-CI VA DANS MON SENS.
+
+J'ai écrit plus haut : « **la mesure honnête de la portée : UNE porte de mon lot est clairement dans ce
+cas** … je ne gonfle pas le chiffre ». **C'est à corriger vers le HAUT, et je le signale d'autant plus
+nettement que la correction ARRANGE ma propre proposition.**
+
+`rueckRepository.erfassen` (**4 fautes**) est le second cas, et il est pire que le premier :
+`UnbestaetigtBoard.jsx` offre **QUATRE** boutons, choisis par le CROISEMENT de deux champs du geste —
+`umfang` (`woche` / `schicht`) × `antwort` (`bestaetigt` / `abgelehnt`) :
+
+| `umfang` × `antwort` | bouton | ligne |
+|---|---|---|
+| `woche` · `bestaetigt` | `button.bst-ok` « ✓ Ganze Woche bestätigt » | `:596-598` |
+| `woche` · `abgelehnt` | `button.bst-nein.solid` « ✕ Ganze Woche abgelehnt » | `:599-602` |
+| `schicht` · `bestaetigt` | `button.bst-ok.mini` « ✓ » | `:622-623` |
+| `schicht` · `abgelehnt` | `button.bst-nein.mini` « ✕ » | `:625-626` |
+
+**Et aucun des quatre ne porte le moindre `data-*`.** Le 2×2 n'est encodé que dans les classes, et pas
+par substitution directe : `schicht` → `.mini`, `woche` → *l'absence* de `.mini`. **Aucune interpolation
+`${eingabe.umfang}` ne fabrique « l'absence d'une classe ».**
+
+**Ce n'est donc PAS le cas `erinnern`**, où un mot dans `logic.js` suffisait parce que le bouton rendait
+déjà `data-wert`. Ici il n'y a rien à poser dans le DOM qui ferait l'affaire sans toucher aussi aux
+classes. **Le `wenn` est le remède, et il couvre maintenant deux portes et huit fautes** —
+`kontrolleRepository.setzen` (4, trois boutons par `status`) et `rueckRepository.erfassen` (4, quatre
+boutons par `umfang` × `antwort`).
+
+> **UNE CORRECTION QUI RENFORCE MA PROPRE PROPOSITION MÉRITE PLUS DE VÉRIFICATION, PAS MOINS.**
+> J'ai donc lu les quatre boutons un par un avant de l'écrire, au lieu de compter les portes « qui
+> ressemblent au cas ». C'est la septième correction de la journée, et la première qui va dans mon
+> sens : raison de plus pour qu'elle soit la mieux étayée.
+
+Et cette porte est **aussi** une ligne « les deux » de mon tableau : la rangée de la personne ne porte
+aucun attribut non plus, donc même avec un `wenn`, il resterait à trouver `z.name` par une valeur rendue.
+**Un `wenn` la rendrait écrivable, pas jouable tout de suite.** Je le dis pour que personne ne compte ces
+quatre fautes comme gagnées le jour où le mécanisme changera.
