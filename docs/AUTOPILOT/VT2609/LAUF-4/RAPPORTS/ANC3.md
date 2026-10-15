@@ -868,3 +868,26 @@ Mesuré dans les deux états, pour qu'il ne surprenne personne :
 celui du socle, et le générateur en rend un autre dès que mes sources bougent. C'est la règle du
 train — « un lot qui pose un artefact fabrique un conflit ET un rouge d'artefact en retard ; il
 mesure, puis il REVERTE » — et ⑬ redevient vert à la première chaîne, ce que je viens de vérifier.
+
+### Le piège de préfixe d'ANC1, mesuré sur mes 139 noms : zéro cas
+
+ANC1 a trouvé que `liens.mjs:7218` compte une citation comme portée dès qu'une ancre du code
+**commence par** le nom cité (`a.startsWith(l.anker)`), alors que `selektorVon` exige
+l'**égalité exacte** : une vue citée nue dont l'app ne porte que `<vue>.tor` passe tous les
+compteurs et n'échoue qu'en phase F. Vérifié chez moi, sur les 139 noms de mon paquet :
+
+```
+noms du paquet : 139 | au relevé par ÉGALITÉ EXACTE : 93
+PIÈGE (nom cité absent du code, mais préfixe d'une ancre existante) : 0
+```
+
+Et les 24 ancres de racine de mes recettes P5, reprises une par une au `grep` d'égalité
+stricte qu'ANC1 propose (`grep -c 'data-anker="<nom>"' src/`) : **24 vérifiées, 0 absente**.
+Aucune de mes poses ne repose donc sur la tolérance de préfixe.
+
+**Et sa leçon ④ est retenue, parce qu'elle m'aurait coûté mes deux pages** : il a effacé son
+propre travail avec `git checkout -- docs/AUTOPILOT/VT2609/LAUF-4/`, dossier qui contient AUSSI
+ses livrables. J'ai reverté les artefacts de la chaîne de la même façon, deux fois — sans perte,
+parce que mes deux pages étaient commitées à chaque fois, mais la marge était mince. **Règle
+pour la suite de ce lot : reverter les artefacts NOMMÉMENT, jamais le dossier qui contient
+`TABLEAU/ANC3.md` et `RAPPORTS/ANC3.md`.**
