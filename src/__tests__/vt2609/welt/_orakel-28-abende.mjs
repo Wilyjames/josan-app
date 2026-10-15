@@ -152,9 +152,9 @@ const R8_GESTES = [
   {
     gestes: ["2026-12-03|lohn|nachweise-erzeugen|2026-11#v3"],
     cause: "une CARDINALITÉ, pas un objet manquant : le geste entre `{ monat, maenner: 15 }` dans `nachweisErzeugt({ monat, mitarbeiterId, … })`, une porte qui travaille par homme et exige `mitarbeiterId`",
-    mesureFaite: "la porte et l'entrée sont lues et nommées (`lohn/repository.js:915`, refus à `:920`) ; rien du côté de l'oracle ne manque",
-    dependance: "une décision : l'appelant déplie en quinze appels, ou le geste se réécrit",
-    proprietaire: "COORD", date: "2026-10-14",
+    mesureFaite: "TRANCHÉ ET PROUVÉ le 15.10 : l'`erwartet` du geste nomme UN `ergebnis` et DEUX AGRÉGATS (« 30 » documents = 15 hommes × 2 mois, delta « 0,00 € »), jamais quinze résultats — et un total ne se vérifie qu'APRÈS les quinze écritures, donc l'appelant déplie. Prouvé sur la vraie porte (`_orakel-adaptateur.test.js`, 4e cas, `ORAKEL_ADAPTER=1`) : l'entrée du geste telle quelle est refusée avec le motif `Mitarbeiter`, les quinze appels dépliés passent, et les quinze `schluessel` sont DISTINCTS — sans quoi le compte de 30 serait faux en silence.",
+    dependance: "l'appelant déplie en quinze appels : boucler sur les quinze hommes du sol et appeler `nachweisErzeugt({ monat, mitarbeiterId: m.id, name: m.name, bereich })` une fois par homme ; le `maenner: 15` du geste est le COMPTE ATTENDU de la boucle, pas un champ d'entrée. Il reste à l'écrire dans `aufrufer.mjs`, qui n'est pas mon lot.",
+    proprietaire: "K2", date: "2026-10-15",
   },
   {
     gestes: ["2026-12-03|lohn|lohn-freigeben|M01#v3", "2026-12-06|lohn|t8-8-freigeben|M01#v3"],
@@ -165,10 +165,10 @@ const R8_GESTES = [
   },
   {
     gestes: ["2026-12-03|lohn|t8-4-bueromonat-schliessen|2026-11#v3"],
-    cause: "le calendrier ferme le Büro-Monat de novembre le JOUR MÊME où le geste veut le fermer (`kalender.js:492`, avec `abschlussRepository.schliessen` juste avant), donc la porte refuse « bereits geschlossen »",
-    mesureFaite: "mesuré que c'est le MÊME VICE que les onze actes retirés le 14.10, sur deux portes de plus : le Drehbuch porte huit gestes `bueroRepository.monatSchliessen` et douze `abschlussRepository.schliessen`",
-    dependance: "une décision : étendre le retrait à ces deux portes. Je ne l'ai PAS fait de moi-même parce qu'elles tiennent le VERROU DU MOIS, qui porte `orakel.json#monatsverriegelung` et les essais du mois clos de plusieurs lots. Le prix doit être chiffré avant, pas après.",
-    proprietaire: "COORD", date: "2026-10-15",
+    cause: "LE DREHBUCH CONTRE LUI-MÊME, et non le monde : il ferme le Büro-Monat de novembre le 26.11 à 13:06 (`2026-11-26|lohn|funktion|lohn-buero-abschluss#v3`, geste qui PASSE), rien ne le rouvre jusqu'au 03.12, donc ce geste-ci, qui attend « ok » à 14:10, est irréalisable par construction et refuse « bereits geschlossen »",
+    mesureFaite: "MA PREMIÈRE CAUSE ÉTAIT FAUSSE ET JE L'AI RETIRÉE LE 15.10 en chiffrant le prix de son retrait, comme la coordination l'avait ordonné. J'accusais `kalender.js:489-494`. Or dans la chaîne du banc ce bloc NE JOUE JAMAIS : `tagSpielen` (`spieler.mjs:374`) ne rejoue pas le calendrier par jour, il ne tourne qu'au J0 — `kalenderSpielen(\"2026-11-25\")` (`d0.mjs:53`) — et `bis = (iso) => iso <= bisDatum` (`kalender.js:134`) y rend faux pour le 03.12. MESURÉ : `state:monatsabschluss` et `state:bueroabschluss` valent NULL après `kalenderSpielen(\"2026-11-25\")` comme après `(\"2026-12-02\")`, et novembre n'est `geschlossen` qu'à partir de `(\"2026-12-03\")`. La chronologie du verrou et les verdicts du banc sont au rapport §17.3.",
+    dependance: "une ligne du Drehbuch, qui n'est pas mon lot : soit une réouverture du Büro-Monat entre le 26.11 et le 03.12, soit un `erwartet: \"refus\"` qui dise la vérité du monde. Le même défaut tient deux autres rouges : le `bueromonat-oeffnen` du 06.12 à 09:05 échoue parce que SON ENTRÉE NE NOMME PAS DE RÔLE (« Rolle fehlt »), ce qui fait échouer la fermeture de 11:05 ; et le 18:00 du 03.12 attend « ok » après que son propre 14:00 a déjà fermé novembre.",
+    proprietaire: "le lot qui tient le Drehbuch, via COORD", date: "2026-10-15",
   },
 ];
 

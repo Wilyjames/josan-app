@@ -1025,9 +1025,24 @@ Simulé par le sol (`spielt = false`), monde rebâti jusqu'au 16.12, tout mesur�
 - **L'argent, au centime.** `lohnJeMonat` identique aux quatre horizons
   mesurés : `2026-11 = 43 605,48 €`, `2026-12 = 47 894,52 €`. Le commentaire du
   calendrier (« Elle ne change aucun nombre ») dit vrai, mesuré.
-- **Les compteurs des 28 soirs : zéro changement.** Les **16** compteurs de
-  `weltZaehlerMessen` — et non 23, je corrige mon propre chiffre d'hier —
-  identiques au 03.12, au 04.12, au 09.12 et au 16.12.
+- **Les compteurs des 28 soirs : zéro changement**, identiques au 03.12, au
+  04.12, au 09.12 et au 16.12.
+
+  **ET JE RETIRE UNE « CORRECTION » QUE J'AVAIS FAITE À TORT**, dans la
+  première version de cette section et dans ma ligne d'état du 15.10 : j'y
+  écrivais que les compteurs du soir sont « SEIZE et non vingt-trois », en
+  croyant corriger un chiffre faux. **Les deux chiffres sont justes, et ils ne
+  comptent pas la même chose** — mesuré sur `orakel.json#tagesJalon.tage`,
+  jour du 04.12 : **16 clefs de tête, 23 FEUILLES à plat**, parce que six
+  compteurs sont des objets (`abwesenheiten.krank/.urlaub`,
+  `lohnabzuege.anzahl/.summe`, `vorschuesse.beantragt/.abgezogen`,
+  `material.ausgaben/.verluste/.rueckgaben`,
+  `lohnFreigabe.freigegeben/.zurueckgenommen`,
+  `lohnKlaerung.faelle/.offen`). Mes propres bancs disaient donc vrai :
+  `orakel-soir.test.js:68` exige `23` **à plat** et il est vert ;
+  `orakel-chemins.test.js:41` compte `28 soirs × 23 = 644` chemins. **C'est ma
+  correction qui était fausse, pas le chiffre corrigé**, et la leçon est à mon
+  compte : on ne corrige pas un nombre sans mesurer CE QU'IL COMPTE.
 
 **CE QUI TOMBE** :
 
