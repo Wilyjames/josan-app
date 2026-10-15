@@ -1,3 +1,16 @@
+CET-S3 · REBASE SUR TRAIN 83 (`2ba867bd9`) ET RE-VÉRIFICATION DE LA SUGGESTION data-archiv/data-id —
+`l4c-cets3` rebasée sans conflit (aucun fichier d'app touché par mes 5 commits). `VerwaltungBereich.jsx`
+ET le Drehbuch des dates concernées avaient changé entre train 81 et 83 — recontrôle obligatoire, pas
+de simple report de la conclusion précédente. DÉCOUVERTE : `RueckwegKnopf.jsx` porte deux nouvelles
+props `anker`/`datenId` → `data-anker={anker} data-id={datenId}` sur le bouton. Le bouton `dok-zurueck-`
+(dokumentWiederherstellen) les a reçues avec le VRAI `d.id` ; le bouton `dok-endgueltig-`
+(dokumentEndgueltigLoeschen) n'a RIEN reçu, inchangé. Malgré ce vrai id désormais dans le DOM pour l'un
+des deux, `geste-schema.mjs` relancé directement (branche déjà sur ce train, plus besoin de worktree)
+montre que `eingabe.id` reste, sur les mêmes 7+6 gestes #kontrolle, une phrase de remplacement en prose
+— LA CONCLUSION NE CHANGE PAS, ne pas reposer sur `[data-archiv]`/`[data-id]`. Aucune régression sur
+mes 2 gabarits posés (props additives à défaut `undefined`, `testId` inchangé sur les deux boutons).
+
+── PRÉCÉDENT _fini.txt (3e message direct de CET, train 81, conservé pour mémoire) ────────────────
 CET-S3 · 3e MESSAGE DIRECT DE CET (15.10, train 81, socle `c925412a2`, tête l4c-cet `41b8734d4`) —
 MES 2 GABARITS SONT POSÉS AU CATALOGUE : +4 des 23 gestes « acquis » réellement (confirmation de
 CET). 7 de mes gestes `recht-entzogen` sont RECLASSÉS : ils ne prouvent rien sur la porte, car
