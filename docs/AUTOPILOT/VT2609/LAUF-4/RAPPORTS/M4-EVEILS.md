@@ -10,6 +10,71 @@ touche pas aux 2 579 gestes rangés. Il dit **où un PASS n'avait pas le droit d
 servir de référence** — donc où un FAIL à venir sera une **première mesure** et
 non une régression.
 
+## 0bis. **LA CONDITION ③, QUE J'AI APPLIQUÉE APRÈS AVOIR CLASSÉ — ET JE LE DIS**
+
+**D2 exige une troisième colonne sur sa propre règle, et elle a raison.** Ses
+mots, relayés par la coordination : *« appliquée sans cette vérification, elle
+devient l'excuse parfaite pour classer n'importe quel rouge neuf en instrument
+qui s'éveille … sinon elle servira un jour à enterrer un vrai défaut — et ce
+serait mon nom dessus. »*
+
+> **UN PASS NÉ DE « RIEN N'A ÉTÉ MESURÉ » QUI DEVIENT FAIL QUAND LA CHOSE EST
+> ENFIN MESURÉE N'EST PAS UNE RÉGRESSION — À LA CONDITION que le code de la
+> porte n'ait pas bougé entre les deux mesures, ET que ce soit établi PAR
+> L'HISTORIQUE, pas par lecture.**
+
+**MON AVEU : j'ai classé les quatre AVANT d'avoir cette condition, et je ne
+l'avais pas inventée tout seul.** Je l'applique maintenant, rétroactivement, et
+je publie le résultat quel qu'il soit.
+
+### ③ EST ÉTABLIE POUR LES QUATRE, ET DANS UNE FORME PLUS FORTE QU'UN JOURNAL
+
+**CHEMIN** : `node docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/porte-inchangee.mjs <commit A> <commit B> <porte>`
+
+```
+A = 313222203 (l'instrument figé de K2)   B = HEAD (le socle de mon relevé)
+   ✔ lohnExportRepository.hinterlegen
+       src/modules/dateien/lohnexport.js  blob 84a0b876a361 dans LES DEUX
+       dernier changement : 1f0173cbe  2026-09-23  « Gate Sweep : les 477 portes
+                            du depot a zero rouge, sans affaiblir une garde »
+VERT — condition ③ établie.
+```
+
+**Le dernier changement du fichier est `1f0173cbe`, du 23.09.2026 — d'avant la
+campagne**, exactement ce que D2 avait établi. Les quatre candidats la passent.
+
+**ET MON OUTIL FAIT ③ MIEUX QU'UN `git log`, pour une raison qui vaut d'être
+dite : il compare l'EMPREINTE DU CONTENU (le blob), pas le journal.** Un
+parcours de journal peut manquer **un changement suivi d'un retour en arrière** —
+deux commits qui s'annulent laissent le fichier identique et le journal non
+vide, et on refuserait un éveil vrai. L'égalité des blobs ne se trompe pas dans
+ce sens : **si les deux empreintes sont égales, le fichier est OCTET POUR OCTET
+le même dans les deux mesures.** Ici : `84a0b876a361` **dans les deux arbres.**
+
+**ET L'OUTIL REFUSE, il n'imprime pas.** `EXIT=1` dès qu'une porte a bougé ou
+qu'on ne peut pas l'établir. Prouvé mordant sur un témoin contraire :
+`rechnungRepository.ablehnen` — `src/modules/ln/rechnungRepository.js` **A bougé**
+entre les deux mesures (`0c179afe35d7` → `6da7e7e972da`) → **ROUGE, `EXIT=1`**,
+avec la phrase qui compte : *un rouge neuf ici peut être un VRAI DÉFAUT arrivé
+par une fonte.*
+
+> **ET ÇA TOUCHE DEUX DE MES AUTRES LIGNES, QUE JE SIGNALE EN PASSANT** :
+> `rechnungRepository.zeitraumZuordnen` et `bestaetigen` sont deux des sept
+> « la garde existe et n'a pas tenu » du mois clos, **et leur fichier a bougé
+> entre les deux relevés.** Elles ne sont pas des candidates à l'éveil (aucun
+> éveil sur leur ligne), mais **si un jour elles le devenaient, ③ les
+> refuserait**, et ce serait la bonne réponse.
+
+**POURQUOI CETTE ESPÈCE EST LA PLUS DANGEREUSE DES SEPT, et la coordination le
+dit mieux que moi** : les six autres demandent de lire une porte, une garde, un
+commentaire ou une décision ; celle-ci **se voit mécaniquement**. Et *ce qui se
+détecte mécaniquement se classe mécaniquement* — **un classement mécanique sans
+sa condition est une machine à blanchir.** Ma propre phrase de la nuit —
+*décrire un mécanisme au lieu de le lire* — s'applique ici à moi, et c'est
+exactement ce que ③ empêche.
+
+---
+
 ## 0. MA DÉFINITION, ÉCRITE AVANT TOUT CHIFFRE
 
 > Pour un même geste (même `id`) et un même contrôle, on compare le verdict du
@@ -23,6 +88,10 @@ non une régression.
 >
 > Cette définition ne prouve pas qu'un FAIL suspect est innocent. Elle dit où
 > **le PASS d'avant n'était pas une référence.**
+
+**TROIS COLONNES, PAS DEUX** : ① le contrôle voisin qui s'allume · ② le FAIL qui
+apparaît sur la même ligne · ③ **l'historique du fichier de la porte** (§0bis).
+**①+② DÉSIGNENT un candidat ; seul ③ permet de le CLASSER.**
 
 **CHEMIN** : `node docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/eveils.mjs <dossier A> <dossier B>`
 A = les 28 jours du socle · B = les 28 jours de `origin/l4c-k2` (instrument figé
