@@ -162,3 +162,21 @@ mais `pruefen`/`loeschen`/`wiederherstellen` ont l'app ENTIÈREMENT PRÊTE (recl
 cause ii pure, gabarit complet dans le motif) ; `pruefungAufheben`/`bearbeiten` ont un
 flux en deux temps dont la moitié app manque encore (cause ii+iv). Détail dans
 `CET-S1/_fini.txt`.
+
+## 15.10.2026, push 11
+
+RENDU d4acc0c2d 0 gabarit, réconciliation (99 portes nommées, 75 causes mises à jour)
+
+CET nomme ma part ligne par ligne (`LISTES-PAR-FENETRE.md` § CET-S1, 99 portes, juge-
+exécuté) : les 99 sont déjà toutes dans mon registre, MAIS `verwaltungRepository` a
+quitté mon paquet (cédé à S3) — mes 10 portes du push 9 restent du travail valide,
+signalé pour S3, je n'y retouche plus. `bueroRepository` reste à moi. Mis à jour la
+cause de 75/99 portes pour suivre l'instrument juge-exécuté de CET (la plupart
+héritées de mon tout premier passage, classe "vi" fourre-tout). Écrit les 5 motifs
+"inertes" de mes modules (materialRepository.nichtErhaltenZuruecknehmen,
+notificationsRepository.{sendeAlle,zurueckziehen,zurueckziehenAlle},
+rueckRepository.abwesenheitAbgleichen — portes système sans écran, confirmées par
+kontrollen.mjs lui-même). Trois leçons de CET notées pour la suite (role-voit-ecran
+corrigé, prise-de-groupe confirmée à l'échelle du catalogue, et le piège du "mauvais
+bouton" : vérifier sous quelle condition de statut un bloc se rend avant de citer son
+bouton). Détail dans `CET-S1/_fini.txt`.

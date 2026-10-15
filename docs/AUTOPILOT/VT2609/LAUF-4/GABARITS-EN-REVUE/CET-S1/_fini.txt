@@ -287,3 +287,59 @@ par eintragen>`), mais PAS le même état côté app :
 Aucun gabarit posé (mandat : je ne pose jamais au catalogue). Détail dans
 `_registre.txt`. Reste ~35 portes de groupe IV sur mes 139 ; le travail continue par
 petits lots comme demandé.
+
+PUSH 11 — réconciliation avec la liste nommée (CET, LISTES-PAR-FENETRE.md, d4acc0c2d) :
+le paquet CET-S1 EST DÉSORMAIS 99 PORTES, PAS 139, ET `verwaltungRepository` N'EST
+PLUS LE MIEN.
+
+CET corrige son propre chiffre (104→99) et nomme ma part ligne par ligne :
+`GABARITS-EN-REVUE/LISTES-PAR-FENETRE.md` § CET-S1, 99 portes · 560 fautes
+(IV 50 · II 23 · I 11 · III 10 · V 3 · VI 2), rendue par un instrument JUGE-EXÉCUTÉ
+(pas une estimation). Croisement immédiat avec mon `_registre.txt` : **les 99 sont
+DÉJÀ toutes dans mon registre** (héritage de mes pushes précédents) -- bonne nouvelle,
+mais avec une mauvaise : **TOUT `verwaltungRepository` A QUITTÉ MON PAQUET, cédé à
+S3**. Mes 10 portes `verwaltungRepository` du push 9 (einsatzFreigabeEntscheiden/
+Zurueckziehen, urlaubVerbuchen/Stornieren/Speichern, dokumentLoeschen/Pruefen/
+Anfordern/TypPflichtUmschalten) sont du travail RÉEL et VÉRIFIÉ, mais il n'est plus
+dans mon ressort -- signalé à CET pour qu'il serve à S3, je n'y retouche plus (mandat :
+jamais le paquet d'une autre fenêtre). `bueroRepository`, lui, reste bien à moi (les 5
+portes du push 10 sont dans les 99).
+
+RÉCONCILIATION DES CAUSES : 75 de mes 99 portes portaient une cause DIFFÉRENTE de
+celle du nouvel instrument -- presque toutes héritées de mon tout premier passage
+(push 1/2, classe "vi" fourre-tout faute de lecture individuelle à l'époque). L'écart
+n'est pas un désaccord à trancher porte par porte : l'instrument de CET est JUGE-
+EXÉCUTÉ (mesuré contre les gestes réels), mes anciennes classes "vi" ne l'étaient pas.
+J'ai mis à jour le champ `cause` des 75 pour suivre la liste nommée, en gardant chaque
+note d'origine et en ajoutant la ligne de réconciliation (ancienne cause → nouvelle,
+horodatée, sourcée). Deux portes portent "(gabarit écarté)" dans la liste de CET
+(`planungRepository.writeIndex`, `unterkunftEntscheidungRepository.
+entscheidungFesthalten`) : elle a déjà écrit PUIS retiré un gabarit pour ces deux --
+notées pour ne pas les reposer sans relire sa raison.
+
+LES 5 "INERTES" DE MON MODULE (motif, jamais fenêtre) : `materialRepository.
+nichtErhaltenZuruecknehmen`, `notificationsRepository.{sendeAlle,zurueckziehen,
+zurueckziehenAlle}`, `rueckRepository.abwesenheitAbgleichen`. Vérifiées dans
+kontrollen.mjs, qui les documente déjà lui-même sans ambiguïté : les cinq portent
+`"schirm":"aucun écran..."` / `"anker":null` -- portes système, jamais cliquées,
+aucune ancre possible par construction. Motif écrit, cause v, rien à investiguer de
+plus.
+
+TROIS LEÇONS DE CET À RETENIR POUR LA SUITE DE MON TRAVAIL :
+- `role-voit-ecran.mjs` avait trois défauts qui fabriquaient des faux "hors écran"
+  (346→126 verdicts réels). Je ne l'ai utilisé qu'en test ponctuel (push 5), jamais
+  pour classer une de mes causes moi-même -- rien à refaire de mon côté, mais à
+  relancer si je m'en ressers.
+- Mon négatif sur les prises de groupe (push 8) est confirmé à l'échelle du catalogue
+  entier par CET (139 sélecteurs, 17 de groupe, 0 sans discriminant hors le défaut
+  déjà trouvé, situé dans S2).
+- UN CINQUIÈME PIÈGE, neuf : un bouton peut exister, porter la bonne ancre, ET ÊTRE LE
+  MAUVAIS CHEMIN si son bloc ne se rend que sous une condition de statut que je n'ai
+  pas vérifiée (cas `antragBearbeiten` chez CET, retiré après mesure malgré +7/0 à
+  `essai-pose.mjs`). À appliquer systématiquement avant de citer un bouton par son
+  texte ou son ancre : vérifier SOUS QUELLE CONDITION DE STATUT son bloc parent se
+  rend, pas seulement que le bouton existe.
+
+Aucun gabarit posé ce tour (travail de réconciliation, pas d'investigation nouvelle).
+Détail dans `_registre.txt`. Prochain pas : continuer le groupe IV sur les 99 portes
+nommées, module par module.

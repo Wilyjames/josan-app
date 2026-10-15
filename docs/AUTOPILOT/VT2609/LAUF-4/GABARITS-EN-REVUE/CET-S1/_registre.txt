@@ -5,48 +5,48 @@
  },
  "materialRepository.rueckgabeNeuEntscheiden": {
   "etat": "non",
-  "cause": "iv",
-  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
+  "cause": "ii+iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → ii+iv."
  },
  "materialRepository.bewegungLoeschen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
+  "cause": "ii+iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → ii+iv."
  },
  "materialRepository.bewegungMengeKorrigieren": {
   "etat": "non",
-  "cause": "iv",
-  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
+  "cause": "ii+iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → ii+iv."
  },
  "materialRepository.fehlschlagAufheben": {
   "etat": "non",
-  "cause": "iv",
-  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
+  "cause": "ii+iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → ii+iv."
  },
  "materialRepository.fehlschlagVerbuchen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
+  "cause": "ii+iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → ii+iv."
  },
  "materialRepository.stornoAufheben": {
   "etat": "non",
-  "cause": "iv",
-  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
+  "cause": "ii+iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → ii+iv."
  },
  "materialRepository.verbrauchZuruecknehmen": {
   "etat": "non",
-  "cause": "ii",
-  "note": "eingabe.id = « {id du Verbrauch confirmé par verbrauchBuchen} » (remplacement, inchangé). « wer » (cité par CET comme clef visible) n'est affiché sur AUCUNE des colonnes de cet écran (Journal : Wann, Aktion, Material, Menge, Baustelle, Empfänger, Zustand ; ou tableau d'inventaire App.jsx) : il ne peut pas servir à distinguer une ligne. Les <tr> du Journal portent désormais data-material-key={b.id} (MaterialVerfolgung.jsx:1210, posé depuis le dernier relevé) mais eingabe.id reste un texte de remplacement, donc ${eingabe.id} ne désignerait rien de réel."
+  "cause": "i+ii",
+  "note": "eingabe.id = « {id du Verbrauch confirmé par verbrauchBuchen} » (remplacement, inchangé). « wer » (cité par CET comme clef visible) n'est affiché sur AUCUNE des colonnes de cet écran (Journal : Wann, Aktion, Material, Menge, Baustelle, Empfänger, Zustand ; ou tableau d'inventaire App.jsx) : il ne peut pas servir à distinguer une ligne. Les <tr> du Journal portent désormais data-material-key={b.id} (MaterialVerfolgung.jsx:1210, posé depuis le dernier relevé) mais eingabe.id reste un texte de remplacement, donc ${eingabe.id} ne désignerait rien de réel. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause ii → i+ii."
  },
  "materialRepository.inventarLoeschen": {
   "etat": "non",
-  "cause": "i+ii",
-  "note": "eingabe.id = « {id de l'article de test créé par inventarSpeichern…} » (remplacement, inchangé) ; eingabe ne porte pas le nom affiché (App.jsx:15526,15556 : <tr key={a.id}> sans attribut). « wer » n'est pas une colonne de ce tableau non plus."
+  "cause": "i+ii+iv",
+  "note": "eingabe.id = « {id de l'article de test créé par inventarSpeichern…} » (remplacement, inchangé) ; eingabe ne porte pas le nom affiché (App.jsx:15526,15556 : <tr key={a.id}> sans attribut). « wer » n'est pas une colonne de ce tableau non plus. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause i+ii → i+ii+iv."
  },
  "materialRepository.transferBuchen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
+  "cause": "i+ii",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → i+ii."
  },
  "dateienRepository.fotoVerschieben": {
   "etat": "non",
@@ -55,13 +55,13 @@
  },
  "materialRepository.qrEinzelKategorieSetzen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
+  "cause": "i+ii",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → i+ii."
  },
  "lnManagementRepository.zeitraumAlleZuordnen": {
   "etat": "non",
-  "cause": "i+iv",
-  "note": "eingabe.baustellen (cité par CET) n'est qu'un ÉCHO descriptif de ce que la porte devrait couvrir, lu NULLE PART par l'écran : la fonction réelle (hooks.js:444-478, zeitraumAufAlleAnwenden) prend des INDICES DE JOUR (vonD,bisD) relatifs à week.monday, pas des dates ISO ; eingabe.von/bis sont des dates ISO, que le DSL ne sait pas convertir en indices. En outre le panneau « Leistungszeitraum auf alle Baustellen anwenden » (LnManagementView.jsx:434-445, alleStart/alleSenden) s'ouvre depuis UNE box particulière (alleStart(box)), qu'il faut d'abord trouver sans que eingabe porte d'id de box."
+  "cause": "i",
+  "note": "eingabe.baustellen (cité par CET) n'est qu'un ÉCHO descriptif de ce que la porte devrait couvrir, lu NULLE PART par l'écran : la fonction réelle (hooks.js:444-478, zeitraumAufAlleAnwenden) prend des INDICES DE JOUR (vonD,bisD) relatifs à week.monday, pas des dates ISO ; eingabe.von/bis sont des dates ISO, que le DSL ne sait pas convertir en indices. En outre le panneau « Leistungszeitraum auf alle Baustellen anwenden » (LnManagementView.jsx:434-445, alleStart/alleSenden) s'ouvre depuis UNE box particulière (alleStart(box)), qu'il faut d'abord trouver sans que eingabe porte d'id de box. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause i+iv → i."
  },
  "bueroRepository.pruefungAufheben": {
   "etat": "non",
@@ -75,13 +75,13 @@
  },
  "lnManagementRepository.tankbelegZuordnungVerwerfen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "L'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+  "cause": "ii+iv",
+  "note": "L'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → ii+iv."
  },
  "chatRepository.nachrichtZuruecknehmen": {
   "etat": "non",
-  "cause": "i",
-  "note": "Même obstacle de navigation que nachrichtBearbeiten (même fil de groupe, même oeffneGruppe). L'action (bouton + .frage-box + grund Pflicht) est prête, mais la porte d'entrée ne l'est pas tant que la Schicht correspondant à ce konvId n'est pas trouvable depuis eingabe."
+  "cause": "iv",
+  "note": "Même obstacle de navigation que nachrichtBearbeiten (même fil de groupe, même oeffneGruppe). L'action (bouton + .frage-box + grund Pflicht) est prête, mais la porte d'entrée ne l'est pas tant que la Schicht correspondant à ce konvId n'est pas trouvable depuis eingabe. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause i → iv."
  },
  "bueroRepository.bearbeiten": {
   "etat": "non",
@@ -109,13 +109,13 @@
  },
  "chatRepository.bloeckeVerschieben": {
   "etat": "non",
-  "cause": "vi",
-  "note": "CET (CET.md) : classe C, deux lignes de son propre registre se contredisent, non tranché. Non ouvert par cette fenêtre."
+  "cause": "iv",
+  "note": "CET (CET.md) : classe C, deux lignes de son propre registre se contredisent, non tranché. Non ouvert par cette fenêtre. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → iv."
  },
  "chatRepository.nachrichtBearbeiten": {
   "etat": "non",
-  "cause": "i",
-  "note": "MOTIF UTILE (part CET, cc8a6ffaf) -- PRÉCISION SUR SA MESURE, à son invitation (« refais la mesure »). Elle dit « ancre de geste ABSENTE (et la clef de rangée aussi) » : c'est vrai pour la NAVIGATION, FAUX pour l'ACTION elle-même. Vérifié ligne par ligne, MaChatSchichten.jsx : l'ÉDITION d'un message a ses DEUX moitiés, complètes et déjà posées -- :510 `data-anker={\"ma-chat.nachricht.\"+m.id}` (bulle), :526 `data-anker={\"ma-chat.nachricht-bearbeiten.\"+m.id}` (ouvrir), :542 `data-anker={\"ma-chat.nachricht-text.\"+m.id}` (le champ), :546 `data-anker={\"ma-chat.nachricht-speichern.\"+m.id}` (sauver) -- quatre ancres, toutes keyed par nachrichtId, rien à poser ici. CE QUI MANQUE EST EN AMONT : atteindre le FIL DE GROUPE par konvId. La seule carte d'entrée (:259, `data-anker={\"ma-chat.fil.\"+s.id}`, onClick={()=>oeffneGruppe(s)}) est keyed par Schicht.id, jamais par konvId. ET CE N'EST PAS UNE SIMPLE ANCRE À POSER : oeffneGruppe(s) appelle `chatRepository.schichtKonvId(s)` (:136) qui est ASYNCHRONE (requête, possible trigger de création) -- konvId n'existe nulle part de façon synchrone au rendu de la liste, donc aucun attribut statique ne peut le porter sans que l'écran résolve CHAQUE Schicht visible par avance (changement de comportement, pas une pose d'ancre). Routage correct : cause i (obstacle structurel), pas iv. À COORD/K4 : soit précalculer schichtKonvId pour les Schichten affichées et exposer `data-anker={\"ma-chat.fil-konv.\"+konvId}` en plus de l'existant, soit fournir une voie de navigation directe par konvId ailleurs dans l'écran."
+  "cause": "iv",
+  "note": "MOTIF UTILE (part CET, cc8a6ffaf) -- PRÉCISION SUR SA MESURE, à son invitation (« refais la mesure »). Elle dit « ancre de geste ABSENTE (et la clef de rangée aussi) » : c'est vrai pour la NAVIGATION, FAUX pour l'ACTION elle-même. Vérifié ligne par ligne, MaChatSchichten.jsx : l'ÉDITION d'un message a ses DEUX moitiés, complètes et déjà posées -- :510 `data-anker={\"ma-chat.nachricht.\"+m.id}` (bulle), :526 `data-anker={\"ma-chat.nachricht-bearbeiten.\"+m.id}` (ouvrir), :542 `data-anker={\"ma-chat.nachricht-text.\"+m.id}` (le champ), :546 `data-anker={\"ma-chat.nachricht-speichern.\"+m.id}` (sauver) -- quatre ancres, toutes keyed par nachrichtId, rien à poser ici. CE QUI MANQUE EST EN AMONT : atteindre le FIL DE GROUPE par konvId. La seule carte d'entrée (:259, `data-anker={\"ma-chat.fil.\"+s.id}`, onClick={()=>oeffneGruppe(s)}) est keyed par Schicht.id, jamais par konvId. ET CE N'EST PAS UNE SIMPLE ANCRE À POSER : oeffneGruppe(s) appelle `chatRepository.schichtKonvId(s)` (:136) qui est ASYNCHRONE (requête, possible trigger de création) -- konvId n'existe nulle part de façon synchrone au rendu de la liste, donc aucun attribut statique ne peut le porter sans que l'écran résolve CHAQUE Schicht visible par avance (changement de comportement, pas une pose d'ancre). Routage correct : cause i (obstacle structurel), pas iv. À COORD/K4 : soit précalculer schichtKonvId pour les Schichten affichées et exposer `data-anker={\"ma-chat.fil-konv.\"+konvId}` en plus de l'existant, soit fournir une voie de navigation directe par konvId ailleurs dans l'écran. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause i → iv."
  },
  "chatRepository.reaktivieren": {
   "etat": "ecrit",
@@ -133,13 +133,13 @@
  },
  "bueroRepository.loeschen": {
   "etat": "non",
-  "cause": "ii",
-  "note": "L'APP EST PRÊTE, SANS RÉSERVE : BueroTab.jsx, vérifié ligne ouverte sur la tête du socle après fusion train 83 (2ba867bd9) -- PAS recopié de BALAYAGE-PRISES-PAR-NOM.md, dont je n'ai gardé que la piste. kontrollen.mjs porte pour ce geste `eingabe.id` en PROSE DE REMPLACEMENT (ex. \"<id de la ligne Büro de m01 du 26.11, rendue par eintragen>\"), jamais une clef réelle : l'obstacle est chez K4 sur TOUTE la famille, quelle que soit sa pose côté app. Bouton unique (:670) `data-anker=\"lohn.buero.loeschen\" data-buero-key={e.id}`, ouvre une frage-box (gefahr, grund Pflicht) avant écriture. Gabarit prêt : {\"familie\":\"tor-bueroRepository-loeschen\",\"schirm\":\"buero\",\"braucht\":[\"id\",\"grund\"],\"toren\":[\"bueroRepository.loeschen\"],\"schritte\":[{\"klick\":\"[data-buero-key=\\\"${eingabe.id}\\\"][data-anker=\\\"lohn.buero.loeschen\\\"]\",\"nav\":true},{\"fuelle\":\".frage-box .frage-voll\",\"wert\":\"$eingabe.grund\"},{\"bestaetige\":true}]}."
+  "cause": "ii+iv",
+  "note": "L'APP EST PRÊTE, SANS RÉSERVE : BueroTab.jsx, vérifié ligne ouverte sur la tête du socle après fusion train 83 (2ba867bd9) -- PAS recopié de BALAYAGE-PRISES-PAR-NOM.md, dont je n'ai gardé que la piste. kontrollen.mjs porte pour ce geste `eingabe.id` en PROSE DE REMPLACEMENT (ex. \"<id de la ligne Büro de m01 du 26.11, rendue par eintragen>\"), jamais une clef réelle : l'obstacle est chez K4 sur TOUTE la famille, quelle que soit sa pose côté app. Bouton unique (:670) `data-anker=\"lohn.buero.loeschen\" data-buero-key={e.id}`, ouvre une frage-box (gefahr, grund Pflicht) avant écriture. Gabarit prêt : {\"familie\":\"tor-bueroRepository-loeschen\",\"schirm\":\"buero\",\"braucht\":[\"id\",\"grund\"],\"toren\":[\"bueroRepository.loeschen\"],\"schritte\":[{\"klick\":\"[data-buero-key=\\\"${eingabe.id}\\\"][data-anker=\\\"lohn.buero.loeschen\\\"]\",\"nav\":true},{\"fuelle\":\".frage-box .frage-voll\",\"wert\":\"$eingabe.grund\"},{\"bestaetige\":true}]}. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause ii → ii+iv."
  },
  "lnManagementRepository.tankbelegZuordnungFreigeben": {
   "etat": "non",
-  "cause": "iv",
-  "note": "L'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes)."
+  "cause": "i+iv",
+  "note": "L'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10 : 0 gagnée sur 116 lignes). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → i+iv."
  },
  "dateienRepository.fotoHinzufuegen": {
   "etat": "non",
@@ -153,18 +153,18 @@
  },
  "chatRepository.lesungZuruecknehmen": {
   "etat": "non",
-  "cause": "i",
-  "note": "Bouton data-anker=\"ma-chat.lesung-zuruecknehmen\" fixe (MaChatSchichten.jsx:466-467, konv.alsUngelesen() sans argument) : l'ACTION est triviale. Même obstacle de navigation que nachrichtBearbeiten pour atteindre le fil."
+  "cause": "iv",
+  "note": "Bouton data-anker=\"ma-chat.lesung-zuruecknehmen\" fixe (MaChatSchichten.jsx:466-467, konv.alsUngelesen() sans argument) : l'ACTION est triviale. Même obstacle de navigation que nachrichtBearbeiten pour atteindre le fil. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause i → iv."
  },
  "bueroRepository.pruefen": {
   "etat": "non",
-  "cause": "ii",
-  "note": "L'APP EST PRÊTE, SANS RÉSERVE : BueroTab.jsx, vérifié ligne ouverte sur la tête du socle après fusion train 83 (2ba867bd9) -- PAS recopié de BALAYAGE-PRISES-PAR-NOM.md, dont je n'ai gardé que la piste. kontrollen.mjs porte pour ce geste `eingabe.id` en PROSE DE REMPLACEMENT (ex. \"<id de la ligne Büro de m01 du 26.11, rendue par eintragen>\"), jamais une clef réelle : l'obstacle est chez K4 sur TOUTE la famille, quelle que soit sa pose côté app. Bouton unique (:649) `data-anker=\"lohn.buero.pruefen\" data-buero-key={e.id}`, clic direct sans motif (bueroRepository.pruefen(e.id, wer), wer de la session). Gabarit prêt tel quel : {\"familie\":\"tor-bueroRepository-pruefen\",\"schirm\":\"buero\",\"braucht\":[\"id\"],\"toren\":[\"bueroRepository.pruefen\"],\"schritte\":[{\"klick\":\"[data-buero-key=\\\"${eingabe.id}\\\"][data-anker=\\\"lohn.buero.pruefen\\\"]\",\"nav\":true}]}."
+  "cause": "ii+iv",
+  "note": "L'APP EST PRÊTE, SANS RÉSERVE : BueroTab.jsx, vérifié ligne ouverte sur la tête du socle après fusion train 83 (2ba867bd9) -- PAS recopié de BALAYAGE-PRISES-PAR-NOM.md, dont je n'ai gardé que la piste. kontrollen.mjs porte pour ce geste `eingabe.id` en PROSE DE REMPLACEMENT (ex. \"<id de la ligne Büro de m01 du 26.11, rendue par eintragen>\"), jamais une clef réelle : l'obstacle est chez K4 sur TOUTE la famille, quelle que soit sa pose côté app. Bouton unique (:649) `data-anker=\"lohn.buero.pruefen\" data-buero-key={e.id}`, clic direct sans motif (bueroRepository.pruefen(e.id, wer), wer de la session). Gabarit prêt tel quel : {\"familie\":\"tor-bueroRepository-pruefen\",\"schirm\":\"buero\",\"braucht\":[\"id\"],\"toren\":[\"bueroRepository.pruefen\"],\"schritte\":[{\"klick\":\"[data-buero-key=\\\"${eingabe.id}\\\"][data-anker=\\\"lohn.buero.pruefen\\\"]\",\"nav\":true}]}. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause ii → ii+iv."
  },
  "bueroRepository.wiederherstellen": {
   "etat": "non",
-  "cause": "ii",
-  "note": "L'APP EST PRÊTE, SANS RÉSERVE : BueroTab.jsx, vérifié ligne ouverte sur la tête du socle après fusion train 83 (2ba867bd9) -- PAS recopié de BALAYAGE-PRISES-PAR-NOM.md, dont je n'ai gardé que la piste. kontrollen.mjs porte pour ce geste `eingabe.id` en PROSE DE REMPLACEMENT (ex. \"<id de la ligne Büro de m01 du 26.11, rendue par eintragen>\"), jamais une clef réelle : l'obstacle est chez K4 sur TOUTE la famille, quelle que soit sa pose côté app. Bouton unique (:759, bloc Papierkorb) `data-anker=\"lohn.buero.wiederherstellen\" data-buero-key={e.id}`, clic direct sans motif. Gabarit prêt : {\"familie\":\"tor-bueroRepository-wiederherstellen\",\"schirm\":\"buero\",\"braucht\":[\"id\"],\"toren\":[\"bueroRepository.wiederherstellen\"],\"schritte\":[{\"klick\":\"[data-buero-key=\\\"${eingabe.id}\\\"][data-anker=\\\"lohn.buero.wiederherstellen\\\"]\",\"nav\":true}]}."
+  "cause": "ii+iv",
+  "note": "L'APP EST PRÊTE, SANS RÉSERVE : BueroTab.jsx, vérifié ligne ouverte sur la tête du socle après fusion train 83 (2ba867bd9) -- PAS recopié de BALAYAGE-PRISES-PAR-NOM.md, dont je n'ai gardé que la piste. kontrollen.mjs porte pour ce geste `eingabe.id` en PROSE DE REMPLACEMENT (ex. \"<id de la ligne Büro de m01 du 26.11, rendue par eintragen>\"), jamais une clef réelle : l'obstacle est chez K4 sur TOUTE la famille, quelle que soit sa pose côté app. Bouton unique (:759, bloc Papierkorb) `data-anker=\"lohn.buero.wiederherstellen\" data-buero-key={e.id}`, clic direct sans motif. Gabarit prêt : {\"familie\":\"tor-bueroRepository-wiederherstellen\",\"schirm\":\"buero\",\"braucht\":[\"id\"],\"toren\":[\"bueroRepository.wiederherstellen\"],\"schritte\":[{\"klick\":\"[data-buero-key=\\\"${eingabe.id}\\\"][data-anker=\\\"lohn.buero.wiederherstellen\\\"]\",\"nav\":true}]}. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause ii → ii+iv."
  },
  "notificationsRepository.ablehnungGrundKorrigieren": {
   "etat": "non",
@@ -193,33 +193,33 @@
  },
  "materialRepository.verbrauchsartSetzen": {
   "etat": "non",
-  "cause": "iii",
-  "note": "K4 doit rendre la famille par variante (mesuré le 14.10 : 0 rendue)."
+  "cause": "i+iii",
+  "note": "K4 doit rendre la famille par variante (mesuré le 14.10 : 0 rendue). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iii → i+iii."
  },
  "fuhrparkRepository.fahrzeugAnfrageErledigen": {
   "etat": "non",
-  "cause": "iii",
-  "note": "K4 doit rendre la famille par variante (mesuré le 14.10 : 0 rendue)."
+  "cause": "ii+iii",
+  "note": "K4 doit rendre la famille par variante (mesuré le 14.10 : 0 rendue). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iii → ii+iii."
  },
  "fuhrparkRepository.panneStatusSetzen": {
   "etat": "non",
-  "cause": "iii",
-  "note": "K4 doit rendre la famille par variante (mesuré le 14.10 : 0 rendue)."
+  "cause": "ii+iii",
+  "note": "K4 doit rendre la famille par variante (mesuré le 14.10 : 0 rendue). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iii → ii+iii."
  },
  "materialRepository.verlustBuchen": {
   "etat": "non",
-  "cause": "iii",
-  "note": "K4 doit rendre la famille par variante (mesuré le 14.10 : 0 rendue)."
+  "cause": "i+ii+iii",
+  "note": "K4 doit rendre la famille par variante (mesuré le 14.10 : 0 rendue). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iii → i+ii+iii."
  },
  "materialRepository.vorschlagEntscheiden": {
   "etat": "non",
-  "cause": "iii",
-  "note": "K4 doit rendre la famille par variante (mesuré le 14.10 : 0 rendue)."
+  "cause": "i+iii",
+  "note": "K4 doit rendre la famille par variante (mesuré le 14.10 : 0 rendue). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iii → i+iii."
  },
  "planungRepository.writeIndex": {
   "etat": "non",
   "cause": "iii",
-  "note": "K4 doit rendre la famille par variante (mesuré le 14.10 : 0 rendue)."
+  "note": "K4 doit rendre la famille par variante (mesuré le 14.10 : 0 rendue). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iii → iii -- CET elle-même a écrit puis ÉCARTÉ un gabarit pour cette porte (réserve mesurée, pas simple motif) ; ne pas reposer sans relire sa raison.."
  },
  "materialRepository.bewegungBuchen": {
   "etat": "non",
@@ -228,8 +228,8 @@
  },
  "lnManagementRepository.boxManuellZuordnen": {
   "etat": "non",
-  "cause": "iii",
-  "note": "K4 doit rendre la famille par variante (mesuré le 14.10 : 0 rendue)."
+  "cause": "i+iii",
+  "note": "K4 doit rendre la famille par variante (mesuré le 14.10 : 0 rendue). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iii → i+iii."
  },
  "chatRepository.senden": {
   "etat": "non",
@@ -243,8 +243,8 @@
  },
  "lnManagementRepository.tankbelegMehrfachZuordnen": {
   "etat": "non",
-  "cause": "iv+vi",
-  "note": "L'app doit poser l'ancre ou l'id (0 gagnée sur 116 lignes) ; à instruire porte par porte."
+  "cause": "ii+iv+vi",
+  "note": "L'app doit poser l'ancre ou l'id (0 gagnée sur 116 lignes) ; à instruire porte par porte. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv+vi → ii+iv+vi."
  },
  "fuhrparkRepository.ereignisLoeschen": {
   "etat": "non",
@@ -253,8 +253,8 @@
  },
  "fuhrparkRepository.fuehrerscheinSetzen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/fuhrpark/components/FuhrparkBereich.jsx -> data-fuhrpark-key x3 (p.id) -- table PROTOKOLLE, ligne 1139) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
+  "cause": "i+iv+vi",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/fuhrpark/components/FuhrparkBereich.jsx -> data-fuhrpark-key x3 (p.id) -- table PROTOKOLLE, ligne 1139) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → i+iv+vi."
  },
  "fuhrparkRepository.kfzKostenLoeschen": {
   "etat": "non",
@@ -263,58 +263,58 @@
  },
  "fuhrparkRepository.loeschen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "MOTIF UTILE (part assignée par CET, 15.10, tête cc8a6ffaf). CORRECTION à sa mesure : elle cite data-fuhrpark-key comme déjà posé (:1139) -- vérifié moi-même, :1139 est la table PROTOKOLLE (Übergabe/Rückgabe), sans rapport avec le véhicule (déjà établi au push 4, confirme ad2bcd5b1). Pour CE geste, NI la clef de rangée NI l'ancre n'existent : FuhrparkBereich.jsx:186 est `<div className={...} data-anker=\"fp.fahrzeug\">` (ancre FIXE de carte, pas de clef par élément) ; :211 le bouton 🗑 `onClick={()=>loeschen(f)}` ne porte aucun attribut. POUR QUE CE SOIT VRAI : poser `data-fuhrpark-key={f.id}` sur la carte (:186, en plus de l'ancre fixe existante) et `data-anker=\"fuhrpark.fuhrpark.fahrzeug-loeschen\"` sur le bouton (:211). Le gabarit, prêt à écrire dès que posé (vérifié sur loeschen(), :387-422 : frage() avec grund Pflicht, puis fp.loeschen({id,akteur,grund}), akteur du rôle de session) : {\"familie\":\"tor-fuhrparkRepository-loeschen\",\"schirm\":\"fuhrpark\",\"braucht\":[\"id\"],\"toren\":[\"fuhrparkRepository.loeschen\"],\"schritte\":[{\"klick\":\"[data-fuhrpark-key=\\\"${eingabe.id}\\\"] [data-anker=\\\"fuhrpark.fuhrpark.fahrzeug-loeschen\\\"]\",\"nav\":true},{\"fuelle\":\".frage-box .frage-voll\",\"wert\":\"$eingabe.grund\"},{\"bestaetige\":true}]}"
+  "cause": "i+iv+vi",
+  "note": "MOTIF UTILE (part assignée par CET, 15.10, tête cc8a6ffaf). CORRECTION à sa mesure : elle cite data-fuhrpark-key comme déjà posé (:1139) -- vérifié moi-même, :1139 est la table PROTOKOLLE (Übergabe/Rückgabe), sans rapport avec le véhicule (déjà établi au push 4, confirme ad2bcd5b1). Pour CE geste, NI la clef de rangée NI l'ancre n'existent : FuhrparkBereich.jsx:186 est `<div className={...} data-anker=\"fp.fahrzeug\">` (ancre FIXE de carte, pas de clef par élément) ; :211 le bouton 🗑 `onClick={()=>loeschen(f)}` ne porte aucun attribut. POUR QUE CE SOIT VRAI : poser `data-fuhrpark-key={f.id}` sur la carte (:186, en plus de l'ancre fixe existante) et `data-anker=\"fuhrpark.fuhrpark.fahrzeug-loeschen\"` sur le bouton (:211). Le gabarit, prêt à écrire dès que posé (vérifié sur loeschen(), :387-422 : frage() avec grund Pflicht, puis fp.loeschen({id,akteur,grund}), akteur du rôle de session) : {\"familie\":\"tor-fuhrparkRepository-loeschen\",\"schirm\":\"fuhrpark\",\"braucht\":[\"id\"],\"toren\":[\"fuhrparkRepository.loeschen\"],\"schritte\":[{\"klick\":\"[data-fuhrpark-key=\\\"${eingabe.id}\\\"] [data-anker=\\\"fuhrpark.fuhrpark.fahrzeug-loeschen\\\"]\",\"nav\":true},{\"fuelle\":\".frage-box .frage-voll\",\"wert\":\"$eingabe.grund\"},{\"bestaetige\":true}]} // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → i+iv+vi."
  },
  "fuhrparkRepository.versicherungLoeschen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "MOTIF UTILE (part CET, cc8a6ffaf). Même correction que loeschen : :1139 (PROTOKOLLE) n'a aucun rapport. Vérifié directement sur la table FAHRZEUGVERSICHERUNG, FuhrparkBereich.jsx:1896 : `<tr key={v.id}>` sans attribut, bouton 🗑 `onClick={()=>loeschen(v)}` sans attribut non plus. POUR QUE CE SOIT VRAI : poser `data-fuhrpark-key={v.id}` sur le `<tr>` (:1896) et `data-anker=\"fuhrpark.fuhrpark.versicherung-loeschen\"` sur le 🗑 (même ligne). Gabarit prêt (vérifié sur loeschen(v), :1861-1875 : frage() grund Pflicht, puis fp.versicherungLoeschen({id,grund})) : {\"familie\":\"tor-fuhrparkRepository-versicherungLoeschen\",\"schirm\":\"fuhrpark\",\"braucht\":[\"id\"],\"toren\":[\"fuhrparkRepository.versicherungLoeschen\"],\"schritte\":[{\"klick\":\"[data-fuhrpark-key=\\\"${eingabe.id}\\\"] [data-anker=\\\"fuhrpark.fuhrpark.versicherung-loeschen\\\"]\",\"nav\":true},{\"fuelle\":\".frage-box .frage-voll\",\"wert\":\"$eingabe.grund\"},{\"bestaetige\":true}]}"
+  "cause": "i+iv+vi",
+  "note": "MOTIF UTILE (part CET, cc8a6ffaf). Même correction que loeschen : :1139 (PROTOKOLLE) n'a aucun rapport. Vérifié directement sur la table FAHRZEUGVERSICHERUNG, FuhrparkBereich.jsx:1896 : `<tr key={v.id}>` sans attribut, bouton 🗑 `onClick={()=>loeschen(v)}` sans attribut non plus. POUR QUE CE SOIT VRAI : poser `data-fuhrpark-key={v.id}` sur le `<tr>` (:1896) et `data-anker=\"fuhrpark.fuhrpark.versicherung-loeschen\"` sur le 🗑 (même ligne). Gabarit prêt (vérifié sur loeschen(v), :1861-1875 : frage() grund Pflicht, puis fp.versicherungLoeschen({id,grund})) : {\"familie\":\"tor-fuhrparkRepository-versicherungLoeschen\",\"schirm\":\"fuhrpark\",\"braucht\":[\"id\"],\"toren\":[\"fuhrparkRepository.versicherungLoeschen\"],\"schritte\":[{\"klick\":\"[data-fuhrpark-key=\\\"${eingabe.id}\\\"] [data-anker=\\\"fuhrpark.fuhrpark.versicherung-loeschen\\\"]\",\"nav\":true},{\"fuelle\":\".frage-box .frage-voll\",\"wert\":\"$eingabe.grund\"},{\"bestaetige\":true}]} // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → i+iv+vi."
  },
  "fuhrparkRepository.zuordnen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/fuhrpark/components/FuhrparkBereich.jsx -> data-fuhrpark-key x3 (p.id) -- table PROTOKOLLE, ligne 1139) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
+  "cause": "i+iv+vi",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/fuhrpark/components/FuhrparkBereich.jsx -> data-fuhrpark-key x3 (p.id) -- table PROTOKOLLE, ligne 1139) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → i+iv+vi."
  },
  "fuhrparkRepository.zuordnungPeriodeBearbeiten": {
   "etat": "non",
-  "cause": "iv",
-  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/fuhrpark/components/FuhrparkBereich.jsx -> data-fuhrpark-key x3 (p.id) -- table PROTOKOLLE, ligne 1139) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
+  "cause": "i+ii+iv+vi",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/fuhrpark/components/FuhrparkBereich.jsx -> data-fuhrpark-key x3 (p.id) -- table PROTOKOLLE, ligne 1139) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → i+ii+iv+vi."
  },
  "fuhrparkRepository.zuordnungPeriodeLoeschen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/fuhrpark/components/FuhrparkBereich.jsx -> data-fuhrpark-key x3 (p.id) -- table PROTOKOLLE, ligne 1139) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
+  "cause": "i+ii+iv+vi",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/fuhrpark/components/FuhrparkBereich.jsx -> data-fuhrpark-key x3 (p.id) -- table PROTOKOLLE, ligne 1139) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → i+ii+iv+vi."
  },
  "fuhrparkRepository.zuordnungPeriodeSpeichern": {
   "etat": "non",
-  "cause": "iv",
-  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/fuhrpark/components/FuhrparkBereich.jsx -> data-fuhrpark-key x3 (p.id) -- table PROTOKOLLE, ligne 1139) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
+  "cause": "i+iv+vi",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/fuhrpark/components/FuhrparkBereich.jsx -> data-fuhrpark-key x3 (p.id) -- table PROTOKOLLE, ligne 1139) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → i+iv+vi."
  },
  "fuhrparkRepository.protokollAnlegen": {
   "etat": "non",
-  "cause": "iv+vi",
-  "note": "L'app doit poser l'ancre ou l'id (0 gagnée sur 116 lignes) ; à instruire porte par porte."
+  "cause": "i+iv+vi",
+  "note": "L'app doit poser l'ancre ou l'id (0 gagnée sur 116 lignes) ; à instruire porte par porte. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv+vi → i+iv+vi."
  },
  "lnManagementRepository.boxZuordnungAufheben": {
   "etat": "non",
-  "cause": "iii+iv",
-  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée)."
+  "cause": "i+iii+iv",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iii+iv → i+iii+iv."
  },
  "lnManagementRepository.akzeptanzZuruecknehmen": {
   "etat": "non",
-  "cause": "iii+iv",
-  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée)."
+  "cause": "i+iii+iv",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iii+iv → i+iii+iv."
  },
  "lnManagementRepository.tankbelegAufheben": {
   "etat": "non",
-  "cause": "iii+iv",
-  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée)."
+  "cause": "ii+iii+iv",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iii+iv → ii+iii+iv."
  },
  "lnManagementRepository.dateiLoeschen": {
   "etat": "non",
-  "cause": "iii+iv",
-  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée)."
+  "cause": "i+iii+iv",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iii+iv → i+iii+iv."
  },
  "planungRepository.writeWeekZusammengefuehrt": {
   "etat": "non",
@@ -323,28 +323,28 @@
  },
  "materialRepository.ausgabeStornieren": {
   "etat": "non",
-  "cause": "iv",
-  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
+  "cause": "ii+iii+iv",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → ii+iii+iv."
  },
  "materialRepository.uebergabeBestaetigen": {
   "etat": "non",
-  "cause": "iii+iv",
-  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée)."
+  "cause": "ii+iii+iv",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iii+iv → ii+iii+iv."
  },
  "lnManagementRepository.tankbelegZuordnen": {
   "etat": "non",
-  "cause": "iii+iv",
-  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée)."
+  "cause": "ii+iii+iv",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iii+iv → ii+iii+iv."
  },
  "lnManagementRepository.akzeptieren": {
   "etat": "non",
-  "cause": "iii+iv",
-  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée)."
+  "cause": "i+iii+iv",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iii+iv → i+iii+iv."
  },
  "materialRepository.annahmeKorrigieren": {
   "etat": "non",
-  "cause": "iii+iv",
-  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée)."
+  "cause": "ii+iii+iv",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iii+iv → ii+iii+iv."
  },
  "materialRepository.inventarFeld": {
   "etat": "non",
@@ -359,32 +359,32 @@
  "materialRepository.nichtErhaltenZuruecknehmen": {
   "etat": "non",
   "cause": "v",
-  "note": "Aucun appelant d'écran : la coordination tranche."
+  "note": "Un des 19 \"inertes\" nommés par CET (LISTES-PAR-FENETRE.md, 15.10, d4acc0c2d) : sans gabarit ET sans aucun geste en faute -- motif, pas fenêtre à ouvrir. Confirmé par kontrollen.mjs lui-même, qui dit la porte explicitement : \"schirm\":\"aucun écran n'appelle cette porte (seul le hook src/modules/material/hooks.js:69 la câble)\", \"anker\":null. Même famille que nichtErhaltenMelden (signalement \"Material nicht erhalten\"), mais le retrait n'a pas d'ancre au Drehbuch -- décision de coordination (porter une ancre, ou laisser sans écran), pas un travail d'app à moi."
  },
  "notificationsRepository.sendeAlle": {
   "etat": "non",
   "cause": "v",
-  "note": "Aucun appelant d'écran : la coordination tranche."
+  "note": "Un des 19 \"inertes\" nommés par CET (LISTES-PAR-FENETRE.md, 15.10, d4acc0c2d) : sans gabarit ET sans aucun geste en faute -- motif, pas fenêtre à ouvrir. Confirmé par kontrollen.mjs lui-même, qui dit la porte explicitement : \"schirm\":\"aucun écran : la porte est appelée par le Wochenplan (Einsatzleitung) et par les fils de chat (laeuteAlle) ; chaque Mitarbeiter lit sa cloche dans la Glocke de l'en-tête\", \"anker\":null. Porte système (émission groupée de cloches), jamais cliquée directement."
  },
  "notificationsRepository.zurueckziehen": {
   "etat": "non",
   "cause": "v",
-  "note": "Aucun appelant d'écran : la coordination tranche."
+  "note": "Un des 19 \"inertes\" nommés par CET (LISTES-PAR-FENETRE.md, 15.10, d4acc0c2d) : sans gabarit ET sans aucun geste en faute -- motif, pas fenêtre à ouvrir. Confirmé par kontrollen.mjs lui-même, qui dit la porte explicitement : \"schirm\":\"aucun écran : la porte est appelée par les modules émetteurs (Wochenplan, Durchführung, Fahrgemeinschaft…) quand le fait est réglé ; la cloche disparaît de la Glocke du destinataire\", \"anker\":null. Porte système (retrait d'une cloche par son émetteur), jamais cliquée directement."
  },
  "notificationsRepository.zurueckziehenAlle": {
   "etat": "non",
   "cause": "v",
-  "note": "Aucun appelant d'écran : la coordination tranche."
+  "note": "Un des 19 \"inertes\" nommés par CET (LISTES-PAR-FENETRE.md, 15.10, d4acc0c2d) : sans gabarit ET sans aucun geste en faute -- motif, pas fenêtre à ouvrir. Confirmé par kontrollen.mjs lui-même, qui dit la porte explicitement : \"schirm\":\"aucun écran : la porte est appelée par les modules émetteurs et par la lecture des fils de chat ; les cloches disparaissent de la Glocke de leurs destinataires\", \"anker\":null. Porte système (retrait groupé), jamais cliquée directement."
  },
  "rueckRepository.abwesenheitAbgleichen": {
   "etat": "non",
   "cause": "v",
-  "note": "Aucun appelant d'écran : la coordination tranche."
+  "note": "Un des 19 \"inertes\" nommés par CET (LISTES-PAR-FENETRE.md, 15.10, d4acc0c2d) : sans gabarit ET sans aucun geste en faute -- motif, pas fenêtre à ouvrir. Confirmé par kontrollen.mjs lui-même, qui dit la porte explicitement : \"schirm\":\"aucun bouton : effet automatique à l'ouverture du Wochenplan (Einsatzleitung)\" (App.jsx:7553). Porte système (effet de lecture), aucune ancre possible par construction -- ce n'est pas une absence d'ancre à corriger, c'est une porte qui ne se clique jamais."
  },
  "fuhrparkRepository.versicherungSpeichern": {
   "etat": "non",
-  "cause": "iv",
-  "note": "MOTIF UTILE (part CET, cc8a6ffaf), MAIS PLUS GRAND QUE LES DEUX AUTRES -- à dire, pas à cacher. Même table (:1896, tr sans attribut). Le bouton ✎ (même ligne, onClick={()=>setForm({...v})}) ouvre un FORMULAIRE À SIX CHAMPS (:1883-1889 : Fahrzeug, Versicherungsnummer, Von, Bis, Beitrag, Status) qu'AUCUN n'a d'ancre -- zéro précédent dans ce fichier pour ancrer un champ de formulaire (vérifié : grep data-anker sur tout le fichier, 15 occurrences, toutes des conteneurs ou des boutons). Le bouton Speichern (:1890, onClick={speichern}) est FIXE et sert aussi la création -- lui non plus n'a pas d'ancre. POUR QUE CE SOIT VRAI, cinq poses et pas une : `data-fuhrpark-key={v.id}` sur le `<tr>` (:1896) ; `data-anker=\"fuhrpark.fuhrpark.versicherung-editieren\"` sur le ✎ (:1896) ; une ancre par champ du formulaire (:1883-1889, proposé : `fuhrpark.fuhrpark.versicherung-feld-<fahrzeug|nummer|von|bis|beitrag|status>`) ; `data-anker=\"fuhrpark.fuhrpark.versicherung-speichern\"` sur Speichern (:1890). Le gabarit une fois tout posé aurait un pas d'ouverture, six fuelle/waehle, un klick final -- je ne l'écris pas en détail ici tant que les noms de champ ne sont pas arbitrés (pas à moi de les choisir seule)."
+  "cause": "vi",
+  "note": "MOTIF UTILE (part CET, cc8a6ffaf), MAIS PLUS GRAND QUE LES DEUX AUTRES -- à dire, pas à cacher. Même table (:1896, tr sans attribut). Le bouton ✎ (même ligne, onClick={()=>setForm({...v})}) ouvre un FORMULAIRE À SIX CHAMPS (:1883-1889 : Fahrzeug, Versicherungsnummer, Von, Bis, Beitrag, Status) qu'AUCUN n'a d'ancre -- zéro précédent dans ce fichier pour ancrer un champ de formulaire (vérifié : grep data-anker sur tout le fichier, 15 occurrences, toutes des conteneurs ou des boutons). Le bouton Speichern (:1890, onClick={speichern}) est FIXE et sert aussi la création -- lui non plus n'a pas d'ancre. POUR QUE CE SOIT VRAI, cinq poses et pas une : `data-fuhrpark-key={v.id}` sur le `<tr>` (:1896) ; `data-anker=\"fuhrpark.fuhrpark.versicherung-editieren\"` sur le ✎ (:1896) ; une ancre par champ du formulaire (:1883-1889, proposé : `fuhrpark.fuhrpark.versicherung-feld-<fahrzeug|nummer|von|bis|beitrag|status>`) ; `data-anker=\"fuhrpark.fuhrpark.versicherung-speichern\"` sur Speichern (:1890). Le gabarit une fois tout posé aurait un pas d'ouverture, six fuelle/waehle, un klick final -- je ne l'écris pas en détail ici tant que les noms de champ ne sont pas arbitrés (pas à moi de les choisir seule). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → vi."
  },
  "bueroRepository.konditionSetzen": {
   "etat": "non",
@@ -393,48 +393,48 @@
  },
  "materialRepository.rueckgabeEinreichen": {
   "etat": "non",
-  "cause": "vi",
-  "note": "À instruire porte par porte (CET.md, PAQUET CET-S1)."
+  "cause": "ii+vi",
+  "note": "À instruire porte par porte (CET.md, PAQUET CET-S1). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → ii+vi."
  },
  "fuhrparkRepository.fahrzeugDokumentAnlegen": {
   "etat": "non",
-  "cause": "vi",
-  "note": "À instruire porte par porte (CET.md, PAQUET CET-S1)."
+  "cause": "i+vi",
+  "note": "À instruire porte par porte (CET.md, PAQUET CET-S1). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → i+vi."
  },
  "fuhrparkRepository.speichern": {
   "etat": "non",
-  "cause": "vi",
-  "note": "À instruire porte par porte (CET.md, PAQUET CET-S1)."
+  "cause": "i+vi",
+  "note": "À instruire porte par porte (CET.md, PAQUET CET-S1). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → i+vi."
  },
  "dateienRepository.fotoWiederherstellen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "(iv) était faux (relevé plus aveugle que le joueur : ancre réelle posée) mais la porte reste bloquée par ailleurs (id/clef de remplacement) — cf. ANCRES-APP/."
+  "cause": "ii",
+  "note": "(iv) était faux (relevé plus aveugle que le joueur : ancre réelle posée) mais la porte reste bloquée par ailleurs (id/clef de remplacement) — cf. ANCRES-APP/. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → ii."
  },
  "dateienRepository.statusEntfernen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "(iv) était faux (relevé plus aveugle que le joueur : ancre réelle posée) mais la porte reste bloquée par ailleurs (id/clef de remplacement) — cf. ANCRES-APP/."
+  "cause": "ii",
+  "note": "(iv) était faux (relevé plus aveugle que le joueur : ancre réelle posée) mais la porte reste bloquée par ailleurs (id/clef de remplacement) — cf. ANCRES-APP/. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → ii."
  },
  "datencenterRepository.unterlageAnfordern": {
   "etat": "non",
-  "cause": "iv",
-  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/datencenter/components/DatencenterView.jsx -> data-anker x2 (\"datencenter.dokument.\"+d.id), ligne 586) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
+  "cause": "ii",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/datencenter/components/DatencenterView.jsx -> data-anker x2 (\"datencenter.dokument.\"+d.id), ligne 586) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → ii."
  },
  "fuhrparkRepository.fahrzeugDokumentLoeschen": {
   "etat": "non",
-  "cause": "iii+iv+vi",
-  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée) ; à instruire porte par porte."
+  "cause": "ii+iii+iv+vi",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre/id (0 gagnée) ; à instruire porte par porte. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iii+iv+vi → ii+iii+iv+vi."
  },
  "fuhrparkRepository.protokollWiderrufen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/fuhrpark/components/FuhrparkBereich.jsx -> data-fuhrpark-key x3 (p.id) -- table PROTOKOLLE, verifiee, ligne 1139) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
+  "cause": "ii+iii+iv+vi",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/fuhrpark/components/FuhrparkBereich.jsx -> data-fuhrpark-key x3 (p.id) -- table PROTOKOLLE, verifiee, ligne 1139) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → ii+iii+iv+vi."
  },
  "materialRepository.rueckgabeEntscheiden": {
   "etat": "non",
-  "cause": "iv",
-  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4)."
+  "cause": "ii+iii+iv+v",
+  "note": "BRIEFS-S1-S2-S3.md (CET, instrument prise-par-nom.mjs) : la prise existe (modules/material/components/MaterialVerfolgung.jsx -> data-material-key x3 (o.id), ligne 1011) mais AUCUNE clef en faute ne la vise -- l'obstacle change de proprietaire, de l'app vers K4. Ton rendu ici est un motif, pas un gabarit (regle 4). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iv → ii+iii+iv+v."
  },
  "materialRepository.verbrauchBuchen": {
   "etat": "non",
@@ -443,103 +443,103 @@
  },
  "lnManagementRepository.lnHochladen": {
   "etat": "non",
-  "cause": "iii+vi",
-  "note": "K4 doit rendre la famille par variante (0 rendue) ; à instruire porte par porte."
+  "cause": "i+iii+vi",
+  "note": "K4 doit rendre la famille par variante (0 rendue) ; à instruire porte par porte. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause iii+vi → i+iii+vi."
  },
  "fahrgemeinschaftRepository.aendern": {
   "etat": "non",
-  "cause": "vi",
-  "note": "eingabe.id = « {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01)} » — valeur de remplacement, même motif que lohnKlaerung (une description entre accolades, pas une clef)."
+  "cause": "ii",
+  "note": "eingabe.id = « {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01)} » — valeur de remplacement, même motif que lohnKlaerung (une description entre accolades, pas une clef). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → ii."
  },
  "fahrgemeinschaftRepository.aussteigen": {
   "etat": "non",
-  "cause": "vi",
-  "note": "eingabe.id = « {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, m02 à bord} » — valeur de remplacement (règle 4), pas un id réel."
+  "cause": "ii",
+  "note": "eingabe.id = « {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, m02 à bord} » — valeur de remplacement (règle 4), pas un id réel. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → ii."
  },
  "fahrgemeinschaftRepository.einsteigen": {
   "etat": "non",
-  "cause": "vi",
-  "note": "eingabe.id = « {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01)} » — valeur de remplacement."
+  "cause": "ii",
+  "note": "eingabe.id = « {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01)} » — valeur de remplacement. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → ii."
  },
  "fahrgemeinschaftRepository.loeschen": {
   "etat": "non",
-  "cause": "vi",
-  "note": "eingabe.id = « {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29} » — valeur de remplacement."
+  "cause": "ii",
+  "note": "eingabe.id = « {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29} » — valeur de remplacement. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → ii."
  },
  "fahrgemeinschaftRepository.wiederherstellen": {
   "etat": "non",
-  "cause": "vi",
-  "note": "eingabe.id = « {id de la Fahrt manuelle …, au Papierkorb} » — valeur de remplacement."
+  "cause": "ii",
+  "note": "eingabe.id = « {id de la Fahrt manuelle …, au Papierkorb} » — valeur de remplacement. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → ii."
  },
  "unterkunftEntscheidungRepository.entscheidungFesthalten": {
   "etat": "non",
-  "cause": "vi",
-  "note": "FAUX VERT évité, jamais posé : la porte écrit von/bis depuis la fiche affichée (UnterkunftEntscheidung.jsx:368, d.tageInFolge), et aucun champ d'écran ne les porte autrement."
+  "cause": "i",
+  "note": "FAUX VERT évité, jamais posé : la porte écrit von/bis depuis la fiche affichée (UnterkunftEntscheidung.jsx:368, d.tageInFolge), et aucun champ d'écran ne les porte autrement. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → i -- CET elle-même a écrit puis ÉCARTÉ un gabarit pour cette porte (réserve mesurée, pas simple motif) ; ne pas reposer sans relire sa raison.."
  },
  "unterkunftEntscheidungRepository.entscheidungZuruecknehmen": {
   "etat": "non",
-  "cause": "vi",
-  "note": "eingabe.id = « <id de la décision tenue par entscheidungFesthalten> » — valeur de remplacement (UnterkunftEntscheidung.jsx:446)."
+  "cause": "ii",
+  "note": "eingabe.id = « <id de la décision tenue par entscheidungFesthalten> » — valeur de remplacement (UnterkunftEntscheidung.jsx:446). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → ii."
  },
  "unterkunftEntscheidungRepository.kandidatEntfernen": {
   "etat": "non",
-  "cause": "vi",
-  "note": "eingabe.id = « <id du candidat posé par kandidatHinzufuegen> » — valeur de remplacement (UnterkunftEntscheidung.jsx)."
+  "cause": "ii",
+  "note": "eingabe.id = « <id du candidat posé par kandidatHinzufuegen> » — valeur de remplacement (UnterkunftEntscheidung.jsx). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → ii."
  },
  "unterkunftEntscheidungRepository.rueckblickSetzen": {
   "etat": "non",
-  "cause": "vi",
-  "note": "eingabe.id = « <id de la Entscheidung wahl unterkunft au schritt beendet> » — valeur de remplacement (UnterkunftEntscheidung.jsx:434)."
+  "cause": "ii",
+  "note": "eingabe.id = « <id de la Entscheidung wahl unterkunft au schritt beendet> » — valeur de remplacement (UnterkunftEntscheidung.jsx:434). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → ii."
  },
  "unterkunftEntscheidungRepository.schrittSetzen": {
   "etat": "non",
-  "cause": "vi",
-  "note": "eingabe.id = « <id de la Entscheidung wahl unterkunft au schritt gewaehlt> » — valeur de remplacement (UnterkunftEntscheidung.jsx:422)."
+  "cause": "ii",
+  "note": "eingabe.id = « <id de la Entscheidung wahl unterkunft au schritt gewaehlt> » — valeur de remplacement (UnterkunftEntscheidung.jsx:422). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → ii."
  },
  "lnPostfachRepository.kwOeffnen": {
   "etat": "non",
-  "cause": "vi",
-  "note": "Même obstacle que lnPostfachRepository.kwSchliessen (lot W25) : LnPostfach.jsx:430-432, kwOeffnen() lit kw=kwDerAnsicht(), dérivé du filtre 'von', jamais de eingabe."
+  "cause": "i",
+  "note": "Même obstacle que lnPostfachRepository.kwSchliessen (lot W25) : LnPostfach.jsx:430-432, kwOeffnen() lit kw=kwDerAnsicht(), dérivé du filtre 'von', jamais de eingabe. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → i."
  },
  "lnPostfachRepository.kwSchliessen": {
   "etat": "non",
-  "cause": "vi",
-  "note": "LnPostfach.jsx:382-390 : kwSchliessen() lit kw=kwDerAnsicht(), qui dérive la semaine du filtre 'von' (une DATE, lue par kwVonIso) — jamais de eingabe directe."
+  "cause": "i",
+  "note": "LnPostfach.jsx:382-390 : kwSchliessen() lit kw=kwDerAnsicht(), qui dérive la semaine du filtre 'von' (une DATE, lue par kwVonIso) — jamais de eingabe directe. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → i."
  },
  "datencenterRepository.einstellungenSpeichern": {
   "etat": "non",
-  "cause": "vi",
-  "note": "Deux appelants réels trouvés (hooks.js:178-179 : sortSetzen/kategorienSetzen) mais AUCUN ne correspond à la forme mesurée : eingabe.patch est imbriqué."
+  "cause": "i",
+  "note": "Deux appelants réels trouvés (hooks.js:178-179 : sortSetzen/kategorienSetzen) mais AUCUN ne correspond à la forme mesurée : eingabe.patch est imbriqué. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → i."
  },
  "dokumentationRepository.archivMitBelegen": {
   "etat": "non",
-  "cause": "vi",
-  "note": "Gabarit de S2 retiré après renvoi, à bon droit : la période de l'écran (art « tag » par défaut) doit être réglée sur celle du geste, pas celle par défaut."
+  "cause": "ii",
+  "note": "Gabarit de S2 retiré après renvoi, à bon droit : la période de l'écran (art « tag » par défaut) doit être réglée sur celle du geste, pas celle par défaut. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → ii -- CET elle-même a écrit puis ÉCARTÉ un gabarit pour cette porte (réserve mesurée, pas simple motif) ; ne pas reposer sans relire sa raison.."
  },
  "lnDossierRepository.phaseSetzen": {
   "etat": "non",
-  "cause": "vi",
-  "note": "Appelant réel trouvé (App.jsx:14523, LnDossier.jsx:181-187) : écran « LN-Dossier » (clause 237), PAS bound au WeekPicker (un dossier par Baustelle)."
+  "cause": "i",
+  "note": "Appelant réel trouvé (App.jsx:14523, LnDossier.jsx:181-187) : écran « LN-Dossier » (clause 237), PAS bound au WeekPicker (un dossier par Baustelle). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → i."
  },
  "lnDossierRepository.phaseZuruecknehmen": {
   "etat": "non",
-  "cause": "vi",
-  "note": "Même écran et même obstacle que phaseSetzen : aucun champ lisible pour choisir le bon dossier, key composite non découpable."
+  "cause": "i",
+  "note": "Même écran et même obstacle que phaseSetzen : aucun champ lisible pour choisir le bon dossier, key composite non découpable. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → i."
  },
  "rueckRepository.erfassen": {
   "etat": "non",
-  "cause": "vi",
-  "note": "Chemin trouvé et PRATICABLE pour viser la bonne ligne : .ub-row:has-text(\"${eingabe.rueck.name}\") (UnbestaetigtBoard.jsx:471-473, rueck.name EST lisible) — à relire et possiblement écrire : recette prometteuse mais pas encore vérifiée par cette fenêtre, portée au motif par prudence (hors de mon paquet des 13 candidates officielles)."
+  "cause": "i",
+  "note": "Chemin trouvé et PRATICABLE pour viser la bonne ligne : .ub-row:has-text(\"${eingabe.rueck.name}\") (UnbestaetigtBoard.jsx:471-473, rueck.name EST lisible) — à relire et possiblement écrire : recette prometteuse mais pas encore vérifiée par cette fenêtre, portée au motif par prudence (hors de mon paquet des 13 candidates officielles). // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → i."
  },
  "kanalRepository.pinnen": {
   "etat": "non",
-  "cause": "vi",
-  "note": "eingabe={id,on,basis} — « <id du message posté par kanalRepository.senden> » ; aucun champ ne porte le texte du message pour le retrouver dans le canal."
+  "cause": "ii",
+  "note": "eingabe={id,on,basis} — « <id du message posté par kanalRepository.senden> » ; aucun champ ne porte le texte du message pour le retrouver dans le canal. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → ii."
  },
  "lnAnfrageRepository.erledigen": {
   "etat": "non",
-  "cause": "vi",
-  "note": "hooks.js:691/733 : SEUL appelant, avec grund TOUJOURS littéral (\"aus_datencenter\" ou \"hochgeladen\"), jamais saisi."
+  "cause": "i",
+  "note": "hooks.js:691/733 : SEUL appelant, avec grund TOUJOURS littéral (\"aus_datencenter\" ou \"hochgeladen\"), jamais saisi. // RECONCILIATION 15.10 (CET, LISTES-PAR-FENETRE.md, instrument juge-exécuté, d4acc0c2d) : cause vi → i."
  },
  "verwaltungRepository.einsatzFreigabeEntscheiden": {
   "etat": "non",
