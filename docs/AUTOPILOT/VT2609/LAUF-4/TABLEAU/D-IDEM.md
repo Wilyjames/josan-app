@@ -967,3 +967,268 @@ puis par le bas — la seule en vigueur est la dernière, en fin de page. Et
 **deux fenêtres d'un même lot ne doivent pas tourner ensemble** : la seconde
 a coûté une journée de mesures en double, et son brief était périmé de seize
 trains. Un brief qui nomme un socle doit nommer celui du jour.
+
+---
+
+# ⬛ 15.10.2026, 11 h — L'ARBITRAGE EST TOMBÉ, ET UN ROUGE QUE PERSONNE N'AVAIT MESURÉ
+
+## ① LA COUPE EST ANNULÉE, ET LE CHIFFRE PÉRIMÉ EST NOMMÉ
+COORD avait demandé de **couper une branche posable sans les « 13 bancs à rouge
+voulu »**, sur le chiffre « 52 clauses dont 26 ROUGES, EXIT=1 attendu ».
+**Mesuré : ce chiffre est celui du socle `4f70dd84c`, TRAIN 74, périmé de seize
+trains** — c'est le même qui était dans le brief d'ouverture de cette fenêtre,
+et il voyage de passation en passation. La tête rend **20 fichiers, 125 clauses,
+EXIT_NU=0**. **Il n'y avait rien à couper, et couper aurait jeté les quatre
+correctifs d'argent** (① 600→300 €, ⑤ 500→250 €, ⑦ 240→120 €, ⑨ 900→450 €) —
+plus que les deux que la coupe prétendait protéger. COORD a reconnu la faute et
+annulé : **« NE COUPE RIEN »**.
+
+> **LA FORME, telle que COORD l'a écrite, et elle vaut pour tout le LAUF :**
+> *un chiffre daté qui perd sa date devient un chiffre faux, et il voyage plus
+> facilement qu'un chiffre juste parce qu'il ALARME.*
+
+## ② L'ARBITRAGE DES CINQ PORTES — TRANCHÉ PAR COORD, À EXÉCUTER DANS CET ORDRE
+**`l4c-didem` POSE D'ABORD. D1 REBASE DESSUS ENSUITE**, et ne garde que ce que
+sa garde ajoute au-delà de celle-ci, **mesuré porte par porte**. Trois raisons,
+dont aucune ne juge la valeur des deux formes : cette tête est mesurée posable
+aujourd'hui et porte quatre correctifs d'argent ; nos hunks sont la plage la
+plus large (431-465, 801-861) et ceux de D1 tombent dedans (`@@ -436`,
+`@@ -825`), donc rebaser le plus petit sur le plus grand est la seule direction
+qui ne demande pas de re-dériver le plus grand ; et **personne n'arbitre dans
+les fichiers d'un autre** — c'est D1 qui décide ce qui survit chez lui.
+**Précision de COORD à retenir : deux verrous qui coexistent SANS conflit de
+texte ne sont pas un défaut. C'est le CONFLIT DE TEXTE qui est le problème, et
+il se résout par l'ORDRE, pas par une suppression.**
+
+## ⚠ ③ ET VOICI LE ROUGE QUE NI COORD NI MOI N'AVIONS MESURÉ — 5 CLAUSES, ET C'EST MA BRANCHE QUI LES FAIT
+
+**MON « EXIT_NU=0 » ÉTAIT VRAI POUR SA PORTÉE, ET SA PORTÉE N'ÉTAIT PAS TOUT.**
+Elle couvrait `src/__tests__/lauf4/didem-`, les 2 fichiers d'essai que la
+branche modifie, et les 2 portes de la phase A. **Élargie à TOUT
+`src/__tests__/lauf4` + 14 modules : 3 fichiers en échec, 5 clauses.**
+
+| instrument | clauses rouges | premier rouge (bissection) | propriétaire |
+|---|---|---|---|
+| `lauf4/liens.test.js` | 2 | non bissecté — **je ne l'affirme pas** | COORD |
+| `lauf4/kontrollen.test.js` | ① et ⑦ | **`0c0438711`** — le PREMIER correctif de source du lot | K4 |
+| `lauf4/profile.test.js` | ⑦ (51 entrées) | **`1e213f485`** | à nommer |
+
+**ET C'EST BIEN CETTE BRANCHE QUI LES FAIT, mesuré dans un worktree sur le
+socle NU `2e0f72388`** : les trois y sont **VERTS** (8, 11 et 8 essais,
+EXIT_NU=0 chacun) et **ROUGES** sur la tête. Avec les bancs SEULS
+(`5f4fdd0f9`, aucun correctif de source) : **16 essais, EXIT_NU=0**.
+
+### LA CAUSE, LUE DANS L'INSTRUMENT — ET CE N'EST PAS UNE RÉGRESSION DE DROITS
+`profile.test.js:87` fait :
+```js
+const txt = zeilen(t.datei).slice(wa.zeile - 1, wa.zeile + 40).join("\n");
+```
+**une FENÊTRE DE 40 LIGNES ouverte à un numéro de ligne du registre.** Insère
+des lignes dans un repository cité, la fenêtre perd le `torWache(` du refus, et
+le balayage conclut « refus attendu, mais X est **ouvert à qm** » — **51 entrées
+d'un coup, pour zéro droit modifié**. Même famille que `kontrollen` ⑦ :
+« motif absent de `src/modules/anschlaege/repository.js:148` ». Et `1e213f485`
+ne touche `App.jsx` que pour AJOUTER des clefs d'émetteur : **aucune ligne de
+droit** (diff relu ligne à ligne, pas supposé).
+
+> **C'EST DONC LE GLISSEMENT, ET IL EST SYSTÉMIQUE : toute branche qui insère
+> des lignes dans un repository cité rend ces trois instruments rouges.** Ça ne
+> se corrige pas en écrivant les gardes autrement, et **surtout pas en
+> desserrant une clause** — une clause desserrée pour faire monter une branche
+> est ce que cette campagne a payé le plus cher.
+
+### LE REMÈDE, ET IL N'EST PAS CHEZ MOI
+C'est exactement le TROISIÈME état que Wilfrid exige sous « 0 FAILS PARTOUT » :
+**fausse accusation avec l'INSTRUMENT CORRIGÉ, pas seulement nommé.** Re-caler
+les registres par la chaîne du **§5 point 3**, `recale-un-passage.mjs`, UN
+passage par (fichier, base). `kontrollen.mjs` est le fichier de **K4** ;
+`liens.mjs` est à **COORD** ; les tables sont des **artefacts FABRIQUÉS qui
+naissent à la pose**. **D-IDEM n'y a pas touché et n'y touche pas.**
+
+Entrée du re-calage, relevée par la première fenêtre — **+173 lignes dans
+10 fichiers** (fuhrpark +28, verwaltung +26, anschlaege +23, bestaetigung +17,
+lohn/buero +15, notation +14, koordination +13, material +13, statistik +13,
+ln +11). **Ces chiffres sont d'AVANT les trois derniers correctifs : ils sont à
+RECOMPTER sur la tête, pas à recopier** — c'est précisément l'erreur que le §①
+de cette section vient de payer.
+
+**CONCLUSION, SANS L'ARRONDIR** : les 22 correctifs et les 20 bancs sont verts
+et le restent ; la branche est posable **dès que les trois instruments sont
+re-calés**, et sous « 0 FAILS PARTOUT » elle ne l'est **pas avant**. J'attends
+le mot de COORD sur qui porte le re-calage, et je ne bouge pas d'ici là.
+
+---
+
+# ⬛ 15.10.2026, 11 h 30 — LE RECOMPTE, UN QUATRIÈME INSTRUMENT, ET DEUX ATTRIBUTIONS CORRIGÉES
+
+## ⚠ QUATRE INSTRUMENTS, PAS TROIS — 6 CLAUSES, PAS 5
+`lauf4/invarianten-register.test.js` tombe aussi (1 clause), et c'est le
+TROISIÈME que cette page avait nommé d'avance (« 4 ancres dont la ligne citée a
+glissé »). Même mesure que les trois autres : **VERT sur le socle NU
+`2e0f72388` (9 essais, EXIT_NU=0)**, ROUGE sur la tête. **Non bissecté — ce
+n'est donc pas affirmé, c'est mesuré aux deux bouts seulement.**
+
+| instrument | clauses | socle NU `2e0f72388` | tête | premier rouge |
+|---|---|---|---|---|
+| `lauf4/liens.test.js` | 2 | 11 essais, **EXIT 0** | ROUGE | non bissecté |
+| `lauf4/kontrollen.test.js` | ① ⑦ | 8 essais, **EXIT 0** | ROUGE | **`0c0438711`** |
+| `lauf4/profile.test.js` | ⑦ (51 entrées) | 8 essais, **EXIT 0** | ROUGE | **`1e213f485`** |
+| `lauf4/invarianten-register.test.js` | 1 | 9 essais, **EXIT 0** | ROUGE | non bissecté |
+
+## DEUX ATTRIBUTIONS DE CETTE PAGE ÉTAIENT FAUSSES — CORRIGÉES PAR COORD
+Ma table « TROIS REGISTRES SONT EN RETARD SUR LE CODE » (plus haut) donnait
+`liens.mjs` à **COORD** : **c'est faux, il est à K1**, le lot des liens — COORD
+l'a corrigé et se l'est passé à elle-même par erreur avant de le router. La
+même table donne `invarianten-register` à COORD (§5.3) : **cette attribution-là
+n'est pas vérifiée non plus, et après la première elle ne doit pas être prise
+pour acquise.** `kontrollen.mjs` reste à **K4** (c'est le ③ de sa file de D3).
+Le propriétaire de `profile.test.js` n'est pas établi : COORD le demande avant
+de router, et refuse de l'attribuer au hasard. **Deux attributions fausses dans
+une table de trois lignes : ce n'est pas un détail d'écriture, c'est la même
+faute que les numéros de ligne — un nom recopié au lieu d'être vérifié.**
+
+## LE RECOMPTE DES LIGNES, SUR LA TÊTE `82d3ca178` — ET « +173 DANS 10 » ÉTAIT FAUX DEUX FOIS
+```
+git diff --numstat origin/v2-socle...HEAD -- 'src/**' | grep -v __tests__
+→ 27 fichiers de source, net +602 lignes
+```
+Et découpé comme le re-calage en a besoin, **parce que tout n'est pas cité** :
+
+| | fichiers | net | re-calage |
+|---|---|---|---|
+| **PORTES CITÉES** (repositories + `lib/`) | 14 | **+324** | **OUI** |
+| `src/legacy/App.jsx` | 1 | **+35** | **OUI** — `profile.test.js:43` lit `NAVG` dedans |
+| **ÉCRANS ÉMETTEURS** | 12 | +243 | **NON — non cités** |
+
+Détail des 14 portes citées : fuhrpark +60, zeitbefund +54,
+anschlaege/repository +41, `lib/audit/nichtkonformitaeten` +36, verwaltung +24,
+bestaetigung +16, kraftstoff +15, lohn/buero +14, notation +13,
+koordination +12, material +12, statistik +12, ln/managementRepository +10,
+anschlaege/hooks +5.
+
+> **L'ANCIEN « +173 LIGNES DANS 10 FICHIERS » ÉTAIT FAUX DEUX FOIS : périmé,
+> ET plus étroit que la réalité** — il ne comptait que les 10 repositories des
+> 13 portes, ni `lib/audit`, ni `bestaetigung`, ni `kraftstoff`, ni
+> `zeitbefund`, ni `App.jsx`. **À ne plus relayer.** Et **les 12 écrans ne sont
+> pas cités : 15 fichiers à re-caler, pas 27** — ça réduit le travail de
+> moitié. Si la tête bouge, le chiffre bouge : **il se recompte, il ne se
+> recopie pas.**
+
+## ET LE REMÈDE EST PLUS PETIT QU'IL N'Y PARAÎT — UNE BORNE À ENLEVER, PAS UN INSTRUMENT À ÉCRIRE
+`profile.test.js` fait **DÉJÀ les deux** choses, et c'est ce qui le prouve :
+```js
+if (wa.beleg && /torWache\(/.test(wa.beleg)) {                       // l.86 — PAR LE TEXTE : juste
+  const txt = zeilen(t.datei).slice(wa.zeile - 1, wa.zeile + 40)...  // l.87 — PAR LE NUMÉRO : faux
+```
+La recherche par le TEXTE est correcte ; **c'est la fenêtre de 40 lignes ouverte
+au NUMÉRO qui la rend fausse.** Le remède n'est donc pas d'écrire un instrument
+neuf, c'est **d'enlever la borne à un balayage qui existe déjà**. D-IDEM ne
+l'écrit pas — ce n'est pas son fichier — mais la correction est d'une ligne, et
+ça valait d'être dit avant qu'on ouvre un chantier pour ça.
+
+**ÉTAT : ne pose pas, ne corrige rien ici. La branche reste posable dès que les
+instruments sont re-calés ; ses 22 correctifs et ses 20 bancs sont verts et le
+restent. Sous « 0 FAILS PARTOUT » elle ne l'est pas avant.**
+
+---
+
+# ⬛ 15.10.2026, 12 h — POSÉE AU TRAIN 93, ET LA FAMILLE DE L'ARGENT N'ÉTAIT PAS FERMÉE
+
+## POSÉE. `v2-socle` = `68741c706` (train 93)
+Le boss l'annonce : « **L'ARGENT DE L'APP EST AU SOCLE** — les 22 correctifs de
+D-IDEM et la clef de cache corrigée de K12. » Vérifié ici :
+`git merge-base --is-ancestor 2a7b47e83 origin/v2-socle` → **OUI**. Les six
+défauts chiffrés sont dans l'app que Wilfrid va faire tourner. Socle du jour
+fusionné ici sans conflit, bancs rejoués dessus : **20 fichiers, 125 clauses,
+EXIT_NU=0**, `npm run build` 0.
+
+**ET LE RE-CALAGE A SUFFI** — ce qui me retenait est tombé par une mesure, pas
+par un raisonnement. La séquence du boss, désormais loi du train : ①
+`gate-sweep.test.js` EN PREMIER (il RÉÉCRIT `src/diagnose/gate-sweep.json`, et
+sans ça la chaîne régénère les jours sur des numéros périmés) ②
+`recale-un-passage` : **634 citations périmées recalées sur 15 fichiers** ③
+`recale-invarianten` : 92 ancres, 4 déplacées ④ chaîne ⑤ portes ⑥ banc.
+
+`profile.test.js` a trouvé son propriétaire : **K10, un lot MORT** — donc
+orphelin, et le boss prend la ligne (enlever la fenêtre de 40 lignes, garder la
+recherche par TEXTE). La loi inscrite : **un instrument qui cite la source par
+un NUMÉRO et lit une FENÊTRE FIXE est incompatible avec une campagne de
+correctifs d'app.** Le re-calage est le tapis roulant, la recherche par texte
+est le remède ; **les deux, pas l'un ou l'autre.**
+
+## ⚠ LA FAMILLE « UN CHIFFRE DOUBLÉ PAR UN REJEU » N'ÉTAIT PAS FERMÉE — TROIS PORTES DE PLUS
+
+COORD : « reviens sur tes 13 portes avec l'œil qui t'a fait trouver les six
+défauts d'argent, et dis-moi s'il en reste ». **Réponse mesurée : il en
+restait.**
+
+### LE BALAYAGE, AVEC SON DÉNOMINATEUR ET SA COMMANDE NUE
+Sur les portes **ÉCRIVANTES du Gate Sweep**, jamais sur une liste écrite à la
+main. Deux conditions NÉCESSAIRES, et un défaut demande **les deux** : **(A)**
+la porte écrit un chiffre qui **s'additionne** ; **(B)** elle ne peut pas se
+**reconnaître**. Chaque porte est trouvée **PAR SON TEXTE** et découpée par
+équilibrage d'accolades — jamais par le numéro de ligne du registre, qui est la
+faute que la journée vient de payer quatre fois.
+
+| | |
+|---|---|
+| portes au registre | **672** |
+| dont **ÉCRIVANTES** | **513** |
+| écrivent un chiffre qui s'additionne | **27** |
+| dont **déjà gardées** | **15** |
+| dont **CANDIDATS** | **12** |
+| corps introuvable par texte — **NON comptés verts** | **2** (`ln.sakraAnschreiben`, `unterkunft.problemMelden`) |
+
+> **UN BALAYAGE EST UN PARSE : il rend des CANDIDATS, jamais un verdict.** Il ne
+> voit pas l'objet qui arrive par une variable, ni une garde qui vit dans un
+> appelé. C'est la faiblesse exacte qui m'avait fait retirer mon compte de
+> 50 avis — D1-B l'avait trouvée. **Les 12 ont donc été mesurés un par un.**
+
+### LES TROIS DÉFAUTS RÉELS — banc ROUGE d'abord, puis la correction, puis le vert
+
+| porte | fichier | AVANT → APRÈS | banc |
+|---|---|---|---|
+| `fuhrparkRepository.versicherungSpeichern` | `fuhrpark/repository.js` | **480 € → 960 €** de prime 💰 | `didem-21` |
+| `verwaltungRepository.schulungSpeichern` | `verwaltung/repository.js` | **350 € → 700 €** de formation 💰 | `didem-22` |
+| `verwaltungRepository.psaArtikelSpeichern` | `verwaltung/repository.js` | **20 → 40** casques annoncés | `didem-23` |
+
+**AVANT : 3 fichiers, 16 clauses, 3 ROUGES, EXIT_NU=1. APRÈS : 16 vertes,
+EXIT_NU=0. Aucune clause réécrite entre les deux.**
+
+**AUCUNE DES TROIS N'ÉTAIT ACCUSÉE PAR PERSONNE** : elles ne sont pas dans
+`BEFUNDE-M4-PART-D-APP.jsonl`. Et la cause est **mot pour mot** celle des douze
+premières portes de ce lot : `const alt = x.id && find(x.id)` protège une
+MODIFICATION rejouée et reste **INERTE sur une CRÉATION**. La clause ② de chaque
+banc est le témoin contraire — **avec un `id`, rien ne double** : la règle de la
+maison est juste, c'est son ARMEMENT qui manquait.
+
+### LES HUIT FAUSSES PISTES, nommées pour qu'on ne les réinstruise pas
+- `psaBestellungLiefern` — **GARDÉE** : `if (b.status === "geliefert") return b`.
+  Le statut de la commande EST la clef. **Faux positif de mon propre motif**, et
+  c'est pour ça qu'on mesure les candidats au lieu de les compter.
+- `bueroRepository.monatPruefen` — **GARDÉE** : `if (e.geprueft) return e`.
+- `bewegungLoeschen`, `bewegungenLeeren`, `mitarbeiterEntfernt` —
+  **IDEMPOTENTES** : le second appel ne trouve plus rien et rend un compte nul.
+- `rueckRepository.erinnern` — **AUTORISÉ** : on rappelle deux fois exprès.
+- `entscheidungRepository.statusSetzen` — le statut se **POSE** (idempotent) ;
+  seule la ligne de chronique repart, et c'est la **doctrine K1690**.
+- `fuhrparkRepository.protokollAnlegen` — doublerait une ligne de protocole,
+  **pas un chiffre d'argent** : ce n'est pas cette famille. **À instruire à
+  part, pas ici** — je ne l'étire pas pour faire nombre.
+
+### À RENDRE, PAS À CORRIGER
+`unterkunftZahlungRepository.planErzeugen` (`unterkunft/repository.js`) écrit un
+`betragSoll` par mois via `_zahlungenNeu.planen`, avec une clef naturelle
+(`vertragId`, `monat`) qui la rend peut-être déjà idempotente. **À mesurer —
+mais CE N'EST PAS MON FICHIER et je n'y touche pas.**
+
+### LES ÉCRANS FRAPPENT LA CLEF — chaîne fermée sur les trois
+`FuhrparkBereich.jsx` (police), `VerwaltungBereich.jsx` (formation et fiche
+PSA). Idiome de la maison. **Les hooks ne sont PAS touchés** : passe-plats.
+
+```
+npx vitest run src/__tests__/lauf4/didem- --no-file-parallelism
+→ 23 fichiers, 141 clauses, code de sortie nu 0
+npx vitest run src/modules/fuhrpark src/modules/verwaltung src/__tests__/lauf4/didem-
+→ 149 fichiers, 1 682 essais, code de sortie nu 0 · npm run build → 0
+```

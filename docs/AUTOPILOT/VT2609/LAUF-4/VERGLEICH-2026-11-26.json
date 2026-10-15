@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "31322220364ac9b34f62343811ecc39222f74baa",
-    "kopfKurz": "313222203",
+    "kopf": "7b4ddfd020c91bde51dc65fd7b8201b8d1df091d",
+    "kopfKurz": "7b4ddfd02",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -27,15 +27,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 215,
+    "A": 230,
     "B": 0,
     "C": 0,
-    "K": 54,
+    "K": 35,
     "I": 1,
-    "M": 32,
-    "OFFEN": 682
+    "M": 33,
+    "OFFEN": 685
   },
-  "offen": 302,
+  "offen": 299,
   "ohneGeste": [],
   "gesten": [
     {
@@ -4949,7 +4949,7 @@
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "vert ; contrôles non jouables au banc : AUDIT"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -5014,7 +5014,7 @@
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "vert ; contrôles non jouables au banc : AUDIT"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -5772,7 +5772,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 163 → 166 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":null,\"client → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":null,\"client) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 163 → 166 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":null,\"client → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":null,\"client)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 161 → 164 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":null,\"client → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":null,\"client) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 161 → 164 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":null,\"client → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":null,\"client)"
       },
       "ecran": null,
       "orakel": {
@@ -5826,13 +5826,13 @@
     },
     {
       "id": "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Titel oder Projekt-Nr angeben)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Titel oder Projekt-Nr angeben"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -5846,7 +5846,8 @@
             "soll": "VT2609-B03 LAUF 4 Nachträge"
           }
         ]
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|anwesenheit-feierabend|M02-B05-0600#v3",
@@ -6061,13 +6062,13 @@
     },
     {
       "id": "2026-11-26|projektmanager|passage|anschlaegeRepository.aendern#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (2 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Projektmanager · Ruben Alt » (vus : Ruben Alt))"
+        "motif": "relecture en échec : glocke (2 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -6088,10 +6089,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "AUDIT"
-      ]
+      }
     },
     {
       "id": "2026-11-26|statistiker|falscher-akteur|anschlaegeRepository.aendern#kontrolle",
@@ -6239,11 +6237,11 @@
       "id": "2026-11-26|master|passage|anschlaegeRepository.migriereVomLegacy#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (430 ligne(s) au journal, aucune ne porte « legacy_migriert » (états vus : zugriff_verweigert, anschlag_geaendert, bericht_erstellt, buero_monat_geschlossen, demo_global_aus, demo_global_an)) ; glocke (98 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (433 ligne(s) au journal, aucune ne porte « legacy_migriert » (états vus : zugriff_verweigert, anschlag_geaendert, projekt_angelegt, bericht_erstellt, funktionen_gesetzt, geloescht)) ; glocke (96 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (430 ligne(s) au journal, aucune ne porte « legacy_migriert » (états vus : zugriff_verweigert, anschlag_geaendert, bericht_erstellt, buero_monat_geschlossen, demo_global_aus, demo_global_an)) ; glocke (98 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (433 ligne(s) au journal, aucune ne porte « legacy_migriert » (états vus : zugriff_verweigert, anschlag_geaendert, projekt_angelegt, bericht_erstellt, funktionen_gesetzt, geloescht)) ; glocke (96 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -6643,7 +6641,7 @@
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "vert ; contrôles non jouables au banc : AUDIT, NOTIFICATION"
+        "motif": "vert ; contrôles non jouables au banc : AUDIT, NOTIFICATION, MISSING REASON"
       },
       "ecran": null,
       "orakel": {
@@ -6818,11 +6816,11 @@
       "id": "2026-11-26|einsatzleiter|passage|rueckRepository.abwesenheitAbgleichen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (443 ligne(s) au journal, aucune ne porte « abwesenheit_abgeglichen » (états vus : durchfuehrung_durchgefuehrt, schicht_bestaetigt, zugriff_verweigert, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (42 ligne(s) au cloche, aucune ne porte « abwesenheit_konflikt » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (446 ligne(s) au journal, aucune ne porte « abwesenheit_abgeglichen » (états vus : durchfuehrung_durchgefuehrt, schicht_bestaetigt, zugriff_verweigert, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (41 ligne(s) au cloche, aucune ne porte « abwesenheit_konflikt » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (443 ligne(s) au journal, aucune ne porte « abwesenheit_abgeglichen » (états vus : durchfuehrung_durchgefuehrt, schicht_bestaetigt, zugriff_verweigert, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (42 ligne(s) au cloche, aucune ne porte « abwesenheit_konflikt » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (446 ligne(s) au journal, aucune ne porte « abwesenheit_abgeglichen » (états vus : durchfuehrung_durchgefuehrt, schicht_bestaetigt, zugriff_verweigert, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (41 ligne(s) au cloche, aucune ne porte « abwesenheit_konflikt » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -6930,11 +6928,11 @@
       "id": "2026-11-26|mitarbeiter|passage|chatRepository.alsGelesen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (452 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (7 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (455 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (7 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (452 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (7 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen))"
+        "motif": "relecture en échec : verlauf (455 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (7 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -7383,7 +7381,7 @@
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "vert ; contrôles non jouables au banc : MISSING REASON"
       },
       "ecran": null,
       "orakel": {
@@ -7396,11 +7394,11 @@
       "id": "2026-11-26|einsatzleiter|passage|planungRepository.planKonfliktWahlSetzen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (452 ligne(s) au journal, aucune ne porte « plan_konflikt_geloest » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (42 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (455 ligne(s) au journal, aucune ne porte « plan_konflikt_geloest » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (452 ligne(s) au journal, aucune ne porte « plan_konflikt_geloest » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (42 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (455 ligne(s) au journal, aucune ne porte « plan_konflikt_geloest » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -7473,11 +7471,11 @@
       "id": "2026-11-26|einsatzleiter|passage|planungRepository.praesenzSetzen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (42 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (42 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -7557,11 +7555,11 @@
       "id": "2026-11-26|einsatzleiter|passage|planungRepository.praesenzVerlassen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (42 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (42 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -7669,11 +7667,11 @@
       "id": "2026-11-26|einsatzleiter|passage|planungRepository.vormerkenWeek#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (459 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : zugriff_verweigert, plan_kasten_freigegeben, durchfuehrung_durchgefuehrt, plan_kasten_uebernommen, schicht_bestaetigt, notenvorschlag_erstellt)) ; glocke (42 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (462 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : zugriff_verweigert, plan_kasten_freigegeben, durchfuehrung_durchgefuehrt, plan_kasten_uebernommen, schicht_bestaetigt, notenvorschlag_erstellt)) ; glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (459 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : zugriff_verweigert, plan_kasten_freigegeben, durchfuehrung_durchgefuehrt, plan_kasten_uebernommen, schicht_bestaetigt, notenvorschlag_erstellt)) ; glocke (42 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (462 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : zugriff_verweigert, plan_kasten_freigegeben, durchfuehrung_durchgefuehrt, plan_kasten_uebernommen, schicht_bestaetigt, notenvorschlag_erstellt)) ; glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -7734,11 +7732,11 @@
       "id": "2026-11-26|einsatzleiter|passage|planungRepository.writeIndex#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (460 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : zugriff_verweigert, plan_kasten_freigegeben, durchfuehrung_durchgefuehrt, plan_kasten_uebernommen, schicht_bestaetigt, notenvorschlag_erstellt)) ; glocke (42 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (463 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : zugriff_verweigert, plan_kasten_freigegeben, durchfuehrung_durchgefuehrt, plan_kasten_uebernommen, schicht_bestaetigt, notenvorschlag_erstellt)) ; glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (460 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : zugriff_verweigert, plan_kasten_freigegeben, durchfuehrung_durchgefuehrt, plan_kasten_uebernommen, schicht_bestaetigt, notenvorschlag_erstellt)) ; glocke (42 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (463 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : zugriff_verweigert, plan_kasten_freigegeben, durchfuehrung_durchgefuehrt, plan_kasten_uebernommen, schicht_bestaetigt, notenvorschlag_erstellt)) ; glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -7942,11 +7940,11 @@
       "id": "2026-11-26|lohn|passage|lohnExportRepository.hinterlegen#kontrolle",
       "klasse": "K",
       "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT, IDEMPOTENCE",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Lohn · Sabine Krug » (vus : Sabine Krug)) ; IDEMPOTENCE (le geste rejoué change le monde : state:lohnexporte.items : [{\"akteur\":\"Sabine Krug\",\"art\":\"datev\",\"datei\":\"DATEV_Lohn_monat_2026-10.csv\",\"e → [{\"akteur\":\"Sabine Krug\",\"art\":\"datev\",\"datei\":\"DATEV_Lohn_monat_2026-10.csv\",\"e)"
+        "motif": "contrôle(s) en échec : IDEMPOTENCE (le geste rejoué change le monde : state:lohnexporte.items : [{\"akteur\":\"Sabine Krug\",\"art\":\"datev\",\"datei\":\"DATEV_Lohn_monat_2026-10.csv\",\"e → [{\"akteur\":\"Sabine Krug\",\"art\":\"datev\",\"datei\":\"DATEV_Lohn_monat_2026-10.csv\",\"e)"
       },
       "ecran": null,
       "orakel": {
@@ -7962,7 +7960,6 @@
         ]
       },
       "kontrollen": [
-        "AUDIT",
         "IDEMPOTENCE"
       ]
     },
@@ -8044,7 +8041,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : demo:state:eventlog : [{\"akteur\":\"VT2609 Fahrgemeinschaft · Nils Broder\",\"aktion\":\"bestaetigt\",\"demo\": → [{\"akteur\":\"VT2609 Fahrgemeinschaft · Nils Broder\",\"aktion\":\"bestaetigt\",\"demo\": ; demo:state:eventlog_stand : null → {\"anzahl\":466,\"stand\":\"<zeit>\"})"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : demo:state:eventlog : [{\"akteur\":\"VT2609 Fahrgemeinschaft · Nils Broder\",\"aktion\":\"bestaetigt\",\"demo\": → [{\"akteur\":\"VT2609 Fahrgemeinschaft · Nils Broder\",\"aktion\":\"bestaetigt\",\"demo\": ; demo:state:eventlog_stand : null → {\"anzahl\":469,\"stand\":\"<zeit>\"})"
       },
       "ecran": null,
       "orakel": {
@@ -8120,11 +8117,11 @@
       "id": "2026-11-26|master|passage|global.globalDemoDeaktivieren#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (106 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (104 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (106 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : glocke (104 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -8308,13 +8305,13 @@
     },
     {
       "id": "2026-11-26|teamleiter|passage|kontrolleRepository.setzen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (17 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Teamleiter · Marco Lenz » (vus : Marco Lenz))"
+        "motif": "relecture en échec : glocke (17 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -8335,10 +8332,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "AUDIT"
-      ]
+      }
     },
     {
       "id": "2026-11-26|qm|falscher-akteur|kontrolleRepository.setzen#kontrolle",
@@ -8397,11 +8391,11 @@
       "id": "2026-11-26|einsatzleiter|passage|baremRepository.wechseln#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (42 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (42 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -8481,11 +8475,11 @@
       "id": "2026-11-26|einsatzleiter|passage|faelleRepository.antworten#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (42 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (42 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -8718,12 +8712,13 @@
     },
     {
       "id": "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : fgId = {id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-26 (m14 + m07 + m15)}",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : IDEMPOTENCE",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : fgId = {id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-26 (m14 + m07 + m15)}"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 219 → 221 avis ; state:fahrgemeinschaft_probleme.probleme : [{\"fgId\":null,\"status\":\"offen\",\"text\":\"M15 meldet ein Problem\",\"typ\":\"sonstiges\" → [{\"fgId\":null,\"status\":\"offen\",\"text\":\"M15 meldet ein Problem\",\"typ\":\"sonstiges\")"
       },
       "ecran": null,
       "orakel": {
@@ -8745,23 +8740,26 @@
           }
         ]
       },
-      "fehlt": "banc"
+      "kontrollen": [
+        "IDEMPOTENCE"
+      ]
     },
     {
       "id": "2026-11-26|statistiker|falscher-akteur|fgProblemRepository.melden#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : fgId = {id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-26 (m14 + m07 + m15)}",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : fgId = {id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-26 (m14 + m07 + m15)}"
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|veraltet|fgProblemRepository.melden#kontrolle",
@@ -8801,13 +8799,13 @@
     },
     {
       "id": "2026-11-26|fahrgemeinschaft|passage|fgVorschlagRepository.speichern#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Fahrgemeinschaft · Nils Broder » (vus : Nils Broder))"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -8829,8 +8827,10 @@
           }
         ]
       },
-      "kontrollen": [
-        "AUDIT"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
       ]
     },
     {
@@ -9159,7 +9159,7 @@
       "banc": {
         "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : WRONG ACTOR"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -9280,13 +9280,13 @@
     },
     {
       "id": "2026-11-26|einsatzleiter|passage|koordinationRepository.berichtSpeichern#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Einsatzleitung · Marek Wolf » (vus : Marek Wolf))"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -9308,8 +9308,10 @@
           }
         ]
       },
-      "kontrollen": [
-        "AUDIT"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
       ]
     },
     {
@@ -9759,7 +9761,7 @@
       "banc": {
         "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : WRONG ACTOR"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -10074,10 +10076,10 @@
       "id": "2026-11-26|kraftstoff|passage|kraftstoffRepository.erinnern#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {Tankbeleg fehlt de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {Tankbeleg fehlt de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}"
       },
       "ecran": null,
       "orakel": {
@@ -10105,10 +10107,10 @@
       "id": "2026-11-26|qm|falscher-akteur|kraftstoffRepository.erinnern#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {Tankbeleg fehlt de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {Tankbeleg fehlt de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}"
       },
       "ecran": null,
       "orakel": {
@@ -10121,10 +10123,10 @@
       "id": "2026-11-26|gf|veraltet|kraftstoffRepository.erinnern#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {Tankbeleg fehlt de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {Tankbeleg fehlt de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}"
       },
       "ecran": null,
       "orakel": {
@@ -10152,11 +10154,11 @@
       "id": "2026-11-26|teamleiter|passage|kanalRepository.alsGelesen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (463 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : ziel_angelegt, zugriff_verweigert, aufgabe_angelegt, bericht_erstellt, fuehrerschein_gesetzt, vorschlaege_berechnet)) ; glocke (19 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (468 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : ziel_angelegt, zugriff_verweigert, aufgabe_angelegt, bericht_erstellt, fuehrerschein_gesetzt, vorschlaege_berechnet)) ; glocke (19 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (463 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : ziel_angelegt, zugriff_verweigert, aufgabe_angelegt, bericht_erstellt, fuehrerschein_gesetzt, vorschlaege_berechnet)) ; glocke (19 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (468 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : ziel_angelegt, zugriff_verweigert, aufgabe_angelegt, bericht_erstellt, fuehrerschein_gesetzt, vorschlaege_berechnet)) ; glocke (19 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -10312,13 +10314,13 @@
     },
     {
       "id": "2026-11-26|teamleiter|passage|kanalRepository.senden#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (19 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Teamleiter · Marco Lenz » (vus : Marco Lenz))"
+        "motif": "relecture en échec : glocke (19 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -10332,10 +10334,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "AUDIT"
-      ]
+      }
     },
     {
       "id": "2026-11-26|qm|falscher-akteur|kanalRepository.senden#kontrolle",
@@ -10532,13 +10531,13 @@
     },
     {
       "id": "2026-11-26|lnb|passage|klaerungRepository.abschliessen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Die Entscheidung ist Pflicht)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Die Entscheidung ist Pflicht"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -10559,7 +10558,12 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
+      ]
     },
     {
       "id": "2026-11-26|qm|falscher-akteur|klaerungRepository.abschliessen#kontrolle",
@@ -10580,13 +10584,13 @@
     },
     {
       "id": "2026-11-26|gf|veraltet|klaerungRepository.abschliessen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Die Entscheidung ist Pflicht)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Die Entscheidung ist Pflicht"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
       },
       "ecran": null,
       "orakel": {
@@ -10607,17 +10611,22 @@
             "soll": "les deux Klärungen sont abgeschlossen avec leur propre entscheidung : la seconde écriture, rejouée sur l'état frais, relit la liste avant de remplacer sa Klärung"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde))"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -10639,8 +10648,10 @@
           }
         ]
       },
-      "kontrollen": [
-        "AUDIT"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
       ]
     },
     {
@@ -10717,13 +10728,13 @@
     },
     {
       "id": "2026-11-26|lnb|passage|lnDossierRepository.phaseSetzen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde))"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -10745,8 +10756,10 @@
           }
         ]
       },
-      "kontrollen": [
-        "AUDIT"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
       ]
     },
     {
@@ -10804,13 +10817,13 @@
     },
     {
       "id": "2026-11-26|lnb|passage|rechnungRepository.bestaetigen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde))"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -10832,8 +10845,10 @@
           }
         ]
       },
-      "kontrollen": [
-        "AUDIT"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
       ]
     },
     {
@@ -10891,13 +10906,13 @@
     },
     {
       "id": "2026-11-26|lnb|passage|rechnungRepository.zeitraumZuordnen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde))"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -10919,28 +10934,28 @@
           }
         ]
       },
-      "kontrollen": [
-        "AUDIT"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
       ]
     },
     {
       "id": "2026-11-26|qm|falscher-akteur|rechnungRepository.zeitraumZuordnen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : WRONG ACTOR",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : WRONG ACTOR (accepté sous « teamleiter », qui n'a pas le droit « ln »)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "kontrollen": [
-        "WRONG ACTOR"
-      ]
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|gf|veraltet|rechnungRepository.zeitraumZuordnen#kontrolle",
@@ -11234,11 +11249,11 @@
       "id": "2026-11-26|lohn|passage|bueroRepository.monatPruefen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (487 ligne(s) au journal, aucune ne porte « buero_monat_geprueft » (états vus : zugriff_verweigert, rechnung_zeitraum_zugeordnet, rechnung_zugeordnet, ln_phase_gesetzt, klaerung_gefragt, durchfuehrung_durchgefuehrt)) ; glocke (3 ligne(s) au cloche, aucune ne porte « buero_geprueft » (états vus : ungelesen)) ; glocke (3 ligne(s) au cloche, aucune ne porte « buero_geprueft » (états vus : ungelesen))",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Büro-Monat 2026-11 ist geschlossen.)",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (487 ligne(s) au journal, aucune ne porte « buero_monat_geprueft » (états vus : zugriff_verweigert, rechnung_zeitraum_zugeordnet, rechnung_zugeordnet, ln_phase_gesetzt, klaerung_gefragt, durchfuehrung_durchgefuehrt)) ; glocke (3 ligne(s) au cloche, aucune ne porte « buero_geprueft » (états vus : ungelesen)) ; glocke (3 ligne(s) au cloche, aucune ne porte « buero_geprueft » (états vus : ungelesen))"
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Büro-Monat 2026-11 ist geschlossen."
       },
       "ecran": null,
       "orakel": {
@@ -11280,13 +11295,13 @@
     },
     {
       "id": "2026-11-26|gf|veraltet|bueroRepository.monatPruefen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Büro-Monat 2026-11 ist geschlossen.)",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "ok",
-        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Büro-Monat 2026-11 ist geschlossen."
       },
       "ecran": null,
       "orakel": {
@@ -11307,12 +11322,7 @@
             "soll": "toutes les lignes du mois sont validées une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, ne trouve plus rien à valider (n = 0) et n'envoie aucun second avis"
           }
         ]
-      },
-      "fehlt": "ecran",
-      "fuerEcran": [
-        "collision du magasin",
-        "état final"
-      ]
+      }
     },
     {
       "id": "2026-11-26|lohn|passage|bueroRepository.monatSchliessen#kontrolle",
@@ -11656,12 +11666,13 @@
     },
     {
       "id": "2026-11-26|material|passage|materialRepository.fehlschlagVerbuchen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de l'Ausgabe a12 : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02, 26.11}",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Ausgabe nicht gefunden)",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de l'Ausgabe a12 : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02, 26.11}"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Ausgabe nicht gefunden"
       },
       "ecran": null,
       "orakel": {
@@ -11682,24 +11693,24 @@
             "soll": 1
           }
         ]
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.fehlschlagVerbuchen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de l'Ausgabe a12 : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02, 26.11}",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de l'Ausgabe a12 : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02, 26.11}"
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|gf|veraltet|materialRepository.fehlschlagVerbuchen#kontrolle",
@@ -12018,13 +12029,13 @@
     },
     {
       "id": "2026-11-26|material|passage|materialRepository.verlustBuchen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Material · Tim Reuter » (vus : Tim Reuter))"
+        "motif": "relecture en échec : glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -12045,10 +12056,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "AUDIT"
-      ]
+      }
     },
     {
       "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.verlustBuchen#kontrolle",
@@ -12105,13 +12113,13 @@
     },
     {
       "id": "2026-11-26|einsatzleiter|passage|notationRepository.bewertungEinmalig#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (65 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Einsatzleitung · Marek Wolf » (vus : Marek Wolf))"
+        "motif": "relecture en échec : glocke (65 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -12132,10 +12140,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "AUDIT"
-      ]
+      }
     },
     {
       "id": "2026-11-26|gf|veraltet|notationRepository.bewertungEinmalig#kontrolle",
@@ -12283,11 +12288,11 @@
       "id": "2026-11-26|einsatzleiter|passage|notificationsRepository.erinnern#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (457 ligne(s) au journal, aucune ne porte « notification_erinnerung » (états vus : zugriff_verweigert, notenvorschlag_erstellt, bewertung_hinzugefuegt, material_schaden, material_verlust, qr_einzel_kategorie_gesetzt)) ; glocke (66 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (465 ligne(s) au journal, aucune ne porte « notification_erinnerung » (états vus : zugriff_verweigert, notenvorschlag_erstellt, bewertung_hinzugefuegt, material_schaden, material_verlust, qr_einzel_kategorie_gesetzt)) ; glocke (67 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (457 ligne(s) au journal, aucune ne porte « notification_erinnerung » (états vus : zugriff_verweigert, notenvorschlag_erstellt, bewertung_hinzugefuegt, material_schaden, material_verlust, qr_einzel_kategorie_gesetzt)) ; glocke (66 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (465 ligne(s) au journal, aucune ne porte « notification_erinnerung » (états vus : zugriff_verweigert, notenvorschlag_erstellt, bewertung_hinzugefuegt, material_schaden, material_verlust, qr_einzel_kategorie_gesetzt)) ; glocke (67 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -12356,13 +12361,13 @@
     },
     {
       "id": "2026-11-26|einsatzleiter|passage|notificationsRepository.markAlleGelesen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (457 ligne(s) au journal, aucune ne porte « notifications_alle_gelesen » (états vus : zugriff_verweigert, notenvorschlag_erstellt, bewertung_hinzugefuegt, material_schaden, material_verlust, qr_einzel_kategorie_gesetzt)) ; glocke (66 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (457 ligne(s) au journal, aucune ne porte « notifications_alle_gelesen » (états vus : zugriff_verweigert, notenvorschlag_erstellt, bewertung_hinzugefuegt, material_schaden, material_verlust, qr_einzel_kategorie_gesetzt)) ; glocke (66 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "contrôle(s) en échec : NOTIFICATION (N0 affirmé, mais 66 avis partent)"
       },
       "ecran": null,
       "orakel": {
@@ -12383,7 +12388,10 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "NOTIFICATION"
+      ]
     },
     {
       "id": "2026-11-26|mitarbeiter|falscher-akteur|notificationsRepository.markAlleGelesen#kontrolle",
@@ -12436,13 +12444,13 @@
     },
     {
       "id": "2026-11-26|einsatzleiter|passage|notificationsRepository.sende#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (465 ligne(s) au journal, aucune ne porte « notification_gesendet » (états vus : zugriff_verweigert, notenvorschlag_erstellt, bewertung_hinzugefuegt, material_schaden, material_verlust, qr_einzel_kategorie_gesetzt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 257 → 258 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 257 → 258 avis)"
+        "motif": "relecture en échec : verlauf (465 ligne(s) au journal, aucune ne porte « notification_gesendet » (états vus : zugriff_verweigert, notenvorschlag_erstellt, bewertung_hinzugefuegt, material_schaden, material_verlust, qr_einzel_kategorie_gesetzt))"
       },
       "ecran": null,
       "orakel": {
@@ -12463,11 +12471,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
-      ]
+      }
     },
     {
       "id": "2026-11-26|mitarbeiter|falscher-akteur|notificationsRepository.sende#kontrolle",
@@ -12517,11 +12521,11 @@
       "id": "2026-11-26|einsatzleiter|passage|notificationsRepository.sendeAlle#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (457 ligne(s) au journal, aucune ne porte « notifications_gesendet » (états vus : zugriff_verweigert, notenvorschlag_erstellt, bewertung_hinzugefuegt, material_schaden, material_verlust, qr_einzel_kategorie_gesetzt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (465 ligne(s) au journal, aucune ne porte « notifications_gesendet » (états vus : zugriff_verweigert, notenvorschlag_erstellt, bewertung_hinzugefuegt, material_schaden, material_verlust, qr_einzel_kategorie_gesetzt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (457 ligne(s) au journal, aucune ne porte « notifications_gesendet » (états vus : zugriff_verweigert, notenvorschlag_erstellt, bewertung_hinzugefuegt, material_schaden, material_verlust, qr_einzel_kategorie_gesetzt))"
+        "motif": "relecture en échec : verlauf (465 ligne(s) au journal, aucune ne porte « notifications_gesendet » (états vus : zugriff_verweigert, notenvorschlag_erstellt, bewertung_hinzugefuegt, material_schaden, material_verlust, qr_einzel_kategorie_gesetzt))"
       },
       "ecran": null,
       "orakel": {
@@ -12592,26 +12596,28 @@
       "id": "2026-11-26|projektmanager|ohne-g0|projekteRepository.nachtragErfassen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (6 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "relecture en échec : glocke (6 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -12632,33 +12638,34 @@
             "soll": 1
           }
         ]
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-11-26|qm|falscher-akteur|projekteRepository.nachtragErfassen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>"
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|gf|veraltet|projekteRepository.nachtragErfassen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
       },
       "ecran": null,
       "orakel": {
@@ -12680,32 +12687,37 @@
           }
         ]
       },
-      "fehlt": "banc"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-11-26|projektmanager|ohne-g0|projekteRepository.nachtragStatus#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Unbekannter Status)",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Unbekannter Status"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-11-26|projektmanager|passage|projekteRepository.nachtragStatus#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Unbekannter Status)",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Unbekannter Status"
       },
       "ecran": null,
       "orakel": {
@@ -12726,33 +12738,34 @@
             "soll": 1
           }
         ]
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-11-26|qm|falscher-akteur|projekteRepository.nachtragStatus#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>"
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|gf|veraltet|projekteRepository.nachtragStatus#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « von „{von}“ direkt nach „{nach}“ ist nicht vorgesehen », obtenu « Unbekannter Status »",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « von „{von}“ direkt nach „{nach}“ ist nicht vorgesehen », obtenu « Unbekannter Status »"
       },
       "ecran": null,
       "orakel": {
@@ -12773,18 +12786,17 @@
             "soll": "l'avenant reste « eingereicht » (la première écriture) ; la table de transitions refuse « Eingereicht → Erfasst » sur l'état frais relu après la collision ; une seule paire de cloches"
           }
         ]
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-11-26|master|passage|bilanzRepository.wochenbildVormerken#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (164 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Master · Wilfrid Nya » (vus : Wilfrid Nya))"
+        "motif": "relecture en échec : glocke (164 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -12798,10 +12810,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "AUDIT"
-      ]
+      }
     },
     {
       "id": "2026-11-26|einsatzleiter|falscher-akteur|bilanzRepository.wochenbildVormerken#kontrolle",
@@ -12875,13 +12884,13 @@
     },
     {
       "id": "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Problem ist Pflicht)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Problem ist Pflicht"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -12902,7 +12911,12 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
+      ]
     },
     {
       "id": "2026-11-26|projektmanager|falscher-akteur|entscheidungRepository.vorschlagen#kontrolle",
@@ -12923,13 +12937,13 @@
     },
     {
       "id": "2026-11-26|gf|veraltet|entscheidungRepository.vorschlagen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Problem ist Pflicht)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Problem ist Pflicht"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
       },
       "ecran": null,
       "orakel": {
@@ -12950,7 +12964,12 @@
             "soll": "state:statistik_entscheidungen porte les deux propositions (Kraftstoff et Unterkunft B04) : la seconde mutation, rejouée par sSeriell sur l'état frais, relit la liste avant d'y ajouter la sienne"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-11-26|statistiker|ohne-g0|statistikRepository.eigeneKostenSpeichern#kontrolle",
@@ -12975,11 +12994,11 @@
       "id": "2026-11-26|statistiker|passage|statistikRepository.eigeneKostenSpeichern#kontrolle",
       "klasse": "K",
       "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT, DOUBLE CLICK, IDEMPOTENCE",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Statistik · Jonas Reuter » (vus : Jonas Reuter)) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:statistik.eigeneKosten : [{\"aufteilung\":null,\"baustelle\":\"VT2609-B04 Saarbrücken\",\"betrag\":2400,\"bezeichn → [{\"aufteilung\":null,\"baustelle\":\"VT2609-B04 Saarbrücken\",\"betrag\":2400,\"bezeichn) ; IDEMPOTENCE (le geste rejoué change le monde : state:statistik.eigeneKosten : [{\"aufteilung\":null,\"baustelle\":\"VT2609-B04 Saarbrücken\",\"betrag\":2400,\"bezeichn → [{\"aufteilung\":null,\"baustelle\":\"VT2609-B04 Saarbrücken\",\"betrag\":2400,\"bezeichn)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:statistik.eigeneKosten : [{\"aufteilung\":null,\"baustelle\":\"VT2609-B04 Saarbrücken\",\"betrag\":2400,\"bezeichn → [{\"aufteilung\":null,\"baustelle\":\"VT2609-B04 Saarbrücken\",\"betrag\":2400,\"bezeichn) ; IDEMPOTENCE (le geste rejoué change le monde : state:statistik.eigeneKosten : [{\"aufteilung\":null,\"baustelle\":\"VT2609-B04 Saarbrücken\",\"betrag\":2400,\"bezeichn → [{\"aufteilung\":null,\"baustelle\":\"VT2609-B04 Saarbrücken\",\"betrag\":2400,\"bezeichn)"
       },
       "ecran": null,
       "orakel": {
@@ -13002,7 +13021,6 @@
         ]
       },
       "kontrollen": [
-        "AUDIT",
         "DOUBLE CLICK",
         "IDEMPOTENCE"
       ]
@@ -13059,11 +13077,11 @@
       "id": "2026-11-26|statistiker|passage|wirtschaftRegelnRepository.setzen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (10 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (10 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (10 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : glocke (10 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -13303,13 +13321,13 @@
     },
     {
       "id": "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentPruefen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (3 ligne(s) au cloche, aucune ne porte « dokument_unklar » (états vus : ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Verwaltung · Petra Sommer » (vus : Petra Sommer))"
+        "motif": "relecture en échec : glocke (3 ligne(s) au cloche, aucune ne porte « dokument_unklar » (états vus : ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -13330,10 +13348,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "AUDIT"
-      ]
+      }
     },
     {
       "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentPruefen#kontrolle",
@@ -13646,11 +13661,11 @@
       "id": "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypSpeichern#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (10 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (10 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -13764,22 +13779,20 @@
     },
     {
       "id": "2026-11-26|statistiker|falscher-akteur|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : WRONG ACTOR",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : WRONG ACTOR (accepté sous « teamleiter », qui n'a pas le droit « verwaltung »)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "kontrollen": [
-        "WRONG ACTOR"
-      ]
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|gf|veraltet|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
@@ -13821,11 +13834,11 @@
       "id": "2026-11-26|verwaltung|passage|verwaltungRepository.funktionenSetzen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (481 ligne(s) au journal, aucune ne porte « funktionen_gesetzt » (états vus : einsatz_freigabe_angefordert, zugriff_verweigert, dokumenttyp_angelegt, dokument_erfasst, dokument_geprueft, dokument_unklar)) ; glocke (10 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (481 ligne(s) au journal, aucune ne porte « funktionen_gesetzt » (états vus : einsatz_freigabe_angefordert, zugriff_verweigert, dokumenttyp_angelegt, dokument_erfasst, dokument_geprueft, dokument_unklar)) ; glocke (10 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -13905,11 +13918,11 @@
       "id": "2026-11-26|verwaltung|passage|verwaltungRepository.psaArtikelSpeichern#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (10 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (10 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -14204,11 +14217,11 @@
       "id": "2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungSpeichern#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (10 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (10 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -14288,11 +14301,11 @@
       "id": "2026-11-26|verwaltung|passage|verwaltungRepository.standardTypenSicherstellen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (489 ligne(s) au journal, aucune ne porte « dokumenttypen_pruefungsscheine_je_funktion » (états vus : psa_bestellung_geaendert, zugriff_verweigert, psa_bestellung_angelegt, psa_artikel_geaendert, psa_artikel_angelegt, einsatz_freigabe_angefordert)) ; glocke (10 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (456 ligne(s) au journal, aucune ne porte « dokumenttypen_pruefungsscheine_je_funktion » (états vus : psa_bestellung_geaendert, zugriff_verweigert, psa_bestellung_angelegt, psa_artikel_geaendert, psa_artikel_angelegt, funktionen_gesetzt)) ; glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (489 ligne(s) au journal, aucune ne porte « dokumenttypen_pruefungsscheine_je_funktion » (états vus : psa_bestellung_geaendert, zugriff_verweigert, psa_bestellung_angelegt, psa_artikel_geaendert, psa_artikel_angelegt, einsatz_freigabe_angefordert)) ; glocke (10 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (456 ligne(s) au journal, aucune ne porte « dokumenttypen_pruefungsscheine_je_funktion » (états vus : psa_bestellung_geaendert, zugriff_verweigert, psa_bestellung_angelegt, psa_artikel_geaendert, psa_artikel_angelegt, funktionen_gesetzt)) ; glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -14370,13 +14383,13 @@
     },
     {
       "id": "2026-11-26|verwaltung|passage|verwaltungRepository.uebertragVerfallBuchen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Verwaltung · Petra Sommer » (vus : Petra Sommer))"
+        "motif": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -14397,10 +14410,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "AUDIT"
-      ]
+      }
     },
     {
       "id": "2026-11-26|statistiker|falscher-akteur|verwaltungRepository.uebertragVerfallBuchen#kontrolle",
@@ -14459,11 +14469,11 @@
       "id": "2026-11-26|verwaltung|passage|verwaltungRepository.urlaubJahrUebernehmen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (491 ligne(s) au journal, aucune ne porte « urlaub_jahreswechsel » (états vus : zugriff_verweigert, urlaub_uebertrag_verfallen, psa_bestellung_geaendert, psa_bestellung_angelegt, psa_artikel_geaendert, psa_artikel_angelegt)) ; glocke (10 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (458 ligne(s) au journal, aucune ne porte « urlaub_jahreswechsel » (états vus : zugriff_verweigert, urlaub_uebertrag_verfallen, psa_bestellung_geaendert, psa_bestellung_angelegt, psa_artikel_geaendert, psa_artikel_angelegt)) ; glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (491 ligne(s) au journal, aucune ne porte « urlaub_jahreswechsel » (états vus : zugriff_verweigert, urlaub_uebertrag_verfallen, psa_bestellung_geaendert, psa_bestellung_angelegt, psa_artikel_geaendert, psa_artikel_angelegt)) ; glocke (10 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (458 ligne(s) au journal, aucune ne porte « urlaub_jahreswechsel » (états vus : zugriff_verweigert, urlaub_uebertrag_verfallen, psa_bestellung_geaendert, psa_bestellung_angelegt, psa_artikel_geaendert, psa_artikel_angelegt)) ; glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -14543,11 +14553,11 @@
       "id": "2026-11-26|einsatzleiter|passage|zeitbefundRepository.durchfuehrungSetzen#kontrolle",
       "klasse": "K",
       "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT, NOTIFICATION",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Einsatzleitung · Marek Wolf » (vus : Marek Wolf)) ; NOTIFICATION (N0 affirmé, mais 1 avis partent)"
+        "motif": "contrôle(s) en échec : NOTIFICATION (N0 affirmé, mais 1 avis partent)"
       },
       "ecran": null,
       "orakel": {
@@ -14570,7 +14580,6 @@
         ]
       },
       "kontrollen": [
-        "AUDIT",
         "NOTIFICATION"
       ]
     },
@@ -14845,13 +14854,13 @@
     },
     {
       "id": "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizieren#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (71 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Einsatzleitung · Marek Wolf » (vus : Marek Wolf))"
+        "motif": "relecture en échec : glocke (71 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -14872,10 +14881,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "AUDIT"
-      ]
+      }
     },
     {
       "id": "2026-11-26|qm|falscher-akteur|zeitbefundRepository.qualifizieren#kontrolle",
@@ -14955,7 +14961,7 @@
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "vert ; contrôles non jouables au banc : LIVE RIGHT REMOVED"
       },
       "ecran": null,
       "orakel": {
@@ -14989,7 +14995,7 @@
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "vert ; contrôles non jouables au banc : LIVE RIGHT REMOVED"
       },
       "ecran": null,
       "orakel": {
@@ -15006,7 +15012,7 @@
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "vert ; contrôles non jouables au banc : LIVE RIGHT REMOVED"
       },
       "ecran": null,
       "orakel": {
@@ -15039,7 +15045,7 @@
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "vert ; contrôles non jouables au banc : LIVE RIGHT REMOVED"
       },
       "ecran": null,
       "orakel": {
@@ -15056,7 +15062,7 @@
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "vert ; contrôles non jouables au banc : LIVE RIGHT REMOVED"
       },
       "ecran": null,
       "orakel": {
@@ -15339,11 +15345,11 @@
       "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.konditionEntfernen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben », obtenu « Grund ist Pflicht »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben », obtenu « Büro-Monat 2026-11 ist geschlossen. »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben », obtenu « Grund ist Pflicht »"
+        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben », obtenu « Büro-Monat 2026-11 ist geschlossen. »"
       },
       "ecran": null,
       "orakel": {
@@ -15420,11 +15426,11 @@
       "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.monatOeffnen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »"
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
       },
       "ecran": null,
       "orakel": {
@@ -15436,11 +15442,11 @@
       "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.monatPruefen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben », obtenu « Büro-Monat 2026-11 ist geschlossen. »",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben », obtenu « Büro-Monat 2026-11 ist geschlossen. »"
       },
       "ecran": null,
       "orakel": {
@@ -15469,11 +15475,11 @@
       "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.monatSchliessen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben », obtenu « Büro-Monat 2026-10 ist bereits geschlossen. »",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben », obtenu « Büro-Monat 2026-10 ist bereits geschlossen. »"
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
       },
       "ecran": null,
       "orakel": {
@@ -15670,19 +15676,19 @@
     },
     {
       "id": "2026-11-26|statistiker|recht-entzogen|entscheidungRepository.korrigieren#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la proposition posée par vorschlagen}",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la proposition posée par vorschlagen}"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|hoch474-rentab#v3",
@@ -15705,11 +15711,11 @@
       "id": "2026-11-26|statistiker|recht-entzogen|entscheidungRepository.vorschlagen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben », obtenu « Problem ist Pflicht »",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben », obtenu « Problem ist Pflicht »"
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
       },
       "ecran": null,
       "orakel": {
@@ -16001,11 +16007,11 @@
       "id": "2026-11-26|projektmanager|passage|anschlaegeRepository.loeschen#kontrolle",
       "klasse": "K",
       "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT, IDEMPOTENCE",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Projektmanager · Ruben Alt » (vus : Ruben Alt)) ; IDEMPOTENCE (le geste rejoué change le monde : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"geaendertGrund\":\"LAUF 4, essai : second ongle → [])"
+        "motif": "contrôle(s) en échec : IDEMPOTENCE (le geste rejoué change le monde : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"geaendertGrund\":\"LAUF 4, essai : second ongle → [])"
       },
       "ecran": null,
       "orakel": {
@@ -16028,7 +16034,6 @@
         ]
       },
       "kontrollen": [
-        "AUDIT",
         "IDEMPOTENCE"
       ]
     },
@@ -16458,13 +16463,13 @@
     },
     {
       "id": "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zeileEntfernt#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (465 ligne(s) au journal, aucune ne porte « bestaetigungen_verschoben » (états vus : zugriff_verweigert, geloescht, puenktlichkeit_storniert, sakra_nachricht, nachricht_gepinnt, lohn_export_ersetzt)) ; glocke (69 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (465 ligne(s) au journal, aucune ne porte « bestaetigungen_verschoben » (états vus : zugriff_verweigert, geloescht, puenktlichkeit_storniert, sakra_nachricht, nachricht_gepinnt, lohn_export_ersetzt)) ; glocke (69 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "contrôle(s) en échec : AUDIT (le motif « LAUF 4, essai : Personenzeile retirée du Kasten B01 » n'est pas au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -16485,17 +16490,20 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zuruecknehmen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (69 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (70 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (69 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : glocke (70 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -16522,11 +16530,11 @@
       "id": "2026-11-26|mitarbeiter|passage|chatRepository.lesungZuruecknehmen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (466 ligne(s) au journal, aucune ne porte « lesung_zurueckgenommen » (états vus : bestaetigung_zurueckgenommen, zugriff_verweigert, geloescht, puenktlichkeit_storniert, sakra_nachricht, nachricht_gepinnt)) ; glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (487 ligne(s) au journal, aucune ne porte « lesung_zurueckgenommen » (états vus : bestaetigung_zurueckgenommen, bestaetigungen_verschoben, zugriff_verweigert, geloescht, puenktlichkeit_storniert, sakra_nachricht)) ; glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (466 ligne(s) au journal, aucune ne porte « lesung_zurueckgenommen » (états vus : bestaetigung_zurueckgenommen, zugriff_verweigert, geloescht, puenktlichkeit_storniert, sakra_nachricht, nachricht_gepinnt)) ; glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+        "motif": "relecture en échec : verlauf (487 ligne(s) au journal, aucune ne porte « lesung_zurueckgenommen » (états vus : bestaetigung_zurueckgenommen, bestaetigungen_verschoben, zugriff_verweigert, geloescht, puenktlichkeit_storniert, sakra_nachricht)) ; glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -16711,11 +16719,11 @@
       "id": "2026-11-26|master|passage|faelleRepository.entfernenWo#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (466 ligne(s) au journal, aucune ne porte « faelle_entfernt » (états vus : bestaetigung_zurueckgenommen, zugriff_verweigert, geloescht, puenktlichkeit_storniert, sakra_nachricht, nachricht_gepinnt)) ; glocke (169 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (487 ligne(s) au journal, aucune ne porte « faelle_entfernt » (états vus : bestaetigung_zurueckgenommen, bestaetigungen_verschoben, zugriff_verweigert, geloescht, puenktlichkeit_storniert, sakra_nachricht)) ; glocke (174 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (466 ligne(s) au journal, aucune ne porte « faelle_entfernt » (états vus : bestaetigung_zurueckgenommen, zugriff_verweigert, geloescht, puenktlichkeit_storniert, sakra_nachricht, nachricht_gepinnt)) ; glocke (169 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (487 ligne(s) au journal, aucune ne porte « faelle_entfernt » (états vus : bestaetigung_zurueckgenommen, bestaetigungen_verschoben, zugriff_verweigert, geloescht, puenktlichkeit_storniert, sakra_nachricht)) ; glocke (174 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -16793,13 +16801,49 @@
     },
     {
       "id": "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.ablehnen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "écritures après deux appels en vol",
+            "wert": 1,
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": 1
+          },
+          {
+            "was": "écritures après la répétition du geste",
+            "wert": 1,
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": 1
+          }
+        ]
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
+      ]
+    },
+    {
+      "id": "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Grund der Ablehnung ist Pflicht.)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Nur eine bestätigte Fahrgemeinschaft kann zurückgenommen werden (Status: Problem).)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Grund der Ablehnung ist Pflicht."
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Nur eine bestätigte Fahrgemeinschaft kann zurückgenommen werden (Status: Problem)."
       },
       "ecran": null,
       "orakel": {
@@ -16823,45 +16867,14 @@
       }
     },
     {
-      "id": "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
-      "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "écritures après deux appels en vol",
-            "wert": 1,
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": 1
-          },
-          {
-            "was": "écritures après la répétition du geste",
-            "wert": 1,
-            "orakel": null,
-            "orakelDokument": null,
-            "soll": 1
-          }
-        ]
-      },
-      "fehlt": "banc"
-    },
-    {
       "id": "2026-11-26|verwaltung|passage|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (467 ligne(s) au journal, aucune ne porte « fahrer_entfallen » (états vus : zugriff_verweigert, bestaetigung_zurueckgenommen, geloescht, puenktlichkeit_storniert, sakra_nachricht, nachricht_gepinnt)) ; glocke (26 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_fahrer_fehlt » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (489 ligne(s) au journal, aucune ne porte « fahrer_entfallen » (états vus : abgelehnt, zugriff_verweigert, bestaetigung_zurueckgenommen, bestaetigungen_verschoben, geloescht, puenktlichkeit_storniert)) ; glocke (28 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_fahrer_fehlt » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (467 ligne(s) au journal, aucune ne porte « fahrer_entfallen » (états vus : zugriff_verweigert, bestaetigung_zurueckgenommen, geloescht, puenktlichkeit_storniert, sakra_nachricht, nachricht_gepinnt)) ; glocke (26 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_fahrer_fehlt » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (489 ligne(s) au journal, aucune ne porte « fahrer_entfallen » (états vus : abgelehnt, zugriff_verweigert, bestaetigung_zurueckgenommen, bestaetigungen_verschoben, geloescht, puenktlichkeit_storniert)) ; glocke (28 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_fahrer_fehlt » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -16888,11 +16901,11 @@
       "id": "2026-11-26|einsatzleiter|passage|fahrgemeinschaftenRepository.stornoKaskade#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (467 ligne(s) au journal, aucune ne porte « storno_zu_pruefen » (états vus : zugriff_verweigert, bestaetigung_zurueckgenommen, geloescht, puenktlichkeit_storniert, sakra_nachricht, nachricht_gepinnt)) ; glocke (26 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_storno » (états vus : ungelesen, gelesen)) ; glocke (69 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_storno » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (489 ligne(s) au journal, aucune ne porte « storno_zu_pruefen » (états vus : abgelehnt, zugriff_verweigert, bestaetigung_zurueckgenommen, bestaetigungen_verschoben, geloescht, puenktlichkeit_storniert)) ; glocke (28 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_storno » (états vus : gelesen, ungelesen)) ; glocke (71 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_storno » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (467 ligne(s) au journal, aucune ne porte « storno_zu_pruefen » (états vus : zugriff_verweigert, bestaetigung_zurueckgenommen, geloescht, puenktlichkeit_storniert, sakra_nachricht, nachricht_gepinnt)) ; glocke (26 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_storno » (états vus : ungelesen, gelesen)) ; glocke (69 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_storno » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (489 ligne(s) au journal, aucune ne porte « storno_zu_pruefen » (états vus : abgelehnt, zugriff_verweigert, bestaetigung_zurueckgenommen, bestaetigungen_verschoben, geloescht, puenktlichkeit_storniert)) ; glocke (28 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_storno » (états vus : gelesen, ungelesen)) ; glocke (71 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_storno » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -16936,11 +16949,11 @@
       "id": "2026-11-26|fahrgemeinschaft|passage|fgVorschlagRepository.entfernen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Grund ist Pflicht)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (28 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
+        "ergebnis": "ok",
+        "motif": "relecture en échec : glocke (28 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -16982,13 +16995,13 @@
     },
     {
       "id": "2026-11-26|gf|veraltet|fgVorschlagRepository.entfernen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Grund ist Pflicht)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
       },
       "ecran": null,
       "orakel": {
@@ -17009,17 +17022,22 @@
             "soll": "les deux Vorschläge (B02 et B03) sont retirés de la file : la seconde écriture relit la liste fraîche avant de filtrer son id, rien n'est perdu"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-11-26|verwaltung|passage|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (468 ligne(s) au journal, aucune ne porte « fahrzeug_zuordnungen_beendet » (états vus : zugriff_verweigert, bestaetigung_zurueckgenommen, geloescht, puenktlichkeit_storniert, sakra_nachricht, nachricht_gepinnt)) ; glocke (10 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (491 ligne(s) au journal, aucune ne porte « fahrzeug_zuordnungen_beendet » (états vus : zugriff_verweigert, vorschlag_entfernt, abgelehnt, bestaetigung_zurueckgenommen, bestaetigungen_verschoben, geloescht)) ; glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (468 ligne(s) au journal, aucune ne porte « fahrzeug_zuordnungen_beendet » (états vus : zugriff_verweigert, bestaetigung_zurueckgenommen, geloescht, puenktlichkeit_storniert, sakra_nachricht, nachricht_gepinnt)) ; glocke (10 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (491 ligne(s) au journal, aucune ne porte « fahrzeug_zuordnungen_beendet » (états vus : zugriff_verweigert, vorschlag_entfernt, abgelehnt, bestaetigung_zurueckgenommen, bestaetigungen_verschoben, geloescht)) ; glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -17070,11 +17088,11 @@
       "id": "2026-11-26|gf|passage|koordinationRepository.berichtLoeschen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (25 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (26 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (25 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : glocke (26 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -17163,11 +17181,11 @@
       "id": "2026-11-26|teamleiter|passage|koordinationRepository.zielLoeschen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (19 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (19 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (19 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : glocke (19 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -17288,10 +17306,10 @@
       "id": "2026-11-26|kraftstoff|passage|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : verlustId = {verlustId}",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : verlustId = {Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : verlustId = {verlustId}"
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : verlustId = {Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}"
       },
       "ecran": null,
       "orakel": {
@@ -17319,10 +17337,10 @@
       "id": "2026-11-26|kraftstoff|ohne-g0|kraftstoffRepository.freigabeKorrigieren#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}"
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}"
       },
       "ecran": null,
       "orakel": {
@@ -17335,10 +17353,10 @@
       "id": "2026-11-26|kraftstoff|passage|kraftstoffRepository.freigabeKorrigieren#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}"
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}"
       },
       "ecran": null,
       "orakel": {
@@ -17366,10 +17384,10 @@
       "id": "2026-11-26|qm|falscher-akteur|kraftstoffRepository.freigabeKorrigieren#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}"
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}"
       },
       "ecran": null,
       "orakel": {
@@ -17382,10 +17400,10 @@
       "id": "2026-11-26|gf|veraltet|kraftstoffRepository.freigabeKorrigieren#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}"
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}"
       },
       "ecran": null,
       "orakel": {
@@ -17413,11 +17431,11 @@
       "id": "2026-11-26|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (470 ligne(s) au journal, aucune ne porte « anfrage_tuev_abgelehnt » (états vus : ziel_geloescht, bericht_geloescht, zugriff_verweigert, bestaetigung_zurueckgenommen, geloescht, puenktlichkeit_storniert)) ; glocke (2 ligne(s) au cloche, aucune ne porte « fahrzeug_tuev » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (493 ligne(s) au journal, aucune ne porte « anfrage_tuev_abgelehnt » (états vus : ziel_geloescht, bericht_geloescht, zugriff_verweigert, vorschlag_entfernt, abgelehnt, bestaetigung_zurueckgenommen)) ; glocke (2 ligne(s) au cloche, aucune ne porte « fahrzeug_tuev » (états vus : gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (470 ligne(s) au journal, aucune ne porte « anfrage_tuev_abgelehnt » (états vus : ziel_geloescht, bericht_geloescht, zugriff_verweigert, bestaetigung_zurueckgenommen, geloescht, puenktlichkeit_storniert)) ; glocke (2 ligne(s) au cloche, aucune ne porte « fahrzeug_tuev » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (493 ligne(s) au journal, aucune ne porte « anfrage_tuev_abgelehnt » (états vus : ziel_geloescht, bericht_geloescht, zugriff_verweigert, vorschlag_entfernt, abgelehnt, bestaetigung_zurueckgenommen)) ; glocke (2 ligne(s) au cloche, aucune ne porte « fahrzeug_tuev » (états vus : gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -17461,11 +17479,11 @@
       "id": "2026-11-26|lnb|passage|lnDossierRepository.phaseZuruecknehmen#kontrolle",
       "klasse": "K",
       "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT, NOTIFICATION",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : NOTIFICATION",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde)) ; NOTIFICATION (aucun avis n'est parti)"
+        "motif": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
       },
       "ecran": null,
       "orakel": {
@@ -17488,7 +17506,6 @@
         ]
       },
       "kontrollen": [
-        "AUDIT",
         "NOTIFICATION"
       ]
     },
@@ -17564,13 +17581,13 @@
     },
     {
       "id": "2026-11-26|lnb|passage|rechnungRepository.ablehnen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (5 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde))"
+        "motif": "relecture en échec : glocke (5 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -17591,10 +17608,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "AUDIT"
-      ]
+      }
     },
     {
       "id": "2026-11-26|qm|falscher-akteur|rechnungRepository.ablehnen#kontrolle",
@@ -17668,13 +17682,13 @@
     },
     {
       "id": "2026-11-26|lnb|passage|rechnungRepository.aufheben#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (5 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde))"
+        "motif": "relecture en échec : glocke (5 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -17695,29 +17709,24 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "AUDIT"
-      ]
+      }
     },
     {
       "id": "2026-11-26|qm|falscher-akteur|rechnungRepository.aufheben#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : WRONG ACTOR",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : WRONG ACTOR (accepté sous « teamleiter », qui n'a pas le droit « ln »)"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "kontrollen": [
-        "WRONG ACTOR"
-      ]
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|gf|veraltet|rechnungRepository.aufheben#kontrolle",
@@ -17776,11 +17785,11 @@
       "id": "2026-11-26|lohn|passage|bueroRepository.konditionEntfernen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Grund ist Pflicht)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Büro-Monat 2026-11 ist geschlossen.)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Büro-Monat 2026-11 ist geschlossen."
       },
       "ecran": null,
       "orakel": {
@@ -17824,11 +17833,11 @@
       "id": "2026-11-26|gf|veraltet|bueroRepository.konditionEntfernen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Kondition vorhanden », obtenu « Grund ist Pflicht »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Kondition vorhanden », obtenu « Büro-Monat 2026-11 ist geschlossen. »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Kondition vorhanden », obtenu « Grund ist Pflicht »"
+        "motif": "refus attendu pour « Keine Kondition vorhanden », obtenu « Büro-Monat 2026-11 ist geschlossen. »"
       },
       "ecran": null,
       "orakel": {
@@ -17947,29 +17956,32 @@
     },
     {
       "id": "2026-11-26|lohn|ohne-g0|bueroRepository.monatOeffnen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Grund ist Pflicht », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : MISSING REASON",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Grund ist Pflicht », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »"
+        "motif": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht)"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "kontrollen": [
+        "MISSING REASON"
+      ]
     },
     {
       "id": "2026-11-26|lohn|passage|bueroRepository.monatOeffnen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
       },
       "ecran": null,
       "orakel": {
@@ -17990,7 +18002,12 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
+      ]
     },
     {
       "id": "2026-11-26|qm|falscher-akteur|bueroRepository.monatOeffnen#kontrolle",
@@ -18011,13 +18028,13 @@
     },
     {
       "id": "2026-11-26|gf|veraltet|bueroRepository.monatOeffnen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Büro-Monat {monat} ist nicht geschlossen. », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Büro-Monat {monat} ist nicht geschlossen. », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »"
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
       },
       "ecran": null,
       "orakel": {
@@ -18038,7 +18055,12 @@
             "soll": "le mois est rouvert une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit le mois déjà ouvert"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-11-26|lohn|ohne-grund|bueroRepository.pruefungAufheben#kontrolle",
@@ -18237,12 +18259,13 @@
     },
     {
       "id": "2026-11-26|material|passage|materialRepository.ausgabeStornieren#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de l'Ausgabe a08 : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, M08, 27.11}",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Ausgabe nicht gefunden)",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de l'Ausgabe a08 : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, M08, 27.11}"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Ausgabe nicht gefunden"
       },
       "ecran": null,
       "orakel": {
@@ -18263,8 +18286,7 @@
             "soll": 1
           }
         ]
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-11-26|gf|ohne-grund|materialRepository.bewegungenLeeren#kontrolle",
@@ -18287,11 +18309,11 @@
       "id": "2026-11-26|gf|passage|materialRepository.bewegungenLeeren#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Grund für das Zurücksetzen ist Pflicht)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (27 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Grund für das Zurücksetzen ist Pflicht"
+        "ergebnis": "ok",
+        "motif": "relecture en échec : glocke (27 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -18333,13 +18355,13 @@
     },
     {
       "id": "2026-11-26|teamleiter|veraltet|materialRepository.bewegungenLeeren#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Grund für das Zurücksetzen ist Pflicht)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Grund für das Zurücksetzen ist Pflicht"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
       },
       "ecran": null,
       "orakel": {
@@ -18360,7 +18382,12 @@
             "soll": "le tableau est vide et une seule ligne de remise à zéro est au journal ; la seconde écriture, rejouée sur l'état frais, trouve le tableau déjà vide et ne réécrit rien"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-11-26|material|ohne-grund|materialRepository.bewegungLoeschen#kontrolle",
@@ -18382,11 +18409,11 @@
       "id": "2026-11-26|material|passage|materialRepository.bewegungLoeschen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (482 ligne(s) au journal, aucune ne porte « bewegung_geloescht » (états vus : zugriff_verweigert, rechnung_zuordnung_aufgehoben, rechnung_vorschlag_abgelehnt, ln_phase_zurueck, ziel_geloescht, bericht_geloescht)) ; glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (457 ligne(s) au journal, aucune ne porte « bewegung_geloescht » (états vus : zugriff_verweigert, material_dashboard_zurueckgesetzt, buero_monat_geoeffnet, rechnung_zuordnung_aufgehoben, rechnung_vorschlag_abgelehnt, ln_phase_zurueck)) ; glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (482 ligne(s) au journal, aucune ne porte « bewegung_geloescht » (états vus : zugriff_verweigert, rechnung_zuordnung_aufgehoben, rechnung_vorschlag_abgelehnt, ln_phase_zurueck, ziel_geloescht, bericht_geloescht)) ; glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (457 ligne(s) au journal, aucune ne porte « bewegung_geloescht » (états vus : zugriff_verweigert, material_dashboard_zurueckgesetzt, buero_monat_geoeffnet, rechnung_zuordnung_aufgehoben, rechnung_vorschlag_abgelehnt, ln_phase_zurueck)) ; glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -18480,12 +18507,13 @@
     },
     {
       "id": "2026-11-26|material|passage|materialRepository.bewegungMengeKorrigieren#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de l'Ausgabe a01 : 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, 26.11}",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Nur die Materialverwaltung darf eine Buchung korrigieren)",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de l'Ausgabe a01 : 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, 26.11}"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Nur die Materialverwaltung darf eine Buchung korrigieren"
       },
       "ecran": null,
       "orakel": {
@@ -18506,24 +18534,24 @@
             "soll": 1
           }
         ]
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.bewegungMengeKorrigieren#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de l'Ausgabe a01 : 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, 26.11}",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de l'Ausgabe a01 : 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, 26.11}"
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|gf|veraltet|materialRepository.bewegungMengeKorrigieren#kontrolle",
@@ -18558,28 +18586,29 @@
     },
     {
       "id": "2026-11-26|material|ohne-grund|materialRepository.fehlschlagAufheben#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de l'Ausgabe a12 marquée fehlgeschlagen : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Der Grund der Aufhebung ist Pflicht », obtenu « Ausgabe nicht gefunden »",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de l'Ausgabe a12 marquée fehlgeschlagen : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « Der Grund der Aufhebung ist Pflicht », obtenu « Ausgabe nicht gefunden »"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-11-26|material|passage|materialRepository.fehlschlagAufheben#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de l'Ausgabe a12 marquée fehlgeschlagen : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Ausgabe nicht gefunden)",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de l'Ausgabe a12 marquée fehlgeschlagen : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Ausgabe nicht gefunden"
       },
       "ecran": null,
       "orakel": {
@@ -18600,24 +18629,24 @@
             "soll": 1
           }
         ]
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.fehlschlagAufheben#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de l'Ausgabe a12 marquée fehlgeschlagen : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de l'Ausgabe a12 marquée fehlgeschlagen : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}"
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|gf|veraltet|materialRepository.fehlschlagAufheben#kontrolle",
@@ -18654,11 +18683,11 @@
       "id": "2026-11-26|verwaltung|passage|materialRepository.mitarbeiterEntfernt#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (483 ligne(s) au journal, aucune ne porte « ausgabe_offen_nach_austritt » (états vus : zugriff_verweigert, rechnung_zuordnung_aufgehoben, rechnung_vorschlag_abgelehnt, ln_phase_zurueck, ziel_geloescht, bericht_geloescht)) ; glocke (8 ligne(s) au cloche, aucune ne porte « material_offen_nach_austritt » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (460 ligne(s) au journal, aucune ne porte « ausgabe_offen_nach_austritt » (états vus : zugriff_verweigert, material_dashboard_zurueckgesetzt, buero_monat_geoeffnet, rechnung_zuordnung_aufgehoben, rechnung_vorschlag_abgelehnt, ln_phase_zurueck)) ; glocke (8 ligne(s) au cloche, aucune ne porte « material_offen_nach_austritt » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (483 ligne(s) au journal, aucune ne porte « ausgabe_offen_nach_austritt » (états vus : zugriff_verweigert, rechnung_zuordnung_aufgehoben, rechnung_vorschlag_abgelehnt, ln_phase_zurueck, ziel_geloescht, bericht_geloescht)) ; glocke (8 ligne(s) au cloche, aucune ne porte « material_offen_nach_austritt » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (460 ligne(s) au journal, aucune ne porte « ausgabe_offen_nach_austritt » (états vus : zugriff_verweigert, material_dashboard_zurueckgesetzt, buero_monat_geoeffnet, rechnung_zuordnung_aufgehoben, rechnung_vorschlag_abgelehnt, ln_phase_zurueck)) ; glocke (8 ligne(s) au cloche, aucune ne porte « material_offen_nach_austritt » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -18779,13 +18808,13 @@
     },
     {
       "id": "2026-11-26|einsatzleiter|passage|notationRepository.bewertungZuruecknehmen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (71 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Einsatzleitung · Marek Wolf » (vus : Marek Wolf))"
+        "motif": "relecture en échec : glocke (71 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -18799,20 +18828,17 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "AUDIT"
-      ]
+      }
     },
     {
       "id": "2026-11-26|einsatzleiter|passage|notationRepository.puenktlichkeitStornieren#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (69 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (71 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (69 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : glocke (71 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -18979,11 +19005,11 @@
       "id": "2026-11-26|einsatzleiter|passage|notificationsRepository.zurueckziehen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (486 ligne(s) au journal, aucune ne porte « notification_zurueckgezogen » (états vus : puenktlichkeit_storniert, bewertung_zurueckgenommen, zugriff_verweigert, rechnung_zuordnung_aufgehoben, rechnung_vorschlag_abgelehnt, ln_phase_zurueck)) ; glocke (68 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (463 ligne(s) au journal, aucune ne porte « notification_zurueckgezogen » (états vus : puenktlichkeit_storniert, bewertung_zurueckgenommen, zugriff_verweigert, material_dashboard_zurueckgesetzt, buero_monat_geoeffnet, rechnung_zuordnung_aufgehoben)) ; glocke (70 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (486 ligne(s) au journal, aucune ne porte « notification_zurueckgezogen » (états vus : puenktlichkeit_storniert, bewertung_zurueckgenommen, zugriff_verweigert, rechnung_zuordnung_aufgehoben, rechnung_vorschlag_abgelehnt, ln_phase_zurueck)) ; glocke (68 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (463 ligne(s) au journal, aucune ne porte « notification_zurueckgezogen » (états vus : puenktlichkeit_storniert, bewertung_zurueckgenommen, zugriff_verweigert, material_dashboard_zurueckgesetzt, buero_monat_geoeffnet, rechnung_zuordnung_aufgehoben)) ; glocke (70 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -19054,11 +19080,11 @@
       "id": "2026-11-26|einsatzleiter|passage|notificationsRepository.zurueckziehenAlle#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (486 ligne(s) au journal, aucune ne porte « notifications_zurueckgezogen » (états vus : puenktlichkeit_storniert, bewertung_zurueckgenommen, zugriff_verweigert, rechnung_zuordnung_aufgehoben, rechnung_vorschlag_abgelehnt, ln_phase_zurueck)) ; glocke (68 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (463 ligne(s) au journal, aucune ne porte « notifications_zurueckgezogen » (états vus : puenktlichkeit_storniert, bewertung_zurueckgenommen, zugriff_verweigert, material_dashboard_zurueckgesetzt, buero_monat_geoeffnet, rechnung_zuordnung_aufgehoben)) ; glocke (70 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (486 ligne(s) au journal, aucune ne porte « notifications_zurueckgezogen » (états vus : puenktlichkeit_storniert, bewertung_zurueckgenommen, zugriff_verweigert, rechnung_zuordnung_aufgehoben, rechnung_vorschlag_abgelehnt, ln_phase_zurueck)) ; glocke (68 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (463 ligne(s) au journal, aucune ne porte « notifications_zurueckgezogen » (états vus : puenktlichkeit_storniert, bewertung_zurueckgenommen, zugriff_verweigert, material_dashboard_zurueckgesetzt, buero_monat_geoeffnet, rechnung_zuordnung_aufgehoben)) ; glocke (70 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -19127,28 +19153,32 @@
     },
     {
       "id": "2026-11-26|statistiker|ohne-g0|entscheidungRepository.korrigieren#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la proposition posée par vorschlagen}",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : MISSING REASON",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la proposition posée par vorschlagen}"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Korrektur eines Vorschlags braucht einen Grund — er bleibt im Verlauf.)"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "kontrollen": [
+        "MISSING REASON"
+      ]
     },
     {
       "id": "2026-11-26|statistiker|passage|entscheidungRepository.korrigieren#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la proposition posée par vorschlagen}",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la proposition posée par vorschlagen}"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 273 → 274 avis ; state:statistik_entscheidungen.entscheidungen[1].verlauf : [{\"status\":\"Vorgeschlagen\",\"von\":\"VT2609 GF · Bettina Rau\"},{\"notiz\":\"Korrektur: → [{\"status\":\"Vorgeschlagen\",\"von\":\"VT2609 GF · Bettina Rau\"},{\"notiz\":\"Korrektur:) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 273 → 274 avis ; state:statistik_entscheidungen.entscheidungen[1].verlauf : [{\"status\":\"Vorgeschlagen\",\"von\":\"VT2609 GF · Bettina Rau\"},{\"notiz\":\"Korrektur: → [{\"status\":\"Vorgeschlagen\",\"von\":\"VT2609 GF · Bettina Rau\"},{\"notiz\":\"Korrektur:)"
       },
       "ecran": null,
       "orakel": {
@@ -19170,32 +19200,37 @@
           }
         ]
       },
-      "fehlt": "banc"
+      "kontrollen": [
+        "DOUBLE CLICK",
+        "IDEMPOTENCE"
+      ]
     },
     {
       "id": "2026-11-26|projektmanager|falscher-akteur|entscheidungRepository.korrigieren#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la proposition posée par vorschlagen}",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la proposition posée par vorschlagen}"
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|gf|veraltet|entscheidungRepository.korrigieren#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la proposition posée par vorschlagen}",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la proposition posée par vorschlagen}"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
       },
       "ecran": null,
       "orakel": {
@@ -19217,7 +19252,11 @@
           }
         ]
       },
-      "fehlt": "banc"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-11-26|statistiker|ohne-grund|statistikRepository.eigeneKostenLoeschen#kontrolle",
@@ -19334,13 +19373,13 @@
     },
     {
       "id": "2026-11-26|statistiker|passage|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Statistik · Jonas Reuter » (vus : Jonas Reuter))"
+        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
       },
       "ecran": null,
       "orakel": {
@@ -19355,8 +19394,9 @@
           }
         ]
       },
-      "kontrollen": [
-        "AUDIT"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol"
       ]
     },
     {
@@ -19624,11 +19664,11 @@
       "id": "2026-11-26|master|passage|verwaltungRepository.personalakteTrennen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (491 ligne(s) au journal, aucune ne porte « personalakte_getrennt » (états vus : zugriff_verweigert, wirtschaftregeln_zurueckgesetzt, puenktlichkeit_storniert, bewertung_zurueckgenommen, rechnung_zuordnung_aufgehoben, rechnung_vorschlag_abgelehnt)) ; glocke (169 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (471 ligne(s) au journal, aucune ne porte « personalakte_getrennt » (états vus : zugriff_verweigert, wirtschaftregeln_zurueckgesetzt, entscheidung_korrigiert, puenktlichkeit_storniert, bewertung_zurueckgenommen, material_dashboard_zurueckgesetzt)) ; glocke (179 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (491 ligne(s) au journal, aucune ne porte « personalakte_getrennt » (états vus : zugriff_verweigert, wirtschaftregeln_zurueckgesetzt, puenktlichkeit_storniert, bewertung_zurueckgenommen, rechnung_zuordnung_aufgehoben, rechnung_vorschlag_abgelehnt)) ; glocke (169 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (471 ligne(s) au journal, aucune ne porte « personalakte_getrennt » (états vus : zugriff_verweigert, wirtschaftregeln_zurueckgesetzt, entscheidung_korrigiert, puenktlichkeit_storniert, bewertung_zurueckgenommen, material_dashboard_zurueckgesetzt)) ; glocke (179 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -19946,13 +19986,13 @@
     },
     {
       "id": "2026-11-26|verwaltung|passage|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Verwaltung · Petra Sommer » (vus : Petra Sommer))"
+        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
       },
       "ecran": null,
       "orakel": {
@@ -19974,19 +20014,21 @@
           }
         ]
       },
-      "kontrollen": [
-        "AUDIT"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
       ]
     },
     {
       "id": "2026-11-26|lohn|passage|zeitbefundRepository.korrigieren#kontrolle",
       "klasse": "K",
       "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT, DOUBLE CLICK, IDEMPOTENCE",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Lohn · Sabine Krug » (vus : Sabine Krug)) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:zeitbefunde.t:2026-11-26|p:jonas weber.korrekturen : [{\"akteur\":\"Sabine Krug\",\"feld\":null,\"gesehen\":null,\"kategorie\":\"zeit_falsch\",\"r → [{\"akteur\":\"Sabine Krug\",\"feld\":null,\"gesehen\":null,\"kategorie\":\"zeit_falsch\",\"r) ; IDEMPOTENCE (le geste rejoué change le monde : state:zeitbefunde.t:2026-11-26|p:jonas weber.korrekturen : [{\"akteur\":\"Sabine Krug\",\"feld\":null,\"gesehen\":null,\"kategorie\":\"zeit_falsch\",\"r → [{\"akteur\":\"Sabine Krug\",\"feld\":null,\"gesehen\":null,\"kategorie\":\"zeit_falsch\",\"r)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:zeitbefunde.t:2026-11-26|p:jonas weber.korrekturen : [{\"akteur\":\"Sabine Krug\",\"feld\":null,\"gesehen\":null,\"kategorie\":\"zeit_falsch\",\"r → [{\"akteur\":\"Sabine Krug\",\"feld\":null,\"gesehen\":null,\"kategorie\":\"zeit_falsch\",\"r) ; IDEMPOTENCE (le geste rejoué change le monde : state:zeitbefunde.t:2026-11-26|p:jonas weber.korrekturen : [{\"akteur\":\"Sabine Krug\",\"feld\":null,\"gesehen\":null,\"kategorie\":\"zeit_falsch\",\"r → [{\"akteur\":\"Sabine Krug\",\"feld\":null,\"gesehen\":null,\"kategorie\":\"zeit_falsch\",\"r)"
       },
       "ecran": null,
       "orakel": {
@@ -20009,20 +20051,19 @@
         ]
       },
       "kontrollen": [
-        "AUDIT",
         "DOUBLE CLICK",
         "IDEMPOTENCE"
       ]
     },
     {
       "id": "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizierungZuruecknehmen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (70 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Einsatzleitung · Marek Wolf » (vus : Marek Wolf))"
+        "motif": "relecture en échec : glocke (70 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -20043,10 +20084,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "AUDIT"
-      ]
+      }
     },
     {
       "id": "2026-11-26|gf|ohne-g0|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
@@ -20150,12 +20188,13 @@
     },
     {
       "id": "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la Fahrgemeinschaft Abgelehnt VT2609-B03 Karlsruhe du 2026-11-30 (m11 + m08)}",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (3 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_bestaetigt » (états vus : ungelesen)) ; glocke (3 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_bestaetigt » (états vus : ungelesen))",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la Fahrgemeinschaft Abgelehnt VT2609-B03 Karlsruhe du 2026-11-30 (m11 + m08)}"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "relecture en échec : glocke (3 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_bestaetigt » (états vus : ungelesen)) ; glocke (3 ligne(s) au cloche, aucune ne porte « fahrgemeinschaft_bestaetigt » (états vus : ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -20176,8 +20215,7 @@
             "soll": 1
           }
         ]
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-11-26|kraftstoff|ohne-g0|kraftstoffRepository.anfrageWiederOeffnen#kontrolle",
@@ -20277,11 +20315,11 @@
       "id": "2026-11-26|lnb|passage|rechnungRepository.vorschlagWiederherstellen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (498 ligne(s) au journal, aucune ne porte « rechnung_vorschlag_wiederhergestellt » (états vus : zugriff_verweigert, zeitbefund_qualifizierung_zurueck, zeitbefund_korrigiert, urlaub_uebertrag_verfall_aufgehoben, wirtschaftregeln_zurueckgesetzt, puenktlichkeit_storniert)) ; glocke (5 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (479 ligne(s) au journal, aucune ne porte « rechnung_vorschlag_wiederhergestellt » (états vus : ablehnung_aufgehoben, zugriff_verweigert, zeitbefund_qualifizierung_zurueck, zeitbefund_korrigiert, urlaub_uebertrag_verfall_aufgehoben, wirtschaftregeln_zurueckgesetzt)) ; glocke (5 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (498 ligne(s) au journal, aucune ne porte « rechnung_vorschlag_wiederhergestellt » (états vus : zugriff_verweigert, zeitbefund_qualifizierung_zurueck, zeitbefund_korrigiert, urlaub_uebertrag_verfall_aufgehoben, wirtschaftregeln_zurueckgesetzt, puenktlichkeit_storniert)) ; glocke (5 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (479 ligne(s) au journal, aucune ne porte « rechnung_vorschlag_wiederhergestellt » (états vus : ablehnung_aufgehoben, zugriff_verweigert, zeitbefund_qualifizierung_zurueck, zeitbefund_korrigiert, urlaub_uebertrag_verfall_aufgehoben, wirtschaftregeln_zurueckgesetzt)) ; glocke (5 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -21491,10 +21529,10 @@
       "id": "2026-11-26|kraftstoff|ohne-r2|kraftstoffRepository.erinnern#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {Tankbeleg fehlt de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {Tankbeleg fehlt de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}"
       },
       "ecran": null,
       "orakel": {
@@ -21539,19 +21577,20 @@
     },
     {
       "id": "2026-11-26|lnb|ohne-r2|klaerungRepository.abschliessen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Die Entscheidung ist Pflicht)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Die Entscheidung ist Pflicht"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|lnb|ohne-r2|lnDossierRepository.phaseSetzen#kontrolle",
@@ -21702,19 +21741,19 @@
     },
     {
       "id": "2026-11-26|projektmanager|ohne-r2|projekteRepository.nachtragStatus#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Unbekannter Status)",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Unbekannter Status"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-11-26|master|ohne-r2|bilanzRepository.wochenbildVormerken#kontrolle",
@@ -21752,20 +21791,18 @@
     },
     {
       "id": "2026-11-26|einsatzleiter|ohne-r2|unterkunftRepository.tagSetzen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : Unterkunft : le cahier nomme « vt2609-uk-01 » (« VT2609-U01 Mannheim »), et le parc ne porte pas cette maison (3 en tout)",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "ok",
-        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
+        "verdict": "MONDE",
+        "motif": "Unterkunft : le cahier nomme « vt2609-uk-01 » (« VT2609-U01 Mannheim »), et le parc ne porte pas cette maison (3 en tout)"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      },
-      "fehlt": "ecran"
+      }
     },
     {
       "id": "2026-11-26|verwaltung|ohne-r2|verwaltungRepository.dokumentPruefen#kontrolle",
@@ -21904,10 +21941,10 @@
       "id": "2026-11-26|kraftstoff|ohne-r0|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : verlustId = {verlustId}",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : verlustId = {Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : verlustId = {verlustId}"
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : verlustId = {Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}"
       },
       "ecran": null,
       "orakel": {
@@ -21920,10 +21957,10 @@
       "id": "2026-11-26|kraftstoff|ohne-r0|kraftstoffRepository.freigabeKorrigieren#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}"
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}"
       },
       "ecran": null,
       "orakel": {
@@ -22114,11 +22151,11 @@
       "id": "2026-11-26|mitarbeiter|rueckweg|fgProblemRepository.melden#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Problem nicht gefunden.)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma:profil (2 ligne(s) au profil de Burak Şahin, aucune ne porte « l'état d'avant le passage » (états vus : fahrgemeinschaft, stamm))",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Problem nicht gefunden."
+        "ergebnis": "ok",
+        "motif": "relecture en échec : ma:profil (2 ligne(s) au profil de Burak Şahin, aucune ne porte « l'état d'avant le passage » (états vus : fahrgemeinschaft, stamm))"
       },
       "ecran": null,
       "orakel": {
@@ -22162,11 +22199,11 @@
       "id": "2026-11-26|lnb|rueckweg|klaerungRepository.fragen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Die Entscheidung ist Pflicht)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ln (2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « l'état d'avant le passage » (états vus : offen))",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Die Entscheidung ist Pflicht"
+        "ergebnis": "ok",
+        "motif": "relecture en échec : ln (2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « l'état d'avant le passage » (états vus : offen))"
       },
       "ecran": null,
       "orakel": {
@@ -22178,11 +22215,11 @@
       "id": "2026-11-26|material|rueckweg|materialRepository.verlustBuchen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : matverfolgung (9 ligne(s) au journal du suivi QR, aucune ne porte « l'état d'avant le passage » (états vus : ausgabe, verlust, schaden))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : matverfolgung (0 ligne(s) au journal du suivi QR, aucune ne porte « l'état d'avant le passage »)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : matverfolgung (9 ligne(s) au journal du suivi QR, aucune ne porte « l'état d'avant le passage » (états vus : ausgabe, verlust, schaden))"
+        "motif": "relecture en échec : matverfolgung (0 ligne(s) au journal du suivi QR, aucune ne porte « l'état d'avant le passage »)"
       },
       "ecran": null,
       "orakel": {
@@ -22192,19 +22229,19 @@
     },
     {
       "id": "2026-11-26|projektmanager|rueckweg|projekteRepository.nachtragErfassen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Unbekannter Status)",
       "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Unbekannter Status"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-11-26|verwaltung|rueckweg|verwaltungRepository.dokumentAblaufMelden#kontrolle",

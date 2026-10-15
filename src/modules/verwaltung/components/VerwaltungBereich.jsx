@@ -1396,9 +1396,19 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
   const kommend = (mitarbeiter || []).reduce(
     (n, m) => n + kommendeSchulungen(vw.schulungen, m.id).length, 0);
 
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappée au
+  // premier clic, gardée tant que la formation n'a pas été écrite : un double
+  // clic, un F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec
+  // la MÊME clef, et la porte rend la formation déjà écrite. Elle retombe au
+  // SUCCÈS, là où le formulaire se vide — le recyclage de l'an prochain est
+  // donc un envoi neuf, et reste une formation de plus.
+  const schulRufRef = useRef(null);
+  const schulRuf = () => (schulRufRef.current = schulRufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const speichern = async () => {
     try {
-      await vw.schulungSpeichern({ ...form, kosten: zahl(form.kosten) });
+      await vw.schulungSpeichern({ ...form, kosten: zahl(form.kosten), clientRequestId: schulRuf() });
+      schulRufRef.current = null;
       toast && toast("✓ " + tt("Schulung gespeichert"));
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -2556,8 +2566,18 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
   const offenSumme = psaBestellungenSumme(bestellungen.filter((b) => b.status !== "geliefert"));
   const geliefertSumme = psaBestellungenSumme(bestellungen, { nur: "geliefert" });
 
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI, et elle
+  // protège un STOCK : deux fiches pour un article, c'est un `bestand` compté
+  // deux fois et une alerte `mindest` qui ne part jamais. Frappée au premier
+  // clic, gardée tant que la fiche n'a pas été écrite, retombée au SUCCÈS —
+  // le même casque dans une autre taille est donc un envoi neuf.
+  const psaRufRef = useRef(null);
+  const psaRuf = () => (psaRufRef.current = psaRufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const artSpeichern = async () => {
-    try { await vw.psaArtikelSpeichern(artForm); toast && toast("✓ " + tt("PSA-Artikel gespeichert")); setArtForm(null); }
+    try { await vw.psaArtikelSpeichern({ ...artForm, clientRequestId: psaRuf() });
+      psaRufRef.current = null;
+      toast && toast("✓ " + tt("PSA-Artikel gespeichert")); setArtForm(null); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const artLoeschen = async (id) => {

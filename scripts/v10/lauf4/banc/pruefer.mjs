@@ -592,7 +592,7 @@ export const PRUEFER = {
     const rien = s.code === "N0" ? null : ohneWirkung(k);
     if (rien) return r("NOTIFICATION", NS, s.text, rien);
     const neu = neueMeldungen(k.vor, k.nach);
-    const mesure = { avis: neu.map((n) => ({ an: n.an, typ: n.typ, titel: n.titel })) };
+    const mesure = { avis: neu.map((n) => ({ an: n.an, typ: n.typ, titel: n.titel, ...(n.wieder ? { wieder: true } : {}) })) };
     if (s.code === "N0") return neu.length ? r("NOTIFICATION", FAIL, s.text, `N0 affirmé, mais ${neu.length} avis partent`, mesure)
       : r("NOTIFICATION", PASS, s.text, "N0 : aucun avis ne part", mesure);
     if (s.code) return r("NOTIFICATION", NS, s.text, `code ${s.code} : essai propre au code à écrire`, mesure);
@@ -654,7 +654,19 @@ export const PRUEFER = {
     // remis. La trace que le Rückweg garde exprès (corbeille, n°430 ; la
     // décision reprise, `gepruefetZurueck`) n'est pas un écart. Sans lecteur,
     // on retombe sur le footprint du magasin, plus strict.
-    const lesen = (k.geste.lesen || []).filter((l) => LESER[l.schirm] && l.zustand !== "absent");
+    // CORRECTIF ⑦ (15.10.2026) — UN FILTRE SILENCIEUX EST PIRE QU'UN ROUGE.
+    // `LESER` est indexé par la CLEF de l'écran (sept lecteurs : plan,
+    // bestaetigung, wochenplan, durchfuehrung, buero, lohn-monat, vorschuss),
+    // et le geste nomme souvent autre chose : le TITRE affiché
+    // (« Leistungsnachweise »), un écran sans lecteur, ou le même mot dans une
+    // autre écriture. La ligne d'avant les écartait SANS LE DIRE, puis la
+    // règle stricte du magasin s'appliquait à une trace que le Rückweg garde
+    // EXPRÈS — et le contrôle rougissait pour une mesure qu'il venait de
+    // perdre. Mesuré sur tout le Drehbuch : 1 126 lectures ont un lecteur,
+    // 12 218 étaient écartées en silence.
+    const lesbar = (k.geste.lesen || []).filter((l) => l.zustand !== "absent");
+    const lesen = lesbar.filter((l) => LESER[l.schirm]);
+    const ohneLeser = [...new Set(lesbar.filter((l) => !LESER[l.schirm]).map((l) => l.schirm))];
     const ab = abweichung(k.vor, zurueck, { mitMeldungen: false });
     const mesure = { tor: inverse, ergebnis: h.ergebnis, motif: h.motif, magasin: ab.keys, details: ab.details };
     if (h.ergebnis !== "ok") { await zustandSetzen(k.nach); return r("RÜCKWEG", FAIL, s.text, `${inverse} refuse : ${h.motif}`, mesure); }
@@ -669,8 +681,21 @@ export const PRUEFER = {
       return r("RÜCKWEG", PASS, s.text, `${inverse} remet ce que les ${lesen.length} lecteur(s) relisaient avant${ab.keys.length ? ` (le magasin garde une trace dans ${ab.keys.join(", ")})` : ""}`, mesure);
     }
     await zustandSetzen(k.nach);
-    if (ab.keys.length) return r("RÜCKWEG", FAIL, s.text, `${inverse} ne remet pas l'état d'avant : ${ab.details.join(" ; ")}`, mesure);
-    return r("RÜCKWEG", PASS, s.text, `${inverse} remet l'état d'avant`, mesure);
+    mesure.ohneLeser = ohneLeser;
+    // SANS AUCUN LECTEUR, le repli sur le magasin est plus strict que l'écran,
+    // et il ne sait pas distinguer la trace que le Rückweg garde exprès. Le
+    // dire est la différence entre une mesure et une accusation.
+    const perdu = ohneLeser.length
+      ? ` — et le banc n'a AUCUN lecteur pour ${ohneLeser.map((x) => `« ${x} »`).join(", ")},`
+        + " donc l'état se juge au magasin, plus strict que l'écran :"
+        + " une trace que le Rückweg garde exprès y compte comme un écart"
+      : "";
+    // La phrase d'origine ne bouge PAS quand rien n'a été perdu : un relevé
+    // se relit, et changer un mot sans changer un fait coûte à qui le relit.
+    if (ab.keys.length) return ohneLeser.length
+      ? r("RÜCKWEG", NS, s.text, `${inverse} ne remet pas l'état du magasin : ${ab.details.join(" ; ")}${perdu}`, mesure)
+      : r("RÜCKWEG", FAIL, s.text, `${inverse} ne remet pas l'état d'avant : ${ab.details.join(" ; ")}`, mesure);
+    return r("RÜCKWEG", PASS, s.text, `${inverse} remet l'état d'avant${ohneLeser.length ? ` (jugé au magasin : aucun lecteur pour ${ohneLeser.join(", ")})` : ""}`, mesure);
   },
 };
 

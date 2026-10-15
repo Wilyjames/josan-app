@@ -76,6 +76,25 @@ export function ankerFinden(html, anker) {
   return out;
 }
 
+/** TOUTES les ancres portées par un balisage, pour la table `--banc-anker`
+ *  (concept §4.2) : `data-anker="…"` d'abord, l'attribut de la maison, puis
+ *  les deux formes de repli que `ankerFinden` accepte déjà et que le
+ *  Drehbuch écrit (ANKER-RESOLUTION-LAUF3.json) — la classe et l'id.
+ *
+ *  LES TROIS FORMES SONT RENDUES SOUS LA MÊME ÉCRITURE QUE CELLE QUI LES
+ *  CHERCHE : `bestaetigung.zeile`, `.kf-item`, `#…`. Sans cela, la
+ *  confrontation de K9 (`ankerGegenBanc`) comparerait deux vocabulaires et
+ *  déclarerait absentes des ancres présentes — une fausse accusation de la
+ *  même famille que celles de ce lot. PURE. */
+export function alleAnker(html) {
+  const s = String(html || "");
+  const out = new Set();
+  for (const m of s.matchAll(/data-anker="([^"]+)"/g)) out.add(m[1]);
+  for (const m of s.matchAll(/\sclass="([^"]+)"/g)) for (const c of m[1].split(/\s+/)) { if (c) out.add(`.${c}`); }
+  for (const m of s.matchAll(/\sid="([^"]+)"/g)) out.add(`#${m[1]}`);
+  return [...out].sort();
+}
+
 /** Les lignes d'un tableau dont une cellule contient `text`, cellule par `data-lbl`. */
 export function zeilenMit(html, text) {
   const rows = String(html || "").match(/<tr[\s\S]*?<\/tr>/g) || [];
