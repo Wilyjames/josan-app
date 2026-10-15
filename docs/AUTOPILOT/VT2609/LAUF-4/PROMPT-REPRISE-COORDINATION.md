@@ -153,14 +153,36 @@ Arbre d'intégration : `C:\Users\wilfr\AppData\Local\Temp\josan-int` (réutilise
    ⚠ AVANT tout train : les scripts train<N>.sh ouvrent par `git checkout
    -- .` — toute édition de doc NON COMMISE est avalée. Commettre d'abord,
    toujours (payé trois fois le 15.10).
+6 ter. LA CIBLE EST ZERO FAIL (Wilfrid, 15.10 : « on doit avoir 0 fails
+   partout », avec « toutes mes signatures »). CE QUE CA CHANGE : un FAIL ne
+   peut plus rester CONNU. Chacun finit dans UN de trois etats, et aucun
+   autre :
+   · CORRIGE, avec son diff et son banc ;
+   · FAUSSE ACCUSATION, avec sa forme et sa preuve — ET ALORS L INSTRUMENT
+     QUI L ACCUSE SE CORRIGE, sinon le FAIL revient au rejeu suivant ;
+   · EXCLUSION SIGNEE, avec son motif, dans la liste et couverte par
+     l empreinte.
+   La deuxieme est celle qui change tout : corriger l instrument qui accuse
+   a tort n est PAS du polissage, c est la seule voie vers zero — un FAIL
+   ne de l instrument ne peut etre corrige dans l app par personne.
+   ⚠ ET CE QUE « TOUTES MES SIGNATURES » NE COUVRE PAS, parce qu une
+   autorisation generale ne peut pas remplacer la chose meme : UNE
+   SIGNATURE EN BLANC N EST PAS UNE SIGNATURE DE LA LISTE. Toute la raison
+   d etre de `empreinteSignee` (garde de K1) est qu une signature couvre la
+   liste qu elle a LUE. L ordre tient : K1 posee, course
+   `--porte-b --exclusions` sur la tete posee, UNE signature sur l empreinte
+   imprimee par CETTE course. De meme la PRODUCTION reste au guichet sur
+   l ordre expres et nomme de Wilfrid, et UN REFUS DE CLASSIFIEUR SE REMONTE
+   ET NE SE CONTOURNE JAMAIS.
 6 bis. LE MESSAGE DU TRAIN PORTE DEUX LIGNES QUE K2 ATTEND, et sans elles le
    ticker coute une heure douze par passe au lieu de quelques minutes :
    · LA TETE DE DEPART de la vague fondue (un avant/apres n a de sens qu entre
      deux tetes nommees) ;
    · LA LISTE DES GESTES OU DES PORTES que la vague emporte — avec elle K2
-     DEDUIT les jours a rejouer ; sans elle elle rejoue les 28.
-   Et le ticker des FAIL s affiche a chaque train, avec sa tete et son
-   instrument (la file de M4), jamais un chiffre nu.
+     DEDUIT les jours a rejouer ; sans elle elle rejoue les 28 ;
+   · LE CHIFFRE DE FAIL APRES, avec la tete sur laquelle il est mesure
+     (regime de compte rendu pose avec Wilfrid le 15.10). Le ticker reste
+     la file de M4, seul instrument, jamais un chiffre nu.
 7. AU JALON (avant tout signal de quittance), en plus de la suite complète :
    `npm run test:m4-avis-les-six` (15.10, décision coordination : le contrôle
    lourd des avis — 577 s — vit hors de l'include par défaut pour que la
