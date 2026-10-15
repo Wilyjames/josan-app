@@ -295,8 +295,10 @@ redemander.
   tranche deja par le contenu (`sende`, notifications/repository.js, garde
   l entree d origine a contenu identique, la remplace a contenu change ;
   `meldungUnveraendert`, exportee pour cela, `NICHT_VERGLEICHEN` n ignore que
-  created_at). Et la citation se donne par le TEXTE de la fonction : cinq
-  commentaires de la maison citent un « :295 » qui tombe sur une ligne vide.
+  created_at). Et la citation se donne par le TEXTE de la fonction : TROIS commentaires de
+  la maison citent un « :295 » qui tombe sur une ligne vide (abwesenheit
+  logic.js:328, kraftstoff logic.js:642 et :689 ; le « cinq » comptait des
+  occurrences du NOM publiees comme un compte de NUMEROS).
 - **8e forme, la famille des homonymes, troisieme fois : un index par CLEF
   d ecran filtre en silence un geste cite par son TITRE AFFICHE**
   (pruefer.mjs filtre par LESER[l.schirm] indexe « plan », « bestaetigung »…
@@ -309,6 +311,16 @@ redemander.
   mesurer le bruit sur ce qu on n a pas touche ; un temps de banc se demande
   avec sa DEFINITION (mur, somme par fichier, somme par essai, en-tete
   ouvriers : facteur trois entre les extremes sur la meme course).
+- **UN COMPTAGE AU TEXTE SUR UNE STRUCTURE BATIE EN MORCEAUX REND UN
+  PARAGRAPHE, PAS UNE POPULATION — seul le CHARGEMENT du module la donne**
+  (K2 puis la coordination cloud, la meme heure, le meme fichier : LESER est
+  bati d un litteral a sept clefs puis de cinq Object.assign ; compte au
+  texte 7 puis 10 puis 41, compte au chargement 64. Les vrais chiffres de la
+  8e forme : 64 lecteurs, 7 573 lectures avec lecteur, 5 771 ecartees en
+  silence sur 183 noms ; et la famille normalisable fait neuf noms, 416
+  lectures, dont « Leistungsnachweise » ne fait PAS partie — un TITRE n est
+  pas une variante d ecriture de sa clef, aliaser par ressemblance raterait
+  precisement le cas qui a motive la commission).
 - **UN DIAGNOSTIC EXACT N EST PAS UNE PRESCRIPTION** (A2, verdicts 34-38 :
   sa cause etait juste, le remede implicite — retirer la ligne — otait a une
   dette sans bascule sa seule protection ; K12 a BORNE au lieu de retirer).
