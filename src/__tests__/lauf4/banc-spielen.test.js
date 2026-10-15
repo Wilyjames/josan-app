@@ -2363,3 +2363,65 @@ describe("LAUF 4 · banc · l'enveloppe cache la déclaration, et l'appelant doi
     expect(r.args[0]).toMatchObject({ monat: "2026-11" });
   });
 });
+
+// ============================================================
+//  LE MÊME CORRECTIF, TROUVÉ DEUX FOIS · ce que la seconde fenêtre ajoute
+//  (15.10.2026)
+// ============================================================
+//  Les deux fenêtres ont écrit ce correctif en parallèle, chacune de son côté.
+//  J'AI RETIRÉ LE MIEN : la lecture du fichier ENTIER avec refus en cas de
+//  désaccord (`namenAusDeklaration`) est plus robuste que la mienne, qui
+//  s'ancrait à la ligne annoncée par le registre — un registre peut avoir
+//  bougé, le fichier non. Deux implémentations d'une même règle, c'est la
+//  divergence que ce fichier passe ses commentaires à éviter.
+//
+//  Ne restent ici que les DEUX témoins que son bloc ne porte pas, et qui
+//  tiennent la prudence la plus coûteuse à reperdre : le refus de DEVINER.
+describe("LAUF 4 · banc · la déclaration lue au fichier refuse de deviner", () => {
+  const ctx = async (torName) => {
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    return { tag: "2026-11-27", geste: { id: "essai-devine", uhr: "2026-11-27T09:00" },
+      tor: await torAufloesen(torName),
+      akteur: { profil: "master", konto: "p-rolle-master", name: "Wilfrid Nya",
+        drole: "master", maId: null } };
+  };
+
+  it("⑤ DEUX DÉCLARATIONS QUI NE S'ACCORDENT PAS ⇒ null, et le repli par objet reste", async () => {
+    const { namenAusDeklaration } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // Les deux cas sont RÉELS, et ce sont les deux sortes de désaccord.
+    // Un nombre de places différent : `senden(konvId, msg)` et
+    // `senden(konvId, msg, optionen)` cohabitent dans le même fichier. Deviner,
+    // c'est appeler une porte à trois places avec deux arguments.
+    expect(namenAusDeklaration("src/modules/chat/repository.js", "senden")).toBeNull();
+    // Des NOMS différents : `mitarbeiterEntfernt(mitarbeiterId, akteur)` et
+    // `(maId, akteur)`. Deviner, c'est chercher dans le geste une clef que la
+    // porte retenue ne porte pas — et donc remplir la place avec autre chose.
+    expect(namenAusDeklaration("src/modules/fuhrpark/repository.js", "mitarbeiterEntfernt")).toBeNull();
+    // Et quand les déclarations S'ACCORDENT, elle répond : trois fois `(ids)`
+    // dans les notifications (demo, kv, façade) donnent bien un seul nom.
+    expect(namenAusDeklaration("src/modules/notifications/repository.js", "zurueckziehenAlle"))
+      .toEqual(["ids"]);
+    // Rien à lire : on décline au lieu de lever.
+    expect(namenAusDeklaration("src/modules/projekte/nexistepas.js", "katalogSetzen")).toBeNull();
+    expect(namenAusDeklaration("src/modules/projekte/repository.js", "methodeQuiNexistePas")).toBeNull();
+    expect(namenAusDeklaration(null, "katalogSetzen")).toBeNull();
+    expect(namenAusDeklaration("src/modules/projekte/repository.js", null)).toBeNull();
+  });
+
+  it("⑥ RIEN NE S'INVENTE : une place que le geste ne nomme pas laisse le passage par objet", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const c = await ctx("projekteRepository.katalogSetzen");
+    // `code` manque. La porte déclare quatre places ; le banc n'en fabrique
+    // aucune, et il ne passe pas trois arguments à une porte qui en veut
+    // quatre : il garde le repli, qui au moins se VOIT dans la preuve.
+    const r = await argumenteBauen("projekteRepository.katalogSetzen",
+      { kunde: "AVG Karlsruhe", preis: 62.5 }, c);
+    expect(r.modus).toBe("objet");
+    // Témoin de contraste : avec les trois noms du geste (l'acteur venant de
+    // la SESSION), la voie de la signature s'ouvre.
+    const ok = await argumenteBauen("projekteRepository.katalogSetzen",
+      { kunde: "AVG Karlsruhe", code: "250", preis: 62.5 }, c);
+    expect(ok.modus).toBe("signature");
+    expect(ok.args).toEqual(["AVG Karlsruhe", "250", 62.5, "Wilfrid Nya"]);
+  });
+});
