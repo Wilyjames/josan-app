@@ -2669,3 +2669,102 @@ describe("alleAnker — les trois formes d'ancre, dans l'écriture qui les cherc
     expect(alleAnker(deux)).toEqual(["a.b"]);
   });
 });
+
+// ------------------------------------------------------------
+//  CHANTIER ③ · `dokumentAblaufMelden` — L'EFFECTIF, PAS « QUI »
+//  (15.10.2026)
+// ------------------------------------------------------------
+//  Quatre gestes mouraient sur `(mitarbeiter || []).map is not a function`,
+//  dont un compté FAIL contre l'app. Ces témoins gardent les DEUX moitiés de
+//  la réparation : qu'elle existe, et qu'elle ne soit pas la réparation
+//  évidente — envelopper la chaîne dans une liste — qui aurait rendu un vert
+//  ne prouvant rien, l'id juste et l'id faux et le vide faisant le même
+//  travail à l'intérieur de la porte.
+describe("③ · l'adaptateur de dokumentAblaufMelden", () => {
+  const TOR = "verwaltungRepository.dokumentAblaufMelden";
+  const PROSE = "{les quinze Mitarbeiter des Stammdaten, m01 à m15}";
+  const monde = () => JSON.parse(readFileSync(
+    join(LAUF4_DIR, "SCHNAPPSCHUSS-BANC-2026-11-30.json"), "utf8")).zustand;
+
+  const bauen = async (eingabe) => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    await zustandSetzen(JSON.parse(JSON.stringify(monde())));
+    const tor = await torAufloesen(TOR, {});
+    const akteur = { name: "Petra Sommer", drole: "Verwaltung", maId: null };
+    return argumenteBauen(TOR, eingabe, { tag: "2026-11-30", akteur, tor,
+      geste: { tor: TOR, eingabe, uhr: "2026-12-01T08:00:00+01:00" } });
+  };
+
+  it("passe à la porte des FICHES, jamais la chaîne que le geste écrit", async () => {
+    const b = await bauen({ mitarbeiter: "M06", dokument: "le document qui expire le 02.12" });
+    expect(b.modus).toBe("adaptateur");
+    const m = b.args[0].mitarbeiter;
+    expect(Array.isArray(m)).toBe(true);
+    expect(m.length).toBeGreaterThan(0);
+    // CE QUE LE TÉMOIN GARDE VRAIMENT : des fiches, pas des identifiants. Une
+    // liste de chaînes passe `Array.isArray` et fait pourtant, à l'intérieur
+    // de la porte, exactement ce que fait une liste vide.
+    for (const f of m) expect(typeof f, JSON.stringify(f)).toBe("object");
+    for (const f of m) expect(typeof f.id).toBe("string");
+  });
+
+  it("dit dans sa trace ce qu'il a passé ET ce qu'il a laissé tomber", async () => {
+    const b = await bauen({ mitarbeiter: PROSE, now: "2026-11-26T08:00:00+01:00" });
+    const tr = (b.aufgeloest || []).filter((x) => x && x.feld === TOR)[0];
+    expect(tr, "l'adaptateur doit tracer son choix").toBeTruthy();
+    expect(tr.phrase).toContain("stammdatenLesen");
+    // La prose du geste n'est pas lue — et le relevé le DIT, au lieu de la
+    // faire disparaître. Un champ qu'on ignore en silence est un champ que
+    // personne ne corrigera jamais.
+    expect(tr.phrase).toContain(PROSE);
+    expect(tr.phrase).toContain("ne le lit pas");
+  });
+
+  it("laisse sa voix au geste qui porte déjà ses fiches", async () => {
+    const fiches = [{ id: "m06", name: "Andrei Popescu" }, { id: "m12", name: "X" }];
+    const b = await bauen({ mitarbeiter: fiches, now: "2026-12-01T08:00:00+01:00" });
+    expect(b.args[0].mitarbeiter).toEqual(fiches);
+    const tr = (b.aufgeloest || []).filter((x) => x && x.feld === TOR)[0];
+    expect(tr.phrase).toContain("telles quelles");
+  });
+
+  it("rend l'horloge du geste à la porte, et non celle du jour où l'on relit", async () => {
+    const b = await bauen({ mitarbeiter: PROSE, now: "2026-12-04T08:00:00+01:00" });
+    expect(b.args[0].now instanceof Date).toBe(true);
+    expect(b.args[0].now.toISOString()).toBe("2026-12-04T07:00:00.000Z");
+  });
+
+  it("les quatre gestes qui mouraient atteignent la porte et la font répondre", async () => {
+    const { verwaltungRepository } = await import("../../modules/verwaltung/repository.js");
+    const quatre = [
+      { mitarbeiter: PROSE, now: "2026-11-26T08:00:00+01:00" },
+      { mitarbeiter: PROSE, now: "2026-11-26T08:00:00+01:00" },
+      { mitarbeiter: PROSE, now: "2026-12-04T08:00:00+01:00" },
+      { mitarbeiter: "M06", dokument: "le document qui expire le 02.12" },
+    ];
+    for (const e of quatre) {
+      const b = await bauen(e);
+      const avant = fussabdruck(await zustandNehmen());
+      const r = await verwaltungRepository.dokumentAblaufMelden(...b.args);
+      expect(r.geprueft).toBeGreaterThan(0);
+      // Le monde BOUGE : la porte a travaillé, elle n'a pas été refusée en
+      // amont. Sans cela, « geprueft > 0 » se contenterait d'une lecture.
+      expect(unterschiede(avant, fussabdruck(await zustandNehmen())).length).toBeGreaterThan(0);
+    }
+  });
+
+  it("un monde sans effectif est un MONDE, pas une porte qui rend zéro", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    const nu = JSON.parse(JSON.stringify(monde()));
+    nu.mem["app:stammdaten"] = { ...nu.mem["app:stammdaten"], mitarbeiter: [] };
+    await zustandSetzen(nu);
+    const tor = await torAufloesen(TOR, {});
+    const b = await argumenteBauen(TOR, { mitarbeiter: PROSE }, {
+      tag: "2026-11-30", akteur: { name: "Petra Sommer", drole: "Verwaltung", maId: null },
+      tor, geste: { tor: TOR, eingabe: {}, uhr: "2026-12-01T08:00:00+01:00" } });
+    expect(b.monde).toBeTruthy();
+    expect(b.args).toBeUndefined();
+  });
+});

@@ -55,6 +55,7 @@ import { isoDay, weekTagFor, dayDate } from "../../../../src/lib/dates.js";
 import { weekEinsaetze, schnappschuss } from "../../../../src/lib/woche.js";
 import { schichtStartIso } from "../../../../src/modules/antraege/logic.js";
 import { dokumentAblage } from "../../../../src/lib/dokument/ablage.js";
+import { stammdatenLesen } from "../../../../src/lib/lohnsaetze.js";
 import { bestaetigungRepository } from "../../../../src/modules/bestaetigung/repository.js";
 import { wochenStatus, faelligeVon, alleSchichtenVon } from "../../../../src/modules/bestaetigung/logic.js";
 import { planungRepository } from "../../../../src/data/repositories/planung.js";
@@ -2231,6 +2232,87 @@ export const AUFRUFER = {
     return {
       args: [{ id: a.id, status: eingabe.status, notiz: eingabe.notiz, bearbeitetVon: ctx.akteur.name, darfEntscheiden: true }],
       objekt: { id: a.id },
+    };
+  },
+
+  // ------------------------------------------------------------
+  //  `dokumentAblaufMelden` : `mitarbeiter` N'EST PAS « QUI », C'EST
+  //  L'EFFECTIF. (15.10.2026, chantier ③)
+  // ------------------------------------------------------------
+  //  QUATRE GESTES MORTS, tous sur la même levée — `(mitarbeiter || []).map
+  //  is not a function` — et l'un d'eux compté FAIL contre l'app alors que la
+  //  faute est ici. Les quatre : les contrôles des 26.11, 30.11 et 04.12, et
+  //  le geste v3 du 01.12 (« le document de M06 expire le 02.12 »).
+  //
+  //  CE QUE J'AURAIS CRU, ET QUI EST FAUX. Le geste écrit `mitarbeiter:
+  //  "M06"` ; la réparation évidente est d'envelopper la chaîne dans une
+  //  liste. JOUÉ AVEC LE MONDE DU 30.11 CHARGÉ, le monde remis avant CHAQUE
+  //  essai (la remise est fidèle : deux poses sans porte entre elles rendent
+  //  la même empreinte) :
+  //
+  //      ["M06"]  (aucun homme du monde)   geprueft=9 gesendet=9 anMitarbeiter=0
+  //      ["m06"]  (l'id que le monde porte) geprueft=9 gesendet=9 anMitarbeiter=0
+  //      ["pas-un-homme-du-monde"]          geprueft=9 gesendet=9 anMitarbeiter=0
+  //      rien du tout (le défaut [])        geprueft=9 gesendet=9 anMitarbeiter=0
+  //      [l'OBJET m06 du monde]             geprueft=9 gesendet=9 anMitarbeiter=1
+  //      les quinze OBJETS (m01..m15)       geprueft=9 gesendet=9 anMitarbeiter=2
+  //      les 120 OBJETS du monde            geprueft=9 gesendet=9 anMitarbeiter=9
+  //
+  //  Envelopper la chaîne aurait donné un VERT QUI NE PROUVE RIEN : l'id juste
+  //  et l'id faux et le vide font le même travail. `mitarbeiter` n'est pas un
+  //  filtre — les neuf documents sont contrôlés et les neuf cloches sonnent
+  //  quoi qu'on passe. La seule chose qu'il déplace est la cloche PERSONNELLE.
+  //
+  //  LA CAUSE, LUE À LA SOURCE : `laeuftAbListe` (verwaltung/logic.js:545) en
+  //  fait `new Map((mitarbeiter || []).map((m) => [m.id, m]))`. La porte veut
+  //  des FICHES, pas des identifiants : d'une chaîne elle lit `.id ===
+  //  undefined`, et la liste entière se replie sur rien — exactement comme []. 
+  //
+  //  DONC LE BANC PASSE L'EFFECTIF, ET IL NE L'INVENTE PAS. C'est ce que la
+  //  maison passe elle-même, aux deux seuls endroits qui appellent cette
+  //  porte : `VerwaltungBereich.jsx:2852` donne `ma`, l'effectif du composant,
+  //  et `App.jsx:3736` donne `stammdaten.mitarbeiter`. Personne ne SAISIT ce
+  //  champ : il est du contexte, comme l'acteur et son rôle, et il se lit par
+  //  le lecteur de la maison (« stammdatenLesen »), pas par une liste recopiée.
+  //
+  //  CE QUE LE BANC NE DÉCIDE PAS, ET QUI SE DIT AU LIEU DE SE TAIRE. Les
+  //  trois contrôles écrivent « {les quinze Mitarbeiter des Stammdaten, m01 à
+  //  m15} » : de la PROSE là où une valeur va, et le monde en porte 120 (les
+  //  15 du VT2609 et 105 fiches de garniture, présentes dès la veille du
+  //  premier jour — la graine de démo, pas ma saleté). Lire cette prose comme
+  //  « les quinze » serait le banc décidant ce que le geste a voulu dire :
+  //  même refus qu'aux lectures écartées, et ici il change le compte (2
+  //  cloches au lieu de 9). Le banc passe donc l'effectif TEL QUE L'ÉCRAN LE
+  //  PASSE, et `aufgeloest` écrit ce qu'il a passé et ce qu'il a laissé
+  //  tomber — pour que le relecteur voie les deux.
+  //
+  //  ET UN GESTE QUI S'EST EXPRIMÉ GARDE SA VOIX : s'il porte déjà des fiches
+  //  (des objets à `.id`), elles passent verbatim. Même règle que
+  //  `checkinBuchen` plus haut.
+  "verwaltungRepository.dokumentAblaufMelden": async (eingabe, ctx) => {
+    const jetzt = eingabe.now || eingabe.jetzt || (ctx.geste && ctx.geste.uhr) || null;
+    const now = jetzt ? new Date(jetzt) : new Date();
+    const eigen = Array.isArray(eingabe.mitarbeiter)
+      && eingabe.mitarbeiter.every((m) => m && typeof m === "object" && m.id);
+    if (eigen) {
+      return { args: [{ mitarbeiter: eingabe.mitarbeiter, now }],
+        objekt: { effektiv: eingabe.mitarbeiter.length },
+        aufgeloest: `le geste porte ses ${eingabe.mitarbeiter.length} fiche(s), le banc les passe telles quelles` };
+    }
+    const sd = await stammdatenLesen();
+    const effektiv = (sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : []).filter((m) => m && m.id);
+    // Un monde SANS effectif ne se corrige pas en silence : la porte rendrait
+    // « zéro cloche personnelle » et ce zéro ressemblerait à un fait de l'app.
+    if (!effektiv.length)
+      return { monde: "le monde ne porte aucun Mitarbeiter dans `app:stammdaten` : la porte n'a pas d'effectif à qui rattacher un document" };
+    const tombe = eingabe.mitarbeiter === undefined ? null
+      : typeof eingabe.mitarbeiter === "string" ? eingabe.mitarbeiter
+        : JSON.stringify(eingabe.mitarbeiter).slice(0, 80);
+    return {
+      args: [{ mitarbeiter: effektiv, now }],
+      objekt: { effektiv: effektiv.length },
+      aufgeloest: `effectif du monde lu par « stammdatenLesen » (${effektiv.length} fiches), comme l'écran le passe`
+        + (tombe === null ? "" : ` ; le geste écrivait « ${tombe} » dans ce champ — ce n'est pas un argument de cette porte, et le banc ne le lit pas`),
     };
   },
 };
