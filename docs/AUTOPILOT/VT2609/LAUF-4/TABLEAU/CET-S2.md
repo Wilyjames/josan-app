@@ -62,3 +62,44 @@ motif vs gabarit.
 Reprise : les 34 portes ÉCRIRE restantes, cluster `dokumentAblage` (12) en premier,
 avec le test ⑤ (geste nomme quel id / le gestionnaire écrit lequel) sur chacune
 avant d'écrire.
+
+## 12:10 — TROUVAILLE IMPORTANTE : racine probable des ancres fantômes
+
+En creusant 5 portes de mon ÉCRIRE(34) (`ln.sakraAnschreiben`, `lnManagementRepository.boxManuellZuordnen`,
+`lnManagementRepository.zeitraumAlleZuordnen`, `sonstigeAntraegeRepository.checkinBuchen`,
+`sonstigeAntraegeRepository.tauschKollegeAntwort`) : les CINQ ont une « ancre nommée »
+dans la carte qui **n'existe nulle part dans le DOM réel** (grep complet du composant
+ET de tout `src/` — zéro `data-anker` correspondant, boutons bien présents mais sans
+aucun attribut). La seule occurrence de chaque nom (`lnb-sakra-anschreiben`,
+`lnb-box-manuell`, `lnb-zeitraum-multi`, `mitarbeiter-checkin`, `mitarbeiter-tausch-antwort`)
+est dans `src/diagnose/abbildung-seiten.json`.
+
+Or l'en-tête de ce fichier dit : `"quelle": "scripts/v10/abbildung-seiten.mjs"`,
+`"pdf": "docs/AUTOPILOT/V10/ABBILDUNG-JOSAN-COCKPIT-2026-09-05.pdf"` — c'est une
+correspondance **FONCTION → NUMÉRO DE PAGE d'un PDF de spec**, pas un relevé du DOM
+rendu. Hypothèse (probable, pas encore prouvée de bout en bout, mais cohérente avec
+TOUS les défauts d'ancre rencontrés ce LAUF) : la colonne « ancre nommée » de
+`REPARTITION-DES-TROIS.md` a été remplie depuis cette table de spec plutôt que depuis
+le code — ce qui expliquerait à la fois les noms tiret-devinés qui existent sous un
+littéral différent (ex. `lohn-buero-pruefen` vs le vrai `lohn.buero.pruefen`, déjà
+signalé) ET ces 5 cas où l'ancre n'existe carrément pas encore. Si l'hypothèse tient,
+elle concerne probablement aussi S1/S3 — à vérifier par qui a construit la carte.
+
+Ces 5 portes reclassées « ANCRE À POSER » par moi (motifs au registre, cause iii,
+file:line cités) — pas du travail que je peux faire depuis mon lot.
+
+### Autres motifs ce tour (confirmés par lecture directe, pas par le crible)
+- `lnPostfachRepository.kwOeffnen` : kw dérivé du filtre date `von` affiché
+  (`kwVonIso`), aucune fonction DSL pour convertir un kw (\"2026-KW48\") en date ISO —
+  même famille que les blocages zeitbefund (slugification/format de date).
+- `lnManagementRepository.lnHochladen` : dépôt RÉEL de fichier (`<input type=file>`) —
+  le DSL n'a aucun pas d'upload.
+
+### Gabarits confirmés ce tour (mesurés, 0 régression)
+`lnDossierRepository.phaseSetzen` / `.phaseZuruecknehmen` : +5 jouables. Ni l'une ni
+l'autre ne nomme d'id via le geste (la porte choisit son propre jour cible) — pas le
+défaut 5.
+
+Reprise : `lohnRepository.konditionenZuruecknehmen`, `lohnKlaerungRepository.antworten`
+(écart d'ancre déjà signalé à re-vérifier), puis le cluster `dokumentAblage` (12
+portes, plusieurs écrans).

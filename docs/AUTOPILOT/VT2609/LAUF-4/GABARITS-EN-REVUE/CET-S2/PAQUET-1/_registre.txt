@@ -149,9 +149,9 @@
   },
   "sonstigeAntraegeRepository.checkinBuchen": {
     "etat": "non",
-    "cause": "iv",
-    "note": "Ouvert PORTES-SANS-GABARIT.md:508, vérifié ce soir : MaSonstigeAntraege.jsx:50-67 toujours sans data-ref sur <div key={s.ref} className=\"kf-item\"> (seul React key, jamais DOM). eingabe={zuweisungRef,mitarbeiterId,startIso,baustelle} porte baustelle (réel) mais la carte affiche {DAYS[s.tag]} · {s.baustelle} — plusieurs jours de la même semaine partagent souvent la même baustelle (une Baustelle dure toute la semaine) : baustelle seul ne distingue pas le bon jour, et startIso ne se transforme pas en jour de semaine par le DSL.",
-    "recette": "geh ma/antr ; klick .kf-entry.antr-checkin nav ; klick .kf-item[data-ref=\"${eingabe.zuweisungRef}\"] button.checkin-btn — dès que l'app pose data-ref={s.ref} sur le div (MaSonstigeAntraege.jsx:56)"
+    "cause": "iii",
+    "note": "MaSonstigeAntraege.jsx:61-63 (bouton 📍 « Ich bin vor Ort », <button className=\"checkin-btn no-print\" ...>, AUCUN data-anker, et son <div key={s.ref} className=\"kf-item\"> englobant n'a pas davantage de data-*-key — key={s.ref} est une clef React interne, invisible au DOM). Grep complet pour \"mitarbeiter-checkin\" (l'ancre nommée par la carte) : trouvé UNIQUEMENT dans src/diagnose/abbildung-seiten.json, jamais en attribut data-anker réel. RACINE PROBABLE DU DÉFAUT (voir aussi sakraAnschreiben/boxManuellZuordnen/zeitraumAlleZuordnen/tauschKollegeAntwort, même constat) : abbildung-seiten.json (tête du fichier) vient de scripts/v10/abbildung-seiten.mjs, une correspondance FONCTION→PAGE PDF (docs/AUTOPILOT/V10/ABBILDUNG-JOSAN-COCKPIT-...pdf), pas un relevé du DOM réel — la colonne « ancre nommée » de REPARTITION-DES-TROIS semble puiser dans cette table de spec plutôt que dans le code. eingabe réelle (zuweisungRef déjà au format exact `${week.tag}:${e.block}:${e.tag}:${me.id}`, mitarbeiterId, startIso, baustelle — dossier.mjs) ne pose aucun problème en soi : seule l'ancre manque.",
+    "recette": "à reprendre dès qu'un data-anker (et idéalement un data-*-key sur kf-item) est posé sur ce bouton."
   },
   "koordinationRepository.berichtStatusSetzen": {
     "etat": "ecrit",
@@ -440,5 +440,11 @@
     "cause": "iii",
     "note": "LnManagementView.jsx:578,861 (ouverture « Sakra/Team anschreiben », AUCUN data-anker), :751-761 (panneau, textarea + boutons Senden/Abbrechen, AUCUN data-anker). Grep complet pour \"lnb-sakra-anschreiben\" (l'ancre nommée par la carte) : trouvé UNIQUEMENT dans src/diagnose/abbildung-seiten.json, jamais en data-anker réel. Troisième cas de la même famille (boxManuellZuordnen, zeitraumAlleZuordnen) : ANCRE À POSER sur les trois éléments (ouverture, texte, envoi).",
     "recette": "à reprendre dès qu'un data-anker réel est posé sur ouverture + textarea + bouton Senden."
+  },
+  "sonstigeAntraegeRepository.tauschKollegeAntwort": {
+    "etat": "non",
+    "cause": "iii",
+    "note": "MaSonstigeAntraege.jsx:390-393 (boutons ✓ « Ich tausche mit dir » / ✕ « Geht bei mir nicht », onClick=kollegeAntwort(a,\"ja\"/\"nein\"), AUCUN data-anker, englobant .kf-lt-akt sans data-*-key non plus). Grep complet pour \"mitarbeiter-tausch-antwort\" : trouvé UNIQUEMENT dans src/diagnose/abbildung-seiten.json (table spec FONCTION→PAGE PDF, pas un relevé DOM — même défaut de source que checkinBuchen/sakraAnschreiben/boxManuellZuordnen/zeitraumAlleZuordnen, 5 cas identiques ce tour). eingabe réelle (id, mitarbeiterId, antwort, grund — dossier.mjs) correcte et suffisante ; seule l'ancre manque. Pour antwort=nein, le code attend aussi une frage-box (grund obligatoire, frage.js:294-306) — à vérifier une fois l'ancre posée.",
+    "recette": "à reprendre dès qu'un data-anker (et un data-*-key sur la carte) est posé sur les deux boutons."
   }
 }
