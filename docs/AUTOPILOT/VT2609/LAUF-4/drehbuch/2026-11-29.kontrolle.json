@@ -6103,9 +6103,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenSpeichern (src/modules/fuhrpark/repository.js:1542)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenSpeichern (src/modules/fuhrpark/repository.js:1570)",
    "tor": "fuhrparkRepository.kfzKostenSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1542",
+   "torOrt": "src/modules/fuhrpark/repository.js:1570",
    "eingabe": {
     "id": "vt2609-kk-lauf4-1",
     "art": "reparatur",
@@ -6168,7 +6168,7 @@
      "porte": "fuhrparkRepository.kfzKostenSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1569",
+     "zeile": "src/modules/fuhrpark/repository.js:1597",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -6242,7 +6242,7 @@
     "anker": [
      "fuhrpark-kfzkosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1993 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2002 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-erfassen"
@@ -6257,9 +6257,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenSpeichern (src/modules/fuhrpark/repository.js:1542)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenSpeichern (src/modules/fuhrpark/repository.js:1570)",
    "tor": "fuhrparkRepository.kfzKostenSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1542",
+   "torOrt": "src/modules/fuhrpark/repository.js:1570",
    "eingabe": {
     "id": "vt2609-kk-lauf4-1",
     "art": "reparatur",
@@ -6297,7 +6297,7 @@
      "porte": "fuhrparkRepository.kfzKostenSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1569",
+     "zeile": "src/modules/fuhrpark/repository.js:1597",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -6322,7 +6322,7 @@
     "anker": [
      "fuhrpark-kfzkosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1993 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2002 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-erfassen"
@@ -6347,9 +6347,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenSpeichern (src/modules/fuhrpark/repository.js:1542)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenSpeichern (src/modules/fuhrpark/repository.js:1570)",
    "tor": "fuhrparkRepository.kfzKostenSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1542",
+   "torOrt": "src/modules/fuhrpark/repository.js:1570",
    "eingabe": {
     "id": "vt2609-kk-lauf4-2",
     "art": "leasing",
@@ -6426,7 +6426,7 @@
     "anker": [
      "fuhrpark-kfzkosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1993 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2002 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-erfassen"
@@ -6444,9 +6444,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1494)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1522)",
    "tor": "fuhrparkRepository.speichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1494",
+   "torOrt": "src/modules/fuhrpark/repository.js:1522",
    "eingabe": {
     "id": "vt2609-fz-09",
     "kennzeichen": "HD-VT 2609",
@@ -6503,7 +6503,7 @@
      "porte": "fuhrparkRepository.speichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1569",
+     "zeile": "src/modules/fuhrpark/repository.js:1597",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -6511,7 +6511,7 @@
      "porte": "fuhrparkRepository.speichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1496",
+     "zeile": "src/modules/fuhrpark/repository.js:1524",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -6593,9 +6593,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1494)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1522)",
    "tor": "fuhrparkRepository.speichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1494",
+   "torOrt": "src/modules/fuhrpark/repository.js:1522",
    "eingabe": {
     "id": "vt2609-fz-09",
     "kennzeichen": "HD-VT 2609",
@@ -6636,7 +6636,7 @@
      "porte": "fuhrparkRepository.speichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1569",
+     "zeile": "src/modules/fuhrpark/repository.js:1597",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -6687,9 +6687,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1494)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1522)",
    "tor": "fuhrparkRepository.speichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1494",
+   "torOrt": "src/modules/fuhrpark/repository.js:1522",
    "eingabe": {
     "id": "vt2609-fz-10",
     "kennzeichen": "HD-VT 2610",
@@ -6787,9 +6787,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1544)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1572)",
    "tor": "fuhrparkRepository.versicherungSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1544",
+   "torOrt": "src/modules/fuhrpark/repository.js:1572",
    "eingabe": {
     "id": "vt2609-vs-lauf4-1",
     "fahrzeugId": "vt2609-fz-03",
@@ -6855,7 +6855,7 @@
      "porte": "fuhrparkRepository.versicherungSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1569",
+     "zeile": "src/modules/fuhrpark/repository.js:1597",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -6877,17 +6877,17 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "reposer la même police avec son id réécrit les mêmes champs : aucun doublon, une ligne versicherung_geaendert de plus",
-     "quelle": "src/modules/fuhrpark/repository.js:777"
+     "quelle": "src/modules/fuhrpark/repository.js:805"
     },
     {
      "porte": "fuhrparkRepository.versicherungSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:782",
+     "zeile": "src/modules/fuhrpark/repository.js:810",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "versicherung_angelegt",
-     "quelle": "src/modules/fuhrpark/repository.js:782"
+     "quelle": "src/modules/fuhrpark/repository.js:810"
     },
     {
      "porte": "fuhrparkRepository.versicherungSpeichern",
@@ -6929,7 +6929,7 @@
     "anker": [
      "fuhrpark-versicherung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1904 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1913 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-anlegen"
@@ -6944,9 +6944,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1544)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1572)",
    "tor": "fuhrparkRepository.versicherungSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1544",
+   "torOrt": "src/modules/fuhrpark/repository.js:1572",
    "eingabe": {
     "id": "vt2609-vs-lauf4-1",
     "fahrzeugId": "vt2609-fz-03",
@@ -6987,7 +6987,7 @@
      "porte": "fuhrparkRepository.versicherungSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1569",
+     "zeile": "src/modules/fuhrpark/repository.js:1597",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -7012,7 +7012,7 @@
     "anker": [
      "fuhrpark-versicherung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1904 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1913 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-anlegen"
@@ -7037,9 +7037,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1544)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1572)",
    "tor": "fuhrparkRepository.versicherungSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1544",
+   "torOrt": "src/modules/fuhrpark/repository.js:1572",
    "eingabe": {
     "id": "vt2609-vs-lauf4-2",
     "fahrzeugId": "vt2609-fz-05",
@@ -7061,7 +7061,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:777"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:805"
      },
      {
       "was": "état final",
@@ -7091,14 +7091,14 @@
      "porte": "fuhrparkRepository.versicherungSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:777",
+     "zeile": "src/modules/fuhrpark/repository.js:805",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1515",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:777"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:805"
      },
      "endzustand": "les deux polices (vt2609-fz-03 à 120 € et vt2609-fz-05 à 100 €) sont au dossier : la seconde, rejouée sur l'état frais, s'ajoute ; deux lignes versicherung_angelegt"
     }
@@ -7119,7 +7119,7 @@
     "anker": [
      "fuhrpark-versicherung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1904 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1913 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-anlegen"
@@ -19359,9 +19359,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3232)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3282)",
    "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
-   "torOrt": "src/modules/verwaltung/repository.js:3232",
+   "torOrt": "src/modules/verwaltung/repository.js:3282",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01}",
     "status": "freigegeben",
@@ -19425,9 +19425,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3232)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3282)",
    "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
-   "torOrt": "src/modules/verwaltung/repository.js:3232",
+   "torOrt": "src/modules/verwaltung/repository.js:3282",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01}",
     "status": "freigegeben",
@@ -19488,7 +19488,7 @@
      "porte": "verwaltungRepository.einsatzFreigabeEntscheiden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -19496,14 +19496,14 @@
      "porte": "verwaltungRepository.einsatzFreigabeEntscheiden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2110",
+     "zeile": "src/modules/verwaltung/repository.js:2138",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Bereits entschieden",
-      "quelle": "src/modules/verwaltung/repository.js:2111"
+      "quelle": "src/modules/verwaltung/repository.js:2139"
      },
      "gelesen": "une seule décision, une seule ligne einsatz_freigabe_freigegeben, une seule cloche chez dispo:verwaltung ; le second clic trouve la demande déjà tranchée"
     },
@@ -19511,27 +19511,27 @@
      "porte": "verwaltungRepository.einsatzFreigabeEntscheiden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2109",
+     "zeile": "src/modules/verwaltung/repository.js:2137",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une demande déjà tranchée, la porte la refuse (« Bereits entschieden ») : rien n'est écrit, aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/verwaltung/repository.js:2082"
+     "quelle": "src/modules/verwaltung/repository.js:2110"
     },
     {
      "porte": "verwaltungRepository.einsatzFreigabeEntscheiden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2116",
+     "zeile": "src/modules/verwaltung/repository.js:2144",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "einsatz_freigabe_freigegeben",
-     "quelle": "src/modules/verwaltung/repository.js:2087"
+     "quelle": "src/modules/verwaltung/repository.js:2115"
     },
     {
      "porte": "verwaltungRepository.einsatzFreigabeEntscheiden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2125",
+     "zeile": "src/modules/verwaltung/repository.js:2153",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -19577,9 +19577,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3232)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3282)",
    "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
-   "torOrt": "src/modules/verwaltung/repository.js:3232",
+   "torOrt": "src/modules/verwaltung/repository.js:3282",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01}",
     "status": "freigegeben",
@@ -19616,7 +19616,7 @@
      "porte": "verwaltungRepository.einsatzFreigabeEntscheiden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben",
@@ -19666,9 +19666,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3232)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3282)",
    "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
-   "torOrt": "src/modules/verwaltung/repository.js:3232",
+   "torOrt": "src/modules/verwaltung/repository.js:3282",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01}",
     "status": "abgelehnt",
@@ -19682,13 +19682,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Bereits entschieden",
-    "quelle": "src/modules/verwaltung/repository.js:2111",
+    "quelle": "src/modules/verwaltung/repository.js:2139",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2115"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2143"
      },
      {
       "was": "état final",
@@ -19718,16 +19718,16 @@
      "porte": "verwaltungRepository.einsatzFreigabeEntscheiden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2115",
+     "zeile": "src/modules/verwaltung/repository.js:2143",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Bereits entschieden",
-     "quelle": "src/modules/verwaltung/repository.js:2111",
+     "quelle": "src/modules/verwaltung/repository.js:2139",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1515",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2115"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2143"
      },
      "endzustand": "la première décision (freigegeben) reste ; la seconde, rejouée sur l'état frais après la collision, voit la demande déjà tranchée et est refusée ; une seule ligne einsatz_freigabe_freigegeben"
     }
@@ -19766,9 +19766,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3209)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3259)",
    "tor": "verwaltungRepository.medizinischOeffnen",
-   "torOrt": "src/modules/verwaltung/repository.js:3209",
+   "torOrt": "src/modules/verwaltung/repository.js:3259",
    "eingabe": {
     "dokumentId": "{dokument:m12/Bahnarzt-Untersuchung}",
     "akteur": "Petra Sommer",
@@ -19828,7 +19828,7 @@
      "porte": "verwaltungRepository.medizinischOeffnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -19912,7 +19912,7 @@
     "anker": [
      "verwaltung-medizinisch-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2487 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.medizinischOeffnen : ansicht « medizinisch », chemin « Medizinische Unterlagen › 🔓 Öffnen (protokolliert) »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.medizinischOeffnen : ansicht « medizinisch », chemin « Medizinische Unterlagen › 🔓 Öffnen (protokolliert) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-medizinisch-oeffnen"
@@ -19932,9 +19932,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3209)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3259)",
    "tor": "verwaltungRepository.medizinischOeffnen",
-   "torOrt": "src/modules/verwaltung/repository.js:3209",
+   "torOrt": "src/modules/verwaltung/repository.js:3259",
    "eingabe": {
     "dokumentId": "{dokument:m12/Bahnarzt-Untersuchung}",
     "akteur": "Jonas Reuter",
@@ -19968,7 +19968,7 @@
      "porte": "verwaltungRepository.medizinischOeffnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -19993,7 +19993,7 @@
     "anker": [
      "verwaltung-medizinisch-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2487 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.medizinischOeffnen : ansicht « medizinisch », chemin « Medizinische Unterlagen › 🔓 Öffnen (protokolliert) »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.medizinischOeffnen : ansicht « medizinisch », chemin « Medizinische Unterlagen › 🔓 Öffnen (protokolliert) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-medizinisch-oeffnen"
@@ -20018,9 +20018,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3209)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3259)",
    "tor": "verwaltungRepository.medizinischOeffnen",
-   "torOrt": "src/modules/verwaltung/repository.js:3209",
+   "torOrt": "src/modules/verwaltung/repository.js:3259",
    "eingabe": {
     "dokumentId": "{dokument:m06/Psychologische Untersuchung}",
     "akteur": "Bettina Rau",
@@ -20093,7 +20093,7 @@
     "anker": [
      "verwaltung-medizinisch-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2487 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.medizinischOeffnen : ansicht « medizinisch », chemin « Medizinische Unterlagen › 🔓 Öffnen (protokolliert) »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2497 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.medizinischOeffnen : ansicht « medizinisch », chemin « Medizinische Unterlagen › 🔓 Öffnen (protokolliert) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-medizinisch-oeffnen"
@@ -22910,9 +22910,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3232)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3282)",
    "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
-   "torOrt": "src/modules/verwaltung/repository.js:3232",
+   "torOrt": "src/modules/verwaltung/repository.js:3282",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01}",
     "status": "freigegeben",
@@ -22949,7 +22949,7 @@
      "porte": "verwaltungRepository.einsatzFreigabeEntscheiden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben",
@@ -22997,9 +22997,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3234)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3284)",
    "tor": "verwaltungRepository.einsatzFreigabeZurueckziehen",
-   "torOrt": "src/modules/verwaltung/repository.js:3234",
+   "torOrt": "src/modules/verwaltung/repository.js:3284",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01, décidé}",
     "grund": "LAUF 4, essai : décision reprise après coup",
@@ -23035,7 +23035,7 @@
      "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben",
@@ -27823,9 +27823,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenLoeschen (src/modules/fuhrpark/repository.js:1543)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenLoeschen (src/modules/fuhrpark/repository.js:1571)",
    "tor": "fuhrparkRepository.kfzKostenLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1543",
+   "torOrt": "src/modules/fuhrpark/repository.js:1571",
    "eingabe": {
     "id": "vt2609-kk-lauf4-1",
     "grund": "",
@@ -27882,7 +27882,7 @@
     "anker": [
      "fuhrpark-kfzkosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2033 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2042 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-loeschen"
@@ -27897,9 +27897,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenLoeschen (src/modules/fuhrpark/repository.js:1543)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenLoeschen (src/modules/fuhrpark/repository.js:1571)",
    "tor": "fuhrparkRepository.kfzKostenLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1543",
+   "torOrt": "src/modules/fuhrpark/repository.js:1571",
    "eingabe": {
     "id": "vt2609-kk-lauf4-1",
     "grund": "LAUF 4, essai : Position saisie par erreur",
@@ -27958,7 +27958,7 @@
      "porte": "fuhrparkRepository.kfzKostenLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1569",
+     "zeile": "src/modules/fuhrpark/repository.js:1597",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -28042,7 +28042,7 @@
     "anker": [
      "fuhrpark-kfzkosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2033 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2042 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-loeschen"
@@ -28065,9 +28065,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenLoeschen (src/modules/fuhrpark/repository.js:1543)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenLoeschen (src/modules/fuhrpark/repository.js:1571)",
    "tor": "fuhrparkRepository.kfzKostenLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1543",
+   "torOrt": "src/modules/fuhrpark/repository.js:1571",
    "eingabe": {
     "id": "vt2609-kk-lauf4-1",
     "grund": "LAUF 4, essai : Position saisie par erreur",
@@ -28101,7 +28101,7 @@
      "porte": "fuhrparkRepository.kfzKostenLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1569",
+     "zeile": "src/modules/fuhrpark/repository.js:1597",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -28126,7 +28126,7 @@
     "anker": [
      "fuhrpark-kfzkosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2033 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2042 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-loeschen"
@@ -28151,9 +28151,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenLoeschen (src/modules/fuhrpark/repository.js:1543)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.kfzKostenLoeschen (src/modules/fuhrpark/repository.js:1571)",
    "tor": "fuhrparkRepository.kfzKostenLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1543",
+   "torOrt": "src/modules/fuhrpark/repository.js:1571",
    "eingabe": {
     "id": "vt2609-kk-lauf4-1",
     "grund": "LAUF 4, essai : second onglet, même retrait",
@@ -28226,7 +28226,7 @@
     "anker": [
      "fuhrpark-kfzkosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2033 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2042 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-loeschen"
@@ -28244,9 +28244,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1508)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1536)",
    "tor": "fuhrparkRepository.loeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1508",
+   "torOrt": "src/modules/fuhrpark/repository.js:1536",
    "eingabe": {
     "id": "vt2609-fz-09",
     "akteur": "Dennis Baum",
@@ -28308,7 +28308,7 @@
      "porte": "fuhrparkRepository.loeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1569",
+     "zeile": "src/modules/fuhrpark/repository.js:1597",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -28316,7 +28316,7 @@
      "porte": "fuhrparkRepository.loeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:844",
+     "zeile": "src/modules/fuhrpark/repository.js:872",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -28326,27 +28326,27 @@
      "porte": "fuhrparkRepository.loeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:843",
+     "zeile": "src/modules/fuhrpark/repository.js:871",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un véhicule déjà retiré, la porte rend { id, geloescht: false } : le magasin n'est pas réécrit, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/fuhrpark/repository.js:844"
+     "quelle": "src/modules/fuhrpark/repository.js:872"
     },
     {
      "porte": "fuhrparkRepository.loeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:873",
+     "zeile": "src/modules/fuhrpark/repository.js:901",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "fahrzeug_geloescht",
-     "quelle": "src/modules/fuhrpark/repository.js:887"
+     "quelle": "src/modules/fuhrpark/repository.js:915"
     },
     {
      "porte": "fuhrparkRepository.loeschen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:880",
+     "zeile": "src/modules/fuhrpark/repository.js:908",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -28414,9 +28414,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1545)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1573)",
    "tor": "fuhrparkRepository.versicherungLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1545",
+   "torOrt": "src/modules/fuhrpark/repository.js:1573",
    "eingabe": {
     "id": "vt2609-vs-lauf4-1",
     "grund": "",
@@ -28432,7 +28432,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/fuhrpark/repository.js:941"
+    "quelle": "src/modules/fuhrpark/repository.js:969"
    },
    "lesen": [
     {
@@ -28450,11 +28450,11 @@
      "porte": "fuhrparkRepository.versicherungLoeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:941",
+     "zeile": "src/modules/fuhrpark/repository.js:969",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/fuhrpark/repository.js:941"
+     "quelle": "src/modules/fuhrpark/repository.js:969"
     }
    ],
    "deckt": [
@@ -28473,7 +28473,7 @@
     "anker": [
      "fuhrpark-versicherung-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1918 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1927 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-loeschen"
@@ -28488,9 +28488,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1545)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1573)",
    "tor": "fuhrparkRepository.versicherungLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1545",
+   "torOrt": "src/modules/fuhrpark/repository.js:1573",
    "eingabe": {
     "id": "vt2609-vs-lauf4-1",
     "grund": "LAUF 4, essai : Police saisie par erreur",
@@ -28549,7 +28549,7 @@
      "porte": "fuhrparkRepository.versicherungLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1569",
+     "zeile": "src/modules/fuhrpark/repository.js:1597",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -28557,7 +28557,7 @@
      "porte": "fuhrparkRepository.versicherungLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:946",
+     "zeile": "src/modules/fuhrpark/repository.js:974",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -28567,21 +28567,21 @@
      "porte": "fuhrparkRepository.versicherungLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:945",
+     "zeile": "src/modules/fuhrpark/repository.js:973",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une police déjà retirée, la porte rend { id, schon: true } : le magasin n'est pas réécrit, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/fuhrpark/repository.js:946"
+     "quelle": "src/modules/fuhrpark/repository.js:974"
     },
     {
      "porte": "fuhrparkRepository.versicherungLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:948",
+     "zeile": "src/modules/fuhrpark/repository.js:976",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "versicherung_geloescht",
-     "quelle": "src/modules/fuhrpark/repository.js:948"
+     "quelle": "src/modules/fuhrpark/repository.js:976"
     },
     {
      "porte": "fuhrparkRepository.versicherungLoeschen",
@@ -28623,7 +28623,7 @@
     "anker": [
      "fuhrpark-versicherung-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1918 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1927 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-loeschen"
@@ -28646,9 +28646,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1545)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1573)",
    "tor": "fuhrparkRepository.versicherungLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1545",
+   "torOrt": "src/modules/fuhrpark/repository.js:1573",
    "eingabe": {
     "id": "vt2609-vs-lauf4-1",
     "grund": "LAUF 4, essai : Police saisie par erreur",
@@ -28682,7 +28682,7 @@
      "porte": "fuhrparkRepository.versicherungLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:1569",
+     "zeile": "src/modules/fuhrpark/repository.js:1597",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben",
@@ -28707,7 +28707,7 @@
     "anker": [
      "fuhrpark-versicherung-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1918 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1927 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-loeschen"
@@ -28732,9 +28732,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1545)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1573)",
    "tor": "fuhrparkRepository.versicherungLoeschen",
-   "torOrt": "src/modules/fuhrpark/repository.js:1545",
+   "torOrt": "src/modules/fuhrpark/repository.js:1573",
    "eingabe": {
     "id": "vt2609-vs-lauf4-1",
     "grund": "LAUF 4, essai : second onglet, même retrait",
@@ -28749,7 +28749,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:947"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:975"
      },
      {
       "was": "état final",
@@ -28779,14 +28779,14 @@
      "porte": "fuhrparkRepository.versicherungLoeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/fuhrpark/repository.js:947",
+     "zeile": "src/modules/fuhrpark/repository.js:975",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1515",
       "motif": "Kollision: state:fuhrpark",
-      "clefQuelle": "src/modules/fuhrpark/repository.js:947"
+      "clefQuelle": "src/modules/fuhrpark/repository.js:975"
      },
      "endzustand": "la police est retirée une seule fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus et rend schon:true ; une seule ligne versicherung_geloescht"
     }
@@ -28807,7 +28807,7 @@
     "anker": [
      "fuhrpark-versicherung-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1918 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1927 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-loeschen"
@@ -34859,9 +34859,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3234)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3284)",
    "tor": "verwaltungRepository.einsatzFreigabeZurueckziehen",
-   "torOrt": "src/modules/verwaltung/repository.js:3234",
+   "torOrt": "src/modules/verwaltung/repository.js:3284",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01, décidé}",
     "grund": "",
@@ -34879,7 +34879,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht — warum wird die Entscheidung zurückgenommen?",
-    "quelle": "src/modules/verwaltung/repository.js:2172"
+    "quelle": "src/modules/verwaltung/repository.js:2200"
    },
    "lesen": [
     {
@@ -34897,11 +34897,11 @@
      "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2172",
+     "zeile": "src/modules/verwaltung/repository.js:2200",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht — warum wird die Entscheidung zurückgenommen?",
-     "quelle": "src/modules/verwaltung/repository.js:2172"
+     "quelle": "src/modules/verwaltung/repository.js:2200"
     }
    ],
    "deckt": [
@@ -34936,9 +34936,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3234)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3284)",
    "tor": "verwaltungRepository.einsatzFreigabeZurueckziehen",
-   "torOrt": "src/modules/verwaltung/repository.js:3234",
+   "torOrt": "src/modules/verwaltung/repository.js:3284",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01, décidé}",
     "grund": "LAUF 4, essai : décision reprise après coup",
@@ -35006,7 +35006,7 @@
      "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -35014,14 +35014,14 @@
      "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2175",
+     "zeile": "src/modules/verwaltung/repository.js:2203",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Noch nicht entschieden — nichts zurückzunehmen",
-      "quelle": "src/modules/verwaltung/repository.js:2176"
+      "quelle": "src/modules/verwaltung/repository.js:2204"
      },
      "gelesen": "une seule reprise, une seule ligne einsatz_freigabe_zurueckgenommen, une seule paire de cloches ; le second clic trouve la demande déjà repassée à offen"
     },
@@ -35029,27 +35029,27 @@
      "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2174",
+     "zeile": "src/modules/verwaltung/repository.js:2202",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une demande déjà repassée à offen, la porte la refuse (« Noch nicht entschieden, nichts zurückzunehmen ») : rien n'est écrit, aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/verwaltung/repository.js:2147"
+     "quelle": "src/modules/verwaltung/repository.js:2175"
     },
     {
      "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2192",
+     "zeile": "src/modules/verwaltung/repository.js:2220",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "einsatz_freigabe_zurueckgenommen",
-     "quelle": "src/modules/verwaltung/repository.js:2163"
+     "quelle": "src/modules/verwaltung/repository.js:2191"
     },
     {
      "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2202",
+     "zeile": "src/modules/verwaltung/repository.js:2230",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -35113,9 +35113,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3234)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3284)",
    "tor": "verwaltungRepository.einsatzFreigabeZurueckziehen",
-   "torOrt": "src/modules/verwaltung/repository.js:3234",
+   "torOrt": "src/modules/verwaltung/repository.js:3284",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01, décidé}",
     "grund": "LAUF 4, essai : décision reprise après coup",
@@ -35151,7 +35151,7 @@
      "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3301",
+     "zeile": "src/modules/verwaltung/repository.js:3351",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben",
@@ -35202,9 +35202,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3234)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3284)",
    "tor": "verwaltungRepository.einsatzFreigabeZurueckziehen",
-   "torOrt": "src/modules/verwaltung/repository.js:3234",
+   "torOrt": "src/modules/verwaltung/repository.js:3284",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01, décidé}",
     "grund": "LAUF 4, second onglet : même reprise",
@@ -35217,13 +35217,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Noch nicht entschieden — nichts zurückzunehmen",
-    "quelle": "src/modules/verwaltung/repository.js:2176",
+    "quelle": "src/modules/verwaltung/repository.js:2204",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2191"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2219"
      },
      {
       "was": "état final",
@@ -35253,16 +35253,16 @@
      "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2191",
+     "zeile": "src/modules/verwaltung/repository.js:2219",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Noch nicht entschieden — nichts zurückzunehmen",
-     "quelle": "src/modules/verwaltung/repository.js:2176",
+     "quelle": "src/modules/verwaltung/repository.js:2204",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1515",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2191"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2219"
      },
      "endzustand": "la demande est repassée à offen une seule fois (zurueckgenommenVon du premier) ; la seconde, rejouée sur l'état frais après la collision, voit offen et est refusée ; une seule ligne einsatz_freigabe_zurueckgenommen"
     }
@@ -37628,9 +37628,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1544)",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungSpeichern (src/modules/fuhrpark/repository.js:1572)",
    "tor": "fuhrparkRepository.versicherungSpeichern",
-   "torOrt": "src/modules/fuhrpark/repository.js:1544",
+   "torOrt": "src/modules/fuhrpark/repository.js:1572",
    "eingabe": {
     "id": "vt2609-vs-lauf4-1",
     "fahrzeugId": "vt2609-fz-03",
@@ -37683,7 +37683,7 @@
     "anker": [
      "fuhrpark-versicherung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1904 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1913 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-anlegen"
@@ -39166,9 +39166,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3232)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3282)",
    "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
-   "torOrt": "src/modules/verwaltung/repository.js:3232",
+   "torOrt": "src/modules/verwaltung/repository.js:3282",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01}",
     "status": "abgelehnt",
@@ -39179,7 +39179,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Bereits entschieden",
-    "quelle": "src/modules/verwaltung/repository.js:2111"
+    "quelle": "src/modules/verwaltung/repository.js:2139"
    },
    "lesen": [
     {
@@ -39201,7 +39201,7 @@
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "refus",
      "motif": "Bereits entschieden",
-     "quelle": "src/modules/verwaltung/repository.js:2111",
+     "quelle": "src/modules/verwaltung/repository.js:2139",
      "erwartung": "R2 contredit la source : après freigegeben, reposer l'autre valeur (abgelehnt) par la même porte est refusé, une décision ne se reprend pas elle-même ; le retour passe par einsatzFreigabeZurueckziehen"
     }
    ],

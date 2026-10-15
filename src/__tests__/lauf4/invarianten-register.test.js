@@ -106,11 +106,26 @@ describe("LAUF 4 · le registre des invariants", () => {
       for (const x of [...i.schreiber, ...i.leser]) {
         if (!x.anker || !existsSync(String(x.datei))) continue;
         geprueft++;
-        const L = zeilen(String(x.datei));
-        const z = Number(x.zeile);
-        const fenster = L.slice(Math.max(0, z - 4), z + 3).join("\n");
-        if (!fenster.includes(String(x.anker)))
-          fehler.push(`${i.id}: ${x.datei}:${z} trägt nicht mehr « ${x.anker} »`);
+        // 15.10.2026 — LA FENÊTRE DE SEPT LIGNES ÉTAIT LA FAUTE, PAS LA
+        // RECHERCHE. Cette épreuve cherchait l'ancre PAR SON TEXTE — ce qui
+        // est juste — mais dans `slice(z - 4, z + 3)`, une fenêtre ouverte au
+        // NUMÉRO enregistré. Mesuré par une expérience contrôlée (D-IDEM,
+        // 15.10) : même insertion de 90 lignes dans deux repositories cités,
+        // quatre instruments — le SEUL dont on avait retiré la fenêtre fixe
+        // (`profile.test.js`) est resté vert ; les trois seulement re-calés
+        // sont retombés TROIS HEURES après un re-calage de 634 citations.
+        // Le re-calage est un tapis roulant dont la vitesse est celle de la
+        // campagne ; la recherche par texte est immune par construction,
+        // puisqu'elle ne connaît aucun numéro à périmer.
+        //
+        // CE QUE L'ÉPREUVE DIT ENCORE, et c'est ce qu'elle promettait : le
+        // fichier porte toujours ce que l'ancre nomme. Ce qu'elle cesse de
+        // dire : « à cette ligne-ci » — une précision qu'un re-calage devait
+        // racheter à chaque correctif d'app, et qui n'a jamais attrapé un
+        // défaut que l'absence du texte n'attrape pas.
+        const txt = zeilen(String(x.datei)).join("\n");
+        if (!txt.includes(String(x.anker)))
+          fehler.push(`${i.id}: ${x.datei} trägt « ${x.anker} » nicht mehr (zitiert bei :${Number(x.zeile)})`);
       }
     }
     expect(fehler).toEqual([]);
