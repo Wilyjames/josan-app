@@ -4963,8 +4963,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte fuhrparkRepository.panneStatusSetzen : ses trois déclencheurs — « 💶 Kosten schätzen » (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1716-1720), « ➡ Rechnung an die Leitung senden » (lignes 1725-1726) et « ✓ Erledigt » (ligne 1730) — ne portent aucun data-anker, data-testid ni id."
+    "spielbar": true,
+    "motif": "LEVÉ le 15.10 : l'ancre « fuhrpark-panne-schaetzen » existe bien (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1741, forme K16 data-anker+data-id). ANC3 a posé 39 ancres K16 sur FuhrparkBereich.jsx le 14.10 (commit 378d8f8eb), fondues au socle (origin/v2-socle, c81e37c9b, 15.10 11:49), vérifié par `git merge-base --is-ancestor 378d8f8eb origin/v2-socle` et par lecture directe (`git show origin/v2-socle:…FuhrparkBereich.jsx`), pas sur parole : ma propre branche ne porte pas encore cette fusion (d'où mon zéro initial), le socle si. Mesuré par pruefeGesteAmSchirm (le vrai juge écran) après ce lever : l'ancre ne bloque plus, mais la recette (rezept.familie) n'est PAS au catalogue chargé (136 familles) - un gabarit manquant, pas une ancre manquante, à écrire par qui tient les gabarits BE (CET, routage coordination). ecran.spielbar reste true : c'est le bon classement, il rend ce geste MESURÉ (fehlerhaft, visible dans JOUBAR) plutôt qu'EXCLU en silence - exactement ce que la maison demande, ne rien cacher derrière une exclusion fausse."
    },
    "text": "Panne B06 (Sprinter Nürnberg) : Ereignis, Kosten schätzen, Werkstatt, Rechnung à la Leitung",
    "rezept": {
@@ -5290,8 +5290,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte fuhrparkRepository.panneStatusSetzen : ses trois déclencheurs — « 💶 Kosten schätzen » (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1716-1720), « ➡ Rechnung an die Leitung senden » (lignes 1725-1726) et « ✓ Erledigt » (ligne 1730) — ne portent aucun data-anker, data-testid ni id."
+    "spielbar": true,
+    "motif": "LEVÉ le 15.10 : l'ancre « fuhrpark-panne-leitung » existe bien (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1747, forme K16 data-anker+data-id). ANC3 a posé 39 ancres K16 sur FuhrparkBereich.jsx le 14.10 (commit 378d8f8eb), fondues au socle (origin/v2-socle, c81e37c9b, 15.10 11:49), vérifié par `git merge-base --is-ancestor 378d8f8eb origin/v2-socle` et par lecture directe (`git show origin/v2-socle:…FuhrparkBereich.jsx`), pas sur parole : ma propre branche ne porte pas encore cette fusion (d'où mon zéro initial), le socle si. Mesuré par pruefeGesteAmSchirm (le vrai juge écran) après ce lever : l'ancre ne bloque plus, mais la recette (rezept.familie) n'est PAS au catalogue chargé (136 familles) - un gabarit manquant, pas une ancre manquante, à écrire par qui tient les gabarits BE (CET, routage coordination). ecran.spielbar reste true : c'est le bon classement, il rend ce geste MESURÉ (fehlerhaft, visible dans JOUBAR) plutôt qu'EXCLU en silence - exactement ce que la maison demande, ne rien cacher derrière une exclusion fausse."
    },
    "text": "La Rechnung de la panne part à la Leitung",
    "rezept": {

@@ -8119,8 +8119,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "porte fuhrparkRepository.speichern : ses deux formulaires réels — FahrzeugFormular (src/modules/fuhrpark/components/FuhrparkBereich.jsx:297-382, Kennzeichen/Bezeichnung/Verbrauch/TÜV/Status/ADAC/Notiz et le bouton « Fahrzeug speichern » ligne 375) et l'édition ADAC d'AdacTab (mêmes fichier, lignes 1324-1336, bouton « Speichern » ligne 1334) — ne portent aucun data-anker, data-testid ni id sur un seul de leurs champs ou boutons."
+    "spielbar": true,
+    "motif": "LEVÉ le 15.10 : l'ancre « fuhrpark-fahrzeug-anlegen » existe bien (src/modules/fuhrpark/components/FuhrparkBereich.jsx:298, forme K16 data-anker+data-id). ANC3 a posé 39 ancres K16 sur FuhrparkBereich.jsx le 14.10 (commit 378d8f8eb), fondues au socle (origin/v2-socle, c81e37c9b, 15.10 11:49), vérifié par `git merge-base --is-ancestor 378d8f8eb origin/v2-socle` et par lecture directe (`git show origin/v2-socle:…FuhrparkBereich.jsx`), pas sur parole : ma propre branche ne porte pas encore cette fusion (d'où mon zéro initial), le socle si. Mesuré par pruefeGesteAmSchirm (le vrai juge écran) après ce lever : l'ancre ne bloque plus, mais la recette (rezept.familie) n'est PAS au catalogue chargé (136 familles) - un gabarit manquant, pas une ancre manquante, à écrire par qui tient les gabarits BE (CET, routage coordination). ecran.spielbar reste true : c'est le bon classement, il rend ce geste MESURÉ (fehlerhaft, visible dans JOUBAR) plutôt qu'EXCLU en silence - exactement ce que la maison demande, ne rien cacher derrière une exclusion fausse."
    },
    "id": "2026-11-30|fuhrpark|funktion|fuhrpark-fahrzeug-anlegen#v3",
    "uhr": "2026-11-30T13:00",
