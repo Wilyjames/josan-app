@@ -371,6 +371,65 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
     await c.spieler.pool.alleSchliessen();
   });
 
+  it("⑤ sexies L'ANCRE SE RÉSOUT AVANT D'ÊTRE JUGÉE : « ${eingabe.id} » n'est pas un sélecteur", async () => {
+    // 15.10 après-midi — un trou que ma réparation du MATIN avait ouvert, et
+    // que j'ai trouvé en relisant mon propre diff. `schritteAufloesen` lit
+    // « $eingabe.<chemin> » et « ${eingabe.…} » DANS L'ANCRE comme dans la
+    // valeur (schritte.mjs:54-61), et le chemin normal du geste l'appelle
+    // depuis toujours (spielen.mjs:685). `verbotSpielen`, lui, ne l'appelait
+    // pas : il cherchait à l'écran une ancre encore écrite
+    // `[data-fuhrpark-key="${eingabe.id}"]`, qu'aucune page ne porte, et la
+    // cliquait telle quelle. Mesuré sur la fenêtre : 286 des 1 876 essais
+    // interdits jouables (15 %), sur 69 portes, dont 155 sur l'ancre qui OFFRE.
+    // Mes gardes du matin les retenaient en BLOCKED au lieu d'en faire de faux
+    // refus prouvés — le thermomètre n'a donc pas menti — mais un BLOCKED dû à
+    // mon instrument n'est pas un BLOCKED de l'app.
+    const VERBOT = {
+      ...GESTE, id: "2026-11-26|statistiker|ereignis-loeschen|interp",
+      akteur: { profil: "statistiker", konto: "p-rolle-statistiker" },
+      tor: "fuhrparkRepository.ereignisLoeschen", eingabe: { id: "x7" },
+      erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" },
+      rezept: {
+        schirm: "fuhrpark",
+        schritte: [{ klick: '[data-fuhrpark-key="${eingabe.id}"] [data-anker="fuhrpark.fuhrpark.ereignis-loeschen"]' }],
+      },
+      lesen: [], kontrollen: [],
+    };
+    const szene = neueSzene({
+      menue: ["fuhrpark"],
+      anker: {
+        "fp.fahrzeug": [{
+          tag: "div", klassen: ["kf-item"], attrs: { "data-fuhrpark-key": "x7" }, text: "Fahrzeug x7",
+          kinder: [{
+            anker: "fuhrpark.fuhrpark.ereignis-loeschen", text: "🗑",
+            onClick: (sz) => { sz.toastsJetzt = [{ typ: "err", text: "Keine Berechtigung: Rolle „statistiker“" }]; },
+          }],
+        }],
+      },
+    });
+    const b = buehne({ szenen: { "p-rolle-statistiker": szene } });
+    const r = await b.spieler.geste(VERBOT);
+    // le bouton de la ligne x7 est TROUVÉ, donc cliqué, donc la porte refuse —
+    // et le refus est prouvé par ce que la page dit, non par une absence.
+    expect(r.verbot.ui.art).toBe("meldung");
+    expect(r.verbot.ui.motif).toMatch(/Keine Berechtigung/);
+    expect(r.statut).toBe("PASS");
+    // et l'ancre écrite dans la preuve est la RÉSOLUE : aucun « ${ » n'y reste
+    expect(r.angebot).toBe('[data-fuhrpark-key="x7"] [data-anker="fuhrpark.fuhrpark.ereignis-loeschen"]');
+    expect(String(r.anker)).not.toMatch(/\$\{/);
+    await b.spieler.pool.alleSchliessen();
+
+    // ET UN CHEMIN QUI NE SE LIT PAS DANS `eingabe` EST UN REFUS NOMMÉ, pas une
+    // exception au milieu du geste : la cause est `rezept`, comme au chemin
+    // normal du geste.
+    const manque = buehne({ szenen: { "p-rolle-statistiker": neueSzene({ menue: ["fuhrpark"], anker: {} }) } });
+    const r2 = await manque.spieler.geste({ ...VERBOT, eingabe: {} });
+    expect(r2.statut).toBe("BLOCKED");
+    expect(r2.ursache).toBe("rezept");
+    expect(r2.grund).toMatch(/pas non résolus/);
+    await manque.spieler.pool.alleSchliessen();
+  });
+
   it("⑥ un compte de l'autre machine n'est jamais ouvert ici ; un geste non jouable est SKIP avec son motif", async () => {
     const b = buehne({ szenen: szenen(), kontenErlaubt: (k) => k !== "p-vt2609-m03" });
     let r = await b.spieler.geste(GESTE);

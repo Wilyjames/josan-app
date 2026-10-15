@@ -501,8 +501,31 @@ export class Spieler {
     // fermée, introuvable sur l'écran, et le refus passait pour prouvé alors
     // qu'il ne prouvait que la fermeture de la boîte.
     const rezept = schritteFuer(g, this.katalog, rezeptFuerGeste);
-    const pas = ((rezept && rezept.schritte) || []).filter((x) => schrittArt(x) !== "geh");
-    const angebot = angebotsAnker(pas) || anker;
+    // LES PAS SE RÉSOLVENT AVANT D'ÊTRE JUGÉS, et c'est la correction du
+    // 15.10 après-midi — un trou que ma propre réparation du matin avait
+    // ouvert. `schritteAufloesen` lit « $eingabe.<chemin> » et « ${eingabe.…} »
+    // DANS L'ANCRE comme dans la valeur (schritte.mjs:54-61), et le chemin
+    // normal du geste l'appelle depuis toujours (ligne 685). `verbotSpielen`
+    // ne l'appelait pas : il cherchait donc à l'écran une ancre encore écrite
+    // `[data-fuhrpark-key="${eingabe.id}"]`, qu'aucune page ne porte, et le
+    // cliquait telle quelle. Mesuré sur la fenêtre : 286 des 1 876 essais
+    // interdits jouables (15 %) en portaient une, sur 69 portes — 155 sur
+    // l'ancre qui OFFRE elle-même. Mes gardes du matin les retenaient en
+    // BLOCKED au lieu d'en faire de faux refus prouvés, donc le thermomètre
+    // n'a pas menti ; mais un BLOCKED à cause de mon instrument n'est pas un
+    // BLOCKED de l'app, et c'est à moi de le rendre.
+    // Un chemin cité qui ne se lit pas dans `eingabe` est un REFUS NOMMÉ et
+    // non une exception au milieu du geste : la cause est `rezept`, comme au
+    // chemin normal.
+    let aufgeloest, ankerAufgeloest;
+    try {
+      aufgeloest = schritteAufloesen((rezept && rezept.schritte) || [], g.eingabe);
+      // l'ancre de l'ESSAI se résout aussi : elle part dans la ligne de preuve
+      // et dans le diagnostic, et un `${eingabe.…}` y serait illisible.
+      ankerAufgeloest = wertAufloesen(anker, g.eingabe);
+    } catch (err) { return { ok: false, ursache: "rezept", grund: `pas non résolus : ${err.message}` }; }
+    const pas = aufgeloest.filter((x) => schrittArt(x) !== "geh");
+    const angebot = angebotsAnker(pas) || ankerAufgeloest;
     this.letzterAnker = angebot;
     const aktion = await aktionLesen(e.page, angebot, { timeoutMs: Math.min(this.timeoutMs, 8000) });
     let ui, frage = null, wiePortae = null;
@@ -550,10 +573,10 @@ export class Spieler {
       // À blanc, l'essai n'est pas joué : on dit ce que l'écran offre et la requête qui partirait.
       // Une ancre d'action absente n'est pas une faute à blanc : c'est le refus attendu.
       const v = { status: "ANKER_OK", klasse: null, grund: `interface : ${ui.art} (${ui.motif})${noetig ? ` ; base : ${basis.art} (${basis.motif})` : ""}` };
-      return { ok: true, verdikt: v, anker, angebot, verbot: { ui, basis: basis || null, frage, portae: wiePortae } };
+      return { ok: true, verdikt: v, anker: ankerAufgeloest, angebot, verbot: { ui, basis: basis || null, frage, portae: wiePortae } };
     }
     const v = verbotVerdikt(ui, basis, { basisNoetig: noetig });
-    return { ok: v.status === "PASS", verdikt: v, anker, angebot, verbot: { ui, basis: basis || null, frage, portae: wiePortae } };
+    return { ok: v.status === "PASS", verdikt: v, anker: ankerAufgeloest, angebot, verbot: { ui, basis: basis || null, frage, portae: wiePortae } };
   }
 
   /** Les lecteurs de `lesen`, chacun sous son profil. */
