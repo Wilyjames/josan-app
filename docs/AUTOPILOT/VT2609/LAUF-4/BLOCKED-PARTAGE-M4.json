@@ -50,9 +50,9 @@
     "AUDIT": 7
    },
    "verdict": "TROU QUI SE FERME",
-   "ferme": "donner à la porte son entrée d'adaptateur : sa déclaration prend 2 arguments ou plus et le banc l'appelle avec un objet unique",
-   "chez": "K2 · aufrufer.mjs · objet-exposition.mjs",
-   "quoi": "l'entrée « décrit au lieu de porter » SUR UNE PORTE EXPOSÉE au sens de K8 : la cause est la FORME DE L'APPEL, pas l'écriture du geste. Même famille que D-APPEL-PAR-OBJET"
+   "ferme": "relancer le générateur après lui avoir donné DEUX choses : la substitution du gabarit, et l'entrée d'adaptateur de cette porte (sa déclaration prend 2 arguments ou plus et l'appel lui passe un objet unique)",
+   "chez": "K4 · kontrollen.mjs — ET K2 · aufrufer.mjs pour la forme d'appel",
+   "quoi": "geste ENGENDRÉ (`<jour>.kontrolle.json`) dont le gabarit n'est pas substitué, SUR UNE PORTE EXPOSÉE au sens de K8 : deux causes à la fois, le gabarit et la forme de l'appel"
   },
   {
    "famille": "ENTREE-QUI-DECRIT-PORTE-A-UN-OBJET",
@@ -74,9 +74,9 @@
     "GOOD ACTOR": 36
    },
    "verdict": "TROU QUI SE FERME",
-   "ferme": "réécrire l'entrée du geste pour qu'elle PORTE sa donnée",
-   "chez": "écrivain du jour",
-   "quoi": "la porte prend bien un objet unique : c'est l'ENTRÉE DU GESTE qui décrit sa donnée au lieu de la porter. Se ferme geste par geste"
+   "ferme": "substituer le gabarit dans le générateur et le relancer — l'édition à la main est INTERDITE par l'en-tête du fichier engendré",
+   "chez": "K4 · kontrollen.mjs",
+   "quoi": "geste ENGENDRÉ (`<jour>.kontrolle.json`) dont le gabarit n'est jamais substitué : la porte prend bien un objet unique, et le générateur y met le NOM du champ (`{belegId}`, 275 cellules / 20 gabarits) ou sa DESCRIPTION en prose (`<id de l'Aushang rendu par erstellen>`, 199 / 27) au lieu de l'identifiant que le geste antérieur de la même chaîne a créé. 13 noms de champ en tout, dont `id` 272 fois"
   },
   {
    "famille": "RUCKWEG-SANS-INVERSE",

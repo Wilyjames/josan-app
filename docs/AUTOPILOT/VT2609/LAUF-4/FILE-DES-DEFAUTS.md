@@ -1465,10 +1465,13 @@ pour chaque famille, afin que personne ne lise une cellule comme une correction.
 plus, et que le banc appelle pourtant avec un objet unique* », **189 portes,
 1 216 lignes.** Jointe à la famille :
 
-| | cellules | gestes | portes | propriétaire |
+| | cellules | gestes | portes | **ce que je croyais** |
 |---|---|---|---|---|
-| la porte est **EXPOSÉE** → la cause est **la forme de l'appel** | **131** | 91 | **24** | **K2** · `aufrufer.mjs` · `objet-exposition.mjs` |
-| la porte prend bien **un objet unique** → la cause est **l'entrée du geste** | **474** | 293 | **58** | **écrivain du jour** |
+| la porte est **EXPOSÉE** → la cause est **la forme de l'appel** | **131** | 91 | **24** | ~~K2~~ |
+| la porte prend bien **un objet unique** → la cause est **l'entrée du geste** | **474** | 293 | **58** | ~~écrivain du jour~~ |
+
+**ET CE ROUTAGE ÉTAIT FAUX. LA TROISIÈME MESURE L'A RENVERSÉ EN ENTIER, ET JE
+L'AVAIS DÉJÀ ANNONCÉ À LA COORDINATION.** Voir §LA CINQUIÈME FOIS, ci-dessous.
 
 > **SANS CETTE JOINTURE J'AURAIS ENVOYÉ LES 605 CELLULES AU MÊME LOT, ET 131
 > D'ENTRE ELLES AU MAUVAIS.** C'est la même faute que mes quatre lignes « aucun
@@ -1547,3 +1550,82 @@ ce dénombrement est ce dont elle a besoin pour décider.
 **ET L'OUTIL SORT À 1 SI AUCUNE FAÇADE N'EST TROUVÉE** — car mon détecteur serait
 alors aveugle et son zéro ne vaudrait rien, alors que `belegPruefen` en est une,
 mesurée à la main avant lui.
+
+
+---
+
+## LA CINQUIÈME FOIS — **les 605 ne sont de l'écrivain du jour pour AUCUNE cellule, et j'avais déjà routé**
+
+**CE QUE J'AI FAIT, DANS L'ORDRE, ET LES DEUX PREMIÈRES VERSIONS SONT PARTIES À
+LA COORDINATION :**
+
+1. j'ai écrit **« K2 · écrivain du jour »** sur les 605, sans trancher ;
+2. la mesure de K8 m'a fait **scinder** — 131 cellules sur portes exposées → K2,
+   et **474 → « écrivain du jour »**. **J'ai annoncé ce routage, et la
+   coordination a commencé par `kraftstoff` sur ma recommandation** ;
+3. **et la troisième mesure l'a renversé en entier.**
+
+**LA MESURE : LES 605 CELLULES, À 100 %, PORTENT SUR DES GESTES QUI VIVENT DANS
+LES FICHIERS `<jour>.kontrolle.json`.** 605 sur 605, les 131 exposées comprises.
+**Et ces fichiers le disent eux-mêmes, dans leur propre en-tête :**
+
+> « *Engendré par `scripts/v10/lauf4/kontrollen.mjs` (lot **K4**) depuis
+> `src/diagnose/gate-sweep.json`, `src/lib/roles.js` et la table `FAKTEN`.
+> **Ne pas éditer à la main : relancer le générateur.** */ »
+
+> **DONC PAS UNE DE CES 605 CELLULES N'EST DE L'ÉCRIVAIN DU JOUR — ET
+> « RÉÉCRIRE L'ENTRÉE DU GESTE », CE QUE J'AVAIS RECOMMANDÉ, EST INTERDIT PAR
+> LE FICHIER LUI-MÊME.**
+
+### CE QUE LE GÉNÉRATEUR MET À LA PLACE DE L'IDENTIFIANT, et c'est l'unité réelle
+
+| | cellules | gabarits distincts |
+|---|---|---|
+| **accolade** — le NOM du champ, jamais substitué : `{belegId}` | **275** | **20** |
+| **chevron** — la DESCRIPTION en prose : `<id de l'Aushang rendu par erstellen>` | **199** | **27** |
+| **total** | **474** | **47** |
+
+**13 noms de champ en tout**, dont **`id` 272 fois**, puis `belegId` 42,
+`anfrageId` 37, `transaktionId` 32, `verlustId` 13, `bewegungId` 12,
+`abrechnungId` 12, `antragId` 12, `projektId` 11, `korrekturId` 11,
+`vertragId` 10, `dateiId` 6.
+
+**ET LES GABARITS DISENT TOUS LA MÊME CHOSE** — « *l'id du Befund posé par
+`befundAnlegen`* », « *l'id de l'Aushang rendu par `erstellen`* » : **le
+générateur sait quel geste antérieur de la chaîne a créé l'objet, et il écrit sa
+description au lieu de son identifiant.** Le besoin est unique : **reporter
+l'identifiant qu'un geste antérieur de la même chaîne a produit.**
+
+### L'UNITÉ DU TRAVAIL, À TROIS CRANS
+
+| crans | nombre |
+|---|---|
+| cellules | **605** |
+| gestes | **373** |
+| portes | **82** |
+| **gabarits distincts** | **47** |
+
+**Et par module, en gabarits et non en cellules** : `kraftstoff` 195 cellules →
+**13 gabarits** · `unterkunft` 76 → **11** · `statistik` 64 → **4** ·
+`zeitbefund` 35 → **6** · `lohn` 32 → **5** · `anschlaege` **27 cellules → 1
+SEUL gabarit** · `projekte` 22 → 3 · `ln` 9 → 2 · `fahrgemeinschaft` 7 → 1 ·
+`lib` 7 → 1. **Quatre modules se ferment d'un seul gabarit chacun.**
+
+### LA LEÇON, ET JE NE LA PAIE PAS MOINS CHER POUR L'AVOIR DÉJÀ ÉCRITE
+
+> **LE MOTIF NE NOMME PAS LE PROPRIÉTAIRE, LA SOURCE LE NOMME.**
+
+J'avais joint le motif à la mesure de K8 et **je m'étais arrêtée là, satisfaite
+d'avoir trouvé DEUX causes là où tout le monde en voyait une** — sans poser la
+question d'après : **d'où vient le geste ?** C'est **la dixième espèce appliquée
+à moi** : mon fait était juste, ma scission était juste, et **la question
+suivante manquait.** Avoir nommé l'espèce ne m'en a pas protégée ; **l'avoir
+nommée m'a seulement permis de la reconnaître au cinquième tour au lieu du
+dixième.**
+
+**LA SCISSION PAR K8 RESTE VRAIE, MAIS ELLE NE DIT PLUS LE PROPRIÉTAIRE — elle
+dit POURQUOI le générateur échoue** : sur une porte **exposée** il se trompe
+**aussi** de forme d'appel (la table d'adaptation, **K2**) ; sur une porte à
+objet unique, le gabarit n'est **simplement jamais substitué** (**K4**). Les 131
+ont donc **deux** causes et les 474 une seule, **mais les 605 ont un seul
+propriétaire de premier rang : `kontrollen.mjs`.**

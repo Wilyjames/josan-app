@@ -33,15 +33,47 @@ import { RACINE } from "../../../../../../scripts/v10/lauf4/geste-schema.mjs";
 const FAMILLES = [
   { nom: "GESTE-REFUSE", test: /le geste est refusé|la porte a refusé|la première écriture est refusée|refus d'ABSENCE|le geste attendait un refus/,
     juste: true, quoi: "la porte a REFUSÉ le geste : il n'y a ni écriture à juger, ni rejeu à faire. Le banc a raison de ne rien conclure" },
-  // LA PLUS GROSSE FAMILLE SE SCINDE PAR PROPRIÉTAIRE, et c'est la jointure
-  // avec la mesure de K8 qui le dit — pas moi.
+  // ---------------------------------------------------------------
+  //  LA PLUS GROSSE FAMILLE, ET J'EN AI ROUTÉ LE PROPRIÉTAIRE DEUX FOIS
+  //  AVANT DE LE MESURER. C'est ma cinquième faute de la nuit sur la même
+  //  forme, et je l'écris ici parce que les deux premières versions de cette
+  //  ligne sont parties à la coordination.
+  //
+  //    ① D'ABORD j'ai écrit « K2 · écrivain du jour » sur les 605, sans
+  //       trancher entre les deux.
+  //    ② PUIS la mesure de K8 m'a fait scinder : 131 cellules sur portes
+  //       EXPOSÉES → K2, et 474 → « écrivain du jour ». J'ai annoncé ce
+  //       routage à la coordination, qui a commencé par `kraftstoff`.
+  //    ③ ET LA TROISIÈME MESURE L'A RENVERSÉ EN ENTIER : les 605 cellules,
+  //       À 100 %, portent sur des gestes qui vivent dans les fichiers
+  //       `<jour>.kontrolle.json`. ET CES FICHIERS LE DISENT EUX-MÊMES, dans
+  //       leur propre en-tête :
+  //         « Engendré par scripts/v10/lauf4/kontrollen.mjs (lot K4) depuis
+  //           src/diagnose/gate-sweep.json, src/lib/roles.js et la table
+  //           FAKTEN. NE PAS ÉDITER À LA MAIN : relancer le générateur. »
+  //       Donc PAS UNE de ces 605 cellules n'est de l'écrivain du jour, et
+  //       « réécrire l'entrée du geste » — ce que j'avais recommandé — est
+  //       INTERDIT PAR LE FICHIER LUI-MÊME.
+  //
+  //  LA LEÇON, LA MÊME QUE LES QUATRE AUTRES, ET JE NE LA PAIE PAS MOINS CHER
+  //  POUR L'AVOIR DÉJÀ ÉCRITE : LE MOTIF NE NOMME PAS LE PROPRIÉTAIRE, LA
+  //  SOURCE LE NOMME. J'avais joint le motif à la mesure de K8 et je m'étais
+  //  arrêtée là, satisfaite d'avoir trouvé DEUX causes — sans poser la
+  //  question d'après : d'où vient le geste ? C'est la dixième espèce
+  //  appliquée à moi : mon fait était juste et la question d'après manquait.
+  //
+  //  LA SCISSION PAR K8 RESTE VRAIE, MAIS ELLE NE DIT PLUS LE PROPRIÉTAIRE :
+  //  elle dit POURQUOI le générateur échoue. Sur une porte exposée il se
+  //  trompe AUSSI de forme d'appel (la table d'adaptation, K2) ; sur une porte
+  //  à objet unique, le gabarit n'est simplement jamais substitué (K4).
+  // ---------------------------------------------------------------
   { nom: "ENTREE-QUI-DECRIT-PORTE-EXPOSEE", test: /décrit sa donnée au lieu de la porter/,
     quand: (c) => EXPOSEES.has(c.porte),
-    ferme: "donner à la porte son entrée d'adaptateur : sa déclaration prend 2 arguments ou plus et le banc l'appelle avec un objet unique", chez: "K2 · aufrufer.mjs · objet-exposition.mjs",
-    quoi: "l'entrée « décrit au lieu de porter » SUR UNE PORTE EXPOSÉE au sens de K8 : la cause est la FORME DE L'APPEL, pas l'écriture du geste. Même famille que D-APPEL-PAR-OBJET" },
+    ferme: "relancer le générateur après lui avoir donné DEUX choses : la substitution du gabarit, et l'entrée d'adaptateur de cette porte (sa déclaration prend 2 arguments ou plus et l'appel lui passe un objet unique)", chez: "K4 · kontrollen.mjs — ET K2 · aufrufer.mjs pour la forme d'appel",
+    quoi: "geste ENGENDRÉ (`<jour>.kontrolle.json`) dont le gabarit n'est pas substitué, SUR UNE PORTE EXPOSÉE au sens de K8 : deux causes à la fois, le gabarit et la forme de l'appel" },
   { nom: "ENTREE-QUI-DECRIT-PORTE-A-UN-OBJET", test: /décrit sa donnée au lieu de la porter/,
-    ferme: "réécrire l'entrée du geste pour qu'elle PORTE sa donnée", chez: "écrivain du jour",
-    quoi: "la porte prend bien un objet unique : c'est l'ENTRÉE DU GESTE qui décrit sa donnée au lieu de la porter. Se ferme geste par geste" },
+    ferme: "substituer le gabarit dans le générateur et le relancer — l'édition à la main est INTERDITE par l'en-tête du fichier engendré", chez: "K4 · kontrollen.mjs",
+    quoi: "geste ENGENDRÉ (`<jour>.kontrolle.json`) dont le gabarit n'est jamais substitué : la porte prend bien un objet unique, et le générateur y met le NOM du champ (`{belegId}`, 275 cellules / 20 gabarits) ou sa DESCRIPTION en prose (`<id de l'Aushang rendu par erstellen>`, 199 / 27) au lieu de l'identifiant que le geste antérieur de la même chaîne a créé. 13 noms de champ en tout, dont `id` 272 fois" },
   { nom: "RUCKWEG-SANS-INVERSE", test: /code R\d+ : le geste inverse se nomme dans kontrollParameter/,
     ferme: "nommer la porte inverse dans `kontrollParameter.RÜCKWEG`", chez: "K4 · le registre",
     quoi: "le contrôle du chemin de retour ne sait pas QUELLE porte défait celle-ci : le registre ne la nomme pas. UN CHAMP DE REGISTRE PAR PORTE, et le contrôle devient mesurable" },
