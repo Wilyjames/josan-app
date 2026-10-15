@@ -225,3 +225,73 @@ passe.
 256 gestes sont non ambigus par l'ancre seule ; 16, sur 3 hommes-jours à deux Schichten, ne le sont
 pas et sont nommés un par un). Les cinq autres portes tombées attendent leur gabarit, et rien ne me
 bloque dessus.
+
+---
+
+# L'AUDIT DES ANCRES DE MON PROPRE CATALOGUE (16.10.2026) — LE COMPTE QUE LA COORDINATION DEMANDE
+
+K7 a mesuré qu'un `rezept.ankerVorschlag` du Drehbuch nommait `fuhrpark-zuordnung`, **une ancre qui
+n'existe pas** (la vraie est `fuhrpark-zuordnen-sofort`). La coordination m'a demandé le compte pour
+le catalogue. **Une ancre proposée n'est pas une ancre mesurée** : un nom qui ne résout pas envoie
+chaque lecteur chercher quelque chose qui n'est nulle part, et aucun instrument ne le voit.
+
+L'instrument est écrit, il vit dans ce dossier et il se relance :
+`node scripts/v10/lauf4/ecran/rezepte/AUDIT-DES-ANCRES.mjs` (il rend 1 s'il reste un nom non
+résolu — c'est donc un BANC du catalogue, pas une passe à la main). Il résout contre le relevé du
+code (**2 689 ancres**, `scripts/v10/lauf4/code-anker.mjs`) puis contre le registre signé du LAUF 3.
+
+## La première passe, avant correction
+
+**141 noms cités, 126 résolus, 7 interpolés, 8 signalés.** Et les 8 se sont séparés en trois, à la
+main — **c'est un CRIBLE POUR ALLER LIRE, jamais un verdict, et sa précision sur cette passe est de
+3 fautes réelles pour 8 signalements** :
+
+**① DEUX N'ÉTAIENT PAS DES ANCRES — ET C'EST MON INSTRUMENT QUI AVAIT TORT.** `rentab` et `stamm`
+sont les valeurs d'un pas `geh`, c'est-à-dire des **ÉCRANS**. Un `geh` ne vise pas une ancre. Je
+l'ai corrigé dans l'instrument plutôt que dans le compte : `geh` est désormais exclu de la liste des
+pas qui visent une ancre, et la raison est écrite dans son en-tête.
+
+**② TROIS SONT RÉELLES, ET MON CATALOGUE AVAIT TORT.** Dans les trois cas le nom existe dans l'app
+— **mais comme `id` ou comme classe CSS, jamais comme `data-anker`**. Cité en nom NU,
+`ankerSelektor` (`ecran/seite.mjs:64-68`) en faisait `[data-anker="…"]`, **qui ne désigne rien**.
+
+| nom cité | ce que c'est vraiment | où | gabarit(s) |
+| --- | --- | --- | --- |
+| `kfv-schwelle-feld` | un `id` ET une classe CSS | `src/modules/kraftstoff/components/VerbrauchWoche.jsx:92` | `tor-kraftstoffRepository-verbrauchRegelnSpeichern` |
+| `ma-anfrage-grund` | un `id` de `<textarea>` | `src/legacy/App.jsx:20363` | `tor-fuhrparkRepository-fahrzeugAnfrageStellen` |
+| `k2-detail` | un `id` (et une classe du même nom) | `src/legacy/App.jsx:12067` | `tor-dokumentationRepository-postfachArchiv`, `tor-planungRepository-praesenzSetzen` |
+
+**ET VOICI CE QUI REND CETTE FAUTE INVISIBLE À LA RELECTURE : DEUX DE CES TROIS GABARITS PORTAIENT
+LES DEUX FORMES À LA FOIS.** `fahrzeugAnfrageStellen` écrivait `{"fuelle": "ma-anfrage-grund"}` puis,
+au pas suivant, `.modal:has(#ma-anfrage-grund) …` — **la bonne**. `postfachArchiv` écrivait
+`{"warte": "k2-detail"}` puis `#k2-detail button:has-text("🗂")`. Les deux lignes se ressemblent ;
+seule la RÉSOLUTION des noms les sépare. **Ce n'était pas un faux vert** — le pas aurait échoué en
+nommant le champ absent — **mais c'était un pas mort**, et il aurait coûté un diagnostic à qui
+aurait lu le rouge.
+
+**③ TROIS SONT DES FAUX POSITIFS DE MON INSTRUMENT, chacun pour une cause que je nomme** (et qui
+sont maintenant inscrites dans `LEGITIMES`, avec leur ligne, pour que la passe suivante ne les
+repaye pas) :
+
+- `nk.filter.geschlossen` — **composée** : `` data-anker={`nk.filter.${f.code}`} `` (`NkRegister.jsx:205`),
+  le code `geschlossen` étant dans `FILTER` (`:89`). Le relevé lit du texte, pas un programme.
+- `unterkunft-parameter-editor.feld.kandidatAbKm` — **composée** de la même façon
+  (`UnterkunftParameterEditor.jsx:70/84/92`), le champ étant dans `VORSCHLAG_FELDER`
+  (`src/modules/unterkunft/entscheidung.js:161`).
+- `urlaubvorlage-entfernen` — **réelle, mais passée par un prop qui ne s'appelle pas `anker`** :
+  `RueckwegKnopf.jsx:72` rend `data-testid={testId}`, et `VerwaltungBereich.jsx:1782` lui passe
+  `testId="urlaubvorlage-entfernen"`. **Le relevé suit le prop `anker` et pas `testId`** — c'est une
+  lacune du relevé, pas du catalogue, et je la signale sans y toucher : ce n'est pas mon fichier.
+
+## La passe d'aujourd'hui, après correction
+
+**133 noms cités** (`geh` exclu), **123 résolus**, **7 interpolés**, **3 composés ou par prop
+vérifiés à la main**, **0 non résolu**. L'instrument rend 0.
+
+**ET CE QU'IL NE COUVRE PAS, PARCE QUE JE PRÉFÈRE LE DIRE QUE LE LAISSER CROIRE** : les **7 noms
+interpolés** (`ma-anwesenheit-${eingabe.status}`, `antrag.${eingabe.id}`…) ne se testent pas nom par
+nom — c'est une ancre PAR VALEUR du geste. Leur justesse se prouve autrement : en lisant l'expression
+qui la pose dans l'app et en vérifiant que le champ du geste porte exactement l'énumération du code.
+C'est ce que fait l'anmerkung de `tor-anwesenheit-fahrtStatusMelden` pour les trois statuts du trajet
+(85/85/85, mesurés). **Les six autres n'ont pas eu cette preuve écrite, et c'est le prochain travail
+de ce dossier.**
