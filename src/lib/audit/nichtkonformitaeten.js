@@ -553,6 +553,19 @@ const _nkRoh = {
     if (!txt(verantwortlich)) return nkRefus("ohne_verantwortlich");
     if (!txt(frist)) return nkRefus("ohne_frist");
     return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+      // 15.10.2026 · D1 (Gate Sweep ⑦) — LA MÊME MESURE EST UNE SEULE MESURE.
+      // Même cause que chez `erklaerungAnfordern` : l'identifiant se dérive du
+      // COMPTE (`-M01`, `-M02`…), si bien qu'un second clic inscrivait une
+      // deuxième fois la même mesure, avec le même responsable et le même
+      // délai — et le dossier que la Deutsche Bahn lira en comptait deux. Les
+      // quatre champs saisis font la mesure ; une mesure RETIRÉE ne compte
+      // plus, car la reposer est un acte neuf (c'est le sens de son chemin de
+      // retour, ⑤ bis).
+      const schon = liste(n.massnahmen).find((x) => x && !x.zurueckgezogenAm
+        && txt(x.art) === a && txt(x.text) === txt(text)
+        && txt(x.verantwortlich) === txt(verantwortlich) && txt(x.frist) === txt(frist));
+      if (schon) return { unveraendert: true, art: "massnahme",
+        rolleDesAktes: rolle, zusatz: { massnahme: schon } };
       const m = {
         id: `${n.id}-M${String(liste(n.massnahmen).length + 1).padStart(2, "0")}`,
         art: a, text: txt(text), verantwortlich: txt(verantwortlich), frist: txt(frist),
@@ -720,6 +733,22 @@ const _nkRoh = {
     if (!txt(name)) return nkRefus("ohne_person");
     let anfrage = null;
     const r = await aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+      // 15.10.2026 · D1 (Gate Sweep ⑦) — LA MÊME QUESTION À LA MÊME PERSONNE
+      // EST UNE SEULE QUESTION. L'identifiant de la pièce se dérivait du
+      // COMPTE des pièces existantes (`-E01`, `-E02`…) : un second appel
+      // identique fabriquait donc une SECONDE demande, avec un identifiant
+      // neuf, et une SECONDE cloche chez la personne — qui croyait qu'on lui
+      // demandait deux choses. Une demande encore OUVERTE (ni répondue, ni
+      // retirée) qui pose la même question à la même personne EST celle-là :
+      // on la rend. Une question retirée, ou déjà répondue, ne compte plus —
+      // reposer la question après coup est un acte neuf (même règle que
+      // `lohnKlaerung#anlegen`).
+      const schon = liste(n.erklaerungen).find((x) => x && !x.zurueckgezogenAm && !x.antwortAm
+        && txt(x.frage) === txt(frage)
+        && (txt(x.maId) || "") === (txt(maId) || "")
+        && (txt(x.name) || "") === (txt(name) || ""));
+      if (schon) return { unveraendert: true, art: "erklaerung_angefordert",
+        rolleDesAktes: rolle, zusatz: { erklaerung: schon } };
       const e = {
         id: `${n.id}-E${String(liste(n.erklaerungen).length + 1).padStart(2, "0")}`,
         maId: txt(maId) || null, name: txt(name) || null, frage: txt(frage),
@@ -843,6 +872,19 @@ async function aendern(id, von, drole, jetzt, machen) {
   const am = jetzt || new Date().toISOString();
   const r = machen(n, person, rolle, am);
   if (!r || r.refus) return { refus: (r && r.refus) || NK_REFUS.unbekannt };
+  // 15.10.2026 · D1 (Gate Sweep ⑦) — LE NON-GESTE NE S'ÉCRIT PAS, et il se
+  // dit ici une seule fois pour les treize portes. Une porte qui reconnaît
+  // son propre ouvrage rend `unveraendert` : ni écriture, ni ligne de
+  // Verlauf, ni cloche — et la pièce existante revient à l'appelant, telle
+  // qu'elle est. C'est la forme que la maison s'est donnée les 17 et
+  // 23.09.2026 sur une vingtaine de portes ; ce registre ne l'avait pas.
+  if (r.unveraendert) {
+    return {
+      art: r.art,
+      nichtkonformitaet: { ...n, status: nkStatus(n), fehlendeSchritte: nkFehlendeSchritte(n) },
+      ...(r.zusatz || null),
+    };
+  }
   await sSet(NK_KEY, alt.map((x) => (x.id === ref ? r.neu : x)));
   await spure({ akteur: person, rolle: DROLE_LABEL[rolle] || rolle, ref, ...r.spur });
   if (r.meldung) await melde(r.meldung, r.rolleDesAktes);
