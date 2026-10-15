@@ -758,6 +758,428 @@ const zaehle = (s, c) => {
  * collecteur ⑥ de la Diagnose, les plans de couverture, les bancs) les lisent
  * déjà là. Les colonnes BANC et ÉCRAN s'ajoutent à côté : `banc`, `ecran`.
  */
+/**
+ * LES VERTS QUI PROUVENT MOINS QU'ILS N'AFFIRMENT (15.10.2026, consigne de la
+ * coordination après les mesures de K2, D2 et M4).
+ *
+ * « Un vert faux dans un chiffre est pire qu'un trou dans le chiffre. » Ce
+ * bloc est le trou, nommé, daté, avec son propriétaire — et il a une
+ * conséquence mécanique : TANT QU'UNE DETTE EST OUVERTE ICI, le registre ne
+ * présente aucun compte de verts comme bon pour une porte de phase
+ * (`vertsEnDoute.offen`). On MARQUE, on ne réécrit pas en silence : un
+ * lecteur qui revient doit savoir pourquoi un chiffre a bougé.
+ *
+ * LES CHIFFRES SONT RAPPORTÉS TELS QUE LEURS AUTEURS LES DONNENT, et ils ne
+ * sont pas moyennés : quand deux instruments comptent la même chose
+ * différemment, les deux comptes restent, avec leurs noms. Moyenner serait
+ * fabriquer un troisième chiffre que personne n'a mesuré.
+ */
+/**
+ * LES ROUGES QUI CITENT UN COMPORTEMENT DÉCIDÉ — et pourquoi ils restent rouges.
+ *
+ * LA LOI DU 13.10 NE BOUGE PAS : un FAIL nommé par une ligne de preuve reste
+ * tel quel, et ce registre ne repeint aucune cellule. Mais un rouge qui accuse
+ * un comportement que la maison a DÉCIDÉ, par son numéro, enverra un lot le
+ * « réparer » — et ce lot découvrira, après sa nuit, qu'il devait corriger le
+ * DÉTECTEUR et non le dépôt. Nommer le cas coûte trois lignes ; ne pas le
+ * nommer coûte une fenêtre.
+ *
+ * Chaque entrée porte ses CITATIONS, et la garde du banc vérifie qu'elles
+ * existent et disent ce qu'on leur fait dire : une citation non vérifiée est
+ * exactement ce que ce registre existe pour empêcher.
+ */
+export const ENTSCHIEDENES_VERHALTEN = Object.freeze([
+  Object.freeze({
+    anker: "chefin-lohn-export",
+    funktion: "Lohn-Monat › Export (CSV / DATEV / PDF / Excel)",
+    kontrolle: "IDEMPOTENCE",
+    datum: "2026-10-15",
+    gemeldetVon: "D2, relayé par COORD ; citations revérifiées par K12",
+    entscheidung: "décision 28 — l'export REMPLACE ET LE DIT : la pièce devient `aktuell`, la précédente passe `archiviert` en portant `ersetztAm` et `ersetztDurch`. Rien n'est détruit et la chaîne tient dans les deux sens",
+    grund: "le contrôle IDEMPOTENCE lit ce remplacement comme « le geste rejoué change le monde ». Le monde CHANGE en effet, et c'est ce que la décision prescrit",
+    // CE QUI REND CE CAS DÉCIDABLE, ET MESURÉ PAR K12 ET NON REPRIS :
+    //  · le code n'a pas bougé : `lohnexport.js` est au commit 1f0173cbe du
+    //    23.09.2026, donc d'AVANT la campagne. Un défaut qui apparaît sans que
+    //    le code change n'est pas un défaut du code.
+    //  · et la maison a RENCONTRÉ ce cas à l'écran — vingt-huit versions
+    //    archivées comptées « 3 Dubletten » au Datencenter — et elle a corrigé
+    //    LE DÉTECTEUR, pas le dépôt.
+    // CHAQUE CITATION PORTE CE QU'ELLE DOIT DIRE, et la garde ㉒ le vérifie.
+    //
+    //  POURQUOI, ET C'EST UNE LEÇON DE CETTE NUIT. J'ai cité
+    //  `aufrufer.mjs:2495` ; M4 a cité `:2322` ; sur cette tête le `return` est
+    //  au `:2499`. Nous avions chacune raison sur NOTRE arbre et chacune tort
+    //  ailleurs : un numéro de ligne sans sa tête n'est pas une citation, c'est
+    //  une mesure sans provenance. Un numéro se corrige une fois et dérive
+    //  encore ; un FRAGMENT ATTENDU rougit dès qu'il dérive.
+    belege: Object.freeze([
+      Object.freeze({ datei: "src/modules/dateien/lohnexport.js", erwartet: null,
+        note: "inchangé depuis 1f0173cbe (23.09.2026) : un défaut qui apparaît sans que le code change n'est pas un défaut du code" }),
+      Object.freeze({ datei: "src/modules/dateien/__tests__/agenten-phase2-lohn-entscheidung-28-depot-der-lohndateien.test.js", erwartet: null,
+        note: "le banc porte la décision 28 par son numéro, jusque dans son nom" }),
+      Object.freeze({ datei: "src/modules/datencenter/__tests__/agenten-fix-datencenter-archivierte-exporte-keine-dubletten.test.js",
+        erwartet: "une version remplacée n'est pas un doublon",
+        note: "la maison a rencontré ce cas à l'écran et a corrigé LE DÉTECTEUR, pas le dépôt" }),
+      Object.freeze({ datei: "src/modules/datencenter/__tests__/agenten-fix-datencenter-archivierte-exporte-keine-dubletten.test.js",
+        erwartet: "deux `archiviert` du même fichier",
+        note: "la fixture qu'une garde « un aktuell, deux archiviert, même jour » détruirait" }),
+      Object.freeze({ datei: "scripts/v10/lauf4/banc/aufrufer.mjs",
+        erwartet: "modus: \"objet\"",
+        note: "l'appel à UN SEUL argument : c'est lui qui rend la forme à plat correcte et la forme à clef nommée fautive. Cité sans numéro de ligne À DESSEIN — le numéro diffère sur chaque tête (2499 ici, 2322 sur l4c-m4-b)" }),
+    ]),
+    // ET LA GARDE QUE J'AI REFUSÉ DE SUGGÉRER DEUX FOIS : interdire « un
+    // aktuell, deux archiviert du même fichier le même jour » priverait le
+    // banc voisin de sa FIXTURE — c'est exactement la forme qu'il construit
+    // pour prouver la décision. D2 l'a joué avant de refuser.
+    keineGarde: "une garde interdisant « un aktuell, deux archiviert du même fichier, même jour » détruirait la fixture du banc qui prouve la décision 28",
+    mouvement: "ÉVEIL — ce PASS ne mesurait RIEN (le geste n'était pas joué) ; le rejeu le joue, le dépôt écrit vraiment, et IDEMPOTENCE voit le monde changer",
+  }),
+]);
+
+export const VERTS_EN_DOUTE = Object.freeze([
+  Object.freeze({
+    id: "EINZELPARAMETER-HUELLE",
+    datum: "2026-10-15",
+    besitzer: "K2 (le repli du banc)",
+    grund: "le repli du banc passe à la porte L'ENVELOPPE au lieu de la VALEUR quand la porte prend un seul paramètre nommé et que le geste ne porte que cette clef ; la porte ne lève pas, elle rend un résultat vide, et le banc lit « ok »",
+    beweis: "notificationsRepository.zurueckziehenAlle reçoit {ids:[…]} au lieu du tableau : Array.isArray est faux, la porte rend { entfernt: 0 } sans lever, et c'était vert sur demo, kv et tables",
+    // ⚠ MA PROPRE PHRASE « LES HUIT PORTES SONT CONFIRMÉES DEUX FOIS (8 = 8) »
+    //   ÉTAIT FAUSSE, ET JE LA CORRIGE ICI LE 15.10. L'accord portait sur le
+    //   NOMBRE, pas sur la LISTE. Comparées membre par membre, ma liste de huit
+    //   et celle de M4 ne partagent que CINQ portes : trois de chaque côté
+    //   diffèrent. C'est exactement « un total ne prouve jamais sa POPULATION »,
+    //   appliqué à moi par mon propre registre.
+    //
+    // LA FAMILLE SE MESURE, ET ELLE REND SEPT PORTES — ni mes huit, ni les huit de M4, ni les onze de ma première dérivation. Le critère
+    // n'est pas la signature — les onze candidates prennent TOUTES un seul
+    // paramètre — mais le GESTE : l'enveloppe que le Drehbuch passe, qui ne vit
+    // que dans `kontrollen.mjs` (`FAKTEN`), jamais dans les preuves (en
+    // `modus: "objet"` le relevé écrit `aufruf.objekt: null`). Mesuré :
+    //
+    //   FORME A — une seule clef de charge, portant le NOM du paramètre (9 au départ, 7 après le filtre du mode d'appel) :
+    //     sende(n) · sendeAlle(liste) · zurueckziehen(id) ·
+    //     zurueckziehenAlle(ids) · regelnZuruecksetzen(grund) ·
+    //     markAlleGelesen(who) · praesenzVerlassen(tag) · writeIndex(tags) ·
+    //     psaBestellungLiefern(id)
+    //   ET LA FORME « À PLAT » N'EST PAS UN DÉFAUT, mesuré au lieu d'être
+    //   supposé : en `modus: "objet"` le banc appelle avec UN SEUL argument,
+    //   l'eingabe entière (`aufrufer.mjs:2495`). Donc `{id, kennzeichen, …}`
+    //   arrive CORRECTEMENT dans `fahrzeug`, tandis que `{n: valeur}` arrive
+    //   dans `n` et le DOUBLE. `fuhrparkRepository.speichern` et
+    //   `materialRepository.inventarSpeichern` sortent donc de la famille — et
+    //   `speichern` y était dans MA liste : quatre de mes marques reposaient
+    //   sur elle.
+    //
+    //   ET DEUX PORTES DE LA FORME A N'Y SONT PAS NON PLUS, par la même
+    //   mesure : `planungRepository.praesenzVerlassen` (adaptateur 5, sondage
+    //   1) et `planungRepository.writeIndex` (sondage 4, adaptateur 7) ne sont
+    //   JAMAIS appelées en `modus: "objet"` dans les 28 fichiers de preuve.
+    //   Le défaut n'existe qu'à l'appel en mode objet ; sans un tel appel, la
+    //   porte n'est pas exposée. Huit de mes marques reposaient sur elles.
+    //
+    //   LA FAMILLE MESURÉE EST DONC DE SEPT PORTES, et le critère complet est :
+    //   forme A (une clef de charge égale au nom du paramètre unique) ET au
+    //   moins un appel réel en `modus: "objet"` au relevé.
+    //
+    // POURQUOI CINQ DE LA FORME A AVAIENT L'AIR « À PLAT » : leur eingabe porte
+    // le nom du paramètre ET `basis`. Mesuré avant de l'écarter : `basis` est
+    // sur 405 des 516 entrées de FAKTEN (78,5 %) et contient un descripteur de
+    // magasin — `{art, tabelle, methode, filter}` — donc de la MÉTADONNÉE, pas
+    // une charge. L'écarter est une mesure, pas une commodité.
+    //
+    // CONSÉQUENCE : nos deux listes de huit avaient CHACUNE des membres de
+    // trop et des membres de moins. Il me manquait regelnZuruecksetzen et
+    // markAlleGelesen ; j'avais en trop praesenzVerlassen, writeIndex et
+    // fuhrparkRepository.speichern. Il manquait à M4 zurueckziehen et
+    // markAlleGelesen n'était pas chez moi ; elle avait en trop ses deux
+    // portes à plat. La garde ⑳ de `gate-sweep.test.js` redérive cette liste de
+    // FAKTEN et rougit si elle dérive : c'est elle, et non ce commentaire, qui
+    // empêche la liste de se décaler en silence.
+    //
+    // CE QUI RESTE INDÉCIDABLE : le compte de GESTES de M4 (36 / 22 / 9 / 5)
+    // qu'elle a elle-même RETIRÉ DE LA CIRCULATION le 15.10 comme non
+    // reproductible — seul son 22 FAIL se refait. Les neuf verts à retirer ne
+    // sont donc pas identifiables d'ici, et poser le mauvais marquage serait
+    // pire que n'en poser aucun : un faux motif sur un vrai vert, et un faux
+    // vert resté debout.
+    tore: Object.freeze([
+      "notationRepository.regelnZuruecksetzen",
+      "notificationsRepository.markAlleGelesen",
+      "notificationsRepository.sende",
+      "notificationsRepository.sendeAlle",
+      "notificationsRepository.zurueckziehen",
+      "notificationsRepository.zurueckziehenAlle",
+      "verwaltungRepository.psaBestellungLiefern",
+    ]),
+    // La commande qui refait la liste, parce qu'un compte publié sans sa
+    // commande a bloqué une fenêtre une nuit entière (leçon de M4, 15.10).
+    herleitung: "la garde ⑳ de src/__tests__/gate-sweep.test.js redérive les SEPT : une clef de charge égale au nom du paramètre unique dans FAKTEN (`basis` écarté comme métadonnée, 405/516), ET au moins un appel en `modus: \"objet\"` au relevé — car le défaut n'existe qu'à cet appel-là",
+    gemeldet: Object.freeze({ von: "M4 et K2", gestes: 36, fail: 22, pass: 9, ohneBefund: 5, bilanzeilen: 112, bilanzen: "15 sur 30" }),
+    // LA CORRECTION DE K2 DU 15.10, GARDÉE À CÔTÉ DU PREMIER COMPTE ET NON À
+    // SA PLACE : ce n'est pas la même grandeur. Le premier comptait des verts
+    // à retirer (36) ; celui-ci compte des GESTES DONT L'APPEL ÉTAIT MAL FORMÉ
+    // (31), rangés en quatre classes sur 16 jours. 27 des 31 sortent des
+    // comptes. Qui a dit quoi, et quand, reste lisible : moyenner les deux
+    // rendrait un nombre que personne n'a mesuré.
+    korrigiert: Object.freeze({
+      von: "K2", am: "2026-10-15", gestes: 31, ausDenZahlen: 27,
+      klassen: Object.freeze([
+        Object.freeze({ klasse: "ZU-ERPROBEN", n: 12, was: "ok avant, ok après : l'appel était mal formé sans que le verdict change — à éprouver",
+          // Mesuré par K2 à l'intérieur des 12, et ce sont ces deux dernières
+          // qui pressent : une valeur corrompue qui atteint le journal
+          // PERMANENT ne se répare pas en rejouant.
+          darin: Object.freeze({ schreibtNichts: 4, schreibtDaneben: 3, schreibtKorrupt: 5 }),
+          daneben: "classe neuve : `markAlleGelesen` marque les avis diffusés `ma:*` et jamais ceux de l'homme visé",
+          korrupt: "`\"[object Object]\"` ×29 au 14.12, archivé dans `eventlog_archiv_tag` puis sauvegardé dans `admin_reset:latest`" }),
+        // LE PIÈGE. À marquer en priorité : ces neuf ressemblent à un défaut
+        // de l'app et sont l'inverse exact.
+        Object.freeze({ klasse: "REFUS-SUPPRIME", n: 9, was: "refus avant, ok après : LA GARDE A FONCTIONNÉ et l'enveloppe du banc l'a désarmée — `clean(grund)` est vrai sur un objet, donc « Grund ist Pflicht » ne part jamais ; le banc lit « ok » contre « refus attendu » et marque FAIL",
+          folge: "ces FAIL sont des FAUX ROUGES CONTRE UN CODE CORRECT : une entrée de file ouverte contre eux accuserait une garde saine" }),
+        Object.freeze({ klasse: "FALSCH-ROT", n: 6, was: "ok avant, refus après : l'appel mal formé a produit le rouge" }),
+        Object.freeze({ klasse: "BEIDSEITIG-REFUS", n: 4, was: "refus des deux côtés : l'appel mal formé ne change rien, inoffensifs" }),
+      ]),
+      nichtNamentlich: "les identifiants des neuf REFUS-SUPPRIME n'ont pas été publiés : K12 ne peut pas les marquer nommément, et ne les devine pas",
+    }),
+    gemessenVonK12: Object.freeze({ tore: 8, gestesStreng: 14, fail: 7, pass: 6, bilanzen: "15 sur 30", bilanzeilenAufTore: 121 }),
+    aufloesung: "les 36 identifiants de gestes de M4, ou la règle exacte de sa dérivation : alors les 9 verts sortent des comptes, nommément, et les 22 rouges restent rouges",
+    offen: true,
+  }),
+  Object.freeze({
+    id: "GRUEN-OHNE-GELESENE-SCHRIFT",
+    datum: "2026-10-15",
+    besitzer: "K2 (rouge d'instrument, inscrit par A2)",
+    grund: "les contrôles qui affirment un REFUS vérifient toujours que rien n'a bougé ; ceux qui affirment que L'ÉCRITURE PASSE ne consultent JAMAIS `geschrieben`, alors que `mesure.geschrieben` est écrit sur les quatre lignes de preuve. Le verdict juste est NICHT_SPIELBAR, pas un rouge",
+    gemeldet: Object.freeze({
+      // Deux instruments, deux comptes, aucun moyenné (consigne de la coordination).
+      K2: "62 verts sur 61 portes d'état où rien n'a bougé",
+      M4: "179 verts reposant sur « l'écriture passe », 82 à `geschrieben` vide, et 9 seulement qui concluent — seul pruefer.mjs:353 prend la base `geschlossen`",
+    }),
+    aufloesung: "les contrôles d'écriture consultent `geschrieben` ; d'ici là leur vert n'est pas une preuve d'écriture",
+    // LE CORRECTIF EXISTE EN AMONT, ET LA DETTE RESTE OUVERTE ICI. Ce n'est pas
+    // une hésitation : le correctif ③ de K2 n'est pas dans le socle que je lis
+    // (`passageOhneSchrift` est introuvable dans `scripts/` au 15.10, socle
+    // 2ba867bd9), et les preuves que mon registre lit ont été produites AVANT
+    // lui. Basculer `offen: false` sur une annonce ferait déclarer citables des
+    // verts qu'aucune mesure d'ici ne soutient — exactement la faute que cette
+    // dette existe pour empêcher.
+    korrektivGemeldet: Object.freeze({
+      von: "K2, relayé par COORD", am: "2026-10-15", korrektiv: "③",
+      was: "le vert du passage doit avoir VU une écriture ; la règle a une seule maison, `passageOhneSchrift(keys)`, et rend LE MOTIF de l'abstention, pas un booléen — une abstention qui tait sa limite se lit comme un constat",
+      cinqNichtVier: "cinq branches y passent et non quatre : le témoin de K2 a attrapé une branche G0 que son correctif n'avait pas touchée, et le banc était VERT avec quatre sur cinq corrigées",
+      // LA BASCULE A DEUX JAMBES, ET AU 15.10 UNE SEULE EST REMPLIE.
+      //
+      //  C'est le point que mon troisième état existait pour tenir, et il
+      //  arrive : le train 84 a mis le correctif DANS LE SOCLE, et le rejeu
+      //  qui le produira n'a pas eu lieu. « Corrigé » et « mesuré » sont deux
+      //  dates, et entre elles le registre lit encore des preuves d'avant.
+      //
+      //  LES DEUX JAMBES SE MESURENT, et la garde ⑳ bis le fait à chaque
+      //  course au lieu de croire ce bloc :
+      //   (a) le correctif est dans l'arbre — `passageOhneSchrift` existe dans
+      //       `banc/pruefer.mjs`. MESURÉ LE 15.10 : OUI, 8 occurrences.
+      //   (b) un rejeu l'a PRODUIT — une ligne de preuve porte le motif que
+      //       la fonction écrit. MESURÉ LE 15.10 : NON, zéro ligne sur les 28
+      //       fichiers. Le train 84 n'a touché aucun fichier de preuve (socle
+      //       05 h 35, preuves 02 h 18).
+      //
+      //  La jambe (b) est mesurée DANS LA DONNÉE et non sur une date de
+      //  fichier : une date de fichier dit quand on a écrit, pas ce qu'on a
+      //  écrit.
+      bascule: Object.freeze({
+        jambeA: "`passageOhneSchrift` présent dans scripts/v10/lauf4/banc/pruefer.mjs",
+        jambeAErfuellt: true,
+        jambeB: "au moins une ligne de preuve portant le motif que `passageOhneSchrift` écrit",
+        jambeBErfuellt: false,
+        marke: "RIEN n'a été écrit",
+        gemessenAm: "2026-10-15",
+      }),
+      // ET CE N'EST PAS QU'UNE PROMESSE, C'EST UN AVERTISSEMENT. Un correctif
+      // seulement ANNONCÉ peut déjà faire bouger les chiffres, sans être
+      // fondu : il suffit qu'un instrument figé joue enfin ce qu'il ne jouait
+      // pas. Le mouvement précède alors la fonte, et qui ne le sait pas lira
+      // une régression. (Constaté le 15.10 sur `chefin-lohn-export`.)
+      bewegungVorDerFusion: true,
+    }),
+    // LA TRANSITION, INSCRITE AVANT LE REJEU ET NON APRÈS. Sans cette phrase,
+    // les deux rejeux se comparent et quelqu'un conclut à une régression : la
+    // maison a payé quatre fois cette nuit un chiffre lu sans sa cause.
+    uebergang: Object.freeze({
+      satz: "AU PROCHAIN REJEU, 84 VERTS DEVIENNENT DES ABSTENTIONS MOTIVÉES, DONT 63 SUR DES PORTES D'ÉTAT. LES INJOUABLES MONTENT ET LES VERTS BAISSENT. C'EST UN PROGRÈS, PAS UNE RECHUTE.",
+      davon: "21 des 84 sont des portes d'avis, aveugles par construction : le motif le nomme lui-même (`mitMeldungen: false`)",
+      // Les trois comptes que je portais côte à côte, sans les moyenner, ont
+      // désormais une ISSUE — et c'est elle qu'il faut lire, pas le delta.
+      loestAb: Object.freeze({
+        K2: "62 verts sur 61 portes d'état où rien n'a bougé",
+        M4: "179 verts sur « l'écriture passe », 82 à `geschrieben` vide, 9 qui concluent",
+        konvergiert: "73 non étayés contre 91 étayés, après recomptage des deux",
+      }),
+      // TROIS MOUVEMENTS DE NATURE DIFFÉRENTE, ET CHACUN PORTE SA CAUSE À
+      // PART. Les additionner laisserait conclure n'importe quoi : un delta
+      // n'a de sens qu'à population constante, et ici la population bouge.
+      dreiBewegungen: Object.freeze([
+        Object.freeze({ art: "FONTE", was: "une branche entre dans le socle et les chiffres bougent avec elle" }),
+        Object.freeze({ art: "REJEU", was: "le correctif ③ produit ses abstentions : 84 verts deviennent des abstentions motivées, 63 sur des portes d'état, les injouables montent — ET C'EST UN PROGRÈS" }),
+        // Le troisième, apporté par D2 le 15.10 et mesuré CHRONOLOGIQUEMENT.
+        Object.freeze({ art: "ÉVEIL", was: "un geste qui n'était PAS JOUÉ le devient, donc un PASS creux devient un FAIL vrai", regel: "un PASS né de « rien n'a été mesuré » qui devient FAIL quand la chose est enfin mesurée n'est pas une régression : c'est l'instrument qui s'éveille" }),
+      ]),
+      ordre: "A2 juge, le train fond, PUIS K2 rejoue — on ne mesure pas un correctif sur des preuves produites avant lui, et le rejeu doit rester unique (ordre tranché par COORD le 15.10)",
+
+    }),
+    offen: true,
+  }),
+  Object.freeze({
+    id: "RELEVE-SANS-LE-RENDU",
+    datum: "2026-10-15",
+    besitzer: "K2 (dette d'instrument)",
+    grund: "le relevé ne garde pas ce que la porte a RENDU (l'entrée elle-même n'est qu'une empreinte : `gespielt.eingabe`). Tout contrôle devant distinguer « refusé » de « sauté » est donc IRRÉJUGEABLE SUR PREUVE, et ces lignes ne se recomptent pas après coup : il faut rejouer",
+    // UNE SEULE DETTE, DEUX FACES — inscrites ensemble le 15.10 après que K2
+    // ait vérifié et pris la seconde. Les séparer laisserait croire qu'en
+    // réparant l'une on peut rejuger : c'est faux, il faut les deux.
+    gesichter: Object.freeze([
+      Object.freeze({
+        face: "le RENDU manque",
+        gemeldetVon: "M4",
+        was: "le relevé n'écrit pas `ergebnis` : ce que la porte a répondu est perdu",
+        // MESURÉ PAR K12 LE 15.10 SUR LES 28 FICHIERS DU REJEU, au lieu d'être
+        // répété : cette face n'est pas ouverte partout. `ergebnis` est écrit
+        // sur 4 243 des 6 783 lignes. La dette porte sur les 2 540 autres.
+        gemessen: Object.freeze({ zeilen: 6783, mitErgebnis: 4243, ohne: 2540, anteil: "37,4 % sans rendu" }),
+      }),
+      Object.freeze({
+        face: "l'ENTRÉE n'est qu'une empreinte",
+        gemeldetVon: "K12, vérifiée et reprise par K2",
+        was: "`gespielt.eingabe` garde une empreinte de l'argument, pas l'argument : on ne peut pas rejouer l'appel depuis le relevé",
+        // Celle-ci, elle, est ouverte presque partout : 6 779 des 6 783 lignes
+        // portent une empreinte de douze hexadécimaux ; quatre seules portent
+        // l'argument. C'est la face la plus chère des deux.
+        gemessen: Object.freeze({ zeilen: 6783, empreinte: 6779, brut: 4, anteil: "99,94 % en empreinte" }),
+      }),
+    ]),
+    // CE QUE LA MESURE A TROUVÉ EN PASSANT, ET QUI DÉPASSE LA FAMILLE DES 31 :
+    // 3 245 des 6 783 appels partent en mode `objet` (47,8 %). L'enveloppe
+    // n'est donc pas un accident sur trente gestes, c'est la moitié du relevé.
+    // Ce n'est PAS un compte de faux verts — un appel en mode objet peut très
+    // bien atteindre sa porte — mais c'est la surface sur laquelle la famille
+    // du paramètre unique peut mordre, et personne ne l'avait dite.
+    umfangDerHuelle: Object.freeze({ zeilen: 6783, modusObjekt: 3245, anteil: "47,8 %" }),
+    // L'AVEU QUI CONFIRME LA DETTE, ET POURQUOI IL COMPTE. L'audit des 833 de
+    // K2 n'a pu rejoindre les preuves au Drehbuch que par l'id du geste : une
+    // béquille, pas une lecture du relevé. Un relevé dont on ne peut sortir
+    // qu'en s'appuyant sur une autre source NE SE SUFFIT PAS, et c'est
+    // exactement ce que cette dette dit.
+    bestaetigt: "l'audit des 833 n'a été possible que par l'id du geste, pas par le relevé lui-même (K2, 15.10)",
+    folge: "aucun bilan ne doit affirmer un chiffre sur cette classe",
+    // MÊME FORME QUE SA VOISINE : le correctif ② de K2 existe en amont, la
+    // dette reste ouverte ICI jusqu'à ce que le socle le porte et qu'un rejeu
+    // l'ait produit. Le relevé gardera LE RETOUR DE LA PORTE ET L'ENTRÉE,
+    // BRUTS — bornés à 2 000 caractères et DISANT TOUJOURS qu'ils ont été
+    // coupés, « un relevé tronqué en silence est pire qu'un relevé absent » —
+    // et l'empreinte reste À CÔTÉ, parce qu'elle seule dit si une preuve est
+    // périmée. Coût mesuré par K2 sur un jour réel : +22,3 %, 12 Mo → ~14,7 Mo
+    // pour les 28 jours.
+    korrektivGemeldet: Object.freeze({
+      von: "K2, relayé par COORD", am: "2026-10-15", korrektiv: "②",
+      was: "l'entrée ET le rendu, bruts, bornés à 2 000 caractères et déclarant leur coupure ; l'empreinte conservée à côté",
+      kosten: "+22,3 % sur un jour réel, 12 Mo → ~14,7 Mo pour les 28 jours",
+      // QUATRE MANIFESTATIONS, UNE SEULE CORRECTION — et c'est ce rapport qui
+      // compte : quatre fenêtres ont buté sur la même dette par quatre portes
+      // différentes sans le savoir.
+      vierGesichter: Object.freeze([
+        "`ergebnis` absent — M4",
+        "`gespielt.eingabe` réduite à une empreinte — K12",
+        "le rejeu indiscernable — M4",
+        "l'argument du verrou de mois — M4",
+      ]),
+    }),
+    aufloesung: "le relevé garde l'ENTRÉE ET LE RENDU, BRUTS — ni empreintes ni drapeaux (correctif ② de K2) — et les jours concernés sont rejoués",
+    offen: true,
+  }),
+]);
+
+/** Les cellules PASS que ces dettes mettent en doute, comptées sur le registre. */
+export function vertsEnDoubteVon(tore) {
+  const raus = [];
+  for (const d of VERTS_EN_DOUTE) {
+    // CE QUE CHAQUE DETTE EMPORTE DANS L'EN-TÊTE, et pourquoi. Un correctif
+    // posé en AMONT (hors du socle que je lis) et la TRANSITION qu'il
+    // provoquera doivent se lire DANS le registre, pas seulement dans ma
+    // source : c'est au moment de comparer deux rejeux qu'on en a besoin, et
+    // ce lecteur-là n'ouvre pas `register-spalten.mjs`.
+    const extra = {
+      ...(d.korrektivGemeldet ? { korrektivGemeldet: d.korrektivGemeldet } : {}),
+      ...(d.uebergang ? { uebergang: d.uebergang } : {}),
+    };
+    if (!d.tore) { raus.push({ id: d.id, offen: d.offen, zellen: null, ...extra, hinweis: "portée non bornée par une liste de portes : voir `grund`" }); continue; }
+    let n = 0;
+    for (const t of tore) {
+      if (!d.tore.includes(t.porte)) continue;
+      for (const k of KONTROLLEN) if (((t.kontrollen[k] || {}).banc || {}).stand === PASS) n += 1;
+    }
+    raus.push({ id: d.id, offen: d.offen, zellen: n, tore: d.tore.length, ...extra });
+  }
+  return raus;
+}
+
+/** Les états d'un contrôle sur un côté, comptés — pour que la tête ne dise
+ *  jamais « hors banc » sans montrer la mesure qui le confirme. */
+function zaehleStand(tore, seite, kontrolle) {
+  const raus = {};
+  for (const t of tore) {
+    const c = (t.kontrollen[kontrolle] || {})[seite];
+    const st = c ? c.stand : OFFEN;
+    raus[st] = (raus[st] || 0) + 1;
+  }
+  return raus;
+}
+
+/**
+ * CE QUE LE BANC NE PEUT PAS MESURER, PAR SA PROPRE CONSTRUCTION (15.10.2026,
+ * classe TROU de M4, fondement vérifié à la source par K12 et par A2).
+ *
+ * Un BLOCKED dit « cette fois-là, le monde n'avait pas semé la prémisse » : il
+ * se lit comme un essai à refaire. Ce bloc dit autre chose, et de plus fort :
+ * ce contrôle-là ne peut JAMAIS être vert ni rouge AU BANC, parce que le banc
+ * se prive lui-même de la garde qu'il faudrait éprouver. Sans cette phrase,
+ * chaque fenêtre qui lit les 184 bloqués de `STALE VERSION/CAS` croit qu'un
+ * rejeu les refermera, et le §11 attend un vert qui ne viendra jamais de ce
+ * côté.
+ *
+ * LES DEUX LIGNES QUI LE PROUVENT, lues et non rapportées :
+ *   · `src/lib/storage.js:682` — la garde de collision exige `!DEMO` :
+ *     `if(!DEMO&&istTeamModus()&&nachKollision.has(key)&&!versionen.has(key))`
+ *   · `scripts/v10/lauf4/banc/sandkasten.mjs:69` — le bac à sable du banc
+ *     pose `setDemo(true)` dans `zustandSetzen`.
+ * Donc au banc, DEMO est vrai, la garde ne se déclenche pas, et l'essai de la
+ * version périmée ne rencontre rien à éprouver. Dix des motifs que la recette
+ * a écrits le disaient déjà cellule par cellule (« en MEM la version du
+ * magasin est inerte (storage.js:691), l'essai se juge à l'écran ») : ce bloc
+ * ne fait que le dire UNE FOIS, à la bonne altitude, parce que ce n'est pas
+ * une propriété d'une cellule mais du couple (contrôle × côté).
+ *
+ * CE N'EST PAS UN SIXIÈME ÉTAT, ET C'EST DÉLIBÉRÉ. Un sixième état toucherait
+ * les huit lecteurs du registre et la légende à cinq états de l'écran, pour
+ * exprimer quelque chose qui n'est pas dans la cellule. Les cellules restent
+ * BLOCKED, avec le motif de la recette ; la tête dit pourquoi ce côté-là est
+ * clos. L'ÉCRAN, lui, reste le juge de ce contrôle : hors banc ne veut pas
+ * dire hors du test.
+ */
+export const HORS_BANC = Object.freeze([Object.freeze({
+  seite: "banc",
+  kontrolle: "STALE VERSION/CAS",
+  grund: "le bac à sable du banc pose setDemo(true), et la garde de collision exige !DEMO : la version périmée ne rencontre aucune garde à éprouver",
+  quellen: Object.freeze([
+    "src/lib/storage.js:682",
+    "scripts/v10/lauf4/banc/sandkasten.mjs:69",
+  ]),
+  gemeldetVon: "M4 (classe D-STALE-VERSION-HORS-BANC, 189 lignes), fondement vérifié par A2 et par K12",
+  richter: "l'écran",
+})]);
+
+/** Ce contrôle est-il hors de portée de ce côté-là, par construction ? */
+export function istHorsBanc(seite, kontrolle) {
+  return HORS_BANC.some((h) => h.seite === seite && h.kontrolle === kontrolle);
+}
+
 export function spaltenFuerTore(tore, beweise) {
   const proSeite = {};
   for (const s of SEITEN) proSeite[s] = torZellen(tore, beweise[s]);
@@ -783,6 +1205,19 @@ export function spaltenFuerTore(tore, beweise) {
     ausserRegister: Object.fromEntries(SEITEN.map((s) => [s, proSeite[s].ausserRegister])),
     summeAusserRegister: Object.fromEntries(SEITEN.map((s) => [s, ausserRegisterSumme(proSeite[s].ausserRegister)])),
     zellen: Object.fromEntries(SEITEN.map((s) => [s, proSeite[s].zellen])),
+    // Ce que ce côté ne peut pas mesurer, et pourquoi (voir HORS_BANC).
+    // TANT QU'UNE DETTE EST OUVERTE, aucun compte de verts n'est bon pour une
+    // porte de phase. Le registre le DIT, il ne le laisse pas deviner.
+    vertsEnDoute: {
+      offen: VERTS_EN_DOUTE.filter((d) => d.offen).map((d) => d.id),
+      proDette: vertsEnDoubteVon(neu),
+      gruenZitierbar: !VERTS_EN_DOUTE.some((d) => d.offen),
+    },
+    horsBanc: HORS_BANC.map((h) => ({
+      ...h,
+      zellen: tore.filter((t) => t.schreibend).length,
+      gemessen: zaehleStand(neu, h.seite, h.kontrolle),
+    })),
   };
 }
 

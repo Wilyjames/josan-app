@@ -844,6 +844,22 @@ export function geheInDerSeite(pfad) {
  * ouverte se RÉPOND par le pas `bestaetige`, elle ne se ferme pas. Rend
  * { geschlossen, grund }.
  */
+/**
+ * UNE BOÎTE DE QUESTION EST-ELLE OUVERTE PAR-DESSUS L'ÉCRAN ? La question se
+ * pose à part de `fensterSchliessen`, parce que la réponse ne mène PAS au même
+ * geste : une fenêtre se referme par son « × », une question se RÉPOND
+ * (`bestaetige`). Posée le 15.10.2026 pour l'essai interdit, qui jugeait
+ * l'écran sans jamais voir la boîte qu'il venait d'ouvrir.
+ */
+export async function frageOffen(page) {
+  try {
+    return await page.evaluate(() => {
+      const sichtbar = (e) => !!(e && (e.offsetParent || e.getClientRects().length));
+      return Array.from(document.querySelectorAll(".modal-bg")).filter(sichtbar).some((m) => !!m.querySelector(".frage-box"));
+    });
+  } catch { return false; }
+}
+
 export async function fensterSchliessen(page, { timeoutMs = 4000 } = {}) {
   const lage = await page.evaluate(() => {
     const sichtbar = (e) => !!(e && (e.offsetParent || e.getClientRects().length));

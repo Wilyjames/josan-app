@@ -247,7 +247,15 @@
    },
    "nach": [
     "2026-12-06|einsatzleiter|passage|dokumentationRepository.archivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-06|gf|veraltet|dokumentationRepository.archivieren#kontrolle",
@@ -583,7 +591,15 @@
    },
    "nach": [
     "2026-12-06|material|passage|dokumentationRepository.archivMitBelegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-06|material|ohne-s3|dokumentationRepository.archivMitBelegen#kontrolle",
@@ -855,7 +871,14 @@
    },
    "nach": [
     "2026-12-06|einsatzleiter|passage|dokumentationRepository.erstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "lohn"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-06|einsatzleiter|ohne-s3|dokumentationRepository.erstellen#kontrolle",
@@ -1131,7 +1154,15 @@
    },
    "nach": [
     "2026-12-06|master|passage|dokumentationRepository.monatArchivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-06|master|ohne-s3|dokumentationRepository.monatArchivieren#kontrolle",
@@ -1425,7 +1456,15 @@
    },
    "nach": [
     "2026-12-06|teamleiter|passage|dokumentationRepository.postfachArchiv#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-06|teamleiter|ohne-s3|dokumentationRepository.postfachArchiv#kontrolle",
@@ -1720,7 +1759,14 @@
    },
    "nach": [
     "2026-12-06|gf|passage|dokumentationRepository.regelnSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "teamleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-06|gf|veraltet|dokumentationRepository.regelnSpeichern#kontrolle",
@@ -2047,7 +2093,14 @@
    },
    "nach": [
     "2026-12-06|kraftstoff|passage|dokumentationRepository.senden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "unterkunft"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-06|kraftstoff|ohne-s3|dokumentationRepository.senden#kontrolle",
@@ -2178,24 +2231,6 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "nichtkonformitaet_geschlossen"
-    },
-    {
-     "profil": "gf",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "nichtkonformitaet"
-    },
-    {
-     "profil": "qm",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "nichtkonformitaet"
-    },
-    {
-     "profil": "einsatzleiter",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "nichtkonformitaet"
     }
    ],
    "kontrollen": [
@@ -2255,13 +2290,8 @@
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
      "zeile": "src/lib/audit/nichtkonformitaeten.js:848",
-     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
-     "ergebnis": "ok",
-     "an": [
-      "dispo:chefin",
-      "dispo:qm",
-      "dispo:einsatzleiter"
-     ]
+     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
+     "ergebnis": "ok"
     },
     {
      "porte": "nichtkonformitaetenRepository.schliessen",
@@ -2375,7 +2405,14 @@
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-06|gf|veraltet|nichtkonformitaetenRepository.schliessen#kontrolle",
@@ -2723,7 +2760,14 @@
    },
    "nach": [
     "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-06|gf|veraltet|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
@@ -3054,7 +3098,14 @@
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-06|gf|veraltet|qmFreigabeRepository.freigabeErteilen#kontrolle",
@@ -3283,7 +3334,12 @@
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|dokumentation|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dokumentation"
+    }
+   }
   },
   {
    "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.archivMitBelegen#kontrolle",
@@ -3363,7 +3419,12 @@
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|dokumentation|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dokumentation"
+    }
+   }
   },
   {
    "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.erstellen#kontrolle",
@@ -3432,7 +3493,12 @@
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|dokumentation|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dokumentation"
+    }
+   }
   },
   {
    "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.monatArchivieren#kontrolle",
@@ -3498,7 +3564,12 @@
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|dokumentation|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dokumentation"
+    }
+   }
   },
   {
    "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.postfachArchiv#kontrolle",
@@ -3575,7 +3646,12 @@
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|dokumentation|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dokumentation"
+    }
+   }
   },
   {
    "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.regelnSpeichern#kontrolle",
@@ -3651,7 +3727,12 @@
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|dokumentation|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dokumentation"
+    }
+   }
   },
   {
    "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.senden#kontrolle",
@@ -3731,7 +3812,12 @@
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|dokumentation|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dokumentation"
+    }
+   }
   },
   {
    "id": "2026-12-06|master|rechte-rueckgabe|dokumentation|einsatzleiter#kontrolle",
@@ -3922,7 +4008,12 @@
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet"
+    }
+   }
   },
   {
    "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle",
@@ -4004,7 +4095,12 @@
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet"
+    }
+   }
   },
   {
    "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
@@ -4085,7 +4181,12 @@
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet"
+    }
+   }
   },
   {
    "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
@@ -4166,7 +4267,12 @@
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet"
+    }
+   }
   },
   {
    "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
@@ -4250,7 +4356,12 @@
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet"
+    }
+   }
   },
   {
    "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
@@ -4331,7 +4442,12 @@
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet"
+    }
+   }
   },
   {
    "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
@@ -4411,7 +4527,12 @@
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet"
+    }
+   }
   },
   {
    "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle",
@@ -4498,7 +4619,12 @@
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet"
+    }
+   }
   },
   {
    "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
@@ -4580,7 +4706,12 @@
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet"
+    }
+   }
   },
   {
    "id": "2026-12-06|master|rechte-rueckgabe|nichtkonformitaet|qm#kontrolle",
@@ -4769,7 +4900,12 @@
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|qm_freigabe|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "qm_freigabe"
+    }
+   }
   },
   {
    "id": "2026-12-06|qm|recht-entzogen|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
@@ -4847,7 +4983,12 @@
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|qm_freigabe|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "qm_freigabe"
+    }
+   }
   },
   {
    "id": "2026-12-06|master|rechte-rueckgabe|qm_freigabe|qm#kontrolle",
@@ -5750,24 +5891,6 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "nichtkonformitaet_wiedereroeffnet"
-    },
-    {
-     "profil": "gf",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "nichtkonformitaet"
-    },
-    {
-     "profil": "qm",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "nichtkonformitaet"
-    },
-    {
-     "profil": "einsatzleiter",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "nichtkonformitaet"
     }
    ],
    "kontrollen": [
@@ -5827,13 +5950,8 @@
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
      "zeile": "src/lib/audit/nichtkonformitaeten.js:848",
-     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
-     "ergebnis": "ok",
-     "an": [
-      "dispo:chefin",
-      "dispo:qm",
-      "dispo:einsatzleiter"
-     ]
+     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
+     "ergebnis": "ok"
     },
     {
      "porte": "nichtkonformitaetenRepository.wiedereroeffnen",
@@ -5870,7 +5988,12 @@
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "nichtkonformitaetenRepository.schliessen"
+    }
+   }
   },
   {
    "id": "2026-12-06|qm|ohne-grund|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
@@ -6115,7 +6238,12 @@
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle",
     "2026-12-06|qm|ohne-grund|qmFreigabeRepository.freigabeZurueckziehen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "qmFreigabeRepository.freigabeErteilen"
+    }
+   }
   },
   {
    "id": "2026-12-06|statistiker|falscher-akteur|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
@@ -6193,7 +6321,14 @@
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeZurueckziehen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-06|gf|veraltet|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
@@ -6367,7 +6502,12 @@
    },
    "nach": [
     "2026-12-06|einsatzleiter|passage|dokumentationRepository.archivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dokumentationRepository.archivieren"
+    }
+   }
   },
   {
    "id": "2026-12-06|einsatzleiter|ohne-r2|dokumentationRepository.erstellen#kontrolle",
@@ -6431,7 +6571,12 @@
    },
    "nach": [
     "2026-12-06|einsatzleiter|passage|dokumentationRepository.erstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dokumentationRepository.erstellen"
+    }
+   }
   },
   {
    "id": "2026-12-06|gf|ohne-r2|dokumentationRepository.regelnSpeichern#kontrolle",
@@ -6502,7 +6647,12 @@
    },
    "nach": [
     "2026-12-06|gf|passage|dokumentationRepository.regelnSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dokumentationRepository.regelnSpeichern"
+    }
+   }
   },
   {
    "id": "2026-12-06|kraftstoff|ohne-r2|dokumentationRepository.senden#kontrolle",
@@ -6577,7 +6727,12 @@
    },
    "nach": [
     "2026-12-06|kraftstoff|passage|dokumentationRepository.senden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "dokumentationRepository.senden"
+    }
+   }
   },
   {
    "id": "2026-12-06|teamleiter|ohne-r2|nichtkonformitaetenRepository.schliessen#kontrolle",
@@ -6656,7 +6811,12 @@
    },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "nichtkonformitaetenRepository.schliessen"
+    }
+   }
   },
   {
    "id": "2026-12-06|qm|ohne-r2|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
@@ -6733,7 +6893,12 @@
    },
    "nach": [
     "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen"
+    }
+   }
   }
  ]
 }

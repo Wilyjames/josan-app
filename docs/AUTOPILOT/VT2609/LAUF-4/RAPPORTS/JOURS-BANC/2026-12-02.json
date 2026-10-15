@@ -20,20 +20,20 @@
   },
   "gespielt": 194,
   "summe": {
-    "FAIL": 78,
-    "PASS": 70,
-    "NICHT_SPIELBAR": 24,
-    "MONDE": 22
+    "FAIL": 79,
+    "PASS": 71,
+    "NICHT_SPIELBAR": 28,
+    "MONDE": 16
   },
   "dauer": {
-    "aufbau_ms": 75,
-    "gesten_ms": 39429,
-    "gesamt_ms": 39504
+    "aufbau_ms": 58,
+    "gesten_ms": 37328,
+    "gesamt_ms": 37386
   },
   "klassen": {
-    "FAIL": 78,
-    "NICHT_SPIELBAR": 24,
-    "MONDE": 22
+    "FAIL": 79,
+    "NICHT_SPIELBAR": 28,
+    "MONDE": 16
   },
   "ecarts": [
     {
@@ -76,35 +76,35 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 677 → 678 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 677 → 678 avis)"
+      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; unbest (statut lu « offen », attendu « bestätigt »)"
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M04-B07-0600#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 678 → 679 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 678 → 679 avis)"
+      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; unbest (statut lu « offen », attendu « bestätigt »)"
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M05-B01-0600#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 679 → 680 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 679 → 680 avis)"
+      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; unbest (statut lu « offen », attendu « bestätigt »)"
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M07-B07-0600#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 680 → 681 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 680 → 681 avis)"
+      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; unbest (statut lu « offen », attendu « bestätigt »)"
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M10-B03-0600#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 681 → 682 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 681 → 682 avis)"
+      "zitat": "relecture en échec : ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; ma-tab:plan (statut lu « offen », attendu « bestätigt ») ; unbest (statut lu « offen », attendu « bestätigt »)"
     },
     {
       "id": "2026-12-02|mitarbeiter|abwesenheit-krank|M02#v3",
@@ -209,7 +209,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "162 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : ungelesen, gelesen) ; 17 ligne(s) au cloche, aucune ne porte « Befund » (états vus : ungelesen, gelesen)"
+      "zitat": "182 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : ungelesen, gelesen) ; 17 ligne(s) au cloche, aucune ne porte « Befund » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M09-B02-2200#v3",
@@ -258,7 +258,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "162 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : ungelesen, gelesen)"
+      "zitat": "182 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-02|material|materiallage-lesen|signalmittel#stoerung",
@@ -410,9 +410,9 @@
     {
       "id": "2026-12-02|einsatzleiter|zeile-loeschen|B05-M02#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
+      "zitat": "Schicht setzen : le geste ne désigne aucun Mitarbeiter, et la session n'en porte pas"
     },
     {
       "id": "2026-12-02|kraftstoff|beleg-pruefen|nr18#v3",
@@ -431,16 +431,16 @@
     {
       "id": "2026-12-02|einsatzleiter|zeile-wiederherstellen|B05-M02#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
+      "zitat": "Schicht setzen : le geste ne désigne aucun Mitarbeiter, et la session n'en porte pas"
     },
     {
       "id": "2026-12-02|k10-mitarbeiter-refus-chat-chatrepository-alsgelesen#deckung",
       "tor": "chatRepository.alsGelesen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "Chat : le geste ne nomme aucun fil (ni konvId ni description)"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-12-02|einsatzleiter|zelle-dokument-refus|M06#v3",
@@ -452,9 +452,9 @@
     {
       "id": "2026-12-02|einsatzleiter|bett-konflikt|U03#v3",
       "tor": "unterkunftRepository.belegen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « conflit de Belegung : l'app avertit et n'écrit rien », obtenu « Cannot destructure property 'maId' of 'undefined' as it is undefined. »"
+      "zitat": "Unterkunft : le geste ne nomme pas « von », que la porte exige"
     },
     {
       "id": "2026-12-02|unterkunft|auszug|U03#v3",
@@ -473,16 +473,16 @@
     {
       "id": "2026-12-02|master|cas-sitzung-a|plan#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
+      "zitat": "Schicht setzen : le geste ne désigne aucun Mitarbeiter, et la session n'en porte pas"
     },
     {
       "id": "2026-12-02|master|cas-sitzung-b|plan#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "MONDE",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
+      "zitat": "Schicht setzen : le geste ne désigne aucun Mitarbeiter, et la session n'en porte pas"
     },
     {
       "id": "2026-12-02|master|cas-sitzung-a|material#v3",
@@ -557,9 +557,9 @@
     {
       "id": "2026-12-02|k10-material-refus-assistent-planungrepository-writeweekzusammengefue#deckung",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
+      "zitat": "refus attendu pour « Ordre « Plane … » : la porte planSchreiben (src/legacy/App.jsx:5915-5921) n'a aucune garde de droit avant updateWeek (src/lib/assistent/planTuer.js, aucun darfSchreiben), le refus tombe à la porte : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). Lu, non exécuté. », obtenu « Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung »"
     },
     {
       "id": "2026-12-02|mitarbeiter|unterweisung-lesen|M06#v3",
@@ -595,13 +595,6 @@
       "verdict": "MONDE",
       "klasse": null,
       "zitat": "aucune Schicht de Burak Şahin le 2026-12-02 au plan"
-    },
-    {
-      "id": "2026-12-02|k10-statistiker-refus-lohn#deckung",
-      "tor": "lohnKlaerungRepository.anlegen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucun Mitarbeiter « undefined » dans le monde"
     },
     {
       "id": "2026-12-02|lohn|buero-monat-pruefen|november#v3",
@@ -713,7 +706,7 @@
       "tor": "kettenRepository.vorbereiten",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (164 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : glocke (184 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M03-B01-0600#v3",
@@ -937,11 +930,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 78,
+    "A": 72,
     "B": 0,
     "C": 0,
+    "K": 7,
     "I": 0,
-    "M": 22,
-    "OFFEN": 106
+    "M": 16,
+    "OFFEN": 111
   }
 }
