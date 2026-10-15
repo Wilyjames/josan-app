@@ -1145,3 +1145,28 @@ la sortie de la porte B sur l'arbre exact que le train poserait.
 *(Ce que je n'ai pas : j'ai voulu montrer par une sonde ce que les trois lignes donneraient une
 fois posées ; **ma sonde n'a pas compilé**, et je ne rends donc aucun chiffre pour l'état « avec
 R30 ». Pas de mesure, pas de résultat.)*
+
+---
+
+## R31 — `design.kontrast-kopfzeile.test.js` ROUGIT SUR LE SOCLE NU, ET PERSONNE NE L'A NOMMÉ
+
+**Mesuré le 15.10 sur le socle `46ff9699e`**, banc complet, arbre détaché, tête assertée :
+
+```
+❯ src/__tests__/design.kontrast-kopfzeile.test.js (3 tests | 1 failed) 25975ms
+    × aucune classe posée dans un .sec-h ne s'écrit en blanc sans fond à elle 23025ms
+```
+
+Il rougit aussi dans l'arbre du couple K1+phases-bcde, à l'identique : **c'est un rouge du socle,
+pas un rouge de lot.** Le témoin existe depuis le 07.08 (`c32f6ccf9`, « Blanc sur blanc : le texte
+est là, il ne se voit plus »).
+
+**Ce que je ne sais pas encore** : depuis QUAND il rougit, et s'il accuse l'app ou s'il s'est périmé
+comme les cinq instruments à fenêtre fixe de la journée. Les 23 secondes qu'il met à échouer disent
+qu'il balaie beaucoup.
+
+**Propriétaire : moi.** C'est moi qui l'ai trouvé, la règle de Wilfrid est que chaque rouge a un
+propriétaire, et le datage par bissection est exactement mon métier. Je le date avant de l'attribuer
+à qui que ce soit — **R25 a montré ce que coûte d'accuser un lot d'un rouge d'instrument.**
+
+Jusqu'à ce qu'il soit daté, mes verdicts diront : **« banc à N rouges, DONT R31, du socle. »**
