@@ -48,6 +48,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { causesDe, defautDe } from "../../../docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/file-des-defauts.mjs";
 
 const RACINE = path.resolve(import.meta.dirname, "../../..");
@@ -55,6 +56,15 @@ const LAUF4 = "docs/AUTOPILOT/VT2609/LAUF-4";
 const PART_D = `${LAUF4}/BEFUNDE-M4-PART-D-APP.jsonl`;
 const MOI = "D1";
 const TOUTES = process.argv.includes("--toutes") || process.env.D1_TOUTES === "1";
+/** LE DÉCLENCHEUR, demandé par COORD le 15.10 : « fais-le tourner après chaque
+ *  rejeu du banc, sans me demander — si `BEWEIS-BANC-*.jsonl` a bougé depuis ta
+ *  dernière course, relance `--toutes` ». Une règle ne se périme pas, mais MA
+ *  MÉMOIRE SI : je me souviens de ce que j'ai voulu faire, pas de ce que j'ai
+ *  fait. Le déclencheur est donc MESURÉ et rangé sur disque — l'empreinte des
+ *  28 jours à la dernière course — et jamais « il me semble que ça n'a pas
+ *  bougé ». `--declencheur` ne mesure QUE ça : 0 = rien à refaire, 1 = la
+ *  preuve a bougé, une course est due. */
+const DECLENCHEUR = process.argv.includes("--declencheur");
 const dur = [];
 const mort = (m) => { console.log("ARRÊT : " + m); process.exit(1); };
 
@@ -85,6 +95,41 @@ if (!ACCUSATIONS.length) mort(TOUTES ? "aucune accusation ouverte dans sa part d
 const JOURS = fs.readdirSync(path.join(RACINE, LAUF4))
   .filter((f) => /^BEWEIS-BANC-.*\.jsonl$/.test(f)).sort();
 if (!JOURS.length) mort("aucun BEWEIS-BANC-*.jsonl sur ma tête : rien à mesurer");
+
+// ---- 1bis. LE DÉCLENCHEUR : L'EMPREINTE DES 28 JOURS, RANGÉE SUR DISQUE ----
+const MEMOIRE = path.join(RACINE, "scripts/v10/lauf4/d1-dernier-recompte.json");
+/** L'empreinte de la preuve d'aujourd'hui : un sha256 par jour, puis un
+ *  sha256 de la liste. Les NOMS y sont, pas seulement les hachages : un jour
+ *  qui disparaît doit changer l'empreinte autant qu'un jour qui change. */
+function empreinte() {
+  const h = createHash("sha256");
+  for (const f of JOURS) {
+    const un = createHash("sha256");
+    try { un.update(fs.readFileSync(path.join(RACINE, LAUF4, f))); } catch { un.update("ABSENT"); }
+    h.update(`${f}:${un.digest("hex")}\n`);
+  }
+  return h.digest("hex");
+}
+const EMPREINTE = empreinte();
+function derniere() {
+  try { return JSON.parse(fs.readFileSync(MEMOIRE, "utf8")); } catch { return null; }
+}
+if (DECLENCHEUR) {
+  const d = derniere();
+  console.log(`LES ${JOURS.length} JOURS DE PREUVE, EMPREINTE : ${EMPREINTE.slice(0, 16)}`);
+  if (!d) { console.log("AUCUNE COURSE RANGÉE : une course est due."); process.exit(1); }
+  console.log(`DERNIÈRE COURSE : ${d.quand} · part d'app ${String(d.commit).slice(0, 9)} · empreinte ${String(d.empreinte).slice(0, 16)}`);
+  if (d.empreinte !== EMPREINTE) {
+    console.log("LA PREUVE A BOUGÉ DEPUIS MA DERNIÈRE COURSE : relancer `--toutes`.");
+    process.exit(1);
+  }
+  if (d.commit !== commit) {
+    console.log(`LA PART D'APP A ÉTÉ REPUBLIÉE (${String(d.commit).slice(0, 9)} -> ${commit.slice(0, 9)}) : relancer \`--toutes\`.`);
+    process.exit(1);
+  }
+  console.log("NI LA PREUVE NI LA PART D'APP N'ONT BOUGÉ : rien à refaire.");
+  process.exit(0);
+}
 
 /** Compte, pour chaque (tor | défaut), les GESTES FAIL qui le portent — un
  *  geste compté UNE fois, comme son en-tête l'exige. `textes` garde le motif
@@ -214,6 +259,20 @@ if (TOUTES) {
   const bouges2 = JOURS.filter((f) => lignesDuCommit(`${LAUF4}/${f}`, commit)
     !== (() => { try { return fs.readFileSync(path.join(RACINE, LAUF4, f), "utf8"); } catch { return null; } })());
   console.log(`\nLES JOURS DE PREUVE QUI ONT CHANGÉ depuis sa publication : ${bouges2.length}/${JOURS.length}`);
+  // La course rangée : c'est elle qui rend `--declencheur` possible. Écrite
+  // APRÈS la course, jamais avant — une empreinte rangée d'avance dirait
+  // « déjà fait » d'une course qui n'a pas eu lieu.
+  fs.writeFileSync(MEMOIRE, JSON.stringify({
+    quand: new Date().toISOString().slice(0, 10), commit, empreinte: EMPREINTE,
+    jours: JOURS.length, entrees: ACCUSATIONS.length,
+    immobiles: lignes.filter((x) => x.ecart === 0).length,
+    bougees: lignes.filter((x) => x.ecart !== 0).length,
+    tombees: tombees.length, sansRecompte: refusees.length, sortDesGestesTombes: sortTotal,
+    _quoi: "LA DERNIÈRE COURSE `--toutes` DE d1-accusation-deux-preuves.mjs. "
+      + "`empreinte` = sha256 des 28 BEWEIS-BANC-*.jsonl (nom + contenu). "
+      + "`--declencheur` la compare à celle d'aujourd'hui et sort 1 si une course est due. "
+      + "Ce fichier est une MÉMOIRE, pas une source : aucun chiffre ne s'en lit, ils se remesurent.",
+  }, null, 1) + "\n");
   const immobiles = lignes.filter((x) => x.ecart === 0).length;
   console.log(`\n${immobiles} entrée(s) à l'identique · ${lignes.length - immobiles} ont bougé · ${tombees.length} tombée(s) à zéro · ${refusees.length} sans recompte`);
   process.exit(lignes.length - immobiles || refusees.length ? 1 : 0);
