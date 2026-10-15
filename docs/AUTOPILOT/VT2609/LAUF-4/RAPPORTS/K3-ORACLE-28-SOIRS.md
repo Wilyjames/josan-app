@@ -1214,3 +1214,78 @@ du banc eux-mêmes (ils appartiennent au joueur de K2), et je n'ai pas touché �
 l'argent. Si leur garde est armée par l'`id` et inerte à la création, comme la
 file le dit, alors leur remède n'est PAS la clef de l'émetteur et mon résultat
 ne s'y transporte pas. **Une mesure, une porte.**
+
+## 19. La famille entière : 63 rouges tenus par une garde POSÉE que personne n'arme
+
+Le §18 a réglé une porte. En la réglant, j'ai vu que sa cause n'était pas la
+sienne — alors j'ai mesuré **toute la famille**, et l'objet est dans l'outil,
+pas dans ce rapport : `scripts/v10/lauf4/k3-clef-emetteur.mjs`, qui **sort 1**
+tant qu'une garde reste inerte.
+
+**CE QU'IL MESURE, porte par porte** : pour chaque entrée encore ouverte des
+familles `D-IDEM-PATRON`, `D-IDEM-SANS-GARDE` et `D-IDEM-CREATION`, il lit le
+**corps** de la porte à son propre `ort` et cherche `clientRequestId` ; puis il
+lit **qui frappe la clef** — les gestes du Drehbuch et l'adaptateur de
+l'appelant. Le trou qu'il nomme est précis : **une porte qui PORTE la garde et
+ne reçoit JAMAIS de clef est une garde inerte**, donc un doublon payé en
+silence.
+
+| | portes | gestes rouges |
+|---|---|---|
+| famille `D-IDEM` encore ouverte dans la file de M4 | **36** | **87** |
+| garde **déjà posée** dans l'app | **21** | **69** |
+| encore **sans** garde | 15 | 18 |
+| **GARDE INERTE** — posée, jamais armée par une clef | **19** | **63** |
+
+**CE QUE CELA DIT DE LA FILE** : « BLOQUÉ sur la forme du correctif » est
+périmé pour **21 portes sur 36, qui portent 69 des 87 gestes rouges**. La
+forme a été tranchée par Wilfrid le 14.10 et livrée. **Ce qui reste n'est pas
+une décision, c'est une clef**, et elle est chez l'appelant du banc.
+
+**LA RÈGLE QUI LES COUVRE TOUTES, EN UNE LIGNE** — et c'est le point : le champ
+porte **le même nom dans les 21 portes**, parce que `clientRequestId` est
+l'idiome de la maison (`todoSpeichern`, `berichtSpeichern`, et les commentaires
+du 14.10 le disent eux-mêmes). Il ne faut donc **pas** 21 adaptateurs :
+
+```js
+// pour toute porte dont le corps nomme `clientRequestId` :
+clientRequestId: eingabe.clientRequestId || `banc:${ctx.geste.id}`
+```
+
+Et `banc:<id du geste>` est **la bonne clef pour les deux contrôles qui portent
+ce rouge** : DOUBLE CLICK et IDEMPOTENCE rejouent **le même** geste, donc la
+même clef, donc la garde mord ; deux gestes **différents** qui écrivent la même
+chose gardent des clefs différentes, et c'est juste. **`aufrufer.mjs` est le
+lot K2 : je ne l'écris pas.**
+
+### 19.1 Ce que cet outil ne dit pas, et ma propre erreur dedans
+
+**IL LIT DU TEXTE, PAS UN COMPORTEMENT.** « Garde posée » veut dire que le
+corps de la porte **nomme** `clientRequestId` — pas que la garde **mord**. Pour
+`bueroRepository.eintragen` le mordant est **prouvé** (§18, 4 tests EXIT=0) ;
+pour les vingt autres **il reste à prouver une par une**, et je ne le
+revendique pas.
+
+**ET L'ERREUR QUE J'AI FAITE EN L'ÉCRIVANT, parce qu'elle est instructive** :
+ma première version coupait le fichier sur `\n  async <nom>` en gardant le
+morceau 0. Or la déclaration de la porte **est** un `async <nom>(` : le morceau
+0 était donc ce qui **précède** la porte, vide ou presque. Le balayage a rendu
+« sans garde » pour **deux portes dont j'avais lu la garde de mes yeux dix
+minutes plus tôt** — et c'est cette contradiction, pas une relecture, qui m'a
+fait trouver le défaut. **Un outil qui contredit une lecture directe est
+l'outil qui a tort.** Corrigé : on cherche la déclaration **par son nom** autour
+de la ligne annoncée, dans une fenêtre de ±150 lignes — large parce que les
+`ort` de la file sont parfois une façade (`fahrzeugDokumentAnlegen` est annoncé
+à `:984` et déclaré à `:1038`) — et on s'arrête à la déclaration suivante. Le
+prix de la fenêtre large est qu'un homonyme pourrait être attrapé : **l'outil
+rend donc la ligne qu'il a retenue**, et j'ai vérifié à l'œil les cinq portes
+que la fenêtre étroite ne lisait pas (`fahrzeugAnfrageStellen:1104`,
+`panneMelden:1345`, `fahrzeugDokumentAnlegen:1038`,
+`dokumentSpeichern:3236`, `kostenSpeichern:3296` — les cinq sont les bonnes
+fonctions, et les deux dernières sont bien **sans** garde).
+
+**POURQUOI UN OUTIL ET PAS UN BANC** : le nombre de portes gardées va changer à
+chaque correctif, dans les deux sens. Un banc qui l'épinglerait rougirait au
+premier **progrès**, sans qu'aucun défaut existe — exactement le faux témoin
+que la coordination m'a appris à ne plus écrire. L'outil sort 1 tant qu'une
+garde reste inerte, et 0 le jour où plus aucune ne l'est.
