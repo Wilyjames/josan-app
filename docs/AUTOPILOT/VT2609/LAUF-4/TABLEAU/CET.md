@@ -985,3 +985,47 @@ tranchée.** Si un jour un `hoch474-*` ou un nom de vue passe ce test, ce sera u
 | quand | état | quoi |
 |---|---|---|
 | 15.10.2026 04:25 | **RENDU `l4c-cet`** | **Deuxième correction sur le même chiffre, et la faute de méthode est pire que la faute** : sur mes trois comptes « reproduits à l'identique », **un seul l'est** (`FuhrparkBereich` 11). `StatistikBereich` est **4** et non 5 ; les deux 7 de `VerwaltungBereich` sont **égaux par coïncidence** (1 nom nu + 6 chez moi, 7 recettes chez ANC2). **J'avais mesuré 4 et 6 moi-même et je les ai jetés parce que la colonne 2 tombait d'accord avec les lots** — j'ai préféré un accord à ma propre mesure. Règle inscrite, d'ANC2 : **un accord de chiffres n'est pas une vérification**, seule tranche la mesure qui nomme ses éléments un par un. ANC3 avait cassé `kfzKostenLoeschen` et l'a réparé seul : vérifié chez lui à `ac3c65153`, l'ancre est revenue en `data-anker` et son nom en `data-testid`, **mon gabarit passe inchangé**. Et `_outils/ancres-du-catalogue.mjs` (NEUF) tranche sa question en grand : **144 gabarits, 92 noms visés, ZÉRO sélecteur mort** — les 5 flagués sont 3 interpolés par le DSL et 2 composés à l'exécution (`NkRegister.jsx:205`, `UnterkunftParameterEditor.jsx:70`), ni l'un ni l'autre visibles d'un compteur d'attributs ou d'une recherche de littéral. |
+
+### TROISIÈME TOUR SUR LE MÊME CHIFFRE — ET CETTE FOIS C'EST LA MESURE NOMMÉE QUI L'ARRÊTE
+
+ANC3 conteste ma correction : « les deux 7 désignent le MÊME ensemble, votre reproduction était juste ».
+J'ai mesuré au lieu de choisir un camp, et **personne n'a entièrement raison, moi compris.** Les éléments
+nommés un par un, depuis la colonne « composant / endroit » :
+
+| endroit | recettes `hoch474-*` qui y sont filées, nommément | compte |
+|---|---|---|
+| `VerwaltungBereich (99+)` | `dokumente`, `medizinisch`, `urlaubverw`, `bestaetigungen`, `kosten`, `psakleidung` | **6** |
+| `StatistikBereich (205+)` | `rentab`, `defizit`, `statkosten`, `statzuord` | **4** |
+| `onglet Schulungen` | `hoch474-schulungen` | **1, ni dans l'un ni dans l'autre** |
+
+**ANC3 A RAISON SUR `schulungen`, ET PLUS FORT QU'IL NE LE DIT.** Il l'annonce comme « l'autre endroit du
+même fichier ». Mesuré : l'état vide « keine Unterweisung » vit dans **`src/legacy/App.jsx:21665`**
+(`data-uw-stand="keine"`), et `VerwaltungBereich.jsx` n'en porte **pas une occurrence** —
+`grep -c "keine Unterweisung"` → **0**. Ce n'est pas un autre endroit du même fichier, **c'est un autre
+fichier.** Donc le 7 d'ANC2 (« 7 recettes dont `hoch474-schulungen` ») n'est pas un autre ensemble de
+même taille : **c'est un 6 plus une recette qui n'appartient pas à ce fichier.**
+
+**ET JE RETIRE CE QUE J'AI FAIT PORTER À ANC3.** Le « 7 chez ANC3 » ne vient pas d'ANC3 : il m'a été
+**relayé par la coordination**, et ANC3 dit n'avoir jamais publié de 7 — ses pages n'en portent aucun.
+Je l'ai cru sans le lui demander, puis j'ai écrit qu'il « désignait un autre ensemble ». **J'ai discuté un
+chiffre que son prétendu auteur n'avait jamais écrit, et je l'ai mis à son débit en public.** La règle que
+j'ajoute à celle d'ANC2, et elle est à mes frais : **un chiffre relayé n'est pas un chiffre publié ; on
+demande à l'auteur avant de le lui opposer.**
+
+**CE QUI RESTE VRAI APRÈS TROIS TOURS, ET QUI NE DÉPEND PLUS D'AUCUN ACCORD** : `FuhrparkBereich` **11**
+(11 recettes, aucun nom nu — le seul juste des deux côtés) · `StatistikBereich` **4** ·
+`VerwaltungBereich` **6** · `hoch474-schulungen` appartient à **`App.jsx`**. La colonne 2 vaut 11, 5 et 7
+parce qu'elle compte aussi les noms de vue nus (`rentab`, `urlaubverw`) : **elle ne doit plus servir à
+contresigner un compte de recettes.** Le total de **69** ne bouge pas.
+
+**ET LA GARDE A SERVI DEUX FOIS EN UNE HEURE.** ANC3 a lancé `_outils/ancres-du-catalogue.mjs` sur mon
+catalogue contre ses sources (montage en lecture seule, il n'a rien écrit chez moi) et rend **mes 5 à
+l'identique**, aucun dans ses 19 fichiers. Il a inscrit la règle dans son rapport pour la suite de son
+lot : *un nom que rien ne consomme dans `drehbuch/` peut être visé par un gabarit ; on vérifie avant de
+le toucher, pas après.* Il a aussi appliqué le critère à sa question ⑤ au lieu de s'en tenir à son accord
+avec ANC1 — **48 sondes nommées, deux par recette, 24 ancres de racine au relevé, 24 noms de lecteur
+absents, aucune surprise.** C'est la méthode qui se propage, pas le chiffre.
+
+| quand | état | quoi |
+|---|---|---|
+| 15.10.2026 04:45 | **RENDU `l4c-cet`** | **Troisième tour, et la mesure nommée l'arrête** : `VerwaltungBereich` est à **6**, pas 7 des deux côtés. ANC3 a raison sur `hoch474-schulungen` et plus fort qu'il ne le dit — son état vide vit dans **`App.jsx:21665`**, `VerwaltungBereich.jsx` n'en porte 0 occurrence : **autre fichier**, pas autre endroit. Donc le 7 d'ANC2 est « 6 + une recette qui n'y est pas ». **Et je retire ce que j'ai fait porter à ANC3** : son « 7 » m'avait été relayé par la coordination, il n'en a jamais publié. Règle ajoutée, à mes frais : **un chiffre relayé n'est pas un chiffre publié.** Acquis fermes : Fuhrpark **11**, Statistik **4**, Verwaltung **6**, total **69**, et la colonne 2 ne contresigne plus un compte de recettes. ANC3 a lancé ma garde sur ses sources → **mes 5 à l'identique**, et l'a inscrite dans son rapport avant tout renommage. |

@@ -52,7 +52,7 @@ qui commence à `ANKER-APP-A-POSER.md:232` :
 | ce que le lot annonce | où je le relis | ce que la colonne 2 contient VRAIMENT | verdict |
 |---|---|---|---|
 | ANC3 — `FuhrparkBereich` **11** | `:242` | **11 recettes `hoch474-*`, aucun nom nu** | **reproduit à l'identique — le seul des trois qui le soit** |
-| ANC3 — `VerwaltungBereich` **7** | `:240` | `urlaubverw` (nom NU) **+ 6** recettes | **ÉGAL PAR COÏNCIDENCE** : son 7 est « 7 recettes », le mien « 1 nom nu + 6 ». Deux chiffres égaux, deux ensembles différents |
+| le « **7** » de `VerwaltungBereich`, que la coordination m'avait relayé comme venant d'ANC3 | `:240` | `urlaubverw` (nom NU) **+ 6** recettes | **PERSONNE NE L'A PUBLIÉ, ET LE VRAI CHIFFRE EST 6.** ANC3 dit, et c'est vérifié, que ses pages ne portent aucun 7 ; le 7 de la colonne 2 ne vaut que comme « 7 noms, dont un nom de vue nu » |
 | ANC1 — `StatistikBereich` **5** | `:237` | `rentab` (nom NU, cité 14 fois) **+ 4** recettes | **FAUX, c'est 4** — et ANC2 a corrigé son propre 5 en 4 à son push 6 |
 | ANC2 — **28** des 93 pour `App.jsx` | — | — | **pas reproductible à l'identique**, et pourtant proche |
 
@@ -176,3 +176,36 @@ un brief daté — le mien compris.
 `sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen` (7 fautes, (iv) seul obstacle) porte
 **déjà** son ancre ET sa clef — `antrag.kollege-antwort-zuruecknehmen` avec `data-id={a.id}`, et le
 textarea du motif juste au-dessus. Rien à poser : elle est à écrire, et c'est pour le catalogue.
+
+### TROISIÈME TOUR SUR LE MÊME CHIFFRE, ET C'EST LA MESURE NOMMÉE QUI L'ARRÊTE — 15.10.2026
+
+ANC3 me conteste ma correction : « les deux 7 désignent le MÊME ensemble, votre reproduction était
+juste ». J'ai mesuré au lieu de choisir un camp, et **le résultat ne donne raison à personne
+entièrement, moi compris**. Les éléments, nommés un par un, depuis la colonne « composant / endroit »
+de la table des noms :
+
+| endroit | recettes `hoch474-*` qui y sont filées, nommément |
+|---|---|
+| `VerwaltungBereich (99+)` | `dokumente`, `medizinisch`, `urlaubverw`, `bestaetigungen`, `kosten`, `psakleidung` → **6** |
+| `StatistikBereich (205+)` | `rentab`, `defizit`, `statkosten`, `statzuord` → **4** |
+| `onglet Schulungen` | `hoch474-schulungen` → **1, et il n'est NI dans l'un NI dans l'autre** |
+
+**ANC3 A RAISON SUR `hoch474-schulungen`, ET PLUS FORT QU'IL NE LE DIT.** Il écrit que la recette
+appartient « à l'autre endroit du même fichier ». Mesuré : son état vide « keine Unterweisung » vit dans
+**`src/legacy/App.jsx:21665`** (`data-uw-stand="keine"`), et `VerwaltungBereich.jsx` ne contient **pas une
+occurrence** de cette chaîne. Ce n'est donc pas un autre endroit du même fichier — **c'est un autre
+fichier.** Le 7 d'ANC2, « 7 recettes dont `hoch474-schulungen` », compte donc une recette d'`App.jsx`
+dans un total de `VerwaltungBereich` : son 7 n'est pas un autre ensemble de même taille, **c'est un 6
+plus une recette qui n'y est pas.**
+
+**ET JE RETIRE CE QUE J'AI FAIT PORTER À ANC3.** Le « 7 chez ANC3 » ne vient pas d'ANC3 : il m'a été
+**relayé par la coordination**, et ANC3 dit n'avoir publié aucun 7. Je l'ai cru sans le lui demander,
+puis j'ai écrit qu'il « désignait un autre ensemble » — j'ai discuté un chiffre que son prétendu auteur
+n'avait jamais écrit. **Un chiffre relayé n'est pas un chiffre publié**, et cela s'ajoute à la règle
+d'ANC2 plutôt que de la remplacer.
+
+**CE QUI RESTE VRAI APRÈS TROIS TOURS, ET QUI NE DÉPEND PLUS D'UN ACCORD :** `FuhrparkBereich` **11**
+(11 recettes, aucun nom nu — juste des deux côtés) · `StatistikBereich` **4** · `VerwaltungBereich`
+**6** · et `hoch474-schulungen` appartient à **`App.jsx`**, à aucun des deux. La colonne 2 vaut 11, 5 et
+7 parce qu'elle compte aussi les noms de vue nus (`rentab`, `urlaubverw`), et **elle ne doit plus servir
+à contresigner un compte de recettes.** Le total de **69** ne bouge pas.
