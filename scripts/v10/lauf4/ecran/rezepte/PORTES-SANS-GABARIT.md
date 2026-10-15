@@ -1038,3 +1038,45 @@ même défaut, à l'identique, que celui mesuré le même jour sur
 ne peut **pas corriger la station** que l'OCR a lue sur son ticket. La porte sait recevoir la valeur,
 l'écran ne la demande jamais. Un `<input>` Tankstelle dans `BelegUpload`, à côté du montant, ferme la
 porte — et rend 21 gestes écrivables du même coup. Routé aux ANC avec le reste.
+
+---
+
+## 16.10.2026 — `fuhrparkRepository.panneStatusSetzen` : MA NOTE DU 14.10 EST PÉRIMÉE, LA PORTE RESTE SANS GABARIT, ET LES DEUX RAISONS SONT NEUVES
+
+**CE QUE JE DISAIS LE 14.10, ET QUI EST FAUX CE SOIR.** « Les cartes Ereignis
+(`FuhrparkBereich.jsx:1691-1704`, `.kf-item key=e.id`) n'ont ni ancre ni id. » **Relu sur
+`3fe040d39` : la carte porte aujourd'hui TROIS attributs** — `data-fuhrpark-key={e.id}`,
+`data-anker="fuhrpark-panne-erledigt"` et `data-id={e.id}` (`:1691`) — et les deux boutons du cycle
+en portent aussi (`:1719` `fuhrpark-panne-schaetzen`, `:1725` `fuhrpark-panne-leitung`, tous deux avec
+`data-id={e.id}`). **Ma note avait l'âge de celles qui sont tombées ce soir, et elle tombe avec
+elles.** Je l'écris avant tout le reste : un registre qui ne se relit pas vaut un Drehbuch qui ne se
+relit pas.
+
+**ET LA CLEF N'EST PLUS LE PROBLÈME NON PLUS.** La carte AFFICHE la plaque
+(`<b className="kf-item-t">{info.ic} {typLabel} · {e.kennzeichen}…</b>`, `:1693`), et les gestes
+portent `fahrzeug: "KA-VT 2603"` — donc
+`[data-anker="fuhrpark-panne-erledigt"]:has(b.kf-item-t:has-text("${eingabe.fahrzeug}"))` désigne la
+bonne carte, avec une valeur du GESTE et non un mot d'écran.
+
+**CE QUI L'ARRÊTE MAINTENANT, PREMIÈREMENT : L'ANCRE DU GESTE « ERLEDIGT » EST SUR LA CARTE, PAS SUR
+LE BOUTON QUI LE FAIT.** `data-anker="fuhrpark-panne-erledigt"` est posée sur le `.kf-item`
+(`:1691`), tandis que le bouton `✓ Erledigt` de la branche `an_leitung` (`:1731`) est un
+`<button className="btn-ghost sm">` **NU**. L'ancre existe donc — mon épreuve « ÉCRIRE » la trouve,
+et c'est pour ça que la porte était classée là — **mais elle ne nomme pas le geste qu'elle prétend
+nommer**. ⟶ **Demande d'une ligne : `data-anker="fuhrpark-panne-erledigt" data-id={e.id}` sur le
+bouton de `:1731`**, et une ancre neutre (`fuhrpark-panne`, ou ses seules clefs) sur la carte. C'est
+l'idiome que les deux autres boutons du même bloc suivent déjà.
+
+**DEUXIÈMEMENT, ET C'EST STRUCTUREL : UNE PORTE, TROIS CHEMINS, ET LE CATALOGUE N'EN PORTE QU'UN.**
+Le cycle de la panne est un ESCALIER (`gemeldet → geschaetzt → an_leitung → erledigt`, Wortlaut
+23.07, `:1703-1704`) et l'écran ne rend QUE la marche courante : viser `geschaetzt` demande de
+remplir `input.inp.w-betrag` puis de cliquer `fuhrpark-panne-schaetzen` (`:1716-1720`) ; viser
+`an_leitung` demande un seul clic sur `fuhrpark-panne-leitung` (`:1725`) ; viser `erledigt` demande
+le bouton nu de `:1731`. **Trois listes de pas pour un seul `tor`.** Or l'appariement du catalogue se
+fait par `tor` quand le geste ne nomme pas sa famille, et **deux familles déclarant le même `tor`
+n'en élisent aucune** (garde 1, `ecran/rezepte.mjs:26-27`). Les 9 gestes à valeurs réelles se
+répartissent sur les trois marches. **Un gabarit qui en choisit une casserait les deux autres** — soit
+en exigeant un `kosten` que la marche n'a pas, soit en cliquant un bouton absent. Je ne l'écris pas.
+⟶ **Ce qui ferme cette porte est un `rezept.familie` par variante dans le Drehbuch** (le catalogue le
+lit déjà en priorité, `rezepte.mjs:111-115`), ou trois `tor` distincts. **Décision de Drehbuch, pas
+de catalogue.**

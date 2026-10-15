@@ -890,3 +890,43 @@ J'ai aussi relu à la main les deux portes `koordination` les plus lourdes (`ber
 | `befundRepository.befundWiedereroeffnen` | 1 | — | **aucune** |
 | `kettenRepository.abbrechen` | 1 | — | **aucune** |
 
+
+---
+
+# 16.10.2026 — JE CORRIGE MA PROPRE COLONNE « ÉCRIRE » SUR QUATRE PORTES DE MON LOT
+
+**CE QUE MON ÉPREUVE MESURAIT, ET CE QU'ELLE NE MESURAIT PAS.** La colonne **ÉCRIRE** répond à une
+seule question : *l'ancre nommée existe-t-elle dans le code ?* Elle ne répond pas à la seconde :
+*le geste porte-t-il la CLEF qui désigne l'objet ?* Pour la plupart des portes les deux vont
+ensemble, et pour celles-là la colonne tient. **Sur quatre des 17 portes de mon propre lot, elles ne
+vont pas ensemble, et ma colonne promet donc plus qu'elle ne peut tenir.** Je le dis en premier parce
+que c'est de la lecture que j'ai livrée et qu'un producteur l'aurait payée en une journée. Lignes
+relues sur `3fe040d39`.
+
+| porte | fautes | l'ancre existe | mais la CLEF n'est pas écrivable |
+| --- | --- | --- | --- |
+| `fuhrparkRepository.fahrzeugAnfrageErledigen` | 5 | oui, `fuhrpark-anfrage-beantworten` | **7 des 9 gestes portent `id: "<id de l'Anfrage de m10 rendue par fahrzeugAnfrageStellen>"`** — une valeur de REMPLACEMENT, pas un id. Rien à viser. Le seul geste qui porte des valeurs réelles (`fahrzeug`, `mitarbeiter`) est l'écarté `…|funktion|fuhrpark-anfrage-beantworten`. ⟶ **ce n'est pas ÉCRIRE, c'est « id de remplacement »** |
+| `fuhrparkRepository.fahrzeugDokumentLoeschen` | 4 | oui, `fuhrpark-postfach-loeschen` | Même forme : **7 des 9 gestes portent `id: "<id de la pièce rendue par fahrzeugDokumentAnlegen>"`**. Et le producteur de cet id est précisément `fahrzeugDokumentAnlegen`, la porte dont j'ai mesuré le 16.10 qu'elle **FABRIQUE** son id (`"file-" + Date.now()`) : la chaîne est rompue aux deux bouts. ⟶ **« id de remplacement », et dépendante d'une porte cassée** |
+| `koordinationRepository.entscheidungZuruecknehmen` | 2 | oui, `dossier.tor` | L'ancre du GESTE existe, mais **celle de la LIGNE ne porte pas la bonne clef** : `src/modules/smart/components/DossierListe.jsx:29` rend `data-anker="dossiers.zeile" data-dossier={z.id}` — l'id du DOSSIER — quand le geste porte l'id du FAIT. ⟶ **ANCRE À POSER, une seule : `data-fakt={z.faktId}` sur cette ligne** |
+| `koordinationRepository.entscheidungAufschubZuruecknehmen` | 3 | oui, `dossier.tor` | Même ligne, même clef manquante, **plus un cran** : son geste ne porte pas le fait tout seul mais `lfd: "ln_fehlt:VT2609-B02|vertagt|2026-12-01"`, une clef COMPOSITE que l'écran fabrique lui-même (`src/modules/smart/dossierRepository.js:226`, `` `${d.faktId}|vertagt|${d.aufschub.bis}` ``). Même avec `data-fakt`, le gabarit devrait extraire le segment avant le premier `|` — **et le DSL ne découpe pas une chaîne**. ⟶ **ancre À POSER + un champ `faktId` au Drehbuch** |
+
+**UNE SEULE LIGNE D'APP VAUT DONC 2 FAUTES TOUT DE SUITE ET 3 DE PLUS AVEC UN CHAMP DE DREHBUCH** :
+`data-fakt={z.faktId}` à côté du `data-dossier` déjà posé, `DossierListe.jsx:29`. C'est l'idiome que
+cette ligne suit déjà. Routé aux ANC.
+
+**ET C'EST LA TROISIÈME FOIS AUJOURD'HUI QUE LE MÊME MANQUE DU DSL SORT**, sur trois portes qui n'ont
+rien à voir entre elles : `kfzKostenSpeichern` (apparier un libellé par un fragment interpolé),
+`entscheidungAufschubZuruecknehmen` (extraire un segment d'une clef composite), et le `fuelle` sur
+`null` que K9 a déjà réparé. **Les deux premières se ferment par une ligne dans
+`ecran/schritte.mjs`** : que `wertAufloesen` (`:218`) **parcoure les tableaux** au lieu de rendre
+toute valeur non-chaîne telle quelle. Demandé à K9, chiffré : elle rend EXACT un appariement qui
+tombe aujourd'hui au niveau le plus large de la maison (« enthalten »), et elle vaut pour toute porte
+dont le geste nomme un objet par un préfixe de son libellé.
+
+**CE QUE JE N'AI PAS FINI DE LIRE, ET JE NE LE COMPTE D'AUCUN CÔTÉ** :
+`fuhrparkRepository.panneStatusSetzen` (4 fautes, 17 gestes). Ses quatre gestes « ok » retenus portent
+de VRAIES valeurs (`fahrzeug: "KA-VT 2603"`, `panneStatus`, `kosten`, `werkstatt`) et trois écartés
+aussi — c'est le profil d'une porte écrivable, et mon crible du 16.10 l'avait signalée à tort (elle
+passe bien `id: e.id`). Il me reste à lire si la carte Ereignis porte aujourd'hui une clef : ma note
+du 14.10 dit que non (`FuhrparkBereich.jsx:1691-1704`, `.kf-item key=e.id` sans ancre ni id), et cette
+note a l'âge de celles qui sont tombées ce soir. **Elle est donc à vérifier, pas à citer.**
