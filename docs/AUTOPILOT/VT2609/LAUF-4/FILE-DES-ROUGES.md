@@ -1324,3 +1324,77 @@ Le poseur du train 97 a mesuré « 0 fichier `src/` non-test déplacé, donc pas
 raison selon son critère : `App.jsx` a bougé de six lignes sans que la liste des fichiers déplacés
 le dise. **Les deux rouges sont donc entrés au socle sans que personne n'ait manqué une étape.**
 C'est le genre de rouge que seul le banc complet attrape — ce qui est exactement sa fonction.
+
+---
+
+## CORRECTION DE CLASSEMENT — R32, R33, R34, R35 SONT LES QUATRE DES DÉRIVES
+
+J'avais classé R32 et R33 « régressions de témoin » et R34/R35 « dérives ». **Mesuré contre la
+doctrine de K7 : les quatre sont des DÉRIVES.** L'écrivain gardé est présent dans les quatre cas,
+avec un argument de plus ou à une ligne déplacée.
+
+**R32 et R33 n'ont qu'UNE cause à elles deux** : le jeton d'idempotence `clientRequestId`, traversé
+sur quatre couches, dont les quatre témoins ont gelé la signature d'avant le jeton.
+
+```
+VerwaltungBereich.jsx:1051  …dokumentSpeichern({ ...form, mitarbeiterId: maId, clientRequestId: dokRuf() });
+SchwarzesBrett.jsx:191      await an.loeschen(a.id, r.text, delRuf(a.id));
+hooks.js:152                loeschen: async (id, grund, clientRequestId = null) => {
+repository.js:272           async loeschen({ …, schreibRechte = null, clientRequestId = null }) {
+```
+
+**Le fond tient, et c'est le banc qui le prouve** : l'assertion `:162`, VERTE, dit que le motif
+traverse bien la porte jusqu'au Verlauf. Seule la signature citée a vieilli.
+**Remède : un recalage de campagne, pas quatre réparations.**
+
+---
+
+## R33 EN CACHAIT DEUX — ET CE QUE ÇA CHANGE À TOUS MES COMPTES
+
+Les assertions que la chute de `:156` a empêché le banc de lire, évaluées à la main sur la tête
+`bc1a2bbbe` :
+
+```
+  ROUGE  :157   /loeschen: async \(id, grund\)/                   anschlaege/hooks.js
+  ROUGE  :160   /async loeschen\(\{ id, von, vonRolle, … \}\)/     anschlaege/repository.js
+  VERT   :162   le motif arrive au Verlauf
+```
+
+Vérifié aussi pour les trois autres : R32 ne cache rien (tour `pru` vert, trois internes vertes),
+R34 ne cache rien (`:106` verte), R35 ne cache rien (`:89` verte sur ses trois champs).
+
+**LA LIGNE DE BASE DU SOCLE `bc1a2bbbe` SE LIT DONC : AU MOINS SIX ASSERTIONS ROUGES DERRIÈRE
+QUATRE PREMIÈRES CAUSES, POUR DEUX CAMPAGNES DE CODE.**
+
+> **UN COMPTE DE ROUGES EST UN MINORANT DES ASSERTIONS ET UN MAJORANT DES CAUSES.**
+> Les assertions tombent dans l'ordre : la première coupe le cas avant que les suivantes soient
+> lues. Et une clause bien écrite mesure plusieurs choses d'un même défaut. **Le seul nombre qui ne
+> mente pas est celui qu'on accompagne du nom de chaque cause.**
+
+**Forme obligatoire de mes verdicts : « AU MOINS n rouges », jamais « n rouges ».**
+
+---
+
+## DEUX GARDES QUE J'AJOUTE À MON PROPRE CONTRÔLE
+
+**① Un compte de registre qui BAISSE est un signal, pas un progrès.** Retirer une ligne parce
+qu'elle est verte efface la mesure avec le défaut, et fabrique une cause orpheline si le geste est
+référencé ailleurs. **Appliqué à moi** : ma ligne de base est passée de dix à quatre entre deux
+têtes, et cette baisse masquait l'apparition de R34 et R35. C'est la décomposition qui les a
+trouvés, pas le compte.
+
+**② Une clause qui compare un artefact fabriqué à son générateur est VERTE PAR CONSTRUCTION après
+ma chaîne.** `leser-anker-poser.test.js:194` (⑬) fait exactement cela :
+
+```js
+expect(readFileSync(ZIEL, "utf8"), "l'extraction a bougé sans être régénérée").toBe(r.markdown);
+```
+
+L'étape 15 de ma chaîne est son générateur. **Son vert n'a jamais porté d'information sur un lot.**
+Désormais je lis ⑬ **une fois sur l'arbre fusionné, AVANT la chaîne** — là elle dit que le lot a
+poussé un artefact cohérent avec son code ; après, elle ne dit plus que « mon générateur est
+d'accord avec lui-même ». J'étends la règle à toute clause de cette forme.
+
+**Note de méthode** : le commit `040f86fe4` qu'on me cite comme fondement **n'existe pas dans mon
+clone**, après `git fetch origin`. Je ne m'appuie donc pas sur lui, mais sur le texte de la clause,
+qui suffit. Une citation qui ne résout pas chez le contrôleur ne peut pas fonder son contrôle.
