@@ -1395,3 +1395,114 @@ commande et le périmètre qu'il n'a pas couvert vaut un positif.
 | quand | état | quoi |
 |---|---|---|
 | 15.10.2026 08:10 | **RENDU `l4c-cet`** | **Les 340 n'étaient pas à moi.** Mesuré : elles se répartissent **sans orphelin** par propriété de module — **S1 104 · S2 116 · S3 120** — et la règle les leur attribuait depuis le début. Faire attendre S1 « que je finisse les 223 » était **une file d'attente que j'avais inventée**, et elle a coûté une fenêtre inactive à la productrice au meilleur rendement. Ce qui est à moi : le catalogue, la relecture, les instruments, et `stellungnahmeStatus`. **Rien d'autre.** Le négatif de S1 sur `prise-de-groupe.mjs` est vérifié (sortie vide sur `chat` et `fuhrpark`), et son périmètre déclaré était juste : le seul défaut vivant était dans les modules de S2, hors de son paquet. |
+
+---
+
+## L'INSTRUMENT QUI MESURAIT « HORS ÉCRAN » MENTAIT DE TROIS FAÇONS, ET DEUX ÉTAIENT À MOI
+
+CET-S2 a trouvé le premier défaut et m'a arrêtée à temps : **`APP-STRUKTUR-LAUF-4.json` tient cinq ids
+d'écran sous deux arts** — `antr`, `bilanz`, `lage`, `material`, `plan` — et `_outils/role-voit-ecran.mjs`
+écrivait `profilsDe.set(e.id, e.profile)` : **dernier arrivé gagne.** Pour `antr`, `material` et `plan`,
+la seconde entrée est l'onglet Mitarbeiter (`art: "ma-tab"`, `profile: ["mitarbeiter"]`) et elle écrasait
+la liste d'administration. J'ai mesuré au lieu de conclure, comme elle le demandait, et il y en avait
+**trois, pas un** :
+
+| # | défaut | à qui | effet mesuré |
+|---|---|---|---|
+| ① | `profilsDe` en dernier-arrivé-gagne sur un id tenu deux fois | **à moi** | **173 verdicts « hors écran » fabriqués**, sur 39 portes, aucun dans l'autre sens |
+| ② | alias `{ statistiker: "statistik" }` vers un nom **absent de la table** | **à moi** | tout geste `statistiker` déclaré hors écran par construction (**378 gestes** portent ce rôle) |
+| ③ | le drehbuch nomme `ma:chat`, `ma:antr`, `ma:plan`, `ma:material`, `ma:profil` ; la table les range **sans préfixe** ; d'autres gestes nomment l'écran par son **titre** allemand | à la table | **224 gestes** sur un écran « introuvable », donc jamais mesurés |
+
+**LE CHIFFRE QUE J'AI SERVI TOUTE LA NUIT ÉTAIT 346. IL EST DE 126**, sur 102 portes — et les gestes
+hors écran **qui attendent « ok »**, les seuls dangereux, sont **6** et non 30. Le vocabulaire des
+profils de la table est exactement celui du drehbuch : ses **seize rôles y tombent tous juste**, et
+`chefin` n'existe même pas comme rôle. **Mon alias ne ramenait rien : il inventait l'écart qu'il
+prétendait corriger.** Un instrument qui traduit ce qui n'a pas besoin de l'être fabrique le défaut
+qu'il mesure.
+
+**CE QUI DÉSAMBIGUÏSE N'EST NI L'ORDRE NI L'UNION : C'EST LE CHAMP `art`, ET IL ÉTAIT LÀ DEPUIS LE
+DÉBUT.** `ansicht` = une vue d'administration (la clef `view` d'`App.jsx`) · `ma-tab` = un onglet
+Mitarbeiter · `schirm-p5` = un écran P5 décrit sous l'id d'une `ansicht`. L'app tranche et je l'ai
+ouverte : `App.jsx:5845` `view==="antr"` monte `SonstigeAntraegeBereich` (`:5852`) ; la barre d'onglets
+Mitarbeiter (`App.jsx:19829` — `heute, plan, stunden, chat, material, antr, profil`) monte
+`MaSonstigeAntraege` (`:21393`), **un autre composant**. Deux écrans réels, deux espaces de noms, un
+seul id dans la table. La règle posée dans l'instrument : un geste de rôle `mitarbeiter` nomme le
+`ma-tab`, tout autre rôle l'`ansicht`, un `ma:X` est traduit vers `ma-tab|X`, un titre exact est accepté
+comme nom — **aucune ressemblance, que des égalités.**
+
+**POUR K7, ET C'EST UN SEUL DÉFAUT, PAS DEUX** : l'extraction range les sept onglets Mitarbeiter sous
+l'id d'administration. Le même choix produit **les deux dégâts opposés** — il écrase trois `ansicht` ET
+il rend introuvables 111 gestes qui nomment correctement `ma:…`. **Une clef composée `art|id`, ou le
+préfixe `ma:` que le drehbuch utilise déjà, supprime les deux.** Reste ensuite 54 gestes sans écran
+résolu, dont **47 portent une PHRASE DE MOTIF dans `schirm`** (« Datencenter (porte de retour sans
+bouton…) ») et ne sont donc pas un trou de table ; les vrais manquants sont **`Glocke` (6) et
+`Zeiterfassung` (1)**.
+
+### Et mon compte en quatre colonnes des 11 posées se corrige — CONTRE moi, pas en ma faveur
+
+| colonne | je disais | mesuré, instrument réparé |
+|---|---|---|
+| ACQUIS, se comptent | **23** | **23** — inchangé |
+| attente de preuve d'écran (K9) | 11 | **11** |
+| mauvais écran, ne se comptent pas | 6 | **13** |
+| non mesurés (écran sans liste de profils) | 22 | **0** |
+| écran prouvé monté, **bouton** non prouvé | — | **15** |
+
+23 + 11 + 13 + 15 = **62**, la somme ferme toujours sur le gain mesuré. **Les 7 gestes qui passent dans
+« mauvais écran » attendent tous REFUS**, et les 9 qui attendaient « ok » parmi les non mesurés voient
+tous leur écran : **aucun faux vert ne s'y cachait.** La colonne qui se compte ne bouge pas — mais celle
+qui m'accuse grossit, et c'est le bon sens de la correction.
+
+## `antragBearbeiten` RESTE RETENU, ET MON MOTIF ÉTAIT FAUX — LE VRAI EST PIRE
+
+« 7/7 hors écran, 3 gains fantômes » était le chiffre de l'instrument menteur. Réparé : **6 des 7 gestes
+voient l'écran**, et le seul hors écran (`statistiker|falscher-akteur`) attend REFUS. `essai-pose` :
+**+7 jouables, 0 devenu fautif.** **J'ai posé le gabarit — puis je l'ai retiré avant de pousser**, parce
+qu'en vérifiant geste par geste comme ma propre loi l'exige j'ai trouvé un **faux acquis** :
+
+`gf|ohne-r2` porte `status: "pruefung"` **sur une carte `abgelehnt`**, et le bloc d'actions ne se rend
+que pour `a.status ∈ [beantragt, pruefung, rueckfrage]` (`SonstigeAntraegeBereich.jsx:194`) : sur cette
+carte il **n'existe pas**, et le pas `button:has-text("Genehmigen")` ne trouverait rien. Son chemin réel
+est l'**autre** bloc — `zurueckziehbar` (`:108-110`) → « ↩ Entscheidung zurücknehmen » (`:244`) →
+`zuruecknehmen` (`:112-125`), qui pour `a.status==="abgelehnt"` appelle exactement
+`sa.antragBearbeiten({ id, status: "pruefung", notiz, bearbeitetVon })` (`:114-115`).
+
+**Un seul gabarit ne peut pas les deux**, et ce n'est pas une préférence de forme : les deux blocs sont
+**exclusifs** par `a.status`, les boutons n'ont **ni ancre ni `data-wert` portant le statut** (rien à
+interpoler), et le **troisième pas diverge** — `wrap()` ouvre une `frage()` donc le chemin « Genehmigen »
+**exige** `{bestaetige: true}`, tandis que `zuruecknehmen` n'ouvre aucune boîte et qu'un `bestaetige`
+sans boîte rend `{ ok: false, "aucune boîte de question" }` (`spielen.mjs:330-331`). Le DSL n'a pas de
+pas conditionnel et deux gabarits sur une même porte s'annulent.
+
+**Les deux recettes sont écrites en entier** dans
+`GABARITS-EN-REVUE/RETENUS-K4/tor-sonstigeAntraegeRepository-antragBearbeiten.json` et au registre.
+Elles vont **au drehbuch** — un geste, une recette embarquée — comme les cinq de
+`rz-lohn-vorschuss-abziehen` : **les fichiers de jour ne sont pas les miens.** Ce n'est pas K4 : il n'y a
+aucune ancre à demander.
+
+> **Un motif faux qui retient la bonne décision reste un motif faux.** Deux fois cette nuit j'ai eu
+> raison de retenir pour une raison que je n'avais pas mesurée — `stellungnahmeStatus` d'abord, que la
+> coordination a sauvé de ma place en lisant la règle C-18 de Wilfrid, celle-ci ensuite. Le verdict n'est
+> pas le travail : la preuve l'est.
+
+## L'INSTRUMENT DE GROUPE APPLIQUÉ AU CATALOGUE ENTIER, ET SON ANGLE MORT MESURÉ
+
+`_outils/groupe-au-catalogue.mjs` (neuf) croise les **145 prises de groupe** de l'app contre les
+**139 sélecteurs porteurs d'ancre** des 155 gabarits (158 occurrences de `[data-anker]`), occurrence par occurrence : une ancre de groupe n'est
+acceptable que **discriminée** — un discriminant la précède (`[data-x-key="${…}"] [data-anker="X"]`) ou
+la suit **collé** dans le même composé (`[data-anker="X"]:has-text("${…}")`). Résultat : **17 occurrences
+visent une prise de groupe, 0 sans discriminant.** Le défaut vivant de
+`tor-fahrgemeinschaftenRepository-bestaetigen`, trouvé à la main hier, était donc **le seul** — mais une
+trouvaille à la main n'est pas un contrôle, et c'est la raison de l'instrument.
+
+**ET JE PUBLIE SON ANGLE MORT AVEC LUI, MESURÉ** : le catalogue porte **593 sélecteurs**, dont **454 sans
+aucune `[data-anker]`** (ils visent par classe) et **227 sans ancre NI discriminant** — hors de portée du
+test, car une classe rendue dans une itération désigne un groupe tout autant qu'une ancre. J'ai écrit la
+variante par classes et **je ne la verse pas** : elle rend 0 sur ces 227, mais son contrôle de portée
+montre pourquoi ce 0 ne vaut rien — **405 classes** ne sont rendues que dans une itération non
+discriminée, et **11 sélecteurs seulement** en citent une, tous déjà portés par un `:has-text`. Un
+instrument qui ne peut rien trouver n'est pas un instrument qui ne trouve rien.
+
+| quand | état | quoi |
+|---|---|---|
+| 15.10.2026 09:05 | **RENDU `l4c-cet`** | **Mon instrument « hors écran » mentait de trois façons, deux à moi : le chiffre passe de 346 à 126** (173 fabriqués par un dernier-arrivé-gagne sur 5 ids tenus deux fois, trouvé par S2 ; ~89 par un alias `statistiker→statistik` vers un nom absent de la table, à moi seul ; 224 gestes jamais mesurés parce que la table range les onglets `ma:` sans préfixe). Désambiguïsé par le champ **`art`**, lu dans l'app (`App.jsx:5845` vs `:19829`/`:21393`). Hors écran attendant « ok » : **6**, non 30. **Mes quatre colonnes se corrigent contre moi** : ACQUIS **23 inchangé**, mauvais écran 6 → **13**, non mesurés 22 → **0**, + **15** « écran monté, bouton non prouvé » ; somme **62** fermée. **`antragBearbeiten` posé puis RETIRÉ avant de pousser** : `gf|ohne-r2` serait un faux acquis (`status pruefung` sur une carte `abgelehnt`, bloc non rendu) ; **les deux recettes sont écrites** et vont au drehbuch, pas à K4. **`groupe-au-catalogue.mjs` versé** : 17 occurrences de groupe au catalogue, **0 sans discriminant**, angle mort publié (227 sélecteurs hors de portée). Catalogue **155**, `src/` **0 fichier modifié**. |
