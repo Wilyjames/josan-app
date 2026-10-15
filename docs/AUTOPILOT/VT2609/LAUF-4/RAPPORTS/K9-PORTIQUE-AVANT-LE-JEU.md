@@ -198,6 +198,57 @@ refus on attend.
 | 1 | `bestaetigungRepository.wocheBestaetigen` | `tag` | `2026-11-26\|mitarbeiter\|passage\|bestaetigungRepository.wocheBestaetigen#kontrolle` |
 | 1 | `sonstigeAntraegeRepository.antragStellen` | `betrag,grund` | `2026-11-26\|mitarbeiter\|ohne-g0\|sonstigeAntraegeRepository.antragStellen#kontrolle` |
 
+## 6. LA CORRESPONDANCE DES 129, ESSAI PAR ESSAI (demande de COORD, 15.10 au soir)
+
+Fichier de données : **`K9-ESSAIS-INTERDITS-SANS-VALEURS.json`**, 129 lignes, écrit par la
+mesure et non à la main. Chaque ligne porte : l'essai interdit, sa porte, son profil, les
+chemins qui manquent **séparés en ANCRE et VALEUR**, la source retenue (même `tor`, portant tous
+les chemins), le nombre de sources possibles, le verdict de périmètre, les objets hors périmètre
+nommés, et si le refus attendu est déjà écrit dans le geste.
+
+| ce que la mesure dit | gestes |
+| --- | --- |
+| essais interdits sans valeurs | **129** |
+| **refus attendu DÉJÀ écrit dans le geste** (`erwartet.motif`) | **129 — tous** |
+| il manque une valeur D'ANCRE (donc un objet à désigner) | 74 |
+| il ne manque que des valeurs de champ (le périmètre ne se pose pas) | 55 |
+| une source du MÊME PÉRIMÈTRE d'objet existe | **73** |
+| aucune source du même périmètre | **56** |
+| hors périmètre **et** sans refus attendu écrit | **0** |
+
+**Donc rien n'est à écrire à la main pour le motif** : les 129 portent déjà leur refus attendu.
+C'est la bonne nouvelle, et elle a une conséquence qui l'est moins.
+
+**POURQUOI LES 56 SONT UN RISQUE ET PAS UNE NUANCE.** Mon juge confronte le refus VU au refus
+ATTENDU (`uiUrteil`, verbot.mjs:347) : quand le motif lu ne contient pas le motif attendu, il
+rend `meldung-anders`, et `verbotVerdikt` (:367) en fait un **FAIL classe B — « refus avec un
+autre motif »**. Si le poseur recopie un objet hors du périmètre de l'acteur, l'app refusera
+très probablement **pour l'objet** (« cette ligne n'est pas à vous ») et non pour le droit : le
+motif ne collera pas, et **mon instrument rendra un FAIL contre l'app pour une faute du geste.**
+C'est exactement la classe de fausse accusation que j'ai passé la journée à retirer. La
+condition de périmètre n'est donc pas une question de qualité de preuve : **c'est ce qui empêche
+de fabriquer 56 FAIL.**
+
+Les portes concernées : `bestaetigungRepository.antwort` (9), `verlaufRepository.richtigstellen`
+(8), `fahrgemeinschaftenRepository.ablehnen` (7), `dokumentAblage.archivieren` (7),
+`zeitbefundRepository.abrechnungNachtragen` (6), `planungRepository.planKonfliktWahlSetzen` (6),
+`koordinationRepository.berichtAlsGelesen` (6), `lnAnfrageRepository.anfordern` (4),
+`abschlussRepository.oeffnen` (3).
+
+**DEUX ISSUES pour chacune des 56**, et le poseur choisit par cas, pas en gros :
+1. donner à l'essai un objet **du périmètre de son acteur** (le JSON nomme l'objet fautif, p. ex.
+   `daten.baustelle=VT2609-B03 Karlsruhe` pour un essai du profil `unterkunft`) ;
+2. ou garder l'objet et **écrire le refus réellement attendu** dans `erwartet.motif` — un refus
+   d'objet est une mesure légitime, à condition de dire qu'on le mesure.
+
+**LA LIMITE DE MA MESURE, dite franchement.** « Même périmètre » est un PROXY : je réponds à
+« ce profil porte-t-il cette valeur d'objet dans l'un de SES gestes, quelque part dans la
+fenêtre ? ». Un profil peut parfaitement VOIR un objet sans qu'aucun de ses gestes le nomme :
+les **56 sont donc un majorant** des cas risqués, pas une certitude. Dans l'autre sens, le
+proxy ne se trompe pas : un profil qui porte la valeur la voit. Seul le jeu tranchera les
+intermédiaires, et c'est pour ça que les deux issues ci-dessus sont des décisions de poseur et
+non de mesureur.
+
 ## Ce que ce relevé NE dit pas
 
 · **Il ne dit rien des PASS.** Un geste qui passe le portique n'est pas un geste qui réussit :

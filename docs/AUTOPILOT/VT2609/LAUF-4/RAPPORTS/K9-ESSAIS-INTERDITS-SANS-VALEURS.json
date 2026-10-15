@@ -1,0 +1,2304 @@
+{
+ "mesure": "15.10.2026",
+ "quoi": "essais interdits bloqués par « pas non résolus » : la source de valeurs de chacun",
+ "lignes": [
+  {
+   "essai": "2026-11-26|k10-mitarbeiter-refus-plan-zeitbefundrepository-melden#deckung",
+   "tor": "zeitbefundRepository.melden",
+   "profil": "mitarbeiter",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "person.name",
+    "status"
+   ],
+   "source": "2026-11-26|mitarbeiter|passage|zeitbefundRepository.melden#kontrolle",
+   "source_profil": "mitarbeiter",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-26|k10-unterkunft-refus-fahrgemeinschaft#deckung",
+   "tor": "fahrgemeinschaftenRepository.ablehnen",
+   "profil": "unterkunft",
+   "manque_ancre": [
+    "daten.baustelle",
+    "daten.fahrer.name"
+   ],
+   "manque_valeur": [
+    "daten.datum",
+    "grund"
+   ],
+   "source": "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.ablehnen#kontrolle",
+   "source_profil": "fahrgemeinschaft",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "daten.baustelle=VT2609-B03 Karlsruhe",
+    "daten.fahrer.name=Sarah Collins"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-26|k10-lnb-refus-audit-mappe#deckung",
+   "tor": "auditMappeRepository.anlegen",
+   "profil": "lnb",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "titel"
+   ],
+   "source": "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle",
+   "source_profil": "qm",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-26|k10-fahrgemeinschaft-refus-dokument-archivieren#deckung",
+   "tor": "dokumentAblage.archivieren",
+   "profil": "fahrgemeinschaft",
+   "manque_ancre": [
+    "id"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-11-27|lnb|rueckweg|dokumentAblage.entwurfAnlegen#kontrolle",
+   "source_profil": "lnb",
+   "sources_possibles": 10,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "id=dok-vt2609-ln-b01-kw48"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-27|k10-verwaltung-refus-abschluss#deckung",
+   "tor": "abschlussRepository.oeffnen",
+   "profil": "verwaltung",
+   "manque_ancre": [
+    "monat"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-12-04|master|ohne-m0|abschlussRepository.oeffnen#kontrolle",
+   "source_profil": "master",
+   "sources_possibles": 8,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-27|k10-fahrgemeinschaft-refus-zeitbefund#deckung",
+   "tor": "zeitbefundRepository.abrechnungNachtragen",
+   "profil": "fahrgemeinschaft",
+   "manque_ancre": [
+    "ort.d"
+   ],
+   "manque_valeur": [
+    "person.name",
+    "minuten",
+    "kategorie",
+    "text",
+    "grund"
+   ],
+   "source": "2026-12-04|gf|ohne-g0|zeitbefundRepository.abrechnungNachtragen#kontrolle",
+   "source_profil": "gf",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "ort.d=26.11"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-27|k10-unterkunft-refus-fuhrpark#deckung",
+   "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "profil": "unterkunft",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "verbrauchAuto",
+    "verbrauchBus"
+   ],
+   "source": "2026-11-30|fuhrpark|passage|fuhrparkRepository.einstellungenSpeichern#kontrolle",
+   "source_profil": "fuhrpark",
+   "sources_possibles": 6,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-27|k10-lnb-refus-plan#deckung",
+   "tor": "planungRepository.planKonfliktWahlSetzen",
+   "profil": "lnb",
+   "manque_ancre": [
+    "wahl"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|einsatzleiter|ohne-g0|planungRepository.planKonfliktWahlSetzen#kontrolle",
+   "source_profil": "einsatzleiter",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "wahl=server"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-27|k10-einsatzleiter-refus-fuhrpark#deckung",
+   "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "profil": "einsatzleiter",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "verbrauchAuto",
+    "verbrauchBus"
+   ],
+   "source": "2026-11-30|fuhrpark|passage|fuhrparkRepository.einstellungenSpeichern#kontrolle",
+   "source_profil": "fuhrpark",
+   "sources_possibles": 6,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-28|k10-verwaltung-refus-bestaetigung#deckung",
+   "tor": "bestaetigungRepository.antwort",
+   "profil": "verwaltung",
+   "manque_ancre": [
+    "snap.b",
+    "snap.u"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle",
+   "source_profil": "mitarbeiter",
+   "sources_possibles": 5,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "snap.b=VT2609-B01 Frankfurt",
+    "snap.u=13:00-19:00"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-28|k10-mitarbeiter-refus-plan-lohnklaerungrepository-anlegen#deckung",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "profil": "mitarbeiter",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "monat",
+    "name",
+    "schicht",
+    "frist",
+    "grund"
+   ],
+   "source": "2026-11-29|lohn|ohne-g0|lohnKlaerungRepository.anlegen#kontrolle",
+   "source_profil": "lohn",
+   "sources_possibles": 7,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-28|k10-projektmanager-refus-dokument-archivieren#deckung",
+   "tor": "dokumentAblage.archivieren",
+   "profil": "projektmanager",
+   "manque_ancre": [
+    "id"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-11-27|lnb|rueckweg|dokumentAblage.entwurfAnlegen#kontrolle",
+   "source_profil": "lnb",
+   "sources_possibles": 10,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "id=dok-vt2609-ln-b01-kw48"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-28|k10-statistiker-refus-abschluss#deckung",
+   "tor": "abschlussRepository.oeffnen",
+   "profil": "statistiker",
+   "manque_ancre": [
+    "monat"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-12-03|lohn|recht-entzogen|abschlussRepository.oeffnen#kontrolle",
+   "source_profil": "lohn",
+   "sources_possibles": 8,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-28|k10-verwaltung-refus-lohn#deckung",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "profil": "verwaltung",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "monat",
+    "name",
+    "schicht",
+    "frist",
+    "grund"
+   ],
+   "source": "2026-11-29|lohn|ohne-g0|lohnKlaerungRepository.anlegen#kontrolle",
+   "source_profil": "lohn",
+   "sources_possibles": 7,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-28|k10-lohn-refus-unbest-rueckrepository-erinnern#deckung",
+   "tor": "rueckRepository.erinnern",
+   "profil": "lohn",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "tag"
+   ],
+   "source": "2026-11-29|einsatzleiter|passage|rueckRepository.erinnern#kontrolle",
+   "source_profil": "einsatzleiter",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-28|k10-unterkunft-refus-berichte-lesen#deckung",
+   "tor": "koordinationRepository.berichtAlsGelesen",
+   "profil": "unterkunft",
+   "manque_ancre": [
+    "id"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|teamleiter|passage|koordinationRepository.berichtAlsGelesen#kontrolle",
+   "source_profil": "teamleiter",
+   "sources_possibles": 5,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "id=vt2609-bericht-einsatzleiter-01"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-28|k10-teamleiter-refus-abschluss#deckung",
+   "tor": "abschlussRepository.oeffnen",
+   "profil": "teamleiter",
+   "manque_ancre": [
+    "monat"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-12-03|lohn|recht-entzogen|abschlussRepository.oeffnen#kontrolle",
+   "source_profil": "lohn",
+   "sources_possibles": 8,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "monat=2026-10"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-28|k10-einsatzleiter-refus-berichte-lesen#deckung",
+   "tor": "koordinationRepository.berichtAlsGelesen",
+   "profil": "einsatzleiter",
+   "manque_ancre": [
+    "id"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|teamleiter|passage|koordinationRepository.berichtAlsGelesen#kontrolle",
+   "source_profil": "teamleiter",
+   "sources_possibles": 5,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "id=vt2609-bericht-einsatzleiter-01"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-29|k10-verwaltung-refus-audit-mappe#deckung",
+   "tor": "auditMappeRepository.anlegen",
+   "profil": "verwaltung",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "titel"
+   ],
+   "source": "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle",
+   "source_profil": "qm",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-29|k10-projektmanager-refus-zeitbefund#deckung",
+   "tor": "zeitbefundRepository.abrechnungNachtragen",
+   "profil": "projektmanager",
+   "manque_ancre": [
+    "ort.d"
+   ],
+   "manque_valeur": [
+    "person.name",
+    "minuten",
+    "kategorie",
+    "text",
+    "grund"
+   ],
+   "source": "2026-12-04|gf|ohne-g0|zeitbefundRepository.abrechnungNachtragen#kontrolle",
+   "source_profil": "gf",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "ort.d=26.11"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-29|k10-statistiker-refus-ln-anforderung#deckung",
+   "tor": "lnAnfrageRepository.anfordern",
+   "profil": "statistiker",
+   "manque_ancre": [
+    "titel"
+   ],
+   "manque_valeur": [
+    "tag"
+   ],
+   "source": "2026-11-29|lnb|passage|lnAnfrageRepository.anfordern#kontrolle",
+   "source_profil": "lnb",
+   "sources_possibles": 6,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-29|k10-teamleiter-refus-bestaetigung#deckung",
+   "tor": "bestaetigungRepository.antwort",
+   "profil": "teamleiter",
+   "manque_ancre": [
+    "snap.b",
+    "snap.u"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle",
+   "source_profil": "mitarbeiter",
+   "sources_possibles": 5,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "snap.b=VT2609-B01 Frankfurt",
+    "snap.u=13:00-19:00"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-29|k10-lnb-refus-durchfuehrung#deckung",
+   "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+   "profil": "lnb",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "tag"
+   ],
+   "source": "2026-11-29|einsatzleiter|passage|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
+   "source_profil": "einsatzleiter",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-29|k10-unterkunft-refus-verlauf#deckung",
+   "tor": "verlaufRepository.richtigstellen",
+   "profil": "unterkunft",
+   "manque_ancre": [
+    "original.akteur",
+    "original.nachher"
+   ],
+   "manque_valeur": [
+    "grund",
+    "richtig"
+   ],
+   "source": "2026-11-29|teamleiter|passage|verlaufRepository.richtigstellen#kontrolle",
+   "source_profil": "teamleiter",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "original.akteur=Marek Wolf",
+    "original.nachher=durchgefuehrt"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-29|gf|veraltet|fahrgemeinschaftRepository.anlegen#kontrolle",
+   "tor": "fahrgemeinschaftRepository.anlegen",
+   "profil": "gf",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "zielOrt"
+   ],
+   "source": "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle",
+   "source_profil": "fahrgemeinschaft",
+   "sources_possibles": 9,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-30|k10-verwaltung-refus-plan#deckung",
+   "tor": "planungRepository.planKonfliktWahlSetzen",
+   "profil": "verwaltung",
+   "manque_ancre": [
+    "wahl"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|einsatzleiter|ohne-g0|planungRepository.planKonfliktWahlSetzen#kontrolle",
+   "source_profil": "einsatzleiter",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "wahl=server"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-30|k10-qm-refus-abschluss#deckung",
+   "tor": "abschlussRepository.oeffnen",
+   "profil": "qm",
+   "manque_ancre": [
+    "monat"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-12-03|lohn|recht-entzogen|abschlussRepository.oeffnen#kontrolle",
+   "source_profil": "lohn",
+   "sources_possibles": 8,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-30|k10-teamleiter-refus-audit-mappe#deckung",
+   "tor": "auditMappeRepository.anlegen",
+   "profil": "teamleiter",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "titel"
+   ],
+   "source": "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle",
+   "source_profil": "qm",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-30|k10-qm-refus-lohn#deckung",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "profil": "qm",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "monat",
+    "name",
+    "schicht",
+    "frist",
+    "grund"
+   ],
+   "source": "2026-11-29|lohn|ohne-g0|lohnKlaerungRepository.anlegen#kontrolle",
+   "source_profil": "lohn",
+   "sources_possibles": 7,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-30|k10-lnb-refus-fahrgemeinschaft#deckung",
+   "tor": "fahrgemeinschaftenRepository.ablehnen",
+   "profil": "lnb",
+   "manque_ancre": [
+    "daten.baustelle",
+    "daten.fahrer.name"
+   ],
+   "manque_valeur": [
+    "daten.datum",
+    "grund"
+   ],
+   "source": "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.ablehnen#kontrolle",
+   "source_profil": "fahrgemeinschaft",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "daten.baustelle=VT2609-B03 Karlsruhe",
+    "daten.fahrer.name=Sarah Collins"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-11-30|k10-lnb-refus-unterkunft#deckung",
+   "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
+   "profil": "lnb",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "patch.kandidatAbKm"
+   ],
+   "source": "2026-11-30|unterkunft|passage|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
+   "source_profil": "unterkunft",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-01|k10-statistiker-refus-bestaetigung#deckung",
+   "tor": "bestaetigungRepository.antwort",
+   "profil": "statistiker",
+   "manque_ancre": [
+    "snap.b",
+    "snap.u"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle",
+   "source_profil": "mitarbeiter",
+   "sources_possibles": 5,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "snap.b=VT2609-B01 Frankfurt",
+    "snap.u=13:00-19:00"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-01|k10-mitarbeiter-refus-profil-fuhrparkrepository-pannemelden#deckung",
+   "tor": "fuhrparkRepository.panneMelden",
+   "profil": "mitarbeiter",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "beschreibung"
+   ],
+   "source": "2026-11-27|mitarbeiter|passage|fuhrparkRepository.panneMelden#kontrolle",
+   "source_profil": "mitarbeiter",
+   "sources_possibles": 6,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-01|k10-fuhrpark-refus-postfach-dokumentablage-archivieren#deckung",
+   "tor": "dokumentAblage.archivieren",
+   "profil": "fuhrpark",
+   "manque_ancre": [
+    "id"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-11-27|lnb|rueckweg|dokumentAblage.entwurfAnlegen#kontrolle",
+   "source_profil": "lnb",
+   "sources_possibles": 10,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "id=dok-vt2609-ln-b01-kw48"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-01|k10-lnb-refus-fuhrpark#deckung",
+   "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "profil": "lnb",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "verbrauchAuto",
+    "verbrauchBus"
+   ],
+   "source": "2026-11-30|fuhrpark|passage|fuhrparkRepository.einstellungenSpeichern#kontrolle",
+   "source_profil": "fuhrpark",
+   "sources_possibles": 6,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-01|k10-kraftstoff-refus-fzereignis-fuhrparkrepository-ereignisspeichern#deckung",
+   "tor": "fuhrparkRepository.ereignisSpeichern",
+   "profil": "kraftstoff",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "fahrzeugId",
+    "typ",
+    "datum",
+    "kosten",
+    "beschreibung"
+   ],
+   "source": "2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisSpeichern#kontrolle",
+   "source_profil": "fuhrpark",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-01|k10-lnb-refus-verlauf#deckung",
+   "tor": "verlaufRepository.richtigstellen",
+   "profil": "lnb",
+   "manque_ancre": [
+    "original.akteur",
+    "original.nachher"
+   ],
+   "manque_valeur": [
+    "grund",
+    "richtig"
+   ],
+   "source": "2026-11-29|teamleiter|passage|verlaufRepository.richtigstellen#kontrolle",
+   "source_profil": "teamleiter",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "original.akteur=Marek Wolf",
+    "original.nachher=durchgefuehrt"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-02|k10-verwaltung-refus-durchfuehrung#deckung",
+   "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+   "profil": "verwaltung",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "tag"
+   ],
+   "source": "2026-11-29|einsatzleiter|passage|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
+   "source_profil": "einsatzleiter",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-02|k10-statistiker-refus-audit-mappe#deckung",
+   "tor": "auditMappeRepository.anlegen",
+   "profil": "statistiker",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "titel"
+   ],
+   "source": "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle",
+   "source_profil": "qm",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-02|k10-mitarbeiter-refus-profil-fuhrparkrepository-fahrzeuganfragestelle#deckung",
+   "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
+   "profil": "mitarbeiter",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-11-27|mitarbeiter|ohne-g0|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle",
+   "source_profil": "mitarbeiter",
+   "sources_possibles": 7,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-02|k10-statistiker-refus-lohn#deckung",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "profil": "statistiker",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "monat",
+    "name",
+    "schicht",
+    "frist",
+    "grund"
+   ],
+   "source": "2026-11-29|lohn|ohne-g0|lohnKlaerungRepository.anlegen#kontrolle",
+   "source_profil": "lohn",
+   "sources_possibles": 7,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-02|k10-unterkunft-refus-dokument-archivieren#deckung",
+   "tor": "dokumentAblage.archivieren",
+   "profil": "unterkunft",
+   "manque_ancre": [
+    "id"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-11-27|lnb|rueckweg|dokumentAblage.entwurfAnlegen#kontrolle",
+   "source_profil": "lnb",
+   "sources_possibles": 10,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "id=dok-vt2609-ln-b01-kw48"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-02|k10-teamleiter-refus-fahrgemeinschaft#deckung",
+   "tor": "fahrgemeinschaftenRepository.ablehnen",
+   "profil": "teamleiter",
+   "manque_ancre": [
+    "daten.baustelle",
+    "daten.fahrer.name"
+   ],
+   "manque_valeur": [
+    "daten.datum",
+    "grund"
+   ],
+   "source": "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.ablehnen#kontrolle",
+   "source_profil": "fahrgemeinschaft",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "daten.baustelle=VT2609-B03 Karlsruhe",
+    "daten.fahrer.name=Sarah Collins"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-02|k10-lnb-refus-berichte-lesen#deckung",
+   "tor": "koordinationRepository.berichtAlsGelesen",
+   "profil": "lnb",
+   "manque_ancre": [
+    "id"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|teamleiter|passage|koordinationRepository.berichtAlsGelesen#kontrolle",
+   "source_profil": "teamleiter",
+   "sources_possibles": 5,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "id=vt2609-bericht-einsatzleiter-01"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-02|k10-unterkunft-refus-zeitbefund#deckung",
+   "tor": "zeitbefundRepository.abrechnungNachtragen",
+   "profil": "unterkunft",
+   "manque_ancre": [
+    "ort.d"
+   ],
+   "manque_valeur": [
+    "person.name",
+    "minuten",
+    "kategorie",
+    "text",
+    "grund"
+   ],
+   "source": "2026-12-04|gf|ohne-g0|zeitbefundRepository.abrechnungNachtragen#kontrolle",
+   "source_profil": "gf",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "ort.d=26.11"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-02|k10-einsatzleiter-refus-dokument-archivieren#deckung",
+   "tor": "dokumentAblage.archivieren",
+   "profil": "einsatzleiter",
+   "manque_ancre": [
+    "id"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-11-27|lnb|rueckweg|dokumentAblage.entwurfAnlegen#kontrolle",
+   "source_profil": "lnb",
+   "sources_possibles": 10,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-02|k10-kraftstoff-refus-fzereignis-fuhrparkrepository-ereignisloeschen#deckung",
+   "tor": "fuhrparkRepository.ereignisLoeschen",
+   "profil": "kraftstoff",
+   "manque_ancre": [
+    "id"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-11-28|fuhrpark|ohne-grund|fuhrparkRepository.ereignisLoeschen#kontrolle",
+   "source_profil": "fuhrpark",
+   "sources_possibles": 6,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-03|k10-fahrgemeinschaft-refus-ln-anforderung#deckung",
+   "tor": "lnAnfrageRepository.anfordern",
+   "profil": "fahrgemeinschaft",
+   "manque_ancre": [
+    "titel"
+   ],
+   "manque_valeur": [
+    "tag"
+   ],
+   "source": "2026-11-29|lnb|passage|lnAnfrageRepository.anfordern#kontrolle",
+   "source_profil": "lnb",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "titel=VT2609-B07 Kaiserslautern"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-03|k10-verwaltung-refus-fahrgemeinschaft#deckung",
+   "tor": "fahrgemeinschaftenRepository.ablehnen",
+   "profil": "verwaltung",
+   "manque_ancre": [
+    "daten.baustelle",
+    "daten.fahrer.name"
+   ],
+   "manque_valeur": [
+    "daten.datum",
+    "grund"
+   ],
+   "source": "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.ablehnen#kontrolle",
+   "source_profil": "fahrgemeinschaft",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "daten.baustelle=VT2609-B03 Karlsruhe",
+    "daten.fahrer.name=Sarah Collins"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-03|k10-statistiker-refus-plan#deckung",
+   "tor": "planungRepository.planKonfliktWahlSetzen",
+   "profil": "statistiker",
+   "manque_ancre": [
+    "wahl"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|einsatzleiter|passage|planungRepository.planKonfliktWahlSetzen#kontrolle",
+   "source_profil": "einsatzleiter",
+   "sources_possibles": 6,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-03|k10-qm-refus-bestaetigung#deckung",
+   "tor": "bestaetigungRepository.antwort",
+   "profil": "qm",
+   "manque_ancre": [
+    "snap.b",
+    "snap.u"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle",
+   "source_profil": "mitarbeiter",
+   "sources_possibles": 5,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "snap.b=VT2609-B01 Frankfurt",
+    "snap.u=13:00-19:00"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-03|k10-teamleiter-refus-fuhrpark#deckung",
+   "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "profil": "teamleiter",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "verbrauchAuto",
+    "verbrauchBus"
+   ],
+   "source": "2026-11-30|fuhrpark|passage|fuhrparkRepository.einstellungenSpeichern#kontrolle",
+   "source_profil": "fuhrpark",
+   "sources_possibles": 6,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-03|k10-fahrgemeinschaft-refus-abschluss#deckung",
+   "tor": "abschlussRepository.oeffnen",
+   "profil": "fahrgemeinschaft",
+   "manque_ancre": [
+    "monat"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-12-03|lohn|recht-entzogen|abschlussRepository.oeffnen#kontrolle",
+   "source_profil": "lohn",
+   "sources_possibles": 8,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "monat=2026-10"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-03|verwaltung|monat-zu|verwaltungRepository.kostenWiederherstellen#kontrolle",
+   "tor": "verwaltungRepository.kostenWiederherstellen",
+   "profil": "verwaltung",
+   "manque_ancre": [
+    "bezeichnung"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-27|verwaltung|ohne-g0|verwaltungRepository.kostenWiederherstellen#kontrolle",
+   "source_profil": "verwaltung",
+   "sources_possibles": 4,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-04|k10-verwaltung-refus-fuhrpark#deckung",
+   "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "profil": "verwaltung",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "verbrauchAuto",
+    "verbrauchBus"
+   ],
+   "source": "2026-11-30|fuhrpark|passage|fuhrparkRepository.einstellungenSpeichern#kontrolle",
+   "source_profil": "fuhrpark",
+   "sources_possibles": 6,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-04|k10-qm-refus-plan#deckung",
+   "tor": "planungRepository.planKonfliktWahlSetzen",
+   "profil": "qm",
+   "manque_ancre": [
+    "wahl"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|einsatzleiter|ohne-g0|planungRepository.planKonfliktWahlSetzen#kontrolle",
+   "source_profil": "einsatzleiter",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "wahl=server"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-05|k10-verwaltung-refus-berichte-lesen#deckung",
+   "tor": "koordinationRepository.berichtAlsGelesen",
+   "profil": "verwaltung",
+   "manque_ancre": [
+    "id"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|teamleiter|passage|koordinationRepository.berichtAlsGelesen#kontrolle",
+   "source_profil": "teamleiter",
+   "sources_possibles": 5,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "id=vt2609-bericht-einsatzleiter-01"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-05|k10-projektmanager-refus-ln-anforderung#deckung",
+   "tor": "lnAnfrageRepository.anfordern",
+   "profil": "projektmanager",
+   "manque_ancre": [
+    "titel"
+   ],
+   "manque_valeur": [
+    "tag"
+   ],
+   "source": "2026-11-29|lnb|passage|lnAnfrageRepository.anfordern#kontrolle",
+   "source_profil": "lnb",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "titel=VT2609-B07 Kaiserslautern"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-05|k10-projektmanager-refus-abschluss#deckung",
+   "tor": "abschlussRepository.oeffnen",
+   "profil": "projektmanager",
+   "manque_ancre": [
+    "monat"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-12-03|lohn|recht-entzogen|abschlussRepository.oeffnen#kontrolle",
+   "source_profil": "lohn",
+   "sources_possibles": 8,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "monat=2026-10"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-06|k10-fahrgemeinschaft-refus-lohn#deckung",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "profil": "fahrgemeinschaft",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "monat",
+    "name",
+    "schicht",
+    "frist",
+    "grund"
+   ],
+   "source": "2026-11-29|lohn|ohne-g0|lohnKlaerungRepository.anlegen#kontrolle",
+   "source_profil": "lohn",
+   "sources_possibles": 7,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-06|k10-statistiker-refus-durchfuehrung#deckung",
+   "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+   "profil": "statistiker",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "tag"
+   ],
+   "source": "2026-11-29|einsatzleiter|passage|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
+   "source_profil": "einsatzleiter",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-06|k10-verwaltung-refus-verlauf#deckung",
+   "tor": "verlaufRepository.richtigstellen",
+   "profil": "verwaltung",
+   "manque_ancre": [
+    "original.akteur",
+    "original.nachher"
+   ],
+   "manque_valeur": [
+    "grund",
+    "richtig"
+   ],
+   "source": "2026-11-29|teamleiter|passage|verlaufRepository.richtigstellen#kontrolle",
+   "source_profil": "teamleiter",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "original.akteur=Marek Wolf",
+    "original.nachher=durchgefuehrt"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-06|k10-teamleiter-refus-dokument-archivieren#deckung",
+   "tor": "dokumentAblage.archivieren",
+   "profil": "teamleiter",
+   "manque_ancre": [
+    "id"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-11-27|lnb|rueckweg|dokumentAblage.entwurfAnlegen#kontrolle",
+   "source_profil": "lnb",
+   "sources_possibles": 10,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "id=dok-vt2609-ln-b01-kw48"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-06|k10-lnb-refus-dokument-archivieren#deckung",
+   "tor": "dokumentAblage.archivieren",
+   "profil": "lnb",
+   "manque_ancre": [
+    "id"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-11-27|lnb|rueckweg|dokumentAblage.entwurfAnlegen#kontrolle",
+   "source_profil": "lnb",
+   "sources_possibles": 10,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-06|k10-fahrgemeinschaft-refus-bestaetigung#deckung",
+   "tor": "bestaetigungRepository.antwort",
+   "profil": "fahrgemeinschaft",
+   "manque_ancre": [
+    "snap.b",
+    "snap.u"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle",
+   "source_profil": "mitarbeiter",
+   "sources_possibles": 5,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "snap.b=VT2609-B01 Frankfurt",
+    "snap.u=13:00-19:00"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-06|k10-kraftstoff-refus-fzkosten-fuhrparkrepository-kfzkostenspeichern#deckung",
+   "tor": "fuhrparkRepository.kfzKostenSpeichern",
+   "profil": "kraftstoff",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "art",
+    "fahrzeugId",
+    "bezeichnung",
+    "betrag",
+    "datum"
+   ],
+   "source": "2026-11-29|fuhrpark|passage|fuhrparkRepository.kfzKostenSpeichern#kontrolle",
+   "source_profil": "fuhrpark",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-06|fuhrpark|korrektur-kfz-november|F-VT2601#v3",
+   "tor": "fuhrparkRepository.kfzKostenSpeichern",
+   "profil": "fuhrpark",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "fahrzeugId",
+    "bezeichnung"
+   ],
+   "source": "2026-11-29|fuhrpark|passage|fuhrparkRepository.kfzKostenSpeichern#kontrolle",
+   "source_profil": "fuhrpark",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-07|k10-projektmanager-refus-bestaetigung#deckung",
+   "tor": "bestaetigungRepository.antwort",
+   "profil": "projektmanager",
+   "manque_ancre": [
+    "snap.b",
+    "snap.u"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle",
+   "source_profil": "mitarbeiter",
+   "sources_possibles": 5,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "snap.b=VT2609-B01 Frankfurt",
+    "snap.u=13:00-19:00"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-07|k10-statistiker-refus-fahrgemeinschaft#deckung",
+   "tor": "fahrgemeinschaftenRepository.ablehnen",
+   "profil": "statistiker",
+   "manque_ancre": [
+    "daten.baustelle",
+    "daten.fahrer.name"
+   ],
+   "manque_valeur": [
+    "daten.datum",
+    "grund"
+   ],
+   "source": "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.ablehnen#kontrolle",
+   "source_profil": "fahrgemeinschaft",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "daten.baustelle=VT2609-B03 Karlsruhe",
+    "daten.fahrer.name=Sarah Collins"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-07|k10-qm-refus-durchfuehrung#deckung",
+   "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+   "profil": "qm",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "tag"
+   ],
+   "source": "2026-11-29|einsatzleiter|passage|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
+   "source_profil": "einsatzleiter",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-07|k10-statistiker-refus-unterkunft#deckung",
+   "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
+   "profil": "statistiker",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "patch.kandidatAbKm"
+   ],
+   "source": "2026-11-30|unterkunft|passage|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
+   "source_profil": "unterkunft",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-07|k10-qm-refus-unterkunft#deckung",
+   "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
+   "profil": "qm",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "patch.kandidatAbKm"
+   ],
+   "source": "2026-11-30|unterkunft|passage|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
+   "source_profil": "unterkunft",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-07|k10-fahrgemeinschaft-refus-audit-mappe#deckung",
+   "tor": "auditMappeRepository.anlegen",
+   "profil": "fahrgemeinschaft",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "titel"
+   ],
+   "source": "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle",
+   "source_profil": "qm",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-07|k10-einsatzleiter-refus-ln-anforderung#deckung",
+   "tor": "lnAnfrageRepository.anfordern",
+   "profil": "einsatzleiter",
+   "manque_ancre": [
+    "titel"
+   ],
+   "manque_valeur": [
+    "tag"
+   ],
+   "source": "2026-11-29|gf|veraltet|lnAnfrageRepository.anfordern#kontrolle",
+   "source_profil": "gf",
+   "sources_possibles": 6,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-07|k10-kraftstoff-refus-fzkosten-fuhrparkrepository-kfzkostenloeschen#deckung",
+   "tor": "fuhrparkRepository.kfzKostenLoeschen",
+   "profil": "kraftstoff",
+   "manque_ancre": [
+    "id"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-11-29|fuhrpark|ohne-grund|fuhrparkRepository.kfzKostenLoeschen#kontrolle",
+   "source_profil": "fuhrpark",
+   "sources_possibles": 6,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-08|k10-projektmanager-refus-audit-mappe#deckung",
+   "tor": "auditMappeRepository.anlegen",
+   "profil": "projektmanager",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "titel"
+   ],
+   "source": "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle",
+   "source_profil": "qm",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-08|k10-projektmanager-refus-lohn#deckung",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "profil": "projektmanager",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "monat",
+    "name",
+    "schicht",
+    "frist",
+    "grund"
+   ],
+   "source": "2026-11-29|lohn|ohne-g0|lohnKlaerungRepository.anlegen#kontrolle",
+   "source_profil": "lohn",
+   "sources_possibles": 7,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-08|k10-statistiker-refus-fuhrpark#deckung",
+   "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "profil": "statistiker",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "verbrauchAuto",
+    "verbrauchBus"
+   ],
+   "source": "2026-11-30|fuhrpark|passage|fuhrparkRepository.einstellungenSpeichern#kontrolle",
+   "source_profil": "fuhrpark",
+   "sources_possibles": 6,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-08|k10-verwaltung-refus-zeitbefund#deckung",
+   "tor": "zeitbefundRepository.abrechnungNachtragen",
+   "profil": "verwaltung",
+   "manque_ancre": [
+    "ort.d"
+   ],
+   "manque_valeur": [
+    "person.name",
+    "minuten",
+    "kategorie",
+    "text",
+    "grund"
+   ],
+   "source": "2026-12-04|gf|ohne-g0|zeitbefundRepository.abrechnungNachtragen#kontrolle",
+   "source_profil": "gf",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "ort.d=26.11"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-08|k10-qm-refus-fahrgemeinschaft#deckung",
+   "tor": "fahrgemeinschaftenRepository.ablehnen",
+   "profil": "qm",
+   "manque_ancre": [
+    "daten.baustelle",
+    "daten.fahrer.name"
+   ],
+   "manque_valeur": [
+    "daten.datum",
+    "grund"
+   ],
+   "source": "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.ablehnen#kontrolle",
+   "source_profil": "fahrgemeinschaft",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "daten.baustelle=VT2609-B03 Karlsruhe",
+    "daten.fahrer.name=Sarah Collins"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-08|k10-statistiker-refus-verlauf#deckung",
+   "tor": "verlaufRepository.richtigstellen",
+   "profil": "statistiker",
+   "manque_ancre": [
+    "original.akteur",
+    "original.nachher"
+   ],
+   "manque_valeur": [
+    "grund",
+    "richtig"
+   ],
+   "source": "2026-11-29|teamleiter|passage|verlaufRepository.richtigstellen#kontrolle",
+   "source_profil": "teamleiter",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "original.akteur=Marek Wolf",
+    "original.nachher=durchgefuehrt"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-08|k10-qm-refus-verlauf#deckung",
+   "tor": "verlaufRepository.richtigstellen",
+   "profil": "qm",
+   "manque_ancre": [
+    "original.akteur",
+    "original.nachher"
+   ],
+   "manque_valeur": [
+    "grund",
+    "richtig"
+   ],
+   "source": "2026-11-29|teamleiter|passage|verlaufRepository.richtigstellen#kontrolle",
+   "source_profil": "teamleiter",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "original.akteur=Marek Wolf",
+    "original.nachher=durchgefuehrt"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-08|k10-kraftstoff-refus-postfach-dokumentablage-archivieren#deckung",
+   "tor": "dokumentAblage.archivieren",
+   "profil": "kraftstoff",
+   "manque_ancre": [
+    "id"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-11-27|lnb|rueckweg|dokumentAblage.entwurfAnlegen#kontrolle",
+   "source_profil": "lnb",
+   "sources_possibles": 10,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "id=dok-vt2609-ln-b01-kw48"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-08|k10-fahrgemeinschaft-refus-plan#deckung",
+   "tor": "planungRepository.planKonfliktWahlSetzen",
+   "profil": "fahrgemeinschaft",
+   "manque_ancre": [
+    "wahl"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|einsatzleiter|ohne-g0|planungRepository.planKonfliktWahlSetzen#kontrolle",
+   "source_profil": "einsatzleiter",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "wahl=server"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-09|k10-projektmanager-refus-plan#deckung",
+   "tor": "planungRepository.planKonfliktWahlSetzen",
+   "profil": "projektmanager",
+   "manque_ancre": [
+    "wahl"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|einsatzleiter|ohne-g0|planungRepository.planKonfliktWahlSetzen#kontrolle",
+   "source_profil": "einsatzleiter",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "wahl=server"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-09|k10-verwaltung-refus-dokument-archivieren#deckung",
+   "tor": "dokumentAblage.archivieren",
+   "profil": "verwaltung",
+   "manque_ancre": [
+    "id"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-11-27|lnb|rueckweg|dokumentAblage.entwurfAnlegen#kontrolle",
+   "source_profil": "lnb",
+   "sources_possibles": 10,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "id=dok-vt2609-ln-b01-kw48"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-09|k10-statistiker-refus-berichte-lesen#deckung",
+   "tor": "koordinationRepository.berichtAlsGelesen",
+   "profil": "statistiker",
+   "manque_ancre": [
+    "id"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|teamleiter|passage|koordinationRepository.berichtAlsGelesen#kontrolle",
+   "source_profil": "teamleiter",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-09|k10-unterkunft-refus-abschluss#deckung",
+   "tor": "abschlussRepository.oeffnen",
+   "profil": "unterkunft",
+   "manque_ancre": [
+    "monat"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-12-04|master|ohne-m0|abschlussRepository.oeffnen#kontrolle",
+   "source_profil": "master",
+   "sources_possibles": 8,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-09|k10-qm-refus-fuhrpark#deckung",
+   "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "profil": "qm",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "verbrauchAuto",
+    "verbrauchBus"
+   ],
+   "source": "2026-11-30|fuhrpark|passage|fuhrparkRepository.einstellungenSpeichern#kontrolle",
+   "source_profil": "fuhrpark",
+   "sources_possibles": 6,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-09|k10-unterkunft-refus-ln-anforderung#deckung",
+   "tor": "lnAnfrageRepository.anfordern",
+   "profil": "unterkunft",
+   "manque_ancre": [
+    "titel"
+   ],
+   "manque_valeur": [
+    "tag"
+   ],
+   "source": "2026-11-29|lnb|passage|lnAnfrageRepository.anfordern#kontrolle",
+   "source_profil": "lnb",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "titel=VT2609-B07 Kaiserslautern"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-09|gf|veraltet|auditMappeRepository.gleisSetzen#kontrolle",
+   "tor": "auditMappeRepository.gleisSetzen",
+   "profil": "gf",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "posten.0.name",
+    "posten.0.funktion",
+    "posten.0.fortbildung",
+    "posten.0.nachweisArt"
+   ],
+   "source": "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle",
+   "source_profil": "qm",
+   "sources_possibles": 4,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-09|gf|veraltet|auditMappeRepository.umfangSetzen#kontrolle",
+   "tor": "auditMappeRepository.umfangSetzen",
+   "profil": "gf",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "auswahl.zeitraum.von",
+    "auswahl.zeitraum.bis"
+   ],
+   "source": "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle",
+   "source_profil": "qm",
+   "sources_possibles": 4,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-10|k10-material-refus-postfach-dokumentablage-papierlnanlegen#deckung",
+   "tor": "dokumentAblage.papierLnAnlegen",
+   "profil": "material",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "herkunft",
+    "datei.name"
+   ],
+   "source": "2026-11-28|lnb|passage|dokumentAblage.papierLnAnlegen#kontrolle",
+   "source_profil": "lnb",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-10|k10-teamleiter-refus-lohn#deckung",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "profil": "teamleiter",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "monat",
+    "name",
+    "schicht",
+    "frist",
+    "grund"
+   ],
+   "source": "2026-11-29|lohn|ohne-g0|lohnKlaerungRepository.anlegen#kontrolle",
+   "source_profil": "lohn",
+   "sources_possibles": 7,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-10|k10-einsatzleiter-refus-lohn#deckung",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "profil": "einsatzleiter",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "monat",
+    "name",
+    "schicht",
+    "frist",
+    "grund"
+   ],
+   "source": "2026-11-29|lohn|ohne-g0|lohnKlaerungRepository.anlegen#kontrolle",
+   "source_profil": "lohn",
+   "sources_possibles": 7,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-11|k10-unterkunft-refus-bestaetigung#deckung",
+   "tor": "bestaetigungRepository.antwort",
+   "profil": "unterkunft",
+   "manque_ancre": [
+    "snap.b",
+    "snap.u"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle",
+   "source_profil": "mitarbeiter",
+   "sources_possibles": 5,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "snap.b=VT2609-B01 Frankfurt",
+    "snap.u=13:00-19:00"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-11|k10-kraftstoff-refus-fzliste-fuhrparkrepository-einstellungenspeicher#deckung",
+   "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "profil": "kraftstoff",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "verbrauchAuto",
+    "verbrauchBus"
+   ],
+   "source": "2026-11-30|fuhrpark|passage|fuhrparkRepository.einstellungenSpeichern#kontrolle",
+   "source_profil": "fuhrpark",
+   "sources_possibles": 6,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-11|k10-fahrgemeinschaft-refus-durchfuehrung#deckung",
+   "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+   "profil": "fahrgemeinschaft",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "tag"
+   ],
+   "source": "2026-11-29|einsatzleiter|passage|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
+   "source_profil": "einsatzleiter",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-12|k10-projektmanager-refus-durchfuehrung#deckung",
+   "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+   "profil": "projektmanager",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "tag"
+   ],
+   "source": "2026-11-29|einsatzleiter|passage|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
+   "source_profil": "einsatzleiter",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-12|k10-unterkunft-refus-audit-mappe#deckung",
+   "tor": "auditMappeRepository.anlegen",
+   "profil": "unterkunft",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "titel"
+   ],
+   "source": "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle",
+   "source_profil": "qm",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-12|k10-statistiker-refus-zeitbefund#deckung",
+   "tor": "zeitbefundRepository.abrechnungNachtragen",
+   "profil": "statistiker",
+   "manque_ancre": [
+    "ort.d"
+   ],
+   "manque_valeur": [
+    "person.name",
+    "minuten",
+    "kategorie",
+    "text",
+    "grund"
+   ],
+   "source": "2026-12-04|gf|ohne-g0|zeitbefundRepository.abrechnungNachtragen#kontrolle",
+   "source_profil": "gf",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "ort.d=26.11"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-12|k10-unterkunft-refus-lohn#deckung",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "profil": "unterkunft",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "monat",
+    "name",
+    "schicht",
+    "frist",
+    "grund"
+   ],
+   "source": "2026-11-29|lohn|ohne-g0|lohnKlaerungRepository.anlegen#kontrolle",
+   "source_profil": "lohn",
+   "sources_possibles": 7,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-12|k10-teamleiter-refus-unterkunft#deckung",
+   "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
+   "profil": "teamleiter",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "patch.kandidatAbKm"
+   ],
+   "source": "2026-11-30|unterkunft|passage|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
+   "source_profil": "unterkunft",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-12|k10-qm-refus-zeitbefund#deckung",
+   "tor": "zeitbefundRepository.abrechnungNachtragen",
+   "profil": "qm",
+   "manque_ancre": [
+    "ort.d"
+   ],
+   "manque_valeur": [
+    "person.name",
+    "minuten",
+    "kategorie",
+    "text",
+    "grund"
+   ],
+   "source": "2026-12-04|gf|ohne-g0|zeitbefundRepository.abrechnungNachtragen#kontrolle",
+   "source_profil": "gf",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "ort.d=26.11"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-12|k10-fahrgemeinschaft-refus-fuhrpark#deckung",
+   "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "profil": "fahrgemeinschaft",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "verbrauchAuto",
+    "verbrauchBus"
+   ],
+   "source": "2026-11-30|fuhrpark|passage|fuhrparkRepository.einstellungenSpeichern#kontrolle",
+   "source_profil": "fuhrpark",
+   "sources_possibles": 6,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-13|k10-projektmanager-refus-fahrgemeinschaft#deckung",
+   "tor": "fahrgemeinschaftenRepository.ablehnen",
+   "profil": "projektmanager",
+   "manque_ancre": [
+    "daten.baustelle",
+    "daten.fahrer.name"
+   ],
+   "manque_valeur": [
+    "daten.datum",
+    "grund"
+   ],
+   "source": "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.ablehnen#kontrolle",
+   "source_profil": "fahrgemeinschaft",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "daten.baustelle=VT2609-B03 Karlsruhe",
+    "daten.fahrer.name=Sarah Collins"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-13|k10-statistiker-refus-dokument-archivieren#deckung",
+   "tor": "dokumentAblage.archivieren",
+   "profil": "statistiker",
+   "manque_ancre": [
+    "id"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-11-27|lnb|rueckweg|dokumentAblage.entwurfAnlegen#kontrolle",
+   "source_profil": "lnb",
+   "sources_possibles": 10,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-13|k10-unterkunft-refus-plan#deckung",
+   "tor": "planungRepository.planKonfliktWahlSetzen",
+   "profil": "unterkunft",
+   "manque_ancre": [
+    "wahl"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|einsatzleiter|ohne-g0|planungRepository.planKonfliktWahlSetzen#kontrolle",
+   "source_profil": "einsatzleiter",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "wahl=server"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-13|k10-qm-refus-dokument-archivieren#deckung",
+   "tor": "dokumentAblage.archivieren",
+   "profil": "qm",
+   "manque_ancre": [
+    "id"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-11-27|lnb|rueckweg|dokumentAblage.entwurfAnlegen#kontrolle",
+   "source_profil": "lnb",
+   "sources_possibles": 10,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-13|k10-lnb-refus-abschluss#deckung",
+   "tor": "abschlussRepository.oeffnen",
+   "profil": "lnb",
+   "manque_ancre": [
+    "monat"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-12-04|master|ohne-m0|abschlussRepository.oeffnen#kontrolle",
+   "source_profil": "master",
+   "sources_possibles": 8,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-13|k10-lnb-refus-lohn#deckung",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "profil": "lnb",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "monat",
+    "name",
+    "schicht",
+    "frist",
+    "grund"
+   ],
+   "source": "2026-11-29|lohn|ohne-g0|lohnKlaerungRepository.anlegen#kontrolle",
+   "source_profil": "lohn",
+   "sources_possibles": 7,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-13|k10-fahrgemeinschaft-refus-berichte-lesen#deckung",
+   "tor": "koordinationRepository.berichtAlsGelesen",
+   "profil": "fahrgemeinschaft",
+   "manque_ancre": [
+    "id"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|teamleiter|passage|koordinationRepository.berichtAlsGelesen#kontrolle",
+   "source_profil": "teamleiter",
+   "sources_possibles": 5,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "id=vt2609-bericht-einsatzleiter-01"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-14|k10-mitarbeiter-refus-heute-materialrepository-nichterhaltenmelden#deckung",
+   "tor": "materialRepository.nichtErhaltenMelden",
+   "profil": "mitarbeiter",
+   "manque_ancre": [
+    "artikelId"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|mitarbeiter|passage|materialRepository.nichtErhaltenMelden#kontrolle",
+   "source_profil": "mitarbeiter",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-14|k10-projektmanager-refus-fuhrpark#deckung",
+   "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "profil": "projektmanager",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "verbrauchAuto",
+    "verbrauchBus"
+   ],
+   "source": "2026-11-30|fuhrpark|passage|fuhrparkRepository.einstellungenSpeichern#kontrolle",
+   "source_profil": "fuhrpark",
+   "sources_possibles": 6,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-14|k10-fahrgemeinschaft-refus-unterkunft#deckung",
+   "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
+   "profil": "fahrgemeinschaft",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "patch.kandidatAbKm"
+   ],
+   "source": "2026-11-30|unterkunft|passage|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
+   "source_profil": "unterkunft",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-15|k10-mitarbeiter-refus-plan-bestaetigungrepository-antwort#deckung",
+   "tor": "bestaetigungRepository.antwort",
+   "profil": "mitarbeiter",
+   "manque_ancre": [
+    "snap.b",
+    "snap.u"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle",
+   "source_profil": "mitarbeiter",
+   "sources_possibles": 5,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "snap.b=VT2609-B01 Frankfurt",
+    "snap.u=13:00-19:00"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-15|k10-projektmanager-refus-berichte-lesen#deckung",
+   "tor": "koordinationRepository.berichtAlsGelesen",
+   "profil": "projektmanager",
+   "manque_ancre": [
+    "id"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|teamleiter|passage|koordinationRepository.berichtAlsGelesen#kontrolle",
+   "source_profil": "teamleiter",
+   "sources_possibles": 5,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "id=vt2609-bericht-einsatzleiter-01"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-15|k10-fahrgemeinschaft-refus-verlauf#deckung",
+   "tor": "verlaufRepository.richtigstellen",
+   "profil": "fahrgemeinschaft",
+   "manque_ancre": [
+    "original.akteur",
+    "original.nachher"
+   ],
+   "manque_valeur": [
+    "grund",
+    "richtig"
+   ],
+   "source": "2026-11-29|teamleiter|passage|verlaufRepository.richtigstellen#kontrolle",
+   "source_profil": "teamleiter",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "original.akteur=Marek Wolf",
+    "original.nachher=durchgefuehrt"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-15|k10-projektmanager-refus-unterkunft#deckung",
+   "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
+   "profil": "projektmanager",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "patch.kandidatAbKm"
+   ],
+   "source": "2026-11-30|unterkunft|passage|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
+   "source_profil": "unterkunft",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-15|k10-lohn-refus-plan-planungrepository-praesenzsetzen#deckung",
+   "tor": "planungRepository.praesenzSetzen",
+   "profil": "lohn",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "kasten"
+   ],
+   "source": "2026-11-26|einsatzleiter|passage|planungRepository.praesenzSetzen#kontrolle",
+   "source_profil": "einsatzleiter",
+   "sources_possibles": 8,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-15|k10-einsatzleiter-refus-abschluss#deckung",
+   "tor": "abschlussRepository.oeffnen",
+   "profil": "einsatzleiter",
+   "manque_ancre": [
+    "monat"
+   ],
+   "manque_valeur": [
+    "grund"
+   ],
+   "source": "2026-12-04|master|ohne-m0|abschlussRepository.oeffnen#kontrolle",
+   "source_profil": "master",
+   "sources_possibles": 8,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-16|k10-einsatzleiter-refus-verlauf#deckung",
+   "tor": "verlaufRepository.richtigstellen",
+   "profil": "einsatzleiter",
+   "manque_ancre": [
+    "original.akteur",
+    "original.nachher"
+   ],
+   "manque_valeur": [
+    "grund",
+    "richtig"
+   ],
+   "source": "2026-11-29|teamleiter|passage|verlaufRepository.richtigstellen#kontrolle",
+   "source_profil": "teamleiter",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "original.akteur=Marek Wolf",
+    "original.nachher=durchgefuehrt"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-16|k10-mitarbeiter-refus-plan-bestaetigungrepository-wochebestaetigen#deckung",
+   "tor": "bestaetigungRepository.wocheBestaetigen",
+   "profil": "mitarbeiter",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "tag"
+   ],
+   "source": "2026-11-26|mitarbeiter|passage|bestaetigungRepository.wocheBestaetigen#kontrolle",
+   "source_profil": "mitarbeiter",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-16|k10-verwaltung-refus-ln-anforderung#deckung",
+   "tor": "lnAnfrageRepository.anfordern",
+   "profil": "verwaltung",
+   "manque_ancre": [
+    "titel"
+   ],
+   "manque_valeur": [
+    "tag"
+   ],
+   "source": "2026-11-29|lnb|passage|lnAnfrageRepository.anfordern#kontrolle",
+   "source_profil": "lnb",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "titel=VT2609-B07 Kaiserslautern"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-16|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-antragstellen#deckung",
+   "tor": "sonstigeAntraegeRepository.antragStellen",
+   "profil": "mitarbeiter",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "betrag",
+    "grund"
+   ],
+   "source": "2026-11-26|mitarbeiter|ohne-g0|sonstigeAntraegeRepository.antragStellen#kontrolle",
+   "source_profil": "mitarbeiter",
+   "sources_possibles": 12,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-16|k10-projektmanager-refus-verlauf#deckung",
+   "tor": "verlaufRepository.richtigstellen",
+   "profil": "projektmanager",
+   "manque_ancre": [
+    "original.akteur",
+    "original.nachher"
+   ],
+   "manque_valeur": [
+    "grund",
+    "richtig"
+   ],
+   "source": "2026-11-29|teamleiter|passage|verlaufRepository.richtigstellen#kontrolle",
+   "source_profil": "teamleiter",
+   "sources_possibles": 6,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "original.akteur=Marek Wolf",
+    "original.nachher=durchgefuehrt"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-16|k10-unterkunft-refus-durchfuehrung#deckung",
+   "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+   "profil": "unterkunft",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "tag"
+   ],
+   "source": "2026-11-29|einsatzleiter|passage|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
+   "source_profil": "einsatzleiter",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-16|k10-lnb-refus-bestaetigung#deckung",
+   "tor": "bestaetigungRepository.antwort",
+   "profil": "lnb",
+   "manque_ancre": [
+    "snap.b",
+    "snap.u"
+   ],
+   "manque_valeur": [],
+   "source": "2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle",
+   "source_profil": "mitarbeiter",
+   "sources_possibles": 5,
+   "meme_perimetre": false,
+   "objets_hors_perimetre": [
+    "snap.b=VT2609-B01 Frankfurt",
+    "snap.u=13:00-19:00"
+   ],
+   "refus_attendu_ecrit": true
+  },
+  {
+   "essai": "2026-12-16|k10-einsatzleiter-refus-audit-mappe#deckung",
+   "tor": "auditMappeRepository.anlegen",
+   "profil": "einsatzleiter",
+   "manque_ancre": [],
+   "manque_valeur": [
+    "titel"
+   ],
+   "source": "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle",
+   "source_profil": "qm",
+   "sources_possibles": 5,
+   "meme_perimetre": true,
+   "objets_hors_perimetre": [],
+   "refus_attendu_ecrit": true
+  }
+ ]
+}
