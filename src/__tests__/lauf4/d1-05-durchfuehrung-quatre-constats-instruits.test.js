@@ -46,6 +46,18 @@
 //  Mon verdict part à M4 et à COORD : ces quatre lignes sont du bruit
 //  d'instrument (classe C), pas de la part d'app — la cause est dans ce que le
 //  contrôle ATTEND, pas dans ce que l'app FAIT.
+//
+//  16.10.2026 · CE BANC EST DANS LA FAMILLE `rolle`/`drole` — voir
+//  `d1-30-le-refus-qui-arrive-apres-le-clic.test.js` et le balayage de
+//  `TABLEAU/D1.md` ㉛. Son acteur porte `rolle:` et PAS `drole:`, et
+//  `torWache` ne lit que `drole` : sans lui, « hors session : rien a juger »,
+//  la garde se TAIT (clause 250 ⑥). Ce que ce banc mesure est donc vrai et
+//  PLUS ETROIT que son titre ne le laisse croire : il montre qu'aucun MOTIF
+//  de refus ne revient, pas qu'aucun REFUS n'est possible — un profil sans
+//  droit d'ecrire ce domaine ferait LEVER la meme porte.
+//  > UN BANC QUI POSE UN ACTEUR DANS LE CHAMP QUE LA GARDE NE LIT PAS NE
+//  > MESURE PAS UNE PORTE GARDEE : IL MESURE LA MEME PORTE SANS SA GARDE,
+//  > ET IL PASSE.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
