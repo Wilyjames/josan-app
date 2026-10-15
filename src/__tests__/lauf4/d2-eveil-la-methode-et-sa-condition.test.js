@@ -46,6 +46,12 @@ const OUTIL = "docs/AUTOPILOT/VT2609/LAUF-4/outils/D2/eveil-ou-defaut.mjs";
 const { corpsDePorte, ancrage, excursions } = await import(`${RACINE}/${OUTIL}`);
 
 const git = (...a) => execFileSync("git", a, { encoding: "utf8", maxBuffer: 1 << 28, cwd: RACINE });
+/** Un commit DÉCLARÉ existe-t-il ? Un cas déclaré qui a disparu doit ROUGIR,
+ *  jamais être sauté : c'est tout l'intérêt de le déclarer. */
+const gitOk = (sha) => {
+  try { execFileSync("git", ["cat-file", "-e", `${sha}^{commit}`], { cwd: RACINE, stdio: "ignore" }); return true; }
+  catch { return false; }
+};
 const emp = (s) => createHash("sha256").update(String(s)).digest("hex").slice(0, 12);
 const lignes = (s) => String(s).split("\n").length;
 
@@ -115,13 +121,72 @@ describe("③ et il détecte l'immobilité", () => {
 });
 
 describe("④ un banc n'est jamais une porte", () => {
-  it("le résolveur écarte les fichiers de banc", () => {
+  // CE QUE M4 A TROUVÉ ICI, SUR MA DEMANDE, ET ELLE A RAISON.
+  // Ces trois clauses épinglaient le TEXTE SOURCE de l'outil, et la première
+  // épinglait un COMMENTAIRE (l. 377) tandis que le comportement est à la
+  // l. 382. Mesuré : on supprime `.filter((f) => !estBanc(f))` et on garde le
+  // commentaire — LES TROIS CLAUSES RESTENT VERTES. Ce n'était pas « vert sans
+  // mesurer » : ça mesurait quelque chose. Mais ça mesurait de la PROSE, ET LA
+  // PROSE SURVIT À LA SUPPRESSION DU CODE QU'ELLE DÉCRIT.
+  // Je les garde — un commentaire qui disparaît est aussi une perte — mais
+  // elles ne sont plus seules : la clause suivante mesure le COMPORTEMENT, et
+  // c'est elle qui rougirait.
+  it("la phrase est écrite (prose : elle survit au code, donc elle ne suffit pas)", () => {
     const T = readFileSync(`${RACINE}/${OUTIL}`, "utf8");
     expect(T).toContain("UN BANC N'EST JAMAIS UNE PORTE");
     expect(T).toMatch(/estBanc\s*=\s*\(f\)\s*=>/);
     expect(T).toContain("__tests__");
   });
-});
+
+  // ET MON PREMIER ESSAI DE CETTE CLAUSE A ÉCHOUÉ À MESURER, ce qui est la
+  // troisième fois dans ce fichier. Je l'avais pointée sur `antwort` : or le
+  // RESSERREMENT PAR LE DÉPÔT rattrape ce cas (aucun banc n'exporte
+  // `bestaetigungRepository`), donc la résolution réussit avec OU SANS
+  // l'exclusion. Mesuré en sabotant l'outil : la clause restait VERTE pendant
+  // que deux autres rougissaient. **Un mauvais témoin ne rougit pas.**
+  // Le témoin qui mord est `hinterlegen` : sans l'exclusion, le resserrement
+  // garde DEUX fichiers — le vrai, et MON PROPRE BANC
+  // `d2-lohn-export-rejoue-la-decision-28.test.js`, qui cite l'export du dépôt
+  // dans une chaîne. L'outil rend alors « INDÉTERMINÉ (2 fichiers candidats) ».
+  // Le piège que je décrivais est causé par mes propres fichiers, dans deux
+  // bancs différents.
+  //
+  // ET LA PREMIÈRE VERSION DE CETTE CLAUSE S'EST CONTAMINÉE ELLE-MÊME, ce qui
+  // est la quatrième fois dans ce fichier et la plus nette. J'avais écrit la
+  // chaîne cherchée EN CLAIR dans ce commentaire : le scan a donc trouvé TROIS
+  // fichiers au lieu de deux, le troisième étant CE FICHIER-CI, à cause de ma
+  // propre prose. Rouge immédiat, et la bonne espèce de rouge.
+  // > UNE CLAUSE QUI SCANNE DES SOURCES NE DOIT PAS CONTENIR LA CHAÎNE QU'ELLE
+  // > CHERCHE — sinon elle se compte elle-même. C'est la forme littérale de
+  // > « un banc n'est jamais une porte », appliquée au banc qui le vérifie.
+  it("ET L'EXCLUSION PORTE : sans elle, mon propre banc devient candidat", () => {
+    const motif = "(async +hinterlegen *\\(|function +hinterlegen *\\(|hinterlegen *: *(async *)?\\()";
+    const tous = git("grep", "-l", "-E", motif, "--", "src").trim().split("\n").filter(Boolean);
+    const estBanc = (f) => /(^|\/)__tests__\//.test(f) || /\.test\.[jt]sx?$/.test(f);
+    const portePattern = /export (const|function|async function) lohnExportRepository\b/;
+    const narrow = (fs) => fs.filter((f) => portePattern.test(readFileSync(`${RACINE}/${f}`, "utf8")));
+
+    // ① SANS l'exclusion, le resserrement par le dépôt laisse DEUX candidats…
+    const sansExclusion = narrow(tous);
+    expect(sansExclusion.length, "deux candidats : l'outil ne pourrait pas trancher").toBe(2);
+    // …et l'intrus est un banc À MOI, qui cite le dépôt dans une chaîne.
+    expect(sansExclusion.filter(estBanc), "mon banc est l'intrus").toEqual(
+      ["src/__tests__/lauf4/d2-lohn-export-rejoue-la-decision-28.test.js"]);
+
+    // ② AVEC l'exclusion, il reste UN seul candidat : le fichier d'app.
+    const avecExclusion = narrow(tous.filter((f) => !estBanc(f)));
+    expect(avecExclusion, "hit unique, et c'est la porte réelle").toEqual(
+      ["src/modules/dateien/lohnexport.js"]);
+
+    // ③ ET LE COMPORTEMENT, JOUÉ DE BOUT EN BOUT : l'outil résout vers l'app.
+    const r = jouer("--preuve", "BEWEIS-BANC-2026-12-04.jsonl",
+      "--geste", "2026-12-04|lohn|datev-november|2026-11#v3", "--kontrolle", "IDEMPOTENCE");
+    expect(r.out, "résolu vers l'app").toContain("FICHIER     src/modules/dateien/lohnexport.js");
+    expect(r.out, "et pas d'ambiguïté").not.toContain("fichiers candidats");
+    for (const f of tous.filter(estBanc)) {
+      expect(r.out, `aucun banc cité comme fichier de porte : ${f}`).not.toContain(`FICHIER     ${f}`);
+    }
+  });});
 
 describe("⑤ joué : l'outil rend ÉVEIL quand les deux moitiés sont prouvées", () => {
   it("sur `lohnExportRepository.hinterlegen`, PASS → FAIL", () => {
@@ -195,21 +260,49 @@ describe("⑥ et il REFUSE de conclure quand la signature manque", () => {
 //      réelle d'un rejeu. L'outil relève donc les détours et les DIT.
 // ------------------------------------------------------------
 describe("⑦ les limites sont mesurées, et elles voyagent avec le verdict", () => {
+  // CE QUE M4 A TROUVÉ ICI, SUR MA DEMANDE — et c'est la forme (a) que je lui
+  // avais demandé de chercher : UNE ASSERTION SOUS UN `if`.
+  //   `if (instrument) expect(ancrage(instrument.c).exact).toBe(false);`
+  // Elle cherchait son cas dans une FENÊTRE GLISSANTE des 80 derniers commits
+  // du dossier. Elle mesurait aujourd'hui, et elle se serait TUE en silence le
+  // jour où ce commit sortirait de la fenêtre : ma septième espèce en version
+  // lente, programmée pour devenir verte-sans-mesurer sans que rien ne rougisse.
+  //
+  // ET J'AI TROUVÉ PIRE QUE CE QU'ELLE A MESURÉ, en refaisant sa mesure :
+  // elle relève le cas au RANG 13/80, et moi au RANG 6/80 — sur la MÊME
+  // clause. Parce que `git log -80 -- <dossier>` SANS RÉVISION NOMMÉE lit
+  // l'ancêtrie du HEAD COURANT : elle lit depuis sa branche, moi depuis
+  // `l4c-d2`. **Aucune des deux marges n'était « la » marge**, et le verdict de
+  // la clause dépendait de la branche où elle tournait. C'est exactement le
+  // défaut qu'elle m'avait appris et que j'avais corrigé DANS L'OUTIL
+  // (`--rev`, tête imprimée) — sans le corriger DANS MON BANC. Le dossier
+  // compte 2 376 commits : la fenêtre de 80 en voyait 3,4 %.
+  //
+  // REMÈDE, ET C'EST MON PROPRE PATRON : on DÉCLARE les deux cas par leur
+  // commit nommé et on ROUGIT quand ils ne sont plus là, au lieu de chercher
+  // dans une fenêtre et de se taire. Un commit nommé ne sort d'aucune fenêtre
+  // et ne dépend d'aucune branche. « Une citation se donne par son texte, et
+  // son numéro s'estampille de son socle » — ici la citation EST le commit.
   it("l'ancrage est EXACT quand le relevé nomme son socle, approximatif sinon", () => {
-    const nomme = git("log", "--format=%H", "-80", "--", "docs/AUTOPILOT/VT2609/LAUF-4")
-      .trim().split("\n").filter(Boolean)
-      .map((c) => ({ c, msg: git("log", "-1", "--format=%B", c) }))
-      .find((x) => /\bsocle\s+[0-9a-f]{7,40}\b/i.test(x.msg));
-    expect(nomme, "au moins un relevé nomme son socle").toBeTruthy();
-    expect(ancrage(nomme.c).exact, "celui-là est ancré exactement").toBe(true);
+    // ① LE CAS POSITIF, DÉCLARÉ : un relevé qui nomme son socle.
+    const AVEC_SOCLE = "ae7086039";
+    expect(gitOk(AVEC_SOCLE), `le commit déclaré ${AVEC_SOCLE} existe`).toBe(true);
+    expect(git("log", "-1", "--format=%B", AVEC_SOCLE), "et il nomme bien un socle")
+      .toMatch(/\bsocle\s+[0-9a-f]{7,40}\b/i);
+    expect(ancrage(AVEC_SOCLE).exact, "donc il est ancré exactement").toBe(true);
 
-    // « instrument figé <sha> » ne compte PAS comme socle : l'instrument,
-    // ce sont les scripts du banc, pas le code de l'app.
-    const instrument = git("log", "--format=%H", "-80", "--", "docs/AUTOPILOT/VT2609/LAUF-4")
-      .trim().split("\n").filter(Boolean)
-      .map((c) => ({ c, msg: git("log", "-1", "--format=%B", c) }))
-      .find((x) => /instrument fig/i.test(x.msg) && !/\bsocle\s+[0-9a-f]{7,40}\b/i.test(x.msg));
-    if (instrument) expect(ancrage(instrument.c).exact, "l'instrument n'est pas un socle").toBe(false);
+    // ② LE CAS NÉGATIF, DÉCLARÉ : « instrument figé <sha> » n'est PAS un socle —
+    //    l'instrument, ce sont les scripts du banc, pas le code de l'app.
+    //    Deux commits le portent, un de chaque fenêtre, et on les exige TOUS
+    //    LES DEUX : plus de `if`, plus de fenêtre, plus de dépendance de branche.
+    for (const INSTRUMENT of ["e360261ad", "ab7e138fa"]) {
+      expect(gitOk(INSTRUMENT), `le commit déclaré ${INSTRUMENT} existe`).toBe(true);
+      const msg = git("log", "-1", "--format=%B", INSTRUMENT);
+      expect(msg, `${INSTRUMENT} parle d'un instrument figé`).toMatch(/instrument fig/i);
+      expect(msg, `${INSTRUMENT} ne nomme AUCUN socle`).not.toMatch(/\bsocle\s+[0-9a-f]{7,40}\b/i);
+      expect(ancrage(INSTRUMENT).exact, `${INSTRUMENT} : l'instrument n'est pas un socle`).toBe(false);
+      expect(ancrage(INSTRUMENT).par, "et l'approximation est DITE").toContain("APPROXIMATION");
+    }
   });
 
   it("les détours du corps sont relevés sur tout le chemin, pas seulement aux bouts", () => {
