@@ -177,11 +177,26 @@ describe("⑤ la même porte, le même mois, AVEC la période : refusée", () =>
 // ------------------------------------------------------------
 describe("⑥ `ablehnen` n'a aucune période — et juge pourtant le mois", () => {
   it("elle le lit dans la CLÉ du Kasten", () => {
-    expect(L[191], ":192 — aucune période dans sa signature")
-      .toContain("async ablehnen({ key, nr, betrag, akteur, baustelle, grund");
-    expect(L[191]).not.toContain("zrVon");
-    expect(L[208], ":209 — le mois sort de la clé").toContain("/^(\\d{2})\\.(\\d{2})-\\d{2}\\.\\d{2}\\.(\\d{2})/");
-    expect(L[209], ":210 — et c'est CETTE date que le verrou reçoit").toContain("rechnungMonatVerriegelt(`20${wo[3]}-${wo[2]}-01`)");
+    // 15.10.2026 — CETTE CLAUSE ÉPINGLAIT `L[208]` ET `L[209]`, PAR INDEX
+    // ABSOLU, et c'était la fragilité même que je reproche aux citations de
+    // la file : un numéro bouge à chaque train. Ces deux lignes ont déjà
+    // voyagé — 185-186 avant le correctif n°465, 209-210 depuis — et une
+    // citation à 4 lignes près tombe sur DEUX LIGNES DE COMMENTAIRE, où un
+    // lecteur honnête conclut « le fait n'est pas là ». On localise donc par
+    // le TEXTE, et on vérifie l'APPARTENANCE à `ablehnen` par ses bornes.
+    const iDecl = L.findIndex((l) => l.includes("async ablehnen({"));
+    expect(iDecl, "`ablehnen` existe").toBeGreaterThan(-1);
+    expect(L[iDecl], "aucune période dans sa signature").not.toContain("zrVon");
+    expect(L[iDecl]).toContain("key, nr, betrag, akteur, baustelle, grund");
+
+    const iFin = L.findIndex((l, k) => k > iDecl && /^ {2}async \w+\(/.test(l));
+    const iWo = L.findIndex((l) => l.includes("const wo = /^(\\d{2})"));
+    const iZuAb = L.findIndex((l) => l.includes("rechnungMonatVerriegelt(`20${wo[3]}-${wo[2]}-01`)"));
+    expect(iWo, "la lecture de la clé se trouve par son texte").toBeGreaterThan(-1);
+    expect(iZuAb, "et l'appel au verrou aussi").toBeGreaterThan(-1);
+    expect(iZuAb, "les deux sont adjacentes").toBe(iWo + 1);
+    expect(iWo, "et elles vivent DANS `ablehnen`").toBeGreaterThan(iDecl);
+    expect(iZuAb, "avant la porte suivante").toBeLessThan(iFin === -1 ? L.length : iFin);
   });
 
   it("joué : sur le même mois clos, sans période, elle REFUSE", async () => {
