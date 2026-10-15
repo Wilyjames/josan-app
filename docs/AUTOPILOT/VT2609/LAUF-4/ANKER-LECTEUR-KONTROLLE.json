@@ -162,10 +162,10 @@
   },
   "pm-aushang-suivi": {
    "proposition": "ancre-a-poser",
-   "motif": "L'ecran msgs est rendu par quatre composants — `DispoChatFaeden.jsx`, `DispoPosteingang.jsx`, `MsgsView` (monolithe) et le WeekPicker — et AUCUN ne pose d'ancre. Les deux seules choses en portee sont `antrag.<id>` (venu des Antraege, un autre bloc) et le `.blatt` de la coque. La seule prise existante est une CLASSE CSS, `.chat-post-zeile` (DispoPosteingang.jsx:137). Ici : la carte d'un Aushang avec son compteur « n gelesen » et ses gestes.",
+   "motif": "L'ecran msgs est rendu par quatre composants — `DispoChatFaeden.jsx`, `DispoPosteingang.jsx`, `MsgsView` (monolithe) et le WeekPicker — et AUCUN ne pose d'ancre. Les deux seules choses en portee sont `antrag.<id>` (venu des Antraege, un autre bloc) et le `.blatt` de la coque. La seule prise existante est une CLASSE CSS, `.chat-post-zeile` (DispoPosteingang.jsx:137). Ici : la carte d'un Aushang avec son compteur « n gelesen » et ses gestes. — RECLASSE 15.10 (K7, sur mesure du lot d'ancres, ANC K2/D2) : l'element vit reellement dans `src/modules/anschlaege/components/SchwarzesBrett.jsx` (le composant Aushang reel), pas dans le monolithe `MsgsView`/`App.jsx` qui n'en rend rien. Mais CE FICHIER porte deja l'ancre d'un autre lot (data-anker=\"pm-aushang-veroeffentlichen\", SchwarzesBrett.jsx:287) et n'accepte aucune prop `anker` (signature verifiee : leser, darfVerwalten, gesamtMitarbeiter, toast, empfaengerQuellen) : poser l'ancre ici exige d'ecrire une ligne dans un fichier qui n'est pas celui du lot d'ancres — ni une initiative de ce lot, ni la mienne. Le classement etait faux, la dette de pose reste reelle : elle revient a l'hote (lot Anschlaege) ou a une decision de coordination, pas a un reclassement silencieux qui la ferait compter comme resolue.",
    "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MsgsView",
+    "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+    "komponente": "SchwarzesBrett",
     "quoi": "la carte d'un Aushang avec son compteur « n gelesen » et ses gestes"
    },
    "vocabulaire": "fiche",
@@ -3145,7 +3145,7 @@
   },
   "einsatzleiter-plan-kasten-poser": {
    "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la pose d'un nouveau Baustellenkasten dans la semaine, au meme endroit que la rangee de commandes ancree du Kasten — src/legacy/App.jsx:9884.",
+   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la pose d'un nouveau Baustellenkasten dans la semaine, au meme endroit que la rangee de commandes ancree du Kasten — src/legacy/App.jsx:9884. — PAS UN RECLASSEMENT, UN GEL (15.10, K7, sur alerte du lot d'ancres) : la balise visee est frozen mot pour mot par un test hors LAUF 4 — src/__tests__/agenten-phase2-wochenplan-s53-die-baustelle-die-nicht-erschien.test.js:87, `expect(APP).toContain(\"{!nurLesen&&<button className=\\\"btn-dark\\\" onClick={addB}>\");` — un test de la campagne SZENARIEN-100-LAUF du 05.09.2026 (S53), tracee a « la decision 25 de Wilfrid », donc anterieure a LAUF 4 et hors des trois lots courants. Poser une ancre sur ce bouton changerait le texte exact que ce test compare au caractere pres : le degeler n'est ni une initiative du lot d'ancres ni la mienne. La question a trancher est qui a le droit de reecrire cette assertion — remontee a la coordination / Wilfrid, pas resolue ici.",
    "poser": {
     "datei": "src/legacy/App.jsx",
     "komponente": "App",
