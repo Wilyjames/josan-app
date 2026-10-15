@@ -115,7 +115,7 @@
  "chatRepository.nachrichtBearbeiten": {
   "etat": "non",
   "cause": "i",
-  "note": "BRIEFS-S1-S2-S3.md cite \"ma-chat.fil.\"+f.konvId (MaChatSchichten.jsx:211) comme prise -- mais CETTE occurrence sert les cartes ABTEILUNG (art:\"abteilung\"), pas les fils de GROUPE (art:\"gruppe\", prefixe konvId \"b_...\"). La carte de groupe (meme fichier, ligne 259) porte data-anker=\"ma-chat.fil.\"+s.id, OU s EST LA SCHICHT, PAS LE konvId -- l'instrument de CET a conflate deux occurrences du meme nom d'attribut avec des clefs differentes. Confirme : konvId=\"b_23-11-29-11-26_b7\" (kontrollen.mjs) ne se retrouve nulle part comme attribut cliquable ; oeffneGruppe(s) calcule konvId DEPUIS s, jamais l'inverse. Meme defaut que le push precedent (dossierRepository), trouve cette fois avant de poser."
+  "note": "MOTIF UTILE (part CET, cc8a6ffaf) -- PRÉCISION SUR SA MESURE, à son invitation (« refais la mesure »). Elle dit « ancre de geste ABSENTE (et la clef de rangée aussi) » : c'est vrai pour la NAVIGATION, FAUX pour l'ACTION elle-même. Vérifié ligne par ligne, MaChatSchichten.jsx : l'ÉDITION d'un message a ses DEUX moitiés, complètes et déjà posées -- :510 `data-anker={\"ma-chat.nachricht.\"+m.id}` (bulle), :526 `data-anker={\"ma-chat.nachricht-bearbeiten.\"+m.id}` (ouvrir), :542 `data-anker={\"ma-chat.nachricht-text.\"+m.id}` (le champ), :546 `data-anker={\"ma-chat.nachricht-speichern.\"+m.id}` (sauver) -- quatre ancres, toutes keyed par nachrichtId, rien à poser ici. CE QUI MANQUE EST EN AMONT : atteindre le FIL DE GROUPE par konvId. La seule carte d'entrée (:259, `data-anker={\"ma-chat.fil.\"+s.id}`, onClick={()=>oeffneGruppe(s)}) est keyed par Schicht.id, jamais par konvId. ET CE N'EST PAS UNE SIMPLE ANCRE À POSER : oeffneGruppe(s) appelle `chatRepository.schichtKonvId(s)` (:136) qui est ASYNCHRONE (requête, possible trigger de création) -- konvId n'existe nulle part de façon synchrone au rendu de la liste, donc aucun attribut statique ne peut le porter sans que l'écran résolve CHAQUE Schicht visible par avance (changement de comportement, pas une pose d'ancre). Routage correct : cause i (obstacle structurel), pas iv. À COORD/K4 : soit précalculer schichtKonvId pour les Schichten affichées et exposer `data-anker={\"ma-chat.fil-konv.\"+konvId}` en plus de l'existant, soit fournir une voie de navigation directe par konvId ailleurs dans l'écran."
  },
  "chatRepository.reaktivieren": {
   "etat": "ecrit",
@@ -263,13 +263,13 @@
  },
  "fuhrparkRepository.loeschen": {
   "etat": "non",
-  "cause": "ii+iv",
-  "note": "BRIEFS-S1-S2-S3.md cite data-fuhrpark-key (FuhrparkBereich.jsx:1139) -- VERIFIE : cette ligne est la table PROTOKOLLE (UEBERGABE/RUECKGABE), pas la Fahrzeugliste. eingabe.id (\"vt2609-fz-09\") EST reel, mais le bouton reel (ligne 211, onClick=()=>loeschen(f)) ne porte AUCUN attribut : ni data-fuhrpark-key, ni data-anker. Confirme la lecture anterieure de CET (commit ad2bcd5b1 : \"AUCUNE ancre n'existe pour ces trois gestes\"), contredite a tort par le brief le plus recent -- a signaler."
+  "cause": "iv",
+  "note": "MOTIF UTILE (part assignée par CET, 15.10, tête cc8a6ffaf). CORRECTION à sa mesure : elle cite data-fuhrpark-key comme déjà posé (:1139) -- vérifié moi-même, :1139 est la table PROTOKOLLE (Übergabe/Rückgabe), sans rapport avec le véhicule (déjà établi au push 4, confirme ad2bcd5b1). Pour CE geste, NI la clef de rangée NI l'ancre n'existent : FuhrparkBereich.jsx:186 est `<div className={...} data-anker=\"fp.fahrzeug\">` (ancre FIXE de carte, pas de clef par élément) ; :211 le bouton 🗑 `onClick={()=>loeschen(f)}` ne porte aucun attribut. POUR QUE CE SOIT VRAI : poser `data-fuhrpark-key={f.id}` sur la carte (:186, en plus de l'ancre fixe existante) et `data-anker=\"fuhrpark.fuhrpark.fahrzeug-loeschen\"` sur le bouton (:211). Le gabarit, prêt à écrire dès que posé (vérifié sur loeschen(), :387-422 : frage() avec grund Pflicht, puis fp.loeschen({id,akteur,grund}), akteur du rôle de session) : {\"familie\":\"tor-fuhrparkRepository-loeschen\",\"schirm\":\"fuhrpark\",\"braucht\":[\"id\"],\"toren\":[\"fuhrparkRepository.loeschen\"],\"schritte\":[{\"klick\":\"[data-fuhrpark-key=\\\"${eingabe.id}\\\"] [data-anker=\\\"fuhrpark.fuhrpark.fahrzeug-loeschen\\\"]\",\"nav\":true},{\"fuelle\":\".frage-box .frage-voll\",\"wert\":\"$eingabe.grund\"},{\"bestaetige\":true}]}"
  },
  "fuhrparkRepository.versicherungLoeschen": {
   "etat": "non",
-  "cause": "ii+iv",
-  "note": "Meme fausse prise que fuhrparkRepository.loeschen (:1139, table PROTOKOLLE). VERIFIE : le tableau FAHRZEUGVERSICHERUNG (FuhrparkBereich.jsx:1896) n'a NI data-fuhrpark-key NI data-anker sur <tr key={v.id}> ni sur le bouton 🗑 (onClick=()=>loeschen(v)). eingabe.id (\"vt2609-vs-lauf4-1\") est reel mais rien ne le vise a l'ecran."
+  "cause": "iv",
+  "note": "MOTIF UTILE (part CET, cc8a6ffaf). Même correction que loeschen : :1139 (PROTOKOLLE) n'a aucun rapport. Vérifié directement sur la table FAHRZEUGVERSICHERUNG, FuhrparkBereich.jsx:1896 : `<tr key={v.id}>` sans attribut, bouton 🗑 `onClick={()=>loeschen(v)}` sans attribut non plus. POUR QUE CE SOIT VRAI : poser `data-fuhrpark-key={v.id}` sur le `<tr>` (:1896) et `data-anker=\"fuhrpark.fuhrpark.versicherung-loeschen\"` sur le 🗑 (même ligne). Gabarit prêt (vérifié sur loeschen(v), :1861-1875 : frage() grund Pflicht, puis fp.versicherungLoeschen({id,grund})) : {\"familie\":\"tor-fuhrparkRepository-versicherungLoeschen\",\"schirm\":\"fuhrpark\",\"braucht\":[\"id\"],\"toren\":[\"fuhrparkRepository.versicherungLoeschen\"],\"schritte\":[{\"klick\":\"[data-fuhrpark-key=\\\"${eingabe.id}\\\"] [data-anker=\\\"fuhrpark.fuhrpark.versicherung-loeschen\\\"]\",\"nav\":true},{\"fuelle\":\".frage-box .frage-voll\",\"wert\":\"$eingabe.grund\"},{\"bestaetige\":true}]}"
  },
  "fuhrparkRepository.zuordnen": {
   "etat": "non",
@@ -383,8 +383,8 @@
  },
  "fuhrparkRepository.versicherungSpeichern": {
   "etat": "non",
-  "cause": "ii+iv",
-  "note": "Meme fausse prise. Le bouton ✎ du meme tableau (FuhrparkBereich.jsx:1896) n'a aucun attribut non plus ; le formulaire d'edition (fahrzeugId, versicherungsnummer, von, bis, beitrag) est bien rempli par eingabe mais ne s'ouvre que depuis cette ligne sans selecteur."
+  "cause": "iv",
+  "note": "MOTIF UTILE (part CET, cc8a6ffaf), MAIS PLUS GRAND QUE LES DEUX AUTRES -- à dire, pas à cacher. Même table (:1896, tr sans attribut). Le bouton ✎ (même ligne, onClick={()=>setForm({...v})}) ouvre un FORMULAIRE À SIX CHAMPS (:1883-1889 : Fahrzeug, Versicherungsnummer, Von, Bis, Beitrag, Status) qu'AUCUN n'a d'ancre -- zéro précédent dans ce fichier pour ancrer un champ de formulaire (vérifié : grep data-anker sur tout le fichier, 15 occurrences, toutes des conteneurs ou des boutons). Le bouton Speichern (:1890, onClick={speichern}) est FIXE et sert aussi la création -- lui non plus n'a pas d'ancre. POUR QUE CE SOIT VRAI, cinq poses et pas une : `data-fuhrpark-key={v.id}` sur le `<tr>` (:1896) ; `data-anker=\"fuhrpark.fuhrpark.versicherung-editieren\"` sur le ✎ (:1896) ; une ancre par champ du formulaire (:1883-1889, proposé : `fuhrpark.fuhrpark.versicherung-feld-<fahrzeug|nummer|von|bis|beitrag|status>`) ; `data-anker=\"fuhrpark.fuhrpark.versicherung-speichern\"` sur Speichern (:1890). Le gabarit une fois tout posé aurait un pas d'ouverture, six fuelle/waehle, un klick final -- je ne l'écris pas en détail ici tant que les noms de champ ne sont pas arbitrés (pas à moi de les choisir seule)."
  },
  "bueroRepository.konditionSetzen": {
   "etat": "non",

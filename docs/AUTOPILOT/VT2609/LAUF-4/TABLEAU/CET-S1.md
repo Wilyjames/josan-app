@@ -104,6 +104,22 @@ exactement la forme que j'allais écrire). Rien à poser dans mon paquet sur ce 
 piocher hors des 55. Demandé à CET ma part exacte (session_011iP8hGTEdjK2Pnxop61M5w) ;
 pas de réponse encore. Je n'invente pas de travail : j'attends son retour ou celui de
 COORD.
+
+## 15.10.2026, push 7
+
+RENDU cc8a6ffaf 0 gabarit, 4 motifs utiles (ma part exacte donnée par CET)
+
+Les 4 portes assignées (`fuhrparkRepository.{loeschen,versicherungLoeschen,
+versicherungSpeichern}`, `chatRepository.nachrichtBearbeiten`) restent non écrites —
+rendu normal sur cette part, dit par CET elle-même. Chaque motif nomme la clef de
+rangée et l'ancre exacte manquantes (convention `fuhrpark.fuhrpark.<geste>`), la ligne
+du bouton visé, et le gabarit prêt dès la pose. Deux corrections à la mesure de CET :
+les trois portes fuhrpark n'ont NI clef NI ancre (elle citait `:1139`, qui est la table
+PROTOKOLLE, sans rapport) ; `nachrichtBearbeiten` a ses ancres d'ACTION déjà complètes
+(keyed par nachrichtId) — seule la navigation par `konvId` manque, et ce n'est pas une
+ancre à poser mais un calcul asynchrone à précalculer (reclassée cause `i`, pas `iv`).
+Détail dans `CET-S1/_fini.txt`. En attente de la suite (223 portes non triables chez
+CET).
 pas un faux vert). Outil `role-voit-ecran.mjs` copié depuis `l4c-cet` et vérifié en
 marche sur cette branche, adopté pour toute porte restante. Aucune porte nouvelle
 assignée ; aucune action au-delà de cet accusé.

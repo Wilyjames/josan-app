@@ -135,3 +135,44 @@ i18n).
 Aucune action de ma part requise au-delà de cet accusé de réception -- aucune porte
 nouvelle assignée dans ce message, les 3 gabarits restent au catalogue tels que posés
 par CET.
+
+PUSH 7 — ma part exacte (4 portes, CET, tête cc8a6ffaf), 4 motifs utiles, pas de gabarit.
+
+CET a tranché : sur les 21 portes "la prise se vise", 1 déjà servie, 5 déjà réglées,
+15 ouvertes dont 4 seulement ont les deux moitiés (clef + ancre) -- donc 4 portes
+écrivables sur l'ensemble, pas 55. Ma part : fuhrparkRepository.loeschen,
+versicherungLoeschen, versicherungSpeichern, chatRepository.nachrichtBearbeiten --
+toutes déjà identifiées bloquées de mon côté (push 4/6). Elle demande un motif UTILE :
+nommer la clef de rangée existante, l'ancre exacte à poser (convention du fichier), la
+ligne du bouton visé, et le gabarit tel qu'il serait une fois l'ancre posée.
+
+Fait, avec une correction à sa propre mesure sur les trois portes fuhrpark : elle cite
+`data-fuhrpark-key` comme déjà posé (FuhrparkBereich.jsx:1139) -- vérifié à nouveau
+moi-même, :1139 est la table PROTOKOLLE (Übergabe/Rückgabe), sans rapport avec le
+véhicule ni l'assurance (déjà établi au push 4, confirme ad2bcd5b1 de CET elle-même).
+Pour les trois portes, NI la clef de rangée NI l'ancre de geste n'existent réellement :
+- `loeschen` (véhicule) : carte FahrzeugKarte (:186, ancre FIXE `fp.fahrzeug`, pas de
+  clef par élément), bouton 🗑 (:211) sans aucun attribut.
+- `versicherungLoeschen` : `<tr key={v.id}>` (:1896) sans attribut, bouton 🗑 (même
+  ligne) sans attribut.
+- `versicherungSpeichern` : même ligne pour l'ouverture (✎), MAIS le formulaire qu'elle
+  ouvre porte SIX CHAMPS SANS AUCUNE ANCRE (:1883-1889, Fahrzeug/Versicherungsnummer/
+  Von/Bis/Beitrag/Status) et le bouton Speichern (:1890, fixe, sert aussi la création)
+  n'en a pas non plus -- cinq poses nécessaires, pas une. Dit tel quel à CET : cette
+  porte est PLUS GRANDE que les deux autres, pas de la même taille.
+
+Pour `chatRepository.nachrichtBearbeiten`, correction inverse (à son invitation
+« refais la mesure ») : l'ACTION d'édition a ses deux moitiés déjà posées et complètes
+(MaChatSchichten.jsx:510,526,542,546, quatre ancres toutes keyed par nachrichtId --
+rien à poser côté action). Ce qui manque est en AMONT : la seule carte d'entrée du fil
+de groupe (:259) est keyed par Schicht.id, jamais par konvId, et CE N'EST PAS UNE
+SIMPLE ANCRE À POSER -- `oeffneGruppe(s)` résout konvId par un appel ASYNCHRONE
+(`schichtKonvId`, :136, requête/trigger possible), donc aucun attribut statique ne peut
+le porter sans que l'écran précalcule konvId pour chaque Schicht affichée. Reclassée
+cause `i` (obstacle structurel), pas `iv` (simple ancre absente) -- à router vers
+COORD/K4 avec cette précision, pas comme les trois fuhrpark.
+
+Chaque motif porte désormais le gabarit prêt à copier dès la pose de l'ancre qu'il
+nomme (sauf versicherungSpeichern, dont les noms de champ restent à arbitrer). Detail
+complet dans `_registre.txt`. Aucun gabarit posé ce tour -- c'est le rendu normal
+attendu par CET elle-même sur cette part.
