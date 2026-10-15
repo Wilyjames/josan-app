@@ -326,5 +326,23 @@
     "cause": "v",
     "note": "CONFIRMÉ (cause v). modules/notation/repository.js:993. Grep *.jsx : zéro appelant direct. Seul appelant réel : modules/antraege/repository.js:1475/1560, effet de cascade AUTOMATIQUE de sonstigeAntraegeRepository.checkinBuchen (calcul de ponctualité lors d'un check-in, jamais un clic séparé).",
     "recette": "aucune recette propre : porte uniquement atteinte en cascade automatique de checkinBuchen, jamais un geste indépendant"
+  },
+  "bueroRepository.pruefungAufheben": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "BueroTab.jsx:628-631 (daté 15.10) : le bouton final est ancré (data-anker=\"lohn.buero.pruefung-aufheben\" data-buero-key={e.id}, :638) mais il n'est rendu qu'APRÈS un clic de révélation sur <button className=\"linkbtn\">↩ {tt(\"Entscheidung zurücknehmen\")}</button> (:629-631), SANS AUCUNE ancre ni attribut de ligne. Ce lien partage sa <tr> avec le lien \"✎ Korrigieren\" (autre <td>) : les deux sont des .linkbtn de la même ligne, texte traduit, aucun discriminant stable pour choisir le bon sans texte ni position.",
+    "recette": "klick tr:has(button[data-anker=\"lohn.buero.loeschen\"]) button.linkbtn[?] nav ; fuelle .textarea (Grund) $eingabe.grund ; klick [data-anker=\"lohn.buero.pruefung-aufheben\"] — dès que l'app pose une ancre+data-buero-key sur le lien de révélation (:629)"
+  },
+  "bueroRepository.bearbeiten": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "BueroTab.jsx:664-669 (daté 15.10) : le bouton final (data-anker=\"lohn.buero.bearbeiten\" data-buero-key={e.id}, :717) est solide, MAIS le lien de révélation <button className=\"linkbtn\">✎ {tt(\"Korrigieren\")}</button> (:665-668) n'a aucune ancre. Celui-ci EST seul dans son <td className=\"lohn-zeile-akt\"> (partagé seulement avec le bouton loeschen, data-anker=\"lohn.buero.loeschen\"), donc td:has([data-anker=\"lohn.buero.loeschen\"][data-buero-key=...]) button.linkbtn le désignerait sans ambiguïté DANS CETTE TD — mais eingabe.id est une valeur de remplacement en prose (comme pruefen/loeschen/wiederherstellen), donc cette astuce de scoping par data-buero-key interpolé ne fonctionne pas non plus (la valeur interpolée ne correspondrait à aucun vrai id). Sans discriminant non traduit/non positionnel pour choisir LA bonne ligne parmi plusieurs écritures du mois, je ne peux pas garantir une ligne unique.",
+    "recette": "klick td:has(button.edp-del) button.linkbtn nav ; fuelle (textarea Grund der Korrektur) $eingabe.grund ; klick [data-anker=\"lohn.buero.bearbeiten\"] — risque : suppose UNE SEULE écriture Büro visible au moment du geste ; à confirmer avant de poser"
+  },
+  "bueroRepository.konditionSetzen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "BueroTab.jsx:488-513 (daté 15.10). Carte « ⚙ Büro-Konditionen » (idiome confirmé par tor-bueroRepository-konditionEntfernen déjà posé, même carte, même navigation onglet Büro texte \"Büro\" non traduit car nom propre). Mitarbeiter choisi par JosanWahl → data-wert (idiome déjà posé). MAIS le bouton « Speichern » final (:513, konditionSpeichern) n'a AUCUNE ancre ni testid — seule la classe partagée .btn-mini (utilisée par pruefen/pruefung-aufheben/bearbeiten/wiederherstellen dans le MÊME fichier, donc non exclusive).",
+    "recette": "geh lohnauto ; klick button:has-text(\"Büro\") nav ; waehle [data-wert sur le select Mitarbeiter de la carte Konditionen] $eingabe.maId ; waehle [select Modus] $eingabe.patch.modus ; fuelle [input Fix €/Monat] $eingabe.patch.fixgehalt ; klick [data-anker=\"lohn.buero.konditionen-speichern\"] — dès que l'app pose cette ancre sur le bouton Speichern (:513)"
   }
 }
