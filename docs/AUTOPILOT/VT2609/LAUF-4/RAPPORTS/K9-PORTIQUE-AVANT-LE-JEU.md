@@ -139,6 +139,65 @@ DEUX listes — 6 gestes sans `patch` du tout (§3) et 1 avec `patch` mais sans
 `patch.kandidatAbKm` (§4). C'est le même manque vu à deux profondeurs, et il se corrige d'une
 seule main.
 
+## 5. LES 259 GESTES BLOQUÉS FAUTE DE VALEURS SE COMPLÈTENT TOUS PAR RECOPIE
+
+Mesure du 15.10 au soir, sur les deux populations qui s'arrêtent au portique faute de valeurs :
+
+| population | gestes | un geste de la MÊME PORTE porte déjà toutes les clefs manquantes |
+| --- | --- | --- |
+| essais interdits bloqués par « pas non résolus » (§4 du 18h00 de ma page) | 129 | **129** — aucun manquant |
+| gestes « exige des valeurs » (§3 ci-dessus) | 130 | **130** — aucun manquant |
+
+**259 gestes, et pas un seul dont la valeur n'existe nulle part dans la fenêtre.** Le geste
+donneur est presque toujours le `passage` ou le `ohne-g0` de la même porte : celui qui fait
+l'acte autorisé porte déjà ce qu'il faut écrire, et la variante refusée ne l'a pas reçu.
+
+**Attention en lisant la colonne du donneur : son `id` ne dit pas sa porte.** Le donneur de
+`dokumentAblage.archivieren` s'appelle `…|dokumentAblage.entwurfAnlegen#kontrolle` parce que son
+id raconte le RÜCKWEG (il défait un brouillon en l'archivant) ; son `tor` est bien
+`dokumentAblage.archivieren`. L'appariement est fait sur `tor`, jamais sur le nom.
+
+**Et la nuance qui décide de la valeur du refus** : recopier une valeur, c'est faire désigner un
+OBJET RÉEL à l'essai interdit. C'est juste, mais si l'objet appartient au périmètre d'un autre
+acteur, le refus obtenu peut être un refus d'OBJET et non de DROIT. Recopier depuis un geste de
+la même porte ET du même périmètre d'objet quand c'en est un ; sinon dire dans le geste quel
+refus on attend.
+
+| gestes | porte | ce qui manque | un donneur de la même porte |
+| --- | --- | --- | --- |
+| 11 | `dokumentAblage.archivieren` | `id,grund` | `2026-11-27\|lnb\|rueckweg\|dokumentAblage.entwurfAnlegen#kontrolle` |
+| 10 | `fuhrparkRepository.einstellungenSpeichern` | `verbrauchAuto,verbrauchBus` | `2026-11-30\|fuhrpark\|passage\|fuhrparkRepository.einstellungenSpeichern#kontrolle` |
+| 10 | `lohnKlaerungRepository.anlegen` | `monat,name,schicht,grund,frist` | `2026-11-29\|lohn\|ohne-g0\|lohnKlaerungRepository.anlegen#kontrolle` |
+| 9 | `abschlussRepository.oeffnen` | `monat,grund` | `2026-11-26\|master\|funktion\|master-mois-reouvrir#v3` |
+| 9 | `bestaetigungRepository.antwort` | `snap` | `2026-11-26\|mitarbeiter\|passage\|bestaetigungRepository.antwort#kontrolle` |
+| 8 | `auditMappeRepository.anlegen` | `titel` | `2026-12-09\|qm\|passage\|auditMappeRepository.anlegen#kontrolle` |
+| 8 | `verlaufRepository.richtigstellen` | `original,grund,richtig` | `2026-11-29\|teamleiter\|passage\|verlaufRepository.richtigstellen#kontrolle` |
+| 7 | `fahrgemeinschaftenRepository.ablehnen` | `daten,grund` | `2026-11-26\|fahrgemeinschaft\|passage\|fahrgemeinschaftenRepository.ablehnen#kontrolle` |
+| 7 | `planungRepository.planKonfliktWahlSetzen` | `wahl` | `2026-11-26\|einsatzleiter\|ohne-g0\|planungRepository.planKonfliktWahlSetzen#kontrolle` |
+| 7 | `koordinationRepository.berichtAlsGelesen` | `id` | `2026-11-26\|teamleiter\|passage\|koordinationRepository.berichtAlsGelesen#kontrolle` |
+| 7 | `durchfuehrungRepository.alleDurchgefuehrt` | `tag` | `2026-11-29\|einsatzleiter\|passage\|durchfuehrungRepository.alleDurchgefuehrt#kontrolle` |
+| 6 | `zeitbefundRepository.abrechnungNachtragen` | `person,ort,minuten,kategorie,text,grund` | `2026-12-04\|gf\|ohne-g0\|zeitbefundRepository.abrechnungNachtragen#kontrolle` |
+| 6 | `lnAnfrageRepository.anfordern` | `tag,titel` | `2026-11-29\|lnb\|passage\|lnAnfrageRepository.anfordern#kontrolle` |
+| 6 | `unterkunftEntscheidungRegelnRepository.parameterSetzen` | `patch` | `2026-11-30\|unterkunft\|passage\|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle` |
+| 2 | `verwaltungRepository.kostenWiederherstellen` | `bezeichnung` | `2026-11-27\|verwaltung\|ohne-g0\|verwaltungRepository.kostenWiederherstellen#kontrolle` |
+| 1 | `zeitbefundRepository.melden` | `person,status` | `2026-11-26\|mitarbeiter\|passage\|zeitbefundRepository.melden#kontrolle` |
+| 1 | `verwaltungRepository.dokumentTypLoeschen` | `name` | `2026-11-26\|verwaltung\|ohne-grund\|verwaltungRepository.dokumentTypLoeschen#kontrolle` |
+| 1 | `rueckRepository.erinnern` | `tag` | `2026-11-29\|einsatzleiter\|passage\|rueckRepository.erinnern#kontrolle` |
+| 1 | `fahrgemeinschaftRepository.anlegen` | `zielOrt` | `2026-11-29\|fahrgemeinschaft\|passage\|fahrgemeinschaftRepository.anlegen#kontrolle` |
+| 1 | `dokumentAblage.versionAnlegen` | `grund` | `2026-11-27\|mitarbeiter\|rueckweg\|dokumentAblage.unterschreiben#kontrolle` |
+| 1 | `fuhrparkRepository.panneMelden` | `beschreibung` | `2026-11-27\|mitarbeiter\|passage\|fuhrparkRepository.panneMelden#kontrolle` |
+| 1 | `fuhrparkRepository.ereignisSpeichern` | `fahrzeugId,typ,datum,kosten,beschreibung` | `2026-11-28\|fuhrpark\|passage\|fuhrparkRepository.ereignisSpeichern#kontrolle` |
+| 1 | `fuhrparkRepository.fahrzeugAnfrageStellen` | `grund` | `2026-11-27\|mitarbeiter\|ohne-g0\|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle` |
+| 1 | `fuhrparkRepository.ereignisLoeschen` | `id,grund` | `2026-11-28\|fuhrpark\|ohne-grund\|fuhrparkRepository.ereignisLoeschen#kontrolle` |
+| 1 | `fuhrparkRepository.kfzKostenSpeichern` | `art,fahrzeugId,bezeichnung,betrag,datum` | `2026-11-29\|fuhrpark\|passage\|fuhrparkRepository.kfzKostenSpeichern#kontrolle` |
+| 1 | `fuhrparkRepository.kfzKostenSpeichern` | `fahrzeugId,bezeichnung` | `2026-11-29\|fuhrpark\|passage\|fuhrparkRepository.kfzKostenSpeichern#kontrolle` |
+| 1 | `fuhrparkRepository.kfzKostenLoeschen` | `id,grund` | `2026-11-29\|fuhrpark\|ohne-grund\|fuhrparkRepository.kfzKostenLoeschen#kontrolle` |
+| 1 | `dokumentAblage.papierLnAnlegen` | `herkunft,datei` | `2026-11-28\|lnb\|passage\|dokumentAblage.papierLnAnlegen#kontrolle` |
+| 1 | `materialRepository.nichtErhaltenMelden` | `artikelId` | `2026-11-26\|mitarbeiter\|passage\|materialRepository.nichtErhaltenMelden#kontrolle` |
+| 1 | `planungRepository.praesenzSetzen` | `kasten` | `2026-11-26\|einsatzleiter\|passage\|planungRepository.praesenzSetzen#kontrolle` |
+| 1 | `bestaetigungRepository.wocheBestaetigen` | `tag` | `2026-11-26\|mitarbeiter\|passage\|bestaetigungRepository.wocheBestaetigen#kontrolle` |
+| 1 | `sonstigeAntraegeRepository.antragStellen` | `betrag,grund` | `2026-11-26\|mitarbeiter\|ohne-g0\|sonstigeAntraegeRepository.antragStellen#kontrolle` |
+
 ## Ce que ce relevé NE dit pas
 
 · **Il ne dit rien des PASS.** Un geste qui passe le portique n'est pas un geste qui réussit :
