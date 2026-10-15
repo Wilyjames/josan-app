@@ -2653,23 +2653,12 @@
    }
   },
   "material-rueckgabe-freigeben": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le journal est ancre (`material.journal.liste`) mais pas la PRUEFUNG : le bouton « Freigeben » d'une restitution soumise et l'etat « in Pruefung » n'ont pas de surface dans MaterialVerfolgung.jsx.",
-   "poser": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
-    "komponente": "MaterialVerfolgung / Pruefung",
-    "quoi": "la ligne d'une restitution en attente, son etat et le bouton « Freigeben »"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 5,
-    "ecrans": [
-     "matverfolgung"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/material/components/MaterialVerfolgung.jsx:1088), passée de « ancre à poser » à « resolu ».] Le journal est ancre (`material.journal.liste`) mais pas la PRUEFUNG : le bouton « Freigeben » d'une restitution soumise et l'etat « in Pruefung » n'ont pas de surface dans MaterialVerfolgung.jsx.",
+   "anker": [
+    "material-rueckgabe-freigeben"
+   ],
+   "vocabulaire": "fiche"
   },
   "einsatzleiter-unbest-erinnern": {
    "proposition": "ancre-a-poser",
@@ -4010,24 +3999,12 @@
    }
   },
   "material-ausgeben-direkt": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. les boutons « Ausgeben » / « Zurücknehmen » de la liste ARTIKEL IM LAGER (la sortie directe vers un chantier) — src/modules/material/components/MaterialVerfolgung.jsx:1576. CONSTAT DU MODULE MATERIAL : `MaterialVerfolgung.jsx` ancre ONZE de ses commandes — toutes celles du JOURNAL (storno, fehlschlag, menge, annahme, loeschen, l.1335-1506) — et laisse nues celles de la VUE D'ENSEMBLE et du formulaire de transfert. Le journal est jouable, la surface qui l'alimente ne l'est pas.",
-   "poser": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
-    "komponente": "MaterialVerfolgung",
-    "von": 1576,
-    "quoi": "les boutons « Ausgeben » / « Zurücknehmen » de la liste ARTIKEL IM LAGER (la sortie directe vers un chantier)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 4,
-    "ecrans": [
-     "matverfolgung"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/material/components/MaterialVerfolgung.jsx:1576), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. les boutons « Ausgeben » / « Zurücknehmen » de la liste ARTIKEL IM LAGER (la sortie directe vers un chantier) — src/modules/material/components/MaterialVerfolgung.jsx:1576. CONSTAT DU MODULE MATERIAL : `MaterialVerfolgung.jsx` ancre ONZE de ses commandes — toutes celles du JOURNAL (storno, fehlschlag, menge, annahme, loeschen, l.1335-1506) — et laisse nues celles de la VUE D'ENSEMBLE et du formulaire de transfert. Le journal est jouable, la surface qui l'alimente ne l'est pas.",
+   "anker": [
+    "material-ausgeben-direkt"
+   ],
+   "vocabulaire": "fiche"
   },
   "material-lage-bestandslage": {
    "proposition": "resolu",
@@ -4164,25 +4141,12 @@
    }
   },
   "verwaltung-psa-livraison": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'APP REND BIEN UN ELEMENT, ET IL NE NOMME PAS LE GESTE. le retour d'une livraison (« Lieferung zurücknehmen », l.2709) ET son aller « ✓ Buchen », nu lui aussi — la fiche nomme les deux. La fiche du lecteur (« PSA & Kleidung › « ✓ Buchen » et « ↩ zurücknehmen » — la livraison ») nomme un geste ; ce qui est rendu nomme une LIGNE. LE SECOND COMPOSANT PARTAGE DU LOT, et il est plus gros que `RevisionKnopf`. `RueckwegKnopf` (src/modules/verwaltung/components/RueckwegKnopf.jsx) rend `data-testid={testId}` (l.72) et a ONZE usages, tous dans `VerwaltungBereich.jsx`. DIX d'entre eux passent un testId CLEE PAR LA LIGNE — `\"dokumenttyp-zurueck-\" + id`, `\"dok-zurueck-\"`, `\"schulung-zurueck-\"`, `\"psa-artikel-zurueck-\"`, `\"psa-bestellung-zurueck-\"`, `\"psa-lieferung-zurueck-\"`, `\"kosten-zurueck-\"`, `\"verfall-zurueck-\"` et les deux « endgueltig » — et UN SEUL passe un nom en toutes lettres (`testId=\"urlaubvorlage-entfernen\"`, l.1761). Une ancre clee par la ligne se trouve autant de fois qu'il y a de lignes : elle sert a cliquer UNE ligne, pas a nommer LE GESTE. PROPOSITION : un prop `anker` STABLE rendu en `data-anker={anker}` a cote du `data-testid` clee, dans le composant, puis le nom du geste passe aux onze appels. La maison fait deja ce couple — `data-anker=\"bestaetigung.entschieden\" data-id={r.id}` (UnbestaetigtBoard.jsx:662) : l'un nomme le geste, l'autre nomme la ligne.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/RueckwegKnopf.jsx",
-    "komponente": "RueckwegKnopf",
-    "von": 70,
-    "bis": 74,
-    "quoi": "un prop `anker` rendu en `data-anker={anker}` a cote du `data-testid={testId}` du bouton, PUIS `anker=\"verwaltung-psa-livraison\"` a l'appel « « ✓ Buchen » et « ↩ zurücknehmen » — la livraison » (src/modules/verwaltung/components/VerwaltungBereich.jsx:2709)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 4,
-    "ecrans": [
-     "psakleidung"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/verwaltung/components/VerwaltungBereich.jsx:2709), passée de « ancre à poser » à « resolu ».] L'APP REND BIEN UN ELEMENT, ET IL NE NOMME PAS LE GESTE. le retour d'une livraison (« Lieferung zurücknehmen », l.2709) ET son aller « ✓ Buchen », nu lui aussi — la fiche nomme les deux. La fiche du lecteur (« PSA & Kleidung › « ✓ Buchen » et « ↩ zurücknehmen » — la livraison ») nomme un geste ; ce qui est rendu nomme une LIGNE. LE SECOND COMPOSANT PARTAGE DU LOT, et il est plus gros que `RevisionKnopf`. `RueckwegKnopf` (src/modules/verwaltung/components/RueckwegKnopf.jsx) rend `data-testid={testId}` (l.72) et a ONZE usages, tous dans `VerwaltungBereich.jsx`. DIX d'entre eux passent un testId CLEE PAR LA LIGNE — `\"dokumenttyp-zurueck-\" + id`, `\"dok-zurueck-\"`, `\"schulung-zurueck-\"`, `\"psa-artikel-zurueck-\"`, `\"psa-bestellung-zurueck-\"`, `\"psa-lieferung-zurueck-\"`, `\"kosten-zurueck-\"`, `\"verfall-zurueck-\"` et les deux « endgueltig » — et UN SEUL passe un nom en toutes lettres (`testId=\"urlaubvorlage-entfernen\"`, l.1761). Une ancre clee par la ligne se trouve autant de fois qu'il y a de lignes : elle sert a cliquer UNE ligne, pas a nommer LE GESTE. PROPOSITION : un prop `anker` STABLE rendu en `data-anker={anker}` a cote du `data-testid` clee, dans le composant, puis le nom du geste passe aux onze appels. La maison fait deja ce couple — `data-anker=\"bestaetigung.entschieden\" data-id={r.id}` (UnbestaetigtBoard.jsx:662) : l'un nomme le geste, l'autre nomme la ligne.",
+   "anker": [
+    "verwaltung-psa-livraison"
+   ],
+   "vocabulaire": "fiche"
   },
   "fg-problem-klaeren": {
    "proposition": "ancre-a-poser",
@@ -4335,24 +4299,12 @@
    }
   },
   "material-verlust-melden": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ✖ Verlust » du journal, et son voisin « Schaden » (l.1503) — les deux seuls boutons nus d'une rangee dont les cinq autres sont ancres — src/modules/material/components/MaterialVerfolgung.jsx:1501. CONSTAT DU MODULE MATERIAL : `MaterialVerfolgung.jsx` ancre ONZE de ses commandes — toutes celles du JOURNAL (storno, fehlschlag, menge, annahme, loeschen, l.1335-1506) — et laisse nues celles de la VUE D'ENSEMBLE et du formulaire de transfert. Le journal est jouable, la surface qui l'alimente ne l'est pas.",
-   "poser": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
-    "komponente": "MaterialVerfolgung",
-    "von": 1501,
-    "quoi": "le bouton « ✖ Verlust » du journal, et son voisin « Schaden » (l.1503) — les deux seuls boutons nus d'une rangee dont les cinq autres sont ancres"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 3,
-    "ecrans": [
-     "matverfolgung"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/material/components/MaterialVerfolgung.jsx:1501), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ✖ Verlust » du journal, et son voisin « Schaden » (l.1503) — les deux seuls boutons nus d'une rangee dont les cinq autres sont ancres — src/modules/material/components/MaterialVerfolgung.jsx:1501. CONSTAT DU MODULE MATERIAL : `MaterialVerfolgung.jsx` ancre ONZE de ses commandes — toutes celles du JOURNAL (storno, fehlschlag, menge, annahme, loeschen, l.1335-1506) — et laisse nues celles de la VUE D'ENSEMBLE et du formulaire de transfert. Le journal est jouable, la surface qui l'alimente ne l'est pas.",
+   "anker": [
+    "material-verlust-melden"
+   ],
+   "vocabulaire": "fiche"
   },
   "mitarbeiter-ln": {
    "proposition": "resolu",
@@ -4836,25 +4788,12 @@
    }
   },
   "verwaltung-dokument-entfernen-retour": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'APP REND BIEN UN ELEMENT, ET IL NE NOMME PAS LE GESTE. les deux boutons du Papierkorb de l'Unterlagenkasten — « Dokument wiederherstellen » (l.1316) et « Dokument endgültig löschen » (l.1334) — tous deux via `RueckwegKnopf`, donc clees par la ligne. La fiche du lecteur (« Unterlagenkasten › 🗑 retirer et ↩ rendre un document ») nomme un geste ; ce qui est rendu nomme une LIGNE. LE SECOND COMPOSANT PARTAGE DU LOT, et il est plus gros que `RevisionKnopf`. `RueckwegKnopf` (src/modules/verwaltung/components/RueckwegKnopf.jsx) rend `data-testid={testId}` (l.72) et a ONZE usages, tous dans `VerwaltungBereich.jsx`. DIX d'entre eux passent un testId CLEE PAR LA LIGNE — `\"dokumenttyp-zurueck-\" + id`, `\"dok-zurueck-\"`, `\"schulung-zurueck-\"`, `\"psa-artikel-zurueck-\"`, `\"psa-bestellung-zurueck-\"`, `\"psa-lieferung-zurueck-\"`, `\"kosten-zurueck-\"`, `\"verfall-zurueck-\"` et les deux « endgueltig » — et UN SEUL passe un nom en toutes lettres (`testId=\"urlaubvorlage-entfernen\"`, l.1761). Une ancre clee par la ligne se trouve autant de fois qu'il y a de lignes : elle sert a cliquer UNE ligne, pas a nommer LE GESTE. PROPOSITION : un prop `anker` STABLE rendu en `data-anker={anker}` a cote du `data-testid` clee, dans le composant, puis le nom du geste passe aux onze appels. La maison fait deja ce couple — `data-anker=\"bestaetigung.entschieden\" data-id={r.id}` (UnbestaetigtBoard.jsx:662) : l'un nomme le geste, l'autre nomme la ligne.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/RueckwegKnopf.jsx",
-    "komponente": "RueckwegKnopf",
-    "von": 70,
-    "bis": 74,
-    "quoi": "un prop `anker` rendu en `data-anker={anker}` a cote du `data-testid={testId}` du bouton, PUIS `anker=\"verwaltung-dokument-entfernen-retour\"` a l'appel « 🗑 retirer et ↩ rendre un document » (src/modules/verwaltung/components/VerwaltungBereich.jsx:1316)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 2,
-    "ecrans": [
-     "dokumente"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/verwaltung/components/VerwaltungBereich.jsx:1316), passée de « ancre à poser » à « resolu ».] L'APP REND BIEN UN ELEMENT, ET IL NE NOMME PAS LE GESTE. les deux boutons du Papierkorb de l'Unterlagenkasten — « Dokument wiederherstellen » (l.1316) et « Dokument endgültig löschen » (l.1334) — tous deux via `RueckwegKnopf`, donc clees par la ligne. La fiche du lecteur (« Unterlagenkasten › 🗑 retirer et ↩ rendre un document ») nomme un geste ; ce qui est rendu nomme une LIGNE. LE SECOND COMPOSANT PARTAGE DU LOT, et il est plus gros que `RevisionKnopf`. `RueckwegKnopf` (src/modules/verwaltung/components/RueckwegKnopf.jsx) rend `data-testid={testId}` (l.72) et a ONZE usages, tous dans `VerwaltungBereich.jsx`. DIX d'entre eux passent un testId CLEE PAR LA LIGNE — `\"dokumenttyp-zurueck-\" + id`, `\"dok-zurueck-\"`, `\"schulung-zurueck-\"`, `\"psa-artikel-zurueck-\"`, `\"psa-bestellung-zurueck-\"`, `\"psa-lieferung-zurueck-\"`, `\"kosten-zurueck-\"`, `\"verfall-zurueck-\"` et les deux « endgueltig » — et UN SEUL passe un nom en toutes lettres (`testId=\"urlaubvorlage-entfernen\"`, l.1761). Une ancre clee par la ligne se trouve autant de fois qu'il y a de lignes : elle sert a cliquer UNE ligne, pas a nommer LE GESTE. PROPOSITION : un prop `anker` STABLE rendu en `data-anker={anker}` a cote du `data-testid` clee, dans le composant, puis le nom du geste passe aux onze appels. La maison fait deja ce couple — `data-anker=\"bestaetigung.entschieden\" data-id={r.id}` (UnbestaetigtBoard.jsx:662) : l'un nomme le geste, l'autre nomme la ligne.",
+   "anker": [
+    "verwaltung-dokument-entfernen-retour"
+   ],
+   "vocabulaire": "fiche"
   },
   "verwaltung-medizinisch-oeffnen": {
    "proposition": "ancre-a-poser",
@@ -5078,87 +5017,36 @@
    }
   },
   "kraftstoff-belegverlust-zuruecknehmen": {
-   "proposition": "ancre-a-poser",
-   "motif": "CINQ NOMS DE LECTEUR, UN SEUL COMPOSANT, UNE SEULE POSE. Ce geste est rendu par `<RevisionKnopf label=\"Belegverlust zurücknehmen\" …>` (src/modules/kraftstoff/components/LeitstandBelege.jsx:291), et `RevisionKnopf` (src/modules/kraftstoff/components/RevisionKnopf.jsx) NE REND AUCUNE ANCRE et n'accepte aucun prop qui en soit une — sa signature est `{ darf, label, titel, platzhalter, bestaetigen, tun, toast, erfolg, zeichen }` (l.21-24). Mesure : le composant a EXACTEMENT CINQ usages dans toute l'app, et chacun porte un nom de lecteur du lot — « Belegverlust zurücknehmen », « Buchung zurücknehmen », « Prüfung wieder öffnen », « Tankbeleg wiederherstellen », « Rückzahlung wieder öffnen ». Trente-neuf citations, cinq boutons, UN fichier a toucher. PROPOSITION : un prop `anker` sur `RevisionKnopf`, rendu en `data-anker={anker}` sur son bouton, puis le nom passe aux cinq appels. LA MAISON FAIT DEJA EXACTEMENT CELA — `<Geste anker=\"nk.geste.schliessen\">` rendu par `data-anker={anker}` (NkRegister.jsx:115), et `<GeduldigesFeld ankerName=\"…\">` rendu par `\"data-anker\": ankerName` (GeduldigesFeld.jsx:114) ; le releve lit cette ecriture depuis les pushes 18 et 26. Poser cinq ancres a la main sur cinq appels d'un composant qui pourrait la porter une fois serait ecrire cinq fois la meme chose. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/RevisionKnopf.jsx",
-    "komponente": "RevisionKnopf",
-    "von": 21,
-    "bis": 48,
-    "quoi": "un prop `anker` rendu en `data-anker={anker}` sur le bouton de RevisionKnopf, PUIS `anker=\"kraftstoff-belegverlust-zuruecknehmen\"` a l'appel « Belegverlust zurücknehmen » (src/modules/kraftstoff/components/LeitstandBelege.jsx:291)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "fuel"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/kraftstoff/components/LeitstandBelege.jsx:290), passée de « ancre à poser » à « resolu ».] CINQ NOMS DE LECTEUR, UN SEUL COMPOSANT, UNE SEULE POSE. Ce geste est rendu par `<RevisionKnopf label=\"Belegverlust zurücknehmen\" …>` (src/modules/kraftstoff/components/LeitstandBelege.jsx:291), et `RevisionKnopf` (src/modules/kraftstoff/components/RevisionKnopf.jsx) NE REND AUCUNE ANCRE et n'accepte aucun prop qui en soit une — sa signature est `{ darf, label, titel, platzhalter, bestaetigen, tun, toast, erfolg, zeichen }` (l.21-24). Mesure : le composant a EXACTEMENT CINQ usages dans toute l'app, et chacun porte un nom de lecteur du lot — « Belegverlust zurücknehmen », « Buchung zurücknehmen », « Prüfung wieder öffnen », « Tankbeleg wiederherstellen », « Rückzahlung wieder öffnen ». Trente-neuf citations, cinq boutons, UN fichier a toucher. PROPOSITION : un prop `anker` sur `RevisionKnopf`, rendu en `data-anker={anker}` sur son bouton, puis le nom passe aux cinq appels. LA MAISON FAIT DEJA EXACTEMENT CELA — `<Geste anker=\"nk.geste.schliessen\">` rendu par `data-anker={anker}` (NkRegister.jsx:115), et `<GeduldigesFeld ankerName=\"…\">` rendu par `\"data-anker\": ankerName` (GeduldigesFeld.jsx:114) ; le releve lit cette ecriture depuis les pushes 18 et 26. Poser cinq ancres a la main sur cinq appels d'un composant qui pourrait la porter une fois serait ecrire cinq fois la meme chose. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "anker": [
+    "kraftstoff-belegverlust-zuruecknehmen"
+   ],
+   "vocabulaire": "fiche"
   },
   "kraftstoff-postfach-hochladen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le depot d'un Tankbeleg : sa note explicative (l.505) et son « Tankbeleg hochladen » (l.509) — src/modules/dateien/components/BaustellenPostfach.jsx:509. CONSTAT : `BaustellenPostfach.jsx` ancre LA PHOTO de bout en bout (`bau-postfach.foto-notiz`, `.foto-datei`, `.foto-hochladen`, `.foto-entfernen.`) et laisse nus les trois autres depots — LN, Rechnung et Tankbeleg — ainsi que leurs retraits (l.1175, l.1242, l.1274).",
-   "poser": {
-    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-    "komponente": "BaustellenPostfach",
-    "von": 509,
-    "quoi": "le depot d'un Tankbeleg : sa note explicative (l.505) et son « Tankbeleg hochladen » (l.509)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "postfach"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/dateien/components/BaustellenPostfach.jsx:513), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le depot d'un Tankbeleg : sa note explicative (l.505) et son « Tankbeleg hochladen » (l.509) — src/modules/dateien/components/BaustellenPostfach.jsx:509. CONSTAT : `BaustellenPostfach.jsx` ancre LA PHOTO de bout en bout (`bau-postfach.foto-notiz`, `.foto-datei`, `.foto-hochladen`, `.foto-entfernen.`) et laisse nus les trois autres depots — LN, Rechnung et Tankbeleg — ainsi que leurs retraits (l.1175, l.1242, l.1274).",
+   "anker": [
+    "kraftstoff-postfach-hochladen"
+   ],
+   "vocabulaire": "fiche"
   },
   "kraftstoff-rueckzahlung-wieder-oeffnen": {
-   "proposition": "ancre-a-poser",
-   "motif": "CINQ NOMS DE LECTEUR, UN SEUL COMPOSANT, UNE SEULE POSE. Ce geste est rendu par `<RevisionKnopf label=\"Rückzahlung wieder öffnen\" …>` (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:228), et `RevisionKnopf` (src/modules/kraftstoff/components/RevisionKnopf.jsx) NE REND AUCUNE ANCRE et n'accepte aucun prop qui en soit une — sa signature est `{ darf, label, titel, platzhalter, bestaetigen, tun, toast, erfolg, zeichen }` (l.21-24). Mesure : le composant a EXACTEMENT CINQ usages dans toute l'app, et chacun porte un nom de lecteur du lot — « Belegverlust zurücknehmen », « Buchung zurücknehmen », « Prüfung wieder öffnen », « Tankbeleg wiederherstellen », « Rückzahlung wieder öffnen ». Trente-neuf citations, cinq boutons, UN fichier a toucher. PROPOSITION : un prop `anker` sur `RevisionKnopf`, rendu en `data-anker={anker}` sur son bouton, puis le nom passe aux cinq appels. LA MAISON FAIT DEJA EXACTEMENT CELA — `<Geste anker=\"nk.geste.schliessen\">` rendu par `data-anker={anker}` (NkRegister.jsx:115), et `<GeduldigesFeld ankerName=\"…\">` rendu par `\"data-anker\": ankerName` (GeduldigesFeld.jsx:114) ; le releve lit cette ecriture depuis les pushes 18 et 26. Poser cinq ancres a la main sur cinq appels d'un composant qui pourrait la porter une fois serait ecrire cinq fois la meme chose. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/RevisionKnopf.jsx",
-    "komponente": "RevisionKnopf",
-    "von": 21,
-    "bis": 48,
-    "quoi": "un prop `anker` rendu en `data-anker={anker}` sur le bouton de RevisionKnopf, PUIS `anker=\"kraftstoff-rueckzahlung-wieder-oeffnen\"` a l'appel « Rückzahlung wieder öffnen » (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:228)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "fuel"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:227), passée de « ancre à poser » à « resolu ».] CINQ NOMS DE LECTEUR, UN SEUL COMPOSANT, UNE SEULE POSE. Ce geste est rendu par `<RevisionKnopf label=\"Rückzahlung wieder öffnen\" …>` (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:228), et `RevisionKnopf` (src/modules/kraftstoff/components/RevisionKnopf.jsx) NE REND AUCUNE ANCRE et n'accepte aucun prop qui en soit une — sa signature est `{ darf, label, titel, platzhalter, bestaetigen, tun, toast, erfolg, zeichen }` (l.21-24). Mesure : le composant a EXACTEMENT CINQ usages dans toute l'app, et chacun porte un nom de lecteur du lot — « Belegverlust zurücknehmen », « Buchung zurücknehmen », « Prüfung wieder öffnen », « Tankbeleg wiederherstellen », « Rückzahlung wieder öffnen ». Trente-neuf citations, cinq boutons, UN fichier a toucher. PROPOSITION : un prop `anker` sur `RevisionKnopf`, rendu en `data-anker={anker}` sur son bouton, puis le nom passe aux cinq appels. LA MAISON FAIT DEJA EXACTEMENT CELA — `<Geste anker=\"nk.geste.schliessen\">` rendu par `data-anker={anker}` (NkRegister.jsx:115), et `<GeduldigesFeld ankerName=\"…\">` rendu par `\"data-anker\": ankerName` (GeduldigesFeld.jsx:114) ; le releve lit cette ecriture depuis les pushes 18 et 26. Poser cinq ancres a la main sur cinq appels d'un composant qui pourrait la porter une fois serait ecrire cinq fois la meme chose. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "anker": [
+    "kraftstoff-rueckzahlung-wieder-oeffnen"
+   ],
+   "vocabulaire": "fiche"
   },
   "kraftstoff-tankbeleg-papierkorb": {
-   "proposition": "ancre-a-poser",
-   "motif": "CINQ NOMS DE LECTEUR, UN SEUL COMPOSANT, UNE SEULE POSE. Ce geste est rendu par `<RevisionKnopf label=\"Tankbeleg wiederherstellen\" …>` (src/modules/kraftstoff/components/LeitstandBelege.jsx:440), et `RevisionKnopf` (src/modules/kraftstoff/components/RevisionKnopf.jsx) NE REND AUCUNE ANCRE et n'accepte aucun prop qui en soit une — sa signature est `{ darf, label, titel, platzhalter, bestaetigen, tun, toast, erfolg, zeichen }` (l.21-24). Mesure : le composant a EXACTEMENT CINQ usages dans toute l'app, et chacun porte un nom de lecteur du lot — « Belegverlust zurücknehmen », « Buchung zurücknehmen », « Prüfung wieder öffnen », « Tankbeleg wiederherstellen », « Rückzahlung wieder öffnen ». Trente-neuf citations, cinq boutons, UN fichier a toucher. PROPOSITION : un prop `anker` sur `RevisionKnopf`, rendu en `data-anker={anker}` sur son bouton, puis le nom passe aux cinq appels. LA MAISON FAIT DEJA EXACTEMENT CELA — `<Geste anker=\"nk.geste.schliessen\">` rendu par `data-anker={anker}` (NkRegister.jsx:115), et `<GeduldigesFeld ankerName=\"…\">` rendu par `\"data-anker\": ankerName` (GeduldigesFeld.jsx:114) ; le releve lit cette ecriture depuis les pushes 18 et 26. Poser cinq ancres a la main sur cinq appels d'un composant qui pourrait la porter une fois serait ecrire cinq fois la meme chose. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
-   "poser": {
-    "datei": "src/modules/kraftstoff/components/RevisionKnopf.jsx",
-    "komponente": "RevisionKnopf",
-    "von": 21,
-    "bis": 48,
-    "quoi": "un prop `anker` rendu en `data-anker={anker}` sur le bouton de RevisionKnopf, PUIS `anker=\"kraftstoff-tankbeleg-papierkorb\"` a l'appel « Tankbeleg wiederherstellen » (src/modules/kraftstoff/components/LeitstandBelege.jsx:440)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "fuel"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/kraftstoff/components/LeitstandBelege.jsx:439), passée de « ancre à poser » à « resolu ».] CINQ NOMS DE LECTEUR, UN SEUL COMPOSANT, UNE SEULE POSE. Ce geste est rendu par `<RevisionKnopf label=\"Tankbeleg wiederherstellen\" …>` (src/modules/kraftstoff/components/LeitstandBelege.jsx:440), et `RevisionKnopf` (src/modules/kraftstoff/components/RevisionKnopf.jsx) NE REND AUCUNE ANCRE et n'accepte aucun prop qui en soit une — sa signature est `{ darf, label, titel, platzhalter, bestaetigen, tun, toast, erfolg, zeichen }` (l.21-24). Mesure : le composant a EXACTEMENT CINQ usages dans toute l'app, et chacun porte un nom de lecteur du lot — « Belegverlust zurücknehmen », « Buchung zurücknehmen », « Prüfung wieder öffnen », « Tankbeleg wiederherstellen », « Rückzahlung wieder öffnen ». Trente-neuf citations, cinq boutons, UN fichier a toucher. PROPOSITION : un prop `anker` sur `RevisionKnopf`, rendu en `data-anker={anker}` sur son bouton, puis le nom passe aux cinq appels. LA MAISON FAIT DEJA EXACTEMENT CELA — `<Geste anker=\"nk.geste.schliessen\">` rendu par `data-anker={anker}` (NkRegister.jsx:115), et `<GeduldigesFeld ankerName=\"…\">` rendu par `\"data-anker\": ankerName` (GeduldigesFeld.jsx:114) ; le releve lit cette ecriture depuis les pushes 18 et 26. Poser cinq ancres a la main sur cinq appels d'un composant qui pourrait la porter une fois serait ecrire cinq fois la meme chose. CONSTAT DU LEITSTAND, mesure faite en relevant tous les `<button>/<input>` de ses composants avec leur etiquette : l'ecran `fuel` porte 126 citations de lecteur et TROIS ancres en tout sur la surface du Leitstand — `kraftstoff.anfrage.annehmen` et `.ablehnen` (LeitstandAnfragen.jsx:441 et :444) et `kraftstoff.beleg-erinnern` (LeitstandBelege.jsx:317), plus `kraftstoff.beleg-uebernehmen` (l.165). Tout le reste est nu.",
+   "anker": [
+    "kraftstoff-tankbeleg-papierkorb"
+   ],
+   "vocabulaire": "fiche"
   },
   "kraftstoff-wieder-oeffnen": {
    "proposition": "ancre-a-poser",
@@ -5348,24 +5236,12 @@
    }
   },
   "material-etiketten-qr-einzel": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 🖨 Etiketten drucken » (l.1538) et « Etiketten auf einmal drucken » / les codes individuels par categorie (l.1587) — src/modules/material/components/MaterialVerfolgung.jsx:1538. CONSTAT DU MODULE MATERIAL : `MaterialVerfolgung.jsx` ancre ONZE de ses commandes — toutes celles du JOURNAL (storno, fehlschlag, menge, annahme, loeschen, l.1335-1506) — et laisse nues celles de la VUE D'ENSEMBLE et du formulaire de transfert. Le journal est jouable, la surface qui l'alimente ne l'est pas.",
-   "poser": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
-    "komponente": "MaterialVerfolgung",
-    "von": 1538,
-    "quoi": "le bouton « 🖨 Etiketten drucken » (l.1538) et « Etiketten auf einmal drucken » / les codes individuels par categorie (l.1587)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "matverfolgung"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/material/components/MaterialVerfolgung.jsx:1538), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 🖨 Etiketten drucken » (l.1538) et « Etiketten auf einmal drucken » / les codes individuels par categorie (l.1587) — src/modules/material/components/MaterialVerfolgung.jsx:1538. CONSTAT DU MODULE MATERIAL : `MaterialVerfolgung.jsx` ancre ONZE de ses commandes — toutes celles du JOURNAL (storno, fehlschlag, menge, annahme, loeschen, l.1335-1506) — et laisse nues celles de la VUE D'ENSEMBLE et du formulaire de transfert. Le journal est jouable, la surface qui l'alimente ne l'est pas.",
+   "anker": [
+    "material-etiketten-qr-einzel"
+   ],
+   "vocabulaire": "fiche"
   },
   "material-journal-supprimer-ligne": {
    "proposition": "resolu",
@@ -5402,24 +5278,12 @@
    }
   },
   "material-transferieren": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ⇄ Transferieren » (« Auf eine andere Baustelle transferieren », rendu deux fois, l.1016 et l.1172) et le formulaire de transfert qu'il ouvre — « Ziel-Baustelle (Pflicht) », « Empfänger (Pflicht) », « Grund des Transfers » (l.891-915), tous nus — src/modules/material/components/MaterialVerfolgung.jsx:1016. CONSTAT DU MODULE MATERIAL : `MaterialVerfolgung.jsx` ancre ONZE de ses commandes — toutes celles du JOURNAL (storno, fehlschlag, menge, annahme, loeschen, l.1335-1506) — et laisse nues celles de la VUE D'ENSEMBLE et du formulaire de transfert. Le journal est jouable, la surface qui l'alimente ne l'est pas.",
-   "poser": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
-    "komponente": "MaterialVerfolgung",
-    "von": 1016,
-    "quoi": "le bouton « ⇄ Transferieren » (« Auf eine andere Baustelle transferieren », rendu deux fois, l.1016 et l.1172) et le formulaire de transfert qu'il ouvre — « Ziel-Baustelle (Pflicht) », « Empfänger (Pflicht) », « Grund des Transfers » (l.891-915), tous nus"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "matverfolgung"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/material/components/MaterialVerfolgung.jsx:1016), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ⇄ Transferieren » (« Auf eine andere Baustelle transferieren », rendu deux fois, l.1016 et l.1172) et le formulaire de transfert qu'il ouvre — « Ziel-Baustelle (Pflicht) », « Empfänger (Pflicht) », « Grund des Transfers » (l.891-915), tous nus — src/modules/material/components/MaterialVerfolgung.jsx:1016. CONSTAT DU MODULE MATERIAL : `MaterialVerfolgung.jsx` ancre ONZE de ses commandes — toutes celles du JOURNAL (storno, fehlschlag, menge, annahme, loeschen, l.1335-1506) — et laisse nues celles de la VUE D'ENSEMBLE et du formulaire de transfert. Le journal est jouable, la surface qui l'alimente ne l'est pas.",
+   "anker": [
+    "material-transferieren"
+   ],
+   "vocabulaire": "fiche"
   },
   "menue-r1": {
    "proposition": "resolu",
@@ -5616,46 +5480,20 @@
    }
   },
   "verwaltung-dokumenttyp-loeschen-retour": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'APP REND BIEN UN ELEMENT, ET IL NE NOMME PAS LE GESTE. LA MOITIE « SUPPRIMER » EST ANCREE (`verwaltung.verwaltung.dokument-typ-loeschen`, l.812), LA MOITIE « RENDRE » NE L'EST PAS : le retour passe par `<RueckwegKnopf testId={\"dokumenttyp-zurueck-\" + …}>` (l.840), et l'« endgültig löschen » du Papierkorb par un second (l.849). La fiche du lecteur (« Dokumenttypen-Register › 🗑 supprimer et ↩ rendre un Dokumenttyp ») nomme un geste ; ce qui est rendu nomme une LIGNE. LE SECOND COMPOSANT PARTAGE DU LOT, et il est plus gros que `RevisionKnopf`. `RueckwegKnopf` (src/modules/verwaltung/components/RueckwegKnopf.jsx) rend `data-testid={testId}` (l.72) et a ONZE usages, tous dans `VerwaltungBereich.jsx`. DIX d'entre eux passent un testId CLEE PAR LA LIGNE — `\"dokumenttyp-zurueck-\" + id`, `\"dok-zurueck-\"`, `\"schulung-zurueck-\"`, `\"psa-artikel-zurueck-\"`, `\"psa-bestellung-zurueck-\"`, `\"psa-lieferung-zurueck-\"`, `\"kosten-zurueck-\"`, `\"verfall-zurueck-\"` et les deux « endgueltig » — et UN SEUL passe un nom en toutes lettres (`testId=\"urlaubvorlage-entfernen\"`, l.1761). Une ancre clee par la ligne se trouve autant de fois qu'il y a de lignes : elle sert a cliquer UNE ligne, pas a nommer LE GESTE. PROPOSITION : un prop `anker` STABLE rendu en `data-anker={anker}` a cote du `data-testid` clee, dans le composant, puis le nom du geste passe aux onze appels. La maison fait deja ce couple — `data-anker=\"bestaetigung.entschieden\" data-id={r.id}` (UnbestaetigtBoard.jsx:662) : l'un nomme le geste, l'autre nomme la ligne.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/RueckwegKnopf.jsx",
-    "komponente": "RueckwegKnopf",
-    "von": 70,
-    "bis": 74,
-    "quoi": "un prop `anker` rendu en `data-anker={anker}` a cote du `data-testid={testId}` du bouton, PUIS `anker=\"verwaltung-dokumenttyp-loeschen-retour\"` a l'appel « 🗑 supprimer et ↩ rendre un Dokumenttyp » (src/modules/verwaltung/components/VerwaltungBereich.jsx:840)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "dokumente"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/verwaltung/components/VerwaltungBereich.jsx:840), passée de « ancre à poser » à « resolu ».] L'APP REND BIEN UN ELEMENT, ET IL NE NOMME PAS LE GESTE. LA MOITIE « SUPPRIMER » EST ANCREE (`verwaltung.verwaltung.dokument-typ-loeschen`, l.812), LA MOITIE « RENDRE » NE L'EST PAS : le retour passe par `<RueckwegKnopf testId={\"dokumenttyp-zurueck-\" + …}>` (l.840), et l'« endgültig löschen » du Papierkorb par un second (l.849). La fiche du lecteur (« Dokumenttypen-Register › 🗑 supprimer et ↩ rendre un Dokumenttyp ») nomme un geste ; ce qui est rendu nomme une LIGNE. LE SECOND COMPOSANT PARTAGE DU LOT, et il est plus gros que `RevisionKnopf`. `RueckwegKnopf` (src/modules/verwaltung/components/RueckwegKnopf.jsx) rend `data-testid={testId}` (l.72) et a ONZE usages, tous dans `VerwaltungBereich.jsx`. DIX d'entre eux passent un testId CLEE PAR LA LIGNE — `\"dokumenttyp-zurueck-\" + id`, `\"dok-zurueck-\"`, `\"schulung-zurueck-\"`, `\"psa-artikel-zurueck-\"`, `\"psa-bestellung-zurueck-\"`, `\"psa-lieferung-zurueck-\"`, `\"kosten-zurueck-\"`, `\"verfall-zurueck-\"` et les deux « endgueltig » — et UN SEUL passe un nom en toutes lettres (`testId=\"urlaubvorlage-entfernen\"`, l.1761). Une ancre clee par la ligne se trouve autant de fois qu'il y a de lignes : elle sert a cliquer UNE ligne, pas a nommer LE GESTE. PROPOSITION : un prop `anker` STABLE rendu en `data-anker={anker}` a cote du `data-testid` clee, dans le composant, puis le nom du geste passe aux onze appels. La maison fait deja ce couple — `data-anker=\"bestaetigung.entschieden\" data-id={r.id}` (UnbestaetigtBoard.jsx:662) : l'un nomme le geste, l'autre nomme la ligne.",
+   "anker": [
+    "verwaltung-dokumenttyp-loeschen-retour"
+   ],
+   "vocabulaire": "fiche"
   },
   "verwaltung-psa-artikel": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'APP REND BIEN UN ELEMENT, ET IL NE NOMME PAS LE GESTE. la corbeille d'un PSA-Artikel (« PSA-Artikel wiederherstellen », l.2737) ET le bouton « ＋ PSA-Artikel » de creation, nu lui aussi. La fiche du lecteur (« PSA & Kleidung › « ＋ PSA-Artikel » et sa corbeille ») nomme un geste ; ce qui est rendu nomme une LIGNE. LE SECOND COMPOSANT PARTAGE DU LOT, et il est plus gros que `RevisionKnopf`. `RueckwegKnopf` (src/modules/verwaltung/components/RueckwegKnopf.jsx) rend `data-testid={testId}` (l.72) et a ONZE usages, tous dans `VerwaltungBereich.jsx`. DIX d'entre eux passent un testId CLEE PAR LA LIGNE — `\"dokumenttyp-zurueck-\" + id`, `\"dok-zurueck-\"`, `\"schulung-zurueck-\"`, `\"psa-artikel-zurueck-\"`, `\"psa-bestellung-zurueck-\"`, `\"psa-lieferung-zurueck-\"`, `\"kosten-zurueck-\"`, `\"verfall-zurueck-\"` et les deux « endgueltig » — et UN SEUL passe un nom en toutes lettres (`testId=\"urlaubvorlage-entfernen\"`, l.1761). Une ancre clee par la ligne se trouve autant de fois qu'il y a de lignes : elle sert a cliquer UNE ligne, pas a nommer LE GESTE. PROPOSITION : un prop `anker` STABLE rendu en `data-anker={anker}` a cote du `data-testid` clee, dans le composant, puis le nom du geste passe aux onze appels. La maison fait deja ce couple — `data-anker=\"bestaetigung.entschieden\" data-id={r.id}` (UnbestaetigtBoard.jsx:662) : l'un nomme le geste, l'autre nomme la ligne.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/RueckwegKnopf.jsx",
-    "komponente": "RueckwegKnopf",
-    "von": 70,
-    "bis": 74,
-    "quoi": "un prop `anker` rendu en `data-anker={anker}` a cote du `data-testid={testId}` du bouton, PUIS `anker=\"verwaltung-psa-artikel\"` a l'appel « « ＋ PSA-Artikel » et sa corbeille » (src/modules/verwaltung/components/VerwaltungBereich.jsx:2737)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "psakleidung"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/verwaltung/components/VerwaltungBereich.jsx:2737), passée de « ancre à poser » à « resolu ».] L'APP REND BIEN UN ELEMENT, ET IL NE NOMME PAS LE GESTE. la corbeille d'un PSA-Artikel (« PSA-Artikel wiederherstellen », l.2737) ET le bouton « ＋ PSA-Artikel » de creation, nu lui aussi. La fiche du lecteur (« PSA & Kleidung › « ＋ PSA-Artikel » et sa corbeille ») nomme un geste ; ce qui est rendu nomme une LIGNE. LE SECOND COMPOSANT PARTAGE DU LOT, et il est plus gros que `RevisionKnopf`. `RueckwegKnopf` (src/modules/verwaltung/components/RueckwegKnopf.jsx) rend `data-testid={testId}` (l.72) et a ONZE usages, tous dans `VerwaltungBereich.jsx`. DIX d'entre eux passent un testId CLEE PAR LA LIGNE — `\"dokumenttyp-zurueck-\" + id`, `\"dok-zurueck-\"`, `\"schulung-zurueck-\"`, `\"psa-artikel-zurueck-\"`, `\"psa-bestellung-zurueck-\"`, `\"psa-lieferung-zurueck-\"`, `\"kosten-zurueck-\"`, `\"verfall-zurueck-\"` et les deux « endgueltig » — et UN SEUL passe un nom en toutes lettres (`testId=\"urlaubvorlage-entfernen\"`, l.1761). Une ancre clee par la ligne se trouve autant de fois qu'il y a de lignes : elle sert a cliquer UNE ligne, pas a nommer LE GESTE. PROPOSITION : un prop `anker` STABLE rendu en `data-anker={anker}` a cote du `data-testid` clee, dans le composant, puis le nom du geste passe aux onze appels. La maison fait deja ce couple — `data-anker=\"bestaetigung.entschieden\" data-id={r.id}` (UnbestaetigtBoard.jsx:662) : l'un nomme le geste, l'autre nomme la ligne.",
+   "anker": [
+    "verwaltung-psa-artikel"
+   ],
+   "vocabulaire": "fiche"
   },
   "verwaltung-psa-bestellung-anlegen": {
    "proposition": "ancre-a-poser",
@@ -5678,25 +5516,12 @@
    }
   },
   "verwaltung-psa-bestellung-loeschen-retour": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'APP REND BIEN UN ELEMENT, ET IL NE NOMME PAS LE GESTE. le retour d'une Bestellung (« Bestellung wiederherstellen », l.2761). La fiche du lecteur (« PSA & Kleidung › 🗑 entfernen et ↩ wiederherstellen la Bestellung ») nomme un geste ; ce qui est rendu nomme une LIGNE. LE SECOND COMPOSANT PARTAGE DU LOT, et il est plus gros que `RevisionKnopf`. `RueckwegKnopf` (src/modules/verwaltung/components/RueckwegKnopf.jsx) rend `data-testid={testId}` (l.72) et a ONZE usages, tous dans `VerwaltungBereich.jsx`. DIX d'entre eux passent un testId CLEE PAR LA LIGNE — `\"dokumenttyp-zurueck-\" + id`, `\"dok-zurueck-\"`, `\"schulung-zurueck-\"`, `\"psa-artikel-zurueck-\"`, `\"psa-bestellung-zurueck-\"`, `\"psa-lieferung-zurueck-\"`, `\"kosten-zurueck-\"`, `\"verfall-zurueck-\"` et les deux « endgueltig » — et UN SEUL passe un nom en toutes lettres (`testId=\"urlaubvorlage-entfernen\"`, l.1761). Une ancre clee par la ligne se trouve autant de fois qu'il y a de lignes : elle sert a cliquer UNE ligne, pas a nommer LE GESTE. PROPOSITION : un prop `anker` STABLE rendu en `data-anker={anker}` a cote du `data-testid` clee, dans le composant, puis le nom du geste passe aux onze appels. La maison fait deja ce couple — `data-anker=\"bestaetigung.entschieden\" data-id={r.id}` (UnbestaetigtBoard.jsx:662) : l'un nomme le geste, l'autre nomme la ligne.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/RueckwegKnopf.jsx",
-    "komponente": "RueckwegKnopf",
-    "von": 70,
-    "bis": 74,
-    "quoi": "un prop `anker` rendu en `data-anker={anker}` a cote du `data-testid={testId}` du bouton, PUIS `anker=\"verwaltung-psa-bestellung-loeschen-retour\"` a l'appel « 🗑 entfernen et ↩ wiederherstellen la Bestellung » (src/modules/verwaltung/components/VerwaltungBereich.jsx:2761)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "psakleidung"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/verwaltung/components/VerwaltungBereich.jsx:2761), passée de « ancre à poser » à « resolu ».] L'APP REND BIEN UN ELEMENT, ET IL NE NOMME PAS LE GESTE. le retour d'une Bestellung (« Bestellung wiederherstellen », l.2761). La fiche du lecteur (« PSA & Kleidung › 🗑 entfernen et ↩ wiederherstellen la Bestellung ») nomme un geste ; ce qui est rendu nomme une LIGNE. LE SECOND COMPOSANT PARTAGE DU LOT, et il est plus gros que `RevisionKnopf`. `RueckwegKnopf` (src/modules/verwaltung/components/RueckwegKnopf.jsx) rend `data-testid={testId}` (l.72) et a ONZE usages, tous dans `VerwaltungBereich.jsx`. DIX d'entre eux passent un testId CLEE PAR LA LIGNE — `\"dokumenttyp-zurueck-\" + id`, `\"dok-zurueck-\"`, `\"schulung-zurueck-\"`, `\"psa-artikel-zurueck-\"`, `\"psa-bestellung-zurueck-\"`, `\"psa-lieferung-zurueck-\"`, `\"kosten-zurueck-\"`, `\"verfall-zurueck-\"` et les deux « endgueltig » — et UN SEUL passe un nom en toutes lettres (`testId=\"urlaubvorlage-entfernen\"`, l.1761). Une ancre clee par la ligne se trouve autant de fois qu'il y a de lignes : elle sert a cliquer UNE ligne, pas a nommer LE GESTE. PROPOSITION : un prop `anker` STABLE rendu en `data-anker={anker}` a cote du `data-testid` clee, dans le composant, puis le nom du geste passe aux onze appels. La maison fait deja ce couple — `data-anker=\"bestaetigung.entschieden\" data-id={r.id}` (UnbestaetigtBoard.jsx:662) : l'un nomme le geste, l'autre nomme la ligne.",
+   "anker": [
+    "verwaltung-psa-bestellung-loeschen-retour"
+   ],
+   "vocabulaire": "fiche"
   },
   "hoch474-rentab": {
    "proposition": "ancre-a-poser",
@@ -6905,14 +6730,11 @@
    "vocabulaire": "fiche"
   },
   "material-mitarbeiter-entfernt": {
-   "proposition": "ancre-a-poser",
-   "motif": "MEME NOM QUE DANS `kontrolle`, ET PAS LE MEME VERDICT — parce que l'ecran n'est pas le meme. Dans `kontrolle` ce nom est lu sur « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material », une PHRASE qui ne resout aucune racine, et il y est range « sans ecran par dessein ». DANS `v3` IL EST LU SUR DEUX ECRANS QUI SE RESOLVENT — `ma-tab:material` et `matverfolgung` — donc la meme decision ne se transporte pas : un nom sans ecran ici serait un mensonge sur l'arbre. Ce que le lecteur lit est l'effet de la cascade sur le materiel que l'homme portait encore ; le journal de la QR-Verfolgung le rend (src/modules/material/components/MaterialVerfolgung.jsx), et aucune ancre ne nomme cette ligne-la. CONSTAT DU COTE MITARBEITER : `MaterialMaBereich.jsx` compte plus de six cents lignes et UNE SEULE ancre — `ma-material-scan` (l.183), le scan QR. Tout le reste du parcours du materiel cote homme — accepter une remise, la refuser, en rendre une partie, rapporter au depot, emporter sur le chantier — est nu.",
-   "poser": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
-    "komponente": "MaterialVerfolgung",
-    "von": 1501,
-    "quoi": "la ligne du journal qui porte l'effet d'un Austritt sur le materiel encore sorti, a cote de « Verlust » et « Schaden » (l.1501-1503), nus tous les deux"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/material/components/MaterialVerfolgung.jsx:1210), passée de « ancre à poser » à « resolu ».] MEME NOM QUE DANS `kontrolle`, ET PAS LE MEME VERDICT — parce que l'ecran n'est pas le meme. Dans `kontrolle` ce nom est lu sur « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material », une PHRASE qui ne resout aucune racine, et il y est range « sans ecran par dessein ». DANS `v3` IL EST LU SUR DEUX ECRANS QUI SE RESOLVENT — `ma-tab:material` et `matverfolgung` — donc la meme decision ne se transporte pas : un nom sans ecran ici serait un mensonge sur l'arbre. Ce que le lecteur lit est l'effet de la cascade sur le materiel que l'homme portait encore ; le journal de la QR-Verfolgung le rend (src/modules/material/components/MaterialVerfolgung.jsx), et aucune ancre ne nomme cette ligne-la. CONSTAT DU COTE MITARBEITER : `MaterialMaBereich.jsx` compte plus de six cents lignes et UNE SEULE ancre — `ma-material-scan` (l.183), le scan QR. Tout le reste du parcours du materiel cote homme — accepter une remise, la refuser, en rendre une partie, rapporter au depot, emporter sur le chantier — est nu.",
+   "anker": [
+    "material-mitarbeiter-entfernt"
+   ],
    "vocabulaire": "fiche"
   },
   "einsatzleiter-plan-baustelle-supprimer": {
@@ -7160,58 +6982,43 @@
    "vocabulaire": "fiche"
   },
   "material-qr-scannen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Scannen » du Material-QR (camera ou saisie manuelle du code), et le champ qui le suit (l.769) — src/modules/material/components/MaterialVerfolgung.jsx:767. CONSTAT DE LA QR-VERFOLGUNG : `MaterialVerfolgung.jsx` ancre ONZE commandes, toutes celles du JOURNAL (l.1335-1506), et laisse nues celles de la vue d'ensemble, du scan et du formulaire de transfert.",
-   "poser": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
-    "komponente": "MaterialVerfolgung",
-    "von": 767,
-    "quoi": "le bouton « Scannen » du Material-QR (camera ou saisie manuelle du code), et le champ qui le suit (l.769)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/material/components/MaterialVerfolgung.jsx:767), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Scannen » du Material-QR (camera ou saisie manuelle du code), et le champ qui le suit (l.769) — src/modules/material/components/MaterialVerfolgung.jsx:767. CONSTAT DE LA QR-VERFOLGUNG : `MaterialVerfolgung.jsx` ancre ONZE commandes, toutes celles du JOURNAL (l.1335-1506), et laisse nues celles de la vue d'ensemble, du scan et du formulaire de transfert.",
+   "anker": [
+    "material-qr-scannen"
+   ],
    "vocabulaire": "fiche"
   },
   "material-rueckgabe-ablehnen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le refus d'une Rückgabe soumise — « Warum wird die Rückgabe abgelehnt? » et son « Ablehnung senden » (l.1101-1104). Le geste INVERSE est ancre (`material.material.rueckgabe-neu-entscheiden`, l.1142) : on peut democratiquement se dedire, pas refuser — src/modules/material/components/MaterialVerfolgung.jsx:1101. CONSTAT DE LA QR-VERFOLGUNG : `MaterialVerfolgung.jsx` ancre ONZE commandes, toutes celles du JOURNAL (l.1335-1506), et laisse nues celles de la vue d'ensemble, du scan et du formulaire de transfert.",
-   "poser": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
-    "komponente": "MaterialVerfolgung",
-    "von": 1101,
-    "quoi": "le refus d'une Rückgabe soumise — « Warum wird die Rückgabe abgelehnt? » et son « Ablehnung senden » (l.1101-1104). Le geste INVERSE est ancre (`material.material.rueckgabe-neu-entscheiden`, l.1142) : on peut democratiquement se dedire, pas refuser"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/material/components/MaterialVerfolgung.jsx:1104), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le refus d'une Rückgabe soumise — « Warum wird die Rückgabe abgelehnt? » et son « Ablehnung senden » (l.1101-1104). Le geste INVERSE est ancre (`material.material.rueckgabe-neu-entscheiden`, l.1142) : on peut democratiquement se dedire, pas refuser — src/modules/material/components/MaterialVerfolgung.jsx:1101. CONSTAT DE LA QR-VERFOLGUNG : `MaterialVerfolgung.jsx` ancre ONZE commandes, toutes celles du JOURNAL (l.1335-1506), et laisse nues celles de la vue d'ensemble, du scan et du formulaire de transfert.",
+   "anker": [
+    "material-rueckgabe-ablehnen"
+   ],
    "vocabulaire": "fiche"
   },
   "material-schaden-melden": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 💥 Schaden » du journal, voisin nu de « Verlust » (l.1501) — src/modules/material/components/MaterialVerfolgung.jsx:1503. CONSTAT DE LA QR-VERFOLGUNG : `MaterialVerfolgung.jsx` ancre ONZE commandes, toutes celles du JOURNAL (l.1335-1506), et laisse nues celles de la vue d'ensemble, du scan et du formulaire de transfert.",
-   "poser": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
-    "komponente": "MaterialVerfolgung",
-    "von": 1503,
-    "quoi": "le bouton « 💥 Schaden » du journal, voisin nu de « Verlust » (l.1501)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/material/components/MaterialVerfolgung.jsx:1503), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 💥 Schaden » du journal, voisin nu de « Verlust » (l.1501) — src/modules/material/components/MaterialVerfolgung.jsx:1503. CONSTAT DE LA QR-VERFOLGUNG : `MaterialVerfolgung.jsx` ancre ONZE commandes, toutes celles du JOURNAL (l.1335-1506), et laisse nues celles de la vue d'ensemble, du scan et du formulaire de transfert.",
+   "anker": [
+    "material-schaden-melden"
+   ],
    "vocabulaire": "fiche"
   },
   "material-sammel-rueckgabe": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la Sammel-Rückgabe de la vue d'ensemble — « Alles zurückbuchen » / « Zurückbuchen — mit den Ausnahmen » (l.933) — src/modules/material/components/MaterialVerfolgung.jsx:933. CONSTAT DE LA QR-VERFOLGUNG : `MaterialVerfolgung.jsx` ancre ONZE commandes, toutes celles du JOURNAL (l.1335-1506), et laisse nues celles de la vue d'ensemble, du scan et du formulaire de transfert.",
-   "poser": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
-    "komponente": "MaterialVerfolgung",
-    "von": 933,
-    "quoi": "la Sammel-Rückgabe de la vue d'ensemble — « Alles zurückbuchen » / « Zurückbuchen — mit den Ausnahmen » (l.933)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/material/components/MaterialVerfolgung.jsx:933), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la Sammel-Rückgabe de la vue d'ensemble — « Alles zurückbuchen » / « Zurückbuchen — mit den Ausnahmen » (l.933) — src/modules/material/components/MaterialVerfolgung.jsx:933. CONSTAT DE LA QR-VERFOLGUNG : `MaterialVerfolgung.jsx` ancre ONZE commandes, toutes celles du JOURNAL (l.1335-1506), et laisse nues celles de la vue d'ensemble, du scan et du formulaire de transfert.",
+   "anker": [
+    "material-sammel-rueckgabe"
+   ],
    "vocabulaire": "fiche"
   },
   "chefin-material-admin": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. les outils d'administration — « Material-Dashboard zurücksetzen » (l.1202) et « Nur geplante Ausgaben » (l.1197) — src/modules/material/components/MaterialVerfolgung.jsx:1202. CONSTAT DE LA QR-VERFOLGUNG : `MaterialVerfolgung.jsx` ancre ONZE commandes, toutes celles du JOURNAL (l.1335-1506), et laisse nues celles de la vue d'ensemble, du scan et du formulaire de transfert.",
-   "poser": {
-    "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
-    "komponente": "MaterialVerfolgung",
-    "von": 1202,
-    "quoi": "les outils d'administration — « Material-Dashboard zurücksetzen » (l.1202) et « Nur geplante Ausgaben » (l.1197)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/material/components/MaterialVerfolgung.jsx:1202), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. les outils d'administration — « Material-Dashboard zurücksetzen » (l.1202) et « Nur geplante Ausgaben » (l.1197) — src/modules/material/components/MaterialVerfolgung.jsx:1202. CONSTAT DE LA QR-VERFOLGUNG : `MaterialVerfolgung.jsx` ancre ONZE commandes, toutes celles du JOURNAL (l.1335-1506), et laisse nues celles de la vue d'ensemble, du scan et du formulaire de transfert.",
+   "anker": [
+    "chefin-material-admin"
+   ],
    "vocabulaire": "fiche"
   },
   "fuhrpark-unnoetige-kosten": {

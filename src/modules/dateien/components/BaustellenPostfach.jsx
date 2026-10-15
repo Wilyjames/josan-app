@@ -510,7 +510,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
           </label>
           <input ref={tbFile} type="file" accept="image/*,application/pdf" style={{ display: "none" }}
             onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; addTankbeleg(f); }} />
-          <button className="btn-dark sm" disabled={busy} onClick={() => tbFile.current && tbFile.current.click()}>
+          <button className="btn-dark sm" data-anker="kraftstoff-postfach-hochladen" disabled={busy} onClick={() => tbFile.current && tbFile.current.click()}>
             {busy ? tt("lädt…") : "📎 " + tt("Tankbeleg hochladen")}
           </button>
         </div>
@@ -1042,7 +1042,7 @@ export default function BaustellenPostfach(props) {
     : "";
 
   const body = (
-    <div className="ln-mgmt">
+    <div className="ln-mgmt" data-anker="postfach">
       {/* Sélecteur de Baustelle (masqué quand ouvert pour une Baustelle précise) */}
       {!props.baustelleKey &&
         <div className="plan-toolbar feld-reihe no-print">
@@ -1271,7 +1271,7 @@ export default function BaustellenPostfach(props) {
                         onClick={() => dl(fid, tt("Tankbeleg"))}>
                         📎 {alle.length > 1 ? `${i + 1}/${alle.length}` : tt("öffnen")}
                       </button>))}
-                  {canTank && kannSchreiben && <button className="linkbtn" style={{ color: C.red }} title={tt("Tankbeleg entfernen")} onClick={() => delTankbeleg(b)}>🗑</button>}
+                  {canTank && kannSchreiben && <button className="linkbtn" style={{ color: C.red }} data-anker="kraftstoff-postfach-entfernen" title={tt("Tankbeleg entfernen")} onClick={() => delTankbeleg(b)}>🗑</button>}
                 </div>))
             : <div className="fns">{tt("Keine Tankbelege diesem Kasten zugeordnet.")}</div>}
         </Sec>
