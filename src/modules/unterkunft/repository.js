@@ -462,7 +462,7 @@ const _roh = {
   async tagSetzen({ maId = null, name = "", datum, unterkunftId = null }, akteur) {
     if (!datum) throw new Error("Datum ist Pflicht.");
     const wer = (b) => (maId && b.maId === maId) || (name && gleicherName(b.name, name));
-    const alt = await _roh.liste();
+    const alt = await _roh.liste(); if (unterkunftId && !alt.some((u) => u.id === unterkunftId)) throw new Error("Unterkunft nicht gefunden.");
     const aktionen = [];
     // n°359 (Wortlaut 168) : ce geste est la SEULE autre porte qui fasse
     // disparaître une occupation — on note lesquelles partent entières
@@ -2301,4 +2301,37 @@ export async function unterkunftProblemMelden({ unterkunftId, text }, akteur) {
  *  tête de fichier en périmait une de plus (13 au lieu de 12). L'expression
  *  est donc posée EN LIGNE aux trois gardes — zéro ligne ajoutée — et son
  *  motif vit ici, après la dernière ligne citée, où il ne décale rien.
+ * ============================================================ */
+
+/* ============================================================
+ *  15.10.2026 · LAUF 4, lot D3 — `tagSetzen` ÉCRIVAIT « tag_gesetzt » POUR
+ *  UNE MAISON QUI N'EXISTE PAS.
+ *
+ *  MESURÉ (banc `d3-04-avis-qui-ne-part-pas.test.js`, clause ②). Appelée
+ *  avec un `unterkunftId` que la liste ne porte pas, la porte traversait ses
+ *  deux branches sans rien faire — la branche « les AUTRES maisons » ne
+ *  trouve personne à déménager, la branche CIBLE ne s'ouvre jamais — puis
+ *  écrivait quand même au journal `aktion: "tag_gesetzt"` avec
+ *  `schritte: []` et rendait `[]`. La ligne DIT qu'un jour a été posé là où
+ *  RIEN ne l'a été, et la fabrique partagée `meldeBelegungOhneKonto` n'a
+ *  évidemment aucune Belegung à annoncer : « aucun avis n'est parti ».
+ *
+ *  Ses deux voisines de ce fichier savent déjà prononcer ce refus —
+ *  `zahlungErfassen` et `unterkunftProblemMelden` : « Unterkunft nicht
+ *  gefunden. » C'est le mot de la maison, et c'est celui qui est posé ici.
+ *
+ *  CE QUE LA GARDE NE PREND PAS. `unterkunftId` VIDE reste le geste
+ *  d'Auszug du jour (« choisir aucun logement retire le jour ») : la garde
+ *  ne juge que l'id NON vide. La vraie appelante (`src/legacy/App.jsx:10797`)
+ *  est un `<select>` dont les options sortent de la liste chargée et dont la
+ *  valeur vide devient `null` — elle ne peut donc pas nommer une maison
+ *  absente, et ce refus ne lui ferme rien. Le banc du Vollunternehmenstest,
+ *  lui, passait la CLÉ du jeu de données (« vt2609-uk-02 ») là où le monde
+ *  rebâtit chaque maison avec un id neuf : c'est son geste qui est à
+ *  corriger, et ce refus le lui dira désormais par son nom au lieu de le
+ *  laisser croire qu'un jour a été posé.
+ *
+ *  La garde entre EN LIGNE sur la lecture de la liste : les fiches du Gate
+ *  Sweep citent ce fichier à la ligne, et une ligne de plus avant une porte
+ *  citée ferait mentir les citations sans rien changer au code.
  * ============================================================ */

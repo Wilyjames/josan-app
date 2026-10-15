@@ -1,0 +1,289 @@
+// ============================================================
+//  LAUF 4 · LOT D3 · LA FAMILLE « D-AVIS-QUI-NE-PART-PAS » — TROIS PORTES,
+//  TROIS VERDICTS DIFFÉRENTS.
+//
+//  D'OÙ ELLE VIENT. `BEFUNDE-M4-PART-D-APP.jsonl` : trois lignes au nom de
+//  D3, toutes du même motif de banc — « aucun avis n'est parti »
+//  (`FAIL-BANC-K12-POUR-M4.json`, contrôle NOTIFICATION) :
+//    · `koordinationRepository.todoSpeichern`     (4 gestes)
+//    · `unterkunftRepository.tagSetzen`           (1 geste)
+//    · `verwaltungRepository.urlaubStornieren`    (1 geste)
+//
+//  La question de la coordinatrice se pose porte par porte — « rien ne
+//  passe, ou ça passe ? » — et sa fenêtre de contre-épreuve en ajoute deux :
+//  ① qui, dans la VRAIE app, appelle la porte de cette façon (si personne,
+//  le défaut est dans l'instrument) ; ② ce qui passe est-il AUTORISÉ à
+//  passer. Jouées, les trois portes ne répondent pas la même chose.
+//
+//  ─────────────────────────────────────────────────────────────
+//  ① `todoSpeichern` — PAS UN DÉFAUT. La cloche part au premier appel.
+//     Mesuré ici : `quelle: "zugewiesen"` + `besitzerRolle` donnent un avis
+//     `aufgabe_zugewiesen` à `dispo:einsatzleiter`, et le REJEU du même
+//     `clientRequestId` n'en ajoute pas un second (Gate Sweep ⑦, le
+//     court-circuit d'idempotence). Le banc de M4 ne jouait pas un premier
+//     appel : il relisait une cloche déjà remplacée.
+//
+//  ② `tagSetzen` — PAS UN DÉFAUT DE LA PORTE : L'INSTRUMENT NOMME UNE
+//     MAISON QUI N'EXISTE PAS. Le geste de `kontrollen.mjs` passe
+//     `unterkunftId: "vt2609-uk-02"` — la CLÉ du jeu de données. Or le monde
+//     du banc rebâtit chaque maison par la porte `anlegen`, qui lui donne un
+//     id NEUF, et ne garde la clé que dans une table de correspondance
+//     (`src/__tests__/vt2609/welt/welt.js:265`, `ids.unterkuenfte[u.id] =
+//     neu.id`). Aucune maison du monde ne porte donc « vt2609-uk-02 », et
+//     aucun appelant de `scripts/v10/lauf4/banc/aufrufer.mjs` ne résout la
+//     clé pour cette porte (il le fait pour `unterkunftZahlungRepository.
+//     erfassen`, l.1384-1392, en retrouvant la maison par son NOM).
+//     Conséquence mesurée : la branche cible de `tagSetzen` ne s'ouvre
+//     jamais, aucune Belegung ne naît, et la fabrique partagée
+//     `meldeBelegungOhneKonto` n'a rien à annoncer. Avec le VRAI id, les
+//     trois cloches partent — c'est le témoin contraire de ce banc.
+//
+//     CE QUE LA PORTE FAIT QUAND MÊME, et qui n'est PAS autorisé à passer
+//     (question ② de la contre-épreuve) : elle écrit au journal
+//     `aktion: "tag_gesetzt"` avec `schritte: []` pour une maison
+//     introuvable. La ligne DIT qu'un jour a été posé là où RIEN ne l'a
+//     été. Ses deux voisines du même fichier refusent déjà ce cas —
+//     `zahlungErfassen` et `unterkunftProblemMelden` : « Unterkunft nicht
+//     gefunden. » C'est le seul correctif que cette porte reçoit ici, et il
+//     ne touche pas la VRAIE appelante (`src/legacy/App.jsx:10797`, un
+//     `<select>` qui ne propose que des maisons chargées, et `""` pour
+//     l'Auszug — que ce banc garde sous mesure).
+//
+//  ③ `urlaubStornieren` — DÉFAUT RÉEL, ET IL EST INVERSÉ. La porte a DEUX
+//     chemins. Le chemin DÉGÉNÉRÉ (aucune entrée au registre, une demande
+//     de libération encore ouverte : un congé de week-end, ou un décompte
+//     tombé sur un 401) sonne chez l'homme — `verwaltung/repository.js`,
+//     commentaire « Gate Sweep ⑩ : L'HOMME DOIT L'APPRENDRE. Son conge est
+//     annule : il retourne dans ses Schichten ». Le chemin NOMINAL — le
+//     congé était VRAIMENT décompté, les jours reviennent au compte,
+//     l'entrée quitte le registre, l'homme retourne dans ses Schichten —
+//     trace (`spure`) et NE SONNE PAS. Celui qui a le moins à apprendre est
+//     prévenu ; celui qui a le plus à apprendre ne l'est pas.
+//
+//  MÉTHODE. Les portes sont JOUÉES sur le magasin en mémoire (MEM/DEMO) et
+//  les cloches relues dans le vrai dépôt de démo — c'est lui qui porte la
+//  règle 19 (« réémettre à l'identique n'est pas émettre », armée par l'id).
+// ============================================================
+import { describe, it, expect, beforeEach } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const S = await import("../../lib/storage.js");
+S.setDemo(true);
+const { setVerlaufAkteur, verlaufListe } = await import("../../lib/verlauf.js");
+const NOTIF = await import("../../modules/notifications/repository.js");
+const { unterkunftRepository } = await import("../../modules/unterkunft/repository.js");
+const { verwaltungRepository } = await import("../../modules/verwaltung/repository.js");
+const { koordinationRepository } = await import("../../modules/koordination/repository.js");
+const { RACINE } = await import("../../../scripts/v10/lauf4/geste-schema.mjs");
+const { FAKTEN } = await import("../../../scripts/v10/lauf4/kontrollen.mjs");
+
+const lies = (p) => readFileSync(join(RACINE, p), "utf8");
+const zeile = (p, n) => lies(p).split("\n")[n - 1];
+
+/** La CLÉ du jeu de données que l'instrument passe comme un id de maison. */
+const SCHLUESSEL = "vt2609-uk-02";
+
+const glocken = async (typen) => NOTIF.notificationsRepository.meldungenVomTyp(typen);
+
+async function haus(name = "D3 Haus Nord") {
+  return unterkunftRepository.anlegen({
+    name, adresse: "Rosenstraße 14", plaetze: 4, kostenMonat: 1200,
+    betten: ["B1", "B2", "B3", "B4"],
+  }, "Wilfrid");
+}
+
+beforeEach(async () => {
+  for (const k of Object.keys(S.MEM)) delete S.MEM[k];
+  // La liste des avis de la DÉMO vit dans une variable de module, PAS dans
+  // `S.MEM` : vider le magasin ne la vide pas. Sans ce retrait, les cloches
+  // d'une clause fuient dans la suivante et tous les comptes sont faux.
+  const alle = await glocken([]);
+  await NOTIF.notificationsRepository.zurueckziehenAlle(alle.map((n) => n.id));
+  expect(await glocken([])).toHaveLength(0);
+  setVerlaufAkteur({ name: "Marek Wolf", rolle: "einsatzleiter" });
+});
+
+// ------------------------------------------------------------
+//  ① `koordinationRepository.todoSpeichern` — PAS UN DÉFAUT
+// ------------------------------------------------------------
+describe("① todoSpeichern : la cloche part au PREMIER appel", () => {
+  const GESTE = {
+    clientRequestId: "r-vt2609-aufg-einsatzleiter-01", besitzerRolle: "einsatzleiter",
+    besitzerName: null, titel: "Keine kritische Schicht unbestätigt",
+    beschreibung: "Ziel vom 26.11.", prioritaet: "wichtig",
+    deadline: "2026-12-01T00:00:00.000Z", mitwirkende: [], dateien: [],
+    quelle: "zugewiesen", zugewiesenVon: "teamleiter",
+  };
+
+  it("le premier appel sonne chez le propriétaire désigné", async () => {
+    await koordinationRepository.todoSpeichern({ ...GESTE });
+    const g = await glocken(["aufgabe_zugewiesen"]);
+    expect(g).toHaveLength(1);
+    expect(g[0].an).toBe("dispo:einsatzleiter");
+  });
+
+  it("le REJEU du même clientRequestId n'ajoute PAS un second avis", async () => {
+    const a = await koordinationRepository.todoSpeichern({ ...GESTE });
+    const b = await koordinationRepository.todoSpeichern({ ...GESTE });
+    expect(b.id).toBe(a.id);
+    expect(await glocken(["aufgabe_zugewiesen"])).toHaveLength(1);
+  });
+});
+
+// ------------------------------------------------------------
+//  ② `unterkunftRepository.tagSetzen` — L'INSTRUMENT, PAS LA PORTE
+// ------------------------------------------------------------
+describe("② tagSetzen : l'id du geste n'est pas un id de maison", () => {
+  it("le geste de l'instrument passe bien la CLÉ du jeu de données", () => {
+    expect(FAKTEN["unterkunftRepository.tagSetzen"].eingabe.unterkunftId).toBe(SCHLUESSEL);
+  });
+
+  it("LES DEUX LIGNES DE PREUVE : le monde rebâtit la maison avec un id NEUF", () => {
+    // ① le monde du banc pose chaque maison par la porte `anlegen` et ne
+    //    garde la clé que dans une table de correspondance.
+    expect(zeile("src/__tests__/vt2609/welt/welt.js", 265))
+      .toContain("ids.unterkuenfte[u.id] = neu.id");
+    // ② aucun appelant du banc ne résout cette clé pour cette porte, alors
+    //    qu'il le fait pour la porte voisine, en retrouvant la maison par son nom.
+    const auf = lies("scripts/v10/lauf4/banc/aufrufer.mjs");
+    expect(auf).not.toContain("tagSetzen");
+    expect(auf).toContain('"unterkunftZahlungRepository.erfassen"');
+  });
+
+  it("joué avec la CLÉ, la porte REFUSE par son nom — et rien ne sonne", async () => {
+    // AVANT la correction : la porte rendait `[]` en silence, écrivait quand
+    // même « tag_gesetzt » au journal, et c'est CE silence que le banc du
+    // Vollunternehmenstest lisait « aucun avis n'est parti ».
+    await haus();
+    await expect(unterkunftRepository.tagSetzen(
+      { maId: null, name: "Tobias Reim", datum: "2026-11-27", unterkunftId: SCHLUESSEL },
+      "Einsatzleitung")).rejects.toThrow("Unterkunft nicht gefunden.");
+    expect(await glocken(["unterkunft_belegung_ohne_konto"])).toHaveLength(0);
+  });
+
+  it("LE TÉMOIN CONTRAIRE : avec le VRAI id, les trois cloches partent", async () => {
+    const u = await haus();
+    const schritte = await unterkunftRepository.tagSetzen(
+      { maId: null, name: "Tobias Reim", datum: "2026-11-27", unterkunftId: u.id },
+      "Einsatzleitung");
+    expect(schritte).toEqual([{ aktion: "tag_gesetzt", haus: u.name }]);
+    const g = await glocken(["unterkunft_belegung_ohne_konto"]);
+    expect(g.map((n) => n.an).sort()).toEqual([
+      "dispo:einsatzleiter", "dispo:unterkunft", "dispo:verwaltung",
+    ]);
+  });
+
+  it("un homme QUI A UN COMPTE ne fait sonner personne — la porte n'est pas bavarde", async () => {
+    const u = await haus();
+    await unterkunftRepository.tagSetzen(
+      { maId: "m10", name: "Tobias Reim", datum: "2026-11-27", unterkunftId: u.id },
+      "Einsatzleitung");
+    expect(await glocken(["unterkunft_belegung_ohne_konto"])).toHaveLength(0);
+  });
+
+  it("LE DÉFAUT DE LA PORTE : une maison introuvable n'écrit plus « tag_gesetzt »", async () => {
+    await haus();
+    await expect(unterkunftRepository.tagSetzen(
+      { maId: null, name: "Tobias Reim", datum: "2026-11-27", unterkunftId: SCHLUESSEL },
+      "Einsatzleitung")).rejects.toThrow("Unterkunft nicht gefunden.");
+    const lignes = (await verlaufListe("unterkunft")) || [];
+    expect(lignes.filter((l) => l.aktion === "tag_gesetzt")).toEqual([]);
+  });
+
+  it("l'AUSZUG du jour reste possible : sans maison, le jour se RETIRE", async () => {
+    const u = await haus();
+    await unterkunftRepository.belegen(u.id,
+      { maId: "m10", name: "Tobias Reim", von: "2026-11-26", bis: "2026-11-28" },
+      "Einsatzleitung");
+    const schritte = await unterkunftRepository.tagSetzen(
+      { maId: "m10", name: "Tobias Reim", datum: "2026-11-27", unterkunftId: null },
+      "Einsatzleitung");
+    expect(schritte.map((s) => s.aktion)).toEqual(["umgezogen"]);
+  });
+
+  it("la porte EXIGE toujours la date, et c'est son seul autre refus", async () => {
+    await expect(unterkunftRepository.tagSetzen(
+      { maId: null, name: "Tobias Reim", datum: "", unterkunftId: null }, "Einsatzleitung"))
+      .rejects.toThrow("Datum ist Pflicht.");
+  });
+});
+
+// ------------------------------------------------------------
+//  ③ `verwaltungRepository.urlaubStornieren` — LE DÉFAUT INVERSÉ
+// ------------------------------------------------------------
+describe("③ urlaubStornieren : le chemin NOMINAL ne prévenait pas l'homme", () => {
+  const MA = "m15";
+  const ANTRAG = "vt2609-urlaub-m15-2026-11-30";
+  const GRUND = "Urlaub auf den falschen Antrag verbucht";
+
+  const storno = () => verwaltungRepository.urlaubStornieren(
+    { maId: MA, antragId: ANTRAG, akteur: "Bettina Rau", grund: GRUND });
+
+  async function verbucht() {
+    const r = await verwaltungRepository.urlaubVerbuchen(
+      { maId: MA, antragId: ANTRAG, von: "2026-12-07", bis: "2026-12-09", akteur: "Bettina Rau" });
+    expect(r.tage).toBeGreaterThan(0);
+    return r;
+  }
+
+  it("le congé décompté est bien au registre avant le storno", async () => {
+    const r = await verbucht();
+    expect(r.konto.gebuchteAntraege[ANTRAG]).toBeTruthy();
+  });
+
+  it("LE DÉFAUT : le storno d'un congé DÉCOMPTÉ sonne chez l'homme", async () => {
+    await verbucht();
+    const r = await storno();
+    expect(r.tage).toBeGreaterThan(0);
+    const g = await glocken(["urlaub_storniert"]);
+    expect(g).toHaveLength(1);
+    expect(g[0].an).toBe("ma:" + MA);
+  });
+
+  it("l'avis porte l'id DÉTERMINISTE de l'Antrag — rejouer remplace", async () => {
+    await verbucht();
+    await storno();
+    const g = await glocken(["urlaub_storniert"]);
+    expect(g[0].id).toBe(`urlaub-storno:${ANTRAG}`);
+    expect(g[0].text).toContain(GRUND);
+  });
+
+  it("LE TÉMOIN CONTRAIRE : le chemin DÉGÉNÉRÉ sonnait déjà, lui", async () => {
+    // Aucune entrée au registre, mais une demande de libération ouverte :
+    // c'est le cas du congé de week-end, ou du décompte tombé sur un 401.
+    const S0 = await S.sGet("state:verwaltung", null);
+    await S.sSet("state:verwaltung", {
+      ...(S0 || {}),
+      urlaubFreigaben: { [ANTRAG]: { status: "offen", von: "2026-12-05", bis: "2026-12-06" } },
+    });
+    const r = await storno();
+    expect(r.tage).toBe(0);
+    const g = await glocken(["urlaub_storniert"]);
+    expect(g).toHaveLength(1);
+    expect(g[0].an).toBe("ma:" + MA);
+  });
+
+  it("deux storni DU MÊME Antrag ne laissent qu'UN avis (règle 19)", async () => {
+    await verbucht();
+    await storno();
+    const zweite = await storno();
+    expect(zweite.schon).toBe(true);
+    expect(await glocken(["urlaub_storniert"])).toHaveLength(1);
+  });
+
+  it("le motif reste OBLIGATOIRE : sans lui, rien ne part", async () => {
+    await verbucht();
+    await expect(verwaltungRepository.urlaubStornieren(
+      { maId: MA, antragId: ANTRAG, akteur: "Bettina Rau", grund: "  " }))
+      .rejects.toThrow("Grund ist Pflicht");
+    expect(await glocken(["urlaub_storniert"])).toHaveLength(0);
+  });
+
+  it("la trace du compteur reste, en plus de l'avis (n°210)", async () => {
+    await verbucht();
+    await storno();
+    const lignes = (await verlaufListe("verwaltung")) || [];
+    expect(lignes.some((l) => l.aktion === "urlaub_storniert")).toBe(true);
+  });
+});

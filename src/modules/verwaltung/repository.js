@@ -2517,11 +2517,11 @@ const kv = {
         // annule : il retourne dans ses Schichten, et c'est lui que cela
         // concerne d'abord. Identifiant determine par la demande : une seule
         // cloche par Antrag, qui remplace la precedente.
-        if (maId) await melde({ an: "ma:" + maId, typ: "urlaub_storniert",
-          id: `urlaub-storno:${antragId}`, prioritaet: "wichtig",
-          titel: "Urlaub storniert",
-          text: `${offen0.von || "?"} → ${offen0.bis || "?"} — ${clean(grund)}`,
-          ziel: { view: "konto" } });
+        if (maId) await melde(urlaubStorniertNotif({ maId, antragId, von: offen0.von, bis: offen0.bis, grund }));
+        // La phrase que l'homme lit a sa FABRIQUE (`urlaubStorniertNotif`, en
+        // bas de ce fichier) depuis que le chemin NOMINAL sonne lui aussi :
+        // un seul endroit où elle s'écrive, un seul id par Antrag, et les deux
+        // chemins de cette porte ne peuvent plus diverger.
         await spure({ aktion: "urlaub_storniert", akteur: akteur || null,
           ref: { mitarbeiterId: maId, antragId, von: offen0.von, bis: offen0.bis },
           vorher: String(+konto.genommen || 0), nachher: String(+konto.genommen || 0),
@@ -2587,8 +2587,8 @@ const kv = {
       ref: { mitarbeiterId: maId, antragId: antragId || null, von: eintrag.von, bis: eintrag.bis },
       vorher: String(+konto.genommen || 0), nachher: String(neu.genommen),
       details: { mitarbeiterId: maId, antragId: antragId || null, tage: plan.zurueck,
-        jahr: jahrKonto, jeJahr: jeJahrZurueck,
-        freigabe: f && f.status === "offen" ? "hinfaellig" : null } });
+        jahr: jahrKonto, jeJahr: jeJahrZurueck, freigabe: f && f.status === "offen" ? "hinfaellig" : null } });
+    if (maId) await melde(urlaubStorniertNotif({ maId, antragId, von: eintrag.von, bis: eintrag.bis, grund }));
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return { tage: plan.zurueck, konto: neu };
   },
@@ -3600,4 +3600,53 @@ export function seedeDemoVerwaltung(jetzt = new Date()) {
   });
 
   try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+}
+
+/* ============================================================
+ *  15.10.2026 · LAUF 4, lot D3 — « D-AVIS-QUI-NE-PART-PAS » : LE STORNO
+ *  PRÉVENAIT L'HOMME QUAND IL N'Y AVAIT RIEN À DÉFAIRE, ET SE TAISAIT QUAND
+ *  SON CONGÉ ÉTAIT VRAIMENT DÉCOMPTÉ.
+ *
+ *  MESURÉ (banc `d3-04-avis-qui-ne-part-pas.test.js`, clause ③). La porte
+ *  `urlaubStornieren` a deux chemins :
+ *    · le chemin DÉGÉNÉRÉ — aucune entrée au registre, mais une demande de
+ *      libération encore « offen » (un congé de week-end, `urlaubstage` = 0 ;
+ *      ou un décompte tombé hors ligne / sur un 401). Il sonnait depuis le
+ *      17.09 (Gate Sweep ⑩) : « L'HOMME DOIT L'APPRENDRE. »
+ *    · le chemin NOMINAL — le congé était VRAIMENT décompté : les jours
+ *      reviennent au compte, l'entrée quitte le registre, la demande de
+ *      libération passe à « hinfällig », l'homme retourne dans ses Schichten.
+ *      Il traçait (n°210) et NE SONNAIT PAS.
+ *  Celui qui avait le moins à apprendre était prévenu ; celui qui avait le
+ *  plus à apprendre ne l'était pas. Le banc du Vollunternehmenstest l'a lu
+ *  comme « aucun avis n'est parti » (NOTIFICATION, 30.11, Bettina Rau).
+ *
+ *  LA RÉPARATION. La phrase que l'homme lit sort des DEUX chemins par la
+ *  même fabrique ci-dessous. Elle garde ce que le 17.09 avait posé : le type
+ *  `urlaub_storniert`, la cible `ma:<maId>`, la priorité « wichtig », et
+ *  SURTOUT l'id déterministe par Antrag — règle 19, « réémettre à
+ *  l'identique n'est pas émettre » : un storno rejoué REMPLACE son avis, il
+ *  ne l'empile pas. Un seul destinataire, donc un seul id : l'homme dont le
+ *  congé part. (La déduplication de `sende` est GLOBALE sur l'id ; c'est
+ *  pourquoi les cloches à PLUSIEURS destinataires, comme
+ *  `uk-belegt-namenlos:${drole}:${id}` chez Unterkunft, portent le
+ *  destinataire DANS l'id. Ici il n'y en a qu'un.)
+ *
+ *  La trace reste en plus de l'avis : un journal garde chaque acte (n°158),
+ *  une cloche se lit puis s'oublie. Les deux disent la même chose à deux
+ *  lecteurs différents.
+ *
+ *  POURQUOI CE BLOC EST ICI, EN BAS. Les fiches du Gate Sweep citent ce
+ *  fichier à la LIGNE (jusqu'à 3450) et le banc des essais relit chaque
+ *  motif dans une fenêtre de sept lignes autour de sa citation. Une
+ *  correction qui pousse les lignes vers le bas fait mentir ces citations
+ *  sans rien changer au code. Le correctif tient donc en deux lignes posées
+ *  À LA PLACE d'autres, et son motif — qui a besoin de place — attend ici,
+ *  après la dernière ligne citée.
+ * ============================================================ */
+function urlaubStorniertNotif({ maId, antragId, von, bis, grund }) {
+  return { an: "ma:" + maId, typ: "urlaub_storniert", id: `urlaub-storno:${antragId}`,
+    prioritaet: "wichtig", titel: "Urlaub storniert",
+    text: `${von || "?"} → ${bis || "?"} — ${clean(grund)}`,
+    ziel: { view: "konto" } };
 }
