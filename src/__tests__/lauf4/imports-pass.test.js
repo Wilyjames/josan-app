@@ -21,9 +21,10 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { execFileSync } from "node:child_process";
-import { join, dirname, resolve } from "node:path";
-import { mkdtempSync, mkdirSync, writeFileSync, symlinkSync, rmSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
+import { pathToFileURL } from "node:url";
 import { balayer, importsCasses, RACINE } from "../../../scripts/v10/lauf4/imports-pass.mjs";
 
 const FICHIER_K7 = join(RACINE, "src", "__tests__", "lauf4", "kontrollen-motif.test.js");
@@ -35,24 +36,51 @@ describe("LAUF 4 · la garde d'imports pour la porte du push", () => {
   // la garde a cessé de mordre — non parce qu'elle avait faibli, mais parce
   // que son témoin mesurait le présent. Il rejoue désormais le texte ET le
   // générateur du même commit, ce dernier RÉELLEMENT importé : matérialisé
-  // hors du dépôt, ses voisins reliés aux fichiers d'aujourd'hui pour que ses
-  // propres imports se résolvent. Stable quel que soit le fichier vivant.
+  // hors du dépôt, ses imports de voisins pointés sur les fichiers
+  // d'aujourd'hui pour que les siens se résolvent. Stable quel que soit le
+  // fichier vivant.
+  //
+  // 15.10.2026 — POURQUOI ON RÉÉCRIT LES SPÉCIFICATEURS AU LIEU DE RELIER LES
+  // VOISINS. La version d'avant posait un `symlinkSync` par voisin, sous un
+  // `catch { /* déjà relié */ }`. Or sous Windows un lien symbolique demande
+  // un droit que l'atelier n'a pas : les six appels rendaient EPERM, le catch
+  // les avalait, `geste-schema.mjs` restait introuvable, le générateur ne se
+  // chargeait PLUS DU TOUT, et les TROIS noms demandés mordaient ensemble —
+  // y compris `erzeugeKontrollen`, que la clause plus bas déclare ne pas
+  // devoir mordre. Le témoin était donc rouge sur toute machine sans ce
+  // droit, et sa cause était cachée par son propre catch. Mesuré ici :
+  // symlinkSync EPERM (défaut et type "file"), linkSync OK, copyFileSync OK.
+  // Et un lien DUR ou une copie ne remplacent pas un lien symbolique : Node
+  // résout les imports d'un lien symbolique depuis son chemin RÉEL, mais
+  // depuis le dossier temporaire pour une copie — les voisins du voisin
+  // casseraient à leur tour. On ne lie donc personne : on remplace chaque
+  // spécificateur relatif du générateur figé par l'URL `file://` absolue du
+  // vrai fichier. Aucun droit spécial, et les imports du voisin se résolvent
+  // chez lui. Mesuré : 6 spécificateurs réécrits, 2 morsures, les deux noms
+  // absents et seulement eux.
+  //
+  // ET LE CATCH MUET EST LA LEÇON, plus que le lien : il ne distinguait pas
+  // « déjà relié » d'un refus de droit. Un échec de fixture ne se tait pas,
+  // sinon il se rend comme un échec de la chose mesurée.
   function paire(rev) {
     const tmp = mkdtempSync(join(tmpdir(), `imports-paire-${rev}-`));
-    const dir = join(tmp, "scripts", "v10", "lauf4");
-    mkdirSync(dir, { recursive: true });
     let quelle;
     try { quelle = execFileSync("git", ["show", `${rev}:scripts/v10/lauf4/kontrollen.mjs`], { cwd: RACINE, encoding: "utf8", maxBuffer: 1 << 26 }); }
     catch (e) { rmSync(tmp, { recursive: true, force: true }); throw e; } // rien ne reste derrière un échec
-    const gen = join(dir, "kontrollen.mjs");
-    writeFileSync(gen, quelle);
     const vrai = join(RACINE, "scripts", "v10", "lauf4");
-    for (const m of quelle.matchAll(/^import[^"\n]*"(\.{1,2}\/[^"]+)";/gm)) {
-      const lien = resolve(dir, m[1]);
-      mkdirSync(dirname(lien), { recursive: true });
-      try { symlinkSync(resolve(vrai, m[1]), lien); } catch { /* déjà relié */ }
-    }
-    return { gen, fin: () => rmSync(tmp, { recursive: true, force: true }) };
+    let reecrits = 0;
+    quelle = quelle.replace(/^(import[^"\n]*")(\.{1,2}\/[^"]+)(";)/gm, (_, avant, chemin, apres) => {
+      reecrits += 1;
+      return avant + pathToFileURL(resolve(vrai, chemin)).href + apres;
+    });
+    // Zéro réécriture voudrait dire que le générateur figé n'importe aucun
+    // voisin : ou le texte n'est pas celui qu'on croit, ou le motif ne mord
+    // plus. Dans les deux cas la paire ne mesure plus rien, et se taire ici
+    // rendrait un vert qui ne prouve rien (voir le CAS CONNU VRAI).
+    if (!reecrits) { rmSync(tmp, { recursive: true, force: true }); throw new Error(`paire(${rev}) : aucun spécificateur relatif réécrit — la fixture ne mesure rien`); }
+    const gen = join(tmp, "kontrollen.mjs");
+    writeFileSync(gen, quelle);
+    return { gen, reecrits, fin: () => rmSync(tmp, { recursive: true, force: true }) };
   }
 
   it("CAS CONNU VRAI : le texte réel d'ab3ce97d6 mord sur les deux noms absents, et seulement eux", async () => {

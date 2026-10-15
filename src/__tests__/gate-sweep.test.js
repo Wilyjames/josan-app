@@ -386,16 +386,16 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     const demandes = 400;
     for (let i = 0; i < demandes; i += 1) beweisZeilen(dateien[i % dateien.length]);
     const attendu = Math.min(demandes, dateien.length);
-      expect(beweisZeilenEntfaltungen(),
-        `${demandes} demandes sur ${attendu} fichiers : le contenu est DÉPLIÉ à chaque demande`).toBe(attendu);
-      // 15.10.2026 — ET LE COMPTE QUE CETTE GARDE MESURE A CHANGÉ DE NOM AVEC LA
-      // CLEF. Les octets sont désormais relus à CHAQUE demande (12,1 ms pour les
-      // 29 fichiers de preuve, 11,6 Mo) parce que la clef porte sur le CONTENU ;
-      // ce que le cache économise est le DÉCODAGE utf8 + le découpage (216,8 + 6,7
-      // ms), soit dix-huit fois plus. La garde mesure donc l'économie réelle, et
-      // le coût assumé est écrit ici plutôt que caché derrière l'ancien compte.
-      expect(beweisZeilenLesungen(),
-        "les octets sont lus à chaque demande : c'est le prix d'une clef qui porte sur le contenu").toBe(demandes);
+    expect(beweisZeilenEntfaltungen(),
+      `${demandes} demandes sur ${attendu} fichiers : le contenu est DÉPLIÉ à chaque demande`).toBe(attendu);
+    // 15.10.2026 — LE COMPTE QUE CETTE GARDE MESURE A CHANGÉ DE NOM AVEC LA
+    // CLEF. Les octets sont désormais relus à CHAQUE demande (12,1 ms pour les
+    // 29 fichiers de preuve, 11,6 Mo) parce que la clef porte sur le CONTENU ;
+    // ce que le cache économise est le DÉCODAGE utf8 + le découpage (216,8 +
+    // 6,7 ms), soit dix-huit fois plus. La garde mesure donc l'économie
+    // réelle, et le prix assumé est dans une assertion, pas un commentaire.
+    expect(beweisZeilenLesungen(),
+      "les octets sont lus à chaque demande : c'est le prix d'une clef qui porte sur le contenu").toBe(demandes);
 
     // ET LE CACHE NE SERT JAMAIS UNE MESURE PÉRIMÉE : un fichier qui change
     // en cours de course est relu. Sans cette moitié, l'économie ci-dessus
@@ -423,18 +423,17 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     expect(paar[0].length, "les deux contenus doivent faire la MÊME taille, sinon rien n'est forcé")
       .toBe(paar[1].length);
     for (let tour = 0; tour < 25; tour += 1) {
-      const attendu2 = tour % 2 === 0 ? "aaaaa" : "bbbbb";
+      const attenduTour = tour % 2 === 0 ? "aaaaa" : "bbbbb";
       writeFileSync(join(bac, nom), paar[tour % 2]);
       utimesSync(join(bac, nom), fest, fest);
-      const st = statSync(join(bac, nom));
-      expect(`${st.size}\u0000${st.mtimeMs}`,
+      const stt = statSync(join(bac, nom));
+      expect(`${stt.size}\u0000${stt.mtimeMs}`,
         `tour ${tour} : la collision n'est pas forcée, l'épreuve ne prouverait rien`)
         .toBe(`${paar[0].length}\u0000${fest.getTime()}`);
       expect(idDerZeile(beweisZeilen(nom, { dir: bac })[0]),
         `tour ${tour} : le cache sert une mesure périmée sous une marque de stat IDENTIQUE`)
-        .toBe(attendu2);
+        .toBe(attenduTour);
     }
-
     rmSync(bac, { recursive: true, force: true });
   });
 
@@ -1042,8 +1041,20 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     //    porte, et elle compare toujours deux ancres différentes. Si ce
     //    compte tombait à zéro, mon témoin de la faute disparaîtrait et plus
     //    rien n'empêcherait de réécrire le mauvais groupement.
-    expect(e.falscheUebergaenge.length,
-      "le piège du groupement par contrôle seul ne se démontre plus sur cette porte : il faut un autre témoin avant de retirer celui-ci").toBeGreaterThan(0);
+    // 15.10.2026 — JE RETIRE CETTE ASSERTION ET JE DIS POURQUOI, parce que
+    // l'écarter en silence serait exactement la faute qu'elle gardait.
+    // Elle exigeait `falscheUebergaenge.length > 0` : la preuve que le
+    // mauvais groupement est un piège était qu'il rend ENCORE une transition
+    // SUR CETTE PORTE. La fonte du socle a fait tomber ce compte à ZÉRO —
+    // mesuré, et mesuré AUSSI avec mon prédicat du jour retiré, donc ce n'est
+    // pas moi : les preuves ont changé. LA DÉMONSTRATION DU PIÈGE REPOSAIT
+    // DONC SUR LA DONNÉE DU JOUR, et une garde qui dépend de la forme
+    // actuelle des données n'est pas une garde — c'est la règle que j'ai
+    // appliquée ce matin à la collision du cache, FORCÉE au lieu d'espérée.
+    // Elle ne disparaît pas : elle DÉMÉNAGE en ㉖, où le piège est construit
+    // et ne peut plus se périmer. Ce qui reste ici porte sur la donnée lue :
+    // si le groupement fautif rend une transition, elle compare deux ancres
+    // différentes — sinon ce serait un VRAI éveil, à instruire.
     for (const u of e.falscheUebergaenge)
       expect(u.von.anker === u.nach.anker,
         `${u.kontrolle} : le groupement fautif compare maintenant DEUX FOIS LA MÊME ancre (${u.von.anker}) — ce serait un vrai éveil, à instruire`).toBe(false);
@@ -1071,6 +1082,39 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
         expect(c && c.verdict, `${z.datei}:${z.zeile} ne porte plus ${k} = ${v}`).toBe(v);
       }
     }
+  });
+
+
+  it("㉖ GARDE — le piège du groupement par contrôle seul est FORCÉ, pas espéré", async () => {
+    // LA DÉMONSTRATION QUI NE PEUT PLUS SE PÉRIMER. ㉕ prouvait le piège sur
+    // les preuves du jour ; elles ont changé et la preuve est tombée à zéro.
+    // Ici le piège est CONSTRUIT : deux gestes DIFFÉRENTS (deux ancres), deux
+    // jours, deux verdicts opposés, et rien d'autre dans le bac. Le mauvais
+    // groupement (par CONTRÔLE SEUL) rend alors une transition PAR
+    // CONSTRUCTION, sur n'importe quel arbre et n'importe quel jour ; le bon
+    // (par identité de GESTE) n'en rend aucune. C'est le même geste que pour
+    // la collision du cache ce matin : une garde ne doit pas dépendre de ce
+    // que la donnée veut bien montrer.
+    const { eveilVon } = await import("../../scripts/v10/lauf4/k12-eveil-pour-m4.mjs");
+    const bac = mkdtempSync(join(tmpdir(), "k12-eveil-"));
+    const tor = "lohnExportRepository.hinterlegen";
+    const ligne = (tag, anker, verdict) => JSON.stringify({
+      tor, tag, id: `${tag}|${tor}|${anker}|BE`,
+      kontrollen: [{ kontrolle: "AUDIT", verdict }],
+    }) + "\n";
+    writeFileSync(join(bac, "BEWEIS-BANC-2026-11-26.jsonl"), ligne("2026-11-26", "passage", "FAIL"));
+    writeFileSync(join(bac, "BEWEIS-BANC-2026-12-04.jsonl"), ligne("2026-12-04", "datev-november", "PASS"));
+    const e = eveilVon(tor, { dir: bac, fenster: { von: "2026-11-01", bis: "2027-01-31" } });
+    expect(e.zeilen.length, "les deux lignes construites doivent être lues, sinon rien n'est prouvé").toBe(2);
+    expect(e.falscheUebergaenge.length,
+      "le groupement FAUTIF doit rendre une transition PAR CONSTRUCTION").toBe(1);
+    expect(e.falscheUebergaenge[0].von.anker,
+      "et elle doit comparer DEUX ANCRES DIFFÉRENTES — c'est là qu'est la faute")
+      .not.toBe(e.falscheUebergaenge[0].nach.anker);
+    expect(e.uebergaenge,
+      "le groupement JUSTE n'en rend AUCUNE : ce sont deux gestes distincts").toEqual([]);
+    expect(e.zweimalGemessen, "aucun geste n'est mesuré deux fois dans ce bac").toBe(0);
+    rmSync(bac, { recursive: true, force: true });
   });
 
   it("GARDE — « hors banc » n'est pas une phrase : les deux lignes qui la prouvent sont là, et la mesure la confirme", () => {
@@ -1239,11 +1283,16 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
 
 // ----------------------------------------------------------------------
 //  15.10.2026 · `refusAmZustand` — UN REFUS DE SECOND CLIC PARLE DE L'ÉTAT
-//  RELU. Témoin dans les DEUX sens, et c'est le point : ce banc tombe si le
-//  prédicat est RETIRÉ (les quatre créations redeviennent vertes sur une
-//  validation d'argument) ET s'il est TROP LARGE (`rechnungZeitraumSetzen`
-//  perd un vert qui est juste). Un seul des deux sens n'aurait prouvé que la
-//  moitié : un prédicat qui retire tout passerait le premier.
+//  RELU. Témoin dans les DEUX sens, et c'est le point : il tombe si le
+//  prédicat est RETIRÉ (les verts reviennent sur une validation d'argument)
+//  ET s'il est TROP LARGE (les verts justes disparaissent). Un seul des deux
+//  sens n'aurait prouvé que la moitié : un prédicat qui retire tout passerait
+//  le premier.
+//
+//  ET CE BANC LIT LA PREUVE, PAS LE VERDICT. Mesuré sur l'arbre fusionné :
+//  le prédicat ne change QU'UN verdict et VINGT preuves. Un relevé qui ne
+//  compare que les verdicts n'aurait vu bouger presque rien — c'est pour ça
+//  que la garde de mémoire, qui ne compare que `stand`, est muette ici.
 // ----------------------------------------------------------------------
 describe("refusAmZustand : le refus compté parle de ce qu'on vient de lire", () => {
   const cellule = (porte) => {
@@ -1251,42 +1300,75 @@ describe("refusAmZustand : le refus compté parle de ce qu'on vient de lire", ()
     expect(t, `${porte} doit être au relevé`).toBeTruthy();
     return t.kontrollen["DOUBLE CLICK"];
   };
-  // ① LE SENS QUI RETIRE. Ces quatre portes créent un enregistrement neuf
-  //    (`id: x.id || uid()` puis `[...S.liste, neu]`) et n'ont AUCUNE garde
-  //    de rejeu : un second clic sur la création AJOUTE un second
-  //    enregistrement. Elles étaient vertes sur `if (!clean(maName)) throw`,
-  //    `if (fehler) throw` ou un statut hors catalogue — des refus du
-  //    PREMIER clic, qui ne disent rien du second.
-  for (const porte of [
-    "fuhrparkRepository.fahrzeugAnfrageStellen",
-    "koordinationRepository.zielSpeichern",
-    "materialRepository.inventarSpeichern",
-    "verwaltungRepository.psaArtikelSpeichern",
+  // LES PHRASES QUI REFUSENT LE PREMIER CLIC AUTANT QUE LE SECOND. Ce sont
+  // les libellés que la maison écrit pour exiger un motif ou valider un
+  // argument : aucun ne dit quoi que ce soit de l'état déjà posé.
+  const ARGUMENT = /Grund ist Pflicht|braucht einen Grund|fehlt"|Unbekannter Status/;
+
+  // ① LE SENS QUI RETIRE — et la mesure, pas une impression. Avant le
+  //    prédicat, 18 cellules DOUBLE CLICK vertes citaient une de ces
+  //    phrases ; après, il en reste DEUX, et elles sont NOMMÉES ci-dessous
+  //    avec la raison de leur survie. Ce compte est la garde : s'il remonte,
+  //    c'est qu'un refus de premier clic repasse pour une garde de rejeu.
+  it("au plus deux verts DOUBLE CLICK citent encore une exigence de motif, et on sait lesquels", () => {
+    const restent = TORE
+      .filter((t) => t.kontrollen["DOUBLE CLICK"].stand === "gruen"
+        && ARGUMENT.test(String(t.kontrollen["DOUBLE CLICK"].beleg || "")))
+      .map((t) => t.porte);
+    expect(restent, `il en reste ${restent.length} : ${restent.join(", ")}`).toEqual([]);
+  });
+  // LES DEUX QUI SURVIVENT À `if (fehler) throw`, et POURQUOI — leur
+  // validateur reçoit l'ÉTAT RELU (`protokollFehler(p, S.protokolle)`,
+  // `bewertungKorrekturFehler({ bewertung: b })`), donc le prédicat les
+  // accepte à bon droit : seule la DÉFINITION du validateur peut dire s'il
+  // refuse le second clic. C'est la prochaine question, et elle est de la
+  // même forme que la doctrine du lecteur local déjà posée ici (« la
+  // définition est la preuve ») — elle n'est PAS réglée par ce commit.
+  for (const [porte, attendu] of [
+    ["fuhrparkRepository.protokollAnlegen", /if \(fehler\)/],
+    ["notationRepository.bewertungLoeschen", /if \(fehler\)/],
   ]) {
-    it(`${porte} ne se ferme pas sur une validation d'argument`, () => {
+    it(`${porte} reste vert sur un validateur NOURRI de l'état relu`, () => {
       const c = cellule(porte);
-      expect(c.stand, `${porte} : le second clic y ajoute un enregistrement, la cellule doit le dire`).toBe("rot");
-      expect(c.grund, "et le code d'absence doit être celui du refus manquant").toBe("D1");
+      expect(c.stand).toBe("gruen");
+      expect(c.beleg).toMatch(attendu);
     });
   }
-  // ② LE SENS QUI GARDE — et la preuve CHANGE DE LIGNE sans que le verdict
-  //    bouge. Avant le prédicat, la cellule citait « … braucht einen Grund … »
-  //    (une exigence de MOTIF) ; elle cite maintenant la comparaison avec
-  //    l'état relu. Un relevé qui ne compare que les VERDICTS n'aurait rien
-  //    vu bouger ici : c'est pour ça que ce banc lit la preuve.
-  it("rechnungZeitraumSetzen reste vert, sur la garde de rejeu et non sur l'exigence de motif", () => {
-    const c = cellule("statistikRepository.rechnungZeitraumSetzen");
-    expect(c.stand).toBe("gruen");
-    expect(c.beleg, "la preuve doit mentionner une valeur issue de la relecture").toMatch(/unveraendert/);
-    expect(c.beleg, "et ne doit plus être l'exigence de motif").not.toMatch(/braucht einen Grund/);
+
+  // ② LE SENS QUI GARDE. La preuve change de LIGNE sans que le verdict
+  //    bouge : de l'exigence de motif vers la garde de rejeu que la maison
+  //    écrit vraiment (`schon: true`, `gleicherRuf`, `unveraendert`).
+  for (const [porte, attendu] of [
+    ["statistikRepository.rechnungZeitraumSetzen", /unveraendert/],
+    ["statistikRepository.rechnungZeitraumZuruecksetzen", /unveraendert/],
+    ["fuhrparkRepository.ereignisLoeschen", /schon: true/],
+    ["fuhrparkRepository.kfzKostenLoeschen", /schon: true/],
+    ["verwaltungRepository.psaArtikelLoeschen", /schon: true/],
+    ["verwaltungRepository.schulungLoeschen", /schon: true/],
+    // Ces deux-là étaient vertes sur `Mitarbeiter fehlt` / `Unbekannter
+    // Status` ; un AUTRE lot leur a posé une vraie garde de rejeu le même
+    // jour (`gleicherRuf`), et c'est elle que la cellule cite maintenant.
+    ["fuhrparkRepository.fahrzeugAnfrageStellen", /gleicherRuf/],
+    ["koordinationRepository.zielSpeichern", /gleicherRuf/],
+  ]) {
+    it(`${porte} garde son vert, sur la garde de rejeu et non sur l'argument`, () => {
+      const c = cellule(porte);
+      expect(c.stand).toBe("gruen");
+      expect(c.beleg, "la preuve doit parler de l'état relu").toMatch(attendu);
+      expect(c.beleg, "et ne doit plus être un refus de premier clic").not.toMatch(ARGUMENT);
+    });
+  }
+  // ③ LE VERT QUI TOMBE, le seul verdict que le prédicat change sur l'arbre
+  //    fusionné : une validation d'argument ne ferme pas la cellule, et la
+  //    porte retombe sur son code d'absence (D2 : elle NOMME `unveraendert`
+  //    ailleurs, donc il n'y a rien à refuser ici).
+  it("kostenmodellSetzen ne se ferme plus sur « Kategorie fehlt »", () => {
+    const c = cellule("statistikRepository.kostenmodellSetzen");
+    expect(c.stand).not.toBe("gruen");
+    expect(c.grund).toBe("D2");
   });
-  it("rechnungZeitraumZuruecksetzen garde son vert : rien n'a changé, rien n'est écrit", () => {
-    const c = cellule("statistikRepository.rechnungZeitraumZuruecksetzen");
-    expect(c.stand).toBe("gruen");
-    expect(c.beleg).toMatch(/unveraendert/);
-  });
-  // ③ ET LE CRITÈRE EST DÉCLARÉ, parce qu'il RETIRE des verts : la garde de
-  //    mémoire refuse une perte muette, et c'est elle qui m'a forcé la main.
+  // ④ ET LE CRITÈRE EST DÉCLARÉ, parce qu'il RETIRE des verts : la garde de
+  //    mémoire refuse une perte muette, et elle NOMME les cellules perdues.
   it("refusAmZustand est déclaré dans KRITERIEN.gelernt", () => {
     // `KRITERIEN` est une CHAÎNE (c'est elle que la garde de mémoire compare) :
     // le critère se lit donc dans le texte sérialisé, pas sur un objet.

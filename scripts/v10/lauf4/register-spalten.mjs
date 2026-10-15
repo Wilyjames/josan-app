@@ -634,7 +634,7 @@ export function beweisZeilenCacheLeeren() { ZEILEN_CACHE.clear(); LESUNGEN = 0; 
  * CHANGEMENTS. Deux écritures de MÊME TAILLE dans la MÊME MILLISECONDE
  * rendent une marque IDENTIQUE : le cache servait alors une mesure périmée,
  * et c'est ma propre garde (« un fichier qui change en cours de course est
- * relu ») qui disait le contraire. Mesuré rouge sur NTFS, vert sous Linux —
+ * relu ») qui disait le contraire. Mesuré ROUGE sur NTFS, VERT sous Linux —
  * donc aucun des deux établis ne se trompait : LA CLEF ÉTAIT FAUSSE PARTOUT,
  * et un seul des deux systèmes de fichiers le rendait visible.
  * Le taux, lui, n'est PAS établi : 19 collisions sur 20 chez le boss, 4 sur
@@ -974,26 +974,17 @@ export function einzelparameterTore(tore = null) {
   return Object.freeze(raus);
 }
 
-// 15.10.2026 (K12) — LE MÉMO DE LA BASCULE EST RETIRÉ, ET C'EST LA MÊME
-// FAMILLE QUE LA CLEF DE STAT CORRIGÉE PLUS HAUT. Il gardait son résultat
-// tant que la MARQUE était la même, alors que la jambe (b) se lit DANS LES
-// PREUVES : une preuve qui change en cours de course n'était pas vue, et la
-// valeur rendue était périmée sous une clef inchangée. C'est exactement le
-// défaut que K2 a attrapé le même jour dans la mémoïsation de `fussabdruck`
-// chez la coordination — UN CACHE DONT LA CLEF N'EST PAS LE CONTENU REND UN
-// FAUX VERT SUR LA GARDE MÊME QUI SERT À LES ATTRAPER.
-//
-// ET J'AI MESURÉ POURQUOI JE LE RETIRE AU LIEU DE LE RÉPARER : rendre sa
-// clef saine exige l'empreinte du corpus de preuves, donc de le LIRE —
-// 32,7 ms, c'est-à-dire tout ce que le mémo économisait (22 à 33 ms par
-// appel). Une clef saine n'y coûterait pas moins cher que l'absence de
-// mémo : il n'y a donc rien à sauver, et je paie les ~25 ms.
-//
-// LE MÉMO DE `einzelparameterTore` RESTE, ET C'EST UNE EXPOSITION NOMMÉE,
-// PAS UN OUBLI : sa valeur dérive du balayage entier (`balayen`), donc une
-// clef saine y coûterait ~11 s PAR ACCÈS au lieu de 25 ms. Il est vidé par
-// `dettenCacheLeeren()`, que les gardes appellent entre deux états. Je
-// l'écris ici pour que personne ne le découvre comme une surprise.
+// 15.10.2026 (K12) — LE MÉMO DE LA BASCULE EST RETIRÉ, MÊME FAMILLE QUE LA
+// CLEF DE STAT CORRIGÉE PLUS HAUT : il gardait son résultat tant que la
+// MARQUE était la même, alors que la jambe (b) se lit DANS LES PREUVES. Une
+// preuve qui change en cours de course n'était pas vue. C'est le défaut que
+// K2 a attrapé le même jour dans la mémoïsation de `fussabdruck` — UN CACHE
+// DONT LA CLEF N'EST PAS LE CONTENU REND UN FAUX VERT SUR LA GARDE MÊME QUI
+// SERT À LES ATTRAPER. Mesuré avant de décider : une clef saine exige de LIRE
+// le corpus (32,7 ms), soit tout ce que le mémo économisait (22 à 33 ms par
+// appel) — rien à sauver, donc il part et je paie les ~25 ms. Le mémo de
+// `einzelparameterTore` RESTE, exposition nommée : sa valeur dérive du
+// balayage entier, une clef saine y coûterait ~11 s PAR ACCÈS.
 /** LES DEUX JAMBES DE LA BASCULE, MESURÉES.
  *
  *  « Corrigé » et « mesuré » sont deux dates, et entre elles le registre lit
@@ -1006,7 +997,6 @@ export function einzelparameterTore(tore = null) {
  *  date dit quand on a écrit, pas ce qu'on a écrit.
  */
 export function basculeGemessen(marke = "RIEN n'a été écrit") {
-
   let a = false;
   try {
     a = readFileSync(join(RACINE, "scripts", "v10", "lauf4", "banc", "pruefer.mjs"), "utf8")
@@ -1017,7 +1007,6 @@ export function basculeGemessen(marke = "RIEN n'a été écrit") {
     if (beweisZeilen(datei).some((l) => l.includes(marke))) { b = true; break; }
   }
   return Object.freeze({ marke, jambeAErfuellt: a, jambeBErfuellt: b, gemessenAm: null });
-
 }
 
 /** Le cache des deux dérivations, vidé quand les preuves changent sous nous. */

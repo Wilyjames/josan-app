@@ -61,23 +61,31 @@ function kopfHash() {
 }
 
 /** Les enregistrements d'un fichier, avec leur numéro de ligne RÉEL. */
-function zeilenVon(datei) {
+function zeilenVon(datei, dir = LAUF4_DIR) {
   const raus = [];
-  const txt = readFileSync(join(LAUF4_DIR, datei), "utf8");
+  const txt = readFileSync(join(dir, datei), "utf8");
   txt.split("\n").forEach((l, i) => { if (l.trim()) raus.push({ nr: i + 1, roh: l }); });
   return raus;
 }
 
-export function eveilVon(tor = TOR) {
-  const dateien = readdirSync(LAUF4_DIR).filter((f) => MUSTER.test(f)).sort();
-  const fenster = herkunftVon(beweiseLaden()).fenster;
+// 15.10.2026 — LE BAC ET LA FENÊTRE SE PRÊTENT, parce que la DÉMONSTRATION DU
+// PIÈGE NE DOIT PAS DÉPENDRE DE LA DONNÉE DU JOUR. La garde ㉕ tenait le
+// mauvais groupement pour un piège en montrant qu'il rend ENCORE une
+// transition sur la porte `lohnexport` — et la fonte du socle a fait tomber ce
+// compte à zéro : la preuve du piège s'est périmée avec les preuves. Une garde
+// qui dépend de la forme actuelle des données n'est pas une garde (même règle
+// que la collision du cache, FORCÉE depuis ce matin au lieu d'être espérée).
+// Ces deux arguments sont FACULTATIFS et ne changent rien à l'appel du relevé.
+export function eveilVon(tor = TOR, { dir = LAUF4_DIR, fenster: geliehen = null } = {}) {
+  const dateien = readdirSync(dir).filter((f) => MUSTER.test(f)).sort();
+  const fenster = geliehen || herkunftVon(beweiseLaden()).fenster;
   const bestand = { dateien: dateien.length, zeilen: 0 };
   const inFenster = { dateien: 0, zeilen: 0 };
   const ausserFenster = [];
   const zeilen = [];
   for (const datei of dateien) {
     const tag = MUSTER.exec(datei)[1];
-    const zs = zeilenVon(datei);
+    const zs = zeilenVon(datei, dir);
     bestand.zeilen += zs.length;
     const drin = tag >= fenster.von && tag <= fenster.bis;
     if (drin) { inFenster.dateien += 1; inFenster.zeilen += zs.length; }

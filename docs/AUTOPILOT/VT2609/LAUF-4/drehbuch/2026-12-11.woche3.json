@@ -2005,7 +2005,7 @@
     "geste": "Einladen",
     "body": {
      "action": "invite",
-     "email": "vt2609.m16@josan-test.invalid",
+     "email": "p-vt2609-m16@josan-test.invalid",
      "role": "mitarbeiter",
      "mitarbeiter_id": "fiche M16 du 10.12"
     },
@@ -2016,7 +2016,7 @@
     "werte": [
      {
       "was": "Antwort",
-      "wert": "ok, delivery « smtp_accepted » (l'adresse n'est pas @josan-test.invalid)"
+      "wert": "ok, delivery « nicht_gesendet_testadresse » (l'adresse @josan-test.invalid ne part jamais en SMTP réel, JOSAN_EINLADUNG_OHNE_MAIL posé au staging, admin-accounts/index.ts:158,222)"
      },
      {
       "was": "Konto-Spalte",
@@ -2040,7 +2040,7 @@
      "profil": "master",
      "schirm": "konto",
      "anker": "konto.zugang-suche",
-     "wert": "vt2609.m16@josan-test.invalid",
+     "wert": "p-vt2609-m16@josan-test.invalid",
      "zustand": "nicht bestätigt"
     },
     {
@@ -2109,7 +2109,7 @@
    "eingabe": {
     "body": {
      "action": "invite",
-     "email": "vt2609.m16@josan-test.invalid",
+     "email": "p-vt2609-m16@josan-test.invalid",
      "role": "disposition",
      "drole": "einsatzleiter"
     },
@@ -2276,7 +2276,7 @@
    "eingabe": {
     "aufgabe": "Eintritt M16: Dokumente und Konto (Teamleiter, 10.12)",
     "status": "erledigt",
-    "nachweis": "5 Dokumente erfasst und geprüft; Konto eingeladen (vt2609.m16@josan-test.invalid); Lücke Unterweisung 14.12 07:30"
+    "nachweis": "5 Dokumente erfasst und geprüft; Konto eingeladen (p-vt2609-m16@josan-test.invalid); Lücke Unterweisung 14.12 07:30"
    },
    "erwartet": {
     "ergebnis": "ok",

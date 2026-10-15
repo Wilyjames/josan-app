@@ -18,18 +18,18 @@
   "gespielt": 117,
   "summe": {
     "MONDE": 40,
-    "FAIL": 31,
+    "FAIL": 29,
     "NICHT_SPIELBAR": 5,
-    "PASS": 41
+    "PASS": 43
   },
   "dauer": {
-    "aufbau_ms": 556,
-    "gesten_ms": 99899,
-    "gesamt_ms": 100455
+    "aufbau_ms": 636,
+    "gesten_ms": 104183,
+    "gesamt_ms": 104820
   },
   "klassen": {
     "MONDE": 40,
-    "FAIL": 31,
+    "FAIL": 29,
     "NICHT_SPIELBAR": 5
   },
   "ecarts": [
@@ -115,7 +115,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "35 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück im Lager, am Kasten vom 04.01.2027 reserviert » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 35 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück noch bei mir » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan"
+      "zitat": "31 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück im Lager, am Kasten vom 04.01.2027 reserviert » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 31 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück noch bei mir » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-15|material|position-status|B08-2027-01-05#woche3",
@@ -129,7 +129,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "35 ligne(s) au inventaire du matériel, aucune ne porte « 0 überfällig » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « kein Material-Rückstand »"
+      "zitat": "31 ligne(s) au inventaire du matériel, aucune ne porte « 0 überfällig » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « kein Material-Rückstand »"
     },
     {
       "id": "2026-12-15|master|warnungen|2026-12-15#woche3",
@@ -143,7 +143,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "4 ligne(s) au registre des logements, aucune ne porte « U01 0 Bett belegt » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « U01 ohne Belegung » (états vus : frei) ; aucun Mitarbeiter désigné par le geste ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « U01 auf B08 ab 04.01.2027, U02 nicht mehr auf B03 »"
+      "zitat": "3 ligne(s) au registre des logements, aucune ne porte « U01 0 Bett belegt » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « U01 ohne Belegung » (états vus : frei) ; aucun Mitarbeiter désigné par le geste ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « U01 auf B08 ab 04.01.2027, U02 nicht mehr auf B03 »"
     },
     {
       "id": "2026-12-15|kraftstoff|anfrage-lesen|ohne-anfrage#stoerung",
@@ -157,7 +157,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "468 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 468 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
+      "zitat": "493 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 493 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
     },
     {
       "id": "2026-12-15|fuhrpark|fahrten-lesen|KA-VT2603#woche3",
@@ -283,7 +283,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 0 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 15.12.2026 » ; 470 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : zugriff_verweigert, schicht_undefined, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 0 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 15.12.2026 »"
     },
     {
       "id": "2026-12-15|lohn|lohnmonat-lesen|M02-1415#stoerung",
@@ -542,28 +542,14 @@
       "tor": "verwaltungRepository.mitarbeiterEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Grund ist Pflicht »"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-12-15|verwaltung|ohne-v1|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
       "tor": "verwaltungRepository.mitarbeiterEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Grund ist Pflicht »"
-    },
-    {
-      "id": "2026-12-15|verwaltung|ohne-m3|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
-      "tor": "verwaltungRepository.mitarbeiterEntfernt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
-    },
-    {
-      "id": "2026-12-15|verwaltung|ohne-m3|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
-      "tor": "verwaltungRepository.mitarbeiterEntfernt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     }
   ],
   "injouables": {
@@ -572,12 +558,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 30,
+    "A": 28,
     "B": 0,
     "C": 0,
     "K": 1,
     "I": 0,
     "M": 40,
-    "OFFEN": 46
+    "OFFEN": 48
   }
 }

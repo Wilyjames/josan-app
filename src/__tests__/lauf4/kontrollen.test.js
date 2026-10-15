@@ -88,6 +88,20 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
   it("③ chacun des contrôles est couvert exactement une fois, aucun n'est inventé", () => {
     // plancher, jamais une égalité : le nombre de portes écrivantes ne recule
     // pas, il grandit quand l'app grandit (mesure du 12.10 soir : 513)
+    //
+    // 15.10.2026 — REMIS À 513 après une fausse alerte. `chatRepository.
+    // abteilungPosteingang` est bien nommée dans `nurLesen` (chat/
+    // repository.js, 23.09.2026) mais `nurLesen` est une décision de FILE
+    // (storage.js:1537, « lectures pures… hors file »), pas une déclaration
+    // d'écriture ; cette porte écrit RÉELLEMENT (:1008 → chatIndexEintragen
+    // → sSet("state:chatindex") à :130, et logEreignis). `@recht-suit-
+    // tatsache` : le corps gagne sur la déclaration. K12 a corrigé la cause
+    // dans schreibt() (g8-bildschirm-je-tuer.mjs, pas ce fichier) :
+    // « nurLesen → lecture, SAUF SI le corps propre atteint une marque
+    // d'écriture » (cb18c97b1). Vérifié deux fois côté coordination (liens.
+    // mjs et la chaîne du train 85) : 513. Ce plancher, resté à 513 pendant
+    // la fausse alerte, est ce qui a fait ressortir l'erreur au lieu de la
+    // cacher.
     expect(SCHREIB.length).toBeGreaterThanOrEqual(513);
     const soll = new Map();
     for (const t of SCHREIB) for (const k of KONTROLLEN) soll.set(`${t.porte}#${k}`, t.kontrollen[k]);

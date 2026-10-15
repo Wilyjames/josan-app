@@ -546,17 +546,24 @@ const _nkRoh = {
   /** ⑤ UNE MESURE, avec son responsable et son délai. Les deux sont exigés :
    *  « des tâches de la file unique » ne se suivent pas sans nom ni date. */
   async massnahmeHinzufuegen({ id, art = "korrektur", text = "", verantwortlich = "", frist = "",
-    aufgabeId = null, von = null, drole = null, jetzt = null } = {}) {
+    aufgabeId = null, von = null, drole = null, jetzt = null, clientRequestId = null } = {}) {
     const a = txt(art);
     if (!NK_MASSNAHME_ART.includes(a)) return nkRefus("unbekannte_art");
     if (!txt(text)) return nkRefus("ohne_titel");
     if (!txt(verantwortlich)) return nkRefus("ohne_verantwortlich");
     if (!txt(frist)) return nkRefus("ohne_frist");
+    // Mesure du banc rouge : deux departs du meme clic posaient DEUX mesures
+    // (`-M01`, `-M02`) pour UNE decision — et chacune porte son `verantwortlich`
+    // et sa `frist`, donc deux echeances a tenir pour une seule promise.
+    const ruf = txt(clientRequestId) || null;
     return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+      const schon = ruf && liste(n.massnahmen).find((x) => x && x.clientRequestId === ruf);
+      if (schon) return { unveraendert: true, art: "massnahme" };
       const m = {
         id: `${n.id}-M${String(liste(n.massnahmen).length + 1).padStart(2, "0")}`,
         art: a, text: txt(text), verantwortlich: txt(verantwortlich), frist: txt(frist),
         aufgabeId: txt(aufgabeId) || null, erfasstAm: am, erfasstVon: person,
+        clientRequestId: ruf,
         gemeldetAm: null, gemeldetVon: null, gemeldetText: null,
       };
       return {
@@ -713,16 +720,30 @@ const _nkRoh = {
   /** L'EXPLICATION DEMANDÉE. Le profil qui évalue pose UNE question à UNE
    *  personne ; la question entre dans le dossier, la cloche part chez elle
    *  (`ma:<id>`), le Verlauf la garde. Ni question ni personne : refusé. */
-  async erklaerungAnfordern({ id, maId = "", name = "", frage = "", von = null, drole = null, jetzt = null } = {}) {
+  async erklaerungAnfordern({ id, maId = "", name = "", frage = "", von = null, drole = null,
+    jetzt = null, clientRequestId = null } = {}) {
     if (!txt(frage)) return nkRefus("ohne_frage");
     // Le NOM est exigé : c'est sous lui que la personne répondra, et la porte
     // de réponse juge la personne de la session, pas ce qu'on lui passe.
     if (!txt(name)) return nkRefus("ohne_person");
     let anfrage = null;
+    // Mesure du banc rouge : deux departs du meme clic posaient DEUX demandes
+    // (`-E01`, `-E02`) pour UNE question — et la personne recevait deux fois
+    // la meme, sans savoir laquelle repondre.
+    const ruf = txt(clientRequestId) || null;
     const r = await aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+      const deja = ruf && liste(n.erklaerungen).find((x) => x && x.clientRequestId === ruf);
+      if (deja) {
+        // La cloche repart telle quelle : elle porte l'id DETERMINE de la
+        // demande d'origine, et la maison ne reecrit pas une reemission a
+        // l'identique (`meldungUnveraendert`).
+        anfrage = deja;
+        return { unveraendert: true, art: "erklaerung_angefordert", zusatz: { erklaerung: deja } };
+      }
       const e = {
         id: `${n.id}-E${String(liste(n.erklaerungen).length + 1).padStart(2, "0")}`,
         maId: txt(maId) || null, name: txt(name) || null, frage: txt(frage),
+        clientRequestId: ruf,
         angefordertAm: am, angefordertVon: person, antwort: null, antwortAm: null,
       };
       anfrage = e;
@@ -843,6 +864,21 @@ async function aendern(id, von, drole, jetzt, machen) {
   const am = jetzt || new Date().toISOString();
   const r = machen(n, person, rolle, am);
   if (!r || r.refus) return { refus: (r && r.refus) || NK_REFUS.unbekannt };
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LE MEME
+  // ENVOI, LIVRE DEUX FOIS, EST UN SEUL ACTE. Quand le geste porte la clef de
+  // son envoi (`clientRequestId`) et que cette clef est DEJA au dossier, le
+  // `machen` le dit par `unveraendert: true` : on ne reecrit pas le dossier,
+  // on ne trace pas une seconde fois, on ne fait pas sonner une seconde fois,
+  // et on rend ce qui est deja ecrit — sans erreur a l'appelant. C'est le
+  // chemin du double clic, du F5 pendant l'envoi et du rejeu de la file
+  // hors-ligne ; deux envois DELIBERES, eux, portent deux clefs.
+  if (r.unveraendert) {
+    return {
+      art: r.art,
+      nichtkonformitaet: { ...n, status: nkStatus(n), fehlendeSchritte: nkFehlendeSchritte(n) },
+      ...(r.zusatz || null),
+    };
+  }
   await sSet(NK_KEY, alt.map((x) => (x.id === ref ? r.neu : x)));
   await spure({ akteur: person, rolle: DROLE_LABEL[rolle] || rolle, ref, ...r.spur });
   if (r.meldung) await melde(r.meldung, r.rolleDesAktes);

@@ -329,8 +329,13 @@ export default function WirtschaftCockpit({ ctx }) {
           <div className="sec-b">
             {alarme.map((a, i) => {
               const ziel = alarmZiel(a.baustelle);
+              /* 14.10.2026, ANC3 — `statistiker-alarme` (2 cit.) : « la lecture et
+                 l'ouverture d'une alarme ». `alarmOeffnen` fait défiler la ligne du
+                 Pilotage ; la ligne qui le déclenche n'avait pas d'ancre. Elle la
+                 porte, avec le chantier à côté — c'est lui qui identifie l'alarme. */
               return (
                 <div key={i} className={"drow" + (ziel ? " klickbar" : "")}
+                  data-anker="statistiker-alarme" data-id={a.baustelle}
                   {...(ziel ? {
                     role: "button", tabIndex: 0,
                     title: `${tt("Öffnen")}: ${ziel}`,
@@ -429,8 +434,8 @@ export default function WirtschaftCockpit({ ctx }) {
                   : regeln.verwaltungMethode === "prozent_erloes" ? regeln.verwaltungWert + " % " + tt("vom Erlös")
                     : regeln.verwaltungMethode === "je_schicht" ? euro(regeln.verwaltungWert) + " " + tt("je Schicht")
                       : euro(regeln.verwaltungWert) + " " + tt("im Monat")}</b></span>
-                {darfRegeln && <button className="btn-ghost sm no-print" onClick={() => setRegelForm({ ...regeln })}>✏ {tt("Regeln ändern")}</button>}
-                {darfRegeln && <button className="btn-ghost sm no-print" onClick={regelnZuruecksetzen}>↺ {tt("Auf Standard zurücksetzen")}</button>}
+                {darfRegeln && <button className="btn-ghost sm no-print" data-anker="statistiker-wirtschaftsregeln-aendern" onClick={() => setRegelForm({ ...regeln })}>✏ {tt("Regeln ändern")}</button>}
+                {darfRegeln && <button className="btn-ghost sm no-print" data-anker="statistiker-wirtschaftsregeln-reset" onClick={regelnZuruecksetzen}>↺ {tt("Auf Standard zurücksetzen")}</button>}
                 {!darfRegeln && <span className="fns">{tt("Nur Geschäftsführung, Administrator und Statistiker ordnen Kosten zu.")}</span>}
               </div>
             : <div className="fgrid no-print" style={{ marginTop: "var(--sp-2)" }}>
@@ -708,7 +713,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
           <span className="grow" />
           {/* 23.09.2026 : le bouton suit le domaine « entscheidung_vorschlag »,
               le meme que la porte (`je: { vorschlagen }` dans entscheidungen.js). */}
-          {darfVorschlagen && <button className="btn-ghost sm no-print" onClick={() => setNeuForm({ problem: "", massnahme: "",
+          {darfVorschlagen && <button className="btn-ghost sm no-print" data-anker="statistiker-entscheidung-vorschlagen" onClick={() => setNeuForm({ problem: "", massnahme: "",
             verantwortlich: "", bereich: "lohn", kostenAktuell: "", potenzialKosten: "",
             potenzialErloes: "", frist: "", vertrauen: "mittel" })}>
             + {tt("Entscheidung vorschlagen")}</button>}
@@ -840,7 +845,10 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
       </section>
 
       {/* ---------- §L : Simulation ---------- */}
-      <section className="sec">
+      {/* 14.10.2026, ANC3 — `statistiker-simulation` (3 cit.) : la Simulation du
+          Wirtschafts-Cockpit (§L, « ändert nie die echten Zahlen »). Rien n'y
+          était ancré. */}
+      <section className="sec" data-anker="statistiker-simulation">
         <div className="sec-h"><span className="sec-n">🧪</span>
           <span className="sec-t">{tt("SIMULATION")} — {tt("ändert NIE die echten Daten")}</span></div>
         <div className="sec-b">

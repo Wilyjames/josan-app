@@ -119,7 +119,7 @@ function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
           lui, ce corps se collait au bord de la carte pendant que ses
           voisines s en ecartaient de 20 px — c est ca, le « disharmonieux ». */}
       <div className="sec-b">
-      <div className="fp-einst">
+      <div className="fp-einst" data-anker="fuhrpark-verbrauch-einstellungen">
         <label className="lbl">🚗 {tt("Auto l/100 km")}
           <input className="inp" type="number" step="0.1" min="0" inputMode="decimal"
             value={auto} placeholder="8" onChange={(e) => setAuto(e.target.value)} /></label>
@@ -208,7 +208,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
       {effizienz && <FahrzeugEffizienz e={effizienz} />}
       <div className="kf-lt-akt no-print">
         <button className="btn-ghost sm" data-anker="fp.fahrzeug-bearbeiten" onClick={() => bearbeiten(f)}>✎ {tt("Bearbeiten")}</button>
-        <button className="btn-ghost sm" onClick={() => loeschen(f)}>🗑 {tt("Löschen")}</button>
+        <button className="btn-ghost sm" data-anker="fuhrpark-fahrzeug-loeschen" data-id={f.id} onClick={() => loeschen(f)}>🗑 {tt("Löschen")}</button>
       </div>
     </div>
   );
@@ -295,7 +295,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
     setBusy(false);
   };
   return (
-    <div className="kf-item blau">
+    <div className="kf-item blau" data-anker="fuhrpark-fahrzeug-anlegen">
       <div className="kf-item-h"><b className="kf-item-t">
         {f.id ? "✎ " + tt("Fahrzeug bearbeiten") : "＋ " + tt("Fahrzeug hinzufügen")}</b></div>
       <div className="fp-form">
@@ -445,7 +445,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
   }, [fp.fahrzeuge, effizienzDaten]);
 
   return (
-    <div className="kf-lt">
+    <div className="kf-lt" data-anker="fzliste">
       {unnoetig.length > 0 &&
         <section className="sec" data-anker="fp.unnoetig">
           <div className="sec-h"><span className="sec-n">💡</span>
@@ -604,7 +604,7 @@ export function FahrzeugVorschlag({ fahrzeuge = [] }) {
     : [];
   const best = liste[0] || null;
   return (
-    <section className="sec">
+    <section className="sec" data-anker="fuhrpark-welches-fahrzeug">
       <div className="sec-h"><span className="sec-n">🚐</span>
         <span className="sec-t">{tt("WELCHES FAHRZEUG")}</span>
         {best && <span className="kf-chip gruen">★ {best.kennzeichen}</span>}
@@ -799,7 +799,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
   };
 
   return (
-    <div className="kf-item">
+    <div className="kf-item" data-anker="fuhrpark-zuordnen-periode" data-id={f.id}>
       <div className="kf-item-h">
         <b className="kf-item-t">{f.typ === "bus" ? "🚐" : "🚗"} {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
         <span className="kf-chip grau">👤 {f.mitarbeiterId ? maName : tt("niemand zugeordnet")}</span>
@@ -814,7 +814,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
       </div>
       {sperre && <div className="kf-abl">⛔ {tt(sperre)}</div>}
       {!sperre && warnung && <div className="kf-abl kf-hinweis">⚠ {tt(warnung)}</div>}
-      <div className="kf-lt-form no-print">
+      <div className="kf-lt-form no-print" data-anker="fuhrpark-zuordnen-sofort" data-id={f.id}>
         <label className="lbl">{tt("Aktueller Fahrer (sofort)")}</label>
         <JosanWahl className="inp" disabled={busy} value={f.mitarbeiterId || ""}
           onChange={(e) => tuZuordnen(e.target.value)}>
@@ -849,7 +849,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
         <div className="fp-hist">
           {!eintraege.length && <div className="hint">{tt("Keine Zuordnungs-Historie.")}</div>}
           {eintraege.map((z) => (
-            <div key={z.id} className="fp-hist-z">
+            <div key={z.id} className="fp-hist-z" data-anker="fuhrpark-periode-bearbeiten" data-id={z.id}>
               {editId === z.id
                 ? <>
                     <b>{z.mitarbeiterName || (z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</b>
@@ -866,7 +866,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
                     {herkunftText(z) && <span className="fns">· {herkunftText(z)}</span>}
                     <span className="grow" />
                     <button className="linkbtn no-print" onClick={() => editStart(z)}>✎ {tt("bearbeiten")}</button>
-                    <button className="linkbtn del no-print" onClick={() => periodeEntfernen(z)}>🗑 {tt("löschen")}</button>
+                    <button className="linkbtn del no-print" data-anker="fuhrpark-periode-loeschen" data-id={z.id} onClick={() => periodeEntfernen(z)}>🗑 {tt("löschen")}</button>
                   </>}
             </div>
           ))}
@@ -937,7 +937,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
           <tbody>{liste.map((m) => {
             const f = (fp.fuehrerscheine || {})[m.id];
             const st = fuehrerscheinStatus(f);
-            return (<tr key={m.id}>
+            return (<tr key={m.id} data-anker="fuhrpark-fuehrerschein-datenbank" data-id={m.id}>
               <td className="b" data-l={tt("Mitarbeiter")}>{m.name}</td>
               <td className="mono fns" data-l={tt("Nr.")}>{f?.nummer || "—"}</td>
               <td className="fns" data-l={tt("Klasse")}>{f?.klasse || "—"}</td>
@@ -1006,6 +1006,17 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
   const fileRef = useRef(null);
   const dokumente = (fp.dokumente || []).filter((d) => d.fahrzeugId === f.id)
     .sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CE DEPOT. Frappee au
+  // premier essai, gardee tant que le depot n'a pas reussi : un second choix
+  // du meme fichier, un F5 pendant l'envoi ou un rejeu de la file hors-ligne
+  // repart avec la MEME clef, et la porte rend la piece deja rangee. Elle
+  // retombe apres un succes : le prochain fichier est un depot neuf.
+  //  POURQUOI LA CLEF NE PEUT PAS ETRE `dateiId` : il est frappe LIGNE SUIVANTE,
+  //  a chaque essai. Un nouvel essai presenterait une clef neuve, et une garde
+  //  posee sur lui ne verrait jamais le doublon. La clef juge l'ENVOI.
+  const dokRufRef = useRef(null);
+  const dokRuf = () => (dokRufRef.current = dokRufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const upload = async (e) => {
     const file = e.target.files && e.target.files[0];
     e.target.value = "";
@@ -1015,7 +1026,9 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
       const prep = await prepFile(file);
       const dateiId = "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
       await saveFile(dateiId, prep);
-      await fp.fahrzeugDokumentAnlegen({ fahrzeugId: f.id, art, titel: prep.name, dateiId, dateiName: prep.name, wer });
+      await fp.fahrzeugDokumentAnlegen({ fahrzeugId: f.id, art, titel: prep.name, dateiId, dateiName: prep.name, wer,
+        clientRequestId: dokRuf() });
+      dokRufRef.current = null;
       toast && toast("✓ " + tt(dokArtLabel(art)) + " " + tt("im Fahrzeugpostfach abgelegt"));
     } catch (err) { toast && toast(tt(err.message), "err"); }
     setBusy(false);
@@ -1057,7 +1070,7 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
             <label className="lbl">{tt("Art")}
               <JosanWahl className="inp w-kurz" value={art} onChange={(e) => setArt(e.target.value)}>
                 {DOK_ARTEN.map(([k, l]) => <option key={k} value={k}>{tt(l)}</option>)}</JosanWahl></label>
-            <button className="btn-prim fp-einst-btn" disabled={busy} onClick={() => fileRef.current && fileRef.current.click()}>
+            <button className="btn-prim fp-einst-btn" data-anker="fuhrpark-postfach-hochladen" data-id={f.id} disabled={busy} onClick={() => fileRef.current && fileRef.current.click()}>
               📎 {busy ? tt("…") : tt("Dokument hochladen")}</button>
             <input ref={fileRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={upload} />
             {/* 11.09.2026 · ORDRE DE WILFRID — « le Fahrzeug-Postfach doit
@@ -1076,7 +1089,7 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
           {!dokumente.length && <div className="hint" style={{ marginTop: 10 }}>{tt("Noch keine Dokumente — alles zu diesem Fahrzeug gehört hierher (Übergabeprotokolle, Fahrzeugschein, Versicherung, TÜV, Rechnungen …).")}</div>}
           <div className="kf-liste" style={{ marginTop: 10 }}>
             {dokumente.map((d) => (
-              <div key={d.id} className="kf-item">
+              <div key={d.id} className="kf-item" data-anker="fuhrpark-postfach-oeffnen" data-id={d.id}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">📄 {d.titel || d.dateiName}</b>
                   <span className="grow" />
@@ -1085,7 +1098,7 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
                   {/* n°406 : montrer le document est une LECTURE ; le
                       supprimer, juste à côté, reste une écriture gardée. */}
                   <LeseKnopf className="linkbtn no-print" onClick={() => oeffnen(d)}>👁 {tt("Öffnen")}</LeseKnopf>
-                  <button className="linkbtn no-print" onClick={() => loeschen(d)}>🗑</button>
+                  <button className="linkbtn no-print" data-anker="fuhrpark-postfach-loeschen" data-id={d.id} onClick={() => loeschen(d)}>🗑</button>
                 </div>
                 {d.wer && <div className="fns">👤 {d.wer}</div>}
               </div>
@@ -1203,7 +1216,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
                   ne s'affiche : c'est la demande d'un véhicule en général. */}
               {a.kennzeichen && <span className="kf-chip grau">🚗 {a.kennzeichen}</span>}
               <span className="kf-chip grau">📅 {dateLabel(new Date(a.createdAt))}</span>
-              <button className="btn-prim fp-einst-btn no-print" onClick={() => beantworten(a)}>✓ {tt("Beantworten")}</button></div>
+              <button className="btn-prim fp-einst-btn no-print" data-anker="fuhrpark-anfrage-beantworten" data-id={a.id} onClick={() => beantworten(a)}>✓ {tt("Beantworten")}</button></div>
             <div className="kf-item-g">{a.grund}</div>
           </div>
         ))}
@@ -1234,12 +1247,12 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
                 {sperre && <div className="kf-abl">⛔ {tt(sperre)}</div>}
                 {!sperre && warnung && <div className="kf-abl kf-hinweis">⚠ {tt(warnung)}</div>}
                 <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 6 }}>
-                  <button className="btn-prim fp-einst-btn" onClick={() => setProtFz(f)}>📝 {tt("Protokoll unterschreiben")}</button>
-                  <button className="btn-ghost sm" onClick={() => setPostfach({ f, artStart: "uebergabeprotokoll" })}>📥 {tt("Papier-Protokoll hochladen")}</button>
+                  <button className="btn-prim fp-einst-btn" data-anker="fuhrpark-protokoll-unterschreiben" data-id={f.id} onClick={() => setProtFz(f)}>📝 {tt("Protokoll unterschreiben")}</button>
+                  <button className="btn-ghost sm" data-anker="fuhrpark-protokoll-papier-hochladen" data-id={f.id} onClick={() => setPostfach({ f, artStart: "uebergabeprotokoll" })}>📥 {tt("Papier-Protokoll hochladen")}</button>
                   {/* n°289 : la liste est écrite en dur (une étiquette, vérifié
                       à l'écran le 20.08) — mais le motif de la porte se montre. */}
                   <button className="btn-ghost sm" onClick={() => { const fe = druckeQrEtiketten([{ value: fzDeepLink(f.id), name: f.kennzeichen, code: f.name || "Fahrzeug", sub: tt("Scannen: Übernahme / Rückgabe in der App"), badge: "🚗" }], { titel: `Fahrzeug-QR · ${f.kennzeichen}` });
-                    if (fe) toast && toast(tt(fe), "warn"); }}>🖨 {tt("Fahrzeug-QR")}</button>
+                    if (fe) toast && toast(tt(fe), "warn"); }} data-anker="fuhrpark-qr-drucken" data-id={f.id}>🖨 {tt("Fahrzeug-QR")}</button>
                 </div>
               </div>
             );
@@ -1335,8 +1348,8 @@ function AdacTab({ fp, toast, drole = "" }) {
                       <button className="btn-ghost sm" onClick={() => setEdit(null)}>{tt("Abbrechen")}</button></div>
                   </div>
                 : <div className="kf-lt-akt no-print" style={{ marginTop: 6, flexWrap: "wrap", gap: 6 }}>
-                    <button className="btn-ghost sm" onClick={() => setEdit({ id: f.id, adac: !!f.adac, adacNummer: f.adacNummer || "", adacBis: f.adacBis || "" })}>✎ {tt("Bearbeiten")}</button>
-                    <button className="btn-ghost sm" onClick={() => setPostfach(f)}>📮 {tt("ADAC-Ausweis hochladen")}</button>
+                    <button className="btn-ghost sm" data-anker="fuhrpark-adac-bearbeiten" data-id={f.id} onClick={() => setEdit({ id: f.id, adac: !!f.adac, adacNummer: f.adacNummer || "", adacBis: f.adacBis || "" })}>✎ {tt("Bearbeiten")}</button>
+                    <button className="btn-ghost sm" data-anker="fuhrpark-adac-postfach" data-id={f.id} onClick={() => setPostfach(f)}>📮 {tt("ADAC-Ausweis hochladen")}</button>
                   </div>}
             </div>
           ))}
@@ -1440,7 +1453,7 @@ function WartungTab({ fp }) {
   };
 
   return (
-    <div className="kf-lt">
+    <div className="kf-lt" data-anker="fzwartung">
       <section className="sec" data-anker="fp.tuev-faellig">
         <div className="sec-h"><span className="sec-n">⏰</span>
           <span className="sec-t">{tt("TÜV FÄLLIG / DEMNÄCHST")} ({faellig.length})</span></div>
@@ -1491,7 +1504,7 @@ function WartungTab({ fp }) {
                       <td className="b" data-label={tt("Fahrzeug")}>{f.typ === "bus" ? "🚐 " : "🚗 "}{f.kennzeichen}{f.name ? " · " + f.name : ""}</td>
                       <td data-label={tt("Status")}><span className={"kf-chip " + statusInfo(f.status).farbe}>{tt(statusInfo(f.status).label)}</span></td>
                       <td data-label={tt("TÜV bis")}>{tagLbl(f.tuevBis)}</td>
-                      <td data-label={tt("Erinnerung")}>{w && <span className={"kf-chip " + w.farbe}>{w.stufe === "ok" ? "✓ " + tt("in Ordnung") : w.stufe === "abgelaufen" ? tt("abgelaufen") : `${w.tage} ${tt("Tage")}`}</span>}</td>
+                      <td data-label={tt("Erinnerung")} data-anker="fuhrpark-tuev-waechter" data-id={f.id}>{w && <span className={"kf-chip " + w.farbe}>{w.stufe === "ok" ? "✓ " + tt("in Ordnung") : w.stufe === "abgelaufen" ? tt("abgelaufen") : `${w.tage} ${tt("Tage")}`}</span>}</td>
                     </tr>
                   );
                 })}
@@ -1549,11 +1562,20 @@ function EreignisseTab({ fp, toast }) {
   const list = useMemo(() => ereignisseAngereichert(fp.ereignisse, fp.fahrzeuge, fzFilter || null),
     [fp.ereignisse, fp.fahrzeuge, fzFilter]);
   const summe = ereignisseKosten(fp.ereignisse);
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
+  // premier clic, gardee tant que l'envoi n'a pas reussi : un double clic, un
+  // F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec la MEME
+  // clef, et la porte rend la ligne deja ecrite. Apres un succes elle retombe,
+  // et le prochain formulaire est une piece neuve.
+  const rufRef = useRef(null);
+  const ruf = () => (rufRef.current = rufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
 
   const speichern = async () => {
     try {
-      await fp.ereignisSpeichern({ ...form, kosten: zahl(form.kosten) });
+      await fp.ereignisSpeichern({ ...form, kosten: zahl(form.kosten), clientRequestId: ruf() });
       toast && toast("✓ " + tt("Ereignis gespeichert"));
+      rufRef.current = null;
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -1634,7 +1656,7 @@ function EreignisseTab({ fp, toast }) {
   };
 
   return (
-    <section className="sec">
+    <section className="sec" data-anker="fzereignis">
       <div className="sec-h"><span className="sec-n">⚠️</span>
         <span className="sec-t">{tt("EREIGNISSE")} ({fp.ereignisse.length})</span>
         <span className="grow" />
@@ -1654,7 +1676,7 @@ function EreignisseTab({ fp, toast }) {
         </div>
 
         {form && (
-          <div className="kf-item blau" style={{ marginBottom: 10 }}>
+          <div className="kf-item blau" style={{ marginBottom: 10 }} data-anker="fuhrpark-ereignis-anlegen">
             <div className="fp-form">
               <label className="lbl">{tt("Fahrzeug")} *
                 <JosanWahl className="inp" value={form.fahrzeugId} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
@@ -1688,7 +1710,7 @@ function EreignisseTab({ fp, toast }) {
             // range elle aussi le futur et le passé sous le même libellé.
             const zl = ereignisZeitlage(e.datum);
             return (
-              <div key={e.id} className={"kf-item " + info.farbe} data-fuhrpark-key={e.id}>
+              <div key={e.id} className={"kf-item " + info.farbe} data-fuhrpark-key={e.id} data-anker="fuhrpark-panne-erledigt" data-id={e.id}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">{info.ic} {tt(ereignisTypLabel(e.typ))} · {e.kennzeichen}{e.fahrzeugName ? " · " + e.fahrzeugName : ""}</b>
                   {zl && zl.kuenftig &&
@@ -1716,13 +1738,13 @@ function EreignisseTab({ fp, toast }) {
                         <input className="inp w-betrag" type="number" min="0" step="0.01" placeholder={tt("Kosten €")}
                           value={schaetzung[e.id] ?? ""} onChange={(ev) => setSchaetzung({ ...schaetzung, [e.id]: ev.target.value })} />
                       </label>
-                      <button className="btn-ghost sm" onClick={() => panneAktion(e.id, { panneStatus: "geschaetzt", kosten: zahl(schaetzung[e.id]) })}>
+                      <button className="btn-ghost sm" data-anker="fuhrpark-panne-schaetzen" data-id={e.id} onClick={() => panneAktion(e.id, { panneStatus: "geschaetzt", kosten: zahl(schaetzung[e.id]) })}>
                         💶 {tt("Kosten schätzen")}</button></>}
                     {e.panneStatus === "geschaetzt" && <>
                       <button className="btn-ghost sm" disabled={busy} onClick={() => rechnungAnhaengen(e)}>📎 {e.rechnungDateiName || tt("Rechnung anhängen")}</button>
                       {e.rechnungDateiId &&
                         <button className="linkbtn no-print" onClick={() => rechnungOeffnen(e)}>👁 {tt("Öffnen")}</button>}
-                      <button className="btn-prim fp-einst-btn" onClick={() => panneAktion(e.id, { panneStatus: "an_leitung" })}>
+                      <button className="btn-prim fp-einst-btn" data-anker="fuhrpark-panne-leitung" data-id={e.id} onClick={() => panneAktion(e.id, { panneStatus: "an_leitung" })}>
                         ➡ {tt("Rechnung an die Leitung senden")}</button></>}
                     {e.panneStatus === "an_leitung" && <>
                       {e.rechnungDateiId &&
@@ -1772,7 +1794,7 @@ function FahrtenTab({ fp, mitarbeiter, data }) {
     : periodenLabel(periodenKey(ankerIso, periode), periode);
 
   return (
-    <div className="kf-lt">
+    <div className="kf-lt" data-anker="fzfahrten">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">🧭</span>
           <span className="sec-t">{tt("FAHRTEN JE FAHRZEUG")}</span>
@@ -1823,7 +1845,7 @@ function FahrtenTab({ fp, mitarbeiter, data }) {
                   <thead><tr><th>{tt("Datum")}</th><th>{tt("Mitarbeiter")}</th><th>{tt("Strecke / Zweck")}</th><th className="r">{tt("km")}</th><th className="r">{tt("Betrag")}</th><th>{tt("Quelle")}</th></tr></thead>
                   <tbody>
                     {fahrten.map((fa) => (
-                      <tr key={fa.id}>
+                      <tr key={fa.id} data-anker="fuhrpark-fahrten" data-id={fa.id}>
                         <td data-label={tt("Datum")}>{tagLbl(fa.datumIso)}</td>
                         <td className="b" data-label={tt("Mitarbeiter")}>{fa.name || "—"}</td>
                         <td data-label={tt("Strecke / Zweck")}><span className="fp-fahrt-strecke">
@@ -1855,7 +1877,16 @@ function VersicherungTab({ fp, toast }) {
   const byId=useMemo(()=>new Map(fp.fahrzeuge.map((f)=>[f.id,f])),[fp.fahrzeuge]);
   const rows=useMemo(()=>[...(fp.versicherungen||[])].sort((a,b)=>String(a.kennzeichen||"").localeCompare(String(b.kennzeichen||""))),[fp.versicherungen]);
   const summe=rows.reduce((s,v)=>s+(Number(v.beitrag)||0)+(Number(v.beitragBisJanuar)||0),0);
-  const speichern=async()=>{try{await fp.versicherungSpeichern({...form,beitrag:zahl(form.beitrag),beitragBisJanuar:zahl(form.beitragBisJanuar)});setForm(null);toast&&toast("✓ "+tt("Versicherung gespeichert"));}catch(e){toast&&toast(tt(e.message),"err");}};
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
+  // premier clic, gardee tant que la police n'a pas ete ecrite : un double
+  // clic, un F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec
+  // la MEME clef, et la porte rend la police deja ecrite. Elle retombe au
+  // SUCCES, la ou le formulaire se vide — un contrat suivant (changement
+  // d'assureur) est donc un envoi neuf, et reste un second contrat.
+  const vsRufRef=useRef(null);
+  const vsRuf=()=>(vsRufRef.current=vsRufRef.current
+    ||("r-"+Math.random().toString(36).slice(2,12)+"-"+Date.now().toString(36)));
+  const speichern=async()=>{try{await fp.versicherungSpeichern({...form,beitrag:zahl(form.beitrag),beitragBisJanuar:zahl(form.beitragBisJanuar),clientRequestId:vsRuf()});vsRufRef.current=null;setForm(null);toast&&toast("✓ "+tt("Versicherung gespeichert"));}catch(e){toast&&toast(tt(e.message),"err");}};
   // 04.09.2026 (règle 1) — audit A2-15 : `titel` seul pour un CONTRAT qui porte
   // des cotisations. La boîte nomme le véhicule, le numéro et le montant.
   const loeschen=async(v)=>{
@@ -1873,13 +1904,13 @@ function VersicherungTab({ fp, toast }) {
     });
     if(!a||!a.ok)return;
     await fp.versicherungLoeschen({id:v.id,grund:String(a.text||"").trim()});toast&&toast(tt("Versicherung gelöscht"));};
-  return <section className="sec">
+  return <section className="sec" data-anker="fzversicherung">
     <div className="sec-h"><span className="sec-n">🛡️</span><span className="sec-t">{tt("FAHRZEUGVERSICHERUNG")} ({rows.length})</span><span className="grow"/>
       {!form&&<button className="btn-ghost sm no-print" style={{margin:"0 12px"}} onClick={()=>setForm({fahrzeugId:fp.fahrzeuge[0]?.id||"",kennzeichen:fp.fahrzeuge[0]?.kennzeichen||"",versicherungsnummer:"",von:"",bis:"",beitrag:"",status:"aktiv",beitragBisJanuar:"",statusBisJanuar:""})}>＋ {tt("Versicherung")}</button>}</div>
     <div className="sec-b">
       <div className="hint">{tt("Versicherungsnummer, Zeitraum und Beiträge je Fahrzeug. Importierte Daten können geprüft, bearbeitet oder gelöscht werden.")}</div>
       <div className="kf-lt-betraege" style={{marginTop:10}}><div className="kf-lt-b frei"><span className="lbl" style={{margin:0}}>{tt("Gesamte Versicherungsbeiträge")}</span><b>{euro(summe)}</b></div></div>
-      {form&&<div ref={vsRef} className="kf-item blau" style={{margin:"12px 0"}}><div className="fp-form">
+      {form&&<div ref={vsRef} className="kf-item blau" style={{margin:"12px 0"}} data-anker="fuhrpark-versicherung-anlegen"><div className="fp-form">
         <label className="lbl">{tt("Fahrzeug")} *<JosanWahl className="inp" value={form.fahrzeugId||""} onChange={(e)=>{const f=byId.get(e.target.value);setForm({...form,fahrzeugId:e.target.value,kennzeichen:f?.kennzeichen||""});}}>{fp.fahrzeuge.map((f)=><option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}</JosanWahl></label>
         <label className="lbl">{tt("Versicherungsnummer")} *<input className="inp" value={form.versicherungsnummer||""} onChange={(e)=>setForm({...form,versicherungsnummer:e.target.value})}/></label>
         <label className="lbl">{tt("Von")}<DatumFeld className="inp" value={form.von||""} onChange={(e)=>setForm({...form,von:e.target.value})}/></label>
@@ -1893,7 +1924,7 @@ function VersicherungTab({ fp, toast }) {
           620 px la ligne devient une carte nommee (`data-l`), au bureau rien
           ne change. */}
       <div className="table-scroll tbl-karten" style={{marginTop:10}}><table className="tbl"><thead><tr><th>{tt("Fahrzeug")}</th><th>{tt("Versicherungsnummer")}</th><th>{tt("Zeitraum")}</th><th className="r">{tt("Beitrag")}</th><th className="r">{tt("Bis Januar")}</th><th>{tt("Status")}</th><th/></tr></thead><tbody>
-        {rows.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id}><td className="b" data-l={tt("Fahrzeug")}>🚗 {f?.kennzeichen||v.kennzeichen||"—"}{f?.name?" · "+f.name:""}</td><td data-l={tt("Versicherungsnummer")}>{v.versicherungsnummer||"—"}</td><td data-l={tt("Zeitraum")}>{v.von?tagLbl(v.von):"—"} → {v.bis?tagLbl(v.bis):"—"}</td><td className="r b" data-l={tt("Beitrag")}>{euro(v.beitrag||0)}</td><td className="r" data-l={tt("Bis Januar")}>{euro(v.beitragBisJanuar||0)}</td><td data-l={tt("Status")}><span className="kf-chip gruen">{tt(v.status||"aktiv")}</span></td><td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={()=>setForm({...v})}>✎</button> <button className="linkbtn del" onClick={()=>loeschen(v)}>🗑</button></td></tr>;})}
+        {rows.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id}><td className="b" data-l={tt("Fahrzeug")}>🚗 {f?.kennzeichen||v.kennzeichen||"—"}{f?.name?" · "+f.name:""}</td><td data-l={tt("Versicherungsnummer")}>{v.versicherungsnummer||"—"}</td><td data-l={tt("Zeitraum")}>{v.von?tagLbl(v.von):"—"} → {v.bis?tagLbl(v.bis):"—"}</td><td className="r b" data-l={tt("Beitrag")}>{euro(v.beitrag||0)}</td><td className="r" data-l={tt("Bis Januar")}>{euro(v.beitragBisJanuar||0)}</td><td data-l={tt("Status")}><span className="kf-chip gruen">{tt(v.status||"aktiv")}</span></td><td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={()=>setForm({...v})}>✎</button> <button className="linkbtn del" data-anker="fuhrpark-versicherung-loeschen" data-id={v.id} onClick={()=>loeschen(v)}>🗑</button></td></tr>;})}
       </tbody></table></div>
     </div>
   </section>;
@@ -1908,11 +1939,20 @@ function KfzKostenTab({ fp, toast }) {
   const summe = kfzKostenSumme(fp.kfzKosten);
   const nachArt = useMemo(() => kfzKostenNachArt(fp.kfzKosten), [fp.kfzKosten]);
   const rows = useMemo(() => kfzKostenAngereichert(fp.kfzKosten, fp.fahrzeuge), [fp.kfzKosten, fp.fahrzeuge]);
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
+  // premier clic, gardee tant que l'envoi n'a pas reussi : un double clic, un
+  // F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec la MEME
+  // clef, et la porte rend la ligne deja ecrite. Apres un succes elle retombe,
+  // et le prochain formulaire est une piece neuve.
+  const rufRef = useRef(null);
+  const ruf = () => (rufRef.current = rufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
 
   const speichern = async () => {
     try {
-      await fp.kfzKostenSpeichern({ ...form, betrag: zahl(form.betrag) });
+      await fp.kfzKostenSpeichern({ ...form, betrag: zahl(form.betrag), clientRequestId: ruf() });
       toast && toast("✓ " + tt("Kfz-Kosten gespeichert"));
+      rufRef.current = null;
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -1936,7 +1976,7 @@ function KfzKostenTab({ fp, toast }) {
   };
 
   return (
-    <section className="sec">
+    <section className="sec" data-anker="fzkosten">
       <div className="sec-h"><span className="sec-n">💶</span>
         <span className="sec-t">{tt("KFZ-KOSTEN")} ({fp.kfzKosten.length})</span>
         <span className="grow" />
@@ -1959,7 +1999,7 @@ function KfzKostenTab({ fp, toast }) {
         </div>
 
         {form && (
-          <div ref={kkRef} className="kf-item blau" style={{ margin: "12px 0" }}>
+          <div ref={kkRef} className="kf-item blau" style={{ margin: "12px 0" }} data-anker="fuhrpark-kfzkosten-erfassen">
             <div className="fp-form">
               <label className="lbl">{tt("Kostenart")} *
                 <JosanWahl className="inp" value={form.art} onChange={(e) => setForm({ ...form, art: e.target.value })}>
@@ -1999,7 +2039,7 @@ function KfzKostenTab({ fp, toast }) {
                   <td data-l={tt("Bezeichnung")}>{p.bezeichnung || "—"}</td>
                   <td data-l={tt("Datum")}>{tagLbl(p.datum)}</td>
                   <td className="r b" data-l={tt("Betrag")}>{euro(p.betrag)}</td>
-                  <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button> <button className="linkbtn" data-anker="fuhrpark.fuhrpark.kfz-kosten-loeschen" onClick={() => loeschen(p)}>🗑</button></td>
+                  <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button> <button className="linkbtn" data-anker="fuhrpark.fuhrpark.kfz-kosten-loeschen" data-testid="fuhrpark-kfzkosten-loeschen" data-id={p.id} onClick={() => loeschen(p)}>🗑</button></td>
                 </tr>
               ))}
             </tbody>
@@ -2010,10 +2050,6 @@ function KfzKostenTab({ fp, toast }) {
   );
 }
 
-// 06.09.2026 · K035 — les cartes appellent `fp.xLoeschen(id)` avec un id NU
-// (quatre bancs voisins lisent ce texte-là et ne doivent pas bouger). Le droit
-// s'ajoute ICI, au point d'injection unique : l'id devient un objet, la porte
-// le reconnaît (`repository.js#idUndRecht`), l'appel court survit.
 const mitRecht = (a, recht) =>
   (a && typeof a === "object") ? { ...a, ...recht } : { id: a, ...recht };
 
@@ -2108,14 +2144,31 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
   // une personne dans chaque écriture ; la personne de la session d'abord, le
   // rôle en dernier recours (patron de la maison, App.jsx l.2530).
   const akteur = akteurPerson(verlaufAkteur()) || DROLE_LABEL[drole] || tt("Fuhrpark");
+  // ============================================================
+  //  14.10.2026, ANC3 — LA RACINE D'UN ÉCRAN PORTE LE NOM DE L'ÉCRAN (décision
+  //  ④ du 14.10, forme K16), comme `BilanzSchirm.jsx:39`. Six des onze écrans du
+  //  Fuhrpark ont une racine à eux où le poser (`fzliste`, `fzwartung`,
+  //  `fzereignis`, `fzfahrten`, `fzkosten`, `fzversicherung`). Les CINQ autres
+  //  n'en ont pas :
+  //    · `fzzuord`, `fzprotokoll`, `fzpostfach`, `fzadac` rendent un FRAGMENT
+  //      (`<>`), qui n'est pas un élément du document ;
+  //    · `fzfuehrerschein` rend `FuehrerscheinPanel`, que `ZuordnungTab` rend
+  //      AUSSI — l'ancre y serait en double dès qu'on est sur `fzzuord`, et une
+  //      ancre nomme UN élément (banc n°467 ④).
+  //  Elles se posent donc ICI, au dispatch, le seul endroit qui sait quel écran
+  //  est à l'écran. L'enveloppe porte `.jt-tor`, la classe `display:contents` de
+  //  la maison (`styles.js:20207`), déjà employée avec une ancre à
+  //  `App.jsx:6174` : aucune boîte produite, aucun pixel déplacé, et aucun style
+  //  en ligne — la maison nomme ses graphies en CSS, pas dans le JSX.
+  // ============================================================
   const inhalt = (() => {
     switch (view) {
-    case "fzzuord":    return <ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} />;
+    case "fzzuord":    return <div className="jt-tor" data-anker="fzzuord"><ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} /></div>;
     // Wortlaut 23.07 (9) : le paquet Fuhrpark en MENUS PRINCIPAUX.
-    case "fzprotokoll": return <ProtokollTab fp={fp} mitarbeiter={ma} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} />;
-    case "fzpostfach":  return <PostfachTab fp={fp} toast={toast} drole={drole} />;
-    case "fzfuehrerschein": return <FuehrerscheinPanel fp={fp} mitarbeiter={ma} toast={toast} />;
-    case "fzadac":     return <AdacTab fp={fp} toast={toast} drole={drole} />;
+    case "fzprotokoll": return <div className="jt-tor" data-anker="fzprotokoll"><ProtokollTab fp={fp} mitarbeiter={ma} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} /></div>;
+    case "fzpostfach":  return <div className="jt-tor" data-anker="fzpostfach"><PostfachTab fp={fp} toast={toast} drole={drole} /></div>;
+    case "fzfuehrerschein": return <div className="jt-tor" data-anker="fzfuehrerschein"><FuehrerscheinPanel fp={fp} mitarbeiter={ma} toast={toast} /></div>;
+    case "fzadac":     return <div className="jt-tor" data-anker="fzadac"><AdacTab fp={fp} toast={toast} drole={drole} /></div>;
     case "fzwartung":  return <WartungTab fp={fp} />;
     case "fzereignis": return <EreignisseTab fp={fp} toast={toast} />;
     case "fzfahrten":  return <FahrtenTab fp={fp} mitarbeiter={ma} data={data} />;

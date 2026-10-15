@@ -40,20 +40,48 @@ import { RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 const LAUF4 = join(RACINE, "docs/AUTOPILOT/VT2609/LAUF-4");
 const SORTIE = process.env.M4_AVIS_SORTIE || null;
 
-/** Les six causes `D-AVIS-QUI-NE-PART-PAS` qui restent classe A. */
+/*  15.10.2026, TRAIN 98 — QUATRE DES SIX ONT SONNÉ, ET L'AUTEUR AVAIT ÉCRIT
+ *  QUOI FAIRE CE JOUR-LÀ : « le jour où l'une de ces portes se met à sonner,
+ *  c'est ICI que ça tombe — et c'est voulu : la file devra être relue. »
+ *  La file est relue, le banc n'est pas rafistolé.
+ *
+ *  CE QUI A GUÉRI, ET POURQUOI CE N'ÉTAIT PAS UN DÉFAUT D'APP. L'en-tête de ce
+ *  banc le disait déjà : « une boucle vide est un monde de banc incomplet
+ *  (K3), un destinataire inconnu est un défaut d'app ». Les quatre qui
+ *  tombent sont EXACTEMENT les quatre dont l'envoi est une boucle :
+ *    · `abschluss.schliessen` et `.oeffnen` — `for (const an of ["dispo:chefin",
+ *      "dispo:lohn"])` dans un try/catch muet ;
+ *    · `lnPostfach.kwOeffnen` et `.erwartungZuruecknehmen` —
+ *      `for (const drole of profileMitAnsicht(LN_ANSICHT))`, rien si vide.
+ *  Le lot K2 a rempli le monde du banc (`aufrufer.mjs`, +409 lignes) : les
+ *  boucles ne sont plus vides, et les avis partent. CE N'EST DONC PAS L'APP
+ *  QUI A ÉTÉ CORRIGÉE — C'EST LA MESURE QUI A CESSÉ D'ÊTRE AVEUGLE, et les
+ *  quatre n'auraient jamais dû être comptées comme défauts d'app.
+ *
+ *  VÉRIFIÉ DEUX FOIS AVANT DE LES RETIRER (A2, contrôle d'avant-fonte), parce
+ *  qu'« un défaut qui disparaît » est la forme la plus facile à truquer :
+ *    ① la logique de verdict de NOTIFICATION dans `pruefer.mjs` est INCHANGÉE —
+ *       K2 n'y ajoute qu'un champ `wieder` dans la mesure ;
+ *    ② dans les preuves l'avis EST là, nommé avec destinataire, type et titre
+ *       (`ln_kw_geoeffnet`, `ln_erwartung_zurueckgenommen`,
+ *       `lohn_monat_geschlossen`, `lohn_monat_wieder_geoeffnet`), et là où il
+ *       ne part pas la preuve le dit.
+ *
+ *  LES DEUX QUI RESTENT SONT CELLES DONT L'ENVOI EST UNE CONDITION, PAS UNE
+ *  BOUCLE (`if (status === …)`, `if (maId)`) : le monde du banc ne les
+ *  explique pas, et elles restent des défauts d'app à instruire chez D1 et D3.
+ */
 export const SIX = [
   { id: "2026-11-26|einsatzleiter|durchfuehrung-feststellen|M05-B01-1300#v3",
     tor: "durchfuehrungRepository.setzen", chez: "D1", envoi: "if (status === \"durchgefuehrt\" && maId)" },
-  { id: "2026-11-28|lnb|passage|lnPostfachRepository.kwOeffnen#kontrolle",
-    tor: "lnPostfachRepository.kwOeffnen", chez: "D2", envoi: "for (const drole of profileMitAnsicht(LN_ANSICHT))" },
-  { id: "2026-11-28|lnb|passage|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
-    tor: "lnPostfachRepository.erwartungZuruecknehmen", chez: "D2", envoi: "for (const drole of profileMitAnsicht(LN_ANSICHT))" },
   { id: "2026-11-30|gf|passage|verwaltungRepository.urlaubStornieren#kontrolle",
     tor: "verwaltungRepository.urlaubStornieren", chez: "D3", envoi: "if (maId) await melde(…)" },
-  { id: "2026-12-06|master|t8-9-monat-schliessen|2026-11#v3",
-    tor: "abschlussRepository.schliessen", chez: "D2", envoi: "for (const an of [\"dispo:chefin\", \"dispo:lohn\"])" },
-  { id: "2026-12-06|master|t8-9-monat-oeffnen|2026-11#v3",
-    tor: "abschlussRepository.oeffnen", chez: "D2", envoi: "for (const an of [\"dispo:chefin\", \"dispo:lohn\"])" },
+];
+
+/** Retirées le 15.10 au train 98 : boucle désormais non vide, avis mesuré parti. */
+export const GUERIES_PAR_LE_MONDE_DU_BANC = [
+  "lnPostfachRepository.kwOeffnen", "lnPostfachRepository.erwartungZuruecknehmen",
+  "abschlussRepository.schliessen", "abschlussRepository.oeffnen",
 ];
 
 /** Le dernier instantané STRICTEMENT antérieur — les 28 jours ne se suivent pas. */

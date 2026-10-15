@@ -1476,23 +1476,12 @@
    }
   },
   "mitarbeiter-chat-schicht": {
-   "proposition": "ancre-a-poser",
-   "motif": "Meme fichier, onglet Team-Chat par Schicht : les messages lus (« message de Mehmet Yildiz 11:40 ») sont dans le meme corps non ancre. Une seule pose sert les deux lecteurs.",
-   "poser": {
-    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "komponente": "MaChatSchichten",
-    "quoi": "la ligne d'un message de groupe ou prive, avec auteur et heure"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 52,
-    "ecrans": [
-     "ma-tab:chat"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/chat/components/MaChatSchichten.jsx:459), passée de « ancre à poser » à « resolu ».] Meme fichier, onglet Team-Chat par Schicht : les messages lus (« message de Mehmet Yildiz 11:40 ») sont dans le meme corps non ancre. Une seule pose sert les deux lecteurs.",
+   "anker": [
+    "mitarbeiter-chat-schicht"
+   ],
+   "vocabulaire": "fiche"
   },
   "master-auto-pruefungen": {
    "proposition": "resolu",
@@ -1549,23 +1538,12 @@
    }
   },
   "fuhrpark-fahrten": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. L'ecran Fahrten n'a pas d'ancre : « MA-VT 2602 -> B08 im Januar » et « 0 Fahrt KW51 » sont des lignes et un compteur sans surface.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "onglet Fahrten",
-    "quoi": "la ligne d'un trajet et le compteur de la periode choisie"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 9,
-    "ecrans": [
-     "fzfahrten"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1826), passée de « ancre à poser » à « resolu ».] Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. L'ecran Fahrten n'a pas d'ancre : « MA-VT 2602 -> B08 im Januar » et « 0 Fahrt KW51 » sont des lignes et un compteur sans surface.",
+   "anker": [
+    "fuhrpark-fahrten"
+   ],
+   "vocabulaire": "fiche"
   },
   "chefin-digest": {
    "proposition": "resolu",
@@ -1619,42 +1597,20 @@
    }
   },
   "verwaltung-radare-dokumente": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module verwaltung est tres ancre (101 ancres) et l'ecran Dokumente porte l'etat d'un document (`verwaltung.dokument.status`, VerwaltungBereich.jsx:1255) et la ligne de l'apercu (`verwaltung.uebersicht.zeile`, :560) — mais pas les DEUX RADARS que la fiche nomme (« Wer ist nicht planbar » / « Laeuft demnaechst ab »), dont les etats lus (« U310 Person B absente », « M16 planbar ») viennent.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-    "komponente": "onglet Dokumente / les deux radars",
-    "quoi": "le radar « nicht planbar » et le radar « laeuft demnaechst ab », chacun avec sa ligne de personne"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 15,
-    "ecrans": [
-     "dokumente"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/verwaltung/components/VerwaltungBereich.jsx:242), passée de « ancre à poser » à « resolu ».] Le module verwaltung est tres ancre (101 ancres) et l'ecran Dokumente porte l'etat d'un document (`verwaltung.dokument.status`, VerwaltungBereich.jsx:1255) et la ligne de l'apercu (`verwaltung.uebersicht.zeile`, :560) — mais pas les DEUX RADARS que la fiche nomme (« Wer ist nicht planbar » / « Laeuft demnaechst ab »), dont les etats lus (« U310 Person B absente », « M16 planbar ») viennent.",
+   "anker": [
+    "verwaltung-radare-dokumente"
+   ],
+   "vocabulaire": "fiche"
   },
   "verwaltung-schulung-anlegen": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le formulaire est a moitie servi : `schulung-baustelle` (VerwaltungBereich.jsx:1462) est le selecteur de chantier et `schulung-kosten-verteilung` la repartition des couts. La LIGNE creee que le lecteur relit (« Sicherheitsunterweisung 14.12 », « meme ligne ») n'a pas d'ancre.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-    "komponente": "onglet Schulungen",
-    "quoi": "la ligne d'une Schulung creee : intitule, date, participants"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 22,
-    "ecrans": [
-     "schulungen"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/verwaltung/components/VerwaltungBereich.jsx:1525), passée de « ancre à poser » à « resolu ».] Le formulaire est a moitie servi : `schulung-baustelle` (VerwaltungBereich.jsx:1462) est le selecteur de chantier et `schulung-kosten-verteilung` la repartition des couts. La LIGNE creee que le lecteur relit (« Sicherheitsunterweisung 14.12 », « meme ligne ») n'a pas d'ancre.",
+   "anker": [
+    "verwaltung-schulung-anlegen"
+   ],
+   "vocabulaire": "fiche"
   },
   "einsatzleiter-todos-meine-aufgaben": {
    "proposition": "resolu",
@@ -1688,24 +1644,12 @@
    }
   },
   "einsatzleiter-durch-klaerung-lohn": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le tableau de la Durchfuehrung porte treize ancres `df*` : les trois volets, la section `df.schichten` (:452), la ligne `df.zeile` (:504) et les gestes (durchgefuehrt, nicht-durchgefuehrt, alle-bestaetigen, zuruecknehmen, abschluss, widersprueche, abweichungen, filter-offen). Aucune ne nomme une Klaerung. Les Klaerungen du bureau de paie n'ont pas de surface sur cet ecran : ni la question, ni l'etat « Frage gesendet » / « beantwortet ».",
-   "poser": {
-    "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
-    "komponente": "DurchfuehrungBoard / Klaerungen",
-    "quoi": "la carte d'une Klaerung du Lohnbuero, sa question, sa reponse et son etat"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 5,
-    "ecrans": [
-     "durchfuehrung",
-     "durchfuehrung › Klärung"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:430), passée de « ancre à poser » à « resolu ».] Le tableau de la Durchfuehrung porte treize ancres `df*` : les trois volets, la section `df.schichten` (:452), la ligne `df.zeile` (:504) et les gestes (durchgefuehrt, nicht-durchgefuehrt, alle-bestaetigen, zuruecknehmen, abschluss, widersprueche, abweichungen, filter-offen). Aucune ne nomme une Klaerung. Les Klaerungen du bureau de paie n'ont pas de surface sur cet ecran : ni la question, ni l'etat « Frage gesendet » / « beantwortet ».",
+   "anker": [
+    "einsatzleiter-durch-klaerung-lohn"
+   ],
+   "vocabulaire": "fiche"
   },
   "lohn-klaerung-geklaert": {
    "proposition": "ancre-a-poser",
@@ -1816,23 +1760,12 @@
    }
   },
   "einsatzleiter-durch-klaerung-ln": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le tableau de la Durchfuehrung porte treize ancres `df*` : les trois volets, la section `df.schichten` (:452), la ligne `df.zeile` (:504) et les gestes (durchgefuehrt, nicht-durchgefuehrt, alle-bestaetigen, zuruecknehmen, abschluss, widersprueche, abweichungen, filter-offen). Aucune ne nomme une Klaerung. Idem pour les Klaerungen du LN-Management : « Klaerung B03 10.12 » et les etats offen / abgeschlossen n'ont pas de surface. Une seule pose, a deux sources, sert les deux noms.",
-   "poser": {
-    "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
-    "komponente": "DurchfuehrungBoard / Klaerungen",
-    "quoi": "la carte d'une Klaerung du LN-Management et son etat"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 3,
-    "ecrans": [
-     "durchfuehrung"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:401), passée de « ancre à poser » à « resolu ».] Le tableau de la Durchfuehrung porte treize ancres `df*` : les trois volets, la section `df.schichten` (:452), la ligne `df.zeile` (:504) et les gestes (durchgefuehrt, nicht-durchgefuehrt, alle-bestaetigen, zuruecknehmen, abschluss, widersprueche, abweichungen, filter-offen). Aucune ne nomme une Klaerung. Idem pour les Klaerungen du LN-Management : « Klaerung B03 10.12 » et les etats offen / abgeschlossen n'ont pas de surface. Une seule pose, a deux sources, sert les deux noms.",
+   "anker": [
+    "einsatzleiter-durch-klaerung-ln"
+   ],
+   "vocabulaire": "fiche"
   },
   "einsatzleiter-praesenz-kontrolle": {
    "proposition": "resolu",
@@ -2058,61 +1991,28 @@
    }
   },
   "teamleiter-sakra-kanal": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ecran ln porte 93 ancres `ln*` et AUCUNE ne nomme le Sakra-Kanal — verifie sur la liste complete du module. Le lecteur lit un message et son etat de lecture, sans surface. Le second ecran qu'il lit, `wa`, n'a aucune ancre du tout.",
-   "poser": {
-    "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "komponente": "LnManagementView / Sakra-Kanal",
-    "quoi": "le fil du Sakra-Kanal, la ligne d'un message et son etat lu / non lu"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "ln"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/ln/components/LnManagementView.jsx:1324), passée de « ancre à poser » à « resolu ».] L'ecran ln porte 93 ancres `ln*` et AUCUNE ne nomme le Sakra-Kanal — verifie sur la liste complete du module. Le lecteur lit un message et son etat de lecture, sans surface. Le second ecran qu'il lit, `wa`, n'a aucune ancre du tout.",
+   "anker": [
+    "teamleiter-sakra-kanal"
+   ],
+   "vocabulaire": "fiche"
   },
   "lnb-sakra-kanal": {
-   "proposition": "ancre-a-poser",
-   "motif": "Meme canal, cote LN-Buchhaltung : annonce epinglee et message de groupe n'ont pas de surface. Une seule pose sert les deux noms.",
-   "poser": {
-    "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "komponente": "LnManagementView / Sakra-Kanal",
-    "quoi": "l'annonce epinglee et la ligne d'un message de groupe"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 3,
-    "ecrans": [
-     "ln"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/ln/components/LnManagementView.jsx:1324), passée de « ancre à poser » à « resolu ».] Meme canal, cote LN-Buchhaltung : annonce epinglee et message de groupe n'ont pas de surface. Une seule pose sert les deux noms.",
+   "anker": [
+    "lnb-sakra-kanal"
+   ],
+   "vocabulaire": "fiche"
   },
   "mitarbeiter-schwarzes-brett": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le Schwarzes Brett du salarie est `src/modules/anschlaege/components/MaAnschlaege.jsx`, et ce fichier ne porte AUCUNE ancre — verifie : zero `data-anker` et zero `data-testid`. L'accuse « gelesen & verstanden » qu'il lit est pourtant une SIGNATURE (le commentaire du fichier le dit, :21), et les etats neu / zu bestaetigen / gelesen n'ont pas de surface.",
-   "poser": {
-    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "komponente": "MaAnschlaege",
-    "quoi": "la carte d'un Anschlag, son etat de lecture, et le bouton « gelesen & verstanden »"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 9,
-    "ecrans": [
-     "ma-tab:chat"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/anschlaege/components/MaAnschlaege.jsx:75), passée de « ancre à poser » à « resolu ».] Le Schwarzes Brett du salarie est `src/modules/anschlaege/components/MaAnschlaege.jsx`, et ce fichier ne porte AUCUNE ancre — verifie : zero `data-anker` et zero `data-testid`. L'accuse « gelesen & verstanden » qu'il lit est pourtant une SIGNATURE (le commentaire du fichier le dit, :21), et les etats neu / zu bestaetigen / gelesen n'ont pas de surface.",
+   "anker": [
+    "mitarbeiter-schwarzes-brett"
+   ],
+   "vocabulaire": "fiche"
   },
   "teamleiter-schwarzes-brett": {
    "proposition": "ancre-a-poser",
@@ -2429,23 +2329,12 @@
    }
   },
   "fuhrpark-panne-schaetzen": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Meme carte, etape « Kosten schaetzen » : le montant estime (« 180,00 € ») et l'etat geschaetzt n'ont pas de surface.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "onglet Ereignisse",
-    "quoi": "le montant estime d'une panne et son etat geschaetzt"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 4,
-    "ecrans": [
-     "fzereignis"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1719), passée de « ancre à poser » à « resolu ».] Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Meme carte, etape « Kosten schaetzen » : le montant estime (« 180,00 € ») et l'etat geschaetzt n'ont pas de surface.",
+   "anker": [
+    "fuhrpark-panne-schaetzen"
+   ],
+   "vocabulaire": "fiche"
   },
   "unterkunft-msgs": {
    "proposition": "ancre-a-poser",
@@ -2467,23 +2356,12 @@
    }
   },
   "mitarbeiter-chat-dispo": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le fil de Disposition cote salarie est `MaChatSchichten.jsx`, qui ne pose qu'une ancre d'erreur (`ma-chat-oeffnen-fehler`, :200) ; ses cartes de fil sont identifiees par une CLASSE CSS, `.chat-abt-karte` (:211), pas par une ancre. Le contenu lu (« MATERIAL · VT2609-B08 Ludwigshafen · Mo », « 300,00 € ») est le corps du message, sans surface.",
-   "poser": {
-    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "komponente": "MaChatSchichten",
-    "quoi": "la ligne d'un message du fil (auteur, heure, texte) ; la carte de fil, elle, peut se contenter de `.chat-abt-karte`"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 9,
-    "ecrans": [
-     "ma-tab:chat"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/chat/components/MaChatSchichten.jsx:459), passée de « ancre à poser » à « resolu ».] Le fil de Disposition cote salarie est `MaChatSchichten.jsx`, qui ne pose qu'une ancre d'erreur (`ma-chat-oeffnen-fehler`, :200) ; ses cartes de fil sont identifiees par une CLASSE CSS, `.chat-abt-karte` (:211), pas par une ancre. Le contenu lu (« MATERIAL · VT2609-B08 Ludwigshafen · Mo », « 300,00 € ») est le corps du message, sans surface.",
+   "anker": [
+    "mitarbeiter-chat-dispo"
+   ],
+   "vocabulaire": "fiche"
   },
   "einsatzleiter-cockpit-accueil": {
    "proposition": "resolu",
@@ -2494,42 +2372,20 @@
    "vocabulaire": "fiche"
   },
   "fuhrpark-panne-leitung": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Meme carte, derniere etape : l'envoi a la direction (« an_leitung ») n'a pas de surface.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "onglet Ereignisse",
-    "quoi": "le bouton « Rechnung an die Leitung » et l'etat an_leitung"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 4,
-    "ecrans": [
-     "fzereignis"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1725), passée de « ancre à poser » à « resolu ».] Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Meme carte, derniere etape : l'envoi a la direction (« an_leitung ») n'a pas de surface.",
+   "anker": [
+    "fuhrpark-panne-leitung"
+   ],
+   "vocabulaire": "fiche"
   },
   "fuhrpark-panne-erledigt": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Meme ecran : l'etat « erledigt » d'une panne, lu cinq fois avec son heure, est sur cette carte sans ancre.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "onglet Ereignisse",
-    "quoi": "l'etat d'un evenement (gemeldet / geschaetzt / erledigt / an_leitung) sur sa carte"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "fzereignis"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1691), passée de « ancre à poser » à « resolu ».] Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Meme ecran : l'etat « erledigt » d'une panne, lu cinq fois avec son heure, est sur cette carte sans ancre.",
+   "anker": [
+    "fuhrpark-panne-erledigt"
+   ],
+   "vocabulaire": "fiche"
   },
   "lnb-neu-zuordnen": {
    "proposition": "resolu",
@@ -2806,23 +2662,12 @@
    }
   },
   "fg-nicht-optimiert": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fahrgemeinschaft porte 24 ancres, mais elles sont concentrees : les CINQ boutons d'onglet de FahrgemeinschaftBereich.jsx (:264-269) et le contenu des onglets Vorschlaege (FgVorschlaege.jsx) et Szenarien (FgSzenarien.jsx). L'onglet Fahrten, rendu dans FahrgemeinschaftBereich.jsx a partir de :308, ne porte AUCUNE ancre, et FgNichtOptimiert.jsx comme FgProbleme.jsx n'en portent aucune non plus. Seul le BOUTON d'onglet est ancre (`fg.reiter-nichtoptimiert`, :266) ; `FgNichtOptimiert.jsx` ne porte aucune ancre. Les constats lus (« M04 allein », « zwei Leerfahrten im Januar ») sont dans ce contenu.",
-   "poser": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx",
-    "komponente": "FgNichtOptimiert",
-    "quoi": "la ligne d'un doublon / voiture vide / conflit Kraftstoff"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 2,
-    "ecrans": [
-     "fahrgemeinschaft"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:36), passée de « ancre à poser » à « resolu ».] Le module fahrgemeinschaft porte 24 ancres, mais elles sont concentrees : les CINQ boutons d'onglet de FahrgemeinschaftBereich.jsx (:264-269) et le contenu des onglets Vorschlaege (FgVorschlaege.jsx) et Szenarien (FgSzenarien.jsx). L'onglet Fahrten, rendu dans FahrgemeinschaftBereich.jsx a partir de :308, ne porte AUCUNE ancre, et FgNichtOptimiert.jsx comme FgProbleme.jsx n'en portent aucune non plus. Seul le BOUTON d'onglet est ancre (`fg.reiter-nichtoptimiert`, :266) ; `FgNichtOptimiert.jsx` ne porte aucune ancre. Les constats lus (« M04 allein », « zwei Leerfahrten im Januar ») sont dans ce contenu.",
+   "anker": [
+    "fg-nicht-optimiert"
+   ],
+   "vocabulaire": "fiche"
   },
   "einsatzleiter-uk-vertraege": {
    "proposition": "ancre-a-poser",
@@ -2880,23 +2725,12 @@
    }
   },
   "fuhrpark-kfzkosten-erfassen": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Kfz-Kosten est du cote non servi : aucune ancre ne porte « kosten ». Les quinze citations lisent une LIGNE de cout (« Kfz-Steuer · 50,00 € », « SB-VT 2604 · 150,00 € ») et son absence (« aucune ligne nouvelle »).",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "onglet Kfz-Kosten",
-    "quoi": "la ligne d'un poste de cout (vehicule, libelle, montant, date) et le bouton d'ajout"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 25,
-    "ecrans": [
-     "fzkosten"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1962), passée de « ancre à poser » à « resolu ».] Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Kfz-Kosten est du cote non servi : aucune ancre ne porte « kosten ». Les quinze citations lisent une LIGNE de cout (« Kfz-Steuer · 50,00 € », « SB-VT 2604 · 150,00 € ») et son absence (« aucune ligne nouvelle »).",
+   "anker": [
+    "fuhrpark-kfzkosten-erfassen"
+   ],
+   "vocabulaire": "fiche"
   },
   "einsatzleiter-fg-vorschlag-valider": {
    "proposition": "resolu",
@@ -2916,42 +2750,20 @@
    }
   },
   "fuhrpark-ereignis-anlegen": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. L'ecran Ereignisse n'a pas d'ancre : « KA-VT 2603 · gemeldet » est la carte d'un evenement neuf.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "onglet Ereignisse",
-    "quoi": "la carte d'un evenement (type, vehicule, etat) et le bouton de creation"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 3,
-    "ecrans": [
-     "fzereignis"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1657), passée de « ancre à poser » à « resolu ».] Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. L'ecran Ereignisse n'a pas d'ancre : « KA-VT 2603 · gemeldet » est la carte d'un evenement neuf.",
+   "anker": [
+    "fuhrpark-ereignis-anlegen"
+   ],
+   "vocabulaire": "fiche"
   },
   "fuhrpark-zuordnen-periode": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. L'ecran Zuordnung n'a pas d'ancre non plus. La ligne lue (« MA-VT 2602 · Mehmet Yildiz · ab 04.01.2027 · B08 ») est une periode d'attribution ; `fp.fahrzeug` (:186) est la carte du vehicule, pas la periode.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "onglet Zuordnung",
-    "quoi": "la ligne d'une periode d'attribution (vehicule, conducteur, du-au, chantier)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "fzzuord"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:802), passée de « ancre à poser » à « resolu ».] Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. L'ecran Zuordnung n'a pas d'ancre non plus. La ligne lue (« MA-VT 2602 · Mehmet Yildiz · ab 04.01.2027 · B08 ») est une periode d'attribution ; `fp.fahrzeug` (:186) est la carte du vehicule, pas la periode.",
+   "anker": [
+    "fuhrpark-zuordnen-periode"
+   ],
+   "vocabulaire": "fiche"
   },
   "lohn-klaerung-anlegen": {
    "proposition": "ancre-a-poser",
@@ -2973,23 +2785,12 @@
    }
   },
   "mitarbeiter-checkin": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module antraege ne pose aucune ancre de check-in : `MaSonstigeAntraege.jsx` n'en porte que deux, `antrag-senden` (:258) et `antrag-absage` (:271). L'heure lue (« Tobias Reim · 07:40 ») n'a pas de surface, alors qu'elle nourrit la Puenktlichkeit du module notation.",
-   "poser": {
-    "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
-    "komponente": "MaSonstigeAntraege",
-    "quoi": "le bouton de check-in et l'heure pointee"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 77,
-    "ecrans": [
-     "ma-tab:antr › Check-in"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/antraege/components/MaSonstigeAntraege.jsx:56), passée de « ancre à poser » à « resolu ».] Le module antraege ne pose aucune ancre de check-in : `MaSonstigeAntraege.jsx` n'en porte que deux, `antrag-senden` (:258) et `antrag-absage` (:271). L'heure lue (« Tobias Reim · 07:40 ») n'a pas de surface, alors qu'elle nourrit la Puenktlichkeit du module notation.",
+   "anker": [
+    "mitarbeiter-checkin"
+   ],
+   "vocabulaire": "fiche"
   },
   "mitarbeiter-fahrgemeinschaft": {
    "proposition": "resolu",
@@ -3161,25 +2962,12 @@
    }
   },
   "einsatzleiter-fg-fahrer-fehlt": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fahrgemeinschaft porte 24 ancres, mais elles sont concentrees : les CINQ boutons d'onglet de FahrgemeinschaftBereich.jsx (:264-269) et le contenu des onglets Vorschlaege (FgVorschlaege.jsx) et Szenarien (FgSzenarien.jsx). L'onglet Fahrten, rendu dans FahrgemeinschaftBereich.jsx a partir de :308, ne porte AUCUNE ancre, et FgNichtOptimiert.jsx comme FgProbleme.jsx n'en portent aucune non plus. Meme forme : le bouton d'onglet est ancre (`fg.reiter-probleme`, :267), `FgProbleme.jsx` ne l'est pas. « B05 am 2026-11-28 » et « aucun Fahrer fehlt » sont dans ce contenu.",
-   "poser": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx",
-    "komponente": "FgProbleme",
-    "quoi": "la ligne d'un probleme « Fahrer fehlt » et l'etat vide"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 31,
-    "ecrans": [
-     "fahrgemeinschaft",
-     "postfach",
-     "cockpit"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68), passée de « ancre à poser » à « resolu ».] Le module fahrgemeinschaft porte 24 ancres, mais elles sont concentrees : les CINQ boutons d'onglet de FahrgemeinschaftBereich.jsx (:264-269) et le contenu des onglets Vorschlaege (FgVorschlaege.jsx) et Szenarien (FgSzenarien.jsx). L'onglet Fahrten, rendu dans FahrgemeinschaftBereich.jsx a partir de :308, ne porte AUCUNE ancre, et FgNichtOptimiert.jsx comme FgProbleme.jsx n'en portent aucune non plus. Meme forme : le bouton d'onglet est ancre (`fg.reiter-probleme`, :267), `FgProbleme.jsx` ne l'est pas. « B05 am 2026-11-28 » et « aucun Fahrer fehlt » sont dans ce contenu.",
+   "anker": [
+    "einsatzleiter-fg-fahrer-fehlt"
+   ],
+   "vocabulaire": "fiche"
   },
   "einsatzleiter-plan-equipe-affecter": {
    "proposition": "resolu",
@@ -3321,25 +3109,12 @@
    "vocabulaire": "fiche"
   },
   "lohn-absenzen-lohn": {
-   "proposition": "ancre-a-poser",
-   "motif": "La fiche nomme « Konditionen › Absenzen x Lohn », mais le lecteur lit sur `lohnauto`, ou les 28 ancres `kondition.*` ne sont PAS en portee (elles vivent sur `loehne` et `lohn`). Ce que lohnauto porte de plus proche est `bk-summe-abwesend` et `bk-hinweis-abwesenheit` (BueroKalender), qui sont des totaux du calendrier, pas la table paye/non paye par Vertragsart.",
-   "poser": {
-    "datei": "src/modules/lohn/components/LohnBereich.jsx",
-    "komponente": "onglet Lohn automatisch",
-    "quoi": "la ligne d'une absence avec son traitement (paye / non paye) selon la Vertragsart"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 13,
-    "ecrans": [
-     "lohnauto",
-     "lohnauto › Absenzen",
-     "lohnmonat (absence)"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/lohn/components/LohnBereich.jsx:1910), passée de « ancre à poser » à « resolu ».] La fiche nomme « Konditionen › Absenzen x Lohn », mais le lecteur lit sur `lohnauto`, ou les 28 ancres `kondition.*` ne sont PAS en portee (elles vivent sur `loehne` et `lohn`). Ce que lohnauto porte de plus proche est `bk-summe-abwesend` et `bk-hinweis-abwesenheit` (BueroKalender), qui sont des totaux du calendrier, pas la table paye/non paye par Vertragsart.",
+   "anker": [
+    "lohn-absenzen-lohn"
+   ],
+   "vocabulaire": "fiche"
   },
   "teamleiter-antrag-urlaub": {
    "proposition": "resolu",
@@ -3504,24 +3279,12 @@
    "vocabulaire": "fiche"
   },
   "fuhrpark-zuordnen-sofort": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le champ « Aktueller Fahrer (sofort …) » de l'affectation immediate, et la « Neue Periode (von–bis) » qui le suit (l.828) — src/modules/fuhrpark/components/FuhrparkBereich.jsx:818. CONSTAT DU MODULE FUHRPARK : `FuhrparkBereich.jsx` compte 83 commandes et SEIZE ancres, mais douze d'entre elles nomment des SECTIONS (`fp.effizienz`, `fp.fahrzeuge`, `fp.protokolle`, `fp.anfragen`, `fp.uebergabe`, `fp.tuev-*`…) et non des gestes. Quatre gestes seulement sont ancres : `fp.fahrzeug-bearbeiten` (l.210), `fuhrpark.fuhrpark.zuordnung-periode-speichern` (l.843), `.protokoll-widerrufen` (l.1151), `.ereignis-loeschen` (l.1701) et `.kfz-kosten-loeschen` (l.2002). `FahrzeugProtokollSheet.jsx`, lui, ne porte AUCUNE ancre sur ses douze commandes.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "FuhrparkBereich",
-    "von": 818,
-    "quoi": "le champ « Aktueller Fahrer (sofort …) » de l'affectation immediate, et la « Neue Periode (von–bis) » qui le suit (l.828)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 8,
-    "ecrans": [
-     "fzzuord"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:817), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le champ « Aktueller Fahrer (sofort …) » de l'affectation immediate, et la « Neue Periode (von–bis) » qui le suit (l.828) — src/modules/fuhrpark/components/FuhrparkBereich.jsx:818. CONSTAT DU MODULE FUHRPARK : `FuhrparkBereich.jsx` compte 83 commandes et SEIZE ancres, mais douze d'entre elles nomment des SECTIONS (`fp.effizienz`, `fp.fahrzeuge`, `fp.protokolle`, `fp.anfragen`, `fp.uebergabe`, `fp.tuev-*`…) et non des gestes. Quatre gestes seulement sont ancres : `fp.fahrzeug-bearbeiten` (l.210), `fuhrpark.fuhrpark.zuordnung-periode-speichern` (l.843), `.protokoll-widerrufen` (l.1151), `.ereignis-loeschen` (l.1701) et `.kfz-kosten-loeschen` (l.2002). `FahrzeugProtokollSheet.jsx`, lui, ne porte AUCUNE ancre sur ses douze commandes.",
+   "anker": [
+    "fuhrpark-zuordnen-sofort"
+   ],
+   "vocabulaire": "fiche"
   },
   "verwaltung-dokument-hinzufuegen": {
    "proposition": "resolu",
@@ -3559,24 +3322,12 @@
    }
   },
   "fuhrpark-postfach-oeffnen": {
-   "proposition": "ancre-a-poser",
-   "motif": "Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Le Fahrzeugpostfach n'a pas d'ancre : l'ouverture d'une facture et sa lisibilite n'ont pas de surface.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "onglet Fahrzeugpostfach",
-    "quoi": "la ligne d'une piece recue et son bouton d'ouverture"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-K7.json",
-    "vers": "v3",
-    "citations": 7,
-    "ecrans": [
-     "fzpostfach",
-     "fzprotokoll"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1079), passée de « ancre à poser » à « resolu ».] Le module fuhrpark rend ONZE ecrans avec DOUZE ancres en tout (`fp.anfragen`, `fp.effizienz`, `fp.effizienz-luecken`, `fp.fahrzeug`, `fp.fahrzeug-bearbeiten`, `fp.fahrzeuge`, `fp.protokoll-unterschrift`, `fp.protokolle`, `fp.tuev-alle`, `fp.tuev-faellig`, `fp.uebergabe`, `fp.unnoetig`), toutes dans FuhrparkBereich.jsx. Trois ecrans sont donc servis et huit ne le sont pas. Le Fahrzeugpostfach n'a pas d'ancre : l'ouverture d'une facture et sa lisibilite n'ont pas de surface.",
+   "anker": [
+    "fuhrpark-postfach-oeffnen"
+   ],
+   "vocabulaire": "fiche"
   },
   "lnb-tankbeleg": {
    "proposition": "resolu",
@@ -3604,24 +3355,12 @@
    "vocabulaire": "fiche"
   },
   "material-vorschlaege-radar": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. les boutons « Übernehmen » (l.138), « Ablehnen » (l.160) et « Ablehnen & korrigieren » (l.156) d'un Vorschlag du radar — `MaterialVorschlaege.jsx` ne porte AUCUNE ancre sur ses commandes — src/modules/material/components/MaterialVorschlaege.jsx:138. CONSTAT DU MODULE MATERIAL : `MaterialVerfolgung.jsx` ancre ONZE de ses commandes — toutes celles du JOURNAL (storno, fehlschlag, menge, annahme, loeschen, l.1335-1506) — et laisse nues celles de la VUE D'ENSEMBLE et du formulaire de transfert. Le journal est jouable, la surface qui l'alimente ne l'est pas.",
-   "poser": {
-    "datei": "src/modules/material/components/MaterialVorschlaege.jsx",
-    "komponente": "MaterialVorschlaege",
-    "von": 138,
-    "quoi": "les boutons « Übernehmen » (l.138), « Ablehnen » (l.160) et « Ablehnen & korrigieren » (l.156) d'un Vorschlag du radar — `MaterialVorschlaege.jsx` ne porte AUCUNE ancre sur ses commandes"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 7,
-    "ecrans": [
-     "matverfolgung"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/material/components/MaterialVorschlaege.jsx:144), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. les boutons « Übernehmen » (l.138), « Ablehnen » (l.160) et « Ablehnen & korrigieren » (l.156) d'un Vorschlag du radar — `MaterialVorschlaege.jsx` ne porte AUCUNE ancre sur ses commandes — src/modules/material/components/MaterialVorschlaege.jsx:138. CONSTAT DU MODULE MATERIAL : `MaterialVerfolgung.jsx` ancre ONZE de ses commandes — toutes celles du JOURNAL (storno, fehlschlag, menge, annahme, loeschen, l.1335-1506) — et laisse nues celles de la VUE D'ENSEMBLE et du formulaire de transfert. Le journal est jouable, la surface qui l'alimente ne l'est pas.",
+   "anker": [
+    "material-vorschlaege-radar"
+   ],
+   "vocabulaire": "fiche"
   },
   "chefin-lohn-export": {
    "proposition": "resolu",
@@ -3643,25 +3382,12 @@
    }
   },
   "einsatzleiter-freigabe-decider": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. Les deux boutons qui TRANCHENT l'Einsatz-Freigabe — « ✓ Freigeben — er geht aus der Schicht » (src/modules/abwesenheit/components/AbwesenheitenView.jsx:229) et « ✕ Ablehnen — Schicht bleibt » (l.232) — avec le champ « Warum bleibt die Schicht stehen? … » qu'ils exigent (l.225). CONSTAT, ET IL A FALLU REPARER UN INSTRUMENT POUR L'OBTENIR : l'ecran `abwesenheiten` etait la SEULE des 68 vues du registre a ne resoudre AUCUNE racine, parce que son dispatch du monolithe s'ouvre sur un fragment `<>` suivi d'un commentaire de huit lignes et que son premier composant arrive dix-sept lignes plus bas (App.jsx:5859 -> :5876), au-dela de la fenetre de douze lignes que `legacyVues` lisait. Tant que l'ecran ne resolvait pas, ces deux noms ne pouvaient pas etre confrontes a leur arbre de rendu. La fenetre lit maintenant JUSQU'AU DISPATCH SUIVANT — la borne est la structure, pas un nombre choisi. Et ce qu'on voit alors : `AbwesenheitenView.jsx` ne porte AUCUN `data-anker`, pas un seul.",
-   "poser": {
-    "datei": "src/modules/abwesenheit/components/AbwesenheitenView.jsx",
-    "komponente": "AbwesenheitenView",
-    "von": 229,
-    "bis": 232,
-    "quoi": "les deux boutons de decision de l'Einsatz-Freigabe (« Freigeben » / « Ablehnen ») et leur champ de motif (l.225)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 6,
-    "ecrans": [
-     "abwesenheiten"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/abwesenheit/components/AbwesenheitenView.jsx:216), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. Les deux boutons qui TRANCHENT l'Einsatz-Freigabe — « ✓ Freigeben — er geht aus der Schicht » (src/modules/abwesenheit/components/AbwesenheitenView.jsx:229) et « ✕ Ablehnen — Schicht bleibt » (l.232) — avec le champ « Warum bleibt die Schicht stehen? … » qu'ils exigent (l.225). CONSTAT, ET IL A FALLU REPARER UN INSTRUMENT POUR L'OBTENIR : l'ecran `abwesenheiten` etait la SEULE des 68 vues du registre a ne resoudre AUCUNE racine, parce que son dispatch du monolithe s'ouvre sur un fragment `<>` suivi d'un commentaire de huit lignes et que son premier composant arrive dix-sept lignes plus bas (App.jsx:5859 -> :5876), au-dela de la fenetre de douze lignes que `legacyVues` lisait. Tant que l'ecran ne resolvait pas, ces deux noms ne pouvaient pas etre confrontes a leur arbre de rendu. La fenetre lit maintenant JUSQU'AU DISPATCH SUIVANT — la borne est la structure, pas un nombre choisi. Et ce qu'on voit alors : `AbwesenheitenView.jsx` ne porte AUCUN `data-anker`, pas un seul.",
+   "anker": [
+    "einsatzleiter-freigabe-decider"
+   ],
+   "vocabulaire": "fiche"
   },
   "einsatzleiter-plan-fuhrpark-lecture": {
    "proposition": "resolu",
@@ -3736,65 +3462,28 @@
    }
   },
   "pm-projekt-bearbeiten": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la correction d'un projet : le champ « Kunde wählen/tippen … » (l.607) et les champs du Projekt-Kopf. Le catalogue de prix voisin EST ancre (`projekte.preiskatalog.`, l.627, une ancre construite par poste) ; le reste du bandeau ne l'est pas — src/modules/projekte/components/ProjekteBereich.jsx:607. CONSTAT DU MODULE PROJEKTE : `ProjekteBereich.jsx` porte treize ancres, et elles couvrent bien LE CIRCUIT DU NACHTRAG (`projekte.nachtrag-kandidaten` l.930, `.nachtrag-erfassen` l.982, `.nachtraege` l.992, `.nachtrag-pdf` l.1079, `.nachtrag-status` l.1081) ainsi que les sections (`projekte.projekt`, `.titel`, `.baustellen`, `.soll`, `.verlauf`, `.zurueck`). CE QUI N'EST PAS ANCRE, c'est LE CYCLE DE VIE DU PROJET lui-meme : creer, corriger, supprimer.",
-   "poser": {
-    "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "komponente": "ProjekteBereich",
-    "von": 607,
-    "quoi": "la correction d'un projet : le champ « Kunde wählen/tippen … » (l.607) et les champs du Projekt-Kopf. Le catalogue de prix voisin EST ancre (`projekte.preiskatalog.`, l.627, une ancre construite par poste) ; le reste du bandeau ne l'est pas"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 5,
-    "ecrans": [
-     "projekte"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/projekte/components/ProjekteBereich.jsx:614), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la correction d'un projet : le champ « Kunde wählen/tippen … » (l.607) et les champs du Projekt-Kopf. Le catalogue de prix voisin EST ancre (`projekte.preiskatalog.`, l.627, une ancre construite par poste) ; le reste du bandeau ne l'est pas — src/modules/projekte/components/ProjekteBereich.jsx:607. CONSTAT DU MODULE PROJEKTE : `ProjekteBereich.jsx` porte treize ancres, et elles couvrent bien LE CIRCUIT DU NACHTRAG (`projekte.nachtrag-kandidaten` l.930, `.nachtrag-erfassen` l.982, `.nachtraege` l.992, `.nachtrag-pdf` l.1079, `.nachtrag-status` l.1081) ainsi que les sections (`projekte.projekt`, `.titel`, `.baustellen`, `.soll`, `.verlauf`, `.zurueck`). CE QUI N'EST PAS ANCRE, c'est LE CYCLE DE VIE DU PROJET lui-meme : creer, corriger, supprimer.",
+   "anker": [
+    "pm-projekt-bearbeiten"
+   ],
+   "vocabulaire": "fiche"
   },
   "statistiker-entscheidung-vorschlagen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « + Entscheidung vorschlagen » — src/modules/statistik/components/WirtschaftCockpit.jsx:711. CONSTAT DU MODULE STATISTIK : `StatistikBereich.jsx` compte 1 915 lignes et TROIS ancres — `renta-ohne-lohn` (l.1163), `renta-aus-agregat` (l.1172) et `statistik.wirtschaft` (l.1909) — qui nomment toutes trois un ETAT ou une SECTION, aucune un geste. `WirtschaftCockpit.jsx` en porte sept, dont une seule sur un geste (`entscheidung.wirkung-korrigieren`, l.767). Sur les treize noms de lecteur des trois ecrans de ce module, UN SEUL trouve son ancre.",
-   "poser": {
-    "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "komponente": "WirtschaftCockpit",
-    "von": 711,
-    "quoi": "le bouton « + Entscheidung vorschlagen »"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 5,
-    "ecrans": [
-     "rentab",
-     "statzuord"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/statistik/components/WirtschaftCockpit.jsx:716), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « + Entscheidung vorschlagen » — src/modules/statistik/components/WirtschaftCockpit.jsx:711. CONSTAT DU MODULE STATISTIK : `StatistikBereich.jsx` compte 1 915 lignes et TROIS ancres — `renta-ohne-lohn` (l.1163), `renta-aus-agregat` (l.1172) et `statistik.wirtschaft` (l.1909) — qui nomment toutes trois un ETAT ou une SECTION, aucune un geste. `WirtschaftCockpit.jsx` en porte sept, dont une seule sur un geste (`entscheidung.wirkung-korrigieren`, l.767). Sur les treize noms de lecteur des trois ecrans de ce module, UN SEUL trouve son ancre.",
+   "anker": [
+    "statistiker-entscheidung-vorschlagen"
+   ],
+   "vocabulaire": "fiche"
   },
   "chefin-schuldfrage": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton qui ouvre la question de faute — le geste QUI TRANCHE est ancre deux lignes plus bas (`notation.notation.schuld-entscheiden` avec `data-wert=\"verschuldet\"` / `\"kein_verschulden\"`, l.377-379), celui qui l'OUVRE ne l'est pas — src/modules/notation/components/StellungnahmeBereich.jsx:341.",
-   "poser": {
-    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
-    "komponente": "StellungnahmeBereich",
-    "von": 341,
-    "quoi": "le bouton qui ouvre la question de faute — le geste QUI TRANCHE est ancre deux lignes plus bas (`notation.notation.schuld-entscheiden` avec `data-wert=\"verschuldet\"` / `\"kein_verschulden\"`, l.377-379), celui qui l'OUVRE ne l'est pas"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 4,
-    "ecrans": [
-     "notation"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/notation/components/StellungnahmeBereich.jsx:345), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton qui ouvre la question de faute — le geste QUI TRANCHE est ancre deux lignes plus bas (`notation.notation.schuld-entscheiden` avec `data-wert=\"verschuldet\"` / `\"kein_verschulden\"`, l.377-379), celui qui l'OUVRE ne l'est pas — src/modules/notation/components/StellungnahmeBereich.jsx:341.",
+   "anker": [
+    "chefin-schuldfrage"
+   ],
+   "vocabulaire": "fiche"
   },
   "einsatzleiter-durch-alle-bestaetigen": {
    "proposition": "resolu",
@@ -3814,24 +3503,12 @@
    }
   },
   "fuhrpark-protokoll-unterschreiben": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Protokoll unterschreiben » et son « Papier-Protokoll hochladen » (l.1238) ; le meme couple est rendu une seconde fois l.1373-1376. La section porte `fp.protokoll-unterschrift` (l.1148) — un nom de COLONNE, pas de geste — src/modules/fuhrpark/components/FuhrparkBereich.jsx:1237. CONSTAT DU MODULE FUHRPARK : `FuhrparkBereich.jsx` compte 83 commandes et SEIZE ancres, mais douze d'entre elles nomment des SECTIONS (`fp.effizienz`, `fp.fahrzeuge`, `fp.protokolle`, `fp.anfragen`, `fp.uebergabe`, `fp.tuev-*`…) et non des gestes. Quatre gestes seulement sont ancres : `fp.fahrzeug-bearbeiten` (l.210), `fuhrpark.fuhrpark.zuordnung-periode-speichern` (l.843), `.protokoll-widerrufen` (l.1151), `.ereignis-loeschen` (l.1701) et `.kfz-kosten-loeschen` (l.2002). `FahrzeugProtokollSheet.jsx`, lui, ne porte AUCUNE ancre sur ses douze commandes.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "FuhrparkBereich",
-    "von": 1237,
-    "quoi": "le bouton « Protokoll unterschreiben » et son « Papier-Protokoll hochladen » (l.1238) ; le meme couple est rendu une seconde fois l.1373-1376. La section porte `fp.protokoll-unterschrift` (l.1148) — un nom de COLONNE, pas de geste"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 4,
-    "ecrans": [
-     "fzprotokoll"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1237), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Protokoll unterschreiben » et son « Papier-Protokoll hochladen » (l.1238) ; le meme couple est rendu une seconde fois l.1373-1376. La section porte `fp.protokoll-unterschrift` (l.1148) — un nom de COLONNE, pas de geste — src/modules/fuhrpark/components/FuhrparkBereich.jsx:1237. CONSTAT DU MODULE FUHRPARK : `FuhrparkBereich.jsx` compte 83 commandes et SEIZE ancres, mais douze d'entre elles nomment des SECTIONS (`fp.effizienz`, `fp.fahrzeuge`, `fp.protokolle`, `fp.anfragen`, `fp.uebergabe`, `fp.tuev-*`…) et non des gestes. Quatre gestes seulement sont ancres : `fp.fahrzeug-bearbeiten` (l.210), `fuhrpark.fuhrpark.zuordnung-periode-speichern` (l.843), `.protokoll-widerrufen` (l.1151), `.ereignis-loeschen` (l.1701) et `.kfz-kosten-loeschen` (l.2002). `FahrzeugProtokollSheet.jsx`, lui, ne porte AUCUNE ancre sur ses douze commandes.",
+   "anker": [
+    "fuhrpark-protokoll-unterschreiben"
+   ],
+   "vocabulaire": "fiche"
   },
   "hoch474-schulungen": {
    "proposition": "ancre-a-poser",
@@ -3874,24 +3551,12 @@
    }
   },
   "lnb-ln-anfordern": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Erneut erinnern / LN anfordern » (reclamation formelle, avec suivi ; le meme bouton est rendu une seconde fois l.887) — src/modules/ln/components/LnManagementView.jsx:870, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
-   "poser": {
-    "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "komponente": "LnManagementView",
-    "von": 870,
-    "quoi": "le bouton « Erneut erinnern / LN anfordern » (reclamation formelle, avec suivi ; le meme bouton est rendu une seconde fois l.887)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 4,
-    "ecrans": [
-     "ln"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/ln/components/LnManagementView.jsx:872), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Erneut erinnern / LN anfordern » (reclamation formelle, avec suivi ; le meme bouton est rendu une seconde fois l.887) — src/modules/ln/components/LnManagementView.jsx:870, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "anker": [
+    "lnb-ln-anfordern"
+   ],
+   "vocabulaire": "fiche"
   },
   "lohn-abschluss-oeffnen": {
    "proposition": "resolu",
@@ -4041,24 +3706,12 @@
    }
   },
   "verwaltung-kosten-erfassen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le formulaire d'une Kostenposition — « Bezeichnung », « Betrag (€) », « Datum », « Verteilung » (l.2138-2142) — et son « Speichern » (l.2180) — src/modules/verwaltung/components/VerwaltungBereich.jsx:2117.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-    "komponente": "VerwaltungBereich",
-    "von": 2117,
-    "quoi": "le formulaire d'une Kostenposition — « Bezeichnung », « Betrag (€) », « Datum », « Verteilung » (l.2138-2142) — et son « Speichern » (l.2180)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 4,
-    "ecrans": [
-     "kosten"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/verwaltung/components/VerwaltungBereich.jsx:2150), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le formulaire d'une Kostenposition — « Bezeichnung », « Betrag (€) », « Datum », « Verteilung » (l.2138-2142) — et son « Speichern » (l.2180) — src/modules/verwaltung/components/VerwaltungBereich.jsx:2117.",
+   "anker": [
+    "verwaltung-kosten-erfassen"
+   ],
+   "vocabulaire": "fiche"
   },
   "verwaltung-psa-livraison": {
    "proposition": "resolu",
@@ -4069,24 +3722,12 @@
    "vocabulaire": "fiche"
   },
   "fg-problem-klaeren": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « klären » d'un probleme — `FgProbleme.jsx` ne porte AUCUNE ancre — src/modules/fahrgemeinschaft/components/FgProbleme.jsx:72. CONSTAT DU MODULE, et il est particulier : `FgVorschlaege.jsx` porte NEUF `data-geste` sur une meme rangee de boutons (l.454-588) — `durchfuehrung-zuruecknehmen`, `bestaetigung-zuruecknehmen`, `ablehnung-aufheben`, `wieder-aktivieren`, `fahrer-wechseln`, `durchgefuehrt`, `treffpunkt-aendern`, `problem-melden`, `beenden` — poses le 17.09 pour porter la garde de droit d'ecriture, et le releve les lit depuis le push 25 (le joueur les resout, `ecran/seite.mjs:52`). En face, `FgProbleme.jsx` et `FgStatistik.jsx` ne portent AUCUNE ancre.",
-   "poser": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx",
-    "komponente": "FgProbleme",
-    "von": 72,
-    "quoi": "le bouton « klären » d'un probleme — `FgProbleme.jsx` ne porte AUCUNE ancre"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 3,
-    "ecrans": [
-     "fahrgemeinschaft"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fahrgemeinschaft/components/FgProbleme.jsx:72), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « klären » d'un probleme — `FgProbleme.jsx` ne porte AUCUNE ancre — src/modules/fahrgemeinschaft/components/FgProbleme.jsx:72. CONSTAT DU MODULE, et il est particulier : `FgVorschlaege.jsx` porte NEUF `data-geste` sur une meme rangee de boutons (l.454-588) — `durchfuehrung-zuruecknehmen`, `bestaetigung-zuruecknehmen`, `ablehnung-aufheben`, `wieder-aktivieren`, `fahrer-wechseln`, `durchgefuehrt`, `treffpunkt-aendern`, `problem-melden`, `beenden` — poses le 17.09 pour porter la garde de droit d'ecriture, et le releve les lit depuis le push 25 (le joueur les resout, `ecran/seite.mjs:52`). En face, `FgProbleme.jsx` et `FgStatistik.jsx` ne portent AUCUNE ancre.",
+   "anker": [
+    "fg-problem-klaeren"
+   ],
+   "vocabulaire": "fiche"
   },
   "fuhrpark-protokoll-widerrufen": {
    "proposition": "resolu",
@@ -4140,45 +3781,20 @@
    }
   },
   "lnb-box-akzeptieren": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Vorschlag akzeptieren » (le Leistungszeitraum propose pour une Baustellenbox) — src/modules/ln/components/LnManagementView.jsx:880, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
-   "poser": {
-    "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "komponente": "LnManagementView",
-    "von": 880,
-    "quoi": "le bouton « Vorschlag akzeptieren » (le Leistungszeitraum propose pour une Baustellenbox)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 3,
-    "ecrans": [
-     "ln"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/ln/components/LnManagementView.jsx:882), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Vorschlag akzeptieren » (le Leistungszeitraum propose pour une Baustellenbox) — src/modules/ln/components/LnManagementView.jsx:880, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "anker": [
+    "lnb-box-akzeptieren"
+   ],
+   "vocabulaire": "fiche"
   },
   "lnb-klaerung-reponse-cloture": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le champ « Finale Entscheidung … » et le bouton « Korrigieren » (l.727) qui clot le fil de Klaerung — src/modules/ln/components/LnManagementView.jsx:712, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
-   "poser": {
-    "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "komponente": "LnManagementView",
-    "von": 712,
-    "quoi": "le champ « Finale Entscheidung … » et le bouton « Korrigieren » (l.727) qui clot le fil de Klaerung"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 3,
-    "ecrans": [
-     "ln",
-     "ln › Klärung"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/ln/components/LnManagementView.jsx:713), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le champ « Finale Entscheidung … » et le bouton « Korrigieren » (l.727) qui clot le fil de Klaerung — src/modules/ln/components/LnManagementView.jsx:712, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "anker": [
+    "lnb-klaerung-reponse-cloture"
+   ],
+   "vocabulaire": "fiche"
   },
   "lohn-pruefassistent": {
    "proposition": "resolu",
@@ -4340,24 +3956,12 @@
    }
   },
   "verwaltung-funktionen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « bearbeiten » des Funktionen de l'Unterlagenkasten et le « Speichern » du panneau (l.1118) — le formulaire de TYPE a son ancre de fonctions (`dokumenttyp-funktion-`, l.724, une ancre construite par fonction), celui du KASTEN n'en a pas — src/modules/verwaltung/components/VerwaltungBereich.jsx:1113. CONSTAT DU MODULE VERWALTUNG : `VerwaltungBereich.jsx` compte 2 886 lignes et 40 ancres ; le registre des Dokumenttypen est ancre (`dokumenttyp-warnstufen`, `verwaltung.verwaltung.dokument-typ-pflicht-umschalten`, `.dokument-typ-loeschen`, `verwaltung.dokument-neu`), et les Schulungen, les Urlaubs-Vorlagen, les Kosten et toute la section PSA & Kleidung ne le sont pas.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-    "komponente": "VerwaltungBereich",
-    "von": 1113,
-    "quoi": "le bouton « bearbeiten » des Funktionen de l'Unterlagenkasten et le « Speichern » du panneau (l.1118) — le formulaire de TYPE a son ancre de fonctions (`dokumenttyp-funktion-`, l.724, une ancre construite par fonction), celui du KASTEN n'en a pas"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 3,
-    "ecrans": [
-     "dokumente"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/verwaltung/components/VerwaltungBereich.jsx:1120), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « bearbeiten » des Funktionen de l'Unterlagenkasten et le « Speichern » du panneau (l.1118) — le formulaire de TYPE a son ancre de fonctions (`dokumenttyp-funktion-`, l.724, une ancre construite par fonction), celui du KASTEN n'en a pas — src/modules/verwaltung/components/VerwaltungBereich.jsx:1113. CONSTAT DU MODULE VERWALTUNG : `VerwaltungBereich.jsx` compte 2 886 lignes et 40 ancres ; le registre des Dokumenttypen est ancre (`dokumenttyp-warnstufen`, `verwaltung.verwaltung.dokument-typ-pflicht-umschalten`, `.dokument-typ-loeschen`, `verwaltung.dokument-neu`), et les Schulungen, les Urlaubs-Vorlagen, les Kosten et toute la section PSA & Kleidung ne le sont pas.",
+   "anker": [
+    "verwaltung-funktionen"
+   ],
+   "vocabulaire": "fiche"
   },
   "chefin-bericht-archivieren": {
    "proposition": "ancre-a-poser",
@@ -4380,24 +3984,12 @@
    }
   },
   "chefin-note-korrektur": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la correction manuelle d'une note — le voisin `notation.notation.bewertung-loeschen` (l.467) est ancre, la correction d'un point ne l'est pas — src/modules/notation/components/StellungnahmeBereich.jsx:467.",
-   "poser": {
-    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
-    "komponente": "StellungnahmeBereich",
-    "von": 467,
-    "quoi": "la correction manuelle d'une note — le voisin `notation.notation.bewertung-loeschen` (l.467) est ancre, la correction d'un point ne l'est pas"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 2,
-    "ecrans": [
-     "notation"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/notation/components/StellungnahmeBereich.jsx:461), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la correction manuelle d'une note — le voisin `notation.notation.bewertung-loeschen` (l.467) est ancre, la correction d'un point ne l'est pas — src/modules/notation/components/StellungnahmeBereich.jsx:467.",
+   "anker": [
+    "chefin-note-korrektur"
+   ],
+   "vocabulaire": "fiche"
   },
   "einsatzleiter-unbest-valider": {
    "proposition": "resolu",
@@ -4417,64 +4009,28 @@
    }
   },
   "fuhrpark-anfrage-beantworten": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Beantworten » d'une Fahrzeug-Anfrage de Mitarbeiter (la section est ancree, `fp.anfragen` l.1183 ; la commande ne l'est pas) — src/modules/fuhrpark/components/FuhrparkBereich.jsx:1206. CONSTAT DU MODULE FUHRPARK : `FuhrparkBereich.jsx` compte 83 commandes et SEIZE ancres, mais douze d'entre elles nomment des SECTIONS (`fp.effizienz`, `fp.fahrzeuge`, `fp.protokolle`, `fp.anfragen`, `fp.uebergabe`, `fp.tuev-*`…) et non des gestes. Quatre gestes seulement sont ancres : `fp.fahrzeug-bearbeiten` (l.210), `fuhrpark.fuhrpark.zuordnung-periode-speichern` (l.843), `.protokoll-widerrufen` (l.1151), `.ereignis-loeschen` (l.1701) et `.kfz-kosten-loeschen` (l.2002). `FahrzeugProtokollSheet.jsx`, lui, ne porte AUCUNE ancre sur ses douze commandes.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "FuhrparkBereich",
-    "von": 1206,
-    "quoi": "le bouton « Beantworten » d'une Fahrzeug-Anfrage de Mitarbeiter (la section est ancree, `fp.anfragen` l.1183 ; la commande ne l'est pas)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 2,
-    "ecrans": [
-     "fzprotokoll"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1206), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Beantworten » d'une Fahrzeug-Anfrage de Mitarbeiter (la section est ancree, `fp.anfragen` l.1183 ; la commande ne l'est pas) — src/modules/fuhrpark/components/FuhrparkBereich.jsx:1206. CONSTAT DU MODULE FUHRPARK : `FuhrparkBereich.jsx` compte 83 commandes et SEIZE ancres, mais douze d'entre elles nomment des SECTIONS (`fp.effizienz`, `fp.fahrzeuge`, `fp.protokolle`, `fp.anfragen`, `fp.uebergabe`, `fp.tuev-*`…) et non des gestes. Quatre gestes seulement sont ancres : `fp.fahrzeug-bearbeiten` (l.210), `fuhrpark.fuhrpark.zuordnung-periode-speichern` (l.843), `.protokoll-widerrufen` (l.1151), `.ereignis-loeschen` (l.1701) et `.kfz-kosten-loeschen` (l.2002). `FahrzeugProtokollSheet.jsx`, lui, ne porte AUCUNE ancre sur ses douze commandes.",
+   "anker": [
+    "fuhrpark-anfrage-beantworten"
+   ],
+   "vocabulaire": "fiche"
   },
   "fuhrpark-fahrzeug-anlegen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Fahrzeug hinzufügen » (l.469) et le formulaire qu'il ouvre — « Bezeichnung (z. B. VW Caddy) », « Fahrzeugtyp », « TÜV bis », « Hat ADAC-Schutz », « Notiz » (l.303-338), tous nus — src/modules/fuhrpark/components/FuhrparkBereich.jsx:469. CONSTAT DU MODULE FUHRPARK : `FuhrparkBereich.jsx` compte 83 commandes et SEIZE ancres, mais douze d'entre elles nomment des SECTIONS (`fp.effizienz`, `fp.fahrzeuge`, `fp.protokolle`, `fp.anfragen`, `fp.uebergabe`, `fp.tuev-*`…) et non des gestes. Quatre gestes seulement sont ancres : `fp.fahrzeug-bearbeiten` (l.210), `fuhrpark.fuhrpark.zuordnung-periode-speichern` (l.843), `.protokoll-widerrufen` (l.1151), `.ereignis-loeschen` (l.1701) et `.kfz-kosten-loeschen` (l.2002). `FahrzeugProtokollSheet.jsx`, lui, ne porte AUCUNE ancre sur ses douze commandes.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "FuhrparkBereich",
-    "von": 469,
-    "quoi": "le bouton « Fahrzeug hinzufügen » (l.469) et le formulaire qu'il ouvre — « Bezeichnung (z. B. VW Caddy) », « Fahrzeugtyp », « TÜV bis », « Hat ADAC-Schutz », « Notiz » (l.303-338), tous nus"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 2,
-    "ecrans": [
-     "fzliste"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:298), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Fahrzeug hinzufügen » (l.469) et le formulaire qu'il ouvre — « Bezeichnung (z. B. VW Caddy) », « Fahrzeugtyp », « TÜV bis », « Hat ADAC-Schutz », « Notiz » (l.303-338), tous nus — src/modules/fuhrpark/components/FuhrparkBereich.jsx:469. CONSTAT DU MODULE FUHRPARK : `FuhrparkBereich.jsx` compte 83 commandes et SEIZE ancres, mais douze d'entre elles nomment des SECTIONS (`fp.effizienz`, `fp.fahrzeuge`, `fp.protokolle`, `fp.anfragen`, `fp.uebergabe`, `fp.tuev-*`…) et non des gestes. Quatre gestes seulement sont ancres : `fp.fahrzeug-bearbeiten` (l.210), `fuhrpark.fuhrpark.zuordnung-periode-speichern` (l.843), `.protokoll-widerrufen` (l.1151), `.ereignis-loeschen` (l.1701) et `.kfz-kosten-loeschen` (l.2002). `FahrzeugProtokollSheet.jsx`, lui, ne porte AUCUNE ancre sur ses douze commandes.",
+   "anker": [
+    "fuhrpark-fahrzeug-anlegen"
+   ],
+   "vocabulaire": "fiche"
   },
   "fuhrpark-versicherung-anlegen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. les champs d'une Versicherung — « Versicherungsnummer », « Von », « Bis », « Beitrag (€) » (l.1884) — et le bouton qui les enregistre — src/modules/fuhrpark/components/FuhrparkBereich.jsx:1884. CONSTAT DU MODULE FUHRPARK : `FuhrparkBereich.jsx` compte 83 commandes et SEIZE ancres, mais douze d'entre elles nomment des SECTIONS (`fp.effizienz`, `fp.fahrzeuge`, `fp.protokolle`, `fp.anfragen`, `fp.uebergabe`, `fp.tuev-*`…) et non des gestes. Quatre gestes seulement sont ancres : `fp.fahrzeug-bearbeiten` (l.210), `fuhrpark.fuhrpark.zuordnung-periode-speichern` (l.843), `.protokoll-widerrufen` (l.1151), `.ereignis-loeschen` (l.1701) et `.kfz-kosten-loeschen` (l.2002). `FahrzeugProtokollSheet.jsx`, lui, ne porte AUCUNE ancre sur ses douze commandes.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "FuhrparkBereich",
-    "von": 1884,
-    "quoi": "les champs d'une Versicherung — « Versicherungsnummer », « Von », « Bis », « Beitrag (€) » (l.1884) — et le bouton qui les enregistre"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 2,
-    "ecrans": [
-     "fzversicherung"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1882), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. les champs d'une Versicherung — « Versicherungsnummer », « Von », « Bis », « Beitrag (€) » (l.1884) — et le bouton qui les enregistre — src/modules/fuhrpark/components/FuhrparkBereich.jsx:1884. CONSTAT DU MODULE FUHRPARK : `FuhrparkBereich.jsx` compte 83 commandes et SEIZE ancres, mais douze d'entre elles nomment des SECTIONS (`fp.effizienz`, `fp.fahrzeuge`, `fp.protokolle`, `fp.anfragen`, `fp.uebergabe`, `fp.tuev-*`…) et non des gestes. Quatre gestes seulement sont ancres : `fp.fahrzeug-bearbeiten` (l.210), `fuhrpark.fuhrpark.zuordnung-periode-speichern` (l.843), `.protokoll-widerrufen` (l.1151), `.ereignis-loeschen` (l.1701) et `.kfz-kosten-loeschen` (l.2002). `FahrzeugProtokollSheet.jsx`, lui, ne porte AUCUNE ancre sur ses douze commandes.",
+   "anker": [
+    "fuhrpark-versicherung-anlegen"
+   ],
+   "vocabulaire": "fiche"
   },
   "kraftstoff-belegverlust": {
    "proposition": "ancre-a-poser",
@@ -4537,44 +4093,20 @@
    }
   },
   "lnb-box-manuell": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Manuell zuordnen » et les champs « Von » / « Nur im Einsatzzeitraum » du panneau qu'il ouvre (l.910) — src/modules/ln/components/LnManagementView.jsx:881, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
-   "poser": {
-    "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "komponente": "LnManagementView",
-    "von": 881,
-    "quoi": "le bouton « Manuell zuordnen » et les champs « Von » / « Nur im Einsatzzeitraum » du panneau qu'il ouvre (l.910)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 2,
-    "ecrans": [
-     "ln"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/ln/components/LnManagementView.jsx:883), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Manuell zuordnen » et les champs « Von » / « Nur im Einsatzzeitraum » du panneau qu'il ouvre (l.910) — src/modules/ln/components/LnManagementView.jsx:881, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "anker": [
+    "lnb-box-manuell"
+   ],
+   "vocabulaire": "fiche"
   },
   "lnb-ln-hochladen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « LN selbst hochladen » (la troisieme source, le LN-Manager televerse lui-meme ; rendu une seconde fois l.884) — src/modules/ln/components/LnManagementView.jsx:872, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
-   "poser": {
-    "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "komponente": "LnManagementView",
-    "von": 872,
-    "quoi": "le bouton « LN selbst hochladen » (la troisieme source, le LN-Manager televerse lui-meme ; rendu une seconde fois l.884)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 2,
-    "ecrans": [
-     "ln"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/ln/components/LnManagementView.jsx:874), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « LN selbst hochladen » (la troisieme source, le LN-Manager televerse lui-meme ; rendu une seconde fois l.884) — src/modules/ln/components/LnManagementView.jsx:872, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "anker": [
+    "lnb-ln-hochladen"
+   ],
+   "vocabulaire": "fiche"
   },
   "material-fehlschlag-aufheben": {
    "proposition": "resolu",
@@ -4645,24 +4177,12 @@
    }
   },
   "mitarbeiter-tausch-antwort": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la reponse a une demande de Tausch d'un collegue — src/modules/antraege/components/MaSonstigeAntraege.jsx:232.",
-   "poser": {
-    "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
-    "komponente": "MaSonstigeAntraege",
-    "von": 232,
-    "quoi": "la reponse a une demande de Tausch d'un collegue"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 2,
-    "ecrans": [
-     "ma-tab:antr"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/antraege/components/MaSonstigeAntraege.jsx:375), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la reponse a une demande de Tausch d'un collegue — src/modules/antraege/components/MaSonstigeAntraege.jsx:232.",
+   "anker": [
+    "mitarbeiter-tausch-antwort"
+   ],
+   "vocabulaire": "fiche"
   },
   "pm-aushang-veroeffentlichen": {
    "proposition": "resolu",
@@ -4716,24 +4236,12 @@
    "vocabulaire": "fiche"
   },
   "verwaltung-medizinisch-oeffnen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 🔓 Öffnen (protokolliert) » des Unterlagen medicales — src/modules/verwaltung/components/VerwaltungBereich.jsx:2426.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-    "komponente": "VerwaltungBereich",
-    "von": 2426,
-    "quoi": "le bouton « 🔓 Öffnen (protokolliert) » des Unterlagen medicales"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 2,
-    "ecrans": [
-     "medizinisch"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/verwaltung/components/VerwaltungBereich.jsx:2455), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 🔓 Öffnen (protokolliert) » des Unterlagen medicales — src/modules/verwaltung/components/VerwaltungBereich.jsx:2426.",
+   "anker": [
+    "verwaltung-medizinisch-oeffnen"
+   ],
+   "vocabulaire": "fiche"
   },
   "chefin-bericht-wiederherstellen": {
    "proposition": "ancre-a-poser",
@@ -4773,24 +4281,12 @@
    }
   },
   "einsatzleiter-freigabe-zuruecknehmen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. Le bouton « ↩ Entscheidung zurücknehmen » (src/modules/abwesenheit/components/AbwesenheitenView.jsx:278), qui reprend une Einsatz-Freigabe deja tranchee. Le commentaire du fichier (l.136-139) note que ce retour portait « drole » et « schreibRechte » depuis la ronde 7 quand le geste qui TRANCHE ne les portait pas : « meme couple, meme autorite ». Les deux sont aujourd'hui sans ancre, du meme pas. CONSTAT, ET IL A FALLU REPARER UN INSTRUMENT POUR L'OBTENIR : l'ecran `abwesenheiten` etait la SEULE des 68 vues du registre a ne resoudre AUCUNE racine, parce que son dispatch du monolithe s'ouvre sur un fragment `<>` suivi d'un commentaire de huit lignes et que son premier composant arrive dix-sept lignes plus bas (App.jsx:5859 -> :5876), au-dela de la fenetre de douze lignes que `legacyVues` lisait. Tant que l'ecran ne resolvait pas, ces deux noms ne pouvaient pas etre confrontes a leur arbre de rendu. La fenetre lit maintenant JUSQU'AU DISPATCH SUIVANT — la borne est la structure, pas un nombre choisi. Et ce qu'on voit alors : `AbwesenheitenView.jsx` ne porte AUCUN `data-anker`, pas un seul.",
-   "poser": {
-    "datei": "src/modules/abwesenheit/components/AbwesenheitenView.jsx",
-    "komponente": "AbwesenheitenView",
-    "von": 278,
-    "quoi": "le bouton « ↩ Entscheidung zurücknehmen » de l'Einsatz-Freigabe"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "abwesenheiten"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/abwesenheit/components/AbwesenheitenView.jsx:294), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. Le bouton « ↩ Entscheidung zurücknehmen » (src/modules/abwesenheit/components/AbwesenheitenView.jsx:278), qui reprend une Einsatz-Freigabe deja tranchee. Le commentaire du fichier (l.136-139) note que ce retour portait « drole » et « schreibRechte » depuis la ronde 7 quand le geste qui TRANCHE ne les portait pas : « meme couple, meme autorite ». Les deux sont aujourd'hui sans ancre, du meme pas. CONSTAT, ET IL A FALLU REPARER UN INSTRUMENT POUR L'OBTENIR : l'ecran `abwesenheiten` etait la SEULE des 68 vues du registre a ne resoudre AUCUNE racine, parce que son dispatch du monolithe s'ouvre sur un fragment `<>` suivi d'un commentaire de huit lignes et que son premier composant arrive dix-sept lignes plus bas (App.jsx:5859 -> :5876), au-dela de la fenetre de douze lignes que `legacyVues` lisait. Tant que l'ecran ne resolvait pas, ces deux noms ne pouvaient pas etre confrontes a leur arbre de rendu. La fenetre lit maintenant JUSQU'AU DISPATCH SUIVANT — la borne est la structure, pas un nombre choisi. Et ce qu'on voit alors : `AbwesenheitenView.jsx` ne porte AUCUN `data-anker`, pas un seul.",
+   "anker": [
+    "einsatzleiter-freigabe-zuruecknehmen"
+   ],
+   "vocabulaire": "fiche"
   },
   "einsatzleiter-plan-kasten-poser": {
    "proposition": "ancre-a-poser",
@@ -4850,44 +4346,20 @@
    }
   },
   "fg-problem-wieder-oeffnen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton de reouverture (« Der Fall ist doch nicht erledigt — er kommt zurück in die Liste ») — meme fichier, aucune ancre — src/modules/fahrgemeinschaft/components/FgProbleme.jsx:97. CONSTAT DU MODULE, et il est particulier : `FgVorschlaege.jsx` porte NEUF `data-geste` sur une meme rangee de boutons (l.454-588) — `durchfuehrung-zuruecknehmen`, `bestaetigung-zuruecknehmen`, `ablehnung-aufheben`, `wieder-aktivieren`, `fahrer-wechseln`, `durchgefuehrt`, `treffpunkt-aendern`, `problem-melden`, `beenden` — poses le 17.09 pour porter la garde de droit d'ecriture, et le releve les lit depuis le push 25 (le joueur les resout, `ecran/seite.mjs:52`). En face, `FgProbleme.jsx` et `FgStatistik.jsx` ne portent AUCUNE ancre.",
-   "poser": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx",
-    "komponente": "FgProbleme",
-    "von": 97,
-    "quoi": "le bouton de reouverture (« Der Fall ist doch nicht erledigt — er kommt zurück in die Liste ») — meme fichier, aucune ancre"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "fahrgemeinschaft"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fahrgemeinschaft/components/FgProbleme.jsx:97), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton de reouverture (« Der Fall ist doch nicht erledigt — er kommt zurück in die Liste ») — meme fichier, aucune ancre — src/modules/fahrgemeinschaft/components/FgProbleme.jsx:97. CONSTAT DU MODULE, et il est particulier : `FgVorschlaege.jsx` porte NEUF `data-geste` sur une meme rangee de boutons (l.454-588) — `durchfuehrung-zuruecknehmen`, `bestaetigung-zuruecknehmen`, `ablehnung-aufheben`, `wieder-aktivieren`, `fahrer-wechseln`, `durchgefuehrt`, `treffpunkt-aendern`, `problem-melden`, `beenden` — poses le 17.09 pour porter la garde de droit d'ecriture, et le releve les lit depuis le push 25 (le joueur les resout, `ecran/seite.mjs:52`). En face, `FgProbleme.jsx` et `FgStatistik.jsx` ne portent AUCUNE ancre.",
+   "anker": [
+    "fg-problem-wieder-oeffnen"
+   ],
+   "vocabulaire": "fiche"
   },
   "fuhrpark-fahrzeug-loeschen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Löschen » de la carte d'un vehicule — son voisin « Bearbeiten » (l.210) EST ancre (`fp.fahrzeug-bearbeiten`), lui non — src/modules/fuhrpark/components/FuhrparkBereich.jsx:211. CONSTAT DU MODULE FUHRPARK : `FuhrparkBereich.jsx` compte 83 commandes et SEIZE ancres, mais douze d'entre elles nomment des SECTIONS (`fp.effizienz`, `fp.fahrzeuge`, `fp.protokolle`, `fp.anfragen`, `fp.uebergabe`, `fp.tuev-*`…) et non des gestes. Quatre gestes seulement sont ancres : `fp.fahrzeug-bearbeiten` (l.210), `fuhrpark.fuhrpark.zuordnung-periode-speichern` (l.843), `.protokoll-widerrufen` (l.1151), `.ereignis-loeschen` (l.1701) et `.kfz-kosten-loeschen` (l.2002). `FahrzeugProtokollSheet.jsx`, lui, ne porte AUCUNE ancre sur ses douze commandes.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "FuhrparkBereich",
-    "von": 211,
-    "quoi": "le bouton « Löschen » de la carte d'un vehicule — son voisin « Bearbeiten » (l.210) EST ancre (`fp.fahrzeug-bearbeiten`), lui non"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "fzliste"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:211), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Löschen » de la carte d'un vehicule — son voisin « Bearbeiten » (l.210) EST ancre (`fp.fahrzeug-bearbeiten`), lui non — src/modules/fuhrpark/components/FuhrparkBereich.jsx:211. CONSTAT DU MODULE FUHRPARK : `FuhrparkBereich.jsx` compte 83 commandes et SEIZE ancres, mais douze d'entre elles nomment des SECTIONS (`fp.effizienz`, `fp.fahrzeuge`, `fp.protokolle`, `fp.anfragen`, `fp.uebergabe`, `fp.tuev-*`…) et non des gestes. Quatre gestes seulement sont ancres : `fp.fahrzeug-bearbeiten` (l.210), `fuhrpark.fuhrpark.zuordnung-periode-speichern` (l.843), `.protokoll-widerrufen` (l.1151), `.ereignis-loeschen` (l.1701) et `.kfz-kosten-loeschen` (l.2002). `FahrzeugProtokollSheet.jsx`, lui, ne porte AUCUNE ancre sur ses douze commandes.",
+   "anker": [
+    "fuhrpark-fahrzeug-loeschen"
+   ],
+   "vocabulaire": "fiche"
   },
   "hoch474-notation": {
    "proposition": "ancre-a-poser",
@@ -4989,24 +4461,12 @@
    }
   },
   "lnb-klaerung-fragen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Einsatzleitung fragen » et le champ « Grund (Pflicht) » de la question (l.623) — src/modules/ln/components/LnManagementView.jsx:615, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
-   "poser": {
-    "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "komponente": "LnManagementView",
-    "von": 615,
-    "quoi": "le bouton « Einsatzleitung fragen » et le champ « Grund (Pflicht) » de la question (l.623)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "ln"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/ln/components/LnManagementView.jsx:617), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Einsatzleitung fragen » et le champ « Grund (Pflicht) » de la question (l.623) — src/modules/ln/components/LnManagementView.jsx:615, sans aucun attribut d'ancre. CONSTAT DE L'ECRAN, et il vaut pour les treize poses de ce module : `LnManagementView.jsx` porte 156 citations de lecteur et SEULEMENT TROIS familles d'ancres — `ln.ln-management.akzeptieren` (l.564), `.datei-loeschen` (l.571) et les cinq `.tankbeleg-*` (l.1632-1686). Tout le reste de la surface — refuser, reassigner, ecrire au Sakra, lever une Zuordnung, poser une question, clore une Klaerung, reclamer, telecharger — est rendu SANS ANCRE. Mesure faite en relevant tous les `<button>/<input>` du fichier avec leur etiquette : le bouton « Akzeptieren » est ancre, et « Ablehnen », trois lignes plus bas, ne l'est pas.",
+   "anker": [
+    "lnb-klaerung-fragen"
+   ],
+   "vocabulaire": "fiche"
   },
   "lohn-buero-bearbeiten": {
    "proposition": "resolu",
@@ -5416,24 +4876,12 @@
    "vocabulaire": "fiche"
   },
   "verwaltung-psa-bestellung-anlegen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ＋ » de commande PSA. Toute la section PSA & Kleidung est nue : seul le bouton de retour de chaque ligne porte un `data-testid` CLEE PAR LA LIGNE (`psa-bestellung-zurueck-<id>`, via RueckwegKnopf) — src/modules/verwaltung/components/VerwaltungBereich.jsx:2761. CONSTAT DU MODULE VERWALTUNG : `VerwaltungBereich.jsx` compte 2 886 lignes et 40 ancres ; le registre des Dokumenttypen est ancre (`dokumenttyp-warnstufen`, `verwaltung.verwaltung.dokument-typ-pflicht-umschalten`, `.dokument-typ-loeschen`, `verwaltung.dokument-neu`), et les Schulungen, les Urlaubs-Vorlagen, les Kosten et toute la section PSA & Kleidung ne le sont pas.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-    "komponente": "VerwaltungBereich",
-    "von": 2761,
-    "quoi": "le bouton « ＋ » de commande PSA. Toute la section PSA & Kleidung est nue : seul le bouton de retour de chaque ligne porte un `data-testid` CLEE PAR LA LIGNE (`psa-bestellung-zurueck-<id>`, via RueckwegKnopf)"
-   },
-   "vocabulaire": "fiche",
-   "repris": {
-    "de": "ANKER-LECTEUR-KONTROLLE.json",
-    "vers": "v3",
-    "citations": 1,
-    "ecrans": [
-     "psakleidung"
-    ],
-    "verifie": "pruefeTabelle rejoué sur le lot d'arrivée : preuve rejouée sur l'arbre du jour, pose confrontée à l'arbre de rendu des écrans de CE lot. 0 faute, 0 dérive."
-   }
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/verwaltung/components/VerwaltungBereich.jsx:2668), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ＋ » de commande PSA. Toute la section PSA & Kleidung est nue : seul le bouton de retour de chaque ligne porte un `data-testid` CLEE PAR LA LIGNE (`psa-bestellung-zurueck-<id>`, via RueckwegKnopf) — src/modules/verwaltung/components/VerwaltungBereich.jsx:2761. CONSTAT DU MODULE VERWALTUNG : `VerwaltungBereich.jsx` compte 2 886 lignes et 40 ancres ; le registre des Dokumenttypen est ancre (`dokumenttyp-warnstufen`, `verwaltung.verwaltung.dokument-typ-pflicht-umschalten`, `.dokument-typ-loeschen`, `verwaltung.dokument-neu`), et les Schulungen, les Urlaubs-Vorlagen, les Kosten et toute la section PSA & Kleidung ne le sont pas.",
+   "anker": [
+    "verwaltung-psa-bestellung-anlegen"
+   ],
+   "vocabulaire": "fiche"
   },
   "verwaltung-psa-bestellung-loeschen-retour": {
    "proposition": "resolu",
@@ -7005,14 +6453,11 @@
    "vocabulaire": "fiche"
   },
   "chefin-nachtrag": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. LE GESTE QUI TRANCHE un Nachtrag — « genehmigen / ablehnen ». Le CIRCUIT est ancre de bout en bout (`projekte.nachtrag-kandidaten`, `.nachtrag-erfassen`, `.nachtraege`, `.nachtrag-pdf`, `.nachtrag-status`), mais AUCUNE de ces cinq ancres ne nomme la decision elle-meme : on peut suivre le Nachtrag et pas le trancher. 14 citations — src/modules/projekte/components/ProjekteBereich.jsx:982.",
-   "poser": {
-    "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "komponente": "ProjekteBereich",
-    "von": 982,
-    "quoi": "LE GESTE QUI TRANCHE un Nachtrag — « genehmigen / ablehnen ». Le CIRCUIT est ancre de bout en bout (`projekte.nachtrag-kandidaten`, `.nachtrag-erfassen`, `.nachtraege`, `.nachtrag-pdf`, `.nachtrag-status`), mais AUCUNE de ces cinq ancres ne nomme la decision elle-meme : on peut suivre le Nachtrag et pas le trancher. 14 citations"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/projekte/components/ProjekteBereich.jsx:1068), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. LE GESTE QUI TRANCHE un Nachtrag — « genehmigen / ablehnen ». Le CIRCUIT est ancre de bout en bout (`projekte.nachtrag-kandidaten`, `.nachtrag-erfassen`, `.nachtraege`, `.nachtrag-pdf`, `.nachtrag-status`), mais AUCUNE de ces cinq ancres ne nomme la decision elle-meme : on peut suivre le Nachtrag et pas le trancher. 14 citations — src/modules/projekte/components/ProjekteBereich.jsx:982.",
+   "anker": [
+    "chefin-nachtrag"
+   ],
    "vocabulaire": "fiche"
   },
   "chefin-monat-oeffnen": {
@@ -7027,48 +6472,35 @@
    "vocabulaire": "fiche"
   },
   "chefin-einsatzfreigabe-zurueck": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ↩ Entscheidung zurücknehmen » de l'Einsatz-Freigabe — MEME POSE que `einsatzleiter-freigabe-zuruecknehmen` du lot `kontrolle`, et `AbwesenheitenView.jsx` ne porte toujours aucun `data-anker` — src/modules/abwesenheit/components/AbwesenheitenView.jsx:278. LE LECTEUR NOMME `urlaubverw` ET LE GESTE EST RENDU PAR `abwesenheiten` : la décision le dit (`poserFuerSchirm`), et la garde confronte dès lors le bon arbre. C'est la même famille que les trois dérives d'écran voisin déjà nommées — question de Drehbuch, pas de pose.",
-   "poser": {
-    "datei": "src/modules/abwesenheit/components/AbwesenheitenView.jsx",
-    "komponente": "AbwesenheitenView",
-    "von": 278,
-    "quoi": "le bouton « ↩ Entscheidung zurücknehmen » de l'Einsatz-Freigabe — MEME POSE que `einsatzleiter-freigabe-zuruecknehmen` du lot `kontrolle`, et `AbwesenheitenView.jsx` ne porte toujours aucun `data-anker`"
-   },
-   "vocabulaire": "fiche",
-   "poserFuerSchirm": "abwesenheiten"
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/abwesenheit/components/AbwesenheitenView.jsx:294), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ↩ Entscheidung zurücknehmen » de l'Einsatz-Freigabe — MEME POSE que `einsatzleiter-freigabe-zuruecknehmen` du lot `kontrolle`, et `AbwesenheitenView.jsx` ne porte toujours aucun `data-anker` — src/modules/abwesenheit/components/AbwesenheitenView.jsx:278. LE LECTEUR NOMME `urlaubverw` ET LE GESTE EST RENDU PAR `abwesenheiten` : la décision le dit (`poserFuerSchirm`), et la garde confronte dès lors le bon arbre. C'est la même famille que les trois dérives d'écran voisin déjà nommées — question de Drehbuch, pas de pose.",
+   "anker": [
+    "chefin-einsatzfreigabe-zurueck"
+   ],
+   "vocabulaire": "fiche"
   },
   "verwaltung-medizinisch-hochladen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le « ＋ Hochladen » des Unterlagen medicales, a cote du « 🔓 Öffnen (protokolliert) » (l.2426) qui est nu lui aussi — src/modules/verwaltung/components/VerwaltungBereich.jsx:2426.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-    "komponente": "VerwaltungBereich",
-    "von": 2426,
-    "quoi": "le « ＋ Hochladen » des Unterlagen medicales, a cote du « 🔓 Öffnen (protokolliert) » (l.2426) qui est nu lui aussi"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/verwaltung/components/VerwaltungBereich.jsx:2390), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le « ＋ Hochladen » des Unterlagen medicales, a cote du « 🔓 Öffnen (protokolliert) » (l.2426) qui est nu lui aussi — src/modules/verwaltung/components/VerwaltungBereich.jsx:2426.",
+   "anker": [
+    "verwaltung-medizinisch-hochladen"
+   ],
    "vocabulaire": "fiche"
   },
   "statistiker-simulation": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la Simulation du Wirtschafts-Cockpit (§L, « ändert nie die echten Zahlen ») : le panneau de regles l'encadre (l.432-459) et rien n'y est ancre — src/modules/statistik/components/WirtschaftCockpit.jsx:432.",
-   "poser": {
-    "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "komponente": "WirtschaftCockpit",
-    "von": 432,
-    "quoi": "la Simulation du Wirtschafts-Cockpit (§L, « ändert nie die echten Zahlen ») : le panneau de regles l'encadre (l.432-459) et rien n'y est ancre"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/statistik/components/WirtschaftCockpit.jsx:851), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la Simulation du Wirtschafts-Cockpit (§L, « ändert nie die echten Zahlen ») : le panneau de regles l'encadre (l.432-459) et rien n'y est ancre — src/modules/statistik/components/WirtschaftCockpit.jsx:432.",
+   "anker": [
+    "statistiker-simulation"
+   ],
    "vocabulaire": "fiche"
   },
   "statistiker-alarme": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la lecture et l'ouverture d'une alarme — `alarmOeffnen` (l.308) fait defiler la ligne du Pilotage ; le bouton qui la declenche n'a pas d'ancre — src/modules/statistik/components/WirtschaftCockpit.jsx:711.",
-   "poser": {
-    "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
-    "komponente": "WirtschaftCockpit",
-    "von": 711,
-    "quoi": "la lecture et l'ouverture d'une alarme — `alarmOeffnen` (l.308) fait defiler la ligne du Pilotage ; le bouton qui la declenche n'a pas d'ancre"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/statistik/components/WirtschaftCockpit.jsx:338), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la lecture et l'ouverture d'une alarme — `alarmOeffnen` (l.308) fait defiler la ligne du Pilotage ; le bouton qui la declenche n'a pas d'ancre — src/modules/statistik/components/WirtschaftCockpit.jsx:711.",
+   "anker": [
+    "statistiker-alarme"
+   ],
    "vocabulaire": "fiche"
   },
   "statistiker-rentab-export": {
@@ -7131,91 +6563,67 @@
    "vocabulaire": "fiche"
   },
   "einsatzleiter-durch-zuruecknehmen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le geste « Feststellung zurücknehmen » : les deux sens du constat sont ancres (`df.durchgefuehrt` l.530, `df.nicht-durchgefuehrt` l.538), SA REPRISE ne l'est pas — src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:263.",
-   "poser": {
-    "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
-    "komponente": "DurchfuehrungBoard",
-    "von": 263,
-    "quoi": "le geste « Feststellung zurücknehmen » : les deux sens du constat sont ancres (`df.durchgefuehrt` l.530, `df.nicht-durchgefuehrt` l.538), SA REPRISE ne l'est pas"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:565), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le geste « Feststellung zurücknehmen » : les deux sens du constat sont ancres (`df.durchgefuehrt` l.530, `df.nicht-durchgefuehrt` l.538), SA REPRISE ne l'est pas — src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:263.",
+   "anker": [
+    "einsatzleiter-durch-zuruecknehmen"
+   ],
    "vocabulaire": "fiche"
   },
   "chefin-durchfuehrung": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la correction du constat d'une Schicht par la GF — MEME ENDROIT que `einsatzleiter-durch-zuruecknehmen` : une seule pose sert les deux noms de fiche — src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:263.",
-   "poser": {
-    "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
-    "komponente": "DurchfuehrungBoard",
-    "von": 263,
-    "quoi": "la correction du constat d'une Schicht par la GF — MEME ENDROIT que `einsatzleiter-durch-zuruecknehmen` : une seule pose sert les deux noms de fiche"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:558), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la correction du constat d'une Schicht par la GF — MEME ENDROIT que `einsatzleiter-durch-zuruecknehmen` : une seule pose sert les deux noms de fiche — src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:263.",
+   "anker": [
+    "chefin-durchfuehrung"
+   ],
    "vocabulaire": "fiche"
   },
   "fuhrpark-protokoll-papier-hochladen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 📥 Papier-Protokoll hochladen » (rendu deux fois, l.1238 et l.1376) — src/modules/fuhrpark/components/FuhrparkBereich.jsx:1238.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "FuhrparkBereich",
-    "von": 1238,
-    "quoi": "le bouton « 📥 Papier-Protokoll hochladen » (rendu deux fois, l.1238 et l.1376)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1238), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 📥 Papier-Protokoll hochladen » (rendu deux fois, l.1238 et l.1376) — src/modules/fuhrpark/components/FuhrparkBereich.jsx:1238.",
+   "anker": [
+    "fuhrpark-protokoll-papier-hochladen"
+   ],
    "vocabulaire": "fiche"
   },
   "fuhrpark-qr-drucken": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le « 🖨 Fahrzeug-QR drucken » du bloc de scan (l.1241, rendu a nouveau l.1379) — src/modules/fuhrpark/components/FuhrparkBereich.jsx:1241.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "FuhrparkBereich",
-    "von": 1241,
-    "quoi": "le « 🖨 Fahrzeug-QR drucken » du bloc de scan (l.1241, rendu a nouveau l.1379)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1242), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le « 🖨 Fahrzeug-QR drucken » du bloc de scan (l.1241, rendu a nouveau l.1379) — src/modules/fuhrpark/components/FuhrparkBereich.jsx:1241.",
+   "anker": [
+    "fuhrpark-qr-drucken"
+   ],
    "vocabulaire": "fiche"
   },
   "fuhrpark-adac-postfach": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 📮 ADAC-Ausweis hochladen » — src/modules/fuhrpark/components/FuhrparkBereich.jsx:1339.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "FuhrparkBereich",
-    "von": 1339,
-    "quoi": "le bouton « 📮 ADAC-Ausweis hochladen »"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1339), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « 📮 ADAC-Ausweis hochladen » — src/modules/fuhrpark/components/FuhrparkBereich.jsx:1339.",
+   "anker": [
+    "fuhrpark-adac-postfach"
+   ],
    "vocabulaire": "fiche"
   },
   "fuhrpark-adac-bearbeiten": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ✎ Bearbeiten » de l'ADAC, voisin immediat du depot — src/modules/fuhrpark/components/FuhrparkBereich.jsx:1338.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "FuhrparkBereich",
-    "von": 1338,
-    "quoi": "le bouton « ✎ Bearbeiten » de l'ADAC, voisin immediat du depot"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1338), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « ✎ Bearbeiten » de l'ADAC, voisin immediat du depot — src/modules/fuhrpark/components/FuhrparkBereich.jsx:1338.",
+   "anker": [
+    "fuhrpark-adac-bearbeiten"
+   ],
    "vocabulaire": "fiche"
   },
   "fuhrpark-welches-fahrzeug": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bloc « WELCHES FAHRZEUG » (la recommandation) — les sections voisines sont ancrees (`fp.fahrzeuge` l.465, `fp.uebergabe` l.1212), celle-ci non — src/modules/fuhrpark/components/FuhrparkBereich.jsx:587.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "FuhrparkBereich",
-    "von": 587,
-    "quoi": "le bloc « WELCHES FAHRZEUG » (la recommandation) — les sections voisines sont ancrees (`fp.fahrzeuge` l.465, `fp.uebergabe` l.1212), celle-ci non"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:607), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bloc « WELCHES FAHRZEUG » (la recommandation) — les sections voisines sont ancrees (`fp.fahrzeuge` l.465, `fp.uebergabe` l.1212), celle-ci non — src/modules/fuhrpark/components/FuhrparkBereich.jsx:587.",
+   "anker": [
+    "fuhrpark-welches-fahrzeug"
+   ],
    "vocabulaire": "fiche"
   },
   "fuhrpark-tuev-waechter": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. les cloches automatiques du TÜV : les deux sections SONT ancrees (`fp.tuev-faellig` l.1444, `fp.tuev-alle` l.1472) mais rien ne nomme la CLOCHE elle-meme, qui est ce que le lecteur attend — src/modules/fuhrpark/components/FuhrparkBereich.jsx:1444.",
-   "poser": {
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "komponente": "FuhrparkBereich",
-    "von": 1444,
-    "quoi": "les cloches automatiques du TÜV : les deux sections SONT ancrees (`fp.tuev-faellig` l.1444, `fp.tuev-alle` l.1472) mais rien ne nomme la CLOCHE elle-meme, qui est ce que le lecteur attend"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1494), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. les cloches automatiques du TÜV : les deux sections SONT ancrees (`fp.tuev-faellig` l.1444, `fp.tuev-alle` l.1472) mais rien ne nomme la CLOCHE elle-meme, qui est ce que le lecteur attend — src/modules/fuhrpark/components/FuhrparkBereich.jsx:1444.",
+   "anker": [
+    "fuhrpark-tuev-waechter"
+   ],
    "vocabulaire": "fiche"
   },
   "teamleiter-berichte-archiv": {
@@ -7263,14 +6671,11 @@
    "vocabulaire": "fiche"
   },
   "chefin-lohn-freigabe-zurueck": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la reprise d'une Lohn-Freigabe (« Lohn-Freigabe … », l.689) — src/modules/lohn/components/LohnBereich.jsx:689.",
-   "poser": {
-    "datei": "src/modules/lohn/components/LohnBereich.jsx",
-    "komponente": "LohnBereich",
-    "von": 689,
-    "quoi": "la reprise d'une Lohn-Freigabe (« Lohn-Freigabe … », l.689)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/lohn/components/LohnBereich.jsx:1209), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la reprise d'une Lohn-Freigabe (« Lohn-Freigabe … », l.689) — src/modules/lohn/components/LohnBereich.jsx:689.",
+   "anker": [
+    "chefin-lohn-freigabe-zurueck"
+   ],
    "vocabulaire": "fiche"
   },
   "lohn-nachweis-buero-baustelle": {
@@ -7285,14 +6690,11 @@
    "vocabulaire": "fiche"
   },
   "lohn-zuschlag-saetze": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. les taux de Zuschlag (regles + Lohnart DATEV) — « Bezeichnung », « Prozent », « Typ », « Nacht (Zeitfenster) », « Feiertage » (l.2033-2043) et la « Lohnart » (l.2069), tous nus ; seule la regle VMA voisine est ancree (l.2096-2118) — src/modules/lohn/components/LohnBereich.jsx:2033.",
-   "poser": {
-    "datei": "src/modules/lohn/components/LohnBereich.jsx",
-    "komponente": "LohnBereich",
-    "von": 2033,
-    "quoi": "les taux de Zuschlag (regles + Lohnart DATEV) — « Bezeichnung », « Prozent », « Typ », « Nacht (Zeitfenster) », « Feiertage » (l.2033-2043) et la « Lohnart » (l.2069), tous nus ; seule la regle VMA voisine est ancree (l.2096-2118)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/lohn/components/LohnBereich.jsx:2029), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. les taux de Zuschlag (regles + Lohnart DATEV) — « Bezeichnung », « Prozent », « Typ », « Nacht (Zeitfenster) », « Feiertage » (l.2033-2043) et la « Lohnart » (l.2069), tous nus ; seule la regle VMA voisine est ancree (l.2096-2118) — src/modules/lohn/components/LohnBereich.jsx:2033.",
+   "anker": [
+    "lohn-zuschlag-saetze"
+   ],
    "vocabulaire": "fiche"
   },
   "chefin-lohn-abzuege": {
@@ -7304,25 +6706,19 @@
    "vocabulaire": "fiche"
   },
   "lnb-ouvrir-avant-decider": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Nachweis ansehen » (l.550) — il faut ouvrir le fichier AVANT de pouvoir trancher, et c'est ce que dit le titre du bouton ancre voisin (`ln.ln-management.akzeptieren`, « zuerst öffnen », l.564) : l'app connait la regle, elle ne nomme pas le geste qui la satisfait — src/modules/ln/components/LnManagementView.jsx:550.",
-   "poser": {
-    "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "komponente": "LnManagementView",
-    "von": 550,
-    "quoi": "le bouton « Nachweis ansehen » (l.550) — il faut ouvrir le fichier AVANT de pouvoir trancher, et c'est ce que dit le titre du bouton ancre voisin (`ln.ln-management.akzeptieren`, « zuerst öffnen », l.564) : l'app connait la regle, elle ne nomme pas le geste qui la satisfait"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/ln/components/LnManagementView.jsx:550), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le bouton « Nachweis ansehen » (l.550) — il faut ouvrir le fichier AVANT de pouvoir trancher, et c'est ce que dit le titre du bouton ancre voisin (`ln.ln-management.akzeptieren`, « zuerst öffnen », l.564) : l'app connait la regle, elle ne nomme pas le geste qui la satisfait — src/modules/ln/components/LnManagementView.jsx:550.",
+   "anker": [
+    "lnb-ouvrir-avant-decider"
+   ],
    "vocabulaire": "fiche"
   },
   "lnb-sakra-qualitaet": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la qualite du Sakra (taux de rejet) — le bloc du canal Sakra, dont le bouton « Team anschreiben / Sakra anschreiben » est nu (l.576) — src/modules/ln/components/LnManagementView.jsx:576.",
-   "poser": {
-    "datei": "src/modules/ln/components/LnManagementView.jsx",
-    "komponente": "LnManagementView",
-    "von": 576,
-    "quoi": "la qualite du Sakra (taux de rejet) — le bloc du canal Sakra, dont le bouton « Team anschreiben / Sakra anschreiben » est nu (l.576)"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/ln/components/LnManagementView.jsx:1342), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. la qualite du Sakra (taux de rejet) — le bloc du canal Sakra, dont le bouton « Team anschreiben / Sakra anschreiben » est nu (l.576) — src/modules/ln/components/LnManagementView.jsx:576.",
+   "anker": [
+    "lnb-sakra-qualitaet"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-notfall": {
@@ -7601,25 +6997,19 @@
    "vocabulaire": "fiche"
   },
   "pm-baustellen-uebernehmen": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le rattachement des numeros de chantier a un projet — la SECTION est ancree (`projekte.baustellen`, l.758), le geste qui reprend les Baustellen ne l'est pas — src/modules/projekte/components/ProjekteBereich.jsx:758.",
-   "poser": {
-    "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-    "komponente": "ProjekteBereich",
-    "von": 758,
-    "quoi": "le rattachement des numeros de chantier a un projet — la SECTION est ancree (`projekte.baustellen`, l.758), le geste qui reprend les Baustellen ne l'est pas"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/projekte/components/ProjekteBereich.jsx:797), passée de « ancre à poser » à « resolu ».] L'ECRAN EXISTE, REND LE GESTE, ET AUCUNE ANCRE NE LE COUVRE. le rattachement des numeros de chantier a un projet — la SECTION est ancree (`projekte.baustellen`, l.758), le geste qui reprend les Baustellen ne l'est pas — src/modules/projekte/components/ProjekteBereich.jsx:758.",
+   "anker": [
+    "pm-baustellen-uebernehmen"
+   ],
    "vocabulaire": "fiche"
   },
   "master-personalakte-trennen": {
-   "proposition": "ancre-a-poser",
-   "motif": "MEME NOM QUE DANS `kontrolle`, ET PAS LE MEME VERDICT — parce que l'ecran n'est pas le meme. Dans `kontrolle` ce nom est lu sur « Verwaltung (montage de l'ecran, migration sans bouton) », une PHRASE qui ne resout aucune racine, et il y est range « sans ecran par dessein ». DANS `v3` IL EST LU SUR `medizinisch`, QUI SE RESOUT : la meme decision ne se transporte donc pas, un nom sans ecran ici serait un mensonge sur l'arbre. Ce que le lecteur constate est l'effet de la separation du dossier personnel sur les pieces medicales, et rien ne le nomme — le « 🔓 Öffnen (protokolliert) » voisin est nu lui aussi (src/modules/verwaltung/components/VerwaltungBereich.jsx:2426).",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-    "komponente": "VerwaltungBereich",
-    "von": 2426,
-    "quoi": "l'etat des Unterlagen medicales apres une separation de Personalakte, a cote du « 🔓 Öffnen (protokolliert) » nu"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/modules/verwaltung/components/VerwaltungBereich.jsx:2449), passée de « ancre à poser » à « resolu ».] MEME NOM QUE DANS `kontrolle`, ET PAS LE MEME VERDICT — parce que l'ecran n'est pas le meme. Dans `kontrolle` ce nom est lu sur « Verwaltung (montage de l'ecran, migration sans bouton) », une PHRASE qui ne resout aucune racine, et il y est range « sans ecran par dessein ». DANS `v3` IL EST LU SUR `medizinisch`, QUI SE RESOUT : la meme decision ne se transporte donc pas, un nom sans ecran ici serait un mensonge sur l'arbre. Ce que le lecteur constate est l'effet de la separation du dossier personnel sur les pieces medicales, et rien ne le nomme — le « 🔓 Öffnen (protokolliert) » voisin est nu lui aussi (src/modules/verwaltung/components/VerwaltungBereich.jsx:2426).",
+   "anker": [
+    "master-personalakte-trennen"
+   ],
    "vocabulaire": "fiche"
   },
   "jg-root": {
