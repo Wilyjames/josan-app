@@ -995,7 +995,11 @@ async function mitFahrzeug(x) {
 //  mêmes que `objet-exposition.mjs:deklarationen` ; elles doivent finir dans
 //  une seule maison, et c'est la prochaine dette de ce fichier.
 // ------------------------------------------------------------
-const DEKLARATION_FORMEN = (m) => [
+/** Les quatre façons dont ce code déclare une méthode. UNE SEULE MAISON :
+ *  `objet-exposition.mjs` les lisait en second exemplaire, et deux copies
+ *  d'une même règle divergent — c'est la dette que ce fichier passe ses
+ *  commentaires à dénoncer, et que j'avais créée en écrivant le correctif ①. */
+export const DEKLARATION_FORMEN = (m) => [
   new RegExp(`(?:export\\s+)?(?:async\\s+)?function\\s+${m}\\s*\\(`, "g"),
   new RegExp(`^[ \\t]*(?:async\\s+)?${m}\\s*\\(`, "gm"),
   new RegExp(`\\b${m}\\s*:\\s*(?:async\\s*)?(?:function\\s*)?\\(`, "g"),
