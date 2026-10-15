@@ -698,14 +698,17 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
       expect(e.datum, `${e.anker} : sans date`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(e.entscheidung, `${e.anker} : sans la décision qu'il cite`).toBeTruthy();
       expect(e.belege.length, `${e.anker} : sans citation`).toBeGreaterThan(0);
+      // UNE CITATION SE VÉRIFIE PAR SON TEXTE, PAS PAR SON NUMÉRO. J'ai cité
+      // `aufrufer.mjs:2495`, M4 `:2322`, et la ligne est au `:2499` ici : un
+      // numéro dérive à chaque fonte, un fragment attendu rougit quand il
+      // dérive. C'est la différence entre corriger un cas et fermer la cause.
       for (const b of e.belege) {
-        const [chemin, ligne] = b.split(" ")[0].split(":");
-        const abs = join(RACINE_PROJEKT, chemin);
-        expect(existsSync(abs), `${e.anker} : la citation ${chemin} n'existe pas`).toBe(true);
-        if (ligne) {
-          const texte = readFileSync(abs, "utf8").split("\n");
-          expect(String(texte[Number(ligne) - 1] || "").trim().length,
-            `${e.anker} : ${chemin}:${ligne} est une ligne vide`).toBeGreaterThan(0);
+        const abs = join(RACINE_PROJEKT, b.datei);
+        expect(existsSync(abs), `${e.anker} : la citation ${b.datei} n'existe pas`).toBe(true);
+        expect(b.note, `${e.anker} : ${b.datei} citée sans dire ce qu'elle prouve`).toBeTruthy();
+        if (b.erwartet) {
+          expect(readFileSync(abs, "utf8").includes(b.erwartet),
+            `${e.anker} : ${b.datei} ne dit plus « ${b.erwartet} » — la citation a dérivé`).toBe(true);
         }
       }
       // ET LA CELLULE RESTE ROUGE : nommer n'est pas repeindre.

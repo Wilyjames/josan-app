@@ -804,10 +804,28 @@ export const ENTSCHIEDENES_VERHALTEN = Object.freeze([
     //  · et la maison a RENCONTRÉ ce cas à l'écran — vingt-huit versions
     //    archivées comptées « 3 Dubletten » au Datencenter — et elle a corrigé
     //    LE DÉTECTEUR, pas le dépôt.
+    // CHAQUE CITATION PORTE CE QU'ELLE DOIT DIRE, et la garde ㉒ le vérifie.
+    //
+    //  POURQUOI, ET C'EST UNE LEÇON DE CETTE NUIT. J'ai cité
+    //  `aufrufer.mjs:2495` ; M4 a cité `:2322` ; sur cette tête le `return` est
+    //  au `:2499`. Nous avions chacune raison sur NOTRE arbre et chacune tort
+    //  ailleurs : un numéro de ligne sans sa tête n'est pas une citation, c'est
+    //  une mesure sans provenance. Un numéro se corrige une fois et dérive
+    //  encore ; un FRAGMENT ATTENDU rougit dès qu'il dérive.
     belege: Object.freeze([
-      "src/modules/dateien/lohnexport.js (inchangé depuis 1f0173cbe, 23.09.2026)",
-      "src/modules/dateien/__tests__/agenten-phase2-lohn-entscheidung-28-depot-der-lohndateien.test.js",
-      "src/modules/datencenter/__tests__/agenten-fix-datencenter-archivierte-exporte-keine-dubletten.test.js:72",
+      Object.freeze({ datei: "src/modules/dateien/lohnexport.js", erwartet: null,
+        note: "inchangé depuis 1f0173cbe (23.09.2026) : un défaut qui apparaît sans que le code change n'est pas un défaut du code" }),
+      Object.freeze({ datei: "src/modules/dateien/__tests__/agenten-phase2-lohn-entscheidung-28-depot-der-lohndateien.test.js", erwartet: null,
+        note: "le banc porte la décision 28 par son numéro, jusque dans son nom" }),
+      Object.freeze({ datei: "src/modules/datencenter/__tests__/agenten-fix-datencenter-archivierte-exporte-keine-dubletten.test.js",
+        erwartet: "une version remplacée n'est pas un doublon",
+        note: "la maison a rencontré ce cas à l'écran et a corrigé LE DÉTECTEUR, pas le dépôt" }),
+      Object.freeze({ datei: "src/modules/datencenter/__tests__/agenten-fix-datencenter-archivierte-exporte-keine-dubletten.test.js",
+        erwartet: "deux `archiviert` du même fichier",
+        note: "la fixture qu'une garde « un aktuell, deux archiviert, même jour » détruirait" }),
+      Object.freeze({ datei: "scripts/v10/lauf4/banc/aufrufer.mjs",
+        erwartet: "modus: \"objet\"",
+        note: "l'appel à UN SEUL argument : c'est lui qui rend la forme à plat correcte et la forme à clef nommée fautive. Cité sans numéro de ligne À DESSEIN — le numéro diffère sur chaque tête (2499 ici, 2322 sur l4c-m4-b)" }),
     ]),
     // ET LA GARDE QUE J'AI REFUSÉ DE SUGGÉRER DEUX FOIS : interdire « un
     // aktuell, deux archiviert du même fichier le même jour » priverait le
