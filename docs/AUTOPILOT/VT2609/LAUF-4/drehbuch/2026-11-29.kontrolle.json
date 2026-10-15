@@ -8015,7 +8015,7 @@
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
    "torOrt": "src/modules/kraftstoff/repository.js:2566",
    "eingabe": {
-    "id": "{lohnabzugId}",
+    "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "bearbeiter": "Lohnbuchhaltung",
     "basis": {
      "art": "rest",
@@ -8180,7 +8180,7 @@
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
    "torOrt": "src/modules/kraftstoff/repository.js:2566",
    "eingabe": {
-    "id": "{lohnabzugId}",
+    "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "bearbeiter": "Lohnbuchhaltung",
     "basis": {
      "art": "rest",
@@ -8259,7 +8259,7 @@
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
    "torOrt": "src/modules/kraftstoff/repository.js:2566",
    "eingabe": {
-    "id": "{lohnabzugId}",
+    "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "bearbeiter": "Lohnbuchhaltung",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-29|lohn|passage|kraftstoffRepository.lohnabzugBestaetigen#kontrolle"
@@ -20672,13 +20672,7 @@
     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "aucun bouton : effet automatique à l'ouverture du Wochenplan (Einsatzleitung)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "LIVE RIGHT REMOVED"
    ],
@@ -23366,13 +23360,7 @@
     "motif": "Keine Berechtigung: Rolle „{Rolle}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
     "quelle": "src/data/repositories/planung.js:627"
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "aucun écran propre : cascade du statut « Storniert » de la Einsatztabelle (Status de la Schicht)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "LIVE RIGHT REMOVED"
    ],
@@ -23511,13 +23499,7 @@
    "erwartet": {
     "ergebnis": "ok"
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "aucun écran : cascade de Durchführung › « Feststellung zurücknehmen » (durchfuehrungRepository.setzen, l.470)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "LIVE RIGHT REMOVED"
    ],
@@ -25843,18 +25825,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "aucun écran propre : cascade du statut « Storniert » de la Einsatztabelle (Status de la Schicht)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "gf",
-     "schirm": "aucun écran propre : cascade du statut « Storniert » de la Einsatztabelle (Status de la Schicht)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -25921,13 +25892,7 @@
     "motif": "Keine Berechtigung: Rolle „{Rolle}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
     "quelle": "src/data/repositories/planung.js:627"
    },
-   "lesen": [
-    {
-     "profil": "fahrgemeinschaft",
-     "schirm": "aucun écran propre : cascade du statut « Storniert » de la Einsatztabelle (Status de la Schicht)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -27047,11 +27012,6 @@
     ]
    },
    "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)",
-     "anker": "objekt"
-    },
     {
      "profil": "master",
      "schirm": "verlauf",
@@ -28299,10 +28259,10 @@
    "text": "Marek Wolf : le retrait d'une pièce d'un Bericht par son auteur : la pièce est ARCHIVÉE (archiviert true, archiviertAm/Von), jamais détruite, tant que le rapport n'est pas lu. Suppose le Bericht vt2609-bericht-einsatzleiter-02 (abteilung einsatzleiter, autor Marek Wolf, status neu, jamais ouvert) avec la pièce file-vt2609-lage-b05 (koordinationRepository.berichtAnlageEntfernen), passage du geste",
    "rezept": {
     "schirm": "todos",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen » ; ancre non trouvée dans le code : « einsatzleiter-todos-ziele-bericht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
@@ -28378,10 +28338,10 @@
    "text": "Sabine Krug (sans le droit) tente koordinationRepository.berichtAnlageEntfernen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "todos",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen » ; ancre non trouvée dans le code : « einsatzleiter-todos-ziele-bericht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
@@ -28474,10 +28434,10 @@
    "text": "Marek Wolf, second onglet ouvert avant le passage, écrit koordinationRepository.berichtAnlageEntfernen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "todos",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen » ; ancre non trouvée dans le code : « einsatzleiter-todos-ziele-bericht » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
@@ -28751,7 +28711,7 @@
    "tor": "kraftstoffRepository.lohnabzugStornieren",
    "torOrt": "src/modules/kraftstoff/repository.js:2577",
    "eingabe": {
-    "id": "{lohnabzugId}",
+    "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "LAUF 4, essai : retenue posée sur la mauvaise ligne",
     "bearbeiter": "Lohnbuchhaltung",
     "rolle": "lohn",
@@ -28959,10 +28919,10 @@
    "text": "MISSING REASON (G0) de kraftstoffRepository.rueckzahlungWiederOeffnen : le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif : sans motif, refus",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-rueckzahlung-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-rueckzahlung-wieder-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:227 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen"
@@ -29038,10 +28998,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente kraftstoffRepository.rueckzahlungWiederOeffnen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-rueckzahlung-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-rueckzahlung-wieder-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:227 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen"
@@ -29138,10 +29098,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kraftstoffRepository.rueckzahlungWiederOeffnen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "fuel",
-    "ankerVorschlag": [
+    "anker": [
      "kraftstoff-rueckzahlung-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-rueckzahlung-wieder-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:227 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») »"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen"
@@ -32730,18 +32690,7 @@
      }
     ]
    },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "aucun écran : cascade de Durchführung › « Feststellung zurücknehmen » (durchfuehrungRepository.setzen, l.470)",
-     "anker": "objekt"
-    },
-    {
-     "profil": "gf",
-     "schirm": "aucun écran : cascade de Durchführung › « Feststellung zurücknehmen » (durchfuehrungRepository.setzen, l.470)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "STALE VERSION/CAS"
    ],
@@ -32818,13 +32767,7 @@
     "motif": "darf im Bereich „{Bereich}“ nicht schreiben",
     "quelle": "src/lib/torwache.js:81"
    },
-   "lesen": [
-    {
-     "profil": "verwaltung",
-     "schirm": "aucun écran : cascade de Durchführung › « Feststellung zurücknehmen » (durchfuehrungRepository.setzen, l.470)",
-     "anker": "objekt"
-    }
-   ],
+   "lesen": [],
    "kontrollen": [
     "WRONG ACTOR"
    ],
@@ -34045,10 +33988,10 @@
    "text": "Marco Lenz : une ligne de correction « eintrag_richtiggestellt » au Verlauf (append-only : la ligne d'origine reste, la correction porte avant, après et motif) et les cloches du rôle corrigé et du Master (verlaufRepository.richtigstellen), passage du geste",
    "rezept": {
     "schirm": "verlauf",
-    "ankerVorschlag": [
+    "anker": [
      "teamleiter-verlauf-richtigstellen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verlaufRepository.richtigstellen : ansicht « verlauf », chemin « Verlauf › Richtigstellung d'une ligne » ; ancre non trouvée dans le code : « teamleiter-verlauf-richtigstellen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verlauf/components/VerlaufView.jsx:641 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verlaufRepository.richtigstellen : ansicht « verlauf », chemin « Verlauf › Richtigstellung d'une ligne »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-verlauf-richtigstellen"
@@ -38007,7 +37950,7 @@
    "tor": "kraftstoffRepository.lohnabzugStornieren",
    "torOrt": "src/modules/kraftstoff/repository.js:2577",
    "eingabe": {
-    "id": "{lohnabzugId}",
+    "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "LAUF 4, essai : retenue posée sur la mauvaise ligne",
     "bearbeiter": "Lohnbuchhaltung",
     "rolle": "lohn",
@@ -38713,7 +38656,7 @@
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
    "torOrt": "src/modules/kraftstoff/repository.js:2566",
    "eingabe": {
-    "id": "{lohnabzugId}",
+    "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "LAUF 4, essai : retenue posée sur la mauvaise ligne",
     "bearbeiter": "Lohnbuchhaltung"
    },

@@ -837,7 +837,7 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
                     <td data-lbl={tt("entfernt")}>{tag(t.deletedAt)}{t.geloeschtVon ? ` · ${t.geloeschtVon}` : ""}</td>
                     <td data-lbl={tt("Grund")}>{t.geloeschtGrund || "—"}</td>
                     <td className="no-print">
-                      <RueckwegKnopf darf={darfRueckweg} testId={"dokumenttyp-zurueck-" + t.id}
+                      <RueckwegKnopf darf={darfRueckweg} testId={"dokumenttyp-zurueck-" + t.id} anker="verwaltung-dokumenttyp-loeschen-retour" datenId={t.id}
                         label="↩ Wiederherstellen"
                         titel="Dokumenttyp wiederherstellen — Grund ist Pflicht"
                         text={t.name}
@@ -1313,7 +1313,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
                   <b className="kf-item-t">🗃 {d.typName}</b>
                   <span className="kf-chip grau">{tt("entfernt")} · {berlinZeit(d.deletedAt)}</span>
                   <span className="grow" />
-                  <RueckwegKnopf darf={darfRueckweg} testId={"dok-zurueck-" + d.id}
+                  <RueckwegKnopf darf={darfRueckweg} testId={"dok-zurueck-" + d.id} anker="verwaltung-dokument-entfernen-retour" datenId={d.id}
                     label="↩ Wiederherstellen"
                     titel="Dokument wiederherstellen — Grund ist Pflicht"
                     text={[d.typName, ma.name].filter(Boolean).join(" · ")}
@@ -1545,7 +1545,7 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
                     <span className="kf-chip grau">{euro(s.kosten)}</span>
                     <span className="kf-chip grau">{tt("entfernt")} · {berlinZeit(s.deletedAt)}</span>
                     <span className="grow" />
-                    <RueckwegKnopf darf={darfRueckweg} testId={"schulung-zurueck-" + s.id}
+                    <RueckwegKnopf darf={darfRueckweg} testId={"schulung-zurueck-" + s.id} anker="verwaltung-schulung-loeschen-retour" datenId={s.id}
                       label="↩ Wiederherstellen"
                       titel="Schulung wiederherstellen — Grund ist Pflicht"
                       text={[s.thema, tag(s.von)].filter(Boolean).join(" · ")}
@@ -1983,7 +1983,7 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
           <div className="hint" style={{ marginTop: 8 }}>
             ⚠ {tt("Der Verfall des Vorjahres-Übertrags ist für dieses Jahr gebucht")}
             {" · "}{berlinZeit((vw.uebertragVerfallGebucht || {})[now.getFullYear()])}{" "}
-            <RueckwegKnopf darf={darfRueckweg} testId={"verfall-zurueck-" + now.getFullYear()}
+            <RueckwegKnopf darf={darfRueckweg} testId={"verfall-zurueck-" + now.getFullYear()} anker="verwaltung-verfall-aufheben" datenId={now.getFullYear()}
               label="↩ Verfall aufheben"
               titel="Verfall des Übertrags aufheben — Grund ist Pflicht"
               text={String(now.getFullYear())}
@@ -2254,7 +2254,7 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
                     <span className="kf-chip grau tnum">{euro(p.betrag)}</span>
                     <span className="kf-chip grau">{tt("entfernt")} · {berlinZeit(p.deletedAt)}</span>
                     <span className="grow" />
-                    <RueckwegKnopf darf={darfRueckweg} testId={"kosten-zurueck-" + p.id}
+                    <RueckwegKnopf darf={darfRueckweg} testId={"kosten-zurueck-" + p.id} anker="verwaltung-kosten-loeschen-retour" datenId={p.id}
                       label="↩ Wiederherstellen"
                       titel="Kostenposition wiederherstellen — Grund ist Pflicht"
                       text={[p.bezeichnung, euro(p.betrag), tag(p.datum)].filter(Boolean).join(" · ")}
@@ -2706,7 +2706,7 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
                             les deux gestes de la livraison — le stock et la
                             Kostenposition — et laisse la commande vivante. */}
                         {b.status === "geliefert" && (
-                          <RueckwegKnopf darf={darfRueckweg} testId={"psa-lieferung-zurueck-" + b.id}
+                          <RueckwegKnopf darf={darfRueckweg} testId={"psa-lieferung-zurueck-" + b.id} anker="verwaltung-psa-livraison" datenId={b.id}
                             label="↩ Lieferung zurücknehmen"
                             titel="Lieferung zurücknehmen — Grund ist Pflicht"
                             text={[name, b.menge ? "×" + b.menge : "", euro(b.betrag)].filter(Boolean).join(" · ")}
@@ -2734,7 +2734,7 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
                     <div className="kf-item-h"><b className="kf-item-t">🦺 {a.name}</b>
                       <span className="kf-chip grau">{tt("Bestand")} {a.bestand ?? 0}</span>
                       <span className="grow" />
-                      <RueckwegKnopf darf={darfRueckweg} testId={"psa-artikel-zurueck-" + a.id}
+                      <RueckwegKnopf darf={darfRueckweg} testId={"psa-artikel-zurueck-" + a.id} anker="verwaltung-psa-artikel" datenId={a.id}
                         label="↩ Wiederherstellen"
                         titel="PSA-Artikel wiederherstellen — Grund ist Pflicht"
                         text={[a.name, a.groesse].filter(Boolean).join(" · ")}
@@ -2758,7 +2758,7 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
                     <div className="kf-item-h"><b className="kf-item-t">🛒 {b.artikelName || "—"}</b>
                       <span className="kf-chip grau">{b.menge ? "×" + b.menge : ""} {euro(+b.betrag || 0)}</span>
                       <span className="grow" />
-                      <RueckwegKnopf darf={darfRueckweg} testId={"psa-bestellung-zurueck-" + b.id}
+                      <RueckwegKnopf darf={darfRueckweg} testId={"psa-bestellung-zurueck-" + b.id} anker="verwaltung-psa-bestellung-loeschen-retour" datenId={b.id}
                         label="↩ Wiederherstellen"
                         titel="Bestellung wiederherstellen — Grund ist Pflicht"
                         text={[b.artikelName, b.lieferant, euro(+b.betrag || 0)].filter(Boolean).join(" · ")}

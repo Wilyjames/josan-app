@@ -2169,6 +2169,53 @@ describe("LAUF 4 · banc · la clef du cahier n'est pas un identifiant du monde"
     // que la traduction vit dans `argumenteBauen` et non dans une entrée.
     expect([...portes].filter((t) => !AUFRUFER[t]).length).toBeGreaterThan(15);
   }, 120000);
+
+  // La prudence demandée par la seconde fenêtre : on ne traduit une clef que
+  // si le MONDE porte la maison qu'elle nomme. Traduire une clef que le parc
+  // ne porte pas, ce serait fabriquer un identifiant — et un geste qui
+  // éprouve justement un refus (« la maison n'existe pas ») verdirait à tort.
+  it("⑥ une clef que le parc ne porte PAS reste telle quelle", async () => {
+    const { hausSchluesselAufloesen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { unterkunftRepository } = await import("../../modules/unterkunft/repository.js");
+    const parc = await unterkunftRepository.liste();
+    // Une clef qui a la FORME d'une clef du cahier sans y être déclarée :
+    // le parc ne la porte sous aucun nom, donc rien ne la remplace.
+    const absente = "vt2609-uk-99";
+    expect(parc.some((u) => u.id === absente)).toBe(false);
+    const r = await hausSchluesselAufloesen({ id: absente });
+    expect(r.eingabe.id).toBe(absente);
+    expect(r.aufgeloest).toEqual([]);
+  });
+
+  it("⑦ parc vide : on ne traduit RIEN plutôt que de traduire à faux", async () => {
+    const { hausSchluesselAufloesen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { MEM } = await import("../../lib/storage.js");
+    const garde = MEM["state:unterkunft"];
+    try {
+      MEM["state:unterkunft"] = { unterkuenfte: [] };
+      const r = await hausSchluesselAufloesen({ id: "vt2609-uk-01" });
+      expect(r.eingabe.id).toBe("vt2609-uk-01");
+      expect(r.aufgeloest).toEqual([]);
+    } finally {
+      MEM["state:unterkunft"] = garde;
+    }
+  });
+
+  it("⑧ le monde retiré d'UNE maison ne touche pas la traduction des autres", async () => {
+    const { hausSchluesselAufloesen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { MEM } = await import("../../lib/storage.js");
+    const garde = MEM["state:unterkunft"];
+    try {
+      MEM["state:unterkunft"] = { unterkuenfte: maisons.filter((u) => !/VT2609-U02/.test(String(u.name || ""))) };
+      const retiree = await hausSchluesselAufloesen({ id: "vt2609-uk-02" });
+      expect(retiree.eingabe.id).toBe("vt2609-uk-02");
+      const voisine = await hausSchluesselAufloesen({ id: "vt2609-uk-03" });
+      const vraie = maisons.find((u) => /VT2609-U03/.test(String(u.name || "")));
+      expect(voisine.eingabe.id).toBe(vraie.id);
+    } finally {
+      MEM["state:unterkunft"] = garde;
+    }
+  });
 });
 
 // ------------------------------------------------------------
@@ -2204,12 +2251,13 @@ describe("LAUF 4 · banc · la limite de mot, et non l'octet de recul", () => {
     expect(new RegExp("\u0008M(\\d\\d)\u0008", "i").test(phrase)).toBe(false);
   });
 
-  it("③ mesuré sur le Drehbuch : le nombre de choix À L'AVEUGLE a chuté", () => {
+  it("③ mesuré sur le Drehbuch : le nombre de choix À L'AVEUGLE a chuté", async () => {
+    const { readdirSync } = await import("node:fs");
     const B = /^\s*[<{][^>}]{3,}[>}]\s*$/;
     const idF = (k) => /(^|[a-z])Id$|^id$/.test(String(k));
     const indices = [/\bM(\d\d)\b/i, /\bB(\d\d)\b/, /(\d[\d.,]*)\s*€/, /[«"]([^»"]{3,40})[»"]/];
     let total = 0, aveugle = 0;
-    for (const f of readdirSyncSafe(DREHBUCH_DIR)) {
+    for (const f of readdirSync(DREHBUCH_DIR)) {
       if (!f.endsWith(".json")) continue;
       const j = JSON.parse(readFileSync(join(DREHBUCH_DIR, f), "utf8"));
       for (const g of (j.gesten || [])) {
@@ -2228,7 +2276,90 @@ describe("LAUF 4 · banc · la limite de mot, et non l'octet de recul", () => {
   });
 });
 
-function readdirSyncSafe(d) {
-  // eslint-disable-next-line global-require
-  return require("node:fs").readdirSync(d);
-}
+// ------------------------------------------------------------
+//  LA CAUSE RACINE DU REPLI « OBJET » (15.10.2026, après le rejeu)
+// ------------------------------------------------------------
+//  `argumenteNachSignatur` lit les noms des paramètres sur la fonction
+//  D'EXÉCUTION. Pour une porte gardée, cette fonction est l'enveloppe que
+//  `mitWache` rend — `(...a) => …` — donc `parameterNamen` rend null et
+//  l'appel positionnel est abandonné, même quand le geste porte EXACTEMENT
+//  les noms que la porte déclare. Mesuré sur le rejeu des 28 jours : 428
+//  gestes sur 78 portes sont dans ce cas, 282 rouges et 146 verts, tous non
+//  mesurés. La déclaration, elle, vit dans le fichier, et `torAufloesen`
+//  donne déjà son chemin.
+// ------------------------------------------------------------
+describe("LAUF 4 · banc · l'enveloppe cache la déclaration, et l'appelant doit aller la lire", () => {
+  // Le coureur résout la porte AVANT d'appeler `argumenteBauen` et la pose
+  // dans `ctx.tor` : un témoin qui ne le fait pas ne mesure pas le vrai
+  // chemin. (Trouvé en écrivant ce témoin : il passait pour les mauvaises
+  // raisons.)
+  const ctx = async (torName) => {
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    return { tag: "2026-11-27", geste: { id: "essai-racine", uhr: "2026-11-27T09:00" },
+      tor: await torAufloesen(torName),
+      akteur: { profil: "projektmanager", konto: "p-rolle-projektmanager", name: "Ruben Alt",
+        drole: "projektmanager", maId: null } };
+  };
+
+  it("⓪ la cause, lue sur la porte elle-même et non dans le code du banc", async () => {
+    const { projekteRepository } = await import("../../modules/projekte/repository.js");
+    const fn = projekteRepository.katalogSetzen;
+    // Ce que l'appelant TIENT : l'enveloppe, qui ne dit pas son arité.
+    expect(String(fn)).toMatch(/^\(\.\.\./);
+    expect(fn.length).toBe(0);
+    // Ce que le FICHIER déclare : quatre paramètres à noms simples.
+    const src = readFileSync("src/modules/projekte/repository.js", "utf8");
+    expect(src).toMatch(/async katalogSetzen\(kunde, code, preis, akteur\)/);
+  });
+
+  it("① une porte gardée à quatre paramètres reçoit ses arguments, pas l'enveloppe", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("projekteRepository.katalogSetzen",
+      { kunde: "AVG Karlsruhe", code: "250", preis: 62.5, akteur: "Ruben Alt" },
+      await ctx("projekteRepository.katalogSetzen"));
+    expect(r.modus).toBe("signature");
+    expect(r.args).toHaveLength(4);
+    expect(r.args[0]).toBe("AVG Karlsruhe");
+    expect(r.args[1]).toBe("250");
+    expect(r.args[2]).toBe(62.5);
+  });
+
+  it("② la clef de MESURE du banc n'entre pas dans les arguments de l'app", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // `basis` et `_zweitesOnglet` sont posées par le banc pour se mesurer
+    // lui-même (kontrollen.mjs:784) ; `_outils/fakten-manque.mjs:73` les
+    // déclare techniques depuis longtemps. Elles ont fini dans le journal
+    // d'audit de la maison : 57 enregistrements au 09.12 du rejeu.
+    const r = await argumenteBauen("projekteRepository.katalogSetzen",
+      { kunde: "AVG Karlsruhe", code: "250", preis: 62.5, akteur: "Ruben Alt",
+        basis: { art: "rest", tabelle: "app_state" }, _zweitesOnglet: { gelesenVor: "x" } },
+      await ctx("projekteRepository.katalogSetzen"));
+    const passe = JSON.stringify(r.args);
+    expect(passe).not.toMatch(/_zweitesOnglet/);
+    expect(passe).not.toMatch(/"art":"rest"/);
+  });
+
+  it("③ la garde « Kunde angeben » retrouve sa voix, et le journal ne reçoit plus [object Object]", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // clean() est String(x ?? "").trim() : sur une enveloppe il rend
+    // « [object Object] », qui est VRAI, donc la garde ne partait jamais et
+    // le catalogue s'écrivait sous cette clef. 182 fois dans le monde rejoué.
+    const r = await argumenteBauen("projekteRepository.katalogSetzen",
+      { kunde: "AVG Karlsruhe", code: "250", preis: 62.5, akteur: "Ruben Alt" },
+      await ctx("projekteRepository.katalogSetzen"));
+    expect(typeof r.args[0]).toBe("string");
+    expect(String(r.args[0])).not.toBe("[object Object]");
+  });
+
+  it("④ une porte dont les noms ne sont PAS lisibles garde son repli : on ne casse pas ce qui marche", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    // `abschlussRepository.oeffnen({ … })` prend UN objet destructuré : le
+    // repli y est JUSTE, et le rendre positionnel le casserait. 222 portes
+    // sont dans ce cas sur le rejeu, contre 148 à corriger.
+    const r = await argumenteBauen("abschlussRepository.oeffnen",
+      { monat: "2026-11", grund: "essai" }, await ctx("abschlussRepository.oeffnen"));
+    expect(r.modus).toBe("objet");
+    expect(r.args).toHaveLength(1);
+    expect(r.args[0]).toMatchObject({ monat: "2026-11" });
+  });
+});
