@@ -138,11 +138,21 @@ Arbre d'intégration : `C:\Users\wilfr\AppData\Local\Temp\josan-int` (réutilise
    parallèle, les fichiers se disputent les artefacts que la chaîne réécrit).
 6. Commit, push `HEAD:v2-socle`. Les COMPTEURS des bancs partagés se
    recalibrent À LA POSE, au recompte indépendant, jamais en branche de lot ;
-   après toute fonte touchant src/, recale les citations avec
-   `node scripts/v10/lauf4/recale-un-passage.mjs <racine> <fichier-rel>
-   <base-git>` — UN SEUL passage par (fichier, base), jamais deux, PLUS
-   `recale-invarianten.mjs` (outil de D1, au socle avec sa fonte) — les deux
-   AVANT la chaîne.
+   après toute fonte touchant src/, LE RECALAGE NE SE JOUE PAS EN AVEUGLE
+   (correction A2 du 15.10, mesurée sur D1 : un recalage de tous les
+   fichiers bougés a réparé un essai et en a cassé deux — le recaleur ne
+   déplace que la MOITIÉ des pointeurs, le herkunft/torOrt du générateur
+   vient de src/diagnose/gate-sweep.json et doit bouger AVEC les citations
+   de kontrollen.mjs, et aucun instrument ne les bouge ensemble) :
+   joue la chaîne, lis les pointeurs que le BANC nomme encore périmés,
+   recale CEUX-LÀ (`recale-un-passage.mjs <racine> <fichier-rel> <base-git>`,
+   UN SEUL passage par (fichier, base) ; `recale-invarianten.mjs` pour les
+   invariants), puis REMESURE — un recalage qui répare un essai et en casse
+   deux a déplacé le problème. Et la leçon d'A2 au couple : UN DIAGNOSTIC
+   EXACT N'EST PAS UNE PRESCRIPTION — on nomme la cause, pas le geste.
+   ⚠ AVANT tout train : les scripts train<N>.sh ouvrent par `git checkout
+   -- .` — toute édition de doc NON COMMISE est avalée. Commettre d'abord,
+   toujours (payé trois fois le 15.10).
 7. AU JALON (avant tout signal de quittance), en plus de la suite complète :
    `npm run test:m4-avis-les-six` (15.10, décision coordination : le contrôle
    lourd des avis — 577 s — vit hors de l'include par défaut pour que la

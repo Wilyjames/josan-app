@@ -286,6 +286,33 @@ redemander.
 - **Un chiffre tire d un `git log` sans revision nommee est un chiffre de SA
   branche, pas du depot** (M4, correction n°10 contre elle-meme, tete 545b6b17a :
   la meme marge mesuree rang 1, 14 et 62 sur trois branches).
+- **UN INSTRUMENT QUI DEFINIT UN MOT AUTREMENT QUE LE PROGRAMME QU IL MESURE NE
+  MESURE PAS CE PROGRAMME** (7e forme de fausse accusation, D2 et coordination
+  cloud, 15.10) : le controle comptait les avis par IDENTIFIANT NEUF alors que
+  la maison REMPLACE sa cloche par son issue sur la MEME clef (Gate Sweep ⑩,
+  23.09) — satisfaire le controle cote app aurait fait sonner deux cloches
+  contradictoires, un RECUL. Le remede n invente aucune semantique : l app
+  tranche deja par le contenu (`sende`, notifications/repository.js, garde
+  l entree d origine a contenu identique, la remplace a contenu change ;
+  `meldungUnveraendert`, exportee pour cela, `NICHT_VERGLEICHEN` n ignore que
+  created_at). Et la citation se donne par le TEXTE de la fonction : cinq
+  commentaires de la maison citent un « :295 » qui tombe sur une ligne vide.
+- **8e forme, la famille des homonymes, troisieme fois : un index par CLEF
+  d ecran filtre en silence un geste cite par son TITRE AFFICHE**
+  (pruefer.mjs filtre par LESER[l.schirm] indexe « plan », « bestaetigung »…
+  quand le geste dit « Leistungsnachweise » — le lecteur est ecarte et la
+  regle stricte s applique a une trace que le Rueckweg garde expres).
+- **Un mur se mesure, ne se declare pas, et ne se cable jamais dans une
+  garde ; un COMPTE se declare et rougit a la derive** (K12, 15.10). Sa
+  paire, M4 : un mur ne dit pas avec qui il l a partage. Et D2 : un chiffre
+  d une seule course ne dit pas son bruit — avant de publier un ecart,
+  mesurer le bruit sur ce qu on n a pas touche ; un temps de banc se demande
+  avec sa DEFINITION (mur, somme par fichier, somme par essai, en-tete
+  ouvriers : facteur trois entre les extremes sur la meme course).
+- **UN DIAGNOSTIC EXACT N EST PAS UNE PRESCRIPTION** (A2, verdicts 34-38 :
+  sa cause etait juste, le remede implicite — retirer la ligne — otait a une
+  dette sans bascule sa seule protection ; K12 a BORNE au lieu de retirer).
+  On nomme la cause ; le geste est au proprietaire.
 - **Avant de conclure d un zero, prouver que le lecteur voit quelque chose** (M4).
 - **Un intitule de journal n est pas une mesure de l effet** (M4) :
   `aktion: unterkunftId ? "tag_gesetzt" : "tag_entfernt"` ne depend que de la
