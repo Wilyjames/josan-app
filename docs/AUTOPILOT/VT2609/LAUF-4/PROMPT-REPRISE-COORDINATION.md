@@ -4,12 +4,123 @@
 > dans le cloud, par `LANCEMENT-CLOUD-LAUF-4.md`** (le stand à jour, les agents, les
 > vagues, l'économie de tokens, « tous les rouges se corrigent »). Ce document-ci
 > reste la loi du train et de la doctrine ; son stand ci-dessous date du train 56.
+> **15.10 au soir, train 99 : lis la MISE À JOUR DU 15.10 AU SOIR juste en dessous
+> AVANT le stand — elle nomme ce qui, dans ce document, est devenu faux.**
 
 Tu es la nouvelle fenêtre de coordination du LAUF 4 (Vollunternehmenstest
 26.11–16.12.2026, Wilyjames/josan-app, branche `v2-socle`). La coordination
 peut être tenue depuis N'IMPORTE QUEL compte Claude Code : tout l'état est
 dans le dépôt, les fenêtres se joignent par leur NOM D'AFFICHAGE depuis tout
 compte, et ce document donne le stand exact et tous les outils.
+
+## MISE À JOUR DU 15.10 AU SOIR — ce qui a changé, et ce qui dans ce document est devenu FAUX
+
+> Écrit le **15.10.2026 à 20:22 (Berlin)** par la fenêtre d'établi du cloud
+> (« LAUF 4 Coordination Reprise », `session_01TtBgYj1n6F7yepGzE4UVeH`, Opus 5),
+> après `git fetch origin --prune`. **Chaque chiffre ci-dessous porte sa commande ou
+> sa source.** Le stand du § suivant date du train 56 : lis CELUI-CI d'abord.
+
+**LE STAND, À CETTE HEURE.** `origin/v2-socle` = **`1f8e98172`** (15.10 18:40),
+dernier train posé **99** (`18:32`). **Les trains 78 à 99 sont tous signés
+`Wilfrid`, depuis sa machine** — aucun n'est monté du cloud
+(`git log --format='%an | %s' origin/v2-socle | grep -iE '\| *(LAUF 4 )?[Tt]rain'`).
+**32 branches `origin/l4c-*`** vivent dans le dépôt. Le schéma de branche du jour
+est **`l4c-<lot>`** : les branches `lauf4-*-reprise` nommées plus bas sont les
+ANCIENNES, et **`w477-kontoid-wert` ne se fusionne jamais, elle est périmée**.
+
+**CE QUI EST DEVENU FAUX DANS CE DOCUMENT, MESURÉ :**
+
+1. **§ À LA MAIN DE WILFRID ① — « les DEUX VARIABLES DE STAGING » n'est plus un
+   blocage, et la porte E/F du mandat nomme une variable qui n'existe pas.**
+   Mesuré dans un conteneur cloud (présence et longueur seulement, jamais une
+   valeur) : `JOSAN_V10_KAMPAGNE_PASSWORT` **POSÉE** (98),
+   `VITE_SUPABASE_URL_STAGING` **POSÉE** (40), `VITE_SUPABASE_KEY_STAGING`
+   **POSÉE** (46), `SUPABASE_ACCESS_TOKEN` **ABSENTE**. Et surtout :
+   **aucun outil du LAUF 4 ne lit la moindre variable Supabase.** Le seul
+   consommateur de `SUPABASE_ACCESS_TOKEN` du dépôt est
+   `scripts/v10/balayage/sql-mondes.mjs` (hors LAUF 4), et il a une cascade à
+   trois temps (variable, `~/.supabase/access-token`, PowerShell). Le mandat de
+   lancement conditionne les phases E et F à `SUPABASE_URL_STAGING` : **ce nom
+   n'existe nulle part** — le vrai porte le préfixe `VITE_`. **Ne bloque plus une
+   phase sur ce motif ; une fenêtre a attendu une journée un secret que son
+   propre outillage ne lit pas.**
+2. **§ LE TRAIN 5 — la liste du banc a dérivé.** Ce § nomme quatre fichiers ; le
+   banc du train en nomme **douze** (`.claude/skills/lauf4-train/SKILL.md:44` :
+   les onze `src/__tests__/lauf4/*.test.js` + `src/__tests__/gate-sweep.test.js`).
+   **La SKILL est la référence, pas ce §.** Et le périmètre reste étroit :
+   `src/__tests__/lauf4/` porte **133 fichiers d'essai** — le banc du train en
+   voit douze. Un train vert ne dit rien des 121 autres.
+3. **Le mot « Playwright bloquée sur ses deux variables » (§ L'ÉCRAN)** tombe avec
+   le point 1 : ce qui a bloqué la phase F, c'est la résolution DNS de `.localhost`
+   par node, et K9 en a posé le contournement (`node:http` + en-tête `Host`).
+
+**LES LOIS QUE CE QUART A PAYÉES, et qui manquent plus haut :**
+
+- **Un compte de commits ne se publie pas sans nommer contre quoi il compte.**
+  Un compte depuis la base de fusion mesure *qui a mergé le socle le plus
+  récemment*, pas *qui a travaillé* ; le travail se compte **hors socle** :
+  `git rev-list --count origin/v2-socle..origin/<branche>`. Cette seule erreur a
+  fabriqué quatre « couples divergents » dont trois n'existaient pas, et le
+  déséquilibre « 46 contre 4 » d'ANC1 était **l'inverse de la vérité** (2 contre 4).
+- **Un recouvrement de fichiers se mesure à l'instant du train**, jamais la veille :
+  M4/M4-b sont passés de 2 à 3 fichiers partagés entre deux mesures du même matin.
+- **Jamais `--force`, jamais `rebase` sur une branche de lot : `fetch` puis
+  `merge`.** Une fenêtre a force-pushé `l4c-e1` et fait tomber cinq commits de
+  mesures. ET LA RÈGLE DE SAUVETAGE : **un `forced update` dans la sortie d'un
+  `fetch` se traite AVANT toute autre chose** — on pousse la pointe perdue sur une
+  branche `-sauvegarde-` (ici `l4c-e1-sauvegarde-avant-push-force`), puis on parle.
+- **Jamais deux fenêtres d'un même lot en même temps.** Deux fenêtres M4 ont écrit
+  `porte-inchangee.mjs` deux fois dans la même nuit ; j'ai moi-même ouvert une
+  seconde fenêtre D-IDEM sur une consigne vieille de seize trains. **Un brief qui
+  nomme un socle nomme CELUI DU JOUR**, lu chez `origin` à l'instant de la création.
+- **Une ligne `RECYCLE` meurt de trois façons** : si la tête a bougé après elle ;
+  si la passation du lot ne nomme plus de travail de LOT ; **ou si sa cause ne tient
+  plus** — une fenêtre compactée n'est plus à court de contexte, et son `RECYCLE`
+  d'il y a trois heures n'est plus qu'une phrase.
+- **Un chiffre de contexte se remesure au battement même** (`get_session`), jamais
+  cité d'un battement précédent : la vague de compaction du **15.10 entre 14:49 et
+  14:56 UTC** a périmé d'un coup tous les chiffres de la flotte (D-IDEM 482 k → 94 k,
+  CET 442 k → 203 k). **Après une compaction, la file de recyclage est vide.**
+- **La clause 548 se vérifie sur `configured_model`, pas sur ce qui tourne.** Une
+  fenêtre de `l4c-cet` est configurée **`claude-fable-5-1`** et ne tourne en Opus 5
+  que parce que son modèle a été basculé à la main (`user_switched_model`).
+- **Un secret se rapporte en présence et en longueur, jamais en valeur** — dans un
+  rapport, dans une page, dans un brief.
+- **L'ENVIRONNEMENT, trois faits qui expliquent presque toutes les plaintes des
+  lots** : ① un conteneur lit les secrets **à son démarrage**, donc un secret posé
+  après ne l'atteindra jamais — il faut un conteneur neuf ; ② **`TZ` n'est pas posée
+  par l'environnement mais par le hook** (`.claude/hooks/session-start.sh:23`),
+  donc elle est vide avant lui et `Europe/Berlin` après ; ③ **deux environnements
+  portent le même nom « Default »** (`env_01Tqc6H8tnR95GhQec5gNRbs`, du 24.09, et
+  `env_016GN4d5dXKrQiXHn5a19NjY`, du 15.10 à 00:08) et **les secrets sont par
+  environnement** : deux fenêtres « identiques » n'ont pas les mêmes variables.
+- **LE COURRIER. « Un commit dit ce qu'il y a à faire ; il ne le demande à
+  personne. »** Une fenêtre peut avoir écrit l'étape d'une autre et **ne pas pouvoir
+  la remettre** (CET, 15.10 : `SendMessage` lui refuse, `ListAgents` ne voit rien).
+  La remise appartient alors à une fenêtre qui a le droit de messager, et elle
+  transmet **l'adresse de lecture — branche, commit, fichier, section — jamais un
+  résumé**, avec la règle qui va avec : **aucun sha reçu dans un message ne sert de
+  base, on fetche et on mesure à la tête qu'on a chez soi.** Fait à 18:40 pour
+  CET-S1 : elle a repoussé cinq minutes après.
+
+**CE QUI RESTE À LA MAIN DE WILFRID CE SOIR**, et qui remplace l'item ① du § plus
+bas (les deux autres tiennent) :
+
+1. **La DIRECTION DES GRUNDLÖHNE** — le **seul item ouvert de la porte E**, et il
+   tient le jour 1. `state:lohnsaetze` : **15 personnes sur 15 divergent, toutes à
+   la hausse, de 3,6 à 9,6 €/h**, déjà déclaré dans `datensatz.json`
+   (`stagingGrundloehne`). On aligne le staging, ou la référence ? E1 est au repos
+   et n'attend que ça.
+2. **LE `sende` DE D1**, jeter ou classer, **avec son discriminant : *être un avis*,
+   pas *avoir un id*** — l'autre lecture perd les 2 causes de classe C
+   (`D-TRANSPORT-SANS-ID`) que M4 a confirmées.
+
+**ET LE PÉRIMÈTRE QUI A ÉVITÉ LA COLLISION** (trois coordinations ont tourné en même
+temps ce jour-là, sur le même compte) : **les conteneurs, l'annuaire et les mesures
+d'environnement au cloud ; les tâches et les verdicts aux coordinations qui les
+tiennent ; le socle, le train et la phase F à la machine de Wilfrid.** Deux
+coordinations qui recyclent le même lot font deux fenêtres du même lot, et deux
+coordinations qui montent un train se disputent `v2-socle`.
 
 ## LE STAND (au moment de cette écriture — REDATE TOUT à ton premier fetch)
 - MISE À JOUR DU 14.10 AU MATIN (trains 57 à 61, tenus par la session de
@@ -202,6 +313,13 @@ de vie (un push ou un message en est une) ; un revert casse ceux qui importent
 du fichier reverté ; « posé à moitié » : savoir lequel des deux a bougé ;
 une famille close se réouvre si sa règle n'est pas dans une garde ; ce qui
 est UNIVERSEL tourne toujours, ce qui est LIVRÉ saute où il n'est pas livré.
+S'y ajoutent les lois du 15.10, écrites dans la mise à jour en tête : un compte de
+commits nomme contre quoi il compte ; un recouvrement se mesure à l'instant du
+train ; jamais `--force` ni `rebase` sur une branche de lot, et un `forced update`
+se sauve avant d'être raconté ; jamais deux fenêtres d'un lot ; un `RECYCLE` meurt
+quand sa cause meurt ; un chiffre de contexte se remesure au battement ; un secret
+se dit en présence et en longueur ; un commit dit ce qu'il y a à faire, il ne le
+demande à personne — et sa remise transmet une adresse de lecture, pas un résumé.
 
 ## LES FENÊTRES (le tableau complet : TABLEAU-DES-FENETRES.md, ~3 000 lignes)
 Jointes par NOM D'AFFICHAGE depuis tout compte (les cloud ne répondent que
@@ -223,8 +341,11 @@ origin à l'instant de la création. Relance ton tour : /loop [apres chaque 10
 minutes resynchronise toi avec tous les agents et donne leur la prochaine etape].
 
 ## À LA MAIN DE WILFRID (et de personne d'autre)
-① Les DEUX VARIABLES DE STAGING de l'environnement cloud de Playwright
-  (chemin critique écran). ② LOT 2 : CLOS le 14.10, par la mesure et non
+① ~~Les DEUX VARIABLES DE STAGING de l'environnement cloud de Playwright~~
+  **PÉRIMÉ le 15.10, mesuré : les trois clefs de campagne sont POSÉES et aucun
+  outil du LAUF 4 ne lit de variable Supabase — voir la MISE À JOUR DU 15.10 AU
+  SOIR en tête de ce document, qui donne les deux décisions qui restent vraiment
+  à Wilfrid (direction des Grundlöhne ; le `sende` de D1 et son discriminant).** ② LOT 2 : CLOS le 14.10, par la mesure et non
   par un rapport — `66caa31e9` (KoordinationWaechter, la garde sur
   isLoading qui effaçait des escalades) et `39f43e249` (le cache de
   géocodage geo:/route: isolé de la démo globale) sont ancêtres du socle ET
