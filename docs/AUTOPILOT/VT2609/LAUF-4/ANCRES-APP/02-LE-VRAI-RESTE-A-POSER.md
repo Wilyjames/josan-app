@@ -238,3 +238,54 @@ parce qu'ils ne sont dans aucune table dont le `poser` dérive les paquets.
 
 **Je ne pose rien de ce §3** : aucun de ces 53 noms n'est dans mon paquet, et la règle tient
 — deux lots n'écrivent jamais le même fichier, et un nom sans table n'a pas de lot.
+
+---
+
+# §4 · CE QUE LA CHAÎNE ABSORBE, ET CE QU'ELLE NE PEUT PAS — mesuré des deux côtés
+
+Le recompte ci-dessus se vérifie sans me croire : **il suffit de rejouer la chaîne**.
+Mesuré sur la tête d'ANC1 (`accb89b34`), qui porte 25 poses, puis sur `origin/v2-socle`
+(`352cd8aa4`) dans un arbre séparé.
+
+| | `src/__tests__/lauf4/` |
+|---|---|
+| `origin/v2-socle` `352cd8aa4` — les 4 fichiers en cause | **63 / 63, vert** |
+| ANC1 `accb89b34`, avant la chaîne | **9 rouges / 5 fichiers** |
+| ANC1 `accb89b34`, **après** la chaîne §5.4 jouée en entier | **6 rouges / 2 fichiers** |
+
+Les rouges viennent donc des poses, pas du socle, et chaque message les nomme avec leur
+`fichier:ligne` — « décision « ancre à poser » que L'APP POSE DÉSORMAIS
+(`MaterialVerfolgung.jsx:1088`) : la passer à « resolu » ».
+
+**Absorbés par la chaîne (3)** : `kontrollen ①`, `leser-anker-poser ⑬`, `liens ⑨` — de la
+périmation d'artefact, exactement ce que le §5.4 refabrique.
+
+**NON absorbés (6)** : `leser-anker` ①③⑱ et `leser-anker-uebertragen` ⑤⑨⑫. La raison est
+structurelle et vaut d'être écrite une fois : **`leser-anker.mjs --tabelle` refabrique la
+table DÉRIVÉE, pas les décisions SIGNÉES.** Une décision qui dit « ancre-a-poser » pour une
+ancre que l'app porte désormais ne se corrige qu'en passant à « resolu », et c'est une
+signature, pas une génération.
+
+> **Conséquence pour le train** : le §5.6 fait passer `leser-anker` et
+> `leser-anker-uebertragen` au code de sortie nu, donc le §5.8 **bloque le push** tant que
+> K7 n'a pas re-signé. Fusionner un lot ANC et jouer la chaîne ne suffit pas : **la
+> re-signature doit être dans le MÊME train que la fusion.**
+
+## Et la chaîne confirme le recompte, nom par nom
+
+`leser-anker-poser.mjs` rejoué sur la tête d'ANC1 rend **362 noms / 4 084 citations** là où
+l'extraction signée annonce 378 / 4 724 :
+
+- **−16 noms exactement** : la classe « déjà posés et VUS » du §1, retrouvée par le
+  générateur lui-même ;
+- **362 − 86 = 276**, le reste réel au nom près (86 = 13 invisibles + 69 ids de recette + 4
+  dérives) ;
+- la ligne `MaterialVerfolgung.jsx` **disparaît** de l'extraction (les 12 poses),
+  `VerlaufView.jsx` passe de **537 citations à 4**, `BaustellenPostfach.jsx` de 311 à 269 —
+  il ne reste que `objekt` (la dérive du §2) et `hoch474-postfach` (un id de recette) ;
+- `material-mitarbeiter-entfernt` **sort** de la liste des noms à deux verdicts, ce que la
+  pose conditionnelle de `MaterialVerfolgung.jsx:1210` avait pour but ;
+- les ancres au schéma K16 passent de **33 à 34**.
+
+**Les 17 artefacts refabriqués pour cette mesure sont revertés** : ils renaissent côté train,
+à la pose, comme le veut le §5.2.
