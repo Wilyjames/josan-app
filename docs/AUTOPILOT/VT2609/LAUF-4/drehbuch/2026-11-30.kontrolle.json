@@ -21724,7 +21724,7 @@
     "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:593 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -21803,7 +21803,7 @@
     "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:593 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugBestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugBestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -21882,10 +21882,10 @@
    "text": "Sabine Krug, droit retiré dans la même session, tente kraftstoffRepository.lohnabzugStornieren : refus",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-abzuege-kraftstoff-storno"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge (« ↩ Entscheidung zurücknehmen ») » ; ancre non trouvée dans le code : « lohn-abzuege-kraftstoff-storno » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge (« ↩ Entscheidung zurücknehmen ») »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-storno"
@@ -26753,7 +26753,7 @@
     "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:593 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -26830,7 +26830,7 @@
     "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:593 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -26928,7 +26928,7 @@
     "anker": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:593 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -27005,10 +27005,10 @@
    "text": "Sabine Krug tente kraftstoffRepository.lohnabzugStornieren sans motif : refus (la contre-écriture (lohnabzug_storno) d'une retenue bestaetigt : la dette d'origine est rétablie, le statut passe à storniert)",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-abzuege-kraftstoff-storno"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge (« ↩ Entscheidung zurücknehmen ») » ; ancre non trouvée dans le code : « lohn-abzuege-kraftstoff-storno » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge (« ↩ Entscheidung zurücknehmen ») »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-storno"
@@ -27084,10 +27084,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente kraftstoffRepository.lohnabzugStornieren : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-abzuege-kraftstoff-storno"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge (« ↩ Entscheidung zurücknehmen ») » ; ancre non trouvée dans le code : « lohn-abzuege-kraftstoff-storno » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge (« ↩ Entscheidung zurücknehmen ») »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-storno"
@@ -27184,10 +27184,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kraftstoffRepository.lohnabzugStornieren depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lohnauto",
-    "ankerVorschlag": [
+    "anker": [
      "lohn-abzuege-kraftstoff-storno"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge (« ↩ Entscheidung zurücknehmen ») » ; ancre non trouvée dans le code : « lohn-abzuege-kraftstoff-storno » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnabzuegeTab.jsx:165 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge (« ↩ Entscheidung zurücknehmen ») »"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-storno"
