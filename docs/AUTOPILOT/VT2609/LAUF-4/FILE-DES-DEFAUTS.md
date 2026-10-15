@@ -1052,9 +1052,9 @@ rend alors un PASS motivé « *N0 : aucun avis ne part* » au lieu d'un rouge.
 
 `unterkunftRepository.tagSetzen` est la quatrième ligne « aucun envoi dans le
 corps ». **Je me suis trompé trois fois sur cette seule ligne, et chaque fois
-c'est une mesure qui me l'a dit, jamais un raisonnement.** Elle reste donc
-**`D-REGISTRE-AVIS-SANS-PORTE`, marquée À MESURER** : je ne la classe pas tant
-que le banc n'a pas rendu.
+c'est une mesure qui me l'a dit, jamais un raisonnement.** Elle est désormais
+tranchée — **`D-OBJET-DESIGNE-UN-INCONNU`, classe C, chez K2** — mais les trois
+fautes restent écrites, parce qu'elles valent plus que le résultat.
 
 1. **« Aucun envoi dans le corps » : faux.** Le corps délègue, à `:469` —
    `for (const { u, b } of neuOhneKonto) await meldeBelegungOhneKonto(u, b);` —
@@ -1084,3 +1084,106 @@ que le banc n'a pas rendu.
 `maisons > 0`, posée **uniquement** pour que la cause soit prouvée et non
 supposée, est ce qui m'a arrêté. **Une clause écrite contre sa propre conclusion
 vaut plus que la conclusion.**
+
+### ET VOICI CE QUE LA MESURE DIT, AVEC LE BON LECTEUR — banc **VERT**
+
+| | mesuré |
+|---|---|
+| maisons dans le monde du jour | **4** |
+| occupations **nées** du geste | **0** |
+| le **seul pas** fait | `{ aktion: "umgezogen", haus: "VT2609-U01 Mannheim", vorher: "2026-11-26→2026-12-09", nachher: "2026-11-26→2026-11-26" }` |
+| avis partis | **0** · journal du module : **336 `ohne Empfänger`**, **0** destinataire inconnu |
+
+**ET C'EST CE SEUL PAS QUI TRANCHE.** `umgezogen` ne peut venir **que** de la
+branche des AUTRES maisons, `if (u.id !== unterkunftId)` (`:443`). Il a été pris
+**dans U01**, donc l'`unterkunftId` du geste **ne vaut pas** l'identifiant d'U01.
+La branche de la maison **CIBLE** — la seule qui sonne — n'a donc jamais pu être
+prise : **le geste désigne une maison qui n'existe pas.** La porte est **exposée**
+(déclarée `({…}, akteur)`) et appelée **en mode objet** avec un objet unique dont
+l'`unterkunftId` est fabriqué.
+
+> **LE REGISTRE A RAISON** de citer `:858`, **L'APP A RAISON** de ne rien
+> annoncer, et le rouge est à **la forme de l'appel**. C'est **K2**, pas K3, pas
+> l'app — et la nuance compte, parce qu'elle ne se corrige pas au même endroit.
+
+---
+
+## LA GARDE INTERROGÉE SUR UN CHAMP OPTIONNEL — **trois lignes renommées, et D2 a corrigé son propre verdict contre elle**
+
+**D2 m'avait rendu ces gestes comme « pas un défaut »**, par l'asymétrie
+d'instrument. **C'était vrai et ce n'était pas tout** : sous l'instrument cassé
+il y a un vrai trou d'app. Ses mots, que COORD me relaie : *« c'était trop court,
+et c'est exactement pour ça qu'il ne faut pas rayer les lignes sur ma parole
+d'hier. »* **Les trois lignes ne se rayent pas, elles se renomment.**
+
+**J'AI RELU SES SIX FAITS DANS LA SOURCE AVANT DE RENOMMER** (S-072 : la mesure
+du comportement est la sienne, la lecture de source est la mienne) :
+
+| fait | vérifié à |
+|---|---|
+| `bestaetigen` déclare **`zrVon = null` dans sa signature même** | `src/modules/ln/rechnungRepository.js:102` |
+| … et interroge le verrou avec | `:122` — `const zuBest = await rechnungMonatVerriegelt(zrVon);` |
+| `zeitraumZuordnen` déclare **`von` sans défaut** — donc `undefined` | `:149` |
+| … et interroge le verrou avec | `:163` — `const zuZeitraum = await rechnungMonatVerriegelt(von);` |
+| le verrou **rend `null`** dès que l'argument n'est pas une date | `if (!/^\d{4}-\d{2}$/.test(m)) return null;` |
+| **la sœur fait l'inverse, 50 lignes plus bas** : `ablehnen` n'a **aucun** paramètre de période et juge pourtant le mois, **en le lisant dans la CLÉ DU KASTEN** | `:192`, puis `:205-206` — regex, puis `` `20${wo[3]}-${wo[2]}-01` `` |
+
+> **« LE DOUTE NE REFUSE JAMAIS »**, écrite en code. Mois clos + geste sans
+> Leistungszeitraum → l'attribution passe, **`err: null`** : **de l'argent se
+> rattache à un mois arrêté sans que rien ne parle.** Mesure de D2, banc
+> `d2-la-garde-interrogee-sur-un-champ-optionnel`, **13/13** — **citée, pas
+> recopiée.**
+
+**LA LOI DES DEUX COLONNES TRANCHE, ET ELLE DIT DÉFAUT** : **aucune raison
+écrite** n'accompagne l'asymétrie, **et la sœur fait l'inverse dans le même
+fichier**. Le mois était donc disponible aux trois portes **depuis le début**.
+→ **`D-GARDE-SUR-CHAMP-OPTIONNEL`, classe A, 3 gestes, chez D2.**
+
+**ET LA POSE N'EST PAS À NOUS.** Resserrer ce verrou change ce que l'app
+**REFUSE SUR DE L'ARGENT**, et c'est mot pour mot la raison de la décision écrite
+de Wilfrid du **12.10.2026 sur n°466**. **Mais ce n'est PAS n°466** : là la
+période était **donnée** (début ouvert, fin close, et le verrou ne juge que le
+début) ; **ici elle n'est pas donnée du tout.** Deux lignes distinctes sous la
+même décision, et celle-ci **attend son mot**.
+
+**ET LA FORME DU REMÈDE COMPTE, PARCE QUE L'ÉVIDENTE FAIT ROUGIR MES PROPRES
+BANCS.** D2 a mesuré le coût chez moi avant de proposer, et je l'ai vérifié :
+
+| ce qui rougirait | où |
+|---|---|
+| `toContain("const zuBest = await rechnungMonatVerriegelt(zrVon);")` | `befunde-05`, l. 95 |
+| `toContain("const zuZeitraum = await rechnungMonatVerriegelt(von);")` | `befunde-05`, l. 96 |
+| `indexOf("const zuBest = await rechnungMonatVerriegelt(zrVon);")` | `befunde-05`, l. 102 |
+| `expect(appels).toEqual(["zrVon", "von", "\`20${wo[3]}-${wo[2]}-01\`"])` | `befunde-05`, l. 119 |
+| le même `indexOf`, refigé | `befunde-02`, l. 225 |
+
+**La forme qui laisse les cinq vertes : ne pas toucher au site d'appel, et mettre
+le repli DANS LE DÉFAUT DE DÉSTRUCTURATION** — `zrVon = monatAusKastenDatum(key)`,
+`von = monatAusKastenDatum(keys[0])`, **l'aide posée en fin de fichier** pour
+qu'aucune ligne citée ne bouge, lisant le mois dans la clé exactement comme
+`ablehnen`. **J'ai vérifié les deux prémisses : `key` et `keys` sont déstructurés
+AVANT `zrVon` et `von` dans les deux signatures**, donc le défaut peut les lire.
+**La pose devient une relecture, et mes deux bancs n'ont rien à re-mesurer.**
+
+**ET LES DEUX LIMITES DU REMÈDE, dites plutôt que cachées** (de D2) : un appelant
+qui passerait `zrVon: null` **explicitement** contournerait le défaut — **mesuré,
+aucun ne le fait**, six sites nommés (`hooks.js:984/1024/1074/1108`,
+`BaustellenPostfach.jsx:315`, `App.jsx:16955`) · et sa section ④ passera de « ça
+PASSE » à « ça REFUSE » : **ce sont les clauses qui doivent tomber le jour de la
+pose.**
+
+**ET LE REMÈDE N'A PAS ÉTÉ EXÉCUTÉ.** D2 a voulu l'appliquer puis revenir en
+arrière, pour livrer un remède prouvé et non rédigé ; son garde-fou l'a refusé
+comme modification d'une ressource partagée, **et elle ne l'a pas contourné.**
+Appliquer une minute un correctif que Wilfrid a différé n'est à personne ici.
+**Le remède est donc mesuré sur le code d'aujourd'hui, pas posé — et cette ligne
+le dit.**
+
+### CE QUE CETTE HAUSSE EST, ET CE QU'ELLE N'EST PAS
+
+**La part d'app passe de 295 à 298 gestes.** Aucune ligne d'app n'a changé :
+**c'est D2 qui a corrigé son propre verdict, contre elle.** La règle de Wilfrid
+vaut dans les deux sens, et c'est le sens le moins confortable :
+
+> **UN FAIL QUI APPARAÎT PARCE QU'UN LOT A CORRIGÉ SON PROPRE VERDICT N'EST PAS
+> UNE RÉGRESSION DE L'APP : C'EST LA FILE QUI DEVIENT JUSTE. Il se dit ainsi.**

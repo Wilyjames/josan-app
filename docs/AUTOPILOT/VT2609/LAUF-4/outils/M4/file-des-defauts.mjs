@@ -252,6 +252,12 @@ export function defautDe(c, o) {
     // est la seconde question, et elle ne se déduit pas d'un champ.
     if (c.fam === 'CLOSED MONTH' && /clos, l'écriture datée de .* passe/.test(m))
       return PORTES_DU_NACHTRAG.has(c.tor) ? 'D-PORTE-DU-NACHTRAG'
+        // LE 15.10, D2 A CORRIGÉ SON PROPRE VERDICT D'HIER, ET CONTRE ELLE :
+        // l'asymétrie d'instrument était vraie et n'était pas TOUT. Sous
+        // l'instrument cassé il y a un vrai trou, et le nom juste n'est pas
+        // « pas de garde » mais LA GARDE INTERROGÉE SUR UN CHAMP OPTIONNEL.
+        // J'ai relu ses six faits à la source avant de renommer (S-072).
+        : PORTES_DE_LA_GARDE_OPTIONNELLE.has(c.tor) ? 'D-GARDE-SUR-CHAMP-OPTIONNEL'
         : rienEcrit(c) ? 'D-CONTROLE-SANS-ECRITURE' : 'D-MOIS-CLOS-SANS-GARDE';
     if (c.fam === 'CLOSED MONTH' && /M2 affirmé, mais la porte juge l'écriture et la refuse/.test(m)) return 'D-REGISTRE-M2';
     // ③ LA PORTE N'EXIGE PAS CE QUE LA MAISON EXIGE, OU NE REFAIT PAS LE CHEMIN.
@@ -328,7 +334,9 @@ export const DEFAUTS = {
   'D-TRANSPORT-SANS-ID':  { classe: 'C',  chez: 'K2 · K4',                   quoi: 'le banc appelle le TRANSPORT des avis (notificationsRepository.sende) deux fois sans `id` : un avis sans id est un avis NOUVEAU, et la maison tient déjà la réémission à l identique (notifications/repository.js:277-281, mesurée en production le 08.08). Le doublon est à la porte APPELANTE qui peut rejouer sans id' },
   'D-REGISTRE-AVIS-REFUSE': { classe: 'C', chez: 'K4 · le registre',         quoi: 'le registre promet un avis que la MAISON A REFUSÉ, mot pour mot : « confirmer trente Schichten d un clic enverrait trente cloches que personne n a demandées » (durchfuehrung/repository.js:433-436). alleDurchgefuehrt ne contient aucun melde()' },
   'D-REGISTRE-AVIS-CONDITIONNEL': { classe: 'C', chez: 'K4 · le registre',   quoi: 'le registre promet un avis que la porte n envoie QUE SOUS UNE CONDITION DE LA MAISON, et le geste ne la remplit pas. Trois conditions, trois sources : l avis va AU CONDUCTEUR et seulement quand ce n est pas lui qui confirme (fahrgemeinschaft/repository.js:1161 — 19 gestes sur 19 : le confirmeur EST le conducteur) ; « un fil privé ne sonne pas au bureau » (chat/repository.js:737) ; il ne part QUE sur correction, if (delta !== 0) (kraftstoff/repository.js:1575). Table : outils/M4/avis-conditions.json' },
-  'D-REGISTRE-AVIS-SANS-PORTE': { classe: 'C', chez: 'K4 · le registre',     quoi: 'le registre promet un avis sur une porte qui ne fait qu un RETRAIT de cloche — zurueckziehen — qui n est pas un envoi (1 porte), ou sur une porte dont le grelot DÉLÉGUÉ existe et dont la condition reste à mesurer (1 porte : unterkunftRepository.tagSetzen, mesure en cours). Table : outils/M4/avis-conditions.json' },
+  'D-REGISTRE-AVIS-SANS-PORTE': { classe: 'C', chez: 'K4 · le registre',     quoi: 'le registre promet un avis sur une porte qui ne fait qu un RETRAIT de cloche — zurueckziehen — qui n est pas un envoi. 1 porte : lnDossierRepository.phaseZuruecknehmen. Table : outils/M4/avis-conditions.json' },
+  'D-OBJET-DESIGNE-UN-INCONNU': { classe: 'C', chez: 'K2 · objet-exposition.mjs', quoi: 'la porte SONNE vraiment (unterkunft/repository.js:469 → :858) et la branche qui sonne exige une maison CIBLE : u.id === unterkunftId. Porte EXPOSÉE (déclarée ({…}, akteur)) appelée en mode objet, et l unterkunftId fabriqué ne vaut l identifiant d AUCUNE des 4 maisons du monde. PREUVE : le seul pas du geste est « umgezogen » DANS U01, qui ne vient que de la branche u.id !== unterkunftId (:443). Zéro occupation née, donc rien à annoncer. Le registre a raison, l app a raison, le rouge est à la FORME DE L APPEL. Banc : m4-tagsetzen-le-grelot-sans-compte' },
+  'D-GARDE-SUR-CHAMP-OPTIONNEL': { classe: 'A', chez: 'D2 — et la POSE attend le mot de Wilfrid (décision du 12.10 sur n°466)', quoi: 'la garde de clôture est interrogée sur un champ que l appelant peut ne pas porter : bestaetigen déclare zrVon = null dans sa signature (:102, verrou :122), zeitraumZuordnen déclare von sans défaut donc undefined (:149, verrou :163), et le verrou REND null dès que l argument n est pas une date (if (!/^\\d{4}-\\d{2}$/.test(m)) return null) : LE DOUTE NE REFUSE JAMAIS. Mois clos + geste sans Leistungszeitraum = de l argent se rattache a un mois arrete, err: null. Les deux colonnes disent défaut : aucune raison écrite, et la sœur ablehnen (:192) juge le mois SANS paramètre de période, en le lisant dans la CLÉ DU KASTEN (:205-206). Mesuré par D2 (13/13), six faits relus par moi à la source. REMÈDE À NE PAS POSER ICI, et sa FORME compte : le repli va dans le DÉFAUT DE DÉSTRUCTURATION (zrVon = monatAusKastenDatum(key), von = monatAusKastenDatum(keys[0]), aide en FIN de fichier) et non au site d appel, sans quoi 5 clauses de mes bancs befunde-05 et befunde-02 rougissent pour rien' },
   // LE 15.10 : « AUCUN ENVOI DANS LE CORPS » N EST PAS UNE MESURE, ET MES
   // QUATRE LIGNES AINSI ÉCRITES ÉTAIENT FAUSSES LES QUATRE. Le registre avait
   // suivi le délégué avant moi dans les quatre cas. Deux causes distinctes en
@@ -394,6 +402,30 @@ export const PORTES_IDEM = new Set([
  *  mois clos et refusent quand il est ouvert. Un contrôle CLOSED MONTH posé
  *  dessus juge l'inverse du contrat. */
 const PORTES_DU_NACHTRAG = new Set(['zeitbefundRepository.abrechnungNachtragen']);
+/** LES DEUX PORTES QUI DEMANDENT AU VERROU UN CHAMP QUE LEUR APPELANT PEUT NE
+ *  PAS PORTER. Mesuré par D2 (banc `d2-la-garde-interrogee-sur-un-champ-
+ *  optionnel`, 13/13), RELU PAR MOI DANS LA SOURCE, les six faits :
+ *    · `bestaetigen` (ln/rechnungRepository.js:102) déclare `zrVon = null`
+ *      DANS SA SIGNATURE MÊME, et interroge le verrou avec (`:122`) ;
+ *    · `zeitraumZuordnen` (`:149`) déclare `von` SANS défaut — donc
+ *      `undefined` — et interroge le verrou avec (`:163`) ;
+ *    · et le verrou REND `null` dès que l'argument n'est pas une date :
+ *      `if (!/^\d{4}-\d{2}$/.test(m)) return null;` — « LE DOUTE NE REFUSE
+ *      JAMAIS », écrite en code.
+ *  LA LOI DES DEUX COLONNES TRANCHE, ET ELLE DIT « DÉFAUT » :
+ *    · AUCUNE RAISON ÉCRITE n'accompagne l'asymétrie ;
+ *    · ET LA SŒUR FAIT L'INVERSE, dans le MÊME fichier cinquante lignes plus
+ *      bas : `ablehnen` (`:192`) n'a AUCUN paramètre de période et juge
+ *      pourtant le mois, parce qu'elle le lit DANS LA CLÉ DU KASTEN
+ *      (`:205-206`, regex puis `20${wo[3]}-${wo[2]}-01`). Le mois était donc
+ *      disponible aux trois portes depuis le début.
+ *  LA POSE EST À WILFRID, PAS À NOUS : resserrer ce verrou change ce que l'app
+ *  REFUSE SUR DE L'ARGENT, et c'est mot pour mot la raison de sa décision
+ *  écrite du 12.10 sur n°466. Mais CE N'EST PAS n°466 : là la période était
+ *  DONNÉE (début ouvert, fin close) ; ici elle n'est pas donnée du tout. */
+const PORTES_DE_LA_GARDE_OPTIONNELLE = new Set([
+  'rechnungRepository.bestaetigen', 'rechnungRepository.zeitraumZuordnen',
+]);
 
 /** LE CONTRÔLE A-T-IL VU UNE ÉCRITURE ? `mesure.geschrieben` est le champ du
  *  contrôle lui-même : la liste des clefs qu'il a vues changer. Vide, il n'a

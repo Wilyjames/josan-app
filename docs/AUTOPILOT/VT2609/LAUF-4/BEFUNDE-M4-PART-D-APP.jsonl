@@ -1,4 +1,4 @@
-{"_entete":"LA PART D APP, porte par porte. `gestes` = combien de GESTES du banc portent ce défaut sur cette porte (un geste compté UNE fois). `defauts` = combien de CAUSES le portent (un même geste en porte souvent deux : DOUBLE CLICK et IDEMPOTENCE) — `defauts` >= `gestes`, toujours. Le rouge se compte en GESTES. `chez` nomme le lot ; `clos` marque ce qui est déjà corrigé et que personne ne doit ouvrir. CETTE PREMIÈRE LIGNE N EST PAS UN DÉFAUT : elle porte `_entete`, à sauter.","_source":"docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/file-des-defauts.mjs — aucun chiffre n est tapé à la main","portes":59,"lignes":64}
+{"_entete":"LA PART D APP, porte par porte. `gestes` = combien de GESTES du banc portent ce défaut sur cette porte (un geste compté UNE fois). `defauts` = combien de CAUSES le portent (un même geste en porte souvent deux : DOUBLE CLICK et IDEMPOTENCE) — `defauts` >= `gestes`, toujours. Le rouge se compte en GESTES. `chez` nomme le lot ; `clos` marque ce qui est déjà corrigé et que personne ne doit ouvrir. CETTE PREMIÈRE LIGNE N EST PAS UN DÉFAUT : elle porte `_entete`, à sauter.","_source":"docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/file-des-defauts.mjs — aucun chiffre n est tapé à la main","portes":61,"lignes":66}
 {"chez":"D1 · CLOS au train 66","defaut":"D-AVIS-SANS-IDENTITE","tor":"bestaetigungRepository.antwort","ort":"src/modules/bestaetigung/repository.js:303","gestes":163,"defauts":326,"clos":"train 66 — banc befunde-08 vert 12/12"}
 {"chez":"ANC1-3 · K7","defaut":"D-ANCRE-ABSENTE","tor":"bestaetigungRepository.antwort","ort":"src/modules/bestaetigung/repository.js:303","gestes":27,"defauts":27}
 {"chez":"D-IDEM","defaut":"D-IDEM-PATRON","tor":"fuhrparkRepository.kfzKostenSpeichern","ort":"façade src/modules/fuhrpark/repository.js:1482, corps src/modules/fuhrpark/repository.js:665","gestes":24,"defauts":48}
@@ -18,6 +18,7 @@
 {"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"abschlussRepository.schliessen","ort":"src/modules/abschluss/repository.js:197","gestes":3,"defauts":3}
 {"chez":"D-IDEM","defaut":"D-IDEM-PATRON","tor":"koordinationRepository.zielSpeichern","ort":"façade src/modules/koordination/repository.js:1752, corps src/modules/koordination/repository.js:791","gestes":2,"defauts":4}
 {"chez":"D-IDEM","defaut":"D-IDEM-PATRON","tor":"rueckRepository.erfassen","ort":"src/modules/bestaetigung/repository.js:487","gestes":2,"defauts":4}
+{"chez":"D2","defaut":"D-GARDE-SUR-CHAMP-OPTIONNEL","tor":"rechnungRepository.zeitraumZuordnen","ort":"src/modules/ln/rechnungRepository.js:149","gestes":2,"defauts":2}
 {"chez":"COORD (module qui résiste à la règle)","defaut":"D-PORTE-CASSE-A-VIDE","tor":"chatRepository.dispoSenden","ort":"src/modules/chat/repository.js:784","gestes":2,"defauts":2}
 {"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"global.globalDemoAktivieren","ort":"src/modules/demo/global.js:68","gestes":1,"defauts":1}
 {"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"fgProblemRepository.melden","ort":"src/modules/fahrgemeinschaft/repository.js:1447","gestes":1,"defauts":1}
@@ -52,6 +53,7 @@
 {"chez":"D-IDEM","defaut":"D-IDEM-PATRON","tor":"fuhrparkRepository.ereignisSpeichern","ort":"façade src/modules/fuhrpark/repository.js:1480, corps src/modules/fuhrpark/repository.js:563","gestes":1,"defauts":2}
 {"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"zeitbefundRepository.abwesenheitEintragen","ort":"src/modules/zeitbefund/repository.js:420","gestes":1,"defauts":2}
 {"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"nichtkonformitaetenRepository.erklaerungAnfordern","ort":"src/lib/audit/nichtkonformitaeten.js:716","gestes":1,"defauts":2}
+{"chez":"D2","defaut":"D-GARDE-SUR-CHAMP-OPTIONNEL","tor":"rechnungRepository.bestaetigen","ort":"src/modules/ln/rechnungRepository.js:102","gestes":1,"defauts":1}
 {"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"kraftstoffRepository.tankbelegDirektAnlegen","ort":"façade src/modules/kraftstoff/repository.js:2416, corps src/modules/kraftstoff/repository.js:771","gestes":1,"defauts":2}
 {"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"nichtkonformitaetenRepository.massnahmeHinzufuegen","ort":"src/lib/audit/nichtkonformitaeten.js:548","gestes":1,"defauts":2}
 {"chez":"D-IDEM","defaut":"D-IDEM-CREATION","tor":"zeitbefundRepository.abrechnungNachtragen","ort":"src/modules/zeitbefund/repository.js:787","gestes":1,"defauts":2}

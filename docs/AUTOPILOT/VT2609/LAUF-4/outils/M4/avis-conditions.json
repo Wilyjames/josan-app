@@ -181,13 +181,13 @@
   {
    "porte": "unterkunftRepository.tagSetzen",
    "causes": 1,
-   "verdict": "À MESURER",
+   "verdict": "K2 — LA FORME DE L APPEL",
    "sonne": "src/modules/unterkunft/repository.js:469 → meldeBelegungOhneKonto (:854) → melde (:858). LA PORTE SONNE : mon « aucun envoi dans le corps » était faux, et le registre citait déjà :858.",
    "condition": "if (!maId) neuOhneKonto.push({ u, b: nb })  (:464) — et cette branche exige d abord u.id === unterkunftId, une maison CIBLE existante.",
-   "mesure": "CE QUE J AVAIS ÉCRIT ICI LE 15.10 ÉTAIT FAUX ET JE L AI RETIRÉ MOI-MÊME AVANT DE POUSSER. J allais inscrire « le monde du banc ne porte AUCUNE Unterkunft, state:unterkunft absent des 29 instantanés ». C ÉTAIT MON LECTEUR, PAS LE MONDE : l état vit sous `zustand.mem` et non à la racine (sandkasten.mjs:59, `{ mem, meldungen }`). Les QUATRE maisons sont dans les vingt-neuf instantanés. Mesure refaite avec le bon lecteur ; cette ligne reste À MESURER tant que le banc n a pas rendu.",
-   "defaut": "D-REGISTRE-AVIS-SANS-PORTE",
-   "soeursPareil": "sans objet : la question ne se pose pas, rien ne peut être atteint dans ce module au banc.",
-   "raisonEcrite": "sans objet : l app n a pas eu à décider, elle n a jamais atteint la branche.",
+   "mesure": "MESURÉE le 15.10.2026 par rejeu, banc m4-tagsetzen-le-grelot-sans-compte (VERT). Le jour est rejoué deux fois, arrêté avant puis après le geste. QUATRE maisons dans le monde, ZÉRO occupation née, et le Verlauf montre LE SEUL PAS FAIT : { aktion: \"umgezogen\", haus: \"VT2609-U01 Mannheim\", vorher: \"2026-11-26→2026-12-09\", nachher: \"2026-11-26→2026-11-26\" }. Or ce pas ne vient QUE de la branche des AUTRES maisons, if (u.id !== unterkunftId) (:443). Pris DANS U01, il prouve que l unterkunftId du geste NE VAUT PAS l identifiant d U01. La branche de la maison CIBLE, seule à sonner, n a donc jamais pu être prise : LE GESTE DÉSIGNE UNE MAISON QUI N EXISTE PAS. Porte EXPOSÉE (déclarée ({…}, akteur)) appelée en mode objet avec un objet unique, dont l unterkunftId est fabriqué. LE REGISTRE A RAISON de citer :858, L APP A RAISON de ne rien annoncer, et le rouge est à la FORME DE L APPEL.",
+   "defaut": "D-OBJET-DESIGNE-UN-INCONNU",
+   "soeursPareil": "sans objet : l app n a pas eu à décider, la branche n a jamais été atteinte.",
+   "raisonEcrite": "sans objet, pour la même raison.",
    "maFauteCorrigee": "TROIS fautes sur cette seule ligne. ① « aucun envoi dans le corps » : faux, le corps délègue à :469 → :858, et le registre citait :858 avant moi. ② j ai affirmé AVANT de jouer que l occupation née porterait un maId, sur la foi du Verlauf « tag_gesetzt » — or :471 écrit cet intitulé dès que l argument EXISTE, jamais selon l effet : UN INTITULÉ DE JOURNAL N EST PAS UNE MESURE DE L EFFET. ③ j ai lu l état à la racine au lieu de `z.mem` et conclu à un monde sans logement : un zéro rendu par un mauvais lecteur ressemble trait pour trait à un zéro du monde. LA LEÇON : AVANT DE CONCLURE D UN ZÉRO, PROUVER QUE LE LECTEUR VOIT QUELQUE CHOSE."
   },
   {
