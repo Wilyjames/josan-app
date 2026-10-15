@@ -65,6 +65,22 @@ longs documents à chaque train.
   clause est bien écrite (mesuré : cinq annoncées, six retirées, la sixième masquée par
   la première sur le même geste).
 - Une branche qui fait tourner un rejeu (K2) ne monte pas.
+- **LE DELTA D'UN CORRECTIF N'EST PAS UNE PROPRIÉTÉ DU CORRECTIF, C'EST UNE PROPRIÉTÉ DE
+  L'ARBRE OÙ IL TOMBE.** Un avant/après se mesure donc DEUX FOIS — sur la branche pour
+  savoir ce que le correctif fait, **sur l'arbre fusionné pour savoir ce qu'il fera** — et
+  **c'est le second chiffre qu'on publie.** Mesuré le 15.10 par K12, qui a failli publier
+  un faux : sur sa branche, 5 verdicts changés dont **4 verts qui devenaient ROUGES**
+  (`fahrzeugAnfrageStellen`, `zielSpeichern`, `inventarSpeichern`, `psaArtikelSpeichern`),
+  vérifiés un par un dans la source et **justes sur sa branche** ; sur l'arbre fusionné,
+  **1 seul verdict change** — un autre lot leur avait posé le même jour la vraie garde
+  (`if (gleicherRuf) return gleicherRuf;`). **Un rouge d'hier publié comme un rouge
+  d'aujourd'hui.** C'est la raison de fond de « fusionner avant de poser » : pas la
+  propreté de l'arbre, **la validité du chiffre.**
+- Et pour éprouver une garde par sabotage : **un garde qui se compare à un fichier que son
+  banc RÉÉCRIT ne se mesure que sur un fichier REMIS.** (K12 : son banc réécrit
+  `src/diagnose/gate-sweep.json` à chaque course, donc le sabotage se mesurait contre une
+  mémoire que l'essai venait d'aligner sur la faute — un seul rouge au lieu de cinq, et il
+  a failli conclure que la garde ne mordait pas.)
 - SUR `src/legacy/App.jsx`, AVANT DE FONDRE : **diffe la branche contre SA PROPRE BASE DE
   FUSION, jamais contre le socle.** `git diff --numstat $(git merge-base origin/v2-socle
   <branche>) <branche> -- src/legacy/App.jsx`. Un diff contre le socle mesure LE RETARD de
