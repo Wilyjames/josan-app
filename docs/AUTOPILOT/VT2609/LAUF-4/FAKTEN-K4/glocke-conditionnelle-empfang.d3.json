@@ -1,0 +1,20 @@
+{
+ "_pourquoi": "15.10.2026 · D3 → K4. LA CLOCHE DE CETTE PORTE EST CONDITIONNELLE, ET LA FICHE PORTE LA CLOCHE SANS LA CONDITION. La coordination m a relayé deux ÉVEILS mesurés par K12 sur `fahrgemeinschaftenRepository.empfangBestaetigen` (contrôle NOTIFICATION, cas mitarbeiter|fg-antworten|M05 et M07 : FAIL le 12-03, PASS le 12-05). REJOUÉ (banc src/__tests__/lauf4/d3-21-le-conducteur-ne-se-previent-pas-lui-meme.test.js, les gestes de covoiturage des deux journées depuis l instantané de la veille) : rien n a été corrigé entre les deux jours, et le PASS du 12-05 ne prouve rien du FAIL du 12-03. LE VERDICT NE SUIT PAS LE JOUR, IL SUIT LE SIÈGE : la confirmation du CONDUCTEUR ne fait sonner personne, celle du PASSAGER sonne chez son conducteur, et les DEUX verdicts cohabitent le même jour sur LA MÊME Fahrgemeinschaft. M05 et M07 conduisaient le 12-03 et étaient passagers le 12-05. Un id de cas nomme une PERSONNE, le verdict suit un RÔLE : voilà la bascule. La plume de kontrollen.mjs est à K4 ; voici la seule substance qui change.",
+ "fahrgemeinschaftenRepository.empfangBestaetigen": {
+  "glocke": [
+   {
+    "an": "ma:{fahrer.maId}",
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m14",
+    "typ": "fahrgemeinschaft_empfang",
+    "quelle": "src/modules/fahrgemeinschaft/repository.js:1162",
+    "bedingung": "seulement quand celui qui confirme n est PAS le conducteur (`if (fg.fahrer && fg.fahrer.maId && fg.fahrer.maId !== maId)`, l.1161) : le conducteur qui se confirme lui-même n a personne à prévenir. C est la loi écrite en bas de ce fichier le 15.10, critère resserré par la coordination, qui range les SEPT avis conditionnels du fichier — « l avis va à celui qui doit agir ; quand personne n a à agir, il n y a personne à prévenir »."
+   }
+  ],
+  "_mesureDuRejeu": {
+   "banc": "src/__tests__/lauf4/d3-21-le-conducteur-ne-se-previent-pas-lui-meme.test.js",
+   "fait": "sur chacun des deux jours, AU MOINS CINQ cas de cette porte rendent NOTIFICATION FAIL — un par conducteur, jamais un passager. L éveil n en voit que deux parce qu il ne voit que les ids qui BASCULENT.",
+   "consequence": "le contrôle NOTIFICATION est nommé sur les dix cas du drehbuch et la loi de la maison n en doit qu à cinq. Ce n est pas un défaut d app : c est un contrôle nommé là où aucun avis n est dû. Le pruefer du banc ne sait dire que « jamais d avis » (code N0) ou « un avis » (banc/pruefer.mjs:596-601) : il n a pas de mot pour un avis conditionnel. La `bedingung` ci-dessus donne à la fiche de quoi le dire ; le mot manquant au pruefer, et le contrôle nommé dans le drehbuch, ne sont pas à D3."
+  }
+ }
+}
