@@ -609,3 +609,77 @@ maison est celle que la coordinatrice a posée : « l'attribution est gelée par
 coordinatrice, jamais relue dans l'extraction ». Je ne régénère donc pas : **c'est à K7,
 par `--resigner` dans la chaîne**, et les 55 lignes / 311 citations déjà portées par le
 code sont exactement ce qu'il a à résigner.
+
+---
+
+## 15.10.2026 · ④ LA FEUILLE DE PROTOCOLE ET ⑤ LA LIGNE D'ANNEXE
+
+**Dérive zéro sur les deux fichiers** : `FahrzeugProtokollSheet.jsx` 208→208 (8+/8−),
+`BerichtLeser.jsx` 564→564 (2+/2−). **820/820 verts** sur les 54 bancs du module fuhrpark
+plus `d3-bericht-leser-kette`, `v10.be-km-plancher` et `audit-schirm-rendu`.
+
+### ④ Huit champs nus sur neuf — et le neuvième n'avait pas besoin de moi
+
+Le fichier ne portait **aucun** `data-anker` ni `data-testid` sur 208 lignes. Posé, avec le
+vocabulaire que le module emploie déjà (`fuhrpark-protokoll-unterschreiben`,
+`fuhrpark-protokoll-papier-hochladen`) et le schéma K16 (`data-id={fahrzeug.id}` à côté) :
+
+| ancre | champ | ligne |
+|---|---|---|
+| `fuhrpark-protokoll-mitarbeiter` | Mitarbeiter | 115 |
+| `fuhrpark-protokoll-km` | Kilometerstand | 142 |
+| `fuhrpark-protokoll-tankstand` | Tankstand (`JosanWahl`) | 147 |
+| `fuhrpark-protokoll-zustand` | Zustand des Fahrzeugs | 154 |
+| `fuhrpark-protokoll-maengel` | Mängel | 156 |
+| `fuhrpark-protokoll-bedingungen` | Schriftliche Bedingungen | 159 |
+| `fuhrpark-protokoll-zustimmung` | case « gelesen und stimme zu » | 162 |
+| `fuhrpark-protokoll-haftung` | case « Schäden … übernehme ICH » | 165 |
+
+Les deux cases ne s'appellent pas `…-bedingungen-ok` **exprès** : `liens.mjs:7214-7221`
+compte une citation comme portée dès qu'une ancre du code est un PRÉFIXE de son nom, et
+`…-bedingungen-ok` aurait fait passer `…-bedingungen` pour portée par coïncidence. Deux
+noms qui ne se préfixent pas l'un l'autre coupent l'artefact à la racine.
+
+**ET LE `SignaturPad` N'A PAS BESOIN D'ANCRE — je ne pose rien et je le dis**, comme la
+consigne le demande. `SignaturPad` n'accepte aucune prop de plus
+(`src/components/SignaturPad.jsx:10` : `{ onChange, height, t }`, pas de `...rest`), donc
+l'ancre ne passerait pas du site d'appel. **Mais elle est inutile** : son `<canvas>` porte
+`className="signatur-pad"`, cette classe n'apparaît **qu'une fois dans tout `src/`**, et
+`selektorVon` (`_hauswahl.mjs:75`) **passe tel quel** tout sélecteur CSS brut. Un gabarit
+écrit `.signatur-pad` et touche le pad. **Jouabilité gratuite, zéro ligne d'app.**
+
+### ⑤ La ligne d'annexe — et le crible de CET a tiré, puis la lecture a tranché
+
+Posé `data-anlage-id={a.dateiId}` **sur le `<li>` (:387) ET sur le bouton de retrait
+(:401)**. Les deux, et voici pourquoi : `_hauswahl.mjs` résout UN sélecteur, donc
+`selektorVon("bericht-leser-anlage-entfernen")` seul frapperait le bouton de la PREMIÈRE
+annexe ; l'id sur le bouton le rend adressable seul, l'id sur la ligne permet le ciblage
+par descendance.
+
+**Le crible de CET a tiré, et il avait raison de tirer** : `BerichtLeser.jsx:253` FABRIQUE
+l'id — `` `br-${b.id}-${Date.now()}-${Math.random()…}` ``. Mais la lecture tranche **pour**
+la pose : la carte de `koordinationRepository.berichtAnlageEntfernen` nomme
+`anlageId: "file-vt2609-lage-b05"`, et celle de `berichtAnlageNachreichen`
+`dateiId: "file-vt2609-tankbelege-kw48"` — **des id écrits par le Drehbuch**. Le chemin
+fabriqué de la l.253 ne concerne que l'annexe qu'un joueur ajoute EN SÉANCE, qu'aucun pas
+ne visera par id. **Le crible est bien « un crible pour aller lire » : ici il envoie lire,
+et la lecture dit pose.**
+
+### Deux choses qui ne sont pas à moi, et je les nomme plutôt que de les prendre
+
+| trouvé | pourquoi je n'y touche pas |
+|---|---|
+| `fuhrpark-protokoll-widerrufen` **ABSENT** de tout `src/` — c'est l'ancre que la carte de `fuhrparkRepository.protokollWiderrufen` NOMME, et le `:170` du sheet n'est pas son endroit : le geste vit dans `FuhrparkBereich.jsx` | `FuhrparkBereich.jsx` n'est pas mon fichier (11 noms y attendent déjà). **Signalé, pas posé.** Un gabarit qui remplit le sheet signera, mais ne pourra pas révoquer : c'est exactement le « le gabarit passera vert en cassant la porte suivante » de CET, et il est déjà là. |
+| `data-anker="bericht-leser"` porté **DEUX fois** dans `BerichtLeser.jsx` (`:183` et `:308`, deux `<section className="blr card">`) — préexistant, 2 à `HEAD` comme aujourd'hui | la classe n467 ④. Le réparer demande un nom **cité** pour l'une des deux ; aucune citation ne m'en donne, et le commentaire du fichier (`:51`) promet « chaque zone … porte son `data-anker` ». **Je ne l'invente pas.** C'est le deuxième doublon de la campagne que je trouve dans un fichier qu'on me confie — après `koordination.koordination.bericht-als-gelesen` dans `TeamleiterBereich.jsx`. |
+
+### Et une leçon de méthode, payée deux fois dans la même journée
+
+Le banc `agenten-bauD-bestaetigung-kacheln-felder.test.js:164` exige
+`<textarea className="inp ta" rows={3}` **contigu** : poser entre `className` et `rows` l'a
+fait rougir. C'est la **lecture ③** de la doctrine des digues, après la **lecture ②** qui
+m'avait pris ce matin sur `GfCockpit`. Les attributs sont passés **après `rows={N}`**, banc
+vert. Les deux fois, la digue a fait son travail et mon grep ne l'avait pas vue : **les
+digues écrivent en regex, mon grep littéral ne voit rien.** La règle que j'ajoute à ma
+méthode : avant de poser dans une balise, grep le NOM, le GESTIONNAIRE **et les deux
+attributs voisins**, et quand une digue lit ce fichier, la lancer AVANT de pousser, pas
+après.

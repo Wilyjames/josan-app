@@ -112,7 +112,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
                   {" — " + tt(tuevSperre.hinweis)}</span></div>
             )}
             {!maVorgabe && <label className="lbl">{tt("Mitarbeiter")} *
-              <input className="inp" list="fz-prot-ma" value={maName} onChange={(e) => setMaName(e.target.value)} />
+              <input className="inp" data-anker="fuhrpark-protokoll-mitarbeiter" data-id={fahrzeug && fahrzeug.id} list="fz-prot-ma" value={maName} onChange={(e) => setMaName(e.target.value)} />
               <datalist id="fz-prot-ma">{(mitarbeiter || []).map((m) => <option key={m.id} value={m.name} />)}</datalist></label>}
             {/* n°332 — BALAYAGE : cette porte disait déjà le permis à l'entrée,
                 mais avec les mêmes mots pour deux faits différents. Le dossier
@@ -139,30 +139,30 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
                 on signait au doigt, et le refus tombait après. Le PV révoqué
                 ne compte plus (letztesProtokoll). */}
             <label className="lbl">{tt("Kilometerstand")} *
-              <input className="inp" type="number" min="0" inputMode="numeric" value={km} onChange={(e) => setKm(e.target.value)} />
+              <input className="inp" data-anker="fuhrpark-protokoll-km" data-id={fahrzeug && fahrzeug.id} type="number" min="0" inputMode="numeric" value={km} onChange={(e) => setKm(e.target.value)} />
               {letzte && Number(letzte.km) >= 0 && (
                 <span className="fns fz-prot-kmvor">📍 {tt("Zuletzt eingetragen")}: {letzte.km} {tt("km")} · {letzte.art === "uebernahme" ? "➡ " + tt("Übernahme") : "↩ " + tt("Rückgabe")}{letzte.ts ? " · " + dateLabel(new Date(letzte.ts)) : ""}</span>
               )}</label>
             <label className="lbl">{tt("Tankstand")}
-              <JosanWahl className="inp" value={tank} onChange={(e) => setTank(e.target.value)}>
+              <JosanWahl className="inp" data-anker="fuhrpark-protokoll-tankstand" data-id={fahrzeug && fahrzeug.id} value={tank} onChange={(e) => setTank(e.target.value)}>
                 {TANKSTAND.map((tk) => <option key={tk} value={tk}>{tk}</option>)}</JosanWahl></label>
             {/* 04.09.2026, audit des champs (B, territoire 3, lignes 99/101/104) :
                 un constat SIGNÉ tient rarement sur une ligne. Les trois champs
                 passent en `.inp.ta` — la hauteur de départ montre ce qu'on
                 approuve, au lieu de le faire défiler sous le curseur. */}
             <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Zustand des Fahrzeugs (wird zugestimmt)")} *
-              <textarea className="inp ta" rows={3} value={zustand} onChange={(e) => setZustand(e.target.value)} placeholder={tt("z. B. sauber, keine neuen Kratzer, Warnweste vorhanden")} /></label>
+              <textarea className="inp ta" rows={3} data-anker="fuhrpark-protokoll-zustand" data-id={fahrzeug && fahrzeug.id} value={zustand} onChange={(e) => setZustand(e.target.value)} placeholder={tt("z. B. sauber, keine neuen Kratzer, Warnweste vorhanden")} /></label>
             <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Mängel / vorhandene Schäden")}
-              <textarea className="inp ta" rows={3} value={maengel} onChange={(e) => setMaengel(e.target.value)} placeholder={tt("vorhandene Kratzer, Dellen … (dokumentieren!)")} /></label>
+              <textarea className="inp ta" rows={3} data-anker="fuhrpark-protokoll-maengel" data-id={fahrzeug && fahrzeug.id} value={maengel} onChange={(e) => setMaengel(e.target.value)} placeholder={tt("vorhandene Kratzer, Dellen … (dokumentieren!)")} /></label>
             {art === "uebernahme" && <>
               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Schriftliche Bedingungen")}
-                <textarea className="inp ta" rows={4} value={bedingungen} onChange={(e) => setBedingungen(e.target.value)}
+                <textarea className="inp ta" rows={4} data-anker="fuhrpark-protokoll-bedingungen" data-id={fahrzeug && fahrzeug.id} value={bedingungen} onChange={(e) => setBedingungen(e.target.value)}
                   placeholder={tt("Bedingungen der Nutzung (werden vom Mitarbeiter bestätigt)")} /></label>
               <label className="lbl fz-prot-check" style={{ gridColumn: "1 / -1" }}>
-                <input type="checkbox" checked={bedingungenOk} onChange={(e) => setBedingungenOk(e.target.checked)} />
+                <input type="checkbox" data-anker="fuhrpark-protokoll-zustimmung" data-id={fahrzeug && fahrzeug.id} checked={bedingungenOk} onChange={(e) => setBedingungenOk(e.target.checked)} />
                 <span>{tt("Ich habe die schriftlichen Bedingungen gelesen und stimme zu.")}</span></label>
               <label className="lbl fz-prot-check" style={{ gridColumn: "1 / -1" }}>
-                <input type="checkbox" checked={schaeden} onChange={(e) => setSchaeden(e.target.checked)} />
+                <input type="checkbox" data-anker="fuhrpark-protokoll-haftung" data-id={fahrzeug && fahrzeug.id} checked={schaeden} onChange={(e) => setSchaeden(e.target.checked)} />
                 <span><b>{tt("Ich bestätige: Schäden und Strafen während meiner Nutzung übernehme ICH.")}</b></span></label>
             </>}
             <div style={{ gridColumn: "1 / -1" }}>
