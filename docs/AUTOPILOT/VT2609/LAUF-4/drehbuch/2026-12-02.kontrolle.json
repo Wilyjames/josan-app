@@ -1678,24 +1678,6 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "nichtkonformitaet_bewertet"
-    },
-    {
-     "profil": "teamleiter",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "nichtkonformitaet"
-    },
-    {
-     "profil": "gf",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "nichtkonformitaet"
-    },
-    {
-     "profil": "qm",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "nichtkonformitaet"
     }
    ],
    "kontrollen": [
@@ -1750,13 +1732,8 @@
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
      "zeile": "src/lib/audit/nichtkonformitaeten.js:848",
-     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
-     "ergebnis": "ok",
-     "an": [
-      "dispo:teamleiter",
-      "dispo:chefin",
-      "dispo:qm"
-     ]
+     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
+     "ergebnis": "ok"
     },
     {
      "porte": "nichtkonformitaetenRepository.bewerten",
@@ -2392,24 +2369,6 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "nichtkonformitaet_sofortmassnahme"
-    },
-    {
-     "profil": "teamleiter",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "nichtkonformitaet"
-    },
-    {
-     "profil": "gf",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "nichtkonformitaet"
-    },
-    {
-     "profil": "qm",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "nichtkonformitaet"
     }
    ],
    "kontrollen": [
@@ -2464,13 +2423,8 @@
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
      "zeile": "src/lib/audit/nichtkonformitaeten.js:848",
-     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
-     "ergebnis": "ok",
-     "an": [
-      "dispo:teamleiter",
-      "dispo:chefin",
-      "dispo:qm"
-     ]
+     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
+     "ergebnis": "ok"
     },
     {
      "porte": "nichtkonformitaetenRepository.sofortmassnahme",
