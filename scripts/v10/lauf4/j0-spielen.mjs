@@ -38,7 +38,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 
 import { Spieler, webcryptoBefund } from "./ecran/spielen.mjs";
-import { ankommen, navigieren, schirmAdresse, schreibungenAbwarten, wiederholtPruefen } from "./ecran/seite.mjs";
+import { ankommen, navigieren, schirmAdresse, schreibungenAbwarten, wiederholtPruefen, toastsHolen } from "./ecran/seite.mjs";
 import { uhrSetzen } from "./ecran/uhr.mjs";
 import { beweisZeile, pruefeBeweisZeile, beweisSchreiben, beweisDatei, herkunftBlock } from "./ecran/beweis.mjs";
 import { PROFIL_KONTO, stateDir } from "./ecran/konten.mjs";
@@ -178,15 +178,19 @@ async function zurueckSpielen(page, g, { trocken, nameMap }) {
   await box.waitFor({ timeout: 8000 });
   await box.locator("input.frage-voll, textarea.frage-voll").first().fill(e.grund);
   await box.locator("button", { hasText: "Zurücknehmen" }).last().click();
+  // LE TÉMOIN EST LE TOAST DE LA MAISON (« Bestätigung von X zurückgenommen »),
+  // jamais le bouton : le bouton reste offert pour le tri-état (mesuré au jeu
+  // réel du 15.10, quatre actes au journal avec le bouton encore offert).
   const nach = await wiederholtPruefen(async () => {
     if (await page.locator(".frage-box").count()) return { ok: false, grund: "la boîte est encore ouverte" };
-    const encore = await page.locator("button", { hasText: "zurücknehmen" }).count();
-    return encore === 0 ? { ok: true } : { ok: false, grund: "le bouton zurücknehmen est encore offert" };
+    const toasts = await toastsHolen(page).catch(() => []);
+    const vu = (toasts || []).some((t) => /zurückgenommen/i.test(String((t && t.text) || t || "")) && String((t && t.text) || t || "").includes(nom));
+    return vu ? { ok: true } : { ok: false, grund: "aucun toast « zurückgenommen » pour " + nom };
   }, { timeoutMs: 15000 });
   const gelesen = nach.ok ? [{ was: g.erwartet.werte[0].was, wert: g.erwartet.werte[0].wert, ok: true }] : [];
   return { statut: nach.ok ? "PASS" : "FAIL", ursache: nach.ok ? null : "wert",
     grund: nach.ok ? "" : `le geste est parti et l'écran ne le montre pas : ${nach.grund || ""}`,
-    gelesen, bezeugt: { art: "pas", grund: `zurücknehmen de ${nom}, Grund posé dans la boîte de la maison` },
+    gelesen, bezeugt: { art: "fil", grund: `toast de la maison « zurückgenommen » pour ${nom}, Grund posé dans la boîte` },
     assertions: [{ ok: nach.ok, phrase: "Bestätigung reprise, bouton éteint" }] };
 }
 
@@ -197,7 +201,7 @@ async function ablehnenSpielen(page, g, { trocken, nameMap }) {
   await schreibungenAbwarten(page);
   await navigieren(page, adr.pfad);
   // Build figé : pas d'ancre antrag.<id> — la carte se trouve par son TEXTE.
-  const karte = page.locator(".kf-item", { hasText: "Vorschuss" }).filter({ hasText: nom }).filter({ hasText: String(e.betrag) });
+  const karte = page.locator(".kf-item", { hasText: "Vorschuss" }).filter({ hasText: nom }).filter({ hasText: String(e.betrag) }).filter({ hasText: "beantragt" });
   const karteLax = page.locator(".kf-item", { hasText: "Vorschuss" });
   try { await page.locator(".kf-item").first().waitFor({ state: "attached", timeout: 30000 }); } catch { /* compte */ }
   const cible = (await karte.count()) ? karte : karteLax;
