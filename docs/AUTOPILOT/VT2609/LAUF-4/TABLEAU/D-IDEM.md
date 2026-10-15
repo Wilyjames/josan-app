@@ -31,7 +31,10 @@ Branche : `l4c-didem`, partie de `origin/v2-socle` = `4f70dd84c` (train 74),
 
 ## RECYCLE — ET LA PASSATION, ÉCRITE POUR LA FENÊTRE SUIVANTE
 
-**RECYCLE D-IDEM `81d6c779d`** — cette fenêtre a dépassé la borne :
+**RECYCLE D-IDEM `2046a08be`** — base à reprendre : socle `ddb4f1d77`
+(trois trains cette nuit, chaîne entière à zéro), **à MERGER dans `l4c-didem`,
+jamais à repartir de zéro** (voir le piège ci-dessous). Cette fenêtre a dépassé
+la borne :
 `context_usage.used_tokens` = **416 892**, soit 1,4 fois les 300 000 du §4
 point 1. Elle pousse, écrit sa passation et s'arrête ; elle n'ouvre PAS la
 campagne de mesure des 39 avis, qui est précisément le travail qu'une fenêtre
