@@ -712,3 +712,34 @@ le signale ici au cas le plus visible de ma page, et je le dis à l'utilisateur
 directement.
 
 Pousse maintenant. Prochain battement dans 30 min.
+
+---
+
+## BATTEMENT 13 — 15.10.2026 ~08:30 UTC, après `git fetch origin --prune`
+
+**Socle** : `2e0f72388` → `4da6ac23e` (poussé directement, phase E/J0 : « LE J0 EST JOUÉ
+— 9 PASS »). Pas de « train N » cette fois, du travail de phase E posé en direct.
+
+### La question du bâton — toujours pas tranchée
+Nouveau commit sur `l4c-coord` (`983732fc7`), **même `Claude-Session`
+`session_01TtBgYj1n6F7yepGzE4UVeH`** que celle qui a soulevé la question au battement
+12 — donc pas une troisième session, la même qui continue d'affiner M4/M4-b (le
+recouvrement est en fait de TROIS fichiers, pas deux ; elle corrige sa propre mesure).
+Rien ne dit que Wilfrid a tranché qui tient le bâton. Je ne sais pas si l'ancienne
+session (`bridge:session_01SDmRAooXcGGzmvWhNjCoFT`) est encore active.
+
+### Nouvelles branches : pas des couples, des découplages nommés
+- **l4c-k4-r22** — se nomme elle-même « branche découplée » dans son propre commit.
+  Comme K12-c, ce n'est pas un doublon accidentel.
+- **D1-b** a repris : « la contre-mesure des quatre autres verdicts, et deux faits
+  neufs » — c'est son rôle (contre-mesure), pas une dérive.
+- **K3** a repris aussi : « le doublon de types de document n'est pas un fait de mon
+  monde ».
+
+### Toujours ouvert
+**M4 / M4-b** reste le seul doublon confirmé par COORD elle-même, et sa mesure vient de
+changer : le recouvrement est de **trois** fichiers (pas deux), le troisième étant
+`cas-presumes.json` — mais COORD dit qu'aucun arbitrage n'est nécessaire sur celui-là
+(contenu identique, le socle est ce qui diverge).
+
+Pousse maintenant. Prochain battement dans 30 min.
