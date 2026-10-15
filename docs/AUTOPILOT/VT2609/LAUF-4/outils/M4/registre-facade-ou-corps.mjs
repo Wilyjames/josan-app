@@ -50,7 +50,20 @@ import { corpsDe, facadeLongue } from "./citations-facade.mjs";
 //  `dokumentAblage.unterschreiben` (`src/lib/dokument/ablage.js:1824`), dont les
 //  paramètres déstructurés courent sur huit lignes. C'est la même que
 //  l'irréductible de D1. 30 lignes laissent donc 22 lignes de marge.
-const FENETRE_DU_CORPS = 30;
+//  ET D1 A TROUVÉ LE TROU DE CET HISTOGRAMME, CHEZ ELLE PUIS CHEZ MOI : UN
+//  MAXIMUM MESURÉ SUR L'ENSEMBLE QUI RÉUSSIT NE DIT RIEN DE CELUI QUI ÉCHOUE.
+//  Une citation qui ne s'équilibre pas N'ENTRE PAS dans l'histogramme, donc le
+//  maximum qu'il affiche ne borne que les portes déjà acceptées, et une fenêtre
+//  trop courte se lirait comme « mauvaise citation » au lieu de « mauvais
+//  instrument ». Chez elle, `unterschreiben` manquait au maximum POUR CETTE
+//  RAISON (sa citation est périmée sur sa tête) : son histogramme disait 3, et
+//  une borne de 5 justifiée par lui aurait reperdu la signature de 8.
+//  LE REMÈDE : toute porte qui ne s'équilibre pas est RÉESSAYÉE avec une fenêtre
+//  volontairement démesurée. Si elle s'équilibre là, la faute est À MA FENÊTRE
+//  et l'outil le dit avec ce mot ; sinon la citation est bien en cause. Ainsi
+//  une fenêtre trop courte ne peut plus se déguiser en citation périmée.
+const FENETRE_DU_CORPS = Number(process.env.M4_FENETRE_DU_CORPS || 30);
+const FENETRE_DEMESUREE = 400;   // sert UNIQUEMENT à accuser ma propre fenêtre
 function ouvreUnCorps(lignes, i0, fenetre = FENETRE_DU_CORPS) {
   const dep = lignes[i0].indexOf("(");
   if (dep < 0) return { ok: false, cause: "la ligne citée ne porte AUCUNE parenthèse" };
@@ -187,9 +200,23 @@ for (const t of g.tore || []) {
   // LA SECONDE CLAUSE, INDÉPENDANTE DE LA PREMIÈRE : le nom concorde, mais la
   // ligne ouvre-t-elle un corps ? Un nom juste sur un appel ne vaut rien.
   const corpsOuvert = ouvreUnCorps(a, z - 1);
-  if (!corpsOuvert.ok) { sansNom.push({ porte: t.porte, ort: `${f}:${z}`, cause: `la ligne citée déclare bien « ${nomLu} » MAIS ${corpsOuvert.cause}`, ligne: l.trim().slice(0, 90) }); continue; }
+  if (!corpsOuvert.ok) {
+    // AVANT D'ACCUSER LA CITATION, ACCUSER MA FENÊTRE (la leçon de D1).
+    const large = ouvreUnCorps(a, z - 1, FENETRE_DEMESUREE);
+    if (large.ok) {
+      vu.portesQuUneFenetrePlusLargeSAUVE = (vu.portesQuUneFenetrePlusLargeSAUVE || 0) + 1;
+      sansNom.push({ porte: t.porte, ort: `${f}:${z}`,
+        cause: `MA FENÊTRE EST TROP COURTE, la citation est bonne : « ${nomLu} » s équilibre en ${large.lignes} lignes, et ma fenêtre en vaut ${FENETRE_DU_CORPS}`,
+        ligne: l.trim().slice(0, 90) });
+      continue;
+    }
+    sansNom.push({ porte: t.porte, ort: `${f}:${z}`, cause: `la ligne citée déclare bien « ${nomLu} » MAIS ${corpsOuvert.cause} (ni même en ${FENETRE_DEMESUREE} lignes : ${large.cause})`, ligne: l.trim().slice(0, 90) });
+    continue;
+  }
   vu.corpsOuverts = (vu.corpsOuverts || 0) + 1;
-  vu.fenetreLaPlusLarge = Math.max(vu.fenetreLaPlusLarge || 0, corpsOuvert.lignes);
+  // Le maximum ne vaut que pour les portes ACCEPTÉES : c'est dit dans le nom du
+  // champ, parce qu'un maximum silencieux sur un sous-ensemble est un faux.
+  vu.fenetreLaPlusLargeParmiLesPortesACCEPTEES = Math.max(vu.fenetreLaPlusLargeParmiLesPortesACCEPTEES || 0, corpsOuvert.lignes);
   const nom = nomLu;
   vu.nomsReconnus++;
   // Les deux détecteurs de façade sont éprouvés avec le nom DÉCLARÉ (celui que

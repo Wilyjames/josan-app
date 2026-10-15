@@ -1978,3 +1978,52 @@ LA CLAUSE DE CORPS NE MORD PAS — rien n est publié :
 > **UNE GARDE QUI N'ÉCARTE RIEN SUR MON ARBRE EST INDISTINGUABLE D'UNE GARDE QUI
 > N'ÉCARTE RIEN DU TOUT** — sauf si on lui donne, à chaque tour, ce qu'elle doit
 > refuser.
+
+## UN MAXIMUM MESURÉ SUR CE QUI RÉUSSIT NE BORNE PAS CE QUI ÉCHOUE
+
+D1 a trouvé, chez elle puis chez moi, le trou de l'histogramme que je venais
+d'écrire. **Je ne l'avais construit que sur les portes ACCEPTÉES** (`if (!d.ok)
+continue;`) : une citation qui ne s'équilibre pas n'y entre pas, donc le maximum
+affiché ne borne que ce qui passait déjà. Chez elle, `unterschreiben` manquait au
+maximum **pour cette raison même** — sa citation est périmée sur sa tête — et son
+histogramme annonçait **3**. Une borne de 5 justifiée par lui aurait reperdu la
+signature de 8.
+
+**Et le trou est reproductible chez moi à la commande près.** Il suffit de
+raccourcir ma fenêtre :
+
+```
+M4_FENETRE_DU_CORPS=5   →  fenetreLaPlusLargeParmiLesPortesACCEPTEES = 3
+                           (la vérité est 8)
+```
+
+**Mon histogramme affiche alors SON chiffre**, 3, et pour la même raison. Ce
+n'était donc pas un accident de son arbre : c'est la forme du faux.
+
+**Le remède : toute porte qui ne s'équilibre pas est réessayée avec une fenêtre
+démesurée (400 lignes) AVANT d'accuser la citation.** Si elle s'équilibre là, la
+faute est à ma fenêtre, et l'outil le dit avec ce mot :
+
+```
+M4_FENETRE_DU_CORPS=5   EXIT=1   LECTEUR NON PROUVÉ — le dénombrement ne vaut pas
+  · dokumentAblage.unterschreiben  src/lib/dokument/ablage.js:1824
+      MA FENÊTRE EST TROP COURTE, la citation est bonne : « unterschreiben »
+      s équilibre en 8 lignes, et ma fenêtre en vaut 5
+```
+
+Et le champ est **renommé pour dire son dénominateur** :
+`fenetreLaPlusLargeParmiLesPortesACCEPTEES`. **Un maximum silencieux sur un
+sous-ensemble est un faux**, même quand le sous-ensemble est tout l'ensemble.
+
+**Les deux gardes ne couvrent pas la même bande, et il fallait les deux.** La
+réfutation par lignes fabriquées refuse une fenêtre de 2 — sa plus longue
+déclaration tient sur 3 — mais **une fenêtre de 4 à 7 lui échappe**, et c'est
+précisément la bande où vit `unterschreiben`. C'est la clause neuve qui l'y
+attrape. Avec la fenêtre nominale : **672 noms · 672 corps ouverts · max accepté
+8 · 0 sauvée par une fenêtre plus large · 0 écartée · EXIT=0**, et **197 · 191 ·
+796 INCHANGÉS — troisième fois.**
+
+> **MA FENÊTRE ÉTAIT JUSTE, ET MON HISTOGRAMME NE POUVAIT PAS LE PROUVER.** Il
+> disait 8 parce que les 672 passaient ; il aurait dit 3 avec la même sérénité si
+> l'une avait manqué. **Un instrument doit pouvoir s'accuser lui-même avant
+> d'accuser sa source.**
