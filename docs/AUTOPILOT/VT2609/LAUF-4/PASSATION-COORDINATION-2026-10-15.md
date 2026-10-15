@@ -337,6 +337,22 @@ redemander.
   revision du Drehbuch contre laquelle il a ete ecrit — ce contrat ne
   s ecrivait nulle part** (M4 ; son monde-du-banc.mjs est le modele, 20 ms
   pour dire qu une course de 470 s ne mesure plus ce qu elle croit).
+- **UN CHIFFRE QUI FLATTE VOYAGE AUSSI VITE QU UN CHIFFRE QUI ALARME** (15.10,
+  la 14e forme, et celle qui a failli coûter le plus cher). Annonce : « 2 316
+  des 3 163 BLOCKED, 73 %, sont des non-jouabilites JUSTES — aucune correction
+  due, une exclusion a signer ». L ECHANTILLON COMMANDE L A TUE : 30 lignes
+  tirees systematiquement, LES TRENTE portaient « geste : ok → refus ». Mesure
+  sur toute la famille : des 1 949 cellules de refus d app, **1 889 (97 %) sont
+  portees par un geste LUI-MEME EN ECHEC**. Le raisonnement de la cellule etait
+  juste — un acte refuse n a pas d ecriture a doubler — MAIS LA CONCLUSION NE
+  S EN DEDUISAIT PAS : corriger le geste fait disparaitre la cellule. **Le vrai
+  chiffre est 413 (13 %), pas 2 316 (73 %)**, et les 1 889 tomberont avec le
+  travail au lieu d etre signees. **Les classer « justes » aurait fait signer a
+  Wilfrid une exclusion pour un travail entierement a faire.**
+  La regle qui en sort, et elle vise le relais autant que l auteur : UNE
+  CELLULE JUSTEMENT NON JOUABLE EN AVAL D UN GESTE EN ECHEC N EST PAS UNE
+  EXCLUSION, C EST DU TRAVAIL. Et : on n annonce pas le resultat d un
+  echantillon avant de l avoir.
 - **UN DIAGNOSTIC EXACT N EST PAS UNE PRESCRIPTION** (A2, verdicts 34-38 :
   sa cause etait juste, le remede implicite — retirer la ligne — otait a une
   dette sans bascule sa seule protection ; K12 a BORNE au lieu de retirer).
