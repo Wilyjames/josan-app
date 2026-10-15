@@ -1,0 +1,927 @@
+{
+ "_quoi": "LES GABARITS NON SUBSTITUÉS DU GÉNÉRATEUR, et les TROIS mécanismes qu'il faudrait pour les résoudre. Mesuré le 15.10.2026 par M4.",
+ "_mesCorrections": [
+  "j'ai annoncé « 47 gabarits » pour les 605 cellules : 47 était le compte du sous-ensemble de 474. SUR LES 605 IL Y EN A 59. Mon nombre minimisait le travail, je le corrige à la hausse.",
+  "j'ai écrit que le générateur « SAIT quel geste antérieur a créé l'objet », et j'en ai conclu que « s'il le nomme, il peut le résoudre ». SEULS 11 DES 59 GABARITS NOMMENT UNE PORTE SOURCE : ma conclusion ne valait que pour un cinquième des cas et je l'avais donnée pour tous."
+ ],
+ "ceQueLeLecteurVoit": {
+  "cellules": 605,
+  "avecGabaritLisible": 605,
+  "gabaritsDistincts": 59,
+  "portes": 82,
+  "gestes": 373
+ },
+ "resume": {
+  "CHAINE": {
+   "gabarits": 11,
+   "cellules": 166,
+   "portes": 27
+  },
+  "MONDE": {
+   "gabarits": 35,
+   "cellules": 237,
+   "portes": 43
+  },
+  "SANS-SOURCE": {
+   "gabarits": 13,
+   "cellules": 202,
+   "portes": 24
+  }
+ },
+ "_remedes": {
+  "CHAINE": "le générateur relit la chaîne du jour et prend l'identifiant que la porte nommée a rendu — il connaît déjà le nom de cette porte, il l'écrit",
+  "MONDE": "une REQUÊTE AU MONDE sur les attributs décrits, et NON la chaîne : ce n'est pas le même code, et c'est pour cela que ce n'est pas un seul remède",
+  "SANS-SOURCE": "RIEN à résoudre mécaniquement : personne n'a dit d'où l'identifiant vient. CELUI-LÀ DEMANDE UNE DÉCISION HUMAINE — nommer la source — avant tout code"
+ },
+ "gabarits": [
+  {
+   "champ": "id",
+   "gabarit": "{id du Befund posé par befundAnlegen}",
+   "mecanisme": "CHAINE",
+   "porteSource": "befundAnlegen",
+   "cellules": 45,
+   "portes": [
+    "befundRepository.aufgabeTrennen",
+    "befundRepository.aufgabeVerknuepfen",
+    "befundRepository.befundAbschliessen",
+    "befundRepository.befundAnlegen",
+    "befundRepository.befundWiedereroeffnen",
+    "befundRepository.befundZuruecknehmen"
+   ],
+   "modules": [
+    "statistik"
+   ],
+   "exposees": 1
+  },
+  {
+   "champ": "id",
+   "gabarit": "{id de la Fahrt manuelle VT2609-B05 Darmstad…",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 43,
+   "portes": [
+    "fahrgemeinschaftRepository.aendern",
+    "fahrgemeinschaftRepository.anlegen",
+    "fahrgemeinschaftRepository.aussteigen",
+    "fahrgemeinschaftRepository.einsteigen",
+    "fahrgemeinschaftRepository.loeschen",
+    "fahrgemeinschaftRepository.wiederherstellen"
+   ],
+   "modules": [
+    "fahrgemeinschaft"
+   ],
+   "exposees": 36
+  },
+  {
+   "champ": "belegId",
+   "gabarit": "{belegId}",
+   "mecanisme": "SANS-SOURCE",
+   "porteSource": null,
+   "cellules": 42,
+   "portes": [
+    "kraftstoffRepository.belegPruefen",
+    "kraftstoffRepository.erinnern",
+    "kraftstoffRepository.pruefungWiederOeffnen",
+    "kraftstoffRepository.tankbelegDirektAnlegen",
+    "kraftstoffRepository.tankbelegDirektLoeschen",
+    "kraftstoffRepository.tankbelegWiederherstellen"
+   ],
+   "modules": [
+    "kraftstoff"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "anfrageId",
+   "gabarit": "{anfrageId}",
+   "mecanisme": "SANS-SOURCE",
+   "porteSource": null,
+   "cellules": 37,
+   "portes": [
+    "kraftstoffRepository.ablehnen",
+    "kraftstoffRepository.anfrageWiederOeffnen",
+    "kraftstoffRepository.annehmen",
+    "kraftstoffRepository.freigabeKorrigieren",
+    "kraftstoffRepository.rueckzahlungAnfordern"
+   ],
+   "modules": [
+    "kraftstoff"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id de l'Aushang rendu par erstellen>",
+   "mecanisme": "CHAINE",
+   "porteSource": "erstellen",
+   "cellules": 27,
+   "portes": [
+    "anschlaegeRepository.aendern",
+    "anschlaegeRepository.alsGelesen",
+    "anschlaegeRepository.erstellen",
+    "anschlaegeRepository.lesungZuruecknehmen",
+    "anschlaegeRepository.loeschen"
+   ],
+   "modules": [
+    "anschlaege"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "transaktionId",
+   "gabarit": "{transaktionId}",
+   "mecanisme": "SANS-SOURCE",
+   "porteSource": null,
+   "cellules": 27,
+   "portes": [
+    "kraftstoffRepository.belegverlustErfassen",
+    "kraftstoffRepository.chatSenden",
+    "kraftstoffRepository.vorschussFehlend"
+   ],
+   "modules": [
+    "kraftstoff"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "id",
+   "gabarit": "{lohnabzugId}",
+   "mecanisme": "SANS-SOURCE",
+   "porteSource": null,
+   "cellules": 27,
+   "portes": [
+    "kraftstoffRepository.lohnabzugAblehnen",
+    "kraftstoffRepository.lohnabzugBestaetigen",
+    "kraftstoffRepository.lohnabzugStornieren"
+   ],
+   "modules": [
+    "kraftstoff"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "id",
+   "gabarit": "{id de la proposition posée par vorschlagen}",
+   "mecanisme": "CHAINE",
+   "porteSource": "vorschlagen",
+   "cellules": 26,
+   "portes": [
+    "entscheidungRepository.korrigieren",
+    "entscheidungRepository.statusSetzen",
+    "entscheidungRepository.vorschlagen",
+    "entscheidungRepository.wirkungErfassen"
+   ],
+   "modules": [
+    "statistik"
+   ],
+   "exposees": 16
+  },
+  {
+   "champ": "id",
+   "gabarit": "{rueckzahlungId}",
+   "mecanisme": "SANS-SOURCE",
+   "porteSource": null,
+   "cellules": 22,
+   "portes": [
+    "kraftstoffRepository.rueckzahlungErledigen",
+    "kraftstoffRepository.rueckzahlungWiederOeffnen"
+   ],
+   "modules": [
+    "kraftstoff"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id de la Entscheidung wahl unterkunft au sc…",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 20,
+   "portes": [
+    "unterkunftEntscheidungRepository.rueckblickSetzen",
+    "unterkunftEntscheidungRepository.schrittSetzen"
+   ],
+   "modules": [
+    "unterkunft"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "projektId",
+   "gabarit": "<id du projet VT2609-B03 Karlsruhe> ;…",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 18,
+   "portes": [
+    "projekteRepository.varianteAnnehmen",
+    "projekteRepository.varianteSpeichern",
+    "projekteRepository.varianteVerwerfen"
+   ],
+   "modules": [
+    "projekte"
+   ],
+   "exposees": 7
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id du contrat de vt2609-uk-03>",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 18,
+   "portes": [
+    "unterkunftVertragRepository.aendern",
+    "unterkunftVertragRepository.beenden"
+   ],
+   "modules": [
+    "unterkunft"
+   ],
+   "exposees": 7
+  },
+  {
+   "champ": "verlustId",
+   "gabarit": "{verlustId}",
+   "mecanisme": "SANS-SOURCE",
+   "porteSource": null,
+   "cellules": 14,
+   "portes": [
+    "kraftstoffRepository.belegEinreichen",
+    "kraftstoffRepository.belegErgaenzen",
+    "kraftstoffRepository.belegverlustErfassen",
+    "kraftstoffRepository.belegverlustZuruecknehmen"
+   ],
+   "modules": [
+    "kraftstoff"
+   ],
+   "exposees": 1
+  },
+  {
+   "champ": "projektId",
+   "gabarit": "<id du projet VT2609-B03 Karlsruhe>",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 13,
+   "portes": [
+    "projekteRepository.nachtragErfassen",
+    "projekteRepository.varianteSpeichern"
+   ],
+   "modules": [
+    "projekte"
+   ],
+   "exposees": 13
+  },
+  {
+   "champ": "bewegungId",
+   "gabarit": "{bewegungId}",
+   "mecanisme": "SANS-SOURCE",
+   "porteSource": null,
+   "cellules": 12,
+   "portes": [
+    "kraftstoffRepository.bewegungStornieren",
+    "kraftstoffRepository.vorschussFehlend"
+   ],
+   "modules": [
+    "kraftstoff"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id du candidat posé par kandidatHinzufuegen>",
+   "mecanisme": "CHAINE",
+   "porteSource": "kandidatHinzufuegen",
+   "cellules": 12,
+   "portes": [
+    "unterkunftEntscheidungRepository.kandidatEntfernen",
+    "unterkunftEntscheidungRepository.kandidatHinzufuegen"
+   ],
+   "modules": [
+    "unterkunft"
+   ],
+   "exposees": 1
+  },
+  {
+   "champ": "transaktionId",
+   "gabarit": "{transaktionId} ; dateiId = {date…",
+   "mecanisme": "SANS-SOURCE",
+   "porteSource": null,
+   "cellules": 11,
+   "portes": [
+    "kraftstoffRepository.belegEinreichen",
+    "kraftstoffRepository.belegErgaenzen"
+   ],
+   "modules": [
+    "kraftstoff"
+   ],
+   "exposees": 6
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id de la ligne Büro de m01 du 26.11, rendue…",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 11,
+   "portes": [
+    "bueroRepository.bearbeiten",
+    "bueroRepository.monatPruefen",
+    "bueroRepository.pruefen",
+    "bueroRepository.pruefungAufheben"
+   ],
+   "modules": [
+    "lohn"
+   ],
+   "exposees": 1
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id d'une ligne Büro de m05 du 26.11, rendue…",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 11,
+   "portes": [
+    "bueroRepository.eintragen",
+    "bueroRepository.loeschen"
+   ],
+   "modules": [
+    "lohn"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id du projet VT2609-B08 LAUF 4 Essai>",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 11,
+   "portes": [
+    "projekteRepository.anlegen",
+    "projekteRepository.loeschen"
+   ],
+   "modules": [
+    "projekte"
+   ],
+   "exposees": 1
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id de la décision tenue par entscheidungFes…",
+   "mecanisme": "CHAINE",
+   "porteSource": "entscheidungFes",
+   "cellules": 11,
+   "portes": [
+    "unterkunftEntscheidungRepository.entscheidungFesthalten",
+    "unterkunftEntscheidungRepository.entscheidungZuruecknehmen"
+   ],
+   "modules": [
+    "unterkunft"
+   ],
+   "exposees": 1
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id de la ligne Büro de m05 du 26.11, jetée …",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 10,
+   "portes": [
+    "bueroRepository.wiederherstellen"
+   ],
+   "modules": [
+    "lohn"
+   ],
+   "exposees": 10
+  },
+  {
+   "champ": "abrechnungId",
+   "gabarit": "<id du décompte posé par abrechnun…",
+   "mecanisme": "CHAINE",
+   "porteSource": "abrechnun",
+   "cellules": 10,
+   "portes": [
+    "zeitbefundRepository.abrechnungNachtragen",
+    "zeitbefundRepository.abrechnungZuruecknehmen"
+   ],
+   "modules": [
+    "zeitbefund"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "antragId",
+   "gabarit": "<id de l'Antrag posé par abwesenheitEi…",
+   "mecanisme": "CHAINE",
+   "porteSource": "abwesenheitEi",
+   "cellules": 10,
+   "portes": [
+    "zeitbefundRepository.abwesenheitEintragen",
+    "zeitbefundRepository.abwesenheitZuruecknehmen"
+   ],
+   "modules": [
+    "zeitbefund"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "korrekturId",
+   "gabarit": "<id du décompte abrechnungSetzen>",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 10,
+   "portes": [
+    "zeitbefundRepository.korrekturAlsGelesen"
+   ],
+   "modules": [
+    "zeitbefund"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id de la ligne Büro validée de m01 du 26.11>",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 9,
+   "portes": [
+    "bueroRepository.pruefungAufheben"
+   ],
+   "modules": [
+    "lohn"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "zahlungId",
+   "gabarit": "<id de la Zahlung de 350 € posée par …",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 9,
+   "portes": [
+    "unterkunftRepository.zahlungLoeschen"
+   ],
+   "modules": [
+    "unterkunft"
+   ],
+   "exposees": 9
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id du contrat de vt2609-uk-03 clos par been…",
+   "mecanisme": "CHAINE",
+   "porteSource": "been",
+   "cellules": 9,
+   "portes": [
+    "unterkunftVertragRepository.wiederOeffnen"
+   ],
+   "modules": [
+    "unterkunft"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "vertragId",
+   "gabarit": "<id du contrat de vt2609-uk-03>",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 9,
+   "portes": [
+    "unterkunftZahlungRepository.planErzeugen"
+   ],
+   "modules": [
+    "unterkunft"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "id",
+   "gabarit": "{id du message posté par kanalRepository.sen…",
+   "mecanisme": "CHAINE",
+   "porteSource": "kanalRepository.sen",
+   "cellules": 8,
+   "portes": [
+    "kanalRepository.pinnen"
+   ],
+   "modules": [
+    "ln"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id du Nachtrag N-001 de VT2609-B03>",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 8,
+   "portes": [
+    "projekteRepository.nachtragErfassen",
+    "projekteRepository.nachtragStatus"
+   ],
+   "modules": [
+    "projekte"
+   ],
+   "exposees": 8
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id lehre:ln:… rendu par lehreSchreiben (leh…",
+   "mecanisme": "CHAINE",
+   "porteSource": "lehreSchreiben",
+   "cellules": 7,
+   "portes": [
+    "lehrenRepository.lehreSchliessen"
+   ],
+   "modules": [
+    "lib"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id du projet VT2609-B03 Karlsruhe>",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 6,
+   "portes": [
+    "projekteRepository.aendern"
+   ],
+   "modules": [
+    "projekte"
+   ],
+   "exposees": 6
+  },
+  {
+   "champ": "id",
+   "gabarit": "{id d'un Befund du mois 2026-11}",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 5,
+   "portes": [
+    "befundRepository.aufgabeTrennen",
+    "befundRepository.aufgabeVerknuepfen",
+    "befundRepository.befundAbschliessen",
+    "befundRepository.befundWiedereroeffnen",
+    "befundRepository.befundZuruecknehmen"
+   ],
+   "modules": [
+    "statistik"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "id",
+   "gabarit": "{id d'un second Befund de la même Baustelle}",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 5,
+   "portes": [
+    "befundRepository.aufgabeTrennen",
+    "befundRepository.aufgabeVerknuepfen",
+    "befundRepository.befundAbschliessen",
+    "befundRepository.befundWiedereroeffnen",
+    "befundRepository.befundZuruecknehmen"
+   ],
+   "modules": [
+    "statistik"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "dateiId",
+   "gabarit": "{dateiId}",
+   "mecanisme": "SANS-SOURCE",
+   "porteSource": null,
+   "cellules": 4,
+   "portes": [
+    "kraftstoffRepository.tankbelegDirektAnlegen"
+   ],
+   "modules": [
+    "kraftstoff"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "clientRequestId",
+   "gabarit": "{clientRequestId} ; schichtId =…",
+   "mecanisme": "SANS-SOURCE",
+   "porteSource": null,
+   "cellules": 2,
+   "portes": [
+    "kraftstoffRepository.einreichen"
+   ],
+   "modules": [
+    "kraftstoff"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "dateiId",
+   "gabarit": "{dateiId2}",
+   "mecanisme": "SANS-SOURCE",
+   "porteSource": null,
+   "cellules": 2,
+   "portes": [
+    "kraftstoffRepository.tankbelegDirektAnlegen"
+   ],
+   "modules": [
+    "kraftstoff"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "zahlungId",
+   "gabarit": "<id de la Zahlung de 350 € posée>",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 2,
+   "portes": [
+    "unterkunftRepository.zahlungErfassen",
+    "unterkunftRepository.zahlungLoeschen"
+   ],
+   "modules": [
+    "unterkunft"
+   ],
+   "exposees": 2
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id du contrat Beendet>",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 2,
+   "portes": [
+    "unterkunftVertragRepository.beenden",
+    "unterkunftVertragRepository.wiederOeffnen"
+   ],
+   "modules": [
+    "unterkunft"
+   ],
+   "exposees": 1
+  },
+  {
+   "champ": "abrechnungId",
+   "gabarit": "<même décompte>",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 2,
+   "portes": [
+    "zeitbefundRepository.abrechnungZuruecknehmen"
+   ],
+   "modules": [
+    "zeitbefund"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "clientRequestId",
+   "gabarit": "{clientRequestId2} ; schichtId …",
+   "mecanisme": "SANS-SOURCE",
+   "porteSource": null,
+   "cellules": 1,
+   "portes": [
+    "kraftstoffRepository.einreichen"
+   ],
+   "modules": [
+    "kraftstoff"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "clientRequestId",
+   "gabarit": "{clientRequestId3} ; schichtId …",
+   "mecanisme": "SANS-SOURCE",
+   "porteSource": null,
+   "cellules": 1,
+   "portes": [
+    "kraftstoffRepository.einreichen"
+   ],
+   "modules": [
+    "kraftstoff"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "id",
+   "gabarit": "{id d'un second message du fil}",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 1,
+   "portes": [
+    "kanalRepository.pinnen"
+   ],
+   "modules": [
+    "ln"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "id",
+   "gabarit": "{id de la Klärung posée par klaerungReposito…",
+   "mecanisme": "CHAINE",
+   "porteSource": "klaerungReposito",
+   "cellules": 1,
+   "portes": [
+    "klaerungRepository.abschliessen"
+   ],
+   "modules": [
+    "ln"
+   ],
+   "exposees": 1
+  },
+  {
+   "champ": "id",
+   "gabarit": "{id d'une seconde Klärung}",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 1,
+   "portes": [
+    "klaerungRepository.abschliessen"
+   ],
+   "modules": [
+    "ln"
+   ],
+   "exposees": 1
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id de la ligne Büro de m03 du 26.11, rendue…",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 1,
+   "portes": [
+    "bueroRepository.pruefen"
+   ],
+   "modules": [
+    "lohn"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id d'une version datée de novembre, posée a…",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 1,
+   "portes": [
+    "lohnRepository.konditionenZuruecknehmen"
+   ],
+   "modules": [
+    "lohn"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id du projet VT2609-B09 LAUF 4 Essai>",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 1,
+   "portes": [
+    "projekteRepository.loeschen"
+   ],
+   "modules": [
+    "projekte"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "id",
+   "gabarit": "{id d'une seconde proposition}",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 1,
+   "portes": [
+    "entscheidungRepository.wirkungErfassen"
+   ],
+   "modules": [
+    "statistik"
+   ],
+   "exposees": 1
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id d'une décision dont le von tombe en nove…",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 1,
+   "portes": [
+    "unterkunftEntscheidungRepository.entscheidungZuruecknehmen"
+   ],
+   "modules": [
+    "unterkunft"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id d'une Entscheidung au schritt beendet do…",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 1,
+   "portes": [
+    "unterkunftEntscheidungRepository.rueckblickSetzen"
+   ],
+   "modules": [
+    "unterkunft"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id d'une Entscheidung wahl unterkunft dont …",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 1,
+   "portes": [
+    "unterkunftEntscheidungRepository.schrittSetzen"
+   ],
+   "modules": [
+    "unterkunft"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id du contrat posé>",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 1,
+   "portes": [
+    "unterkunftVertragRepository.anlegen"
+   ],
+   "modules": [
+    "unterkunft"
+   ],
+   "exposees": 1
+  },
+  {
+   "champ": "id",
+   "gabarit": "<id d'un contrat Beendet dont le bis tombe e…",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 1,
+   "portes": [
+    "unterkunftVertragRepository.wiederOeffnen"
+   ],
+   "modules": [
+    "unterkunft"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "vertragId",
+   "gabarit": "<id d'un contrat de vt2609-uk-04 comm…",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 1,
+   "portes": [
+    "unterkunftZahlungRepository.planErzeugen"
+   ],
+   "modules": [
+    "unterkunft"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "antragId",
+   "gabarit": "<Antrag daté de novembre>",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 1,
+   "portes": [
+    "zeitbefundRepository.abwesenheitZuruecknehmen"
+   ],
+   "modules": [
+    "zeitbefund"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "antragId",
+   "gabarit": "<même id>",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 1,
+   "portes": [
+    "zeitbefundRepository.abwesenheitZuruecknehmen"
+   ],
+   "modules": [
+    "zeitbefund"
+   ],
+   "exposees": 0
+  },
+  {
+   "champ": "korrekturId",
+   "gabarit": "<même id>",
+   "mecanisme": "MONDE",
+   "porteSource": null,
+   "cellules": 1,
+   "portes": [
+    "zeitbefundRepository.korrekturAlsGelesen"
+   ],
+   "modules": [
+    "zeitbefund"
+   ],
+   "exposees": 0
+  }
+ ],
+ "ecarts": [],
+ "verdict": "LECTEUR PROUVÉ — les trois mécanismes couvrent les 59 gabarits"
+}

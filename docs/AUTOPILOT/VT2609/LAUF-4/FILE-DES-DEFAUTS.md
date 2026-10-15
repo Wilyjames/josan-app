@@ -1686,3 +1686,58 @@ passage** :
 **Aucun des nombres de cette section n'est écrit à la main** : ils sortent de
 `node docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/file-des-defauts.mjs`, qui reste à
 **EXIT=0, 2 579 / 2 579, zéro non rangé**.
+
+---
+
+## LES 59 GABARITS — **trois mécanismes, pas un, et deux de mes chiffres corrigés contre moi**
+
+`outils/M4/gabarits-non-substitues.mjs`, **EXIT=0**, sortie
+`GABARITS-NON-SUBSTITUES-M4.json`. Lecteur prouvé : **605 cellules, 605 gabarits
+lisibles, 82 portes, 373 gestes** — et l'outil **sort à 1** si un seul gabarit
+n'entre dans aucun mécanisme.
+
+### ① DEUX DE MES PROPRES CHIFFRES ÉTAIENT FAUX, ET LES DEUX DANS LE SENS QUI M'ARRANGEAIT
+
+1. **J'ai annoncé « 47 gabarits » pour les 605 cellules.** 47 était le compte du
+   sous-ensemble de **474**. **Sur les 605 il y en a 59.** Mon nombre minimisait
+   le travail à faire ; **je le corrige à la hausse.**
+2. **J'ai écrit que le générateur « SAIT quel geste antérieur a créé l'objet et
+   écrit sa description au lieu de son identifiant »**, et j'en ai conclu, à la
+   coordination : *« s'il le nomme, il peut le résoudre. »* **Mesuré : seuls 11
+   des 59 gabarits nomment une porte source.** Ma conclusion ne valait que pour
+   **un cinquième** des cas et **je l'avais donnée pour tous.**
+
+### ② ET IL FAUT TROIS MÉCANISMES, QUI NE SE POSENT PAS AU MÊME ENDROIT
+
+| mécanisme | gabarits | cellules | portes | ce qu'il faut |
+|---|---|---|---|---|
+| **CHAÎNE** — le gabarit **nomme** la porte créatrice (« *posé par `befundAnlegen`* ») | **11** | **166** | 27 | le générateur relit la chaîne du jour et prend l'identifiant que cette porte a rendu. **Il connaît déjà son nom : il l'écrit** |
+| **MONDE** — le gabarit **décrit un objet du monde** par ses attributs (« *id du projet VT2609-B03 Karlsruhe* ») | **35** | **237** | 43 | une **requête au monde** sur les attributs décrits, **et non la chaîne** : ce n'est pas le même code |
+| **SANS-SOURCE** — le gabarit ne porte **que le nom du champ** (`{belegId}`) | **13** | **202** | 24 | **rien à résoudre mécaniquement** |
+
+> **ET C'EST LE TROISIÈME QUI COMPTE : 202 CELLULES — UN TIERS — NE SE RÉSOLVENT
+> PAR AUCUN MÉCANISME, PARCE QUE PERSONNE N'A DIT D'OÙ L'IDENTIFIANT VIENT.**
+> `{belegId}`, `{anfrageId}`, `{transaktionId}`, `{verlustId}`, `{bewegungId}`,
+> `{dateiId}`, `{clientRequestId}`, `{lohnabzugId}`, `{rueckzahlungId}` : le
+> générateur n'a pas écrit une description incomplète, **il a écrit le nom du
+> trou.** Celles-là **demandent une décision humaine — nommer la source —
+> AVANT tout code.**
+
+**CE QUE CELA CHANGE POUR LE ROUTAGE** : « donner au générateur la substitution
+des gabarits » n'est **pas une tâche**, c'en est **trois**, dont une qui n'est
+pas du code. **Un lot qui prendrait les 605 d'un bloc buterait sur 202 cellules
+au tiers du chemin**, sans savoir qu'elles ne sont pas de même nature que les
+403 autres.
+
+### ③ CE QUI SE FERME LE PLUS VITE, et je corrige encore ma recommandation
+
+Les gabarits les plus gros sont du mécanisme **CHAÎNE**, donc les résolubles :
+`{id du Befund posé par befundAnlegen}` **45 cellules sur 6 portes**,
+`<id de l'Aushang rendu par erstellen>` **27 sur 5**,
+`{id de la proposition posée par vorschlagen}` **26 sur 4**,
+`<id du candidat posé par kandidatHinzufuegen>` **12 sur 2**. **Quatre gabarites
+pour 110 cellules, et le générateur nomme déjà la porte dans les quatre.**
+C'est **par là** qu'il faut commencer — pas par `kraftstoff`, que j'avais
+recommandé, et dont les plus gros gabarits (`{belegId}` 42, `{anfrageId}` 37,
+`{transaktionId}` 27) sont **tous du mécanisme SANS-SOURCE**, c'est-à-dire ceux
+qui attendent une décision et non du code.
