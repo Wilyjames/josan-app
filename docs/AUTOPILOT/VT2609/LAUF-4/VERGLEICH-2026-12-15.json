@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "31322220364ac9b34f62343811ecc39222f74baa",
-    "kopfKurz": "313222203",
+    "kopf": "74fdce5d3487c7414d82a2c275ce033679ce5fd3",
+    "kopfKurz": "74fdce5d3",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -27,15 +27,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 30,
+    "A": 28,
     "B": 0,
     "C": 0,
     "K": 1,
     "I": 0,
     "M": 40,
-    "OFFEN": 46
+    "OFFEN": 48
   },
-  "offen": 71,
+  "offen": 69,
   "ohneGeste": [],
   "gesten": [
     {
@@ -416,11 +416,11 @@
       "id": "2026-12-15|material|materiallage|B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 35 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück im Lager, am Kasten vom 04.01.2027 reserviert » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 35 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück noch bei mir » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : 31 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück im Lager, am Kasten vom 04.01.2027 reserviert » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 31 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück noch bei mir » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "35 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück im Lager, am Kasten vom 04.01.2027 reserviert » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 35 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück noch bei mir » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan"
+        "motif": "31 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück im Lager, am Kasten vom 04.01.2027 reserviert » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 31 ligne(s) au inventaire du matériel, aucune ne porte « 8 Stück noch bei mir » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan"
       },
       "ecran": null,
       "orakel": {
@@ -485,11 +485,11 @@
       "id": "2026-12-15|material|rueckgabe-radar|B03-B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 35 ligne(s) au inventaire du matériel, aucune ne porte « 0 überfällig » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « kein Material-Rückstand »",
+      "motif": "le monde ne porte pas l'objet du geste : 31 ligne(s) au inventaire du matériel, aucune ne porte « 0 überfällig » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « kein Material-Rückstand »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "35 ligne(s) au inventaire du matériel, aucune ne porte « 0 überfällig » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « kein Material-Rückstand »"
+        "motif": "31 ligne(s) au inventaire du matériel, aucune ne porte « 0 überfällig » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « kein Material-Rückstand »"
       },
       "ecran": null,
       "orakel": {
@@ -561,11 +561,11 @@
       "id": "2026-12-15|unterkunft|uebersicht|U01-U04#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 4 ligne(s) au registre des logements, aucune ne porte « U01 0 Bett belegt » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « U01 ohne Belegung » (états vus : frei) ; aucun Mitarbeiter désigné par le geste ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « U01 auf B08 ab 04.01.2027, U02 nicht mehr auf B03 »",
+      "motif": "le monde ne porte pas l'objet du geste : 3 ligne(s) au registre des logements, aucune ne porte « U01 0 Bett belegt » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « U01 ohne Belegung » (états vus : frei) ; aucun Mitarbeiter désigné par le geste ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « U01 auf B08 ab 04.01.2027, U02 nicht mehr auf B03 »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "4 ligne(s) au registre des logements, aucune ne porte « U01 0 Bett belegt » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « U01 ohne Belegung » (états vus : frei) ; aucun Mitarbeiter désigné par le geste ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « U01 auf B08 ab 04.01.2027, U02 nicht mehr auf B03 »"
+        "motif": "3 ligne(s) au registre des logements, aucune ne porte « U01 0 Bett belegt » (états vus : frei) ; 3 ligne(s) au registre des logements, aucune ne porte « U01 ohne Belegung » (états vus : frei) ; aucun Mitarbeiter désigné par le geste ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « U01 auf B08 ab 04.01.2027, U02 nicht mehr auf B03 »"
       },
       "ecran": null,
       "orakel": {
@@ -630,11 +630,11 @@
       "id": "2026-12-15|master|verlauf-lesen|U310-B-M16#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 468 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 468 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)",
+      "motif": "le monde ne porte pas l'objet du geste : 493 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 493 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "468 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 468 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
+        "motif": "493 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 493 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
       },
       "ecran": null,
       "orakel": {
@@ -1180,7 +1180,7 @@
       "banc": {
         "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "vert ; contrôles non jouables au banc : WRONG ACTOR"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -1262,11 +1262,11 @@
       "id": "2026-12-15|verwaltung|akte-lesen|U310-B#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 0 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 15.12.2026 » ; 470 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : zugriff_verweigert, schicht_undefined, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 0 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 15.12.2026 »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 0 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 15.12.2026 » ; 470 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : zugriff_verweigert, schicht_undefined, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
+        "motif": "0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 0 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 15.12.2026 »"
       },
       "ecran": null,
       "orakel": {
@@ -2976,11 +2976,11 @@
       "id": "2026-12-15|verwaltung|ohne-v1|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Grund ist Pflicht »",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Grund ist Pflicht »"
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
       },
       "ecran": null,
       "orakel": {
@@ -2992,11 +2992,11 @@
       "id": "2026-12-15|verwaltung|ohne-v1|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Grund ist Pflicht »",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „{Rolle}“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Grund ist Pflicht »"
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
       },
       "ecran": null,
       "orakel": {
@@ -3006,35 +3006,37 @@
     },
     {
       "id": "2026-12-15|verwaltung|ohne-m3|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Grund ist Pflicht)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-15|verwaltung|ohne-m3|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Grund ist Pflicht)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-15|gf|veraltet|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",

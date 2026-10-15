@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "31322220364ac9b34f62343811ecc39222f74baa",
-    "kopfKurz": "313222203",
+    "kopf": "74fdce5d3487c7414d82a2c275ce033679ce5fd3",
+    "kopfKurz": "74fdce5d3",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -27,15 +27,15 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 59,
+    "A": 60,
     "B": 0,
     "C": 0,
-    "K": 18,
+    "K": 17,
     "I": 0,
-    "M": 21,
-    "OFFEN": 123
+    "M": 20,
+    "OFFEN": 124
   },
-  "offen": 98,
+  "offen": 97,
   "ohneGeste": [],
   "gesten": [
     {
@@ -2061,10 +2061,10 @@
       "id": "2026-12-08|unterkunft|t9-9-teilzahlung|U02#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (0 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (2 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (0 en tout)"
+        "motif": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (2 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -2088,7 +2088,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:buero : [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-12-03\",\"gepru → [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-12-03\",\"gepru) ; IDEMPOTENCE (le geste rejoué change le monde : state:buero : [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-12-03\",\"gepru → [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-12-03\",\"gepru)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:buero : [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-10-30\",\"maId\" → [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-10-30\",\"maId\") ; IDEMPOTENCE (le geste rejoué change le monde : state:buero : [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-10-30\",\"maId\" → [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-10-30\",\"maId\")"
       },
       "ecran": null,
       "orakel": {
@@ -2112,10 +2112,10 @@
       "id": "2026-12-08|unterkunft|t9-9-restbetrag|U02#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (0 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (2 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (0 en tout)"
+        "motif": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (2 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -2249,10 +2249,10 @@
       "id": "2026-12-08|unterkunft|t9-9-doppelt|U02#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (0 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (2 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (0 en tout)"
+        "motif": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (2 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -2405,12 +2405,13 @@
     },
     {
       "id": "2026-12-08|unterkunft|zahlung|U03#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Zahlung de VT2609-U03 Saarbrücken pour 2026-12 au registre (0 en tout)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "aucune Zahlung de VT2609-U03 Saarbrücken pour 2026-12 au registre (0 en tout)"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:unterkunft_zahlungen.zahlungen[1].betragIst : 700 → 1400) ; IDEMPOTENCE (le geste rejoué change le monde : state:unterkunft_zahlungen.zahlungen[1].betragIst : 700 → 1400)"
       },
       "ecran": null,
       "orakel": {
@@ -2424,7 +2425,11 @@
             "soll": "bezahlt"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "DOUBLE CLICK",
+        "IDEMPOTENCE"
+      ]
     },
     {
       "id": "2026-12-08|k10-material-tache-material-woche-verbrauch-bestaetigen#deckung",
@@ -2526,10 +2531,10 @@
       "id": "2026-12-08|unterkunft|monat-zu|U01#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Zahlung de VT2609-U01 Mannheim pour 2026-11 au registre (0 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Zahlung de VT2609-U01 Mannheim pour 2026-11 au registre (2 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune Zahlung de VT2609-U01 Mannheim pour 2026-11 au registre (0 en tout)"
+        "motif": "aucune Zahlung de VT2609-U01 Mannheim pour 2026-11 au registre (2 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -3832,13 +3837,13 @@
     },
     {
       "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « écritures après deux appels en vol », « écritures après la répétition du geste » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Teamleiter · Marco Lenz » (vus : Marco Lenz))"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -3860,8 +3865,10 @@
           }
         ]
       },
-      "kontrollen": [
-        "AUDIT"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "écritures après deux appels en vol",
+        "écritures après la répétition du geste"
       ]
     },
     {
@@ -3919,13 +3926,13 @@
     },
     {
       "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle",
-      "klasse": "K",
-      "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (58 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Teamleiter · Marco Lenz » (vus : Marco Lenz))"
+        "motif": "relecture en échec : glocke (58 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -3946,10 +3953,7 @@
             "soll": 1
           }
         ]
-      },
-      "kontrollen": [
-        "AUDIT"
-      ]
+      }
     },
     {
       "id": "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreSchreiben#kontrolle",
@@ -4008,11 +4012,11 @@
       "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (468 ligne(s) au journal, aucune ne porte « aufgabe_erinnert » (états vus : lehre_festgehalten, zugriff_verweigert, lehre_geschlossen, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht)) ; glocke (31 ligne(s) au cloche, aucune ne porte « aufgabe_erinnerung » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (487 ligne(s) au journal, aucune ne porte « aufgabe_erinnert » (états vus : lehre_festgehalten, zugriff_verweigert, lehre_geschlossen, durchfuehrung_durchgefuehrt, zahlung_erfasst, notenvorschlag_erstellt)) ; glocke (34 ligne(s) au cloche, aucune ne porte « aufgabe_erinnerung » (états vus : gelesen, ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (468 ligne(s) au journal, aucune ne porte « aufgabe_erinnert » (états vus : lehre_festgehalten, zugriff_verweigert, lehre_geschlossen, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht)) ; glocke (31 ligne(s) au cloche, aucune ne porte « aufgabe_erinnerung » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (487 ligne(s) au journal, aucune ne porte « aufgabe_erinnert » (états vus : lehre_festgehalten, zugriff_verweigert, lehre_geschlossen, durchfuehrung_durchgefuehrt, zahlung_erfasst, notenvorschlag_erstellt)) ; glocke (34 ligne(s) au cloche, aucune ne porte « aufgabe_erinnerung » (états vus : gelesen, ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -4760,7 +4764,7 @@
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
       },
       "ecran": null,
       "orakel": {

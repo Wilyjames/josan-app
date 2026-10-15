@@ -21,9 +21,9 @@
     "MONDE": 1
   },
   "dauer": {
-    "aufbau_ms": 194,
-    "gesten_ms": 3450,
-    "gesamt_ms": 3644
+    "aufbau_ms": 199,
+    "gesten_ms": 3452,
+    "gesamt_ms": 3652
   },
   "klassen": {
     "FAIL": 1,
