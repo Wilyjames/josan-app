@@ -118,8 +118,17 @@ afterAll(() => {
 });
 
 describe("M4 · le rendu du rejeu", () => {
-  it("55 causes présumées, 34 gestes, 26 portes — et pas une cause orpheline", () => {
-    expect(ATTENDU).toHaveLength(55);
+  // 15.10.2026, TRAIN 98 — CINQUANTE-QUATRE, ET LA CINQUANTE-CINQUIÈME EST
+  // FERMÉE, PAS PERDUE. Le DOUBLE CLICK de
+  // `2026-11-26|einsatzleiter|passage|notificationsRepository.sende#kontrolle`
+  // retombait PASS après le lot K2. L'auteur de ce banc avait écrit quoi faire
+  // ce jour-là — « la file devra alors être relue, PAS LE BANC RAFISTOLÉ » —
+  // donc la cause sort de la file, et le `_entete` la garde sous `fermees` avec
+  // son avant/après et le motif. Le compte suit la file ; il ne la commande pas.
+  // L'id garde sa ligne IDEMPOTENCE, d'où 34 gestes et 26 portes inchangés :
+  // c'est ce qui prouve qu'on a retiré UNE cause et non un geste.
+  it("54 causes présumées, 34 gestes, 26 portes — et pas une cause orpheline", () => {
+    expect(ATTENDU).toHaveLength(54);
     expect(new Set(ATTENDU.map((x) => x.id)).size).toBe(34);
     expect(new Set(ATTENDU.map((x) => x.tor)).size).toBe(26);
     expect(ATTENDU.filter((x) => x.etat !== "CONFIRMÉ")).toEqual([]);
