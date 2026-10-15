@@ -1,5 +1,26 @@
 # COORD · la composition du train, corrigée sur le socle `2e0f72388`
 
+> ## ⚠ PAGE PÉRIMÉE — 15.10 à 14:55, par son auteur
+>
+> **Ne composez plus un train avec les chiffres de cette page.** Deux choses l'ont
+> dépassée : le socle est à **`46ff9699e`** (il a bougé trois fois depuis), et **le
+> partage a changé** — Wilfrid a tranché que le cloud tient **les conteneurs et les
+> mesures**, et les coordinations locales **les tâches et les trains**. Composer un
+> train n'est donc plus de mon ressort.
+>
+> **Ce qui, de cette page, est encore vrai et utile** : le §7 (l'environnement mesuré,
+> et le piège des deux environnements nommés « Default »), la résolution des **trois**
+> fichiers partagés de M4, et la règle qui en est sortie — **un recouvrement se mesure
+> à l'instant du train.** Le reste est daté.
+>
+> **Et ce qui a changé sur `l4c-didem`, qui était le cœur de cette page** : son banc est
+> **vert** (23 fichiers, 141 clauses, `EXIT_NU=0` sur `086c2781f`, mesure de la fenêtre,
+> et 20 fichiers / 125 essais / sortie 0 vérifiés par moi sur `2a7b47e83`), **22 de ses
+> correctifs sont déjà au socle**, et elle est passée de **31** commits hors socle à
+> **3**. La raison pour laquelle je demandais qu'elle reste dehors a disparu : elle est
+> entrée, et proprement.
+
+
 ## CORRECTION DU 15.10 À 10:25 — CETTE PAGE S'APPELAIT « TRAIN 90 », ET LE TRAIN 90 ÉTAIT DÉJÀ MONTÉ
 
 Je l'ai écrite à 10:20 sur le socle `10a836478`. **Elle était fausse avant d'être
