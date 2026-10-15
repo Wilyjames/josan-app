@@ -1588,7 +1588,11 @@ function portenAusRepo(repo, ctx) {
       modul: modulVon(rel),
       datei: rel,
       zeile: m.zeile,
-      schreibend: schreibt({ name: m.name, koerper: korpus.map((z) => z.txt).join("\n") }, repo.nurLesen)
+      // `eigenKoerper` = les lignes PROPRES de la porte (segment 0), pour que
+      // la règle ① de `schreibt` cède à une mesure et non à une déclaration,
+      // sans se laisser tromper par les méthodes sœurs sur-assemblées ici.
+      schreibend: schreibt({ name: m.name, koerper: korpus.map((z) => z.txt).join("\n"),
+        eigenKoerper: korpus.filter((z) => !z.seg).map((z) => z.txt).join("\n") }, repo.nurLesen)
         && IDIOM.schreibMarke.test(code),
       korpus,
       signatur: signaturVon(korpus),

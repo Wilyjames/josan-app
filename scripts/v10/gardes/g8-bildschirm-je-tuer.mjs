@@ -466,12 +466,48 @@ export function domaenePortenVon(wurzel = join(REPO_STANDARD, "src")) {
 }
 
 /** LECTURE ou ÉCRITURE. Deux règles, dans cet ordre :
- *  ① la maison l'a déclarée `nurLesen` → lecture, sans discussion ;
+ *  ① la maison l'a déclarée `nurLesen` → lecture, SAUF si son corps PROPRE
+ *     atteint une marque d'écriture (15.10.2026, trouvaille de K1) ;
  *  ② un nom de lecture est une lecture, SAUF si le corps pose quelque
  *     chose sur le disque (`statusSetzen` délègue, `einstellungenSpeichern`
  *     écrit) ; tout le reste ÉCRIT. */
-export function schreibt({ name, koerper }, nurLesen, streng = false) {
-  if (nurLesen && nurLesen.has(name)) return false;
+export function schreibt({ name, koerper, eigenKoerper }, nurLesen, streng = false) {
+  // 15.10.2026 · K1 → K12 — `nurLesen` EST UNE DÉCISION DE FILE, PAS
+  // D'ÉCRITURE, ET JE CONFONDAIS LES DEUX.
+  //
+  //  `seriellesRepository` le dit lui-même (`lib/storage.js:1537`) :
+  //  « `nurLesen` : méthodes laissées hors file (lectures pures, très
+  //  fréquentes) ». C'est une exemption de SÉRIALISATION — elle saute aussi la
+  //  garde du droit, qui vit dans le wrapper. Rien là-dedans ne dit que la
+  //  méthode n'écrit pas le monde : « lectures pures » est l'INTENTION de la
+  //  maison, et une intention n'est pas une mesure.
+  //
+  //  LE CAS QUI L'A PROUVÉ, ET IL EST À MOI. `chatRepository.abteilungPosteingang`
+  //  est déclarée `nurLesen` (file « chat:schreiben ») et son corps PROPRE
+  //  écrit : `chatIndexEintragen` → `sSet("state:chatindex", …)`, puis
+  //  `logEreignis`. Le même fichier, le même jour, le dit en clair : « ET LA
+  //  RÉPARATION SE DIT. Elle écrit l'index de la sauvegarde ». J'avais classé
+  //  cette porte en LECTURE sur la foi de la déclaration, publié 512 au lieu
+  //  de 513, et fait rougir TROIS bancs d'autres lots que j'ai routés comme
+  //  leur retard. Le retard était le mien.
+  //
+  //  POURQUOI LE CORPS *PROPRE* ET NON LE CORPS RASSEMBLÉ : K1 m'a prévenue, et
+  //  mesuré, elle a raison. Sur le corps rassemblé, `lehrenRepository.holen`
+  //  (trois lignes, un seul `sGet`) passerait écrivante parce que `korpusVon`
+  //  y assemble ses méthodes SŒURS et leurs `sSet`. Un critère qui accuse une
+  //  lecture pure ne vaut pas mieux que celui qui blanchit une écriture.
+  //
+  //  CE QUE CE CRITÈRE MANQUE, ET JE LE NOMME PLUTÔT QUE DE L'ÉLARGIR :
+  //  `materialRepository.uebersicht` est une façade d'une ligne
+  //  (`return kv.uebersicht()`) dont le délégué écrit vraiment
+  //  (`sSet(MATERIAL_KEY, neu)`). Son corps propre n'écrit pas, donc elle
+  //  reste classée lecture ici. Élargir au corps rassemblé la rattraperait ET
+  //  rattraperait `holen` : il faudrait distinguer une délégation RÉELLE d'une
+  //  sœur sur-assemblée, ce qui est la même dette que l'asymétrie de
+  //  `korpusVon`. Je ne tranche pas ça dans la même fenêtre où j'ai déjà
+  //  déplacé un chiffre.
+  if (nurLesen && nurLesen.has(name))
+    return SCHREIB_MARKEN.test(eigenKoerper || "");
   // ③ LES PORTES DE src/lib SE JUGENT STRICTEMENT. Un repository DECLARE
   // ses lectures (`nurLesen`) : ce qu'il ne declare pas, il l'ecrit, et la
   // presomption d'ecriture est juste. src/lib n'a aucune declaration de ce
