@@ -334,7 +334,9 @@ plus bas, chacune avec son `fichier:ligne` et son banc.
 | `rueckRepository.erfassen` | 2 |
 | `statistikRepository.eigeneKostenSpeichern` · `verwaltungRepository.dokumentSpeichern` · `verwaltungRepository.kostenSpeichern` · `materialRepository.inventarSpeichern` · `lnManagementRepository.lnHochladen` · `notationRepository.bewertungHinzufuegen` · `anschlaegeRepository.loeschen` · `fuhrparkRepository.ereignisSpeichern` | 1 chacune |
 
-**B · FAUSSE ACCUSATION — 3 entrées, 5 gestes, chacune avec sa preuve.**
+**B · FAUSSE ACCUSATION — 12 entrées, 14 gestes, chacune avec sa preuve.**
+Trois ici, les neuf autres en **E** (elles portaient déjà une garde, et la
+mesure l'a trouvée vivante).
 
 | porte | forme | la preuve |
 |---|---|---|
@@ -348,8 +350,10 @@ plus bas, chacune avec son `fichier:ligne` et son banc.
 |---|---|---|
 | `lnAnfrageRepository.anfordern` (1 g) · `src/modules/ln/anfrageRepository.js:57` | **D2** | La propriété se lit par FONCTION, pas par fichier (arbitrage COORD) : `anfordern` est à D2. Aucun fichier `anfrage` n'est dans mon diff, et je n'y touche pas. |
 
-**D · CORRIGÉ dans cette campagne — 9 entrées, 15 gestes.** Chacune est un
+**D · CORRIGÉ dans cette campagne — 10 entrées, 16 gestes.** Neuf sont un
 EMPILEMENT nu : `id: uid()`/`rid()` à chaque appel, aucune clef, aucune garde.
+La dixième est l'inverse : sa porte EST gardée, et le défaut est un cran
+au-dessus.
 
 | porte | gestes | ce que le second geste double |
 |---|---|---|
@@ -362,18 +366,26 @@ EMPILEMENT nu : `id: uid()`/`rid()` à chaque appel, aucune clef, aucune garde.
 | `fuhrparkRepository.fahrzeugDokumentAnlegen` · `fuhrpark/repository.js:1010` | 1 | Deux pièces au dossier du véhicule pour un seul fichier. |
 | `nichtkonformitaetenRepository.erklaerungAnfordern` · `audit/nichtkonformitaeten.js:716` | 1 | Deux demandes d'explication (`-E01`, `-E02`) pour une question. |
 | `nichtkonformitaetenRepository.massnahmeHinzufuegen` · `audit/nichtkonformitaeten.js:548` | 1 | Deux mesures (`-M01`, `-M02`) pour une décision. |
+| `kraftstoffRepository.tankbelegDirektAnlegen` · **l'accusation cite `kraftstoff/repository.js:771`, et cette ligne est GARDÉE** (17.09.2026, Gate Sweep ⑦ : même `dateiId` → le Beleg existant est rendu ; **MESURÉ** : `belege = 1`, même id). Le défaut est à l'ÉMETTEUR : `dateien/components/BaustellenPostfach.jsx:357` frappe `const fileId = uid()` à CHAQUE tentative, donc un nouvel essai présente une clef neuve et la garde ne peut pas se déclencher — le chantier paie son plein deux fois. | 1 | Deux Belege pour un seul plein. **DE L'ARGENT** : `belegBetrag`, compté par `kraftstoffProBaustelle`. |
 
-**E · EN COURS DE MESURE — 10 entrées, 10 gestes.** Ces portes portent DÉJÀ
-une garde : le verdict dépend de ce que la garde couvre, et il se mesure, il ne
-se devine pas. Nommées pour qu'aucune ne se relise comme un défaut sans
-verdict : `fgProblemRepository.melden`, `dossierRepository.ketteVermerken`,
-`dokumentationRepository.archivieren` / `.erstellen` / `.senden`,
-`dokumentAblage.papierLnAnlegen` / `.nachfuehren`,
-`kraftstoffRepository.tankbelegDirektAnlegen`,
-`backup.adminProtokolleLoeschen`, `backup.dashboardsZuruecksetzen`.
+**E · LES NEUF PORTES QUI PORTAIENT DÉJÀ UNE GARDE — mesurées une à une,
+toutes FAUSSE ACCUSATION.** Chacune a été appelée DEUX FOIS dans le monde à
+blanc, et c'est la mesure qui tranche, pas la lecture.
 
-**L'ADDITION FERME** : 56 + 5 + 1 + 15 + 10 = **87 gestes**, et
-13 + 3 + 1 + 9 + 10 = **36 entrées**. Même fichier, même commande.
+| porte | forme | la mesure |
+|---|---|---|
+| `fgProblemRepository.melden` (1 g) · `fahrgemeinschaft/repository.js:1450` | **② garde désarmée par l'instrument** (et ce qui passe est AUTORISÉ) | La garde est dans la porte : « le même problème OUVERT ne s'empile pas ». **MESURÉ** : même problème, encore ouvert → **n=1, même id**. Puis `geklaert` → une nouvelle déclaration ouvre un problème NEUF, `n=2`, statuts `["geklaert","offen"]`. Le rejeu a tourné après 410 gestes du jour (`chaine: 410`) : dans ce monde-là le problème n'était plus `offen`, et un pneu recrevé est un second problème RÉEL. Refuser cette écriture perdrait une vraie déclaration. |
+| `dokumentationRepository.archivieren` (1 g) · `dokumentation/repository.js:1039` | **⑤ décision datée** | **23.09.2026, Gate Sweep ⑦**, banc ⑮. **MESURÉ** : premier appel `neu: true` ; second appel **`neu: false`**, **même numéro `DOK-2026-MA-0001`**, et le retour se fait AVANT le dépôt de la pièce — aucun fichier déposé. |
+| `dokumentationRepository.erstellen` (1 g) · `dokumentation/repository.js:1135` | **⑤ décision datée** | Même garde : `erstellen` = `zusammenstellen` + `archivieren`. La porte le dit en clair (`:1148`) : « LE MÊME LIVRE, PRODUIT DEUX FOIS, SE NOMME. Le second clic sur *Erstellen* ne crée pas de seconde version : le registre reconnaît l'empreinte et rend la pièce déjà numérotée (`archivNeu: false`, banc ⑮). » |
+| `dokumentationRepository.senden` (1 g) · `dokumentation/repository.js:1185` | **⑤ décision datée — la forme (a) est DÉJÀ posée, des deux côtés** | La porte **prend déjà `clientRequestId`** (`:1187`), décision du **23.09.2026** : « UN ENVOI, UNE CLOCHE, MÊME SI LE BOUTON PART DEUX FOIS. » Et l'écran la frappe : `DokumentationBereich.jsx:195`, `clientRequestId: vorschau.sendeRuf`, renouvelée seulement APRÈS un envoi réussi (`:196`) — l'idiome émetteur de la maison, déjà en place. |
+| `dokumentAblage.papierLnAnlegen` (1 g) · `lib/dokument/ablage.js:1313` | **⑤ décision datée** | **01.10.2026 · Q-B1 ⑥** : « LE MÊME SCAN NE FAIT PAS DEUX PAPIER-LN » — empreinte **SHA-256 des octets** pesée AVANT le dépôt. **MESURÉ** : empreinte calculable au banc (`1f71fba7…`), second appel **`wiederholung: true`**, **une seule clef `file:`**. L'écart publié `file:dokr-* ×2` est donc UN dépôt sous DEUX noms (le nom enregistré, puis celui du rejeu), pas deux dépôts. |
+| `dokumentAblage.nachfuehren` (1 g) · `lib/dokument/ablage.js:548` | **⑤ décision datée** | La porte rend **`art: "unveraendert"`** quand la dernière version porte déjà ce contenu, et la maison l'a écrit au-dessus (`:505-510`) : « un second clic ou un second appel ne change rien … la lecture de la chaîne et l'écriture tiennent dans la MÊME file de la clé (`seriellesRepository`) : deux appels simultanés ne posent jamais deux chaînes. » **MESURÉ** : `angelegt`, puis **`unveraendert`**, `docs = 1`. |
+| `dossierRepository.ketteVermerken` (1 g) · `smart/dossierRepository.js:258` | **③ — et ce n'est pas la ligne qui est mal nommée, c'est la CLASSE** | La classe dit « porte de CRÉATION sans clef ». L'écriture est une **union d'ensemble** : `ketten: [...new Set([...(d.ketten || []), k])]` (`lib/smart/dossierBestand.js:483`). Noter deux fois la même chaîne ne crée rien et ne double rien — seule la ligne de chronique repart, et c'est la doctrine K1690 (nommée, pas effacée du récit). Second fait : l'écran **se ferme et navigue** aussitôt après l'appel (`App.jsx:4959-4962`, `dossierZu()` puis `go(f.ziel)`) — il n'y a pas de second geste. |
+| `backup.adminProtokolleLoeschen` (1 g) · `lib/backup.js:1267` | **⑤ décision datée** | **MESURÉ** : audit **1 → 2**, et RIEN d'autre ne bouge (les magasins visés sont remis à `[]`, ce qui est idempotent). Or cette ligne-là est exactement ce que **Q48 · 02.09.2026 (décision de Wilfrid, les 245)** fait SURVIVRE à l'effacement : « la trace de QUI a remis l'app à zéro et POURQUOI reste », et `RESET-SEPTEMBER.md` : « un journal qu'on efface ne prouve plus rien ». Un second effacement réel DOIT sa ligne. Et il n'y a pas de double clic : le geste passe par une boîte qui exige un **motif obligatoire** ET le mot **LÖSCHEN** tapé (`DiagnoseView.jsx:847-854`). |
+| `backup.dashboardsZuruecksetzen` (1 g) · `lib/backup.js:1017` | **⑤ décision datée** | Même mesure (**audit 1 → 2**, rien d'autre), même décision Q48, même voisinage : boîte à motif obligatoire + mot **ZURÜCKSETZEN** (`DiagnoseView.jsx:737-744`), et cet écran-là **recharge la page** après coup (`:756`). |
+
+**L'ADDITION FERME** : 56 + 14 + 1 + 16 = **87 gestes**, et
+13 + 12 + 1 + 10 = **36 entrées**. Même fichier, même commande.
 
 ## LA LIGNE D'ÉTAT
 
