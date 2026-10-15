@@ -472,3 +472,44 @@ encore touchées (notationRepository, nichtkonformitaetenRepository.erklaerungAb
 déjà fait -- reste puenktlichkeitBuchen/schuldEntscheiden/bewertungLoeschen,
 unterkunftEntscheidungRepository.*, fahrgemeinschaft(en)Repository.*, ANCRE À POSER (28)
 et À LIRE À LA SOURCE (19) pas encore ouvertes).
+
+PUSH 15 (15.10) -- LA TRANCHE DE CET SUR MON BLOC ÉCRIRE (754c0b69f sur `l4c-cet`,
+remise via l'établi du cloud -- CET ne pouvait pas me joindre, SendMessage lui
+refusait). Sa relecture porte par porte CONFIRME indépendamment 4 des 5 gabarits de
+mon push 14 (bewerten/erfassen/erklaerungAbgeben/schliessen, ses trois « nk.geste.* »
++ erklaerungAbgeben, tous « PROPRES ») et ÉTEND ma propre famille id-en-prose de 9 à
+12 portes (les 3 unterkuntfEntscheidung.* en plus, cause plus douce : l'id existe,
+posé par entscheidungFesthalten le même jour, juste absent du Drehbuch).
+
+CORRECTION À SA MESURE (détail dans `_registre.txt`, clef
+`dossierRepository.anlegen#correction-CET`) : elle classe mon gabarit anlegen
+« à rediriger » (ancre = conteneur, appelée depuis trois AUTRES écrans selon son
+grep). Vérifié : son grep confond trois portes HOMONYMES (`unterkunftRepository
+.anlegen`, `fahrgemeinschaftRepository.anlegen`, `MAGASIN.anlegen`, dans les trois
+fichiers qu'elle cite) avec `dossierRepository.anlegen`, dont le seul appelant UI
+réel dans tout `src/` est App.jsx:4921 -- exactement le chemin que j'avais tracé et
+posé au push 14. C'est la même sixième cécité qu'elle nomme elle-même pour
+bewerten/puenktlichkeitBuchen, reproduite sur ma porte sans qu'elle s'en aperçoive.
+Mon gabarit reste bon ; je ne le retouche pas.
+
+3 GABARITS DE PLUS, PARMI LES « SEPT ÉCRIVABLES AUJOURD'HUI » QU'ELLE NOMME EN ⑥ :
+- `notationRepository.schuldEntscheiden` : +3 jouables, 0 fautif. StellungnahmeBereich
+  .jsx, data-notation-key={s.id} réel, deux issues sur le même data-anker distinguées
+  par data-wert=eingabe.entscheidung.
+- `notationRepository.bewertungLoeschen` : +1 jouable, 0 fautif. Même écran, toggle
+  « Bearbeiten » sans discriminant par mitarbeiterId (doute nommé : un seul employé à
+  points ouverts dans le Drehbuch mesuré, donc sans ambiguïté ici).
+- `unterkunftEntscheidungRepository.entscheidungFesthalten` : PAS ÉCRIT CE TOUR. Les
+  champs envoyés à la porte (prognose, ueberGrenze, grenzeProNacht, tankBudget) sont
+  CALCULÉS par l'app depuis plusieurs entrées de formulaire (budget, grenze, tank) --
+  les reproduire correctement demande une lecture plus longue de `festhalten()`
+  (UnterkunftEntscheidung.jsx:345-372) que ce tour n'a eu. Laissé à la fenêtre
+  suivante plutôt que risquer un gabarit qui pose une valeur différente de ce que
+  l'écran calculerait réellement.
+
+Mesuré ensemble (les 7 gabarits du paquet en une commande) : +17 jouables, 0 fautif,
+0 faux vert. Reste pour la suite : `unterkunftEntscheidungRepository
+.entscheidungFesthalten` (à finir), les 12 portes id-en-prose de CET (⑦, dont les 3
+unterkunftEntscheidung.* nouvelles), les 2 portes ④ à rediriger (dont il ne reste que
+`notationRepository.puenktlichkeitBuchen`, anlegen corrigé), puis les 28 ANCRE À
+POSER et les 19 À LIRE À LA SOURCE, toujours pas ouvertes.

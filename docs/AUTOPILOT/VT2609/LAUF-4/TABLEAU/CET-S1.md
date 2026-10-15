@@ -291,3 +291,40 @@ REPARTITION-DES-TROIS.md § CET-S1 — `notationRepository.{puenktlichkeitBuchen
 schuldEntscheiden,bewertungLoeschen}`, `unterkunftEntscheidungRepository.*`,
 `fahrgemeinschaft(en)Repository.{fahrerAusgefallen,fahrerZurueck}`, puis les 28 ANCRE
 À POSER et les 19 À LIRE À LA SOURCE, pas encore ouvertes.
+
+## 15.10.2026, push 15
+
+**RENDU** push 15 — relecture de CET sur mon bloc ÉCRIRE reçue (établi du cloud,
+`session_01TtBgYj1n6F7yepGzE4UVeH`, parce que `SendMessage` refusait à CET elle-même ;
+vérifiée à la source : `l4c-cet`@`754c0b69f`, § LA TRANCHE DE CET-S1 ⑧).
+
+**Confirmation croisée** : CET valide indépendamment 4 de mes 5 gabarits du push 14
+(bewerten/erfassen/erklaerungAbgeben/schliessen) et étend ma famille id-en-prose de 9
+à 12 portes (les 3 `unterkuntfEntscheidungRepository.*`, cause plus douce — l'id
+existe, posé le même jour par `entscheidungFesthalten`, juste absent du Drehbuch).
+
+**1 correction à sa mesure** (détail `_registre.txt`, clef
+`dossierRepository.anlegen#correction-CET`) : elle classe mon gabarit `anlegen`
+« à rediriger », son grep lui montrant 3 appelants dans `SaatPanel.jsx`/
+`FahrgemeinschaftBereich.jsx`/`AuditMappe.jsx`. Vérifié : ce sont trois portes
+HOMONYMES (`unterkunftRepository.anlegen`, `fahrgemeinschaftRepository.anlegen`,
+`MAGASIN.anlegen`), pas `dossierRepository.anlegen`, dont le seul appelant UI réel
+dans tout `src/` est App.jsx:4921 — le chemin que j'avais tracé au push 14. Même
+cécité qu'elle nomme elle-même pour `bewerten`/`puenktlichkeitBuchen`, reproduite ici
+sans qu'elle s'en aperçoive. Mon gabarit reste bon, non retouché.
+
+**2 gabarits de plus**, parmi les « sept écrivables aujourd'hui » qu'elle nomme :
+`notationRepository.schuldEntscheiden` (+3) et `.bewertungLoeschen` (+1) —
+`StellungnahmeBereich.jsx`, clefs `data-notation-key` réelles. Mesuré avec les 5
+précédents : +17 jouables, 0 fautif, 0 faux vert.
+
+**Pas fait ce tour** : `unterkunftEntscheidungRepository.entscheidungFesthalten` —
+ses champs (`prognose`, `ueberGrenze`, `tankBudget`) sont calculés par l'app depuis
+plusieurs entrées de formulaire ; reproduire la bonne valeur demande une lecture plus
+longue de `festhalten()` que ce tour n'a eue. Laissé à la suite plutôt que risquer un
+gabarit qui pose une valeur fausse.
+
+Reste à faire : `entscheidungFesthalten`, les 12 portes id-en-prose (dont les 3
+nouvelles), `notationRepository.puenktlichkeitBuchen` (à rediriger vers
+`antraegeRepository.checkinBuchen`, pas encore au catalogue), puis les 28 ANCRE À
+POSER et 19 À LIRE À LA SOURCE.
