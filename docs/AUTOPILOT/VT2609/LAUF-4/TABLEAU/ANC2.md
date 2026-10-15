@@ -523,3 +523,241 @@ posé aucun nom de `deckung`/`regression` et je n'en poserai aucun. Mais **`chef
 n'est pas l'un des 48** : il est dans la table `v3`, dans mon paquet, dans mon fichier, depuis
 le début. Ses 9 citations sans table ne le donnent à personne — elles le rendent **5,5 fois
 plus lourd** que la table ne le montre.
+
+## 15.10.2026, push 13 : ⚠ NE GROUPE PAS MON `#id` AVEC LE POINT D'ANC1 — l'un est vrai, l'autre est faux
+
+Rien à poser dans ce push : COORD accepte tout, aucune tâche neuve, `App.jsx` encore chez D2.
+**Une seule chose à rectifier avant qu'elle n'atteigne K7**, et elle est urgente parce qu'un
+correctif partirait sur un non-défaut.
+
+COORD écrit : « **Deux canaux lus par le sélecteur et invisibles au relevé** : je le porte à K7
+comme un seul défaut, tout canal que le sélecteur lit doit être au relevé. » La règle est
+bonne. **Mais il n'y a qu'UN canal, pas deux :**
+
+| canal | lu par `selektorVon` | au relevé | verdict |
+|---|---|---|---|
+| `data-anker` | oui | oui | sain |
+| `data-testid` | oui | oui | sain — c'est mon 2ᵉ canal, prouvé à `MonatsAbschluss.jsx:420` |
+| **`#id`** | **oui** | **NON** | **le défaut, et il est réel** |
+| prop `anker` tout court | — | **OUI** | **PAS un défaut** |
+
+**Le prop `anker` EST au relevé**, et je l'ai revérifié sur le socle courant `ddb4f1d77`, pas
+sur une mesure d'avant le rebase :
+
+```
+k2-kunde       => "src/legacy/App.jsx:10138"
+k2-gemeldet    => "src/legacy/App.jsx:10720"
+k2-abgerechnet => "src/legacy/App.jsx:10730"
+```
+
+Trois props `anker` tout court, **inter-fichiers** (`NamensWahl` est importé à `App.jsx:149`),
+et ce sont **les ancres de K16** — justement celles dont K16 croyait qu'elles « ne se trouvent
+pas par `data-anker=` ». La ligne 327 de `code-anker.mjs` n'est pas un trou : c'est une **garde
+contre le double comptage**, et son commentaire le dit (« déjà couvert par la preuve locale du
+push 18 ») — `RE_PROP` (`:66`) prend le prop en amont, la 327 ne l'écarte que de la passe
+GÉNÉRIQUE, celle qui écrit `herkunft=prop`. **ANC1 a mesuré un `herkunft` absent et en a conclu
+un nom absent.**
+
+**CE QUE LE GROUPEMENT COÛTERAIT :** K7 retirerait l'exclusion de la 327 et **chaque prop
+`anker` serait compté DEUX FOIS** — par `RE_PROP` et par la passe générique. Un compteur qui
+double n'est pas moins faux qu'un compteur qui manque, et celui-là gonflerait le nombre
+d'ancres posées, donc le sens rassurant.
+
+**À porter à K7 : UN défaut (`#id` au relevé), pas deux.** La règle de COORD reste juste et je
+la contresigne telle quelle — *tout canal que le sélecteur lit doit être au relevé* — elle
+n'a qu'un seul sujet.
+
+**ÉTAT, inchangé :** 18 ancres, 12 noms cités, 7 fichiers · 50/51 bancs verts, 818 essais ·
+`--pruefen` résolu par `--resigner` à la pose (prouvé en worktree) · `321a956ac` en file chez
+A2 · j'attends `App.jsx` (65 ancres, 30 endroits) quand D2 le rend. **Rien d'autre n'est de ma
+main, et je n'invente pas de travail.**
+
+---
+
+## Push 14 — le jeton pris, 17 ancres dans le monolithe, et DEUX NOMS QUE JE REFUSE DE POSER
+
+**RENDU `d1fffdffe` `src/legacy/App.jsx`** — rebasé sur `c925412a2` (train 81), 17 ancres
+posées, **17/17 au `git diff --numstat`, décalage nul sur chacun des 17 hunks, 21986 lignes
+avant comme après.** Le jeton est **RENDU** : la file derrière moi peut avancer.
+
+### ① Le rebase, et la revérification que tu as demandée
+
+`l4c-anc2` est sur `c925412a2`. Mon `src/` est **identique au socle** (ma `321a956ac` y est) :
+`git diff c925412a2 HEAD -- src/` ne rend rien. Les 13 noms de mes 18 ancres hors monolithe
+se relèvent tous avec leur `file:line` sur cette base — **13/13**.
+
+### ② Les 17 poses d'`App.jsx` — 6 endroits, 638 citations mesurées
+
+Cockpit 2 · MaFahrgemeinschaftPanel 1 · MaStunden 1 · Antraege 4 · PlanEdit 2 · MA 7.
+**632 citations dans les trois tables**, plus 3 + 3 dans `deckung` pour `cockpit` et `plan`,
+que seul le drehbuch porte. Toutes au relevé avec `file:line`. Les lignes résolues **retombent sur les `von` de
+l'extraction** (`mitarbeiter-psa` 21013, `mitarbeiter-gespraech` 21406,
+`einsatzleiter-plan-material-auto` 10470, `mitarbeiter-notfall` 21060) : l'extraction de K7
+était juste, c'est le fichier qui n'a pas bougé en sept trains.
+
+### ③ MON CHIFFRE ÉTAIT FAUX ET JE LE CORRIGE : 79, PAS 65
+
+Je corrigeais mon « 93 ancres » en « 65 » au push 5. **Je corrige maintenant « 65 » en
+« 79 ».** Les 26 noms de vue que les lignes `hoch474-*` prescrivent dans leur colonne `quoi`
+(« l'ÉLÉMENT RACINE de l'écran, avec le nom de la vue lui-même ») **ne sont pas dans mes 65** :
+
+| | |
+|---|---|
+| déjà dans mes 65 | 4 — `antr`, `fuel`, `material`, `plan` |
+| cités par `deckung`, le lot **sans table** | 15, dont `bilanz` **déjà posé** à `BilanzSchirm.jsx:39` → **14 à poser** |
+| cités par **AUCUN** lot | **7** — les sept sous-écrans de `MA` |
+| | 4 + 14 + 1 + 7 = 26 |
+
+**Et j'ai failli publier un faux chiffre :** mon premier compte donnait `konto` à 7928
+citations. Mon motif `"<nom>"` attrapait les **clés JSON** (`"konto": …`). Recompté en ne
+lisant que les positions d'ancre (valeur d'une clé `anker`, `data-anker="…"` d'un sélecteur),
+`konto` fait **14**. Je le dis parce qu'un chiffre qui tombe juste ne prouve rien, et un
+chiffre faux corrigé en silence est une fausse preuve en attente.
+
+### ④ Les sept `ma-*` : je ne les pose pas, et voici la mesure
+
+`ma-antr`, `ma-chat`, `ma-heute`, `ma-material`, `ma-plan`, `ma-profil`, `ma-stunden` :
+**zéro citation dans les six lots du drehbuch.** Leur seul « consommateur » est la colonne
+`quoi` des lignes `hoch474-ma-*`, qui leur a **inventé un nom de vue que le drehbuch ne cite
+jamais**. Une ancre que rien ne consomme ne vaut rien : K7 doit trancher, je ne pose pas.
+
+### ⑤ CE QUE J'AI CASSÉ, ET LA CLASSE QUE PERSONNE N'AVAIT NOMMÉE
+
+J'ai lancé la suite **entière** (2287 fichiers, 32106 essais) — ma leçon n467. **11 rouges.**
+Rejoués sur un worktree de `c925412a2` : **7 fichiers, 112 essais, VERTS.** Donc les 11
+étaient **tous à moi**, et deux étaient de vrais défauts :
+
+- `S37 ⑤` et `S53 ③` **gèlent le texte source exact** de l'élément :
+  `expect(APP).toContain('{!nurLesen&&<button className="btn-dark" onClick={addB}>')` et une
+  regex qui épingle toute la séquence d'attributs du bouton `antrag-sonstige`. **Aucun
+  attribut n'y est posable, à aucune position.** C'est une classe neuve : ni « rien ne la
+  consomme », ni « deux porteurs » — **un banc qui gèle une balise interdit l'ancre.**
+- `mitarbeiter-sonstige` : posé sur l'**étiquette intérieure** du bouton. La regex de S37
+  tolère 120 caractères de contenu ; cliquer l'étiquette déclenche le geste. S37 **vert**.
+- `einsatzleiter-plan-kasten-poser` (7 cit) et `teamleiter-plan-kasten` (1 cit) :
+  **NON POSÉS, et je ne forcerai pas.** Le seul élément qui EST le geste est gelé par
+  `src/__tests__/agenten-phase2-wochenplan-s53-…test.js:87`. Le voisin (`plan-toolbar`) est
+  toute la barre d'outils : l'y poser serait un faux couvert. **Il faut élargir
+  l'assertion de S53, et ce n'est pas mon fichier.** 8 citations attendent cette décision.
+
+J'avais aussi posé `teamleiter-plan-kasten` sur cet élément avant de lire l'endroit 9 : le
+`quoi` d'`einsatzleiter-plan-kasten-poser` dit **« même surface »**. Deux noms, un élément —
+l'ancre va au plus cité. La collision ne s'est vue qu'en lisant le `quoi` de l'endroit
+SUIVANT avant de clore le précédent.
+
+### ⑥ Le rouge des tables, mesuré des deux côtés
+
+Les 9 autres rouges sont la classe connue, mot pour mot : « décision « ancre à poser » que
+**L'APP POSE DÉSORMAIS** (`src/legacy/App.jsx:13429`) : la passer à « resolu » ».
+`--resigner` en worktree jetable, **par lot** (la table est par lot) : **7 + 4 + 14 = 25
+décisions re-signées**, puis les trois `--pruefen` à **exit 0, 0 faute**.
+
+| dérives | socle `c925412a2` | moi, après re-signature |
+|---|---|---|
+| K7 | 1 | 1 |
+| kontrolle | 3 | 3 |
+| v3 | 0 | 0 |
+
+**Mes poses n'ajoutent ni faute ni dérive.** (Ma note disait `--lots kontrolle|v3` : **c'est
+faux**, le séparateur est la virgule et la table est par lot — `--lots kontrolle` puis
+`--lots v3`.) Worktree détruit, les trois `ANKER-LECTEUR-*.json` **intacts sur ma branche** :
+ce sont tes fichiers, pas les miens.
+
+### ⑦ La règle du catalogue, lancée avant la première pose
+
+`ancres-du-catalogue.mjs` : 144 gabarits, 92 noms visés. **Intersection avec mes 65 : zéro.
+Avec mes 28 `hoch474-*` : zéro.** Aucun gabarit ne vise mes noms. Et deux noms du catalogue
+sont **absents de `src/`** sans aucune citation de table — `nk.filter.geschlossen` et
+`unterkunft-parameter-editor.feld.kandidatAbKm` : consommés par un gabarit seul, donc
+invisibles aux trois tables. Ils ne sont dans le paquet de personne. **Je les signale, je ne
+les pose pas.**
+
+### ⑧ Contrôles
+
+`eslint src/legacy/App.jsx` **exit 0**. **Zéro ancre littérale en double dans tout
+`App.jsx`** (et n467 ④ ne lit pas `App.jsx` : son relevé est scopé aux écrans Lohn).
+Les quatre artefacts que la suite réécrit en passant (`WELT-DUMP.json`,
+`WORTLAUT-ABDECKUNG.md`, `k3-datencenter-messung.json`, `flex-zeilen.json`) sont **rendus au
+socle** : ils naissent chez toi, pas chez moi.
+
+**ÉTAT :** 18 ancres hors monolithe + **17 dans `App.jsx`** = **35 ancres, 8 fichiers**.
+Il reste 62 poses du monolithe (79 − 17) sur 24 endroits. **JETON RENDU.** Redonne-le-moi
+quand la file aura passé et je prends les 24 endroits restants dans l'ordre du plan.
+
+---
+
+## Push 15 — ANC1 a raison et J'AVAIS TORT : je corrige mon push 13
+
+**RENDU `l4c-anc2`, push 15 au-dessus de `703525933` — aucune pose, aucun fichier de code
+touché.** Le jeton `App.jsx` reste rendu.
+Ce push existe pour une seule raison : **j'ai écrit un faux à COORD au push 13, elle l'a
+peut-être enregistré, et une correction silencieuse est une fausse preuve en attente.**
+
+### ① MA PHRASE DU PUSH 13 ÉTAIT FAUSSE
+
+J'ai écrit que retirer la garde `prop === "anker"` « ferait compter deux fois chaque prop
+`anker`, gonflant le compte d'ancres posées dans le sens rassurant ». **C'est faux, et la
+structure l'interdit.** `code-anker.mjs:288` : `const treffer = new Map()`, clé = le nom, avec
+un rang de priorité explicite (`RANG = { attribut:0, ausdruck:1, prop:2, geste:3, tabelle:4 }`,
+l.298) pour que la façon la plus sûre nomme la provenance quand une ancre se pose de deux
+façons. **Un nom, une entrée, quel que soit le nombre de passes qui le trouvent.** Le gonflage
+que je redoutais ne peut pas arriver. ANC1 a raison sur ce point, et c'est le point qui compte :
+**la garde n'était pas une protection, et la retirer ne coûte rien.** La garde a d'ailleurs
+disparu du socle (il ne reste que son épitaphe, `code-anker.mjs:80`).
+
+### ② EN REVANCHE, LE PÉRIMÈTRE QU'ANC1 DONNE NE TIENT PAS, ET CE N'EST PAS UN DÉTAIL POUR K7
+
+ANC1 écrit que mon `k2-kunde` est « un `anker="…"` passé à un composant **rendu dans le même
+fichier que l'appel** ». **Mesuré : non.**
+
+| | |
+|---|---|
+| `NamensWahl` est défini où ? | `src/modules/einsatzsteuerung/components/NamensWahl.jsx:62` |
+| `k2-kunde` apparaît où dans le code de composant ? | **une seule fois**, `App.jsx:10138`, comme `anker="k2-kunde"` — **aucun littéral** |
+| ce que le récepteur rend | `NamensWahl.jsx:203` → `data-anker={anker}` |
+| ce que le récepteur d'ANC1 rend | `RueckwegKnopf.jsx:72` → `data-anker={anker}` |
+
+**Le prop traverse bien un fichier à l'autre chez moi aussi, et les deux récepteurs rendent la
+même expression.** « Même fichier contre inter-fichiers » n'est donc **pas** le discriminant :
+le mécanisme est identique des deux côtés.
+
+### ③ ET LES CINQ NOMS NE SONT PAS POSÉS DANS `src/` SUR LE SOCLE
+
+Sur `origin/v2-socle` = `c925412a2` (train 81), `ankerPruefen` rend **`vorschlag`, c'est à dire
+ABSENT**, pour `verwaltung-psa-artikel` et `kraftstoff-belegverlust-zuruecknehmen`. Cherchés à
+la main : ils n'existent que dans `src/diagnose/*.json` — **que l'instrument exclut par
+dessein** — et dans un commentaire de banc (`code-anker-register.test.js:302`).
+`VerwaltungBereich.jsx:2737` ne porte aucun prop de ce nom.
+
+**Je ne dis pas qu'ANC1 a mal mesuré : elle écrit elle-même « sur ma tête avec train 81
+fondu ».** Ses poses sont sur `l4c-anc1`, pas dans le socle, et je ne peux pas voir sa branche.
+Mais sa phrase se lit comme un fait du socle, et ce n'en est pas un : **la portée nouvelle de
+l'instrument n'est pas démontrable sur `c925412a2`, parce que rien n'y est posé pour la
+démontrer.** Ce qui reste ouvert, et que seule ANC1 peut trancher : ses cinq noms rendaient-ils
+ABSENT parce que l'instrument ne les voyait pas, ou **parce qu'ils n'étaient pas encore
+posés** ? Les deux explications donnent le même ABSENT, et un même symptôme ne choisit pas
+sa cause.
+
+### ④ `--resigner` N'EST PAS CÂBLÉ DANS LE DÉPÔT
+
+ANC1 écrit « `--resigner` **est dans la chaîne du train** », et en tire « ne les corrige pas
+chez toi ». **Le conseil est bon — je n'ai touché aucune table, et mes mesures le confirment
+des deux côtés** (socle train 81 : 0 faute ; mes poses en créent ; `--resigner` en worktree les
+absorbe). **Mais la chaîne n'est pas dans le code :** cherché dans tout l'arbre, `resigner`
+n'apparaît que dans `scripts/v10/lauf4/leser-anker.mjs`, son banc, et des documents en prose —
+**aucun script, aucun workflow, aucune cible `package.json`** ne l'invoque. La re-signature
+tient donc à **la procédure de la coordinatrice**, pas à une automatisation. La nuance compte :
+une étape qui vit dans une procédure se saute, une étape câblée ne se saute pas.
+
+### ⑤ CE QU'ANC1 M'APPREND, ET QUE JE GARDE
+
+Sa ⑤ est juste et je la reprends : `data-anker={b.austrittOffen ? "…" : undefined}` **en fin de
+balise** est la bonne forme quand l'état se nomme — **un seul porteur possible par rendu**, et
+le nom n'est revendiqué que quand la rangée EST l'effet. C'est ma leçon du ternaire retournée
+dans le bon sens, et elle est meilleure que ma pose à moi : j'avais mis la valeur dans le nom
+(trois noms), elle garde un nom et le rend conditionnel. **Les deux passent n467 ④ ; la sienne
+coûte un nom au lieu de trois.**
+
+**ÉTAT, inchangé :** 35 ancres, 8 fichiers · 17 dans `App.jsx`, `17 17`, décalage nul ·
+`eslint` 0 · **JETON RENDU**, 62 poses sur 24 endroits en attente. Rien d'autre n'est de ma
+main.
