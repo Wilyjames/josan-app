@@ -1,0 +1,91 @@
+# LA LOI DE L'ID ENTIER — 35 gestes, 13 portes, 5 domaines, un seul remède
+
+Tête `7595a6d8f` sur `l4c-k2`. Mesuré contre le JUGE (`pruefen.mjs --still`), pas contre une carte.
+
+## LA LOI
+
+> **La porte qui CRÉE une ligne reçoit les valeurs dont l'id est composé.
+> La porte sœur qui la MODIFIE ne reçoit que l'id ENTIER — et l'écran ne rend jamais un id.
+> L'écran rend exactement les valeurs que la porte créatrice a reçues.**
+
+Je l'ai rencontrée trois fois sans la voir, sur trois domaines sans rapport, avant de la chercher.
+Une fois nommée, elle se vérifie partout où elle doit tenir :
+
+| domaine | la porte qui CRÉE, et ce qu'elle reçoit | la porte qui MODIFIE, et ce qu'elle reçoit |
+|---|---|---|
+| `lehren` | `lehreSchreiben` → `{text, bereich, geltung, …}` | `lehreSchliessen`, `lehreWiederoeffnen` → `{id, grund, von}` |
+| `anschlaege` | `erstellen` → `{titel, text, zielgruppe, gueltigBis}` | `alsGelesen`, `lesungZuruecknehmen` → `{id, leserId, …}` |
+| `dokumentregisterZeiger` | `zeigerSetzen` → `{wurzel, ziel:{art,id}, rolle, herkunft}` | `vorschlagBestaetigen`, `vorschlagVerwerfen`, `zeigerSchliessen`, `zeigerWiederOeffnen` → `{id, von, jetzt}` |
+| `fgProblem` | `melden` → `{fgId, typ, text}` | `geklaert`, `wiederOeffnen` → `{id, akteur, grund}` |
+| `befund` | `befundAnlegen` → `{daten:{titel, baustelle, …}}` | `befundWiedereroeffnen`, `aufgabeVerknuepfen`, `aufgabeTrennen` → `{id, grund, akteur}` |
+
+**ET L'ID N'EST PAS OPAQUE : IL EST FABRIQUÉ DE CES VALEURS-LÀ.** C'est ce qui rend le remède sûr.
+- `lehreId({bereich, geltung, text})` est déterministe — `src/lib/erfahrung/lehren.js:150`.
+- l'id d'un Zeiger **EST** l'assemblage : `dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach`,
+  soit `wurzel` `>` `ziel` `>` `rolle` — les trois champs que `zeigerSetzen` reçoit séparément.
+
+## LE POIDS, MESURÉ
+
+```
+160 gestes de mon lot que le juge refuse pour « aucune recette d'écran »
+ 35 (22 %) portent un id ENTIER et rien d'autre que l'écran rende — 13 portes, 5 domaines
+```
+
+| | |
+|---:|---|
+| 5 | `fgProblemRepository.geklaert` |
+| 4 | `fgProblemRepository.wiederOeffnen` |
+| 3 | `anschlaegeRepository.alsGelesen` · `dokumentregisterZeigerRepository.vorschlagBestaetigen` · `…zeigerSchliessen` · `…zeigerWiederOeffnen` · `lehrenRepository.lehreSchliessen` · `lehrenRepository.lehreWiederoeffnen` |
+| 2 | `anschlaegeRepository.lesungZuruecknehmen` · `befundRepository.aufgabeVerknuepfen` · `dokumentregisterZeigerRepository.vorschlagVerwerfen` |
+| 1 | `befundRepository.aufgabeTrennen` · `befundRepository.befundWiedereroeffnen` |
+
+## ⚠ CECI CORRIGE UN CHIFFRE QUE J'AI DÉJÀ PUBLIÉ AUJOURD'HUI
+
+J'ai annoncé à la coordination, il y a une heure : « l'id en prose ne bloque que **15 des 175, 9 %** —
+j'avais cru tenir la cause dominante, c'est une niche ». **Ce 9 % est faux, et la faute est dans mon
+instrument, pas dans la mesure suivante.** Je cherchais la prose par l'expression `"<…>"`. Or la
+campagne écrit ses valeurs de remplacement **sous DEUX accolades** :
+
+```
+lehren     "<id lehre:ln:… rendu par lehreSchreiben …>"     ← chevrons, vu
+fgProblem  "{id du cas créé par melden}"                     ← accolades, MANQUÉ
+befund     "{id du Befund posé par befundAnlegen}"           ← accolades, MANQUÉ
+```
+
+**Une regex sur la ponctuation a compté la moitié d'une famille et m'a fait conclure « niche ».** Le
+compte juste se prend sur la FORME de l'eingabe — un `id`, et aucune autre clef que l'écran rende —
+et il donne **22 %, pas 9 %**. Le chiffre à retenir est 35 sur 160.
+
+> La leçon est la même que celle du `<details>` et celle de `GELTUNG_FELDER` : **on ne mesure pas une
+> famille par la façon dont elle s'écrit, on la mesure par ce qu'elle EST.** Trois fois aujourd'hui.
+
+## LE REMÈDE, UN SEUL, ET IL EST DÉJÀ ÉCRIT DANS LA CAMPAGNE
+
+**Que le geste qui modifie porte, à côté de son id, LA valeur rendue que son créateur reçoit déjà.**
+Rien à changer dans l'app, rien à inventer : la valeur existe, elle est dans la porte voisine.
+
+| porte | la clef à ajouter | ce que l'écran rend, et où |
+|---|---|---|
+| `lehreSchliessen`, `lehreWiederoeffnen` | `text` | `b.kp-a-text` (`ErfahrungAbschnitt.jsx:180`) et `span.kp-a-text` (`:345`) |
+| `alsGelesen`, `lesungZuruecknehmen` | `aushang` | `div.ma-an-titel` (`MaAnschlaege.jsx:77`) |
+| les quatre `dokumentregisterZeiger…` | `wurzel`, `ziel`, `rolle` séparés | `b.dc-name` et `div.fns` de `li.dc-zeile` (`DatencenterSituationen.jsx:114-116`) |
+| `geklaert`, `wiederOeffnen` | `text` | à relever à la source du domaine `fahrgemeinschaft` |
+| les trois `befund…` | `titel` | à relever à la source de l'écran `defizit` |
+
+**ET LA PREUVE QUE CE N'EST PAS UNE DEMANDE EN L'AIR : LA CAMPAGNE LE FAIT DÉJÀ, SUR LA MÊME PORTE.**
+`anschlaegeRepository.alsGelesen` a douze gestes. Les cinq `#kontrolle` portent
+`id: "<id de l'Aushang rendu par erstellen>"` et rien d'autre. Les cinq `#woche3`, **même porte**,
+portent `aushang: "Jahresende 2026: Urlaubsplanung"`. **La clef manquante est déjà écrite ailleurs dans
+le même fichier de campagne, pour la même porte.** Il n'y a pas de décision à prendre, seulement un
+alignement.
+
+Ces gestes sont engendrés par `scripts/v10/lauf4/kontrollen.mjs` : ils ne sont pas de mon lot, et je ne
+les touche pas. **Je pose le gabarit de chacune de ces treize portes le jour où la clef y est** — le
+montage est connu, c'est celui de `tor-anschlaegeRepository-loeschen` : trouver la LIGNE par une valeur
+rendue, et laisser l'id suivre tout seul.
+
+## CE QUE JE NE DIS PAS
+
+Que les 35 sont la seule cause. Ils sont 22 % : **125 des 160 restent écrivables en principe**, et c'est
+là que je continue à poser. La loi ne dispense d'aucun gabarit ; elle dit seulement lesquels sont
+impossibles aujourd'hui, et à quelle condition exacte ils deviennent possibles demain.
