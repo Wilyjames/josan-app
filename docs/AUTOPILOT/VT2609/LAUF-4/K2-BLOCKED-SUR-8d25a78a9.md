@@ -76,3 +76,63 @@ Les 1 991 ne se signent pas, ils se travaillent. **La file des FAIL et la liste
 d'exclusions ne sont pas deux chantiers, c'est le même** — et il n'y a que 329
 lignes à faire signer au bout. Le travail est plus grand qu'annoncé ce matin, et
 c'est la vérité.
+
+---
+
+# ⚠ CE CHIFFRE EST MESURÉ SUR UN INSTRUMENT QUI N'EST PAS LE MIEN
+
+Écrit après avoir nommé les dix-huit refus d'outil un par un, comme promis. Ce
+que j'ai trouvé change la portée du 329 et doit se lire avec lui.
+
+## Les dix-huit, nommés — et les dix-huit sont déjà fermés chez moi
+
+```
+ 4   verwaltungRepository.dokumentAblaufMelden   (mitarbeiter || []).map is not a function
+ 4   distanzRepository.setzenViele               (paare || []).filter is not a function
+ 4   baustelleCascade.verwaisteBaustellen…       (weeks || []).flatMap is not a function
+ 4   verwaltungRepository.urlaubSpeichern        Cannot read properties of undefined ('jahr')
+ 2   lohnsaetze.stammdatenSchreiben              Cannot destructure property 'schreiben'
+```
+
+Joués sur MA tête, monde chargé : **les cinq familles passent.**
+`urlaubSpeichern` y rend `modus = signature`, trois arguments positionnels
+(`"m15"`, le konto, l'acteur), et **l'appel passe**. `setzenViele` y rend
+`modus = signature`, deux arguments, et **l'appel passe**. Les trois autres sont
+fermées par mes correctifs du jour.
+
+## Pourquoi : le socle posé porte une version ANCIENNE de mon banc
+
+```
+scripts/v10/lauf4/banc/aufrufer.mjs
+   sur 8d25a78a9 :  2 500 lignes
+   sur l4c-k2    :  2 909 lignes
+
+ce que le socle posé NE porte PAS :
+   einzelArgument        (correctif ⑥, poussé AVANT aujourd'hui)
+   parameterFormen · formenAusDeklaration   (la signature déstructurée)
+   uhrWert               (l'instant ISO reçu en Date)
+   avisTor               (les portes d'avis)
+```
+
+**Je ne pose jamais sur `v2-socle`** — c'est ma consigne et je m'y tiens. La
+conséquence est celle-ci, et elle n'est ni un reproche ni une excuse : **le
+chiffre publié décrit l'état du socle posé, mesuré avec un instrument de 409
+lignes plus ancien que celui qui est livré sur `l4c-k2`.**
+
+## Ce que ça fait au 329
+
+Le 329 **reste le bon chiffre à publier aujourd'hui** : c'est l'état du socle
+posé, et un chiffre publié se prend sur une tête posée. Mais il **bougera au
+train qui prendra ma branche**, et dans un sens mesuré, pas supposé : mon rejeu
+de huit jours sur `853c8f843` donne déjà **FAIL −40** et **18 → 0** cellules
+mortes sur erreur JS pour ces jours-là.
+
+**Donc : 329 aujourd'hui, et il faudra le refaire après la fusion.** Le refaire,
+pas le corriger — c'est la règle du boss, et elle vaut aussi contre moi.
+
+## Ce que je n'ai pas tracé
+
+`urlaubSpeichern` tourne en `objet` sur le socle posé et en `signature` chez
+moi, alors que les deux portent `argumenteNachSignatur`. **Je n'ai pas tracé
+laquelle des 409 lignes fait cette différence, et je ne la devine pas.** Ce que
+je mesure : là-bas la porte lève, ici elle passe.
