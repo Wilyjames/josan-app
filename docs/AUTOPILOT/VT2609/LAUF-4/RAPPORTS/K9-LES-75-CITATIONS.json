@@ -1,0 +1,1432 @@
+{
+ "arbre": {
+  "tete": "9377bf34c3503a6e18c1d8c6bae0825b7ff4ed23",
+  "branche": "l4c-k9",
+  "socle": "46ff9699ee720a37b9af169e2731c1dc861642c1",
+  "pourquoi": "un numero sans son arbre n'est pas une mesure"
+ },
+ "lu_dans": {
+  "gestes": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/*.json (liesDrehbuch)",
+  "catalogue": "scripts/v10/lauf4/ecran/rezepte/*.json (katalogLesen)",
+  "recettes_de_la_maison": "scripts/v10/schirm/proben/ (existence sur disque)",
+  "lots_be": "scripts/v10/schirm/proben/be/*.mjs (clefs GESTE et SAAT, par import)"
+ },
+ "decision_de_la_coordination": "15.10 22h40 : la garde rezepte.mjs:138 RESTE. On ne rend pas la voie de la porte ; ce sont les gestes qui se corrigent, chez leur auteur. Mesure demandee : les 75, un par un, avec le nom cite et la famille qui conviendrait.",
+ "ce_que_la_mesure_corrige_dans_la_consigne": "« une citation fausse » ne vaut que pour 29 des 75. Les 46 autres citent un fichier qui EXISTE : c'est gen.mjs:543 (K5) qui ecrit dans rezept.familie le CHEMIN de la recette de la maison. Le champ porte donc deux metiers incompatibles, et ma garde lit le premier.",
+ "denominateurs": {
+  "gestes": 7283,
+  "nomment_une_famille": 1915,
+  "nomment_une_famille_non_chargee": 1908,
+  "coupes_par_le_nom": 530,
+  "deviendraient_jouables": 75
+ },
+ "resume": {
+  "citations_vraies": 46,
+  "dont_be_lot_mjs": 6,
+  "dont_rz_recette_de_la_maison": 40,
+  "citations_mortes": 29,
+  "mortes_dont_le_nom_est_un_segment_de_son_propre_id": 27,
+  "mortes_avec_anker_vide": 24,
+  "par_quelle": {
+   "v3": 46,
+   "stoerung": 6,
+   "woche3": 23
+  },
+  "par_quelle_des_vraies": {
+   "v3": 46
+  },
+  "par_quelle_des_mortes": {
+   "stoerung": 6,
+   "woche3": 23
+  }
+ },
+ "les_75": [
+  {
+   "tag": "2026-11-26",
+   "quelle": "v3",
+   "id": "2026-11-26|mitarbeiter|vorschuss-antrag|M01#v3",
+   "profil": "mitarbeiter",
+   "tor": "sonstigeAntraegeRepository.antragStellen",
+   "nomCite": "be/mitarbeiter-3.mjs",
+   "anker": [
+    "mitarbeiter-vorschuss"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/be/mitarbeiter-3.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : le lot existe et l'ancre EST une de ses clefs GESTE/SAAT",
+   "familleQuiConviendrait": "tor-sonstigeAntraegeRepository-antragStellen",
+   "parQuelleVoie": "katalog:tor-sonstigeAntraegeRepository-antragStellen (par la porte sonstigeAntraegeRepository.antragStellen)",
+   "portesDuGabarit": [
+    "sonstigeAntraegeRepository.antragStellen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-11-26",
+   "quelle": "v3",
+   "id": "2026-11-26|mitarbeiter|vorschuss-antrag|M14#v3",
+   "profil": "mitarbeiter",
+   "tor": "sonstigeAntraegeRepository.antragStellen",
+   "nomCite": "be/mitarbeiter-3.mjs",
+   "anker": [
+    "mitarbeiter-vorschuss"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/be/mitarbeiter-3.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : le lot existe et l'ancre EST une de ses clefs GESTE/SAAT",
+   "familleQuiConviendrait": "tor-sonstigeAntraegeRepository-antragStellen",
+   "parQuelleVoie": "katalog:tor-sonstigeAntraegeRepository-antragStellen (par la porte sonstigeAntraegeRepository.antragStellen)",
+   "portesDuGabarit": [
+    "sonstigeAntraegeRepository.antragStellen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-11-27",
+   "quelle": "v3",
+   "id": "2026-11-27|mitarbeiter|vorschuss-antrag|M04#v3",
+   "profil": "mitarbeiter",
+   "tor": "sonstigeAntraegeRepository.antragStellen",
+   "nomCite": "be/mitarbeiter-3.mjs",
+   "anker": [
+    "mitarbeiter-vorschuss"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/be/mitarbeiter-3.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : le lot existe et l'ancre EST une de ses clefs GESTE/SAAT",
+   "familleQuiConviendrait": "tor-sonstigeAntraegeRepository-antragStellen",
+   "parQuelleVoie": "katalog:tor-sonstigeAntraegeRepository-antragStellen (par la porte sonstigeAntraegeRepository.antragStellen)",
+   "portesDuGabarit": [
+    "sonstigeAntraegeRepository.antragStellen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-11-27",
+   "quelle": "v3",
+   "id": "2026-11-27|mitarbeiter|vorschuss-antrag|M07#v3",
+   "profil": "mitarbeiter",
+   "tor": "sonstigeAntraegeRepository.antragStellen",
+   "nomCite": "be/mitarbeiter-3.mjs",
+   "anker": [
+    "mitarbeiter-vorschuss"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/be/mitarbeiter-3.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : le lot existe et l'ancre EST une de ses clefs GESTE/SAAT",
+   "familleQuiConviendrait": "tor-sonstigeAntraegeRepository-antragStellen",
+   "parQuelleVoie": "katalog:tor-sonstigeAntraegeRepository-antragStellen (par la porte sonstigeAntraegeRepository.antragStellen)",
+   "portesDuGabarit": [
+    "sonstigeAntraegeRepository.antragStellen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-11-28",
+   "quelle": "v3",
+   "id": "2026-11-28|master|funktion|master-personalakte-trennen#v3",
+   "profil": "master",
+   "tor": "verwaltungRepository.personalakteTrennen",
+   "nomCite": "be/master-4.mjs",
+   "anker": [
+    "master-personalakte-trennen"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/be/master-4.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : le lot existe et l'ancre EST une de ses clefs GESTE/SAAT",
+   "familleQuiConviendrait": "rz-verwaltung-personalakte-trennen",
+   "parQuelleVoie": "katalog:rz-verwaltung-personalakte-trennen (par la porte verwaltungRepository.personalakteTrennen)",
+   "portesDuGabarit": [
+    "verwaltungRepository.personalakteTrennen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-11-30",
+   "quelle": "v3",
+   "id": "2026-11-30|mitarbeiter|vorschuss-antrag|M12#v3",
+   "profil": "mitarbeiter",
+   "tor": "sonstigeAntraegeRepository.antragStellen",
+   "nomCite": "be/mitarbeiter-3.mjs",
+   "anker": [
+    "mitarbeiter-vorschuss"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/be/mitarbeiter-3.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : le lot existe et l'ancre EST une de ses clefs GESTE/SAAT",
+   "familleQuiConviendrait": "tor-sonstigeAntraegeRepository-antragStellen",
+   "parQuelleVoie": "katalog:tor-sonstigeAntraegeRepository-antragStellen (par la porte sonstigeAntraegeRepository.antragStellen)",
+   "portesDuGabarit": [
+    "sonstigeAntraegeRepository.antragStellen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-03",
+   "quelle": "v3",
+   "id": "2026-12-03|mitarbeiter|fg-antworten|M05#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-03",
+   "quelle": "v3",
+   "id": "2026-12-03|mitarbeiter|fg-antworten|M04#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-03",
+   "quelle": "v3",
+   "id": "2026-12-03|mitarbeiter|fg-antworten|M11#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-03",
+   "quelle": "v3",
+   "id": "2026-12-03|mitarbeiter|fg-antworten|M08#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-03",
+   "quelle": "v3",
+   "id": "2026-12-03|mitarbeiter|fg-antworten|M13#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-03",
+   "quelle": "v3",
+   "id": "2026-12-03|mitarbeiter|fg-antworten|M12#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-03",
+   "quelle": "v3",
+   "id": "2026-12-03|mitarbeiter|fg-antworten|M01#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-03",
+   "quelle": "v3",
+   "id": "2026-12-03|mitarbeiter|fg-antworten|M02#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-03",
+   "quelle": "v3",
+   "id": "2026-12-03|mitarbeiter|fg-antworten|M07#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-03",
+   "quelle": "v3",
+   "id": "2026-12-03|lohn|t8-3-lohnmonat-schliessen|2026-11#v3",
+   "profil": "lohn",
+   "tor": "abschlussRepository.schliessen",
+   "nomCite": "rz-lohn-monatsabschluss",
+   "anker": [],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-lohn-monatsabschluss.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "rz-abschluss-schliessen",
+   "parQuelleVoie": "katalog:rz-abschluss-schliessen (par la porte abschlussRepository.schliessen)",
+   "portesDuGabarit": [
+    "abschlussRepository.schliessen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-05",
+   "quelle": "v3",
+   "id": "2026-12-05|mitarbeiter|fg-antworten|M03#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-05",
+   "quelle": "v3",
+   "id": "2026-12-05|mitarbeiter|fg-antworten|M05#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-05",
+   "quelle": "v3",
+   "id": "2026-12-05|mitarbeiter|fg-antworten|M09#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-05",
+   "quelle": "v3",
+   "id": "2026-12-05|mitarbeiter|fg-antworten|M06#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-05",
+   "quelle": "v3",
+   "id": "2026-12-05|mitarbeiter|fg-antworten|M11#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-05",
+   "quelle": "v3",
+   "id": "2026-12-05|mitarbeiter|fg-antworten|M08#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-05",
+   "quelle": "v3",
+   "id": "2026-12-05|mitarbeiter|fg-antworten|M01#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-05",
+   "quelle": "v3",
+   "id": "2026-12-05|mitarbeiter|fg-antworten|M02#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-05",
+   "quelle": "v3",
+   "id": "2026-12-05|mitarbeiter|fg-antworten|M14#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-05",
+   "quelle": "v3",
+   "id": "2026-12-05|mitarbeiter|fg-antworten|M07#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-06",
+   "quelle": "stoerung",
+   "id": "2026-12-06|mitarbeiter|mitfahrt-absagen|B05-M02#stoerung",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
+   "nomCite": "mitfahrt-absagen",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-mitfahrtAbsagen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-mitfahrtAbsagen (par la porte fahrgemeinschaftenRepository.mitfahrtAbsagen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.mitfahrtAbsagen"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-06",
+   "quelle": "v3",
+   "id": "2026-12-06|mitarbeiter|fg-antworten|M09#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-06",
+   "quelle": "v3",
+   "id": "2026-12-06|mitarbeiter|fg-antworten|M06#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-06",
+   "quelle": "v3",
+   "id": "2026-12-06|mitarbeiter|fg-antworten|M10#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-06",
+   "quelle": "v3",
+   "id": "2026-12-06|mitarbeiter|fg-antworten|M11#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-06",
+   "quelle": "v3",
+   "id": "2026-12-06|mitarbeiter|fg-antworten|M08#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-06",
+   "quelle": "v3",
+   "id": "2026-12-06|mitarbeiter|fg-antworten|M01#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-06",
+   "quelle": "v3",
+   "id": "2026-12-06|mitarbeiter|fg-antworten|M02#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-06",
+   "quelle": "v3",
+   "id": "2026-12-06|mitarbeiter|fg-antworten|M14#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-06",
+   "quelle": "v3",
+   "id": "2026-12-06|mitarbeiter|fg-antworten|M07#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-08",
+   "quelle": "stoerung",
+   "id": "2026-12-08|lnb|rechnung-doppelklick|RE-9003-N1#stoerung",
+   "profil": "lnb",
+   "tor": "rechnungRepository.zeitraumZuordnen",
+   "nomCite": "rechnung-doppelklick",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-rechnungRepository-zeitraumZuordnen",
+   "parQuelleVoie": "katalog:tor-rechnungRepository-zeitraumZuordnen (par la porte rechnungRepository.zeitraumZuordnen)",
+   "portesDuGabarit": [
+    "rechnungRepository.zeitraumZuordnen"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-08",
+   "quelle": "stoerung",
+   "id": "2026-12-08|lnb|rechnung-november-reklick|RE-9003#stoerung",
+   "profil": "lnb",
+   "tor": "rechnungRepository.zeitraumZuordnen",
+   "nomCite": "rechnung-november-reklick",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-rechnungRepository-zeitraumZuordnen",
+   "parQuelleVoie": "katalog:tor-rechnungRepository-zeitraumZuordnen (par la porte rechnungRepository.zeitraumZuordnen)",
+   "portesDuGabarit": [
+    "rechnungRepository.zeitraumZuordnen"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-09",
+   "quelle": "v3",
+   "id": "2026-12-09|mitarbeiter|fg-antworten|M03#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-09",
+   "quelle": "v3",
+   "id": "2026-12-09|mitarbeiter|fg-antworten|M04#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-09",
+   "quelle": "v3",
+   "id": "2026-12-09|mitarbeiter|fg-antworten|M05#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-09",
+   "quelle": "v3",
+   "id": "2026-12-09|mitarbeiter|fg-antworten|M09#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-09",
+   "quelle": "v3",
+   "id": "2026-12-09|mitarbeiter|fg-antworten|M06#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-09",
+   "quelle": "v3",
+   "id": "2026-12-09|mitarbeiter|fg-antworten|M10#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-09",
+   "quelle": "v3",
+   "id": "2026-12-09|mitarbeiter|fg-antworten|M11#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-09",
+   "quelle": "v3",
+   "id": "2026-12-09|mitarbeiter|fg-antworten|M08#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-09",
+   "quelle": "v3",
+   "id": "2026-12-09|mitarbeiter|fg-antworten|M01#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-09",
+   "quelle": "v3",
+   "id": "2026-12-09|mitarbeiter|fg-antworten|M02#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-09",
+   "quelle": "v3",
+   "id": "2026-12-09|mitarbeiter|fg-antworten|M14#v3",
+   "profil": "mitarbeiter",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "nomCite": "rz-ma-fahrgemeinschaft",
+   "anker": [
+    "fg.vorschlag",
+    "mitarbeiter-fahrgemeinschaft"
+   ],
+   "ouVitLeNomCite": "scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs",
+   "verdictDeLaCitation": "CITATION VRAIE : la recette de la maison existe sous ce nom",
+   "familleQuiConviendrait": "tor-fahrgemeinschaftenRepository-empfangBestaetigen",
+   "parQuelleVoie": "katalog:tor-fahrgemeinschaftenRepository-empfangBestaetigen (par la porte fahrgemeinschaftenRepository.empfangBestaetigen)",
+   "portesDuGabarit": [
+    "fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "classeDeReparation": "1 · le nom cite la RECETTE DE LA MAISON (chemin) : citation vraie, rien a corriger dans la citation"
+  },
+  {
+   "tag": "2026-12-10",
+   "quelle": "woche3",
+   "id": "2026-12-10|gf|ziele-dezember|2026-12#woche3",
+   "profil": "gf",
+   "tor": "koordinationRepository.zielSpeichern",
+   "nomCite": "ziele-dezember",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-koordinationRepository-zielSpeichern",
+   "parQuelleVoie": "katalog:tor-koordinationRepository-zielSpeichern (par la porte koordinationRepository.zielSpeichern)",
+   "portesDuGabarit": [
+    "koordinationRepository.zielSpeichern"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-10",
+   "quelle": "woche3",
+   "id": "2026-12-10|gf|ziel-dezember|B08#woche3",
+   "profil": "gf",
+   "tor": "koordinationRepository.zielSpeichern",
+   "nomCite": "ziel-dezember",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-koordinationRepository-zielSpeichern",
+   "parQuelleVoie": "katalog:tor-koordinationRepository-zielSpeichern (par la porte koordinationRepository.zielSpeichern)",
+   "portesDuGabarit": [
+    "koordinationRepository.zielSpeichern"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-10",
+   "quelle": "woche3",
+   "id": "2026-12-10|gf|ziel-dezember|M16#woche3",
+   "profil": "gf",
+   "tor": "koordinationRepository.zielSpeichern",
+   "nomCite": "ziel-dezember",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-koordinationRepository-zielSpeichern",
+   "parQuelleVoie": "katalog:tor-koordinationRepository-zielSpeichern (par la porte koordinationRepository.zielSpeichern)",
+   "portesDuGabarit": [
+    "koordinationRepository.zielSpeichern"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-10",
+   "quelle": "woche3",
+   "id": "2026-12-10|projektmanager|katalog-preis|IGO-150#woche3",
+   "profil": "projektmanager",
+   "tor": "projekteRepository.katalogSetzen",
+   "nomCite": "katalog-preis",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-projekteRepository-katalogSetzen",
+   "parQuelleVoie": "katalog:tor-projekteRepository-katalogSetzen (par la porte projekteRepository.katalogSetzen)",
+   "portesDuGabarit": [
+    "projekteRepository.katalogSetzen"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-10",
+   "quelle": "woche3",
+   "id": "2026-12-10|projektmanager|katalog-preis|IGO-175#woche3",
+   "profil": "projektmanager",
+   "tor": "projekteRepository.katalogSetzen",
+   "nomCite": "katalog-preis",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-projekteRepository-katalogSetzen",
+   "parQuelleVoie": "katalog:tor-projekteRepository-katalogSetzen (par la porte projekteRepository.katalogSetzen)",
+   "portesDuGabarit": [
+    "projekteRepository.katalogSetzen"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-10",
+   "quelle": "woche3",
+   "id": "2026-12-10|projektmanager|katalog-preis|IGO-200#woche3",
+   "profil": "projektmanager",
+   "tor": "projekteRepository.katalogSetzen",
+   "nomCite": "katalog-preis",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-projekteRepository-katalogSetzen",
+   "parQuelleVoie": "katalog:tor-projekteRepository-katalogSetzen (par la porte projekteRepository.katalogSetzen)",
+   "portesDuGabarit": [
+    "projekteRepository.katalogSetzen"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-10",
+   "quelle": "woche3",
+   "id": "2026-12-10|mitarbeiter|vorschuss-antrag|M09#woche3",
+   "profil": "mitarbeiter",
+   "tor": "sonstigeAntraegeRepository.antragStellen",
+   "nomCite": "vorschuss-antrag",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-sonstigeAntraegeRepository-antragStellen",
+   "parQuelleVoie": "katalog:tor-sonstigeAntraegeRepository-antragStellen (par la porte sonstigeAntraegeRepository.antragStellen)",
+   "portesDuGabarit": [
+    "sonstigeAntraegeRepository.antragStellen"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-10",
+   "quelle": "woche3",
+   "id": "2026-12-10|mitarbeiter|vorschuss-zweiter|M09#woche3",
+   "profil": "mitarbeiter",
+   "tor": "sonstigeAntraegeRepository.antragStellen",
+   "nomCite": "vorschuss-zweiter",
+   "anker": [
+    "mitarbeiter-vorschuss"
+   ],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-sonstigeAntraegeRepository-antragStellen",
+   "parQuelleVoie": "katalog:tor-sonstigeAntraegeRepository-antragStellen (par la porte sonstigeAntraegeRepository.antragStellen)",
+   "portesDuGabarit": [
+    "sonstigeAntraegeRepository.antragStellen"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-10",
+   "quelle": "woche3",
+   "id": "2026-12-10|lohn|konditionen-setzen|M16#woche3",
+   "profil": "lohn",
+   "tor": "lohnRepository.konditionenSetzen",
+   "nomCite": "konditionen-setzen",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "rz-lohn-kondition-setzen",
+   "parQuelleVoie": "katalog:rz-lohn-kondition-setzen (par la porte lohnRepository.konditionenSetzen)",
+   "portesDuGabarit": [
+    "lohnRepository.konditionenSetzen"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-11",
+   "quelle": "woche3",
+   "id": "2026-12-11|fahrgemeinschaft|analyse|B08-2027-01-04#woche3",
+   "profil": "fahrgemeinschaft",
+   "tor": "fgVorschlagRepository.speichern",
+   "nomCite": "analyse",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-fgVorschlagRepository-speichern",
+   "parQuelleVoie": "katalog:tor-fgVorschlagRepository-speichern (par la porte fgVorschlagRepository.speichern)",
+   "portesDuGabarit": [
+    "fgVorschlagRepository.speichern"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-11",
+   "quelle": "woche3",
+   "id": "2026-12-11|qm|qm-freigabe|B03-abnahme#woche3",
+   "profil": "qm",
+   "tor": "qmFreigabeRepository.freigabeErteilen",
+   "nomCite": "qm-freigabe",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-qmFreigabeRepository-freigabeErteilen",
+   "parQuelleVoie": "katalog:tor-qmFreigabeRepository-freigabeErteilen (par la porte qmFreigabeRepository.freigabeErteilen)",
+   "portesDuGabarit": [
+    "qmFreigabeRepository.freigabeErteilen"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-11",
+   "quelle": "woche3",
+   "id": "2026-12-11|einsatzleiter|qm-freigabe-refus|kontrollbogen#woche3",
+   "profil": "einsatzleiter",
+   "tor": "qmFreigabeRepository.freigabeZurueckziehen",
+   "nomCite": "qm-freigabe-refus",
+   "anker": [
+    "kontrolle.freigabe"
+   ],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-qmFreigabeRepository-freigabeZurueckziehen",
+   "parQuelleVoie": "katalog:tor-qmFreigabeRepository-freigabeZurueckziehen (par la porte qmFreigabeRepository.freigabeZurueckziehen)",
+   "portesDuGabarit": [
+    "qmFreigabeRepository.freigabeZurueckziehen"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-11",
+   "quelle": "woche3",
+   "id": "2026-12-11|einsatzleiter|bericht|B03-abschluss#woche3",
+   "profil": "einsatzleiter",
+   "tor": "koordinationRepository.berichtSpeichern",
+   "nomCite": "bericht",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-koordinationRepository-berichtSpeichern",
+   "parQuelleVoie": "katalog:tor-koordinationRepository-berichtSpeichern (par la porte koordinationRepository.berichtSpeichern)",
+   "portesDuGabarit": [
+    "koordinationRepository.berichtSpeichern"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-12",
+   "quelle": "stoerung",
+   "id": "2026-12-12|mitarbeiter|panne-melden|KA-VT2603-M11#stoerung",
+   "profil": "mitarbeiter",
+   "tor": "fuhrparkRepository.panneMelden",
+   "nomCite": "panne-melden",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-fuhrparkRepository-panneMelden",
+   "parQuelleVoie": "katalog:tor-fuhrparkRepository-panneMelden (par la porte fuhrparkRepository.panneMelden)",
+   "portesDuGabarit": [
+    "fuhrparkRepository.panneMelden"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-12",
+   "quelle": "woche3",
+   "id": "2026-12-12|einsatzleiter|praesenz|KW01-2027-B08#woche3",
+   "profil": "einsatzleiter",
+   "tor": "planungRepository.praesenzSetzen",
+   "nomCite": "praesenz",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-planungRepository-praesenzSetzen",
+   "parQuelleVoie": "katalog:tor-planungRepository-praesenzSetzen (par la porte planungRepository.praesenzSetzen)",
+   "portesDuGabarit": [
+    "planungRepository.praesenzSetzen"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-14",
+   "quelle": "stoerung",
+   "id": "2026-12-14|lnb|zeitraum-refus|RE-9003#stoerung",
+   "profil": "lnb",
+   "tor": "rechnungRepository.zeitraumZuordnen",
+   "nomCite": "schlussrechnung-refus",
+   "anker": [
+    "lnb-rechnung-abgleich"
+   ],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-rechnungRepository-zeitraumZuordnen",
+   "parQuelleVoie": "katalog:tor-rechnungRepository-zeitraumZuordnen (par la porte rechnungRepository.zeitraumZuordnen)",
+   "portesDuGabarit": [
+    "rechnungRepository.zeitraumZuordnen"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-14",
+   "quelle": "stoerung",
+   "id": "2026-12-14|lnb|zeitraum-refus-wiederholt|RE-9003#stoerung",
+   "profil": "lnb",
+   "tor": "rechnungRepository.zeitraumZuordnen",
+   "nomCite": "schlussrechnung-refus-wiederholt",
+   "anker": [
+    "lnb-rechnung-abgleich"
+   ],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-rechnungRepository-zeitraumZuordnen",
+   "parQuelleVoie": "katalog:tor-rechnungRepository-zeitraumZuordnen (par la porte rechnungRepository.zeitraumZuordnen)",
+   "portesDuGabarit": [
+    "rechnungRepository.zeitraumZuordnen"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-14",
+   "quelle": "woche3",
+   "id": "2026-12-14|fahrgemeinschaft|analyse|B08-2027-01-05#woche3",
+   "profil": "fahrgemeinschaft",
+   "tor": "fgVorschlagRepository.speichern",
+   "nomCite": "analyse",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-fgVorschlagRepository-speichern",
+   "parQuelleVoie": "katalog:tor-fgVorschlagRepository-speichern (par la porte fgVorschlagRepository.speichern)",
+   "portesDuGabarit": [
+    "fgVorschlagRepository.speichern"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-14",
+   "quelle": "woche3",
+   "id": "2026-12-14|lnb|sakra-kanal|B08-KW01-2027#woche3",
+   "profil": "lnb",
+   "tor": "kanalRepository.senden",
+   "nomCite": "sakra-kanal",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-kanalRepository-senden",
+   "parQuelleVoie": "katalog:tor-kanalRepository-senden (par la porte kanalRepository.senden)",
+   "portesDuGabarit": [
+    "kanalRepository.senden"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-14",
+   "quelle": "woche3",
+   "id": "2026-12-14|gf|aushang|jahresende#woche3",
+   "profil": "gf",
+   "tor": "anschlaegeRepository.erstellen",
+   "nomCite": "aushang",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-anschlaegeRepository-erstellen",
+   "parQuelleVoie": "katalog:tor-anschlaegeRepository-erstellen (par la porte anschlaegeRepository.erstellen)",
+   "portesDuGabarit": [
+    "anschlaegeRepository.erstellen"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-15",
+   "quelle": "woche3",
+   "id": "2026-12-15|lohn|klaerung-anlegen|M09-2026-12-14#woche3",
+   "profil": "lohn",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "nomCite": "klaerung-anlegen",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-lohnKlaerungRepository-anlegen",
+   "parQuelleVoie": "katalog:tor-lohnKlaerungRepository-anlegen (par la porte lohnKlaerungRepository.anlegen)",
+   "portesDuGabarit": [
+    "lohnKlaerungRepository.anlegen"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-15",
+   "quelle": "woche3",
+   "id": "2026-12-15|lnb|sakra-kanal|B08#woche3",
+   "profil": "lnb",
+   "tor": "kanalRepository.senden",
+   "nomCite": "sakra-kanal",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-kanalRepository-senden",
+   "parQuelleVoie": "katalog:tor-kanalRepository-senden (par la porte kanalRepository.senden)",
+   "portesDuGabarit": [
+    "kanalRepository.senden"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-16",
+   "quelle": "woche3",
+   "id": "2026-12-16|master|monat-oeffnen|2026-10-befund#woche3",
+   "profil": "master",
+   "tor": "abschlussRepository.oeffnen",
+   "nomCite": "monat-oeffnen",
+   "anker": [
+    "master-mois-reouvrir"
+   ],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "rz-abschluss-oeffnen",
+   "parQuelleVoie": "katalog:rz-abschluss-oeffnen (par la porte abschlussRepository.oeffnen)",
+   "portesDuGabarit": [
+    "abschlussRepository.oeffnen"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-16",
+   "quelle": "woche3",
+   "id": "2026-12-16|master|monat-schliessen|2026-10-befund#woche3",
+   "profil": "master",
+   "tor": "abschlussRepository.schliessen",
+   "nomCite": "monat-schliessen",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "rz-abschluss-schliessen",
+   "parQuelleVoie": "katalog:rz-abschluss-schliessen (par la porte abschlussRepository.schliessen)",
+   "portesDuGabarit": [
+    "abschlussRepository.schliessen"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-16",
+   "quelle": "woche3",
+   "id": "2026-12-16|fahrgemeinschaft|analyse|B08-2027-01-07#woche3",
+   "profil": "fahrgemeinschaft",
+   "tor": "fgVorschlagRepository.speichern",
+   "nomCite": "analyse",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-fgVorschlagRepository-speichern",
+   "parQuelleVoie": "katalog:tor-fgVorschlagRepository-speichern (par la porte fgVorschlagRepository.speichern)",
+   "portesDuGabarit": [
+    "fgVorschlagRepository.speichern"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  },
+  {
+   "tag": "2026-12-16",
+   "quelle": "woche3",
+   "id": "2026-12-16|lnb|sakra-kanal|B08-M09#woche3",
+   "profil": "lnb",
+   "tor": "kanalRepository.senden",
+   "nomCite": "sakra-kanal",
+   "anker": [],
+   "ouVitLeNomCite": null,
+   "verdictDeLaCitation": "CITATION MORTE : rien de ce nom sur le disque",
+   "familleQuiConviendrait": "tor-kanalRepository-senden",
+   "parQuelleVoie": "katalog:tor-kanalRepository-senden (par la porte kanalRepository.senden)",
+   "portesDuGabarit": [
+    "kanalRepository.senden"
+   ],
+   "classeDeReparation": "2 · le nom est le GENRE du geste (segment de son propre id), pas une recette : retirer rezept.familie"
+  }
+ ]
+}

@@ -388,3 +388,89 @@ ne compte pas pour lui.
 · **Je n'ai écrit aucune famille**, ni levé aucune note : la borne est tenue. Rien n'a été joué
 contre le staging.
 · `src/` : **0 fichier modifié** (la fusion du socle en apporte, elle n'est pas de moi).
+
+---
+
+# §8 · LES 75, UN PAR UN — ET « UNE CITATION FAUSSE » NE VAUT QUE POUR 29
+
+La coordination a tranché le 15.10 au soir : **la garde `rezepte.mjs:138` reste**, on ne rend
+pas la voie de la porte, et ce sont les 75 gestes qui se corrigent chez leur auteur. Elle
+demande le détail, avec pour chacun le nom cité et la famille qui conviendrait. Le voici — et
+la mesure corrige **la raison** qu'elle donne, pas sa décision.
+
+**LA DÉCISION EST BONNE, ET MON CHIFFRE LA SOUTIENT.** 530 coupes pour 75 déblocages : retirer
+la garde ferait jouer 530 gestes par un gabarit qu'ils n'ont pas demandé. Je ne la touche pas.
+
+**MAIS « LES 75 ONT UNE CITATION FAUSSE » EST FAUX POUR 46 D'ENTRE EUX.** J'ai cherché le nom
+cité **sur le disque**, et non dans mon seul catalogue :
+
+| | compte | source | ce que le nom cité désigne |
+|---|---|---|---|
+| **classe 1 · CITATION VRAIE** | **46** | `v3` (46/46) | un fichier qui **EXISTE** : 40 recettes `rz-*.schirm.mjs` de la maison, 6 lots `be/<lot>.mjs` dont l'ancre est bien une clef `GESTE`/`SAAT` |
+| **classe 2 · CITATION MORTE** | **29** | `woche3` 23, `stoerung` 6 | **rien** sur le disque — et **27 sur 29** portent dans `familie` un **segment de leur propre `id`**, **24 sur 29** avec `anker: []` |
+
+**LA CAUSE DE LA CLASSE 1, NOMMÉE À SA LIGNE : `outils/K5/gen.mjs:543`**
+`rezept: { ...(rez ? { familie: rez.replace(/^scripts\/v10\/schirm\/proben\//, "") } : {}), anker: [anker] }`
+Le générateur de K5 écrit dans `rezept.familie` le **CHEMIN de la recette de la maison** où vit
+l'acte métier. Ce n'est pas une erreur de frappe, c'est un **autre métier du même champ** :
+`familie` sert à la fois de « quelle famille de gabarits de K9 » (ce que ma garde lit) et de
+« où vit la recette de la maison » (ce que K5 écrit). **Les 46 ne sont pas à corriger : le champ
+est à trancher**, et c'est pour ça que les 53 noms `be/` sont exacts 858 fois sur 858 (§7.5).
+Trois sorties possibles, et le choix n'est pas à moi : un champ à part (`rezept.quelle` /
+`rezept.hausrezept`), ou `familie` réservée à mon catalogue, ou la garde qui ignore un nom
+**qui a la forme d'un chemin** — cette dernière étant la seule qui ne touche aucune donnée.
+
+**LA CLASSE 2 EST LA SEULE OÙ « CORRIGER LA CITATION » A UN SENS, ET ELLE EST MÉCANIQUE.**
+`familie: "mitfahrt-absagen"` sur le geste `2026-12-06|mitarbeiter|mitfahrt-absagen|…` ne cite
+rien : c'est le **genre** du geste, déjà porté par son `id`. Il n'y a pas de nom juste à mettre
+à la place — **il faut retirer `rezept.familie`**, et la voie de la porte rend alors le gabarit
+nommé dans la dernière colonne. 29 lignes de donnée, aucune décision de mécanisme.
+
+### Les 29 de la classe 2 — `rezept.familie` à RETIRER (le nom est le genre du geste)
+
+| jour | source | id du geste | nom écrit dans `familie` | `anker` | porte du geste | gabarit que la porte donne |
+|---|---|---|---|---|---|---|
+| 2026-12-06 | stoerung | `2026-12-06\|mitarbeiter\|mitfahrt-absagen\|B05-M02#stoerung` | `mitfahrt-absagen` | — | `fahrgemeinschaftenRepository.mitfahrtAbsagen` | `tor-fahrgemeinschaftenRepository-mitfahrtAbsagen` |
+| 2026-12-08 | stoerung | `2026-12-08\|lnb\|rechnung-doppelklick\|RE-9003-N1#stoerung` | `rechnung-doppelklick` | — | `rechnungRepository.zeitraumZuordnen` | `tor-rechnungRepository-zeitraumZuordnen` |
+| 2026-12-08 | stoerung | `2026-12-08\|lnb\|rechnung-november-reklick\|RE-9003#stoerung` | `rechnung-november-reklick` | — | `rechnungRepository.zeitraumZuordnen` | `tor-rechnungRepository-zeitraumZuordnen` |
+| 2026-12-10 | woche3 | `2026-12-10\|gf\|ziel-dezember\|B08#woche3` | `ziel-dezember` | — | `koordinationRepository.zielSpeichern` | `tor-koordinationRepository-zielSpeichern` |
+| 2026-12-10 | woche3 | `2026-12-10\|gf\|ziel-dezember\|M16#woche3` | `ziel-dezember` | — | `koordinationRepository.zielSpeichern` | `tor-koordinationRepository-zielSpeichern` |
+| 2026-12-10 | woche3 | `2026-12-10\|gf\|ziele-dezember\|2026-12#woche3` | `ziele-dezember` | — | `koordinationRepository.zielSpeichern` | `tor-koordinationRepository-zielSpeichern` |
+| 2026-12-10 | woche3 | `2026-12-10\|lohn\|konditionen-setzen\|M16#woche3` | `konditionen-setzen` | — | `lohnRepository.konditionenSetzen` | `rz-lohn-kondition-setzen` |
+| 2026-12-10 | woche3 | `2026-12-10\|mitarbeiter\|vorschuss-antrag\|M09#woche3` | `vorschuss-antrag` | — | `sonstigeAntraegeRepository.antragStellen` | `tor-sonstigeAntraegeRepository-antragStellen` |
+| 2026-12-10 | woche3 | `2026-12-10\|mitarbeiter\|vorschuss-zweiter\|M09#woche3` | `vorschuss-zweiter` | `mitarbeiter-vorschuss` | `sonstigeAntraegeRepository.antragStellen` | `tor-sonstigeAntraegeRepository-antragStellen` |
+| 2026-12-10 | woche3 | `2026-12-10\|projektmanager\|katalog-preis\|IGO-150#woche3` | `katalog-preis` | — | `projekteRepository.katalogSetzen` | `tor-projekteRepository-katalogSetzen` |
+| 2026-12-10 | woche3 | `2026-12-10\|projektmanager\|katalog-preis\|IGO-175#woche3` | `katalog-preis` | — | `projekteRepository.katalogSetzen` | `tor-projekteRepository-katalogSetzen` |
+| 2026-12-10 | woche3 | `2026-12-10\|projektmanager\|katalog-preis\|IGO-200#woche3` | `katalog-preis` | — | `projekteRepository.katalogSetzen` | `tor-projekteRepository-katalogSetzen` |
+| 2026-12-11 | woche3 | `2026-12-11\|einsatzleiter\|bericht\|B03-abschluss#woche3` | `bericht` | — | `koordinationRepository.berichtSpeichern` | `tor-koordinationRepository-berichtSpeichern` |
+| 2026-12-11 | woche3 | `2026-12-11\|einsatzleiter\|qm-freigabe-refus\|kontrollbogen#woche3` | `qm-freigabe-refus` | `kontrolle.freigabe` | `qmFreigabeRepository.freigabeZurueckziehen` | `tor-qmFreigabeRepository-freigabeZurueckziehen` |
+| 2026-12-11 | woche3 | `2026-12-11\|fahrgemeinschaft\|analyse\|B08-2027-01-04#woche3` | `analyse` | — | `fgVorschlagRepository.speichern` | `tor-fgVorschlagRepository-speichern` |
+| 2026-12-11 | woche3 | `2026-12-11\|qm\|qm-freigabe\|B03-abnahme#woche3` | `qm-freigabe` | — | `qmFreigabeRepository.freigabeErteilen` | `tor-qmFreigabeRepository-freigabeErteilen` |
+| 2026-12-12 | woche3 | `2026-12-12\|einsatzleiter\|praesenz\|KW01-2027-B08#woche3` | `praesenz` | — | `planungRepository.praesenzSetzen` | `tor-planungRepository-praesenzSetzen` |
+| 2026-12-12 | stoerung | `2026-12-12\|mitarbeiter\|panne-melden\|KA-VT2603-M11#stoerung` | `panne-melden` | — | `fuhrparkRepository.panneMelden` | `tor-fuhrparkRepository-panneMelden` |
+| 2026-12-14 | woche3 | `2026-12-14\|fahrgemeinschaft\|analyse\|B08-2027-01-05#woche3` | `analyse` | — | `fgVorschlagRepository.speichern` | `tor-fgVorschlagRepository-speichern` |
+| 2026-12-14 | woche3 | `2026-12-14\|gf\|aushang\|jahresende#woche3` | `aushang` | — | `anschlaegeRepository.erstellen` | `tor-anschlaegeRepository-erstellen` |
+| 2026-12-14 | woche3 | `2026-12-14\|lnb\|sakra-kanal\|B08-KW01-2027#woche3` | `sakra-kanal` | — | `kanalRepository.senden` | `tor-kanalRepository-senden` |
+| 2026-12-14 | stoerung | `2026-12-14\|lnb\|zeitraum-refus-wiederholt\|RE-9003#stoerung` | `schlussrechnung-refus-wiederholt` | `lnb-rechnung-abgleich` | `rechnungRepository.zeitraumZuordnen` | `tor-rechnungRepository-zeitraumZuordnen` |
+| 2026-12-14 | stoerung | `2026-12-14\|lnb\|zeitraum-refus\|RE-9003#stoerung` | `schlussrechnung-refus` | `lnb-rechnung-abgleich` | `rechnungRepository.zeitraumZuordnen` | `tor-rechnungRepository-zeitraumZuordnen` |
+| 2026-12-15 | woche3 | `2026-12-15\|lnb\|sakra-kanal\|B08#woche3` | `sakra-kanal` | — | `kanalRepository.senden` | `tor-kanalRepository-senden` |
+| 2026-12-15 | woche3 | `2026-12-15\|lohn\|klaerung-anlegen\|M09-2026-12-14#woche3` | `klaerung-anlegen` | — | `lohnKlaerungRepository.anlegen` | `tor-lohnKlaerungRepository-anlegen` |
+| 2026-12-16 | woche3 | `2026-12-16\|fahrgemeinschaft\|analyse\|B08-2027-01-07#woche3` | `analyse` | — | `fgVorschlagRepository.speichern` | `tor-fgVorschlagRepository-speichern` |
+| 2026-12-16 | woche3 | `2026-12-16\|lnb\|sakra-kanal\|B08-M09#woche3` | `sakra-kanal` | — | `kanalRepository.senden` | `tor-kanalRepository-senden` |
+| 2026-12-16 | woche3 | `2026-12-16\|master\|monat-oeffnen\|2026-10-befund#woche3` | `monat-oeffnen` | `master-mois-reouvrir` | `abschlussRepository.oeffnen` | `rz-abschluss-oeffnen` |
+| 2026-12-16 | woche3 | `2026-12-16\|master\|monat-schliessen\|2026-10-befund#woche3` | `monat-schliessen` | — | `abschlussRepository.schliessen` | `rz-abschluss-schliessen` |
+
+### Les 46 de la classe 1 — citations VRAIES, regroupées par nom cité
+
+| nom cité dans `familie` | le fichier qui existe | gestes | gabarit que la porte donnerait |
+|---|---|---|---|
+| `rz-ma-fahrgemeinschaft` | `scripts/v10/schirm/proben/rz-ma-fahrgemeinschaft.schirm.mjs` | 39 | `tor-fahrgemeinschaftenRepository-empfangBestaetigen` |
+| `be/mitarbeiter-3.mjs` | `scripts/v10/schirm/proben/be/mitarbeiter-3.mjs` | 5 | `tor-sonstigeAntraegeRepository-antragStellen` |
+| `be/master-4.mjs` | `scripts/v10/schirm/proben/be/master-4.mjs` | 1 | `rz-verwaltung-personalakte-trennen` |
+| `rz-lohn-monatsabschluss` | `scripts/v10/schirm/proben/rz-lohn-monatsabschluss.schirm.mjs` | 1 | `rz-abschluss-schliessen` |
+
+**CE QUE JE N'AI PAS FAIT.** Je n'ai touché aucun jour : `woche3` et `stoerung` ne sont pas à
+moi, et `outils/K5/gen.mjs` est à K5. Je n'ai écrit aucune famille, levé aucune note, rien joué
+contre le staging. Données ligne par ligne (avec le verdict de citation, le `tor`, l'`anker` et
+la famille que la porte donnerait) : `RAPPORTS/K9-LES-75-CITATIONS.json`, qui porte son arbre
+en tête.
