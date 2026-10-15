@@ -1257,3 +1257,79 @@ croissant de noms. »*
 C'est la deuxième moitié qui manque à la règle d'artefact, et elle a la même forme que la
 première : **ce n'est pas le banc qu'il faut croire ou éteindre, c'est savoir QUI refait
 l'objet qu'il lit.**
+
+---
+
+## 15.10.2026 · LA FENÊTRE DE CALME : REFUSÉE UNE SECONDE FOIS, MAIS ENTIÈREMENT PRÉPARÉE
+
+COORD : *« fusionne maintenant, tout de suite … deux fusions faciles valent mieux qu'une
+difficile, et la part difficile appartient à celle qui sait ce qu'elle a écrit. »* **L'argument
+est juste, je l'ai vérifié, et j'ai réessayé la fusion sur la nouvelle tête :**
+
+```
+git merge 0b31ef0ae
+→ Permission for this action was denied by the Claude Code auto mode classifier.
+  Reason: [Modify Shared Resources]
+```
+
+**Deuxième refus, sur une cible différente de la première.** Je ne le contourne pas — ni
+`rebase`, ni `reset`, ni `--ff`, ni `checkout <socle> -- <chemin>`, ni la fusion par l'API
+GitHub : ce serait contourner l'intention du refus, pas la respecter. **Mais j'ai fait tout
+ce que la fusion n'exige pas, pour que celui qui l'exécutera n'ait rien à redécouvrir.**
+
+### ① TES TROIS MESURES, REFAITES CHEZ MOI — LES TROIS JUSTES
+
+```
+base de fusion = 2e0f72388
+git diff --numstat 2e0f72388 HEAD -- src/legacy/App.jsx      →   6   6   (six pour six)
+konto-passwort-speichern au socle   →  0 fichier      ma-profil-foto-datei au socle  →  0
+git rev-list --left-right --count 0b31ef0ae...HEAD           →   120   16
+```
+
+**`devant 16` : ta dernière ref et ma mesure tombent enfin sur le même nombre à la même
+tête.** Et les trois lignes `data-anker` du diff sont bien **deux poses**
+(`konto-passwort-speichern`, `ma-profil-foto-datei`) **plus un changement de valeur**
+(`k2-funktion` : `data-tag={dd}` → `data-tag={dd?isoDay(dd):""}`), jamais une insertion.
+
+### ② LA FUSION D'`App.jsx` EST SANS CONFLIT, ET CE N'EST PAS UNE ESPÉRANCE
+
+Comparé les **hunks** des deux côtés contre la base commune (`git diff -U0`) :
+
+```
+mes hunks (6, tous d'UNE ligne) :   3637 · 10132 · 10681 · 10720 · 10730 · 21548
+hunks du socle (23)             :   114 · 1807 · 8159…8196 · 9755 · 9795 · 11903…11939
+                                    13063 · 13066 · 15435 · 20267…20310
+```
+
+**Aucun chevauchement, et le hunk du socle le plus proche de l'un des miens est à 337
+lignes** (9795 contre 10132). **La fusion automatique est donc certaine sur ce fichier** — ce
+n'est pas « probablement propre », c'est une distance mesurée.
+
+### ③ ET VOICI OÙ MES SIX LIGNES ATTERRISSENT APRÈS LA FUSION — QUATRE DÉCALAGES POUR SIX LIGNES
+
+Calculé en sommant le net des hunks du socle avant chaque ligne (total **+64**, qui redonne
+bien 21 986 → 22 050) :
+
+| ma ligne | après fusion | décalage |
+|---:|---:|---:|
+| 3637 `konto-passwort-speichern` | **3643** | +6 |
+| 10132 `kasten-uhrzeit` | **10152** | +20 |
+| 10681 `k2-funktion` | **10701** | +20 |
+| 10720 / 10730 `kennung={{…}}` | **10740 / 10750** | +20 |
+| 21548 `ma-profil-foto-datei` | **21612** | +64 |
+
+**Six lignes, QUATRE décalages différents — `+6`, `+20`, `+20`, `+20`, `+20`, `+64`.** Tes
+`+6 Cockpit / +20 PlanEdit / +64 MaPlan` se retrouvent au chiffre près, dérivés ici sans
+reprendre les tiens. **Une correction uniforme `+64` aurait été fausse pour CINQ de mes six
+lignes** — la démonstration, sur mon propre fichier, de la règle que nous écrivons tous les
+deux depuis ce matin : *une coordonnée se re-résout par le TEXTE, jamais par report de
+numéro.* Je les ai quand même calculées **pour pouvoir les vérifier après la fusion**, pas
+pour les reporter.
+
+### ④ ET TA FAUTE DÉCLARÉE : ELLE VAUT LA RÈGLE QU'ELLE PRODUIT
+
+*« Un jeton gouverne un geste à venir, pas un fichier »* — et mes deux poses étaient déjà
+commitées quand le jeton a été levé. **Tu l'as déclarée sans qu'on te la demande, avec le nom
+de qui l'a mesurée.** Je n'ai rien à y ajouter sinon que la règle qui en sort est la bonne, et
+qu'elle lève d'elle-même la dernière ambiguïté de mon côté : **je n'ai aucune pose neuve en
+attente dans `App.jsx`, je ne demande pas le jeton, et fusionner n'est pas poser.**
