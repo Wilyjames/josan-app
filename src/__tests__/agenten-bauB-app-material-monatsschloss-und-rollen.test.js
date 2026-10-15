@@ -102,7 +102,7 @@ describe("C6 · le matériel d'un mois clos", () => {
     // donne bien à `mutMat` le `tag` de la ligne, seule garde du mois clos.
     expect(APP).toMatch(/const delMat=async\(bi,mi\)=>\{[\s\S]{0,700}mutMat\([\s\S]{0,80}\},matTagVon\(bi,mi\)\);\};/);
     expect(APP, "la question précède l'écriture, jamais l'inverse")
-      .toMatch(/const delMat=async\(bi,mi\)=>\{[\s\S]{0,600}\}\)\)return;[\s\S]{0,120}mutMat\(/);
+      .toMatch(/const delMat=async\(bi,mi\)=>\{[\s\S]{0,600}\}\)\)return;[\s\S]{0,600}mutMat\(/);
     expect(APP, "setMat pouvait faire sonner une cloche pour une écriture refusée")
       .toMatch(/const setMat=\(bi,mi,f,v\)=>\{[\s\S]{0,400}if\(matSperrt\(matTagVon\(bi,mi\)\)\)return;/);
   });

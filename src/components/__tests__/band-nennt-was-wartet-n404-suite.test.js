@@ -66,7 +66,7 @@ describe("n°410-suite — le formulaire ne dit plus « gespeichert » quand rie
       .toContain("const AUSSTAND_KEYS = [VERWALTUNG_KEY, PERSONALAKTE_KEY]");
     expect(VERW, "la question posée à l'état de la file n'est plus posée")
       .not.toContain("const zurueckgehalten = () => ausstehendeSchreibungen()");
-    const spe = VERW.indexOf("await vw.dokumentSpeichern({ ...form, mitarbeiterId: maId });");
+    const spe = VERW.indexOf("await vw.dokumentSpeichern({ ...form, mitarbeiterId: maId, clientRequestId: dokRuf() });");
     const pru = VERW.indexOf("await vw.dokumentPruefen({ id: d.id, status,");
     for (const i of [spe, pru]) {
       expect(i).toBeGreaterThan(0);

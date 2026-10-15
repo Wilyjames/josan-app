@@ -1398,3 +1398,24 @@ d'accord avec lui-même ». J'étends la règle à toute clause de cette forme.
 **Note de méthode** : le commit `040f86fe4` qu'on me cite comme fondement **n'existe pas dans mon
 clone**, après `git fetch origin`. Je ne m'appuie donc pas sur lui, mais sur le texte de la clause,
 qui suffit. Une citation qui ne résout pas chez le contrôleur ne peut pas fonder son contrôle.
+
+---
+
+## R32, R33, R34 — CORRIGÉS au socle `5f7a959bc`, sur l'ordre de Wilfrid
+
+**Cinq assertions, recalage pur, aucun prédicat changé**, chaque remplacement sous assertion
+d'unicité. Preuve posée sur une tête détachée assertée : ligne de base `4 failed | 41 passed (45)`,
+puis les trois témoins corrigés `EXIT=0 — 3 passed, 39 passed (39)`.
+
+**Les deux assertions cachées de R33 (`:157` hooks.js, `:160` repository.js) sont réparées par la
+même correction**, et elles sont dans les 39. **Cinq, pas trois** : si je n'avais réparé que ce que
+le banc montrait, j'aurais poussé un vert en laissant deux rouges derrière lui. **C'est la règle du
+minorant qui a fait compter juste.**
+
+**R35 n'est PAS corrigé par moi** : `corr-citations-cloche` modifie déjà `ecran-p5.test.js` ET
+`p5.mjs`. Vérifié avant d'écrire une ligne. **Corriger aurait écrasé le travail d'un autre lot** —
+le risque exact que « les fichiers d'un autre lot » nomme dans mes interdits.
+
+**Remèdes plus forts, laissés à leurs propriétaires** : pour R34, comparer deux `indexOf` plutôt
+qu'une fenêtre de proximité ; pour R35, cesser de recopier un numéro de ligne que l'instrument
+calcule déjà. **Je remets les témoins au niveau du code, je ne les redessine pas.**

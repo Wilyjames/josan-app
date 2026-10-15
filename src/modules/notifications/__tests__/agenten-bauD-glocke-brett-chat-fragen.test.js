@@ -153,11 +153,11 @@ describe("ANSCHLÄGE · le Brett dit ce qui part et ce qui reste", () => {
   });
 
   it("le MOTIF traverse la porte jusqu'au Verlauf (n°158)", () => {
-    expect(BRETT).toMatch(/an\.loeschen\(a\.id, r\.text\)/);
-    expect(lis("../../anschlaege/hooks.js")).toMatch(/loeschen: async \(id, grund\)/);
+    expect(BRETT).toMatch(/an\.loeschen\(a\.id, r\.text, delRuf\(a\.id\)\)/);
+    expect(lis("../../anschlaege/hooks.js")).toMatch(/loeschen: async \(id, grund, clientRequestId = null\)/);
     const repo = lis("../../anschlaege/repository.js");
     // 05.09 (S72) : la porte reçoit aussi les surcharges des Schreibrechte.
-    expect(repo).toMatch(/async loeschen\(\{ id, von, vonRolle, grund = null, schreibRechte = null \}\)/);
+    expect(repo).toMatch(/async loeschen\(\{ id, von, vonRolle, grund = null, schreibRechte = null, clientRequestId = null \}\)/);
     expect(repo, "un motif qui s'arrête à l'écran n'est pas une trace")
       .toMatch(/grund: \(typeof grund === "string" && grund\.trim\(\)\) \|\| null/);
   });
