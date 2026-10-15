@@ -55,6 +55,8 @@ async function welt() {
   setDemo(true); setGlobalDemo(false); setVerlaufAkteur(null); _resetDemo();
 }
 const toutes = () => notificationsRepository.meldungenVomTyp(null);
+/** Le seul marqueur fiable d'un non-avis : l'absence de destinataire. */
+const clean = (x) => typeof x === "string" && x.trim() !== "";
 
 describe("D1 · un objet qui n'est pas un avis ne s'écrit pas", () => {
   beforeEach(welt);
@@ -64,8 +66,29 @@ describe("D1 · un objet qui n'est pas un avis ne s'écrit pas", () => {
     await expect(notificationsRepository.sende({ ...ENVELOPPE }))
       .rejects.toThrow(/ohne Empfänger/);
     expect((await toutes()).length, "une enveloppe a été rangée comme une cloche").toBe(avant);
-    // et aucune entrée à id fabriqué n'est restée derrière
-    expect((await toutes()).filter((n) => String(n.id || "").startsWith("nx-"))).toEqual([]);
+    // 15.10.2026 — CETTE LIGNE CHERCHAIT `nx-`, ET M4 A MESURÉ QUE C'EST UN
+    // FAUX MARQUEUR : `nx-<temps>-<hasard>` est l'id que `repository.js:272`
+    // fabrique pour TOUTE entrée arrivée sans id — **490 des 1 189 entrées de
+    // la boîte finale le portent, la plupart parfaitement adressées.** Elle
+    // passait ici parce que le monde d'essai est petit ; elle aurait rougi sur
+    // le premier avis légitime envoyé sans id. Le seul marqueur fiable d'un
+    // non-avis est l'ABSENCE DE DESTINATAIRE, et c'est lui qu'on lit.
+    expect((await toutes()).filter((n) => !clean(n && n.an)).map((n) => n.id),
+      "une entrée sans destinataire est restée dans la boîte").toEqual([]);
+  });
+
+  it("①bis TÉMOIN DE MON FAUX MARQUEUR — un avis LÉGITIME sans id porte `nx-` lui aussi", async () => {
+    // La preuve que l'ancienne assertion était fausse, et pas seulement
+    // fragile : cet avis est parfaitement adressé, il PART, et il entre dans
+    // la boîte avec un id `nx-…`. Chercher `nx-` pour trouver les intrus
+    // aurait donc accusé celui-ci.
+    const r = await notificationsRepository.sende({ an: "dispo", typ: "d1_24_legitime", titel: "x" });
+    expect(String(r && r.id), "l'id est fabriqué par le squelette").toMatch(/^nx-/);
+    const dans = await toutes();
+    expect(dans.map((n) => n.id), "et il est bien dans la boîte").toContain(r.id);
+    expect(dans.filter((n) => String(n.id || "").startsWith("nx-")).length,
+      "l'ancien marqueur aurait compté cet avis-là comme un intrus").toBeGreaterThan(0);
+    expect(dans.filter((n) => !clean(n && n.an)), "le bon marqueur, lui, ne voit rien").toEqual([]);
   });
 
   it("② LE MOTIF NOMME CE QUI CLOCHE — et il nomme l'enveloppe quand c'en est une", async () => {
@@ -82,7 +105,8 @@ describe("D1 · un objet qui n'est pas un avis ne s'écrit pas", () => {
       await expect(notificationsRepository.sende(x), `forme acceptée : ${JSON.stringify(x)}`)
         .rejects.toThrow(/ohne Empfänger|keine Meldung/);
     }
-    expect((await toutes()).filter((n) => String(n.id || "").startsWith("nx-"))).toEqual([]);
+    // Même correction qu'au ① : on lit l'absence de destinataire, pas `nx-`.
+    expect((await toutes()).filter((n) => !clean(n && n.an)).map((n) => n.id)).toEqual([]);
   });
 
   it("④ LA CLAUSE 250 ⑥ TIENT — UN APPELANT MUET PASSE (identité n'est pas forme)", async () => {
