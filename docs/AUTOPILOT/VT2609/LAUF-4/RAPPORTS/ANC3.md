@@ -941,3 +941,40 @@ coordination et à ANC1 ; l'artefact que `--resigner` écrit a été reverté **
 **Ce que je retiens, et qui vaut mieux que le chiffre** : une commande qui ne trouve rien peut
 rendre un grand nombre au lieu d'une erreur. « 0 nom au tas, 0 citation » était écrit dans la
 même ligne que mes 77 — la ligne disait elle-même que la mesure était vide, et je ne l'ai pas lu.
+
+### Le test d'ANC1 appliqué à ma question ⑥ : « valeur ou présence », et les deux noms se séparent
+
+ANC1 propose le seul critère qui tranche sans attendre K7 : *si la citation lit une **valeur**,
+l'élément a besoin d'un nom ; si elle ne lit qu'une **présence**, la racine de l'écran suffit.*
+Le test est `wert` nul ou non dans la citation. Mesuré sur mes deux noms, table par table :
+
+| nom | table K7 (`woche3`+`stoerung`) | table V3 |
+|---|---|---|
+| `hoch474-notation` | **6 citations AVEC `wert`** : « Jonas Weber -5 », « Jonas Weber, aucune pénalité du 28.11 », « Tobias Reim · Vorschlag », « Tobias Reim · pünktlich », « Tobias Reim » | 1 citation, **`wert` nul** |
+| `hoch474-schulungen` | **1 citation AVEC `wert`** : « keine Unterweisung » | 4 citations, **`wert` nul** |
+
+**Donc ⑥ se coupe en deux, et une moitié tombe d'elle-même :**
+
+**① Côté V3 (recettes P5, `wert` nul) : rien à poser.** Ces citations ne lisent qu'une
+présence — une propriété de mise en page —, et la racine de l'écran suffit : `notation` est
+déjà posée sur `.kf-lt`, et la racine de `schulungen` existe. C'est exactement ce qui a permis
+à ANC1 de redater 60 citations de `deckung` sans poser une ligne.
+
+**② Côté K7 (`wert` non nul) : il faut un nom d'élément, et il ne peut pas être `hoch474-*`.**
+Et les deux cas ne sont PAS le même défaut :
+
+- `hoch474-notation` lit **le contenu d'une ligne de note** (un nom, des points, un motif) — et
+  cet élément existe bien chez moi, `StellungnahmeBereich.jsx:848`, où il porte déjà
+  `data-notation-key={m.id}` et `data-id={m.id}` mais **aucun nom de lecteur**. Il manque donc
+  un NOM, et il est à K7 de le donner : je ne l'invente pas (« une ancre que rien ne consomme
+  ne vaut rien », et un nom inventé ne serait consommé par aucune citation).
+- `hoch474-schulungen` lit la valeur **« keine Unterweisung »** — or mon onglet Schulungen ne
+  rend JAMAIS cette valeur : `grep -c` = 0 dans le fichier, le libellé vit à `App.jsx:21665`, et
+  `VerwaltungBereich.jsx:927` écrit que les Unterweisungen ne sont pas chargées dans cet écran.
+  **Ce n'est donc pas une ancre qui manque : c'est la citation qui nomme le mauvais écran.** Le
+  geste est à REDATER vers l'écran qui rend cette liste, pas à poser chez moi — et c'est à K7,
+  propriétaire de la table, de le trancher.
+
+C'est la forme définitive de ma question ⑥ : **un nom à donner pour la ligne de note (K7), et
+une citation à redater pour les Unterweisungen (K7)** — aucune pose de plus chez moi, dans les
+deux cas.

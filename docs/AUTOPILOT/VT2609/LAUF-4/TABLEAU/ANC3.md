@@ -155,3 +155,21 @@ décision de `hoch474-schulungen` dit « l'état vide « keine Unterweisung » d
 que les Unterweisungen ne sont pas chargées dans cet écran. Le `poser.quoi` désigne donc
 l'élément d'un autre écran que la racine qu'il nomme. **Qui corrige : la fiche, la décision, ou
 le banc ?**
+
+**⑥ bis — mesuré depuis, avec le critère d'ANC1 (« la citation lit-elle une VALEUR ou une
+PRÉSENCE ? », c'est-à-dire `wert` nul ou non), la question se coupe en deux et une moitié tombe :**
+
+- **Côté V3** (`hoch474-notation` 1 cit., `hoch474-schulungen` 4 cit., **toutes à `wert` nul**) :
+  ce sont des recettes de mise en page, elles ne lisent qu'une présence — **la racine de l'écran
+  suffit, rien à poser**. `notation` est déjà posée, la racine de `schulungen` existe.
+- **Côté K7** (`wert` NON nul) : il faut un nom d'élément, et ⑲ interdit le leur. Deux cas
+  différents : `hoch474-notation` lit le contenu d'une ligne de note (6 cit. : « Jonas Weber -5 »,
+  « Tobias Reim · pünktlich »…), et cet élément existe chez moi (`StellungnahmeBereich.jsx:848`,
+  avec `data-notation-key` et `data-id` mais aucun nom de lecteur) — **il manque un NOM, que K7
+  doit donner ; je ne l'invente pas.** `hoch474-schulungen` lit la valeur « keine Unterweisung »,
+  que mon onglet ne rend JAMAIS (`grep -c` = 0 ; elle est à `App.jsx:21665` ; `:927` dit que les
+  Unterweisungen ne sont pas chargées ici) — **ce n'est pas une ancre qui manque, c'est la
+  citation qui nomme le mauvais écran, et elle est à REDATER.**
+
+Dans les deux cas : **aucune pose de plus chez moi**, et deux gestes chez K7 — un nom à donner,
+une citation à redater.
