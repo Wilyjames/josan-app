@@ -111,3 +111,52 @@ valeur que l'écran rend ou demande, à côté de celle que la porte reçoit.** 
 
 Et la forme ③ explique au passage pourquoi les gabarits de ce lot ont des `braucht` si courts : **un
 geste peut nommer trois champs dont l'écran n'en passe aucun.**
+
+---
+
+# LE CHIFFRE, TROISIÈME ET DERNIÈRE FOIS — ET CE QUE CES TROIS FOIS M'APPRENNENT
+
+`entscheidung` (12 gestes) porte `{id: "{id de la proposition posée par vorschlagen}", status, akteur,
+notiz}`. **Mon test « un id et rien que des accessoires » ne l'attrapait pas**, parce que `status` n'est
+pas un accessoire — c'est la valeur à POSER. Elle ne désigne pourtant aucune ligne.
+
+Le plancher se prend donc sur **l'union de deux signaux**, et pas sur un seul :
+
+```
+① un `id`, et aucune autre clef que l'écran rende                     35
+② un `id` dont la VALEUR est une marque de remplacement <…> ou {…}    55
+UNION — la famille, plancher mesuré                        66 / 160 = 41 %, sur 21 des 54 portes
+```
+
+| | |
+|---:|---|
+| 5 | `klaerungRepository.abschliessen` · `fgProblemRepository.geklaert` · `entscheidungRepository.statusSetzen` |
+| 4 | `anschlaegeRepository.aendern` · `kanalRepository.pinnen` · `entscheidungRepository.wirkungErfassen` · `fgProblemRepository.wiederOeffnen` · `klaerungRepository.antworten` |
+| 3 | `entscheidungRepository.korrigieren` · `anschlaegeRepository.alsGelesen` · trois `dokumentregisterZeiger…` · les deux `lehren…` |
+| 2 | `anschlaegeRepository.lesungZuruecknehmen` · `befundRepository.aufgabeVerknuepfen` · `…befundAbschliessen` · `…vorschlagVerwerfen` |
+| 1 | `befundRepository.aufgabeTrennen` · `…befundWiedereroeffnen` |
+
+## ET C'EST UN PLANCHER, PAS UN TOTAL — JE LE DIS AU LIEU DE LE LAISSER DÉCOUVRIR
+
+Les quatre `dokumentregisterZeiger` portent un id **RÉEL**, pas une marque de remplacement
+(`dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach`), et ils bloquent quand même — **parce que l'écran
+ne rend aucun id**, si vrai soit-il. Le signal ② les compte par chance, pas par principe. **Aucun test
+automatique ne décide « l'écran peut-il trouver cette ligne » : cela se lit porte par porte.**
+
+## TROIS FOIS LE MÊME CHIFFRE, TROIS FOIS PLUS GRAND
+
+```
+9 %  (15/175)  regex sur la ponctuation « <…> »        → manquait les accolades
+22 % (35/160)  structure : un id et rien d'autre        → manquait les gestes à charge utile
+41 % (66/160)  union des deux                           → plancher, et je le dis
+```
+
+**Je ne me suis pas trompé trois fois sur le monde : trois fois sur mon instrument**, et toujours de la
+même façon — **en mesurant un SYMPTÔME commode à la place de la chose.** La ponctuation, puis la forme
+des clefs, étaient des proxys ; la chose est « l'écran peut-il atteindre cette ligne depuis ce geste »,
+et elle ne se compte pas sans lire. C'est la même leçon que le `<details>` fermé, que `GELTUNG_FELDER`
+et que `ankerPruefen` rouge. **Quatre fois aujourd'hui, et c'est à chaque fois mon relevé qui parlait
+plus fort que la source.**
+
+**Ce que cela ne change pas** : le remède, identique pour les 66 ; et le fait que **94 des 160 restent
+écrivables**, où je continue à poser.
