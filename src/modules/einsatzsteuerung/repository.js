@@ -145,8 +145,22 @@ const _faelle = {
 
   /** Ajoute une réponse au fil d'un cas. `fallBeantworten` refuse sans auteur
    *  ni texte — on remonte son refus tel quel plutôt que d'inventer un
-   *  « Anonym » qui ne se relit pas. */
-  async antworten(fall, { bereich, wer, text, am }, akteur) {
+   *  « Anonym » qui ne se relit pas.
+   *
+   *  15.10.2026 · LAUF 4, D1 — LE REPLI QUE LA COUCHE LOGIQUE AVAIT ET QUE LA
+   *  PORTE N'AVAIT PAS. Sans `= {}`, un appel à un seul argument LEVAIT
+   *  « Cannot destructure property 'bereich' of 'undefined' » : la garde de
+   *  `fallBeantworten` — la seule autorité sur cette question — n'était alors
+   *  JAMAIS atteinte, alors qu'elle sait refuser et dire pourquoi
+   *  (`kein_absender`, `kein_text`) et qu'elle a ce même repli depuis
+   *  toujours (logic.js:2379). Deux lignes sur la même question, une seule
+   *  avec le repli. Aucun appelant de l'app n'appelait ainsi — l'écran passe
+   *  son objet (App.jsx:11592) — donc ce n'est PAS un défaut vécu : c'est le
+   *  trou d'une ligne que le banc a trouvé en appelant la porte
+   *  POSITIONNELLE en mode OBJET. Le repli ne relève aucun plafond et ne
+   *  contourne aucune garde : il la rend atteignable. Banc :
+   *  `src/__tests__/lauf4/d1-22-la-porte-casse-a-vide.test.js` ④. */
+  async antworten(fall, { bereich, wer, text, am } = {}, akteur) {
     const r = fallBeantworten(fall, { bereich, wer, text, am });
     if (!r.ok) return r;
     const alle = await _faelle.lesen();
