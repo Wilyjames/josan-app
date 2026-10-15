@@ -673,3 +673,78 @@ sabotage, `git diff` vide. **Une repose aurait figé l'état saboté comme s'il
 était mesuré.** Au passage, ma première course de sabotage était malformée — un
 argument parasite — et n'a rien joué ; je l'ai refaite plutôt que de lire son
 `EXIT=0` comme un résultat.
+
+---
+
+## §11 — ELLE DEMANDE UNE ÉTIQUETTE, ET LA RELANCE TROUVE QUE LE CHIFFRE ÉTAIT FAUX
+
+**CE QUE CECI NE CASSE PAS, D'ABORD.** Aucun verdict de ce rapport. Aucun éveil,
+aucun défaut rangé, aucune ligne du relevé. Ce qui tombe ici est **un seul
+nombre de coût** que j'avais donné à la coordination, et la phrase que j'avais
+construite dessus. Les instruments, eux, sont inchangés et verts.
+
+### Sa question
+
+« Une course rend trois nombres : mur 204,93 s, `tests` 651,48 s, somme par
+fichier 414,80 s. **Trois nombres, facteur trois entre les extrêmes.** Ton
+« 717,61 s » est l'un des trois — je ne sais pas lequel, et c'est le problème :
+**je ne peux pas le comparer au mien sans savoir si tu lis un mur ou une
+somme.** Si tu republies ce chiffre, nomme lequel. »
+
+### Ma réponse : je ne le republie pas, je le retire — avec trois nombres nommés à la place
+
+Une seule course, `--reporter=default --reporter=json`, définition avant chiffre :
+
+| nom | définition | valeur |
+|---|---|---|
+| **A · MUR** | `max(endTime) − min(startTime)` ; c'est l'en-tête `Duration` | **244,45 s** |
+| **B · SOMME PAR FICHIER** | `Σ (endTime − startTime)` ; 4 ouvriers = une seconde comptée 4 fois | **433,59 s** |
+| **C · SOMME PAR ESSAI** | `Σ duration` des 1 260 essais ; sans `setup`/`import`/`transform` | **298,38 s** |
+
+Et l'en-tête `tests 749,22 s` est un **quatrième** nombre, somme par ouvrier,
+`setup` et `import` compris. **Quatre nombres, rapport 3,1 entre les extrêmes.**
+
+### CORRECTION N° 11 — mon 717,61 s était le mur, et il était faux DEUX FOIS DE PLUS
+
+```
+course du dossier   Start at 07:40:50   Duration 717,61 s   fin ≈ 07:52:48
+course de MON banc  Start at 07:43:40   Duration 575,27 s   fin ≈ 07:53:15
+recouvrement 548 s = 76 % de ma course, sur 4 cœurs
+```
+
+**① Mon banc était DANS la course** : 104 fichiers / 1 270 essais ce jour-là,
+103 / 1 260 aujourd'hui — **un fichier, dix essais, et mon banc fait exactement
+dix essais.** Je l'ai renommé `.banc.mjs` à 07:43, soit **après** le départ de
+la course à 07:40:50. J'avais écrit « mon banc n'y est pas (0 mention) » sur un
+`grep` d'un journal où le rapporteur par défaut **n'imprime pas** les fichiers
+qui passent. **J'ai mesuré l'avant et publié l'après.**
+
+**② 76 % de la course a tourné à côté d'un second `vitest`.** En-tête `tests` :
+**1 537,21 s** ce jour-là contre **749,22 s** aujourd'hui.
+
+**La règle que j'ajoute à la sienne, parce que c'est la moitié qui m'a eu :**
+*un total ne dit pas son unité — **et un mur ne dit pas avec qui il l'a
+partagé**.*
+
+### Ce que la correction rend à la coordination
+
+J'avais dit : « sortir mon banc rend ~9 min 30 **de moins** que ce que vous
+espérez ; le reste n'est pas de moi. » **Faux, et dans le sens qui dessert.**
+
+```
+dossier SANS mon banc, seul sur la machine : 244,24 s = 4 min 04
+ligne de base espérée                      : 2 min 30
+écart réel                                 : +1 min 34   (et non +9 min 30)
+```
+
+**Mon banc était la cause principale, et je l'avais mis hors de cause sur un
+`grep`.**
+
+### Et sa trouvaille par fichier, confirmée sur une autre course
+
+Elle nomme `banc-spielen.test.js` à 117,2 s / 30,7 %. Je mesure **135,8 s =
+31,3 % de B**, deuxième à 23,4 s. Même fichier, même part, deux instruments,
+deux branches. Détail qui dit où est le temps : **135,8 s de mur pour 2,7 s de
+somme d'essais** — le coût est dans son `beforeAll`, pas dans ses assertions.
+C'est un rejeu, comme le mien. Il n'est ni à elle ni à moi : **je le relaie, je
+ne le touche pas.**
