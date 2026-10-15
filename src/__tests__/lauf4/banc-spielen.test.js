@@ -2519,3 +2519,120 @@ describe("LAUF 4 · banc · une règle n'a qu'une maison", () => {
     expect(porteurs, `les formes sont écrites dans ${porteurs.length} fichiers`).toEqual(["aufrufer.mjs"]);
   });
 });
+
+// ============================================================
+//  L'ENVELOPPE SAIT-ELLE PESER UN OCTET ? (15.10.2026, question de D1)
+//
+//  « Sans WebCrypto, l'empreinte est `null`, et `null` ne se compare à rien :
+//  la porte dépose comme avant » — c'est la maison qui l'écrit
+//  (src/lib/dokument/ablage.js:1310), et c'est la forme exacte de ce que ce
+//  lot poursuit depuis hier : UNE GARDE DÉSARMÉE PASSE AUSSI BIEN QU'UNE
+//  GARDE QUI TIENT. Là mon enveloppe désarmait une garde par sa FORME (le
+//  repli objet qui fusionnait les arguments) ; ici l'environnement la
+//  désarmerait par son ABSENCE, et le relevé serait vert des deux façons.
+//
+//  MESURÉ LE 15.10 : l'enveloppe du banc porte `crypto.subtle` (node 22,
+//  environnement vitest `node` — aucun `environment` déclaré, aucun
+//  `vitest-environment` dans le lot, aucun `stubGlobal` du banc), et
+//  `sha256VonDatenUrl` rend un vrai SHA-256. Les gardes d'empreinte du LAUF 4
+//  ont donc été mesurées ARMÉES, et le rejeu des 28 jours tient.
+//
+//  CES DEUX TÉMOINS SONT LÀ POUR LE JOUR OÙ CE NE SERAIT PLUS VRAI : le
+//  premier mesure l'enveloppe, le second exige que le coureur des jours
+//  refuse de partir sans elle.
+// ============================================================
+describe("l'enveloppe du banc et l'empreinte des octets", () => {
+  it("porte crypto.subtle et rend un vrai SHA-256 : les gardes d'empreinte sont armées", async () => {
+    const c = globalThis.crypto;
+    expect(c && typeof c.subtle, "crypto.subtle dans l'enveloppe du banc").toBe("object");
+    expect(typeof c.subtle.digest).toBe("function");
+    const { sha256VonDatenUrl } = await import("../../lib/dokument/empreinte.js");
+    const emp = await sha256VonDatenUrl("data:application/pdf;base64,JVBERi0xLjQK");
+    // L'empreinte des octets du scan que le Drehbuch dépose le 28.11.
+    expect(emp).toMatch(/^[0-9a-f]{64}$/);
+    // Et elle PÈSE : deux octets différents ne donnent pas la même valeur.
+    const autre = await sha256VonDatenUrl("data:application/pdf;base64,JVBERi0xLjUK");
+    expect(autre).not.toBe(emp);
+  });
+
+  it("le coureur des jours refuse de partir sans elle", async () => {
+    const { readFileSync } = await import("node:fs");
+    const txt = readFileSync("src/__tests__/lauf4/banc-jourjeu.test.js", "utf8");
+    expect(txt).toContain("async function enveloppePruefen()");
+    // Le témoin est pris AVANT le verrou : une enveloppe aveugle ne prend même
+    // pas la place du coureur.
+    const temoin = txt.indexOf("await enveloppePruefen();");
+    const verrou = txt.indexOf("\n    verrouNehmen(JOUR);");
+    expect(temoin, "le témoin est appelé").toBeGreaterThan(0);
+    expect(verrou, "le verrou est pris").toBeGreaterThan(0);
+    expect(temoin).toBeLessThan(verrou);
+  });
+});
+
+// ============================================================
+//  CORRECTIF ⑥ — LA PORTE À UN SEUL PARAMÈTRE, ET LE GESTE QUI LE NOMME.
+//
+//  LE FAIT QUI L'A TROUVÉ : neuf avis de mon propre monde rejoué n'ont AUCUN
+//  destinataire, et leur contenu dit pourquoi — ils portent
+//  `{ "n": { an: "ma:m03", … } }`. `sende(n)` déclare un paramètre nommé `n`,
+//  le geste écrit `{ n: { … } }`, et mon repli `objet` passait l'enveloppe.
+//  C'est l'objet fusionné du correctif ①, à l'arité 1, que ① laissait passer.
+//
+//  ET C'EST LA RACINE DU FAUX VERT QUE ③ FAIT ABSTENIR :
+//  `zurueckziehenAlle(ids)` recevait `{ ids: [...] }`, `Array.isArray` était
+//  faux, la porte rendait `{ entfernt: 0 }` sans lever. ③ empêche le contrôle
+//  de conclure ; ⑥ supprime la cause.
+//
+//  MESURÉ SUR LA TABLE ENTIÈRE : neuf portes touchées sur 515, toutes
+//  vérifiées à la source comme paramètre POSITIONNEL unique (sende(n),
+//  zurueckziehen(id), zurueckziehenAlle(ids), markAlleGelesen(who),
+//  sendeAlle(liste), writeIndex(tags), praesenzVerlassen(tag),
+//  psaBestellungLiefern(id), regelnZuruecksetzen(grund)).
+// ============================================================
+describe("correctif ⑥ — un seul paramètre déclaré, et le geste le nomme", () => {
+  const ctxDe = async (nom) => {
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    return { tor: await torAufloesen(nom) };
+  };
+
+  it("l'enveloppe est ouverte : la porte reçoit la valeur, pas le sac", async () => {
+    const { einzelArgument } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const ctx = await ctxDe("notificationsRepository.zurueckziehenAlle");
+    const roh = ctx.tor.objekt[ctx.tor.methode];
+    // CE QUE CELA REMPLACE : args = [{ ids: [...] }], Array.isArray faux,
+    // la porte rend { entfernt: 0 } sans rien retirer.
+    const r = einzelArgument(roh, { ids: ["n1", "n2"] }, ctx);
+    expect(r).not.toBeNull();
+    expect(r.name).toBe("ids");
+    expect(r.wert).toEqual(["n1", "n2"]);
+  });
+
+  it("et le constructeur d'arguments le pose vraiment ainsi", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const ctx = await ctxDe("notificationsRepository.sende");
+    const avis = { id: "x:1", an: "ma:m03", typ: "schicht_zuweisung", titel: "T", text: "…" };
+    const { args, modus } = await argumenteBauen("notificationsRepository.sende", { n: avis }, ctx);
+    expect(modus).toBe("einzig");
+    expect(args).toHaveLength(1);
+    // L'avis lui-même, et SANS clef de session ajoutée : ce qui part dans le
+    // monde est ce que le geste a écrit, rien de plus.
+    expect(args[0]).toEqual(avis);
+  });
+
+  it("LE BORD : plusieurs clefs métier, et le sac repart entier", async () => {
+    const { einzelArgument } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const ctx = await ctxDe("notificationsRepository.sende");
+    const roh = ctx.tor.objekt[ctx.tor.methode];
+    expect(einzelArgument(roh, { n: { an: "ma:m03" }, autre: 1 }, ctx)).toBeNull();
+  });
+
+  it("LE BORD : une porte qui DÉSTRUCTURE son objet n'entre jamais ici", async () => {
+    const { einzelArgument, parameterNamen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const ctx = await ctxDe("lnPostfachRepository.erwartungZuruecknehmen");
+    const roh = ctx.tor.objekt[ctx.tor.methode];
+    // `erwartungZuruecknehmen({ sid, von, grund })` : la déstructuration rend
+    // `null` dans parameterNamen (le test de l'identifiant), des deux côtés.
+    expect(parameterNamen(roh)).toBeNull();
+    expect(einzelArgument(roh, { sid: "s1" }, ctx)).toBeNull();
+  });
+});

@@ -592,7 +592,7 @@ export const PRUEFER = {
     const rien = s.code === "N0" ? null : ohneWirkung(k);
     if (rien) return r("NOTIFICATION", NS, s.text, rien);
     const neu = neueMeldungen(k.vor, k.nach);
-    const mesure = { avis: neu.map((n) => ({ an: n.an, typ: n.typ, titel: n.titel })) };
+    const mesure = { avis: neu.map((n) => ({ an: n.an, typ: n.typ, titel: n.titel, ...(n.wieder ? { wieder: true } : {}) })) };
     if (s.code === "N0") return neu.length ? r("NOTIFICATION", FAIL, s.text, `N0 affirmé, mais ${neu.length} avis partent`, mesure)
       : r("NOTIFICATION", PASS, s.text, "N0 : aucun avis ne part", mesure);
     if (s.code) return r("NOTIFICATION", NS, s.text, `code ${s.code} : essai propre au code à écrire`, mesure);

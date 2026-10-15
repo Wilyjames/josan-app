@@ -21,7 +21,7 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { KONTROLLEN, pruefeGeste } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { weltJ0, gesteSpielen } from "../../../scripts/v10/lauf4/banc/spieler.mjs";
-import { zustandSetzen } from "../../../scripts/v10/lauf4/banc/sandkasten.mjs";
+import { zustandSetzen, zustandNehmen, neueMeldungen } from "../../../scripts/v10/lauf4/banc/sandkasten.mjs";
 import { ESSAI_KEY, ESSAI_BEREICH } from "./fixtures/falsche-tore.js";
 
 const TAG = "2026-11-26";
@@ -477,5 +477,57 @@ describe("LAUF 4 · le banc doit s'appliquer sa règle dans les deux sens", () =
     // Les absorber serait éteindre le défaut au lieu de le montrer.
     expect(personeDesLibelles("VT2609 Fuhrpark · Dennis Baum", "Fuhrpark-Manager")).toBe(false);
     expect(personeDesLibelles("VT2609 qm · p-rolle-qm", "Qualitätsmanagement VT2609")).toBe(false);
+  });
+});
+
+// ============================================================
+//  CORRECTIF ⑤ · UNE CLOCHE RÉÉMISE SOUS LE MÊME ID SONNE QUAND MÊME.
+//
+//  Mesuré le 15.10 sur mon propre relevé : le 28.11,
+//  `lnPostfachRepository.erwartungZuruecknehmen` a fait passer le titre de la
+//  cloche des cinq profils de la vue ln de « Erwartung bestätigt » à
+//  « Erwartung zurückgenommen », et mon contrôle NOTIFICATION a écrit
+//  « aucun avis n'est parti ». La maison réutilise l'id EXPRÈS
+//  (`ln-erwartung:<sid>:<rôle>`, postfachRepository.js:315 et :359) : une
+//  cloche par Schicht et par rôle, qui porte la dernière décision.
+//
+//  CES TÉMOINS JOUENT LA VRAIE PORTE D'AVIS (`notificationsRepository.sende`),
+//  pas une imitation : c'est elle qui décide ce que l'id veut dire.
+// ============================================================
+describe("correctif ⑤ — l'avis réémis sous un id déjà pris", () => {
+  it("réémis AVEC un autre contenu : il est compté, et le relevé dit qu'il est réémis", async () => {
+    const { notificationsRepository } = await import("../../modules/notifications/repository.js");
+    const id = "ln-erwartung:essai-k2:lnb";
+    await notificationsRepository.sende({ an: "dispo:lnb", id, typ: "ln_erwartung_bestaetigt",
+      titel: "Erwartung bestätigt", text: "…", prioritaet: "normal" });
+    const vor = await zustandNehmen();
+    await notificationsRepository.sende({ an: "dispo:lnb", id, typ: "ln_erwartung_zurueckgenommen",
+      titel: "Erwartung zurückgenommen", text: "…", prioritaet: "normal" });
+    const neu = neueMeldungen(vor, await zustandNehmen()).filter((n) => n.id === id);
+    // CE QUE CELA REMPLACE : [] — « aucun avis n'est parti », la cloche ayant sonné.
+    expect(neu).toHaveLength(1);
+    expect(neu[0].titel).toBe("Erwartung zurückgenommen");
+    expect(neu[0].wieder).toBe(true);
+  });
+
+  it("réémis À L'IDENTIQUE : rien n'est compté, parce que la maison n'a rien touché", async () => {
+    const { notificationsRepository } = await import("../../modules/notifications/repository.js");
+    const id = "ln-erwartung:essai-k2-bis:lnb";
+    const avis = { an: "dispo:lnb", id, typ: "ln_erwartung_bestaetigt",
+      titel: "Erwartung bestätigt", text: "…", prioritaet: "normal" };
+    await notificationsRepository.sende(avis);
+    const vor = await zustandNehmen();
+    await notificationsRepository.sende({ ...avis });
+    expect(neueMeldungen(vor, await zustandNehmen()).filter((n) => n.id === id)).toHaveLength(0);
+  });
+
+  it("un id neuf reste un avis neuf, sans la marque de réémission", async () => {
+    const { notificationsRepository } = await import("../../modules/notifications/repository.js");
+    const vor = await zustandNehmen();
+    const id = "ln-erwartung:essai-k2-neuf:lnb";
+    await notificationsRepository.sende({ an: "dispo:lnb", id, typ: "x", titel: "Neuf", text: "…" });
+    const neu = neueMeldungen(vor, await zustandNehmen()).filter((n) => n.id === id);
+    expect(neu).toHaveLength(1);
+    expect(neu[0].wieder).toBeUndefined();
   });
 });

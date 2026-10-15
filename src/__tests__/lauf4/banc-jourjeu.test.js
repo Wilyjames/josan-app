@@ -45,6 +45,7 @@ import { katalogLesen } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
 import { ursacheVon } from "../../../scripts/v10/lauf4/joubar.mjs";
 import { tagSpielen, schnappschussDatei, schnappschussLesen, beweisDatei, veilleVon } from "../../../scripts/v10/lauf4/banc/spieler.mjs";
 import { vergleichLaufen, LAUF4_DIR } from "../../../scripts/v10/lauf4/vergleich.mjs";
+import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js";
 
 const JOUR = process.env.K2_JOUR || null;
 const AUS = process.env.K2_AUS || LAUF4_DIR;
@@ -99,6 +100,38 @@ function verrouLassen() {
   } catch { /* pas de verrou à nous : rien à rendre */ }
 }
 
+// ------------------------------------------------------------
+//  L'ENVELOPPE DOIT SAVOIR PESER UN OCTET (15.10.2026, venu de D1)
+// ------------------------------------------------------------
+//  La maison a écrit la dégradation elle-même : « sans WebCrypto, l'empreinte
+//  est `null`, et `null` ne se compare à rien : la porte dépose comme avant »
+//  (src/lib/dokument/ablage.js:1310). Dix portes du Drehbuch nomment cette
+//  empreinte dans leur doute, deux la nomment WebCrypto en toutes lettres
+//  (dokumentAblage.papierLnAnlegen et .rueckgabe). SANS `crypto.subtle` leur
+//  garde d'idempotence ne refuse JAMAIS, et un banc qui la croit tenue mesure
+//  un dépôt fait FAUTE d'empreinte : une garde désarmée passe aussi bien
+//  qu'une garde qui tient, et rien dans le relevé ne les distingue.
+//
+//  CE TÉMOIN NE MESURE RIEN ET NE CHANGE AUCUN VERDICT quand l'enveloppe est
+//  saine (mesuré le 15.10 : node 22, environnement vitest `node`, aucun
+//  `stubGlobal` dans le banc, SHA-256 rendu en 64 hexadécimaux). Il REFUSE la
+//  course quand elle ne l'est pas : 28 jours joués sur une classe de gardes
+//  désarmées seraient 28 jours à refaire, et on ne le verrait qu'après.
+async function enveloppePruefen() {
+  const c = globalThis.crypto;
+  if (!c || !c.subtle || typeof c.subtle.digest !== "function") {
+    throw new Error("ENVELOPPE AVEUGLE : `crypto.subtle` manque. Les gardes d'empreinte des portes"
+      + " (dokumentAblage.papierLnAnlegen, .rueckgabe et les huit autres portes dont le doute nomme"
+      + " l'empreinte) ne refusent alors JAMAIS : ce banc mesurerait la dégradation, pas la porte.");
+  }
+  const emp = await sha256VonDatenUrl("data:application/pdf;base64,JVBERi0xLjQK");
+  if (typeof emp !== "string" || !/^[0-9a-f]{64}$/.test(emp)) {
+    throw new Error(`ENVELOPPE AVEUGLE : \`crypto.subtle\` est là mais `
+      + `sha256VonDatenUrl rend ${JSON.stringify(emp)} au lieu d'un SHA-256. Même conséquence :`
+      + ` l'empreinte vaut null et ne se compare à rien.`);
+  }
+}
+
 /** Un fichier d'écran vide : sans lui le comparateur chercherait BEWEIS-<jour>.jsonl. */
 const OHNE_ECRAN = join(TABELLEN, "_sans-ecran.jsonl");
 
@@ -110,7 +143,10 @@ describe.skipIf(!JOUR)(`LAUF 4 · phase C · le jour ${JOUR} au banc`, () => {
     // l'heure de chaque geste (leçon R17 : jamais espérée).
     vi.useFakeTimers({ now: new Date(2026, 10, 25, 6), toFake: ["Date"] });
     mkdirSync(TABELLEN, { recursive: true });
-    // AVANT TOUT : qu'aucun autre coureur ne tourne dans cet arbre.
+    // AVANT TOUT : que l'enveloppe sache peser un octet. Une enveloppe aveugle
+    // ne prend même pas le verrou — il n'y a rien à mesurer avec elle.
+    await enveloppePruefen();
+    // PUIS : qu'aucun autre coureur ne tourne dans cet arbre.
     verrouNehmen(JOUR);
     if (!existsSync(OHNE_ECRAN)) writeFileSync(OHNE_ECRAN, "");
 

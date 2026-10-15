@@ -1047,6 +1047,42 @@ function ohneMessschluessel(eingabe, ctx) {
   return sortie;
 }
 
+// ------------------------------------------------------------
+//  CORRECTIF ⑥ · 15.10.2026 — LA PORTE À UN SEUL PARAMÈTRE, ET LE GESTE QUI
+//  LE NOMME. (Trouvé en cherchant le bruit des avis sans destinataire.)
+//
+//  LE FAIT MESURÉ, dans mon propre monde rejoué : neuf avis de
+//  `state:notifv2` n'ont AUCUN destinataire, et leur contenu dit pourquoi —
+//  ils portent `{ "n": { an: "ma:m03", typ: "schicht_zuweisung", … } }`.
+//  `notificationsRepository.sende(n)` déclare UN paramètre, nommé `n` ; le
+//  geste écrit son eingabe `{ n: { … } }`, c'est-à-dire l'argument sous le
+//  nom du paramètre. Mon repli `objet` passait l'ENVELOPPE au lieu de son
+//  contenu : la porte rangeait le sac comme s'il était l'avis, et
+//  `pruefeEmpfaenger` criait « ohne Empfänger » sur un avis que PERSONNE ne
+//  recevrait. C'est l'objet fusionné du correctif ①, à l'arité 1 — que ①
+//  laissait passer, puisqu'il exige deux noms pour agir.
+//
+//  LA RÈGLE, ÉTROITE EXPRÈS : un seul paramètre DÉCLARÉ POSITIONNEL (une
+//  déstructuration rend `null` dans `parameterNamen` — le test de
+//  l'identifiant, ligne 893 — donc une porte `f({ datei })` n'entre jamais
+//  ici), et un eingabe dont la SEULE clef métier porte ce nom. Alors
+//  l'argument est la valeur, pas le sac.
+//
+//  ET L'ARGUMENT NE REÇOIT NI SESSION NI VÉHICULE : `mitSitzung` sert au SAC
+//  d'options, celui que le crochet de l'app garnit devant la saisie
+//  (kraftstoff/hooks.js:184). Poser `akteur` dans un avis parce qu'il passe
+//  par la même porte serait exactement la faute que ce correctif répare :
+//  une clef du banc écrite dans le monde.
+export function einzelArgument(fn, eingabe, ctx) {
+  if (!eingabe || typeof eingabe !== "object" || Array.isArray(eingabe)) return null;
+  const namen = (typeof fn === "function" ? parameterNamen(fn) : null)
+    || namenAusDeklaration(ctx && ctx.tor && ctx.tor.datei, ctx && ctx.tor && ctx.tor.methode);
+  if (!namen || namen.length !== 1) return null;
+  const keys = Object.keys(eingabe);
+  if (keys.length !== 1 || keys[0] !== namen[0]) return null;
+  return { name: namen[0], wert: eingabe[namen[0]] };
+}
+
 export function argumenteNachSignatur(fn, eingabe, ctx) {
   // La fonction d'exécution d'abord ; si c'est une enveloppe, la déclaration.
   const namen = parameterNamen(fn)
@@ -2496,5 +2532,9 @@ export async function argumenteBauen(torName, eingabe, ctx) {
   const roh = ctx.tor && ctx.tor.objekt ? ctx.tor.objekt[ctx.tor.methode] : null;
   const nachSig = typeof roh === "function" ? argumenteNachSignatur(roh, e, ctx) : null;
   if (nachSig) return { args: nachSig, modus: "signature", aufgeloest: aufl.aufgeloest };
-  return { args: [await mitFahrzeug(mitSitzung(gabaritAufloesen(ohneMessschluessel(e, ctx), ctx), ctx))], modus: "objet", aufgeloest: aufl.aufgeloest };
+  const sauber = ohneMessschluessel(e, ctx);
+  // CORRECTIF ⑥ : un seul paramètre déclaré, et le geste le nomme.
+  const einzig = einzelArgument(roh, sauber, ctx);
+  if (einzig) return { args: [gabaritAufloesen(einzig.wert, ctx)], modus: "einzig", aufgeloest: aufl.aufgeloest };
+  return { args: [await mitFahrzeug(mitSitzung(gabaritAufloesen(sauber, ctx), ctx))], modus: "objet", aufgeloest: aufl.aufgeloest };
 }

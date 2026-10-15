@@ -148,8 +148,49 @@ export function neueJournalEintraege(vor, nach) {
   return ((nach.mem && nach.mem["state:eventlog"]) || []).filter((e) => e && !alt.has(e.id));
 }
 
-/** Les avis apparus entre deux états. */
+// ------------------------------------------------------------
+//  CORRECTIF ⑤ · 15.10.2026 — UNE CLOCHE QUI RESONNE SOUS LE MÊME
+//  IDENTIFIANT SONNE QUAND MÊME. (Question de D1, par COORD, sur les avis
+//  comptés en absolu ; mesurée ici dans l'autre sens.)
+//
+//  LE FAIT, LU À LA SOURCE. `sende` DONNE UN SENS À L'IDENTIFIANT FOURNI :
+//  réémis à l'identique, l'avis d'origine est rendu tel quel avec sa date
+//  (`meldungUnveraendert`, notifications/repository.js:280) ; réémis AVEC UN
+//  AUTRE CONTENU, l'ancien est RETIRÉ et le neuf prend sa place sous le même
+//  id (repository.js:282-284). Et la maison réutilise ces identifiants
+//  exprès : `ln-erwartung:<sid>:<rôle>` est l'id de la cloche de
+//  `erwartungBestaetigen` ET de celle de `erwartungZuruecknehmen`
+//  (ln/postfachRepository.js:315 et :359) — une seule cloche par Schicht et
+//  par rôle, qui porte la dernière décision.
+//
+//  CE QUE MON COMPTE PAR ID SEUL DISAIT ALORS, ET QUI ÉTAIT FAUX. Le
+//  28.11, `erwartungZuruecknehmen` a sonné chez les cinq profils de la vue
+//  ln — le titre est passé de « Erwartung bestätigt » à « Erwartung
+//  zurückgenommen » — et mon relevé a écrit « aucun avis n'est parti ».
+//  C'est une FAUSSE ACCUSATION de mon instrument, de la famille de toutes
+//  celles de ce lot : une mesure prise sur la mauvaise clef.
+//  ET LE MÊME TROU VERDIT DANS L'AUTRE SENS : sous N0 (« aucun avis ne
+//  part »), une porte qui REMPLACE une cloche passait pour muette.
+//
+//  LA RÈGLE, DONC : un avis est PARTI si son id est neuf, OU si l'entrée
+//  rangée sous cet id n'est plus la même. La seconde moitié est exacte
+//  parce que `sende` ne touche à rien quand le contenu est inchangé : ce
+//  qui a bougé a été réémis.
+// ------------------------------------------------------------
+
+/** La forme JUGÉE d'un avis : tout ce que `sende` range sous son id. */
+const avisForm = (n) => JSON.stringify(Object.keys(n || {}).sort().map((k) => [k, n[k]]));
+
+/** Les avis apparus OU réémis entre deux états. Un avis réémis sous un id
+ *  déjà présent porte `wieder: true` : la cloche a sonné, et le relevé dit
+ *  laquelle des deux façons. */
 export function neueMeldungen(vor, nach) {
-  const alt = new Set((vor.meldungen || []).map((n) => n && n.id));
-  return (nach.meldungen || []).filter((n) => n && !alt.has(n.id));
+  const alt = new Map((vor.meldungen || []).filter(Boolean).map((n) => [n.id, avisForm(n)]));
+  const raus = [];
+  for (const n of nach.meldungen || []) {
+    if (!n) continue;
+    if (!alt.has(n.id)) { raus.push(n); continue; }
+    if (alt.get(n.id) !== avisForm(n)) raus.push({ ...n, wieder: true });
+  }
+  return raus;
 }
