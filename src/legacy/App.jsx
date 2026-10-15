@@ -9819,7 +9819,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(tagGeplant(D))act.push(d);}
     return(<div key={bi} id={`kasten-${wi}-${bi}`} className="bcard k2">
       <div className="k2-head"><span className="k2-rail"/>
-        <label className="k2-name-edit" title={tt("Baustellen-Name bearbeiten")}>
+        <label className="k2-name-edit" data-anker="einsatzleiter-plan-kasten-nommer" data-id={bi} title={tt("Baustellen-Name bearbeiten")}>
           <span className="k2-name-label">✎ {tt("Baustellen-Name")}</span>
           <StabilesFeld className="k2-name" placeholder={tt("Baustellen-Name …")} value={title}
             readOnly={nurLesen} onFocus={e=>titelFokus(bi,e)} onBlur={e=>titelSitzt(bi,e)}
@@ -13704,7 +13704,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
         silence — on lui DIT pourquoi. Le Schwarzes Brett au-dessus et le
         Showroom restent ses canaux ; les fils des Mitarbeiter ne le sont pas. */}
     {ohneThemen
-      ? <div className="sec"><div className="sec-b"><div className="hint">
+      ? <div className="sec" data-anker="statistiker-mitteilungen"><div className="sec-b"><div className="hint">
           {tt("Für dieses Profil sind keine Mitarbeiter-Themen freigegeben — die Mitteilungen der Mitarbeiter laufen über die zuständigen Profile. Aushänge am Schwarzen Brett und der Showroom stehen dir offen.")}
         </div></div></div>
       : <>
@@ -13723,7 +13723,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
         </button>))}
       {!list.length&&<div className="hint" style={{padding:10}}>{tt("Keine Treffer.")}</div>}
     </div>
-    <div className="msg-thread">
+    <div className="msg-thread" data-anker="unterkunft-msgs">
       <div className="thread-head">
         <button className="msg-back" onClick={()=>setMobV("list")} aria-label={tt("Zurück zur Liste")}>‹</button>
         {selMa&&<><Avatar id={selMa.id} name={selMa.name} size={36}/>
@@ -13738,7 +13738,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
           const dk=dayKey(m.ts);const showDay=dk!==lastDay;lastDay=dk;
           return(<React.Fragment key={m.id}>
           {showDay&&<div className="day-sep"><span>{dk}</span></div>}
-          <div className={"bub"+(mine?" me":"")}>
+          <div className={"bub"+(mine?" me":"")} data-anker={mine?"einsatzleiter-msgs-envoyer":undefined} data-id={m.id}>
           <div className="bub-who">{mine?(m.von||tt("Disposition")):m.name}</div>
           {editId===m.id
             ?<span className="ist-form ed"><textarea className="inp cell chat-ta-ed" rows={2} value={editTxt} onChange={e=>setEditTxt(e.target.value)}/>
@@ -15534,7 +15534,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
       ...b.days.map((D,i)=>(tagGeplant(D)||b.titles[i])?i:-1)])].filter(d=>d>=0).sort();
     return ds.map(d=>{const dd=dayDate(week.monday,d);return tt(DAYS_S[d])+(dd?" "+dateLabel(dd):"");}).join(" · ");};
   const PERIODEN=[["tag","Tag"],["woche","Woche"],["monat","Monat"],["jahr","Jahr"],["alle","Alle"]];
-  return(<div>
+  return(<div data-anker="material">
     <div className="plan-toolbar no-print">
       <div className="seg2">
         <button className={seg==="woche"?"on":""} data-anker="mat-volet-woche" onClick={()=>setSeg("woche")}>{tt("Woche (bearbeiten)")}</button>
@@ -15556,7 +15556,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     {/* §6.5 — la cascade se voit AUSSI là où l'on planifie : c'est en
         annulant qu'on doit apprendre ce que ça déclenche, pas en allant
         chercher l'onglet Bestand. */}
-    {seg==="woche"&&stornoMat.length>0&&<div className="warn-gross" style={{marginBottom:12}} role="alert">
+    {seg==="woche"&&stornoMat.length>0&&<div className="warn-gross" style={{marginBottom:12}} data-anker="material-kaskade-storno" role="alert">
       🚨 <b>{tt("MATERIAL-AUSGANG ANNULLIERT")} ({stornoMat.length})</b> — {tt(stornoKaskade(stornoMat).text)}
       <button className="linkbtn no-print" style={{marginLeft:8}}
         onClick={()=>setSeg("bestand")}>{tt("Was mit jeder Position passiert")}</button>
@@ -15611,7 +15611,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
               {!m.status&&<span className="fns">{tt("QR ·")} {tt(auto.status)}</span>}</td>
             <td><StabilesFeld className="inp cell" readOnly={!kannMaterial} value={m.standort||""} placeholder={auto.standort||tt("Standort")} onChange={e=>setPlanMaterial(bi,mi,"standort",e.target.value)}/></td>
             {/* 04.09.2026, règle (1) — A1-38, deuxième porte (Materialplanung). */}
-            <td>{kannMaterial&&<button className="edp-del" title={tt("Position löschen")} onClick={async()=>{
+            <td>{kannMaterial&&<button className="edp-del" data-anker="material-woche-position-editer" data-id={mi} title={tt("Position löschen")} onClick={async()=>{
               if(!await frage({titel:tt("Position löschen?"),
                 text:[clean(m.name)||tt("(ohne Namen)"),m.menge?`${m.menge} ${m.einheit||""}`.trim():""].filter(Boolean).join(" · "),
                 details:tt("Die Zeile verschwindet aus der Planung dieses Tages."),
@@ -15622,7 +15622,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
           {kannMaterial&&<button className="btn-addp" data-anker="mat.position-neu" onClick={()=>mut(w=>{w.blocks[bi].mat.push({tag:0,artikelId:"",name:"",menge:"",status:"",standort:""});})}>{tt("+ Material")}</button>}
           {/* §6.1 — ce que les fois précédentes sur CETTE Baustelle disent
               du besoin d'aujourd'hui. Proposition, jamais imposition. */}
-          <button className="btn-ghost sm" onClick={()=>setBedarfBi(bedarfBi===bi?null:bi)}>
+          <button className="btn-ghost sm" data-anker="material-bedarf-historie" data-id={bi} onClick={()=>setBedarfBi(bedarfBi===bi?null:bi)}>
             📋 {tt("Bedarf aus der Historie")}</button>
         </div>
         {bedarfBi===bi&&(()=>{const vs=bedarfVorschlag(b,title);
@@ -15784,7 +15784,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
             <input className="inp" type="number" min="0" step="1" value={invForm.qrAnzahl??""} placeholder={tt("z. B. 10")} onChange={e=>setInvForm({...invForm,qrAnzahl:e.target.value})}/></label>
         </div>
         <div className="kf-lt-akt" style={{marginTop:8}}>
-          <button className="btn-prim fp-einst-btn" onClick={invSpeichern}>{tt("Speichern")}</button>
+          <button className="btn-prim fp-einst-btn" data-anker="material-artikel-anlegen" onClick={invSpeichern}>{tt("Speichern")}</button>
           <button className="btn-ghost sm" onClick={()=>setInvForm(null)}>{tt("Abbrechen")}</button></div>
       </div>}
       {inventar.length?<div className="table-scroll"><table className="tbl">
@@ -15819,7 +15819,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
           <td className="r mono">{a.mindest??"–"}</td>
           <td className="r mono">{a.preis?euro(a.preis):"–"}</td>
           <td className="fns">{a.standort||"–"}</td>
-          <td className="no-print"><button className="linkbtn" onClick={()=>setInvForm({...a,bestand:a.bestand,mindest:a.mindest??"",preis:a.preis})}>✎</button> <button className="linkbtn" onClick={()=>invLoeschen(a)}>🗑</button></td>
+          <td className="no-print"><button className="linkbtn" onClick={()=>setInvForm({...a,bestand:a.bestand,mindest:a.mindest??"",preis:a.preis})}>✎</button> <button className="linkbtn" data-anker="material-artikel-supprimer" data-id={a.id} onClick={()=>invLoeschen(a)}>🗑</button></td>
         </tr>))}
         </tbody></table></div>:<Empty>{tt("Noch kein Artikel im Lager-Inventar — „+ Artikel“ oder Demo laden.")}</Empty>}
     </Sec>
@@ -19132,7 +19132,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
       <KundenStammdaten stammdaten={sd} setStammdaten={setStammdaten}
         darfSchreiben={darfRegelnAendern} toast={toast}/>
     </Sec>
-    {darfDokRegel&&<Sec n="📋" t="NACHWEISE — SPERRREGEL FÜR DIE PLANUNG"
+    {darfDokRegel&&<Sec anker="master-sperrregel" n="📋" t="NACHWEISE — SPERRREGEL FÜR DIE PLANUNG"
       sub="Wann darf jemand NICHT eingeplant werden? Nur bei abgelaufenem Nachweis (Standard), oder auch, wenn ein geforderter Nachweis gar nicht vorliegt.">
       {DOKUMENT_REGELN.map(r=>(
         <label key={r} className="lbl" style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:6}}>
@@ -20384,18 +20384,18 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
       {fp.laedt
         ?<div className="skel-karte" aria-hidden="true">
           <div className="skel skel-z lang"/><div className="skel skel-z mittel"/><div className="skel skel-z kurz"/></div>
-        :meins?<div className="kf-item blau">
+        :meins?<div className="kf-item blau" data-anker="mitarbeiter-fahrzeug" data-id={meins.kennzeichen}>
         <div className="kf-item-h"><b className="kf-item-t">🚗 {meins.kennzeichen}{meins.name?` · ${meins.name}`:""}</b>
           <span className="grow"/><span className="kf-chip blau">{tt("bei mir")}</span></div>
         <div className="kf-lt-akt" style={{flexWrap:"wrap",gap:6,marginTop:6}}>
           <button className="btn-ghost sm" {...gesperrt} onClick={()=>{if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");setSheetFz(meins);}}>📝 {tt("Rückgabe / Protokoll")}</button>
-          <button className="btn-ghost sm" {...gesperrt} onClick={()=>panneMelden(meins)}>⚠ {tt("Panne melden")}</button>
+          <button className="btn-ghost sm" data-anker="fuhrpark-panne-melden-ma" {...gesperrt} onClick={()=>panneMelden(meins)}>⚠ {tt("Panne melden")}</button>
           <button className="btn-ghost sm" {...gesperrt} onClick={fahrzeugAnfragen}>🙋 {tt("Fahrzeug anfragen")}</button>
         </div>
       </div>:<div>
         <div className="hint">{tt("Aktuell ist dir kein Fahrzeug zugeordnet — zum Übernehmen den QR-Code am Fahrzeug scannen.")}</div>
         <div className="kf-lt-akt" style={{marginTop:8}}>
-          <button className="btn-prim" style={{width:"auto"}} {...gesperrt} onClick={fahrzeugAnfragen}>🙋 {tt("Fahrzeug anfragen")}</button>
+          <button className="btn-prim" style={{width:"auto"}} data-anker="fuhrpark-anfrage-ma" {...gesperrt} onClick={fahrzeugAnfragen}>🙋 {tt("Fahrzeug anfragen")}</button>
         </div>
       </div>}
     </Sec>}
@@ -20919,7 +20919,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
               {isToday&&sak&&gleicherName(sak.name,name)&&(()=>{
                 const team=all.filter(x=>x.block===e.block&&x.tag===d&&!gleicherName(x.name,name));
                 if(!team.length)return null;
-                return(<div className="mc-team-meldung no-print">
+                return(<div className="mc-team-meldung no-print" data-anker="mitarbeiter-sakra-team">
                   <div className="fns"><b>⭐ {tt("Team melden (Sakra):")}</b> {tt("wer war wirklich da?")}</div>
                   {team.map(k2=>{const a2=anwesen[k2.id];const st2=a2&&(typeof a2==="object"?a2.st:a2);
                     return(<div key={k2.id} className="mc-team-row">
@@ -21628,7 +21628,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
           {soc.tiktok&&<a className="soc soc-tt" href={href(soc.tiktok)} target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M16.6 3c.25 2.02 1.5 3.44 3.4 3.6v2.55c-1.1.11-2.06-.25-3.18-.93v5.62c0 3.05-2.28 5.16-5.03 5.16A5.1 5.1 0 0 1 6.7 14c0-2.94 2.4-5.1 5.34-4.9v2.66c-.28-.09-.6-.14-.92-.14-1.4 0-2.5 1.15-2.5 2.5s1.1 2.48 2.5 2.48c1.42 0 2.56-1.12 2.56-2.55V3h2.92z"/></svg><span>TikTok</span></a>}
         </div></Sec>);})()}
     <Sec n="≡" t="MEINE LOHNABRECHNUNGEN">
-      {meine.length?meine.map(l=>(<div key={l.id} className="drow">
+      {meine.length?meine.map(l=>(<div key={l.id} className="drow" data-anker="mitarbeiter-lohnabrechnung" data-id={l.id}>
         <span className="b w150">{monthLabel(l.monat)}</span><span className="grow fns">{l.fname}</span>
         <button className="linkbtn" onClick={()=>down(l)}>{tt("Herunterladen")}</button></div>))
         :<Empty>{tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</Empty>}</Sec>
@@ -21702,7 +21702,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
       <label className="lbl">{tt("Telefon")}
         <input className="inp" inputMode="tel" defaultValue={formatTel(me.tel)} placeholder={tt("+49 …")} {...nurLesenFeld}
           onBlur={e=>{if(nurLesen)return;const v=normTel(e.target.value);if(v!==(me.tel||"")){updMe({tel:v});toast(tt("Telefon aktualisiert — Stammdaten angepasst ✓"));}}}/></label></Sec>
-    <Sec n="🎓" t="MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)"
+    <Sec anker="mitarbeiter-nachweise" n="🎓" t="MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)"
       sub="Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.">
       {meineQ===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:meineQ.length?meineQ.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;
         return(<div key={q.id} className="drow"><span className="b w150">{q.name}</span>

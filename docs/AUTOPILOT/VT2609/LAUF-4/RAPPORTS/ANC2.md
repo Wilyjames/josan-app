@@ -1653,3 +1653,209 @@ neuve — mais c'est maintenant mesuré, et non supposé.
 
 **Reste du monolithe : 62 poses sur 24 endroits**, cibles **par texte**, donc insensibles au train
 98, et **sans jeton**.
+
+---
+
+# §10 · LA DEUXIÈME FENÊTRE DU JETON : ENDROITS 7, 8, 9, 10
+
+Jeton reçu de la coordination (confirmé deux fois, depuis la session qui l'avait promis) à la tête
+`0b31ef0ae`. Branche **fusionnée** et non recalée — `devant = 2`, donc ma propre règle du push 17
+s'appliquait à moi.
+
+## 10.1 · Mesure de la pose
+
+| mesure | valeur |
+|---|---|
+| `git diff --numstat 0b31ef0ae -- src/legacy/App.jsx` | **`17 17`** |
+| hunks | **17, tous à décalage nul** |
+| lignes du fichier | **22 050 avant, 22 050 après** |
+| poses | **17** |
+| noms couverts | **18** (la racine `material` sert aussi `hoch474-material`) |
+| citations servies | **127** |
+
+## 10.2 · Les 17 poses, et la citation qui consomme chacune
+
+**Endroit 7 — `MsgsView` (3 poses)**
+
+| ancre | ligne | élément | citation consommatrice |
+|---|---|---|---|
+| `einsatzleiter-msgs-envoyer` | 13741 | la bulle, `data-anker={mine?…:undefined}` | « la ligne d'un message envoyé » — `chat`, `chat-einsatzleitung` |
+| `unterkunft-msgs` | 13726 | `<div className="msg-thread">` | « le fil d'un sujet » — `nachricht\|U01-M16` |
+| `statistiker-mitteilungen` | 13707 | le bandeau de refus `ohneThemen` | « sa ligne de refus » — `aushang-refus\|statistiker` |
+
+**Endroit 8 — `MaterialView` (6 poses, 7 noms, 44 citations)**
+
+| ancre | ligne | élément |
+|---|---|---|
+| `material` **+** `hoch474-material` | 15537 | la racine de l'écran, `data-anker="material"` — **une pose, 26 citations** |
+| `material-artikel-anlegen` | 15559 | le « Speichern » de `invSpeichern` |
+| `material-artikel-supprimer` | 15625 | le 🗑 de `invLoeschen(a)`, `data-id={a.id}` |
+| `material-kaskade-storno` | 15614 | le bandeau `warn-gross` de la cascade |
+| `material-bedarf-historie` | 15787 | « 📋 Bedarf aus der Historie », `data-id={bi}` |
+| `material-woche-position-editer` | 15822 | le « Position löschen », `data-id={mi}` |
+
+**Endroit 9 — `App` (5 poses, 34 citations)** · `fuhrpark-anfrage-ma` (8), `einsatzleiter-plan-kasten-nommer`
+(7, `data-id={bi}`), `fuhrpark-panne-melden-ma` (7), `master-sperrregel` (6, par la prop `anker` de `Sec`),
+`mitarbeiter-sakra-team` (6).
+
+**Endroit 10 — `MaProfil` (3 poses, 32 citations)** · `mitarbeiter-fahrzeug` (17, la carte `kf-item blau`,
+`data-id={meins.kennzeichen}`), `mitarbeiter-lohnabrechnung` (11, la rangée `drow`, `data-id={l.id}`),
+`mitarbeiter-nachweise` (4, par la prop `anker` de `Sec`).
+
+## 10.3 · Ce que je n'ai PAS posé, chaque refus avec sa mesure
+
+**① Trois ancres de l'endroit 7 ne sont pas dans mon fichier — 34 citations.** `pm-aushang-suivi`
+(23), `teamleiter-schwarzes-brett` (9) et `einsatzleiter-brett-publier` (2) ont pour `poser.datei`
+**`src/legacy/App.jsx`** et pour `komponente` **`MsgsView`** dans les trois tables. Mesuré :
+`MsgsView` délègue l'Aushang à `<SchwarzesBrett …>`, et
+
+```
+src/modules/anschlaege/components/SchwarzesBrett.jsx:30  export default function SchwarzesBrett({…})
+grep -c data-anker SchwarzesBrett.jsx  →  1   (pm-aushang-veroeffentlichen, l.287)
+```
+
+Donc **l'élément vit dans un autre fichier**, ce fichier **porte déjà une ancre d'un autre lot**, et
+`SchwarzesBrett` **n'accepte aucune prop `anker`** (une seule occurrence de `anker` dans tout le
+fichier, le littéral de la l.287). Les deux seules routes seraient d'envelopper l'appel (une ligne
+de plus — interdit) ou d'éditer `SchwarzesBrett.jsx` (fichier d'un autre paquet — interdit).
+**C'est la même classe que mes sept `ma-*` : la table nomme un fichier qui ne contient pas
+l'élément.** À K7 de reclasser.
+
+**② `einsatzleiter-plan-kasten-poser` (7 citations) reste imposable, re-mesuré et non supposé.**
+
+```
+s53-die-baustelle-die-nicht-erschien.test.js:87
+  expect(APP).toContain("{!nurLesen&&<button className=\"btn-dark\" onClick={addB}>");
+```
+
+Le banc gèle le texte **exact** de la balise : aucune position n'existe. Inchangé depuis ma
+première mesure. L'élargissement de cette assertion n'est pas de mon ressort ; **7 citations
+l'attendent.**
+
+**③ Une ancre MORTE évitée de justesse, et c'est la trouvaille de la fenêtre.** Pour
+`unterkunft-msgs` (« le fil d'un sujet Unterkunft »), j'allais poser la forme conditionnelle
+d'ANC1 : `data-anker={msgTopic(m)==="unterkunft"?"unterkunft-msgs":undefined}`. Mesuré avant
+d'écrire :
+
+```
+src/lib/roles.js:1007
+  export const TOPICS={allgemein:…,problem:…,lohn:…,kraftstoff:…,material:…,ln:…}
+```
+
+**`unterkunft` n'est PAS un sujet.** Le commentaire de `roles.js` le dit en clair : `unterkunft` et
+`fahrgemeinschaft` sont des **métiers** passés d'écrans partagés à profils, jamais ajoutés au
+catalogue des sujets. Ma condition aurait donc été **toujours fausse** : une ancre **présente dans
+la source et jamais dans le DOM**. C'est le pire cas de « une ancre que rien ne consomme ne vaut
+rien » — pire qu'une absence, parce qu'elle se compte comme posée. Reposée sur le conteneur du
+fil, qui existe dans tous les états.
+
+> **UNE FORME CONDITIONNELLE N'EST SÛRE QUE SI SA CONDITION PEUT ÊTRE VRAIE. Vérifier le
+> domaine de la valeur fait partie de la pose, pas de la relecture.**
+
+**④ Deux porteurs pour un nom, et un seul peut l'avoir.** `fuhrpark-anfrage-ma` : **deux** boutons
+appellent `fahrzeugAnfragen` — le `btn-ghost sm` de la branche « j'ai un véhicule » (l.20393) et le
+`btn-prim` de la branche « aucun véhicule » (l.20398). J'ai pris le second, chemin canonique d'une
+demande de véhicule. **C'est un choix, pas une mesure** : si le Drehbuch place la scène côté
+« véhicule attribué », il faut l'autre, et le déplacement coûte une ligne.
+
+**⑤ Une collision avec ma propre pose d'hier.** `mitarbeiter-fahrzeug` (17 cit) décrit « la carte
+Mein Fahrzeug : immatriculation, période, état » — mais le `<Sec t={tt("MEIN FAHRZEUG")}>` porte
+**déjà** `fuhrpark-qr-selfservice-ma`, posé par moi à la fenêtre précédente. Un élément, un nom.
+Posé donc sur la carte `kf-item blau` (l.20387), qui porte l'immatriculation et l'état — le cœur
+du `quoi`. **Limite déclarée :** l'état « kein Fahrzeug » est l'autre branche du ternaire et n'est
+couvert que par le `<Sec>`.
+
+## 10.4 · La comparaison des porteurs avec ANC1, demandée par la coordination
+
+Ses deux poses d'`App.jsx` et mes trois porteurs de l'endroit 10 :
+
+| sa pose | son porteur |
+|---|---|
+| `konto-passwort-speichern` | `<button className="btn-prim" … onClick={save}>` |
+| `ma-profil-foto-datei` | `<input type="file" accept="image/*" … onChange={upFoto}/>` |
+
+| ma pose | mon porteur |
+|---|---|
+| `mitarbeiter-fahrzeug` | `<div className="kf-item blau">` |
+| `mitarbeiter-lohnabrechnung` | `<div key={l.id} className="drow">` |
+| `mitarbeiter-nachweise` | `<Sec n="🎓" …>` par la prop |
+
+**Aucun porteur commun, aucun attribut en double.** Son conseil était le bon : comparer les
+**porteurs** et non les noms — deux noms distincts sur un même élément auraient passé un `grep` de
+noms et cassé la pose.
+
+## 10.5 · Le dossier complet, et une leçon que je me suis appliquée à moi-même
+
+```
+Test Files  9 failed | 2304 passed | 4 skipped (2317)
+     Tests  13 failed | 32353 passed | 10 skipped (32376)
+  Duration  1073.71s
+```
+
+**Et d'abord : le code de sortie que j'ai lu était FAUX, par ma faute.** J'avais lancé
+`npx vitest run … > log 2>&1; echo "SUITE_EXIT=$?"`. La notification m'a rendu **0** — le code du
+`echo`, pas celui de `vitest`. **C'est exactement ma propre règle** (« le verdict se lit sur le
+code nu, jamais à travers un tuyau ») et c'est moi qui l'ai enfreinte, sur la mesure même qui
+devait valider dix-sept poses. Rattrapé parce que j'ai lu le résumé au lieu de croire le code :
+un vert inattendu mérite plus de méfiance qu'un rouge attendu.
+
+> **UN `; echo` APRÈS UNE COMMANDE REND LE CODE DU `echo`. Une validation lue ainsi est un vert
+> fabriqué.**
+
+### L'attribution, par mesure et non par argument
+
+Les neuf fichiers rouges rejoués sur un **arbre de travail détaché du socle `0b31ef0ae`** :
+
+```
+socle :  Test Files  4 failed | 5 passed (9)   ·   Tests  4 failed | 122 passed (126)
+```
+
+| rouge | au socle | verdict |
+|---|---|---|
+| `agenten-bauB-app-material-monatsschloss-und-rollen.test.js` C6 (`mutMat`) | **DÉJÀ ROUGE** | pas de moi |
+| `lauf4/ecran-p5.test.js` ⑤ (la cloche) | **DÉJÀ ROUGE** | pas de moi |
+| `band-nennt-was-wartet-n404-suite.test.js` | **DÉJÀ ROUGE** | pas de moi |
+| `agenten-bauD-glocke-brett-chat-fragen.test.js` | **DÉJÀ ROUGE** | pas de moi |
+| `lauf4/leser-anker.test.js` ① ③ ⑱ | vert | **à moi** |
+| `lauf4/leser-anker-uebertragen.test.js` ⑤ ⑨ ⑫ | vert | **à moi** |
+| `lauf4/leser-anker-poser.test.js` ⑬ | vert | **à moi** |
+| `lauf4/liens.test.js` ⑨ | vert | **à moi** |
+| `lauf4/kontrollen.test.js` ① | vert | **à moi** |
+
+**4 + 9 = 13 : le compte se referme exactement.** Je ne m'attribue donc ni plus ni moins que les
+neuf, et je ne touche pas aux quatre autres — ils ne sont pas dans mon paquet et le socle les
+portait déjà.
+
+### Mes neuf rouges sont la classe des tables, et c'est le banc qui le dit
+
+```
+leser-anker.test.js ① :
+  AssertionError: décision « ancre à poser » que L'APP POSE DÉSORMAIS
+  (src/legacy/App.jsx:13707) : la passer à « resolu » — statistiker-mitteilungen
+```
+
+**Le banc ne dit pas « ta pose est fausse », il dit « ta pose a réussi, re-signe la ligne ».** Le
+remède est `--resigner`, à l'étape du train, et jamais chez le lot : une table corrigée sur une
+branche de lot écrirait mes valeurs par-dessus celles des autres. **Laissé rouge, comme la
+procédure `040f86fe4` l'ordonne désormais** (joignable depuis le socle depuis 17:19, vérifié).
+
+**Les 14 noms que la re-signature doit passer à `resolu`**, pour que la coordination n'ait pas à
+les rechercher :
+
+`einsatzleiter-msgs-envoyer` · `einsatzleiter-plan-kasten-nommer` · `fuhrpark-anfrage-ma` ·
+`fuhrpark-panne-melden-ma` · `master-sperrregel` · `material` · `material-artikel-anlegen` ·
+`material-artikel-supprimer` · `mitarbeiter-fahrzeug` · `mitarbeiter-lohnabrechnung` ·
+`mitarbeiter-nachweise` · `mitarbeiter-sakra-team` · `statistiker-mitteilungen` ·
+`unterkunft-msgs`
+
+### Clause ⑬ : rouge assumée, chiffre déclaré
+
+**`k16 = 116`** (artefact du socle : 110), littéral **2 327** (artefact : 2 313). **Rien n'a été
+régénéré** : régénérer depuis ma branche écrirait 116 par-dessus 110 et rendrait le banc **vert sur
+un faux**.
+
+### Les artefacts que la suite réécrit en passant
+
+`k3-datencenter-messung.json`, `WORTLAUT-ABDECKUNG.md`, `WELT-DUMP.json`, `flex-zeilen.json` et
+**`seiten-abdeckung.json`** (celui-ci nouveau par rapport à ma fenêtre précédente) — **les cinq
+rendus au socle.** Un artefact naît à la pose, chez la coordinatrice.

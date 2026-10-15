@@ -932,3 +932,97 @@ promis en premier après le train 98 · 62 poses sur 24 endroits, **cibles déso
 insensibles au train** · aucun fichier de code touché dans ce push.
 
 **RENDU `l4c-anc2`, push 17 au-dessus du socle `bc1a2bbbe`.**
+
+---
+
+## PUSH 18 — DEUXIÈME FENÊTRE DU JETON : 17 POSES, 18 NOMS, 127 CITATIONS
+
+Jeton reçu à la tête `0b31ef0ae`. **Branche fusionnée, pas recalée** — `devant = 2`, donc la règle
+que j'ai écrite au push 17 s'appliquait d'abord à moi.
+
+### LA MESURE
+
+| mesure | valeur |
+|---|---|
+| `git diff --numstat 0b31ef0ae -- src/legacy/App.jsx` | **`17 17`** |
+| hunks | **17, tous à décalage nul** |
+| lignes | **22 050 → 22 050** |
+| noms couverts | **18** · citations servies | **127** |
+| **`k16`** | **116** (socle 110, **+6**) |
+| littéral | **2 327** (socle 2 313, **+14**) |
+
+**Les deux deltas se réconcilient nom par nom.** +14 littéraux = 17 poses − 2 par la prop `anker`
+− 1 conditionnelle (une expression n'est pas un littéral). +6 k16 = exactement mes six poses
+portant `data-id` à côté d'un `data-anker` littéral. **Un chiffre qui ne se réconcilie pas est un
+chiffre qu'on n'a pas mesuré.**
+
+Endroits posés : **7** `MsgsView` (3), **8** `MaterialView` (6 poses / 7 noms — la racine
+`material` sert aussi `hoch474-material`, **26 citations d'une seule pose**), **9** `App` (5),
+**10** `MaProfil` (3).
+
+### CE QUE JE N'AI PAS POSÉ, AVEC LA MESURE
+
+- **34 citations hors de mon fichier.** `pm-aushang-suivi` (23), `teamleiter-schwarzes-brett` (9),
+  `einsatzleiter-brett-publier` (2) : les trois tables les classent sous `App.jsx`/`MsgsView`, mais
+  l'élément vit dans `src/modules/anschlaege/components/SchwarzesBrett.jsx`, qui **porte déjà une
+  ancre d'un autre lot** (l.287) et **n'accepte aucune prop `anker`**. Même classe que mes sept
+  `ma-*`. **À K7 de reclasser.**
+- **`einsatzleiter-plan-kasten-poser` (7 cit)** : S53 l.87 gèle toujours le texte exact de la
+  balise. Re-mesuré, pas supposé. **Pas de mon ressort.**
+
+### LA TROUVAILLE DE LA FENÊTRE : UNE ANCRE MORTE ÉVITÉE
+
+J'allais poser `unterkunft-msgs` par la forme conditionnelle d'ANC1,
+`data-anker={msgTopic(m)==="unterkunft"?…}`. Mesuré avant d'écrire : **`TOPICS` (`roles.js:1007`)
+ne contient pas `unterkunft`** — c'est un **métier**, jamais un sujet, et `roles.js` le dit en
+clair. La condition aurait été **toujours fausse** : une ancre **dans la source, jamais dans le
+DOM**, donc comptée comme posée et introuvable à la lecture. Pire qu'une absence.
+
+> **UNE FORME CONDITIONNELLE N'EST SÛRE QUE SI SA CONDITION PEUT ÊTRE VRAIE. Vérifier le domaine
+> de la valeur fait partie de la pose.**
+
+### LES PORTEURS D'ANC1, COMPARÉS COMME DEMANDÉ
+
+Ses deux poses d'`App.jsx` (`konto-passwort-speichern` sur un `btn-prim`, `ma-profil-foto-datei`
+sur un `<input type="file">`) **ne partagent aucun porteur** avec mes trois de l'endroit 10
+(`kf-item blau`, `drow`, `Sec`). Son conseil était juste : comparer les **porteurs**, pas les
+noms — deux noms distincts sur un même élément passent un `grep` de noms et cassent la pose.
+
+### DEUX CHOIX QUI NE SONT PAS DES MESURES, ET QUI SE DÉFONT À UNE LIGNE
+
+- `fuhrpark-anfrage-ma` : **deux** boutons appellent `fahrzeugAnfragen` (l.20393 « j'ai un
+  véhicule », l.20398 « aucun véhicule »). J'ai pris le second. Si la scène du Drehbuch est côté
+  véhicule attribué, c'est l'autre.
+- `mitarbeiter-fahrzeug` : le `<Sec>` « MEIN FAHRZEUG » portait **déjà** mon
+  `fuhrpark-qr-selfservice-ma`. Posé sur la carte `kf-item blau` ; l'état « kein Fahrzeug » n'est
+  couvert que par le `<Sec>`.
+
+**ÉTAT :** 52 ancres, 8 fichiers · **34 dans `App.jsx`** · 45 poses sur 20 endroits restantes.
+
+### LE DOSSIER COMPLET, ET L'ATTRIBUTION PAR MESURE
+
+`Test Files 9 failed | 2304 passed (2317)` · `Tests 13 failed | 32353 passed (32376)`.
+
+**Le code de sortie que j'ai lu était faux, par ma faute :** `… ; echo "SUITE_EXIT=$?"` rend le code
+du `echo`, pas celui de `vitest` — ma propre règle, enfreinte par moi, sur la mesure censée valider
+dix-sept poses. Rattrapé en lisant le résumé plutôt qu'en croyant le code.
+
+Les neuf fichiers rejoués sur un arbre détaché du socle `0b31ef0ae` : **`4 failed | 5 passed`**.
+Donc **4 rouges ne sont pas de moi** (`mutMat` C6, `ecran-p5` ⑤, `band-nennt-was-wartet`,
+`glocke-brett-chat` — le socle les portait déjà) et **9 sont à moi. 4 + 9 = 13, le compte se
+referme.**
+
+**Mes neuf sont la classe des tables, et c'est le banc qui le dit :** « décision "ancre à poser"
+que L'APP POSE DÉSORMAIS (`App.jsx:13707`) : la passer à "resolu" ». Le banc ne dit pas que la pose
+est fausse — il dit qu'elle a **réussi**. Remède : `--resigner` au train, jamais chez le lot.
+**Laissé rouge**, conformément à `040f86fe4` (joignable depuis le socle, vérifié).
+
+**14 noms à re-signer**, listés dans le rapport pour épargner la recherche à la coordination.
+
+**Clause ⑬ : `k16 = 116`** (artefact 110), littéral **2 327** (artefact 2 313). **Rien régénéré** —
+écrire 116 par-dessus 110 rendrait le banc vert sur un faux.
+
+Cinq artefacts réécrits en passant par la suite (dont `seiten-abdeckung.json`, nouveau) : **les
+cinq rendus au socle.**
+
+**POSÉ ET POUSSÉ. `k16 = 116`.** Jeton rendu — ANC1 peut prendre `App.jsx`.
