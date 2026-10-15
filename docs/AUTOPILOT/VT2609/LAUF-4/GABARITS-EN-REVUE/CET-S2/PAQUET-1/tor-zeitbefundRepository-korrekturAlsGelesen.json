@@ -1,0 +1,12 @@
+{
+  "familie": "tor-zeitbefundRepository-korrekturAlsGelesen",
+  "schirm": "lohnmonat",
+  "braucht": ["id", "kommentar"],
+  "toren": ["zeitbefundRepository.korrekturAlsGelesen"],
+  "schritte": [
+    { "klick": "tr:has([data-zelle=\"${eingabe.id}::durchfuehrung\"]) button[data-anker=\"ze-abr-gesehen\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.kommentar" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Zeiterfassung.jsx:424-434 (daté 15.10). alsGesehen(z) lit z.doppel.abrechnung par fermeture (korrekturId pas interpolé, valeur de remplacement en prose dans le dossier, convention RueckwegKnopf) → frage({eingabe:{pflicht:false,mehrzeilig:true}}) → textarea.frage-voll → zeitbefundRepository.korrekturAlsGelesen({id:z.id,korrekturId:a.id,rolle,akteur,kommentar}). SCOPING : le bouton ze-abr-gesehen (:1413-1415, dans AbrechnungZelle) vit dans le même <tr data-anker=\"ze-zeile\"> que la cellule Durchführung, qui porte data-zelle={zellId(z.id,\"durchfuehrung\")}=`${z.id}::durchfuehrung` (zeiterfassung.js:554) ; tr:has(...) scope sans texte ni position. eingabe.id EST déjà au format réel `t:<tag>|p:<namensSchluessel(name)>` (ex. dossier : \"t:2026-11-26|p:jonas-weber\") — PAS un remplacement, directement interpolable. Écran lohnmonat (schirmHints du dossier : teamleiter/statistiker/gf/einsatzleiter TOUS à 'lohnmonat' pour cette porte précise, pas 'durchfuehrung') : Zeiterfassung est monté à PLUSIEURS endroits selon <sicht> (App.jsx:5791 sicht='durchfuehrung', :5883 et :16811 sicht='lohn', :20696 sicht='sakra', LnManagementView.jsx:1262 sicht='ln') — DOUTE NOMMÉ : je n'ai pas vérifié laquelle de ces montes (probablement App.jsx:16811, sicht='lohn') est précisément celle de l'écran lohnmonat, ni si ze-abr-gesehen s'y rend de façon identique ; à confirmer avant la pose."
+}

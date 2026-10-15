@@ -1,0 +1,12 @@
+{
+  "familie": "tor-zeitbefundRepository-abwesenheitZuruecknehmen",
+  "schirm": "abwesenheit",
+  "braucht": ["grund"],
+  "toren": ["zeitbefundRepository.abwesenheitZuruecknehmen"],
+  "schritte": [
+    { "klick": "[data-anker=\"ze-ruecknahme\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Zeiterfassung.jsx:552-561 (daté 15.10) + :930-937. UN SEUL bouton « Letzten Schritt zurücknehmen » (data-anker=\"ze-ruecknahme\") pour TOUTE la session : onClick={()=>ruecknahmen[0]&&zurueck(ruecknahmen[0])} dépile la PLUS RÉCENTE action annulable (pile `ruecknahmen`, pas un choix par id). zurueck(e) ouvre frage({eingabe:{label:\"Grund\",pflicht:true,mehrzeilig:true}}) → textarea.frage-voll → le tor réel appelé dépend de la NATURE du dernier geste empilé (qualifizierung/kastenNachPlan/abwesenheit — merkeRuecknahme({art:...})), pas de notre sélecteur. CETTE PORTE suppose donc que le geste précédent du même scénario est bien abwesenheitEintragen (eingabe.antragId, valeur de remplacement en prose, confirme cette hypothèse de chaînage). eingabe.id non interpolé (convention RueckwegKnopf). Écran 'abwesenheit' : non vérifié par manque de temps lequel des montages de Zeiterfassung (App.jsx, plusieurs <sicht>) le porte précisément — DOUTE NOMMÉ."
+}

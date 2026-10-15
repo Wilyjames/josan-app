@@ -1,0 +1,12 @@
+{
+  "familie": "tor-zeitbefundRepository-kastenNachPlanZuruecknehmen",
+  "schirm": "durchfuehrung",
+  "braucht": ["grund"],
+  "toren": ["zeitbefundRepository.kastenNachPlanZuruecknehmen"],
+  "schritte": [
+    { "klick": "[data-anker=\"ze-ruecknahme\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Même bouton unique et même mécanisme que les deux ruecknahme sœurs (Zeiterfassung.jsx:552-561, :930-937) : le dernier geste empilé ici est kastenNachPlan (data-anker=\"ze-nach-plan\", :857-861). Écran durchfuehrung (schirmHints du dossier : einsatzleiter/qm/gf)."
+}

@@ -1,0 +1,12 @@
+{
+  "familie": "tor-zeitbefundRepository-qualifizierungZuruecknehmen",
+  "schirm": "durchfuehrung",
+  "braucht": ["grund"],
+  "toren": ["zeitbefundRepository.qualifizierungZuruecknehmen"],
+  "schritte": [
+    { "klick": "[data-anker=\"ze-ruecknahme\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Même bouton unique et même mécanisme que tor-zeitbefundRepository-abwesenheitZuruecknehmen (Zeiterfassung.jsx:552-561, :930-937) : le tor réel dépend du dernier geste empilé dans la session (ici, qualifizieren juste avant, merkeRuecknahme({art:\"qualifizierung\"}) à Zeiterfassung.jsx:303-304). Écran durchfuehrung (schirmHints du dossier : einsatzleiter/qm/gf). eingabe ne porte ni id ni tag/person interpolés dans le sélecteur — seul grund est nécessaire pour le motif."
+}
