@@ -114,8 +114,16 @@ export const TABELLE = [
     motif: "le message groupé de la simulation : `schichtZuweisungId` rend null faute de bloc ET de jour dans le `ziel`, et la boucle d'émission ne consulte PAS `zuweisNotifiziert` — rejouer le même plan simulé resonne. Le remède est un ciblage complet (bloc et jour), donc une pose DANS App.jsx : elle attend le jeton" },
   { datei: "legacy/App.jsx", porte: "meldeEntfernt", klasse: "N",
     motif: "garde de transition (seul un jour confirmé s'annule) ET `entferntNotifiziert` ; l'homme retiré n'est plus planifié, le geste ne se répète pas sur les mêmes faits" },
-  { datei: "legacy/App.jsx", porte: "tagRuecknahme", klasse: "N",
-    motif: "le jour repasse sur « offen » : le bouton disparaît, et `istGeschlossen` garde le mois" },
+  // 15.10.2026 · `tagRuecknahme` A QUITTE LA POPULATION, ET C'EST MA POSE QUI
+  // L'EN A SORTIE. Sa ligne disait classe N (« le jour repasse sur offen : le
+  // bouton disparaît, et `istGeschlossen` garde le mois »). Le soir même, sur
+  // ordre de la coordination, j'ai posé dans `App.jsx:12821` un id dérivé du
+  // fait — `"bestaetigung-zurueck:"+week.tag+":"+z.tag+":"+m.id` (banc
+  // `d1-29`). Le balayage ne le trouve donc PLUS parmi les avis sans
+  // identité, et garder sa ligne faisait rougir `ungenutzt` de `d1-09`.
+  // > UN ROUGE QUI DIT « CETTE LIGNE NE SERT PLUS » PEUT PROUVER UNE
+  // > GUÉRISON ET NON UN DÉFAUT : UNE TABLE DE DÉFAUTS DOIT PERDRE SES
+  // > LIGNES QUAND ILS SONT RÉPARÉS, SINON ELLE ACCUSE LE PASSÉ.
   // ---- lib/backup.js ----
   { datei: "lib/backup.js", porte: "backupSpur", klasse: "C",
     motif: "deux sauvegardes sont deux actes réels ; un id commun en effacerait une" },
