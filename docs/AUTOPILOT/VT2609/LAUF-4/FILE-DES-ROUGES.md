@@ -1419,3 +1419,34 @@ le risque exact que « les fichiers d'un autre lot » nomme dans mes interdits.
 **Remèdes plus forts, laissés à leurs propriétaires** : pour R34, comparer deux `indexOf` plutôt
 qu'une fenêtre de proximité ; pour R35, cesser de recopier un numéro de ligne que l'instrument
 calcule déjà. **Je remets les témoins au niveau du code, je ne les redessine pas.**
+
+---
+
+## CORRECTION MAJEURE CONTRE MOI — L'EMPREINTE NE DÉRIVE PAS DE LA TÊTE
+
+```js
+for (const e of f.porteB || []) lignes.push(nom + "\u0000" + e.cote + "\u0000" + e.classe);
+return { lignes: lignes.length, empreinte: sha256(lignes.sort().join("\n")).slice(0, 16) };
+```
+
+**Des triplets de la liste, triés. Ni tête, ni date, ni commit.** Et la mesure le corrobore :
+`b82fd9a816f27b9d` est la valeur mesurée sur `46ff9699e` ET sur `5f7a959bc` + K1. **Cinq têtes de
+socle, une empreinte.**
+
+J'avais publié en gras : « l'empreinte dérive de la tête et pas seulement de la liste, et c'est bien
+ainsi ». **Faux.** J'ai bâti une explication élégante sur un fait non vérifié et je l'ai couronnée
+d'une formule qui la rendait difficile à contester. **Il suffisait de lire huit lignes au blob.**
+
+**La coordination s'est trompée avec moi** (« ne recalcule pas, il revieillira ») et j'ai accepté
+l'instruction sans mesurer sa prémisse — en exigeant toute la soirée des autres exactement l'inverse.
+
+> **CE QUI INVALIDE UNE EMPREINTE EST UN CHANGEMENT DE LA LISTE — visible, nommable, et mesuré : une
+> fois en neuf trains, d'une ligne. CE QUI NE L'INVALIDE PAS : LE PASSAGE DES TRAINS.**
+
+**Conséquence pratique** : l'empreinte peut être calculée et montrée à Wilfrid dès que K1 est au
+socle, et elle sera encore valide quand il signera, tant que la liste n'a pas bougé — ce qui se
+vérifie en une commande. **Il n'a pas besoin d'une fenêtre sans intervalle.**
+
+**Garde que j'ajoute** : avant d'accepter qu'une valeur « a vieilli », lire la fonction qui la
+produit et nommer ses entrées. **Une explication élégante n'est pas une mesure**, et un « et c'est
+bien ainsi » est le signe qu'on a cessé de chercher.
