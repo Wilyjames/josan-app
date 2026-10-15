@@ -38,7 +38,11 @@
 //                   comme un défaut d'app, la règle ne s'applique pas
 //    INDÉTERMINÉ    porte immobile mais aucune signature d'éveil → la cause
 //                   est ailleurs (graine, fixture, instrument) : à mesurer,
-//                   JAMAIS à classer en éveil
+//                   JAMAIS à classer en éveil ; OU le nom est porté deux fois
+//                   dans le fichier et le conteneur ne lève pas le doute —
+//                   alors on REFUSE au lieu de prendre la première ; OU la
+//                   porte est une FAÇADE, dont le corps est immobile PAR
+//                   CONSTRUCTION et ne prouve donc rien
 //    SANS BASCULE   le verdict n'a pas changé dans l'historique lu
 //
 //  USAGE
@@ -99,10 +103,58 @@ function apparier(src, depart, ouvrant, fermant) {
   return -1;
 }
 
-/** Le CORPS d'une porte, trouvé PAR SON NOM et borné par ses accolades.
+/** LE CONTENEUR d'une position : le dernier objet `const X = { … }` dont les
+ *  accolades l'enveloppent. C'est lui qui distingue deux portes HOMONYMES. */
+function conteneurDe(src, pos) {
+  const re = /(?:^|\n)\s*(?:export\s+)?const\s+([A-Za-z_$][\w$]*)\s*=\s*\{/g;
+  let m, trouve = null;
+  while ((m = re.exec(src))) {
+    const ouvre = src.indexOf("{", m.index);
+    if (ouvre < 0 || ouvre > pos) break;
+    const ferme = apparier(src, ouvre, "{", "}");
+    if (ferme > pos) trouve = m[1];
+  }
+  return trouve;
+}
+
+/** TOUTES les déclarations d'un nom dans une source, chacune avec son corps
+ *  et son conteneur. Il en faut TOUTES pour pouvoir refuser quand il y en a
+ *  plusieurs — c'est l'exigence du hit unique, descendue d'un cran. */
+export function declarationsDePorte(source, nom) {
+  const src = norm(source);
+  const formes = [
+    `async\\s+${nom}\\s*\\(`,
+    `\\basync\\s+function\\s+${nom}\\s*\\(`,
+    `\\bfunction\\s+${nom}\\s*\\(`,
+    `\\b${nom}\\s*:\\s*(?:async\\s*)?\\(`,
+    `\\bconst\\s+${nom}\\s*=\\s*(?:async\\s*)?\\(`,
+  ];
+  const vus = new Set(), out = [];
+  for (const f of formes) {
+    const re = new RegExp(f, "g");
+    let m;
+    while ((m = re.exec(src))) {
+      const debut = m.index;
+      if (vus.has(debut)) continue;
+      const par = src.indexOf("(", debut);
+      if (par < 0) continue;
+      const finPar = apparier(src, par, "(", ")");        // le paramétrage, sauté
+      if (finPar < 0) continue;
+      const ouvre = src.indexOf("{", finPar);
+      if (ouvre < 0) continue;
+      const ferme = apparier(src, ouvre, "{", "}");
+      if (ferme < 0) continue;
+      vus.add(debut);
+      out.push({ debut, corps: src.slice(debut, ferme + 1), conteneur: conteneurDe(src, debut) });
+    }
+  }
+  return out.sort((a, b) => a.debut - b.debut);
+}
+
+/** LE CORPS D'UNE PORTE, et le refus quand le nom est porté DEUX FOIS.
  *
- *  LE PIÈGE QUE CE CODE A PAYÉ, et qui aurait rendu l'outil MENTEUR : la
- *  première accolade après la déclaration n'est PAS le corps, c'est le
+ *  LE PREMIER PIÈGE QUE CE CODE A PAYÉ, et qui aurait rendu l'outil MENTEUR :
+ *  la première accolade après la déclaration n'est PAS le corps, c'est le
  *  PARAMÉTRAGE quand la porte déstructure ses arguments —
  *  `async hinterlegen(eintrag, { akteur = "", drole = "" } = {})`. En la
  *  prenant, on extrayait « { akteur = "", drole = "" } » : UNE ligne,
@@ -110,28 +162,112 @@ function apparier(src, depart, ouvrant, fermant) {
  *  et un « ÉVEIL » rendu même pour une porte qui avait changé. On apparie
  *  donc d'abord les PARENTHÈSES du paramétrage, et on ne cherche le corps
  *  qu'après elles. (Vu sur la sortie elle-même : « 1 → 1 lignes » pour une
- *  porte de quarante-cinq lignes.) */
-export function corpsDePorte(source, nom) {
-  const src = norm(source);
-  const formes = [
-    new RegExp(`async\\s+${nom}\\s*\\(`),
-    new RegExp(`\\basync\\s+function\\s+${nom}\\s*\\(`),
-    new RegExp(`\\bfunction\\s+${nom}\\s*\\(`),
-    new RegExp(`\\b${nom}\\s*:\\s*(async\\s*)?\\(`),
-    new RegExp(`\\bconst\\s+${nom}\\s*=\\s*(async\\s*)?\\(`),
-  ];
-  let debut = -1;
-  for (const f of formes) { const m = f.exec(src); if (m) { debut = m.index; break; } }
-  if (debut < 0) return null;
-  const par = src.indexOf("(", debut);
-  if (par < 0) return null;
-  const finPar = apparier(src, par, "(", ")");          // le paramétrage, sauté
-  if (finPar < 0) return null;
-  const ouvre = src.indexOf("{", finPar);
+ *  porte de quarante-cinq lignes.)
+ *
+ *  LE SECOND PIÈGE, TROUVÉ PAR M4 AVEC CET OUTIL LUI-MÊME, et vérifié ici à
+ *  l'empreinte : je prenais la PREMIÈRE déclaration du nom. Or une porte
+ *  porte parfois son nom DEUX FOIS dans son fichier — une fois dans le `kv`
+ *  des clés, une fois dans le `_<dépôt>Roh` que `seriellesRepository` reçoit.
+ *  Sur `bestaetigungRepository.antwort`, entre `b78be1761` et `225584301` :
+ *    PREMIÈRE  dff60dd17aff → dff60dd17aff   IMMOBILE  (56 lignes, `kv`)
+ *    RÉELLE    a7fcbf3c7b90 → 5ae1442307f8   A BOUGÉ   (21 lignes, `…Roh`)
+ *  et le diff du fichier fait UNE ligne : un `schichtKey` ajouté dans la
+ *  porte réelle. Je lisais donc l'immobilité d'un homonyme et je tranchais
+ *  sur la mauvaise porte. ET MA PROSE AVAIT RAISON CONTRE MON PROPRE OUTIL :
+ *  j'écrivais « un vrai correctif de D1 », l'outil disait INDÉTERMINÉ — le
+ *  `schichtKey` EST le correctif.
+ *
+ *  LE REMÈDE EST DE MA PROPRE MAIN, DESCENDU D'UN CRAN. `fichierDePorte`
+ *  « EXIGE un hit unique plutôt que de deviner » ENTRE les fichiers. La même
+ *  exigence DANS le fichier : plusieurs déclarations du nom et aucun
+ *  conteneur nommé → on REFUSE. Avec le conteneur (l'objet que
+ *  `seriellesRepository` reçoit), on tranche ; sans lui, INDÉTERMINÉ.
+ *  Ma règle existait déjà ; elle n'était pas appliquée au niveau du dessous.
+ */
+export function corpsDePorteDetaille(source, nom, conteneurVoulu = null) {
+  const decls = declarationsDePorte(source, nom);
+  if (!decls.length) return { corps: null, raison: "aucune déclaration", conteneurs: [] };
+  const conteneurs = decls.map((d) => d.conteneur || "(hors objet)");
+  if (decls.length === 1) return { corps: decls[0].corps, raison: "déclaration unique", conteneurs };
+  if (conteneurVoulu) {
+    const d = decls.filter((x) => x.conteneur === conteneurVoulu);
+    if (d.length === 1) return { corps: d[0].corps, raison: `conteneur « ${conteneurVoulu} »`, conteneurs };
+  }
+  return { corps: null, raison: `HOMONYME : ${decls.length} déclarations de « ${nom} » dans ce fichier`
+    + (conteneurVoulu ? ` et aucune dans « ${conteneurVoulu} »` : " et aucun conteneur nommé"), conteneurs };
+}
+
+export function corpsDePorte(source, nom, conteneurVoulu = null) {
+  return corpsDePorteDetaille(source, nom, conteneurVoulu).corps;
+}
+
+/** UNE FAÇADE EST-ELLE UNE PORTE IMMOBILE ? NON — ET C'EST LE CINQUIÈME PIÈGE,
+ *  trouvé en mesurant le REMÈDE des quatre autres.
+ *
+ *  Après la correction du conteneur, 155 des 644 bascules tombaient dans mon
+ *  garde-fou « corps d'UNE ligne : extraction douteuse ». Ce garde-fou avait
+ *  été écrit pour le piège du PARAMÉTRAGE pris pour un corps — mais ce piège
+ *  est désormais empêché par construction (on apparie les parenthèses avant
+ *  de chercher l'accolade). Ce qui reste n'est donc PAS une extraction
+ *  douteuse : c'est une FAÇADE — `async X(a) { return kv.X(a); }` — dont le
+ *  corps d'une ligne est le VRAI corps. Mon garde-fou accusait mon extraction
+ *  d'une propriété DU CODE. 155/644 = 24,1 % : c'est, au point de pourcentage,
+ *  la même population que les « 25 % de façades » que M4 avait mesurées de son
+ *  côté. UN SEUL FAIT DE STRUCTURE, et il piège maintenant trois instruments :
+ *  sa citation à la main, mon extraction automatique, et mon garde-fou.
+ *
+ *  ET LE VERDICT JUSTE N'EST PAS « ACCEPTE ET COMPARE ». Le corps d'une façade
+ *  est IMMOBILE PAR CONSTRUCTION : il ne contient aucun travail, donc son
+ *  immobilité ne prouve RIEN sur la porte qu'on croit mesurer. C'est la
+ *  condition que ni M4 ni moi n'avions : la porte immobile ET SON GRAPHE
+ *  D'APPEL immobile. Je ne la câble pas ici — je NOMME le refus au lieu de le
+ *  déguiser en doute d'extraction. Un refus qui dit sa vraie raison est une
+ *  mesure ; un refus qui en dit une fausse est une fausse accusation de plus,
+ *  portée contre son propre instrument. */
+export function estFacade(corps) {
+  if (!corps) return null;
+  const ouvre = corps.indexOf("{");
   if (ouvre < 0) return null;
-  const ferme = apparier(src, ouvre, "{", "}");
-  if (ferme < 0) return null;
-  return src.slice(debut, ferme + 1);
+  const dedans = corps.slice(ouvre + 1, corps.lastIndexOf("}"))
+    .replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\n]*/g, " ")
+    .replace(/\s+/g, " ").trim().replace(/;$/, "").trim();
+  const m = /^return\s+(?:await\s+)?([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)+)\s*\(/.exec(dedans);
+  if (!m) return null;
+  // un seul `return` et rien d'autre : sinon ce n'est plus une façade
+  if (/[;}]\s*\S/.test(dedans.replace(/\([^()]*\)/g, "()"))) return null;
+  return m[1];                      // ce qu'elle délègue, et qui n'est PAS mesuré
+}
+
+/** L'OBJET QUE LE DÉPÔT EXPOSE — le conteneur à viser quand le nom est double.
+ *
+ *  LE QUATRIÈME PIÈGE, ET IL EST DE MA MAIN, DANS LE REMÈDE DES TROIS AUTRES :
+ *  j'avais écrit que l'objet est le PREMIER argument de l'enveloppe —
+ *  `seriellesRepository(_<dépôt>Roh)`. La vraie signature est
+ *  `seriellesRepository(key, repo, opts)` (src/lib/storage.js:1559) : l'objet
+ *  est le DEUXIÈME. Mon regex rendait donc `CONF2_KEY` pour
+ *  `bestaetigungRepository` — un conteneur qui n'existe pas, et le refus
+ *  tombait pour la mauvaise raison. DEVINER UNE POSITION D'ARGUMENT EST
+ *  ENCORE UN DEVINEMENT. On ne la devine donc pas : on prend les identifiants
+ *  de l'appel, on garde CEUX QUI SONT DÉCLARÉS COMME OBJETS dans ce fichier,
+ *  et on EXIGE qu'il en reste UN SEUL. Ma règle, pour la troisième fois, au
+ *  niveau du dessous. */
+export function objetDuDepot(source, depot) {
+  if (!depot) return null;
+  const src = norm(source);
+  // ① le dépôt est-il l'objet lui-même ?
+  if (new RegExp(`export\\s+const\\s+${depot}\\s*=\\s*\\{`).test(src)) return depot;
+  // ② sinon il est ENVELOPPÉ : on borne l'appel, puis on cherche un objet.
+  const m = new RegExp(`export\\s+const\\s+${depot}\\s*=\\s*[A-Za-z_$][\\w$]*\\s*\\(`).exec(src);
+  if (!m) return null;
+  const par = src.indexOf("(", m.index);
+  const fin = apparier(src, par, "(", ")");
+  if (fin < 0) return null;
+  const appel = src.slice(par, fin);
+  const objets = new Set();
+  const re = /(?:^|\n)\s*(?:export\s+)?const\s+([A-Za-z_$][\w$]*)\s*=\s*\{/g;
+  let d; while ((d = re.exec(src))) objets.add(d[1]);
+  const vus = [...new Set((appel.match(/[A-Za-z_$][\w$]*/g) || []).filter((x) => objets.has(x)))];
+  return vus.length === 1 ? vus[0] : null;   // plusieurs ou aucun → on refuse
 }
 
 
@@ -168,20 +304,30 @@ export function ancrage(commit) {
  *  mesure n'a eu lieu entre eux. Mais l'ancrage étant approximatif, une
  *  excursion peut enjamber l'heure réelle d'un rejeu : on la RELÈVE et on la
  *  dit, plutôt que de laisser croire que deux bouts égaux valent immobilité. */
-export function excursions(fichier, nom, a, b) {
+export function excursions(fichier, nom, a, b, conteneur = null) {
   const cs = norm(gitMuet("log", "--format=%H", `${a}..${b}`, "--", fichier) || "").split("\n").filter(Boolean);
   const vues = new Map();
   for (const c of cs) {
     const src = gitMuet("show", `${c}:${fichier}`);
-    const corps = src && corpsDePorte(src, nom);
+    const corps = src && corpsDePorte(src, nom, conteneur);
     if (corps) vues.set(empreinte(corps), c);
   }
   return vues;
 }
 
-/** Les verdicts d'un geste, version par version, en remontant l'historique. */
-function relevesDe(preuve, geste, kontrolle) {
-  const commits = norm(gitMuet("log", "--format=%H", "--", preuve) || "").split("\n").filter(Boolean);
+/** Les verdicts d'un geste, version par version, en remontant l'historique.
+ *
+ *  LE TROISIÈME PIÈGE, TROUVÉ PAR M4 : `git log -- <chemin>` SANS RÉVISION
+ *  NOMMÉE ne lit que l'ancêtrie du HEAD COURANT. L'historique dépend donc de
+ *  la branche sur laquelle on se trouve au moment de l'appel, et le verdict
+ *  change sans que rien dans la commande ne le dise. Un `git log` sans sa
+ *  révision n'est pas un historique : c'est un historique DEPUIS QUELQUE PART,
+ *  et ce quelque part n'est pas écrit. La révision est donc un argument
+ *  (`--rev`, par défaut `HEAD`) ET LA TÊTE PARCOURUE EST IMPRIMÉE — c'est la
+ *  même règle que l'ancrage : ce n'est pas le chiffre qui manque, c'est ce à
+ *  quoi il se rapporte. */
+function relevesDe(preuve, geste, kontrolle, rev = "HEAD") {
+  const commits = norm(gitMuet("log", "--format=%H", rev, "--", preuve) || "").split("\n").filter(Boolean);
   const out = [];
   for (const c of commits) {
     const texte = gitMuet("show", `${c}:${preuve}`);
@@ -233,13 +379,21 @@ function fichierDePorte(tor, releve, impose) {
 function principal() {
   const preuveArg = arg("preuve"), geste = arg("geste"), kontrolle = arg("kontrolle", "IDEMPOTENCE");
   if (!preuveArg || !geste) {
-    console.log("usage: --preuve <BEWEIS-...jsonl> --geste <id> [--kontrolle IDEMPOTENCE] [--fichier <src/...>]");
+    console.log("usage: --preuve <BEWEIS-...jsonl> --geste <id> [--kontrolle IDEMPOTENCE]");
+    console.log("       [--fichier <src/...>] [--conteneur <objet>] [--rev <révision, défaut HEAD>]");
     process.exit(2);
   }
   const preuve = cheminPreuve(preuveArg);
   if (!preuve) { console.log(`INTROUVABLE  la preuve « ${preuveArg} » n'est pas dans le dépôt`); process.exit(2); }
 
-  const rel = relevesDe(preuve, geste, kontrolle);
+  // LA TÊTE PARCOURUE EST IMPRIMÉE, parce qu'un historique sans sa révision
+  // est un historique dont on ne sait pas d'où il part.
+  const rev = arg("rev", "HEAD");
+  const tete = norm(gitMuet("rev-parse", rev) || "").trim();
+  if (!tete) { console.log(`INTROUVABLE  la révision « ${rev} » n'existe pas dans ce dépôt`); process.exit(2); }
+  console.log(`TÊTE        ${rev} = ${tete.slice(0, 9)}   (l'historique lu est SON ancêtrie, pas « l'histoire »)`);
+
+  const rel = relevesDe(preuve, geste, kontrolle, tete);
   const vus = rel.filter((r) => r.present);
   if (vus.length < 2) {
     console.log(`SANS BASCULE  ${kontrolle} · le geste n'a que ${vus.length} relevé(s) dans l'historique de ${preuve}`);
@@ -278,10 +432,21 @@ function principal() {
     console.log(`INDÉTERMINÉ  ${fichier} n'existe pas dans l'une des deux versions`);
     process.exit(1);
   }
-  const cAvant = corpsDePorte(srcAvant, nom), cApres = corpsDePorte(srcApres, nom);
+  // LE CONTENEUR, quand le nom est porté deux fois : l'objet que le dépôt
+  // expose (`seriellesRepository(_<dépôt>Roh)`), sinon celui que l'on impose.
+  const depot = String(apres.tor || "").split(".")[0];
+  const conteneur = arg("conteneur") || objetDuDepot(srcApres, depot);
+  const dAvant = corpsDePorteDetaille(srcAvant, nom, conteneur);
+  const dApres = corpsDePorteDetaille(srcApres, nom, conteneur);
+  const cAvant = dAvant.corps, cApres = dApres.corps;
   console.log(`FICHIER     ${fichier}  (résolu par ${par})`);
+  console.log(`PORTE DANS  ${conteneur ? `« ${conteneur} »` : "(conteneur non résolu)"} · ${dApres.raison}`);
   if (!cAvant || !cApres) {
-    console.log(`INDÉTERMINÉ  le corps de « ${nom} » n'a pas pu être borné dans l'une des deux versions`);
+    console.log(`INDÉTERMINÉ  le corps de « ${nom} » n'a pas pu être borné dans l'une des deux versions :`);
+    console.log(`             avant — ${dAvant.raison}  [${dAvant.conteneurs.join(", ") || "—"}]`);
+    console.log(`             après — ${dApres.raison}  [${dApres.conteneurs.join(", ") || "—"}]`);
+    console.log("             Relance avec --conteneur <objet>. ON NE PREND PAS LA PREMIÈRE :");
+    console.log("             l'exigence du hit unique vaut DANS le fichier comme ENTRE les fichiers.");
     process.exit(1);
   }
   const eAvant = empreinte(cAvant), eApres = empreinte(cApres);
@@ -290,9 +455,21 @@ function principal() {
   // GARDE-FOU : un corps d'UNE ligne, c'est presque toujours un paramétrage
   // pris pour un corps. Deux empreintes égales le seraient alors pour rien.
   // On ne conclut pas sur une extraction qu'on ne croit pas.
+  const facade = estFacade(cApres) || estFacade(cAvant);
+  if (facade) {
+    console.log("");
+    console.log(`INDÉTERMINÉ  « ${nom} » est une FAÇADE : son corps ne fait que déléguer à`);
+    console.log(`             ${facade}(). Un corps de façade est IMMOBILE PAR CONSTRUCTION —`);
+    console.log("             il ne contient aucun travail, donc son immobilité ne prouve rien");
+    console.log("             sur la porte qu'on croit mesurer. Il faudrait la porte immobile ET");
+    console.log("             SON GRAPHE D'APPEL immobile ; ce second point n'est pas mesuré ici.");
+    console.log("             CE N'EST PAS un doute d'extraction : c'est le code qui est ainsi.");
+    process.exit(1);
+  }
   if (nAvant < 2 || nApres < 2) {
-    console.log(`INDÉTERMINÉ  le corps extrait de « ${nom} » tient sur une ligne : extraction douteuse,`);
-    console.log("             on ne conclut pas. Vérifier la forme de la déclaration.");
+    console.log(`INDÉTERMINÉ  le corps extrait de « ${nom} » tient sur une ligne SANS être une`);
+    console.log("             façade : extraction douteuse, on ne conclut pas. Vérifier la forme");
+    console.log("             de la déclaration.");
     process.exit(1);
   }
 
@@ -315,7 +492,7 @@ function principal() {
     console.log("             NE PAS classer en éveil : le code immobile seul ne suffit pas.");
     process.exit(1);
   }
-  const chemin = excursions(fichier, nom, ancA.commit, ancB.commit);
+  const chemin = excursions(fichier, nom, ancA.commit, ancB.commit, conteneur);
   const detours = [...chemin.keys()].filter((e) => e !== eAvant);
   console.log("ÉVEIL  les deux moitiés sont prouvées :");
   console.log(`  ② la porte est IMMOBILE — corps identique (${eAvant}) entre ${ancA.commit.slice(0, 9)} et ${ancB.commit.slice(0, 9)},`);

@@ -137,9 +137,34 @@ describe("⑤ joué : l'outil rend ÉVEIL quand les deux moitiés sont prouvées
 });
 
 describe("⑥ et il REFUSE de conclure quand la signature manque", () => {
-  it("corps immobile mais aucun contrôle ne quitte NICHT_SPIELBAR → INDÉTERMINÉ", () => {
+  // CE QUE CETTE CLAUSE A DÛ CHANGER, ET POURQUOI JE LE LAISSE ÉCRIT.
+  // J'avais pris pour exemple d'INDÉTERMINÉ le geste
+  // `2026-11-26|mitarbeiter|schicht-bestaetigen|M01-B05-1300#v3`
+  // (`bestaetigungRepository.antwort`). La clause PASSAIT — et elle ne
+  // mesurait RIEN : l'outil lisait alors le corps de l'HOMONYME `kv.antwort`,
+  // immobile, au lieu de la porte réelle, qui avait bougé d'une ligne. Le
+  // conteneur corrigé, le même geste rend PORTE BOUGÉE, et c'est le vrai
+  // verdict. C'EST LA SEPTIÈME ESPÈCE APPLIQUÉE À MON PROPRE BANC : un PASS né
+  // de « rien n'a été mesuré » qui devient FAIL quand la chose est enfin
+  // mesurée. Et sa condition obligatoire est remplie DANS L'AUTRE SENS : ici
+  // c'est l'INSTRUMENT qui a bougé et le code de l'app qui est resté — établi
+  // par l'historique du fichier, pas par lecture. Je garde donc le geste, avec
+  // le verdict juste, et je prends pour l'INDÉTERMINÉ un geste qui l'est pour
+  // de vrai.
+  it("le geste que je citais rend PORTE BOUGÉE, et c'était MOI qui mesurais mal", () => {
     const r = jouer("--preuve", "BEWEIS-BANC-2026-11-26.jsonl",
       "--geste", "2026-11-26|mitarbeiter|schicht-bestaetigen|M01-B05-1300#v3", "--kontrolle", "IDEMPOTENCE");
+    expect(r.code, "non-zéro : il n'a PAS conclu à l'éveil").not.toBe(0);
+    expect(r.out, "la porte réelle est nommée").toContain('PORTE DANS  « _bestaetigungRepositoryRoh »');
+    expect(r.out, "et son corps a BOUGÉ").toContain("CORPS       a7fcbf3c7b90 → 5ae1442307f8");
+    expect(r.out).toContain("PORTE BOUGÉE");
+    expect(r.out, "et la règle est écartée explicitement").toContain("NE S'APPLIQUE PAS");
+  });
+
+  it("corps immobile mais aucun contrôle ne quitte NICHT_SPIELBAR → INDÉTERMINÉ", () => {
+    const r = jouer("--preuve", "BEWEIS-BANC-2026-11-26.jsonl",
+      "--geste", "2026-11-26|fahrgemeinschaft|passage|fgVorschlagRepository.speichern#kontrolle",
+      "--kontrolle", "AUDIT");
     expect(r.code, "non-zéro : il n'a PAS conclu à l'éveil").not.toBe(0);
     expect(r.out).toContain("INDÉTERMINÉ");
     expect(r.out).toContain("NE PAS classer en éveil");
