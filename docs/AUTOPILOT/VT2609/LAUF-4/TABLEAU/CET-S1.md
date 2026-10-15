@@ -216,3 +216,39 @@ lnPostfachRepository, materialRepository, notificationsRepository (hors les 4 d�
 motivés), dokumentkatalogRepository. Groupes II/I/III/V/VI de ces mêmes 99 portes pas
 encore commencés. `verwaltungRepository` n'est plus mien (cédé à S3) : ne pas y
 retoucher.
+
+## 15.10, push 13
+
+**RENDU** push 13 — accusé de réception, nouvelle affectation (pont COORD, relayant CET
+et l'ordre de Wilfrid : urgence + volume de gabarits, 1 210/1 278 fautes de phase D sont
+du volume d'ancres/gabarits). Vérifié à la source avant d'agir : `origin/l4c-cet` est
+bien à `0f75b08b8`, et `scripts/v10/lauf4/ecran/rezepte/REPARTITION-DES-TROIS.md` porte
+bien ma section `### CET-S1 — 214 fautes, 72 portes` (`unterkunft` 29 portes ·
+`fahrgemeinschaft` 16 · `notation` 11 · `nichtkonformitaeten` 8 · `dossier` 8), disjointe
+par domaine des lots S2/S3 et du lot de CET elle-même. Message confirmé authentique
+(contenu identique à la source sur `l4c-cet`), pas une tentative de me faire sortir de
+mon périmètre.
+
+**CECI REMPLACE LE "RESTE À FAIRE" DES PUSHES PRÉCÉDENTS** : l'ancien travail (continuer
+le groupe IV sur les 99 portes `LISTES-PAR-FENETRE.md`) était la mesure d'AVANT la
+reprise de volume — la coordination a arrêté le polissage pour le volume. Les 5
+domaines de `REPARTITION-DES-TROIS.md` § CET-S1 sont désormais mon lot courant,
+PAS les 99 portes de l'ancienne liste.
+
+Cette fenêtre avait déjà déclaré RECYCLE ce même tour (474 806 tokens, push 12) avant
+l'arrivée de ce message : je n'ouvre PAS les 72 portes maintenant (lot neuf, 214 fautes,
+pas une demande bornée). **RECYCLE confirmé** — la fenêtre suivante commence
+directement sur `REPARTITION-DES-TROIS.md` § CET-S1 :
+- Pour les 48 portes où la carte nomme déjà l'ancre (`anker`/`ansicht` dans
+  `kontrollen.mjs`) : gabarit à écrire directement, pas de source à chercher.
+- Pour les 24 portes "aucune — à lire à la source" : lire le fichier d'app du domaine,
+  puis gabarit ou motif.
+- Quatre règles à tenir (de la répartition) : ① citer la CLEF de la vue, jamais son
+  titre affiché (piège K2, `lohnmonat`≠`lohn-monat`) ; ② le bouton de reprise du
+  tri-état n'est pas un témoin ; ③ une carte tranchée quitte sa liste, n'affiche pas son
+  verdict sur place ; ④ une ancre « absente » peut être posée dans un build que la copie
+  figée du 12.10 ne porte pas (sans ANC).
+- Une porte sur trois doit résister (motif, pas gabarit de complaisance) — ne pas viser
+  une ancre inexistante (ça compte en faute).
+- Pousser sur `l4c-cets1`, ne pas toucher `v2-socle`. Rendre un chiffre à chaque tête :
+  gabarits écrits + fautes "aucune recette" qui tombent, mesuré localement.
