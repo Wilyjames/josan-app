@@ -1028,6 +1028,13 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
   // tour de pile la traversent. La garde est un ref, synchrone ; l'état ne
   // sert qu'au rendu du bouton.
   const dokLaeuft = useRef(false);
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. `dokLaeuft`
+  // est un verrou d'ECRAN : il protege ce composant monte, pas le magasin — un
+  // F5 ou un rejeu de la file hors-ligne le contourne. La clef, elle, voyage
+  // avec l'envoi et la porte la relit.
+  const dokRufRef = useRef(null);
+  const dokRuf = () => (dokRufRef.current = dokRufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const speichernDok = async () => {
     // 05.09.2026, S21 — la porte refuse AVANT d'ecrire quand le type n'a pas
     // ete choisi : un document sans type nomme est un document range au
@@ -1041,10 +1048,11 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
     setDokBusy(true);
     const vorher = stempelNehmen();
     try {
-      await vw.dokumentSpeichern({ ...form, mitarbeiterId: maId });
+      await vw.dokumentSpeichern({ ...form, mitarbeiterId: maId, clientRequestId: dokRuf() });
       const wort = zurueckgehalten(vorher);
       if (wort) { toast && toast("⛔ " + wort, "err"); return; }
       toast && toast("✓ " + tt("Dokument gespeichert"));
+      dokRufRef.current = null;
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
     finally { dokLaeuft.current = false; setDokBusy(false); }
@@ -2044,12 +2052,27 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
       if (k.kategorie === "verpflegung" && k.baustelle) m[k.baustelle] = (m[k.baustelle] || 0) + (+k.betrag || 0);
     return m;
   }, [vw.kostenPositionen]);
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
+  // premier clic, gardee tant que l'envoi n'a pas reussi : un double clic, un
+  // F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec la MEME
+  // clef, et la porte rend l'ecriture deja faite. Apres un succes elle retombe.
+  const rufRef = useRef(null);
+  const ruf = () => (rufRef.current = rufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+  // ET LA VERPFLEGUNG A UNE CLEF PAR BAUSTELLE : chaque bouton est un envoi a
+  // lui, donc une clef a lui. Une clef unique pour tous les chantiers ferait
+  // passer le second chantier pour un doublon du premier.
+  const vpfRufRef = useRef({});
+  const vpfRuf = (b) => (vpfRufRef.current[b] = vpfRufRef.current[b]
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const vpfSpeichern = async (b) => {
     const betrag = zahl(vpf[b]);
     if (!(betrag >= 0)) { toast && toast(tt("Betrag angeben")); return; }
     try {
       await vw.kostenSpeichern({ kategorie: "verpflegung", kategorieFrei: "", bezeichnung: "Verpflegung " + b,
-        betrag, datum: heuteIso(), baustelle: b, fahrzeugId: "", mitarbeiterId: "", verteilungsregel: "direkt" });
+        betrag, datum: heuteIso(), baustelle: b, fahrzeugId: "", mitarbeiterId: "",
+        verteilungsregel: "direkt", clientRequestId: vpfRuf(b) });
+      delete vpfRufRef.current[b];
       setVpf((x) => ({ ...x, [b]: "" }));
       toast && toast("✓ " + tt("Verpflegung gespeichert"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -2063,8 +2086,9 @@ function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = ""
 
   const speichern = async () => {
     try {
-      await vw.kostenSpeichern({ ...form, betrag: zahl(form.betrag) });
+      await vw.kostenSpeichern({ ...form, betrag: zahl(form.betrag), clientRequestId: ruf() });
       toast && toast("✓ " + tt("Kostenposition gespeichert"));
+      rufRef.current = null;
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -2307,6 +2331,13 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
   const fileRef = useRef(null);
   const [form, setForm] = useState(null);
   const [busy, setBusy] = useState(false);
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
+  // premier clic, gardee tant que l'envoi n'a pas reussi : un double clic, un
+  // F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec la MEME
+  // clef, et la porte rend la piece deja versee. Apres un succes elle retombe.
+  const medRufRef = useRef(null);
+  const medRuf = () => (medRufRef.current = medRufRef.current
+    || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const medTypen = vw.dokumentTypen.filter((t) => istMedizinisch(t.kategorie));
   const medById = useMemo(() => new Map(mitarbeiter.map((m) => [m.id, m.name])), [mitarbeiter]);
   const docs = useMemo(() => {
@@ -2375,8 +2406,9 @@ function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
       return;
     }
     try {
-      await vw.dokumentSpeichern({ ...form });
+      await vw.dokumentSpeichern({ ...form, clientRequestId: medRuf() });
       toast && toast("✓ " + tt("Medizinisches Dokument gespeichert"));
+      medRufRef.current = null;
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };

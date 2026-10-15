@@ -600,7 +600,19 @@ const kv = {
       qrAnzahl: zahl(artikel.qrAnzahl),
     };
     const alt = artikel.id && S.inventar.find((a) => a.id === artikel.id);
-    const neu = alt ? { ...alt, ...felder } : { id: artikel.id || uid(), ...felder, createdAt: new Date().toISOString() };
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
+    // ENVOI N'EST PAS DEUX ARTICLES. La garde du dessus est armee par l'id : elle
+    // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
+    // seul chemin qu'un double clic emprunte. Mesure du banc rouge : deux envois du meme article posaient 2 articles et un Bestand de 20 pour 10 pieces reelles — et c'est sur l'inventaire qu'on decide d'acheter.
+    // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
+    // (`clientRequestId`, l'idiome de la maison : `todoSpeichern` l.334 et
+    // `berichtSpeichern` l.1152) : une clef deja vue rend l'ecriture deja
+    // faite, sans erreur rendue a l'appelant et sans second effet.
+    const clientRequestId = !artikel.id ? (clean(artikel.clientRequestId) || null) : null;
+    const gleicherRuf = clientRequestId
+      && S.inventar.find((x) => x && x.clientRequestId === clientRequestId);
+    if (gleicherRuf) return gleicherRuf;
+    const neu = alt ? { ...alt, ...felder } : { id: artikel.id || uid(), ...felder, clientRequestId, createdAt: new Date().toISOString() };
     await sSet(MATERIAL_KEY, {
       ...S,
       inventar: alt ? S.inventar.map((a) => (a.id === neu.id ? neu : a)) : [...S.inventar, neu],
