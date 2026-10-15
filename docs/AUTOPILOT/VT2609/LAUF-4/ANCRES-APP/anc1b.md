@@ -180,3 +180,61 @@ doivent dire, et c'est le **`--resigner`** de la chaîne du train qui les remet 
 les trois que COORD nomme dans sa chaîne de quinze commandes. Sans lui, `--pruefen` reste
 à 1 sur `kontrolle` et sur `v3`, **avec les cinq lignes de progrès ci-dessus pour tout
 motif**.
+
+---
+
+## (d) `SonstigeAntraegeBereich.jsx:328` — la troisième demande d'une ligne de CET
+
+Attribuée par COORD après que je l'ai demandée plutôt que prise. Base rebasée sur
+`origin/v2-socle` **2ba867bd9** (train 83, JOUBAR 55,7 %) ; mes 13 `anker=` de `l4c-anc1`
+sont désormais **dans le socle**.
+
+| pose | fichier:ligne | ce qu'elle lève |
+|---|---|---|
+| `data-anker="antrag.papierkorb" data-id={a.id}` sur la carte du Papierkorb | `:328`, la racine de `PapierkorbKarte` | `sonstigeAntraegeRepository.antragWiederherstellen` (6 fautes) |
+
+Le nom est **celui de CET**, mot pour mot dans sa demande (`BALAYAGE-PRISES-PAR-NOM.md`,
+ligne 398) : « La carte du Papierkorb (`SonstigeAntraegeBereich.jsx:328`,
+`<div className="kf-item grau">`) n'a ni ancre ni id, et **ce qu'elle rend est le NOM**,
+que l'eingabe ne porte pas (clefs : id, grund, akteur, rolle). Demande :
+`data-anker="antrag.papierkorb" data-id={a.id}` sur cette carte. » La kontrolle
+(`kontrollen.mjs:1591`) n'a **pas** de champ `anker` pour cette porte — le nom vient donc
+du catalogue, pas du lecteur, et c'est CET qui le tient.
+
+**LE SECOND PORTEUR, VÉRIFIÉ AVANT LA POSE, parce que COORD l'a demandé.** Son
+avertissement : ce fichier est l'un des quatre « porteurs sœurs » de la dérive `objekt`,
+et `n467 ④` écrit que deux porteurs font dépendre la lecture de l'ordre du rendu. Mesuré :
+
+- `data-anker="antrag.papierkorb"` : **un seul porteur** dans `src/` hors bancs, rendu
+  depuis **un seul** appel (`:484`, dans un `.map` clef `a.id`). À l'écran, N cartes
+  portent le nom, **chacune avec son `data-id`** : la lecture choisit par l'identité, ce
+  qui est l'idiome K16 et précisément ce que CET a demandé. Ce n'est pas le défaut de
+  `n467 ④`, où la lecture ne peut pas choisir.
+- `data-anker="objekt"` : **absent** de ce fichier. Rien à écraser aujourd'hui.
+- La forme cuite du fichier (`:164`, `data-anker={"antrag." + a.id}`) partage le préfixe
+  `antrag.` mais aucun `a.id` ne vaut la chaîne `papierkorb` : pas de collision.
+
+**CE QUI RESTE À SURVEILLER, ET CE N'EST PAS À MOI.** La pose sœur de `objekt` est nommée
+sur **cette même carte** (K7 : « l'Antrag en corbeille (SonstigeAntraegeBereich) »). Un
+élément ne porte qu'**un seul** `data-anker` : qui posera `objekt` ici devra choisir, et
+non écraser `antrag.papierkorb`. L'identité `data-id={a.id}` sert les deux noms, donc le
+choix ne coûte que le nom.
+
+## Preuves de (d)
+
+- **Aucune insertion** : `numstat` **1 1**, un hunk `-328 +328`.
+- `TZ=Europe/Berlin npx vitest run src/modules/antraege/ src/modules/notation/ src/modules/fuhrpark/`
+  → **EXIT 0**, 128 fichiers, 1 553 essais.
+- `npm run build` → **EXIT 0**.
+- **`--pruefen` SANS `--lots` : EXIT 0, 0 faute**, 1 dérive. C'est la bonne façon de
+  l'appeler : COORD a mesuré que `k7` nomme la TABLE et non un lot
+  (`leser-anker.mjs:44`, `LOTS_K7 = ["woche3","stoerung"]`), donc `--lots k7` comptait
+  chaque décision comme une faute. **Les 77 fautes que j'avais rapportées n'existent
+  pas** — fausse alarme de la commande, pas du dépôt, et je corrige ma ligne d'hier.
+- `--lots kontrolle` → 1, `--lots v3` → 1 : **les mêmes cinq lignes de progrès du
+  Fuhrpark**, inchangées par cette pose (`diff` des deux sorties : **vide**). Noms au tas :
+  `kontrolle` **229**, `v3` **572**.
+- **Cette pose ne produit aucune ligne de progrès, et c'est normal** : `antrag.papierkorb`
+  est un nom **neuf du catalogue**, absent des tables du lecteur et sans champ `anker`
+  dans la kontrolle. L'outil ne sait pas encore le chercher. **Il faut que CET l'inscrive**
+  pour que les 6 fautes se comptent.
