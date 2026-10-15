@@ -66,8 +66,17 @@ describe("n°410-suite — le formulaire ne dit plus « gespeichert » quand rie
       .toContain("const AUSSTAND_KEYS = [VERWALTUNG_KEY, PERSONALAKTE_KEY]");
     expect(VERW, "la question posée à l'état de la file n'est plus posée")
       .not.toContain("const zurueckgehalten = () => ausstehendeSchreibungen()");
-    const spe = VERW.indexOf("await vw.dokumentSpeichern({ ...form, mitarbeiterId: maId });");
-    const pru = VERW.indexOf("await vw.dokumentPruefen({ id: d.id, status,");
+    // 15.10.2026 · D3 — CES DEUX ADRESSES ÉTAIENT DES PHRASES, PAS DES
+    // INVARIANTS. L'appel de la porte a reçu sa clef d'envoi
+    // (`clientRequestId`, D-IDEM forme (a), 14.10) et la citation littérale
+    // est tombée à -1 — sans qu'un seul des faits que cette clause protège
+    // ait changé : un banc qui rougit parce qu'un argument s'est ajouté
+    // n'accuse personne, il réclame. On localise donc l'appel par ce qu'il
+    // EST — sa porte et son premier argument — et non par sa liste
+    // d'arguments du jour. Ce que la clause vérifie ensuite est intact.
+    const ou = (re) => { const m = re.exec(VERW); return m ? m.index : -1; };
+    const spe = ou(/await vw\.dokumentSpeichern\(\{ \.\.\.form, mitarbeiterId: maId[,}]/);
+    const pru = ou(/await vw\.dokumentPruefen\(\{ id: d\.id, status,/);
     for (const i of [spe, pru]) {
       expect(i).toBeGreaterThan(0);
       const suite = VERW.slice(i, i + 400);

@@ -1,0 +1,49 @@
+{
+ "_pourquoi": "15.10.2026 · D3 → K4 et au POSEUR. Cinq citations de HERITAGE-LAUF-4.json vers src/i18n.auto.js périmées par un correctif que je NE POUVAIS PAS faire à zéro ligne : le banc `i18n.doublons` exige UNE CLEF PAR LIGNE, et c'est la défense qui existe parce que 100 clefs dupliquées ont tué des traductions en production. Mes deux clefs neuves étaient posées SUR une ligne existante (pour ne déplacer aucune citation) : elles étaient donc INVISIBLES à cette défense. J'ai choisi l'invariant de la maison contre ma propre discipline de ligne, et je livre les couples — une citation déplacée se répare, une clef invisible ne se voit pas.",
+ "mesureSur": "l4c-d3, après le découpage des 5 lignes en 15 (68217 → 68227 lignes)",
+ "fichier": "src/i18n.auto.js",
+ "citeur": "docs/AUTOPILOT/VT2609/LAUF-4/HERITAGE-LAUF-4.json",
+ "citations": [
+  {
+   "citee": 8199,
+   "vraie": 8201,
+   "ecart": 2,
+   "etage": "① texte unique",
+   "texte": "\"Büro-Stunden\": \"Heures de bureau\",",
+   "ligneDuCiteur": 25554
+  },
+  {
+   "citee": 8221,
+   "vraie": 8223,
+   "ecart": 2,
+   "etage": "② texte + 3 lignes de contexte (le texte seul paraît 5 fois)",
+   "texte": "// le dictionnaire genere (la garde y lit depuis que la dette nommee est payee),",
+   "ligneDuCiteur": 25527
+  },
+  {
+   "citee": 11503,
+   "vraie": 11505,
+   "ecart": 2,
+   "etage": "① texte unique",
+   "texte": "\"Material geprüft und ALLES erhalten?\": \"Matériel vérifié et TOUT reçu ?\",",
+   "ligneDuCiteur": 19647
+  },
+  {
+   "citee": 35367,
+   "vraie": 35373,
+   "ecart": 6,
+   "etage": "① texte unique",
+   "texte": "\"Tausch umgesetzt\": \"Değişim gerçekleştirildi\",",
+   "ligneDuCiteur": 25121
+  },
+  {
+   "citee": 62455,
+   "vraie": 62465,
+   "ecart": 10,
+   "etage": "① texte unique",
+   "texte": "\"Kosten zugeordnet\": \"Costuri alocate\",",
+   "ligneDuCiteur": 25122
+  }
+ ],
+ "_les_six_autres": "Les six autres citations du dépôt vers ce fichier (lignes 1, 1, 372, 2144, 2144, 5575) sont AVANT la première insertion : elles ne bougent pas. Mesuré, pas supposé."
+}
