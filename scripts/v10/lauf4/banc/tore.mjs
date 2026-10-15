@@ -284,9 +284,56 @@ export async function torAufloesen(name, { torDatei = null } = {}) {
   throw new Error(`porte inconnue du Gate Sweep, et introuvable (cherché : ${versucht.slice(0, 6).join(", ")}${versucht.length > 6 ? ", …" : ""}) : ${name}`);
 }
 
+// ------------------------------------------------------------
+//  LA CARTE « je » DIT LE DOMAINE DE LA PORTE (15.10.2026)
+// ------------------------------------------------------------
+//  Classe C de M4 (`M4-LIVE-RIGHT-REMOVED.md`), routée ici : 14 cas où le
+//  contrôle retirait à l'acteur un droit que la porte NE JUGE PAS. Une garde
+//  nomme un domaine global ET, par la carte `je`, un domaine porte par porte :
+//
+//    wache: torWache("anschlaege", {
+//      je: { alsGelesen: "lesequittung", lesungZuruecknehmen: "lesequittung" },
+//
+//  On retirait « anschlaege » et on concluait que la garde n'avait pas tenu ;
+//  elle n'avait jamais été INTERROGÉE. La ligne de la coordination « ZÉRO
+//  VERROU FRANCHI » tient donc, et on sait maintenant pourquoi.
+//
+//  LE SENS VOYAGE AVEC LE CHIFFRE : ces 14 cas tombent SANS que l'app ait
+//  changé d'une ligne — correction d'instrument, jamais un progrès de l'app.
+//
+//  La carte se lit au FICHIER et non au `beleg` du registre : le beleg coupe à
+//  la ligne du `torWache(`, et la carte est écrite aux lignes suivantes.
+/** Le domaine que la carte `je` d'une garde donne à CETTE méthode, ou null.
+ *  Deux cartes qui ne s'accordent pas sur la même méthode rendent null : un
+ *  domaine ne se devine pas, il rend l'essai injouable. */
+function bereichAusJe(datei, methode) {
+  if (!datei || !methode || !/^[A-Za-z_$][\w$]*$/.test(methode)) return null;
+  let text;
+  try { text = readFileSync(join(RACINE, datei), "utf8"); } catch { return null; }
+  const gefunden = new Set();
+  for (const m of text.matchAll(/\bje\s*:\s*\{/g)) {
+    const auf = m.index + m[0].length - 1;
+    let tiefe = 0; let ende = -1;
+    for (let i = auf; i < text.length; i++) {
+      if (text[i] === "{") tiefe++;
+      else if (text[i] === "}") { tiefe--; if (!tiefe) { ende = i; break; } }
+    }
+    if (ende < 0) continue;
+    const inner = text.slice(auf + 1, ende);
+    const tr = new RegExp(`(?:^|[,{\\s])["']?${methode}["']?\\s*:\\s*["']([^"']+)["']`).exec(inner);
+    if (tr) gefunden.add(tr[1]);
+  }
+  return gefunden.size === 1 ? [...gefunden][0] : null;
+}
+
 /** Le domaine de la matrice que la garde de cette porte juge, ou null. */
 export function torBereich(name) {
   const z = torZeile(name);
+  // La carte `je` d'abord : elle nomme le domaine de CETTE porte, là où le
+  // `torWache("…")` du fichier ne nomme que celui de ses sœurs.
+  const methode = String(name).split(".").slice(1).join(".");
+  const jeBereich = z && z.datei ? bereichAusJe(z.datei, methode) : null;
+  if (jeBereich) return jeBereich;
   const aus = (k) => {
     const b = z && z.kontrollen && z.kontrollen[k] && z.kontrollen[k].beleg;
     const m = b && String(b).match(/torWache\(\s*["']([^"']+)["']/);
