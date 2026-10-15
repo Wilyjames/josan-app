@@ -1,3 +1,27 @@
+CET-S3 · 3e MESSAGE DIRECT DE CET (15.10, train 81, socle `c925412a2`, tête l4c-cet `41b8734d4`) —
+MES 2 GABARITS SONT POSÉS AU CATALOGUE : +4 des 23 gestes « acquis » réellement (confirmation de
+CET). 7 de mes gestes `recht-entzogen` sont RECLASSÉS : ils ne prouvent rien sur la porte, car
+`RueckwegKnopf.jsx:46` (`if (!darf) return null`) fait que le bouton ne se rend simplement pas pour
+ce rôle — c'est l'état ② « absent » de sa taxonomie du faux vert (① hors écran, ② absent — mon cas,
+③ gris), et seul ③ compte comme un vrai refus au niveau de la porte. Tally agrégée de CET sur ses 11
+portes posées : 23 acquis · 11 en attente de preuve d'écran · 6 mauvais écran · 22 non mesurés.
+CET a suggéré un sélecteur possiblement meilleur pour mes 2 gabarits : `[data-archiv="${eingabe.id}"]`
+(VerwaltungBereich.jsx:1311, `<div key={d.id} ... data-archiv={d.id}>`) à la place du filtrage par
+`typName` visible (`:has-text(...)`), qui risque l'ambiguïté si deux documents archivés partagent le
+même typName. VÉRIFIÉ DIRECTEMENT en recréant un worktree sur `origin/v2-socle` (train 81) et en
+relançant `geste-schema.mjs` DEPUIS SA VRAIE PLACE dans le dépôt (ma première tentative, via une
+copie du fichier dans /tmp, avait silencieusement renvoyé 0 geste pour les deux portes — artefact de
+résolution de chemin : `RACINE`/`DREHBUCH_DIR` sont calculés relativement à la position du fichier
+sur le disque, cassés dès qu'on le sort de son dossier) : sur les 7 + 6 gestes `#kontrolle` des deux
+portes, `eingabe.id` reste une PHRASE DE REMPLACEMENT EN PROSE (ex. « {dokument:m15/Aufenthaltstitel
+und Arbeitserlaubnis, archivé le 2026-11-26} »), jamais le vrai `d.id` du DOM — LA SUGGESTION DE CET
+NE S'APPLIQUE PAS, aucun changement de sélecteur n'est justifié, mes 2 gabarits posés restent
+inchangés. Nouvel instrument signalé par CET pour les prochains gabarits (non utilisé ce tour, aucun
+gabarit nouveau à écrire) : `role-voit-ecran.mjs`, qui vérifie que le rôle d'un geste peut même
+atteindre l'écran nommé avant de compter un gain comme acquis (évite de compter un « hors écran »
+comme un acquis).
+
+── PRÉCÉDENT _fini.txt (15.10, affinage BRIEFS-S1-S2-S3.md, conservé pour mémoire) ─────────────────
 CET-S3 · AFFINAGE SUR BRIEFS-S1-S2-S3.md (CET, 15.10, message direct) — 5 PORTES IMPRIMÉES PAR LE
 NOUVEL INSTRUMENT prise-par-nom.mjs, DONT 3 MIENNES. Les paquets/modules de CET.md:186 ne bougent
 pas (confirmé par CET elle-même) ; ce message affine seulement le verdict de 5 portes précises.

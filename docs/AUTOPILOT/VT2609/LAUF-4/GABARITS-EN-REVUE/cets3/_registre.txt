@@ -570,10 +570,12 @@
   "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — la recette du registre est une esquisse : elle nomme encore en prose ce qu'elle devrait viser (<champ frage, sans ancre trouvée>) — VÉRIFIÉ DIRECTEMENT (geste-schema.mjs, 10 gestes #kontrolle) : eingabe.id reste une valeur de remplacement sur tous, et plusieurs cas lohnKlaerung coexistent le même jour (2026-11-29 : 3 anlegen) — aucun sélecteur générique ne suffit — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
  },
  "verwaltungRepository.dokumentEndgueltigLoeschen": {
-  "etat": "ecrit"
+  "etat": "ecrit",
+  "note": "POSÉE AU CATALOGUE PAR CET (train 81, tête l4c-cet 41b8734d4). CET a suggéré un sélecteur possiblement meilleur, [data-archiv=\"${eingabe.id}\"] (VerwaltungBereich.jsx:1311), à la place du filtrage par typName visible — VÉRIFIÉ DIRECTEMENT (geste-schema.mjs, train 81, 7 gestes #kontrolle) : eingabe.id reste une PHRASE DE REMPLACEMENT EN PROSE sur tous (ex. « {dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26} »), jamais le vrai `d.id` du DOM — la suggestion ne s'applique pas, aucun changement de sélecteur n'est justifié. Gabarit posé inchangé."
  },
  "verwaltungRepository.dokumentWiederherstellen": {
-  "etat": "ecrit"
+  "etat": "ecrit",
+  "note": "POSÉE AU CATALOGUE PAR CET (même train, même tête). Même vérification, même conclusion que dokumentEndgueltigLoeschen : eingabe.id est une phrase de remplacement en prose (6 gestes #kontrolle), pas un `d.id` réel — le sélecteur [data-archiv] suggéré ne s'applique pas. Gabarit posé inchangé."
  },
  "verwaltungRepository.dokumentAnfordern": {
   "etat": "non",
