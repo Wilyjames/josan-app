@@ -90,6 +90,21 @@ porterait donc **1 118 gestes au compte du banc** là où le refus vient de la
 porte jugeant l'entrée du geste — c'est-à-dire du Drehbuch. Je garde
 `D-APPEL-PAR-OBJET` (544), bâti sur la liste de K8.
 
+> **TRANCHÉ LE 15.10, ET PAR ELLE-MÊME : la seconde fenêtre M4 a TESTÉ « objet
+> nul » comme discriminant et l'a REFUSÉ.** Sa mesure, qu'elle m'a envoyée avant
+> de s'arrêter : **l'absence d'objet est la NORME, pas l'anomalie** — `SANS
+> objet` **+ PASS** = **965** gestes (lot `kontrolle`), **747** (`deckung`),
+> **614** (`v3`). Un critère que 2 326 gestes VERTS remplissent ne trie rien.
+> Ce qui discrimine, c'est le **modus** : sur les causes `ok->refus`, **818**
+> sont en mode « objet » et **47** en « adaptateur » — **et les 47 ont TOUS un
+> objet**. Les deux mesures, la sienne et le croisement avec K8, disent la même
+> chose. **La divergence ① est close : `D-APPEL-SANS-OBJET` ne revient pas.**
+>
+> *(Elle se range aussi sur ② et ③, et écrit que ma coupure par semaine
+> — 177/0 puis 0/178 sur la même porte — explique mieux que « l'écran est
+> rendu » ; ses 76 `durchfuehrungRepository.setzen` sont à vérifier de la même
+> façon. Ses trois réponses sont dans sa dernière poussée et sur ma page.)*
+
 **② `balisage.gerendert: false` n'empêche pas une lecture d'être jugée.** Sa règle
 `D-ECRAN-NON-RENDU` (244 causes) classe ainsi toute lecture dont le lecteur dit
 que l'écran n'est pas rendu en balisage. Mesuré sur les lectures
