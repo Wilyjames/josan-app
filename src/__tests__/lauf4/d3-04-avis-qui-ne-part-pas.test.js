@@ -66,6 +66,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
+import { neueMeldungen as bancNeueMeldungen } from "../../../scripts/v10/lauf4/banc/sandkasten.mjs";
 import { join } from "node:path";
 
 const S = await import("../../lib/storage.js");
@@ -331,16 +332,29 @@ describe("④ la forme ⑦ (l'avis remplacé que le contrôle ne voit pas)", () 
   const MA = "m15";
   const ANTRAG = "vt2609-urlaub-m15-2026-11-30";
 
-  /** Le filtre du banc, recopié de `banc/sandkasten.mjs:152-155`. */
-  const neueMeldungen = (vor, nach) => {
-    const alt = new Set((vor || []).map((n) => n && n.id));
-    return (nach || []).filter((n) => n && !alt.has(n.id));
-  };
+  /* 15.10.2026 · RÉ-MESURÉ SUR L'ARBRE FUSIONNÉ (socle `8a7c0a57e`).
+   *  Cette section RECOPIAIT le filtre du banc et prouvait la copie par deux
+   *  citations littérales. Le filtre a changé depuis — et il a changé DANS LE
+   *  SENS de cette section : il ne compare plus des ids dans un `Set`, il tient
+   *  une `Map` et REND l'avis dont le contenu a bougé sous le même id, marqué
+   *  `wieder: true`. Mes deux citations sont donc tombées, et elles avaient
+   *  raison de tomber.
+   *
+   *  LA RÉPARATION N'EST PAS UNE CITATION NEUVE : le filtre n'est plus recopié,
+   *  il est IMPORTÉ. Un motif se capture, il ne se recopie pas — une copie
+   *  vieillit en silence, un import ne peut pas mentir. */
+  const neueMeldungen = (vor, nach) => bancNeueMeldungen({ meldungen: vor }, { meldungen: nach });
 
-  it("le filtre du banc est bien celui que ce banc recopie", () => {
-    const sk = lies("scripts/v10/lauf4/banc/sandkasten.mjs");
-    expect(sk).toContain("const alt = new Set((vor.meldungen || []).map((n) => n && n.id));");
-    expect(sk).toContain("return (nach.meldungen || []).filter((n) => n && !alt.has(n.id));");
+  it("le filtre du banc n'est plus recopié mais IMPORTÉ, et il voit désormais l'avis REMPLACÉ", () => {
+    const avant = [{ id: "urlaub-storno:x", typ: "urlaub_storniert", titel: "Urlaub storniert", text: "A" }];
+    // même id, même contenu : invisible — c'est ce qui faisait la forme ⑦.
+    expect(neueMeldungen(avant, [{ ...avant[0] }])).toEqual([]);
+    // même id, contenu CHANGÉ : vu, et nommé « wieder ».
+    const bouge = neueMeldungen(avant, [{ ...avant[0], text: "B" }]);
+    expect(bouge).toHaveLength(1);
+    expect([bouge[0].id, bouge[0].wieder]).toEqual(["urlaub-storno:x", true]);
+    // un id neuf reste vu, comme avant.
+    expect(neueMeldungen(avant, [...avant, { id: "autre", typ: "x" }]).map((n) => n.id)).toEqual(["autre"]);
   });
 
   it("l'identifiant de cet avis n'est porté par AUCUN avis antérieur de la maison", () => {

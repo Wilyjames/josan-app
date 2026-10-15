@@ -40,7 +40,13 @@ const lies = (p) => readFileSync(join(RACINE, p), "utf8");
 
 const FUHR = lies("src/modules/fuhrpark/repository.js");
 const UK = lies("src/modules/unterkunft/repository.js");
-const BLOCS = JSON.parse(lies("docs/AUTOPILOT/VT2609/LAUF-4/FAKTEN-K4/monat-blocks.d3.json"));
+const FRAGMENT = JSON.parse(lies("docs/AUTOPILOT/VT2609/LAUF-4/FAKTEN-K4/monat-blocks.d3.json"));
+/* 15.10.2026 · les clefs qui commencent par « _ » sont la PROSE du fragment, pas
+ *  une fiche : `_pourquoi` dans mes autres fragments, `_entete` et `_source` dans
+ *  le relevé de M4. Ce banc juge les FICHES ; il saute la prose au lieu de
+ *  l'interdire — sans quoi un fragment ne pourrait plus dire sur quel arbre il a
+ *  été mesuré, et c'est précisément ce qui manquait quand sa citation a dérivé. */
+const BLOCS = Object.fromEntries(Object.entries(FRAGMENT).filter(([k]) => !k.startsWith("_")));
 
 const NOVEMBRE = "2026-11";
 const fermeNovembre = () => S.sSet(ABSCHLUSS_KEY, {

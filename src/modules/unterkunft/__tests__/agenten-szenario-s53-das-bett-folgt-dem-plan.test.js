@@ -150,11 +150,25 @@ describe("S53 · la meme tete dans deux maisons : la maison le DIT, elle ne le r
       return { l: a, r: b };
     })();
     await unterkunftRepository.belegen(r.id, { name: KOPF, von: VON, bis: BIS_ROSEN }, AKTEUR);
+    // 15.10.2026 · lot D3 — CE CAS A CHANGE DE SENS, ET C EST MA GARDE QUI L A
+    //  CHANGE. Jusqu ici cette clause rejouait le MEME appel a l identique et
+    //  comptait DEUX occupations, qu elle appelait « deux problemes ». Depuis
+    //  la garde d idempotence de `belegen` (Gate Sweep ⑦ : deux clics ne sont
+    //  pas deux lits), le second appel identique retrouve son jumeau et ne cree
+    //  rien — donc une seule cloche. La LOI de la clause (regle 19 : un avis
+    //  rejoue se remplace, il ne s empile pas) n a pas bouge ; c est son MONTAGE
+    //  qui etait faux, parce qu il prenait un double clic pour deux sejours.
+    //  Les deux faits sont donc tenus separement.
+    //  ① le MEME geste rejoue : un seul sejour, une seule cloche.
     await unterkunftRepository.belegen(r.id, { name: KOPF, von: VON, bis: BIS_ROSEN }, AKTEUR);
+    const apresRejeu = (await glockeUnterkunft())
+      .filter((n) => n && n.typ === "unterkunft_haus_doppelt");
+    expect(apresRejeu.length, "un double clic n'est pas un second sejour").toBe(1);
+    //  ② deux sejours VRAIMENT distincts (des dates qui different) : deux
+    //     cloches, chacune sur SON id — l avis ne s empile pas sur un seul.
+    await unterkunftRepository.belegen(r.id, { name: KOPF, von: "2026-09-20", bis: "2026-09-24" }, AKTEUR);
     const meine = (await glockeUnterkunft())
       .filter((n) => n && n.typ === "unterkunft_haus_doppelt");
-    // Deux occupations distinctes ⇒ deux avis distincts, chacun sur SON id :
-    // ce n'est pas un empilement, c'est deux problemes.
     expect(meine.length).toBe(2);
     expect(new Set(meine.map((n) => n.id)).size, "un id par occupation").toBe(2);
     expect(l).toBeTruthy();
