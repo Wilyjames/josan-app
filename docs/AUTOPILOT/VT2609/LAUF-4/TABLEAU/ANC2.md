@@ -401,7 +401,7 @@ citations du Drehbuch, pas les recettes de porte, qui sont le périmètre de CET
 | les bancs | les **51** fichiers qui lisent mes fichiers | **50 verts, 818 essais** ; le 51ᵉ est le rouge de table de K7 |
 | le catalogue des gabarits | `ancres-du-catalogue.mjs` | **0 intersection** |
 
-## ÉTAT FINAL DE CETTE FENÊTRE — RENDU `<tête>`, puis j'attends
+## ÉTAT FINAL DE CETTE FENÊTRE — RENDU `7970b67c8`, puis j'attends
 
 | | |
 |---|---|
