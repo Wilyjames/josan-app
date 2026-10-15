@@ -120,6 +120,26 @@ function conteneurDe(src, pos) {
 /** TOUTES les déclarations d'un nom dans une source, chacune avec son corps
  *  et son conteneur. Il en faut TOUTES pour pouvoir refuser quand il y en a
  *  plusieurs — c'est l'exigence du hit unique, descendue d'un cran. */
+/** LE NUMÉRO DE LIGNE D'UN OFFSET — LA DETTE QUE J'AVAIS NOMMÉE SANS LA PAYER.
+ *
+ *  Cet outil rendait `{debut, corps, conteneur}` : `debut` est un OFFSET DE
+ *  CARACTÈRE. Ma propre sonde a affiché `conteneur@undefined` parce qu'elle
+ *  demandait un champ `ligne` qui n'existait pas — et j'ai écrit alors : « le
+ *  trou réel, et je le nomme : un outil de cette campagne devrait rendre une
+ *  LIGNE, puisque TOUS LES REGISTRES CITENT `fichier:ligne` ». Le nommer et ne
+ *  pas le combler, c'est le remords, pas la correction : un instrument dont la
+ *  sortie ne se cite pas dans la langue des registres oblige chaque lecteur à
+ *  refaire la conversion, et c'est là que les citations se décalent.
+ *
+ *  Compté sur la source NORMALISÉE, et c'est sans effet : `norm` ne change que
+ *  CRLF → LF, ce qui ne déplace aucune ligne. */
+function ligneDe(src, offset) {
+  if (!(offset >= 0)) return null;
+  let n = 1;
+  for (let i = 0; i < offset && i < src.length; i++) if (src.charCodeAt(i) === 10) n++;
+  return n;
+}
+
 export function declarationsDePorte(source, nom) {
   const src = norm(source);
   // LE SIXIÈME PIÈGE, TROUVÉ PAR M4 EN FAISANT TOURNER CET OUTIL CONTRE MA
@@ -165,7 +185,8 @@ export function declarationsDePorte(source, nom) {
       const ferme = apparier(src, ouvre, "{", "}");
       if (ferme < 0) continue;
       vus.add(debut);
-      out.push({ debut, corps: src.slice(debut, ferme + 1), conteneur: conteneurDe(src, debut) });
+      out.push({ debut, ligne: ligneDe(src, debut), ligneFin: ligneDe(src, ferme),
+        corps: src.slice(debut, ferme + 1), conteneur: conteneurDe(src, debut) });
     }
   }
   return out.sort((a, b) => a.debut - b.debut);
@@ -206,15 +227,18 @@ export function declarationsDePorte(source, nom) {
  */
 export function corpsDePorteDetaille(source, nom, conteneurVoulu = null) {
   const decls = declarationsDePorte(source, nom);
-  if (!decls.length) return { corps: null, raison: "aucune déclaration", conteneurs: [] };
+  if (!decls.length) return { corps: null, ligne: null, raison: "aucune déclaration", conteneurs: [], lignes: [] };
   const conteneurs = decls.map((d) => d.conteneur || "(hors objet)");
-  if (decls.length === 1) return { corps: decls[0].corps, raison: "déclaration unique", conteneurs };
+  // `lignes` accompagne TOUJOURS la réponse, refus compris : un homonyme refusé
+  // est précisément le cas où le lecteur a besoin de savoir OÙ sont les deux.
+  const lignes = decls.map((d) => d.ligne);
+  if (decls.length === 1) return { corps: decls[0].corps, ligne: decls[0].ligne, raison: "déclaration unique", conteneurs, lignes };
   if (conteneurVoulu) {
     const d = decls.filter((x) => x.conteneur === conteneurVoulu);
-    if (d.length === 1) return { corps: d[0].corps, raison: `conteneur « ${conteneurVoulu} »`, conteneurs };
+    if (d.length === 1) return { corps: d[0].corps, ligne: d[0].ligne, raison: `conteneur « ${conteneurVoulu} »`, conteneurs, lignes };
   }
-  return { corps: null, raison: `HOMONYME : ${decls.length} déclarations de « ${nom} » dans ce fichier`
-    + (conteneurVoulu ? ` et aucune dans « ${conteneurVoulu} »` : " et aucun conteneur nommé"), conteneurs };
+  return { corps: null, ligne: null, raison: `HOMONYME : ${decls.length} déclarations de « ${nom} » dans ce fichier`
+    + (conteneurVoulu ? ` et aucune dans « ${conteneurVoulu} »` : " et aucun conteneur nommé"), conteneurs, lignes };
 }
 
 export function corpsDePorte(source, nom, conteneurVoulu = null) {
