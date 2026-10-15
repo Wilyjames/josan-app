@@ -118,6 +118,14 @@ export function ankerArt(anker) {
   const s = String(anker || "").trim();
   if (!s) return "keine";
   if (/[[\]:#>\s]/.test(s) || /^(button|div|span|a|input|table|tr|td|form|label)\b/.test(s)) return "roh";
+  // 15.10, seconde passe : un point AU DÉBUT est un sélecteur de classe, et
+  // aucune ancre de la maison ne commence par un point. Sans cette ligne,
+  // `.antr-checkin`, `.checkin-btn`, `.kf-entry.antr-vorschuss` passaient pour
+  // des ancres NOMMÉES — mesuré sur la fenêtre : 92 gestes au moins, routés à
+  // tort vers ANC comme « ancres à poser » alors que ce sont des chemins du
+  // DOM. Le verdict ne changeait pas (BLOCKED dans les deux cas, par la table
+  // du code), mais le ROUTAGE accusait le mauvais lot.
+  if (/^\./.test(s)) return "roh";
   return "name";
 }
 

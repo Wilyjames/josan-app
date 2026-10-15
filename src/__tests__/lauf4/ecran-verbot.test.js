@@ -82,6 +82,11 @@ describe("LAUF 4 · K9 · l'essai interdit", () => {
     expect(ankerArt("nk.geste.schliessen")).toBe("name");
     expect(ankerArt('[data-anker="df.zeile"]:has-text("Camille Perrin") button.bst-ok')).toBe("roh");
     expect(ankerArt("button.bst-ok")).toBe("roh");
+    // un point AU DÉBUT est une classe, jamais une ancre de la maison : mesuré
+    // le 15.10 sur la fenêtre, `.antr-checkin` et ses semblables valaient 92
+    // gestes routés à tort vers ANC comme « ancres à poser ».
+    expect(ankerArt(".antr-checkin")).toBe("roh");
+    expect(ankerArt(".kf-entry.antr-vorschuss")).toBe("roh");
     expect(ankerArt(".kf-lt-akt button")).toBe("roh");
     expect(ankerArt("")).toBe("keine");
     // LA SECONDE MOITIÉ DE LA GARDE, le jour où la table d'ancres de K2 existe :
