@@ -40,6 +40,7 @@ const { materialRepository, MATERIAL_KEY } = await import("../../modules/materia
 const RACINE = new URL("../../../", import.meta.url);
 const lies = (p) => readFileSync(new URL(p, RACINE), "utf8");
 const SRC = lies("src/modules/material/repository.js");
+const SAEN = lies("src/modules/material/stammdaten.js");
 const SWEEP = JSON.parse(lies("src/diagnose/gate-sweep.json"));
 const FRAGMENT = JSON.parse(lies("docs/AUTOPILOT/VT2609/LAUF-4/FAKTEN-K4/material.uebersicht.json"));
 const F = FRAGMENT["materialRepository.uebersicht"];
@@ -114,19 +115,41 @@ describe("③ ce que le fragment affirme du code se lit à la source", () => {
   });
 });
 
-describe("④ JOUÉ : la lectrice écrit au premier appel, et une seule fois", () => {
-  it("le premier appel CHANGE le magasin, le second non", async () => {
+// ============================================================
+//  ④ 15.10.2026 — CE QUE CETTE SECTION MESURAIT, ET CE QU'ELLE MESURE
+//  MAINTENANT. Elle tenait le défaut : « le premier appel CHANGE le magasin ».
+//  Le boss a tranché le remède que j'avais proposé — le semis reçoit SA porte,
+//  et la lectrice redevient une lecture pure. La section garde donc sa place
+//  et change de camp : elle tient désormais le CORRECTIF, et l'AVANT reste
+//  écrit ici pour que personne ne croie que la porte a toujours été propre.
+//
+//  AVANT (mesuré, et c'est ce que ces mêmes clauses exigeaient) : premier
+//  appel → `state:material` change ; second → plus rien. APRÈS : plus AUCUNE
+//  écriture, jamais, et l'écran voit le même catalogue qu'avant.
+// ============================================================
+describe("④ JOUÉ : la lectrice N'ÉCRIT PLUS — ni au premier appel, ni jamais", () => {
+  it("le premier appel ne change RIEN, et le second non plus", async () => {
     const avant = await magasin();
     const r1 = await materialRepository.uebersicht();
-    const apres1 = await magasin();
-    expect(apres1, "le premier appel devrait écrire").not.toBe(avant);
+    expect(await magasin(), "le premier appel n'écrit plus").toBe(avant);
     const r2 = await materialRepository.uebersicht();
-    expect(await magasin(), "le second ne devrait plus écrire").toBe(apres1);
+    expect(await magasin(), "ni le second").toBe(avant);
+    // Et l'écran n'a RIEN perdu : le catalogue est calculé et rendu comme avant.
     expect((r1.inventar || []).length).toBe((r2.inventar || []).length);
-    expect((r1.inventar || []).length).toBeGreaterThan(0);
+    expect((r1.inventar || []).length, "le catalogue est bien là").toBeGreaterThan(0);
+    expect((r1.inventar || []).some((a) => a && a.id === "std-box")).toBe(true);
   });
 
-  it("et elle n'écrit AUCUNE ligne de journal — ni au premier appel, ni au second", async () => {
+  it("et plus aucun `sSet` dans son corps — la condition exacte de la commission", () => {
+    const i = SRC.indexOf("  async uebersicht() {");
+    const corps = SRC.slice(i, SRC.indexOf("\n  }", i));
+    expect(corps, "pas une écriture, pas une").not.toContain("sSet(");
+    expect(corps).not.toContain("logEreignis");
+    // Sa déclaration dit enfin la vérité : `nurLesen` pour une lecture pure.
+    expect(SRC).toContain('nurLesen: ["uebersicht"]');
+  });
+
+  it("elle n'écrit AUCUNE ligne de journal — elle n'a plus d'acte à tracer", async () => {
     await materialRepository.uebersicht();
     await materialRepository.uebersicht();
     expect((await verlaufListe("material")) || []).toEqual([]);
@@ -134,12 +157,11 @@ describe("④ JOUÉ : la lectrice écrit au premier appel, et une seule fois", (
   });
 
   it("le solde des Verbrauch est rendu mais JAMAIS écrit (décision 38)", async () => {
-    await materialRepository.uebersicht();
-    const brut = await S.sGet(MATERIAL_KEY, null);
     const rendu = await materialRepository.uebersicht();
-    // le magasin garde l'inventaire réconcilié ; le solde n'y est pas.
     expect(SRC).toContain("Le magasin n'en garde");
-    expect(rendu.inventar.length).toBe((brut.inventar || []).length);
+    // Le magasin est VIDE et le rendu complet : la preuve que tout est calculé.
+    expect(await S.sGet(MATERIAL_KEY, null)).toBe(null);
+    expect(rendu.inventar.length).toBeGreaterThan(0);
   });
 });
 
@@ -150,12 +172,14 @@ describe("⑤ le doute est écrit comme un doute, et il est porté à la coordin
     expect(F.zweifel).toContain("À trancher par la coordination");
   });
 
-  it("et rien n'a été corrigé dans la porte : elle est telle que le socle la donne", () => {
-    // Aucune trace posée, aucune garde ajoutée : le lot mesure et nomme.
+  it("et le doute a été TRANCHÉ, pas effacé : la fiche porte la réponse", () => {
+    // Le doute reste écrit — c'est l'histoire de la porte. Ce qui a changé,
+    // c'est qu'il a une réponse mesurée, et que la porte a son correctif.
     const i = SRC.indexOf("  async uebersicht() {");
     const corps = SRC.slice(i, SRC.indexOf("\n  }", i));
-    expect(corps).not.toMatch(/logEreignis|monatsWache|darfSchreiben/);
-    expect(corps).toContain("await sSet(MATERIAL_KEY, neu)");
+    expect(corps, "plus aucune écriture dans la lectrice").not.toContain("sSet(");
+    expect(corps, "et le motif du retrait est à la ligne").toContain("ELLE N'ÉCRIT PLUS");
+    expect(F.zweifelTranche).toContain("ÉCRITURE MÉTIER");
   });
 });
 
@@ -205,36 +229,48 @@ describe("⑥ cache ou métier : la mesure que la coordination a commandée", ()
     expect(corps, "et un registre de pierres tombales, qu'un cache n'a pas").toContain("geloeschteStammdaten");
   });
 
-  it("③ et elle ne republie pas l'inventaire : elle republie TOUT le magasin", () => {
-    // `{ ...S, inventar: … }` — le sSet de la lectrice porte donc aussi les
-    // bewegungen, les rueckgaben, le verbrauch et l'audit, depuis une photo
-    // prise HORS de la file d'écritures de la clef (nurLesen, storage.js:1566).
+  it("③ ce qu'elle republiait n'était pas l'inventaire : c'était TOUT le magasin", () => {
+    // `mitStammdaten` rend `{ ...S, inventar: … }` : l'ancien `sSet` de la
+    // lectrice portait donc aussi les bewegungen, les rueckgaben, le verbrauch
+    // et l'audit, depuis une photo prise HORS de la file de la clef (nurLesen,
+    // storage.js:1566). C'est la forme même de l'écrasement : toute écriture
+    // validée entre son `sGet` et son `sSet` était perdue. La fonction est
+    // encore là (l'écran lit son résultat), mais PLUS PERSONNE NE L'ÉCRIT.
     expect(corpsDeMit()).toContain("{ ...S, inventar: [...(S.inventar || []), ...fehlend] }");
     const u = SRC.indexOf("  async uebersicht() {");
-    expect(SRC.slice(u, SRC.indexOf("\n  }", u))).toContain("await sSet(MATERIAL_KEY, neu)");
+    expect(SRC.slice(u, SRC.indexOf("\n  }", u)), "l'écriture est partie").not.toContain("sSet(");
+    // Et la porte neuve, elle, n'écrit QUE ce qu'elle sème.
+    expect(SAEN).toContain("await sSet(key, { ...S, inventar })");
   });
 
-  it("④ JOUÉ — LA RÉPONSE : sans la lectrice, une porte d'ÉCRITURE refuse un article VRAI", async () => {
+  it("④ L'ÉPREUVE GARDÉE, ET SA CONTRE-ÉPREUVE : c'est LE SEMIS qui ouvre la porte, plus l'écran", async () => {
     const geste = () => materialRepository.verbrauchsartSetzen("std-box", "verbrauchbar",
       { wer: "Tim Reuter", grund: "Mesure D3", rolle: "material" });
-    // AVANT : l'article standard n'est pas dans le magasin, la porte le nie.
-    await expect(geste(), "avant la lecture, la porte nie l'article").rejects.toThrow(/Artikel nicht gefunden/);
-    // La LECTURE — aucun droit demandé, aucune file, aucune Wache.
+    // ① l'article standard n'est pas dans le magasin : la porte le nie.
+    await expect(geste(), "sans semis, la porte nie l'article").rejects.toThrow(/Artikel nicht gefunden/);
+    // ② LA CONTRE-ÉPREUVE que la coordination a demandée : OUVRIR L'ÉCRAN NE
+    //    SÈME PLUS. Après la lecture, la porte d'écriture nie TOUJOURS.
     await materialRepository.uebersicht();
-    // APRÈS : le même geste passe. Ce n'est donc pas un cache : son absence
-    // ne « ne change rien pour personne », elle fait REFUSER un fait vrai.
+    await materialRepository.uebersicht();
+    await expect(geste(), "l'ouverture d'écran ne sème plus").rejects.toThrow(/Artikel nicht gefunden/);
+    // ③ et c'est LE SEMIS, lui, qui ouvre la porte — une fois, à la migration.
+    const r = await materialRepository.stammdatenSaen({ wer: "System" });
+    expect(r.gesaet, "le semis a posé le catalogue").toBeGreaterThan(0);
+    expect(r.ids).toContain("std-box");
     const neu = await geste();
     expect(neu && neu.id).toBe("std-box");
     expect(neu && neu.verbrauchsart).toBe("verbrauchbar");
   });
 
   it("⑤ et la fiche ainsi semée se comporte en FAIT : elle se supprime, et ne revient pas", async () => {
-    await materialRepository.uebersicht();
+    await materialRepository.stammdatenSaen({ wer: "System" });
     await materialRepository.inventarLoeschen("std-box", "Mesure D3", "Tim Reuter");
     const S1 = await S.sGet(MATERIAL_KEY, null);
     expect((S1.geloeschteStammdaten || []), "une pierre tombale est posée").toContain("std-box");
-    // Et la lectrice NE LA RESSUSCITE PAS : le re-seed respecte la tombe.
-    await materialRepository.uebersicht();
+    // Et LE SEMIS NE LA RESSUSCITE PAS : il respecte la tombe. C'est le
+    // comportement que la commission exige de garder, mot pour mot.
+    const encore = await materialRepository.stammdatenSaen({ wer: "System" });
+    expect(encore.gesaet, "rien à semer, et surtout pas la fiche en tombe").toBe(0);
     const S2 = await S.sGet(MATERIAL_KEY, null);
     expect((S2.inventar || []).some((a) => a && a.id === "std-box")).toBe(false);
   });

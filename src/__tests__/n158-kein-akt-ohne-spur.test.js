@@ -201,12 +201,21 @@ function balayeAlleRepositories() {
 // (`ausgabe_gebucht` / `rueckgabe_gebucht` / `rueckgabe_eingereicht`), et la
 // clause ⑩ exige justement que leur nom quitte cette liste.
 //
-// `uebersicht` RESTE, et ce n'est pas une dette : c'est une normalisation qui
-// se répare elle-même (`mitStammdaten`), pas un acte de quelqu'un.
-// `rueckgabeEntscheiden` reste aussi — c'est la FAÇADE, dont le détecteur
-// large de ce banc avale la queue du fichier (voir l'en-tête ci-dessus) ;
-// l'implémentation kv, elle, trace.
-const BEKANNT_MATERIAL = ["uebersicht", "rueckgabeEntscheiden"];
+// 15.10.2026 · LOT D3 — `uebersicht` SORT, ET C'EST LA CLAUSE ⑩ QUI L'EXIGE.
+// Elle y restait au motif que son écriture était « une normalisation qui se
+// répare elle-même (`mitStammdaten`), pas un acte de quelqu'un ». MESURÉ, et
+// c'était faux : `mitStammdaten` n'a qu'UN appelant et n'est pas exportée,
+// personne ne recalculait donc ce qu'elle écrivait ; sans cette écriture,
+// `verbrauchsartSetzen("std-box")` refusait un article VRAI (banc d3-10 §⑥).
+// La lectrice d'écran SEMAIT le catalogue — et, étant `nurLesen`, hors file,
+// son `sSet` republiait tout le magasin depuis son instantané : toute écriture
+// validée entre son `sGet` et son `sSet` était écrasée. Le semis a maintenant
+// SA porte (`material/stammdaten.js#stammdatenSaen`, écrivante, dans la file,
+// tracée) et `uebersicht` n'écrit PLUS RIEN : la dispense n'a plus d'objet, et
+// la garder autoriserait la lectrice à redevenir muette sans que ⑦ rougisse.
+// `rueckgabeEntscheiden` reste — c'est la FAÇADE, dont le détecteur large de ce
+// banc avale la queue du fichier (voir l'en-tête) ; l'implémentation kv trace.
+const BEKANNT_MATERIAL = ["rueckgabeEntscheiden"];
 // 04.09.2026, ronde 7 (constructeur « app-jsx », propriétaire de cette liste) —
 // UN NOM SORT, UN NOM ENTRE, ET LE SECOND N'EST PAS UNE DETTE.
 //

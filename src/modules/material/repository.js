@@ -41,7 +41,7 @@ import { clean } from "../../lib/format.js";
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
 import { darfSchreiben } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle } from "./logic.js";
+import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle } from "./logic.js"; import { stammdatenSaen as katalogSaen } from "./stammdaten.js";
 // 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
 // EST LE MÊME POUR L'ÉCRAN ET POUR LA PORTE. Deux juges divergent au premier
 // correctif : c'est la loi de la maison (`einheitFehler`, `rueckgabeFehler`,
@@ -212,15 +212,15 @@ const kv = {
   async uebersicht() {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const neu = mitStammdaten(S);
-    if (JSON.stringify(neu.inventar) !== JSON.stringify(S.inventar))
-      await sSet(MATERIAL_KEY, neu);
-    // 01.10.2026 · DÉCISION 38 — APRÈS l'écriture, jamais avant : chaque fiche
+    // 15.10.2026 · LOT D3 — ELLE N'ÉCRIT PLUS, ET C'EST TOUT LE CORRECTIF. Elle
+    // écrivait `state:material` HORS FILE : voir `./stammdaten.js` (le semis a sa porte).
+    // 01.10.2026 · DÉCISION 38 — le solde n'entre JAMAIS au magasin : chaque fiche
     // consommable reçoit le solde de ses Verbrauch confirmés, pour que les
     // écrans qui n'ont que les `bewegungen` comptent « draußen » comme la
     // porte (`verbrauchsart.js#inventarMitVerbrauch`). Le magasin n'en garde
     // rien.
     return { ...neu, inventar: inventarMitVerbrauch(neu.inventar, neu.verbrauch) };
-  },
+  }, async stammdatenSaen(a) { return katalogSaen({ key: MATERIAL_KEY, ...(a || {}) }); },
 
   /** ============================================================
    *  30.09.2026 · F1, UPDATE 12 — LA CONSOMMATION CONFIRMÉE.
@@ -2320,7 +2320,7 @@ const _materialRepositoryRoh = {
   async verlustBuchen(a) { return kv.verlustBuchen(a); },
   // S33 (05.09.2026) : la branche Material de la cascade de l'Austritt. Elle
   // MARQUE, elle ne rembourse pas — voir le bloc en tête de `kv`.
-  async mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName = null) { return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName); },
+  async mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName = null) { return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName); }, /** Le semis du catalogue — UNE FOIS à la migration (voir ./stammdaten.js). */ async stammdatenSaen(a) { return kv.stammdatenSaen(a); },
   /** @rueckweg rueckgabeNeuEntscheiden — une décision de retour se rejuge (04.09). */
   async rueckgabeEntscheiden(a) { return kv.rueckgabeEntscheiden(a); },
 };
@@ -2332,7 +2332,7 @@ export const materialRepository = seriellesRepository(MATERIAL_KEY, _materialRep
   // 17.09.2026 — domaine `material`. `mitarbeiterEntfernt` reste dehors :
   // cascade de l'Austritt (verwaltung/repository.js).
   wache: torWache("material", {
-    ohneWache: ["mitarbeiterEntfernt"],
+    ohneWache: ["mitarbeiterEntfernt", "stammdatenSaen"],
   }),
 });
 
