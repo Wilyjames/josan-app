@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-15T09:13:55.392Z",
+ "erzeugtAm": "2026-10-15T09:25:36.206Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7288
+   "gestes": 7291
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,16 +27,16 @@
   "liens": 1669,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7288,
-  "gestesPorteurs": 5383,
+  "gestes": 7291,
+  "gestesPorteurs": 5385,
   "liensOuverts": 1669,
-  "liensFermes": 3,
+  "liensFermes": 17,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
   "portesEcriture": 513,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13598,
+  "lectures": 13601,
   "ancresIntrouvables": 754
  },
  "parJour": {
@@ -60604,6 +60604,17 @@
      ]
     },
     {
+     "id": "2026-12-10|mitarbeiter|tausch-beantragen|M09-M14#woche3",
+     "tor": "sonstigeAntraegeRepository.antragStellen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:sonstigeAntraegeRepository.antragStellen>kv:state:eventlog",
+      "lien:sonstigeAntraegeRepository.antragStellen>kv:state:notifv2",
+      "lien:sonstigeAntraegeRepository.antragStellen>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.antragStellen>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-10|mitarbeiter|urlaub-antrag|M02#woche3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
@@ -60798,6 +60809,27 @@
       "lien:koordinationRepository.todoSpeichern>kv:state:koordination",
       "lien:koordinationRepository.todoSpeichern>kv:state:notifv2",
       "lien:koordinationRepository.todoSpeichern>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-10|teamleiter|schichten-abgleichen|antr#woche3",
+     "tor": "sonstigeAntraegeRepository.schichtenAbgleichen",
+     "akteur": "teamleiter",
+     "relit": [
+      "lien:backup.dashboardsZuruecksetzen>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.abzugStornieren>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.antragBearbeiten>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.antragLoeschen>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.antragStellen>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.antragWiederherstellen>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.checkinKorrigieren>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.genehmigungZuruecknehmen>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.tauschKollegeAntwort>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.tauschUmsetzen>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.tauschZurueckziehen>kv:state:sonstige_antraege",
+      "lien:sonstigeAntraegeRepository.vorschussAbziehen>kv:state:sonstige_antraege"
      ]
     },
     {
@@ -61002,9 +61034,23 @@
     "zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
    ],
    "relit": [
+    "backup.dashboardsZuruecksetzen>kv:state:sonstige_antraege",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:plan:week:*",
     "planungRepository.vormerkenWeek>kv:plan:week:*",
-    "planungRepository.writeWeek>kv:plan:week:*"
+    "planungRepository.writeWeek>kv:plan:week:*",
+    "sonstigeAntraegeRepository.abzugStornieren>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.antragBearbeiten>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.antragLoeschen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.antragStellen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.antragWiederherstellen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.checkinBuchen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.checkinKorrigieren>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.genehmigungZuruecknehmen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.tauschKollegeAntwort>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.tauschUmsetzen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.tauschZurueckziehen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.vorschussAbziehen>kv:state:sonstige_antraege"
    ]
   },
   "2026-12-11": {

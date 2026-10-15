@@ -6,7 +6,7 @@ vérifiées par `node scripts/v10/lauf4/leser-anker-poser.mjs`. Il remplace
 
 | table | tête de la mesure | noms | citations |
 |---|---|---|---|
-| `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 88 | 413 |
+| `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 88 | 416 |
 | `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 264 | 3 263 |
 | `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 602 | 3 472 |
 
@@ -49,8 +49,8 @@ dans une pose neuve.
 | lignes dans les trois tables | 954 |
 | noms distincts | 728 |
 | dont cités dans plus d’un lot | 194 |
-| **ancres d’app à poser** | **378 noms, 4 723 citations** |
-| dont sur un écran que le Drehbuch ne déclare pas sans écran | **4 481** |
+| **ancres d’app à poser** | **378 noms, 4 726 citations** |
+| dont sur un écran que le Drehbuch ne déclare pas sans écran | **4 484** |
 | sur | 53 fichiers, **108 endroits** |
 
 Un nom cité dans deux lots est **une seule pose**. Les 378 noms à poser ne font que
@@ -286,7 +286,7 @@ Les 81 noms ne font que **38 poses** : plusieurs recettes visent le même écran
 La liste est **complète** : les poses déjà vues en ① et ② y reparaissent, marquées, pour qu’un
 fichier ouvert une fois le soit pour tout ce qu’il porte.
 
-### `src/legacy/App.jsx` — 93 ancre(s), 965 citation(s)
+### `src/legacy/App.jsx` — 93 ancre(s), 968 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|---|
@@ -294,8 +294,8 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `mitarbeiter-fahrgemeinschaft` | 139 | K7, KONTROLLE, V3 | MaFahrgemeinschaftPanel (20088+) | la ligne d'etat du covoiturage du jour (Fahrer / Mitfahrer / aucune Fahrt) et l'heure de rendez-vous |
 | `plan` ② | 84 | KONTROLLE | PlanEdit (6931-12217) | l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker="plan"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 | `mitarbeiter-stunden` | 70 | K7, V3 | MaStunden (21098-21261) | la cellule d'heures d'un jour, le total du mois, et la ligne Urlaubskonto avec son solde |
+| `teamleiter-antrag-urlaub` | 45 | K7, KONTROLLE, V3 | Antraege (13049-13534) | la carte d'un Urlaub / Krankmeldung, avec son etat et ses dates |
 | `antr` | 43 | K7, KONTROLLE | Antraege (13049-13534) | le bloc des absences de la semaine |
-| `teamleiter-antrag-urlaub` | 42 | K7, KONTROLLE, V3 | Antraege (13049-13534) | la carte d'un Urlaub / Krankmeldung, avec son etat et ses dates |
 | `einsatzleiter-plan-material-auto` | 28 | V3 | PlanEdit (10470+) | LA COLONNE « mit Auto » : `<span className="wchip slate">🚗 {autos}/{team.length} mit Auto</span>` (l.10470), nue. La fiche nomme DEUX choses — le materiel pose et cette colonne — et LE MATERIEL EST ANCRE DE BOUT EN BOUT (`wochenplan.material`, `.zeile`, `.name`, `.menge`, `.einheit`, `.box`, `.status`, `.standort`, `.loeschen`, `.hinzufuegen`, l.10897-10948) tandis que la colonne ne l'est pas : resoudre vers la table du materiel serait un faux couvert, le lecteur ne pourrait pas designer la colonne |
 | `pm-aushang-suivi` | 23 | K7, KONTROLLE, V3 | MsgsView | la carte d'un Aushang avec son compteur « n gelesen » et ses gestes |
 | `material` ② | 22 | KONTROLLE | MaterialView (15312-15850) | l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker="material"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
@@ -944,7 +944,7 @@ glouton déterministe : le fichier le plus lourd d'abord, toujours au paquet le 
 | paquet | fichiers | endroits | noms | citations |
 |---|---|---|---|---|
 | **ANC1** | 25 | 36 | 134 | 2 315 |
-| **ANC2** | 7 | 36 | 105 | 1 041 |
+| **ANC2** | 7 | 36 | 105 | 1 044 |
 | **ANC3** | 21 | 36 | 139 | 1 367 |
 
 ### ANC1 — 25 fichier(s), 36 endroit(s), 2 315 citation(s)
@@ -980,14 +980,14 @@ section ③ ci-dessus.
 | `src/modules/kraftstoff/components/LeitstandZuordnung.jsx` | 1 | 5 |
 | `src/modules/todo/components/AufgabeSchirm.jsx` | 1 | 1 |
 
-### ANC2 — 7 fichier(s), 36 endroit(s), 1 041 citation(s)
+### ANC2 — 7 fichier(s), 36 endroit(s), 1 044 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
 
 | fichier | endroits | citations |
 |---|---|---|
-| `src/legacy/App.jsx` | 30 | 965 |
+| `src/legacy/App.jsx` | 30 | 968 |
 | `src/modules/unterkunft/components/UnterkunftZuordnungen.jsx` | 1 | 22 |
 | `src/modules/abschluss/components/MonatsAbschluss.jsx` | 1 | 19 |
 | `src/modules/lohn/components/LohnabzuegeTab.jsx` | 1 | 16 |

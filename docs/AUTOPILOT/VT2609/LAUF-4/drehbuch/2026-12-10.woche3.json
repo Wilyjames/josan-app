@@ -5995,6 +5995,235 @@
     "quelle": "ancre déjà citée et résolue dans ce même fichier (gesten 2026-12-10, écran plan, einsatzleiter) ; src/modules/einsatzsteuerung/components/PlanKonflikte.jsx:111.",
     "ankerVorschlag": []
    }
+  },
+  {
+   "id": "2026-12-10|mitarbeiter|tausch-beantragen|M09-M14#woche3",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T19:00",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m09"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "antraege",
+   "tor": "sonstigeAntraegeRepository.antragStellen",
+   "torOrt": "src/modules/antraege/repository.js:1600",
+   "eingabe": {
+    "typ": "tausch",
+    "mitarbeiterId": "m09",
+    "name": "Mehmet Yıldız",
+    "zielMitarbeiterId": "m14",
+    "grund": "Arzttermin, kann die Schicht nicht übernehmen",
+    "schichtRef": {
+     "weekTag": "07.12-13.12.26",
+     "block": 0,
+     "tag": "2026-12-10"
+    },
+    "schicht": "07.12-13.12.26, case 1 (10.12)"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "demande de Tausch M09 pour cette case",
+      "wert": "statut « kollege », en attente de la réponse de M14 (un collègue nommé commence chez lui, pas à la Disposition, repository.js:357)"
+     },
+     {
+      "was": "cloche",
+      "wert": "M14 est prévenu qu'un Tausch le nomme"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "antr",
+     "anker": "teamleiter-antrag-urlaub",
+     "zustand": "une nouvelle demande apparaît dans la liste des Anträge"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "MISSING REASON",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "tor:sonstigeAntraegeRepository.antragStellen"
+   ],
+   "nach": [],
+   "liens": [],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "M09 demande un Tausch avec M14 sur une case nommée du plan (07.12-13.12.26, 10.12) ; prépare la case pour le geste suivant (schichtStorniert), qui en a besoin d'une déjà ouverte",
+   "rezept": {
+    "familie": "tausch-beantragen",
+    "schirm": "ma:antr",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-vorschuss"
+     }
+    ],
+    "quelle": "même ancre et même écran que la fiche BE|mitarbeiter|mitarbeiter-tausch (src/diagnose/seiten-abdeckung.json), déjà résolue ailleurs dans mes propres tables.",
+    "ankerVorschlag": []
+   }
+  },
+  {
+   "id": "2026-12-10|einsatzleiter|schicht-storniert|07.12-13.12.26#woche3",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T19:10",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "antraege",
+   "tor": "sonstigeAntraegeRepository.schichtStorniert",
+   "torOrt": "src/modules/antraege/repository.js:1636",
+   "eingabe": {
+    "tag": "2026-12-10",
+    "schichtRef": {
+     "weekTag": "07.12-13.12.26",
+     "block": 0,
+     "tag": "2026-12-10"
+    },
+    "akteur": "Einsatzleitung",
+    "grund": "Baustelle für diesen Tag abgesagt, die Schicht findet nicht statt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "le Tausch M09↔M14 ouvert par le geste précédent (même case du plan)",
+      "wert": "tombe (status « entfallen »), motif et auteur tracés (entfallenMarke, repository.js:199)"
+     },
+     {
+      "was": "cloches",
+      "wert": "M09 (demandeur) et l'Einsatzleitung (décideur) sont prévenus que la demande n'a plus d'objet ; les cloches du cycle (tausch-anfrage, tausch-kollege…) sont retirées"
+     },
+     {
+      "was": "DOUBLE CLICK",
+      "wert": "CONNU FAUTIF (K12, 15.10) : le second appel sur la même case ne lève ni ne refuse, il rend [] silencieusement (treffer vide, antragOffen filtré, repository.js:188), une convergence par construction, pas un refus explicite ; la porte n'a aucun garde de second clic sur ce chemin d'écriture, mesuré par K12 sur sonstigeAntraegeRepository.schichtStorniert et .mitarbeiterEntfernt, routé à son domaine"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "antr",
+     "anker": "teamleiter-antrag-urlaub",
+     "zustand": "la demande de M09 a disparu de la liste des Anträge ouverts"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT",
+    "NOTIFICATION",
+    "RÜCKWEG"
+   ],
+   "deckt": [
+    "tor:sonstigeAntraegeRepository.schichtStorniert"
+   ],
+   "nach": [
+    "2026-12-10|mitarbeiter|tausch-beantragen|M09-M14#woche3"
+   ],
+   "liens": [],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "L'Einsatzleitung annule la Schicht du 10.12 (case nommée par le geste précédent) : la cascade ferme le Tausch resté ouvert sur cette case, jusqu'ici jouée 0 jour sur 86 (D1). DOUBLE CLICK honnêtement non gardé (K12).",
+   "rezept": {
+    "familie": "schicht-storniert",
+    "schirm": "plan",
+    "schritte": [
+     {
+      "klick": "plan-konflikte"
+     }
+    ],
+    "quelle": "la porte se déclenche en cascade .catch() détachée depuis la sauvegarde du plan (App.jsx:9301) ; pas de bouton dédié. Rezept simplifié sur l'écran plan déjà résolu dans ce même fichier.",
+    "ankerVorschlag": []
+   }
+  },
+  {
+   "id": "2026-12-10|teamleiter|schichten-abgleichen|antr#woche3",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T19:15",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "antraege",
+   "tor": "sonstigeAntraegeRepository.schichtenAbgleichen",
+   "torOrt": "src/modules/antraege/repository.js:1639",
+   "eingabe": {
+    "akteur": "Teamleitung"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "déclenchement",
+      "wert": "la Teamleitung ouvre les Anträge (uebersicht(), repository.js:1596) ; AUCUN bouton dédié n'existe pour cette porte, elle se joue à vide depuis l'écran, exactement comme son seul appelant réel dans le code (D1 ⓒ : zéro appelant sous son nom entier)"
+     },
+     {
+      "was": "effet",
+      "wert": "CONVERGENT PAR CONSTRUCTION, pas une mesure : le Tausch M09↔M14 est déjà entfallen (geste précédent, schichtStorniert) ; schichtenAbgleichen ne trouve donc plus aucune demande ouverte sur une case qui n'a plus lieu, et n'écrit rien (son propre commentaire, repository.js:1365 : « après la fermeture, la demande n'est plus ouverte, donc le passage suivant ne réécrit rien »). Si cette fiche disait « vert » sans le dire, le vert passerait pour une mesure alors que c'est un fait de conception (D1 ⓒ)."
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "antr",
+     "anker": "teamleiter-antrag-urlaub",
+     "zustand": "la liste des Anträge reste inchangée, aucune ligne de plus ne tombe"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:sonstigeAntraegeRepository.schichtenAbgleichen"
+   ],
+   "nach": [
+    "2026-12-10|einsatzleiter|schicht-storniert|07.12-13.12.26#woche3"
+   ],
+   "liens": [],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "La Teamleitung ouvre les Anträge après l'annulation de la Schicht : le balayage convergent ne trouve plus rien à fermer (déjà fait par schichtStorniert), ce qui EST le comportement attendu par construction, jusqu'ici jouée 0 jour sur 86 (D1)",
+   "rezept": {
+    "familie": "schichten-abgleichen",
+    "schirm": "antr",
+    "schritte": [
+     {
+      "klick": "teamleiter-antrag-urlaub"
+     }
+    ],
+    "quelle": "aucun bouton dédié (D1 ⓒ) ; la porte se joue à l'ouverture de l'écran lui-même. Ancre reprise, déjà résolue dans ce même fichier, pour marquer l'arrivée sur l'écran.",
+    "ankerVorschlag": []
+   }
   }
  ]
 }
