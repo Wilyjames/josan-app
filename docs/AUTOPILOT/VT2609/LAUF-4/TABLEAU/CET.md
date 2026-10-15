@@ -880,3 +880,39 @@ liste, jamais dans les deux. Le sélecteur est de toute façon borné par la ran
 | quand | état | quoi |
 |---|---|---|
 | 15.10.2026 03:30 | **RENDU `l4c-cet`** | La tête demandée à A2 **tient contre le socle du train 78** (`352cd8aa4`, 61 commits devant ma base) : 14 moitiés de sélecteur sur 14 présentes, `.frage-voll` présent, **0 conflit** au `merge-tree`. Un seul fichier d'appui touché (`TeamleiterBereich.jsx` +1/−1) : ANC1 a doublé la prise de la `:307` avec son `data-id`, mes gabarits visent `data-koordination-key` et sont indifférents. Le double de `bericht-als-gelesen` (`:320`/`:353`) est inoffensif : `archiv.map` est derrière `archivOffen`, non monté, et un Bericht n'est jamais dans les deux listes. |
+
+### UN DÉFAUT DE MA PROPRE MAIN DANS L'INSTRUMENT — 9 PORTES ÉCARTÉES POUR UNE AMBIGUÏTÉ QUE J'AVAIS FABRIQUÉE
+
+En cherchant qui étaient les « 9 écartées pour citation ambiguë » de mon propre balayage, j'ai trouvé que
+c'était moi. `resous()` faisait `cite.split("/").pop()` — **il jetait le dossier de la citation** — PUIS
+déclarait la citation ambiguë parce que vingt et un modules portent un `hooks.js`. Or `ln/hooks.js`
+**n'est pas ambigu** : un seul fichier de `src/` finit par `ln/hooks.js`. J'avais perdu l'information que
+le registre me donnait, puis écarté neuf portes au nom de l'ignorance que je venais de produire.
+
+**CE QUE LA CORRECTION FAIT, EN DEUX ÉTAGES QUI NE SE CONFONDENT PAS.** D'abord l'appariement **par
+suffixe de chemin**, qui est exact et non une heuristique : `ln/hooks.js` → `src/modules/ln/hooks.js`,
+`kraftstoff/logic.js` → `src/modules/kraftstoff/logic.js`, `statistik/repository.js` →
+`src/modules/statistik/repository.js` — **5 citations résolues sans deviner.** Ensuite, et seulement pour
+un basename nu, la **présomption par le module de la porte**, rendue sous ce nom et jamais comme une
+résolution : un `logic.js` cité pour `koordinationRepository.berichtLoeschen` est celui de koordination —
+**5 citations présumées, et le mot « PRÉSUMÉ » est imprimé avec elles.**
+
+**ET LES DEUX DERNIÈRES ÉTAIENT UN DÉFAUT DU REGISTRE, PAS DE L'INSTRUMENT**, donc je l'ai réparé là où
+il était — le registre est à moi, c'est à moi de le citer juste :
+
+| porte | ce que le registre citait | ce qu'il cite maintenant, vérifié ligne ouverte |
+|---|---|---|
+| `distanzRepository.setzen` | `logic.js:2652` | `src/modules/einsatzsteuerung/logic.js:2652` — et la ligne 2652 **est** `.filter((z) => !f \|\| z.von.includes(f) \|\| z.nach.includes(f))`, exactement le filtre sous-chaîne von OU nach que la note décrit. Le module ne porte pas le nom de la porte (`distanzRepository` vit dans `einsatzsteuerung/`), c'est pourquoi aucune présomption ne pouvait le trouver. |
+| `dokumentAblage.korrekturAnfordern` | `logic.js:647`, `:649`, `:817-824` | `src/modules/datencenter/logic.js` — `:647` **est** `if (d.ausgabe && d.ausgabe.dateiId)` (« la ligne n'existe que si le document a un PDF ausgabe »), `:649` **est** `id: "ausgangsdokument:" + d.id`, et `:817-824` **est** `filtereDokumente`, qui filtre sur `name, bezug, wer, label` et **jamais sur l'id** (« la recherche ne lit pas l'id »). Les trois citations tiennent. |
+
+**ÉCARTÉES : 9 → 0. PORTES LIBÉRÉES : ZÉRO. ET C'EST LE RÉSULTAT, PAS UN AVEU.** Le compte
+« 64 portes ont une prise par élément » n'a pas bougé d'une unité : aucun des dix fichiers enfin résolus
+ne porte de prise proche du nom de sa porte. **Une exclusion n'est pas une cachette.** Ce que la
+correction change n'est pas le nombre de portes jouables, c'est que ces dix portes reçoivent un **motif
+mesuré** au lieu d'un haussement d'épaules — et la mission se termine à « gabarit OU motif », pas à
+« gabarit ou excuse ». Les 117 portes qui déclarent un manque sont maintenant **toutes** regardées.
+
+| quand | état | quoi |
+|---|---|---|
+| 15.10.2026 03:55 | **RENDU `l4c-cet`** | Défaut trouvé dans mon propre `prise-par-nom.mjs` : il jetait le dossier de la citation avant de la déclarer ambiguë. Corrigé en deux étages distincts — appariement **exact par suffixe de chemin** (5 citations), puis **présomption nommée par le module** de la porte (5), le mot « PRÉSUMÉ » imprimé avec le résultat. Les 2 dernières étaient un défaut du REGISTRE : citations complétées et **vérifiées ligne ouverte** (`einsatzsteuerung/logic.js:2652` = le filtre von OU nach ; `datencenter/logic.js:647/649/817-824` = l'ausgabe, l'id composé, et la recherche qui ne lit pas l'id). **Écartées 9 → 0. Portes libérées : ZÉRO**, le compte des 64 n'a pas bougé d'une unité — une exclusion n'est pas une cachette, et ces dix portes ont maintenant un motif mesuré au lieu d'un haussement d'épaules. |
+| 15.10.2026 04:00 | **BANC** | `TZ=Europe/Berlin npx vitest run src/__tests__/lauf4/` → **94 verts, 1 sauté, 1 ROUGE** (1114 tests verts sur 1116), durée 155 s. Le rouge est `joubar.test.js ④` « le fichier écrit est le relevé du jour », **le même qu'avant cette correction** et pour la même raison : `JOUBAR-TABELLE.json` est un artefact fabriqué, il naît à la pose chez la coordination et la chaîne du train le refait. **Ce n'est pas une régression de ce commit** : ni l'instrument ni les deux citations du registre ne touchent du code d'app — `git diff --stat` ne nomme que `prise-par-nom.mjs`, `CET.md` et `PORTES-SANS-GABARIT.md`. Je ne relève aucun chiffre à la main. |
