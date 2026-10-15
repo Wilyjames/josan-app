@@ -1232,3 +1232,60 @@ npx vitest run src/__tests__/lauf4/didem- --no-file-parallelism
 npx vitest run src/modules/fuhrpark src/modules/verwaltung src/__tests__/lauf4/didem-
 → 149 fichiers, 1 682 essais, code de sortie nu 0 · npm run build → 0
 ```
+
+---
+
+# ⬛ 15.10.2026, 12 h 40 — LA PREUVE CONTRÔLÉE : LE RE-CALAGE EST UN TAPIS ROULANT, LA RECHERCHE PAR TEXTE EST IMMUNE
+
+## CE QUE JE SUIS ALLÉE MESURER, ET POURQUOI
+Mes trois correctifs neufs (`didem-21/22/23`) insèrent **~90 lignes dans des
+repositories CITÉS** — `fuhrpark/repository.js` et `verwaltung/repository.js` —
+et ils les insèrent **APRÈS** le re-calage du train 93. C'est exactement le
+geste qui avait rendu quatre instruments rouges ce matin. **Personne ne me l'a
+demandé : je suis allée voir si je venais de les recasser avant que le train
+pose mes portes.**
+
+Socle du jour **`086c2781f`**, fusionné ici sans conflit (`d034e7ae5`),
+`npm run build` → **0**.
+
+```
+npx vitest run src/__tests__/lauf4/{liens,kontrollen,profile,invarianten-register}.test.js --no-file-parallelism
+→ 4 fichiers, 36 clauses, 3 fichiers en échec, 4 clauses ROUGES, EXIT_NU=1
+```
+
+## ET LE RÉSULTAT EST UNE EXPÉRIENCE CONTRÔLÉE, PAS UN AVERTISSEMENT
+
+**MÊME INSERTION, QUATRE INSTRUMENTS, DEUX TRAITEMENTS, DEUX RÉSULTATS :**
+
+| instrument | traitement reçu au train 93 | sous mes +90 lignes |
+|---|---|---|
+| `profile.test.js` | **la fenêtre de 40 lignes RETIRÉE**, recherche par TEXTE gardée | ✅ **VERT** |
+| `kontrollen.test.js` | re-calé seulement | ❌ 2 ROUGES |
+| `liens.test.js` | re-calé seulement | ❌ 1 ROUGE |
+| `invarianten-register.test.js` | re-calé seulement | ❌ 1 ROUGE |
+
+> **C'EST LA LOI DE COORD, DÉMONTRÉE AU LIEU D'ÊTRE ARGUMENTÉE.** Le seul
+> instrument dont on a enlevé la fenêtre fixe est le seul qui ait survécu à une
+> insertion neuve. Les trois qu'on a seulement re-calés sont **retombés au
+> premier correctif d'app qui a suivi** — et il n'a fallu que 90 lignes, trois
+> heures après le re-calage de 634 citations. **Le re-calage n'est pas un
+> remède, c'est un tapis roulant dont la vitesse est celle de la campagne.**
+> La recherche par texte, elle, est **immune par construction** : elle ne
+> connaît pas de numéro à périmer.
+
+## CE QUE LE TRAIN DOIT SAVOIR AVANT DE POSER MES TROIS PORTES
+**Mes bancs sont verts et mes correctifs sont sains** —
+`npx vitest run src/__tests__/lauf4/didem- --no-file-parallelism` →
+**23 fichiers, 141 clauses, EXIT_NU=0** sur ce socle. **Les 4 clauses rouges ne
+sont PAS dans mon lot** : elles sont dans trois instruments qui citent la source
+par un numéro.
+
+**DONC : poser `didem-21/22/23` demande de rejouer les étapes ② et ③ de la
+séquence du boss** (`recale-un-passage`, puis `recale-invarianten`) **après la
+fusion, comme pour les 22 premiers.** Ce n'est pas un blocage de mon lot, c'est
+le coût connu d'un correctif d'app tant que les trois instruments gardent leur
+fenêtre. **Et ça se reproduira au correctif suivant, et à celui d'après.**
+
+**JE N'Y TOUCHE PAS** : `kontrollen.mjs` est à K4, `liens.mjs` à K1,
+`invarianten-register` à nommer, et les tables sont des artefacts fabriqués qui
+naissent à la pose. Je rends la mesure, pas le correctif.
