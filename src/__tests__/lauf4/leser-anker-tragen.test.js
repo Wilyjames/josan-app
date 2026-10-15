@@ -102,7 +102,19 @@ describe("LAUF 4 · le port des résolus de la table signée", () => {
     // nombre rougit au premier train qui ajoute un geste, et le train 63 en a
     // ajouté un (7 281 -> 7 282). Ce qui doit tenir est un PLANCHER et le
     // schéma, pas une égalité de recensement.
-    expect(gesten.length).toBeGreaterThanOrEqual(7281);
+    // 7 281 -> 7 278 le 15.10 (K4, `a894b416c`) : `chatRepository` déclare
+    //  `abteilungPosteingang` en lecture seule depuis le 23.09.2026 (bloc BE,
+    //  tour 3), mais un bloc de commentaire entre l'accolade et `nurLesen`
+    //  empêche le découpeur statique qui construit `gate-sweep.json`
+    //  (`g8-bildschirm-je-tuer.mjs`) de le voir — vérifié par K4 dans la
+    //  source, confirmant le relevé d'A2. Le générateur de kontrolle
+    //  continuait donc à présumer ce nom en écriture, et le Drehbuch portait
+    //  cinq gestes de passage/essai d'une porte que l'app ne traite plus en
+    //  écriture. Leur retrait (`drehbuch/2026-12-05.kontrolle.json`) est une
+    //  baisse JUSTE du compte, pas une perte de couverture : le plancher
+    //  descend avec elle, daté, plutôt que de rester un chiffre dont plus
+    //  personne ne saurait pourquoi il a bougé.
+    expect(gesten.length).toBeGreaterThanOrEqual(7278);
     // Aucun nom porté ne subsiste SANS SA PREUVE dans mes lots. Les cinq dont
     // l'ancre est son propre nom gardent ce nom : ce qui les distingue d'un
     // non-porté est la preuve, et c'est elle qu'on exige.
