@@ -250,5 +250,47 @@
     "cause": "iii",
     "note": "Wirtschaft.jsx:264-273+538-574 : le formulaire a de vraies ancres pour titel/besitzerRolle/frist/nachweis (data-anker=\"wirtschaft.befund.{titel,besitzer,frist,nachweis}\") et le bouton final data-anker=\"wirtschaft.befund.anlegen\" (:570) est solide. MAIS l'eingabe de passage porte aussi betrag (2400) et belege ([{art,id}]) : aucun champ de saisie directe pour ces deux-là n'est visible dans ce formulaire (ni dans les lignes lues) — ils n'arrivent, à l'écran, QUE via vorschlagen(b) (:256-262), un clic sur une suggestion précalculée (b.betrag/b.belege), jamais par une valeur tapée. Un gabarit générique ne peut donc couvrir que le sous-cas 'hypothèse sans belege/betrag' (ausVergleich, mais la case ausVergleich elle-même n'a pas d'ancre vue ici). Écran : data-anker=\"wirtschaft.schirm\" — à vérifier si le schirm du Drehbuch est bien 'wirtschaft' et pas 'defizit' (schirmHints du dossier citent 'statistiker: defizit' en tête) avant toute pose.",
     "recette": "geh <wirtschaft ou defizit, à trancher> ; fuelle [data-anker=\"wirtschaft.befund.titel\"] $eingabe.titel ; waehle [data-anker=\"wirtschaft.befund.besitzer\"] $eingabe.besitzerRolle ; fuelle [data-anker=\"wirtschaft.befund.frist\"] $eingabe.frist ; fuelle [data-anker=\"wirtschaft.befund.nachweis\"] $eingabe.nachweis ; klick [data-anker=\"wirtschaft.befund.anlegen\"] — couvre seulement titel/besitzer/frist/nachweis ; betrag/belege/ausVergleich restent sans prise directe"
+  },
+  "dokumentregisterZeigerRepository.zeigerSchliessen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "CONFIRMÉ (cause v, cause annoncée par CET elle-même ici — pas de désaccord) : registerRepository.js:392. dossier.mjs le dit lui-même : « aucun bouton propre : appelée par vorschlagVerwerfen et par planAusfuehren » — c'est le rückweg (undo) de vorschlagVerwerfen/zeigerSetzen (aktionsplan.js:39-40), jamais une porte cliquée pour elle-même. Même famille que zeigerSetzen (déjà signalé, désaccord résolu plus haut).",
+    "recette": "aucune recette possible avant qu'un écran n'appelle cette porte"
+  },
+  "dokumentregisterZeigerRepository.zeigerWiederOeffnen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "CONFIRMÉ (cause v, cause annoncée par CET elle-même ici — pas de désaccord) : registerRepository.js:425. dossier.mjs : « porte de retour sans bouton : aucun écran ne l'appelle ». Grep sur src/ : aucun .jsx ne la nomme.",
+    "recette": "aucune recette possible avant qu'un écran n'appelle cette porte"
+  },
+  "todoRepository.aufgabeErinnerungenSenden": {
+    "etat": "non",
+    "cause": "v",
+    "note": "CONFIRMÉ (cause v, cause annoncée par CET elle-même ici — pas de désaccord) : modules/todo/repository.js:97. dossier.mjs : « n'a pas d'appelant hors tests ». Confirmé par grep *.jsx : zéro résultat hors d2-aufgabe-panel-kette.test.jsx.",
+    "recette": "aucune recette possible avant qu'un écran n'appelle cette porte"
+  },
+  "todoRepository.aufgabeErinnerungenZuruecknehmen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "CONFIRMÉ (cause v, cause annoncée par CET elle-même ici — pas de désaccord) : modules/todo/repository.js:131. même porte-sœur que aufgabeErinnerungenSenden ci-dessus, même confirmation (test uniquement).",
+    "recette": "aucune recette possible avant qu'un écran n'appelle cette porte"
+  },
+  "befundRepository.aufgabeTrennen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "CONFIRMÉ (cause v, cause annoncée par CET elle-même ici — pas de désaccord) : modules/statistik/befunde.js:292. dossier.mjs : « aucun écran : la porte n'a pas d'appelant dans l'app (Wirtschaft.jsx ne propose pas ce bouton) ». Grep *.jsx : zéro résultat.",
+    "recette": "aucune recette possible avant qu'un écran n'appelle cette porte"
+  },
+  "befundRepository.befundWiedereroeffnen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "CONFIRMÉ (cause v, cause annoncée par CET elle-même ici — pas de désaccord) : modules/statistik/befunde.js:234. même confirmation que aufgabeTrennen (même dossier, même phrase du dossier.mjs, même grep à zéro résultat).",
+    "recette": "aucune recette possible avant qu'un écran n'appelle cette porte"
+  },
+  "sonstigeAntraegeRepository.antragLoeschen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "CONFIRMÉ (cause v). SonstigeAntraegeBereich.jsx:472-476 : le commentaire dit « antragLoeschen détruisait la ligne » (passé) — le Papierkorb actuel est un AUTRE mécanisme (marquage, pas cette porte). hooks.js:45 EXPOSE bien antragLoeschen (aktion(...)), mais grep sur tout src/modules/antraege/components : aucun composant ne l'appelle (ni sa.antragLoeschen, ni antragLoeschen( nulle part dans un .jsx). La porte est câblée au hook, orpheline à l'écran — même forme que koordinationRepository.berichtGelesen trouvée plus tôt ce soir, mais ici c'est l'écran qui n'a jamais rebranché le bouton, pas un repli mort.",
+    "recette": "aucune recette possible avant qu'un bouton du Papierkorb (ou d'ailleurs) n'appelle sa.antragLoeschen(id, grund)"
   }
 }
