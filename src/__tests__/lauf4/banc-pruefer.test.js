@@ -398,3 +398,84 @@ describe("LAUF 4 · le relevé doit pouvoir se relire", () => {
     expect(a.gespielt.eingabeRoh).not.toEqual(b.gespielt.eingabeRoh);
   });
 });
+
+// ------------------------------------------------------------
+//  L'ASYMÉTRIE DU BANC, ET LE NOM QU'IL CHERCHAIT MAL
+//  (15.10.2026 — correctifs ③ et M4-AUDIT:78)
+// ------------------------------------------------------------
+//  ③ Un vert qui affirme un REFUS vérifie TOUJOURS que rien n'a bougé
+//  (`:282`, `:306`). Un vert qui affirme que L'ÉCRITURE PASSE ne consulte
+//  JAMAIS `geschrieben` : il est accordé sur la seule foi de « la porte n'a
+//  pas levé ». `mesure.geschrieben` est écrit sur les quatre lignes de preuve
+//  et aucune ne le lit. Sur les 28 jours : 359 verts du passage, 84 sans
+//  aucune écriture vue, 63 sur des portes d'ÉTAT après retrait des portes
+//  d'avis — que `mitMeldungen: false` rend aveugles par construction.
+//
+//  Le verdict juste n'est pas un rouge : le registre affirme « l'écriture
+//  passe encore », et si rien n'a été écrit l'affirmation n'est NI CONFIRMÉE
+//  NI DÉMENTIE. Le banc tient déjà ce raisonnement dans l'autre sens à
+//  `:376`. On ne crée pas une règle : on l'applique là où elle manque.
+//
+//  M4-AUDIT:78 — `treffer` comparait `e.akteur === wer` sur la chaîne brute.
+//  Le banc cherche sous le LIBELLÉ (« VT2609 Projektmanager · Ruben Alt ») et
+//  le journal porte le NOM (« Ruben Alt ») : 92 rouges du banc sur les 28
+//  jours. La comparaison passe à `gleicherName`, l'autorité de la maison, et
+//  le libellé est réduit à sa personne DES DEUX CÔTÉS — jamais d'un seul,
+//  sinon on invente des égalités ailleurs. Deux cas restent rouges et le
+//  doivent : le journal y enregistre un RÔLE là où il doit enregistrer une
+//  personne.
+// ------------------------------------------------------------
+describe("LAUF 4 · le banc doit s'appliquer sa règle dans les deux sens", () => {
+  it("① la règle du passage : rien d'écrit, donc on s'abstient — et elle DIT sa borne", async () => {
+    const { passageOhneSchrift } = await import("../../../scripts/v10/lauf4/banc/pruefer.mjs");
+    const motif = passageOhneSchrift([]);
+    expect(motif).toBeTruthy();
+    expect(motif).toMatch(/ni confirmé[e]? ni démenti[e]?/);
+    // Une abstention qui tait sa limite se lit comme un constat : `abweichung`
+    // est appelé avec `mitMeldungen: false`, donc une porte dont le seul effet
+    // est un avis a un relevé vide par construction (21 des 84 cas mesurés).
+    expect(motif).toMatch(/mitMeldungen/);
+  });
+
+  it("② et le vert tient dès qu'une seule clef a bougé : on n'éteint pas les vrais verts", async () => {
+    const { passageOhneSchrift } = await import("../../../scripts/v10/lauf4/banc/pruefer.mjs");
+    expect(passageOhneSchrift(["state:lauf4_essai"])).toBeNull();
+    expect(passageOhneSchrift(["a", "b"])).toBeNull();
+  });
+
+  it("②b les quatre contrôles du passage passent par cette maison, et non chacun par la sienne", async () => {
+    const { readFileSync } = await import("node:fs");
+    const src = readFileSync("scripts/v10/lauf4/banc/pruefer.mjs", "utf8");
+    // Une règle écrite quatre fois diverge quatre fois : c'est la dette que
+    // ce fichier porte déjà ailleurs, et qu'on n'ajoute pas ici.
+    // Pour CHAQUE occurrence des quatre codes, le premier `PASS` qui suit
+    // doit être précédé d'un passage par la règle. C'est la formulation
+    // exacte de ce qu'on veut : aucun vert du passage accordé sans elle.
+    for (const code of ["W3", "V1", "M2", "G0"]) {
+      const re = new RegExp(`s\\.code === "${code}"`, "g");
+      let t; let n = 0;
+      while ((t = re.exec(src))) {
+        n++;
+        const apres = src.slice(t.index);
+        const jusquAuVert = apres.slice(0, apres.indexOf(", PASS,"));
+        expect(jusquAuVert, `${code} (occurrence ${n}) accorde un vert sans passer par la règle`)
+          .toMatch(/passageOhneSchrift/);
+      }
+      expect(n, `aucune branche ${code}`).toBeGreaterThan(0);
+    }
+  });
+
+  it("③ « VT2609 Projektmanager · Ruben Alt » et « Ruben Alt » sont le même homme", async () => {
+    const { personeDesLibelles } = await import("../../../scripts/v10/lauf4/banc/pruefer.mjs");
+    expect(personeDesLibelles("VT2609 Projektmanager · Ruben Alt", "Ruben Alt")).toBe(true);
+    expect(personeDesLibelles("VT2609 Lohn · Sabine Krug", "  sabine   krug ")).toBe(true);
+  });
+
+  it("④ et « Dennis Baum » n'est PAS « Fuhrpark-Manager » : ces deux rouges restent", async () => {
+    const { personeDesLibelles } = await import("../../../scripts/v10/lauf4/banc/pruefer.mjs");
+    // Le journal y enregistre un RÔLE là où il doit enregistrer une personne.
+    // Les absorber serait éteindre le défaut au lieu de le montrer.
+    expect(personeDesLibelles("VT2609 Fuhrpark · Dennis Baum", "Fuhrpark-Manager")).toBe(false);
+    expect(personeDesLibelles("VT2609 qm · p-rolle-qm", "Qualitätsmanagement VT2609")).toBe(false);
+  });
+});

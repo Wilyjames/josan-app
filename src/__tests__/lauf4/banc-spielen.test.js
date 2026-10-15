@@ -2425,3 +2425,27 @@ describe("LAUF 4 · banc · la déclaration lue au fichier refuse de deviner", (
     expect(ok.args).toEqual(["AVG Karlsruhe", "250", 62.5, "Wilfrid Nya"]);
   });
 });
+
+// ------------------------------------------------------------
+//  UNE RÈGLE, UNE MAISON (15.10.2026 — correctif ④)
+// ------------------------------------------------------------
+//  En écrivant le correctif ① j'ai recopié dans `aufrufer.mjs` les quatre
+//  formes de déclaration que `objet-exposition.mjs` portait déjà — c'est-à-dire
+//  que j'ai créé, le soir même, la dette que ce fichier passe ses commentaires
+//  à dénoncer. Elles n'ont plus qu'une maison, et ce témoin empêche la
+//  troisième de naître. L'épreuve de l'instrument voisin est inchangée après
+//  déduplication : 23 portes nues, 22 exactes, 0 fausse, et les 23 CAS
+//  identiques un à un.
+// ------------------------------------------------------------
+describe("LAUF 4 · banc · une règle n'a qu'une maison", () => {
+  it("les quatre formes de déclaration ne sont écrites qu'une fois dans tout le banc", async () => {
+    const { readdirSync } = await import("node:fs");
+    const DIR = "scripts/v10/lauf4/banc";
+    // Le repère : le début de la PREMIÈRE des quatre formes, tel qu'il est
+    // écrit dans le code. Un fichier qui le porte définit les formes.
+    const REPERE = "new RegExp(`(?:export";
+    const porteurs = readdirSync(DIR).filter((f) => f.endsWith(".mjs"))
+      .filter((f) => readFileSync(join(DIR, f), "utf8").includes(REPERE));
+    expect(porteurs, `les formes sont écrites dans ${porteurs.length} fichiers`).toEqual(["aufrufer.mjs"]);
+  });
+});
