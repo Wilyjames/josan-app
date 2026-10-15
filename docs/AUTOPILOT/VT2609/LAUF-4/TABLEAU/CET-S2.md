@@ -103,3 +103,24 @@ défaut 5.
 Reprise : `lohnRepository.konditionenZuruecknehmen`, `lohnKlaerungRepository.antworten`
 (écart d'ancre déjà signalé à re-vérifier), puis le cluster `dokumentAblage` (12
 portes, plusieurs écrans).
+
+## 12:35 — chiffre du tour : 4 gabarits (+7), 1 gabarit corrigé/mesuré, 9 écarts/motifs
+
+Gabarits posés et mesurés ce tour (0 régression à chaque fois) :
+- `lnDossierRepository.phaseSetzen` + `.phaseZuruecknehmen` (+5)
+- `lohnRepository.konditionenZuruecknehmen` (+1)
+- `zeitbefundRepository.abrechnungZuruecknehmen` (+1 — dossier.mjs rend maintenant
+  une eingabe réelle, l'ancienne entrée motif « dossier vide » est caduque)
+
+Motifs/écarts versés au registre (ancre absente du DOM réel, ou limite du DSL) :
+`lnPostfachRepository.kwOeffnen`, `lnManagementRepository.lnHochladen`,
+`.boxManuellZuordnen`, `.zeitraumAlleZuordnen`, `ln.sakraAnschreiben`,
+`sonstigeAntraegeRepository.checkinBuchen`, `.tauschKollegeAntwort`,
+`lohnKlaerungRepository.antworten` (re-confirmé).
+
+Une recherche (agent Explore, en cours) creuse les 12 portes `dokumentAblage` —
+LEURS ancres, elles, sont toutes CONFIRMÉES réelles (DokumentAnsicht.jsx,
+LnwBearbeiten.jsx, LnPostfach.jsx), contrairement au cluster ln/ma ci-dessus : ce
+domaine n'est pas touché par le défaut d'ancre fantôme.
+
+Reste de mon ÉCRIRE(34) après ce tour : les 12 `dokumentAblage` (en cours).
