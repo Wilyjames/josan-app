@@ -9396,21 +9396,21 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       zeileGrund=String(a.text||"").trim();
       if(!zeileGrund)return;
     }
+    const tagW=week.tag;let rb;
+    // 15.10.2026 · LAUF 4 · D1 · forme ① : la porte est interrogée AVANT que
+    // l'écran écrive, et son refus emporte le geste ENTIER — ni notification,
+    // ni `splice`, ni journal. UN GESTE SE REFUSE EN ENTIER.
+    try{rb=await bestaetigungRepository.zeileEntfernt(tagW,bi,pi,zeileGrund);}catch(e){console.warn("[plan] zeile-entfernt",e);
+      toast(String((e&&e.message)||tt("Die Zeile konnte nicht gelöscht werden")),"err");return;}
+    if(rb&&rb.refus){toast(tt("Die Zeile konnte nicht gelöscht werden")+" ("+String(rb.refus)+")","err");return;}
     tageMitName.forEach(d=>{try{meldeAenderung(bi,d);}catch(err){console.warn("[plan] Änderungs-Notif",err);}});
     mut(w=>{w.blocks[bi].pers.splice(pi,1);});
     logEreignis({domaene:"plan",aktion:"personenzeile_geloescht",ref:week.tag,vorher:namen.join(", ")||null,nachher:null,
       details:{bi,pi,grund:zeileGrund}}).catch(()=>{});
     toast(tt("Zeile gelöscht"));
-    // Wortlaut 456 ③ (08.10.2026) : les rangées sous `pi` sont remontées d'un
-    // cran ; leurs Bestätigungen et leurs constats de Durchführung, clés par
-    // POSITION (`b:t:p`), remontent avec elles, celles de la rangée effacée
-    // partent (lib/schichtSpeicher.js). Les fils de chat ne portent pas la
-    // rangée : rien à déplacer. Best-effort APRÈS le geste, comme dupB ; un
-    // échec se DIT, un décalage muet serait la faute qu'on répare.
-    const tagW=week.tag;
+    // Wortlaut 456 ③ : les constats de Durchführung sont clés par POSITION
+    // aussi. La porte a DÉJÀ parlé plus haut — elle DÉCALE (`d1-31` ③).
     (async()=>{try{
-      const rb=await bestaetigungRepository.zeileEntfernt(tagW,bi,pi,zeileGrund);
-      if(rb&&rb.refus)throw new Error("zeileEntfernt: "+rb.refus);
       const alt=await sGet("state:durchfuehrung",{});
       const r=nachZeilenLoeschungReindexieren({weekTag:tagW,speicher:{"state:durchfuehrung":alt||{}}},bi,pi);
       if(r.geaendert.length){const neu=r.speicher["state:durchfuehrung"];

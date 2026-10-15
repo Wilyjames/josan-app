@@ -75,9 +75,14 @@
 //
 //  ⑤ CE BANC NE TRANCHE PAS LA FORME DU CORRECTIF — C'EST À LA
 //     COORDINATION, ET `App.jsx` EST GELÉ (train 97 en vol). Il POSE LA
-//     MESURE pour que la forme se décide sur des faits. La clause ⑦ est le
-//     **témoin du défaut** : elle est verte aujourd'hui et **elle DOIT
-//     rougir le jour où la forme est posée.** C'est son travail.
+//     MESURE pour que la forme se décide sur des faits.
+//
+//  ⑥ 15.10.2026 · LA FORME ① A ÉTÉ POSÉE, et deux clauses de ce banc ont
+//     changé de verdict avec la source qu'elles lisent — c'est leur travail.
+//     ④ s'est INVERSÉE (l'ordre a changé). ⑦, qui promettait de rougir, est
+//     restée VERTE : son instrument était trop grossier pour voir sa propre
+//     guérison, et elle le dit maintenant chez elle. Le banc qui a exigé la
+//     forme en ROUGE puis l'a vérifiée en VERT est `d1-31`.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
@@ -168,13 +173,23 @@ describe("③ CE QUE LE REFUS LAISSE DERRIÈRE LUI EST UNE DONNÉE FAUSSE", () =
 });
 
 describe("④ L'ÉCRAN A DÉJÀ ÉCRIT QUAND LA PORTE RÉPOND", () => {
-  it("le `splice` du plan précède l'appel de la porte, dans un bloc DÉTACHÉ", () => {
+  it("L'ORDRE S'EST INVERSÉ — la porte précède le `splice` (forme ① posée)", () => {
+    // 16.10.2026, AVANT la pose, cette clause mesurait l'ordre FAUTIF, et
+    // elle était verte — c'était le défaut :
+    //     expect(detache).toBeGreaterThan(splice);
+    //     expect(porte).toBeGreaterThan(detache);
+    // La forme ① a été posée le 15.10 (`App.jsx:9399-9420`, 22 lignes → 22,
+    // zéro insertion, `numstat` 18/18). L'ordre s'est inversé, donc la
+    // mesure s'inverse avec lui. Le banc qui l'a exigée en ROUGE puis
+    // vérifiée en VERT est `d1-31-la-porte-avant-le-geste`.
     const splice = CORPS.indexOf("w.blocks[bi].pers.splice(pi,1)");
     const detache = CORPS.indexOf("(async()=>{try{");
     const porte = CORPS.indexOf("bestaetigungRepository.zeileEntfernt(");
     expect(splice, "le `splice` est bien dans ce corps").toBeGreaterThan(-1);
-    expect(detache, "et le bloc détaché aussi").toBeGreaterThan(splice);
-    expect(porte, "la porte est appelée APRÈS, dedans").toBeGreaterThan(detache);
+    expect(porte, "la porte est appelée AVANT lui").toBeLessThan(splice);
+    expect(detache, "le bloc détaché existe toujours, pour la Durchführung")
+      .toBeGreaterThan(-1);
+    expect(porte, "et la porte parle avant lui").toBeLessThan(detache);
   });
 
   it("et le motif, lui, N'EST JAMAIS VIDE par ce chemin : `ohne_grund` est inatteignable", () => {
@@ -203,14 +218,32 @@ describe("⑤ K2 A RAISON SUR L'ORDRE, ET SE TROMPE SUR LE SILENCE", () => {
     expect(attrape, "et il part en erreur, pas en avertissement").toContain('"err"');
   });
 
-  it("⑦ TÉMOIN DU DÉFAUT — CETTE CLAUSE DOIT ROUGIR LE JOUR OÙ LA FORME EST POSÉE", () => {
-    const attrape = CORPS.slice(CORPS.indexOf("}catch(e){"));
-    // Ce que l'homme lit aujourd'hui : une histoire de numérotation, et un
-    // geste sans effet (« recharger »). Ce qu'il ne lit jamais : le mot du
-    // refus. Les deux ensemble SONT le défaut — pas une exigence.
-    expect(attrape, "on lui parle de numérotation").toContain("Nummerierung");
-    expect(attrape, "et on lui prescrit un rechargement, qui ne répare rien").toContain("neu laden");
-    expect(/Berechtigung|Rolle|Recht/.test(attrape),
-      "et le mot du refus ne l'atteint JAMAIS par ce chemin").toBe(false);
+  it("⑦ LE DÉFAUT EST GUÉRI — ET CETTE CLAUSE N'A PAS SU LE VOIR TOUTE SEULE", () => {
+    // Son titre du 16.10 promettait : « CETTE CLAUSE DOIT ROUGIR LE JOUR OÙ
+    // LA FORME EST POSÉE ». La forme a été posée le 15.10, le défaut est
+    // guéri — et elle est restée VERTE. Pourquoi, mesuré et non supposé :
+    // sa tranche partait du PREMIER `}catch(e){` et courait jusqu'au bout du
+    // corps. Il y en a MAINTENANT DEUX, sur deux chemins différents. Elle
+    // lisait « Nummerierung » et « neu laden » dans le catch de la
+    // Durchführung — qui a le droit de les dire, lui — pendant que le chemin
+    // du refus, le seul qu'elle prétendait juger, avait cessé de les dire.
+    //
+    // > UNE TRANCHE QUI PART D'UN REPÈRE ET COURT JUSQU'À LA FIN NE MESURE
+    // > PAS UN CHEMIN : ELLE MESURE TOUT CE QUI SUIT. LE JOUR OÙ UN SECOND
+    // > REPÈRE APPARAÎT DERRIÈRE ELLE, ELLE RÉPOND POUR LUI SANS LE DIRE.
+    //
+    // Elle mesure donc le chemin du refus, et lui seul :
+    const porte = CORPS.indexOf("bestaetigungRepository.zeileEntfernt(");
+    const refus = CORPS.slice(porte, CORPS.indexOf("w.blocks[bi].pers.splice(pi,1)"));
+    expect(refus, "plus d'histoire de numérotation sur ce chemin-là")
+      .not.toContain("Nummerierung");
+    expect(refus, "plus de rechargement prescrit, qui ne réparait rien")
+      .not.toContain("neu laden");
+    expect(refus, "et le mot de la porte voyage jusqu'à l'homme").toContain("e.message");
+    // Et le catch de la Durchführung garde les siens, légitimement : là, la
+    // numérotation EST le sujet, et le rechargement la seule issue honnête.
+    const durch = CORPS.slice(CORPS.indexOf("(async()=>{try{"));
+    expect(durch, "la numérotation reste le sujet du best-effort")
+      .toContain("Nummerierung");
   });
 });
