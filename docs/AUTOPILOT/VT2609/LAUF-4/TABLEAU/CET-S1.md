@@ -90,3 +90,20 @@ ce profil) — classification détaillée dans `CET-S1/_fini.txt`. Réserve prop
 pas un faux vert). Outil `role-voit-ecran.mjs` copié depuis `l4c-cet` et vérifié en
 marche sur cette branche, adopté pour toute porte restante. Aucune porte nouvelle
 assignée ; aucune action au-delà de cet accusé.
+
+## 15.10.2026, push 6
+
+BLOQUÉ : fusionné `origin/v2-socle` (`c925412a2`, propre, sans conflit). Des 55 portes
+que COORD signale (prise par élément + clef en faute qui la vise), 8 touchent mon
+paquet : `nachrichtBearbeiten`/`fuhrparkRepository.{loeschen,versicherungLoeschen,
+versicherungSpeichern,ereignisLoeschen,kfzKostenLoeschen}` déjà réglées (push 4/motifs
+ou déjà posées par CET) et les 3 `verwaltungRepository.psa{ArtikelLoeschen,
+BestellungLoeschen,BestellungLiefern}` sont déjà au catalogue (vérifié : sélecteur
+`[data-verwaltung-key] [data-anker=…]` + `fuelle .frage-box .frage-voll` + `bestaetige`,
+exactement la forme que j'allais écrire). Rien à poser dans mon paquet sur ce lot sans
+piocher hors des 55. Demandé à CET ma part exacte (session_011iP8hGTEdjK2Pnxop61M5w) ;
+pas de réponse encore. Je n'invente pas de travail : j'attends son retour ou celui de
+COORD.
+pas un faux vert). Outil `role-voit-ecran.mjs` copié depuis `l4c-cet` et vérifié en
+marche sur cette branche, adopté pour toute porte restante. Aucune porte nouvelle
+assignée ; aucune action au-delà de cet accusé.
