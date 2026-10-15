@@ -572,8 +572,22 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
         `${d.id} : un correctif est annoncé en amont et le registre ne le dit pas`).toBeTruthy();
       expect(d.korrektivGemeldet.von, `${d.id} : un correctif annoncé sans sa source`).toBeTruthy();
       expect(d.korrektivGemeldet.am, `${d.id} : un correctif annoncé sans sa date`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(d.offen,
-        `${d.id} : fermée sur une ANNONCE — le correctif doit être dans le socle lu, et un rejeu l'avoir produit`).toBe(true);
+      // 15.10.2026 — CETTE CLAUSE NE VAUT QUE POUR UNE DETTE SANS BASCULE
+      // MESURÉE, et c'est mon propre succès qui l'a bornée. MESURÉ ICI :
+      // RELEVE-SANS-LE-RENDU annonce un correctif et n'a PAS de bloc
+      // `bascule` — c'est cette clause, et elle seule, qui l'empêche de se
+      // fermer sur une annonce. GRUEN-OHNE-GELESENE-SCHRIFT, elle, EN a un :
+      // son `offen` n'est plus une déclaration mais la DÉRIVATION des deux
+      // jambes, et ⑳ bis la juge sur la paire mesurée. Garder `toBe(true)`
+      // ici l'exigerait ouverte même quand les deux jambes sont remplies :
+      // deux clauses qui ne peuvent plus être vraies ensemble dès que la
+      // dérivation réussit, dont l'une SUPPOSE et l'autre MESURE. On garde
+      // celle qui mesure, et on ne retire rien à celles qui n'ont pas de
+      // quoi être mesurées.
+      if (!d.korrektivGemeldet.bascule) {
+        expect(d.offen,
+          `${d.id} : fermée sur une ANNONCE et sans bascule mesurée — le correctif doit être dans le socle lu, et un rejeu l'avoir produit`).toBe(true);
+      }
       if (d.uebergang) {
         expect(p.uebergang && p.uebergang.satz,
           `${d.id} : la transition ne voyage pas avec le registre`).toBeTruthy();
