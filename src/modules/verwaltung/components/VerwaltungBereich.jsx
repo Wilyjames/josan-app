@@ -2951,16 +2951,16 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
 
   // 14.10.2026, ANC3 — LES SIX RACINES D'ÉCRAN DE LA VERWALTUNG, au DISPATCH.
   //  Chaque écran porte le nom de la vue lui-même (décision ④, forme K16), comme
-  //  `BilanzSchirm.jsx:39`. Elles se posent ici et non dans chaque onglet pour
-  //  une raison mesurée : quatre des six onglets ont pour racine un
-  //  `<section className="sec">`, la balise la plus banale du fichier (35
-  //  occurrences) — une pose là-bas serait illisible et se déplacerait au
-  //  premier remaniement ; et `bestaetigungen` rend `BestaetigungenTab`, un
-  //  fichier d'un AUTRE paquet, où je n'écris pas. Le `switch` est le seul
-  //  endroit qui sait quel écran est à l'écran. `display:contents`
-  //  (la classe `.jt-tor` de la maison, `styles.js:20207`, comme
-  //  `App.jsx:6174` le fait déjà) : aucune boîte produite, aucun pixel
-  //  déplacé, et aucun style en ligne — la maison nomme ses graphies en CSS.
+  //  `BilanzSchirm.jsx:39`. Six des sept cas la portent ; `schulungen` non, son
+  //  seul lecteur étant la recette `hoch474-schulungen`, qu'on ne pose jamais en
+  //  attribut (banc `leser-anker-poser` ⑲). ICI ET NON DANS CHAQUE ONGLET, et
+  //  c'est mesuré le 15.10 : deux des cinq onglets rendus par ce fichier ont pour
+  //  racine une `section.sec` (UrlaubTab, KostenTab ; la classe paraît 14 fois),
+  //  les trois autres un `div.kf-lt`, et `bestaetigungen` est dans le fichier d'un
+  //  AUTRE paquet, où je n'écris pas. Le `switch` est le seul endroit qui sait quel
+  //  écran est à l'écran. `display:contents` par la classe `.jt-tor` de la maison
+  //  (`styles.js:20207`, comme `App.jsx:6174`) : aucune boîte, aucun pixel déplacé,
+  //  aucun style en ligne — et la balise se cite en SÉLECTEUR, le banc lisant le TEXTE.
   switch (view) {
     case "schulungen":   return <SchulungenTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} baustellen={baustellen} rolle={rolle} darfRueckweg={darfRueckweg} />;
     case "urlaubverw":   return <div className="jt-tor" data-anker="urlaubverw"><UrlaubTab vw={vw} mitarbeiter={ma} toast={toast} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} /></div>;
