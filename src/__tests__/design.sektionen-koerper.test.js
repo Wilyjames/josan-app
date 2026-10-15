@@ -30,9 +30,45 @@ function jsx(dir) {
   });
 }
 
+/** LE TEXTE SANS SES COMMENTAIRES (R25, 15.10.2026).
+ *
+ *  Ce banc lisait le fichier BRUT. Or un commentaire qui CITE une balise en
+ *  porte le texte : ANC3 explique, dans `VerwaltungBereich.jsx`, pourquoi elle
+ *  NE pose PAS d'ancre sur « un `<section className="sec">`, la balise la plus
+ *  banale du fichier » — et le balayeur l'a prise pour une vraie section sans
+ *  corps. LE BANC DU SOCLE ETAIT ROUGE DEPUIS LE 14.10 SUR UNE PHRASE, aucun
+ *  lot ne pouvait montrer un banc a zero, et un vrai rouge se serait cache
+ *  derriere celui-la.
+ *
+ *  Les caracteres des commentaires sont REMPLACES PAR DES ESPACES, jamais
+ *  retires : les numeros de ligne et les index restent ceux du fichier, donc
+ *  `zeile` continue de designer la vraie ligne. Le lecteur suit les chaines et
+ *  les gabarits pour ne pas prendre un `//` d'une URL pour un commentaire. */
+const NL = String.fromCharCode(10);
+
+function ohneKommentare(src) {
+  const out = src.split("");
+  let i = 0;
+  const efface = (a, b) => { for (let k = a; k < b && k < out.length; k += 1) if (out[k] !== NL) out[k] = " "; };
+  while (i < src.length) {
+    const c = src[i], d = src[i + 1];
+    if (c === "/" && d === "/") { let j = src.indexOf(NL, i); if (j < 0) j = src.length; efface(i, j); i = j; continue; }
+    if (c === "/" && d === "*") { let j = src.indexOf("*/", i + 2); j = j < 0 ? src.length : j + 2; efface(i, j); i = j; continue; }
+    if (c === '"' || c === "'" || c === "`") {
+      i += 1;
+      while (i < src.length && src[i] !== c) { if (src[i] === "\\") i += 1; i += 1; }
+      i += 1; continue;
+    }
+    i += 1;
+  }
+  return out.join("");
+}
+
 /** Chaque `<section className="sec">` du fichier, avec son bloc complet —
- *  bornes trouvées en comptant les balises `<section>` imbriquées. */
-function sektionen(src) {
+ *  bornes trouvées en comptant les balises `<section>` imbriquées.
+ *  Les commentaires sont neutralises d'abord (R25). */
+function sektionen(rohSrc) {
+  const src = ohneKommentare(rohSrc);
   const out = [];
   const re = /<section [^>]*className="sec"[^>]*>/g;
   let m;

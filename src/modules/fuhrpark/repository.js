@@ -616,9 +616,21 @@ const kv = {
         meldungVon: clean(ereignis.meldungVon) || clean(ereignis.wer) || null,
         meldungMaId: ereignis.meldungMaId || null }
       : {};
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
+    // ENVOI N'EST PAS DEUX EVENEMENTS DE VEHICULE. La garde du dessus est armee par l'id : elle
+    // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
+    // seul chemin qu'un double clic emprunte. Mesure du banc rouge : deux declarations d'une panne a 450 EUR posaient 2 evenements, 900 EUR, au recap du vehicule.
+    // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
+    // (`clientRequestId`, l'idiome de la maison : `todoSpeichern` et
+    // `berichtSpeichern`) : une clef deja vue rend l'ecriture deja faite, sans
+    // erreur rendue a l'appelant et sans second effet. Le premier fait foi.
+    const clientRequestId = !ereignis.id ? (clean(ereignis.clientRequestId) || null) : null;
+    const gleicherRuf = clientRequestId
+      && S.ereignisse.find((x) => x && x.clientRequestId === clientRequestId);
+    if (gleicherRuf) return gleicherRuf;
     const neu = alt
       ? { ...alt, ...felder, ...zyklus }
-      : { id: ereignis.id || uid(), ...felder, ...zyklus, createdAt: new Date().toISOString() };
+      : { id: ereignis.id || uid(), ...felder, ...zyklus, clientRequestId, createdAt: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, {
       ...S,
       ereignisse: alt ? S.ereignisse.map((e) => e.id === neu.id ? neu : e) : [...S.ereignisse, neu],
@@ -687,9 +699,23 @@ const kv = {
     // 17.09.2026 (Gate Sweep (7)) — la meme ligne de cout, reposee telle
     // quelle, n'est pas un second cout : ni ecriture, ni ligne de Verlauf.
     if (alt && JSON.stringify({ ...alt, ...felder }) === JSON.stringify(alt)) return alt;
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
+    // ENVOI N'EST PAS DEUX COUTS, ET LA GARDE DU DESSUS NE POUVAIT PAS LE DIRE.
+    // Elle est armee par l'id : elle tient sur une MODIFICATION rejouee et reste
+    // inerte sur une CREATION, le seul chemin qu'un double clic emprunte. Mesure
+    // du banc rouge : deux envois de la meme reparation de 300 EUR posaient
+    // 2 lignes, 600 EUR, dans un ledger qui remonte au Statistiker et a la
+    // Verwaltung. L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a
+    // chaque envoi (`clientRequestId`, l'idiome de la maison : `todoSpeichern`
+    // et `berichtSpeichern`) : une clef deja vue rend la ligne deja ecrite,
+    // sans erreur rendue a l'appelant et sans second effet. Le premier fait foi.
+    const clientRequestId = !k.id ? (clean(k.clientRequestId) || null) : null;
+    const gleicherRuf = clientRequestId
+      && S.kfzKosten.find((x) => x && x.clientRequestId === clientRequestId);
+    if (gleicherRuf) return gleicherRuf;
     const neu = alt
       ? { ...alt, ...felder }
-      : { id: k.id || uid(), ...felder, createdAt: new Date().toISOString() };
+      : { id: k.id || uid(), ...felder, clientRequestId, createdAt: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, {
       ...S,
       kfzKosten: alt ? S.kfzKosten.map((x) => x.id === neu.id ? neu : x) : [...S.kfzKosten, neu],
@@ -982,15 +1008,26 @@ const kv = {
   //  Chaque voiture a son Postfach : TOUS ses documents uploadés (Übergabe-
   //  protokoll scanné, Fahrzeugschein, Versicherung, TÜV, Rechnungen …).
   async fahrzeugDokumentAnlegen({ fahrzeugId, art, titel, dateiId, dateiName, wer,
-    rolle = null, schreibRechte = null }) {
+    rolle = null, schreibRechte = null, clientRequestId = null }) {
     const rfD = fuhrparkRechtFehler(rolle, schreibRechte); // K035
     if (rfD) throw new Error(rfD);
     const S = norm(await sGet(FUHRPARK_KEY, null));
     if (!fahrzeugId || !S.fahrzeuge.some((f) => f.id === fahrzeugId)) throw new Error("Fahrzeug wählen");
     if (!dateiId) throw new Error("Datei ist Pflicht");
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX PIECES AU DOSSIER.
+    // Mesure du banc rouge : deux departs du meme depot posaient 2 lignes dans `dokumente`
+    // pour UN seul fichier, et le dossier du vehicule montrait la piece deux fois.
+    // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
+    // (`clientRequestId`, l'idiome de la maison) : une clef deja vue rend
+    // l'ecriture deja faite, sans erreur rendue a l'appelant et sans second
+    // effet. Le premier envoi fait foi. Deux envois DELIBERES restent deux
+    // envois : ils portent deux clefs.
+    const ruf = clean(clientRequestId) || null;
+    const gleicherRuf = ruf && (S.dokumente || []).find((d) => d && d.clientRequestId === ruf);
+    if (gleicherRuf) return gleicherRuf;
     const neu = { id: uid(), fahrzeugId, art: clean(art) || "sonstiges",
       titel: clean(titel) || clean(dateiName) || "Dokument",
-      dateiId, dateiName: clean(dateiName) || null,
+      dateiId, dateiName: clean(dateiName) || null, clientRequestId: ruf,
       wer: clean(wer) || null, ts: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, { ...S, dokumente: [...(S.dokumente || []), neu] });
     // 03.09.2026 — dette des écritures muettes (n°158) : `fahrzeugDokument-
@@ -1036,14 +1073,26 @@ const kv = {
   //  ferme avec elle. Un id inconnu du parc est ignoré plutôt que refusé :
   //  une demande est un cri d'homme, elle ne se perd pas sur une faute de
   //  référence — mais elle ne s'accroche pas non plus à un fantôme.
-  async fahrzeugAnfrageStellen({ maId, maName, grund, fahrzeugId = null }) {
+  async fahrzeugAnfrageStellen({ maId, maName, grund, fahrzeugId = null, clientRequestId = null }) {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     if (!clean(maName)) throw new Error("Mitarbeiter fehlt");
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX DEMANDES DE VEHICULE.
+    // Mesure du banc rouge : deux departs du meme clic posaient 2 demandes et faisaient sonner
+    // le `dispo:fuhrpark` DEUX FOIS pour une seule voiture reclamee.
+    // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
+    // (`clientRequestId`, l'idiome de la maison) : une clef deja vue rend
+    // l'ecriture deja faite, sans erreur rendue a l'appelant et sans second
+    // effet. Le premier envoi fait foi. Deux envois DELIBERES restent deux
+    // envois : ils portent deux clefs.
+    const ruf = clean(clientRequestId) || null;
+    const gleicherRuf = ruf
+      && (S.fahrzeugAnfragen || []).find((a) => a && a.clientRequestId === ruf);
+    if (gleicherRuf) return gleicherRuf;
     const fz = fahrzeugId ? S.fahrzeuge.find((f) => f.id === fahrzeugId) : null;
     const neu = { id: uid(), maId: maId || null, maName: clean(maName), grund: clean(grund),
       fahrzeugId: fz ? fz.id : null, kennzeichen: fz ? (fz.kennzeichen || null) : null,
-      status: "offen", createdAt: new Date().toISOString() };
+      status: "offen", clientRequestId: ruf, createdAt: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, { ...S, fahrzeugAnfragen: [...(S.fahrzeugAnfragen || []), neu] });
     // 03.09.2026 — dette des écritures muettes (n°158) : la demande de véhicule
     // d'un Mitarbeiter part au Fuhrpark avec un MOTIF obligatoire ; le cahier §1
@@ -1265,11 +1314,22 @@ const kv = {
 
   // ---------- Wortlaut 23.07 : Panne — MA documente → Manager schätzt →
   //  Rechnung an die Leitung (notifications à chaque étape) ----------
-  async panneMelden({ fahrzeugId, maId, maName, beschreibung, fotoId }) {
+  async panneMelden({ fahrzeugId, maId, maName, beschreibung, fotoId, clientRequestId = null }) {
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const fz = S.fahrzeuge.find((f) => f.id === fahrzeugId);
     if (!fz) throw new Error("Fahrzeug wählen");
     if (!clean(beschreibung)) throw new Error("Beschreibung der Panne ist Pflicht");
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX PANNES.
+    // Mesure du banc rouge : deux departs du meme signalement posaient 2 evenements dans
+    // `ereignisse` — donc deux cycles qui finissent chacun par une facture.
+    // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
+    // (`clientRequestId`, l'idiome de la maison) : une clef deja vue rend
+    // l'ecriture deja faite, sans erreur rendue a l'appelant et sans second
+    // effet. Le premier envoi fait foi. Deux envois DELIBERES restent deux
+    // envois : ils portent deux clefs.
+    const ruf = clean(clientRequestId) || null;
+    const gleicherRuf = ruf && S.ereignisse.find((x) => x && x.clientRequestId === ruf);
+    if (gleicherRuf) return gleicherRuf;
     // 17.09.2026 (Gate Sweep ④) — une panne ouvre un cycle qui finit par une
     // facture : elle se range dans le mois du jour, et un mois clos ne recoit
     // plus de nouveau cout.
@@ -1277,7 +1337,7 @@ const kv = {
     const neu = { id: uid(), fahrzeugId, typ: "panne", datum: heuteIso(),
       beschreibung: clean(beschreibung), kosten: null, fotoId: fotoId || null,
       panneStatus: "gemeldet", meldungVon: clean(maName) || null, meldungMaId: maId || null,
-      createdAt: new Date().toISOString() };
+      clientRequestId: ruf, createdAt: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, { ...S, ereignisse: [...S.ereignisse, neu] });
     // 03.09.2026 — dette des écritures muettes (n°158) : la panne ouvre un
     // cycle qui finit par une facture à la Leitung. Son PREMIER pas — qui a

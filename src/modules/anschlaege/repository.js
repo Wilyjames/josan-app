@@ -69,10 +69,26 @@ const _anschlaegeRepositoryRoh = {
   async lesungen() { return sGet(LESUNGEN_KEY, {}); },
 
   /** Créer une annonce. */
-  async erstellen({ titel, text, dateiName, dateiId, zielgruppe, gueltigBis, von, vonRolle, schreibRechte = null }) {
+  async erstellen({ titel, text, dateiName, dateiId, zielgruppe, gueltigBis, von, vonRolle,
+    schreibRechte = null, clientRequestId = null }) {
     const sperre = rollenSperre(vonRolle, schreibRechte);   // S72 — la matrice, pas `allTopics`
     if (sperre) throw sperre;
     const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN
+    // DOUBLE ENVOI N'EST PAS DEUX ANNONCES. Mesure du banc rouge : deux
+    // departs du meme clic posaient 2 annonces identiques, et ce n'est pas
+    // seulement du bruit au tableau — chacune reclame sa Lesebestaetigung a
+    // toute la maison (une signature de plus par personne, pour rien), et
+    // chacune pousse la retention `.slice(-MAX)` ci-dessous, qui EVINCE une
+    // annonce ancienne avec ses quittances (R16 A10). Un doublon coute donc
+    // une annonce vraie a l'autre bout de la liste.
+    // L'envoi porte sa propre clef, frappee par l'EMETTEUR : une clef deja vue
+    // rend l'annonce deja ecrite, sans erreur a l'appelant et sans second
+    // effet. Deux publications DELIBEREES portent deux clefs.
+    const ruf = clean(clientRequestId) || null;
+    const gleicherRuf = ruf
+      && ((store && store.items) || []).find((x) => x && x.clientRequestId === ruf);
+    if (gleicherRuf) return { store, anschlag: gleicherRuf, wiederholung: true };
     // R16 A5 (02.09.2026, agents) — « LA GARDE ANNONCE VIDE ÉTAIT MORTE ».
     // Elle jugeait l'objet CONSTRUIT (`!a.titel`), or `baueAnschlag` donne
     // toujours au moins le titre « Aushang » : la garde ne pouvait jamais se
@@ -82,7 +98,11 @@ const _anschlaegeRepositoryRoh = {
     // Lesebestätigung à toute la maison, tout en rendant `{ leer: true }`
     // jamais : l'appelant se croyait refusé alors qu'il venait d'écrire.
     if (!clean(titel) && !clean(text)) return { store, leer: true };
-    const a = baueAnschlag({ titel, text, dateiName, dateiId, zielgruppe, gueltigBis, von, vonRolle });
+    // La clef se pose SUR l'annonce — l'idiome de la maison : pas de registre
+    // separe a tenir, la piece ecrite porte ce qui l'a fait naitre.
+    // `baueAnschlag` garde sa forme : il sert aussi la migration du legacy.
+    const a = { ...baueAnschlag({ titel, text, dateiName, dateiId, zielgruppe, gueltigBis, von, vonRolle }),
+      clientRequestId: ruf };
     const alle = [...((store && store.items) || []), a];
     const items = alle.slice(-MAX);
     const neu = { ...store, items };
@@ -249,12 +269,32 @@ const _anschlaegeRepositoryRoh = {
   // (règle 1 de Wilfrid). Il n'est pas gardé par une exception ici : refuser
   // le geste des appelants techniques d'avant ce jour retirerait une trace au
   // lieu d'en ajouter une.
-  async loeschen({ id, von, vonRolle, grund = null, schreibRechte = null }) {
+  async loeschen({ id, von, vonRolle, grund = null, schreibRechte = null, clientRequestId = null }) {
     const sperre = rollenSperre(vonRolle, schreibRechte);   // S72
     if (sperre) throw sperre;
     if (!id) return;
     const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
     const alte = (store && store.items) || [];
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LE MEME
+    // RETRAIT REJOUE NE RETIRE PAS UNE SECONDE ANNONCE.
+    //
+    // CE QUE LA GARDE DU DESSOUS SAIT DEJA FAIRE, et ce banc le mesure en
+    // temoin contraire : rejouee AVEC LE MEME ID, cette porte est idempotente
+    // (`if (!weg)`, plus bas) — « une annonce deja partie ne repart pas ».
+    //
+    // CE QU'ELLE NE POUVAIT PAS VOIR : que les deux envois sont le MEME geste.
+    // Elle juge la CIBLE, pas l'ENVOI. Le geste nomme sa cible comme l'ecran la
+    // lui donne — « le premier du Brett » —, donc le second envoi resolvait un
+    // AUTRE Aushang et retirait une annonce que personne n'avait demande de
+    // retirer. Mesure du banc rouge : le Brett vide, 2 lignes `geloescht`.
+    //
+    // ICI LA CLEF NE PEUT PAS VIVRE SUR L'ENREGISTREMENT, puisqu'on le retire :
+    // elle vit sur le Brett, dans un anneau borne a la meme retention que les
+    // annonces elles-memes (MAX). Ce n'est pas une fenetre de temps (forme (b))
+    // mais une liste de clefs explicites : seule une clef DEJA VUE est ignoree.
+    const ruf = clean(clientRequestId) || null;
+    const rufe = (store && store.rufe) || [];
+    if (ruf && rufe.includes(ruf)) return { ok: true, schonGesehen: true };
     const weg = alte.find((a) => a.id === id) || null;
     // 23.09.2026 (Gate Sweep ⑦) — UNE ANNONCE DÉJÀ PARTIE NE REPART PAS. Le
     // banc R16 tient la règle (« retirer une annonce inconnue n'écrit rien et
@@ -267,7 +307,8 @@ const _anschlaegeRepositoryRoh = {
     // sécurité du Brett sans un mot.
     if (!(typeof grund === "string" && grund.trim())) throw new Error("Grund ist Pflicht");
     const items = alte.filter((a) => a.id !== id);
-    await sSet(ANSCHLAEGE_KEY, { ...store, items });
+    await sSet(ANSCHLAEGE_KEY, { ...store, items,
+      ...(ruf ? { rufe: [...rufe, ruf].slice(-MAX) } : {}) });
     // 02.09.2026 — décision de Wilfrid, les 245 : retirer un Aushang GARDE ses
     // signatures (elles datent un fait) et écrit au Verlauf.
     //

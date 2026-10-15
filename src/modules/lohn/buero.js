@@ -205,7 +205,7 @@ const _roh = {
   /** Saisie du Lohn-Managers. Heures : soit von/bis (net, avec Pausenregel),
    *  soit un nombre d'heures direct. */
   /** @rueckweg loeschen — une heure de bureau saisie se retire (corbeille). */
-  async eintragen({ maId, datum, von = "", bis = "", stunden = null, notiz = "", akteur, quelle = null }) {
+  async eintragen({ maId, datum, von = "", bis = "", stunden = null, notiz = "", akteur, quelle = null, clientRequestId = null }) {
     if (!maId || !datum) throw new Error("Mitarbeiter und Datum sind Pflicht.");
     // Wortlaut 227 : une source qu'on ne connaît pas ne s'invente pas, et une
     // source qu'on ne reconnaît pas ne se range pas non plus en douce.
@@ -236,6 +236,20 @@ const _roh = {
     // POUR DE BON à la première saisie suivante — sans toast, sans ligne de
     // Verlauf. `alle()` porte la corbeille, `eintragen` n'a qu'à AJOUTER.
     const alt = await _roh.alle();
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UNE
+    // MATINEE SAISIE DEUX FOIS N'EST PAS DEUX JOURNEES PAYABLES. Cette porte
+    // etait la seule des treize SANS AUCUNE GARDE : elle frappait `id: rid()` a
+    // chaque appel et ne relisait rien — ni clef d'appelant (sa signature n'en
+    // prenait pas), ni le couple (homme, jour, heures) deja saisi. Mesure du
+    // banc rouge, menee jusqu'a la paie : deux saisies de la matinee 08:00-12:00
+    // posaient 2 lignes, 8 heures au lieu de 4, et les deux se laissaient
+    // CONTROLER — donc payer. Sa signature prend desormais la clef de l'envoi,
+    // frappee par l'EMETTEUR a chaque envoi, et une clef deja vue rend la ligne
+    // deja ecrite, sans erreur rendue a l'appelant et sans second effet.
+    const ruf = String(clientRequestId || "").trim() || null;
+    const gleicherRuf = ruf && alt.find((e) => e && e.clientRequestId === ruf);
+    if (gleicherRuf) return gleicherRuf;
+    if (ruf) ein.clientRequestId = ruf;
     await sSet(BUERO_KEY, [...alt, ein]);
     await logEreignis({ domaene: "lohn", aktion: "buero_erfasst", akteur: ein.akteur,
       ref: `${maId}|${datum}`, details: { stunden: net, notiz } });

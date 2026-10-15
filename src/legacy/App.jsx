@@ -15432,7 +15432,15 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     return bedarfPrognose({baustelleTyp:titel,teamGroesse:team,tage},historie,{});};
   const[invForm,setInvForm]=useState(null); // null | {id?,name,kategorie,gruppe,einheit,bestand,mindest,preis,standort,notiz,lager,qrAnzahl}
   const[invLager,setInvLager]=useState("alle"); // filtre 2-Lager : alle | baustelle | buero
-  const invSpeichern=async()=>{try{await mat.inventarSpeichern(invForm);toast("✓ "+tt("Artikel gespeichert"));setInvForm(null);}catch(e){toast(tt(e.message),"err");}};
+  // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
+  // premier clic, gardee tant que l'envoi n'a pas reussi : un double clic, un
+  // F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec la MEME
+  // clef, et la porte rend l'article deja pose. Dix pieces posees deux fois
+  // annoncaient un Bestand de 20 — et c'est sur l'inventaire qu'on decide
+  // d'acheter. Apres un succes la clef retombe.
+  const invRufRef=useRef(null);
+  const invRuf=()=>(invRufRef.current=invRufRef.current||("r-"+Math.random().toString(36).slice(2,12)+"-"+Date.now().toString(36)));
+  const invSpeichern=async()=>{try{await mat.inventarSpeichern({...invForm,clientRequestId:invRuf()});toast("✓ "+tt("Artikel gespeichert"));invRufRef.current=null;setInvForm(null);}catch(e){toast(tt(e.message),"err");}};
   // n°391 (29.08) — LA BOÎTE NOMME SA CIBLE ET CE QU'ELLE EMPORTE.
   // Elle ne disait que « Artikel wirklich aus dem Inventar entfernen? » dans
   // un tableau de 25 corbeilles identiques. La portée se calcule AVANT la
@@ -20265,8 +20273,17 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
     if(fp.fahrzeuge&&fp.fahrzeuge.length)onFzConsumed&&onFzConsumed();
   },[fzDeepId,fp.laedt,fp.fahrzeuge]);
   const meins=(fp.fahrzeuge||[]).find(f=>f.mitarbeiterId===me?.id)||null;
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DU SIGNALEMENT DE PANNE.
+  // UN geste = UNE clef : elle se frappe quand la boite a dit oui, elle sert a
+  // tous les essais de CE signalement, et elle retombe a son succes comme a
+  // l'OUVERTURE d'une boite neuve — sinon une seconde panne, apres un echec
+  // reseau, repartirait sous la clef de la premiere et serait avalee.
+  const panneRufRef=useRef(null);
+  const panneRuf=()=>(panneRufRef.current=panneRufRef.current
+    ||("r-"+Math.random().toString(36).slice(2,12)+"-"+Date.now().toString(36)));
   const panneMelden=async(fz)=>{
     if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
+    panneRufRef.current=null;
     // 24.09.2026 — UN GARDE-FOU QUI CACHAIT LE MANQUE. Cette ligne lisait
     // `fz.modell` : un champ qui n'existe NULLE PART dans le modèle du
     // Fuhrpark (`fahrzeugFehler`, le seed, `protokollAnlegen` et la carte
@@ -20281,7 +20298,15 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
       okLabel:tt("Melden")});
     if(!a.ok)return;
     const b=a.text;
-    try{await fp.panneMelden({fahrzeugId:fz.id,maId:me?.id,maName:me?.name,beschreibung:b});
+    // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CE SIGNALEMENT.
+    // Frappee ici, gardee tant que l'envoi n'a pas reussi : un F5 pendant
+    // l'envoi ou un rejeu de la file hors-ligne repart avec la MEME clef, et
+    // la porte rend la panne deja ecrite (fuhrpark/repository.js:1300) — une
+    // voiture cassee, UNE panne, UN cycle, UNE facture.
+    const r=panneRuf();
+    try{await fp.panneMelden({fahrzeugId:fz.id,maId:me?.id,maName:me?.name,beschreibung:b,
+        clientRequestId:r});
+      panneRufRef.current=null;
       toast&&toast("✓ "+tt("Panne gemeldet — der Fuhrpark wurde benachrichtigt"));}
     catch(e){toast&&toast(tt(e.message),"err");}};
   // Wortlaut 23.07 (10) : le MA peut DEMANDER un véhicule au Fuhrpark.
@@ -20297,8 +20322,17 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
   // Le véhicule reste FACULTATIF : la demande générale (« brauche ein Auto
   // für Montag ») part sans lien, exactement comme avant.
   const[anfrage,setAnfrage]=useState(null); // {fahrzeugId,grund,busy} ou null
+  // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Elle vit
+  // dans la boite, frappee a son ouverture : tant que CETTE demande-la n'est
+  // pas partie, chaque depart en reprend la MEME, et la porte rend la demande
+  // deja ecrite (fuhrpark/repository.js:1070). La boite se referme sur un
+  // succes, donc la clef s'en va avec elle : la demande suivante est neuve.
+  const anfrageRufRef=useRef(null);
+  const anfrageRuf=()=>(anfrageRufRef.current=anfrageRufRef.current
+    ||("r-"+Math.random().toString(36).slice(2,12)+"-"+Date.now().toString(36)));
   const fahrzeugAnfragen=()=>{
     if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
+    anfrageRufRef.current=null; // une boite neuve, une clef neuve
     setAnfrage({fahrzeugId:"",grund:"",busy:false});};
   const anfrageSchliessen=()=>setAnfrage(a=>(a&&a.busy?a:null));
   const anfrageSenden=async()=>{
@@ -20307,7 +20341,8 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
     if(!g)return; // le motif reste Pflicht — la porte le refuse aussi
     setAnfrage(a=>a&&{...a,busy:true});
     try{await fp.fahrzeugAnfrageStellen({maId:me?.id,maName:me?.name,grund:g,
-        fahrzeugId:anfrage.fahrzeugId||null});
+        fahrzeugId:anfrage.fahrzeugId||null,clientRequestId:anfrageRuf()});
+      anfrageRufRef.current=null;
       setAnfrage(null);
       toast&&toast("✓ "+tt("Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich"));}
     catch(e){setAnfrage(a=>a&&{...a,busy:false});toast&&toast(tt(e.message),"err");}};

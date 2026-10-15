@@ -771,10 +771,22 @@ const kv = {
       : undefined;
     // n°403 : la note de contrôle est sensible — elle suit le fichier.
     const pruefungOeffentlich = pruefung ? { status: pruefung.status, wer: pruefung.wer, am: pruefung.am } : undefined;
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
+    // ENVOI N'EST PAS DEUX PIECES AU DOSSIER. La garde du dessus est armee par l'id : elle
+    // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
+    // seul chemin qu'un double clic emprunte. Mesure du banc rouge : deux versements de la meme piece posaient 2 pieces au dossier de m01, dont l'echeance se rappelait ensuite deux fois.
+    // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
+    // (`clientRequestId`, l'idiome de la maison : `todoSpeichern` l.334 et
+    // `berichtSpeichern` l.1152) : une clef deja vue rend l'ecriture deja
+    // faite, sans erreur rendue a l'appelant et sans second effet.
+    const clientRequestId = !dok.id ? (clean(dok.clientRequestId) || null) : null;
+    const gleicherRuf = clientRequestId
+      && S.maDokumente.find((x) => x && x.clientRequestId === clientRequestId);
+    if (gleicherRuf) return gleicherRuf;
     const neu = alt
       ? { ...ohneSensibles(alt), ...felder, ...(pruefungOeffentlich ? { pruefung: pruefungOeffentlich } : {}) }
       : { id: dok.id || uid(), ...felder, ...(pruefungOeffentlich ? { pruefung: pruefungOeffentlich } : {}),
-          deletedAt: null, createdAt: new Date().toISOString() };
+          clientRequestId, deletedAt: null, createdAt: new Date().toISOString() };
     const A = (await akteLesen()) || LEERE_AKTE();
     await sSet(PERSONALAKTE_KEY, { ...A, dokumente: { ...A.dokumente,
       [neu.id]: { ...(A.dokumente[neu.id] || {}), ...sensibel, ...(pruefung ? { pruefungNotiz: pruefung.notiz } : {}) } } });
@@ -2613,7 +2625,19 @@ const kv = {
       erstelltRolle: k.erstelltRolle || "verwaltung",
     };
     const alt = k.id && S.kostenPositionen.find((x) => x.id === k.id);
-    const neu = alt ? { ...alt, ...felder } : { id: k.id || uid(), ...felder, createdAt: new Date().toISOString() };
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
+    // ENVOI N'EST PAS DEUX POSITIONS DE COUT. La garde du dessus est armee par l'id : elle
+    // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
+    // seul chemin qu'un double clic emprunte. Mesure du banc rouge : deux envois d'une position de 120 EUR posaient 2 lignes, 240 EUR, que la regle de ventilation repartissait ensuite sur toutes les tetes qu'elle touche.
+    // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
+    // (`clientRequestId`, l'idiome de la maison : `todoSpeichern` et
+    // `berichtSpeichern`) : une clef deja vue rend l'ecriture deja faite, sans
+    // erreur rendue a l'appelant et sans second effet. Le premier fait foi.
+    const clientRequestId = !k.id ? (clean(k.clientRequestId) || null) : null;
+    const gleicherRuf = clientRequestId
+      && S.kostenPositionen.find((x) => x && x.clientRequestId === clientRequestId);
+    if (gleicherRuf) return gleicherRuf;
+    const neu = alt ? { ...alt, ...felder } : { id: k.id || uid(), ...felder, clientRequestId, createdAt: new Date().toISOString() };
     await sSet(VERWALTUNG_KEY, {
       ...S,
       kostenPositionen: alt ? S.kostenPositionen.map((x) => (x.id === neu.id ? neu : x)) : [...S.kostenPositionen, neu],
