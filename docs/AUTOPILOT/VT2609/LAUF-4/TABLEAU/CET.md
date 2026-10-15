@@ -1111,3 +1111,73 @@ gestes dont l'acteur ne figure pas dans la liste de profils de l'écran qu'ils n
 | quand | état | quoi |
 |---|---|---|
 | 15.10.2026 05:30 | **RENDU `l4c-cet`** | **DÉGEL. 11 gabarits des trois productrices posés** (12 relus, 1 retenu), socle `c925412a2` fondu, **catalogue 144 → 155**. Mes 7 vérifiés présents au socle un par un. `essai-pose` des 11 : **3995 → 4057, 62 gagnés, 0 devenu fautif**. Quatre colonnes, somme fermée, **aucun total** : **23 ACQUIS · 11 attente de preuve d'écran (K9) · 6 mauvais écran (K4) · 22 non mesurés dont 9 attendent « ok »**. Quatre des onze ne rendent rien de prouvé et c'est écrit. `antragBearbeiten` retenu non posé (7/7 hors écran, 3 gains fantômes) → K4. **Trois états du faux vert inscrits : gris / absent / hors écran.** |
+
+## LE TRI DES 340 NE SE CALCULE PAS, ET LA RAISON VAUT PLUS QUE LE TRI — 15.10.2026
+
+La coordination a approuvé l'ordre « le tri avant l'écriture » et m'a demandé de répartir les portes
+restantes en cinq catégories : à moi · table de K7 · pose d'ANC · Drehbuch de K4 · bouton absent chez K9.
+**J'ai écrit l'instrument, il a rendu 340 portes dans une seule case et 0 dans les quatre autres. Je l'ai
+jeté au lieu de le publier.**
+
+**LA CAUSE EST STRUCTURELLE, ET ELLE RENVERSE L'ORDRE DEMANDÉ.** `role-voit-ecran.mjs` prend l'écran du
+geste par **`g.rezept.schirm`** : l'écran vient de la **RECETTE**. Une porte **sans gabarit n'a pas de
+recette**, donc **aucun écran nommé** — et la question « le rôle voit-il l'écran ? » ne peut pas même être
+posée sur une porte non servie. Mes catégories « mauvais écran » et « table muette » sont donc **en aval du
+gabarit, pas en amont** : c'est pourquoi elles rendent 0.
+
+**AUTREMENT DIT : LES 13 HORS ÉCRAN ET LES 22 NON MESURÉS, JE NE LES AI TROUVÉS QUE PARCE QUE LES GABARITS
+EXISTAIENT.** Le filtre des trois états est un **contrôle de relecture après écriture**, jamais un tri
+avant. Et la cinquième catégorie — bouton absent — a le même défaut en pire : elle demande de lire une
+garde, fichier ouvert, ce qui ne se calcule pas du tout. **Quatre gardes lues cette nuit, trois absentes :
+il n'y a pas de raccourci.**
+
+### DEUX DE MES CHIFFRES ÉTAIENT FAUX, ET LA CORRECTION AJOUTE DU TRAVAIL
+
+J'ai répété « 326 des 359 » toute la nuit. Mesuré :
+
+| ce que j'ai vérifié | résultat |
+|---|---|
+| la table « Les portes sans gabarit » du registre | **358 rangées** — et son propre en-tête dit **359**, faux d'une unité |
+| `toutes-a-combler.json` | **369**, soit 11 de plus que la table |
+| ces 11 | **toutes déjà servies au catalogue** (`konfigSetzen`, `schulungLoeschen`, les trois `dokumentTyp*`…) : c'est une liste de travail qui garde les portes comblées, pas un registre |
+| servies parmi les 358 | **18**, et les 18 sont exactement le travail de cette fenêtre (7 + 11) |
+| **portes qui n'ont qu'un motif** | **358 − 18 = 340**, pas 326 |
+
+**Il reste 14 portes de plus que je ne le disais**, et j'avais fabriqué le 326 en soustrayant de 359 un
+nombre de servies que je n'avais jamais compté. **Un chiffre obtenu par soustraction d'un nombre non mesuré
+est une estimation déguisée en mesure** — c'est la même faute que de contresigner un total, en plus
+discrète, parce qu'elle a l'air d'un calcul.
+
+### CE QUI EST MESURABLE AUJOURD'HUI SUR LES 340, ET JE NE DONNE QUE ÇA
+
+| groupe | portes | fautes |
+|---|---|---|
+| **IV** | 125 | 720 |
+| **II** | 96 | 522 |
+| **V** | 47 | 143 |
+| **I** | 38 | 152 |
+| **III** | 29 | 145 |
+| **VI** | 5 | 21 |
+| **total** | **340** | **1703 fautes encore au sol** |
+
+Et la prise, remesurée sur le socle `c925412a2` : **117 portes déclarent un manque · 64 en ont pourtant une
+PAR ÉLÉMENT · 55 de celles-là ont une clef en faute qui la vise · 0 écartée.** Le 57 d'hier est passé à
+**55** parce que les 11 poses servent désormais deux de ces portes. **Ces 55 sont le seul sous-ensemble dont
+je peux dire aujourd'hui qu'un gabarit y est peut-être écrivable**, et « peut-être » reste le mot :
+l'instrument rend une liste à relire à la main, pas un verdict.
+
+### L'ORDRE QUE JE PRENDS, DIFFÉRENT DE CELUI QU'ON M'A DEMANDÉ
+
+Puisque « hors écran » et « bouton absent » ne se mesurent qu'après écriture, **le tri avant l'écriture ne
+peut porter que sur la prise.** Donc : **les 55 d'abord**, dans l'ordre des fautes, parce que c'est le seul
+endroit où un gabarit est possible sans attendre personne ; **puis `role-voit-ecran.mjs` sur chaque gabarit
+écrit, systématiquement, avant de le poser** — c'est là que la règle neuve agit. Les **223 autres ne sont
+pas triables avant lecture** : leur motif s'écrit porte par porte, et c'est le travail long.
+
+**Je n'ai donc pas promis un tri des 340. J'ai promis les 55 relues à la main, et chaque gabarit filtré par
+les trois états avant la pose.** Rendre une table dont les cases sont vides de sens aurait été pire que
+dire que les données ne la portent pas.
+
+| quand | état | quoi |
+|---|---|---|
+| 15.10.2026 06:00 | **RENDU `l4c-cet`** | **Le tri en cinq catégories ne se calcule pas, et je l'ai dit au lieu de rendre une table creuse.** L'écran d'un geste vient de sa RECETTE (`g.rezept.schirm`) : une porte sans gabarit n'a pas d'écran nommé, donc « hors écran » et « table muette » sont **en aval du gabarit**, pas en amont — mon instrument rendait 340 dans une case, je l'ai jeté. **Et deux de mes chiffres étaient faux : ce n'est pas 326 des 359 mais 340 des 358** (table 358 rangées, en-tête faux d'une unité ; `toutes-a-combler.json` 369 dont 11 déjà servies ; 18 servies par cette fenêtre). **14 portes de plus que je ne le disais.** Mesurable aujourd'hui : groupes IV 125 · II 96 · V 47 · I 38 · III 29 · VI 5, **1703 fautes au sol** ; prise : 117 déclarent · 64 en ont · **55 avec une clef qui la vise** (57 → 55, deux servies par les poses). Ordre pris : **les 55 d'abord**, puis le filtre des trois états sur chaque gabarit avant pose. |
