@@ -14287,7 +14287,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     lnNotify(r,true);
     lnLog(r,"ln_erhalten");
     toast(tt("LN als per WhatsApp erhalten markiert ✓"));};
-  const sakraAn=(title,dd,team,sakName)=>{const ziel=sakName?team.filter(e=>e.name===sakName):team;
+  const sakraAn=(title,dd,team,sakName)=>{if(nurLesenStop({}))return;const ziel=sakName?team.filter(e=>e.name===sakName):team;
     const now=new Date().toISOString();const add=[];
     ziel.forEach(e=>{const m=maByName(data.stammdaten,e.name);if(!m)return;
       add.push({id:uid(),maId:m.id,name:e.name,from:"dispo",topic:"ln",
