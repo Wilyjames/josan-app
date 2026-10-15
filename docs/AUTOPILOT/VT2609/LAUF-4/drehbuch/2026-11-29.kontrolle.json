@@ -145,10 +145,10 @@
    "text": "mitarbeiter : la Lesebestätigung « gelesen & verstanden » d'une personne sur un Aushang (state:anschlag_lesungen, datée par personne) (anschlaegeRepository.alsGelesen), passage du geste",
    "rezept": {
     "schirm": "ma:chat",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-schwarzes-brett"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.alsGelesen : ansicht « ma », chemin « Chat › Schwarzes Brett (gelesen & verstanden ✓) » ; ancre non trouvée dans le code : « mitarbeiter-schwarzes-brett » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:75 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.alsGelesen : ansicht « ma », chemin « Chat › Schwarzes Brett (gelesen & verstanden ✓) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
@@ -226,10 +226,10 @@
    "text": "mitarbeiter (sans le droit) tente anschlaegeRepository.alsGelesen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ma:chat",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-schwarzes-brett"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.alsGelesen : ansicht « ma », chemin « Chat › Schwarzes Brett (gelesen & verstanden ✓) » ; ancre non trouvée dans le code : « mitarbeiter-schwarzes-brett » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:75 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.alsGelesen : ansicht « ma », chemin « Chat › Schwarzes Brett (gelesen & verstanden ✓) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
@@ -321,10 +321,10 @@
    "text": "mitarbeiter, second onglet ouvert avant le passage, écrit anschlaegeRepository.alsGelesen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ma:chat",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-schwarzes-brett"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.alsGelesen : ansicht « ma », chemin « Chat › Schwarzes Brett (gelesen & verstanden ✓) » ; ancre non trouvée dans le code : « mitarbeiter-schwarzes-brett » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:75 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.alsGelesen : ansicht « ma », chemin « Chat › Schwarzes Brett (gelesen & verstanden ✓) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
@@ -2883,10 +2883,10 @@
    "text": "MISSING REASON (G0) de datencenterRepository.unterlageAnfordern : G0 : la demande sans note passe (la note est optionnelle, « Grund / Hinweis (optional) » à l'écran) ; la cloche part sans suffixe de note",
    "rezept": {
     "schirm": "datencenter",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-datencenter-anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche datencenterRepository.unterlageAnfordern : ansicht « datencenter », chemin « Datencenter › Dokument prüfen › 📨 Dokument anfordern » ; ancre non trouvée dans le code : « verwaltung-datencenter-anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DokumentPruefDialog.jsx:153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche datencenterRepository.unterlageAnfordern : ansicht « datencenter », chemin « Datencenter › Dokument prüfen › 📨 Dokument anfordern »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-datencenter-anfordern"
@@ -3027,10 +3027,10 @@
    "text": "Petra Sommer : la cloche « Dokument läuft ab » chez le Mitarbeiter qui porte la pièce, et la ligne de Verlauf unterlage_angefordert (rien n'est écrit dans state:datencenter) (datencenterRepository.unterlageAnfordern), passage du geste",
    "rezept": {
     "schirm": "datencenter",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-datencenter-anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche datencenterRepository.unterlageAnfordern : ansicht « datencenter », chemin « Datencenter › Dokument prüfen › 📨 Dokument anfordern » ; ancre non trouvée dans le code : « verwaltung-datencenter-anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DokumentPruefDialog.jsx:153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche datencenterRepository.unterlageAnfordern : ansicht « datencenter », chemin « Datencenter › Dokument prüfen › 📨 Dokument anfordern »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-datencenter-anfordern"
@@ -3108,10 +3108,10 @@
    "text": "Jonas Reuter (sans le droit) tente datencenterRepository.unterlageAnfordern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "datencenter",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-datencenter-anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche datencenterRepository.unterlageAnfordern : ansicht « datencenter », chemin « Datencenter › Dokument prüfen › 📨 Dokument anfordern » ; ancre non trouvée dans le code : « verwaltung-datencenter-anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DokumentPruefDialog.jsx:153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche datencenterRepository.unterlageAnfordern : ansicht « datencenter », chemin « Datencenter › Dokument prüfen › 📨 Dokument anfordern »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-datencenter-anfordern"
@@ -3185,10 +3185,10 @@
    "text": "STALE VERSION/CAS (S3) de datencenterRepository.unterlageAnfordern : S3 : la porte n'écrit pas elle-même, elle fait écrire la cloche et la ligne de Verlauf ; deux onglets qui réclament deux pièces différentes de m06 se rejouent dans notificationsRepository.sende et les deux cloches subsistent",
    "rezept": {
     "schirm": "datencenter",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-datencenter-anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche datencenterRepository.unterlageAnfordern : ansicht « datencenter », chemin « Datencenter › Dokument prüfen › 📨 Dokument anfordern » ; ancre non trouvée dans le code : « verwaltung-datencenter-anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DokumentPruefDialog.jsx:153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche datencenterRepository.unterlageAnfordern : ansicht « datencenter », chemin « Datencenter › Dokument prüfen › 📨 Dokument anfordern »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-datencenter-anfordern"
@@ -3904,10 +3904,10 @@
    "text": "MISSING REASON (G0) de fahrgemeinschaftenRepository.fahrerAusgefallen : G0 : le constat d'absence ne défait rien ; sans grund la porte écrit avec le motif par défaut « Schicht nicht durchgeführt » (l.1048)",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -4039,10 +4039,10 @@
    "text": "Marek Wolf : le conducteur constaté absent un jour : sa Fahrgemeinschaft porte fahrerFehlt (le lien maId part, le nom reste), un cas et une cloche le disent (fahrgemeinschaftenRepository.fahrerAusgefallen), passage du geste",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -4112,10 +4112,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente fahrgemeinschaftenRepository.fahrerAusgefallen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -4207,10 +4207,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit fahrgemeinschaftenRepository.fahrerAusgefallen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -5304,10 +5304,10 @@
    "text": "MISSING REASON (G0) de fahrgemeinschaftRepository.fahrerAusgefallen : G0 : le constat d'absence ne défait rien ; sans grund la porte écrit avec le motif par défaut « Schicht nicht durchgeführt » (l.459)",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -5432,10 +5432,10 @@
    "text": "Marek Wolf : le conducteur constaté absent un jour, sur les Fahrten manuelles : la Fahrt porte fahrerFehlt (fahrerId nul, nom gardé), ses passagers restent (fahrgemeinschaftRepository.fahrerAusgefallen), passage du geste",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -5505,10 +5505,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente fahrgemeinschaftRepository.fahrerAusgefallen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -5600,10 +5600,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit fahrgemeinschaftRepository.fahrerAusgefallen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -6109,10 +6109,10 @@
    "text": "Dennis Baum : une position de Kfz-Kosten (Steuer, Versicherung, Leasing, Reparatur, Sonstiges) avec son véhicule, son montant et sa date ; elle remonte au Statistiker et à la Verwaltung (fuhrparkRepository.kfzKostenSpeichern), passage du geste",
    "rezept": {
     "schirm": "fzkosten",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-kfzkosten-erfassen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten » ; ancre non trouvée dans le code : « fuhrpark-kfzkosten-erfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-erfassen"
@@ -6189,10 +6189,10 @@
    "text": "Hakan Öz (sans le droit) tente fuhrparkRepository.kfzKostenSpeichern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "fzkosten",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-kfzkosten-erfassen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten » ; ancre non trouvée dans le code : « fuhrpark-kfzkosten-erfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-erfassen"
@@ -6286,10 +6286,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit fuhrparkRepository.kfzKostenSpeichern depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "fzkosten",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-kfzkosten-erfassen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten » ; ancre non trouvée dans le code : « fuhrpark-kfzkosten-erfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-erfassen"
@@ -6437,10 +6437,10 @@
    "text": "Dennis Baum : la fiche d'un véhicule du parc (state:fuhrpark, fahrzeuge) : création ou modification (Kennzeichen, typ, TÜV, ADAC) (fuhrparkRepository.speichern), passage du geste",
    "rezept": {
     "schirm": "fzliste",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-fahrzeug-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.speichern : ansicht « fzliste », chemin « Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten » ; ancre non trouvée dans le code : « fuhrpark-fahrzeug-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:298 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.speichern : ansicht « fzliste », chemin « Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-fahrzeug-anlegen",
@@ -6521,10 +6521,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente fuhrparkRepository.speichern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "fzliste",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-fahrzeug-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.speichern : ansicht « fzliste », chemin « Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten » ; ancre non trouvée dans le code : « fuhrpark-fahrzeug-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:298 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.speichern : ansicht « fzliste », chemin « Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-fahrzeug-anlegen",
@@ -6621,10 +6621,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit fuhrparkRepository.speichern depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "fzliste",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-fahrzeug-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.speichern : ansicht « fzliste », chemin « Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten » ; ancre non trouvée dans le code : « fuhrpark-fahrzeug-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:298 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.speichern : ansicht « fzliste », chemin « Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-fahrzeug-anlegen",
@@ -6782,10 +6782,10 @@
    "text": "Dennis Baum : la police d'assurance d'un véhicule (numéro, période von, bis, prime, statut) (fuhrparkRepository.versicherungSpeichern), passage du geste",
    "rezept": {
     "schirm": "fzversicherung",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-versicherung-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten » ; ancre non trouvée dans le code : « fuhrpark-versicherung-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1882 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-anlegen"
@@ -6865,10 +6865,10 @@
    "text": "Hakan Öz (sans le droit) tente fuhrparkRepository.versicherungSpeichern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "fzversicherung",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-versicherung-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten » ; ancre non trouvée dans le code : « fuhrpark-versicherung-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1882 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-anlegen"
@@ -6965,10 +6965,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit fuhrparkRepository.versicherungSpeichern depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "fzversicherung",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-versicherung-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten » ; ancre non trouvée dans le code : « fuhrpark-versicherung-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1882 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-anlegen"
@@ -12094,10 +12094,10 @@
    "text": "Marek Wolf : la réponse de l'Einsatzleitung à une Klärung (antwort, antwortVon, statut beantwortet) dans state:lnklaerung ; signature antworten(id, antwort, akteur) (klaerungRepository.antworten), passage du geste",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-durch-klaerung-ln"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.antworten : ansicht « durchfuehrung », chemin « Durchführung › KLÄRUNGEN DES LN-MANAGEMENTS › 💬 Antworten » ; ancre non trouvée dans le code : « einsatzleiter-durch-klaerung-ln » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:401 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.antworten : ansicht « durchfuehrung », chemin « Durchführung › KLÄRUNGEN DES LN-MANAGEMENTS › 💬 Antworten »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln"
@@ -12174,10 +12174,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente klaerungRepository.antworten : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-durch-klaerung-ln"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.antworten : ansicht « durchfuehrung », chemin « Durchführung › KLÄRUNGEN DES LN-MANAGEMENTS › 💬 Antworten » ; ancre non trouvée dans le code : « einsatzleiter-durch-klaerung-ln » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:401 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.antworten : ansicht « durchfuehrung », chemin « Durchführung › KLÄRUNGEN DES LN-MANAGEMENTS › 💬 Antworten »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln"
@@ -12269,10 +12269,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit klaerungRepository.antworten depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-durch-klaerung-ln"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.antworten : ansicht « durchfuehrung », chemin « Durchführung › KLÄRUNGEN DES LN-MANAGEMENTS › 💬 Antworten » ; ancre non trouvée dans le code : « einsatzleiter-durch-klaerung-ln » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:401 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.antworten : ansicht « durchfuehrung », chemin « Durchführung › KLÄRUNGEN DES LN-MANAGEMENTS › 💬 Antworten »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln"
@@ -12419,10 +12419,10 @@
    "text": "Carla Ihde : le message aux Sakra de l'équipe d'un Kasten sans LN : une Mitteilung par destinataire dans le magasin state:msgs, et une ligne de Verlauf sakra_angeschrieben qui nomme le chantier, les Sakra et les destinataires réels (ln.sakraAnschreiben), passage du geste",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben » ; ancre non trouvée dans le code : « lnb-sakra-anschreiben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:578 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -12487,10 +12487,10 @@
    "text": "STALE VERSION/CAS (S3) de ln.sakraAnschreiben : C? : aucune version n'existe sur state:msgs et la porte n'en lit aucune ; voir cas ci-dessus, le dernier écrivain gagne sans collision nommée",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben » ; ancre non trouvée dans le code : « lnb-sakra-anschreiben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:578 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -12656,10 +12656,10 @@
    "text": "Carla Ihde : la réclamation de LN d'une Baustellenbox (une entrée offen dans state:lnanfragen, relancée si elle est déjà ouverte) (lnAnfrageRepository.anfordern), passage du geste",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) » ; ancre non trouvée dans le code : « lnb-ln-anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:872 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -12746,10 +12746,10 @@
    "text": "Jonas Reuter (sans le droit) tente lnAnfrageRepository.anfordern : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) » ; ancre non trouvée dans le code : « lnb-ln-anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:872 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -12861,10 +12861,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit lnAnfrageRepository.anfordern depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) » ; ancre non trouvée dans le code : « lnb-ln-anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:872 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -13377,10 +13377,10 @@
    "text": "Carla Ihde : le rec state:ln d'un jour de LN reçu hors de l'app (st whatsapp, avec pruefer) (lnManagementRepository.alsErhalten), passage du geste",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » » ; ancre non trouvée dans le code : « lnb-als-erhalten » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:583 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -13456,10 +13456,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente lnManagementRepository.alsErhalten : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » » ; ancre non trouvée dans le code : « lnb-als-erhalten » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:583 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -13552,10 +13552,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit lnManagementRepository.alsErhalten depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » » ; ancre non trouvée dans le code : « lnb-als-erhalten » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:583 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -13713,10 +13713,10 @@
    "text": "Carla Ihde : le rec de box state:ln (typ manuell, bestaetigt true) avec la période ajustée à la main par le LN-Manager (lnManagementRepository.boxManuellZuordnen), passage du geste",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) » ; ancre non trouvée dans le code : « lnb-box-manuell » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:883 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -13798,10 +13798,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente lnManagementRepository.boxManuellZuordnen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) » ; ancre non trouvée dans le code : « lnb-box-manuell » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:883 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -13905,10 +13905,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit lnManagementRepository.boxManuellZuordnen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) » ; ancre non trouvée dans le code : « lnb-box-manuell » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:883 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -14080,10 +14080,10 @@
    "text": "Carla Ihde : le rec de box confirmé qui passe d'une Baustellenbox à une autre (vonBoxKey supprimé, zielBoxKey posé en typ manuell, bestaetigt true) (lnManagementRepository.boxNeuZuordnen), passage du geste",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box » ; ancre non trouvée dans le code : « lnb-box-neu-zuordnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:570 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -14177,10 +14177,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente lnManagementRepository.boxNeuZuordnen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box » ; ancre non trouvée dans le code : « lnb-box-neu-zuordnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:570 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -14291,10 +14291,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit lnManagementRepository.boxNeuZuordnen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box » ; ancre non trouvée dans le code : « lnb-box-neu-zuordnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:570 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -14455,10 +14455,10 @@
    "text": "Carla Ihde : un rec state:ln neuf (st hochgeladen, quelle ln_manager) avec le fichier déposé par le LN-Manager ; la pièce remplacée va à la corbeille (lnManagementRepository.lnHochladen), passage du geste",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) » ; ancre non trouvée dans le code : « lnb-ln-hochladen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:874 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -14543,10 +14543,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente lnManagementRepository.lnHochladen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) » ; ancre non trouvée dans le code : « lnb-ln-hochladen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:874 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -14648,10 +14648,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit lnManagementRepository.lnHochladen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) » ; ancre non trouvée dans le code : « lnb-ln-hochladen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:874 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -15881,10 +15881,10 @@
    "text": "Carla Ihde : les recs de box state:ln des boxes entièrement couvertes par une période ou une A-Nummer (typ manuell, bestaetigt true), posés en une passe (lnManagementRepository.zeitraumAlleZuordnen), passage du geste",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) » ; ancre non trouvée dans le code : « lnb-zeitraum-multi » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:884 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -16008,10 +16008,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente lnManagementRepository.zeitraumAlleZuordnen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) » ; ancre non trouvée dans le code : « lnb-zeitraum-multi » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:884 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -16131,10 +16131,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit lnManagementRepository.zeitraumAlleZuordnen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) » ; ancre non trouvée dans le code : « lnb-zeitraum-multi » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:884 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -17050,10 +17050,10 @@
    "text": "Marek Wolf : la réponse de l'Einsatzleitung sur un cas : statut « Antwort erhalten » (lohnKlaerungRepository.antworten), passage du geste",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-durch-klaerung-lohn"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.antworten : ansicht « durchfuehrung », chemin « Durchführung › Klärungen des Lohnbüros » ; ancre non trouvée dans le code : « einsatzleiter-durch-klaerung-lohn » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:430 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.antworten : ansicht « durchfuehrung », chemin « Durchführung › Klärungen des Lohnbüros »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn"
@@ -17127,10 +17127,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente lohnKlaerungRepository.antworten : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-durch-klaerung-lohn"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.antworten : ansicht « durchfuehrung », chemin « Durchführung › Klärungen des Lohnbüros » ; ancre non trouvée dans le code : « einsatzleiter-durch-klaerung-lohn » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:430 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.antworten : ansicht « durchfuehrung », chemin « Durchführung › Klärungen des Lohnbüros »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn"
@@ -17225,10 +17225,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit lohnKlaerungRepository.antworten depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-durch-klaerung-lohn"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.antworten : ansicht « durchfuehrung », chemin « Durchführung › Klärungen des Lohnbüros » ; ancre non trouvée dans le code : « einsatzleiter-durch-klaerung-lohn » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:430 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.antworten : ansicht « durchfuehrung », chemin « Durchführung › Klärungen des Lohnbüros »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn"
@@ -19028,10 +19028,10 @@
    "text": "MISSING REASON (G0) de verwaltungRepository.einsatzFreigabeEntscheiden : G0 : freigegeben sans Grund passe (grund null) à l'écran comme à la porte ; pour abgelehnt, l'écran garde le bouton mort tant que le Grund est vide mais la porte écrit quand même sans",
    "rezept": {
     "schirm": "abwesenheiten",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-freigabe-decider"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › Ja, freigeben / Ablehnen » ; ancre non trouvée dans le code : « einsatzleiter-freigabe-decider » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/AbwesenheitenView.jsx:216 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › Ja, freigeben / Ablehnen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-freigabe-decider"
@@ -19177,10 +19177,10 @@
    "text": "Marek Wolf : la décision de l'Einsatzleitung sur une demande de libération : freigegeben (l'homme sort de ses Schichten) ou abgelehnt (les Schichten restent) (verwaltungRepository.einsatzFreigabeEntscheiden), passage du geste",
    "rezept": {
     "schirm": "abwesenheiten",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-freigabe-decider"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › Ja, freigeben / Ablehnen » ; ancre non trouvée dans le code : « einsatzleiter-freigabe-decider » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/AbwesenheitenView.jsx:216 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › Ja, freigeben / Ablehnen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-freigabe-decider"
@@ -19259,10 +19259,10 @@
    "text": "Nils Broder (sans le droit) tente verwaltungRepository.einsatzFreigabeEntscheiden : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "abwesenheiten",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-freigabe-decider"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › Ja, freigeben / Ablehnen » ; ancre non trouvée dans le code : « einsatzleiter-freigabe-decider » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/AbwesenheitenView.jsx:216 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › Ja, freigeben / Ablehnen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-freigabe-decider"
@@ -19359,10 +19359,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.einsatzFreigabeEntscheiden depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "abwesenheiten",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-freigabe-decider"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › Ja, freigeben / Ablehnen » ; ancre non trouvée dans le code : « einsatzleiter-freigabe-decider » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/AbwesenheitenView.jsx:216 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › Ja, freigeben / Ablehnen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-freigabe-decider"
@@ -19523,10 +19523,10 @@
    "text": "Petra Sommer : l'ouverture tracée (DSGVO Art. 9) d'un document médical : une ligne d'accès dans medizinischZugriffe de la Personalakte et une ligne de Verlauf, le fichier est rendu (verwaltungRepository.medizinischOeffnen), passage du geste",
    "rezept": {
     "schirm": "medizinisch",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-medizinisch-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.medizinischOeffnen : ansicht « medizinisch », chemin « Medizinische Unterlagen › 🔓 Öffnen (protokolliert) » ; ancre non trouvée dans le code : « verwaltung-medizinisch-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2455 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.medizinischOeffnen : ansicht « medizinisch », chemin « Medizinische Unterlagen › 🔓 Öffnen (protokolliert) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-medizinisch-oeffnen"
@@ -19599,10 +19599,10 @@
    "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.medizinischOeffnen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "medizinisch",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-medizinisch-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.medizinischOeffnen : ansicht « medizinisch », chemin « Medizinische Unterlagen › 🔓 Öffnen (protokolliert) » ; ancre non trouvée dans le code : « verwaltung-medizinisch-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2455 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.medizinischOeffnen : ansicht « medizinisch », chemin « Medizinische Unterlagen › 🔓 Öffnen (protokolliert) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-medizinisch-oeffnen"
@@ -19692,10 +19692,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.medizinischOeffnen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "medizinisch",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-medizinisch-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.medizinischOeffnen : ansicht « medizinisch », chemin « Medizinische Unterlagen › 🔓 Öffnen (protokolliert) » ; ancre non trouvée dans le code : « verwaltung-medizinisch-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2455 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.medizinischOeffnen : ansicht « medizinisch », chemin « Medizinische Unterlagen › 🔓 Öffnen (protokolliert) »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-medizinisch-oeffnen"
@@ -19838,10 +19838,10 @@
    "text": "LIVE RIGHT REMOVED (V1) de ln.sakraAnschreiben : V? : INJOUABLE pour la même raison. Retirer « ln » à la Disposition dans la Rechte-Matrix pendant que l'écran est ouvert ferme la VUE au prochain rendu, mais la fonction du hook, elle, continuerait d'écrire si elle était appelée : elle ne relit aucun droit.",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben » ; ancre non trouvée dans le code : « lnb-sakra-anschreiben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:578 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -22182,10 +22182,10 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente klaerungRepository.antworten : refus",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-durch-klaerung-ln"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.antworten : ansicht « durchfuehrung », chemin « Durchführung › KLÄRUNGEN DES LN-MANAGEMENTS › 💬 Antworten » ; ancre non trouvée dans le code : « einsatzleiter-durch-klaerung-ln » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:401 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.antworten : ansicht « durchfuehrung », chemin « Durchführung › KLÄRUNGEN DES LN-MANAGEMENTS › 💬 Antworten »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln"
@@ -22263,10 +22263,10 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente lohnKlaerungRepository.antworten : refus",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-durch-klaerung-lohn"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.antworten : ansicht « durchfuehrung », chemin « Durchführung › Klärungen des Lohnbüros » ; ancre non trouvée dans le code : « einsatzleiter-durch-klaerung-lohn » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:430 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.antworten : ansicht « durchfuehrung », chemin « Durchführung › Klärungen des Lohnbüros »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn"
@@ -22453,10 +22453,10 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente verwaltungRepository.einsatzFreigabeEntscheiden : refus",
    "rezept": {
     "schirm": "abwesenheiten",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-freigabe-decider"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › Ja, freigeben / Ablehnen » ; ancre non trouvée dans le code : « einsatzleiter-freigabe-decider » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/AbwesenheitenView.jsx:216 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › Ja, freigeben / Ablehnen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-freigabe-decider"
@@ -22534,10 +22534,10 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente verwaltungRepository.einsatzFreigabeZurueckziehen : refus",
    "rezept": {
     "schirm": "abwesenheiten",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-freigabe-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeZurueckziehen : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › ↩ Entscheidung zurücknehmen » ; ancre non trouvée dans le code : « einsatzleiter-freigabe-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/AbwesenheitenView.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeZurueckziehen : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › ↩ Entscheidung zurücknehmen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-freigabe-zuruecknehmen",
@@ -22719,10 +22719,10 @@
    "text": "Jonas Reuter, droit retiré dans la même session, tente anschlaegeRepository.alsGelesen : refus",
    "rezept": {
     "schirm": "ma:chat",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-schwarzes-brett"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.alsGelesen : ansicht « ma », chemin « Chat › Schwarzes Brett (gelesen & verstanden ✓) » ; ancre non trouvée dans le code : « mitarbeiter-schwarzes-brett » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:75 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.alsGelesen : ansicht « ma », chemin « Chat › Schwarzes Brett (gelesen & verstanden ✓) »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-schwarzes-brett"
@@ -22802,10 +22802,10 @@
    "text": "Jonas Reuter, droit retiré dans la même session, tente anschlaegeRepository.lesungZuruecknehmen : refus",
    "rezept": {
     "schirm": "ma:chat",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-schwarzes-brett"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schwarzes Brett › Lesebestätigung zurücknehmen » ; ancre non trouvée dans le code : « mitarbeiter-schwarzes-brett » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:75 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schwarzes Brett › Lesebestätigung zurücknehmen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -23000,10 +23000,10 @@
    "text": "Carla Ihde, droit retiré dans la même session, tente lnAnfrageRepository.anfordern : refus",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) » ; ancre non trouvée dans le code : « lnb-ln-anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:872 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -23595,10 +23595,10 @@
    "text": "mitarbeiter tente anschlaegeRepository.lesungZuruecknehmen sans motif : refus (le retrait d'une Lesebestätigung posée par erreur (la ligne de Verlauf garde qui l'avait posée, quand, et pourquoi elle tombe))",
    "rezept": {
     "schirm": "ma:chat",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-schwarzes-brett"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schwarzes Brett › Lesebestätigung zurücknehmen » ; ancre non trouvée dans le code : « mitarbeiter-schwarzes-brett » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:75 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schwarzes Brett › Lesebestätigung zurücknehmen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -23768,10 +23768,10 @@
    "text": "mitarbeiter : le retrait d'une Lesebestätigung posée par erreur (la ligne de Verlauf garde qui l'avait posée, quand, et pourquoi elle tombe) (anschlaegeRepository.lesungZuruecknehmen), passage du geste",
    "rezept": {
     "schirm": "ma:chat",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-schwarzes-brett"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schwarzes Brett › Lesebestätigung zurücknehmen » ; ancre non trouvée dans le code : « mitarbeiter-schwarzes-brett » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:75 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schwarzes Brett › Lesebestätigung zurücknehmen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -23854,10 +23854,10 @@
    "text": "mitarbeiter (sans le droit) tente anschlaegeRepository.lesungZuruecknehmen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "ma:chat",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-schwarzes-brett"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schwarzes Brett › Lesebestätigung zurücknehmen » ; ancre non trouvée dans le code : « mitarbeiter-schwarzes-brett » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:75 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schwarzes Brett › Lesebestätigung zurücknehmen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -23956,10 +23956,10 @@
    "text": "mitarbeiter, second onglet ouvert avant le passage, écrit anschlaegeRepository.lesungZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ma:chat",
-    "ankerVorschlag": [
+    "anker": [
      "mitarbeiter-schwarzes-brett"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schwarzes Brett › Lesebestätigung zurücknehmen » ; ancre non trouvée dans le code : « mitarbeiter-schwarzes-brett » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/anschlaege/components/MaAnschlaege.jsx:75 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche anschlaegeRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schwarzes Brett › Lesebestätigung zurücknehmen »"
    },
    "funktion": [
     "BE|projektmanager|pm-aushang-suivi",
@@ -25600,10 +25600,10 @@
    "text": "Marek Wolf : le conducteur constaté absent reprend sa place (fahrerFehlt levé, lien maId rendu) et la cloche « Fahrer fehlt » est retirée (fahrgemeinschaftenRepository.fahrerZurueck), passage du geste",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerZurueck : ansicht « durchfuehrung », chemin « Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerZurueck : ansicht « durchfuehrung », chemin « Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -25672,10 +25672,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente fahrgemeinschaftenRepository.fahrerZurueck : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerZurueck : ansicht « durchfuehrung », chemin « Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerZurueck : ansicht « durchfuehrung », chemin « Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -25766,10 +25766,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit fahrgemeinschaftenRepository.fahrerZurueck depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerZurueck : ansicht « durchfuehrung », chemin « Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerZurueck : ansicht « durchfuehrung », chemin « Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -26414,10 +26414,10 @@
    "text": "Marek Wolf : le conducteur constaté absent reprend sa place sur les Fahrten manuelles (fahrerFehlt levé, fahrerId rendu) (fahrgemeinschaftRepository.fahrerZurueck), passage du geste",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerZurueck : ansicht « durchfuehrung », chemin « Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerZurueck : ansicht « durchfuehrung », chemin « Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -26486,10 +26486,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente fahrgemeinschaftRepository.fahrerZurueck : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerZurueck : ansicht « durchfuehrung », chemin « Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerZurueck : ansicht « durchfuehrung », chemin « Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -26580,10 +26580,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit fahrgemeinschaftRepository.fahrerZurueck depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerZurueck : ansicht « durchfuehrung », chemin « Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerZurueck : ansicht « durchfuehrung », chemin « Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -27187,10 +27187,10 @@
    "text": "Dennis Baum tente fuhrparkRepository.kfzKostenLoeschen sans motif : refus (le retrait d'une position de Kfz-Kosten (le montant sort de toutes les sommes du parc))",
    "rezept": {
     "schirm": "fzkosten",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-kfzkosten-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen » ; ancre non trouvée dans le code : « fuhrpark-kfzkosten-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2002 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-loeschen"
@@ -27347,10 +27347,10 @@
    "text": "Dennis Baum : le retrait d'une position de Kfz-Kosten (le montant sort de toutes les sommes du parc) (fuhrparkRepository.kfzKostenLoeschen), passage du geste",
    "rezept": {
     "schirm": "fzkosten",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-kfzkosten-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen » ; ancre non trouvée dans le code : « fuhrpark-kfzkosten-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2002 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-loeschen"
@@ -27426,10 +27426,10 @@
    "text": "Hakan Öz (sans le droit) tente fuhrparkRepository.kfzKostenLoeschen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "fzkosten",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-kfzkosten-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen » ; ancre non trouvée dans le code : « fuhrpark-kfzkosten-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2002 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-loeschen"
@@ -27519,10 +27519,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit fuhrparkRepository.kfzKostenLoeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "fzkosten",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-kfzkosten-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen » ; ancre non trouvée dans le code : « fuhrpark-kfzkosten-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2002 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-loeschen"
@@ -27687,10 +27687,10 @@
    "text": "Dennis Baum : le retrait d'un véhicule avec tout ce qui pend dessous (périodes, événements, coûts, assurances, documents, procès-verbaux) ; les demandes qui le nomment sont fermées « Fahrzeug entfernt » (fuhrparkRepository.loeschen), passage du geste",
    "rezept": {
     "schirm": "fzliste",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-fahrzeug-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.loeschen : ansicht « fzliste », chemin « Fahrzeugliste › 🗑 Löschen » ; ancre non trouvée dans le code : « fuhrpark-fahrzeug-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:211 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.loeschen : ansicht « fzliste », chemin « Fahrzeugliste › 🗑 Löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-fahrzeug-loeschen"
@@ -27761,10 +27761,10 @@
    "text": "Dennis Baum tente fuhrparkRepository.versicherungLoeschen sans motif : refus (le retrait d'une police d'assurance (le véhicule n'a plus de couverture au dossier))",
    "rezept": {
     "schirm": "fzversicherung",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-versicherung-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen » ; ancre non trouvée dans le code : « fuhrpark-versicherung-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1896 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-loeschen"
@@ -27911,10 +27911,10 @@
    "text": "Dennis Baum : le retrait d'une police d'assurance (le véhicule n'a plus de couverture au dossier) (fuhrparkRepository.versicherungLoeschen), passage du geste",
    "rezept": {
     "schirm": "fzversicherung",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-versicherung-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen » ; ancre non trouvée dans le code : « fuhrpark-versicherung-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1896 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-loeschen"
@@ -27990,10 +27990,10 @@
    "text": "Hakan Öz (sans le droit) tente fuhrparkRepository.versicherungLoeschen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "fzversicherung",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-versicherung-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen » ; ancre non trouvée dans le code : « fuhrpark-versicherung-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1896 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-loeschen"
@@ -28083,10 +28083,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit fuhrparkRepository.versicherungLoeschen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "fzversicherung",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-versicherung-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen » ; ancre non trouvée dans le code : « fuhrpark-versicherung-loeschen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1896 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-loeschen"
@@ -29986,10 +29986,10 @@
    "text": "Carla Ihde tente lnManagementRepository.boxZuordnungAufheben sans motif : refus (le rec de box confirmé (bestaetigt retombe à false, tage vidés, trace zuordnungZurueck avec qui, quand et pourquoi))",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) » ; ancre non trouvée dans le code : « lnb-box-zuordnung-aufheben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1017 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -30147,10 +30147,10 @@
    "text": "Carla Ihde : le rec de box confirmé (bestaetigt retombe à false, tage vidés, trace zuordnungZurueck avec qui, quand et pourquoi) (lnManagementRepository.boxZuordnungAufheben), passage du geste",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) » ; ancre non trouvée dans le code : « lnb-box-zuordnung-aufheben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1017 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -30233,10 +30233,10 @@
    "text": "Qualitätsmanagement (sans le droit) tente lnManagementRepository.boxZuordnungAufheben : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) » ; ancre non trouvée dans le code : « lnb-box-zuordnung-aufheben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1017 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -30336,10 +30336,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit lnManagementRepository.boxZuordnungAufheben depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) » ; ancre non trouvée dans le code : « lnb-box-zuordnung-aufheben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1017 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -34067,10 +34067,10 @@
    "text": "Marek Wolf tente verwaltungRepository.einsatzFreigabeZurueckziehen sans motif : refus (la reprise d'une décision de libération déjà tranchée : la demande repasse à offen, avec motif)",
    "rezept": {
     "schirm": "abwesenheiten",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-freigabe-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeZurueckziehen : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › ↩ Entscheidung zurücknehmen » ; ancre non trouvée dans le code : « einsatzleiter-freigabe-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/AbwesenheitenView.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeZurueckziehen : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › ↩ Entscheidung zurücknehmen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-freigabe-zuruecknehmen",
@@ -34235,10 +34235,10 @@
    "text": "Marek Wolf : la reprise d'une décision de libération déjà tranchée : la demande repasse à offen, avec motif (verwaltungRepository.einsatzFreigabeZurueckziehen), passage du geste",
    "rezept": {
     "schirm": "abwesenheiten",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-freigabe-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeZurueckziehen : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › ↩ Entscheidung zurücknehmen » ; ancre non trouvée dans le code : « einsatzleiter-freigabe-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/AbwesenheitenView.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeZurueckziehen : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › ↩ Entscheidung zurücknehmen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-freigabe-zuruecknehmen",
@@ -34318,10 +34318,10 @@
    "text": "Nils Broder (sans le droit) tente verwaltungRepository.einsatzFreigabeZurueckziehen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "abwesenheiten",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-freigabe-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeZurueckziehen : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › ↩ Entscheidung zurücknehmen » ; ancre non trouvée dans le code : « einsatzleiter-freigabe-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/AbwesenheitenView.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeZurueckziehen : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › ↩ Entscheidung zurücknehmen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-freigabe-zuruecknehmen",
@@ -34418,10 +34418,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.einsatzFreigabeZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "abwesenheiten",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-freigabe-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeZurueckziehen : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › ↩ Entscheidung zurücknehmen » ; ancre non trouvée dans le code : « einsatzleiter-freigabe-zuruecknehmen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/AbwesenheitenView.jsx:294 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeZurueckziehen : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › ↩ Entscheidung zurücknehmen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-freigabe-zuruecknehmen",
@@ -36131,10 +36131,10 @@
    "text": "RÜCKWEG (R2) de datencenterRepository.unterlageAnfordern : R2 : réclamer la pièce avec une note, la réclamer de nouveau avec la note d'avant par la même porte (même id de cloche) et relire : la cloche de m06 porte le dernier texte, jamais deux cloches",
    "rezept": {
     "schirm": "datencenter",
-    "ankerVorschlag": [
+    "anker": [
      "verwaltung-datencenter-anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche datencenterRepository.unterlageAnfordern : ansicht « datencenter », chemin « Datencenter › Dokument prüfen › 📨 Dokument anfordern » ; ancre non trouvée dans le code : « verwaltung-datencenter-anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/datencenter/components/DokumentPruefDialog.jsx:153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche datencenterRepository.unterlageAnfordern : ansicht « datencenter », chemin « Datencenter › Dokument prüfen › 📨 Dokument anfordern »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-datencenter-anfordern"
@@ -36278,10 +36278,10 @@
    "text": "RÜCKWEG (R2) de fahrgemeinschaftenRepository.fahrerAusgefallen : R2 : la reprise passe par la porte jumelle fahrerZurueck : poser fahrerFehlt pour m14, rendre le conducteur, relire : B06 du 29.11 a de nouveau m14 au volant et la cloche fg-fahrer-fehlt:m14 est retirée",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -36480,10 +36480,10 @@
    "text": "RÜCKWEG (R2) de fahrgemeinschaftRepository.fahrerAusgefallen : R2 : la reprise passe par la porte jumelle fahrerZurueck : poser fahrerFehlt pour m01, rendre le conducteur, relire : la Fahrt B05 du 29.11 a de nouveau m01 au volant",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgProbleme.jsx:68 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -36629,10 +36629,10 @@
    "text": "RÜCKWEG (R2) de fuhrparkRepository.versicherungSpeichern : R2 : poser la prime 120 € sur la police (id fixe), reposer l'ancienne prime 110 € par la même porte, relire l'écran Versicherung : la prime d'origine est revenue ; la création de la police se défait par versicherungLoeschen",
    "rezept": {
     "schirm": "fzversicherung",
-    "ankerVorschlag": [
+    "anker": [
      "fuhrpark-versicherung-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten » ; ancre non trouvée dans le code : « fuhrpark-versicherung-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1882 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-anlegen"
@@ -36901,10 +36901,10 @@
    "text": "RÜCKWEG (R2) de klaerungRepository.antworten : R2 : répondre avec un autre texte, puis reposer l'ancienne réponse par la même porte (antwort remplacée, statut beantwortet) ; l'écran Durchführung relit la réponse d'avant",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-durch-klaerung-ln"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.antworten : ansicht « durchfuehrung », chemin « Durchführung › KLÄRUNGEN DES LN-MANAGEMENTS › 💬 Antworten » ; ancre non trouvée dans le code : « einsatzleiter-durch-klaerung-ln » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:401 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.antworten : ansicht « durchfuehrung », chemin « Durchführung › KLÄRUNGEN DES LN-MANAGEMENTS › 💬 Antworten »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln"
@@ -36973,10 +36973,10 @@
    "text": "RÜCKWEG (R2) de ln.sakraAnschreiben : R? : il n'y a pas de chemin de retour. Un message envoyé ne se reprend pas par cette porte, et aucune autre porte du domaine ne le retire ; le destinataire peut le marquer lu, l'expéditeur ne peut pas le défaire.",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben » ; ancre non trouvée dans le code : « lnb-sakra-anschreiben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:578 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -37137,10 +37137,10 @@
    "text": "RÜCKWEG (R2) de lnManagementRepository.boxNeuZuordnen : R2 : on déplace le rec de B03 vers B04, puis on repose l'ancienne adresse par la même porte (box source et cible échangées) ; l'écran relit la période confirmée sur B03 et plus rien sur B04",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box » ; ancre non trouvée dans le code : « lnb-box-neu-zuordnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:570 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -37435,10 +37435,10 @@
    "text": "RÜCKWEG (R2) de lnManagementRepository.zeitraumAlleZuordnen : R2 : une période posée en bloc ne se repose pas par la même porte ; le retour est boxZuordnungAufheben, box par box (annotation @rueckweg l.618) : on relit chaque box avec bestaetigt false et sa trace zuordnungZurueck",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) » ; ancre non trouvée dans le code : « lnb-zeitraum-multi » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:884 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -37503,10 +37503,10 @@
    "text": "RÜCKWEG (R2) de lohnKlaerungRepository.antworten : R2 : la réponse ne se repose pas par antworten (la seconde réponse est refusée) ; la reprise passe par fragen, qui remet le cas à « Frage gesendet », puis la réponse peut être redonnée. Lohn rejoue fragen",
    "rezept": {
     "schirm": "durchfuehrung",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-durch-klaerung-lohn"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.antworten : ansicht « durchfuehrung », chemin « Durchführung › Klärungen des Lohnbüros » ; ancre non trouvée dans le code : « einsatzleiter-durch-klaerung-lohn » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:430 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.antworten : ansicht « durchfuehrung », chemin « Durchführung › Klärungen des Lohnbüros »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn"
@@ -37925,10 +37925,10 @@
    "text": "RÜCKWEG (R2) de verwaltungRepository.einsatzFreigabeEntscheiden : R2 contredit la source : après freigegeben, reposer l'autre valeur (abgelehnt) par la même porte est refusé, une décision ne se reprend pas elle-même ; le retour passe par einsatzFreigabeZurueckziehen",
    "rezept": {
     "schirm": "abwesenheiten",
-    "ankerVorschlag": [
+    "anker": [
      "einsatzleiter-freigabe-decider"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › Ja, freigeben / Ablehnen » ; ancre non trouvée dans le code : « einsatzleiter-freigabe-decider » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/abwesenheit/components/AbwesenheitenView.jsx:216 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › Ja, freigeben / Ablehnen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-freigabe-decider"
@@ -38243,10 +38243,10 @@
    "text": "RÜCKWEG (R0) de lnManagementRepository.boxZuordnungAufheben : R0 : la porte défait la période posée par boxManuellZuordnen (bestaetigt true devient false, les jours redeviennent « ohne LN ») ; l'écran Leistungsnachweise relit la box non confirmée avec le motif de reprise",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) » ; ancre non trouvée dans le code : « lnb-box-zuordnung-aufheben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1017 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -38971,10 +38971,10 @@
    "text": "Carla Ihde défait lnAnfrageRepository.anfordern par lnAnfrageRepository.erledigen : l'état d'avant revient",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) » ; ancre non trouvée dans le code : « lnb-ln-anfordern » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:872 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -39052,10 +39052,10 @@
    "text": "Carla Ihde défait lnManagementRepository.alsErhalten par lnManagementRepository.akzeptanzZuruecknehmen : l'état d'avant revient",
    "rezept": {
     "schirm": "ln",
-    "ankerVorschlag": [
+    "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » » ; ancre non trouvée dans le code : « lnb-als-erhalten » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:583 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"

@@ -192,17 +192,61 @@ export function methodenVonObjekt(zeilen, nz, startIdx) {
 }
 
 /** Les repositories d'un fichier : nom exporté, méthodes, `nurLesen`. */
+/**
+ * LE TEXTE D'UNE DÉCLARATION, BORNÉ PAR CE QUI LA TERMINE VRAIMENT — le
+ * prochain `export const`, ou la fin du fichier.
+ *
+ * 15.10.2026 (K12, sur une mesure de K1). Une FENÊTRE DEVINÉE est précisément
+ * ce qui a créé le défaut que ce helper répare : la forme (a) cherchait
+ * `nurLesen` collé à l'accolade, et une première tentative de correction a
+ * pris une fenêtre de 600 caractères — l'appel réel de
+ * `src/modules/chat/repository.js:1132` en fait 1 107, et son `nurLesen` est
+ * au caractère 649. La fenêtre aurait donc laissé le défaut sur la seule
+ * porte qui le portait, tout en faisant VERT un témoin synthétique plus
+ * court : la pire des deux issues.
+ *
+ * La borne est donc STRUCTURELLE. Le texte nu (`nacktAlle`) ne peut pas
+ * servir ici : il vide aussi le contenu des chaînes, donc les noms déclarés
+ * y sont perdus.
+ */
+function erklaerungsText(text, von) {
+  const rest = text.slice(von);
+  const naechste = /\n\s*export\s+const\s/.exec(rest.slice(1));
+  return naechste ? rest.slice(0, naechste.index + 1) : rest;
+}
+
 export function repositoriesVon(text, datei) {
   const zeilen = text.split("\n");
   const nz = nacktAlle(zeilen);
   const raus = [];
   // (a) export const xRepository = seriellesRepository(KEY, _roh, { nurLesen: [...] })
-  const reSer = /export\s+const\s+([A-Za-z_$][\w$]*)\s*=\s*seriellesRepository\(\s*[^,]+,\s*([A-Za-z_$][\w$]*)\s*(?:,\s*\{\s*nurLesen\s*:\s*\[([^\]]*)\])?/g;
+  //     15.10.2026 (K12, sur une mesure de K1) — UN COMMENTAIRE N'EFFACE PLUS
+  //     LA DÉCLARATION. Cette forme exigeait `{` IMMÉDIATEMENT suivi de
+  //     `nurLesen` (`\{\s*nurLesen`), et `\s*` ne franchit pas un
+  //     commentaire. Or la maison commente ses décisions :
+  //     `src/modules/chat/repository.js:1132` pose NEUF lignes de commentaire
+  //     entre l'accolade et son `nurLesen`, et les quatre lectures déclarées
+  //     étaient perdues. Mesuré : `chatRepository.abteilungPosteingang` était
+  //     comptée porte d'ÉCRITURE.
+  //     ET CE QUE CE DÉFAUT N'A PAS FAIT, dit aussi, parce que je l'avais
+  //     d'abord écrit de travers : il n'a PAS créé de faux rouge. Le FAIL que
+  //     cette porte porte au banc (LIVE RIGHT REMOVED) est une mesure NOMMÉE
+  //     par la preuve, et la loi du 13.10 la garde telle quelle même sur une
+  //     lecture (nommé vaut mesuré). Après correction : portes d'écriture
+  //     513 → 512, lectures 159 → 160, et AUCUNE cellule des colonnes banc et
+  //     écran ne change. Le piège était donc LATENT, comme celui de l'alias
+  //     d'import, et je ne gonflerai pas le gain.
+  //     La forme (a bis) ci-dessous ne tombait pas dans ce trou : elle capture
+  //     une QUEUE puis cherche `nurLesen` dedans. C'est donc SON idiome qui
+  //     est appliqué ici, et non une technique neuve : deux formes de la même
+  //     déclaration ne doivent pas lire leur `nurLesen` de deux façons.
+  const reSer = /export\s+const\s+([A-Za-z_$][\w$]*)\s*=\s*seriellesRepository\(\s*[^,]+,\s*([A-Za-z_$][\w$]*)/g;
   let m;
   while ((m = reSer.exec(text))) {
-    const [, expName, rohName, nurLesenRoh] = m;
+    const [, expName, rohName] = m;
+    const nlSer = /nurLesen\s*:\s*\[([^\]]*)\]/.exec(erklaerungsText(text, m.index));
     const nurLesen = new Set(
-      (nurLesenRoh || "").split(",").map((s) => s.trim().replace(/^["']|["']$/g, "")).filter(Boolean),
+      (nlSer ? nlSer[1] : "").split(",").map((s) => s.trim().replace(/^["']|["']$/g, "")).filter(Boolean),
     );
     const idx = nz.findIndex((l) => new RegExp(`^(?:const|let|var)\\s+${rohName}\\s*=\\s*\\{`).test(l));
     if (idx < 0) continue;
@@ -422,12 +466,48 @@ export function domaenePortenVon(wurzel = join(REPO_STANDARD, "src")) {
 }
 
 /** LECTURE ou ÉCRITURE. Deux règles, dans cet ordre :
- *  ① la maison l'a déclarée `nurLesen` → lecture, sans discussion ;
+ *  ① la maison l'a déclarée `nurLesen` → lecture, SAUF si son corps PROPRE
+ *     atteint une marque d'écriture (15.10.2026, trouvaille de K1) ;
  *  ② un nom de lecture est une lecture, SAUF si le corps pose quelque
  *     chose sur le disque (`statusSetzen` délègue, `einstellungenSpeichern`
  *     écrit) ; tout le reste ÉCRIT. */
-export function schreibt({ name, koerper }, nurLesen, streng = false) {
-  if (nurLesen && nurLesen.has(name)) return false;
+export function schreibt({ name, koerper, eigenKoerper }, nurLesen, streng = false) {
+  // 15.10.2026 · K1 → K12 — `nurLesen` EST UNE DÉCISION DE FILE, PAS
+  // D'ÉCRITURE, ET JE CONFONDAIS LES DEUX.
+  //
+  //  `seriellesRepository` le dit lui-même (`lib/storage.js:1537`) :
+  //  « `nurLesen` : méthodes laissées hors file (lectures pures, très
+  //  fréquentes) ». C'est une exemption de SÉRIALISATION — elle saute aussi la
+  //  garde du droit, qui vit dans le wrapper. Rien là-dedans ne dit que la
+  //  méthode n'écrit pas le monde : « lectures pures » est l'INTENTION de la
+  //  maison, et une intention n'est pas une mesure.
+  //
+  //  LE CAS QUI L'A PROUVÉ, ET IL EST À MOI. `chatRepository.abteilungPosteingang`
+  //  est déclarée `nurLesen` (file « chat:schreiben ») et son corps PROPRE
+  //  écrit : `chatIndexEintragen` → `sSet("state:chatindex", …)`, puis
+  //  `logEreignis`. Le même fichier, le même jour, le dit en clair : « ET LA
+  //  RÉPARATION SE DIT. Elle écrit l'index de la sauvegarde ». J'avais classé
+  //  cette porte en LECTURE sur la foi de la déclaration, publié 512 au lieu
+  //  de 513, et fait rougir TROIS bancs d'autres lots que j'ai routés comme
+  //  leur retard. Le retard était le mien.
+  //
+  //  POURQUOI LE CORPS *PROPRE* ET NON LE CORPS RASSEMBLÉ : K1 m'a prévenue, et
+  //  mesuré, elle a raison. Sur le corps rassemblé, `lehrenRepository.holen`
+  //  (trois lignes, un seul `sGet`) passerait écrivante parce que `korpusVon`
+  //  y assemble ses méthodes SŒURS et leurs `sSet`. Un critère qui accuse une
+  //  lecture pure ne vaut pas mieux que celui qui blanchit une écriture.
+  //
+  //  CE QUE CE CRITÈRE MANQUE, ET JE LE NOMME PLUTÔT QUE DE L'ÉLARGIR :
+  //  `materialRepository.uebersicht` est une façade d'une ligne
+  //  (`return kv.uebersicht()`) dont le délégué écrit vraiment
+  //  (`sSet(MATERIAL_KEY, neu)`). Son corps propre n'écrit pas, donc elle
+  //  reste classée lecture ici. Élargir au corps rassemblé la rattraperait ET
+  //  rattraperait `holen` : il faudrait distinguer une délégation RÉELLE d'une
+  //  sœur sur-assemblée, ce qui est la même dette que l'asymétrie de
+  //  `korpusVon`. Je ne tranche pas ça dans la même fenêtre où j'ai déjà
+  //  déplacé un chiffre.
+  if (nurLesen && nurLesen.has(name))
+    return SCHREIB_MARKEN.test(eigenKoerper || "");
   // ③ LES PORTES DE src/lib SE JUGENT STRICTEMENT. Un repository DECLARE
   // ses lectures (`nurLesen`) : ce qu'il ne declare pas, il l'ecrit, et la
   // presomption d'ecriture est juste. src/lib n'a aucune declaration de ce

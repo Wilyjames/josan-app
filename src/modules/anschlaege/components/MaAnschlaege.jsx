@@ -72,7 +72,7 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
         // une lecture que rien ne justifie.
         const musErneutLesen = !!signiertAm && !lesungGueltig(a, signiertAm);
         return (
-          <div key={a.id} className={"ma-an-item" + (gelesen ? "" : " ungelesen")}>
+          <div key={a.id} className={"ma-an-item" + (gelesen ? "" : " ungelesen")} data-anker="mitarbeiter-schwarzes-brett" data-id={a.id}>
             <div className="ma-an-titel">{a.titel}</div>
             <div className="ma-an-text">{a.text}</div>
             {/* ============================================================

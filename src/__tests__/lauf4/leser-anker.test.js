@@ -21,7 +21,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
-import { leseBaum, portee, schirmWurzeln, pruefeTabelle, resigner, schirmLage, TABELLE_DATEI } from "../../../scripts/v10/lauf4/leser-anker.mjs";
+import { leseBaum, portee, schirmWurzeln, pruefeTabelle, resigner, schirmLage, RE_ORT_OHNE_SCHIRM, TABELLE_DATEI } from "../../../scripts/v10/lauf4/leser-anker.mjs";
 
 const B = leseBaum();
 
@@ -286,32 +286,38 @@ describe("LAUF 4 · le retrait par citation, et la sortie d'un « sans écran »
   });
 
   it("⑯ une marque de retrait posée trop tôt est une dérive nommée, jamais une faute", () => {
-    // PAS `objekt` : son retrait réel par K4 (7ae787d45) a depuis fait tomber
-    //  son compte à 30 réel contre 7 sans écran — forcer « sans écran » dessus
-    //  rougirait maintenant À JUSTE TITRE (schirmLage, reel > sans), et ce
-    //  serait une faute MÉRITÉE, pas le cas que ce test veut montrer. Le nom
-    //  choisi ici est entièrement « sans écran » dans le Drehbuch courant
-    //  (zéro citation sur un écran réel), donc immunisé à ce chevauchement.
-    const r = seul("verwaltung-radare-dokumente", { proposition: "ohne-schirm", motif: "x".repeat(90), retire: { par: "K4", tete: "7ae787d45" } });
+    // PAS `objekt`, PAS `verwaltung-radare-dokumente` (son remplaçant du
+    //  15.10) : les deux ont depuis été posés par un lot ANC (le second par
+    //  ANC3, `data-anker="verwaltung-radare-dokumente"` sur
+    //  VerwaltungBereich.jsx). RÈGLE DE LA MAISON : un témoin qui vit sur un
+    //  nom réel du Drehbuch est l'otage de la prochaine pose. `jg-root` ne
+    //  l'est pas : c'est le CONTENEUR RACINE DE L'APPLICATION (`#jg-root`),
+    //  cité une fois par le lot `v3` sur l'écran `anmeldung` — un trou
+    //  d'inventaire que la coordination a déjà pris (ANKER-LECTEUR-V3.json),
+    //  jamais une ancre de fonctionnalité qu'un lot ANC poserait. Aucune pose
+    //  ne peut jamais la fermer : c'est un témoin stable pour de bon.
+    const r = pruefeTabelle({ "jg-root": { proposition: "ohne-schirm", motif: "x".repeat(90), retire: { par: "K4", tete: "7ae787d45" } } }, ["v3"], true);
     expect(r.fehler, r.fehler.join(" | ")).toEqual([]);
-    expect(r.abweichungen.join(" ")).toContain("verwaltung-radare-dokumente");
+    expect(r.abweichungen.join(" ")).toContain("jg-root");
     expect(r.abweichungen.join(" ")).toContain("encore cité");
   });
 
   it("⑰ « sans bouton » dans un `ort` NE VEUT PAS DIRE « sans écran »", () => {
-    // LA CORRECTION A FAILLI EN CASSER UNE AUTRE. Le premier motif, repris tel
-    //  quel du libellé d'écran, déclarait « sans écran » quatorze `ort` qui
-    //  disent le contraire : « à l'ouverture de l'écran, sans bouton », c'est un
-    //  écran qui s'ouvre, et « aucun bouton ne supprime … la corbeille SE LIT
-    //  dans Anträge › Papierkorb » nomme l'endroit où ça se lit. Un garde qui
-    //  crie toujours n'avertit plus ; un garde qui range du mauvais côté est pire.
-    const r = seul("urlaubverw", { proposition: "ohne-schirm", motif: "x".repeat(90) });
-    const z = r.zeilen.find((z) => z.nom === "urlaubverw");
-    expect(z.citations.every((c) => /sans bouton/i.test(c.ort || "")), "le témoin a changé de forme").toBe(true);
-    expect(z.surEcranReel, "« sans bouton » a été pris pour « sans écran »").toBe(z.n);
-    expect(z.sansEcran).toBe(0);
-    // Et la décision « sans écran » y est donc une FAUTE, ce qu'elle doit rester.
-    expect(r.fehler.join(" ")).toContain("urlaubverw");
+    // INVARIANT, PAS UN NOM RÉEL (`urlaubverw` a depuis été posé par ANC3,
+    //  même famille que ⑯ : « son voisin ⑳ se bâtit déjà sur une rangée
+    //  fabriquée, fais pareil » — ANC3, 15.10). Fabriqué sur les deux pièces
+    //  mêmes qui portaient le témoin réel : `RE_ORT_OHNE_SCHIRM` (le motif
+    //  ÉTROIT qui a remplacé le libellé large) et `schirmLage` (sa
+    //  consommation). LA CORRECTION A FAILLI EN CASSER UNE AUTRE : le premier
+    //  motif, repris tel quel du libellé d'écran, déclarait « sans écran »
+    //  des `ort` qui disent le contraire — « à l'ouverture de l'écran, sans
+    //  bouton », c'est un écran qui s'ouvre. Un garde qui crie toujours
+    //  n'avertit plus ; un garde qui range du mauvais côté est pire.
+    expect(RE_ORT_OHNE_SCHIRM.test("à l'ouverture de l'écran, sans bouton"), "« sans bouton » seul ne doit pas matcher").toBe(false);
+    const x = { ecrans: [{ schirm: "Un Écran Propre", n: 3, ohneOrt: 0, fichiers: ["src/X.jsx"] }] };
+    const lage = schirmLage(x);
+    expect(lage.sans, "« sans bouton » a été pris pour « sans écran »").toBe(0);
+    expect(lage.reel).toBe(3);
   });
 
   it("⑱ la vraie table de kontrolle : aucune faute, et les « sans écran » sont prouvés", () => {

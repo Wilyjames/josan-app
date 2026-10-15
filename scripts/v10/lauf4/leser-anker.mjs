@@ -70,7 +70,7 @@ const RE_KEIN_SCHIRM_WORT = /aucun écran|sans écran|aucun bouton|sans bouton|n
 //  sans bouton) », « Anträge (aucun bouton ne supprime … la corbeille SE LIT
 //  dans Anträge › Papierkorb) ». Le motif étroit ne retient que l'absence
 //  d'APPELANT ou d'ÉCRAN, jamais l'absence de bouton seule.
-const RE_ORT_OHNE_SCHIRM = /aucun écran|sans écran|n'appelle (?:cette porte|pas)|n'a pas d'appelant|jamais appelée|migration automatique/i;
+export const RE_ORT_OHNE_SCHIRM = /aucun écran|sans écran|n'appelle (?:cette porte|pas)|n'a pas d'appelant|jamais appelée|migration automatique/i;
 
 const RE_DEF = /^(?:export\s+)?(?:default\s+)?function\s+([A-Z][A-Za-z0-9_]*)\s*\(|^(?:export\s+)?const\s+([A-Z][A-Za-z0-9_]*)\s*=\s*(?:React\.)?(?:memo\(|forwardRef\(|faul\(|lazy\(|\(|function\b|async\b)/;
 const RE_IMPORT = /^import\s+(?:([A-Z][A-Za-z0-9_]*)\s*,?\s*)?(?:\{([^}]*)\})?\s*from\s*["']([^"']+)["']/;
