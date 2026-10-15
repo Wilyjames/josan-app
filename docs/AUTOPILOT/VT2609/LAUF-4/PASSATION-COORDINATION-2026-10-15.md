@@ -787,8 +787,22 @@ gagne. **UN DELTA ENTRE DEUX COMPTES N EST UN TRANSFERT QUE SI LES COMPTES PARTI
    l instantane du 12.10 et le D0 sont **la meme session de mesure**, 42 secondes d ecart,
    empreinte `state:lohnsaetze` identique `ae6238e5730d42a1` — **la decision 1 n a jamais
    ete executee.** Le jour 1 n avance pas sans son mot.
-2. **Laquelle de ses deux signatures de phase B tient.** Deux attestations, deux fenetres,
-   deux listes, **et les deux portent ses fautes de frappe a lui** :
-   `« je resigne  pour la phase B »` / 591 lignes / pas d empreinte, contre
-   `« je siigne sur exclusion-phase »` / 590 lignes / `empreinteSignee 15907a0281a97d27`.
-   **Une signature ne se resout pas par une fusion.**
+2. ~~**Laquelle de ses deux signatures de phase B tient.**~~ **RETIREE — LA QUESTION
+   N EXISTAIT PAS, ET C EST MA FAUTE.** Mesure (`git log -S` sur `liens.mjs`, que je
+   n avais pas faite) :
+   ```
+   0a7d854a2  15.10 01:12  Claude   pose  lignesSignees 590 · « je siigne sur exclusion-phase »
+   03a453bdc  15.10 07:48  WILFRID  REMPLACE par 591 · « je resigne  pour la phase B »   -> AU SOCLE
+   ```
+   **Un seul commit retire l une et ecrit l autre, et son auteur est Wilfrid.** Son
+   message dit meme pourquoi : la garde `lignesSignees` avait perime la premiere et fait
+   redemander la seconde, « elle a fonctionne exactement comme ecrite ». La branche de K1
+   portait encore 590 parce qu elle avait ete coupee avant 07:48.
+   **CE N ETAIT PAS UNE CONCURRENCE, C ETAIT UNE CHRONOLOGIE.** J avais lu les deux ETATS
+   et pas leur HISTOIRE — en ecrivant qu une signature est la seule chose que je ne prends
+   jamais sur relais. **ESCALADER AU PROPRIETAIRE UNE DECISION QU IL A DEJA PRISE, C EST
+   LUI DEMANDER DE TRANCHER ENTRE LUI-MEME ET UNE VERSION PERIMEE DE LUI-MEME.**
+   C est K1 qui l a mesure et qui a resolu juste : cote du socle verbatim, champ
+   `empreinteSignee` pose VIDE (la borne tenue), et il a nomme le piege que personne
+   n avait vu — garder les deux apports (591 + l empreinte de 590) aurait fait imprimer a
+   son propre instrument que **Wilfrid a substitue la liste qu il venait de signer.**

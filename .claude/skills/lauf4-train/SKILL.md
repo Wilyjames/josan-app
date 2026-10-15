@@ -65,6 +65,21 @@ longs documents à chaque train.
   clause est bien écrite (mesuré : cinq annoncées, six retirées, la sixième masquée par
   la première sur le même geste).
 - Une branche qui fait tourner un rejeu (K2) ne monte pas.
+- **DEUX VALEURS D'UN MÊME CHAMP NE SONT PAS DEUX OPINIONS TANT QU'ON N'A PAS LU LEUR
+  CHRONOLOGIE.** Avant de traiter un conflit comme un désaccord — et surtout avant de
+  l'escalader à Wilfrid — `git log -S'<la valeur>' --all -- <fichier>` : qui l'a écrite,
+  quand, et est-ce que l'une REMPLACE l'autre. **ESCALADER AU PROPRIÉTAIRE UNE DÉCISION
+  QU'IL A DÉJÀ PRISE, C'EST LUI DEMANDER DE TRANCHER ENTRE LUI-MÊME ET UNE VERSION PÉRIMÉE
+  DE LUI-MÊME.**
+  (15.10 : deux fenêtres, moi compris, ont présenté `SIGNATURE_PHASE_B` comme deux
+  attestations concurrentes de Wilfrid — 590 / « je siigne sur exclusion-phase » contre
+  591 / « je resigne  pour la phase B » — et l'ont portée chez lui. Mesure : `0a7d854a2`
+  à 01:12 pose 590 ; `03a453bdc` à **07:48, AUTEUR Wilfrid, au socle**, la REMPLACE, et
+  son propre message dit pourquoi — la garde `lignesSignees` avait périmé la première et
+  fait redemander la seconde, « elle a fonctionné exactement comme écrite ». Une branche
+  qui portait encore 590 avait seulement été coupée avant 07:48. **J'avais lu les deux
+  ÉTATS et pas leur HISTOIRE**, en écrivant qu'une signature est la seule chose que je ne
+  prends jamais sur relais.)
 - **LE DELTA D'UN CORRECTIF N'EST PAS UNE PROPRIÉTÉ DU CORRECTIF, C'EST UNE PROPRIÉTÉ DE
   L'ARBRE OÙ IL TOMBE.** Un avant/après se mesure donc DEUX FOIS — sur la branche pour
   savoir ce que le correctif fait, **sur l'arbre fusionné pour savoir ce qu'il fera** — et
