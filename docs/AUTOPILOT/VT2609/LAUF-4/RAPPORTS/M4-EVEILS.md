@@ -3,6 +3,20 @@
 > Le dernier grand tri possible sur la file, demandé par la coordination sur une
 > trouvaille de D2. Déposé sur `l4c-m4-b`.
 
+> **MISE À JOUR DU 15.10 — DEUX CHOSES, DONT UNE CONTRE MOI.**
+> ① **Les quatre éveils bornés ici sont confirmés par une seconde méthode qui
+> n'est pas la mienne** : le `corpsDePorte` de D2 (corps par le NOM, et non
+> empreinte du fichier) rend ÉVEIL 4, PORTE BOUGÉE 0, INDÉTERMINÉ 0 sur les
+> quatre, corps immobile `b6486ed0c95a` et AUDIT quittant `NICHT_SPIELBAR`.
+> `node outils/M4/eveils-sur-la-bonne-branche.mjs` → `EXIT=0`.
+> ② **Et une correction de moi contre moi** : j'ai écrit ici que le relevé B
+> était hors de git. **Faux.** Son blob `7e1192ffe89a…` est la tête de `l4c-k2`
+> et de `l4c-d2` ; il n'est absent que de **mon** ancêtrie. Tout ce qui, dans ce
+> rapport, s'appuie sur « hors du dépôt » doit être lu comme « hors de ma
+> branche » — ce qui est une tout autre affirmation, et une bien plus faible.
+> Le détail, et le défaut d'instrument que cela a révélé, sont dans
+> **`M4-CONTRE-MESURE-OUTIL-D2.md`**.
+
 ## CE QUE CE RAPPORT NE CASSE PAS
 
 **Il ne retire aucun défaut de la file et n'innocente aucune porte.** Il ne
