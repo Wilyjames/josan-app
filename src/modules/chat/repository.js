@@ -668,14 +668,53 @@ function nachrichtSchluessel(ergebnis, msg) {
   return clean(gesetzt) || clean(msg && msg.sendeSchluessel) || null;
 }
 
-/** Émet un lot de cloches — best-effort, jamais fatal à l'envoi. */
+/** Émet un lot de cloches — best-effort, jamais fatal à l'envoi.
+ *
+ *  15.10.2026 (LAUF 4 · K1, défaut mesuré) — ET LA PROMESSE COUVRE AUSSI LA
+ *  FABRIQUE DU LOT, PAS SEULEMENT SON ENVOI.
+ *
+ *  Le `try` ne tenait que l'ÉMISSION. Mais le lot se bâtit DANS l'appel
+ *  (`laeuteAlle(chatNachrichtNotifs({ … }))`) : une donnée de cloche
+ *  inattendue levait donc AVANT d'entrer ici, et l'exception remontait de
+ *  `dispoSenden` — c'est-à-dire APRÈS `fassadeSenden`, sur un message DÉJÀ
+ *  ÉCRIT, que l'écran annonçait ensuite perdu (« Die Nachricht konnte nicht
+ *  gesendet werden. ») en ne prévenant personne. La garde existait et elle
+ *  était juste ; elle était d'un cran TROP TARD.
+ *
+ *  Mesure qui l'a nommé : `BEWEIS-BANC-2026-12-13.jsonl`, geste
+ *  `2026-12-13|einsatzleiter|chat-antwort|B08-anfahrt-M10#woche3` —
+ *  « (empfaenger || []).map is not a function ».
+ *
+ *  On accepte donc aussi une FONCTION qui bâtit le lot, et on la joue à
+ *  l'abri : aucune donnée de cloche, quelle qu'elle soit, ne peut plus
+ *  dé-écrire un message écrit. La forme liste reste acceptée telle quelle.
+ */
 async function laeuteAlle(notifs) {
-  if (!Array.isArray(notifs) || !notifs.length) return;
   try {
+    const lot = typeof notifs === "function" ? notifs() : notifs;
+    if (!Array.isArray(lot) || !lot.length) return;
     const { notificationsRepository } = await import("../notifications/repository.js");
-    await notificationsRepository.sendeAlle(notifs);
+    await notificationsRepository.sendeAlle(lot);
   } catch (e) { console.warn("[chat] Benachrichtigung", e); }
 }
+
+/** Les hommes à prévenir, quelle que soit la forme que l'appelant a donnée.
+ *
+ *  15.10.2026 (LAUF 4 · K1, défaut mesuré) — « RIEN » N'EST PAS « PAS UNE
+ *  LISTE », et la porte lisait l'un pour l'autre.
+ *
+ *  `(empfaenger || []).map(…)` se gardait de l'ABSENCE et pas de la FORME.
+ *  L'écran passe une LISTE de personnes, trous compris — `partnerAus` rend
+ *  null sur un nom qu'il ne reconnaît pas (`DispoChatFaeden.jsx:220`) — et un
+ *  appelant qui ne prévient QU'UN homme écrit naturellement son id. Les deux
+ *  intentions sont claires, aucune ne mérite une TypeError : on accepte une
+ *  liste ou un seul, une personne ou un id, et on écarte les trous comme
+ *  avant. Ce qui n'est pas accepté ne l'est toujours pas : rien ne sonne.
+ */
+const empfaengerMaIdsVon = (e) => (Array.isArray(e) ? e : e == null ? [] : [e])
+  .map((pp) => (typeof pp === "string" ? pp : pp && pp.id))
+  .map((x) => clean(x))
+  .filter(Boolean);
 
 /** §11.1 — ouvrir un fil SOLDE ce qu'il restait à y lire pour CE lecteur.
  *  L'émetteur retire avec la marque qu'il a écrite (`chat:<konv>:…:<kanal>`) :
@@ -810,7 +849,7 @@ const _chatRepositoryRoh = {
       const t = faktFadenRollen(konvId);
       const andere = (t ? t.rollen : []).filter((x) => x !== clean(drole));
       const m0 = msg || {};
-      await laeuteAlle(chatNachrichtNotifs({
+      await laeuteAlle(() => chatNachrichtNotifs({
         konvId,
         baustelle: clean(m0.fakt && m0.fakt.id) || "",
         vonRolle: drole || null,
@@ -831,7 +870,7 @@ const _chatRepositoryRoh = {
       const r0 = await fassadeSenden(konvId, { ...(msg || {}), vonRolle: drole || null }, { nurLesen });
       if (!r0 || r0.verboten || r0.leer) return r0;
       const m0 = msg || {};
-      await laeuteAlle(chatNachrichtNotifs({
+      await laeuteAlle(() => chatNachrichtNotifs({
         konvId,
         baustelle: t.abteilung.label,
         vonRolle: drole || null,
@@ -842,7 +881,7 @@ const _chatRepositoryRoh = {
         msgId: nachrichtSchluessel(r0, m0),
         ts: (r0 && r0.msg && r0.msg.ts) || new Date().toISOString(),
         empfaengerRollen: [],
-        empfaengerMaIds: (empfaenger || []).map((pp) => pp && pp.id).filter(Boolean),
+        empfaengerMaIds: empfaengerMaIdsVon(empfaenger),
       }));
       return r0;
     }
@@ -861,7 +900,7 @@ const _chatRepositoryRoh = {
     // sont deux faits, et écraser le premier effacerait une consigne que
     // personne n'a lue.
     const m = msg || {};
-    await laeuteAlle(chatNachrichtNotifs({
+    await laeuteAlle(() => chatNachrichtNotifs({
       konvId,
       baustelle: m.baustelle || "",
       vonRolle: drole || null,
