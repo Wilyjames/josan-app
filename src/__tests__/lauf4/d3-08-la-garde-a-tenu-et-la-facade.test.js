@@ -65,6 +65,17 @@ function corpsDe(fichier, nom, apresLigne = 0) {
   }
   return null;
 }
+/** Toutes les adresses `src/x.js:12` d'un champ `ort`, dans l'ordre. */
+const adresses = (ort) => [...String(ort).matchAll(/(src\/[^\s:,]+):(\d+)/g)]
+  .map((m) => ({ f: m[1], n: +m[2] }));
+/** Le champ `ort` de M4 lu comme il l'écrit : « façade <a>, corps <b> », ou
+ *  une seule adresse, qui est alors le corps. */
+function adresses2(ort) {
+  const t = String(ort);
+  const tous = adresses(t);
+  if (!/façade/i.test(t)) return { facade: null, corps: tous[0] || null };
+  return { facade: tous[0] || null, corps: tous[1] || null };
+}
 const estFacade = (corps) => corps.length <= 3
   && /return\s+(?:kv|_[A-Za-z]+)\s*\./.test(corps.map((x) => x.l).join(" "));
 const verrousDe = (corps) => corps.filter((x) => /monat(?:sWache|SperrePruefen)\s*\(/.test(x.l));
@@ -138,21 +149,83 @@ describe("③ la citation n'est pas la porte : où vit vraiment chaque corps", (
   const FILE = lies("docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M4-PART-D-APP.jsonl")
     .trim().split("\n").map((l) => JSON.parse(l)).filter((x) => x.chez === "D3");
 
-  it("ma file compte bien 16 lignes et 29 gestes", () => {
-    expect(FILE).toHaveLength(16);
-    expect(FILE.reduce((a, x) => a + (x.gestes || 0), 0)).toBe(29);
+  it("ma file n'est pas vide, et chaque ligne nomme ses adresses de façon lisible", () => {
+    // ON NE FIGE PAS LE COMPTE. M4 retrie : la file est passée de 16 lignes et
+    // 29 gestes à 10 et 20 entre le train 82 et le train 89. Une clause qui
+    // épinglait « 16 et 29 » est devenue rouge pour une raison qui n'était pas
+    // un défaut — c'était MA clause qui était trop précise. Ce qu'on tient ici
+    // est l'INVARIANT, pas le chiffre.
+    expect(FILE.length).toBeGreaterThan(0);
+    for (const x of FILE) expect(adresses(x.ort).length, x.tor + " : " + x.ort).toBeGreaterThan(0);
   });
 
-  it("LE PIÈGE EST RÉEL : des citations de ma file tombent sur une FAÇADE", () => {
-    const facades = [];
+  it("M4 DONNE DÉSORMAIS LES DEUX ADRESSES, et chacune est vraie à la ligne", () => {
+    // Le registre du train 89 porte « façade <f>:<n>, corps <f>:<m> » sur sept
+    // de mes dix lignes — la réparation de la première des six formes de
+    // fausse accusation. Ce banc VÉRIFIE ces deux adresses au lieu de les
+    // croire : la façade doit être une délégation d'une ligne, et le corps
+    // doit être un vrai corps.
+    let avecDeux = 0;
     for (const x of FILE) {
-      const [f, n] = x.ort.split(":");
-      const corps = corpsDe(f, x.tor.split(".").pop(), +n - 1);
-      if (corps && corps[0].n === +n && estFacade(corps)) facades.push(x.tor);
+      const nom = x.tor.split(".").pop();
+      const { facade, corps } = adresses2(x.ort);
+      if (facade) {
+        avecDeux += 1;
+        const c = corpsDe(facade.f, nom, facade.n - 1);
+        expect(c, x.tor + " : rien à " + x.ort).toBeTruthy();
+        expect(c[0].n, x.tor + " : la façade annoncée").toBe(facade.n);
+        expect(estFacade(c), x.tor + " : l'adresse « façade » devrait déléguer en une ligne").toBe(true);
+      }
+      // L'adresse « corps » d'une PAIRE est la réparation de M4 : elle doit
+      // être exacte. Une adresse SEULE n'a pas été re-mesurée et peut être
+      // périmée — c'est un relevé, pas un échec (voir la clause suivante).
+      if (corps && facade) {
+        const c = corpsDe(corps.f, nom, corps.n - 1);
+        expect(c, x.tor + " : rien au corps annoncé").toBeTruthy();
+        expect(c[0].n, x.tor + " : le corps annoncé").toBe(corps.n);
+        expect(c.length, x.tor + " : un corps fait plus de trois lignes").toBeGreaterThan(3);
+        expect(estFacade(c), x.tor + " : le corps ne doit pas être une façade").toBe(false);
+      }
     }
-    // Si ce compte tombe à zéro, c'est que les citations ont été refaites :
-    // relire la file avant de conclure quoi que ce soit sur une garde.
-    expect(facades.length).toBeGreaterThan(0);
+    // La règle « lis le corps, jamais la façade seule » a de quoi s'appliquer.
+    expect(avecDeux).toBeGreaterThan(0);
+  });
+
+  it("CE QUI RESTE À M4 : les adresses SEULES qui ne tombent pas sur leur corps", () => {
+    // M4 a réparé les sept paires du train 89. Les lignes qui ne portent
+    // qu'UNE adresse n'ont pas été re-mesurées. Ce relevé est ce que je lui
+    // remonte, et cette clause le tient à jour : si le fichier bouge encore,
+    // elle dit que mon relevé est périmé.
+    const perimees = {};
+    for (const x of FILE) {
+      const { facade, corps } = adresses2(x.ort);
+      if (facade || !corps) continue;
+      const nom = x.tor.split(".").pop();
+      let vrai = null;
+      for (let k = 0; k < lignes(corps.f).length && !vrai; k++) {
+        const c = corpsDe(corps.f, nom, k);
+        if (!c) break;
+        if (c.length > 3) vrai = c[0].n;
+        k = c[0].n;
+      }
+      expect(vrai, x.tor + " : corps introuvable").toBeTruthy();
+      if (vrai !== corps.n) perimees[x.tor] = { citee: corps.n, corps: vrai };
+    }
+    expect(perimees).toEqual({
+      "unterkunftRepository.zahlungErfassen": { citee: 478, corps: 512 },
+    });
+  });
+
+  it("et sur les trois portes du Fuhrpark, le corps que M4 donne est celui que j'avais mesuré", () => {
+    // Confirmation croisée : M4 et ce lot ont trouvé les mêmes trois corps,
+    // par deux chemins indépendants.
+    const attendu = { ereignisLoeschen: 640, kfzKostenLoeschen: 709, versicherungLoeschen: 911 };
+    for (const [nom, n] of Object.entries(attendu)) {
+      const ligne = FILE.find((x) => x.tor === "fuhrparkRepository." + nom);
+      expect(ligne, nom + " : absente de la file").toBeTruthy();
+      expect(adresses2(ligne.ort).corps, nom).toMatchObject({ n });
+      expect(corpsDe(FP, nom)[0].n, nom).toBe(n);
+    }
   });
 
   it("ET AUCUNE DE MES CORRECTIONS N'EST DANS UNE FAÇADE : elles sont toutes dans un corps", () => {
