@@ -1231,3 +1231,33 @@ décision est à Wilfrid.
 
 Mesure à l'appui que mon verdict sur didem n'est pas en cause : `e2c81d0cb` ne touche ni l'une ni
 l'autre de ces deux lignes — elles sont identiques à `e2c81d0cb^`.
+
+---
+
+## R31 CORRIGÉ — CE N'EST PAS DU BLANC SUR BLANC, C'EST UN DÉLAI DÉPASSÉ
+
+Le motif, lu et non deviné :
+
+```
+Error: Test timed out in 20000ms.
+ ❯ src/__tests__/design.kontrast-kopfzeile.test.js:105:3
+```
+
+Le même fichier joué SEUL à la même tête `46ff9699e` : **3 passed**, `tests 11.97s`. Échéance
+`testTimeout: 20000` (`vite.config.js`, posée le 19.08 par `3baa6ff23`). Le test balaie **tous les
+`.jsx` de `src/`** : il tient seul avec **huit secondes de marge**, il les perd sous charge.
+
+**Et la charge était la mienne** : deux bancs complets en parallèle, plus une chaîne, quatre travaux
+Node à `maxWorkers: 4` chacun. **Je n'affirme donc pas qu'il dépasse l'échéance au train, sous
+Windows, sur une machine qui ne fait que ça.**
+
+**Ce qui reste vrai et vaut correction** : huit secondes de marge sur un balayage de tout `src/`
+s'érodera avec l'app, sur n'importe quelle machine. Remède : une échéance propre à ce test
+(`it(…, …, 60000)`) ou un balayage moins coûteux.
+
+**Ce que R31 n'est pas** : un rouge à compter contre un lot. Il tombe des deux côtés de toute
+comparaison faite à la même minute sur la même machine, donc il s'annule dans la soustraction.
+
+**Propriétaire : moi**, et la formulation précédente (« rougit sur le socle nu », puis « rouge de la
+suite ») était deux fois trop large. **Troisième formulation, et celle-ci porte son motif et sa
+condition de machine.**
