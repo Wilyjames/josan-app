@@ -268,4 +268,20 @@ describe("LAUF 4 · l'extraction par fichier, les trois lots", () => {
     expect(r.paquets.reduce((s, p) => s + p.citations, 0)).toBe(r.citations);
     for (const p of r.paquets) expect(r.markdown).toContain(`### ${p.nom} — `);
   });
+
+  it("⑲ `hoch474-*` porte son avertissement : ce n'est pas une ancre, mais un id de recette", () => {
+    // Mesure CET du 15.10, confrontée ici : zéro `data-anker=`/`data-testid=`
+    //  littéral avec `hoch474` dans tout `src/` hors bancs.
+    const baum = quellenBaum();
+    for (const [, texte] of baum) expect(texte).not.toMatch(/data-(?:anker|testid)=\{?["`][^"'`]*hoch474/);
+    const tabellen = ECHTE.map(({ lot, datei }) => ({ lot, T: JSON.parse(readFileSync(datei, "utf8")) }));
+    const r = extraktion(tabellen, baum);
+    expect(r.markdown).toContain("`hoch474-*` n’est pas une ancre : c’est l’id d’une recette");
+    expect(r.markdown).toContain("77");
+  });
+
+  it("⑳ sur une table fabriquée sans `hoch474-*`, l'avertissement ne s'affiche pas", () => {
+    const r = extraktion([tab("K7", [zeile("autre-nom", "ancre-a-poser", 1, POSER("src/X.jsx", "X"))])], new Map([["src/X.jsx", "function X(){}"]]));
+    expect(r.markdown).not.toContain("hoch474");
+  });
 });
