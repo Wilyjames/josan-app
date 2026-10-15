@@ -344,6 +344,45 @@ export function dossier(lots = LOTS_K7) {
   return { out, fehler, gesten, releve: C.size };
 }
 
+// UNE DÉCISION QUI QUITTE LE TAS N'EST PAS UNE FAUTE : C'EST LE PORT.
+//  Quand un « resolu » est porté dans le Drehbuch, son nom de fiche cesse
+//  d'être cité et le tas maigrit — c'est le but. Ce qui serait suspect, c'est
+//  qu'un « ancre à poser » disparaisse : rien ne l'a résolu, donc son geste a
+//  bougé, et il faut le dire.
+// COMBIEN DES CITATIONS D'UN NOM LE DREHBUCH DÉCLARE-T-IL LUI-MÊME SANS
+//  ÉCRAN. C'est une MESURE, pas un verdict : elle vaut pour les trois
+//  propositions, et elle se fait PAR CITATION. `objekt` l'a enseigné — 265
+//  citations dont 242 sans écran et 23 sur un vrai chemin — et tant qu'elle
+//  ne vivait que dans la branche « sans écran », un nom « à poser » dont la
+//  moitié des citations part au retrait affichait quand même son compte
+//  entier, et une fenêtre de pose aurait travaillé sur ce compte-là.
+// EXPORTÉE DEPUIS LE 15.10.2026 (A2, sur l'exemple de K9 pour son ④) : cette
+//  fonction ne lit QUE son argument (`x.ecrans`), jamais le Drehbuch réel ni
+//  aucune décision signée — un banc peut donc en vérifier l'INVARIANT sur
+//  des écrans FABRIQUÉS, sans dépendre d'un nom réel dont le compte se
+//  resserre à chaque retrait de K4 (la leçon de `leser-anker.test.js` ⑫).
+/** @param {{ecrans:{schirm:string, n:number, ohneOrt?:number, fichiers?:string[]}[]}} x
+ *  @returns {{preuves:object[], reels:string[], sans:number, reel:number}} */
+export function schirmLage(x) {
+  const preuves = [], reels = [];
+  let sans = 0, reel = 0;
+  for (const s2 of x.ecrans) {
+    if (!(s2.fichiers || []).length) { sans += s2.n; preuves.push({ schirm: s2.schirm, n: s2.n, par: "aucune racine" }); continue; }
+    if (RE_KEIN_SCHIRM_WORT.test(s2.schirm)) { sans += s2.n; preuves.push({ schirm: s2.schirm, n: s2.n, par: "le Drehbuch le dit" }); continue; }
+    // L'ÉCRAN SE RÉSOUT ET SON LIBELLÉ NE DIT RIEN : IL RESTE LE `ort`.
+    //  Et il se compte PAR CITATION, pas par écran : sous « Unterkunft »,
+    //  sept citations disent « porte interne, aucun bouton » et sept autres
+    //  nomment un vrai chemin (Verträge & Zahlungen › Zahlungsplan
+    //  erzeugen). Trancher l'écran entier d'un côté ou de l'autre aurait
+    //  menti dans les deux sens — c'est la leçon d'`objekt`, appliquée à
+    //  l'instrument qui l'avait tirée.
+    if (s2.ohneOrt) { sans += s2.ohneOrt; preuves.push({ schirm: s2.schirm, n: s2.ohneOrt, par: "le Drehbuch le dit dans le `ort` de la citation" }); }
+    const bleibt = s2.n - (s2.ohneOrt || 0);
+    if (bleibt > 0) { reel += bleibt; reels.push(`${s2.schirm} (${bleibt})`); }
+  }
+  return { preuves, reels, sans, reel };
+}
+
 /**
  * LA TABLE SIGNEE, VERIFIEE. Chaque proposition « resolu » doit prouver son
  * ancre SUR L'ARBRE D'AUJOURD'HUI, par l'un des trois chemins, dans cet ordre :
@@ -444,34 +483,8 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
   //  Quand un « resolu » est porté dans le Drehbuch, son nom de fiche cesse
   //  d'être cité et le tas maigrit — c'est le but. Ce qui serait suspect, c'est
   //  qu'un « ancre à poser » disparaisse : rien ne l'a résolu, donc son geste a
-  //  bougé, et il faut le dire.
-  // COMBIEN DES CITATIONS D'UN NOM LE DREHBUCH DÉCLARE-T-IL LUI-MÊME SANS
-  //  ÉCRAN. C'est une MESURE, pas un verdict : elle vaut pour les trois
-  //  propositions, et elle se fait PAR CITATION. `objekt` l'a enseigné — 265
-  //  citations dont 242 sans écran et 23 sur un vrai chemin — et tant qu'elle
-  //  ne vivait que dans la branche « sans écran », un nom « à poser » dont la
-  //  moitié des citations part au retrait affichait quand même son compte
-  //  entier, et une fenêtre de pose aurait travaillé sur ce compte-là.
-  const schirmLage = (x) => {
-    const preuves = [], reels = [];
-    let sans = 0, reel = 0;
-    for (const s2 of x.ecrans) {
-      if (!(s2.fichiers || []).length) { sans += s2.n; preuves.push({ schirm: s2.schirm, n: s2.n, par: "aucune racine" }); continue; }
-      if (RE_KEIN_SCHIRM_WORT.test(s2.schirm)) { sans += s2.n; preuves.push({ schirm: s2.schirm, n: s2.n, par: "le Drehbuch le dit" }); continue; }
-      // L'ÉCRAN SE RÉSOUT ET SON LIBELLÉ NE DIT RIEN : IL RESTE LE `ort`.
-      //  Et il se compte PAR CITATION, pas par écran : sous « Unterkunft »,
-      //  sept citations disent « porte interne, aucun bouton » et sept autres
-      //  nomment un vrai chemin (Verträge & Zahlungen › Zahlungsplan
-      //  erzeugen). Trancher l'écran entier d'un côté ou de l'autre aurait
-      //  menti dans les deux sens — c'est la leçon d'`objekt`, appliquée à
-      //  l'instrument qui l'avait tirée.
-      if (s2.ohneOrt) { sans += s2.ohneOrt; preuves.push({ schirm: s2.schirm, n: s2.ohneOrt, par: "le Drehbuch le dit dans le `ort` de la citation" }); }
-      const bleibt = s2.n - (s2.ohneOrt || 0);
-      if (bleibt > 0) { reel += bleibt; reels.push(`${s2.schirm} (${bleibt})`); }
-    }
-    return { preuves, reels, sans, reel };
-  };
-
+  //  bougé, et il faut le dire. (La mesure du « sans écran » PAR CITATION est
+  //  `schirmLage`, ci-dessus, exportée.)
   const portees = [];
   // CE QUE L'APP POSE DÉSORMAIS, STRUCTURÉ ET NON SEULEMENT DIT : `--resigner`
   //  (15.10, demande de la coordination sur la mesure d'ANC1) lit cette liste
