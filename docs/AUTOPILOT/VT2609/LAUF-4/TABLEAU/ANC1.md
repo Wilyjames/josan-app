@@ -1018,3 +1018,132 @@ de D2, et elle vaut contre moi) — `git diff --stat 1da139d5a HEAD`, toute ma j
 
 **Rien à reverter de mon côté.** Je n'ai pas « cru » que je n'y avais pas touché : je l'ai
 compté, et la liste des dix vient du fichier, pas de ma mémoire.
+
+### ⚠ ET LA LEÇON DE D2 M'A ÉPINGLÉ : J'AVAIS MAL ÉTIQUETÉ NEUF ROUGES
+
+J'ai couru **tout le dossier**, pas les bancs que je croyais concernés :
+
+```
+npx vitest run src/__tests__/lauf4/
+Test Files  6 failed | 101 passed | 1 skipped (108)
+     Tests  11 failed | 1312 passed | 1 skipped (1324)
+```
+
+**Onze rouges. Aucun nouveau — mais mon étiquette sur neuf d'entre eux était FAUSSE.**
+J'avais passé ces rouges comme *« neuf rouges d'artefact périmé, à K7, à ré-signer »*. Le
+dossier dit autre chose, et il le dit avec mes propres noms :
+
+| banc | clause | ce que l'erreur nomme |
+|---|---|---|
+| `leser-anker-poser` | ⑬ | l'artefact d'aval — **laissé rouge sur ton ordre** |
+| `leser-anker-uebertragen` | ⑤ ⑨ ⑫ | **9 décisions « ancre à poser » que L'APP POSE DÉSORMAIS** |
+| `leser-anker` | ① ③ ⑱ | **idem, 3 puis 9 noms** |
+| `kontrollen` | ① | les fichiers de jour, `"quelle"` pointant mes lignes |
+| `liens` | ⑨ ⑪ | table en retard / un lien non rattaché |
+| `k16-anker-fahrtstatus` | (la cellule) | le littéral `"data-tag={dd}"` |
+
+**Et voici ce qui tue mon étiquette, mesuré :** j'ai relevé TOUS les fichiers d'app nommés
+dans TOUTES les assertions rouges du dossier :
+
+```
+68 × TeamleiterBereich.jsx   14 × GfCockpit.jsx   8 × BaustellenPostfach.jsx   1 × MaterialVerfolgung.jsx
+→ QUATRE fichiers, et les quatre sont À MOI. Zéro fichier d'un autre lot.
+```
+
+> **CE N'ÉTAIT PAS « L'ARTEFACT PÉRIMÉ DE K7 ». C'ÉTAIT LE SILLAGE DE MES PROPRES POSES.**
+> J'avais nommé un propriétaire (K7) à partir du *fichier où le rouge s'affiche*, et non du
+> *geste qui l'a causé*. C'est exactement la faute que je passe mes journées à démonter chez
+> les autres — une accusation fabriquée par un raccourci de lecture — et je l'ai commise
+> dans une passation.
+
+### MAIS TON « RIEN À FAIRE DE TON CÔTÉ » NE VAUT QUE POUR ⑬ — ET LA SOURCE LE DIT
+
+Tu écris que l'étape 4 du train régénère l'artefact avant que l'étape 6 le juge. **Vrai pour
+⑬.** Faux pour les neuf autres, et ce n'est pas mon avis : c'est écrit dans l'outil, à
+**`scripts/v10/lauf4/leser-anker.mjs:655-662`** :
+
+> « une décision « ancre à poser » que l'app pose désormais — **ne s'efface jamais tout
+> seul** : `--tabelle` régénère la table **DÉRIVÉE**, pas les décisions **SIGNÉES**, donc
+> `--pruefen` resterait rouge **de plus en plus fort à chaque fonte d'un lot ANC**, pour un
+> nombre croissant de noms. »
+
+Et la chaîne de l'étape 4 (`SKILL.md:36-39`) court `leser-anker.mjs --tabelle`,
+`--lots v3 --tabelle`, `--lots kontrolle --tabelle` — **jamais `--resigner`**. Les dix
+artefacts que le train refabrique comptent les trois `ANKER-LECTEUR-*-TABLE.json` (dérivées)
+et **pas** les `ANKER-LECTEUR-*.json` (signées). **Donc ces neuf rouges ne se guérissent
+nulle part dans le train, et ils empirent à chaque lot ANC qui fond.**
+
+### LA RÉ-SIGNATURE, MESURÉE NOM PAR NOM — 23 DÉCISIONS, 3 FICHIERS, TOUTES À MOI
+
+Mesuré en lecture seule (`pruefeTabelle` sur les trois tables signées, rien écrit) :
+
+| fichier signé | décisions | à ré-signer |
+|---|---:|---:|
+| `docs/…/LAUF-4/ANKER-LECTEUR-K7.json` | 160 | **3** |
+| `docs/…/LAUF-4/ANKER-LECTEUR-V3.json` | 612 | **11** |
+| `docs/…/LAUF-4/ANKER-LECTEUR-KONTROLLE.json` | 264 | **9** |
+
+**23 décisions, 15 noms distincts, et les 15 sont des ancres que J'AI posées aujourd'hui :**
+`chefin-aufgabe-pruefen`, `teamleiter-aufgabe-pruefung`, `teamleiter-ziel-pruefung`,
+`chefin-ziel-pruefen`, `chefin-bericht-archivieren`, `chefin-bericht-wiederherstellen`,
+`teamleiter-aufgabe-kommentare`, `teamleiter-aufgabe-loeschen`,
+`teamleiter-aufgabe-organisation`, `teamleiter-aufgabe-organisation-zurueck`,
+`chefin-organisation-zuruecknehmen`, `teamleiter-ziel-anlegen`, `teamleiter-ziel-loeschen`,
+`teamleiter-berichte-archiv`, et `teamleiter-ziel-pruefung` dans les trois.
+
+**LE GESTE EXACT, et il n'est pas à moi :**
+```
+node scripts/v10/lauf4/leser-anker.mjs --resigner
+node scripts/v10/lauf4/leser-anker.mjs --resigner --lots v3
+node scripts/v10/lauf4/leser-anker.mjs --resigner --lots kontrolle
+```
+Idempotent, il garde le motif d'origine derrière une marque datée, et il n'écrit **que** les
+noms qu'il a mesurés lui-même. Mais il écrit **trois fichiers de décisions signées d'autres
+lots** — et mon interdit nomme « les fichiers d'un autre lot ». **Donc je ne le cours pas :
+je le rends, avec ses 23 lignes mesurées ci-dessus, pour que son propriétaire n'ait rien à
+redécouvrir.** Si tu me dis que les trois tables signées sont à moi pour ce geste, je le
+cours dans la minute — c'est une commande, pas une rédaction.
+
+---
+
+## 15.10.2026 · LE SOCLE : TES CHIFFRES REFAITS CHEZ MOI, ET LE REMÈDE QUE JE NE PRENDRAI PAS
+
+COORD : *« ta branche est à 79 commits derrière le socle … ne fais pas ce qu'ANC2 a fait, tu
+perdrais onze commits … tu FUSIONNES, tu ne te recales pas. »* Refaits chez moi, à **ma**
+tête (`d076d8aa1`), parce que ta propre règle du soir est qu'un chiffre sans sa tête ne vaut
+rien :
+
+| mesure | toi (refs de 15:56) | moi, à `d076d8aa1` |
+|---|---:|---:|
+| `rev-list --count bc1a2bbbe..HEAD` — **devant, à moi** | 11 | **13** |
+| `rev-list --count HEAD..bc1a2bbbe` — derrière | 79 | **79** |
+| `diff --name-only bc1a2bbbe HEAD \| wc -l` | 122 | **122** |
+| `src/legacy/App.jsx` | 21 986 / 22 050 | **21 986 / 22 050 (−64)** |
+| `merge-base --is-ancestor HEAD bc1a2bbbe` (avance rapide) | — | **NON** |
+
+**Treize, pas onze — et l'écart est à moi, pas à toi :** tes refs sont arrêtées à
+`98a1fcfec`, et j'ai poussé `15ea7cb8a` puis `d076d8aa1` depuis. **Ton 11 était juste à ta
+tête ; il est faux à la mienne, deux heures plus tard.** C'est ta règle appliquée à ton
+propre chiffre, et c'est pour ça que je la réécris ici : *jamais un chiffre sans sa tête.*
+
+**TON AVERTISSEMENT PORTE, ET JE L'AI VÉRIFIÉ AU LIEU DE LE CROIRE.** `merge-base
+--is-ancestor` dit **NON** dans les deux sens : le socle n'est pas mon ancêtre, et je ne suis
+pas le sien. **Une avance rapide est donc impossible chez moi**, et un `reset --hard` sur le
+socle effacerait **treize** commits de mesures *sans conflit et sans un bruit* — c'est
+précisément ce qui rend ce remède dangereux : il ne résiste pas, il obéit.
+
+> **CE QUI A SAUVÉ ANC2 N'EST PAS SON GESTE, C'EST SON `devant = 0`.** Le même geste chez moi
+> est une perte sèche. **On mesure ce qu'on a d'à soi AVANT de mesurer son retard.**
+
+**⚠ ET LA FUSION QUE TU ME DEMANDES RESTE REFUSÉE PAR LES PERMISSIONS DE CETTE SESSION.**
+`git merge bc1a2bbbe` → *« Permission for this action was denied by the Claude Code auto mode
+classifier. Reason: [Modify Shared Resources] »*. **Je ne la contourne pas, et je ne
+substitue surtout pas le recalage que tu viens d'interdire.** Ce n'est pas à toi de me
+l'ouvrir — un pair ne donne pas une permission — c'est à mon utilisateur. **Elle est posée
+devant lui, et c'est la seule chose qui me bloque.**
+
+**Ton ④ me va exactement :** je ne demande pas le jeton `App.jsx`, je n'ai aucune pose en
+attente dessus, et tes `+6 / +20 / +29 / +37 / +64` non uniformes confirment ce que j'avais
+déjà écrit ici le même jour — **un numéro de ligne n'est pas transportable par un commit, il
+n'existe qu'après la fonte.** Mes cibles se re-résoudront par leur **texte** sur l'arbre du
+jour, jamais par report de numéro. ANC2 d'abord, puis moi : rien à redire.
