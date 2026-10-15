@@ -141,14 +141,21 @@ describe("② tagSetzen : l'id du geste n'est pas un id de maison", () => {
 
   it("LES DEUX LIGNES DE PREUVE : le monde rebâtit la maison avec un id NEUF", () => {
     // ① le monde du banc pose chaque maison par la porte `anlegen` et ne
-    //    garde la clé que dans une table de correspondance.
+    //    garde la clé que dans une table de correspondance : la clé du cahier
+    //    ne désigne RIEN au monde.
     expect(zeile("src/__tests__/vt2609/welt/welt.js", 265))
       .toContain("ids.unterkuenfte[u.id] = neu.id");
-    // ② aucun appelant du banc ne résout cette clé pour cette porte, alors
-    //    qu'il le fait pour la porte voisine, en retrouvant la maison par son nom.
+    // ② le banc RÉSOUT désormais la maison avant d'appeler — l'adaptateur
+    //    posé au train 81 (socle `c925412a2`) est arrivé à la même lecture,
+    //    dans ses mots : « Les six gestes nomment la maison par la clef du
+    //    cahier, qui ne désigne rien au monde : la porte sortait l'homme de
+    //    partout, VERS RIEN, et sans lever ». C'est la confirmation du
+    //    verdict de ce banc par une main qui ne l'avait pas lu, et c'est
+    //    dans l'INSTRUMENT qu'elle a été posée.
     const auf = lies("scripts/v10/lauf4/banc/aufrufer.mjs");
-    expect(auf).not.toContain("tagSetzen");
-    expect(auf).toContain('"unterkunftZahlungRepository.erfassen"');
+    expect(auf).toContain('"unterkunftRepository.tagSetzen": async (eingabe, ctx) =>');
+    expect(auf).toContain("qui ne désigne rien au monde");
+    expect(auf).toMatch(/hausDes\(\{ unterkunftId: e\.unterkunftId \}, "Unterkunft"\)/);
   });
 
   it("joué avec la CLÉ, la porte REFUSE par son nom — et rien ne sonne", async () => {
