@@ -3618,10 +3618,10 @@
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZuordnungRepository.anlegen : refus",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-zuordnung-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Baustellen › + Zuordnung anlegen » ; ancre non trouvée dans le code : « unterkunft-zuordnung-anlegen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:297 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Baustellen › + Zuordnung anlegen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zuordnung-anlegen"
@@ -3699,10 +3699,10 @@
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZuordnungRepository.beenden : refus",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-zuordnung-beenden"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Baustellen › ⏹ Zuordnung beenden » ; ancre non trouvée dans le code : « unterkunft-zuordnung-beenden » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:226 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Baustellen › ⏹ Zuordnung beenden »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zuordnung-beenden"
@@ -3779,10 +3779,10 @@
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZuordnungRepository.wiederOeffnen : refus",
    "rezept": {
     "schirm": "unterkunft",
-    "ankerVorschlag": [
+    "anker": [
      "unterkunft-zuordnung-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Baustellen › Beendete Zuordnungen › ↺ wieder öffnen » ; ancre non trouvée dans le code : « unterkunft-zuordnung-wieder-oeffnen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:260 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Baustellen › Beendete Zuordnungen › ↺ wieder öffnen »"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen"
