@@ -120,6 +120,17 @@ PROTOKOLLE, sans rapport) ; `nachrichtBearbeiten` a ses ancres d'ACTION déjà c
 ancre à poser mais un calcul asynchrone à précalculer (reclassée cause `i`, pas `iv`).
 Détail dans `CET-S1/_fini.txt`. En attente de la suite (223 portes non triables chez
 CET).
+
+## 15.10.2026, push 8
+
+RENDU 7efe149cb 0 défaut trouvé (relecture indépendante, prise)
+
+CET a confirmé mes deux corrections du push 7 et retiré son tableau des 15. Pendant
+qu'elle lit les 223 portes non triables, j'ai pris le travail indépendant qu'elle
+proposait : `_outils/prise-de-groupe.mjs` sur mes modules (chat, fuhrpark, material,
+buero, + dateien/datencenter/verwaltung par prudence). 12 ancres de groupe détectées
+dans mes modules, aucune citée dans un gabarit du catalogue — résultat négatif mesuré,
+pas supposé. Détail dans `CET-S1/_fini.txt`.
 pas un faux vert). Outil `role-voit-ecran.mjs` copié depuis `l4c-cet` et vérifié en
 marche sur cette branche, adopté pour toute porte restante. Aucune porte nouvelle
 assignée ; aucune action au-delà de cet accusé.

@@ -176,3 +176,35 @@ Chaque motif porte désormais le gabarit prêt à copier dès la pose de l'ancre
 nomme (sauf versicherungSpeichern, dont les noms de champ restent à arbitrer). Detail
 complet dans `_registre.txt`. Aucun gabarit posé ce tour -- c'est le rendu normal
 attendu par CET elle-même sur cette part.
+
+PUSH 8 — relecture `prise-de-groupe.mjs` sur mes modules (travail proposé par CET,
+indépendant, pris pendant qu'elle lit les 223).
+
+CET a confirmé mes deux corrections du push 7 (ni clef ni ancre pour les trois portes
+fuhrpark ; `nachrichtBearbeiten` a ses ancres d'action complètes, seule la navigation
+async manque) et retiré son tableau des 15 -- aucun de ses verdicts "deux moitiés" ne
+tenait, l'instrument ne prouve rien par recherche. Elle a proposé une relecture
+indépendante : `_outils/prise-de-groupe.mjs` (écrit ce matin par elle, copié depuis
+`l4c-cet` sur cette branche), qui liste les ancres constantes rendues dans un `.map(`
+SANS valeur interpolée discriminante dans la même itération -- une prise de ce type
+désigne un GROUPE, et un pas qui la vise trouve N éléments (le défaut qu'elle a trouvé
+sur `tor-fahrgemeinschaftenRepository-bestaetigen`, hors de mon paquet).
+
+Exécuté sur `src/` entier (211 fichiers, 145 ancres de groupe détectées), puis
+croisé : 12 des 145 tombent dans mes modules (dateien, datencenter, verwaltung, lohn,
+material) -- `dokument.empfaenger-waehlen`, `datencenter.dossiers.{gruppe,deckung}`,
+`datencenter.vorschlag{,.bestaetigen,.verwerfen}`, `lohn-pruef-wiederholt`,
+`erfahrung.wirt`, `kunden.{ungeregelt-oeffnen,waehlen}`,
+`verwaltung.uebersicht.{zeile,gesperrt}`. Aucune n'est citée, même partiellement,
+dans un gabarit du catalogue (`grep -rl` exact sur `scripts/v10/lauf4/ecran/rezepte/
+*.json`, zéro résultat pour les 12) -- toutes n'apparaissent que dans
+`PORTES-SANS-GABARIT.md` (candidates non posées) ou nulle part. `chatRepository` et
+`fuhrparkRepository` (modules chat/fuhrpark) : zéro ancre de groupe détectée, rien à
+croiser. `bueroRepository` (modules/lohn/components/BueroTab.jsx) : zéro aussi, la
+seule entrée `lohn/` est `PruefassistentPanel.jsx` (hors de mes portes).
+
+RÉSULTAT : aucun gabarit déjà posé dans mes modules ne vise une prise de groupe --
+résultat négatif, mais mesuré, pas supposé. Réserve de l'outil elle-même : il lit le
+texte, pas l'arbre React, donc un discriminant posé par un composant enfant lui
+échappe -- c'est une liste à relire, pas un verdict, et je ne la prends pas pour plus
+que ça.
