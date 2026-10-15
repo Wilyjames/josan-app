@@ -540,5 +540,55 @@
   "etat": "non",
   "cause": "vi",
   "note": "hooks.js:691/733 : SEUL appelant, avec grund TOUJOURS littéral (\"aus_datencenter\" ou \"hochgeladen\"), jamais saisi."
+ },
+ "verwaltungRepository.einsatzFreigabeEntscheiden": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "Groupe IV, ma part (104 portes, CET 15.10). Vérifié directement, pas recopié d'un instrument : AbwesenheitenView.jsx:190 `<div key={f.antragId} className=\"kf-item orange\">` sans attribut ; les deux boutons de décision (:229 `.bst-ok` onClick={()=>entscheiden(f,\"freigegeben\")}, :232 `.bst-nein`) n'ont aucun data-anker. NI clef NI ancre nulle part dans ce composant. Gabarit prêt dès la pose (clef proposée `data-abwesenheit-key={antragId}` sur la carte :190, ancres `abwesenheit.abwesenheit.einsatzfreigabe-{freigeben|ablehnen}` sur les deux boutons) : {\"familie\":\"tor-verwaltungRepository-einsatzFreigabeEntscheiden\",\"schirm\":\"abwesenheit\",\"braucht\":[\"antragId\",\"status\"],\"toren\":[\"verwaltungRepository.einsatzFreigabeEntscheiden\"],\"schritte\":[{\"klick\":\"[data-abwesenheit-key=\\\"${eingabe.antragId}\\\"] [data-anker=\\\"$eingabe.antragAnker\\\"]\",\"nav\":true}]} -- la variante \"abgelehnt\" exige un grund (textarea :225, Pflicht avant clic, pas une frage-box) donc ce pas seul ne suffit pas pour cette branche."
+ },
+ "verwaltungRepository.einsatzFreigabeZurueckziehen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "Groupe IV, ma part. Vérifié directement : AbwesenheitenView.jsx:261 `<div key={f.antragId} className=\"abw-fg-entschieden\">` sans attribut ; bouton :278-280 (↩ Entscheidung zurücknehmen) sans data-anker. NI clef NI ancre. L'action exige un grund Pflicht par frage() (:159-164, mehrzeilig) donc le gabarit, une fois les deux moitiés posées, prendrait trois pas (klick nav, fuelle .frage-box .frage-voll, bestaetige) sur le modèle déjà posé des trois `psa*` de verwaltung -- même idiome, à répéter ici une fois l'ancre et la clef posées sur :261/:278."
+ },
+ "verwaltungRepository.urlaubVerbuchen": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "Groupe IV, ma part. Vérifié directement dans App.jsx (legacy, pas VerwaltungBereich.jsx) : :13429 `<div key={a.id} className=\"antrag-row\">` sans attribut ; les deux boutons qui mènent à ce geste (\"Genehmigen\" :13490, \"→ genehmigen\" :13510) sont sans attribut. L'écriture passe par `urlaubGenehmigtWirkung(a)` (:13067), elle-même déclenchée par `setStatus(a.id,\"genehmigt\")` -- aucune clef ni ancre sur tout le chemin. Porte partagée avec urlaubStornieren (même ligne 13429, même composant Antraege)."
+ },
+ "verwaltungRepository.urlaubStornieren": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "Groupe IV, ma part. Même carte que urlaubVerbuchen (App.jsx:13429, sans attribut). Le bouton \"→ stornieren\" (:13516-13531) exige un grund Pflicht par frage() avant `setStatus(a.id,\"storniert\")` ; ni la carte ni le bouton ne portent d'attribut. Routage K4/app : poser `data-antrag-key={a.id}` sur :13429 et une ancre sur chacun des boutons de décision (genehmigen/ablehnen/stornieren/offen, :13490-13532) lèverait d'un coup urlaubVerbuchen ET urlaubStornieren (même composant, même carte)."
+ },
+ "verwaltungRepository.urlaubSpeichern": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "Groupe IV, ma part. Vérifié directement, VerwaltungBereich.jsx : `<tr key={m.id}>` (:1923) sans attribut ; bouton \"✎ bearbeiten\" (:1963) et bouton \"✓ Speichern\" (:1938) tous deux sans attribut. Formulaire à quatre champs (anspruch, genommen, uebertrag, jahr) également sans ancre. NI clef NI ancre ; plus grand que ses voisines car le formulaire entier reste à ancrer, pas seulement l'ouverture."
+ },
+ "verwaltungRepository.dokumentLoeschen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "Groupe IV reclassé ii -- L'APP N'EST PLUS L'OBSTACLE. Vérifié directement, VerwaltungBereich.jsx:1258 : `<button onClick={()=>loeschen(d.id)} data-anker=\"verwaltung.verwaltung.dokument-loeschen\" data-verwaltung-key={d.id}>` -- LES DEUX MOITIÉS SONT DÉJÀ POSÉES, sur le même élément. Mais kontrollen.mjs porte `eingabe.id:\"{dokument:m13/Aufenthaltstitel und Arbeitserlaubnis}\"` -- une description en prose, pas une clef (même piège que mes 5 gabarits retirés au push 2). L'obstacle a changé de propriétaire : app→K4. Gabarit prêt dès que K4 pose un id réel : {\"familie\":\"tor-verwaltungRepository-dokumentLoeschen\",\"schirm\":\"verwaltung\",\"braucht\":[\"id\",\"grund\"],\"toren\":[\"verwaltungRepository.dokumentLoeschen\"],\"schritte\":[{\"klick\":\"[data-verwaltung-key=\\\"${eingabe.id}\\\"][data-anker=\\\"verwaltung.verwaltung.dokument-loeschen\\\"]\",\"nav\":true},{\"fuelle\":\".frage-box .frage-voll\",\"wert\":\"$eingabe.grund\"},{\"bestaetige\":true}]}. MÊME RÉSERVE QUE dokumentRegelSetzen (push 1 CET) : un gabarit correct dont le gain n'est pas encore mesurable n'est pas un faux vert."
+ },
+ "verwaltungRepository.kostenLoeschen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "Même situation que dokumentLoeschen, même ligne de raisonnement. Vérifié directement, VerwaltungBereich.jsx:2213 : `<button onClick={()=>loeschen(p.id)} data-anker=\"verwaltung.verwaltung.kosten-loeschen\" data-verwaltung-key={p.id}>` -- les deux moitiés posées, sur le même élément. kontrollen.mjs : `eingabe.id:\"{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai}\"` -- prose, pas une clef. app→K4. Gabarit prêt : {\"familie\":\"tor-verwaltungRepository-kostenLoeschen\",\"schirm\":\"verwaltung\",\"braucht\":[\"id\",\"grund\"],\"toren\":[\"verwaltungRepository.kostenLoeschen\"],\"schritte\":[{\"klick\":\"[data-verwaltung-key=\\\"${eingabe.id}\\\"][data-anker=\\\"verwaltung.verwaltung.kosten-loeschen\\\"]\",\"nav\":true},{\"fuelle\":\".frage-box .frage-voll\",\"wert\":\"$eingabe.grund\"},{\"bestaetige\":true}]}."
+ },
+ "verwaltungRepository.dokumentTypPflichtUmschalten": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "Même famille. Vérifié directement : `<tr key={t.id} data-verwaltung-key={t.id}>` (VerwaltungBereich.jsx:768) ; bouton `data-anker=\"verwaltung.verwaltung.dokument-typ-pflicht-umschalten\"` (:806). Les deux moitiés posées. kontrollen.mjs : `eingabe.id:\"{typ:Aufenthaltstitel und Arbeitserlaubnis}\"` -- prose. app→K4. Gabarit prêt (porte binaire, un seul klick, pas de frage-box -- `pflichtUmschalten(t)` écrit directement) : {\"familie\":\"tor-verwaltungRepository-dokumentTypPflichtUmschalten\",\"schirm\":\"verwaltung\",\"braucht\":[\"id\"],\"toren\":[\"verwaltungRepository.dokumentTypPflichtUmschalten\"],\"schritte\":[{\"klick\":\"[data-verwaltung-key=\\\"${eingabe.id}\\\"] [data-anker=\\\"verwaltung.verwaltung.dokument-typ-pflicht-umschalten\\\"]\",\"nav\":true}]}."
+ },
+ "verwaltungRepository.dokumentPruefen": {
+  "etat": "non",
+  "cause": "ii",
+  "note": "Même famille, AVEC UNE RÉSERVE PROPRE. Vérifié directement, VerwaltungBereich.jsx:1268 : `<div data-anker=\"verwaltung-dokument-pruefen\" data-id={d.id}>` enveloppe les trois boutons de contrôle. `status:\"geprueft\"` (:1279, data-anker=\"verwaltung.dokument-geprueft\") et `status:\"unklar\"` (:1280, data-anker=\"verwaltung.dokument-unklar\") ont les DEUX moitiés. `status:\"ungueltig\"` (:1281) N'A PAS d'ancre -- cette seule variante reste cause iv en plus de ii. kontrollen.mjs : `eingabe.id:\"{dokument:m13/Aufenthaltstitel und Arbeitserlaubnis}\"` -- prose, MÊME document que dokumentLoeschen (même Unterlagenkasten). app→K4 pour geprueft/unklar ; app ET K4 pour ungueltig. Gabarit prêt pour geprueft/unklar dès l'id réel : {\"familie\":\"tor-verwaltungRepository-dokumentPruefen\",\"schirm\":\"verwaltung\",\"braucht\":[\"id\",\"status\"],\"toren\":[\"verwaltungRepository.dokumentPruefen\"],\"schritte\":[{\"klick\":\"[data-id=\\\"${eingabe.id}\\\"] [data-anker=\\\"$eingabe.statusAnker\\\"]\",\"nav\":true}]} (statusAnker = verwaltung.dokument-geprueft|verwaltung.dokument-unklar selon eingabe.status)."
+ },
+ "verwaltungRepository.dokumentAnfordern": {
+  "etat": "non",
+  "cause": "iv",
+  "note": "Groupe IV, DÉFAUT NEUF, hors de la portée de prise-de-groupe.mjs (push 8) -- à signaler à CET pour son outil. Le bouton (AnfordernKnopf, VerwaltungBereich.jsx:120-153) porte `data-anker=\"verwaltung.dokument-anfordern\"` FIXE, SANS AUCUNE valeur interpolée, ET ce composant est instancié au moins trois fois sur le même écran (:296 dans un .map(g), :331, :1285) -- une PRISE DE GROUPE que le scanner textuel de CET ne voit pas parce que l'ancre est posée DANS UN COMPOSANT ENFANT, pas dans le `.map(` lui-même (exactement la réserve qu'elle a écrite dans son propre outil : « un discriminant posé par un composant enfant lui échappe »). Même si l'ancre était unique, kontrollen.mjs porte déjà sa propre réserve, ÉCRITE AVANT CE TOUR (12.10, coordination) : « AUCUN GESTE NE JOUE CETTE PORTE » (grep sur tout le Drehbuch, zéro tor qui la nomme) -- le geste câblé pour ce jour joue encore l'ancienne porte dokumentAblaufMelden, et son repoint est annoncé pour une vague d'après-test, pas pour ce tour. Je ne pose rien : ni l'ancre (groupe, à distinguer par mitarbeiterId+typId) ni le geste ne sont de mon ressort ici."
  }
 }

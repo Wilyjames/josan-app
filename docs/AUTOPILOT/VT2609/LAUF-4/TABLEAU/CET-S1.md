@@ -131,6 +131,19 @@ proposait : `_outils/prise-de-groupe.mjs` sur mes modules (chat, fuhrpark, mater
 buero, + dateien/datencenter/verwaltung par prudence). 12 ancres de groupe détectées
 dans mes modules, aucune citée dans un gabarit du catalogue — résultat négatif mesuré,
 pas supposé. Détail dans `CET-S1/_fini.txt`.
-pas un faux vert). Outil `role-voit-ecran.mjs` copié depuis `l4c-cet` et vérifié en
-marche sur cette branche, adopté pour toute porte restante. Aucune porte nouvelle
-assignée ; aucune action au-delà de cet accusé.
+
+## 15.10.2026, push 9
+
+RENDU 7efe149cb 0 gabarit, 10 motifs (groupe IV, 10/50)
+
+CET a corrigé sa posture : les 104 portes de groupe IV+ sont à moi depuis le début, pas
+après ses 223. Mon filtrage par module donne 139 candidates (écart non réconcilié avec
+son 104, signalé). Relu ligne ouverte (pas recopié) les 10 premières portes de groupe
+IV sans aucun registre antérieur : 5 n'ont ni clef ni ancre (einsatzFreigabeEntscheiden/
+Zurueckziehen, urlaubVerbuchen/Stornieren/Speichern) ; 4 ont DÉJÀ les deux moitiés
+posées côté app, bloquées uniquement par un id de remplacement en prose chez K4
+(dokumentLoeschen, kostenLoeschen, dokumentTypPflichtUmschalten, dokumentPruefen —
+reclassées cause ii, gabarit complet écrit dans le motif, prêt dès l'id réel) ; 1 défaut
+neuf signalé (dokumentAnfordern : ancre de groupe invisible à prise-de-groupe.mjs car
+posée par un composant enfant, + geste non câblé, déjà noté par la coordination le
+12.10). Détail dans `CET-S1/_fini.txt`. Reste ~40-94 portes de groupe IV à relire.

@@ -208,3 +208,52 @@ résultat négatif, mais mesuré, pas supposé. Réserve de l'outil elle-même :
 texte, pas l'arbre React, donc un discriminant posé par un composant enfant lui
 échappe -- c'est une liste à relire, pas un verdict, et je ne la prends pas pour plus
 que ça.
+
+PUSH 9 — ma part exacte (104 portes, CET, tête 7efe149cb), groupe IV (10/50 relus).
+
+CET a corrigé sa propre posture : les 223 portes "non triables" n'étaient pas à elle,
+elles se répartissent sans orphelin par propriété de module -- 104 sont à moi depuis
+le début (groupe IV 50 · II 23 · I 11 · III 10 · V 8 · VI 2). Mon propre filtrage par
+préfixe de repository donne 139 candidates sous mes modules, dont 106 déjà dans mon
+registre et 12 déjà posées au catalogue -- écart non réconcilié avec son chiffre de
+104, signalé sans bloquer : je travaille sur MES 139, dont le groupe IV est la
+priorité qu'elle a fixée.
+
+Relus ligne ouverte, PAS recopiés d'un instrument (celui du 14.10 est explicitement
+caduc, celui du 15.10 a ses propres angles morts) : les 10 portes de groupe IV qui
+n'étaient dans AUCUN registre (ni le mien, ni BALAYAGE-PRISES-PAR-NOM.md) :
+
+- `einsatzFreigabeEntscheiden`, `einsatzFreigabeZurueckziehen` (AbwesenheitenView.jsx) :
+  NI clef NI ancre -- cartes et boutons de décision tous sans attribut.
+- `urlaubVerbuchen`, `urlaubStornieren` (App.jsx legacy, PAS VerwaltungBereich.jsx) :
+  même carte (:13429, `antrag-row`), NI clef NI ancre sur toute la chaîne de décision.
+- `urlaubSpeichern` (VerwaltungBereich.jsx) : NI clef NI ancre, et le formulaire à
+  quatre champs n'en a aucune non plus -- plus grand que ses voisines.
+- `dokumentLoeschen`, `kostenLoeschen`, `dokumentTypPflichtUmschalten` : RECLASSÉES
+  cause ii -- LES DEUX MOITIÉS SONT DÉJÀ POSÉES (vérifié ligne ouverte, chacune sur un
+  seul élément : `data-anker` + `data-verwaltung-key` ensemble). L'obstacle a changé de
+  propriétaire : app→K4. kontrollen.mjs porte pour les trois un `eingabe.id` en PROSE
+  DE REMPLACEMENT (ex. `"{dokument:m13/Aufenthaltstitel und Arbeitserlaubnis}"`), pas
+  une clef réelle -- même piège que mes 5 gabarits retirés au push 2, cette fois côté
+  K4. Gabarit complet écrit dans chaque motif, prêt à poser dès qu'un id réel existe
+  (même doctrine que CET sur `dokumentRegelSetzen` : un gabarit correct au gain pas
+  encore mesurable n'est pas un faux vert).
+- `dokumentPruefen` : MÊME FAMILLE avec une réserve propre -- `data-id={d.id}` + ancre
+  complètes pour les variantes `geprueft`/`unklar` (cause ii, même prose côté K4), mais
+  la variante `ungueltig` n'a ENCORE AUCUNE ancre (cause ii+iv pour cette seule
+  variante).
+- `dokumentAnfordern` : DÉFAUT NEUF, signalé pour l'outil de CET. Son ancre
+  (`verwaltung.dokument-anfordern`) est FIXE et le composant qui la porte
+  (`AnfordernKnopf`) est instancié au moins trois fois sur le même écran, dont une fois
+  dans un `.map(` -- une prise de groupe que `prise-de-groupe.mjs` ne voit PAS parce que
+  l'ancre est posée dans un COMPOSANT ENFANT, pas dans le `.map(` du fichier appelant :
+  exactement la réserve que l'outil se donne lui-même. En plus de ça, kontrollen.mjs
+  porte déjà, écrite le 12.10 par la coordination, la mesure "AUCUN GESTE NE JOUE CETTE
+  PORTE" (le geste câblé pour ce jour joue encore l'ancienne porte) -- repoint annoncé
+  pour une vague d'après-test, hors de mon ressort ici.
+
+Aucun gabarit posé. 4 motifs portent un gabarit complet prêt à copier (cause ii,
+bloqué chez K4, pas chez moi) ; 5 motifs nomment la clef et l'ancre à poser côté app
+(cause iv) ; 1 motif signale un défaut d'outil + un repoint hors de ma portée. Détail
+complet dans `_registre.txt`. Reste 40 portes de groupe IV à relire sur mes 139 (ou
+94 sur le chiffre de CET, selon réconciliation).
