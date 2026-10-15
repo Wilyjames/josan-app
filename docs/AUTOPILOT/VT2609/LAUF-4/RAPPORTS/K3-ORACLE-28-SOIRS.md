@@ -1146,3 +1146,71 @@ positionnel des 102 portes de la table* — et la plus pressée, puisqu'elle por
 un verrou d'argent : `"bueroRepository.monatPruefen": (eingabe, ctx) => ({ args:
 [eingabe.monat, ctx.akteur.name] })`, exactement sur le modèle de
 `monatSchliessen` à la ligne 1869.
+
+## 18. La file de M4 servie : `D-IDEM-SANS-GARDE` juste sur l'argent, périmé sur la cause
+
+**POURQUOI CELUI-LÀ.** Mes onze rouges sont tous déclarés chez d'autres et les
+21 soirs muets demandent une ligne dans la preuve du banc (§17.5 et la
+vérification de `bilan.mjs` ci-dessous). L'ordre de la campagne dit alors :
+servir la file de M4 **sur les clefs que l'oracle touche**, le déclarer, et
+corriger — **priorité à l'argent ou à un droit**.
+`bueroRepository.eintragen` est une de ces clefs : c'est elle qui alimente
+`orakel.json#bueroMonat.2026-11` et le compteur du soir `bueroTage`. Et le
+constat porte de l'argent. Il passe donc devant.
+
+**CE QUE LA FILE EN DIT** (`BEFUNDE-M4-PART-D-APP.jsonl`, `D-IDEM-SANS-GARDE`,
+**15 gestes**, 30 causes, `chez: D-IDEM`) : « bueroRepository.eintragen :
+aucune garde du tout, 8 h payables au lieu de 4. Même racine que
+`D-IDEM-PATRON`, même **BLOQUÉ** ». Et `D-IDEM-PATRON` est lui-même marqué
+« **BLOQUÉ sur la forme du correctif** ».
+
+**CE QUE LE CODE D'AUJOURD'HUI FAIT** (clause 546), rejoué sur la vraie porte —
+`src/__tests__/lauf4/k3-buero-idem-befund.test.js`, 4 tests, EXIT=0, et
+`git diff src/modules src/lib` reste VIDE :
+
+| ce que j'ai joué | mesuré |
+|---|---|
+| ① même `clientRequestId` deux fois | **UNE ligne**, et le second appel rend **le même `id`** que le premier, sans erreur ; `erfasst` +4, pas +8 |
+| ② **sans** clef, deux fois | **DEUX lignes**, deux `id` distincts, `erfasst` **+8 pour quatre heures travaillées** |
+| ③ l'argent avant la validation | `erfasst` triplé, **`betrag` INCHANGÉ** : le bureau ne paie que les heures validées |
+| ③ l'argent **après** `monatPruefen` | `stunden` passe à 12, **`betrag` 235,20 € → 705,60 €** — **TRIPLÉ pour une seule matinée** |
+| ④ qui frappe la clef au banc | **39 gestes** du Drehbuch sur cette porte, **ZÉRO** `clientRequestId` |
+
+**LE VERDICT, EN TROIS POINTS, ET IL DÉBLOQUE LE CONSTAT :**
+
+1. **« Aucune garde du tout » n'est plus vrai.** Depuis le 14.10 — **forme (a),
+   tranchée par Wilfrid**, le commentaire de la porte le date lui-même — la
+   garde existe et **elle mord** : `buero.js:249-252`, `clientRequestId`
+   frappée par l'ÉMETTEUR, une clef déjà vue rend la ligne déjà écrite. Mesuré,
+   pas lu.
+2. **Elle ne mord que si l'émetteur frappe une clef, et au banc personne ne la
+   frappe.** Zéro sur 39 gestes, et `aufrufer.mjs` n'en frappe que pour **une
+   autre** porte (`banc:${ctx.geste.id}`, ligne 1675).
+3. **Le paiement a un pas de plus que le constat ne le dit** : le doublon est
+   enregistré tout de suite, mais n'est payé qu'une fois le mois VALIDÉ. Ce qui
+   ne sauve rien — le Drehbuch valide — mais ce n'est pas la même phrase, et
+   une phrase fausse envoie chercher au mauvais endroit.
+
+**DONC CE CONSTAT N'EST PAS « BLOQUÉ SUR LA FORME DU CORRECTIF ».** La forme a
+été tranchée et livrée le 14.10. **Ce qui reste est la clef de l'émetteur**, et
+elle n'est pas chez D-IDEM : c'est une ligne chez l'appelant du banc, **lot
+K2**, dont le précédent est déjà dans son propre fichier :
+
+```js
+"bueroRepository.eintragen": (eingabe, ctx) => ({ objekt: { ...eingabe,
+  clientRequestId: eingabe.clientRequestId || `banc:${ctx.geste.id}` } })
+```
+
+Et `banc:<id du geste>` est **la bonne forme pour les deux contrôles qui
+portent ce rouge** : DOUBLE CLICK et IDEMPOTENCE rejouent **le même** geste,
+donc la même clef, donc la garde mord ; deux gestes **différents** qui
+saisissent la même matinée gardent des clefs différentes, et c'est juste.
+**Je ne l'écris pas** — `aufrufer.mjs` n'est pas mon lot — mais elle est
+prouvée, et le banc est là pour que K2 n'ait pas à me croire sur parole.
+
+**CE QUE JE N'AI PAS FAIT, dit franchement** : je n'ai pas rejoué les 15 gestes
+du banc eux-mêmes (ils appartiennent au joueur de K2), et je n'ai pas touché à
+`D-IDEM-PATRON` — les 12 autres portes de la même racine, dont 4 portent de
+l'argent. Si leur garde est armée par l'`id` et inerte à la création, comme la
+file le dit, alors leur remède n'est PAS la clef de l'émetteur et mon résultat
+ne s'y transporte pas. **Une mesure, une porte.**
