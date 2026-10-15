@@ -1,0 +1,11 @@
+{
+  "familie": "tor-lohnRepository-freigeben",
+  "schirm": "lohnauto",
+  "braucht": ["mitarbeiterId"],
+  "toren": ["lohnRepository.freigeben"],
+  "schritte": [
+    { "klick": "button[data-anker=\"lohn-freigeben\"][data-id=\"${eingabe.mitarbeiterId}\"]" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "LohnBereich.jsx:1197-1200 (FragmentRow, une ligne = un Mitarbeiter par instance de composant) : bouton data-anker=\"lohn-freigeben\" + data-id={lohnMaId(sd,A.name)}, LES DEUX SUR LE MÊME ÉLÉMENT (pas besoin de scoper par la ligne parente). lohnMaId (logic.js:1422-1424) = lohnFreigabeId(sd,name) = ma.id réel (le même format que eingabe.mitarbeiterId, ex. 'm01' — confirmé par maIdVon(name) utilisé juste à côté dans freigeben()). Écran lohnauto (LohnBereich), profils einsatzleiter/gf/lohn/master/qm (APP-STRUKTUR-LAUF-4.json) — le rôle 'lohn' de l'eingabe du soir y figure. onFreigeben→freigeben(name,auszahlung) (LohnBereich.jsx:657-675) ouvre frage() (titre+détails, PAS de champ texte, juste ok/annuler) puis appelle lohnRepository.freigeben({monat,mitarbeiterId,name,akteur,drole,schreibRechte,stammdaten,lohnRes}) — tous dérivés de la session/l'écran sauf mitarbeiterId, qui vient du clic. braucht=[mitarbeiterId] seul. Ni texte traduit ni position : data-id est un attribut stable posé par l'app, jamais un libellé tt()."
+}
