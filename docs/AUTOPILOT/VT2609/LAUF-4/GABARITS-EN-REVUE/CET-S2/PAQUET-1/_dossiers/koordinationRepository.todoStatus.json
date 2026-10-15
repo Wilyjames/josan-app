@@ -1,0 +1,215 @@
+{
+ "tor": "koordinationRepository.todoStatus",
+ "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoStatus (src/modules/koordination/repository.js:1744)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "status": 6,
+  "rolle": 5,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: todos",
+  "master: verlauf",
+  "teamleiter: glocke",
+  "lohn: todos"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|einsatzleiter|passage|koordinationRepository.todoStatus#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "id": "vt2609-aufg-einsatzleiter-01",
+   "status": "erledigt",
+   "rolle": "einsatzleiter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:koordination"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : le statut d'une Aufgabe (offen, in_arbeit, erledigt, geprueft, unzureichend, blockiert…) avec son statusVerlauf ; ici la Rückmeldung « erledigt » du porteur. Suppose l'Aufgabe vt2609-aufg-einsatzleiter-01 (posée avant par todoSpeichern avec cet id, zugewiesen à l'Einsatzleitung par le Teamleiter) (koordinationRepository.todoStatus), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|einsatzleiter|passage|koordinationRepository.todoStatus#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|lohn|falscher-akteur|koordinationRepository.todoStatus#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|veraltet|koordinationRepository.todoStatus#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "rolle",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|ohne-r2|koordinationRepository.todoStatus#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|koordinationRepository.todoStatus#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoStatus#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "rolle",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|gf|funktion|chefin-aufgabe-pruefen#v3",
+   "rezept": {
+    "familie": "be/gf-2.mjs",
+    "anker": [
+     "chefin-aufgabe-pruefen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Alle Aufgaben › Aufgabe prüfen (abschließen ou renvoyer « unzureichend »)"
+   }
+  },
+  {
+   "id": "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-statut#v3",
+   "rezept": {
+    "familie": "be/teamleiter-1.mjs",
+    "anker": [
+     "teamleiter-aufgabe-statut"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Alle Aufgaben › ligne d'une tâche — cycle de statut"
+   }
+  },
+  {
+   "id": "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-pruefung#v3",
+   "rezept": {
+    "familie": "be/teamleiter-1.mjs",
+    "anker": [
+     "teamleiter-aufgabe-pruefung"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Alle Aufgaben › Abschließen (geprüft) / Unzureichend"
+   }
+  },
+  {
+   "id": "2026-11-29|teamleiter|aufgabe-blockiert|absperrmaterial-B06#v3",
+   "rezept": {
+    "familie": "be/teamleiter-2.mjs",
+    "anker": [
+     "teamleiter-ueberwachung-zugewiesen"
+    ]
+   },
+   "eingabe": {
+    "aufgabe": "Absperrmaterial für VT2609-B06 Nürnberg nachliefern (2 Pakete)",
+    "status": "blockiert",
+    "blockGrund": "Bestand VT2609 Absperrmaterial reserviert, Nachlieferung frühestens 01.12"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Meine Aufgaben — le coin todo (trois sources, répondre avec Frist)",
+   "input": "Trois sources visibles côte à côte : 🤖 System-Vorschlag · 📌 Zugewiesen · ✍️ Selbst ( TodoEcke.jsx:5-9 ). Une tâche ASSIGNÉE lui impose un premier ges…",
+   "anker": "einsatzleiter-todos-meine-aufgaben",
+   "szenario": "BE|einsatzleiter|einsatzleiter-todos-meine-aufgaben"
+  },
+  {
+   "profil": "gf",
+   "funktion": "Alle Aufgaben › Aufgabe prüfen (abschließen ou renvoyer « unzureichend »)",
+   "input": "Vue Alle Aufgaben (todosall) → tâche erledigt → deux issues : geprueft (clôt, terminal, chip vert) ou unzureichend (renvoie au porteur, chip orange, …",
+   "anker": "chefin-aufgabe-pruefen",
+   "szenario": "BE|gf|chefin-aufgabe-pruefen"
+  },
+  {
+   "profil": "teamleiter",
+   "funktion": "Alle Aufgaben › ligne d'une tâche — cycle de statut",
+   "input": "Ligne AufgabeZeile (TeamleiterBereich.jsx:471-682) : boutons « In Bearbeitung » (offen→in_arbeit), « Blockiert », « Weiter » (blockiert→in_arbeit), «…",
+   "anker": "teamleiter-aufgabe-statut",
+   "szenario": "BE|teamleiter|teamleiter-aufgabe-statut"
+  },
+  {
+   "profil": "teamleiter",
+   "funktion": "Alle Aufgaben › Abschließen (geprüft) / Unzureichend",
+   "input": "« ✓ Abschließen (geprüft) » → ko.todoStatus({id, status:\"geprueft\", wer:akteur}) directement. « ↩ Unzureichend » → boîte aufgabeUnzureichendFrage(t) …",
+   "anker": "teamleiter-aufgabe-pruefung",
+   "szenario": "BE|teamleiter|teamleiter-aufgabe-pruefung"
+  }
+ ]
+}
