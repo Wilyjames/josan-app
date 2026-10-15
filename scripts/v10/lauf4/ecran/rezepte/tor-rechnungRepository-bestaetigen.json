@@ -1,0 +1,24 @@
+{
+  "familie": "tor-rechnungRepository-bestaetigen",
+  "schirm": "ln",
+  "braucht": [
+    "baustelle",
+    "nr"
+  ],
+  "toren": [
+    "rechnungRepository.bestaetigen"
+  ],
+  "schritte": [
+    {
+      "klick": ".ln-reiter button:has-text(\"Rechnungen\")",
+      "nav": true
+    },
+    {
+      "warte": "lnb-rechnung-abgleich"
+    },
+    {
+      "klick": ".rg-card.vorschlag:has(.rg-t:has-text(\"${eingabe.baustelle}\")):has(.rg-num:has-text(\"${eingabe.nr}\")) button.btn-mini.green"
+    }
+  ],
+  "anmerkung": "Chemin Leistungsnachweise › Rechnungen › Automatische Vorschläge 1:1 › Bestätigen & RE setzen. Tête de relevé l4c-k2 70f209d18. (1) L'ONGLET N'A PAS D'ANCRE : même `.ln-reiter` et même façon de viser que `tor-dokumentAblage-nachfuehren` et que mon `tor-lehrenRepository-lehreSchreiben` ; le bouton est `LnManagementView.jsx:1125`, libellé « Rechnungen », et il pose `seg === \"rechnung\"`, qui monte `RechnungAbgleich` (:1294-1296). (2) `lnb-rechnung-abgleich` est une VRAIE ancre, résolue par ankerPruefen : `RechnungAbgleich.jsx:167`. C'est la seule du fichier entier — les cartes et les boutons n'en portent aucune, d'où les classes dans le pas ③. (3) POURQUOI CETTE PORTE EST JOUABLE : c'est la TROISIÈME de mon lot à viser une ligne existante et à passer, et pour une raison différente des deux premières. `funktionenBestaetigen` et `ablehnungGrundKorrigieren` passaient parce que la ligne porte son ID dans un attribut. ICI LA LIGNE NE PORTE AUCUN ID — `<div key={e.key} className=\"rg-card vorschlag\">` (:328), la clef React et rien d'autre. Elle passe parce que LE GESTE PORTE DEUX VALEURS QUE LA CARTE REND : `baustelle` est écrit en `<b className=\"rg-t\">🏗 {e.title}</b>` (:330) et `nr` en `<span className=\"rg-num\">Nr. {e.vorschlag.nr}</span>` (:337). C'est la doctrine de `tor-anschlaegeRepository-loeschen` : trouver la LIGNE par une valeur rendue, et laisser la clef suivre. LE PAS CROISE LES DEUX, ET CE N'EST PAS DE LA PRÉCAUTION DÉCORATIVE : une seule valeur désignerait la première carte qui la porte, et la même Baustelle peut rece­voir plusieurs propositions de Rechnung — c'est exactement la leçon que `treffer` écrit pour les listes de la maison (_hauswahl.mjs : « un seul fragment en désignerait un au hasard »). Deux `:has` croisés ferment ce trou. (4) LE BOUTON : `button.btn-mini.green` libellé « ✓ Bestätigen & RE setzen » (:342), seul bouton vert de la carte ; ses deux voisins sont des `linkbtn` (:343-344). Le sélecteur est donc scopé à la carte, pas à la page. (5) `key`, `betrag` ET `akteur` RESTENT HORS DE `braucht`, ALORS QUE LES GESTES LES PORTENT, et c'est mesuré : `rechnungBestaetigen(e)` (hooks.js:980-984) les prend TOUS de la carte cliquée — `key: e.key`, `betrag: e.vorschlag.betrag`, `akteur: ref.current.akteur`, `baustelle: e.title` — et `manuell: false` est écrit en dur dans l'appel. Le geste porte donc quatre champs que l'écran ne lit pas chez lui : forme ③ de la loi du 15.10 (K2-LA-LOI-DE-LID-ENTIER.md). Les exiger ferait refuser des gestes pour des valeurs que la vue n'utilise pas. DOUTE NOMMÉ : `betrag` vient de la PROPOSITION de l'écran, pas du geste. Si le monde proposait un autre montant que celui que le geste écrit, la porte écrirait le montant de l'écran et le geste ne s'en apercevrait pas. Cela se mesure à l'écran, par la ligne BEWEIS, et pas dans ce fichier."
+}
