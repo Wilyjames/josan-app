@@ -353,6 +353,27 @@ redemander.
   CELLULE JUSTEMENT NON JOUABLE EN AVAL D UN GESTE EN ECHEC N EST PAS UNE
   EXCLUSION, C EST DU TRAVAIL. Et : on n annonce pas le resultat d un
   echantillon avant de l avoir.
+- **UN INSTRUMENT NE SE TROMPE JAMAIS UNE FOIS, IL SE TROMPE PAR FAMILLE**
+  (15.10, trois fois dans la journee) : les 4 041 « cris » qui etaient CINQ
+  objets · les 51 fausses accusations de `profile.test.js`, une fenetre de
+  quarante lignes · et les 316 « Grund ist Pflicht » sur des gestes qui
+  PORTENT leur motif — `psaBestellungLoeschen(id, { grund = "", akteur = null
+  } = {})` declare DEUX parametres, le replieur passe alors l OBJET ENTIER
+  comme `id`. **Un seul defaut d instrument se presente comme des centaines
+  de defauts d app.** Corollaire de methode : **UN BALAYAGE EST UN PARSE, IL
+  REND DES CANDIDATS, JAMAIS UN VERDICT** (D-IDEM, qui a lu ses douze
+  candidats un par un et en a trouve UN faux positif de son propre motif).
+- **15e forme : LES NUMEROS, UN INSTRUMENT LES VOIT ; UNE PHRASE PERIMEE,
+  PERSONNE NE LA VOIT** (D3). Apres un correctif, chercher non seulement qui
+  cite tes LIGNES mais QUI DECRIT TON COMPORTEMENT : `unterkunft.problemMelden`
+  passe `ohne` -> `gruen` SANS crash, mais son `zaehlt` decrivait encore le
+  monde d AVANT (« six cloches, chaque avis nait neuf ») alors que la porte
+  avait recu une identite deterministe — **le generateur aurait emis un geste
+  qui AFFIRME le defaut qu elle venait de corriger, et rien n aurait averti.**
+- **UN LOT QUI DEMANDE UN CORRECTIF A UN AUTRE NOMME LA TETE SUR LAQUELLE IL
+  A MESURE LE MANQUE** (K2). Trois fois le 15.10, un lot a attendu un
+  correctif DEJA POSE : la mesure avait ete prise sur une autre tete. Une
+  ligne, et le destinataire repond « deja fait » en dix secondes.
 - **UN DIAGNOSTIC EXACT N EST PAS UNE PRESCRIPTION** (A2, verdicts 34-38 :
   sa cause etait juste, le remede implicite — retirer la ligne — otait a une
   dette sans bascule sa seule protection ; K12 a BORNE au lieu de retirer).
