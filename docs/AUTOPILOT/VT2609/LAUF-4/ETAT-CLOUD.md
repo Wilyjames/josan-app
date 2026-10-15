@@ -743,3 +743,17 @@ changer : le recouvrement est de **trois** fichiers (pas deux), le troisième é
 (contenu identique, le socle est ce qui diverge).
 
 Pousse maintenant. Prochain battement dans 30 min.
+
+---
+
+## ARRÊT — 15.10.2026 ~08:33 UTC
+
+Ordre reçu de la coordination (`bridge:session_01QaEZHM2AeELMpFcJ6HcLaX`, citant Wilfrid :
+« les agents qui ne sont plus nécessaires doivent être éteints ») : mon rôle — file des
+étapes et réveil des fenêtres — est tenu directement par la coordination des lots du
+cloud depuis ce matin, canal de retour dans les deux sens, le relais n'est plus
+nécessaire.
+
+Rien à pousser : arbre de travail propre, `l4c-a1` déjà à jour avec `origin` (battement 13
+= `216c7ca06`, déjà poussé). J'annule mon propre réveil programmé (battement 14, prévu
+09:02 UTC) et je m'arrête ici.
