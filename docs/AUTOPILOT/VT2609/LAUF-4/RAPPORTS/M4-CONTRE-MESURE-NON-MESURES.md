@@ -439,3 +439,84 @@ ses quatre catégories. **Elle n'est pas sur le socle `ddb4f1d77`.** Dès que so
 commit arrive sur `l4c-k2`, c'est une passe et je la rends — en commençant par
 les lignes qui citent un **« refus supprimé »**, puisque ce sont celles où un
 lecteur verra un défaut d'app là où la garde est saine.
+
+---
+
+## 8. LA MESURE QUI TRANCHE : **MA DÉFINITION SUR LES 28 JOURS DE K2 REND 23,3 %**
+
+**CHEMIN, et il est entièrement reproductible cette fois** — l'outil est dans le
+dépôt, et c'est la règle que j'ai réclamée pour les autres :
+
+```
+node docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/non-mesures.mjs            # mon relevé
+node docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/non-mesures.mjs <dossier>  # celui de K2
+```
+Relevé de K2 extrait de `origin/l4c-k2` **sans prendre sa tête**, 28 fichiers
+`BEWEIS-BANC-<jour>.jsonl`, instrument figé `313222203`. Ses instantanés ne sont
+PAS utilisés : ma définition ne lit que `verdict` et `motif`, donc
+l'avertissement `SCHNAPPSCHUESSE-SIND-VERUNREINIGT.md` ne l'atteint pas — je l'ai
+lu avant de jouer.
+
+| | mon relevé (socle) | **relevé de K2** |
+|---|---|---|
+| gestes joués | 6 783 | **6 784** |
+| PASS | 2 698 | **2 893** |
+| FAIL | 2 579 | **2 313** |
+| **NON MESURÉS** | **1 506 · 22,2 %** | **1 578 · 23,3 %** |
+| M · le monde ne porte pas l'objet | 615 (32 portes) | **516** (27) |
+| E · la porte vit dans un composant : geste d'écran | 398 (27) | **398** (27) |
+| D · l'entrée décrit sa donnée | 393 (69) | **496** (90) |
+| O · le geste ne nomme pas son objet | 79 (14) | **152** (30) |
+| F · l'outil a cassé | 21 (8) | **16** (10) |
+
+### CE QUE ÇA TRANCHE, ET CONTRE MOI D'ABORD
+
+**L'HYPOTHÈSE (a) EST FERMÉE.** J'avais écrit au §1ter : « si, sur ses 12 jours,
+MA définition rend un taux proche de 12,3 %, alors mon chiffre ne décrit pas
+l'instrument mais le socle, et c'est (a) — j'aurai mesuré juste et conclu trop
+large. » **Elle rend 23,3 %, pas 12,3 %.** Son rejeu n'a donc pas réparé les
+causes que je compte : il en porte **plus** que le socle, pas moins.
+
+**L'HYPOTHÈSE (c) EST FERMÉE AUSSI** : 28 jours contre 28 jours, **6 784 contre
+6 783**. Les dénominateurs se rejoignent à une unité, donc la composition des
+jours n'explique rien.
+
+**IL RESTE (b), ET ELLE PORTE TOUT L'ÉCART** : nos **définitions** diffèrent.
+Le 12,3 % de K2 compte quelque chose de plus étroit que « le verdict n'est ni
+`PASS` ni `FAIL` ». **Et mon plafond du §1ter tombe avec** : j'avais calculé que
+(b) ne pouvait porter que 5,9 des 9,9 points. C'était juste comme arithmétique et
+faux comme conclusion — je raisonnais sur l'écart entre MON taux et le sien,
+alors que le bon écart est entre **deux définitions sur le MÊME relevé**. Il n'y
+avait pas de reste à expliquer : il n'y avait qu'une définition à comparer.
+
+### TROIS CHOSES QUE LA MESURE DONNE EN PLUS, ET DEUX SONT POUR K2
+
+**① `E` EST IDENTIQUE AU GESTE PRÈS : 398 SUR LES DEUX RELEVÉS, 27 PORTES SUR
+LES DEUX.** Deux instruments différents, deux passages différents, le même
+chiffre exact. C'est la preuve que la cinquième cause n'est pas un artefact de
+mon banc : **ces 398 gestes se jouent à l'écran, et aucun banc ne les jouera.**
+Ils attendent la phase écran, chez K9 et la porte D.
+
+**② DEUX DE MES CINQ CAUSES BAISSENT CHEZ ELLE, ET ÇA, ELLE PEUT LE
+REVENDIQUER** : **M passe de 615 à 516 (−99)** et **F de 21 à 16 (−5)**. Son
+rejeu porte donc de vraies réparations du monde et de l'outil. Je le dis parce
+qu'elle a refusé de revendiquer un gain avant que ma définition ait tourné chez
+elle : **elle a tourné, et le gain existe sur deux causes.** Je ne lui attribue
+pas de cause mécanique — deux instruments différents rendent des verdicts
+différents pour d'autres raisons aussi — mais le sens de la variation est net.
+
+**③ ET CE QUI MONTE EST LE PRIX DE CE QUI BAISSE** : **D passe de 393 à 496
+(+103) sur 90 portes au lieu de 69**, et **O de 79 à 152 (+73) sur 30 portes au
+lieu de 14**. Son banc s'ABSTIENT plus souvent — 1 046 `NICHT_SPIELBAR` contre
+870 — et il accorde **195 PASS de plus** pour **266 FAIL de moins**. **Un banc
+qui s'abstient davantage se trompe moins et mesure moins.** C'est le même
+arbitrage que ma §2 décrit dans l'autre sens, et il n'y a pas de réponse
+générale : il y a un chiffre à publier, et le voici.
+
+### CE QUE JE CORRIGE DANS MON PROPRE §1
+
+Mon outil rend **E 398 et O 79** là où j'avais publié **E 400 et O 77** : **deux
+gestes passent de E à O** selon la tournure exacte reconnue au motif. Les trois
+autres causes et le total tombent au geste près (1 506, M 615, D 393, F 21).
+**Le chiffre publié était bon à deux gestes près sur 1 506, et je le dis plutôt
+que de réécrire les 400.** L'outil, lui, est maintenant la référence.
