@@ -89,3 +89,25 @@ rendue, et laisser l'id suivre tout seul.
 Que les 35 sont la seule cause. Ils sont 22 % : **125 des 160 restent écrivables en principe**, et c'est
 là que je continue à poser. La loi ne dispense d'aucun gabarit ; elle dit seulement lesquels sont
 impossibles aujourd'hui, et à quelle condition exacte ils deviennent possibles demain.
+
+---
+
+# AMENDEMENT DU MÊME JOUR — LA LOI EST PLUS LARGE QUE SON NOM
+
+Le domaine `dokumentation`, lu après coup, donne une troisième forme qui ne porte aucun id. Les trois
+formes ont une seule racine, et c'est elle qu'il faut énoncer :
+
+> **LES GESTES SONT ÉCRITS DEPUIS LA SIGNATURE DE LA PORTE, PAS DEPUIS LE FORMULAIRE DE L'ÉCRAN.**
+
+| forme | ce que le geste porte | ce que l'écran demande | mesuré sur |
+|---|---|---|---|
+| ① **l'id entier** | `id` composé | les valeurs dont il est composé, et que la ligne REND | 35 gestes, 13 portes, 5 domaines |
+| ② **la sortie** | `dok: {titel, dateiname, bloecke}` — ce que la porte PRODUIT | `abteilungId`, `art`, `datum` — ce qui ENTRE dans le formulaire | `dokumentationRepository.archivMitBelegen`, 3 gestes |
+| ③ **le champ que l'écran fournit lui-même** | `wer`, `akteur`, `rolle`, `mitarbeiter` | rien : la vue les prend d'`adminName()`, de la session, du monde | `backup.*`, `global.*`, et `verwaltungRepository.dokumentAblaufMelden` mesuré ce matin |
+
+La forme ③ est inoffensive — un gabarit se contente de ne pas lire ces champs, et je l'écris dans
+chaque `anmerkung`. **Les formes ① et ② sont bloquantes**, et elles ont le même remède : **porter la
+valeur que l'écran rend ou demande, à côté de celle que la porte reçoit.** Jamais à la place.
+
+Et la forme ③ explique au passage pourquoi les gabarits de ce lot ont des `braucht` si courts : **un
+geste peut nommer trois champs dont l'écran n'en passe aucun.**
