@@ -184,39 +184,27 @@
    "vocabulaire": "fiche"
   },
   "teamleiter-antrag-urlaub": {
-   "proposition": "ancre-a-poser",
-   "motif": "La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. Ce lecteur decide un Urlaub : il est donc du cote NON ancre. L'Urlaubsantrag et son etat (eingereicht/beantragt) n'ont aucune surface.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Antraege",
-    "von": 13049,
-    "bis": 13534,
-    "quoi": "la carte d'un Urlaub / Krankmeldung, avec son etat et ses dates"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:13429), passée de « ancre à poser » à « resolu ».] La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. Ce lecteur decide un Urlaub : il est donc du cote NON ancre. L'Urlaubsantrag et son etat (eingereicht/beantragt) n'ont aucune surface.",
+   "anker": [
+    "teamleiter-antrag-urlaub"
+   ],
    "vocabulaire": "fiche"
   },
   "einsatzleiter-antr-urlaub-voir": {
-   "proposition": "ancre-a-poser",
-   "motif": "La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. Lecture seule d'un Urlaub par l'Einsatzleiter — meme cote non ancre. Et l'ecran abwesenheiten qu'il lit aussi ne resout vers AUCUN composant de l'inventaire : il n'a pas de fichier connu, ce qui est un second trou, a signaler a qui tient l'inventaire.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Antraege",
-    "von": 13049,
-    "bis": 13534,
-    "quoi": "la carte d'un Urlaub en lecture (sans bouton de decision) et la ligne d'absence"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:13494), passée de « ancre à poser » à « resolu ».] La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. Lecture seule d'un Urlaub par l'Einsatzleiter — meme cote non ancre. Et l'ecran abwesenheiten qu'il lit aussi ne resout vers AUCUN composant de l'inventaire : il n'a pas de fichier connu, ce qui est un second trou, a signaler a qui tient l'inventaire.",
+   "anker": [
+    "einsatzleiter-antr-urlaub-voir"
+   ],
    "vocabulaire": "fiche"
   },
   "einsatzleiter-antr-krank-decider": {
-   "proposition": "ancre-a-poser",
-   "motif": "La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. La Krankmeldung est la seule exception d'Antraege que l'Einsatzleiter tranche, et elle est du cote non ancre. Le compte lu (« 0 geplante Schicht(en) betroffen ») non plus.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Antraege",
-    "von": 13049,
-    "bis": 13534,
-    "quoi": "la carte d'une Krankmeldung et son compte de Schichten touchees"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:13451), passée de « ancre à poser » à « resolu ».] La vue antr est rendue par DEUX composants et un seul est ancre. `SonstigeAntraegeBereich` pose `data-anker={\"antrag.\" + a.id}` sur chaque carte (:164), mais il ne couvre que `ANTRAG_TYP = [\"tausch\", \"vorschuss\"]` (logic.js:21) plus le check-in. Urlaub, Krankmeldung et Abwesenheit vivent dans la fonction `Antraege` du monolithe (App.jsx:13049-13534), qui ne porte ZERO ancre. La Krankmeldung est la seule exception d'Antraege que l'Einsatzleiter tranche, et elle est du cote non ancre. Le compte lu (« 0 geplante Schicht(en) betroffen ») non plus.",
+   "anker": [
+    "einsatzleiter-antr-krank-decider"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-checkin": {
@@ -230,15 +218,11 @@
    "vocabulaire": "fiche"
   },
   "antr": {
-   "proposition": "ancre-a-poser",
-   "motif": "Ce nom n'est pas une ancre : c'est l'ID DE LA VUE (`antr`), ecrit dans la colonne ancre du lecteur. Le geste lit « les absences de la semaine », donc le bloc d'absences de la vue Antraege, qui ne porte aucune ancre (App.jsx:13049-13534). Il n'est pas non plus du vocabulaire de fiche : aucune ligne de seiten-abdeckung.json ne le porte.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Antraege",
-    "von": 13049,
-    "bis": 13534,
-    "quoi": "le bloc des absences de la semaine"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:13396), passée de « ancre à poser » à « resolu ».] Ce nom n'est pas une ancre : c'est l'ID DE LA VUE (`antr`), ecrit dans la colonne ancre du lecteur. Le geste lit « les absences de la semaine », donc le bloc d'absences de la vue Antraege, qui ne porte aucune ancre (App.jsx:13049-13534). Il n'est pas non plus du vocabulaire de fiche : aucune ligne de seiten-abdeckung.json ne le porte.",
+   "anker": [
+    "antr"
+   ],
    "vocabulaire": "nom-du-code"
   },
   "lohn-abzuege-vorschuss": {
@@ -250,14 +234,11 @@
    "vocabulaire": "fiche"
   },
   "mitarbeiter-fahrgemeinschaft": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'onglet Profil rend `MaFahrgemeinschaftPanel` (App.jsx:20088), et toute cette portion ne porte qu'UNE ancre : `ma-fg-abgesprungen` (:20176), la ligne d'avertissement quand quelqu'un se desiste. L'etat lu (« DU FAEHRST 05:00 », « Mitfahrer · Fahrer Mehmet Yildiz », « aucune Fahrt aujourd'hui ») est la ligne d'etat du panneau, qui n'en a pas. Les 23 ancres fg.* sont celles de la VUE fahrgemeinschaft de la Disposition, un autre ecran.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MaFahrgemeinschaftPanel",
-    "von": 20088,
-    "quoi": "la ligne d'etat du covoiturage du jour (Fahrer / Mitfahrer / aucune Fahrt) et l'heure de rendez-vous"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:20131), passée de « ancre à poser » à « resolu ».] L'onglet Profil rend `MaFahrgemeinschaftPanel` (App.jsx:20088), et toute cette portion ne porte qu'UNE ancre : `ma-fg-abgesprungen` (:20176), la ligne d'avertissement quand quelqu'un se desiste. L'etat lu (« DU FAEHRST 05:00 », « Mitfahrer · Fahrer Mehmet Yildiz », « aucune Fahrt aujourd'hui ») est la ligne d'etat du panneau, qui n'en a pas. Les 23 ancres fg.* sont celles de la VUE fahrgemeinschaft de la Disposition, un autre ecran.",
+   "anker": [
+    "mitarbeiter-fahrgemeinschaft"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-fahrzeug": {
@@ -304,15 +285,11 @@
    "vocabulaire": "fiche"
   },
   "mitarbeiter-stunden": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'onglet Stunden est `MaStunden` (App.jsx:21098-21261) et il porte UNE ancre, un en-tete : `ma-stunden-kopf` (:21136) rend « NETTO-ARBEITSSTUNDEN » et le libelle du mois, pas un chiffre. Les valeurs lues (« 5,5 h », « 18,00 h », « Urlaubskonto genommen +9 ») sont dans la grille et dans le compteur de conges, tous deux sans ancre.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "MaStunden",
-    "von": 21098,
-    "bis": 21261,
-    "quoi": "la cellule d'heures d'un jour, le total du mois, et la ligne Urlaubskonto avec son solde"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:21144), passée de « ancre à poser » à « resolu ».] L'onglet Stunden est `MaStunden` (App.jsx:21098-21261) et il porte UNE ancre, un en-tete : `ma-stunden-kopf` (:21136) rend « NETTO-ARBEITSSTUNDEN » et le libelle du mois, pas un chiffre. Les valeurs lues (« 5,5 h », « 18,00 h », « Urlaubskonto genommen +9 ») sont dans la grille et dans le compteur de conges, tous deux sans ancre.",
+   "anker": [
+    "mitarbeiter-stunden"
+   ],
    "vocabulaire": "fiche"
   },
   "mitarbeiter-schwarzes-brett": {
@@ -1461,13 +1438,11 @@
    "vocabulaire": "fiche"
   },
   "einsatzleiter-cockpit-accueil": {
-   "proposition": "ancre-a-poser",
-   "motif": "L'ecran cockpit ne porte qu'UNE ancre propre, `cockpit.ist-quelle` (App.jsx:6434), qui nomme la SOURCE d'un chiffre, pas le chiffre. « Heute im Einsatz », ses Warnungen et l'etat vide (« 0 Schichten am 11.12 », « leer ») n'ont pas de surface. Le reste de ce qui apparait en portee vient des composants partages de la Baustelle, pas de l'accueil.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "Cockpit",
-    "quoi": "le bloc « Heute im Einsatz » avec son compte, et le bloc Warnungen avec son etat vide"
-   },
+   "proposition": "resolu",
+   "motif": "[RE-SIGNÉ AUTOMATIQUEMENT, 2026-10-15, par leser-anker.mjs --resigner : L'APP POSE DÉSORMAIS CETTE ANCRE (src/legacy/App.jsx:6382), passée de « ancre à poser » à « resolu ».] L'ecran cockpit ne porte qu'UNE ancre propre, `cockpit.ist-quelle` (App.jsx:6434), qui nomme la SOURCE d'un chiffre, pas le chiffre. « Heute im Einsatz », ses Warnungen et l'etat vide (« 0 Schichten am 11.12 », « leer ») n'ont pas de surface. Le reste de ce qui apparait en portee vient des composants partages de la Baustelle, pas de l'accueil.",
+   "anker": [
+    "einsatzleiter-cockpit-accueil"
+   ],
    "vocabulaire": "fiche"
   },
   "kraftstoff-bericht": {
