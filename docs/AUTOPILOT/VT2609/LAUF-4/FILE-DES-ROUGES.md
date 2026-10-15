@@ -748,3 +748,53 @@ CODE qui fabrique un artefact, son relevé à lui ne vaut que s'il a **rejoué l
 avant de mesurer. Sinon il compare l'artefact d'hier au code d'aujourd'hui. **Je rejoue donc
 la chaîne avant chaque banc, sans exception — c'est déjà l'ordre du skill, et voici le
 premier rouge qui prouve que l'ordre n'est pas décoratif.**
+
+---
+
+## R22 — `kontrollen.mjs` : SIX branches sur sept déréférencent une clef FAKTEN sans garde
+
+**Classe I** (outil), **propriétaire K4**, **ouvert**, **et c'est le rouge le plus
+reproductible de la campagne : deux lots différents sont tombés dedans en six heures.**
+
+| | porte | clef absente | ligne |
+|---|---|---|---|
+| D1, ce matin | `backup.adminProtokolleLoeschen` | `glocke` | `:787` |
+| D2, à midi | `statistikRepository.rechnungZeitraumZuruecksetzen` | `idempotenz` | `:779` |
+
+**LE MÉCANISME, ET IL EST STRUCTUREL.** `erzeugeKontrollen` lit le Gate Sweep, et pour
+chaque contrôle au vert il va chercher la clef correspondante dans la fiche FAKTEN. **Le
+Gate Sweep est dérivé du CODE ; la fiche est tenue à la MAIN.** Dès qu'un lot corrige l'app
+et rend un contrôle vert, l'instrument demande à la fiche quelque chose qu'elle n'a pas, et
+**il jette** — sans nommer la porte, sans nommer la clef, en arrêtant tout le générateur.
+**Il tombe alors sur le lot qui se trouve là, qui n'y est pour rien.**
+
+**L'ÉTAT MESURÉ, sur la tête `d443117ce` de K4 :**
+
+| branche | clefs `f.*` | gardée ? |
+|---|---|---|
+| NOTIFICATION | `glocke` | **OUI** |
+| MISSING REASON | `eingabe`, `funktion`, `grund`, `objekt` | non |
+| DOUBLE CLICK | `audit`, `doppel`, `idempotenz` | non |
+| IDEMPOTENCE | `audit`, `idempotenz` | non |
+| AUDIT | `audit`, `glocke` | non |
+| WRONG ACTOR | `ansicht`, `recht` | non |
+| CLOSED MONTH | `funktion`, `monat` | non |
+
+**UNE SUR SEPT.** Les six autres partiront, une par une, au rythme où les lots corrigent
+l'app — **c'est-à-dire au rythme même du progrès de la campagne.**
+
+### LE REMÈDE EST ÉCRIT, IL RESTE À LE RÉPÉTER
+
+K4 a posé la bonne garde sur NOTIFICATION, et son commentaire énonce la règle : **« UN
+INSTRUMENT QUI PLANTE NE DIT PAS CE QUI MANQUE […] le motif se nomme et le geste se pose
+quand même (REFUS AVEC MOTIF, pas un crash muet). »** Le manque entre dans
+`bericht.glockeManquante` **avec sa porte et sa ligne** : rien n'est avalé.
+
+**Six fiches FAKTEN n'est PAS le remède** — ça éteindrait six symptômes et laisserait la
+septième mine. **Six gardes, sur le modèle de la sienne, et la famille est fermée pour de
+bon.**
+
+**ET C'EST MA PROPRE RÈGLE R18, GÉNÉRALISÉE** : « jamais un motif d'exclusion avant d'avoir
+rejoué le banc isolément », parce qu'un instrument qui plante accuse le passant. **R18 dit
+comment ne pas se tromper de coupable ; R22 dit comment faire en sorte que la question ne
+se pose plus.**
