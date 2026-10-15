@@ -648,3 +648,27 @@ ne change pas : **D-IDEM**.
 A2, CET, D1 (pas -b), D2, D3, K4, K9, K12, M4 ont tous poussé.
 
 Pousse maintenant. Prochain battement dans 30 min.
+
+---
+
+## BATTEMENT 11 — 15.10.2026 ~07:24 UTC, après `git fetch origin --prune` (retard ~1h, redémarrage)
+
+**Socle** : `b450252e0` → `10a836478` (train 89 : « K4 et CET montent ensemble, 58 % »).
+
+### ⚠ D-IDEM : SIX battements sans bouger (~3h) — toujours à remettre à COORD
+Tête inchangée : `44d0c0d09`. Je continue à la nommer : **D-IDEM**.
+
+### Nouveau : un troisième couple divergent, même motif
+- **K12 / K12-c** — vient d'apparaître. Depuis l'ancêtre commun (`6e8e33a85`) : `l4c-k12`
+  porte 30 commits, **`l4c-k12-c` en porte 71**. Même déséquilibre que M4/M4-b et
+  ANC1/ANC1-b. Têtes : `l4c-k12` `47cd3dda8`, `l4c-k12-c` `c5dec37da`.
+
+### Inchangé
+- **ANC1 / ANC1-b** — toujours 4 contre 46.
+- **D1-b** — toujours `a047aac32`, huit battements sans bouger (~6h30).
+- **M4 / M4-b** — écart quasi stable : 24 contre 175.
+
+### Mouvement normal
+A2, CET, D1 (pas -b), D2, K2, K4, K9, K12, M4 ont tous poussé.
+
+Pousse maintenant. Prochain battement dans 30 min.
