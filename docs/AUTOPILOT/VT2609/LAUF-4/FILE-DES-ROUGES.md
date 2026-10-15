@@ -1524,3 +1524,39 @@ au-delà de `kontrollen.mjs`, ou poser une porte qui compte les citations qui ne
 
 **Ce que R37 n'est pas** : un rouge contre `corr-citations-cloche`. Son apport sur R35 est réel et
 meilleur que ce que j'avais proposé. Le verdict sur cette branche attend son banc avec l'étape 3.
+
+---
+
+## R38 — `kontrollen.mjs` n'atteint pas son point fixe en un passage, et l'étape 4 du train n'en fait qu'un
+
+Mesuré sur `0783b367f` (socle `1f8e98172` + `l4c-k1 f5c4f4f23`) :
+
+```
+apres la chaine (1 passage)  : 2026-11-26.kontrolle.json NON reecrit
+second passage               : REECRIT
+troisieme passage            : rien ne change  ->  point fixe a DEUX passages
+kontrollen.test.js apres     : EXIT=0, 8 passed (8)
+```
+
+**Conséquence** : le train peut poser un arbre où un fichier de jour est périmé, et
+`kontrollen.test.js:61` rougit **pour la faute du nombre de passages, pas du lot**. C'est ce qui a
+fait diverger mes deux mesures de K1 sur deux socles qui ne différaient que par seize recettes.
+
+**Propriétaire : la procédure du train.** Remède : lancer `kontrollen.mjs` jusqu'au point fixe (deux
+fois suffit aujourd'hui) et le dire. **Une commande qui doit être lancée deux fois et qu'on lance une
+fois est un piège silencieux, et il tombe sur le lot innocent qui passe à ce moment-là.**
+
+---
+
+## R37, CORRIGÉ EN AMPLEUR — la proportion se compte sur 25 205 citations, pas sur 484
+
+```
+citations 'fichier:ligne' dans docs/.../drehbuch/ :  25 205
+citations 'App.jsx:<n>' dans scripts/ et src/     :     484
+recalees par recale-un-passage.mjs                :  celles de kontrollen.mjs SEUL
+```
+
+J'avais publié « 23 sur 484 ». **La vraie échelle est de plus de vingt-cinq mille.** Mais les
+fichiers de jour sont REGÉNÉRÉS par la chaîne, donc ils se réparent d'eux-mêmes — **à condition
+d'atteindre le point fixe**, ce que le train ne fait pas (R38). **Les deux trouvailles n'en sont
+qu'une**, et c'est R38 qui porte le remède.
