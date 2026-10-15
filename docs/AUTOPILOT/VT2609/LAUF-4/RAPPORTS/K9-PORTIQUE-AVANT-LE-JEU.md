@@ -666,3 +666,88 @@ l'essai qui suit **conclut quelque chose d'une porte**. Beaucoup ne concluent ri
 session d'un Mitarbeiter, appel sur plusieurs lignes). Ce jugement, un par un, est celui de
 **D1** ; je rends la ligne du défaut, les deux chemins de mon périmètre, et le dénombrement
 brut comme borne supérieure, pas comme mesure.
+
+---
+
+# §12 · L'IDENTITÉ À CÔTÉ DE L'ANCRE : CE QUE MON CATALOGUE ATTEND VRAIMENT — ET LES 29, PRÉDITS
+
+Deux questions de la coordination, deux mesures. Socle `bc1a2bbbe`.
+
+## 12.1 · « SI TU AS ÉCRIT AUTRE CHOSE QUE `data-id` QUELQUE PART, DIS-LE-MOI » — OUI, SEPT FOIS, ET C'EST L'APP QUI LES PORTE
+
+Mon instrument **n'attend aucun nom par lui-même** : il joue le sélecteur que le gabarit écrit.
+Les seuls noms câblés dans `ecran/` sont `data-anker`, `data-testid` et `id` (résolution
+d'ancre, `_hauswahl.mjs`), `data-geste` (alias d'ancre, `seite.mjs:71-76`), et
+`data-typ`/`data-status`/`data-zustand` **lus comme un ÉTAT, pas comme une identité**
+(`seite.mjs:270`). `data-id` n'apparaît chez moi que dans deux commentaires d'exemple.
+
+Ce qui compte donc, c'est ce que **les 158 gabarits** jouent. Balayés un par un, en séparant
+les pas (joués) du reste (`anmerkung`, noté) :
+
+| attribut JOUÉ dans `schritte` | gabarits | fichiers de `src/` qui le portent |
+|---|---|---|
+| `data-anker` | 66 | 335 |
+| `data-testid` | 16 | 80 |
+| **`data-id`** | **9** | 39 |
+| `data-verwaltung-key` · `data-fuhrpark-key` · `data-koordination-key` · `data-notation-key` | 3 · 2 · 2 · 1 | 1 · 3 · 3 · 1 |
+| `data-anummer` · `data-dokument` · `data-baustelle` · `data-entscheidung` · `data-glied` · `data-falte` · `data-artikel` · `data-massnahme` · `data-nk` · `data-geste` | 1 à 2 chacun | 1 à 8 chacun |
+
+**AUCUN ORPHELIN PARMI LES ATTRIBUTS JOUÉS : les 17 noms sont portés par au moins un fichier de
+`src/`.** Mes gabarits suivent donc l'app ligne par ligne, et c'est pour ça qu'ils fonctionnent
+— mais **9 gabarits seulement jouent `data-id`, et sept noms d'identité AUTRES sont joués parce
+que l'app les porte**. La convention « c'est `data-id` » est donc un vœu, pas l'état de l'app.
+
+**ET QUATRE ORPHELINS EXISTENT, MAIS AUCUN N'EST JOUÉ** : `data-posten-key`, `data-key`,
+`data-periode`, `data-nr` — zéro fichier de `src/` les porte, et tous les quatre vivent dans un
+`anmerkung` comme **DEMANDE D'APP** écrite à la main (« CE QU'IL FAUT, ET C'EST UNE DEMANDE
+D'APP : `data-posten-key={p.id}` sur le `<li>` d'`AuditMappe.jsx:138` »). Ce ne sont pas des
+sélecteurs morts ; c'est le contraire — des demandes qui attendent. **Mais trois d'entre elles
+demandent un nom QUI N'EST PAS `data-id`** : si elles sont honorées telles quelles, elles
+ajoutent trois noms de plus à la liste, et le compteur de K16 ne les verra pas.
+
+## 12.2 · CE QUE LE COMPTEUR DE K16 NE VOIT PAS, CHIFFRÉ
+
+`leser-anker-poser.mjs:269` compte une ligne comme K16 quand elle porte `data-anker="…"`
+**et** `data-id=`. Balayage de `src/` (`.js`, `.jsx`), définition donnée pour qu'on puisse la
+comparer et non la confondre — j'appelle « identité sous un autre nom » un attribut
+`data-*` dont le nom finit par `key`, `nr`, `nummer` ou `id` :
+
+| | lignes |
+|---|---|
+| lignes portant un `data-anker="…"` littéral | **3 073** |
+| dont `data-id=` sur la même ligne (**ce que K16 compte**) | **118** |
+| dont une identité **sous un autre nom**, sans `data-id` (**manquées**) | **29** |
+
+Les sept noms manqués : `data-ln-management-key` 7 · `data-koordination-key` 7 ·
+`data-buero-key` 5 · `data-fuhrpark-key` 5 · `data-material-key` 2 · `data-verwaltung-key` 2 ·
+`data-anummer` 1. **Le compte de K16 est donc une borne inférieure de 118 sur 147**, sous ma
+définition. Le classement (laquelle de ces lignes a besoin d'une identité lisible) est à K16 et
+à D2 ; je rends le chiffre et la définition, pas le verdict.
+
+## 12.3 · LES 29 CITATIONS MORTES, PRÉDITES AVANT QUE K4 POSE
+
+Simulation **en mémoire** (le `rezept.familie` retiré sur chaque geste, les fichiers de jour
+jamais touchés), les 29 retrouvés **29/29** par leur `id` :
+
+| | avant | après le retrait |
+|---|---|---|
+| **le juge : jouables** | **29 / 29** | **29 / 29 — aucun mouvement** |
+| gestes à qui `schritteFuer` donne des pas | 25 | **29** (+4) |
+| dont pas utilisables (aucune valeur manquante) | — | **29 / 29** |
+
+**L'attente de la coordination est confirmée, et par la mesure : zéro mouvement au juge.** La
+raison est précise : **25 des 29 portent DÉJÀ leurs propres pas** (`quelle: "geste"` avant comme
+après), donc le retrait ne change rien du tout pour eux — pas même la source de leurs pas.
+**Seuls 4 gagnent des pas**, tous par la porte :
+
+| geste | gabarit que la porte donne |
+|---|---|
+| `2026-12-10\|mitarbeiter\|vorschuss-zweiter\|M09#woche3` | `tor-sonstigeAntraegeRepository-antragStellen` |
+| `2026-12-11\|einsatzleiter\|qm-freigabe-refus\|kontrollbogen#woche3` | `tor-qmFreigabeRepository-freigabeZurueckziehen` |
+| `2026-12-14\|lnb\|zeitraum-refus\|RE-9003#stoerung` | `tor-rechnungRepository-zeitraumZuordnen` |
+| `2026-12-14\|lnb\|zeitraum-refus-wiederholt\|RE-9003#stoerung` | `tor-rechnungRepository-zeitraumZuordnen` |
+
+**Donc le retrait est sûr et son gain est 4, pas 29** — et c'est encore une unité à ne pas
+confondre : 29 lignes de donnée à corriger, 4 gestes qui y gagnent une recette, 0 mouvement au
+thermomètre. Je remesurerai sur l'arbre réel quand K4 aura posé ; si ma prédiction et la mesure
+divergent, c'est que le retrait n'a pas été fait comme simulé, et ça se verra ligne par ligne.
