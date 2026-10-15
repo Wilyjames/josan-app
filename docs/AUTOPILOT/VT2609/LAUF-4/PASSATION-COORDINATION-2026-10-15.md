@@ -321,6 +321,22 @@ redemander.
   lectures, dont « Leistungsnachweise » ne fait PAS partie — un TITRE n est
   pas une variante d ecriture de sa clef, aliaser par ressemblance raterait
   precisement le cas qui a motive la commission).
+- **DEUX COMPTES SANS LEUR DENOMINATEUR NE SE CONTREDISENT MEME PAS** (12e
+  forme, 15.10, le -127 de K4 : son « 3 175 gestes » et le 4 161/7 283 du
+  joubar comptaient deux choses — elle etait verte sur son banc ET le train
+  perdait 127 jouables chez les lecteurs de K7 ; trois fenetres ont commis
+  la meme faute le meme jour sur trois sujets).
+- **UNE ACCUSATION MESUREE SUR UNE PREUVE REMPLACEE N A PLUS D OBJET, et on
+  ne peut pas le savoir en la lisant : il faut relire la preuve de son jour**
+  (9e forme, D1 : 25 des 28 jours de preuve avaient change, la part d app
+  est passee de 163 a 150 gestes au recompte, et une entree a zero ne dit
+  pas un vert — six gestes restaient rouges sous d autres codes).
+- **UNE ACCUSATION DE CITATION PERIMEE PEUT ELLE-MEME CITER UN NUMERO
+  PERIME** (10e forme, K4 contre D3 : socle 0 sur 27).
+- **UN BANC DONT LES ASSERTIONS SONT DES VERDICTS SUR UN MONDE DATE porte la
+  revision du Drehbuch contre laquelle il a ete ecrit — ce contrat ne
+  s ecrivait nulle part** (M4 ; son monde-du-banc.mjs est le modele, 20 ms
+  pour dire qu une course de 470 s ne mesure plus ce qu elle croit).
 - **UN DIAGNOSTIC EXACT N EST PAS UNE PRESCRIPTION** (A2, verdicts 34-38 :
   sa cause etait juste, le remede implicite — retirer la ligne — otait a une
   dette sans bascule sa seule protection ; K12 a BORNE au lieu de retirer).
