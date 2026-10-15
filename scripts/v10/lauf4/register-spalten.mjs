@@ -841,6 +841,33 @@ export const VERTS_EN_DOUTE = Object.freeze([
       M4: "179 verts reposant sur « l'écriture passe », 82 à `geschrieben` vide, et 9 seulement qui concluent — seul pruefer.mjs:353 prend la base `geschlossen`",
     }),
     aufloesung: "les contrôles d'écriture consultent `geschrieben` ; d'ici là leur vert n'est pas une preuve d'écriture",
+    // LE CORRECTIF EXISTE EN AMONT, ET LA DETTE RESTE OUVERTE ICI. Ce n'est pas
+    // une hésitation : le correctif ③ de K2 n'est pas dans le socle que je lis
+    // (`passageOhneSchrift` est introuvable dans `scripts/` au 15.10, socle
+    // 2ba867bd9), et les preuves que mon registre lit ont été produites AVANT
+    // lui. Basculer `offen: false` sur une annonce ferait déclarer citables des
+    // verts qu'aucune mesure d'ici ne soutient — exactement la faute que cette
+    // dette existe pour empêcher.
+    korrektivGemeldet: Object.freeze({
+      von: "K2, relayé par COORD", am: "2026-10-15", korrektiv: "③",
+      was: "le vert du passage doit avoir VU une écriture ; la règle a une seule maison, `passageOhneSchrift(keys)`, et rend LE MOTIF de l'abstention, pas un booléen — une abstention qui tait sa limite se lit comme un constat",
+      cinqNichtVier: "cinq branches y passent et non quatre : le témoin de K2 a attrapé une branche G0 que son correctif n'avait pas touchée, et le banc était VERT avec quatre sur cinq corrigées",
+    }),
+    // LA TRANSITION, INSCRITE AVANT LE REJEU ET NON APRÈS. Sans cette phrase,
+    // les deux rejeux se comparent et quelqu'un conclut à une régression : la
+    // maison a payé quatre fois cette nuit un chiffre lu sans sa cause.
+    uebergang: Object.freeze({
+      satz: "AU PROCHAIN REJEU, 84 VERTS DEVIENNENT DES ABSTENTIONS MOTIVÉES, DONT 63 SUR DES PORTES D'ÉTAT. LES INJOUABLES MONTENT ET LES VERTS BAISSENT. C'EST UN PROGRÈS, PAS UNE RECHUTE.",
+      davon: "21 des 84 sont des portes d'avis, aveugles par construction : le motif le nomme lui-même (`mitMeldungen: false`)",
+      // Les trois comptes que je portais côte à côte, sans les moyenner, ont
+      // désormais une ISSUE — et c'est elle qu'il faut lire, pas le delta.
+      loestAb: Object.freeze({
+        K2: "62 verts sur 61 portes d'état où rien n'a bougé",
+        M4: "179 verts sur « l'écriture passe », 82 à `geschrieben` vide, 9 qui concluent",
+        konvergiert: "73 non étayés contre 91 étayés, après recomptage des deux",
+      }),
+      zweiBewegungen: "la colonne « non mesurés » bougera DEUX fois — une fois par la fonte du train 84, une fois par le rejeu de K2 — et chaque mouvement porte sa cause séparément (ordre tranché par COORD : A2 juge, le train fond, PUIS K2 rejoue, pour ne pas mesurer un correctif sur des preuves produites avant lui)",
+    }),
     offen: true,
   }),
   Object.freeze({
@@ -885,6 +912,28 @@ export const VERTS_EN_DOUTE = Object.freeze([
     // exactement ce que cette dette dit.
     bestaetigt: "l'audit des 833 n'a été possible que par l'id du geste, pas par le relevé lui-même (K2, 15.10)",
     folge: "aucun bilan ne doit affirmer un chiffre sur cette classe",
+    // MÊME FORME QUE SA VOISINE : le correctif ② de K2 existe en amont, la
+    // dette reste ouverte ICI jusqu'à ce que le socle le porte et qu'un rejeu
+    // l'ait produit. Le relevé gardera LE RETOUR DE LA PORTE ET L'ENTRÉE,
+    // BRUTS — bornés à 2 000 caractères et DISANT TOUJOURS qu'ils ont été
+    // coupés, « un relevé tronqué en silence est pire qu'un relevé absent » —
+    // et l'empreinte reste À CÔTÉ, parce qu'elle seule dit si une preuve est
+    // périmée. Coût mesuré par K2 sur un jour réel : +22,3 %, 12 Mo → ~14,7 Mo
+    // pour les 28 jours.
+    korrektivGemeldet: Object.freeze({
+      von: "K2, relayé par COORD", am: "2026-10-15", korrektiv: "②",
+      was: "l'entrée ET le rendu, bruts, bornés à 2 000 caractères et déclarant leur coupure ; l'empreinte conservée à côté",
+      kosten: "+22,3 % sur un jour réel, 12 Mo → ~14,7 Mo pour les 28 jours",
+      // QUATRE MANIFESTATIONS, UNE SEULE CORRECTION — et c'est ce rapport qui
+      // compte : quatre fenêtres ont buté sur la même dette par quatre portes
+      // différentes sans le savoir.
+      vierGesichter: Object.freeze([
+        "`ergebnis` absent — M4",
+        "`gespielt.eingabe` réduite à une empreinte — K12",
+        "le rejeu indiscernable — M4",
+        "l'argument du verrou de mois — M4",
+      ]),
+    }),
     aufloesung: "le relevé garde l'ENTRÉE ET LE RENDU, BRUTS — ni empreintes ni drapeaux (correctif ② de K2) — et les jours concernés sont rejoués",
     offen: true,
   }),
@@ -894,13 +943,22 @@ export const VERTS_EN_DOUTE = Object.freeze([
 export function vertsEnDoubteVon(tore) {
   const raus = [];
   for (const d of VERTS_EN_DOUTE) {
-    if (!d.tore) { raus.push({ id: d.id, offen: d.offen, zellen: null, hinweis: "portée non bornée par une liste de portes : voir `grund`" }); continue; }
+    // CE QUE CHAQUE DETTE EMPORTE DANS L'EN-TÊTE, et pourquoi. Un correctif
+    // posé en AMONT (hors du socle que je lis) et la TRANSITION qu'il
+    // provoquera doivent se lire DANS le registre, pas seulement dans ma
+    // source : c'est au moment de comparer deux rejeux qu'on en a besoin, et
+    // ce lecteur-là n'ouvre pas `register-spalten.mjs`.
+    const extra = {
+      ...(d.korrektivGemeldet ? { korrektivGemeldet: d.korrektivGemeldet } : {}),
+      ...(d.uebergang ? { uebergang: d.uebergang } : {}),
+    };
+    if (!d.tore) { raus.push({ id: d.id, offen: d.offen, zellen: null, ...extra, hinweis: "portée non bornée par une liste de portes : voir `grund`" }); continue; }
     let n = 0;
     for (const t of tore) {
       if (!d.tore.includes(t.porte)) continue;
       for (const k of KONTROLLEN) if (((t.kontrollen[k] || {}).banc || {}).stand === PASS) n += 1;
     }
-    raus.push({ id: d.id, offen: d.offen, zellen: n, tore: d.tore.length });
+    raus.push({ id: d.id, offen: d.offen, zellen: n, tore: d.tore.length, ...extra });
   }
   return raus;
 }

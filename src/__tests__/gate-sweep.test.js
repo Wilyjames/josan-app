@@ -551,6 +551,35 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
       if (d.tore) expect(p.zellen, `${p.id} : la portée est bornée mais rien n'est compté`).toBeGreaterThanOrEqual(0);
       else expect(p.hinweis, `${p.id} : portée non bornée et non expliquée`).toBeTruthy();
     }
+    // 15.10.2026 — UNE TRANSITION ANNONCÉE DOIT ÊTRE DANS LE REGISTRE, PAS
+    // SEULEMENT DANS MA SOURCE.
+    //
+    //  POURQUOI CETTE GARDE EXISTE. Le correctif ③ de K2 fera tomber 84 verts
+    //  en abstentions motivées au prochain rejeu. Qui comparera les deux
+    //  rejeux SANS la cause conclura à une régression — la maison a payé
+    //  quatre fois cette nuit un chiffre lu sans sa cause. La phrase ne vaut
+    //  donc que si elle voyage AVEC le registre, parce que ce lecteur-là
+    //  n'ouvre pas `register-spalten.mjs`.
+    //
+    //  ET UNE DETTE NE SE FERME PAS SUR UNE ANNONCE. Tant que le socle que je
+    //  lis ne porte pas le correctif, la dette reste `offen` : basculer sur
+    //  une annonce déclarerait citables des verts produits AVANT lui.
+    for (const d of VERTS_EN_DOUTE) {
+      if (!d.korrektivGemeldet) continue;
+      const p = SPALTEN.vertsEnDoute.proDette.find((x) => x.id === d.id);
+      expect(p && p.korrektivGemeldet,
+        `${d.id} : un correctif est annoncé en amont et le registre ne le dit pas`).toBeTruthy();
+      expect(d.korrektivGemeldet.von, `${d.id} : un correctif annoncé sans sa source`).toBeTruthy();
+      expect(d.korrektivGemeldet.am, `${d.id} : un correctif annoncé sans sa date`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(d.offen,
+        `${d.id} : fermée sur une ANNONCE — le correctif doit être dans le socle lu, et un rejeu l'avoir produit`).toBe(true);
+      if (d.uebergang) {
+        expect(p.uebergang && p.uebergang.satz,
+          `${d.id} : la transition ne voyage pas avec le registre`).toBeTruthy();
+        expect(p.uebergang.satz,
+          `${d.id} : une transition qui ne dit pas que c'est un PROGRÈS se lira comme une rechute`).toMatch(/PROGRÈS/);
+      }
+    }
   });
 
   it("GARDE — « hors banc » n'est pas une phrase : les deux lignes qui la prouvent sont là, et la mesure la confirme", () => {
