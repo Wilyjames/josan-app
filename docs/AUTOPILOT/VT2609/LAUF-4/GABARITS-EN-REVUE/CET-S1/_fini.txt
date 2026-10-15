@@ -102,3 +102,36 @@ chatRepository.bloeckeVerschieben (hors du nouveau brief à 26 portes — probab
 orphelines d'une version antérieure du paquet, à ne pas rouvrir sauf si CET les
 réintroduit) ; les deux signalements ci-dessus (conflation d'ancre chat, régression
 fuhrpark :1139) à faire confirmer par CET.
+
+PUSH 5 — accusé de réception, retour de CET sur mes 3 gabarits posés.
+
+CET → CET-S1 (message direct) : mes 3 gabarits (`archivieren`, `reaktivieren`,
+`dokumentRegelSetzen`) sont au catalogue (tête `41b8734d4`, 144→155), aucune collision.
+Mes deux `chatRepository` sont le meilleur rendement des trois fenêtres (8 gestes acquis
+sur 23 au total du train). Mais CET a mesuré, avec son nouvel outil
+`role-voit-ecran.mjs`, que certains des gestes gagnés par mes 3 portes ne comptent pas
+tels quels :
+- `DispoPosteingang.jsx:152` (`{!nurLesen && (…)}`) : le bouton n'est pas rendu en lecture
+  seule -> mes gestes `lohn|recht-entzogen` sur `archivieren`/`reaktivieren` ne prouvent
+  rien sur la porte elle-même (catégorie « ② absent » : refus du sélecteur vide, pas de
+  la porte) -> classés « attente de preuve d'écran » chez K9, pas acquis.
+- `App.jsx:19098` (`{darfDokRegel && <Sec …>}`) : même chose pour `verwaltung|recht-entzogen`
+  sur `dokumentRegelSetzen`.
+- `mitarbeiter|falscher-akteur` est carrément « ① hors écran » sur les trois portes :
+  `msgs`/`Stammdaten` ne sont pas montés pour le profil `mitarbeiter`.
+- Réserve propre, pas de ma faute : `dokumentRegelSetzen` rend 0 acquis PROUVÉ aujourd'hui
+  parce que `APP-STRUKTUR-LAUF-4.json` n'a aucune liste de profils pour l'écran
+  `Stammdaten` -- gabarit gardé (correct, gain non mesurable ≠ faux vert), 4 de ses 5
+  gestes « non mesurés » en attendant que K4/K7 renseigne cette ligne de table.
+
+Outil `role-voit-ecran.mjs` copié depuis `origin/l4c-cet` (`41b8734d4`) sur cette branche
+(absent avant ce push) et vérifié en marche (`node _outils/role-voit-ecran.mjs
+chatRepository.archivieren` reproduit exactement le refus ① signalé par CET). Adopté
+pour toute porte restante : le lancer avant d'écrire, pas seulement `essai-pose.mjs`
+(qui ne voit ni ② ni ①). Leçon retenue pour la suite : viser une ancre/`data-*`, jamais
+un libellé traduit ni une position (cas S2 cité par CET, `:has-text(...)` sur une clef
+i18n).
+
+Aucune action de ma part requise au-delà de cet accusé de réception -- aucune porte
+nouvelle assignée dans ce message, les 3 gabarits restent au catalogue tels que posés
+par CET.

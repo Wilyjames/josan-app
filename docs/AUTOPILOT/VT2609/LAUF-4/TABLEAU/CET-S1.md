@@ -76,3 +76,17 @@ l'état pour la suivante : les trois portes orphelines (`lnManagementRepository.
 `chatRepository.alsGelesen`, `bloeckeVerschieben`, hors du nouveau brief à 26 portes — à
 ne pas rouvrir sauf réintroduction par CET), et faire confirmer par CET les deux
 signalements ci-dessus.
+
+## 15.10.2026, push 5 — accusé de réception
+
+RENDU 41b8734d4 0 gabarit (accusé de réception)
+
+CET confirme mes 3 gabarits au catalogue (144→155, 8 gestes acquis sur 23 — meilleur
+rendement des trois fenêtres). Elle signale que certains gestes « gagnés » ne comptent
+pas tels quels (② absent : bouton non rendu en lecture seule / section masquée sans
+droit ; ① hors écran : `mitarbeiter|falscher-akteur`, `msgs`/`Stammdaten` non montés pour
+ce profil) — classification détaillée dans `CET-S1/_fini.txt`. Réserve propre sur
+`dokumentRegelSetzen` (table de profils manquante pour `Stammdaten`, gain non mesurable,
+pas un faux vert). Outil `role-voit-ecran.mjs` copié depuis `l4c-cet` et vérifié en
+marche sur cette branche, adopté pour toute porte restante. Aucune porte nouvelle
+assignée ; aucune action au-delà de cet accusé.
