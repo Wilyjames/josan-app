@@ -266,7 +266,14 @@
    ],
    "nach": [
     "2026-12-03|lohn|passage|abschlussRepository.schliessen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-03|gf|veraltet|abschlussRepository.schliessen#kontrolle",
@@ -605,7 +612,14 @@
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-03|gf|veraltet|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle",
@@ -938,7 +952,14 @@
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-03|gf|veraltet|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle",
@@ -1271,7 +1292,14 @@
    },
    "nach": [
     "2026-12-03|lohn|passage|lohnRepository.konditionenSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-03|gf|veraltet|lohnRepository.konditionenSetzen#kontrolle",
@@ -1714,7 +1742,14 @@
    },
    "nach": [
     "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-03|gf|veraltet|zeitbefundRepository.abrechnungSetzen#kontrolle",
@@ -1956,7 +1991,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|abschluss|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "abschluss"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|abschlussRepository.schliessen#kontrolle",
@@ -2046,7 +2086,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|abschluss|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "abschluss"
+    }
+   }
   },
   {
    "id": "2026-12-03|master|rechte-rueckgabe|abschluss|lohn#kontrolle",
@@ -2234,7 +2279,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.anfrageWiederOeffnen#kontrolle",
@@ -2316,7 +2366,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.annehmen#kontrolle",
@@ -2402,7 +2457,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.aufrechnungFreischalten#kontrolle",
@@ -2483,7 +2543,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.belegEinreichen#kontrolle",
@@ -2567,7 +2632,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.belegErgaenzen#kontrolle",
@@ -2651,7 +2721,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.belegPruefen#kontrolle",
@@ -2731,7 +2806,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.belegverlustErfassen#kontrolle",
@@ -2812,7 +2892,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle",
@@ -2894,7 +2979,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.bewegungStornieren#kontrolle",
@@ -2976,7 +3066,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.chatSenden#kontrolle",
@@ -3051,7 +3146,12 @@
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.einreichen#kontrolle",
@@ -3151,7 +3251,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.erinnern#kontrolle",
@@ -3230,7 +3335,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.freigabeKorrigieren#kontrolle",
@@ -3313,7 +3423,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
@@ -3393,7 +3508,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.pruefungWiederOeffnen#kontrolle",
@@ -3467,7 +3587,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.rueckzahlungAnfordern#kontrolle",
@@ -3550,7 +3675,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.rueckzahlungErledigen#kontrolle",
@@ -3631,7 +3761,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.rueckzahlungWiederOeffnen#kontrolle",
@@ -3713,7 +3848,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
@@ -3787,7 +3927,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.tuevAbweisen#kontrolle",
@@ -3860,7 +4005,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
@@ -3941,7 +4091,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.vorschussFehlend#kontrolle",
@@ -4022,7 +4177,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kraftstoff"
+    }
+   }
   },
   {
    "id": "2026-12-03|master|rechte-rueckgabe|kraftstoff|kraftstoff#kontrolle",
@@ -4230,7 +4390,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.fallVerwerfen#kontrolle",
@@ -4312,7 +4477,12 @@
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle",
     "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.fragen#kontrolle",
@@ -4393,7 +4563,12 @@
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle",
     "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle",
@@ -4474,7 +4649,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.freigeben#kontrolle",
@@ -4553,7 +4733,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.geklaert#kontrolle",
@@ -4633,7 +4818,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle",
@@ -4714,7 +4904,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.freigabeZuruecknehmen#kontrolle",
@@ -4797,7 +4992,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.freigeben#kontrolle",
@@ -4880,7 +5080,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konditionenSetzen#kontrolle",
@@ -4959,7 +5164,12 @@
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konditionenZuruecknehmen#kontrolle",
@@ -5037,7 +5247,12 @@
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konfigSetzen#kontrolle",
@@ -5122,7 +5337,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.nachweisErzeugt#kontrolle",
@@ -5198,7 +5418,12 @@
    ],
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.vmaRegelSetzen#kontrolle",
@@ -5277,7 +5502,12 @@
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn"
+    }
+   }
   },
   {
    "id": "2026-12-03|master|rechte-rueckgabe|lohn|lohn#kontrolle",
@@ -16529,7 +16759,14 @@
    ],
    "nach": [
     "2026-12-03|master|passage|abschlussRepository.oeffnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-03|gf|veraltet|abschlussRepository.oeffnen#kontrolle",
@@ -16703,7 +16940,14 @@
    ],
    "nach": [
     "2026-11-26|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-03|mitarbeiter|ohne-s3|kraftstoffRepository.tuevAbweisen#kontrolle",
@@ -17263,7 +17507,14 @@
    },
    "nach": [
     "2026-12-03|lohn|passage|lohnRepository.konditionenZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-03|gf|veraltet|lohnRepository.konditionenZuruecknehmen#kontrolle",

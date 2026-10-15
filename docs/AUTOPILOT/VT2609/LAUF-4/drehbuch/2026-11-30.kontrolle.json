@@ -236,7 +236,14 @@
    },
    "nach": [
     "2026-11-30|einsatzleiter|passage|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
@@ -575,7 +582,14 @@
    ],
    "nach": [
     "2026-11-30|lohn|passage|sonstigeAntraegeRepository.vorschussAbziehen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|sonstigeAntraegeRepository.vorschussAbziehen#kontrolle",
@@ -922,7 +936,14 @@
    ],
    "nach": [
     "2026-11-30|master|passage|dokumentkatalogRepository.katalogBeobachten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|dokumentkatalogRepository.katalogBeobachten#kontrolle",
@@ -1289,7 +1310,14 @@
    ],
    "nach": [
     "2026-11-30|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.aendern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.aendern#kontrolle",
@@ -1675,7 +1703,14 @@
    ],
    "nach": [
     "2026-11-30|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.statusSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.statusSetzen#kontrolle",
@@ -1992,7 +2027,14 @@
    ],
    "nach": [
     "2026-11-30|fuhrpark|passage|fuhrparkRepository.einstellungenSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|fuhrparkRepository.einstellungenSpeichern#kontrolle",
@@ -2314,7 +2356,14 @@
    ],
    "nach": [
     "2026-11-30|fuhrpark|passage|fuhrparkRepository.zuordnungPeriodeBearbeiten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "fahrgemeinschaft"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|fuhrparkRepository.zuordnungPeriodeBearbeiten#kontrolle",
@@ -2644,7 +2693,14 @@
    ],
    "nach": [
     "2026-11-30|fuhrpark|passage|fuhrparkRepository.zuordnungPeriodeSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "fahrgemeinschaft"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|fuhrparkRepository.zuordnungPeriodeSpeichern#kontrolle",
@@ -2978,7 +3034,14 @@
    ],
    "nach": [
     "2026-11-30|kraftstoff|passage|kraftstoffRepository.tankbelegDirektAnlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|kraftstoffRepository.tankbelegDirektAnlegen#kontrolle",
@@ -3303,7 +3366,14 @@
    ],
    "nach": [
     "2026-11-30|kraftstoff|passage|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
@@ -3630,7 +3700,14 @@
    ],
    "nach": [
     "2026-11-30|lohn|passage|lohnRepository.konfigSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|lohnRepository.konfigSetzen#kontrolle",
@@ -3950,7 +4027,14 @@
    ],
    "nach": [
     "2026-11-30|lohn|passage|lohnRepository.nachweisErzeugt#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|lohn|ohne-s3|lohnRepository.nachweisErzeugt#kontrolle",
@@ -4260,7 +4344,14 @@
    },
    "nach": [
     "2026-11-30|lohn|passage|lohnRepository.vmaRegelSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|lohnRepository.vmaRegelSetzen#kontrolle",
@@ -4572,7 +4663,14 @@
    },
    "nach": [
     "2026-11-30|material|passage|materialRepository.inventarFeld#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|materialRepository.inventarFeld#kontrolle",
@@ -4903,7 +5001,14 @@
    ],
    "nach": [
     "2026-11-30|material|passage|materialRepository.inventarSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|materialRepository.inventarSpeichern#kontrolle",
@@ -5241,7 +5346,14 @@
    ],
    "nach": [
     "2026-11-30|material|passage|materialRepository.rueckgabeEntscheiden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|materialRepository.rueckgabeEntscheiden#kontrolle",
@@ -5634,7 +5746,14 @@
    ],
    "nach": [
     "2026-11-30|material|passage|materialRepository.rueckgabeNeuEntscheiden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|materialRepository.rueckgabeNeuEntscheiden#kontrolle",
@@ -6049,7 +6168,14 @@
    ],
    "nach": [
     "2026-11-30|material|passage|materialRepository.transferBuchen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|materialRepository.transferBuchen#kontrolle",
@@ -6394,7 +6520,14 @@
    ],
    "nach": [
     "2026-11-30|material|passage|materialRepository.vorschlagEntscheiden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|materialRepository.vorschlagEntscheiden#kontrolle",
@@ -6790,7 +6923,14 @@
    },
    "nach": [
     "2026-11-30|mitarbeiter|passage|notificationsRepository.ablehnungGrundKorrigieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "einsatzleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|mitarbeiter|veraltet|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
@@ -7107,7 +7247,14 @@
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.aufgabeVerknuepfen#kontrolle",
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|befundRepository.aufgabeVerknuepfen#kontrolle",
@@ -7496,7 +7643,14 @@
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.befundAbschliessen#kontrolle",
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|befundRepository.befundAbschliessen#kontrolle",
@@ -7844,7 +7998,14 @@
    ],
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|befundRepository.befundAnlegen#kontrolle",
@@ -8271,7 +8432,14 @@
    ],
    "nach": [
     "2026-11-30|statistiker|passage|statistikRepository.zuordnungenEntscheiden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|statistikRepository.zuordnungenEntscheiden#kontrolle",
@@ -8609,7 +8777,14 @@
    ],
    "nach": [
     "2026-11-30|statistiker|passage|statistikRepository.zuordnungSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|statistikRepository.zuordnungSetzen#kontrolle",
@@ -8937,7 +9112,14 @@
    },
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
@@ -9314,7 +9496,14 @@
    ],
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle",
@@ -9651,7 +9840,14 @@
    ],
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftRegelnRepository.setzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|unterkunftRegelnRepository.setzen#kontrolle",
@@ -9957,7 +10153,14 @@
    },
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftVertragRepository.aendern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|unterkunftVertragRepository.aendern#kontrolle",
@@ -10283,7 +10486,14 @@
    ],
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|unterkunftVertragRepository.anlegen#kontrolle",
@@ -10685,7 +10895,14 @@
    ],
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftVertragRepository.beenden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|unterkunftVertragRepository.beenden#kontrolle",
@@ -11023,7 +11240,14 @@
    ],
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.erfassen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|unterkunftZahlungRepository.erfassen#kontrolle",
@@ -11404,7 +11628,14 @@
    ],
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|unterkunftZahlungRepository.klaerung#kontrolle",
@@ -11731,7 +11962,14 @@
    ],
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.planen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|unterkunftZahlungRepository.planen#kontrolle",
@@ -12052,7 +12290,14 @@
    ],
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.planErzeugen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|unterkunftZahlungRepository.planErzeugen#kontrolle",
@@ -12378,7 +12623,14 @@
    ],
    "nach": [
     "2026-11-30|gf|passage|verwaltungRepository.urlaubVerbuchen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "lohn"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|verwaltung|veraltet|verwaltungRepository.urlaubVerbuchen#kontrolle",
@@ -12607,7 +12859,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|antraege|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "antraege"
+    }
+   }
   },
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
@@ -12689,7 +12946,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|antraege|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "antraege"
+    }
+   }
   },
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.antragLoeschen#kontrolle",
@@ -12762,7 +13024,12 @@
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|antraege|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "antraege"
+    }
+   }
   },
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.antragStellen#kontrolle",
@@ -12850,7 +13117,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|antraege|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "antraege"
+    }
+   }
   },
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
@@ -12925,7 +13197,12 @@
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|antraege|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "antraege"
+    }
+   }
   },
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.checkinBuchen#kontrolle",
@@ -13007,7 +13284,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|antraege|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "antraege"
+    }
+   }
   },
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
@@ -13086,7 +13368,12 @@
    "nach": [
     "2026-11-30|master|rechte-entzug|antraege|einsatzleiter#kontrolle",
     "2026-11-26|mitarbeiter|passage|sonstigeAntraegeRepository.checkinBuchen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "antraege"
+    }
+   }
   },
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.genehmigungZuruecknehmen#kontrolle",
@@ -13161,7 +13448,12 @@
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|antraege|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "antraege"
+    }
+   }
   },
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle",
@@ -13242,7 +13534,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|antraege|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "antraege"
+    }
+   }
   },
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen#kontrolle",
@@ -13317,7 +13614,12 @@
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|antraege|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "antraege"
+    }
+   }
   },
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
@@ -13391,7 +13693,12 @@
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|antraege|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "antraege"
+    }
+   }
   },
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.tauschZurueckziehen#kontrolle",
@@ -13466,7 +13773,12 @@
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|antraege|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "antraege"
+    }
+   }
   },
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.vorschussAbziehen#kontrolle",
@@ -13550,7 +13862,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|antraege|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "antraege"
+    }
+   }
   },
   {
    "id": "2026-11-30|master|rechte-rueckgabe|antraege|einsatzleiter#kontrolle",
@@ -13771,7 +14088,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
@@ -13851,7 +14173,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.aendern#kontrolle",
@@ -13934,7 +14261,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.aktualitaetPruefen#kontrolle",
@@ -14025,7 +14357,12 @@
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.bestaetigen#kontrolle",
@@ -14134,7 +14471,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle",
@@ -14214,7 +14556,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
@@ -14295,7 +14642,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.empfangBestaetigen#kontrolle",
@@ -14378,7 +14730,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.empfangZurueckziehen#kontrolle",
@@ -14462,7 +14819,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.fahrerAusgefallen#kontrolle",
@@ -14535,7 +14897,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.fahrerZurueck#kontrolle",
@@ -14607,7 +14974,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.mitfahrtAbsagen#kontrolle",
@@ -14691,7 +15063,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.statusSetzen#kontrolle",
@@ -14772,7 +15149,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.aendern#kontrolle",
@@ -14851,7 +15233,12 @@
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle",
     "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.anlegen#kontrolle",
@@ -14943,7 +15330,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.aussteigen#kontrolle",
@@ -15025,7 +15417,12 @@
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle",
     "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.einsteigen#kontrolle",
@@ -15110,7 +15507,12 @@
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle",
     "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.fahrerAusgefallen#kontrolle",
@@ -15183,7 +15585,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.fahrerZurueck#kontrolle",
@@ -15255,7 +15662,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.loeschen#kontrolle",
@@ -15329,7 +15741,12 @@
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle",
     "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
@@ -15403,7 +15820,12 @@
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle",
     "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fgProblemRepository.geklaert#kontrolle",
@@ -15484,7 +15906,12 @@
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle",
     "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fgProblemRepository.melden#kontrolle",
@@ -15566,7 +15993,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fgProblemRepository.wiederOeffnen#kontrolle",
@@ -15646,7 +16078,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fgRegelnRepository.setzen#kontrolle",
@@ -15735,7 +16172,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fgVorschlagRepository.entfernen#kontrolle",
@@ -15803,7 +16245,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fgVorschlagRepository.speichern#kontrolle",
@@ -15911,7 +16358,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fahrgemeinschaft"
+    }
+   }
   },
   {
    "id": "2026-11-30|master|rechte-rueckgabe|fahrgemeinschaft|fahrgemeinschaft#kontrolle",
@@ -16120,7 +16572,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.ereignisLoeschen#kontrolle",
@@ -16199,7 +16656,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.ereignisSpeichern#kontrolle",
@@ -16282,7 +16744,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
@@ -16362,7 +16829,12 @@
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle",
     "2026-11-27|mitarbeiter|passage|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle",
@@ -16444,7 +16916,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle",
@@ -16529,7 +17006,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
@@ -16609,7 +17091,12 @@
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle",
     "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.fuehrerscheinSetzen#kontrolle",
@@ -16692,7 +17179,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.kfzKostenLoeschen#kontrolle",
@@ -16771,7 +17263,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.kfzKostenSpeichern#kontrolle",
@@ -16854,7 +17351,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.loeschen#kontrolle",
@@ -16934,7 +17436,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.panneMelden#kontrolle",
@@ -17017,7 +17524,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.panneStatusSetzen#kontrolle",
@@ -17100,7 +17612,12 @@
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle",
     "2026-11-27|mitarbeiter|passage|fuhrparkRepository.panneMelden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.protokollAnlegen#kontrolle",
@@ -17193,7 +17710,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.protokollWiderrufen#kontrolle",
@@ -17275,7 +17797,12 @@
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle",
     "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollAnlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.speichern#kontrolle",
@@ -17362,7 +17889,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.versicherungLoeschen#kontrolle",
@@ -17441,7 +17973,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.versicherungSpeichern#kontrolle",
@@ -17527,7 +18064,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.zuordnen#kontrolle",
@@ -17609,7 +18151,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.zuordnungPeriodeBearbeiten#kontrolle",
@@ -17688,7 +18235,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle",
@@ -17767,7 +18319,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|fuhrpark|recht-entzogen|fuhrparkRepository.zuordnungPeriodeSpeichern#kontrolle",
@@ -17850,7 +18407,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|fuhrpark|fuhrpark#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "fuhrpark"
+    }
+   }
   },
   {
    "id": "2026-11-30|master|rechte-rueckgabe|fuhrpark|fuhrpark#kontrolle",
@@ -18039,7 +18601,12 @@
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle",
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kosten"
+    }
+   }
   },
   {
    "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.aufgabeVerknuepfen#kontrolle",
@@ -18117,7 +18684,12 @@
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle",
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kosten"
+    }
+   }
   },
   {
    "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.befundAbschliessen#kontrolle",
@@ -18196,7 +18768,12 @@
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle",
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kosten"
+    }
+   }
   },
   {
    "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.befundAnlegen#kontrolle",
@@ -18292,7 +18869,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kosten"
+    }
+   }
   },
   {
    "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.befundWiedereroeffnen#kontrolle",
@@ -18357,7 +18939,12 @@
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle",
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kosten"
+    }
+   }
   },
   {
    "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.befundZuruecknehmen#kontrolle",
@@ -18422,7 +19009,12 @@
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle",
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kosten"
+    }
+   }
   },
   {
    "id": "2026-11-30|statistiker|recht-entzogen|lohnkostenRepository.hinterlegen#kontrolle",
@@ -18498,7 +19090,12 @@
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kosten"
+    }
+   }
   },
   {
    "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.eigeneKostenLoeschen#kontrolle",
@@ -18579,7 +19176,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kosten"
+    }
+   }
   },
   {
    "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.eigeneKostenSpeichern#kontrolle",
@@ -18667,7 +19269,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kosten"
+    }
+   }
   },
   {
    "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.eigeneKostenWiederherstellen#kontrolle",
@@ -18748,7 +19355,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kosten"
+    }
+   }
   },
   {
    "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.kostenmodellSetzen#kontrolle",
@@ -18830,7 +19442,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kosten"
+    }
+   }
   },
   {
    "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.kostenmodellZuruecksetzen#kontrolle",
@@ -18912,7 +19529,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kosten"
+    }
+   }
   },
   {
    "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.rechnungZeitraumSetzen#kontrolle",
@@ -18988,7 +19610,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kosten"
+    }
+   }
   },
   {
    "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.rechnungZeitraumZuruecksetzen#kontrolle",
@@ -19066,7 +19693,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kosten"
+    }
+   }
   },
   {
    "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.zuordnungenEntscheiden#kontrolle",
@@ -19156,7 +19788,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kosten"
+    }
+   }
   },
   {
    "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
@@ -19241,7 +19878,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kosten"
+    }
+   }
   },
   {
    "id": "2026-11-30|statistiker|recht-entzogen|statistikRepository.zuordnungSetzen#kontrolle",
@@ -19321,7 +19963,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kosten"
+    }
+   }
   },
   {
    "id": "2026-11-30|statistiker|recht-entzogen|wirtschaftRegelnRepository.setzen#kontrolle",
@@ -19403,7 +20050,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kosten"
+    }
+   }
   },
   {
    "id": "2026-11-30|statistiker|recht-entzogen|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
@@ -19482,7 +20134,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kosten"
+    }
+   }
   },
   {
    "id": "2026-11-30|master|rechte-rueckgabe|kosten|statistiker#kontrolle",
@@ -19684,7 +20341,12 @@
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle",
     "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|klaerungRepository.fragen#kontrolle",
@@ -19770,7 +20432,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnDossierRepository.phaseSetzen#kontrolle",
@@ -19849,7 +20516,12 @@
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnDossierRepository.phaseZuruecknehmen#kontrolle",
@@ -19927,7 +20599,12 @@
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.ablehnen#kontrolle",
@@ -20016,7 +20693,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle",
@@ -20112,7 +20794,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.akzeptieren#kontrolle",
@@ -20196,7 +20883,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.alsErhalten#kontrolle",
@@ -20278,7 +20970,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.boxAkzeptieren#kontrolle",
@@ -20366,7 +21063,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.boxNeuZuordnen#kontrolle",
@@ -20466,7 +21168,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.boxZuordnungAufheben#kontrolle",
@@ -20551,7 +21258,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.dateiWiederherstellen#kontrolle",
@@ -20647,7 +21359,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.entkoppeln#kontrolle",
@@ -20743,7 +21460,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.neuZuordnen#kontrolle",
@@ -20835,7 +21557,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.tankbelegZuordnungFreigeben#kontrolle",
@@ -20914,7 +21641,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.tankbelegZuordnungVerwerfen#kontrolle",
@@ -20994,7 +21726,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.zeitraumAlleZuordnen#kontrolle",
@@ -21124,7 +21861,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnRepository.einreichen#kontrolle",
@@ -21214,7 +21956,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|lnRepository.entfernen#kontrolle",
@@ -21294,7 +22041,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|rechnungRepository.ablehnen#kontrolle",
@@ -21377,7 +22129,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|rechnungRepository.bestaetigen#kontrolle",
@@ -21463,7 +22220,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|lnb|recht-entzogen|rechnungRepository.vorschlagWiederherstellen#kontrolle",
@@ -21543,7 +22305,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "ln"
+    }
+   }
   },
   {
    "id": "2026-11-30|master|rechte-rueckgabe|ln|lnb#kontrolle",
@@ -21747,7 +22514,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|lohn_abzuege|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn_abzuege"
+    }
+   }
   },
   {
    "id": "2026-11-30|lohn|recht-entzogen|kraftstoffRepository.lohnabzugBestaetigen#kontrolle",
@@ -21826,7 +22598,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|lohn_abzuege|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn_abzuege"
+    }
+   }
   },
   {
    "id": "2026-11-30|lohn|recht-entzogen|kraftstoffRepository.lohnabzugStornieren#kontrolle",
@@ -21908,7 +22685,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|lohn_abzuege|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn_abzuege"
+    }
+   }
   },
   {
    "id": "2026-11-30|master|rechte-rueckgabe|lohn_abzuege|lohn#kontrolle",
@@ -22094,7 +22876,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.bewegungBuchen#kontrolle",
@@ -22185,7 +22972,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.bewegungenLeeren#kontrolle",
@@ -22265,7 +23057,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.bewegungLoeschen#kontrolle",
@@ -22347,7 +23144,12 @@
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle",
     "2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.bewegungMengeKorrigieren#kontrolle",
@@ -22430,7 +23232,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.fehlschlagAufheben#kontrolle",
@@ -22510,7 +23317,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.fehlschlagVerbuchen#kontrolle",
@@ -22590,7 +23402,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.inventarFeld#kontrolle",
@@ -22664,7 +23481,12 @@
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.inventarLoeschen#kontrolle",
@@ -22745,7 +23567,12 @@
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle",
     "2026-11-30|material|passage|materialRepository.inventarSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.inventarSpeichern#kontrolle",
@@ -22831,7 +23658,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.nichtErhaltenMelden#kontrolle",
@@ -22916,7 +23748,12 @@
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.nichtErhaltenZuruecknehmen#kontrolle",
@@ -22982,7 +23819,12 @@
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle",
     "2026-11-26|mitarbeiter|passage|materialRepository.nichtErhaltenMelden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.qrEinzelKategorieSetzen#kontrolle",
@@ -23062,7 +23904,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.rueckgabeEinreichen#kontrolle",
@@ -23149,7 +23996,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.rueckgabeEntscheiden#kontrolle",
@@ -23231,7 +24083,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.rueckgabeNeuEntscheiden#kontrolle",
@@ -23312,7 +24169,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.stornoAufheben#kontrolle",
@@ -23394,7 +24256,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.transferBuchen#kontrolle",
@@ -23481,7 +24348,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.uebergabeBestaetigen#kontrolle",
@@ -23563,7 +24435,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.verbrauchBuchen#kontrolle",
@@ -23651,7 +24528,12 @@
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.verbrauchsartSetzen#kontrolle",
@@ -23728,7 +24610,12 @@
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.verbrauchZuruecknehmen#kontrolle",
@@ -23804,7 +24691,12 @@
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.verlustBuchen#kontrolle",
@@ -23892,7 +24784,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|material|recht-entzogen|materialRepository.vorschlagEntscheiden#kontrolle",
@@ -23980,7 +24877,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "material"
+    }
+   }
   },
   {
    "id": "2026-11-30|master|rechte-rueckgabe|material|material#kontrolle",
@@ -24179,7 +25081,12 @@
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "meldungen"
+    }
+   }
   },
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.erinnern#kontrolle",
@@ -24259,7 +25166,12 @@
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "meldungen"
+    }
+   }
   },
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle",
@@ -24338,7 +25250,12 @@
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "meldungen"
+    }
+   }
   },
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.markAlleGelesen#kontrolle",
@@ -24416,7 +25333,12 @@
    },
    "nach": [
     "2026-11-30|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "meldungen"
+    }
+   }
   },
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.sende#kontrolle",
@@ -24492,7 +25414,12 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.sende : refus",
    "nach": [
     "2026-11-30|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "meldungen"
+    }
+   }
   },
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.sendeAlle#kontrolle",
@@ -24598,7 +25525,12 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.sendeAlle : refus",
    "nach": [
     "2026-11-30|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "meldungen"
+    }
+   }
   },
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.zurueckziehen#kontrolle",
@@ -24661,7 +25593,12 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.zurueckziehen : refus",
    "nach": [
     "2026-11-30|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "meldungen"
+    }
+   }
   },
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.zurueckziehenAlle#kontrolle",
@@ -24728,7 +25665,12 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.zurueckziehenAlle : refus",
    "nach": [
     "2026-11-30|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "meldungen"
+    }
+   }
   },
   {
    "id": "2026-11-30|einsatzleiter|recht-entzogen|verwaltungRepository.dokumentAblaufMelden#kontrolle",
@@ -24798,7 +25740,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "meldungen"
+    }
+   }
   },
   {
    "id": "2026-11-30|master|rechte-rueckgabe|meldungen|einsatzleiter#kontrolle",
@@ -24993,7 +25940,12 @@
    ],
    "nach": [
     "2026-11-30|master|rechte-entzug|verlauf|gf#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verlauf"
+    }
+   }
   },
   {
    "id": "2026-11-30|master|rechte-rueckgabe|verlauf|gf#kontrolle",
@@ -25395,7 +26347,14 @@
    ],
    "nach": [
     "2026-11-30|lohn|passage|sonstigeAntraegeRepository.abzugStornieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
@@ -25694,7 +26653,14 @@
    ],
    "nach": [
     "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.ablehnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.ablehnen#kontrolle",
@@ -25968,7 +26934,14 @@
    ],
    "nach": [
     "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle",
@@ -26221,7 +27194,14 @@
    ],
    "nach": [
     "2026-11-29|fuhrpark|passage|fuhrparkRepository.loeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|fuhrparkRepository.loeschen#kontrolle",
@@ -26626,7 +27606,14 @@
    ],
    "nach": [
     "2026-11-30|fuhrpark|passage|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "fahrgemeinschaft"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|fuhrparkRepository.zuordnungPeriodeLoeschen#kontrolle",
@@ -26863,7 +27850,14 @@
    ],
    "nach": [
     "2026-11-28|lohn|passage|kraftstoffRepository.lohnabzugAblehnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
@@ -27120,7 +28114,14 @@
    ],
    "nach": [
     "2026-11-29|lohn|passage|kraftstoffRepository.lohnabzugStornieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|kraftstoffRepository.lohnabzugStornieren#kontrolle",
@@ -27530,7 +28531,14 @@
    ],
    "nach": [
     "2026-11-30|kraftstoff|passage|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
@@ -27797,7 +28805,14 @@
    ],
    "nach": [
     "2026-11-29|lnb|passage|lnManagementRepository.dateiLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|lnManagementRepository.dateiLoeschen#kontrolle",
@@ -28057,7 +29072,14 @@
    ],
    "nach": [
     "2026-11-26|material|passage|materialRepository.ausgabeStornieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|materialRepository.ausgabeStornieren#kontrolle",
@@ -28481,7 +29503,14 @@
    "nach": [
     "2026-11-30|material|passage|materialRepository.inventarLoeschen#kontrolle",
     "2026-11-30|material|passage|materialRepository.inventarSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|materialRepository.inventarLoeschen#kontrolle",
@@ -28849,7 +29878,14 @@
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.aufgabeTrennen#kontrolle",
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|befundRepository.aufgabeTrennen#kontrolle",
@@ -29189,7 +30225,14 @@
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.befundWiedereroeffnen#kontrolle",
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|befundRepository.befundWiedereroeffnen#kontrolle",
@@ -29545,7 +30588,14 @@
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.befundZuruecknehmen#kontrolle",
     "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|befundRepository.befundZuruecknehmen#kontrolle",
@@ -29959,7 +31009,14 @@
    ],
    "nach": [
     "2026-11-30|statistiker|passage|statistikRepository.zuordnungenZuruecksetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
@@ -30411,7 +31468,14 @@
    ],
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
@@ -30830,7 +31894,14 @@
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftVertragRepository.wiederOeffnen#kontrolle",
     "2026-11-30|unterkunft|passage|unterkunftVertragRepository.beenden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|unterkunftVertragRepository.wiederOeffnen#kontrolle",
@@ -31242,7 +32313,14 @@
    ],
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.korrigieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|unterkunftZahlungRepository.korrigieren#kontrolle",
@@ -31663,7 +32741,14 @@
    ],
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.loeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|unterkunftZahlungRepository.loeschen#kontrolle",
@@ -31917,7 +33002,14 @@
    ],
    "nach": [
     "2026-11-29|teamleiter|passage|verlaufRepository.richtigstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|teamleiter|ohne-s3|verlaufRepository.richtigstellen#kontrolle",
@@ -32299,7 +33391,14 @@
    ],
    "nach": [
     "2026-11-30|gf|passage|verwaltungRepository.urlaubStornieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "lohn"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|verwaltung|veraltet|verwaltungRepository.urlaubStornieren#kontrolle",
@@ -32549,7 +33648,14 @@
    ],
    "nach": [
     "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
@@ -32936,7 +34042,14 @@
    ],
    "nach": [
     "2026-11-30|kraftstoff|passage|kraftstoffRepository.tankbelegWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
@@ -33132,7 +34245,14 @@
    ],
    "nach": [
     "2026-11-29|lnb|passage|lnManagementRepository.dateiWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|lnManagementRepository.dateiWiederherstellen#kontrolle",
@@ -33401,7 +34521,14 @@
    ],
    "nach": [
     "2026-11-26|material|passage|materialRepository.stornoAufheben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-30|gf|veraltet|materialRepository.stornoAufheben#kontrolle",

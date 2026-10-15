@@ -241,7 +241,14 @@
    ],
    "nach": [
     "2026-12-04|master|passage|dokumentregisterZeigerRepository.vorschlagBestaetigen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-04|gf|veraltet|dokumentregisterZeigerRepository.vorschlagBestaetigen#kontrolle",
@@ -605,7 +612,14 @@
    },
    "nach": [
     "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-04|gf|veraltet|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle",
@@ -943,7 +957,14 @@
    ],
    "nach": [
     "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-04|gf|veraltet|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
@@ -1305,7 +1326,14 @@
    },
    "nach": [
     "2026-12-04|mitarbeiter|passage|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-04|mitarbeiter|veraltet|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle",
@@ -1634,7 +1662,14 @@
    },
    "nach": [
     "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-04|gf|veraltet|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
@@ -2079,7 +2114,14 @@
    },
    "nach": [
     "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-04|einsatzleiter|veraltet|zeitbefundRepository.abrechnungNachtragen#kontrolle",
@@ -2428,7 +2470,14 @@
    },
    "nach": [
     "2026-12-04|teamleiter|passage|zeitbefundRepository.korrekturAlsGelesen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-04|gf|veraltet|zeitbefundRepository.korrekturAlsGelesen#kontrolle",
@@ -2658,7 +2707,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dateienRepository.fotoHinzufuegen#kontrolle",
@@ -2743,7 +2797,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dateienRepository.fotoLoeschen#kontrolle",
@@ -2812,7 +2871,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dateienRepository.fotoVerschieben#kontrolle",
@@ -2890,7 +2954,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dateienRepository.fotoWiederherstellen#kontrolle",
@@ -2959,7 +3028,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dateienRepository.statusEntfernen#kontrolle",
@@ -3037,7 +3111,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dateienRepository.statusSetzen#kontrolle",
@@ -3119,7 +3198,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|datencenterRepository.einstellungenSpeichern#kontrolle",
@@ -3199,7 +3283,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|datencenterRepository.unterlageAnfordern#kontrolle",
@@ -3280,7 +3369,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentkatalogRepository.katalogBeobachten#kontrolle",
@@ -3364,7 +3458,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentregisterRepository.ablegen#kontrolle",
@@ -3447,7 +3546,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentregisterRepository.ablegenViele#kontrolle",
@@ -3528,7 +3632,12 @@
    "text": "Carla Ihde, droit retiré dans la même session, tente dokumentregisterRepository.ablegenViele : refus",
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
@@ -3596,7 +3705,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentregisterZeigerRepository.vorschlagBestaetigen#kontrolle",
@@ -3676,7 +3790,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle",
@@ -3757,7 +3876,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle",
@@ -3825,7 +3949,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
@@ -3914,7 +4043,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
@@ -3988,7 +4122,12 @@
    "text": "Carla Ihde, droit retiré dans la même session, tente dokumentregisterZeigerRepository.zeigerSetzenViele : refus",
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
@@ -4056,7 +4195,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|kraftstoffRepository.tankbelegDirektAnlegen#kontrolle",
@@ -4139,7 +4283,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
@@ -4219,7 +4368,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentAblage.akzeptieren#kontrolle",
@@ -4299,7 +4453,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentAblage.entwurfAnlegen#kontrolle",
@@ -4375,7 +4534,12 @@
    "text": "Carla Ihde, droit retiré dans la même session, tente dokumentAblage.entwurfAnlegen : refus",
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentAblage.exportieren#kontrolle",
@@ -4453,7 +4617,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentAblage.freigeben#kontrolle",
@@ -4535,7 +4704,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentAblage.korrekturAnfordern#kontrolle",
@@ -4618,7 +4792,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentAblage.korrigieren#kontrolle",
@@ -4715,7 +4894,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentAblage.nachfuehren#kontrolle",
@@ -4810,7 +4994,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentAblage.papierLnAnlegen#kontrolle",
@@ -4900,7 +5089,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentAblage.rueckgabe#kontrolle",
@@ -4983,7 +5177,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentAblage.speichern#kontrolle",
@@ -5046,7 +5245,12 @@
    "text": "Carla Ihde, droit retiré dans la même session, tente dokumentAblage.speichern : refus",
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentAblage.versionAnlegen#kontrolle",
@@ -5126,7 +5330,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentAblage.zuordnen#kontrolle",
@@ -5217,7 +5426,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentAblage.zustand#kontrolle",
@@ -5298,7 +5512,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|lnManagementRepository.boxManuellZuordnen#kontrolle",
@@ -5386,7 +5605,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|lnManagementRepository.dateiLoeschen#kontrolle",
@@ -5475,7 +5699,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|lnManagementRepository.lnHochladen#kontrolle",
@@ -5566,7 +5795,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|lnManagementRepository.tankbelegAufheben#kontrolle",
@@ -5648,7 +5882,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|lnManagementRepository.tankbelegDateiLoeschen#kontrolle",
@@ -5729,7 +5968,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|lnManagementRepository.tankbelegMehrfachZuordnen#kontrolle",
@@ -5823,7 +6067,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|lnPostfachRepository.ausnahmeSetzen#kontrolle",
@@ -5902,7 +6151,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
@@ -5981,7 +6235,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|lnPostfachRepository.erwartungBestaetigen#kontrolle",
@@ -6063,7 +6322,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
@@ -6145,7 +6409,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|lnPostfachRepository.kwOeffnen#kontrolle",
@@ -6222,7 +6491,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|lnPostfachRepository.kwSchliessen#kontrolle",
@@ -6304,7 +6578,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|lnPostfachRepository.prioritaetSetzen#kontrolle",
@@ -6385,7 +6664,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|rechnungRepository.aufheben#kontrolle",
@@ -6466,7 +6750,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|rechnungRepository.zeitraumZuordnen#kontrolle",
@@ -6557,7 +6846,12 @@
    ],
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "dateien"
+    }
+   }
   },
   {
    "id": "2026-12-04|master|rechte-rueckgabe|dateien|lnb#kontrolle",
@@ -6795,7 +7089,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|nichtkonformitaet_melden|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet_melden"
+    }
+   }
   },
   {
    "id": "2026-12-04|einsatzleiter|recht-entzogen|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle",
@@ -6875,7 +7174,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|nichtkonformitaet_melden|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nichtkonformitaet_melden"
+    }
+   }
   },
   {
    "id": "2026-12-04|master|rechte-rueckgabe|nichtkonformitaet_melden|einsatzleiter#kontrolle",
@@ -7074,7 +7378,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "zeitbefund"
+    }
+   }
   },
   {
    "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.abrechnungSetzen#kontrolle",
@@ -7168,7 +7477,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "zeitbefund"
+    }
+   }
   },
   {
    "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
@@ -7248,7 +7562,12 @@
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle",
     "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "zeitbefund"
+    }
+   }
   },
   {
    "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.abwesenheitEintragen#kontrolle",
@@ -7334,7 +7653,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "zeitbefund"
+    }
+   }
   },
   {
    "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
@@ -7414,7 +7738,12 @@
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle",
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "zeitbefund"
+    }
+   }
   },
   {
    "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.durchfuehrungSetzen#kontrolle",
@@ -7502,7 +7831,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "zeitbefund"
+    }
+   }
   },
   {
    "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.istSetzen#kontrolle",
@@ -7588,7 +7922,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "zeitbefund"
+    }
+   }
   },
   {
    "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.kastenNachPlan#kontrolle",
@@ -7695,7 +8034,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "zeitbefund"
+    }
+   }
   },
   {
    "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.kastenNachPlanZuruecknehmen#kontrolle",
@@ -7780,7 +8124,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "zeitbefund"
+    }
+   }
   },
   {
    "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.korrekturAlsGelesen#kontrolle",
@@ -7859,7 +8208,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "zeitbefund"
+    }
+   }
   },
   {
    "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.korrigieren#kontrolle",
@@ -7949,7 +8303,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "zeitbefund"
+    }
+   }
   },
   {
    "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.melden#kontrolle",
@@ -8034,7 +8393,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "zeitbefund"
+    }
+   }
   },
   {
    "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.qualifizieren#kontrolle",
@@ -8117,7 +8481,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "zeitbefund"
+    }
+   }
   },
   {
    "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.qualifizierungZuruecknehmen#kontrolle",
@@ -8198,7 +8567,12 @@
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "zeitbefund"
+    }
+   }
   },
   {
    "id": "2026-12-04|master|rechte-rueckgabe|zeitbefund|einsatzleiter#kontrolle",
@@ -30824,7 +31198,14 @@
    ],
    "nach": [
     "2026-12-04|master|passage|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-04|gf|veraltet|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle",
@@ -31215,7 +31596,14 @@
    },
    "nach": [
     "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-04|gf|veraltet|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
@@ -31448,7 +31836,14 @@
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-04|gf|veraltet|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
@@ -32046,7 +32441,14 @@
    "nach": [
     "2026-12-04|lohn|passage|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
     "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-04|gf|veraltet|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",

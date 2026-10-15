@@ -305,7 +305,14 @@
    },
    "nach": [
     "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-01|gf|veraltet|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
@@ -693,7 +700,14 @@
    },
    "nach": [
     "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.schrittSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-01|gf|veraltet|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
@@ -1000,7 +1014,14 @@
    },
    "nach": [
     "2026-12-01|verwaltung|passage|verwaltungRepository.dokumentAnfordern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-01|verwaltung|ohne-s3|verwaltungRepository.dokumentAnfordern#kontrolle",
@@ -1300,7 +1321,14 @@
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-01|gf|veraltet|zeitbefundRepository.abwesenheitEintragen#kontrolle",
@@ -1715,7 +1743,14 @@
    "nach": [
     "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
     "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-01|gf|veraltet|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",

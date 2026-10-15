@@ -944,6 +944,14 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
         nach: [pass.id],
         text: `${NAMEN[w] || w} (sans le droit) tente ${t.porte} : refus${sieht(w, f.ansicht) ? ", l'action est visible et refusée" : ", l'action est absente de son écran"}`,
         extra: { funktion: f.funktion },
+        // GARDE-DE-DOMAINE-INCONNU (M4, 15.10.2026) : le banc (pruefer.mjs:269)
+        // retombe sur `torBereich(k.torName)` (parse de la source) quand ce
+        // générateur ne lui donne pas l'acteur directement — et ce parse échoue
+        // (fichier à plusieurs domaines, garde absente de la porte, etc.) pour
+        // les cas « eigen » notamment. CE générateur connaît déjà l'acteur exact
+        // (w/wk, ci-dessus, « eigen » ou « matrix ») : le donner en clair évite
+        // toute redérivation côté banc.
+        kontrollParameter: { "WRONG ACTOR": { akteur: { profil: w, konto: wk } } },
       }), rang);
     }
     // ④ STALE VERSION/CAS gruen : deux onglets, le second écrit depuis une lecture périmée
@@ -1016,6 +1024,18 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
         const inverse = code === "R0" ? (f.hin && f.hin.tor) : tor2;
         if (inverse) kontrollParameter = { RÜCKWEG: { tor: inverse, ...(o.eingabe ? { eingabe: o.eingabe } : {}) } };
         else bericht.ruckwegSansInverse.push({ porte: t.porte, code });
+      }
+      // GARDE-DE-DOMAINE-INCONNU (M4, 15.10.2026) : même défaut que RÜCKWEG, sur
+      // LIVE RIGHT REMOVED cette fois — le banc (pruefer.mjs:290) retombe sur
+      // `torBereich(k.torName)` (parse de la source) quand le geste ne lui donne
+      // pas le domaine, et bloque s'il ne le trouve pas. `wacheDer(f)` (déjà
+      // utilisé par la section ⑧ pour les portes gruen) donne le même domaine
+      // ici pour les portes « ohne » (V1 notamment) QUAND il existe — certaines
+      // (ansicht/feststellung/tatsache sans bereich ni wache) n'en ont
+      // VRAIMENT aucun : pas de garde matrice du tout, donc rien à nommer.
+      else if (k === "LIVE RIGHT REMOVED") {
+        const Bw = wacheDer(f);
+        if (Bw) kontrollParameter = { "LIVE RIGHT REMOVED": { bereich: Bw.bereich } };
       }
       return ablage(ftag, fph, geste({
         tag: ftag, profil: p2, k: k2, familie: `ohne-${code.toLowerCase()}`, t, tor: tor2,
@@ -1093,6 +1113,10 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
         banc, ecran,
         text: `${NAMEN[halter] || halter}, droit retiré dans la même session, tente ${t.porte} : refus`,
         extra: { funktion: f.funktion },
+        // GARDE-DE-DOMAINE-INCONNU (M4, 15.10.2026) : `schluessel` EST déjà le
+        // domaine (sauf « eigen », qui n'a pas de domaine de matrice du tout —
+        // `banc.spielbar` le dit déjà, rien à nommer en plus).
+        ...(eigen ? {} : { kontrollParameter: { "LIVE RIGHT REMOVED": { bereich: schluessel } } }),
       }));
       ids.push(g.id);
     }

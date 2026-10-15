@@ -233,7 +233,14 @@
    ],
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-09|gf|veraltet|auditMappeRepository.anlegen#kontrolle",
@@ -601,7 +608,14 @@
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-09|gf|veraltet|auditMappeRepository.befundSetzen#kontrolle",
@@ -939,7 +953,14 @@
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-09|gf|veraltet|auditMappeRepository.gleisSetzen#kontrolle",
@@ -1329,7 +1350,14 @@
    ],
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-09|gf|veraltet|auditMappeRepository.umfangSetzen#kontrolle",
@@ -1572,7 +1600,12 @@
    ],
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "audit_mappe"
+    }
+   }
   },
   {
    "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.befundSetzen#kontrolle",
@@ -1644,7 +1677,12 @@
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "audit_mappe"
+    }
+   }
   },
   {
    "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.gleisSetzen#kontrolle",
@@ -1726,7 +1764,12 @@
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "audit_mappe"
+    }
+   }
   },
   {
    "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.umfangSetzen#kontrolle",
@@ -1829,7 +1872,12 @@
    ],
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "audit_mappe"
+    }
+   }
   },
   {
    "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.wiederherstellen#kontrolle",
@@ -1897,7 +1945,12 @@
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "audit_mappe"
+    }
+   }
   },
   {
    "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.zurueckziehen#kontrolle",
@@ -1966,7 +2019,12 @@
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "audit_mappe"
+    }
+   }
   },
   {
    "id": "2026-12-09|master|rechte-rueckgabe|audit_mappe|qm#kontrolle",
@@ -2749,7 +2807,14 @@
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.zurueckziehen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-09|gf|veraltet|auditMappeRepository.zurueckziehen#kontrolle",
@@ -3072,7 +3137,14 @@
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.wiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-09|gf|veraltet|auditMappeRepository.wiederherstellen#kontrolle",

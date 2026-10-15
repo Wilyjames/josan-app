@@ -234,7 +234,14 @@
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-02|gf|veraltet|kettenRepository.freigeben#kontrolle",
@@ -572,7 +579,14 @@
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-02|gf|veraltet|kettenRepository.schrittAusfuehren#kontrolle",
@@ -877,7 +891,14 @@
    "text": "Jonas Reuter (sans le droit) tente kettenRepository.schrittWiederholen : refus, l'action est absente de son écran",
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.schrittWiederholen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-02|gf|veraltet|kettenRepository.schrittWiederholen#kontrolle",
@@ -1181,7 +1202,14 @@
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-02|gf|veraltet|kettenRepository.starten#kontrolle",
@@ -1519,7 +1547,14 @@
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.vorbereiten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
@@ -1849,7 +1884,14 @@
    },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-02|gf|veraltet|nichtkonformitaetenRepository.bewerten#kontrolle",
@@ -2210,7 +2252,15 @@
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|nichtkonformitaetenRepository.erfassen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-02|gf|veraltet|nichtkonformitaetenRepository.erfassen#kontrolle",
@@ -2538,7 +2588,14 @@
    },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-02|gf|veraltet|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
@@ -2746,7 +2803,12 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.abbrechen : refus",
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kette"
+    }
+   }
   },
   {
    "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.freigeben#kontrolle",
@@ -2826,7 +2888,12 @@
    },
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kette"
+    }
+   }
   },
   {
    "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.schrittAusfuehren#kontrolle",
@@ -2910,7 +2977,12 @@
    },
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kette"
+    }
+   }
   },
   {
    "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.schrittWiederholen#kontrolle",
@@ -2976,7 +3048,12 @@
    "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.schrittWiederholen : refus",
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kette"
+    }
+   }
   },
   {
    "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.schrittZurueckziehen#kontrolle",
@@ -3057,7 +3134,12 @@
    },
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kette"
+    }
+   }
   },
   {
    "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.starten#kontrolle",
@@ -3134,7 +3216,12 @@
    },
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kette"
+    }
+   }
   },
   {
    "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.vorbereiten#kontrolle",
@@ -3222,7 +3309,12 @@
    },
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "kette"
+    }
+   }
   },
   {
    "id": "2026-12-02|master|rechte-rueckgabe|kette|einsatzleiter#kontrolle",
@@ -3566,7 +3658,14 @@
    "text": "Jonas Reuter (sans le droit) tente kettenRepository.abbrechen : refus, l'action est absente de son écran",
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.abbrechen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-02|gf|veraltet|kettenRepository.abbrechen#kontrolle",
@@ -3976,7 +4075,14 @@
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.schrittZurueckziehen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-02|gf|veraltet|kettenRepository.schrittZurueckziehen#kontrolle",
@@ -4221,7 +4327,14 @@
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-12-02|gf|veraltet|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
