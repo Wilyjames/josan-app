@@ -967,11 +967,11 @@
   },
   "hoch474-notation": {
    "proposition": "ancre-a-poser",
-   "motif": "`src/modules/notation/components/StellungnahmeBereich.jsx` ne porte AUCUNE ancre — verifie par comptage : zero `data-anker`, zero `data-testid`. Le module entier n'en a pas une seule. Les notes lues (« Jonas Weber -5 », « Tobias Reim · puenktlich ») n'ont aucune surface, et la fiche demande en plus que l'ecran tienne au telephone en portrait.",
+   "motif": "MOTIF CORRIGE (15.10, mesure propre avant decision — l'ancien motif disait «zero data-anker, zero data-testid», ce qui est devenu FAUX) : `StellungnahmeBereich.jsx` porte desormais 7 ancres `notation.notation.*` sur ses BOUTONS d'action (bewertung-hinzufuegen:857, bewertung-loeschen:467, ereignis-entscheiden:561, schuld-entscheiden:377, stellungnahme-antworten:405, stellungnahme-loeschen:767, stellungnahme-status:766). Aucune ne nomme la LIGNE elle-meme. Regle d'ANC3 (citation-based, relayee par la coordination) : les 6 citations de `hoch474-notation` lisent une VALEUR (`wert`, le nom et les points d'une personne : « Jonas Weber -5 », « Tobias Reim · puenktlich »...), pas une simple presence — l'element qui porte cette valeur a donc besoin de SON PROPRE nom, le nom de la vue ne suffit pas.",
    "poser": {
     "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
     "komponente": "StellungnahmeBereich",
-    "quoi": "la ligne de note d'une personne (nom, points, motif) et le bloc Stellungnahme"
+    "quoi": "la ligne d'une personne notee, `<div key={m.id} className={...} data-notation-key={m.id}>` (ligne 831) : ajouter `data-anker=\"notation.notation-ligne\" data-id={m.id}` a cote du `data-notation-key` existant (forme K16), pour nommer l'element qui porte le nom et les points lus par la fiche."
    },
    "vocabulaire": "fiche"
   },
@@ -1347,14 +1347,18 @@
    "vocabulaire": "fiche"
   },
   "hoch474-schulungen": {
-   "proposition": "ancre-a-poser",
-   "motif": "Meme ecran, meme absence : l'etat vide (« keine Unterweisung ») n'a pas de surface, et la fiche demande en plus que l'ecran tienne au telephone en portrait.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-    "komponente": "onglet Schulungen",
-    "quoi": "l'etat vide « keine Unterweisung » de la liste"
-   },
-   "vocabulaire": "fiche"
+   "proposition": "ohne-schirm",
+   "motif": "CITATION IMPOSSIBLE, RETIREE DU DREHBUCH (15.10, regle d'ANC3 : une citation impossible par construction n'est pas une ancre a poser). L'unique citation lisait « keine Unterweisung » sous l'onglet Schulungen de `VerwaltungBereich.jsx` — verifie dans la source : ce composant NE CHARGE PAS les Unterweisungen (commentaire a la ligne 924), et le MEME fichier Drehbuch le disait deja deux gestes plus tot (« La Verwaltung lit la Deckung : elle dit qu'elle ne sait pas mesurer les Unterweisungen, elle ne voit donc pas le trou »). La citation se contredisait elle-meme. Retiree en `cb261005b` ; l'autre lecture du meme geste (onglet Dokumente) couvre deja le statut Unterweisung par sa valeur attendue.",
+   "sansEcran": 1,
+   "surEcranReel": 0,
+   "vocabulaire": "fiche",
+   "retire": {
+    "par": "K7",
+    "tete": "cb261005b",
+    "quand": "2026-10-15",
+    "citations": 1,
+    "quoi": "l'unique citation `lesen` de ce nom (geste 2026-12-13|verwaltung|akte-lesen|M16#stoerung) est retiree du Drehbuch ; la preuve ne se rejoue plus une fois ce retrait fusionne, et cette marque est ce qui la remplace."
+   }
   },
   "einsatzleiter-uk-vertraege": {
    "proposition": "ancre-a-poser",
@@ -1653,17 +1657,17 @@
    "motif": "ENTRÉE DE COMPTABILITÉ, NÉE DU PORT LUI-MÊME, et elle dit une limite qu'il faut connaître. `chefin-ueberwachung` était résolu vers cette ancre ; le port a donc écrit ce nom dans le geste. Mais cette ancre vient d'une TABLE GELÉE (`D4_ANKER`, sichten.js:73, rendue TeamleiterBereich.jsx:1485) que `code-anker.mjs` ne lit pas — refus assumé du push 18. Le nom porté retombe donc aussitôt dans le tas des « non résolus », et il y restera : **porter une ancre de table gelée ne vide pas le tas, elle le RENOMME**. Ce n'est pas une faute du port, c'est l'asymétrie mesurée au push 25 — le joueur résout ce que le relevé ne voit pas — vue depuis l'autre bout. Elle se fermera le jour où le relevé lira les tables gelées RENDUES, et la règle serait la même que pour le prop : une preuve locale (la table ET son lieu de rendu), ce qui écarterait toujours `REF_TABELLEN`, jamais rendue. Cinq noms sont dans ce cas, 28 citations, tous déjà dans la table."
   }
  },
- "erzeugtAm": "2026-10-14T21:03:58.482Z",
+ "erzeugtAm": "2026-10-15T03:57:41.781Z",
  "gesten": 7283,
  "releve": 2503,
- "noms": 89,
- "citations": 414,
+ "noms": 88,
+ "citations": 413,
  "parProposition": {
-  "ancre-a-poser": 81,
+  "ancre-a-poser": 80,
   "resolu": 8
  },
  "citationsParProposition": {
-  "ancre-a-poser": 379,
+  "ancre-a-poser": 378,
   "resolu": 35
  },
  "zeilen": [
@@ -10831,11 +10835,11 @@
     }
    ],
    "proposition": "ancre-a-poser",
-   "motif": "`src/modules/notation/components/StellungnahmeBereich.jsx` ne porte AUCUNE ancre — verifie par comptage : zero `data-anker`, zero `data-testid`. Le module entier n'en a pas une seule. Les notes lues (« Jonas Weber -5 », « Tobias Reim · puenktlich ») n'ont aucune surface, et la fiche demande en plus que l'ecran tienne au telephone en portrait.",
+   "motif": "MOTIF CORRIGE (15.10, mesure propre avant decision — l'ancien motif disait «zero data-anker, zero data-testid», ce qui est devenu FAUX) : `StellungnahmeBereich.jsx` porte desormais 7 ancres `notation.notation.*` sur ses BOUTONS d'action (bewertung-hinzufuegen:857, bewertung-loeschen:467, ereignis-entscheiden:561, schuld-entscheiden:377, stellungnahme-antworten:405, stellungnahme-loeschen:767, stellungnahme-status:766). Aucune ne nomme la LIGNE elle-meme. Regle d'ANC3 (citation-based, relayee par la coordination) : les 6 citations de `hoch474-notation` lisent une VALEUR (`wert`, le nom et les points d'une personne : « Jonas Weber -5 », « Tobias Reim · puenktlich »...), pas une simple presence — l'element qui porte cette valeur a donc besoin de SON PROPRE nom, le nom de la vue ne suffit pas.",
    "poser": {
     "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
     "komponente": "StellungnahmeBereich",
-    "quoi": "la ligne de note d'une personne (nom, points, motif) et le bloc Stellungnahme"
+    "quoi": "la ligne d'une personne notee, `<div key={m.id} className={...} data-notation-key={m.id}>` (ligne 831) : ajouter `data-anker=\"notation.notation-ligne\" data-id={m.id}` a cote du `data-notation-key` existant (forme K16), pour nommer l'element qui porte le nom et les points lus par la fiche."
    },
    "vocabulaire": "fiche",
    "sansEcran": 0,
@@ -22567,139 +22571,6 @@
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "komponente": "onglet Zuordnung / Historie",
     "quoi": "la ligne d'historique d'une periode et le refus de modification"
-   },
-   "vocabulaire": "fiche",
-   "sansEcran": 0,
-   "surEcranReel": 1
-  },
-  {
-   "nom": "hoch474-schulungen",
-   "n": 1,
-   "lots": [
-    "stoerung"
-   ],
-   "valeurs": [
-    "keine Unterweisung"
-   ],
-   "zustands": [],
-   "estFiche": true,
-   "fiche": {
-    "profil": "mitarbeiter",
-    "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Schulungen tient au téléphone en portrait",
-    "input": "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Schulungen » (vue schulungen) par son entrée du menu ;…",
-    "tore": []
-   },
-   "ecrans": [
-    {
-     "schirm": "schulungen",
-     "n": 1,
-     "ohneOrt": 0,
-     "art": "sicht",
-     "id": "schulungen",
-     "wurzeln": [
-      "src/modules/verwaltung/components/VerwaltungBereich.jsx"
-     ],
-     "fichiers": [
-      "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-      "src/modules/gemeinsam/JosanWahl.jsx",
-      "src/modules/verwaltung/components/RueckwegKnopf.jsx",
-      "src/modules/ketten/components/AufgabenKetteBlock.jsx",
-      "src/modules/pflichten/components/PflichtenDeckung.jsx",
-      "src/components/DatumFeld.jsx",
-      "src/modules/verwaltung/components/BestaetigungenTab.jsx",
-      "src/modules/ketten/components/ErsatzKetteHost.jsx",
-      "src/modules/ketten/components/ErsatzVorbereiten.jsx"
-     ],
-     "ancres": [
-      ".blatt@src/modules/gemeinsam/JosanWahl.jsx:212[ausdruck]",
-      "bestaetigungen-ma@src/modules/verwaltung/components/BestaetigungenTab.jsx:82",
-      "bestaetigungen-vertreten@src/modules/verwaltung/components/BestaetigungenTab.jsx:107",
-      "dokumenttyp-funktion-@src/modules/verwaltung/components/VerwaltungBereich.jsx:724[ausdruck]",
-      "dokumenttyp-funktionen-@src/modules/verwaltung/components/VerwaltungBereich.jsx:783[ausdruck]",
-      "dokumenttyp-stufen-@src/modules/verwaltung/components/VerwaltungBereich.jsx:788[ausdruck]",
-      "dokumenttyp-warnstufen@src/modules/verwaltung/components/VerwaltungBereich.jsx:700",
-      "funktions-lage@src/modules/verwaltung/components/VerwaltungBereich.jsx:1142",
-      "kette-ersatz-vorbereiten@src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
-      "kette.dossier-oeffnen@src/modules/ketten/components/ErsatzKetteHost.jsx:98",
-      "kette.dossier@src/modules/ketten/components/ErsatzVorbereiten.jsx:329",
-      "kette.eigenes-ja@src/modules/ketten/components/ErsatzVorbereiten.jsx:286",
-      "kette.gesperrt@src/modules/ketten/components/ErsatzVorbereiten.jsx:172",
-      "kette.host-refus@src/modules/ketten/components/ErsatzKetteHost.jsx:94",
-      "kette.host-schliessen@src/modules/ketten/components/ErsatzKetteHost.jsx:91",
-      "kette.host@src/modules/ketten/components/ErsatzKetteHost.jsx:87",
-      "kette.kandidaten-nicht-bewertet@src/modules/ketten/components/ErsatzVorbereiten.jsx:130",
-      "kette.kandidaten@src/modules/ketten/components/ErsatzVorbereiten.jsx:135",
-      "kette.kopf@src/modules/ketten/components/ErsatzVorbereiten.jsx:99",
-      "kette.ohne-tuer@src/modules/ketten/components/ErsatzVorbereiten.jsx:212",
-      "kette.schritte@src/modules/ketten/components/ErsatzVorbereiten.jsx:184",
-      "kette.sichtbarkeit@src/modules/ketten/components/ErsatzVorbereiten.jsx:117",
-      "kette.stand@src/modules/ketten/components/ErsatzVorbereiten.jsx:315",
-      "kette.start@src/modules/ketten/components/ErsatzVorbereiten.jsx:303",
-      "kette.unumkehrbar@src/modules/ketten/components/ErsatzVorbereiten.jsx:266",
-      "kette.vorschau@src/modules/ketten/components/ErsatzVorbereiten.jsx:95",
-      "pflichten-deckung@src/modules/pflichten/components/PflichtenDeckung.jsx:158",
-      "pflichten.deckung@src/modules/pflichten/components/PflichtenDeckung.jsx:158",
-      "pflichten.geste-@src/modules/pflichten/components/PflichtenDeckung.jsx:252[ausdruck]",
-      "pflichten.grenzen@src/modules/pflichten/components/PflichtenDeckung.jsx:262",
-      "pflichten.kopf@src/modules/pflichten/components/PflichtenDeckung.jsx:161",
-      "pflichten.liste@src/modules/pflichten/components/PflichtenDeckung.jsx:192",
-      "pflichten.nicht-gemessen@src/modules/pflichten/components/PflichtenDeckung.jsx:185",
-      "pflichten.offen@src/modules/pflichten/components/PflichtenDeckung.jsx:277",
-      "pflichten.wirt@src/modules/verwaltung/components/VerwaltungBereich.jsx:1182",
-      "schulung-baustelle@src/modules/verwaltung/components/VerwaltungBereich.jsx:1462",
-      "schulung-kosten-verteilung@src/modules/verwaltung/components/VerwaltungBereich.jsx:1425",
-      "verwaltung-dokument-pruefen@src/modules/verwaltung/components/VerwaltungBereich.jsx:1268",
-      "verwaltung-urlaub-dossier-wahl@src/modules/verwaltung/components/VerwaltungBereich.jsx:1782",
-      "verwaltung-urlaub-jahreswechsel-fehler@src/modules/verwaltung/components/VerwaltungBereich.jsx:1841",
-      "verwaltung-urlaub-jahreswechsel-wieder@src/modules/verwaltung/components/VerwaltungBereich.jsx:1845",
-      "verwaltung-urlaubskonto-bearbeiten@src/modules/verwaltung/components/VerwaltungBereich.jsx:1962",
-      "verwaltung.aufnahme-schirm@src/modules/verwaltung/components/VerwaltungBereich.jsx:1158",
-      "verwaltung.dokument-anfordern@src/modules/verwaltung/components/VerwaltungBereich.jsx:127",
-      "verwaltung.dokument-form@src/modules/verwaltung/components/VerwaltungBereich.jsx:1206",
-      "verwaltung.dokument-geprueft@src/modules/verwaltung/components/VerwaltungBereich.jsx:1279",
-      "verwaltung.dokument-neu@src/modules/verwaltung/components/VerwaltungBereich.jsx:1202",
-      "verwaltung.dokument-speichern@src/modules/verwaltung/components/VerwaltungBereich.jsx:1231",
-      "verwaltung.dokument-unklar@src/modules/verwaltung/components/VerwaltungBereich.jsx:1280",
-      "verwaltung.dokument.status@src/modules/verwaltung/components/VerwaltungBereich.jsx:1255",
-      "verwaltung.dokument@src/modules/verwaltung/components/VerwaltungBereich.jsx:1240",
-      "verwaltung.ma-wahl@src/modules/verwaltung/components/VerwaltungBereich.jsx:467",
-      "verwaltung.schulung-bearbeiten@src/modules/verwaltung/components/VerwaltungBereich.jsx:1520",
-      "verwaltung.schulung-loeschen@src/modules/verwaltung/components/VerwaltungBereich.jsx:1520",
-      "verwaltung.schulung@src/modules/verwaltung/components/VerwaltungBereich.jsx:1504",
-      "verwaltung.uebersicht.gesperrt@src/modules/verwaltung/components/VerwaltungBereich.jsx:571",
-      "verwaltung.uebersicht.zeile@src/modules/verwaltung/components/VerwaltungBereich.jsx:560",
-      "verwaltung.uebersicht@src/modules/verwaltung/components/VerwaltungBereich.jsx:538",
-      "verwaltung.unterlagenkasten@src/modules/verwaltung/components/VerwaltungBereich.jsx:457",
-      "verwaltung.verwaltung.dokument-loeschen@src/modules/verwaltung/components/VerwaltungBereich.jsx:1258",
-      "verwaltung.verwaltung.dokument-typ-loeschen@src/modules/verwaltung/components/VerwaltungBereich.jsx:812",
-      "verwaltung.verwaltung.dokument-typ-pflicht-umschalten@src/modules/verwaltung/components/VerwaltungBereich.jsx:806",
-      "verwaltung.verwaltung.kosten-loeschen@src/modules/verwaltung/components/VerwaltungBereich.jsx:2213",
-      "verwaltung.verwaltung.psa-artikel-loeschen@src/modules/verwaltung/components/VerwaltungBereich.jsx:2617",
-      "verwaltung.verwaltung.psa-bestellung-liefern@src/modules/verwaltung/components/VerwaltungBereich.jsx:2700",
-      "verwaltung.verwaltung.psa-bestellung-loeschen@src/modules/verwaltung/components/VerwaltungBereich.jsx:2719",
-      "vorschau.verwaltung.leer@src/modules/verwaltung/components/VerwaltungBereich.jsx:374",
-      "vorschau.verwaltung.ungelesen@src/modules/verwaltung/components/VerwaltungBereich.jsx:367",
-      "vorschau.verwaltung@src/modules/verwaltung/components/VerwaltungBereich.jsx:358"
-     ]
-    }
-   ],
-   "citations": [
-    {
-     "geste": "2026-12-13|verwaltung|akte-lesen|M16#stoerung",
-     "tag": "2026-12-13",
-     "lot": "stoerung",
-     "modul": "verwaltung",
-     "profil": "verwaltung",
-     "schirm": "schulungen",
-     "wert": "keine Unterweisung"
-    }
-   ],
-   "proposition": "ancre-a-poser",
-   "motif": "Meme ecran, meme absence : l'etat vide (« keine Unterweisung ») n'a pas de surface, et la fiche demande en plus que l'ecran tienne au telephone en portrait.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-    "komponente": "onglet Schulungen",
-    "quoi": "l'etat vide « keine Unterweisung » de la liste"
    },
    "vocabulaire": "fiche",
    "sansEcran": 0,

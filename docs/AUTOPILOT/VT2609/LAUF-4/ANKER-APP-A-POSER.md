@@ -6,7 +6,7 @@ vérifiées par `node scripts/v10/lauf4/leser-anker-poser.mjs`. Il remplace
 
 | table | tête de la mesure | noms | citations |
 |---|---|---|---|
-| `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 89 | 414 |
+| `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 88 | 413 |
 | `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 264 | 3 263 |
 | `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 602 | 3 472 |
 
@@ -46,11 +46,11 @@ dans une pose neuve.
 
 | | |
 |---|---|
-| lignes dans les trois tables | 955 |
+| lignes dans les trois tables | 954 |
 | noms distincts | 728 |
-| dont cités dans plus d’un lot | 195 |
-| **ancres d’app à poser** | **378 noms, 4 724 citations** |
-| dont sur un écran que le Drehbuch ne déclare pas sans écran | **4 482** |
+| dont cités dans plus d’un lot | 194 |
+| **ancres d’app à poser** | **378 noms, 4 723 citations** |
+| dont sur un écran que le Drehbuch ne déclare pas sans écran | **4 481** |
 | sur | 53 fichiers, **108 endroits** |
 
 Un nom cité dans deux lots est **une seule pose**. Les 378 noms à poser ne font que
@@ -509,7 +509,7 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `verwaltung-kosten-loeschen-retour` ① | 14 | KONTROLLE | RueckwegKnopf (70-74) | un prop `anker` rendu en `data-anker={anker}` a cote du `data-testid={testId}`, PUIS `anker="verwaltung-kosten-loeschen-retour"` a l'appel « Kostenposition wiederherstellen » (src/modules/verwaltung/components/VerwaltungBereich.jsx:2257) |
 | `verwaltung-verfall-aufheben` ① | 8 | KONTROLLE | RueckwegKnopf (70+) | le retour « ↩ Verfall aufheben » d'un Übertrag de conges, rendu par `<RueckwegKnopf testId={"verfall-zurueck-" + …}>` (VerwaltungBereich.jsx:1986) : MEME CAS QUE LES SIX AUTRES — une ancre clee par la ligne, pas un nom de geste. Un prop `anker` stable dans le composant sert ce nom comme les six autres |
 
-### `src/modules/verwaltung/components/VerwaltungBereich.jsx` — 17 ancre(s), 130 citation(s)
+### `src/modules/verwaltung/components/VerwaltungBereich.jsx` — 17 ancre(s), 129 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|---|
@@ -520,9 +520,9 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `verwaltung-kosten-erfassen` | 10 | KONTROLLE, V3 | VerwaltungBereich (2117+) | le formulaire d'une Kostenposition — « Bezeichnung », « Betrag (€) », « Datum », « Verteilung » (l.2138-2142) — et son « Speichern » (l.2180) |
 | `verwaltung-medizinisch-oeffnen` | 8 | KONTROLLE, V3 | VerwaltungBereich (2426+) | le bouton « 🔓 Öffnen (protokolliert) » des Unterlagen medicales |
 | `verwaltung-psa-bestellung-anlegen` | 7 | KONTROLLE, V3 | VerwaltungBereich (2761+) | le bouton « ＋ » de commande PSA. Toute la section PSA & Kleidung est nue : seul le bouton de retour de chaque ligne porte un `data-testid` CLEE PAR LA LIGNE (`psa-bestellung-zurueck-<id>`, via RueckwegKnopf) |
-| `hoch474-schulungen` | 5 | K7, V3 | onglet Schulungen | l'etat vide « keine Unterweisung » de la liste |
 | `hoch474-dokumente` ② | 4 | V3 | VerwaltungBereich (99+) | l'ELEMENT RACINE de l'ecran « dokumente », avec le nom de la vue lui-meme (`data-anker="dokumente"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 | `hoch474-medizinisch` ② | 4 | V3 | VerwaltungBereich (99+) | l'ELEMENT RACINE de l'ecran « medizinisch », avec le nom de la vue lui-meme (`data-anker="medizinisch"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
+| `hoch474-schulungen` | 4 | V3 | onglet Schulungen | l'etat vide « keine Unterweisung » de la liste |
 | `hoch474-urlaubverw` ② | 4 | V3 | VerwaltungBereich (99+) | l'ELEMENT RACINE de l'ecran « urlaubverw », avec le nom de la vue lui-meme (`data-anker="urlaubverw"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 | `verwaltung-medizinisch-hochladen` | 2 | V3 | VerwaltungBereich (2426+) | le « ＋ Hochladen » des Unterlagen medicales, a cote du « 🔓 Öffnen (protokolliert) » (l.2426) qui est nu lui aussi |
 | `chefin-bestaetigung-stellvertretend` | 1 | V3 | VerwaltungBereich (2426+) | la reponse « stellvertretend » (a la place d'un autre) dans les Bestätigungen — l'ecran resout vers `VerwaltungBereich.jsx` et rien n'y nomme ce geste |
@@ -605,7 +605,7 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `notation` ② | 58 | KONTROLLE | StellungnahmeBereich (1-949) | l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker="notation"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 | `chefin-schuldfrage` | 12 | KONTROLLE, V3 | StellungnahmeBereich (341+) | le bouton qui ouvre la question de faute — le geste QUI TRANCHE est ancre deux lignes plus bas (`notation.notation.schuld-entscheiden` avec `data-wert="verschuldet"` / `"kein_verschulden"`, l.377-379), celui qui l'OUVRE ne l'est pas |
 | `chefin-note-korrektur` | 9 | KONTROLLE, V3 | StellungnahmeBereich (467+) | la correction manuelle d'une note — le voisin `notation.notation.bewertung-loeschen` (l.467) est ancre, la correction d'un point ne l'est pas |
-| `hoch474-notation` | 7 | K7, V3 | StellungnahmeBereich | la ligne de note d'une personne (nom, points, motif) et le bloc Stellungnahme |
+| `hoch474-notation` | 7 | K7, V3 | StellungnahmeBereich | la ligne d'une personne notee, `<div key={m.id} className={...} data-notation-key={m.id}>` (ligne 831) : ajouter `data-anker="notation.notation-ligne" data-id={m.id}` a cote du `data-notation-key` existant (forme K16), pour nommer l'element qui porte le nom et les points lus par la fiche. |
 | `einsatzleiter-plan-stellungnahme-banner` | 2 | V3 | StellungnahmeBereich (71+) | le bandeau « Stellungnahme ouverte » du Kasten : le fichier ancre ses GESTES (`notation.notation.schuld-entscheiden` l.377, `.stellungnahme-antworten` l.405, `.bewertung-loeschen` l.467) et pas son bandeau |
 
 ### `src/modules/kraftstoff/components/LeitstandBelege.jsx` — 4 ancre(s), 83 citation(s)
@@ -945,7 +945,7 @@ glouton déterministe : le fichier le plus lourd d'abord, toujours au paquet le 
 |---|---|---|---|---|
 | **ANC1** | 25 | 36 | 134 | 2 315 |
 | **ANC2** | 7 | 36 | 105 | 1 041 |
-| **ANC3** | 21 | 36 | 139 | 1 368 |
+| **ANC3** | 21 | 36 | 139 | 1 367 |
 
 ### ANC1 — 25 fichier(s), 36 endroit(s), 2 315 citation(s)
 
@@ -995,7 +995,7 @@ section ③ ci-dessus.
 | `src/modules/material/components/MaterialLageVerbrauch.jsx` | 1 | 6 |
 | `src/modules/kraftstoff/components/KraftstoffLeitstand.jsx` | 1 | 4 |
 
-### ANC3 — 21 fichier(s), 36 endroit(s), 1 368 citation(s)
+### ANC3 — 21 fichier(s), 36 endroit(s), 1 367 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
@@ -1004,7 +1004,7 @@ section ③ ci-dessus.
 |---|---|---|
 | `src/modules/fuhrpark/components/FuhrparkBereich.jsx` | 8 | 275 |
 | `src/modules/lohn/components/LohnBereich.jsx` | 4 | 90 |
-| `src/modules/verwaltung/components/VerwaltungBereich.jsx` | 3 | 130 |
+| `src/modules/verwaltung/components/VerwaltungBereich.jsx` | 3 | 129 |
 | `src/modules/ln/components/LnManagementView.jsx` | 2 | 141 |
 | `src/modules/material/components/MaterialVerfolgung.jsx` | 2 | 65 |
 | `src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx` | 2 | 30 |

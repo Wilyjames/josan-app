@@ -967,11 +967,11 @@
   },
   "hoch474-notation": {
    "proposition": "ancre-a-poser",
-   "motif": "`src/modules/notation/components/StellungnahmeBereich.jsx` ne porte AUCUNE ancre — verifie par comptage : zero `data-anker`, zero `data-testid`. Le module entier n'en a pas une seule. Les notes lues (« Jonas Weber -5 », « Tobias Reim · puenktlich ») n'ont aucune surface, et la fiche demande en plus que l'ecran tienne au telephone en portrait.",
+   "motif": "MOTIF CORRIGE (15.10, mesure propre avant decision — l'ancien motif disait «zero data-anker, zero data-testid», ce qui est devenu FAUX) : `StellungnahmeBereich.jsx` porte desormais 7 ancres `notation.notation.*` sur ses BOUTONS d'action (bewertung-hinzufuegen:857, bewertung-loeschen:467, ereignis-entscheiden:561, schuld-entscheiden:377, stellungnahme-antworten:405, stellungnahme-loeschen:767, stellungnahme-status:766). Aucune ne nomme la LIGNE elle-meme. Regle d'ANC3 (citation-based, relayee par la coordination) : les 6 citations de `hoch474-notation` lisent une VALEUR (`wert`, le nom et les points d'une personne : « Jonas Weber -5 », « Tobias Reim · puenktlich »...), pas une simple presence — l'element qui porte cette valeur a donc besoin de SON PROPRE nom, le nom de la vue ne suffit pas.",
    "poser": {
     "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
     "komponente": "StellungnahmeBereich",
-    "quoi": "la ligne de note d'une personne (nom, points, motif) et le bloc Stellungnahme"
+    "quoi": "la ligne d'une personne notee, `<div key={m.id} className={...} data-notation-key={m.id}>` (ligne 831) : ajouter `data-anker=\"notation.notation-ligne\" data-id={m.id}` a cote du `data-notation-key` existant (forme K16), pour nommer l'element qui porte le nom et les points lus par la fiche."
    },
    "vocabulaire": "fiche"
   },
@@ -1347,14 +1347,18 @@
    "vocabulaire": "fiche"
   },
   "hoch474-schulungen": {
-   "proposition": "ancre-a-poser",
-   "motif": "Meme ecran, meme absence : l'etat vide (« keine Unterweisung ») n'a pas de surface, et la fiche demande en plus que l'ecran tienne au telephone en portrait.",
-   "poser": {
-    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-    "komponente": "onglet Schulungen",
-    "quoi": "l'etat vide « keine Unterweisung » de la liste"
-   },
-   "vocabulaire": "fiche"
+   "proposition": "ohne-schirm",
+   "motif": "CITATION IMPOSSIBLE, RETIREE DU DREHBUCH (15.10, regle d'ANC3 : une citation impossible par construction n'est pas une ancre a poser). L'unique citation lisait « keine Unterweisung » sous l'onglet Schulungen de `VerwaltungBereich.jsx` — verifie dans la source : ce composant NE CHARGE PAS les Unterweisungen (commentaire a la ligne 924), et le MEME fichier Drehbuch le disait deja deux gestes plus tot (« La Verwaltung lit la Deckung : elle dit qu'elle ne sait pas mesurer les Unterweisungen, elle ne voit donc pas le trou »). La citation se contredisait elle-meme. Retiree en `cb261005b` ; l'autre lecture du meme geste (onglet Dokumente) couvre deja le statut Unterweisung par sa valeur attendue.",
+   "sansEcran": 1,
+   "surEcranReel": 0,
+   "vocabulaire": "fiche",
+   "retire": {
+    "par": "K7",
+    "tete": "cb261005b",
+    "quand": "2026-10-15",
+    "citations": 1,
+    "quoi": "l'unique citation `lesen` de ce nom (geste 2026-12-13|verwaltung|akte-lesen|M16#stoerung) est retiree du Drehbuch ; la preuve ne se rejoue plus une fois ce retrait fusionne, et cette marque est ce qui la remplace."
+   }
   },
   "einsatzleiter-uk-vertraege": {
    "proposition": "ancre-a-poser",
