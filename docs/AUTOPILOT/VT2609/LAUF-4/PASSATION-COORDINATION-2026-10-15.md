@@ -599,3 +599,38 @@ Restent en attente, dans cet ordre :
    `rezept.familie` (`be/fuhrpark-1/2/3.mjs`) n'est pas au catalogue des 136
    familles chargees. **Gabarit BE manquant, pas ancre manquante** — routé
    pour CET, a ne pas reclasser en defaut d'ancre.
+
+### § 8 (suite) — quatre lois de plus, du 15.10 au soir
+
+**UNE PORTE QU AUCUN TRAVAIL NE PEUT FRANCHIR N EST PAS UNE PORTE, C EST UN
+MUR.** La porte E exige « le staging egale l instantane du banc au J0 ».
+Mesure : staging 122 clefs, banc 18, dont 105 que le banc ne fabrique jamais
+parce que son monde MEM n ecrit que les clefs que ses gestes touchent. Lue
+comme une egalite de clef a clef, la clause est insatisfaisable par
+construction. On ne la franchit pas en relisant son panneau : on constate que
+le defaut est dans la phrase. Voir DECISION-PORTE-E-ET-LOHNSAETZE-2026-10-15.md.
+
+**UN CLASSEMENT N EST PAS UNE EGALITE.** « Tout est explique » et « tout est
+egal » sont deux phrases differentes, et relire la seconde comme la premiere
+est une reecriture deguisee en lecture. Le Wortlaut fait foi.
+
+**UNE ATTENTE FAUSSE SE RETIRE PAR CELUI A QUI LE TEXTE APPARTIENT.** Meme
+forme que les 128 erwartet tranches le matin meme : la ou l attente vivait
+dans un instrument, elle etait a moi ; la ou elle vit dans le concept, elle
+est a Wilfrid. Le poseur mesure et rend la question ; il ne corrige pas la
+clause qui le gene.
+
+**UN ARTEFACT DATE S ATTESTE PAR UN COMPTEUR QUE SEULE LA CHOSE REELLE FAIT
+AVANCER.** Le champ `erzeugt` d un instantane ne prouve rien : un horodatage
+s ecrit, et un `--tag` se forge. Ce qui prouve que
+SCHNAPPSCHUSS-STAGING-2026-11-25.json est bien du J0, c est
+`tabellen.planung["23.11-29.11.26"].tabellen_zeilen.version = 7` quand M2 avait
+mesure 3 le 11.10, et que +4 est exactement le nombre de retraits de ligne que
+BEWEIS-2026-11-25.jsonl liste. Un numero de version de table ne monte qu a une
+vraie ecriture serveur.
+
+**ET LE PIEGE DE DENOMINATEUR A DIFFUSER :** la tete porte TRENTE
+`BEWEIS-BANC-*.jsonl` en recursif et VINGT-HUIT dans le dossier principal ;
+26.11 et 27.11 existent en double dans `BANC-ESSAI/`. Un recompte recursif les
+compte deux fois, ne casse rien, et publie une couverture flatteuse. Les 28
+sont les preuves.
