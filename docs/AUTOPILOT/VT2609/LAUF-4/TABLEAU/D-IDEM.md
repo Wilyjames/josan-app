@@ -1289,3 +1289,71 @@ fenêtre. **Et ça se reproduira au correctif suivant, et à celui d'après.**
 **JE N'Y TOUCHE PAS** : `kontrollen.mjs` est à K4, `liens.mjs` à K1,
 `invarianten-register` à nommer, et les tables sont des artefacts fabriqués qui
 naissent à la pose. Je rends la mesure, pas le correctif.
+
+---
+
+# ⬛ FIN DE LA DEUXIÈME FENÊTRE — RENDU, PUIS RECYCLE
+
+## RENDU `7d0f8f970` · ET RECYCLE DE LA FENÊTRE — DEUX CHOSES DIFFÉRENTES
+**Le travail est rendu ; c'est la FENÊTRE qui se recycle.** La borne est le §4
+point 1 et elle est franchie : `context_usage.used_tokens` = **392 333** pour
+300 000, soit **1,31×** (`get_session`, sans id, à 12 h 55). La jauge d'usage,
+l'AUTRE §, dit `allowed_warning` — **deux jauges, deux §**, et c'est celle du
+contexte qui arrête cette fenêtre, comme pour la première.
+
+## CE QUE CETTE FENÊTRE A FAIT, EN TROIS LIGNES ET LEURS CHIFFRES
+1. **Elle n'a rien recommencé.** Son brief annonçait « socle 81, 13 bancs,
+   52 clauses, 26 ROUGES, EXIT 1 » : chiffre du train 74, **périmé de seize
+   trains**. Mesuré avant de toucher au code : 16 fichiers, 92 clauses, EXIT 0.
+2. **Elle a refusé une coupe qui aurait jeté quatre correctifs d'argent**
+   (600→300, 500→250, 240→120, 900→450 €) et qui aurait **fabriqué** le rouge
+   qu'elle prétendait éviter — le seul moyen d'obtenir EXIT=1 étant de fondre
+   les bancs sans leurs correctifs. COORD a annulé.
+3. **Elle a trouvé trois défauts que personne n'accusait**, par un balayage des
+   **513 portes écrivantes** du Gate Sweep (672 au registre) : prime
+   **480 → 960 €**, formation **350 → 700 €**, **20 → 40 casques**. Et huit
+   fausses pistes nommées, dont **un faux positif de son propre motif**.
+
+## L'ÉTAT, POUR LA FENÊTRE SUIVANTE — ET IL N'Y A RIEN D'OUVERT CHEZ MOI
+```
+npx vitest run src/__tests__/lauf4/didem- --no-file-parallelism
+→ 23 fichiers, 141 clauses, code de sortie nu 0     (socle 086c2781f, 12 h 40)
+npm run build → 0
+```
+- **Les 22 premiers correctifs sont POSÉS** au socle (train 93, vérifié par
+  `merge-base`). **Les trois neufs (`didem-21/22/23`) attendent la pose**, et le
+  PSA passe devant les deux autres dans le wagon : *un montant doublé se
+  rattrape à la facture, une alerte de rupture d'équipement de protection qui
+  ne part jamais ne se rattrape pas.*
+- **Poser les trois demande de rejouer les étapes ② et ③** du train
+  (`recale-un-passage`, `recale-invarianten`) : mes ~90 lignes tombent dans des
+  repositories CITÉS. **Mesuré, pas supposé** — et c'est l'expérience contrôlée
+  de la section précédente.
+- **LES QUATRE CLAUSES ROUGES NE SONT PAS DANS CE LOT.** `kontrollen.mjs` → K4
+  (après ses neuf fiches, contrainte d'ordre dure) ; `liens.mjs` → K1 ;
+  `invarianten-register` → **la coordination**, par la règle du soir : *un
+  instrument orphelin d'un lot mort appartient à la coordination et se corrige
+  le jour où il bloque.*
+- **`unterkunftZahlungRepository.planErzeugen` est routée chez D3** — rendue
+  avec son doute (clef naturelle `vertragId`+`monat`, peut-être déjà
+  idempotente), jamais avec un verdict.
+- **La ligne 137** (`notifications/logic.js`) reste **à K2**. **Les émetteurs
+  des lots ANC** attendent jeton ou départ. Rien d'autre n'est ouvert.
+
+## LES DEUX RÈGLES QUE CETTE FENÊTRE A PAYÉES, POUR QU'ON NE LES REPAIE PAS
+- **UN CHIFFRE DATÉ QUI PERD SA DATE DEVIENT FAUX, ET IL VOYAGE PLUS VITE QU'UN
+  CHIFFRE JUSTE PARCE QU'IL ALARME.** Quatre têtes périmées ont circulé
+  aujourd'hui, et le « 26 ROUGES » de mon propre brief en était une.
+  **Qui transmet une mesure nomme la tête ET l'heure.**
+- **AVANT DE LIRE UN VERDICT, VÉRIFIE QUE LA MESURE A EU LIEU.** Deux pièges
+  rencontrés ici, tous deux rendant un code de sortie **1** trompeur :
+  `--reporter=basic` n'existe plus dans vitest v4 — la commande est morte **en
+  chargeant le rapporteur, avant le premier essai** ; et `pkill -f vitest` a tué
+  **mon propre shell** en même temps que le run. Dans les deux cas c'est le
+  JOURNAL qui disait la vérité, pas le code.
+- Et **deux fois dans la journée il a mieux valu n'avoir PAS de chiffre qu'en
+  avoir un faux** : un dénominateur refusé le matin, un run de cinquante
+  minutes jeté le soir parce qu'il décrivait un arbre qui n'existait plus.
+
+**RECYCLE D-IDEM `7d0f8f970`.** La branche est poussée, le socle du jour est
+fusionné, les bancs sont verts, et **rien n'attend une décision de ma part**.
