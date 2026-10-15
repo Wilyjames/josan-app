@@ -1,17 +1,17 @@
 {
  "quand": "2026-10-15",
  "commit": "e398d0c89d94d4bf7c9c4fd3493bd3b6ac752e5f",
- "empreinte": "e4816937e095828b67c08b5d37765e90a20e01225342bb281dd7ac60fe2defb6",
+ "empreinte": "725f1246e9875836863570b02db32a21042ede66588b01453d3efdac0c07fcf9",
  "jours": 28,
  "entrees": 62,
- "immobiles": 57,
- "bougees": 5,
- "tombees": 5,
+ "immobiles": 50,
+ "bougees": 12,
+ "tombees": 10,
  "sansRecompte": 0,
  "sortDesGestesTombes": {
   "disparu": 0,
-  "passe": 7,
-  "rouge": 6
+  "passe": 11,
+  "rouge": 10
  },
  "_quoi": "LA DERNIÈRE COURSE `--toutes` DE d1-accusation-deux-preuves.mjs. `empreinte` = sha256 des 28 BEWEIS-BANC-*.jsonl (nom + contenu). `--declencheur` la compare à celle d'aujourd'hui et sort 1 si une course est due. Ce fichier est une MÉMOIRE, pas une source : aucun chiffre ne s'en lit, ils se remesurent."
 }
