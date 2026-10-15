@@ -337,3 +337,64 @@ describe("LAUF 4 · le joueur devant l'injouable", () => {
     expect(z.motif).toMatch(/n'existe pas au plan|aucune Schicht/);
   });
 });
+
+// ------------------------------------------------------------
+//  LE RELEVÉ EST TROP PAUVRE POUR REJUGER CE QU'IL A MESURÉ
+//  (15.10.2026, après le rejeu des 28 jours — correctif ②)
+// ------------------------------------------------------------
+//  Deux pertes, une seule cause, trouvées par deux lots qui ne se parlaient
+//  pas : M4 cherchait à distinguer « la porte a REFUSÉ » de « la porte a
+//  SAUTÉ » et n'a trouvé dans `ergebnis` ni le retour ni `anzahl` ni
+//  `uebersprungen` ; K12 cherchait la forme de l'appel et n'a trouvé dans
+//  `gespielt.eingabe` qu'une EMPREINTE — « bb53ad5b8dac ».
+//
+//  Conséquence : aucune de ces deux questions ne peut se rejuger sur preuve.
+//  Il faut rejouer. Le faux vert de `zurueckziehenAlle` — « ok » avec
+//  { entfernt: 0 }, c'est-à-dire rien retiré — est invisible dans le relevé
+//  qui l'a pourtant produit.
+//
+//  L'empreinte a une raison (dire si une preuve est périmée) et elle RESTE :
+//  on AJOUTE le brut à côté, borné, on ne remplace rien.
+//
+//  Et le brut, pas un drapeau « sauté » : un drapeau demande à l'instrument
+//  de JUGER au moment où il mesure, et c'est ce que cette nuit a payé trois
+//  fois. Le retour brut ne juge rien et se relit dans six mois.
+// ------------------------------------------------------------
+describe("LAUF 4 · le relevé doit pouvoir se relire", () => {
+  it("① la preuve garde CE QUE LA PORTE A RENDU, et pas seulement « ok »", async () => {
+    const z = await spiel(geste({ nom: "rueck", tor: "essaiRepository.schreiben", kontrollen: ["GOOD ACTOR"] }));
+    expect(z.ergebnis.erhalten).toBe("ok");
+    // Sans ceci, « ok » et « ok mais je n'ai rien fait » sont le même mot.
+    expect(z.ergebnis).toHaveProperty("rueckgabe");
+    expect(z.ergebnis.rueckgabe).not.toBeUndefined();
+  });
+
+  it("② la preuve garde L'ENTRÉE, à côté de son empreinte et non à sa place", async () => {
+    const z = await spiel(geste({ nom: "ein", tor: "essaiRepository.schreiben", kontrollen: ["GOOD ACTOR"] }));
+    // L'empreinte reste : elle sert à dire qu'une preuve est périmée.
+    expect(z.gespielt.eingabe).toMatch(/^[0-9a-f]{8,}$/);
+    // Et le brut est là, lisible, pour rejuger la FORME de l'appel.
+    expect(z.gespielt.eingabeRoh).toMatchObject({ satzId: "ein", maId: "m01" });
+  });
+
+  it("③ une entrée ou un retour énormes ne font pas enfler la preuve", async () => {
+    const enorme = { satzId: "gross", maId: "m01", datum: TAG, grund: "x",
+      text: "x".repeat(50000), liste: Array.from({ length: 2000 }, (_, i) => ({ i, nom: `n${i}` })) };
+    const z = await spiel(geste({ nom: "gross", tor: "essaiRepository.schreiben",
+      kontrollen: ["GOOD ACTOR"], eingabe: enorme }));
+    const brut = JSON.stringify(z.gespielt.eingabeRoh);
+    expect(brut.length).toBeLessThan(2500);
+    // Borné, mais pas muet : il doit DIRE qu'il a été coupé, sinon un
+    // lecteur croira que le geste ne portait que cela.
+    expect(brut).toMatch(/coupé|gekürzt|…/);
+    expect(JSON.stringify(z.ergebnis.rueckgabe || "").length).toBeLessThan(2500);
+  });
+
+  it("④ l'empreinte garde sa vertu : deux entrées différentes ne la partagent pas", async () => {
+    const a = await spiel(geste({ nom: "e1", tor: "essaiRepository.schreiben", kontrollen: ["GOOD ACTOR"] }));
+    const b = await spiel(geste({ nom: "e2", tor: "essaiRepository.schreiben", kontrollen: ["GOOD ACTOR"],
+      eingabe: { satzId: "e2", maId: "m02", datum: TAG, text: "autre", grund: "autre" } }));
+    expect(a.gespielt.eingabe).not.toBe(b.gespielt.eingabe);
+    expect(a.gespielt.eingabeRoh).not.toEqual(b.gespielt.eingabeRoh);
+  });
+});
