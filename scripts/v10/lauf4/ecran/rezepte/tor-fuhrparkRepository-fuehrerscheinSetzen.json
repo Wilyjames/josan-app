@@ -1,0 +1,35 @@
+{
+  "familie": "tor-fuhrparkRepository-fuehrerscheinSetzen",
+  "schirm": "fzfuehrerschein",
+  "braucht": [
+    "maId",
+    "nummer",
+    "klasse",
+    "gueltigBis"
+  ],
+  "toren": [
+    "fuhrparkRepository.fuehrerscheinSetzen"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-anker=\"fuhrpark-fuehrerschein-datenbank\"][data-id=\"${eingabe.maId}\"] button.linkbtn",
+      "nav": true
+    },
+    {
+      "fuelle": ".fp-form label.lbl:nth-of-type(1) input.inp",
+      "wert": "$eingabe.nummer"
+    },
+    {
+      "waehle": ".fp-form label.lbl:nth-of-type(2) .inp",
+      "wert": "$eingabe.klasse"
+    },
+    {
+      "fuelle": ".fp-form label.lbl:nth-of-type(3) input[type=\"date\"]",
+      "wert": "$eingabe.gueltigBis"
+    },
+    {
+      "klick": ".kf-item.blau .kf-lt-akt button.btn-prim.fp-einst-btn"
+    }
+  ],
+  "anmerkung": "Vue `fzfuehrerschein` (FÜHRERSCHEIN-DATENBANK) › la ligne du Mitarbeiter › ✎ › Speichern. Lignes lues sur **a463ada81** (train 90).\n**L'IDIOME, LES DEUX MOITIÉS :** la LIGNE porte la clef, `<tr data-anker=\"fuhrpark-fuehrerschein-datenbank\" data-id={m.id}>` (`src/modules/fuhrpark/components/FuhrparkBereich.jsx:940`), et le ✎ est le SEUL `.linkbtn` de la ligne (`:953`) — d'où le scope par la clef, puis la classe dans la ligne. La vue ne rend QUE ce panneau (`:2130`, `case \"fzfuehrerschein\"` → `<div data-anker=\"fzfuehrerschein\"><FuehrerscheinPanel/></div>`), donc le `.fp-form` du formulaire (`:910`) et le `.kf-item.blau` qui le porte (`:908`) y sont **uniques** : vérifié, ce fichier compte six `.fp-form` mais les cinq autres sont sur d'autres vues (`:301` fzliste, `:1325`, `:1658`, `:1882` fzversicherung, `:1963` fzkosten).\n**LES TROIS CHAMPS SONT VISÉS PAR LEUR RANG, PAS PAR LEUR LIBELLÉ**, parce que les libellés passent par `tt()` : 1er `label.lbl` = Führerschein-Nr. (`input.inp`), 2e = Klasse (une JosanWahl à options `value={k}` prises dans `FS_KLASSEN`, donc `waehle` et égalité stricte), 3e = Gültig bis (un `DatumFeld`, dont la classe `inp` va sur le `<span>` enveloppe et non sur l'`<input type=\"date\">`, `src/components/DatumFeld.jsx:85-92`), 4e = la case « PRIVATES Auto ». **ÉPROUVÉ À PLAYWRIGHT** sur une réplique fidèle de `:892-958` : les cinq pas rendent **1** élément chacun, et les deux **contre-épreuves** faites exprès rendent **2** (`input.inp` nu sous la vue attrape aussi la recherche « Mitarbeiter suchen » de `:907` ; `button.linkbtn` nu attrape le crayon de chaque ligne).\n**LA CASE « PRIVATES Auto » N'EST PAS CLIQUÉE, ET C'EST MESURÉ :** les six gestes à valeurs réelles portent TOUS `privatAuto: false`, et le ✎ ouvre la case à `!!f?.privatAuto` (`:953`), donc décochée tant que rien ne l'a cochée. La cliquer la mettrait à `true` — l'inverse de ce que le geste demande. Le jour où un geste porterait `privatAuto: true`, il faudra un pas de plus, et le DSL n'a pas de clic conditionnel : ce sera un second gabarit appelé par `rezept.familie`.\n**UN DÉFAUT D'APP TROUVÉ EN ÉCRIVANT CE GABARIT, NOMMÉ ET NON CORRIGÉ : `geprueftVon` NE PART JAMAIS DE L'ÉCRAN.** Les six gestes le portent (« Dennis Baum », « Hakan Öz », « Bettina Rau ») et le dépôt le RANGE — `geprueftVon: clean(daten?.geprueftVon) || null` (`src/modules/fuhrpark/repository.js`, `fuehrerscheinSetzen`). Mais l'objet que l'écran envoie est l'état `edit`, posé par le ✎ avec exactement `{maId, nummer, klasse, gueltigBis, privatAuto}` (`:953`) et transmis tel quel (`fp.fuehrerscheinSetzen(edit)`, `:903` → `src/modules/fuhrpark/hooks.js:75`, `aktion(({maId, ...d}) => fuhrparkRepository.fuehrerscheinSetzen(maId, d))`) : **il n'y a AUCUN `geprueftVon` dedans, donc par l'écran ce champ vaut toujours `null`.** Le fichier dit lui-même que ce permis est « le VERROU de tout le module » (commentaire du dépôt) : qui l'a vérifié ne se lit nulle part. C'est le même patron que le défaut déjà écrit à `hooks.js:78-85` pour `protokollWiderrufen` (« `aktion` est un emballage à UN SEUL argument … les trois autres n'arrivaient JAMAIS au repository »). **Ce gabarit ne met donc pas `geprueftVon` dans `braucht`** — ce n'est pas un champ — et le défaut est routé à la coordination, pas rattrapé ici.\n**CE QUE CE GABARIT NE SERT PAS :** deux gestes `#woche3` nomment le Mitarbeiter en prose (« M13 Piotr Zieliński ») au lieu de porter `maId`, et l'un d'eux porte un `motif` que ce formulaire n'a pas : à reprendre au Drehbuch. Le `#v3` ne porte que de la prose, le `#deckung` est un essai interdit exempté de `braucht` (`ecran/pruefen.mjs:130`)."
+}
