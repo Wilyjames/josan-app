@@ -1629,3 +1629,60 @@ dit POURQUOI le générateur échoue** : sur une porte **exposée** il se trompe
 objet unique, le gabarit n'est **simplement jamais substitué** (**K4**). Les 131
 ont donc **deux** causes et les 474 une seule, **mais les 605 ont un seul
 propriétaire de premier rang : `kontrollen.mjs`.**
+
+---
+
+## LA COLONNE QUI REND LA FAUTE IMPOSSIBLE — **la nature du geste, et 247 causes que ma table routait mal**
+
+Après la cinquième faute, j'ai cherché **ce qui l'avait rendue possible** plutôt
+que de la corriger seule. La réponse est dans ma propre file :
+
+> **MA FILE NOMMAIT LE `tor` ET LE DÉFAUT, ET PAS LA NATURE DU GESTE.** Rien
+> n'empêchait donc la faute — ni pour moi, ni pour quiconque relira cette file.
+
+**Chaque ligne porte désormais `geste: { fichier, engendre }`** — le fichier du
+Drehbuch où son geste vit, et si ce fichier est **engendré** (reconnu à son
+`_note` : « *Engendré par …* »). Elle vaut `null`, et le dit, quand le geste
+n'est dans aucun fichier du Drehbuch : **la colonne dit « je ne sais pas » au
+lieu de deviner « écrit à la main ».**
+
+### CE QU'ELLE A TROUVÉ IMMÉDIATEMENT
+
+| | mesuré |
+|---|---|
+| gestes FAIL **engendrés** | **1 485** |
+| gestes FAIL **écrits à la main** | **1 094** |
+| gestes hors du Drehbuch | **0** |
+
+**ET 247 CAUSES QUE MA TABLE ROUTAIT AU MAUVAIS LOT**, parce qu'elle fixait un
+propriétaire **par nom de défaut** alors qu'il dépend de **la nature du geste** :
+
+| défaut | **engendré → K4 · `kontrollen.mjs`** | écrit à la main → écrivain du jour |
+|---|---|---|
+| `D-DREHBUCH-ENTREE-REFUSEE` | **221** | 171 |
+| `D-DREHBUCH-RECHT-ENTZOGEN` | **192** | 5 |
+| `D-DREHBUCH-REFUS-ATTENDU-SANS-CAUSE` | **25** | 17 |
+| `D-GESTE-SANS-LA-CONDITION-DE-L-AVIS` | **1** | 4 |
+| `D-GESTE-SANS-CLEF` | 0 | 19 |
+
+**Ma table disait « écrivain du jour » pour quatre d'entre eux et « écrivain des
+jours kontrolle » pour `RECHT-ENTZOGEN`** — ce dernier était donc le seul
+approximativement juste, et même lui emploie le mot **« écrivain »** pour un
+fichier que personne n'écrit. **247 causes partaient au mauvais lot, et 5 dans
+l'autre sens.**
+
+### LA CORRECTION EST STRUCTURELLE, PAS LIGNE À LIGNE
+
+Le défaut n'était pas dans les lignes, il était dans **la table** : elle fixait
+un propriétaire par défaut. Ces cinq défauts ont désormais un propriétaire
+**calculé** (`CHEZ_SELON_NATURE`), et l'engin **imprime le partage à chaque
+passage** :
+
+> **UN DÉFAUT DE DREHBUCH SUR UN GESTE ENGENDRÉ N'EST PAS À L'ÉCRIVAIN DU JOUR :
+> IL EST AU GÉNÉRATEUR.** Et sur un geste engendré, « corriger le geste » est
+> **interdit par l'en-tête du fichier** — il faut corriger le générateur et le
+> relancer.
+
+**Aucun des nombres de cette section n'est écrit à la main** : ils sortent de
+`node docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/file-des-defauts.mjs`, qui reste à
+**EXIT=0, 2 579 / 2 579, zéro non rangé**.

@@ -476,6 +476,22 @@ function registre() {
 //                       rouge était fait — mais personne ne doit l'ouvrir.
 //   le patron d'idempotence  → D-IDEM quel que soit le domaine : le correctif
 //                       est un PATRON, pas une porte (tranché par Wilfrid).
+/** LES DÉFAUTS DONT LE PROPRIÉTAIRE DÉPEND DE LA NATURE DU GESTE, ET NON DE
+ *  LEUR NOM. Mesuré le 15.10 après ma cinquième faute de la nuit : ma table
+ *  fixait « écrivain du jour » sur des défauts de Drehbuch, et 247 de leurs
+ *  causes portent sur des gestes ENGENDRÉS par `kontrollen.mjs` (lot K4), dont
+ *  l'en-tête interdit l'édition à la main. UN DÉFAUT DE DREHBUCH SUR UN GESTE
+ *  ENGENDRÉ N'EST PAS À L'ÉCRIVAIN DU JOUR : IL EST AU GÉNÉRATEUR.
+ *  Le partage mesuré, par défaut et par nature, est imprimé à chaque passage —
+ *  aucun de ces nombres n'est écrit à la main ici. */
+export const CHEZ_SELON_NATURE = Object.freeze({
+  'D-DREHBUCH-ENTREE-REFUSEE': true, 'D-DREHBUCH-RECHT-ENTZOGEN': true,
+  'D-DREHBUCH-REFUS-ATTENDU-SANS-CAUSE': true, 'D-GESTE-SANS-CLEF': true,
+  'D-GESTE-SANS-LA-CONDITION-DE-L-AVIS': true,
+});
+export const CHEZ_ENGENDRE = 'K4 · kontrollen.mjs (geste ENGENDRÉ : l édition à la main est interdite par l en-tête du fichier)';
+export const CHEZ_MAIN = 'écrivain du jour (geste écrit à la main)';
+
 export const CHEZ_FIXE = Object.freeze({
   'D-IDEM-PATRON': 'D-IDEM', 'D-IDEM-SANS-GARDE': 'D-IDEM', 'D-IDEM-CREATION': 'D-IDEM',
   'D-ANCRE-ABSENTE': 'ANC1-3 · K7', 'D-AVIS-SANS-IDENTITE': 'D1 · CLOS au train 66',
@@ -520,6 +536,36 @@ export function porteOrt(tor, defaut) {
 // ---- 3. LA COURSE ------------------------------------------------------
 function main() {
   const files = fs.readdirSync(LAUF4).filter((f) => /^BEWEIS-BANC-.*\.jsonl$/.test(f)).sort();
+  // ------------------------------------------------------------
+  //  LA NATURE DU GESTE, ET POURQUOI CETTE COLONNE EXISTE.
+  //
+  //  LE 15.10 J'AI ROUTÉ 474 CELLULES À L'« ÉCRIVAIN DU JOUR », ET JE L'AVAIS
+  //  ANNONCÉ À LA COORDINATION, QUI AVAIT COMMENCÉ À EXÉCUTER. Mesuré après :
+  //  les 605 cellules de cette famille portent À 100 % sur des gestes qui
+  //  vivent dans les `<jour>.kontrolle.json`, et ces fichiers portent dans leur
+  //  en-tête « Engendré par scripts/v10/lauf4/kontrollen.mjs (lot K4) […] NE
+  //  PAS ÉDITER À LA MAIN ». Pas un de ces gestes n'était de l'écrivain, et
+  //  « réécrire l'entrée du geste » était INTERDIT par le fichier lui-même.
+  //
+  //  MA FILE NOMMAIT LE `tor` ET LE DÉFAUT, ET PAS LA NATURE DU GESTE. Rien
+  //  n'empêchait donc la faute, ni pour moi, ni pour quiconque relira cette
+  //  file. CETTE COLONNE L'EMPÊCHE : chaque ligne dit désormais dans QUEL
+  //  fichier du Drehbuch son geste vit, et si ce fichier est ENGENDRÉ.
+  //
+  //  LA RÈGLE QU'ELLE PORTE : LE MOTIF NE NOMME PAS LE PROPRIÉTAIRE, LA SOURCE
+  //  LE NOMME. Un défaut de Drehbuch sur un geste ENGENDRÉ n'est pas à
+  //  l'écrivain du jour : il est au générateur.
+  // ------------------------------------------------------------
+  const NATURE = new Map();
+  try {
+    const dir = path.join(LAUF4, 'drehbuch');
+    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+      const j = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+      const engendre = /^\s*Engendré par/.test(String(j._note || ''));
+      for (const x of j.gesten || []) if (x && x.id) NATURE.set(x.id, { fichier: f, engendre });
+    }
+  } catch { /* le Drehbuch peut manquer : la colonne vaut alors null et le dit */ }
+
   const lignes = []; const parDefaut = new Map(); const reste = new Map();
   let nFail = 0, nRange = 0;
   for (const f of files) for (const l of fs.readFileSync(path.join(LAUF4, f), 'utf8').split('\n')) {
@@ -543,7 +589,11 @@ function main() {
     // dégonfle. Les deux sont écrits, chacun sous son nom.
     const causes = {};
     for (const x of rang) if (x.defaut) causes[x.defaut] = (causes[x.defaut] || 0) + 1;
+    const nat = NATURE.get(o.id) || null;
     lignes.push({ id: o.id, tag: o.tag, tor: o.tor || null, accepte: (o.ergebnis || {}).erhalten === 'ok',
+      // null quand le geste n'est dans aucun fichier du Drehbuch : la colonne
+      // dit « je ne sais pas » au lieu de deviner « écrit à la main ».
+      geste: nat ? { fichier: nat.fichier, engendre: nat.engendre } : null,
       defauts: [...new Set(rang.map((x) => x.defaut).filter(Boolean))].sort(), causes,
       nonRange: manque.map((x) => ({ typ: x.typ, fam: x.fam, motif: x.motif })) });
   }
@@ -552,6 +602,26 @@ function main() {
   console.log('gestes FAIL lus          = ' + nFail);
   console.log('gestes entièrement rangés = ' + nRange);
   console.log('gestes NON rangés         = ' + (nFail - nRange));
+  // LE PARTAGE PAR NATURE DU GESTE, pour les défauts dont le propriétaire en
+  // dépend. C'est la colonne qui rend impossible la faute du 15.10.
+  const parNature = new Map();
+  for (const x of lignes) {
+    const nat = x.geste ? (x.geste.engendre ? 'engendre' : 'main') : 'inconnu';
+    for (const d of x.defauts || []) {
+      if (!CHEZ_SELON_NATURE[d]) continue;
+      if (!parNature.has(d)) parNature.set(d, { engendre: 0, main: 0, inconnu: 0 });
+      parNature.get(d)[nat] += x.causes && x.causes[d] ? x.causes[d] : 1;
+    }
+  }
+  console.log('--- NATURE DU GESTE (la colonne qui nomme le propriétaire) ---');
+  {
+    const n = { engendre: 0, main: 0, inconnu: 0 };
+    for (const x of lignes) n[x.geste ? (x.geste.engendre ? 'engendre' : 'main') : 'inconnu']++;
+    console.log(`  gestes ENGENDRÉS = ${n.engendre} · écrits à la MAIN = ${n.main} · hors Drehbuch = ${n.inconnu}`);
+  }
+  console.log('--- les défauts dont le PROPRIÉTAIRE dépend de la nature du geste ---');
+  for (const [d, n] of [...parNature.entries()].sort((a, b) => (b[1].engendre + b[1].main) - (a[1].engendre + a[1].main)))
+    console.log(`  ${d} : ${n.engendre} → ${CHEZ_ENGENDRE.slice(0, 22)}… · ${n.main} → écrivain du jour${n.inconnu ? ` · ${n.inconnu} hors Drehbuch` : ''}`);
   console.log('--- causes par défaut ---');
   for (const [k, v] of [...parDefaut.entries()].sort((x, y) => y[1] - x[1])) console.log(String(v).padStart(6) + '  ' + k);
   if (reste.size) { console.log('--- causes SANS défaut (à instruire) ---');
