@@ -1705,7 +1705,14 @@ export function fonctionsVon(erg, deps) {
 //         fait qu'aucune porte n'écrit, un fait lu dans son seul module…).
 // ------------------------------------------------------------
 
-const basis = (p) => String(p || "").split("/").pop().replace(/[#:].*$/, "");
+/** LE NOM NU D'UNE CITATION. `posix.basename` sur une valeur dont les `\` sont
+ *  d'abord ramenés à `/`, et non `.split("/").pop()` : si la valeur portait un
+ *  `\`, `.pop()` rendrait le CHEMIN ENTIER et la comparaison échouerait en
+ *  silence. C'est la faute que quatre instruments de la maison ont payée les 14
+ *  et 15.10 (`leser-anker-uebertragen.mjs:178`, `leser-anker.mjs:272` et `:284`,
+ *  `prise-par-nom.mjs` chez CET). Ici la valeur vient d'un DOCUMENT écrit à la
+ *  main : son séparateur n'est garanti par rien, donc on ne le suppose pas. */
+const basis = (p) => posix.basename(String(p || "").replace(/\\/g, "/")).replace(/[#:].*$/, "");
 
 export function dokumenteKonfrontieren(erg, deps) {
   const { liens, q, sites } = erg;
@@ -1719,12 +1726,51 @@ export function dokumenteKonfrontieren(erg, deps) {
     return vorkommen.get(wort);
   };
   const dateiBasen = new Set([...q.keys()].map(basis));
+  // L'EXISTENCE D'UN FICHIER CITÉ SE JUGE PAR SON CHEMIN, EN DEUX ÉTAGES QUI NE
+  // SE CONFONDENT PAS (15.10.2026, après la faute de CET sur `prise-par-nom.mjs`).
+  //   ① la citation porte un dossier → appariement EXACT par suffixe de chemin ;
+  //   ② elle ne porte qu'un nom nu → PRÉSOMPTION par le nom, comptée à part et
+  //      rendue sous ce mot, parce qu'une présomption ne se lit pas comme une
+  //      mesure.
+  // L'ancien jugement prenait le nom nu dans les DEUX cas : il déclarait vivant
+  // `modules/disparu/repository.js` parce que trente modules portent un
+  // `repository.js` — il jugeait sur l'ignorance qu'il venait de produire, la
+  // faute même que la coordination a balayée dans dix instruments. La fonction
+  // voisine `dateiPasst`, dix lignes plus bas, appariait DÉJÀ par suffixe et le
+  // disait dans son commentaire : deux jugements voisins, deux règles.
+  const dateiZaehler = { exact: 0, presume: 0, presumeModule: [], ambiguDansModule: [], cheminAbsent: [] };
+  const dateiExistiert = (wert) => {
+    const cit = String(wert || "").replace(/\\/g, "/").replace(/[#:].*$/, "")
+      .replace(/^\.\//, "").replace(/^src\//, "");
+    if (!cit) return false;
+    if (cit.includes("/")) {
+      // ÉTAGE 1 — l'appariement exact par suffixe de chemin.
+      if ([...q.keys()].some((d) => d === "src/" + cit || d.endsWith("/" + cit))) { dateiZaehler.exact++; return true; }
+      // ÉTAGE 2 — la présomption par le MODULE, et elle seule. Mesuré le 15.10 :
+      // une carte cite `statistik/StatistikBereich.jsx` quand le fichier vit à
+      // `src/modules/statistik/components/StatistikBereich.jsx`, un dossier de
+      // plus. Le nom nu suffirait à le « trouver », mais il le trouverait aussi
+      // dans n'importe quel autre module : la présomption se borne donc au
+      // module que la citation nomme, et elle est rendue sous ce mot.
+      const mod = cit.split("/")[0], nom = basis(cit);
+      const dans = [...q.keys()].filter((d) => d.startsWith("src/modules/" + mod + "/") && basis(d) === nom);
+      if (dans.length === 1) { dateiZaehler.presumeModule.push({ cite: cit, PRESUME: dans[0] }); return true; }
+      if (dans.length > 1) { dateiZaehler.ambiguDansModule.push({ cite: cit, candidats: dans }); return false; }
+      if (dateiBasen.has(nom)) dateiZaehler.cheminAbsent.push(cit);
+      return false;
+    }
+    // un nom nu, sans dossier : aucune information de lieu n'a été jetée, il n'y
+    // en avait pas. La présomption est entière et comptée comme telle.
+    const ok = dateiBasen.has(cit);
+    if (ok) dateiZaehler.presume++;
+    return ok;
+  };
   const torNamen = new Set(erg.tore.map((t) => t.porte));
   const expose = hookPorten(erg.q, erg.tore);
   const lebt = (t) => {
     if (t.art === "schluessel") { const k = t.basis || t.wert; return zaehle(k.replace(/\*.*$/, "")) > 0 || sites.some((s) => s.werte.some((w) => schluesselTreffen(w, k))); }
     if (t.art === "porte") return torNamen.has(t.wert) || zaehle(t.wert) > 0;
-    if (t.art === "datei") return dateiBasen.has(basis(t.wert));
+    if (t.art === "datei") return dateiExistiert(t.wert);
     if (t.art === "funktion" || t.art === "stammdaten" || t.art === "tabelle") return zaehle(t.wert) > 0;
     if (t.art === "ecran") return zaehle(String(t.wert).replace(/^ecran\./, "")) > 0;
     return true;
@@ -1806,6 +1852,18 @@ export function dokumenteKonfrontieren(erg, deps) {
     ohneLien.push({ doc: docRel, zeile: e.zeile, titel: e.titel, motif });
   }
   for (const l of liens) if (belege.has(l.id)) { l.provenance = "code et document"; l.documents = [...new Set(belege.get(l.id))].sort(); }
+  // le jugement des fichiers cités, rendu avec sa part de présomption : les
+  // citations qui ne portent qu'un nom nu, et celles dont le CHEMIN n'existe
+  // plus alors que le nom existe ailleurs — l'écart que l'ancien jugement
+  // avalait en silence.
+  zaehler.fichiersCites = {
+    parCheminExact: dateiZaehler.exact,
+    PRESUME_parModule: [...new Map(dateiZaehler.presumeModule.map((x) => [x.cite + " → " + x.PRESUME, x])).values()],
+    PRESUME_parNomNu: dateiZaehler.presume,
+    ambiguDansSonModule: dateiZaehler.ambiguDansModule,
+    cheminAbsentNomPresent: [...new Set(dateiZaehler.cheminAbsent)].sort(),
+    regle: "trois étages qui ne se confondent pas : ① suffixe de chemin exact ; ② PRÉSOMPTION bornée au module que la citation nomme, et seulement s'il n'y a qu'un candidat ; ③ nom nu sans dossier, présomption entière. Un chemin cité qui n'existe ni exactement ni dans son module ne vit pas, même si son nom existe ailleurs : c'est l'ignorance que l'ancien jugement produisait puis invoquait",
+  };
   return { zaehler, rayes, ohneLien };
 }
 
@@ -6241,6 +6299,9 @@ export function portesLectureVon(erg) {
 }
 
 export async function liensBerechnen(racine = RACINE) {
+  // les présomptions se recomptent à chaque course : deux courses, le même
+  // résultat (banc ①)
+  auflosenZaehlerLeeren();
   const karte = await ECRANS.ecranKarte(racine);
   const sk = SERVER.serverKarte(racine);
   const server = { ...sk, tabellenVonRpc: (n, o) => SERVER.tabellenVonRpc(sk, n, o) };
@@ -6494,6 +6555,8 @@ async function main(argv) {
   // --plan : la table de jeu, depuis le registre déjà écrit (aucun balayage)
   if (argv.includes("--plan")) {
     const plan = planBerechnen(RACINE);
+    // le compteur des présomptions d'ancrage, attaché APRÈS le calcul
+    plan.quellen.ancrageParNomCite = ancrageParNomCiteMesure();
     const s = plan.summe;
     const avant = existsSync(join(RACINE, PLAN_REL)) ? JSON.parse(readFileSync(join(RACINE, PLAN_REL), "utf8")) : null;
     const ecart = avant ? planEcart(avant, plan) : null;
@@ -6886,6 +6949,43 @@ export function definitionsIndex(racine = RACINE) {
  *  React, confie la suite à `stammdatenFolge`, qui appelle `stammdatenSchreiben`,
  *  qui nomme `app:stammdaten`), et on relève les portes, les clefs et les
  *  fonctions serveur. Tout est vérifiable par fichier et ligne. */
+/** LA TRAÇABILITÉ DES TROIS ÉTAGES DE `citeeAufloesen` (15.10.2026, demande de
+ *  la coordination). L'étage 1 apparie par SUFFIXE DE CHEMIN, l'étage 2 par le
+ *  NOM DE FICHIER nu, l'étage 3 par l'unité hôte. Les étages 2 et 3 sont des
+ *  PRÉSOMPTIONS, et une présomption qui ne se distingue pas d'une mesure finit
+ *  par être lue comme une mesure. Le compteur les sépare, et le relevé les rend.
+ *  Il est remis à zéro à chaque calcul, pour que deux courses rendent le même
+ *  résultat (banc ①). */
+export const AUFLOESEN_ZAEHLER = { appels: 0, sansPrefixeOuUnSeulCandidat: 0, parSuffixeDeChemin: 0, PRESUME_parNomDeFichier: [], PRESUME_parUniteHote: [], tropRepandu: 0 };
+export function auflosenZaehlerLeeren() {
+  AUFLOESEN_ZAEHLER.appels = 0;
+  AUFLOESEN_ZAEHLER.sansPrefixeOuUnSeulCandidat = 0;
+  AUFLOESEN_ZAEHLER.parSuffixeDeChemin = 0;
+  AUFLOESEN_ZAEHLER.PRESUME_parNomDeFichier = [];
+  AUFLOESEN_ZAEHLER.PRESUME_parUniteHote = [];
+  AUFLOESEN_ZAEHLER.tropRepandu = 0;
+}
+
+/** LE COMPTEUR, LU APRÈS LE CALCUL ET JAMAIS PENDANT.
+ *
+ *  Première version de ce bloc, le 15.10 : il était écrit DANS le littéral
+ *  `quellen` de `planBerechnen`, donc évalué AVANT les appels qu'il compte, et
+ *  il publiait `0` partout — un chiffre faux, produit par mon propre
+ *  instrument, dans le document même qui dénonce les chiffres faux. Mesuré
+ *  depuis l'extérieur après l'appel : 51 appels, 3 résolus par suffixe. Le
+ *  compteur se lit donc par cette fonction, après le calcul, et la ligne de
+ *  commande l'attache au plan juste avant de l'écrire. */
+export function ancrageParNomCiteMesure() {
+  return {
+    appels: AUFLOESEN_ZAEHLER.appels,
+    sansPrefixeOuUnSeulCandidat: AUFLOESEN_ZAEHLER.sansPrefixeOuUnSeulCandidat,
+    parSuffixeDeChemin: AUFLOESEN_ZAEHLER.parSuffixeDeChemin,
+    PRESUME_parNomDeFichier: AUFLOESEN_ZAEHLER.PRESUME_parNomDeFichier,
+    PRESUME_parUniteHote: AUFLOESEN_ZAEHLER.PRESUME_parUniteHote,
+    regle: "le préfixe d'un nom cité se résout d'abord par SUFFIXE DE CHEMIN ; à défaut par le nom de fichier nu, puis par l'unité hôte, et ces deux-là sont des PRÉSOMPTIONS nommées une par une",
+  };
+}
+
 export function citeeAufloesen(racine, nom) {
   const q = quelleLesen(racine);
   const idx = definitionsIndex(racine);
@@ -6896,17 +6996,28 @@ export function citeeAufloesen(racine, nom) {
   const kandidaten = idx.get(name) || [];
   // le préfixe départage : un chemin de fichier, un nom de fichier, ou l'unité hôte
   let bereiche = kandidaten;
+  AUFLOESEN_ZAEHLER.appels++;
+  if (!(praefix && kandidaten.length > 1)) AUFLOESEN_ZAEHLER.sansPrefixeOuUnSeulCandidat++;
   if (praefix && kandidaten.length > 1) {
     const pfad = praefix.replace(/\./g, "/").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const nachPfad = kandidaten.filter((b) => new RegExp("(?:^|/)" + pfad + "\\.(?:js|jsx)$").test(b.datei));
-    if (nachPfad.length) bereiche = nachPfad;
+    if (nachPfad.length) { bereiche = nachPfad; AUFLOESEN_ZAEHLER.parSuffixeDeChemin++; }
     else {
-      const nachDatei = kandidaten.filter((b) => b.datei.split("/").pop().replace(/\.(js|jsx)$/, "").toLowerCase() === praefix.toLowerCase());
-      if (nachDatei.length) bereiche = nachDatei;
-      else {
+      // ÉTAGE 2 — le préfixe cité est un NOM DE FICHIER et non un chemin
+      // (`repository.istSetzen`). `basename()` et non `.split("/").pop()` : les
+      // chemins d'ici viennent de `dateienUnter`, qui les concatène avec `/`,
+      // mais la règle de la maison ne dépend pas de cette chance.
+      const nachDatei = kandidaten.filter((b) => basis(b.datei).replace(/\.(js|jsx)$/, "").toLowerCase() === praefix.toLowerCase());
+      if (nachDatei.length) {
+        bereiche = nachDatei;
+        AUFLOESEN_ZAEHLER.PRESUME_parNomDeFichier.push({ nom, PRESUME: nachDatei.map((b) => b.datei) });
+      } else {
         const hoete = idx.get(praefix) || [];
         const drin = kandidaten.filter((b) => hoete.some((h) => h.datei === b.datei && b.von >= h.von && b.bis <= h.bis));
-        if (drin.length) bereiche = drin;
+        if (drin.length) {
+          bereiche = drin;
+          AUFLOESEN_ZAEHLER.PRESUME_parUniteHote.push({ nom, PRESUME: [...new Set(drin.map((b) => b.datei))] });
+        }
       }
     }
   }
@@ -7143,6 +7254,9 @@ export function ankerImCode(racine = RACINE) {
 
 /** La table de jeu, depuis le registre écrit et les jours écrits. */
 export function planBerechnen(racine = RACINE, registre = null, anker = null) {
+  // `citeeAufloesen` n'est appelée QUE d'ici : le compteur de ses présomptions
+  // se remet donc à zéro ici, et le plan les rend.
+  auflosenZaehlerLeeren();
   const r = registre || JSON.parse(readFileSync(join(racine, ZIEL_REL), "utf8"));
   const tage = drehbuchLesen(racine);
   const imCode = anker || ankerImCode(racine);

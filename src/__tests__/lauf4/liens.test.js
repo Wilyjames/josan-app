@@ -31,7 +31,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, sentinelleEcarts, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
+import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, sentinelleEcarts, ancrageParNomCiteMesure, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
 import { balayen } from "../../../scripts/v10/gardes/gate-sweep.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -379,6 +379,32 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     console.log(`⑪ porte B : ${b.fonctionsAUnCoteVide} fonctions à un côté vide sur ${erste.summe.fonctions} `
       + `(sans amont ${erste.summe.fonctionsSansAmont}, sans aval ${erste.summe.fonctionsSansAval}) ; `
       + `${Object.entries(b.parClasse).map(([k, n]) => `${k} ${n}`).join(", ")} ; hors classe ${b.horsClasse} ; OUVERT ${b.ouvert}.`);
+  });
+
+  /** ⑫ LE JUGEMENT PAR CHEMIN, ET LE COMPTEUR QUI NE DOIT PAS MENTIR
+   *  (15.10.2026, balayage de la coordination sur `split("/").pop()`).
+   *  Deux fautes de la même famille sont verrouillées ici : juger l'existence
+   *  d'un fichier cité sur son seul NOM — l'ignorance qu'on produit puis qu'on
+   *  invoque —, et publier un compteur de présomptions LU AVANT les appels
+   *  qu'il compte, ce que ma première version faisait (elle écrivait 0 partout
+   *  dans le document même qui dénonce les chiffres faux). */
+  it("⑫ un fichier cité se juge par son chemin, et le compteur des présomptions se lit après le calcul", () => {
+    const f = erste.quellen.documents.fichiersCites;
+    expect(f.parCheminExact).toBeGreaterThan(0);
+    // un chemin cité qui n'existe ni exactement ni dans son module ne vit pas,
+    // même si son nom existe ailleurs : plus rien ne doit tomber dans ce cas
+    // sans être nommé
+    expect(f.cheminAbsentNomPresent).toEqual([]);
+    // une présomption porte toujours ce qu'elle a retenu, et c'est un chemin
+    for (const x of f.PRESUME_parModule) expect(x.PRESUME).toMatch(/^src\//);
+    for (const x of f.ambiguDansSonModule) expect(x.candidats.length).toBeGreaterThan(1);
+    // LA GARDE DE MA PROPRE FAUTE : le compteur ne doit pas être écrit dans un
+    // littéral `quellen`, où il serait évalué avant les appels.
+    const src = readFileSync(join(RACINE, "scripts/v10/lauf4/liens.mjs"), "utf8");
+    const litteral = src.match(/\n\s{6}ancrageParNomCite:\s*\{/g) || [];
+    expect(litteral, "le compteur est de nouveau dans un littéral quellen : il publiera un zéro faux").toEqual([]);
+    const m = ancrageParNomCiteMesure();
+    expect(typeof m.appels).toBe("number");
   });
 
   it("⑩ la sentinelle du relevé ne tient qu'à ses sources, et ne porte aucun compte en dur", () => {
