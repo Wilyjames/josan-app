@@ -157,6 +157,48 @@ export function markieren({ dir = LAUF4_DIR, trocken = false } = {}) {
   return { markiert, schonMarkiert, dateien: berichte, zuUrteilen: zeilen.filter((z) => z.klasse === "ZU-URTEILEN") };
 }
 
+/**
+ * RETIRE LES MARQUES QUI NE SONT PLUS DANS LA PORTÉE — et c'est le pendant
+ * indispensable de `markieren`.
+ *
+ * POURQUOI, ET C'EST MA PROPRE FAUTE DU 15.10. J'ai marqué 21 lignes sur une
+ * liste de huit portes dont la mesure a ensuite montré que TROIS n'en étaient
+ * pas : `planungRepository.praesenzVerlassen` et `planungRepository.writeIndex`
+ * (jamais appelées en `modus: "objet"`, donc jamais exposées) et
+ * `fuhrparkRepository.speichern` (charge étalée, qui arrive CORRECTEMENT dans
+ * son paramètre). Douze marques reposaient sur elles.
+ *
+ * Une marque fausse qui survit à sa cause est PIRE que pas de marque : elle
+ * met en doute un vert qui tient, et le prochain lecteur n'a aucun moyen de
+ * savoir que la cause est tombée. Un producteur qui sait poser doit savoir
+ * retirer, sinon il n'est qu'à moitié mécanique.
+ *
+ * Ne retire QUE des marques de K12 (`⟨EN DOUTE · … · K12 ·`), ne touche
+ * jamais une ligne qui n'en porte pas, et rend la liste de ce qu'il a retiré.
+ */
+export function entmarkieren({ dir = LAUF4_DIR, trocken = false } = {}) {
+  const { zeilen } = bilanzeilenVon({ dir });
+  // Les lignes qui DOIVENT porter une marque, aujourd'hui : fichier + numéro.
+  const soll = new Set(zeilen.filter((z) => z.klasse === "VERT").map((z) => `${z.datei}\u0000${z.zeile}`));
+  const dateien = readdirSync(dir).filter((n) => BILAN.test(n)).sort();
+  const entfernt = [];
+  for (const datei of dateien) {
+    const pfad = join(dir, datei);
+    const text = readFileSync(pfad, "utf8").split("\n");
+    let geaendert = false;
+    text.forEach((l, i) => {
+      if (!/⟨EN DOUTE · [^⟩]*· K12 ·/.test(l)) return;
+      if (soll.has(`${datei}\u0000${i + 1}`)) return;          // encore dans la portée
+      // La marque part, et l'espace qu'elle avait consommé revient.
+      text[i] = l.replace(/ ⟨EN DOUTE · [^⟩]*· K12 ·[^⟩]*⟩ \|\s*$/, " |").replace(/ ⟨EN DOUTE · [^⟩]*· K12 ·[^⟩]*⟩/, "");
+      entfernt.push({ datei, zeile: i + 1 });
+      geaendert = true;
+    });
+    if (geaendert && !trocken) writeFileSync(pfad, text.join("\n"), "utf8");
+  }
+  return { entfernt };
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const marquer = process.argv.includes("--marquer");
   const { dateien, zeilen } = bilanzeilenVon();
@@ -183,7 +225,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   console.log(`bilans ${summe.bilanzen} · touchés ${summe.bilanzenBetroffen} · SAINS ${summe.bilanzenSauber} · lignes en doute ${summe.zeilenInZweifel}`);
   console.log(`par classe : ${JSON.stringify(summe.jeKlasse)}`);
   if (marquer) {
+    // LE RETRAIT D'ABORD : une marque hors portée ne doit pas survivre à une
+    // course, même d'une seconde.
+    const e = entmarkieren();
     const r = markieren();
-    console.log(`MARQUÉES ${r.markiert} · déjà marquées ${r.schonMarkiert} · à JUGER (laissées intactes) ${r.zuUrteilen.length}`);
+    console.log(`RETIRÉES ${e.entfernt.length} (hors portée mesurée) · MARQUÉES ${r.markiert} · déjà marquées ${r.schonMarkiert} · à JUGER (laissées intactes) ${r.zuUrteilen.length}`);
+    for (const x of e.entfernt) console.log(`  retirée : ${x.datei}:${x.zeile}`);
   }
 }

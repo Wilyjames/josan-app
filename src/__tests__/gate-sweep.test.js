@@ -582,6 +582,67 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     }
   });
 
+  it("⑳ GARDE — la famille de l'enveloppe se REDÉRIVE de FAKTEN, et une liste écrite à la main ne décide de rien", async () => {
+    // 15.10.2026 — POURQUOI CETTE GARDE EXISTE, ET C'EST MA FAUTE QU'ELLE
+    // MANQUAIT.
+    //
+    //  J'avais publié « les huit portes de la famille sont confirmées deux
+    //  fois (8 = 8) ». FAUX : l'accord portait sur le NOMBRE, pas sur la
+    //  LISTE. Comparées membre par membre, ma liste de huit et celle de M4 ne
+    //  partageaient que CINQ portes. Un total ne prouve jamais sa population,
+    //  et j'ai mis une nuit à l'appliquer à moi-même.
+    //
+    //  LE CRITÈRE N'EST PAS LA SIGNATURE : les onze candidates prennent TOUTES
+    //  un seul paramètre. C'est le GESTE qui tranche — l'enveloppe que le
+    //  Drehbuch passe, qui ne vit que dans FAKTEN et jamais dans les preuves
+    //  (en `modus: "objet"` le relevé écrit `aufruf.objekt: null`).
+    //
+    //  `basis` est ÉCARTÉ PAR MESURE, pas par commodité : il est sur 405 des
+    //  516 entrées de FAKTEN et contient un descripteur de magasin
+    //  (`{art, tabelle, methode, filter}`), donc de la métadonnée.
+    const { FAKTEN } = await import(join(RACINE_PROJEKT, "scripts", "v10", "lauf4", "kontrollen.mjs"));
+    const dette = VERTS_EN_DOUTE.find((d) => d.id === "EINZELPARAMETER-HUELLE");
+    const parPorte = new Map(TORE.map((t) => [t.porte, t]));
+    const paramVon = (porte) => {
+      const t = parPorte.get(porte); if (!t) return null;
+      const l = (beweisZeilen ? null : null); // la source, pas une preuve
+      const texte = readFileSync(join(RACINE_PROJEKT, t.datei), "utf8").split("\n");
+      const m = /\(\s*([A-Za-z_$][\w$]*)\s*\)/.exec(texte[t.zeile - 1] || "");
+      return m ? m[1] : null;
+    };
+    // LE MODE D'APPEL RÉEL, LU AU RELEVÉ. Le défaut n'existe qu'en
+    // `modus: "objet"` : là, le banc appelle avec UN SEUL argument, l'eingabe
+    // entière (`aufrufer.mjs:2495`), donc `{n: valeur}` arrive dans `n` et le
+    // DOUBLE. En `adaptateur` ou `signature`, les arguments suivent la
+    // signature et rien ne double. Deux portes de la forme A ne sont jamais
+    // appelées en mode objet : elles ne sont pas exposées.
+    // `beweiseLaden` laisse tomber `aufruf` : je lis donc les fichiers BRUTS,
+    // par ma propre primitive mémoïsée — déjà en cache ici, donc gratuite.
+    const objetModus = new Set();
+    for (const datei of BEWEISE.banc.dateien) {
+      for (const l of beweisZeilen(datei)) {
+        if (!l.trim()) continue;
+        let o; try { o = JSON.parse(l); } catch { continue; }
+        if (o.aufruf && o.aufruf.modus === "objet" && o.tor) objetModus.add(o.tor);
+      }
+    }
+    const abgeleitet = [];
+    for (const [porte, f] of Object.entries(FAKTEN)) {
+      const e = f && f.eingabe;
+      if (!e || typeof e !== "object" || Array.isArray(e)) continue;
+      const pa = paramVon(porte);
+      if (!pa) continue;                                 // pas un paramètre unique
+      const last = Object.keys(e).filter((k) => k !== "basis");
+      // LE CRITÈRE COMPLET : une clef de charge qui porte le nom du paramètre
+      // (l'enveloppe double la valeur) ET un appel réel en mode objet.
+      if (last.length === 1 && last[0] === pa && objetModus.has(porte)) abgeleitet.push(porte);
+    }
+    // La liste déclarée EST la liste mesurée — ni plus courte, ni plus longue.
+    expect([...dette.tore].sort(),
+      "la famille déclarée ne suit plus FAKTEN : une liste écrite à la main a décalé").toEqual(abgeleitet.sort());
+    expect(dette.herleitung, "une liste sans la commande qui la refait").toBeTruthy();
+  });
+
   it("GARDE — « hors banc » n'est pas une phrase : les deux lignes qui la prouvent sont là, et la mesure la confirme", () => {
     // 15.10.2026, K12 — M4 renvoie une classe TROU (`D-STALE-VERSION-HORS-BANC`,
     // 189 lignes) : des contrôles que le banc ne peut NI verdir NI rougir, par

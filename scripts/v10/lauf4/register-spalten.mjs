@@ -781,25 +781,77 @@ export const VERTS_EN_DOUTE = Object.freeze([
     besitzer: "K2 (le repli du banc)",
     grund: "le repli du banc passe à la porte L'ENVELOPPE au lieu de la VALEUR quand la porte prend un seul paramètre nommé et que le geste ne porte que cette clef ; la porte ne lève pas, elle rend un résultat vide, et le banc lit « ok »",
     beweis: "notificationsRepository.zurueckziehenAlle reçoit {ids:[…]} au lieu du tableau : Array.isArray est faux, la porte rend { entfernt: 0 } sans lever, et c'était vert sur demo, kv et tables",
-    // Ce que K12 a VÉRIFIÉ lui-même, et ce qu'il n'a pas pu reproduire : les
-    // huit portes tombent exactement sur le compte de la coordination (8 = 8),
-    // et l'empreinte de ces huit portes dans les bilans tombe elle aussi
-    // exactement (15 bilans sur 30). Mais AUCUNE de quatre dérivations n'a
-    // reproduit son compte de gestes (36 gestes, 22 FAIL, 9 PASS, 5 absents) :
-    // la dérivation stricte en rend 14, dont 7 FAIL et 6 PASS. Les neuf verts
-    // à retirer ne sont donc pas identifiables d'ici, et poser le mauvais
-    // marquage serait pire que n'en poser aucun — un faux motif sur un vrai
-    // vert, et un faux vert resté debout.
+    // ⚠ MA PROPRE PHRASE « LES HUIT PORTES SONT CONFIRMÉES DEUX FOIS (8 = 8) »
+    //   ÉTAIT FAUSSE, ET JE LA CORRIGE ICI LE 15.10. L'accord portait sur le
+    //   NOMBRE, pas sur la LISTE. Comparées membre par membre, ma liste de huit
+    //   et celle de M4 ne partagent que CINQ portes : trois de chaque côté
+    //   diffèrent. C'est exactement « un total ne prouve jamais sa POPULATION »,
+    //   appliqué à moi par mon propre registre.
+    //
+    // LA FAMILLE SE MESURE, ET ELLE REND SEPT PORTES — ni mes huit, ni les huit de M4, ni les onze de ma première dérivation. Le critère
+    // n'est pas la signature — les onze candidates prennent TOUTES un seul
+    // paramètre — mais le GESTE : l'enveloppe que le Drehbuch passe, qui ne vit
+    // que dans `kontrollen.mjs` (`FAKTEN`), jamais dans les preuves (en
+    // `modus: "objet"` le relevé écrit `aufruf.objekt: null`). Mesuré :
+    //
+    //   FORME A — une seule clef de charge, portant le NOM du paramètre (9 au départ, 7 après le filtre du mode d'appel) :
+    //     sende(n) · sendeAlle(liste) · zurueckziehen(id) ·
+    //     zurueckziehenAlle(ids) · regelnZuruecksetzen(grund) ·
+    //     markAlleGelesen(who) · praesenzVerlassen(tag) · writeIndex(tags) ·
+    //     psaBestellungLiefern(id)
+    //   ET LA FORME « À PLAT » N'EST PAS UN DÉFAUT, mesuré au lieu d'être
+    //   supposé : en `modus: "objet"` le banc appelle avec UN SEUL argument,
+    //   l'eingabe entière (`aufrufer.mjs:2495`). Donc `{id, kennzeichen, …}`
+    //   arrive CORRECTEMENT dans `fahrzeug`, tandis que `{n: valeur}` arrive
+    //   dans `n` et le DOUBLE. `fuhrparkRepository.speichern` et
+    //   `materialRepository.inventarSpeichern` sortent donc de la famille — et
+    //   `speichern` y était dans MA liste : quatre de mes marques reposaient
+    //   sur elle.
+    //
+    //   ET DEUX PORTES DE LA FORME A N'Y SONT PAS NON PLUS, par la même
+    //   mesure : `planungRepository.praesenzVerlassen` (adaptateur 5, sondage
+    //   1) et `planungRepository.writeIndex` (sondage 4, adaptateur 7) ne sont
+    //   JAMAIS appelées en `modus: "objet"` dans les 28 fichiers de preuve.
+    //   Le défaut n'existe qu'à l'appel en mode objet ; sans un tel appel, la
+    //   porte n'est pas exposée. Huit de mes marques reposaient sur elles.
+    //
+    //   LA FAMILLE MESURÉE EST DONC DE SEPT PORTES, et le critère complet est :
+    //   forme A (une clef de charge égale au nom du paramètre unique) ET au
+    //   moins un appel réel en `modus: "objet"` au relevé.
+    //
+    // POURQUOI CINQ DE LA FORME A AVAIENT L'AIR « À PLAT » : leur eingabe porte
+    // le nom du paramètre ET `basis`. Mesuré avant de l'écarter : `basis` est
+    // sur 405 des 516 entrées de FAKTEN (78,5 %) et contient un descripteur de
+    // magasin — `{art, tabelle, methode, filter}` — donc de la MÉTADONNÉE, pas
+    // une charge. L'écarter est une mesure, pas une commodité.
+    //
+    // CONSÉQUENCE : nos deux listes de huit avaient CHACUNE des membres de
+    // trop et des membres de moins. Il me manquait regelnZuruecksetzen et
+    // markAlleGelesen ; j'avais en trop praesenzVerlassen, writeIndex et
+    // fuhrparkRepository.speichern. Il manquait à M4 zurueckziehen et
+    // markAlleGelesen n'était pas chez moi ; elle avait en trop ses deux
+    // portes à plat. La garde ⑳ de `gate-sweep.test.js` redérive cette liste de
+    // FAKTEN et rougit si elle dérive : c'est elle, et non ce commentaire, qui
+    // empêche la liste de se décaler en silence.
+    //
+    // CE QUI RESTE INDÉCIDABLE : le compte de GESTES de M4 (36 / 22 / 9 / 5)
+    // qu'elle a elle-même RETIRÉ DE LA CIRCULATION le 15.10 comme non
+    // reproductible — seul son 22 FAIL se refait. Les neuf verts à retirer ne
+    // sont donc pas identifiables d'ici, et poser le mauvais marquage serait
+    // pire que n'en poser aucun : un faux motif sur un vrai vert, et un faux
+    // vert resté debout.
     tore: Object.freeze([
+      "notationRepository.regelnZuruecksetzen",
+      "notificationsRepository.markAlleGelesen",
       "notificationsRepository.sende",
       "notificationsRepository.sendeAlle",
       "notificationsRepository.zurueckziehen",
       "notificationsRepository.zurueckziehenAlle",
-      "planungRepository.writeIndex",
-      "fuhrparkRepository.speichern",
       "verwaltungRepository.psaBestellungLiefern",
-      "planungRepository.praesenzVerlassen",
     ]),
+    // La commande qui refait la liste, parce qu'un compte publié sans sa
+    // commande a bloqué une fenêtre une nuit entière (leçon de M4, 15.10).
+    herleitung: "la garde ⑳ de src/__tests__/gate-sweep.test.js redérive les SEPT : une clef de charge égale au nom du paramètre unique dans FAKTEN (`basis` écarté comme métadonnée, 405/516), ET au moins un appel en `modus: \"objet\"` au relevé — car le défaut n'existe qu'à cet appel-là",
     gemeldet: Object.freeze({ von: "M4 et K2", gestes: 36, fail: 22, pass: 9, ohneBefund: 5, bilanzeilen: 112, bilanzen: "15 sur 30" }),
     // LA CORRECTION DE K2 DU 15.10, GARDÉE À CÔTÉ DU PREMIER COMPTE ET NON À
     // SA PLACE : ce n'est pas la même grandeur. Le premier comptait des verts
