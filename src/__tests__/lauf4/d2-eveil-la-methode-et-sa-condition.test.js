@@ -43,7 +43,7 @@ import { readFileSync } from "node:fs";
 
 const RACINE = "/home/user/josan-app";
 const OUTIL = "docs/AUTOPILOT/VT2609/LAUF-4/outils/D2/eveil-ou-defaut.mjs";
-const { corpsDePorte } = await import(`${RACINE}/${OUTIL}`);
+const { corpsDePorte, ancrage, excursions } = await import(`${RACINE}/${OUTIL}`);
 
 const git = (...a) => execFileSync("git", a, { encoding: "utf8", maxBuffer: 1 << 28, cwd: RACINE });
 const emp = (s) => createHash("sha256").update(String(s)).digest("hex").slice(0, 12);
@@ -151,5 +151,56 @@ describe("⑥ et il REFUSE de conclure quand la signature manque", () => {
       "--geste", "2026-12-04|lohn|datev-november|2026-11#v3", "--kontrolle", "GOOD ACTOR");
     expect(r.code).not.toBe(0);
     expect(r.out).toContain("SANS BASCULE");
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑦ LES LIMITES DE LA MÉTHODE, MESURÉES ET ATTACHÉES AU VERDICT
+//
+//  La coordination m'a créditée d'un avantage que je n'ai pas : « tu compares
+//  des empreintes de corps, donc tu as aussi la robustesse au changement
+//  suivi d'un retour en arrière ». FAUX, et c'est mesuré ici.
+//    · Mon ancrage est le COMMIT DE PREUVES, pas le socle du rejeu : entre
+//      l'heure où le rejeu tourne et celle où sa preuve est déposée, le code
+//      a pu bouger. Sur les relevés de cette campagne, UN SEUL nomme son
+//      socle. L'outil le dit maintenant, à chaque verdict.
+//    · Et comparer deux bouts ne voit PAS un A → B → A. Pour la question
+//      posée les deux bouts suffisent — aucune mesure n'a lieu entre eux —
+//      mais l'ancrage étant approximatif, un détour peut enjamber l'heure
+//      réelle d'un rejeu. L'outil relève donc les détours et les DIT.
+// ------------------------------------------------------------
+describe("⑦ les limites sont mesurées, et elles voyagent avec le verdict", () => {
+  it("l'ancrage est EXACT quand le relevé nomme son socle, approximatif sinon", () => {
+    const nomme = git("log", "--format=%H", "-80", "--", "docs/AUTOPILOT/VT2609/LAUF-4")
+      .trim().split("\n").filter(Boolean)
+      .map((c) => ({ c, msg: git("log", "-1", "--format=%B", c) }))
+      .find((x) => /\bsocle\s+[0-9a-f]{7,40}\b/i.test(x.msg));
+    expect(nomme, "au moins un relevé nomme son socle").toBeTruthy();
+    expect(ancrage(nomme.c).exact, "celui-là est ancré exactement").toBe(true);
+
+    // « instrument figé <sha> » ne compte PAS comme socle : l'instrument,
+    // ce sont les scripts du banc, pas le code de l'app.
+    const instrument = git("log", "--format=%H", "-80", "--", "docs/AUTOPILOT/VT2609/LAUF-4")
+      .trim().split("\n").filter(Boolean)
+      .map((c) => ({ c, msg: git("log", "-1", "--format=%B", c) }))
+      .find((x) => /instrument fig/i.test(x.msg) && !/\bsocle\s+[0-9a-f]{7,40}\b/i.test(x.msg));
+    if (instrument) expect(ancrage(instrument.c).exact, "l'instrument n'est pas un socle").toBe(false);
+  });
+
+  it("les détours du corps sont relevés sur tout le chemin, pas seulement aux bouts", () => {
+    const f = "src/modules/ln/rechnungRepository.js";
+    const commits = git("log", "--format=%H", "--", f).trim().split("\n").filter(Boolean);
+    const vieux = commits[commits.length - 1], neuf = commits[0];
+    const chemin = excursions(f, "zeitraumZuordnen", vieux, neuf);
+    expect(chemin.size, "plusieurs corps distincts sur le chemin").toBeGreaterThan(1);
+  });
+
+  it("et un ÉVEIL imprime sa limite d'ancrage au lieu de la taire", () => {
+    const r = jouer("--preuve", "BEWEIS-BANC-2026-12-04.jsonl",
+      "--geste", "2026-12-04|lohn|datev-november|2026-11#v3", "--kontrolle", "IDEMPOTENCE");
+    expect(r.code).toBe(0);
+    expect(r.out, "l'ancrage est nommé").toContain("ANCRAGE");
+    expect(r.out, "et son approximation est dite dans le verdict même").toContain("LIMITE");
+    expect(r.out).toContain("pas le socle du rejeu");
   });
 });

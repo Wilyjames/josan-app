@@ -134,6 +134,51 @@ export function corpsDePorte(source, nom) {
   return src.slice(debut, ferme + 1);
 }
 
+
+/** Un sha existe-t-il dans ce dépôt ? */
+function existe(sha) {
+  try { execFileSync("git", ["cat-file", "-e", `${sha}^{commit}`], { cwd: RACINE, stdio: "ignore" }); return true; }
+  catch { return false; }
+}
+
+/** L'ANCRAGE D'UN RELEVÉ — et c'est la limite honnête de cette méthode.
+ *
+ *  Le relevé est un COMMIT DE PREUVES : c'est le moment où la preuve a été
+ *  DÉPOSÉE, pas le moment où le rejeu a TOURNÉ. Entre les deux, le code de
+ *  l'app a pu bouger. Quand le message du commit nomme son socle
+ *  (« socle 72fb3858a »), on prend CE commit-là : c'est le vrai état du code
+ *  au moment de la mesure. Sinon on prend le commit du relevé, et on le DIT :
+ *  un verdict dont l'ancrage est approximatif ne doit pas pouvoir être cité
+ *  sans son approximation.
+ *
+ *  « instrument figé <sha> » ne compte PAS comme socle : l'instrument, ce
+ *  sont les scripts du banc, pas le code de l'app. */
+export function ancrage(commit) {
+  const msg = gitMuet("log", "-1", "--format=%B", commit) || "";
+  const m = /\bsocle\s+([0-9a-f]{7,40})\b/i.exec(msg);
+  if (m && existe(m[1])) return { commit: m[1], exact: true, par: `socle nommé par le relevé (${m[1].slice(0, 9)})` };
+  return { commit, exact: false, par: "commit du relevé — APPROXIMATION : son socle n'est pas nommé" };
+}
+
+/** Les empreintes du corps SUR TOUT LE CHEMIN entre deux ancrages.
+ *
+ *  Comparer les deux bouts ne voit pas un changement suivi d'un retour en
+ *  arrière (A → B → A). Pour la question posée — « le code différait-il
+ *  ENTRE LES DEUX MESURES ? » — les deux bouts suffisent, puisque aucune
+ *  mesure n'a eu lieu entre eux. Mais l'ancrage étant approximatif, une
+ *  excursion peut enjamber l'heure réelle d'un rejeu : on la RELÈVE et on la
+ *  dit, plutôt que de laisser croire que deux bouts égaux valent immobilité. */
+export function excursions(fichier, nom, a, b) {
+  const cs = norm(gitMuet("log", "--format=%H", `${a}..${b}`, "--", fichier) || "").split("\n").filter(Boolean);
+  const vues = new Map();
+  for (const c of cs) {
+    const src = gitMuet("show", `${c}:${fichier}`);
+    const corps = src && corpsDePorte(src, nom);
+    if (corps) vues.set(empreinte(corps), c);
+  }
+  return vues;
+}
+
 /** Les verdicts d'un geste, version par version, en remontant l'historique. */
 function relevesDe(preuve, geste, kontrolle) {
   const commits = norm(gitMuet("log", "--format=%H", "--", preuve) || "").split("\n").filter(Boolean);
@@ -224,8 +269,11 @@ function principal() {
     process.exit(1);
   }
   const nom = String(apres.tor || "").split(".").pop();
-  const srcAvant = gitMuet("show", `${avant.commit}:${fichier}`);
-  const srcApres = gitMuet("show", `${apres.commit}:${fichier}`);
+  const ancA = ancrage(avant.commit), ancB = ancrage(apres.commit);
+  console.log(`ANCRAGE     avant : ${ancA.par}`);
+  console.log(`            après : ${ancB.par}`);
+  const srcAvant = gitMuet("show", `${ancA.commit}:${fichier}`);
+  const srcApres = gitMuet("show", `${ancB.commit}:${fichier}`);
   if (srcAvant == null || srcApres == null) {
     console.log(`INDÉTERMINÉ  ${fichier} n'existe pas dans l'une des deux versions`);
     process.exit(1);
@@ -249,7 +297,7 @@ function principal() {
   }
 
   if (eAvant !== eApres) {
-    const log = norm(gitMuet("log", "--oneline", `${avant.commit}..${apres.commit}`, "--", fichier) || "").split("\n").filter(Boolean);
+    const log = norm(gitMuet("log", "--oneline", `${ancA.commit}..${ancB.commit}`, "--", fichier) || "").split("\n").filter(Boolean);
     console.log("");
     console.log(`PORTE BOUGÉE  le corps de « ${nom} » a changé entre les deux relevés.`);
     console.log("              La règle de l'éveil NE S'APPLIQUE PAS : instruire comme un défaut d'app.");
@@ -267,11 +315,25 @@ function principal() {
     console.log("             NE PAS classer en éveil : le code immobile seul ne suffit pas.");
     process.exit(1);
   }
+  const chemin = excursions(fichier, nom, ancA.commit, ancB.commit);
+  const detours = [...chemin.keys()].filter((e) => e !== eAvant);
   console.log("ÉVEIL  les deux moitiés sont prouvées :");
-  console.log(`  ② la porte est IMMOBILE — corps identique (${eAvant}) entre ${avant.commit.slice(0, 9)} et ${apres.commit.slice(0, 9)},`);
+  console.log(`  ② la porte est IMMOBILE — corps identique (${eAvant}) entre ${ancA.commit.slice(0, 9)} et ${ancB.commit.slice(0, 9)},`);
   console.log(`     établi PAR L'HISTORIQUE (git show des deux versions), pas par lecture.`);
   console.log(`  ③ et l'instrument s'éveille — ${sorties.join(", ")} quitte NICHT_SPIELBAR.`);
   console.log(`  Donc le ${avant.verdict} d'avant ne mesurait RIEN, et le ${apres.verdict} est la première vraie mesure.`);
+  // LES LIMITES VOYAGENT AVEC LE VERDICT. Un « ÉVEIL » cité sans elles est
+  // un « ÉVEIL » dont on ne sait pas ce qu'il vaut.
+  if (detours.length) {
+    console.log(`  LIMITE  le corps a fait ${detours.length} détour(s) entre les deux ancrages et il est REVENU`);
+    console.log(`          (${detours.join(", ")}). Les deux bouts sont égaux ; si l'heure réelle d'un rejeu`);
+    console.log("          tombe dans un détour, l'immobilité ne vaut pas pour LUI. À vérifier à la main.");
+  }
+  if (!ancA.exact || !ancB.exact) {
+    console.log("  LIMITE  l'ancrage est le COMMIT DE PREUVES, pas le socle du rejeu : entre le moment où");
+    console.log("          le rejeu a tourné et celui où sa preuve a été déposée, le code a pu bouger.");
+    console.log("          Exact seulement si le relevé nomme son socle. Ici il ne le nomme pas.");
+  }
   process.exit(0);
 }
 
