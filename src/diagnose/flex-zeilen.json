@@ -1,9 +1,9 @@
 {
- "erzeugtAm": "2026-10-02T06:52:18.307Z",
+ "erzeugtAm": "2026-10-06T23:49:46.191Z",
  "quelle": "scripts/v10/gardes/flex-zeilen-sweep.mjs",
  "vokabular": {
-  "reihen": 386,
-  "wachsend": 204,
+  "reihen": 400,
+  "wachsend": 209,
   "festeBreiten": 11
  },
  "summe": {
@@ -13,17 +13,17 @@
   "festeBreite": 0,
   "nichtGelesen": 7,
   "dateien": 0,
-  "gelesene": 177
+  "gelesene": 179
  },
  "proDatei": {},
  "faelle": [
   {
    "art": "ohne_belang",
    "datei": "src/legacy/App.jsx",
-   "zeile": 5655,
+   "zeile": 5705,
    "reihe": "wm-top",
    "spalte": "wm-warn",
-   "knoepfe": 1,
+   "knoepfe": 2,
    "text": "{c.warn&&<span className=\"wm-warn\" title={tt(\"Hinweis: Zertifikat / Arbeitszeit prüfen\")}>",
    "urteil": "sans objet : le contenu tient en un signe, il ne s ecrase pas"
   }

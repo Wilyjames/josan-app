@@ -1,0 +1,163 @@
+{
+  "joue_le": "2026-10-01T21:52:43.982Z",
+  "rapport": "U-pflichten-deckung.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre u-pflichten-deckung",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "u-pflichten-deckung",
+      "origine": "clause 310 · schirme-nach-abbildung.json, ecran « pflichten-deckung » (trois recettes, Wortlaut 274) ; source PflichtenDeckung.jsx, hote VerwaltungBereich.jsx",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": false,
+          "phrase": "pfl-r1 · Une pièce qui expire avant la vacation se lit « échue » pour cette vacation : BLOCKED — aucune personne avec une piece « läuft ab » dans la matrice ; semis : un Nachweis obligatoire qui expire dans quelques jours"
+        },
+        {
+          "ok": true,
+          "phrase": "pfl-r2 · Le geste ouvre le formulaire sur LE type que la ligne nomme (S38) : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "pfl-r3 · Une source non lue produit une limite lisible, jamais un faux zéro : BLOCKED — l etat « aucune source n a repondu » n est pas atteignable par l ecran : l hote passe les sources du magasin deja lu qui rend la matrice, et aucune source d Unterweisung n est passee (la famille n est pas interrogee) ; a trancher : semis impossible par l ecran, la recette appartient au banc d unite ou l hote doit passer la source muette"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CgjHuO1_",
+          "seite": "CgjHuO1_",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "u_pfl_matrice": {
+          "lignes": 18,
+          "orange": 0,
+          "rot": 3
+        },
+        "rezept_pfl-r1": {
+          "statut": "BLOCKED",
+          "grund": "aucune personne avec une piece « läuft ab » dans la matrice ; semis : un Nachweis obligatoire qui expire dans quelques jours",
+          "lu": {
+            "tuer": "VERWALTUNG > Mitarbeiter-Dokumente (vue dokumente) > ligne de la matrice > bloc sous la Funktions-Lage (pflichten.wirt)",
+            "lignes": 18
+          }
+        },
+        "rezept_pfl-r2": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "tuer": "VERWALTUNG > Mitarbeiter-Dokumente (vue dokumente) > ligne de la matrice > bloc sous la Funktions-Lage (pflichten.wirt)",
+            "personnes": [
+              {
+                "ligne": 16,
+                "lignes": 15,
+                "gestes": 15,
+                "gedeckt_avec_bouton": 0
+              }
+            ],
+            "ligne": {
+              "anker": "pflichten.zeile-0",
+              "titre": "Nachweis · Prüfungsschein",
+              "pastille": "Nachweis fehlt",
+              "type_nomme": "Prüfungsschein"
+            },
+            "formulaire": {
+              "type_choisi": "Prüfungsschein",
+              "typId": "1518ffe4-943b-46b4-989f-66dd8ed01cce",
+              "dates": [
+                "",
+                ""
+              ],
+              "notiz": ""
+            },
+            "referme": true
+          }
+        },
+        "rezept_pfl-r3": {
+          "statut": "BLOCKED",
+          "grund": "l etat « aucune source n a repondu » n est pas atteignable par l ecran : l hote passe les sources du magasin deja lu qui rend la matrice, et aucune source d Unterweisung n est passee (la famille n est pas interrogee) ; a trancher : semis impossible par l ecran, la recette appartient au banc d unite ou l hote doit passer la source muette",
+          "lu": {
+            "tuer": "VERWALTUNG > Mitarbeiter-Dokumente (vue dokumente) > ligne de la matrice > bloc sous la Funktions-Lage (pflichten.wirt)",
+            "non_mesure_vu": null,
+            "grenzen_lues": [],
+            "offen_lus": [
+              {
+                "wer": "ligne 16",
+                "offen": "Noch zu entscheiden (nicht zu beheben): Freigabe 0 · Frist 15 · sperrend 0"
+              }
+            ]
+          }
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Abend 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T22:23:53.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

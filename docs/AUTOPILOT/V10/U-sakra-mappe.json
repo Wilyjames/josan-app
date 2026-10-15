@@ -1,0 +1,411 @@
+{
+  "joue_le": "2026-10-01T21:52:56.109Z",
+  "rapport": "U-sakra-mappe.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre u-sakra-mappe",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "u-sakra-mappe",
+      "origine": "clause 310 · schirme-nach-abbildung.json « sakra-mappe » (sm-r1 a sm-r4), clauses 219 §5 n°16, 228, 232",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "sm-r1 · Un jour AVEC vacation nomme tout, et un champ vide dit « nicht angegeben » : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "sm-r2 · Ce qui n'a pas été mesuré est NOMMÉ, et ne se lit jamais « rien » : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "sm-r3 · Un jour SANS vacation et un plan NON LU ne disent pas la même phrase : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "sm-r4 · Les documents de la Schicht s'ouvrent, et le bouton dit s'il reste une zone à signer : BLOCKED — objets absents du monde ou de l instant : une Schicht du jour ou la personne regardee est en « 150 SA » avec un Leistungsnachweis depose ; la meme journee pour une personne ni SA ni Sakra (par ex. « 100 SI ») ; l instant « magasin non lu » (releve des le clic ; le magasin a repondu avant) — semer un Leistungsnachweis InfraGO sur une Schicht du jour portant une SA et un SI « U310 … »"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CgjHuO1_",
+          "seite": "CgjHuO1_",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "u_sm_liste": {
+          "ok": true,
+          "nb": 18
+        },
+        "u_sm_balayage": [
+          {
+            "nom": "BVBE-Probe Verwaltung",
+            "s": 0.3,
+            "fertig": true,
+            "gesehen": {
+              "ungelesen": null,
+              "dokStumm": null,
+              "dokLeerPendantStumm": false
+            },
+            "frei": true,
+            "karten": 0
+          },
+          {
+            "nom": "MJM01 Jonas Weber",
+            "s": 0.1,
+            "fertig": true,
+            "gesehen": {
+              "ungelesen": "Der Plan wurde nicht gelesennicht gemessen",
+              "dokStumm": null,
+              "dokLeerPendantStumm": false
+            },
+            "frei": false,
+            "karten": 1
+          },
+          {
+            "nom": "MEM02 Emre Kaya",
+            "s": 0.2,
+            "fertig": true,
+            "gesehen": {
+              "ungelesen": "Der Plan wurde nicht gelesennicht gemessen",
+              "dokStumm": null,
+              "dokLeerPendantStumm": false
+            },
+            "frei": false,
+            "karten": 1
+          },
+          {
+            "nom": "MCM03 Camille Perrin",
+            "s": 0.4,
+            "fertig": true,
+            "gesehen": {
+              "ungelesen": "Der Plan wurde nicht gelesennicht gemessen",
+              "dokStumm": null,
+              "dokLeerPendantStumm": false
+            },
+            "frei": false,
+            "karten": 1
+          },
+          {
+            "nom": "MOM04 Oliver Grant",
+            "s": 0.1,
+            "fertig": true,
+            "gesehen": {
+              "ungelesen": "Der Plan wurde nicht gelesennicht gemessen",
+              "dokStumm": null,
+              "dokLeerPendantStumm": false
+            },
+            "frei": false,
+            "karten": 1
+          },
+          {
+            "nom": "MLM05 Lukas Brandt",
+            "s": 1,
+            "fertig": true,
+            "gesehen": {
+              "ungelesen": "Der Plan wurde nicht gelesennicht gemessen",
+              "dokStumm": null,
+              "dokLeerPendantStumm": false
+            },
+            "frei": false,
+            "karten": 1
+          },
+          {
+            "nom": "MAM06 Andrei Popescu",
+            "s": 0.2,
+            "fertig": true,
+            "gesehen": {
+              "ungelesen": "Der Plan wurde nicht gelesennicht gemessen",
+              "dokStumm": null,
+              "dokLeerPendantStumm": false
+            },
+            "frei": false,
+            "karten": 1
+          },
+          {
+            "nom": "MKM07 Kamil Nowak",
+            "s": 0.2,
+            "fertig": true,
+            "gesehen": {
+              "ungelesen": "Der Plan wurde nicht gelesennicht gemessen",
+              "dokStumm": null,
+              "dokLeerPendantStumm": false
+            },
+            "frei": false,
+            "karten": 1
+          },
+          {
+            "nom": "MLM08 Léa Martin",
+            "s": 0.5,
+            "fertig": true,
+            "gesehen": {
+              "ungelesen": "Der Plan wurde nicht gelesennicht gemessen",
+              "dokStumm": null,
+              "dokLeerPendantStumm": false
+            },
+            "frei": false,
+            "karten": 1
+          },
+          {
+            "nom": "MMM09 Mehmet Yıldız",
+            "s": 0.5,
+            "fertig": true,
+            "gesehen": {
+              "ungelesen": "Der Plan wurde nicht gelesennicht gemessen",
+              "dokStumm": null,
+              "dokLeerPendantStumm": false
+            },
+            "frei": true,
+            "karten": 0
+          },
+          {
+            "nom": "MTM10 Tobias Reim",
+            "s": 1,
+            "fertig": true,
+            "gesehen": {
+              "ungelesen": "Der Plan wurde nicht gelesennicht gemessen",
+              "dokStumm": null,
+              "dokLeerPendantStumm": false
+            },
+            "frei": false,
+            "karten": 1
+          },
+          {
+            "nom": "MSM11 Sarah Collins",
+            "s": 1.5,
+            "fertig": true,
+            "gesehen": {
+              "ungelesen": "Der Plan wurde nicht gelesennicht gemessen",
+              "dokStumm": null,
+              "dokLeerPendantStumm": false
+            },
+            "frei": false,
+            "karten": 1
+          },
+          {
+            "nom": "MIM12 Ioana Dumitru",
+            "s": 0.8,
+            "fertig": true,
+            "gesehen": {
+              "ungelesen": "Der Plan wurde nicht gelesennicht gemessen",
+              "dokStumm": null,
+              "dokLeerPendantStumm": false
+            },
+            "frei": false,
+            "karten": 1
+          },
+          {
+            "nom": "MPM13 Piotr Zieliński",
+            "s": 1,
+            "fertig": true,
+            "gesehen": {
+              "ungelesen": "Der Plan wurde nicht gelesennicht gemessen",
+              "dokStumm": null,
+              "dokLeerPendantStumm": false
+            },
+            "frei": false,
+            "karten": 1
+          },
+          {
+            "nom": "MSM14 Stefan Huber",
+            "s": 0.8,
+            "fertig": true,
+            "gesehen": {
+              "ungelesen": "Der Plan wurde nicht gelesennicht gemessen",
+              "dokStumm": null,
+              "dokLeerPendantStumm": false
+            },
+            "frei": false,
+            "karten": 1
+          },
+          {
+            "nom": "MBM15 Burak Şahin",
+            "s": 0.5,
+            "fertig": true,
+            "gesehen": {
+              "ungelesen": "Der Plan wurde nicht gelesennicht gemessen",
+              "dokStumm": null,
+              "dokLeerPendantStumm": false
+            },
+            "frei": false,
+            "karten": 1
+          },
+          {
+            "nom": "UPU310 Person A",
+            "s": 1.3,
+            "fertig": true,
+            "gesehen": {
+              "ungelesen": "Der Plan wurde nicht gelesennicht gemessen",
+              "dokStumm": null,
+              "dokLeerPendantStumm": false
+            },
+            "frei": false,
+            "karten": 1
+          },
+          {
+            "nom": "UPU310 Person B",
+            "s": 0.4,
+            "fertig": true,
+            "gesehen": {
+              "ungelesen": "Der Plan wurde nicht gelesennicht gemessen",
+              "dokStumm": null,
+              "dokLeerPendantStumm": false
+            },
+            "frei": false,
+            "karten": 1
+          }
+        ],
+        "rezept_sm-r1": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "personne": "MJM01 Jonas Weber",
+            "baustelle": "VT2609-B05 Darmstadt",
+            "zeit": {
+              "text": "13:00-19:00",
+              "leer": false
+            },
+            "funktion": {
+              "text": "150 SA",
+              "leer": false
+            },
+            "kunde": {
+              "text": "HEAG mobilo",
+              "leer": false
+            },
+            "anr": {
+              "text": "A-VT2609-9005",
+              "leer": false
+            },
+            "treffpunkt": {
+              "text": "nicht angegeben",
+              "leer": true
+            }
+          }
+        },
+        "rezept_sm-r2": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "personne": "MJM01 Jonas Weber",
+            "checkliste": {
+              "stumm": true,
+              "punkte": 0,
+              "chip": null
+            },
+            "sections_muettes": [
+              "kontakte",
+              "hinweise",
+              "eigentum",
+              "einweisung",
+              "checkliste"
+            ],
+            "puces": [
+              "kontakte",
+              "hinweise",
+              "eigentum",
+              "einweisung",
+              "checkliste"
+            ]
+          }
+        },
+        "rezept_sm-r3": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "sans_schicht": {
+              "personne": "BVBE-Probe Verwaltung",
+              "phrase": "🛌Für heute steht keine Schicht in deinem Plan."
+            },
+            "plan_non_lu": {
+              "personne": "MJM01 Jonas Weber",
+              "phrase": "Der Plan wurde nicht gelesennicht gemessen"
+            }
+          }
+        },
+        "rezept_sm-r4": {
+          "statut": "BLOCKED",
+          "grund": "objets absents du monde ou de l instant : une Schicht du jour ou la personne regardee est en « 150 SA » avec un Leistungsnachweis depose ; la meme journee pour une personne ni SA ni Sakra (par ex. « 100 SI ») ; l instant « magasin non lu » (releve des le clic ; le magasin a repondu avant) — semer un Leistungsnachweis InfraGO sur une Schicht du jour portant une SA et un SI « U310 … »",
+          "lu": {
+            "sa": null,
+            "autre": null,
+            "magasin_non_lu": null
+          }
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 1.6,
+          "noch_in_flug": 0
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.3,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Abend 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T22:23:53.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

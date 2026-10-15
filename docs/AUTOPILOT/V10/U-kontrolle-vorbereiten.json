@@ -1,0 +1,437 @@
+{
+  "joue_le": "2026-10-01T21:33:54.806Z",
+  "rapport": "U-kontrolle-vorbereiten.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre u-kontrolle-vorbereiten",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "u-kontrolle-vorbereiten",
+      "origine": "clause 310 · schirme-nach-abbildung.json, ecran « kontrolle-vorbereiten » (neuf recettes) ; source KontrolleVorbereiten.jsx, hote PhaseCSchirme.jsx",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "kontrolle-vorbereiten-r1 · Depuis akte.kontrolle-vorbereiten : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "kontrolle-vorbereiten-r3 · Sans jour choisi : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "kontrolle-vorbereiten-r2 · Cliquer chaque kontrolle.umfang-waehlen : BLOCKED — un seul jour controlable : le changement de la liste avec l etendue ne se montre pas ; semis : deux Schichten dans la semaine du Kasten"
+        },
+        {
+          "ok": true,
+          "phrase": "kontrolle-vorbereiten-r5 · Lire kontrolle.manko : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "kontrolle-vorbereiten-r7 · À 375 px : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "kontrolle-vorbereiten-r4 · Choisir un jour par kontrolle.tag-waehlen, puis kontrolle.vorbereiten : BLOCKED — kontrolle.vorbereiten range une Kontrolle dans la Dokumentenablage (dokumentAblage.nachfuehren) ; la Dokumentenablage n a pas de suppression : non joue sur un chantier de la campagne ; semis a decider : un chantier U310 avec un jour planifie, et une porte de retrait du document"
+        },
+        {
+          "ok": false,
+          "phrase": "kontrolle-vorbereiten-r8 · Profil Teamleiter, Geschäftsführung ou Administrator, modèle non libéré : BLOCKED — liberer ecrit la QM-Freigabe GLOBALE du modele (aucun objet U310 ne la marque) ; la porte de retour existe (freigabeZurueckziehen, motif obligatoire) ; a autoriser par JOSAN_U310_QM_FREIGABE=1 : la sonde libere, lit, puis retire avec un motif U310 dans le meme tour"
+        },
+        {
+          "ok": false,
+          "phrase": "kontrolle-vorbereiten-r6 · Sans droit d'écriture : BLOCKED — role sans droit d ecriture non atteint : aucune bascule de profil (.side-wechsel, 🔀) : le compte du profil Master ne porte qu un role ; precondition : le compte du profil Master porte aussi le role Statistiker"
+        },
+        {
+          "ok": false,
+          "phrase": "kontrolle-vorbereiten-r9 · Modèle libéré : BLOCKED — le modele n est pas libere sur ce monde et la sonde n a pas eu le droit de le liberer : le retrait sans motif ne se teste pas ; semis : un modele libere, ou JOSAN_U310_QM_FREIGABE=1"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CgjHuO1_",
+          "seite": "CgjHuO1_",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "u_kvb_tuer": {
+          "ok": true,
+          "freigabeGelesen": true
+        },
+        "u_kvb_lecture": {
+          "schirm": true,
+          "freigegeben": false,
+          "version": "Vorlage 2.0 (intern, QM-Freigabe offen)",
+          "konflikt": [
+            {
+              "label": "Dateiname der Quelle",
+              "wert": "V3.1"
+            },
+            {
+              "label": "Kopf und Fuß, beide Seiten",
+              "wert": "Version 2.0 · Stand 01.06.2026"
+            },
+            {
+              "label": "Intern gültig",
+              "wert": "2.0"
+            },
+            {
+              "label": "QM-Freigabe",
+              "wert": "offen"
+            }
+          ],
+          "hinweis": "Der Entwurf wird vorbereitet, gedruckt und heruntergeladen — offiziell versendet wird er erst nach Freigabe durch das QM. Die Version wird dabei nicht verändert.",
+          "freigabe": true,
+          "freigeben": true,
+          "zurueckziehen": false,
+          "freigabeWer": null,
+          "umfang": [
+            {
+              "an": true,
+              "t": "Eine Schicht",
+              "testid": "kvb-umfang-schicht"
+            },
+            {
+              "an": false,
+              "t": "Besuch über mehrere Schichten",
+              "testid": "kvb-umfang-besuch"
+            }
+          ],
+          "umfangLeer": "Eine Schicht ist genau ein Tag. Das Datum des Bogens ist dann bekannt.",
+          "tage": [
+            {
+              "an": false,
+              "t": "Do24.09.202606:00-18:00"
+            }
+          ],
+          "keineTage": null,
+          "manko": [],
+          "mankoWarn": [
+            "Ohne Tag wird keine Kontrolle vorbereitet"
+          ],
+          "schonDa": false,
+          "dokument": false,
+          "aktionen": [
+            "kontrolle.vorbereiten"
+          ],
+          "vorbereiten": {
+            "disabled": true,
+            "title": "Ohne Tag wird keine Kontrolle vorbereitet"
+          },
+          "ohneRecht": null,
+          "refus": null
+        },
+        "rezept_kontrolle-vorbereiten-r1": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "tuer": "Baustellen-Postfach > « VT2609-B01 » > Akte > akte.kontrolle-vorbereiten",
+            "qm_freigabe_lue": true,
+            "lignes": [
+              {
+                "label": "Dateiname der Quelle",
+                "wert": "V3.1"
+              },
+              {
+                "label": "Kopf und Fuß, beide Seiten",
+                "wert": "Version 2.0 · Stand 01.06.2026"
+              },
+              {
+                "label": "Intern gültig",
+                "wert": "2.0"
+              },
+              {
+                "label": "QM-Freigabe",
+                "wert": "offen"
+              }
+            ],
+            "phrase": "Der Entwurf wird vorbereitet, gedruckt und heruntergeladen — offiziell versendet wird er erst nach Freigabe durch das QM. Die Version wird dabei nicht verändert.",
+            "pastille_modele": "Vorlage 2.0 (intern, QM-Freigabe offen)"
+          }
+        },
+        "rezept_kontrolle-vorbereiten-r3": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "tuer": "Baustellen-Postfach > « VT2609-B01 » > Akte > akte.kontrolle-vorbereiten",
+            "qm_freigabe_lue": true,
+            "jours_choisis": 0,
+            "bouton": {
+              "disabled": true,
+              "title": "Ohne Tag wird keine Kontrolle vorbereitet"
+            }
+          }
+        },
+        "rezept_kontrolle-vorbereiten-r2": {
+          "statut": "BLOCKED",
+          "grund": "un seul jour controlable : le changement de la liste avec l etendue ne se montre pas ; semis : deux Schichten dans la semaine du Kasten",
+          "lu": {
+            "tuer": "Baustellen-Postfach > « VT2609-B01 » > Akte > akte.kontrolle-vorbereiten",
+            "qm_freigabe_lue": true,
+            "etendues": [
+              "kvb-umfang-schicht",
+              "kvb-umfang-besuch"
+            ],
+            "jours": [
+              "Do24.09.202606:00-18:00"
+            ],
+            "releves": [
+              {
+                "etendue": "kvb-umfang-schicht",
+                "jours_choisis_seuls": 0,
+                "aide": "Eine Schicht ist genau ein Tag. Das Datum des Bogens ist dann bekannt."
+              },
+              {
+                "etendue": "kvb-umfang-besuch",
+                "jours_choisis_seuls": 0,
+                "aide": "Ein Besuch deckt mehrere Schichten ab. Der Zeitraum wird auf den Bogen gedruckt; das Feld Datum trägt der Kontrolleur ein."
+              }
+            ],
+            "etendue_a_plusieurs_jours": null,
+            "jours_apres_retour_a_un_jour": null
+          }
+        },
+        "rezept_kontrolle-vorbereiten-r5": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "tuer": "Baustellen-Postfach > « VT2609-B01 » > Akte > akte.kontrolle-vorbereiten",
+            "qm_freigabe_lue": true,
+            "jour": "Do24.09.202606:00-18:00",
+            "manques": [
+              {
+                "pflicht": false,
+                "chip": false,
+                "label": "Strecke von (Abschnitt 1)"
+              },
+              {
+                "pflicht": false,
+                "chip": false,
+                "label": "Strecke nach (Abschnitt 1)"
+              },
+              {
+                "pflicht": false,
+                "chip": false,
+                "label": "Ausführende Firma (Abschnitt 1)"
+              },
+              {
+                "pflicht": false,
+                "chip": false,
+                "label": "Bauüberwacher (Abschnitt 1)"
+              },
+              {
+                "pflicht": false,
+                "chip": false,
+                "label": "Kontrolleur (Abschnitt 1)"
+              },
+              {
+                "pflicht": false,
+                "chip": false,
+                "label": "Art der Arbeiten (Abschnitt 2)"
+              },
+              {
+                "pflicht": false,
+                "chip": false,
+                "label": "Besonderheiten der Baustelle (Abschnitt 2)"
+              },
+              {
+                "pflicht": false,
+                "chip": false,
+                "label": "Ort und Datum (Abschnitt 9)"
+              },
+              {
+                "pflicht": false,
+                "chip": false,
+                "label": "SiPla-Referenz (Anlage D)"
+              },
+              {
+                "pflicht": false,
+                "chip": false,
+                "label": "Einweisung Stand (Anlage D)"
+              },
+              {
+                "pflicht": true,
+                "chip": true,
+                "label": "QM-Freigabe der Vorlage"
+              }
+            ],
+            "phrase": [
+              "Solange Pflichtangaben fehlen, geht das Dokument nicht hinaus."
+            ],
+            "attente_s": 0
+          }
+        },
+        "rezept_kontrolle-vorbereiten-r7": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "tuer": "Baustellen-Postfach > « VT2609-B01 » > Akte > akte.kontrolle-vorbereiten",
+            "qm_freigabe_lue": true,
+            "fenetre_concordante": true,
+            "mesure1": {
+              "schirm": true,
+              "gitter": 1,
+              "tage_colonnes": 2,
+              "hauteurs": [
+                79
+              ],
+              "une_colonne_de_jours": true,
+              "doc_h": false,
+              "panel_h": false,
+              "fenetre": [
+                375,
+                812
+              ]
+            },
+            "mesure2": {
+              "schirm": true,
+              "gitter": 1,
+              "tage_colonnes": 2,
+              "hauteurs": [
+                79
+              ],
+              "une_colonne_de_jours": true,
+              "doc_h": false,
+              "panel_h": false,
+              "fenetre": [
+                375,
+                812
+              ]
+            }
+          }
+        },
+        "rezept_kontrolle-vorbereiten-r4": {
+          "statut": "BLOCKED",
+          "grund": "kontrolle.vorbereiten range une Kontrolle dans la Dokumentenablage (dokumentAblage.nachfuehren) ; la Dokumentenablage n a pas de suppression : non joue sur un chantier de la campagne ; semis a decider : un chantier U310 avec un jour planifie, et une porte de retrait du document",
+          "lu": {
+            "tuer": "Baustellen-Postfach > « VT2609-B01 » > Akte > akte.kontrolle-vorbereiten",
+            "qm_freigabe_lue": true,
+            "vorbereiten": {
+              "disabled": true,
+              "title": "Ohne Tag wird keine Kontrolle vorbereitet"
+            },
+            "schon_da": false,
+            "dokument_present": false
+          }
+        },
+        "u_kvb_freigabe_depart": {
+          "freigegeben": false,
+          "freigeben": true,
+          "zurueckziehen": false,
+          "qm": {
+            "label": "QM-Freigabe",
+            "wert": "offen"
+          }
+        },
+        "rezept_kontrolle-vorbereiten-r8": {
+          "statut": "BLOCKED",
+          "grund": "liberer ecrit la QM-Freigabe GLOBALE du modele (aucun objet U310 ne la marque) ; la porte de retour existe (freigabeZurueckziehen, motif obligatoire) ; a autoriser par JOSAN_U310_QM_FREIGABE=1 : la sonde libere, lit, puis retire avec un motif U310 dans le meme tour",
+          "lu": {
+            "tuer": "Baustellen-Postfach > « VT2609-B01 » > Akte > akte.kontrolle-vorbereiten",
+            "qm_freigabe_lue": true,
+            "depart": {
+              "freigegeben": false,
+              "freigeben": true,
+              "zurueckziehen": false,
+              "qm": {
+                "label": "QM-Freigabe",
+                "wert": "offen"
+              }
+            },
+            "autorise_par_env": false
+          }
+        },
+        "u_voile_zu": {
+          "ok": true,
+          "s": 0
+        },
+        "rezept_kontrolle-vorbereiten-r6": {
+          "statut": "BLOCKED",
+          "grund": "role sans droit d ecriture non atteint : aucune bascule de profil (.side-wechsel, 🔀) : le compte du profil Master ne porte qu un role ; precondition : le compte du profil Master porte aussi le role Statistiker",
+          "lu": {
+            "tuer": "Baustellen-Postfach > « VT2609-B01 » > Akte > akte.kontrolle-vorbereiten"
+          }
+        },
+        "rezept_kontrolle-vorbereiten-r9": {
+          "statut": "BLOCKED",
+          "grund": "le modele n est pas libere sur ce monde et la sonde n a pas eu le droit de le liberer : le retrait sans motif ne se teste pas ; semis : un modele libere, ou JOSAN_U310_QM_FREIGABE=1",
+          "lu": {
+            "tuer": "Baustellen-Postfach > « VT2609-B01 » > Akte > akte.kontrolle-vorbereiten",
+            "qm_freigabe_lue": true,
+            "retrait_sans_motif": null,
+            "autre_profil": null,
+            "profils": "master · Administrator puis master · Statistiker"
+          }
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Abend 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T22:23:53.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

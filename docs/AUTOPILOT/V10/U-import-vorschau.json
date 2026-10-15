@@ -1,0 +1,387 @@
+{
+  "joue_le": "2026-10-01T21:33:32.830Z",
+  "rapport": "U-import-vorschau.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre u-import-vorschau",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "u-import-vorschau",
+      "origine": "clause 310 — les trois recettes de l'écran import-vorschau (registre schirme-nach-abbildung.json), jouées au Wochenplan du staging VT2609 avec un classeur fabriqué, jamais confirmé",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": false,
+          "phrase": "iv-r1 · Les quatre états, un par écran : BLOCKED — états non atteints depuis l écran : import-vorschau.fehler, import-vorschau.laedt, import-vorschau.ungelesen. La source les rend inatteignables par le chemin de l app : laedt est posé puis remplacé dans le même tour synchrone (App.jsx l. 2446-2449, jamais peint), ergebnis absent exige une lecture sans « wochen » que dispoLesen ne rend jamais, fehler exige que dispoLesen lève. La recette est une recette de COMPOSANT (props) : elle se prouve au banc, pas à l écran"
+        },
+        {
+          "ok": false,
+          "phrase": "iv-r2 · La porte refuse et dit pourquoi : BLOCKED — aucun des trois premiers états (fehler, laedt, ungelesen) n est atteignable depuis l écran (voir iv-r1) : la porte ne s y vise pas."
+        },
+        {
+          "ok": true,
+          "phrase": "iv-r3 · Les comptes s'alignent à droite : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CgjHuO1_",
+          "seite": "CgjHuO1_",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "u_sprache": "de-DE",
+        "u_plan": {
+          "ok": true,
+          "semaine": "KW 40Montag 28.09 – Sonntag 04.10.2026",
+          "karten": 56
+        },
+        "u_iv_semaine": {
+          "lundi_lu": "Mon Sep 28 2026",
+          "onglets": 3,
+          "ok": true,
+          "namen": [
+            "21.09.2026-27.09.2026",
+            "28.09.2026-04.10.2026",
+            "05.10.2026-11.10.2026"
+          ],
+          "lesung": {
+            "zustaende": [
+              "import-vorschau.summe"
+            ],
+            "fehler": "",
+            "leer": "",
+            "kopf": "Import-VorschauZeitraum · 2026-09-28 – 2026-10-04Nichts wird geschrieben, bevor du bestätigst.",
+            "bestaetigen": {
+              "disabled": false,
+              "title": ""
+            },
+            "warnung": null,
+            "summe": {
+              "kopf": [
+                {
+                  "i": 0,
+                  "t": "Woche",
+                  "num": false,
+                  "rechts": false,
+                  "tab": true
+                },
+                {
+                  "i": 1,
+                  "t": "Übernommen",
+                  "num": true,
+                  "rechts": true,
+                  "tab": true
+                },
+                {
+                  "i": 2,
+                  "t": "Vorgeschlagen",
+                  "num": true,
+                  "rechts": true,
+                  "tab": true
+                },
+                {
+                  "i": 3,
+                  "t": "Unbekannt",
+                  "num": true,
+                  "rechts": true,
+                  "tab": true
+                },
+                {
+                  "i": 4,
+                  "t": "Doppelt",
+                  "num": true,
+                  "rechts": true,
+                  "tab": true
+                }
+              ],
+              "zeilen": [
+                {
+                  "summe": false,
+                  "gewicht": 400,
+                  "zellen": [
+                    {
+                      "i": 0,
+                      "t": "28.09-04.10.26",
+                      "num": false,
+                      "rechts": false,
+                      "tab": true
+                    },
+                    {
+                      "i": 1,
+                      "t": "0",
+                      "num": true,
+                      "rechts": true,
+                      "tab": true
+                    },
+                    {
+                      "i": 2,
+                      "t": "0",
+                      "num": true,
+                      "rechts": true,
+                      "tab": true
+                    },
+                    {
+                      "i": 3,
+                      "t": "0",
+                      "num": true,
+                      "rechts": true,
+                      "tab": true
+                    },
+                    {
+                      "i": 4,
+                      "t": "0",
+                      "num": true,
+                      "rechts": true,
+                      "tab": true
+                    }
+                  ]
+                },
+                {
+                  "summe": true,
+                  "gewicht": 900,
+                  "zellen": [
+                    {
+                      "i": 0,
+                      "t": "Gesamt",
+                      "num": false,
+                      "rechts": false,
+                      "tab": true
+                    },
+                    {
+                      "i": 1,
+                      "t": "0",
+                      "num": true,
+                      "rechts": true,
+                      "tab": true
+                    },
+                    {
+                      "i": 2,
+                      "t": "0",
+                      "num": true,
+                      "rechts": true,
+                      "tab": true
+                    },
+                    {
+                      "i": 3,
+                      "t": "0",
+                      "num": true,
+                      "rechts": true,
+                      "tab": true
+                    },
+                    {
+                      "i": 4,
+                      "t": "0",
+                      "num": true,
+                      "rechts": true,
+                      "tab": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "attente_s": 0,
+            "annule": {
+              "ok": true,
+              "klick": "mesuré"
+            }
+          }
+        },
+        "u_iv_hors_fenetre": {
+          "ok": true,
+          "namen": [
+            "05.01.2015-11.01.2015"
+          ],
+          "lesung": {
+            "zustaende": [
+              "import-vorschau.leer"
+            ],
+            "fehler": "",
+            "leer": "Nichts zu importieren — die gewählten Wochen enthalten keine einzige Zelle.",
+            "kopf": "Import-VorschauZeitraum · 2026-09-28 – 2026-10-04Nichts wird geschrieben, bevor du bestätigst.",
+            "bestaetigen": {
+              "disabled": true,
+              "title": "Die Datei enthält keine Woche — es gibt nichts zu bestätigen."
+            },
+            "warnung": "Die Datei enthält keine Woche — es gibt nichts zu bestätigen.",
+            "summe": null,
+            "attente_s": 0,
+            "annule": {
+              "ok": true,
+              "klick": "mesuré"
+            }
+          }
+        },
+        "rezept_iv-r1": {
+          "statut": "BLOCKED",
+          "grund": "états non atteints depuis l écran : import-vorschau.fehler, import-vorschau.laedt, import-vorschau.ungelesen. La source les rend inatteignables par le chemin de l app : laedt est posé puis remplacé dans le même tour synchrone (App.jsx l. 2446-2449, jamais peint), ergebnis absent exige une lecture sans « wochen » que dispoLesen ne rend jamais, fehler exige que dispoLesen lève. La recette est une recette de COMPOSANT (props) : elle se prouve au banc, pas à l écran",
+          "lu": {
+            "etats_vus": [
+              [
+                "import-vorschau.summe"
+              ],
+              [
+                "import-vorschau.leer"
+              ]
+            ],
+            "leer": "Nichts zu importieren — die gewählten Wochen enthalten keine einzige Zelle.",
+            "fehler": null
+          }
+        },
+        "rezept_iv-r2": {
+          "statut": "BLOCKED",
+          "grund": "aucun des trois premiers états (fehler, laedt, ungelesen) n est atteignable depuis l écran (voir iv-r1) : la porte ne s y vise pas.",
+          "lu": {
+            "premiers_etats": [],
+            "etat_leer": {
+              "bestaetigen": {
+                "disabled": true,
+                "title": "Die Datei enthält keine Woche — es gibt nichts zu bestätigen."
+              },
+              "warnung": "Die Datei enthält keine Woche — es gibt nichts zu bestätigen."
+            }
+          }
+        },
+        "rezept_iv-r3": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "en_tetes": [
+              {
+                "i": 0,
+                "t": "Woche",
+                "num": false,
+                "rechts": false,
+                "tab": true
+              },
+              {
+                "i": 1,
+                "t": "Übernommen",
+                "num": true,
+                "rechts": true,
+                "tab": true
+              },
+              {
+                "i": 2,
+                "t": "Vorgeschlagen",
+                "num": true,
+                "rechts": true,
+                "tab": true
+              },
+              {
+                "i": 3,
+                "t": "Unbekannt",
+                "num": true,
+                "rechts": true,
+                "tab": true
+              },
+              {
+                "i": 4,
+                "t": "Doppelt",
+                "num": true,
+                "rechts": true,
+                "tab": true
+              }
+            ],
+            "lignes": [
+              {
+                "total": false,
+                "gras": 400,
+                "cellules": [
+                  "28.09-04.10.26",
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ]
+              },
+              {
+                "total": true,
+                "gras": 900,
+                "cellules": [
+                  "Gesamt",
+                  "0",
+                  "0",
+                  "0",
+                  "0"
+                ]
+              }
+            ]
+          }
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 2.6,
+          "noch_in_flug": 0
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Abend 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T22:23:53.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

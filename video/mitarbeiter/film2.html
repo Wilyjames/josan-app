@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Josan Cockpit · Mitarbeiter</title>
+<!--
+  Le moteur d'image, version par thèmes (clauses 492, 496, 503). Le téléphone
+  en grand (880 px sur 1080, 81 %), vrai cadre moderne (coins, poinçon, bords
+  fins, ombre douce, reflet discret), fond bleu nuit de la maison, or Josan
+  avec parcimonie, Inter partout. La zone dont parle la voix est cerclée d'un
+  halo doré fin, le reste assombri de 14 % au plus, jamais flouté ; le zoom
+  recadre la capture pleine résolution. Sous-titres sur bande sombre.
+  rendern2.mjs appelle window.zeichne(t) pour chaque image. 1080 × 1920.
+-->
+<style>
+@font-face{font-family:Inter;src:url(../../public/fonts/inter-latin.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;src:url(../../public/fonts/inter-latin-ext.woff2) format('woff2');font-weight:100 900;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--gold:#C9A227;--gold2:#E6CB7A;--cream:#F4F1EA;--muted:#9FB0C2}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0a1726}
+body{font-family:Inter,'Segoe UI',system-ui,sans-serif;color:var(--cream);-webkit-font-smoothing:antialiased}
+#film{position:absolute;inset:0;overflow:hidden}
+#bg{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 0%,#1d4166 0%,#11293f 42%,#0a1726 100%)}
+#bg2{position:absolute;inset:0;background:radial-gradient(60% 40% at 80% 100%,rgba(30,70,110,.45),rgba(30,70,110,0) 70%)}
+#glow{position:absolute;left:140px;top:-380px;width:800px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,.14),rgba(201,162,39,0) 65%)}
+.layer{position:absolute;inset:0;opacity:0}
+#kopf{position:absolute;left:0;right:0;top:0;height:150px;z-index:20}
+#brand{position:absolute;left:0;right:0;top:44px;text-align:center;font:600 23px Inter;letter-spacing:.34em;color:var(--gold)}
+#thema{position:absolute;left:50%;top:84px;transform:translateX(-50%);padding:8px 22px;border-radius:30px;background:rgba(255,255,255,.06);border:1px solid rgba(230,203,122,.35);font:500 26px Inter;color:var(--cream);white-space:nowrap}
+#thema b{color:var(--gold2);font-weight:700;margin-right:10px}
+
+/* le téléphone : 880 × 2008, écran 844 de large, l'app à 2,164 fois ses pixels CSS */
+.phone{position:absolute;left:100px;top:150px;width:880px;height:2008px;border-radius:118px;
+  background:linear-gradient(160deg,#2a2e35 0%,#15181d 55%,#23272e 100%);
+  box-shadow:0 0 0 1.5px #4a4f58,0 0 0 5px #0d0f12,0 80px 140px rgba(0,0,0,.6),0 20px 40px rgba(0,0,0,.35)}
+.phone .knopf{position:absolute;width:5px;background:#3a3f47;border-radius:3px}
+.phone .k1{left:-9px;top:330px;height:70px}.phone .k2{left:-9px;top:440px;height:130px}.phone .k3{left:-9px;top:600px;height:130px}.phone .k4{right:-9px;top:480px;height:200px}
+.screen{position:absolute;left:18px;top:18px;width:844px;height:1972px;border-radius:100px;overflow:hidden;background:#f7f5f0}
+.status{position:absolute;left:0;right:0;top:0;height:92px;background:#0f1a2a;z-index:4}
+.status .zeit{position:absolute;left:84px;top:30px;font:600 34px Inter;color:#fff;letter-spacing:.01em}
+.status svg{position:absolute;right:74px;top:33px}
+.island{position:absolute;left:50%;top:40px;width:250px;height:72px;margin-left:-125px;border-radius:40px;background:#000;z-index:6;box-shadow:inset 0 0 0 1px #111}
+.island:after{content:'';position:absolute;right:22px;top:24px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#1b2430,#05080c 70%)}
+.app{position:absolute;left:0;top:92px;width:844px;height:1826px;overflow:hidden;background:#f7f5f0}
+.home{position:absolute;left:0;right:0;bottom:0;height:54px;background:#fbfaf7;z-index:4}
+.home i{position:absolute;left:50%;bottom:16px;width:290px;height:9px;margin-left:-145px;border-radius:5px;background:#1b222c}
+.reflex{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,.03) 28%,rgba(255,255,255,0) 46%)}
+.shot{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0}
+.shot img{position:absolute;left:0;top:0;display:block;width:390px;height:844px}
+.ring{position:absolute;border-radius:9px;border:1.6px solid var(--gold2);opacity:0;
+  box-shadow:0 0 0 1600px rgba(6,12,22,.14),0 0 0 2px rgba(230,203,122,.22),0 0 14px rgba(230,203,122,.55)}
+
+#band{position:absolute;left:0;right:0;bottom:0;height:470px;z-index:30;pointer-events:none;background:linear-gradient(180deg,rgba(10,23,38,0) 0%,rgba(10,23,38,.82) 30%,rgba(8,18,30,.96) 100%)}
+#sub{position:absolute;left:60px;right:60px;bottom:120px;display:flex;justify-content:center;z-index:31}
+#sub span{display:inline-block;max-width:960px;text-align:center;font:600 46px/1.32 Inter;color:var(--cream);background:rgba(4,10,20,.58);padding:20px 36px;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#bar{position:absolute;left:60px;right:60px;bottom:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.1);z-index:31}
+#bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+#schwarz{position:absolute;inset:0;background:#000;opacity:0;z-index:50}
+
+.eyebrow{font:600 28px Inter;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+.check{display:flex;align-items:center;gap:34px;margin:0 0 56px;opacity:0}
+.check .c{width:100px;height:100px;flex:none}
+.check .tx{font:500 50px/1.2 Inter;color:var(--cream)}
+
+.inbox{position:absolute;left:0;top:0;width:600px;height:1299px;transform:scale(1.4067);transform-origin:0 0;background:#f5f6f8;color:#1b2430;font-family:Inter}
+.inbox .top{padding:40px 34px 10px;font:800 46px Inter}
+.inbox .tabs{display:flex;gap:16px;padding:14px 30px 20px;border-bottom:1px solid #e1e5ea}
+.inbox .tab{padding:12px 26px;border-radius:30px;background:#e8ecf1;font:700 30px Inter;color:#4a5562}
+.inbox .tab.on{background:#1b2430;color:#fff}
+.row{display:flex;gap:22px;align-items:center;padding:26px 30px;border-bottom:1px solid #e6e9ee}
+.row .av{width:76px;height:76px;border-radius:50%;background:#d6dce3;flex:none}
+.row .l{flex:1}
+.row .l i{display:block;height:20px;border-radius:10px;background:#d9dee5;margin:10px 0}
+.row.neu{background:#fffaf0}
+.row.neu .av{background:linear-gradient(135deg,var(--gold2),var(--gold));display:flex;align-items:center;justify-content:center;font:800 40px Inter;color:#0B1B2B}
+.row.neu .s{font:800 32px Inter}
+.row.neu .b{font:600 28px Inter;color:#3c4754;margin-top:6px}
+</style>
+</head>
+<body>
+<div id="film">
+  <div id="bg"></div><div id="bg2"></div><div id="glow"></div>
+  <div id="layers"></div>
+  <div id="kopf"><div id="brand">JOSAN COCKPIT · MITARBEITER</div><div id="thema"></div></div>
+  <div id="band"></div>
+  <div id="sub"><span></span></div>
+  <div id="bar"><i></i></div>
+  <div id="schwarz"></div>
+</div>
+<script src="film2.js"></script>
+</body>
+</html>

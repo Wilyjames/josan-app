@@ -1,0 +1,250 @@
+{
+  "joue_le": "2026-10-01T22:08:41.181Z",
+  "rapport": "U-unterkunft-entscheidung.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre u-unterkunft-entscheidung",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "u-unterkunft-entscheidung",
+      "origine": "clause 310 — les deux recettes de l'écran unterkunft-entscheidung (registre schirme-nach-abbildung.json), jouées sous UNTERKUNFT > Entscheidung du staging VT2609",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": false,
+          "phrase": "ue-r1 · Un cas de logement montre sa formule, sa source, son économie et son urgence, et dit ce qu'il n'a pas mesuré : FAIL — un plafond par nuit est affiché (« kein fester Deckel: die Grenze folgt aus der Wirtschaftlichkeit (Wortlaut 273) ») sans être confirmé par JOSAN"
+        },
+        {
+          "ok": false,
+          "phrase": "ue-r2 · Rien ne se réserve tout seul : la décision se tient avec sa raison, se reprend avec un motif, et une offre externe ne fabrique pas de maison : FAIL — décision avec une offre externe : fall.wahl.unterkunft absent"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CgjHuO1_",
+          "seite": "CgjHuO1_",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "u_sprache": "de-DE",
+        "rezept_ue-r1": {
+          "statut": "FAIL",
+          "grund": "un plafond par nuit est affiché (« kein fester Deckel: die Grenze folgt aus der Wirtschaftlichkeit (Wortlaut 273) ») sans être confirmé par JOSAN",
+          "lu": {
+            "cas_lus": 31,
+            "cas": {
+              "wer": "M01 Jonas Weber",
+              "wo": "VT2609-B01 Frankfurt",
+              "ancres": [
+                "naechte",
+                "fahrt",
+                "ersparnis",
+                "dringlichkeit",
+                "entfernung"
+              ],
+              "entfernung": "34.1 km · Fahrzeit unbekanntberechnet",
+              "quelle": "berechnet",
+              "fahrt": "21,82 € · 136.4 km × 8 l/100 km × 2,00 €/l",
+              "naechte": "12 Tage − 1 = 1 NächteTage in Folge: 2 (27.09.2026 → 28.09.2026)",
+              "ersparnis": "prüfenFahrt oder Unterkunft unbekanntSchwelle: 15 %",
+              "dringlichkeit": "mittelEinsatz läuft seit 5 Tag(en)2 Tage in FolgeEntscheiden bis: 24.09.2026"
+            },
+            "avec_bouton_messen": [
+              {
+                "wo": "VT2609-B05 Darmstadt",
+                "quelle": "geschätzt"
+              },
+              {
+                "wo": "VT2609-B05 Darmstadt",
+                "quelle": "geschätzt"
+              },
+              {
+                "wo": "VT2609-B01 Frankfurt",
+                "quelle": "geschätzt"
+              },
+              {
+                "wo": "VT2609-B01 Frankfurt",
+                "quelle": "geschätzt"
+              },
+              {
+                "wo": "VT2609-B03 Karlsruhe",
+                "quelle": "geschätzt"
+              }
+            ],
+            "parametres": [
+              {
+                "feld": "kandidatAbKm",
+                "wert": "400",
+                "marke": "wchip amber",
+                "marke_texte": "Vorschlag, von JOSAN zu bestätigen"
+              },
+              {
+                "feld": "kandidatAbMinuten",
+                "wert": "180",
+                "marke": "wchip amber",
+                "marke_texte": "Vorschlag, von JOSAN zu bestätigen"
+              },
+              {
+                "feld": "mindestTageInFolge",
+                "wert": "2",
+                "marke": "wchip amber",
+                "marke_texte": "Vorschlag, von JOSAN zu bestätigen"
+              },
+              {
+                "feld": "empfehlungAbErsparnisProzent",
+                "wert": "15",
+                "marke": "wchip amber",
+                "marke_texte": "Vorschlag, von JOSAN zu bestätigen"
+              },
+              {
+                "feld": "zimmerTeilenErlaubt",
+                "wert": "nein",
+                "marke": "wchip amber",
+                "marke_texte": "Vorschlag, von JOSAN zu bestätigen"
+              },
+              {
+                "feld": "maxProNachtEuro",
+                "wert": "kein fester Deckel: die Grenze folgt aus der Wirtschaftlichkeit (Wortlaut 273)",
+                "marke": "wchip amber",
+                "marke_texte": "Vorschlag, von JOSAN zu bestätigen"
+              },
+              {
+                "feld": "entscheidungsVorlaufTage",
+                "wert": "3",
+                "marke": "wchip amber",
+                "marke_texte": "Vorschlag, von JOSAN zu bestätigen"
+              },
+              {
+                "feld": "tankAufmerksamkeitAbEuro",
+                "wert": "150",
+                "marke": "wchip green",
+                "marke_texte": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)"
+              },
+              {
+                "feld": "tankAufmerksamkeitAbTagen",
+                "wert": "2",
+                "marke": "wchip green",
+                "marke_texte": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)"
+              },
+              {
+                "feld": "tankHochAbEuro",
+                "wert": "400",
+                "marke": "wchip green",
+                "marke_texte": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)"
+              },
+              {
+                "feld": "ruheHinweisAbTagenInFolge",
+                "wert": "5",
+                "marke": "wchip green",
+                "marke_texte": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)"
+              },
+              {
+                "feld": "ruheMitfahrerFaktor",
+                "wert": "2",
+                "marke": "wchip green",
+                "marke_texte": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)"
+              }
+            ]
+          }
+        },
+        "rezept_ue-r2": {
+          "statut": "FAIL",
+          "grund": "décision avec une offre externe : fall.wahl.unterkunft absent",
+          "lu": {
+            "sans_choix": {
+              "disabled": true,
+              "title": "Zuerst die Entscheidung wählen"
+            },
+            "maison": "1b683a73-70be-436a-9f38-dd36e6e97852",
+            "tenue_maison": {
+              "festgehalten": "UnterkunftVT2609-U01 Mannheim · 50,00 € · Quelle: Eigene Unterkunft · entschieden von p-rolle-master@josan-test.invalid am 2026-10-02Buchung: unbekanntBedarf bestätigtAngebot gefundenLösung gewähltBuchung bestätigtAufenthalt beendetGrund (für einen Schritt zurück)Grund: U310 Probe GrundGrund der Rücknahme",
+              "zuordnen": {
+                "disabled": false,
+                "title": ""
+              }
+            },
+            "reprise_maison": {
+              "ok": true,
+              "ohne": {
+                "disabled": true,
+                "title": "Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen."
+              }
+            }
+          }
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 2,
+          "noch_in_flug": 0
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Schöne Nacht 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T22:23:53.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}
