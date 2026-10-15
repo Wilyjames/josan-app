@@ -386,5 +386,35 @@
     "cause": "iv",
     "note": "DurchfuehrungBoard.jsx:417-448 (deux variantes dans le MÊME fichier, Bloc 12 LN-Management et Bloc 13 Lohnbüro — toutes deux .btn-mini sans ancre, texte \"Antworten\"). Même constat que les 6 ci-dessus, fichier différent, même absence totale d'attribut stable.",
     "recette": "dès que l'app pose une ancre+une clef de ligne sur ces deux blocs (DurchfuehrungBoard.jsx)"
+  },
+  "zeitbefundRepository.durchfuehrungSetzen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "durchfuehrungSetzen(z,status,grundId) → onDurchfuehrung (:333-339, select ze-durch-wahl :1124-1130, + ze-durch-grund si nicht_durchgefuehrt :1132-1138). Zeiterfassung.jsx (daté 15.10) : la ligne (<tr data-anker=\"ze-zeile\">) n'a pas d'id DOM direct, mais les cellules ist/praesenz/durchfuehrung portent data-zelle={zellId(z.id,spalte)}=`${z.id}::spalte` (zeiterfassung.js:554), un idiome scopant RÉEL. Le blocage : z.id = zeitbefundId({sid,tag,person}) (logic.js:94-100) = sid ? `s:${sid}|p:${pTeil(person)}` : `t:${tag}|p:${pTeil(person)}`, et pTeil(person)=namensSchluessel(person.name) (logic.js:86-90) — une SLUGIFICATION du nom (ex. \"Jonas Weber\"→\"jonas-weber\") que le DSL n'a aucune fonction pour reproduire. eingabe fournit tag (réel, \"2026-11-26\") et person.name (réel, \"Jonas Weber\") séparément, mais pas le z.id déjà slugifié — contrairement à korrekturAlsGelesen (déjà posé ce tour), dont le dossier fournit eingabe.id DÉJÀ au format exact `t:...|p:...`.",
+    "recette": "waehle [data-zelle=\"${eingabe.id}::durchfuehrung\"] [data-anker=\"ze-durch-wahl\"] $eingabe.status — dès que K4 ajoute eingabe.id au format zeitbefundId déjà calculé (comme pour korrekturAlsGelesen), ou que l'app pose un data-ma-id={person.maId} indépendant"
+  },
+  "zeitbefundRepository.istSetzen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "istSetzen(z,von,bis) → ze-ist-von/ze-ist-bis/ze-ist-speichern (:1016-1030). Zeiterfassung.jsx (daté 15.10) : la ligne (<tr data-anker=\"ze-zeile\">) n'a pas d'id DOM direct, mais les cellules ist/praesenz/durchfuehrung portent data-zelle={zellId(z.id,spalte)}=`${z.id}::spalte` (zeiterfassung.js:554), un idiome scopant RÉEL. Le blocage : z.id = zeitbefundId({sid,tag,person}) (logic.js:94-100) = sid ? `s:${sid}|p:${pTeil(person)}` : `t:${tag}|p:${pTeil(person)}`, et pTeil(person)=namensSchluessel(person.name) (logic.js:86-90) — une SLUGIFICATION du nom (ex. \"Jonas Weber\"→\"jonas-weber\") que le DSL n'a aucune fonction pour reproduire. eingabe fournit tag (réel, \"2026-11-26\") et person.name (réel, \"Jonas Weber\") séparément, mais pas le z.id déjà slugifié — contrairement à korrekturAlsGelesen (déjà posé ce tour), dont le dossier fournit eingabe.id DÉJÀ au format exact `t:...|p:...`.",
+    "recette": "fuelle [data-zelle=\"${eingabe.id}::ist\"] [data-anker=\"ze-ist-von\"] $eingabe.von ; fuelle … ze-ist-bis $eingabe.bis ; klick … ze-ist-speichern — même obstacle que durchfuehrungSetzen"
+  },
+  "zeitbefundRepository.qualifizieren": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "praesenzSetzen→qualifizieren (:295-307, select ze-praesenz-wahl :1080-1091, + ze-praesenz-grund si abwesend :1093-1101). Zeiterfassung.jsx (daté 15.10) : la ligne (<tr data-anker=\"ze-zeile\">) n'a pas d'id DOM direct, mais les cellules ist/praesenz/durchfuehrung portent data-zelle={zellId(z.id,spalte)}=`${z.id}::spalte` (zeiterfassung.js:554), un idiome scopant RÉEL. Le blocage : z.id = zeitbefundId({sid,tag,person}) (logic.js:94-100) = sid ? `s:${sid}|p:${pTeil(person)}` : `t:${tag}|p:${pTeil(person)}`, et pTeil(person)=namensSchluessel(person.name) (logic.js:86-90) — une SLUGIFICATION du nom (ex. \"Jonas Weber\"→\"jonas-weber\") que le DSL n'a aucune fonction pour reproduire. eingabe fournit tag (réel, \"2026-11-26\") et person.name (réel, \"Jonas Weber\") séparément, mais pas le z.id déjà slugifié — contrairement à korrekturAlsGelesen (déjà posé ce tour), dont le dossier fournit eingabe.id DÉJÀ au format exact `t:...|p:...`.",
+    "recette": "waehle [data-zelle=\"${eingabe.id}::praesenz\"] [data-anker=\"ze-praesenz-wahl\"] $eingabe.status ; fuelle … ze-praesenz-grund $eingabe.grund (si status=abwesend) — même obstacle que durchfuehrungSetzen/istSetzen"
+  },
+  "zeitbefundRepository.kastenNachPlan": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "Zeiterfassung.jsx:857-861 (daté 15.10) : button[data-anker=\"ze-nach-plan\"] est par KASTEN (groupe de personnes d'une même Baustelle/jour), pas par personne. Le conteneur <div key={k.id} className=\"ze-kasten\" data-anker=\"ze-kasten\"> (:848) porte une ancre FIXE sans aucune valeur interpolée — prise de groupe si plusieurs kaesten sont visibles dans la fenêtre (cas normal : plusieurs Baustellen/jours à la fois). Le tag/baustelle sont du texte réel affiché (berlinDatum(k.tag), g.baustelle) mais berlinDatum formate la date, que le DSL ne sait pas reproduire — même famille de blocage que les trois ci-dessus.",
+    "recette": "klick div[data-anker=\"ze-gruppe\"]:has-text(\"${eingabe.baustelle}\") div[data-anker=\"ze-kasten\"]:has-text(\"${eingabe.tagAffiche}\") [data-anker=\"ze-nach-plan\"] nav ; bestaetige — dès que K4 ajoute eingabe.tagAffiche (déjà formaté JJ.MM) OU que l'app pose data-kasten-id={k.id}"
+  },
+  "zeitbefundRepository.abrechnungZurueck": {
+    "etat": "non",
+    "cause": "vi",
+    "note": "Zeiterfassung.jsx:1505-1509 (bouton data-anker=\"ze-abr-zurueck\", AbrechnungZelle, même scoping tr:has([data-zelle=...]) que korrekturAlsGelesen serait possible). NON ÉCRIT faute de preuve : dossier.mjs rend un dossier VIDE pour cette porte (schirmHints:[], eingabeKeysFrequence:{}) — aucune mesure de gate-sweep ne l'exerce actuellement, donc aucune eingabe réelle à vérifier contre (règle 2 : je ne devine pas une forme d'eingabe sans preuve).",
+    "recette": "à reprendre dès qu'un passage de scénario exerce cette porte (dossier.mjs rendrait alors une forme d'eingabe à vérifier)"
   }
 }
