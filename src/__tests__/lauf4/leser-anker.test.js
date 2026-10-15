@@ -21,7 +21,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
-import { leseBaum, portee, schirmWurzeln, pruefeTabelle, TABELLE_DATEI } from "../../../scripts/v10/lauf4/leser-anker.mjs";
+import { leseBaum, portee, schirmWurzeln, pruefeTabelle, resigner, TABELLE_DATEI } from "../../../scripts/v10/lauf4/leser-anker.mjs";
 
 const B = leseBaum();
 
@@ -197,5 +197,165 @@ describe("LAUF 4 · les noms d'écran des quatre autres lots", () => {
     for (const [schirm, art] of [["ma:plan", "ma-tab"], ["rentab", "sicht"], ["unterkunft › unterkunft-haeuser", "sicht"]]) {
       expect(schirmWurzeln(schirm, "mitarbeiter").art, schirm).toBe(art);
     }
+  });
+});
+
+// ============================================================
+//  LE RETRAIT PAR CITATION, ET LA SORTIE D'UN « SANS ÉCRAN » (14.10.2026, soir).
+//
+//  CE QUI L'A FAIT ÉCRIRE. K4 a retiré du Drehbuch les citations « sans écran »
+//  PAR CITATION, comme la mesure le demandait. Deux choses ont alors rougi chez
+//  moi, et une seule des deux était une faute de sa part : aucune.
+//
+//  ① UN « SANS ÉCRAN » ENTIÈREMENT CONSOMMÉ ÉTAIT PRIS POUR UN « À POSER
+//  ÉVAPORÉ ». La boucle des portées ne connaissait que deux cas — « resolu »
+//  (c'est le port, tout va bien) et tout le reste (le geste a bougé, il faut le
+//  dire). Or pour un « sans écran », quitter le tas EST SA RÉUSSITE : les
+//  citations ont été retirées, c'est ce qui était proposé. Le cas manquait.
+//  Mais il ne suffit pas de le laisser sortir en silence : *ce qui a quitté le
+//  TAS n'a pas quitté la TABLE*, et un retrait que personne n'enregistre ne se
+//  distingue plus d'un geste qui a bougé. La décision porte donc une marque
+//  `retire: { par, tete }`, et son absence rougit en disant quoi écrire.
+//
+//  ② MON INSTRUMENT LISAIT LE MAUVAIS CHAMP. Le Drehbuch écrit « aucun bouton
+//  ne supprime » tantôt dans `lesen[].schirm` (derrière une glose), tantôt dans
+//  `lesen[].ort`. Je ne lisais que le premier. Résultat : 14 citations d'`objekt`
+//  que le Drehbuch déclare lui-même sans bouton étaient comptées « sur écran
+//  réel », et le retrait de K4 les a donc gardées — sur ma mesure, pas sur la
+//  sienne. La preuve se fait maintenant PAR CITATION sur les deux champs.
+// ============================================================
+describe("LAUF 4 · le retrait par citation, et la sortie d'un « sans écran »", () => {
+  const KONTROLLE = ["kontrolle"];
+  const signe = JSON.parse(readFileSync(join(RACINE, "docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-KONTROLLE.json"), "utf8"));
+  const seul = (nom, d) => pruefeTabelle({ [nom]: d }, KONTROLLE, true);
+
+  it("⑫ une citation dont le `ort` dit qu'il n'y a pas d'écran est comptée SANS, même sous un `schirm` propre", () => {
+    const r = seul("objekt", { proposition: "ohne-schirm", motif: "x".repeat(90) });
+    const z = r.zeilen.find((z) => z.nom === "objekt");
+    expect(z, "objekt n'est plus au tas de kontrolle").toBeTruthy();
+    const parOrt = z.preuveVerifiee.filter((p) => /ort/.test(p.par));
+    expect(parOrt.length, "aucune citation reconnue par son `ort` : l'instrument relit le seul `schirm`").toBeGreaterThan(0);
+    // Les écrans concernés se RÉSOLVENT (Anträge, Unterkunft) : sans la lecture
+    // du `ort`, ces citations seraient comptées « sur écran réel ».
+    for (const p of parOrt) expect(z.ecrans.find((e) => e.schirm === p.schirm).fichiers.length).toBeGreaterThan(0);
+  });
+
+  it("⑬ rien ne se perd entre « sans écran » et « sur écran réel »", () => {
+    const r = seul("objekt", { proposition: "ohne-schirm", motif: "x".repeat(90) });
+    const z = r.zeilen.find((z) => z.nom === "objekt");
+    expect(z.sansEcran + z.surEcranReel).toBe(z.n);
+    expect(z.surEcranReel, "les citations sur écran réel ont disparu").toBeGreaterThan(0);
+  });
+
+  it("⑭ un « sans écran » qui quitte le tas SANS marque de retrait rougit, et dit quoi écrire", () => {
+    const r = seul("nom-qui-n-est-plus-cite-nulle-part", { proposition: "ohne-schirm", motif: "x".repeat(90) });
+    expect(r.fehler.join(" ")).toContain("nom-qui-n-est-plus-cite-nulle-part");
+    expect(r.fehler.join(" ")).toContain("retire");
+    expect(r.portees).not.toContain("nom-qui-n-est-plus-cite-nulle-part");
+  });
+
+  it("⑮ la même, AVEC sa marque, est une PORTÉE et ne rougit pas", () => {
+    const r = seul("nom-qui-n-est-plus-cite-nulle-part", {
+      proposition: "ohne-schirm", motif: "x".repeat(90),
+      retire: { par: "K4", tete: "7ae787d45" },
+    });
+    expect(r.fehler, r.fehler.join(" | ")).toEqual([]);
+    expect(r.portees).toContain("nom-qui-n-est-plus-cite-nulle-part");
+  });
+
+  it("⑯ une marque de retrait posée trop tôt est une dérive nommée, jamais une faute", () => {
+    // PAS `objekt` : son retrait réel par K4 (7ae787d45) a depuis fait tomber
+    //  son compte à 30 réel contre 7 sans écran — forcer « sans écran » dessus
+    //  rougirait maintenant À JUSTE TITRE (schirmLage, reel > sans), et ce
+    //  serait une faute MÉRITÉE, pas le cas que ce test veut montrer. Le nom
+    //  choisi ici est entièrement « sans écran » dans le Drehbuch courant
+    //  (zéro citation sur un écran réel), donc immunisé à ce chevauchement.
+    const r = seul("verwaltung-radare-dokumente", { proposition: "ohne-schirm", motif: "x".repeat(90), retire: { par: "K4", tete: "7ae787d45" } });
+    expect(r.fehler, r.fehler.join(" | ")).toEqual([]);
+    expect(r.abweichungen.join(" ")).toContain("verwaltung-radare-dokumente");
+    expect(r.abweichungen.join(" ")).toContain("encore cité");
+  });
+
+  it("⑰ « sans bouton » dans un `ort` NE VEUT PAS DIRE « sans écran »", () => {
+    // LA CORRECTION A FAILLI EN CASSER UNE AUTRE. Le premier motif, repris tel
+    //  quel du libellé d'écran, déclarait « sans écran » quatorze `ort` qui
+    //  disent le contraire : « à l'ouverture de l'écran, sans bouton », c'est un
+    //  écran qui s'ouvre, et « aucun bouton ne supprime … la corbeille SE LIT
+    //  dans Anträge › Papierkorb » nomme l'endroit où ça se lit. Un garde qui
+    //  crie toujours n'avertit plus ; un garde qui range du mauvais côté est pire.
+    const r = seul("urlaubverw", { proposition: "ohne-schirm", motif: "x".repeat(90) });
+    const z = r.zeilen.find((z) => z.nom === "urlaubverw");
+    expect(z.citations.every((c) => /sans bouton/i.test(c.ort || "")), "le témoin a changé de forme").toBe(true);
+    expect(z.surEcranReel, "« sans bouton » a été pris pour « sans écran »").toBe(z.n);
+    expect(z.sansEcran).toBe(0);
+    // Et la décision « sans écran » y est donc une FAUTE, ce qu'elle doit rester.
+    expect(r.fehler.join(" ")).toContain("urlaubverw");
+  });
+
+  it("⑱ la vraie table de kontrolle : aucune faute, et les « sans écran » sont prouvés", () => {
+    const r = pruefeTabelle(signe.decisions, KONTROLLE, signe.encours === true);
+    expect(r.fehler, r.fehler.join(" | ")).toEqual([]);
+  });
+});
+
+// ============================================================
+//  LA RE-SIGNATURE (15.10.2026, commande de la chaîne demandée par la
+//  coordination sur la mesure d'ANC1).
+//
+//  LE ROUGE QUI NE S'EFFAÇAIT JAMAIS TOUT SEUL : une décision « ancre à
+//  poser » dont le nom quitte le tas parce que l'app la pose désormais
+//  produit un `fehler` (« …la passer à « resolu »… ») mais RIEN ne réécrit
+//  la décision — `--tabelle` régénère la table DÉRIVÉE, jamais les décisions
+//  SIGNÉES. À chaque fonte d'un lot ANC, ce rouge grossit, jamais ne guérit.
+//  `--resigner` le ferme : il lit la MÊME liste que le texte du `fehler`
+//  (`aPoserResolu`, structurée), réécrit chaque décision en `resolu`, et ne
+//  touche jamais une décision qu'il n'a pas mesurée lui-même.
+// ============================================================
+describe("LAUF 4 · la re-signature : une décision portée que l'app résout d'elle-même", () => {
+  const seul = (nom, d) => pruefeTabelle({ [nom]: d }, ["kontrolle"], true);
+
+  it("⑲ une décision « ancre à poser » que l'app pose désormais entre dans `aPoserResolu`, structurée", () => {
+    // « akte.schirm » est un attribut littéral déjà posé (code-anker-register
+    //  ⑫) : forcer « ancre à poser » dessus reproduit EXACTEMENT le cas que
+    //  la re-signature doit fermer, sans dépendre d'une pose d'ANC à venir.
+    const r = seul("akte.schirm", { proposition: "ancre-a-poser", motif: "x".repeat(90), poser: { datei: "src/X.jsx", komponente: "X", quoi: "test" } });
+    expect(r.fehler.join(" ")).toContain("akte.schirm");
+    expect(r.fehler.join(" ")).toContain("L'APP POSE DÉSORMAIS");
+    expect(r.aPoserResolu).toHaveLength(1);
+    expect(r.aPoserResolu[0]).toMatchObject({ nom: "akte.schirm", anker: ["akte.schirm"] });
+    expect(r.aPoserResolu[0].quelle).toBeTruthy();
+  });
+
+  it("⑳ `resigner` réécrit UNE décision « ancre à poser » en « resolu », garde le motif daté", () => {
+    const decisions = { foo: { proposition: "ancre-a-poser", motif: "motif original", poser: { datei: "src/X.jsx", komponente: "X" }, vocabulaire: "nom-du-code" } };
+    const touches = resigner(decisions, [{ nom: "foo", anker: ["foo"], quelle: "src/X.jsx:12" }]);
+    expect(touches).toEqual(["foo"]);
+    expect(decisions.foo.proposition).toBe("resolu");
+    expect(decisions.foo.anker).toEqual(["foo"]);
+    expect(decisions.foo.vocabulaire).toBe("nom-du-code");
+    expect(decisions.foo.motif).toContain("motif original");
+    expect(decisions.foo.motif).toContain("RE-SIGNÉ AUTOMATIQUEMENT");
+    expect(decisions.foo.motif).toContain("src/X.jsx:12");
+    expect(decisions.foo.poser).toBeUndefined();
+  });
+
+  it("㉑ `resigner` ne touche jamais une autre proposition, et ignore un nom sans décision", () => {
+    const decisions = { bar: { proposition: "resolu", anker: ["bar"] }, baz: { proposition: "ohne-schirm" } };
+    const touches = resigner(decisions, [
+      { nom: "bar", anker: ["bar"], quelle: "x" },
+      { nom: "baz", anker: ["baz"], quelle: "x" },
+      { nom: "absent", anker: [], quelle: "x" },
+    ]);
+    expect(touches).toEqual([]);
+    expect(decisions.bar.proposition).toBe("resolu");
+    expect(decisions.baz.proposition).toBe("ohne-schirm");
+  });
+
+  it("㉒ `resigner` est IDEMPOTENT : rejouée sur son propre résultat, la même liste ne touche plus rien", () => {
+    const decisions = { foo: { proposition: "ancre-a-poser", motif: "m", poser: { datei: "x", komponente: "X" } } };
+    const un = resigner(decisions, [{ nom: "foo", anker: ["foo"], quelle: "x:1" }]);
+    expect(un).toEqual(["foo"]);
+    const deux = resigner(decisions, [{ nom: "foo", anker: ["foo"], quelle: "x:1" }]);
+    expect(deux, "foo n'est plus « ancre-a-poser », un second passage ne doit rien réécrire").toEqual([]);
   });
 });
