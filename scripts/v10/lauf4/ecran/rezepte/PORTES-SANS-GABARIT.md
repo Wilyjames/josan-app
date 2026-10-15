@@ -937,3 +937,72 @@ gabarit** : soit le banc sème ces objets avec les id que les gestes nomment (et
 « posé par speichern » de la carte est trompeuse mais inoffensive), soit les gestes relisent l'id.
 **Routé à la coordination le 15.10 ; je n'écris pas un gabarit qui passerait vert en écrivant un
 autre id.**
+
+---
+
+## 16.10.2026, 00 h 30 — TROIS PORTES `fuhrpark` DE PLUS, ET UNE CLASSE DE DANGER QUE JE NOMME POUR LES CINQ PRODUCTEURS
+
+Tête `2498cec2e`.
+
+### ① `fuhrparkRepository.fahrzeugDokumentAnlegen` (3 fautes) — **L'ÉCRAN FABRIQUE L'ID**
+
+Le Fahrzeugpostfach téléverse, et son handler écrit :
+
+```
+const dateiId = "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+await saveFile(dateiId, prep);
+await fp.fahrzeugDokumentAnlegen({ fahrzeugId: f.id, art, titel: prep.name, dateiId, dateiName: prep.name, wer });
+```
+
+(`src/modules/fuhrpark/components/FuhrparkBereich.jsx`, `upload`, vers `:1012-1020`.)
+
+**Deux des six clefs du geste ne peuvent donc PAS être écrites par l'écran** : `dateiId`
+(« file-lauf4-fz08-schein » demandé, `file-<Date.now()>-<alea>` écrit) et `titel`
+(« Fahrzeugschein AB-VT 2608 » demandé, **le nom du fichier** écrit, `titel: prep.name`).
+Un gabarit passerait vert en rangeant une pièce **sous un autre id et un autre titre**, et
+`fahrzeugDokumentLoeschen`, qui vise ensuite `[data-id="${eingabe.id}"]`, ne la retrouverait pas.
+**Même refus raisonné que `speichern` et les deux `versicherung` : je n'écris pas.**
+
+### ② `fuhrparkRepository.protokollAnlegen` (3 fautes) — **LA FEUILLE N'A PAS UNE SEULE ANCRE**
+
+Celle-là, je l'avais classée « à écrire » et ses gestes portent de vraies valeurs
+(`fahrzeugId`, `maId`, `art`, `km`, `tank`, `zustand`, `maengel`, `bedingungenOk`, …).
+**Et l'instrument qui cherche les id fabriqués l'avait signalée : c'était un FAUX POSITIF**, et c'est
+important de le dire — l'id fabriqué là-bas est celui de la **SIGNATURE**
+(`unterschriftId = crypto.randomUUID()`, `FahrzeugProtokollSheet.jsx:71`), pas celui du
+procès-verbal, que le dépôt pose lui-même et que le geste ne nomme pas.
+
+Ce qui l'arrête est ailleurs : **`src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx` ne
+porte AUCUN `data-anker` ni `data-testid`** — vérifié sur tout le fichier. Ses sept champs sont des
+`.inp` et des `.inp.ta` nus (`:115` Mitarbeiter, `:142` km, `:147` Tankstand en JosanWahl, `:154`
+Zustand, `:156` Mängel, `:159` Bedingungen, `:162` et `:165` deux cases), plus un `SignaturPad`
+(`:170`) qui demande un pas `zeichne`. **Sept champs visés par leur rang sur une feuille à blocs
+conditionnels, c'est exactement comme on clique le champ du voisin** — et un `km` écrit dans le
+`Zustand` passerait vert. Je m'y refuse pour la même raison qu'aux cinq boutons de verdict des Ziele.
+**Quelques `data-anker` sur cette seule feuille la débloquent** : c'est une demande d'ANC, et elle
+est petite.
+
+### ③ ET LA CLASSE DE DANGER, POUR QUE PERSONNE NE LA REDÉCOUVRE À SES FRAIS
+
+**Avant d'écrire un gabarit, demander : l'écran ÉCRIT-IL l'id que le geste nomme, ou en fabrique-t-il
+un ?** Si l'écran le fabrique, le gabarit **passe vert et casse la porte suivante** — c'est le pire
+des quatre états du faux vert, parce qu'il se paie deux portes plus loin et qu'on en accuse la
+mauvaise.
+
+J'ai cherché la forme mécaniquement : un appel `await <x>.<porte>({ id … })` avec une fabrique d'id
+(`uid()`, `Date.now()`, `randomUUID()`) dans les 25 lignes qui précèdent. **27 méthodes sortent**,
+dont aux sites d'appel des composants : `anschlaegeRepository.erstellen` / `.aendern` / `.erinnern`
+(K2), `sonstigeAntraegeRepository.antragStellen` (S2), `materialRepository.bewegungBuchen` /
+`.rueckgabeEinreichen` / `.transferBuchen` / `.uebergabeBestaetigen` (S3),
+`kraftstoffRepository.tankbelegDirektAnlegen` / `.tankbelegMehrfachZuordnen` (S3),
+`koordinationRepository.todoSpeichern` / `.todoNachricht`, `chatRepository.senden`,
+`statistikRepository.eigeneKostenSpeichern`, `fuhrparkRepository.fahrzeugDokumentAnlegen` /
+`.panneStatusSetzen` / `.protokollAnlegen` (moi).
+
+**ET LA PRÉCISION DE CET INSTRUMENT EST FAIBLE, je l'ai mesurée sur mon propre lot : des 3 portes
+qu'il m'a signalées, UNE est vraiment cassée (`fahrzeugDokumentAnlegen`) et DEUX sont des faux
+positifs** — l'id fabriqué appartient à un objet VOISIN : une signature pour `protokollAnlegen`, une
+facture jointe pour `panneStatusSetzen` (qui passe bien `id: e.id`, l'id réel de l'événement).
+**C'est donc un CRIBLE pour aller lire, jamais un verdict** : une porte sur trois, dans mon
+échantillon. Le test qui tranche est à la main, en trois lignes de lecture : *la clef que le geste
+nomme est-elle celle que le handler passe, ou une autre ?*
