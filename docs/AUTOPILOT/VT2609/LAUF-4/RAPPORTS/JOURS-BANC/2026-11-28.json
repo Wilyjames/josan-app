@@ -10,31 +10,31 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 281,
+    "spielbar": 301,
     "ausgeschlossen": 216,
-    "fehlerhaft": 319,
+    "fehlerhaft": 299,
     "ursachen": {
-      "aucune recette": 188,
-      "essai interdit sans ancre": 129,
+      "aucune recette": 184,
+      "essai interdit sans ancre": 112,
       "basis fautif": 5,
       "WRONG ACTOR sans basis": 5
     }
   },
   "gespielt": 727,
   "summe": {
-    "FAIL": 223,
-    "PASS": 331,
-    "NICHT_SPIELBAR": 147,
+    "FAIL": 222,
+    "PASS": 370,
+    "NICHT_SPIELBAR": 109,
     "MONDE": 26
   },
   "dauer": {
-    "aufbau_ms": 45,
-    "gesten_ms": 84787,
-    "gesamt_ms": 84832
+    "aufbau_ms": 39,
+    "gesten_ms": 96048,
+    "gesamt_ms": 96087
   },
   "klassen": {
-    "FAIL": 223,
-    "NICHT_SPIELBAR": 147,
+    "FAIL": 222,
+    "NICHT_SPIELBAR": 109,
     "MONDE": 26
   },
   "ecarts": [
@@ -666,7 +666,7 @@
       "tor": "verwaltungRepository.mitarbeiterEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « VT2609 · Stammdaten › « × » — un départ (Austritt) » n'est pas au journal)"
     },
     {
       "id": "2026-11-28|einsatzleiter|funktion|einsatzleiter-wa-rueckmeldung#v3",
@@ -813,14 +813,14 @@
       "tor": "bestaetigungRepository.bloeckeVerschieben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (103 ligne(s) au journal, aucune ne porte « bestaetigungen_verschoben » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, anfrage_angenommen, nachricht_zurueckgenommen, nachricht_bearbeitet, nachricht_gesendet)) ; glocke (117 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:conf2.23.11-29.11.26_andrei popescu.schichten.b7:t5:p0 : {\"quelle\":\"app\",\"snap\":{\"b\":\"VT2609-B02 Mannheim\",\"d\":\"2026-11-28\",\"f\":\"250 BAE\" → absent ; state:conf2.23.11-29.11.26_andrei popescu.schichten.b8:t5:p0 : absent → {\"quelle\":\"app\",\"snap\":{\"b\":\"VT2609-B02 Mannheim\",\"d\":\"2026-11-28\",\"f\":\"250 BAE\" ; state:conf2.23.11-29.11.26_burak şahin.schichten.b16:t5:p0 : {\"quelle\":\"app\",\"snap\":{\"b\":\"VT2609-B06 Nürnberg\",\"d\":\"2026-11-28\",\"f\":\"250 BAE\" → absent) ; IDEMPOTENCE (le geste rejoué change le monde : state:conf2.23.11-29.11.26_andrei popescu.schichten.b7:t5:p0 : {\"quelle\":\"app\",\"snap\":{\"b\":\"VT2609-B02 Mannheim\",\"d\":\"2026-11-28\",\"f\":\"250 BAE\" → absent ; state:conf2.23.11-29.11.26_andrei popescu.schichten.b8:t5:p0 : absent → {\"quelle\":\"app\",\"snap\":{\"b\":\"VT2609-B02 Mannheim\",\"d\":\"2026-11-28\",\"f\":\"250 BAE\" ; state:conf2.23.11-29.11.26_burak şahin.schichten.b16:t5:p0 : {\"quelle\":\"app\",\"snap\":{\"b\":\"VT2609-B06 Nürnberg\",\"d\":\"2026-11-28\",\"f\":\"250 BAE\" → absent)"
     },
     {
       "id": "2026-11-28|einsatzleiter|passage|chatRepository.bloeckeVerschieben#kontrolle",
       "tor": "chatRepository.bloeckeVerschieben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (105 ligne(s) au journal, aucune ne porte « faeden_verschoben » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, anfrage_angenommen, nachricht_zurueckgenommen, nachricht_bearbeitet, nachricht_gesendet)) ; glocke (117 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (136 ligne(s) au journal, aucune ne porte « faeden_verschoben » (états vus : bestaetigungen_verschoben, durchfuehrung_durchgefuehrt, zugriff_verweigert, ausgabe_offen_nach_austritt, mitfahrer_entfallen, fahrzeug_zuordnungen_beendet)) ; glocke (115 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle",
@@ -841,14 +841,14 @@
       "tor": "datencenterRepository.einstellungenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+      "zitat": "relecture en échec : verlauf (140 ligne(s) au journal, aucune ne porte « dokument_geaendert » (états vus : dokument_zugeordnet, dokument_archiviert, durchfuehrung_durchgefuehrt, bestaetigungen_verschoben, zugriff_verweigert, ausgabe_offen_nach_austritt)) ; glocke (285 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|master|passage|dokumentregisterRepository.ablegen#kontrolle",
       "tor": "dokumentregisterRepository.ablegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Master · Wilfrid Nya » (vus : Wilfrid Nya))"
+      "zitat": "relecture en échec : glocke (285 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M05-B01-0600#v3",
@@ -862,35 +862,28 @@
       "tor": "dokumentregisterRepository.ablegenViele",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (113 ligne(s) au journal, aucune ne porte « dokumentregister_saat » (états vus : dokumentregister_angelegt, zugriff_verweigert, durchfuehrung_durchgefuehrt, dokument_archiviert, anfrage_angenommen, nachricht_zurueckgenommen)) ; glocke (286 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (145 ligne(s) au journal, aucune ne porte « dokumentregister_saat » (états vus : dokumentregister_angelegt, zugriff_verweigert, durchfuehrung_durchgefuehrt, dokument_zugeordnet, dokument_archiviert, bestaetigungen_verschoben)) ; glocke (285 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|master|passage|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
       "tor": "dokumentregisterZeigerRepository.zeigerSetzenViele",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Master · Wilfrid Nya » (vus : Wilfrid Nya))"
+      "zitat": "relecture en échec : glocke (285 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|einsatzleiter|passage|distanzRepository.adresseGeaendert#kontrolle",
       "tor": "distanzRepository.adresseGeaendert",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (117 ligne(s) au journal, aucune ne porte « distanzen_veraltet » (états vus : dokumentregister_saat, zugriff_verweigert, dokumentregister_angelegt, durchfuehrung_durchgefuehrt, dokument_archiviert, anfrage_angenommen)) ; glocke (117 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Einsatzleitung · Marek Wolf » (vus : stammdaten))"
     },
     {
       "id": "2026-11-28|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
       "tor": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-28 (m03 + m04 + m05)}"
-    },
-    {
-      "id": "2026-11-28|qm|falscher-akteur|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
-      "tor": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-28 (m03 + m04 + m05)}"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Fahrgemeinschaft nicht gefunden."
     },
     {
       "id": "2026-11-28|gf|veraltet|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
@@ -907,60 +900,32 @@
       "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
-      "id": "2026-11-28|fahrgemeinschaft|ohne-g0|fgProblemRepository.geklaert#kontrolle",
-      "tor": "fgProblemRepository.geklaert",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du cas « sonstiges » ouvert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26 (signalement de m15), rendu par fgProblemRepository.melden}"
-    },
-    {
       "id": "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.geklaert#kontrolle",
-      "tor": "fgProblemRepository.geklaert",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du cas « sonstiges » ouvert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26 (signalement de m15), rendu par fgProblemRepository.melden}"
-    },
-    {
-      "id": "2026-11-28|qm|falscher-akteur|fgProblemRepository.geklaert#kontrolle",
-      "tor": "fgProblemRepository.geklaert",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du cas « sonstiges » ouvert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26 (signalement de m15), rendu par fgProblemRepository.melden}"
-    },
-    {
-      "id": "2026-11-28|gf|veraltet|fgProblemRepository.geklaert#kontrolle",
       "tor": "fgProblemRepository.geklaert",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Problem nicht gefunden."
+      "zitat": "relecture en échec : glocke (40 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisSpeichern#kontrolle",
       "tor": "fuhrparkRepository.ereignisSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : glocke (9 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
       "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de l'Anfrage de m10 rendue par fahrzeugAnfrageStellen>"
-    },
-    {
-      "id": "2026-11-28|kraftstoff|falscher-akteur|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
-      "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de l'Anfrage de m10 rendue par fahrzeugAnfrageStellen>"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Anfrage nicht gefunden"
     },
     {
       "id": "2026-11-28|gf|veraltet|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
       "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de l'Anfrage de m10 rendue par fahrzeugAnfrageStellen>"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Anfrage nicht gefunden"
     },
     {
       "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle",
@@ -1005,25 +970,11 @@
       "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Ohne Grund wird nichts geschlossen)"
     },
     {
-      "id": "2026-11-28|master|passage|koordinationRepository.entscheidungSchliessen#kontrolle",
-      "tor": "koordinationRepository.entscheidungSchliessen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Master · Wilfrid Nya » (vus : Wilfrid Nya))"
-    },
-    {
       "id": "2026-11-28|master|ohne-g0|koordinationRepository.entscheidungVertagen#kontrolle",
       "tor": "koordinationRepository.entscheidungVertagen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Ohne Grund wird nichts vertagt)"
-    },
-    {
-      "id": "2026-11-28|master|passage|koordinationRepository.entscheidungVertagen#kontrolle",
-      "tor": "koordinationRepository.entscheidungVertagen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Master · Wilfrid Nya » (vus : Wilfrid Nya))"
     },
     {
       "id": "2026-11-28|einsatzleiter|passage|koordinationRepository.todoStatus#kontrolle",
@@ -1051,42 +1002,42 @@
       "tor": "kraftstoffRepository.belegPruefen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {Tankbeleg de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}"
     },
     {
       "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.belegPruefen#kontrolle",
       "tor": "kraftstoffRepository.belegPruefen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {Tankbeleg de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}"
     },
     {
       "id": "2026-11-28|gf|veraltet|kraftstoffRepository.belegPruefen#kontrolle",
       "tor": "kraftstoffRepository.belegPruefen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {Tankbeleg de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}"
     },
     {
       "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.chatSenden#kontrolle",
       "tor": "kraftstoffRepository.chatSenden",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaktionId}"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaction de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}"
     },
     {
       "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.chatSenden#kontrolle",
       "tor": "kraftstoffRepository.chatSenden",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaktionId}"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaction de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}"
     },
     {
       "id": "2026-11-28|gf|veraltet|kraftstoffRepository.chatSenden#kontrolle",
       "tor": "kraftstoffRepository.chatSenden",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaktionId}"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaction de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}"
     },
     {
       "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
@@ -1107,21 +1058,21 @@
       "tor": "kraftstoffRepository.rueckzahlungAnfordern",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {Anfrage nr 5 de Mehmet Yıldız (m09), VT2609-B02 Mannheim, 350 € libérés le 26.11}"
     },
     {
       "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.rueckzahlungAnfordern#kontrolle",
       "tor": "kraftstoffRepository.rueckzahlungAnfordern",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {Anfrage nr 5 de Mehmet Yıldız (m09), VT2609-B02 Mannheim, 350 € libérés le 26.11}"
     },
     {
       "id": "2026-11-28|gf|veraltet|kraftstoffRepository.rueckzahlungAnfordern#kontrolle",
       "tor": "kraftstoffRepository.rueckzahlungAnfordern",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {Anfrage nr 5 de Mehmet Yıldız (m09), VT2609-B02 Mannheim, 350 € libérés le 26.11}"
     },
     {
       "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.rueckzahlungErledigen#kontrolle",
@@ -1149,28 +1100,28 @@
       "tor": "kraftstoffRepository.vorschussFehlend",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaktionId}"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaction de l'Anfrage nr 5 de Mehmet Yıldız (m09), VT2609-B02 Mannheim, 350 € libérés le 26.11}"
     },
     {
       "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.vorschussFehlend#kontrolle",
       "tor": "kraftstoffRepository.vorschussFehlend",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaktionId}"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaction de l'Anfrage nr 5 de Mehmet Yıldız (m09), VT2609-B02 Mannheim, 350 € libérés le 26.11}"
     },
     {
       "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.vorschussFehlend#kontrolle",
       "tor": "kraftstoffRepository.vorschussFehlend",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaktionId}"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaction de l'Anfrage nr 5 de Mehmet Yıldız (m09), VT2609-B02 Mannheim, 350 € libérés le 26.11}"
     },
     {
       "id": "2026-11-28|gf|veraltet|kraftstoffRepository.vorschussFehlend#kontrolle",
       "tor": "kraftstoffRepository.vorschussFehlend",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaktionId}"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaction de l'Anfrage nr 5 de Mehmet Yıldız (m09), VT2609-B02 Mannheim, 350 € libérés le 26.11}"
     },
     {
       "id": "2026-11-28|lnb|ohne-g0|dokumentAblage.akzeptieren#kontrolle",
@@ -1198,7 +1149,7 @@
       "tor": "dokumentAblage.papierLnAnlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-7pr0ege : absent → {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" ; file:dokr-ifr3dnq : {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" → absent ; state:dokumente[3].wurzel : \"dok-0zhw7ld\" → \"dok-7ry5fyz\")"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-q01seud : absent → {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" ; file:dokr-uyx6q6i : {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" → absent ; state:dokumente[3].wurzel : \"dok-bi2fpho\" → \"dok-8ecbal3\")"
     },
     {
       "id": "2026-11-28|lnb|passage|dokumentAblage.zuordnen#kontrolle",
@@ -1212,21 +1163,21 @@
       "tor": "lnManagementRepository.akzeptieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde))"
+      "zitat": "relecture en échec : glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|lnb|passage|lnManagementRepository.boxAkzeptieren#kontrolle",
       "tor": "lnManagementRepository.boxAkzeptieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde))"
+      "zitat": "relecture en échec : glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|lnb|passage|lnManagementRepository.neuZuordnen#kontrolle",
       "tor": "lnManagementRepository.neuZuordnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde))"
+      "zitat": "relecture en échec : glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|lnb|ohne-g0|lnPostfachRepository.ausnahmeSetzen#kontrolle",
@@ -1240,7 +1191,7 @@
       "tor": "lnPostfachRepository.ausnahmeSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde))"
+      "zitat": "relecture en échec : glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|lnb|ohne-g0|lnPostfachRepository.erwartungBestaetigen#kontrolle",
@@ -1248,13 +1199,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Ohne genannten Grund wird keine Erwartung bestätigt oder zurückgenommen. · erwartung_ohne_grund)"
-    },
-    {
-      "id": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungBestaetigen#kontrolle",
-      "tor": "lnPostfachRepository.erwartungBestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde))"
     },
     {
       "id": "2026-11-28|lnb|passage|lnPostfachRepository.kwSchliessen#kontrolle",
@@ -1275,7 +1219,7 @@
       "tor": "lnPostfachRepository.prioritaetSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde))"
+      "zitat": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|mitarbeiter|passage|materialRepository.rueckgabeEinreichen#kontrolle",
@@ -1294,23 +1238,16 @@
     {
       "id": "2026-11-28|mitarbeiter|ohne-g0|materialRepository.uebergabeBestaetigen#kontrolle",
       "tor": "materialRepository.uebergabeBestaetigen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de l'Ausgabe en dépôt a20 : 2 × VT2609 Funkgerät → VT2609-B02 Mannheim, M09, 28.11}"
+      "zitat": "refus attendu pour « Ablehnung: der Grund ist Pflicht », obtenu « Übergabe nicht gefunden »"
     },
     {
       "id": "2026-11-28|mitarbeiter|passage|materialRepository.uebergabeBestaetigen#kontrolle",
       "tor": "materialRepository.uebergabeBestaetigen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de l'Ausgabe en dépôt a19 : 2 × VT2609 Funkgerät → VT2609-B01 Frankfurt, M03, 28.11}"
-    },
-    {
-      "id": "2026-11-28|statistiker|falscher-akteur|materialRepository.uebergabeBestaetigen#kontrolle",
-      "tor": "materialRepository.uebergabeBestaetigen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id de l'Ausgabe en dépôt a19 : 2 × VT2609 Funkgerät → VT2609-B01 Frankfurt, M03, 28.11}"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Übergabe nicht gefunden"
     },
     {
       "id": "2026-11-28|mitarbeiter|veraltet|materialRepository.uebergabeBestaetigen#kontrolle",
@@ -1324,7 +1261,7 @@
       "tor": "notationRepository.bewertungHinzufuegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : glocke (43 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|einsatzleiter|ohne-g0|notationRepository.ereignisEntscheiden#kontrolle",
@@ -1352,7 +1289,7 @@
       "tor": "notationRepository.regelnSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : glocke (43 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|gf|ohne-g0|notationRepository.schuldEntscheiden#kontrolle",
@@ -1394,28 +1331,28 @@
       "tor": "notationRepository.stellungnahmeSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (3 ligne(s) au cloche, aucune ne porte « stellungnahme_offen » (états vus : gelesen)) ; glocke (3 ligne(s) au cloche, aucune ne porte « stellungnahme_offen » (états vus : gelesen))"
+      "zitat": "relecture en échec : glocke (3 ligne(s) au cloche, aucune ne porte « stellungnahme_offen » (états vus : ungelesen)) ; glocke (3 ligne(s) au cloche, aucune ne porte « stellungnahme_offen » (états vus : ungelesen))"
     },
     {
       "id": "2026-11-28|gf|passage|notationRepository.stellungnahmeStatus#kontrolle",
       "tor": "notationRepository.stellungnahmeStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : glocke (43 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|lnb|passage|aktenRepository.konsolidieren#kontrolle",
       "tor": "aktenRepository.konsolidieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde))"
+      "zitat": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|projektmanager|passage|aktenRepository.setzen#kontrolle",
       "tor": "aktenRepository.setzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Projektmanager · Ruben Alt » (vus : Ruben Alt))"
+      "zitat": "relecture en échec : glocke (6 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|qm|falscher-akteur|aktenRepository.setzen#kontrolle",
@@ -1427,72 +1364,58 @@
     {
       "id": "2026-11-28|projektmanager|ohne-g0|projekteRepository.varianteSpeichern#kontrolle",
       "tor": "projekteRepository.varianteSpeichern",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>"
+      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht)"
     },
     {
       "id": "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle",
       "tor": "projekteRepository.varianteSpeichern",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>"
+      "zitat": "relecture en échec : glocke (6 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|gf|ohne-g0|projekteRepository.varianteAnnehmen#kontrolle",
       "tor": "projekteRepository.varianteAnnehmen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle> ; varianteId = <id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>"
+      "zitat": "refus attendu pour « Grund ist Pflicht », obtenu « Variante nicht gefunden »"
     },
     {
       "id": "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle",
       "tor": "projekteRepository.varianteAnnehmen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle> ; varianteId = <id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Variante nicht gefunden"
     },
     {
       "id": "2026-11-28|projektmanager|falscher-akteur|projekteRepository.varianteAnnehmen#kontrolle",
       "tor": "projekteRepository.varianteAnnehmen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle> ; varianteId = <id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>"
+      "zitat": "refus attendu pour « Keine Berechtigung: ein Auftrag wird nur von der Geschäftsführung unter Bedingungen angenommen ({drole}) », obtenu « Variante nicht gefunden »"
     },
     {
       "id": "2026-11-28|gf|veraltet|projekteRepository.varianteAnnehmen#kontrolle",
       "tor": "projekteRepository.varianteAnnehmen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle> ; varianteId = <id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>"
-    },
-    {
-      "id": "2026-11-28|qm|falscher-akteur|projekteRepository.varianteSpeichern#kontrolle",
-      "tor": "projekteRepository.varianteSpeichern",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>"
-    },
-    {
-      "id": "2026-11-28|gf|veraltet|projekteRepository.varianteSpeichern#kontrolle",
-      "tor": "projekteRepository.varianteSpeichern",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>"
+      "zitat": "refus attendu pour « Diese Variante ist bereits angenommen », obtenu « Variante nicht gefunden »"
     },
     {
       "id": "2026-11-28|master|passage|dossierRepository.abgleichen#kontrolle",
       "tor": "dossierRepository.abgleichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (187 ligne(s) au journal, aucune ne porte « dossier_fakt_geaendert » (états vus : akten_register_gesetzt, stellungnahme_status_geaendert, zugriff_verweigert, stellungnahme_erstellt, bewertungsregeln_geaendert, bewertung_hinzugefuegt)) ; glocke (292 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (230 ligne(s) au journal, aucune ne porte « dossier_fakt_geaendert » (états vus : machbarkeit_variante_gespeichert, zugriff_verweigert, akten_register_gesetzt, stellungnahme_status_geaendert, stellungnahme_erstellt, bewertungsregeln_geaendert)) ; glocke (291 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|master|passage|dossierRepository.anlegen#kontrolle",
       "tor": "dossierRepository.anlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Master · Wilfrid Nya » (vus : Wilfrid Nya))"
+      "zitat": "relecture en échec : glocke (291 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|master|ohne-g0|dossierRepository.aufschieben#kontrolle",
@@ -1506,7 +1429,7 @@
       "tor": "dossierRepository.aufschieben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Master · Wilfrid Nya » (vus : Wilfrid Nya)) ; NOTIFICATION (N0 affirmé, mais 1 avis partent)"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (N0 affirmé, mais 1 avis partent)"
     },
     {
       "id": "2026-11-28|master|ohne-g0|dossierRepository.entscheiden#kontrolle",
@@ -1527,7 +1450,7 @@
       "tor": "dossierRepository.ketteVermerken",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Master · Wilfrid Nya » (vus : Wilfrid Nya)) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:dossiers[0].verlauf : [{\"akteur\":\"Wilfrid Nya\",\"aktion\":\"dossier_angelegt\",\"grund\":null,\"rolle\":\"maste → [{\"akteur\":\"Wilfrid Nya\",\"aktion\":\"dossier_angelegt\",\"grund\":null,\"rolle\":\"maste) ; IDEMPOTENCE (le geste rejoué change le monde : state:dossiers[0].verlauf : [{\"akteur\":\"Wilfrid Nya\",\"aktion\":\"dossier_angelegt\",\"grund\":null,\"rolle\":\"maste → [{\"akteur\":\"Wilfrid Nya\",\"aktion\":\"dossier_angelegt\",\"grund\":null,\"rolle\":\"maste)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:dossiers[0].verlauf : [{\"akteur\":\"Wilfrid Nya\",\"aktion\":\"dossier_angelegt\",\"grund\":null,\"rolle\":\"maste → [{\"akteur\":\"Wilfrid Nya\",\"aktion\":\"dossier_angelegt\",\"grund\":null,\"rolle\":\"maste) ; IDEMPOTENCE (le geste rejoué change le monde : state:dossiers[0].verlauf : [{\"akteur\":\"Wilfrid Nya\",\"aktion\":\"dossier_angelegt\",\"grund\":null,\"rolle\":\"maste → [{\"akteur\":\"Wilfrid Nya\",\"aktion\":\"dossier_angelegt\",\"grund\":null,\"rolle\":\"maste)"
     },
     {
       "id": "2026-11-28|master|ohne-g0|dossierRepository.loesungBestaetigen#kontrolle",
@@ -1590,7 +1513,7 @@
       "tor": "lohnkostenRepository.hinterlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (199 ligne(s) au journal, aucune ne porte « lohnkosten_hinterlegt » (états vus : zugriff_verweigert, dossier_kette_geoeffnet, dossier_aufgeschoben, entscheidung_vertagt, dossier_angelegt, akten_register_gesetzt)) ; glocke (293 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : glocke (292 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|gf|veraltet|lohnkostenRepository.hinterlegen#kontrolle",
@@ -1604,35 +1527,21 @@
       "tor": "unterkunftRepository.aendern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Unterkunft nicht gefunden."
-    },
-    {
-      "id": "2026-11-28|gf|veraltet|unterkunftRepository.aendern#kontrolle",
-      "tor": "unterkunftRepository.aendern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Unterkunft nicht gefunden."
+      "zitat": "relecture en échec : glocke (12 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftRepository.anlegen#kontrolle",
       "tor": "unterkunftRepository.anlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Name ist Pflicht"
-    },
-    {
-      "id": "2026-11-28|gf|veraltet|unterkunftRepository.anlegen#kontrolle",
-      "tor": "unterkunftRepository.anlegen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Name ist Pflicht"
+      "zitat": "relecture en échec : glocke (12 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftRepository.belegen#kontrolle",
       "tor": "unterkunftRepository.belegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Unterkunft · Rita Falk » (vus : Rita Falk)) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 494 → 496 avis ; state:unterkunft.unterkuenfte[1].belegungen : [{\"bett\":\"M08\",\"bis\":\"2026-12-09\",\"maId\":\"m08\",\"name\":\"Léa Martin\",\"von\":\"2026-1 → [{\"bett\":\"M08\",\"bis\":\"2026-12-09\",\"maId\":\"m08\",\"name\":\"Léa Martin\",\"von\":\"2026-1) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 494 → 496 avis ; state:unterkunft.unterkuenfte[1].belegungen : [{\"bett\":\"M08\",\"bis\":\"2026-12-09\",\"maId\":\"m08\",\"name\":\"Léa Martin\",\"von\":\"2026-1 → [{\"bett\":\"M08\",\"bis\":\"2026-12-09\",\"maId\":\"m08\",\"name\":\"Léa Martin\",\"von\":\"2026-1)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 500 → 502 avis ; state:unterkunft.unterkuenfte[0].belegungen : [{\"bett\":\"M08\",\"bis\":\"2026-12-09\",\"maId\":\"m08\",\"name\":\"Léa Martin\",\"von\":\"2026-1 → [{\"bett\":\"M08\",\"bis\":\"2026-12-09\",\"maId\":\"m08\",\"name\":\"Léa Martin\",\"von\":\"2026-1) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 500 → 502 avis ; state:unterkunft.unterkuenfte[0].belegungen : [{\"bett\":\"M08\",\"bis\":\"2026-12-09\",\"maId\":\"m08\",\"name\":\"Léa Martin\",\"von\":\"2026-1 → [{\"bett\":\"M08\",\"bis\":\"2026-12-09\",\"maId\":\"m08\",\"name\":\"Léa Martin\",\"von\":\"2026-1)"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftRepository.belegungAendern#kontrolle",
@@ -1658,79 +1567,51 @@
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftRepository.freigeben#kontrolle",
       "tor": "unterkunftRepository.freigeben",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegungId = <id de la Belegung de m11 dans vt2609-uk-02>"
-    },
-    {
-      "id": "2026-11-28|qm|falscher-akteur|unterkunftRepository.freigeben#kontrolle",
-      "tor": "unterkunftRepository.freigeben",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegungId = <id de la Belegung de m11 dans vt2609-uk-02>"
-    },
-    {
-      "id": "2026-11-28|gf|veraltet|unterkunftRepository.freigeben#kontrolle",
-      "tor": "unterkunftRepository.freigeben",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegungId = <id de la Belegung de m11 dans vt2609-uk-02>"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungErfassen#kontrolle",
       "tor": "unterkunftRepository.zahlungErfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Unterkunft · Rita Falk » (vus : Rita Falk)) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:unterkunft.unterkuenfte[2].zahlungen : [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"monat\":\"2026-11\",\" → [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"monat\":\"2026-11\",\") ; IDEMPOTENCE (le geste rejoué change le monde : state:unterkunft.unterkuenfte[2].zahlungen : [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"monat\":\"2026-11\",\" → [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"monat\":\"2026-11\",\")"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:unterkunft.unterkuenfte[1].zahlungen : [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"monat\":\"2026-11\",\" → [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"monat\":\"2026-11\",\") ; IDEMPOTENCE (le geste rejoué change le monde : state:unterkunft.unterkuenfte[1].zahlungen : [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"monat\":\"2026-11\",\" → [{\"akteur\":\"Rita Falk\",\"betrag\":350,\"bezahltAm\":\"2026-11-28\",\"monat\":\"2026-11\",\")"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.aendern#kontrolle",
       "tor": "unterkunftZuordnungRepository.aendern",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Zuordnung nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Zuordnung B02 de vt2609-uk-01>"
+    },
+    {
+      "id": "2026-11-28|qm|falscher-akteur|unterkunftZuordnungRepository.aendern#kontrolle",
+      "tor": "unterkunftZuordnungRepository.aendern",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Zuordnung B02 de vt2609-uk-01>"
     },
     {
       "id": "2026-11-28|gf|veraltet|unterkunftZuordnungRepository.aendern#kontrolle",
       "tor": "unterkunftZuordnungRepository.aendern",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Zuordnung nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Zuordnung B02 de vt2609-uk-01>"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.anlegen#kontrolle",
       "tor": "unterkunftZuordnungRepository.anlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Baustelle ist Pflicht"
-    },
-    {
-      "id": "2026-11-28|gf|veraltet|unterkunftZuordnungRepository.anlegen#kontrolle",
-      "tor": "unterkunftZuordnungRepository.anlegen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Baustelle ist Pflicht"
-    },
-    {
-      "id": "2026-11-28|unterkunft|ohne-g0|unterkunftZuordnungRepository.beenden#kontrolle",
-      "tor": "unterkunftZuordnungRepository.beenden",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Zuordnung nicht gefunden."
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 503 → 505 avis ; state:unterkunft_zuordnungen.zuordnungen : [{\"anteilProzent\":null,\"baustelle\":\"VT2609-B03 Karlsruhe\",\"beendet\":false,\"bis\": → [{\"anteilProzent\":null,\"baustelle\":\"VT2609-B03 Karlsruhe\",\"beendet\":false,\"bis\":) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 503 → 505 avis ; state:unterkunft_zuordnungen.zuordnungen : [{\"anteilProzent\":null,\"baustelle\":\"VT2609-B03 Karlsruhe\",\"beendet\":false,\"bis\": → [{\"anteilProzent\":null,\"baustelle\":\"VT2609-B03 Karlsruhe\",\"beendet\":false,\"bis\":)"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle",
       "tor": "unterkunftZuordnungRepository.beenden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Zuordnung nicht gefunden."
-    },
-    {
-      "id": "2026-11-28|gf|veraltet|unterkunftZuordnungRepository.beenden#kontrolle",
-      "tor": "unterkunftZuordnungRepository.beenden",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Zuordnung nicht gefunden."
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-11-28|master|rechte-entzug|akte|lnb#kontrolle",
@@ -1926,7 +1807,7 @@
       "tor": "distanzRepository.setzenViele",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatztabelle“ nicht schreiben », obtenu « (paare || []).filter is not a function »"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-11-28|einsatzleiter|recht-entzogen|faelleRepository.antworten#kontrolle",
@@ -1966,16 +1847,16 @@
     {
       "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.aendern#kontrolle",
       "tor": "projekteRepository.aendern",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.anlegen#kontrolle",
       "tor": "projekteRepository.anlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Projekte & Kataloge“ nicht schreiben », obtenu « Titel oder Projekt-Nr angeben »"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.katalogSetzen#kontrolle",
@@ -1987,44 +1868,44 @@
     {
       "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.loeschen#kontrolle",
       "tor": "projekteRepository.loeschen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du projet VT2609-B08 LAUF 4 Essai>"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.nachtragErfassen#kontrolle",
       "tor": "projekteRepository.nachtragErfassen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.nachtragStatus#kontrolle",
       "tor": "projekteRepository.nachtragStatus",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Projekte & Kataloge“ nicht schreiben », obtenu « Unbekannter Status »"
     },
     {
       "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.varianteAnnehmen#kontrolle",
       "tor": "projekteRepository.varianteAnnehmen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle> ; varianteId = <id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Projekte & Kataloge“ nicht schreiben », obtenu « Variante nicht gefunden »"
     },
     {
       "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.varianteSpeichern#kontrolle",
       "tor": "projekteRepository.varianteSpeichern",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.varianteVerwerfen#kontrolle",
       "tor": "projekteRepository.varianteVerwerfen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle> ; varianteId = <id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Projekte & Kataloge“ nicht schreiben », obtenu « Grund ist Pflicht »"
     },
     {
       "id": "2026-11-28|master|rechte-rueckgabe|projekte|projektmanager#kontrolle",
@@ -2032,13 +1913,6 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|ohne-grund|bestaetigungRepository.zeileEntfernt#kontrolle",
-      "tor": "bestaetigungRepository.zeileEntfernt",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-11-28|master|passage|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
@@ -2062,20 +1936,6 @@
       "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund der Wiedereröffnung ist Pflicht.)"
     },
     {
-      "id": "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.wiederOeffnen#kontrolle",
-      "tor": "fgProblemRepository.wiederOeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund der Wiedereröffnung ist Pflicht."
-    },
-    {
-      "id": "2026-11-28|gf|veraltet|fgProblemRepository.wiederOeffnen#kontrolle",
-      "tor": "fgProblemRepository.wiederOeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund der Wiedereröffnung ist Pflicht."
-    },
-    {
       "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisLoeschen#kontrolle",
       "tor": "fuhrparkRepository.ereignisLoeschen",
       "verdict": "FAIL",
@@ -2087,7 +1947,7 @@
       "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (230 ligne(s) au journal, aucune ne porte « fahrzeug_dokument_geloescht » (états vus : zugriff_verweigert, fahrzeug_ereignis_geloescht, dokumentregister_zurueckgenommen, bestaetigung_zurueckgenommen, katalog_preis, akten_register_gesetzt)) ; glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (293 ligne(s) au journal, aucune ne porte « fahrzeug_dokument_geloescht » (états vus : zugriff_verweigert, fahrzeug_ereignis_geloescht, problem_wieder_geoeffnet, dokumentregister_zurueckgenommen, bestaetigung_zurueckgenommen, projekt_geloescht)) ; glocke (9 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|fuhrpark|ohne-grund|fuhrparkRepository.protokollWiderrufen#kontrolle",
@@ -2130,27 +1990,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Bericht nicht gefunden"
-    },
-    {
-      "id": "2026-11-28|material|passage|koordinationRepository.entscheidungAblehnen#kontrolle",
-      "tor": "koordinationRepository.entscheidungAblehnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Material · Tim Reuter » (vus : Tim Reuter))"
-    },
-    {
-      "id": "2026-11-28|master|passage|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
-      "tor": "koordinationRepository.entscheidungAufschubZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Master · Wilfrid Nya » (vus : Wilfrid Nya))"
-    },
-    {
-      "id": "2026-11-28|master|passage|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
-      "tor": "koordinationRepository.entscheidungZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Master · Wilfrid Nya » (vus : Wilfrid Nya))"
     },
     {
       "id": "2026-11-28|mitarbeiter|funktion|mitarbeiter-erstlogin#v3",
@@ -2213,21 +2052,21 @@
       "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : verlustId = {verlustId}"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : verlustId = {Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}"
     },
     {
       "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle",
       "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : verlustId = {verlustId}"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : verlustId = {Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}"
     },
     {
       "id": "2026-11-28|gf|veraltet|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle",
       "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : verlustId = {verlustId}"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : verlustId = {Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}"
     },
     {
       "id": "2026-11-28|kraftstoff|ohne-grund|kraftstoffRepository.bewegungStornieren#kontrolle",
@@ -2262,7 +2101,7 @@
       "tor": "kraftstoffRepository.lohnabzugAblehnen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {Lohnabzug de Lukas Brandt (m05), VT2609-B01 Frankfurt, 25 €, proposé le 30.11}"
     },
     {
       "id": "2026-11-28|kraftstoff|ohne-g0|kraftstoffRepository.pruefungWiederOeffnen#kontrolle",
@@ -2307,20 +2146,6 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-11-28|lnb|passage|lnManagementRepository.ablehnen#kontrolle",
-      "tor": "lnManagementRepository.ablehnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
-    },
-    {
-      "id": "2026-11-28|lnb|passage|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle",
-      "tor": "lnManagementRepository.akzeptanzZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde))"
-    },
-    {
       "id": "2026-11-28|lnb|ohne-g0|lnManagementRepository.entkoppeln#kontrolle",
       "tor": "lnManagementRepository.entkoppeln",
       "verdict": "FAIL",
@@ -2328,32 +2153,25 @@
       "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht)"
     },
     {
-      "id": "2026-11-28|lnb|passage|lnManagementRepository.entkoppeln#kontrolle",
-      "tor": "lnManagementRepository.entkoppeln",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde))"
-    },
-    {
       "id": "2026-11-28|lnb|passage|lnManagementRepository.tankbelegZuordnungVerwerfen#kontrolle",
       "tor": "lnManagementRepository.tankbelegZuordnungVerwerfen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (251 ligne(s) au journal, aucune ne porte « tankbeleg_zuordnung_verworfen » (états vus : ln_entkoppelt, zugriff_verweigert, ln_akzeptanz_zurueckgenommen, aufgabe_angelegt, ln_abgelehnt, aufgabe_geaendert)) ; glocke (12 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (314 ligne(s) au journal, aucune ne porte « tankbeleg_zuordnung_verworfen » (états vus : ln_entkoppelt, zugriff_verweigert, ln_akzeptanz_zurueckgenommen, aufgabe_angelegt, ln_abgelehnt, aufgabe_geaendert)) ; glocke (12 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
       "tor": "lnPostfachRepository.ausnahmeZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde))"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « Nachweis liegt inzwischen vor : Ausnahme entfällt » n'est pas au journal)"
     },
     {
       "id": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
       "tor": "lnPostfachRepository.erwartungZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde)) ; NOTIFICATION (aucun avis n'est parti)"
+      "zitat": "contrôle(s) en échec : AUDIT (le motif « Die Leistung hat nicht stattgefunden : Bestätigung zurückgenommen » n'est pas au journal)"
     },
     {
       "id": "2026-11-28|lnb|ohne-g0|lnPostfachRepository.kwOeffnen#kontrolle",
@@ -2361,13 +2179,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Ohne genannten Mangel wird keine Korrektur angefordert. · ohne_genannten_mangel)"
-    },
-    {
-      "id": "2026-11-28|lnb|passage|lnPostfachRepository.kwOeffnen#kontrolle",
-      "tor": "lnPostfachRepository.kwOeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde)) ; NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-11-28|gf|ohne-grund|notationRepository.bewertungLoeschen#kontrolle",
@@ -2384,60 +2195,32 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Bewertung nicht gefunden"
     },
     {
-      "id": "2026-11-28|gf|ohne-grund|notationRepository.regelnZuruecksetzen#kontrolle",
-      "tor": "notationRepository.regelnZuruecksetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
-    },
-    {
       "id": "2026-11-28|gf|passage|notationRepository.regelnZuruecksetzen#kontrolle",
       "tor": "notationRepository.regelnZuruecksetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (42 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
-    },
-    {
-      "id": "2026-11-28|gf|ohne-grund|notationRepository.stellungnahmeLoeschen#kontrolle",
-      "tor": "notationRepository.stellungnahmeLoeschen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "relecture en échec : glocke (44 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|gf|passage|notationRepository.stellungnahmeLoeschen#kontrolle",
       "tor": "notationRepository.stellungnahmeLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (259 ligne(s) au journal, aucune ne porte « stellungnahme_geloescht » (états vus : zugriff_verweigert, ln_kw_wieder_geoeffnet, ln_erwartung_zurueckgenommen, ln_ausnahme_zurueckgenommen, ln_entkoppelt, ln_akzeptanz_zurueckgenommen)) ; glocke (42 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
-    },
-    {
-      "id": "2026-11-28|projektmanager|ohne-grund|projekteRepository.varianteVerwerfen#kontrolle",
-      "tor": "projekteRepository.varianteVerwerfen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle> ; varianteId = <id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>"
+      "zitat": "relecture en échec : glocke (44 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle",
       "tor": "projekteRepository.varianteVerwerfen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle> ; varianteId = <id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>"
-    },
-    {
-      "id": "2026-11-28|qm|falscher-akteur|projekteRepository.varianteVerwerfen#kontrolle",
-      "tor": "projekteRepository.varianteVerwerfen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle> ; varianteId = <id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
     },
     {
       "id": "2026-11-28|gf|veraltet|projekteRepository.varianteVerwerfen#kontrolle",
       "tor": "projekteRepository.varianteVerwerfen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle> ; varianteId = <id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
     },
     {
       "id": "2026-11-28|master|ohne-g0|dossierRepository.wiederOeffnen#kontrolle",
@@ -2456,79 +2239,44 @@
     {
       "id": "2026-11-28|unterkunft|ohne-g0|unterkunftRepository.belegungWiederOeffnen#kontrolle",
       "tor": "unterkunftRepository.belegungWiederOeffnen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegungId = <id de la Belegung de m11 close par freigeben>"
+      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund der Wiedereröffnung ist Pflicht.)"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftRepository.belegungWiederOeffnen#kontrolle",
       "tor": "unterkunftRepository.belegungWiederOeffnen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegungId = <id de la Belegung de m11 close par freigeben>"
-    },
-    {
-      "id": "2026-11-28|qm|falscher-akteur|unterkunftRepository.belegungWiederOeffnen#kontrolle",
-      "tor": "unterkunftRepository.belegungWiederOeffnen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegungId = <id de la Belegung de m11 close par freigeben>"
-    },
-    {
-      "id": "2026-11-28|gf|veraltet|unterkunftRepository.belegungWiederOeffnen#kontrolle",
-      "tor": "unterkunftRepository.belegungWiederOeffnen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegungId = <id de la Belegung de m11 close par freigeben>"
-    },
-    {
-      "id": "2026-11-28|unterkunft|ohne-grund|unterkunftRepository.loeschen#kontrolle",
-      "tor": "unterkunftRepository.loeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftRepository.loeschen#kontrolle",
       "tor": "unterkunftRepository.loeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (19 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "contrôle(s) en échec : IDEMPOTENCE (le geste rejoué change le monde : state:unterkunft.unterkuenfte : [{\"adresse\":\"Durlacher Allee 8, 76131 Karlsruhe\",\"baustelle\":\"VT2609-B03 Karlsru → [{\"adresse\":\"Durlacher Allee 8, 76131 Karlsruhe\",\"baustelle\":\"VT2609-B03 Karlsru)"
     },
     {
       "id": "2026-11-28|verwaltung|passage|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
       "tor": "unterkunftRepository.mitarbeiterEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (262 ligne(s) au journal, aucune ne porte « belegung_beendet » (états vus : zugriff_verweigert, ln_kw_wieder_geoeffnet, ln_erwartung_zurueckgenommen, ln_ausnahme_zurueckgenommen, ln_entkoppelt, ln_akzeptanz_zurueckgenommen)) ; glocke (19 ligne(s) au cloche, aucune ne porte « unterkunft_belegung_beendet » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (331 ligne(s) au journal, aucune ne porte « belegung_beendet » (états vus : geloescht, zugriff_verweigert, belegung_wieder_geoeffnet, stellungnahme_geloescht, ln_kw_wieder_geoeffnet, ln_erwartung_zurueckgenommen)) ; glocke (14 ligne(s) au cloche, aucune ne porte « unterkunft_belegung_beendet » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungLoeschen#kontrolle",
       "tor": "unterkunftRepository.zahlungLoeschen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : zahlungId = <id de la Zahlung de 350 € posée par zahlungErfassen>"
+      "zitat": "relecture en échec : glocke (14 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
     },
     {
       "id": "2026-11-28|unterkunft|ohne-g0|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
       "tor": "unterkunftZuordnungRepository.wiederOeffnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Grund der Wiedereröffnung ist Pflicht — eine Zuordnung entscheidet über die Miete der Baustelle. », obtenu « Zuordnung nicht gefunden. »"
-    },
-    {
-      "id": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
-      "tor": "unterkunftZuordnungRepository.wiederOeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Zuordnung nicht gefunden."
-    },
-    {
-      "id": "2026-11-28|gf|veraltet|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
-      "tor": "unterkunftZuordnungRepository.wiederOeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Zuordnung nicht gefunden."
+      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund der Wiedereröffnung ist Pflicht — eine Zuordnung entscheidet über die Miete der Baustelle.)"
     },
     {
       "id": "2026-11-28|einsatzleiter|ohne-r2|distanzRepository.adresseGeaendert#kontrolle",
@@ -2545,18 +2293,11 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Fahrgemeinschaft nicht gefunden."
     },
     {
-      "id": "2026-11-28|fahrgemeinschaft|ohne-r2|fgProblemRepository.geklaert#kontrolle",
-      "tor": "fgProblemRepository.wiederOeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund der Wiedereröffnung ist Pflicht."
-    },
-    {
       "id": "2026-11-28|fuhrpark|ohne-r2|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
       "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de l'Anfrage de m10 rendue par fahrzeugAnfrageStellen>"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Anfrage nicht gefunden"
     },
     {
       "id": "2026-11-28|fuhrpark|ohne-r2|fuhrparkRepository.panneStatusSetzen#kontrolle",
@@ -2584,7 +2325,7 @@
       "tor": "kraftstoffRepository.chatSenden",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaktionId}"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaction de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}"
     },
     {
       "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
@@ -2598,7 +2339,7 @@
       "tor": "kraftstoffRepository.rueckzahlungAnfordern",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {Anfrage nr 5 de Mehmet Yıldız (m09), VT2609-B02 Mannheim, 350 € libérés le 26.11}"
     },
     {
       "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.rueckzahlungErledigen#kontrolle",
@@ -2613,6 +2354,20 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Für diese Schicht ist keine Ausnahme genannt — es gibt nichts zurückzunehmen. · ausnahme_nicht_gesetzt"
+    },
+    {
+      "id": "2026-11-28|gf|ohne-r2|notationRepository.stellungnahmeAntworten#kontrolle",
+      "tor": "notationRepository.stellungnahmeAntworten",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Stellungnahme nicht gefunden"
+    },
+    {
+      "id": "2026-11-28|gf|ohne-r2|notationRepository.stellungnahmeStatus#kontrolle",
+      "tor": "notationRepository.stellungnahmeStatus",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Stellungnahme nicht gefunden"
     },
     {
       "id": "2026-11-28|master|ohne-r2|dossierRepository.aufschieben#kontrolle",
@@ -2643,32 +2398,11 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen. · version"
     },
     {
-      "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.aendern#kontrolle",
-      "tor": "unterkunftRepository.aendern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Unterkunft nicht gefunden."
-    },
-    {
-      "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.belegen#kontrolle",
-      "tor": "unterkunftRepository.freigeben",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegungId = <id de la Belegung de m05 posée>"
-    },
-    {
       "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.belegungAendern#kontrolle",
       "tor": "unterkunftRepository.belegungAendern",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegungId = <id de la Belegung de m09 dans vt2609-uk-01>"
-    },
-    {
-      "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.freigeben#kontrolle",
-      "tor": "unterkunftRepository.freigeben",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegungId = <id de la Belegung de m11 dans vt2609-uk-02>"
     },
     {
       "id": "2026-11-28|unterkunft|ohne-r2|unterkunftRepository.zahlungErfassen#kontrolle",
@@ -2680,16 +2414,9 @@
     {
       "id": "2026-11-28|unterkunft|ohne-r2|unterkunftZuordnungRepository.aendern#kontrolle",
       "tor": "unterkunftZuordnungRepository.aendern",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Zuordnung nicht gefunden."
-    },
-    {
-      "id": "2026-11-28|unterkunft|ohne-r2|unterkunftZuordnungRepository.beenden#kontrolle",
-      "tor": "unterkunftZuordnungRepository.wiederOeffnen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Zuordnung nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Zuordnung B02 de vt2609-uk-01>"
     },
     {
       "id": "2026-11-28|material|ohne-r0|koordinationRepository.entscheidungAblehnen#kontrolle",
@@ -2710,7 +2437,7 @@
       "tor": "kraftstoffRepository.lohnabzugAblehnen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {Lohnabzug de Lukas Brandt (m05), VT2609-B01 Frankfurt, 25 €, proposé le 30.11}"
     },
     {
       "id": "2026-11-28|kraftstoff|ohne-r0|kraftstoffRepository.pruefungWiederOeffnen#kontrolle",
@@ -2780,35 +2507,35 @@
       "tor": "notationRepository.bewertungZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : notation (5 ligne(s) au registre de la notation, aucune ne porte « l'état d'avant le passage » (états vus : note, offen))"
+      "zitat": "relecture en échec : notation (3 ligne(s) au registre de la notation, aucune ne porte « l'état d'avant le passage » (états vus : note, offen))"
     },
     {
       "id": "2026-11-28|einsatzleiter|rueckweg|notationRepository.ereignisEntscheiden#kontrolle",
       "tor": "notationRepository.bewertungZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : notation (5 ligne(s) au registre de la notation, aucune ne porte « l'état d'avant le passage » (états vus : note, offen))"
+      "zitat": "relecture en échec : notation (3 ligne(s) au registre de la notation, aucune ne porte « l'état d'avant le passage » (états vus : note, offen))"
     },
     {
       "id": "2026-11-28|gf|rueckweg|notationRepository.schuldEntscheiden#kontrolle",
       "tor": "notationRepository.bewertungZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : notation (4 ligne(s) au registre de la notation, aucune ne porte « l'état d'avant le passage » (états vus : note, offen))"
+      "zitat": "relecture en échec : notation (3 ligne(s) au registre de la notation, aucune ne porte « l'état d'avant le passage » (états vus : note, offen))"
     },
     {
       "id": "2026-11-28|gf|rueckweg|projekteRepository.varianteAnnehmen#kontrolle",
       "tor": "projekteRepository.varianteVerwerfen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : projektId = <id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle> ; varianteId = <id de la variante enregistrée, rendue par projekteRepository.varianteSpeichern>"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
     },
     {
       "id": "2026-11-28|unterkunft|rueckweg|unterkunftZuordnungRepository.anlegen#kontrolle",
       "tor": "unterkunftZuordnungRepository.beenden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Zuordnung nicht gefunden."
+      "zitat": "relecture en échec : unterkunft (3 ligne(s) au registre des logements, aucune ne porte « l'état d'avant le passage » (états vus : frei))"
     }
   ],
   "injouables": {
@@ -2843,12 +2570,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 162,
+    "A": 171,
     "B": 0,
     "C": 0,
-    "K": 61,
+    "K": 51,
     "I": 0,
     "M": 26,
-    "OFFEN": 567
+    "OFFEN": 568
   }
 }
