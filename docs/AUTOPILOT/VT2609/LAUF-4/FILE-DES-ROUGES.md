@@ -605,3 +605,28 @@ troisième valeur que rien ne mesurait. Refait par **une seule voie**, geste par
 **A2 n'avait pas endossé le 428** : il était inscrit comme « sa mesure, pas la mienne,
 non reproduite ». La prudence a payé ici, et la règle vaut d'être gardée : **un chiffre
 qu'A2 n'a pas mesuré lui-même est attribué à qui l'a mesuré, jamais repris à son compte.**
+
+---
+
+## Règle de méthode du 15.10.2026, 04 h 10 — **LE FAUX EXCLU PAR MESURE ISOLÉE**
+
+**A2 s'est trompée, K7 l'a relevé, et la règle vaut d'être écrite.**
+
+J'avais rendu **EXCLU `l4c-anc1` `ae7086039`** pour deux témoins de `leser-anker-poser.test.js`
+(R16). **La mesure était juste, l'objet mesuré ne l'était pas** : j'avais fondu ANC1
+**seule** sur le socle `c925412a2`, où la tête de K7 n'était pas encore entrée. Le témoin
+que je faisais tourner était donc **celui du socle**, alors que K7 avait déjà poussé son
+correctif `fb53d57f4` sur sa branche. Les deux rouges existaient **dans cet arbre-là**, et
+dans aucun arbre qu'un train aurait porté.
+
+**Ma propre mesure suivante l'a démontré** : `l4c-k7` + `l4c-k4` + `l4c-anc1` ensemble,
+banc **0**, 1 282 passés — et les trois ont reçu leur BON POUR TRAIN.
+
+**LA RÈGLE : un verdict de train se mesure sur l'arbre que le train portera, jamais sur un
+arbre que personne ne posera.** Quand le témoin rouge appartient à **un autre lot**, ce lot
+doit être refondu **avant** d'écrire le motif — sinon A2 produit un **faux EXCLU**, qui
+coûte à un lot innocent exactement ce que le faux rouge d'un établi lui coûterait.
+
+**C'est la deuxième règle de méthode de la nuit**, après R18 (rejouer un banc seul avant de
+l'imputer). Les deux disent la même chose sous deux formes : **avant d'accuser, reproduire
+dans les conditions justes.**
