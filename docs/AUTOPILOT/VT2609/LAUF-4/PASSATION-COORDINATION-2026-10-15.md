@@ -144,10 +144,10 @@ recommande : **la coordination joue les 10 avec les primitives de K9.**
 | Phase | Porte de sortie | Etat mesure |
 |---|---|---|
 | A. Le socle | suite complete verte | **NON FERMEE** — `imports-pass` rouge (§3) |
-| B. Le Drehbuch | zero fonction sans amont/aval, liste signee | **FERMEE** — porte B OUVERT 0 ; liste 590 → **597 lignes, re-signature de Wilfrid a prevoir** |
+| B. Le Drehbuch | zero fonction sans amont/aval, liste signee | **FERMEE ET RE-SIGNEE** — porte B OUVERT 0 ; liste **591 lignes mesurees le 15.10** (le « 597 » etait un chiffre relaye jamais remesure, ecart reel d UNE ligne) ; Wilfrid a resigne le 15.10, mot cite : « je resigne  pour la phase B » |
 | C. Le banc des 21 jours | 100 %, 5 522 controles joues | **NON FERMEE, la plus loin** — 57,9 % jouables ; file M4 2 579 FAIL ranges |
 | D. L ecran a blanc | zero ancre manquante, zero recette sans geste | **FERMEE POUR 13 JOURS SUR 28** (jugee par jour, `jours-murs.mjs`) — blocs **2026-12-10 → 12-16 (7 j)**, 12-24 → 12-26 (3 j), 12-31, 01-04, 01-06 ; 696 ancres citees et absentes au global |
-| E. Le J0 relu | staging = instantane du banc au J0 | **NON VERIFIEE PAR MOI** — `PHASE-E/RAPPORT-E1..E3` existent |
+| E. Le J0 relu | staging = instantane du banc au J0 | **OUVERTE, mesuree le 15.10 pour la premiere fois** : 1 clef egale, 16 differentes (schnappschuss --mit-banc, staging du 12.10 contre banc du J0). [Corrige : la ligne d origine citait PHASE-E/RAPPORT-E1..E3 — ce sont les rapports du 30.09 du concept de professionnalisation (0f6e7e4ac), PAS du LAUF 4 ; un sur-credit de la sortante, retire sur sa propre mesure. Le seul document LAUF 4 de la phase E est RAPPORTS/M2-PHASE-E.md.] Aucun instantane de staging tague au J0 n existe encore : il naitra a la fin du J0 joue (mandat §1.2.5) |
 | F. Les 21 jours | comparateur sans ecart par jour | **2 PASS d ecran** (§5) |
 | G. La fin | criteres du §11 | non commencee |
 
@@ -253,14 +253,39 @@ redemander.
   sur sa demande). Corollaires payes chez elle : corriger quelqu un vers le haut
   n est pas plus sur que vers le bas, meme operation, meme preuve exigee ; et une
   erreur emballee en deference se defend mieux qu une erreur ordinaire, parce que
-  la contester a l air ingrat. Sur quatre sur-credits releves cette nuit, aucun
-  n a ete trouve par celle qui les accordait.
+  la contester a l air ingrat. **Le mecanisme, et il commande le remede : un
+  sur-credit est INVISIBLE a celui qui l accorde, PAR CONSTRUCTION — il consiste a
+  croire mieux que ce qui a ete mesure, et celui qui le recoit est le seul a
+  disposer des deux termes. C est un fait de POSITION, pas de vigilance ; une regle
+  qui demande l impossible n est pas appliquee, elle est citee. Le remede : LE
+  CREDIT SE DONNE CHIFFRE, pour que celui qui le recoit puisse le refuser avec la
+  meme commande.** (Fait a l appui, sans en faire l explication : quatre
+  sur-credits releves cette nuit, chacun par celui qui le recevait ; les
+  corrections ont pu venir des lots la ou le credit portait son chiffre, « 135 sur
+  644 », « 1 sur 175 », « 4 081 / 7 283 ».)
+- **Demander a un releve non pas « d ou vient ce chiffre » mais « SUR QUELLE PAIRE
+  PORTE CETTE COMPARAISON, ET LES DEUX MEMBRES SONT-ILS LE MEME OBJET »** (K12,
+  inscrite le 15.10 sur sa tete cd48a14ad : son outil comparait deux GESTES
+  distincts et fabriquait un eveil ; une mesure exacte sous un regroupement fautif
+  se lit exactement comme un fait — « nomme vaut mesure » protege la ligne, pas la
+  comparaison ; troisieme fois que sa faute est dans ce qu il COMPARE et non dans
+  ce qu il LIT, et les trois fois le chiffre allait dans le sens qui l arrangeait).
 - **UNE CLAUSE VERTE QUI NE MESURE RIEN EST PIRE QU UNE ROUGE : la rouge appelle
   un lecteur, la verte en dispense** (D2, inscrite le 15.10). Deux formes a
   chercher : une assertion sous `if` (ce n est pas une assertion), et une clause
   dont l exemple vient de l instrument qu elle teste. C est la paire de « avant de
   lire un verdict, verifier que la mesure a eu lieu », du cote qu on ne verifie
   jamais.
+- **UNE CLAUSE DE PREUVE QUE L ON PEUT SATISFAIRE AVEC UNE VALEUR DE REPLI NE
+  PROUVE RIEN** (D1, inscrite le 15.10, tete 73ea615e7 : deux instruments mordus
+  en une heure, le sien et celui de M4 — des clauses vraies et creuses, qu aucun
+  des deux ne pouvait voir sur son propre outil ; et sa paire : une stricture qui
+  perd de vraies declarations est aussi fausse qu un motif qui en invente — le
+  discriminant d une declaration n est pas le nom, c est ce qui suit la
+  parenthese fermante).
+- **Un chiffre tire d un `git log` sans revision nommee est un chiffre de SA
+  branche, pas du depot** (M4, correction n°10 contre elle-meme, tete 545b6b17a :
+  la meme marge mesuree rang 1, 14 et 62 sur trois branches).
 - **Avant de conclure d un zero, prouver que le lecteur voit quelque chose** (M4).
 - **Un intitule de journal n est pas une mesure de l effet** (M4) :
   `aktion: unterkunftId ? "tag_gesetzt" : "tag_entfernt"` ne depend que de la
@@ -302,7 +327,7 @@ redemander.
 1. ~~**La ligne de `hosts`** pour `lauf4.staging.localhost`~~ **RETIREE le 15.10 :
    le correctif de K9 (`l4c-k9` `0914ae168`, §5 corrige) rend la ligne `hosts`
    inutile. Rien a faire ici.**
-2. **La re-signature de la liste de porte B**, 590 → 597 lignes (K1).
+2. ~~La re-signature de la liste de porte B~~ **FAITE le 15.10** (« je resigne  pour la phase B ») sur la liste de 591 lignes mesuree du jour.
 3. **Le lien d invitation de M16** — touche l authentification.
 4. **La decision Büro.**
 5. **La pose du § ㉒ de D2**, sous sa decision du 12.10 sur l argent. **Le

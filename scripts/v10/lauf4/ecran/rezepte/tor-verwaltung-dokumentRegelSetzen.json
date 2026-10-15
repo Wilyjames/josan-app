@@ -1,0 +1,11 @@
+{
+  "familie": "tor-verwaltung-dokumentRegelSetzen",
+  "schirm": "stammdaten",
+  "braucht": ["regel"],
+  "toren": ["verwaltung.dokumentRegelSetzen"],
+  "schritte": [
+    { "klick": "[data-anker=\"verwaltung.dokumentregel.${eingabe.regel}\"]" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "App.jsx:19096-19104 (Sec « NACHWEISE — SPERRREGEL FÜR DIE PLANUNG », visible si darfDokRegel) : DOKUMENT_REGELN.map(r=>...) rend un radio par valeur avec data-anker={\"verwaltung.dokumentregel.\"+r} (:19101-19103, r ∈ {nur_abgelaufen, auch_fehlend}), onChange=dokRegelWechseln(r) (:18258-18277). dokRegelWechseln lit UNIQUEMENT r (pas de mitarbeiter/name : ces clefs d'eingabe ne servent qu'à décrire QUI serait affecté, lues nulle part par l'écran) ; si r est déjà la valeur courante elle renvoie tôt sans rien ouvrir (:18259), sinon elle ouvre la boîte .frage-box (Bestaetigen.jsx:78, titre « Sperrregel für die Planung ändern? », okLabel « Regel ändern », :18267-18273) puis appelle dokumentRegelSetzen(r,...) (:18275-18277). Aucun eingabe.mitarbeiter à viser à l'écran : la porte est globale. Vérifié sans doublon dans scripts/v10/lauf4/ecran/rezepte/*.json."
+}

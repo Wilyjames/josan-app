@@ -379,7 +379,14 @@
    "nach": [
     "2026-11-26|projektmanager|passage|anschlaegeRepository.aendern#kontrolle",
     "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|anschlaegeRepository.aendern#kontrolle",
@@ -710,7 +717,14 @@
    ],
    "nach": [
     "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|anschlaegeRepository.erstellen#kontrolle",
@@ -1355,7 +1369,14 @@
    ],
    "nach": [
     "2026-11-26|gf|passage|sonstigeAntraegeRepository.antragBearbeiten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|teamleiter|veraltet|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
@@ -1775,7 +1796,14 @@
    ],
    "nach": [
     "2026-11-26|mitarbeiter|passage|sonstigeAntraegeRepository.antragStellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|veraltet|sonstigeAntraegeRepository.antragStellen#kontrolle",
@@ -2104,7 +2132,14 @@
    ],
    "nach": [
     "2026-11-26|mitarbeiter|passage|sonstigeAntraegeRepository.checkinBuchen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|veraltet|sonstigeAntraegeRepository.checkinBuchen#kontrolle",
@@ -2494,7 +2529,14 @@
    ],
    "nach": [
     "2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|veraltet|bestaetigungRepository.antwort#kontrolle",
@@ -2940,7 +2982,14 @@
    ],
    "nach": [
     "2026-11-26|mitarbeiter|passage|bestaetigungRepository.wocheBestaetigen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|veraltet|bestaetigungRepository.wocheBestaetigen#kontrolle",
@@ -3274,7 +3323,14 @@
    "text": "Jonas Reuter (sans le droit) tente rueckRepository.abwesenheitAbgleichen : refus, l'action est absente de son écran",
    "nach": [
     "2026-11-26|einsatzleiter|passage|rueckRepository.abwesenheitAbgleichen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|rueckRepository.abwesenheitAbgleichen#kontrolle",
@@ -3595,7 +3651,15 @@
    ],
    "nach": [
     "2026-11-26|mitarbeiter|passage|chatRepository.alsGelesen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m02"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
@@ -3922,7 +3986,14 @@
    ],
    "nach": [
     "2026-11-26|mitarbeiter|passage|chatRepository.nachrichtBearbeiten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "einsatzleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|veraltet|chatRepository.nachrichtBearbeiten#kontrolle",
@@ -4290,7 +4361,15 @@
    ],
    "nach": [
     "2026-11-26|mitarbeiter|passage|chatRepository.senden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m02"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|veraltet|chatRepository.senden#kontrolle",
@@ -4670,7 +4749,14 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|planungRepository.planKonfliktWahlSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|ohne-s3|planungRepository.planKonfliktWahlSetzen#kontrolle",
@@ -4957,7 +5043,14 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|planungRepository.praesenzSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|planungRepository.praesenzSetzen#kontrolle",
@@ -5259,7 +5352,14 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|planungRepository.praesenzVerlassen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|planungRepository.praesenzVerlassen#kontrolle",
@@ -5549,7 +5649,14 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|planungRepository.vormerkenWeek#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|ohne-s3|planungRepository.vormerkenWeek#kontrolle",
@@ -5826,7 +5933,14 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|planungRepository.writeIndex#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|planungRepository.writeIndex#kontrolle",
@@ -6123,7 +6237,14 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|planungRepository.writeWeek#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|veraltet|planungRepository.writeWeek#kontrolle",
@@ -6448,7 +6569,14 @@
    ],
    "nach": [
     "2026-11-26|einsatzleiter|passage|planungRepository.writeWeekZusammengefuehrt#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|ohne-s3|planungRepository.writeWeekZusammengefuehrt#kontrolle",
@@ -6788,7 +6916,14 @@
    ],
    "nach": [
     "2026-11-26|lohn|passage|lohnExportRepository.hinterlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|lohnExportRepository.hinterlegen#kontrolle",
@@ -7118,7 +7253,14 @@
    ],
    "nach": [
     "2026-11-26|master|passage|global.globalDemoAktivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "gf"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|master|veraltet|global.globalDemoAktivieren#kontrolle",
@@ -7435,7 +7577,14 @@
    ],
    "nach": [
     "2026-11-26|master|passage|global.globalDemoDeaktivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "gf"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|master|veraltet|global.globalDemoDeaktivieren#kontrolle",
@@ -7834,7 +7983,14 @@
    ],
    "nach": [
     "2026-11-26|teamleiter|passage|durchfuehrungRepository.setzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|durchfuehrungRepository.setzen#kontrolle",
@@ -8244,7 +8400,14 @@
    ],
    "nach": [
     "2026-11-26|teamleiter|passage|kontrolleRepository.setzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|kontrolleRepository.setzen#kontrolle",
@@ -8574,7 +8737,14 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|baremRepository.wechseln#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|baremRepository.wechseln#kontrolle",
@@ -8901,7 +9071,14 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|faelleRepository.antworten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|faelleRepository.antworten#kontrolle",
@@ -9271,7 +9448,14 @@
    },
    "nach": [
     "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.aktualitaetPruefen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|fahrgemeinschaftenRepository.aktualitaetPruefen#kontrolle",
@@ -9692,7 +9876,14 @@
    ],
    "nach": [
     "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.bestaetigen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|fahrgemeinschaftenRepository.bestaetigen#kontrolle",
@@ -10058,7 +10249,14 @@
    ],
    "nach": [
     "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|veraltet|fgProblemRepository.melden#kontrolle",
@@ -10450,7 +10648,14 @@
    ],
    "nach": [
     "2026-11-26|fahrgemeinschaft|passage|fgVorschlagRepository.speichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|fgVorschlagRepository.speichern#kontrolle",
@@ -10809,7 +11014,14 @@
    ],
    "nach": [
     "2026-11-26|fuhrpark|passage|fuhrparkRepository.fuehrerscheinSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "kraftstoff"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|fuhrparkRepository.fuehrerscheinSetzen#kontrolle",
@@ -11173,7 +11385,14 @@
    ],
    "nach": [
     "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollAnlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "kraftstoff"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|fuhrparkRepository.protokollAnlegen#kontrolle",
@@ -11515,7 +11734,14 @@
    ],
    "nach": [
     "2026-11-26|fuhrpark|passage|fuhrparkRepository.zuordnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "fahrgemeinschaft"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|fuhrparkRepository.zuordnen#kontrolle",
@@ -11850,7 +12076,14 @@
    ],
    "nach": [
     "2026-11-26|teamleiter|passage|koordinationRepository.berichtAlsGelesen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|koordinationRepository.berichtAlsGelesen#kontrolle",
@@ -12180,7 +12413,14 @@
    ],
    "nach": [
     "2026-11-26|teamleiter|passage|koordinationRepository.berichtGelesen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "einsatzleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|teamleiter|veraltet|koordinationRepository.berichtGelesen#kontrolle",
@@ -12539,7 +12779,15 @@
    ],
    "nach": [
     "2026-11-26|einsatzleiter|passage|koordinationRepository.berichtSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|koordinationRepository.berichtSpeichern#kontrolle",
@@ -12873,7 +13121,15 @@
    ],
    "nach": [
     "2026-11-26|einsatzleiter|passage|koordinationRepository.todoOrganisation#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|koordinationRepository.todoOrganisation#kontrolle",
@@ -13196,7 +13452,15 @@
    ],
    "nach": [
     "2026-11-26|teamleiter|passage|koordinationRepository.todoOrganisationAkzeptieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
@@ -13540,7 +13804,15 @@
    ],
    "nach": [
     "2026-11-26|teamleiter|passage|koordinationRepository.todoSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|koordinationRepository.todoSpeichern#kontrolle",
@@ -13882,7 +14154,14 @@
    ],
    "nach": [
     "2026-11-26|gf|passage|koordinationRepository.zielSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|teamleiter|veraltet|koordinationRepository.zielSpeichern#kontrolle",
@@ -14307,7 +14586,14 @@
    ],
    "nach": [
     "2026-11-26|kraftstoff|passage|kraftstoffRepository.annehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|kraftstoffRepository.annehmen#kontrolle",
@@ -14709,7 +14995,14 @@
    ],
    "nach": [
     "2026-11-26|kraftstoff|passage|kraftstoffRepository.belegverlustErfassen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|kraftstoffRepository.belegverlustErfassen#kontrolle",
@@ -15081,7 +15374,14 @@
    ],
    "nach": [
     "2026-11-26|mitarbeiter|passage|kraftstoffRepository.einreichen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|veraltet|kraftstoffRepository.einreichen#kontrolle",
@@ -15431,7 +15731,14 @@
    ],
    "nach": [
     "2026-11-26|kraftstoff|passage|kraftstoffRepository.erinnern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|kraftstoffRepository.erinnern#kontrolle",
@@ -15761,7 +16068,14 @@
    ],
    "nach": [
     "2026-11-26|teamleiter|passage|kanalRepository.alsGelesen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle",
@@ -15858,7 +16172,7 @@
   {
    "id": "2026-11-26|teamleiter|passage|kanalRepository.pinnen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T19:11",
+   "uhr": "2026-11-26T19:13",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -15868,7 +16182,7 @@
    "tor": "kanalRepository.pinnen",
    "torOrt": "src/modules/ln/kanalRepository.js:64",
    "eingabe": {
-    "id": "{id du message posté par kanalRepository.senden}",
+    "id": "{id du message créé par kanalRepository.senden}",
     "on": true,
     "basis": {
      "art": "rest",
@@ -16004,12 +16318,15 @@
    "funktion": [
     "BE|lnb|lnb-sakra-kanal",
     "BE|teamleiter|teamleiter-sakra-kanal"
+   ],
+   "nach": [
+    "2026-11-26|teamleiter|passage|kanalRepository.senden#kontrolle"
    ]
   },
   {
    "id": "2026-11-26|qm|falscher-akteur|kanalRepository.pinnen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T19:12",
+   "uhr": "2026-11-26T19:13",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -16019,7 +16336,7 @@
    "tor": "kanalRepository.pinnen",
    "torOrt": "src/modules/ln/kanalRepository.js:64",
    "eingabe": {
-    "id": "{id du message posté par kanalRepository.senden}",
+    "id": "{id du message créé par kanalRepository.senden}",
     "on": true,
     "basis": {
      "art": "rest",
@@ -16083,13 +16400,21 @@
     "BE|teamleiter|teamleiter-sakra-kanal"
    ],
    "nach": [
-    "2026-11-26|teamleiter|passage|kanalRepository.pinnen#kontrolle"
-   ]
+    "2026-11-26|teamleiter|passage|kanalRepository.pinnen#kontrolle",
+    "2026-11-26|teamleiter|passage|kanalRepository.senden#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|kanalRepository.pinnen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T19:12",
+   "uhr": "2026-11-26T19:13",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -16416,7 +16741,14 @@
    ],
    "nach": [
     "2026-11-26|teamleiter|passage|kanalRepository.senden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|kanalRepository.senden#kontrolle",
@@ -16753,7 +17085,14 @@
    "nach": [
     "2026-11-26|lnb|passage|klaerungRepository.abschliessen#kontrolle",
     "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|klaerungRepository.abschliessen#kontrolle",
@@ -17092,7 +17431,14 @@
    ],
    "nach": [
     "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|klaerungRepository.fragen#kontrolle",
@@ -17482,7 +17828,14 @@
    },
    "nach": [
     "2026-11-26|lnb|passage|lnDossierRepository.phaseSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|lnDossierRepository.phaseSetzen#kontrolle",
@@ -17827,7 +18180,14 @@
    ],
    "nach": [
     "2026-11-26|lnb|passage|rechnungRepository.bestaetigen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|rechnungRepository.bestaetigen#kontrolle",
@@ -18189,7 +18549,14 @@
    ],
    "nach": [
     "2026-11-26|lnb|passage|rechnungRepository.zeitraumZuordnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|rechnungRepository.zeitraumZuordnen#kontrolle",
@@ -18599,7 +18966,14 @@
    "nach": [
     "2026-11-26|lohn|passage|bueroRepository.bearbeiten#kontrolle",
     "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|bueroRepository.bearbeiten#kontrolle",
@@ -18933,7 +19307,14 @@
    ],
    "nach": [
     "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|bueroRepository.eintragen#kontrolle",
@@ -19273,7 +19654,14 @@
    ],
    "nach": [
     "2026-11-26|lohn|passage|bueroRepository.konditionSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|bueroRepository.konditionSetzen#kontrolle",
@@ -19611,7 +19999,14 @@
    ],
    "nach": [
     "2026-11-26|lohn|passage|bueroRepository.monatPruefen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|bueroRepository.monatPruefen#kontrolle",
@@ -19949,7 +20344,14 @@
    ],
    "nach": [
     "2026-11-26|lohn|passage|bueroRepository.monatSchliessen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|bueroRepository.monatSchliessen#kontrolle",
@@ -20283,7 +20685,14 @@
    "nach": [
     "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle",
     "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|bueroRepository.pruefen#kontrolle",
@@ -20622,7 +21031,14 @@
    ],
    "nach": [
     "2026-11-26|lohn|passage|lohnRepository.freigeben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|lohnRepository.freigeben#kontrolle",
@@ -20984,7 +21400,14 @@
    ],
    "nach": [
     "2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|materialRepository.bewegungBuchen#kontrolle",
@@ -21382,7 +21805,14 @@
    ],
    "nach": [
     "2026-11-26|material|passage|materialRepository.fehlschlagVerbuchen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|materialRepository.fehlschlagVerbuchen#kontrolle",
@@ -21719,7 +22149,14 @@
    },
    "nach": [
     "2026-11-26|mitarbeiter|passage|materialRepository.nichtErhaltenMelden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|veraltet|materialRepository.nichtErhaltenMelden#kontrolle",
@@ -22044,7 +22481,14 @@
    ],
    "nach": [
     "2026-11-26|gf|passage|materialRepository.qrEinzelKategorieSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|teamleiter|veraltet|materialRepository.qrEinzelKategorieSetzen#kontrolle",
@@ -22420,7 +22864,14 @@
    },
    "nach": [
     "2026-11-26|material|passage|materialRepository.verbrauchsartSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|materialRepository.verbrauchsartSetzen#kontrolle",
@@ -22831,7 +23282,14 @@
    ],
    "nach": [
     "2026-11-26|material|passage|materialRepository.verlustBuchen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|materialRepository.verlustBuchen#kontrolle",
@@ -23777,7 +24235,15 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.erinnern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|notificationsRepository.erinnern#kontrolle",
@@ -24103,7 +24569,15 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.markAlleGelesen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|notificationsRepository.markAlleGelesen#kontrolle",
@@ -24414,7 +24888,15 @@
    "text": "mitarbeiter (sans le droit) tente notificationsRepository.sende : refus, l'action est absente de son écran",
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.sende#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|notificationsRepository.sende#kontrolle",
@@ -24796,7 +25278,15 @@
    "text": "mitarbeiter (sans le droit) tente notificationsRepository.sendeAlle : refus, l'action est absente de son écran",
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.sendeAlle#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|notificationsRepository.sendeAlle#kontrolle",
@@ -25201,7 +25691,14 @@
    "nach": [
     "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle",
     "2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|projekteRepository.nachtragErfassen#kontrolle",
@@ -25629,7 +26126,14 @@
    "nach": [
     "2026-11-26|projektmanager|passage|projekteRepository.nachtragStatus#kontrolle",
     "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|projekteRepository.nachtragStatus#kontrolle",
@@ -25974,7 +26478,14 @@
    ],
    "nach": [
     "2026-11-26|master|passage|bilanzRepository.wochenbildVormerken#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "einsatzleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|master|veraltet|bilanzRepository.wochenbildVormerken#kontrolle",
@@ -26422,7 +26933,14 @@
    ],
    "nach": [
     "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "projektmanager"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|entscheidungRepository.vorschlagen#kontrolle",
@@ -26838,7 +27356,14 @@
    ],
    "nach": [
     "2026-11-26|statistiker|passage|statistikRepository.eigeneKostenSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|statistikRepository.eigeneKostenSpeichern#kontrolle",
@@ -27170,7 +27695,14 @@
    ],
    "nach": [
     "2026-11-26|statistiker|passage|wirtschaftRegelnRepository.setzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "projektmanager"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|wirtschaftRegelnRepository.setzen#kontrolle",
@@ -27186,6 +27718,8 @@
    "torOrt": "src/modules/statistik/entscheidungen.js:248",
    "eingabe": {
     "patch": {
+     "margeGruen": 15,
+     "margeOrange": 6,
      "qualitaetMin": 80
     },
     "akteur": "Bettina Rau",
@@ -27504,7 +28038,14 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|unterkunftRepository.tagSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|unterkunftRepository.tagSetzen#kontrolle",
@@ -27823,7 +28364,15 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentAblaufMelden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|verwaltung|ohne-s3|verwaltungRepository.dokumentAblaufMelden#kontrolle",
@@ -28170,7 +28719,14 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentPruefen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.dokumentPruefen#kontrolle",
@@ -28496,7 +29052,14 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.dokumentSpeichern#kontrolle",
@@ -29096,7 +29659,14 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle",
@@ -29431,7 +30001,14 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle",
@@ -29779,7 +30356,14 @@
    ],
    "nach": [
     "2026-11-26|teamleiter|passage|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
@@ -30125,7 +30709,14 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.funktionenSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.funktionenSetzen#kontrolle",
@@ -30462,7 +31053,14 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.psaArtikelSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.psaArtikelSpeichern#kontrolle",
@@ -30786,7 +31384,14 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungLiefern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.psaBestellungLiefern#kontrolle",
@@ -31117,7 +31722,14 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungSpeichern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.psaBestellungSpeichern#kontrolle",
@@ -31736,7 +32348,14 @@
    },
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.uebertragVerfallBuchen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.uebertragVerfallBuchen#kontrolle",
@@ -32045,7 +32664,14 @@
    },
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.urlaubJahrUebernehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.urlaubJahrUebernehmen#kontrolle",
@@ -32380,7 +33006,14 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.durchfuehrungSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|zeitbefundRepository.durchfuehrungSetzen#kontrolle",
@@ -32733,7 +33366,14 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.istSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|zeitbefundRepository.istSetzen#kontrolle",
@@ -33084,7 +33724,14 @@
    },
    "nach": [
     "2026-11-26|mitarbeiter|passage|zeitbefundRepository.melden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|veraltet|zeitbefundRepository.melden#kontrolle",
@@ -33499,7 +34146,14 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|zeitbefundRepository.qualifizieren#kontrolle",
@@ -33651,7 +34305,12 @@
    "text": "LIVE RIGHT REMOVED (V1) de anschlaegeRepository.migriereVomLegacy : V1 : la porte ne juge pas le droit. Le droit anschlaege est retiré à Material ; la migration lancée pour sa session passe quand même, le refus n'existe chez aucun appelant (App.jsx:1573 la lance au démarrage)",
    "nach": [
     "2026-11-26|master|passage|anschlaegeRepository.migriereVomLegacy#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "anschlaege"
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|ohne-v1|notationRepository.bewertungEinmalig#kontrolle",
@@ -33706,7 +34365,12 @@
    "text": "LIVE RIGHT REMOVED (V1) de notationRepository.bewertungEinmalig : V1 : le droit Durchführung de l'Einsatzleitung est retiré dans la Rechte-Matrix puis bewertungEinmalig est appelée directement : elle écrit encore, car elle ne juge pas le droit ; le refus vit chez l'appelant durchfuehrungRepository.setzen",
    "nach": [
     "2026-11-26|einsatzleiter|passage|notationRepository.bewertungEinmalig#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "durchfuehrung"
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|ohne-v1|notationRepository.puenktlichkeitBuchen#kontrolle",
@@ -33784,7 +34448,12 @@
    ],
    "nach": [
     "2026-11-26|mitarbeiter|passage|notationRepository.puenktlichkeitBuchen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "antraege"
+    }
+   }
   },
   {
    "id": "2026-11-26|verwaltung|ohne-v1|verwaltungRepository.dokumentTypenDublettenZusammenfuehren#kontrolle",
@@ -33844,7 +34513,12 @@
    },
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypenDublettenZusammenfuehren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-11-26|verwaltung|ohne-v1|verwaltungRepository.standardTypenSicherstellen#kontrolle",
@@ -33904,7 +34578,12 @@
    },
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.standardTypenSicherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "verwaltung"
+    }
+   }
   },
   {
    "id": "2026-11-26|master|rechte-entzug|abwesenheit|fahrgemeinschaft#kontrolle",
@@ -34043,7 +34722,12 @@
    ],
    "nach": [
     "2026-11-26|master|rechte-entzug|abwesenheit|fahrgemeinschaft#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "abwesenheit"
+    }
+   }
   },
   {
    "id": "2026-11-26|master|rechte-rueckgabe|abwesenheit|fahrgemeinschaft#kontrolle",
@@ -34231,7 +34915,12 @@
    "nach": [
     "2026-11-26|master|rechte-entzug|anschlaege|projektmanager#kontrolle",
     "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "anschlaege"
+    }
+   }
   },
   {
    "id": "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.erstellen#kontrolle",
@@ -34312,7 +35001,12 @@
    ],
    "nach": [
     "2026-11-26|master|rechte-entzug|anschlaege|projektmanager#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "anschlaege"
+    }
+   }
   },
   {
    "id": "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.loeschen#kontrolle",
@@ -34388,7 +35082,12 @@
    "nach": [
     "2026-11-26|master|rechte-entzug|anschlaege|projektmanager#kontrolle",
     "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "anschlaege"
+    }
+   }
   },
   {
    "id": "2026-11-26|master|rechte-rueckgabe|anschlaege|projektmanager#kontrolle",
@@ -34576,7 +35275,12 @@
    "nach": [
     "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle",
     "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "buero"
+    }
+   }
   },
   {
    "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.eintragen#kontrolle",
@@ -34659,7 +35363,12 @@
    ],
    "nach": [
     "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "buero"
+    }
+   }
   },
   {
    "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.konditionEntfernen#kontrolle",
@@ -34740,7 +35449,12 @@
    ],
    "nach": [
     "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "buero"
+    }
+   }
   },
   {
    "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.konditionSetzen#kontrolle",
@@ -34826,7 +35540,12 @@
    ],
    "nach": [
     "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "buero"
+    }
+   }
   },
   {
    "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.loeschen#kontrolle",
@@ -34908,7 +35627,12 @@
    "nach": [
     "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle",
     "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "buero"
+    }
+   }
   },
   {
    "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.monatOeffnen#kontrolle",
@@ -34989,7 +35713,12 @@
    ],
    "nach": [
     "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "buero"
+    }
+   }
   },
   {
    "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.monatPruefen#kontrolle",
@@ -35068,7 +35797,12 @@
    ],
    "nach": [
     "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "buero"
+    }
+   }
   },
   {
    "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.monatSchliessen#kontrolle",
@@ -35148,7 +35882,12 @@
    ],
    "nach": [
     "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "buero"
+    }
+   }
   },
   {
    "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.pruefen#kontrolle",
@@ -35228,7 +35967,12 @@
    "nach": [
     "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle",
     "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "buero"
+    }
+   }
   },
   {
    "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.pruefungAufheben#kontrolle",
@@ -35310,7 +36054,12 @@
    "nach": [
     "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle",
     "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "buero"
+    }
+   }
   },
   {
    "id": "2026-11-26|lohn|recht-entzogen|bueroRepository.wiederherstellen#kontrolle",
@@ -35390,7 +36139,12 @@
    ],
    "nach": [
     "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "buero"
+    }
+   }
   },
   {
    "id": "2026-11-26|master|rechte-rueckgabe|buero|lohn#kontrolle",
@@ -35832,7 +36586,12 @@
    "nach": [
     "2026-11-26|master|rechte-entzug|entscheidung_vorschlag|statistiker#kontrolle",
     "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "entscheidung_vorschlag"
+    }
+   }
   },
   {
    "id": "2026-11-26|statistiker|recht-entzogen|entscheidungRepository.vorschlagen#kontrolle",
@@ -35922,7 +36681,12 @@
    ],
    "nach": [
     "2026-11-26|master|rechte-entzug|entscheidung_vorschlag|statistiker#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "entscheidung_vorschlag"
+    }
+   }
   },
   {
    "id": "2026-11-26|master|rechte-rueckgabe|entscheidung_vorschlag|statistiker#kontrolle",
@@ -36123,7 +36887,12 @@
    ],
    "nach": [
     "2026-11-26|master|rechte-entzug|lohn_export|lohn#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "lohn_export"
+    }
+   }
   },
   {
    "id": "2026-11-26|master|rechte-rueckgabe|lohn_export|lohn#kontrolle",
@@ -36304,7 +37073,12 @@
    ],
    "nach": [
     "2026-11-26|master|rechte-entzug|sakra|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "sakra"
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|recht-entzogen|kanalRepository.pinnen#kontrolle",
@@ -36319,7 +37093,7 @@
    "tor": "kanalRepository.pinnen",
    "torOrt": "src/modules/ln/kanalRepository.js:64",
    "eingabe": {
-    "id": "{id du message posté par kanalRepository.senden}",
+    "id": "{id du message créé par kanalRepository.senden}",
     "on": true,
     "basis": {
      "art": "rest",
@@ -36383,8 +37157,14 @@
     "BE|teamleiter|teamleiter-sakra-kanal"
    ],
    "nach": [
-    "2026-11-26|master|rechte-entzug|sakra|einsatzleiter#kontrolle"
-   ]
+    "2026-11-26|master|rechte-entzug|sakra|einsatzleiter#kontrolle",
+    "2026-11-26|teamleiter|passage|kanalRepository.senden#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "sakra"
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|recht-entzogen|kanalRepository.senden#kontrolle",
@@ -36470,7 +37250,12 @@
    ],
    "nach": [
     "2026-11-26|master|rechte-entzug|sakra|einsatzleiter#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "sakra"
+    }
+   }
   },
   {
    "id": "2026-11-26|master|rechte-rueckgabe|sakra|einsatzleiter#kontrolle",
@@ -36581,7 +37366,12 @@
     "spielbar": false,
     "motif": "aucun écran propre : cascade de Anträge › Check-ins › ↩ Check-in korrigieren (checkinKorrigieren, antraege/repository.js:1558)"
    },
-   "text": "LIVE RIGHT REMOVED (V1) de notationRepository.puenktlichkeitStornieren : V1 : le droit Anträge de l'Einsatzleitung est retiré dans la Rechte-Matrix puis puenktlichkeitStornieren est appelée directement : elle retire encore la proposition, car elle ne juge pas le droit ; le refus vit chez l'appelant checkinKorrigieren"
+   "text": "LIVE RIGHT REMOVED (V1) de notationRepository.puenktlichkeitStornieren : V1 : le droit Anträge de l'Einsatzleitung est retiré dans la Rechte-Matrix puis puenktlichkeitStornieren est appelée directement : elle retire encore la proposition, car elle ne juge pas le droit ; le refus vit chez l'appelant checkinKorrigieren",
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "antraege"
+    }
+   }
   },
   {
    "id": "2026-11-26|projektmanager|ohne-grund|anschlaegeRepository.loeschen#kontrolle",
@@ -36804,7 +37594,12 @@
    "nach": [
     "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle",
     "2026-11-26|projektmanager|ohne-grund|anschlaegeRepository.loeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "anschlaegeRepository.erstellen"
+    }
+   }
   },
   {
    "id": "2026-11-26|statistiker|falscher-akteur|anschlaegeRepository.loeschen#kontrolle",
@@ -36880,7 +37675,14 @@
    "nach": [
     "2026-11-26|projektmanager|passage|anschlaegeRepository.loeschen#kontrolle",
     "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|anschlaegeRepository.loeschen#kontrolle",
@@ -37206,7 +38008,12 @@
    },
    "nach": [
     "2026-11-26|verwaltung|ohne-grund|sonstigeAntraegeRepository.antragLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "sonstigeAntraegeRepository.antragStellen"
+    }
+   }
   },
   {
    "id": "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragLoeschen#kontrolle",
@@ -37279,7 +38086,14 @@
    },
    "nach": [
     "2026-11-26|verwaltung|passage|sonstigeAntraegeRepository.antragLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|sonstigeAntraegeRepository.antragLoeschen#kontrolle",
@@ -37591,7 +38405,12 @@
    "nach": [
     "2026-11-26|mitarbeiter|passage|sonstigeAntraegeRepository.checkinBuchen#kontrolle",
     "2026-11-26|einsatzleiter|ohne-g0|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "sonstigeAntraegeRepository.checkinBuchen"
+    }
+   }
   },
   {
    "id": "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
@@ -37670,7 +38489,14 @@
    "nach": [
     "2026-11-26|einsatzleiter|passage|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
     "2026-11-26|mitarbeiter|passage|sonstigeAntraegeRepository.checkinBuchen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
@@ -37990,7 +38816,12 @@
    "nach": [
     "2026-11-26|gf|passage|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
     "2026-11-26|gf|ohne-grund|sonstigeAntraegeRepository.genehmigungZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "sonstigeAntraegeRepository.antragBearbeiten"
+    }
+   }
   },
   {
    "id": "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.genehmigungZuruecknehmen#kontrolle",
@@ -38065,7 +38896,14 @@
    },
    "nach": [
     "2026-11-26|gf|passage|sonstigeAntraegeRepository.genehmigungZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|teamleiter|veraltet|sonstigeAntraegeRepository.genehmigungZuruecknehmen#kontrolle",
@@ -38324,7 +39162,12 @@
    },
    "nach": [
     "2026-11-26|mitarbeiter|passage|sonstigeAntraegeRepository.antragStellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "sonstigeAntraegeRepository.antragStellen"
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zeileEntfernt#kontrolle",
@@ -38476,7 +39319,12 @@
    },
    "nach": [
     "2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "bestaetigungRepository.antwort"
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zuruecknehmen#kontrolle",
@@ -38640,7 +39488,12 @@
    ],
    "nach": [
     "2026-11-26|mitarbeiter|passage|bestaetigungRepository.wocheBestaetigen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "bestaetigungRepository.wocheBestaetigen"
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|passage|chatRepository.lesungZuruecknehmen#kontrolle",
@@ -38805,7 +39658,12 @@
    ],
    "nach": [
     "2026-11-26|mitarbeiter|passage|chatRepository.alsGelesen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "chatRepository.alsGelesen"
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|falscher-akteur|chatRepository.lesungZuruecknehmen#kontrolle",
@@ -38885,7 +39743,15 @@
    ],
    "nach": [
     "2026-11-26|mitarbeiter|passage|chatRepository.lesungZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m02"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|veraltet|chatRepository.lesungZuruecknehmen#kontrolle",
@@ -39215,7 +40081,12 @@
    ],
    "nach": [
     "2026-11-26|mitarbeiter|ohne-grund|chatRepository.nachrichtZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "chatRepository.senden"
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|falscher-akteur|chatRepository.nachrichtZuruecknehmen#kontrolle",
@@ -39296,7 +40167,14 @@
    ],
    "nach": [
     "2026-11-26|mitarbeiter|passage|chatRepository.nachrichtZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "einsatzleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|veraltet|chatRepository.nachrichtZuruecknehmen#kontrolle",
@@ -39609,7 +40487,12 @@
    "nach": [
     "2026-11-26|einsatzleiter|passage|faelleRepository.antworten#kontrolle",
     "2026-11-26|master|ohne-grund|faelleRepository.entfernenWo#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "faelleRepository.antworten"
+    }
+   }
   },
   {
    "id": "2026-11-26|statistiker|falscher-akteur|faelleRepository.entfernenWo#kontrolle",
@@ -39683,7 +40566,14 @@
    },
    "nach": [
     "2026-11-26|master|passage|faelleRepository.entfernenWo#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|faelleRepository.entfernenWo#kontrolle",
@@ -39948,7 +40838,12 @@
    "funktion": [
     "BE|fahrgemeinschaft|fg-ablehnen",
     "BE|einsatzleiter|einsatzleiter-fg-vorschlag-valider"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fahrgemeinschaftenRepository.bestaetigen"
+    }
+   }
   },
   {
    "id": "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.bestaetigungAufheben#kontrolle",
@@ -40149,7 +41044,12 @@
    ],
    "nach": [
     "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.bestaetigen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fahrgemeinschaftenRepository.bestaetigen"
+    }
+   }
   },
   {
    "id": "2026-11-26|verwaltung|passage|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
@@ -40292,7 +41192,12 @@
    "text": "Petra Sommer : la cascade de l'Austritt sur le registre des Fahrgemeinschaften traitées : la personne quitte ses trajets vivants (conducteur : fahrerFehlt, le nom reste ; passager : weg), une cloche pour fahrgemeinschaft (fahrgemeinschaftenRepository.mitarbeiterEntfernt), passage du geste",
    "nach": [
     "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.bestaetigen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fahrgemeinschaftenRepository.bestaetigen"
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|passage|fahrgemeinschaftenRepository.stornoKaskade#kontrolle",
@@ -40460,7 +41365,12 @@
    "text": "Marek Wolf : la cascade de l'annulation d'une Schicht sur les Fahrgemeinschaften du jour et du chantier : dissoute (Beendet) si plus personne ne va au chantier, sinon Problem avec un cas et des avis (fahrgemeinschaftenRepository.stornoKaskade), passage du geste",
    "nach": [
     "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.bestaetigen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fahrgemeinschaftenRepository.bestaetigen"
+    }
+   }
   },
   {
    "id": "2026-11-26|fahrgemeinschaft|ohne-grund|fgVorschlagRepository.entfernen#kontrolle",
@@ -40676,7 +41586,12 @@
    ],
    "nach": [
     "2026-11-26|fahrgemeinschaft|ohne-grund|fgVorschlagRepository.entfernen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fgVorschlagRepository.speichern"
+    }
+   }
   },
   {
    "id": "2026-11-26|statistiker|falscher-akteur|fgVorschlagRepository.entfernen#kontrolle",
@@ -40744,7 +41659,14 @@
    ],
    "nach": [
     "2026-11-26|fahrgemeinschaft|passage|fgVorschlagRepository.entfernen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|fgVorschlagRepository.entfernen#kontrolle",
@@ -40958,7 +41880,12 @@
    },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fuhrparkRepository.zuordnen"
+    }
+   }
   },
   {
    "id": "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollWiderrufen#kontrolle",
@@ -41123,7 +42050,12 @@
    ],
    "nach": [
     "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollAnlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fuhrparkRepository.protokollAnlegen"
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|passage|koordinationRepository.berichtLoeschen#kontrolle",
@@ -41283,7 +42215,12 @@
    },
    "funktion": [
     "BE|gf|chefin-bericht-loeschen"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "koordinationRepository.berichtSpeichern"
+    }
+   }
   },
   {
    "id": "2026-11-26|teamleiter|passage|koordinationRepository.todoLoeschen#kontrolle",
@@ -41450,7 +42387,12 @@
    },
    "funktion": [
     "BE|teamleiter|teamleiter-aufgabe-loeschen"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "koordinationRepository.todoSpeichern"
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|passage|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
@@ -41612,7 +42554,12 @@
    ],
    "nach": [
     "2026-11-26|teamleiter|passage|koordinationRepository.todoOrganisationAkzeptieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "koordinationRepository.todoOrganisationAkzeptieren"
+    }
+   }
   },
   {
    "id": "2026-11-26|teamleiter|passage|koordinationRepository.zielLoeschen#kontrolle",
@@ -41772,7 +42719,12 @@
    },
    "funktion": [
     "BE|teamleiter|teamleiter-ziel-loeschen"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "koordinationRepository.zielSpeichern"
+    }
+   }
   },
   {
    "id": "2026-11-26|kraftstoff|ohne-grund|kraftstoffRepository.ablehnen#kontrolle",
@@ -42072,7 +43024,14 @@
    ],
    "nach": [
     "2026-11-26|kraftstoff|passage|kraftstoffRepository.ablehnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|kraftstoffRepository.ablehnen#kontrolle",
@@ -42652,7 +43611,14 @@
    ],
    "nach": [
     "2026-11-26|kraftstoff|passage|kraftstoffRepository.freigabeKorrigieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|kraftstoffRepository.freigabeKorrigieren#kontrolle",
@@ -43209,7 +44175,14 @@
    },
    "nach": [
     "2026-11-26|lnb|passage|lnDossierRepository.phaseZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|lnDossierRepository.phaseZuruecknehmen#kontrolle",
@@ -43540,7 +44513,12 @@
    ],
    "nach": [
     "2026-11-26|lnb|ohne-grund|rechnungRepository.ablehnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "rechnungRepository.bestaetigen"
+    }
+   }
   },
   {
    "id": "2026-11-26|qm|falscher-akteur|rechnungRepository.ablehnen#kontrolle",
@@ -43623,7 +44601,14 @@
    ],
    "nach": [
     "2026-11-26|lnb|passage|rechnungRepository.ablehnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|rechnungRepository.ablehnen#kontrolle",
@@ -43951,7 +44936,12 @@
    ],
    "nach": [
     "2026-11-26|lnb|ohne-grund|rechnungRepository.aufheben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "rechnungRepository.bestaetigen"
+    }
+   }
   },
   {
    "id": "2026-11-26|qm|falscher-akteur|rechnungRepository.aufheben#kontrolle",
@@ -44032,7 +45022,14 @@
    ],
    "nach": [
     "2026-11-26|lnb|passage|rechnungRepository.aufheben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|rechnungRepository.aufheben#kontrolle",
@@ -44363,7 +45360,12 @@
    ],
    "nach": [
     "2026-11-26|lohn|ohne-grund|bueroRepository.konditionEntfernen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "bueroRepository.konditionSetzen"
+    }
+   }
   },
   {
    "id": "2026-11-26|qm|falscher-akteur|bueroRepository.konditionEntfernen#kontrolle",
@@ -44444,7 +45446,14 @@
    ],
    "nach": [
     "2026-11-26|lohn|passage|bueroRepository.konditionEntfernen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|bueroRepository.konditionEntfernen#kontrolle",
@@ -44788,7 +45797,12 @@
    "nach": [
     "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle",
     "2026-11-26|lohn|ohne-grund|bueroRepository.loeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "bueroRepository.eintragen"
+    }
+   }
   },
   {
    "id": "2026-11-26|qm|falscher-akteur|bueroRepository.loeschen#kontrolle",
@@ -44870,7 +45884,14 @@
    "nach": [
     "2026-11-26|lohn|passage|bueroRepository.loeschen#kontrolle",
     "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|bueroRepository.loeschen#kontrolle",
@@ -45214,7 +46235,12 @@
    ],
    "nach": [
     "2026-11-26|lohn|ohne-g0|bueroRepository.monatOeffnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "bueroRepository.monatSchliessen"
+    }
+   }
   },
   {
    "id": "2026-11-26|qm|falscher-akteur|bueroRepository.monatOeffnen#kontrolle",
@@ -45295,7 +46321,14 @@
    ],
    "nach": [
     "2026-11-26|lohn|passage|bueroRepository.monatOeffnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|bueroRepository.monatOeffnen#kontrolle",
@@ -45637,7 +46670,12 @@
    "nach": [
     "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle",
     "2026-11-26|lohn|ohne-grund|bueroRepository.pruefungAufheben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "bueroRepository.pruefen"
+    }
+   }
   },
   {
    "id": "2026-11-26|qm|falscher-akteur|bueroRepository.pruefungAufheben#kontrolle",
@@ -45719,7 +46757,14 @@
    "nach": [
     "2026-11-26|lohn|passage|bueroRepository.pruefungAufheben#kontrolle",
     "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|bueroRepository.pruefungAufheben#kontrolle",
@@ -46072,7 +47117,12 @@
    ],
    "nach": [
     "2026-11-26|lohn|ohne-grund|lohnRepository.freigabeZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lohnRepository.freigeben"
+    }
+   }
   },
   {
    "id": "2026-11-26|qm|falscher-akteur|lohnRepository.freigabeZuruecknehmen#kontrolle",
@@ -46155,7 +47205,14 @@
    ],
    "nach": [
     "2026-11-26|lohn|passage|lohnRepository.freigabeZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|lohnRepository.freigabeZuruecknehmen#kontrolle",
@@ -46402,7 +47459,12 @@
    "funktion": [
     "BE|material|material-storno-position",
     "BE|gf|chefin-material-admin"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "materialRepository.bewegungBuchen"
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|ohne-grund|materialRepository.bewegungenLeeren#kontrolle",
@@ -46633,7 +47695,12 @@
    "nach": [
     "2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle",
     "2026-11-26|gf|ohne-grund|materialRepository.bewegungenLeeren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "materialRepository.bewegungBuchen"
+    }
+   }
   },
   {
    "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.bewegungenLeeren#kontrolle",
@@ -46713,7 +47780,14 @@
    ],
    "nach": [
     "2026-11-26|gf|passage|materialRepository.bewegungenLeeren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|teamleiter|veraltet|materialRepository.bewegungenLeeren#kontrolle",
@@ -47052,7 +48126,12 @@
    "nach": [
     "2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle",
     "2026-11-26|material|ohne-grund|materialRepository.bewegungLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "materialRepository.bewegungBuchen"
+    }
+   }
   },
   {
    "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.bewegungLoeschen#kontrolle",
@@ -47134,7 +48213,14 @@
    "nach": [
     "2026-11-26|material|passage|materialRepository.bewegungLoeschen#kontrolle",
     "2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|materialRepository.bewegungLoeschen#kontrolle",
@@ -47462,7 +48548,12 @@
    "nach": [
     "2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle",
     "2026-11-26|material|ohne-g0|materialRepository.bewegungMengeKorrigieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "materialRepository.bewegungBuchen"
+    }
+   }
   },
   {
    "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.bewegungMengeKorrigieren#kontrolle",
@@ -47545,7 +48636,14 @@
    ],
    "nach": [
     "2026-11-26|material|passage|materialRepository.bewegungMengeKorrigieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|materialRepository.bewegungMengeKorrigieren#kontrolle",
@@ -47883,7 +48981,12 @@
    ],
    "nach": [
     "2026-11-26|material|ohne-grund|materialRepository.fehlschlagAufheben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "materialRepository.fehlschlagVerbuchen"
+    }
+   }
   },
   {
    "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.fehlschlagAufheben#kontrolle",
@@ -47963,7 +49066,14 @@
    ],
    "nach": [
     "2026-11-26|material|passage|materialRepository.fehlschlagAufheben#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|materialRepository.fehlschlagAufheben#kontrolle",
@@ -48199,7 +49309,12 @@
    ],
    "nach": [
     "2026-11-26|material|passage|materialRepository.bewegungBuchen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "materialRepository.bewegungBuchen"
+    }
+   }
   },
   {
    "id": "2026-11-26|material|ohne-grund|materialRepository.nichtErhaltenZuruecknehmen#kontrolle",
@@ -48415,7 +49530,12 @@
    "nach": [
     "2026-11-26|mitarbeiter|passage|materialRepository.nichtErhaltenMelden#kontrolle",
     "2026-11-26|material|ohne-grund|materialRepository.nichtErhaltenZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "materialRepository.nichtErhaltenMelden"
+    }
+   }
   },
   {
    "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.nichtErhaltenZuruecknehmen#kontrolle",
@@ -48481,7 +49601,14 @@
    "nach": [
     "2026-11-26|material|passage|materialRepository.nichtErhaltenZuruecknehmen#kontrolle",
     "2026-11-26|mitarbeiter|passage|materialRepository.nichtErhaltenMelden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|materialRepository.nichtErhaltenZuruecknehmen#kontrolle",
@@ -48702,7 +49829,12 @@
    "text": "Marek Wolf : le point de note -5 posé par une détection (retiré quand le constat « nicht durchgeführt » est repris) (notationRepository.bewertungZuruecknehmen), passage du geste",
    "nach": [
     "2026-11-26|einsatzleiter|passage|notationRepository.bewertungEinmalig#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "notationRepository.bewertungEinmalig"
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|passage|notationRepository.puenktlichkeitStornieren#kontrolle",
@@ -48848,7 +49980,12 @@
    "text": "Marek Wolf : la proposition et le point de ponctualité d'un check-in repris (quand le pointage est corrigé) (notationRepository.puenktlichkeitStornieren), passage du geste",
    "nach": [
     "2026-11-26|mitarbeiter|passage|notationRepository.puenktlichkeitBuchen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "notationRepository.puenktlichkeitBuchen"
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|notationRepository.puenktlichkeitStornieren#kontrolle",
@@ -49228,7 +50365,12 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|ohne-grund|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "notificationsRepository.markAlleGelesen"
+    }
+   }
   },
   {
    "id": "2026-11-26|lohn|falscher-akteur|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle",
@@ -49307,7 +50449,14 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "lohn"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|veraltet|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle",
@@ -49554,7 +50703,12 @@
    "text": "Marek Wolf : une cloche retirée de state:notifv2 par son émetteur (§11.1) avec son accusé de lecture effacé ; ligne notification_zurueckgezogen quand elle retire vraiment (notificationsRepository.zurueckziehen), passage du geste",
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.sende#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "notificationsRepository.sende"
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|falscher-akteur|notificationsRepository.zurueckziehen#kontrolle",
@@ -49618,7 +50772,15 @@
    "text": "mitarbeiter (sans le droit) tente notificationsRepository.zurueckziehen : refus, l'action est absente de son écran",
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.zurueckziehen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|notificationsRepository.zurueckziehen#kontrolle",
@@ -49846,7 +51008,12 @@
    "text": "Marek Wolf : un lot de cloches retiré de state:notifv2 en une écriture avec leurs accusés effacés ; une ligne notifications_zurueckgezogen pour le lot (notificationsRepository.zurueckziehenAlle), passage du geste",
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.sendeAlle#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "notificationsRepository.sendeAlle"
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|falscher-akteur|notificationsRepository.zurueckziehenAlle#kontrolle",
@@ -49914,7 +51081,15 @@
    "text": "mitarbeiter (sans le droit) tente notificationsRepository.zurueckziehenAlle : refus, l'action est absente de son écran",
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.zurueckziehenAlle#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "mitarbeiter",
+      "konto": "p-vt2609-m01"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|notificationsRepository.zurueckziehenAlle#kontrolle",
@@ -50234,7 +51409,12 @@
    "nach": [
     "2026-11-26|statistiker|ohne-g0|entscheidungRepository.korrigieren#kontrolle",
     "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "entscheidungRepository.vorschlagen"
+    }
+   }
   },
   {
    "id": "2026-11-26|projektmanager|falscher-akteur|entscheidungRepository.korrigieren#kontrolle",
@@ -50318,7 +51498,14 @@
    "nach": [
     "2026-11-26|statistiker|passage|entscheidungRepository.korrigieren#kontrolle",
     "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "projektmanager"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|entscheidungRepository.korrigieren#kontrolle",
@@ -50657,7 +51844,12 @@
    ],
    "nach": [
     "2026-11-26|statistiker|ohne-grund|statistikRepository.eigeneKostenLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "statistikRepository.eigeneKostenSpeichern"
+    }
+   }
   },
   {
    "id": "2026-11-26|qm|falscher-akteur|statistikRepository.eigeneKostenLoeschen#kontrolle",
@@ -50738,7 +51930,14 @@
    ],
    "nach": [
     "2026-11-26|statistiker|passage|statistikRepository.eigeneKostenLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|statistikRepository.eigeneKostenLoeschen#kontrolle",
@@ -51059,7 +52258,12 @@
    "nach": [
     "2026-11-26|statistiker|passage|wirtschaftRegelnRepository.setzen#kontrolle",
     "2026-11-26|statistiker|ohne-grund|wirtschaftRegelnRepository.zuruecksetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "wirtschaftRegelnRepository.setzen"
+    }
+   }
   },
   {
    "id": "2026-11-26|projektmanager|falscher-akteur|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
@@ -51138,7 +52342,14 @@
    ],
    "nach": [
     "2026-11-26|statistiker|passage|wirtschaftRegelnRepository.zuruecksetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "projektmanager"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
@@ -51557,7 +52768,12 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|ohne-grund|verwaltungRepository.dokumentLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.dokumentSpeichern"
+    }
+   }
   },
   {
    "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentLoeschen#kontrolle",
@@ -51638,7 +52854,14 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.dokumentLoeschen#kontrolle",
@@ -51979,7 +53202,12 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|ohne-grund|verwaltungRepository.dokumentTypLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.dokumentTypSpeichern"
+    }
+   }
   },
   {
    "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentTypLoeschen#kontrolle",
@@ -52060,7 +53288,14 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypLoeschen#kontrolle",
@@ -52076,6 +53311,7 @@
    "torOrt": "src/modules/verwaltung/repository.js:3125",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ B}",
+    "name": "LAUF 4 Essai-Typ B",
     "akteur": "Bettina Rau",
     "grund": "LAUF 4, second onglet : autre type de test",
     "_zweitesOnglet": {
@@ -52599,7 +53835,14 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.psaArtikelLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.psaArtikelLoeschen#kontrolle",
@@ -53002,7 +54245,14 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.psaBestellungLoeschen#kontrolle",
@@ -53405,7 +54655,14 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.psaLieferungStornieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.psaLieferungStornieren#kontrolle",
@@ -53834,6 +55091,11 @@
      "ze-korrektur"
     ],
     "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1145 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+   },
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "zeitbefundRepository.melden"
+    }
    }
   },
   {
@@ -53999,7 +55261,12 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "zeitbefundRepository.qualifizieren"
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|ohne-g0|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
@@ -54220,7 +55487,12 @@
    "nach": [
     "2026-11-26|verwaltung|passage|sonstigeAntraegeRepository.antragLoeschen#kontrolle",
     "2026-11-26|gf|ohne-g0|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "sonstigeAntraegeRepository.antragLoeschen"
+    }
+   }
   },
   {
    "id": "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
@@ -54295,7 +55567,14 @@
    },
    "nach": [
     "2026-11-26|gf|passage|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|teamleiter|veraltet|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
@@ -54579,7 +55858,12 @@
    ],
    "nach": [
     "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.ablehnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fahrgemeinschaftenRepository.ablehnen"
+    }
+   }
   },
   {
    "id": "2026-11-26|kraftstoff|ohne-g0|kraftstoffRepository.anfrageWiederOeffnen#kontrolle",
@@ -54885,7 +56169,14 @@
    ],
    "nach": [
     "2026-11-26|kraftstoff|passage|kraftstoffRepository.anfrageWiederOeffnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|kraftstoffRepository.anfrageWiederOeffnen#kontrolle",
@@ -55150,7 +56441,12 @@
    ],
    "nach": [
     "2026-11-26|lnb|passage|rechnungRepository.ablehnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "rechnungRepository.ablehnen"
+    }
+   }
   },
   {
    "id": "2026-11-26|qm|falscher-akteur|rechnungRepository.vorschlagWiederherstellen#kontrolle",
@@ -55230,7 +56526,14 @@
    ],
    "nach": [
     "2026-11-26|lnb|passage|rechnungRepository.vorschlagWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|rechnungRepository.vorschlagWiederherstellen#kontrolle",
@@ -55494,7 +56797,12 @@
    ],
    "nach": [
     "2026-11-26|lohn|passage|bueroRepository.loeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "bueroRepository.loeschen"
+    }
+   }
   },
   {
    "id": "2026-11-26|qm|falscher-akteur|bueroRepository.wiederherstellen#kontrolle",
@@ -55574,7 +56882,14 @@
    ],
    "nach": [
     "2026-11-26|lohn|passage|bueroRepository.wiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|bueroRepository.wiederherstellen#kontrolle",
@@ -55831,7 +57146,12 @@
    ],
    "nach": [
     "2026-11-26|material|passage|materialRepository.ausgabeStornieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "materialRepository.ausgabeStornieren"
+    }
+   }
   },
   {
    "id": "2026-11-26|statistiker|ohne-g0|statistikRepository.eigeneKostenWiederherstellen#kontrolle",
@@ -56063,7 +57383,12 @@
    "nach": [
     "2026-11-26|statistiker|passage|statistikRepository.eigeneKostenLoeschen#kontrolle",
     "2026-11-26|statistiker|ohne-g0|statistikRepository.eigeneKostenWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "statistikRepository.eigeneKostenLoeschen"
+    }
+   }
   },
   {
    "id": "2026-11-26|qm|falscher-akteur|statistikRepository.eigeneKostenWiederherstellen#kontrolle",
@@ -56144,7 +57469,14 @@
    ],
    "nach": [
     "2026-11-26|statistiker|passage|statistikRepository.eigeneKostenWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|statistikRepository.eigeneKostenWiederherstellen#kontrolle",
@@ -56405,7 +57737,12 @@
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokument-endgueltig"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.dokumentLoeschen"
+    }
+   }
   },
   {
    "id": "2026-11-26|verwaltung|ohne-grund|verwaltungRepository.dokumentTypEndgueltigLoeschen#kontrolle",
@@ -56643,7 +57980,12 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|ohne-grund|verwaltungRepository.dokumentTypEndgueltigLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.dokumentTypLoeschen"
+    }
+   }
   },
   {
    "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentTypEndgueltigLoeschen#kontrolle",
@@ -56725,7 +58067,14 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypEndgueltigLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypEndgueltigLoeschen#kontrolle",
@@ -57055,7 +58404,12 @@
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypLoeschen#kontrolle",
     "2026-11-26|verwaltung|ohne-g0|verwaltungRepository.dokumentTypWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.dokumentTypLoeschen"
+    }
+   }
   },
   {
    "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentTypWiederherstellen#kontrolle",
@@ -57137,7 +58491,14 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypWiederherstellen#kontrolle",
@@ -57471,7 +58832,12 @@
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentLoeschen#kontrolle",
     "2026-11-26|verwaltung|ohne-g0|verwaltungRepository.dokumentWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.dokumentLoeschen"
+    }
+   }
   },
   {
    "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.dokumentWiederherstellen#kontrolle",
@@ -57555,7 +58921,14 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.dokumentWiederherstellen#kontrolle",
@@ -57955,7 +59328,14 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.psaArtikelWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
@@ -58356,7 +59736,14 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "qm"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|veraltet|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
@@ -58526,7 +59913,19 @@
    "nach": [
     "2026-11-26|projektmanager|passage|anschlaegeRepository.aendern#kontrolle",
     "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "anschlaegeRepository.aendern",
+     "eingabe": {
+      "id": "<id de l'Aushang rendu par erstellen>",
+      "titel": "LAUF 4, essai : Betriebsversammlung am Freitag",
+      "grund": "LAUF 4, essai R2 : ancien titre reposé",
+      "von": "Ruben Alt",
+      "vonRolle": "projektmanager"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|projektmanager|ohne-r2|anschlaegeRepository.erstellen#kontrolle",
@@ -58600,7 +59999,19 @@
    ],
    "nach": [
     "2026-11-26|projektmanager|passage|anschlaegeRepository.erstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "anschlaegeRepository.loeschen",
+     "eingabe": {
+      "id": "<id de l'Aushang rendu par erstellen>",
+      "titel": "LAUF 4, essai : Betriebsversammlung am Freitag",
+      "grund": "LAUF 4, essai : Aushang d'essai retiré",
+      "von": "Ruben Alt",
+      "vonRolle": "projektmanager"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|master|ohne-r2|anschlaegeRepository.migriereVomLegacy#kontrolle",
@@ -58647,7 +60058,12 @@
    "text": "RÜCKWEG (R2) de anschlaegeRepository.migriereVomLegacy : R2 ne s'applique pas à une reprise sans valeur ancienne à reposer : relancer la migration ne réécrit rien, et l'ancien Brett (state:brett, state:brettack) n'a jamais été touché ; relire state:brett : intact",
    "nach": [
     "2026-11-26|master|passage|anschlaegeRepository.migriereVomLegacy#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "anschlaegeRepository.migriereVomLegacy"
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|ohne-r2|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
@@ -58716,7 +60132,18 @@
    ],
    "nach": [
     "2026-11-26|gf|passage|sonstigeAntraegeRepository.antragBearbeiten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "sonstigeAntraegeRepository.antragBearbeiten",
+     "eingabe": {
+      "id": "vt2609-av-m12-vorschuss",
+      "status": "pruefung",
+      "notiz": "LAUF 4, essai R2 : la décision est rouverte",
+      "bearbeitetVon": "chefin"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|ohne-r2|chatRepository.nachrichtBearbeiten#kontrolle",
@@ -58784,7 +60211,18 @@
    ],
    "nach": [
     "2026-11-26|mitarbeiter|passage|chatRepository.nachrichtBearbeiten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "chatRepository.nachrichtBearbeiten",
+     "eingabe": {
+      "konvId": "b_23-11-29-11-26_b7",
+      "nachrichtId": "c-lauf4-k4-m07-01",
+      "text": "Treffpunkt Nürnberg 06:30 am Haupteingang",
+      "michId": "m07"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|ohne-r2|chatRepository.senden#kontrolle",
@@ -58853,7 +60291,18 @@
    ],
    "nach": [
     "2026-11-26|mitarbeiter|passage|chatRepository.senden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "chatRepository.nachrichtZuruecknehmen",
+     "eingabe": {
+      "konvId": "b_23-11-29-11-26_b7",
+      "nachrichtId": "c-lauf4-k4-m07-01",
+      "michId": "m07",
+      "grund": "LAUF 4, essai R2 : message envoyé retiré"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|ohne-r2|planungRepository.planKonfliktWahlSetzen#kontrolle",
@@ -58922,7 +60371,18 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|planungRepository.planKonfliktWahlSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "planungRepository.planKonfliktWahlSetzen",
+     "eingabe": {
+      "tag": "23.11-29.11.26",
+      "pfad": "blocks.0.days.3.uhrzeit",
+      "wahl": "server",
+      "grund": "LAUF 4, essai R2 : retour à l'autre valeur"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|ohne-r2|planungRepository.praesenzSetzen#kontrolle",
@@ -58982,7 +60442,16 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|planungRepository.praesenzSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "planungRepository.praesenzSetzen",
+     "eingabe": {
+      "tag": "23.11-29.11.26",
+      "kasten": ""
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|ohne-r2|planungRepository.praesenzVerlassen#kontrolle",
@@ -59043,7 +60512,16 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|planungRepository.praesenzVerlassen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "planungRepository.praesenzSetzen",
+     "eingabe": {
+      "tag": "23.11-29.11.26",
+      "kasten": "VT2609-B05 Darmstadt"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|ohne-r2|planungRepository.vormerkenWeek#kontrolle",
@@ -59103,7 +60581,16 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|planungRepository.vormerkenWeek#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "planungRepository.vormerkenWeek",
+     "eingabe": {
+      "tag": "23.11-29.11.26",
+      "week": "la semaine 23.11-29.11.26 avant la saisie tapée dans la dernière seconde"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|ohne-r2|planungRepository.writeIndex#kontrolle",
@@ -59165,7 +60652,18 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|planungRepository.writeIndex#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "planungRepository.writeIndex",
+     "eingabe": {
+      "tags": [
+       "23.11-29.11.26",
+       "30.11-06.12.26"
+      ]
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|ohne-r2|planungRepository.writeWeek#kontrolle",
@@ -59225,7 +60723,16 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|planungRepository.writeWeek#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "planungRepository.writeWeek",
+     "eingabe": {
+      "tag": "23.11-29.11.26",
+      "week": "la semaine 23.11-29.11.26 avant la modification"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|ohne-r2|planungRepository.writeWeekZusammengefuehrt#kontrolle",
@@ -59300,7 +60807,16 @@
    ],
    "nach": [
     "2026-11-26|einsatzleiter|passage|planungRepository.writeWeekZusammengefuehrt#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "planungRepository.writeWeekZusammengefuehrt",
+     "eingabe": {
+      "tag": "23.11-29.11.26",
+      "week": "la semaine 23.11-29.11.26 avant la modification"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|lohn|ohne-r2|lohnExportRepository.hinterlegen#kontrolle",
@@ -59384,7 +60900,30 @@
    ],
    "nach": [
     "2026-11-26|lohn|passage|lohnExportRepository.hinterlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lohnExportRepository.hinterlegen",
+     "eingabe": {
+      "eintrag": {
+       "monat": "2026-10",
+       "typ": "DATEV",
+       "art": "datev",
+       "modul": "Lohn-Monat",
+       "kanal": "baustelle",
+       "datei": "DATEV_Lohn_monat_2026-10.csv",
+       "mitarbeiter": "",
+       "personen": 15,
+       "ohneFreigabe": 0,
+       "herkunft": "Lohn-Export",
+       "pruefsumme": "{somme FNV de la version A}-{longueur}",
+       "summeQuelle": "inhalt"
+      },
+      "akteur": "Sabine Krug",
+      "drole": "lohn"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|master|ohne-r2|global.globalDemoDeaktivieren#kontrolle",
@@ -59458,7 +60997,12 @@
    ],
    "nach": [
     "2026-11-26|master|passage|global.globalDemoDeaktivieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "global.globalDemoDeaktivieren"
+    }
+   }
   },
   {
    "id": "2026-11-26|teamleiter|ohne-r2|durchfuehrungRepository.setzen#kontrolle",
@@ -59533,7 +61077,26 @@
    ],
    "nach": [
     "2026-11-26|teamleiter|passage|durchfuehrungRepository.setzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "durchfuehrungRepository.setzen",
+     "eingabe": {
+      "tag": "23.11-29.11.26",
+      "name": "Camille Perrin",
+      "maId": "p-vt2609-m03",
+      "schichtKey": "b0:t3:p0",
+      "status": "offen",
+      "grundId": "",
+      "notiz": "LAUF 4, essai R2 : constat retiré",
+      "akteur": "Marco Lenz",
+      "rolle": "teamleiter",
+      "baustelle": "VT2609-B01 Frankfurt",
+      "datumLabel": "26.11.",
+      "schichtDatum": "2026-11-26"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|teamleiter|ohne-r2|kontrolleRepository.setzen#kontrolle",
@@ -59607,7 +61170,23 @@
    ],
    "nach": [
     "2026-11-26|teamleiter|passage|kontrolleRepository.setzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kontrolleRepository.setzen",
+     "eingabe": {
+      "tag": "23.11-29.11.26",
+      "bi": 0,
+      "d": 3,
+      "status": "offen",
+      "wer": "Marco Lenz",
+      "bemerkung": "LAUF 4, essai R2 : décision retirée",
+      "baustelle": "VT2609-B01 Frankfurt",
+      "schichtDatum": "2026-11-26",
+      "rolle": "teamleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|ohne-r2|baremRepository.wechseln#kontrolle",
@@ -59673,7 +61252,22 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|baremRepository.wechseln#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "baremRepository.wechseln",
+     "eingabe": {
+      "nach": {
+       "strategie": "ausgewogen",
+       "gewichte": null
+      },
+      "wer": "einsatzleiter",
+      "abIso": "2026-11-26",
+      "clientRequestId": "bar-vt2609-el-0002",
+      "akteur": "einsatzleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|ohne-r2|faelleRepository.antworten#kontrolle",
@@ -59745,7 +61339,27 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|faelleRepository.antworten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "faelleRepository.entfernenWo",
+     "eingabe": {
+      "fall": {
+       "schluessel": "fall:unterkunft:vt2609-b04:2026-11-26",
+       "baustelle": "VT2609-B04 Saarbrücken",
+       "datum": "2026-11-26",
+       "zielBereich": "unterkunft",
+       "status": "offen",
+       "antwort": []
+      },
+      "bereich": "unterkunft",
+      "wer": "einsatzleiter",
+      "text": "LAUF 4, essai R2 : seconde réponse, autre texte",
+      "am": "2026-11-26",
+      "akteur": "einsatzleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|fuhrpark|ohne-r2|fuhrparkRepository.fuehrerscheinSetzen#kontrolle",
@@ -59815,7 +61429,20 @@
    ],
    "nach": [
     "2026-11-26|fuhrpark|passage|fuhrparkRepository.fuehrerscheinSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fuhrparkRepository.fuehrerscheinSetzen",
+     "eingabe": {
+      "maId": "m10",
+      "nummer": "F-2609-4410",
+      "klasse": "B",
+      "gueltigBis": "2029-03-31",
+      "geprueftVon": "Dennis Baum",
+      "privatAuto": false
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|fuhrpark|ohne-r2|fuhrparkRepository.protokollAnlegen#kontrolle",
@@ -59885,7 +61512,18 @@
    ],
    "nach": [
     "2026-11-26|fuhrpark|passage|fuhrparkRepository.protokollAnlegen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fuhrparkRepository.protokollWiderrufen",
+     "eingabe": {
+      "id": "<id du PV rendu par protokollAnlegen>",
+      "grund": "LAUF 4, essai : PV sur le mauvais véhicule",
+      "wer": "Dennis Baum",
+      "rolle": "fuhrpark"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|fuhrpark|ohne-r2|fuhrparkRepository.zuordnen#kontrolle",
@@ -59954,7 +61592,19 @@
    ],
    "nach": [
     "2026-11-26|fuhrpark|passage|fuhrparkRepository.zuordnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "fuhrparkRepository.zuordnen",
+     "eingabe": {
+      "fahrzeugId": "vt2609-fz-02",
+      "mitarbeiterId": "m09",
+      "mitarbeiterName": "Mehmet Yıldız",
+      "akteur": "Dennis Baum",
+      "erwartetMaId": "m10"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|ohne-r2|koordinationRepository.todoOrganisation#kontrolle",
@@ -60020,7 +61670,16 @@
    ],
    "nach": [
     "2026-11-26|einsatzleiter|passage|koordinationRepository.todoOrganisation#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "koordinationRepository.todoOrganisation",
+     "eingabe": {
+      "id": "vt2609-aufg-einsatzleiter-01",
+      "organisationDeadline": "2026-12-01T00:00:00.000Z"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|teamleiter|ohne-r2|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
@@ -60088,7 +61747,17 @@
    ],
    "nach": [
     "2026-11-26|teamleiter|passage|koordinationRepository.todoOrganisationAkzeptieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "koordinationRepository.todoOrganisationZurueckziehen",
+     "eingabe": {
+      "id": "vt2609-aufg-einsatzleiter-01",
+      "wer": "teamleiter",
+      "grund": "LAUF 4, essai R2 : acceptation retirée, Frist à renégocier"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|kraftstoff|ohne-r2|kraftstoffRepository.erinnern#kontrolle",
@@ -60162,7 +61831,12 @@
    ],
    "nach": [
     "2026-11-26|kraftstoff|passage|kraftstoffRepository.erinnern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kraftstoffRepository.erinnern"
+    }
+   }
   },
   {
    "id": "2026-11-26|teamleiter|ohne-r2|kanalRepository.pinnen#kontrolle",
@@ -60177,7 +61851,7 @@
    "tor": "kanalRepository.pinnen",
    "torOrt": "src/modules/ln/kanalRepository.js:64",
    "eingabe": {
-    "id": "{id du message posté par kanalRepository.senden}",
+    "id": "{id du message créé par kanalRepository.senden}",
     "on": false
    },
    "erwartet": {
@@ -60228,8 +61902,18 @@
     "BE|teamleiter|teamleiter-sakra-kanal"
    ],
    "nach": [
-    "2026-11-26|teamleiter|passage|kanalRepository.pinnen#kontrolle"
-   ]
+    "2026-11-26|teamleiter|passage|kanalRepository.pinnen#kontrolle",
+    "2026-11-26|teamleiter|passage|kanalRepository.senden#kontrolle"
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kanalRepository.pinnen",
+     "eingabe": {
+      "id": "{id du message créé par kanalRepository.senden}",
+      "on": false
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|teamleiter|ohne-r2|kanalRepository.senden#kontrolle",
@@ -60310,7 +61994,12 @@
    ],
    "nach": [
     "2026-11-26|teamleiter|passage|kanalRepository.senden#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kanalRepository.senden"
+    }
+   }
   },
   {
    "id": "2026-11-26|lnb|ohne-r2|klaerungRepository.abschliessen#kontrolle",
@@ -60378,7 +62067,17 @@
    "nach": [
     "2026-11-26|lnb|passage|klaerungRepository.abschliessen#kontrolle",
     "2026-11-26|lnb|passage|klaerungRepository.fragen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "klaerungRepository.abschliessen",
+     "eingabe": {
+      "id": "{id de la Klärung posée par klaerungRepository.fragen}",
+      "entscheidung": "Erste Entscheidung : Nachweis vorläufig akzeptiert.",
+      "akteur": "Carla Ihde"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|lnb|ohne-r2|lnDossierRepository.phaseSetzen#kontrolle",
@@ -60444,7 +62143,18 @@
    },
    "nach": [
     "2026-11-26|lnb|passage|lnDossierRepository.phaseSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnDossierRepository.phaseZuruecknehmen",
+     "eingabe": {
+      "key": "23.11-29.11.26|1|3",
+      "akteur": "Carla Ihde",
+      "rolle": "lnb",
+      "grund": "LAUF 4, essai : brouillon retiré"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|lnb|ohne-r2|rechnungRepository.bestaetigen#kontrolle",
@@ -60517,7 +62227,22 @@
    ],
    "nach": [
     "2026-11-26|lnb|passage|rechnungRepository.bestaetigen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "rechnungRepository.bestaetigen",
+     "eingabe": {
+      "key": "23.11-29.11.26|0",
+      "nr": "RE-VT2609-9001",
+      "betrag": 34400,
+      "akteur": "Carla Ihde",
+      "baustelle": "VT2609-B01 Frankfurt",
+      "manuell": true,
+      "zrVon": "2026-11-26",
+      "zrBis": "2026-12-09"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|lnb|ohne-r2|rechnungRepository.zeitraumZuordnen#kontrolle",
@@ -60586,7 +62311,18 @@
    ],
    "nach": [
     "2026-11-26|lnb|passage|rechnungRepository.zeitraumZuordnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "rechnungRepository.aufheben",
+     "eingabe": {
+      "key": "23.11-29.11.26|0",
+      "akteur": "Carla Ihde",
+      "baustelle": "VT2609-B01 Frankfurt",
+      "grund": "LAUF 4, essai Rückweg : Zuordnung des Lots aufgehoben"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|lohn|ohne-r2|bueroRepository.bearbeiten#kontrolle",
@@ -60656,7 +62392,19 @@
    "nach": [
     "2026-11-26|lohn|passage|bueroRepository.bearbeiten#kontrolle",
     "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "bueroRepository.bearbeiten",
+     "eingabe": {
+      "id": "<id de la ligne Büro de m01 du 26.11, rendue par eintragen>",
+      "stunden": 4,
+      "grund": "LAUF 4, essai : retour à la valeur saisie",
+      "akteur": "Sabine Krug",
+      "rolle": "lohn"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|lohn|ohne-r2|bueroRepository.konditionSetzen#kontrolle",
@@ -60727,7 +62475,21 @@
    ],
    "nach": [
     "2026-11-26|lohn|passage|bueroRepository.konditionSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "bueroRepository.konditionSetzen",
+     "eingabe": {
+      "maId": "m03",
+      "patch": {
+       "modus": "stunden",
+       "fixgehalt": 0
+      },
+      "akteur": "Sabine Krug",
+      "monat": "2026-11"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|lohn|ohne-r2|bueroRepository.monatPruefen#kontrolle",
@@ -60797,7 +62559,18 @@
    "nach": [
     "2026-11-26|lohn|passage|bueroRepository.monatPruefen#kontrolle",
     "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "bueroRepository.pruefungAufheben",
+     "eingabe": {
+      "id": "<id de la ligne Büro de m01 du 26.11, rendue par eintragen>",
+      "grund": "LAUF 4, essai : validation du mois reprise sur une ligne",
+      "akteur": "Sabine Krug",
+      "rolle": "lohn"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|lohn|ohne-r2|bueroRepository.pruefen#kontrolle",
@@ -60867,7 +62640,18 @@
    "nach": [
     "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle",
     "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "bueroRepository.pruefungAufheben",
+     "eingabe": {
+      "id": "<id de la ligne Büro de m01 du 26.11, rendue par eintragen>",
+      "grund": "LAUF 4, essai : validation posée sur la mauvaise ligne",
+      "akteur": "Sabine Krug",
+      "rolle": "lohn"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|gf|ohne-r2|materialRepository.qrEinzelKategorieSetzen#kontrolle",
@@ -60934,7 +62718,17 @@
    ],
    "nach": [
     "2026-11-26|gf|passage|materialRepository.qrEinzelKategorieSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "materialRepository.qrEinzelKategorieSetzen",
+     "eingabe": {
+      "kategorie": "werkzeug",
+      "aktiv": false,
+      "wer": "Bettina Rau"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|material|ohne-r2|materialRepository.verbrauchsartSetzen#kontrolle",
@@ -60998,7 +62792,20 @@
    },
    "nach": [
     "2026-11-26|material|passage|materialRepository.verbrauchsartSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "materialRepository.verbrauchsartSetzen",
+     "eingabe": {
+      "id": "vt2609-art-verbrauch",
+      "verbrauchsart": "",
+      "wer": "Tim Reuter",
+      "grund": "LAUF 4, essai R2 : retour à « nicht angegeben »",
+      "rolle": "material",
+      "schreibRechte": null
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|projektmanager|ohne-r2|projekteRepository.nachtragStatus#kontrolle",
@@ -61074,7 +62881,21 @@
    "nach": [
     "2026-11-26|projektmanager|passage|projekteRepository.nachtragStatus#kontrolle",
     "2026-11-26|projektmanager|passage|projekteRepository.nachtragErfassen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "projekteRepository.nachtragStatus",
+     "eingabe": {
+      "id": "<id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
+      "status": "pruefung",
+      "akteur": "Ruben Alt",
+      "notiz": "retour en Prüfung",
+      "optionen": {
+       "istGf": false
+      }
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|master|ohne-r2|bilanzRepository.wochenbildVormerken#kontrolle",
@@ -61162,7 +62983,12 @@
    ],
    "nach": [
     "2026-11-26|master|passage|bilanzRepository.wochenbildVormerken#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "bilanzRepository.wochenbildVormerken"
+    }
+   }
   },
   {
    "id": "2026-11-26|statistiker|ohne-r2|wirtschaftRegelnRepository.setzen#kontrolle",
@@ -61231,7 +63057,19 @@
    ],
    "nach": [
     "2026-11-26|statistiker|passage|wirtschaftRegelnRepository.setzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "wirtschaftRegelnRepository.setzen",
+     "eingabe": {
+      "patch": {
+       "margeGruen": 12,
+       "margeOrange": 5
+      },
+      "akteur": "Jonas Reuter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|ohne-r2|unterkunftRepository.tagSetzen#kontrolle",
@@ -61294,7 +63132,19 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|unterkunftRepository.tagSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "unterkunftRepository.tagSetzen",
+     "eingabe": {
+      "maId": null,
+      "name": "Tobias Reim",
+      "datum": "2026-11-27",
+      "unterkunftId": "vt2609-uk-01",
+      "akteur": "Einsatzleitung"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|verwaltung|ohne-r2|verwaltungRepository.dokumentPruefen#kontrolle",
@@ -61362,7 +63212,18 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentPruefen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.dokumentPruefen",
+     "eingabe": {
+      "id": "{dokument:m13/Aufenthaltstitel und Arbeitserlaubnis}",
+      "status": "geprueft",
+      "akteur": "Petra Sommer",
+      "notiz": ""
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|verwaltung|ohne-r2|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle",
@@ -61436,7 +63297,12 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.dokumentTypPflichtUmschalten"
+    }
+   }
   },
   {
    "id": "2026-11-26|teamleiter|ohne-r2|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
@@ -61520,7 +63386,12 @@
    ],
    "nach": [
     "2026-11-26|teamleiter|passage|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.einsatzFreigabeAnfordern"
+    }
+   }
   },
   {
    "id": "2026-11-26|verwaltung|ohne-r2|verwaltungRepository.funktionenSetzen#kontrolle",
@@ -61592,7 +63463,22 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.funktionenSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.funktionenSetzen",
+     "eingabe": {
+      "maId": "m03",
+      "funktionen": [
+       "150 SA",
+       "200 ARB",
+       "275 MO LF",
+       "325 BÜP",
+       "400 ATWS BED"
+      ]
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|verwaltung|ohne-r2|verwaltungRepository.urlaubJahrUebernehmen#kontrolle",
@@ -61653,7 +63539,17 @@
    },
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.urlaubJahrUebernehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.urlaubJahrUebernehmen",
+     "eingabe": {
+      "maId": "m03",
+      "jahr": 2026,
+      "akteur": "Petra Sommer"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|ohne-r2|zeitbefundRepository.durchfuehrungSetzen#kontrolle",
@@ -61736,7 +63632,12 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.durchfuehrungSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "zeitbefundRepository.durchfuehrungSetzen"
+    }
+   }
   },
   {
    "id": "2026-11-26|einsatzleiter|ohne-r2|zeitbefundRepository.istSetzen#kontrolle",
@@ -61815,7 +63716,31 @@
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.istSetzen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "zeitbefundRepository.istSetzen",
+     "eingabe": {
+      "sid": null,
+      "tag": "2026-11-26",
+      "person": {
+       "name": "Jonas Weber",
+       "maId": "m01"
+      },
+      "ort": {
+       "weekTag": "23.11-29.11.26",
+       "bi": 0,
+       "d": "26.11",
+       "pi": 0
+      },
+      "von": "",
+      "bis": "",
+      "akteur": "Marek Wolf",
+      "rolle": "einsatzleiter",
+      "kanal": "einsatzleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-26|kraftstoff|ohne-r0|kraftstoffRepository.ablehnen#kontrolle",
@@ -61886,7 +63811,12 @@
    ],
    "nach": [
     "2026-11-26|kraftstoff|passage|kraftstoffRepository.ablehnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kraftstoffRepository.einreichen"
+    }
+   }
   },
   {
    "id": "2026-11-26|kraftstoff|ohne-r0|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle",
@@ -61961,7 +63891,12 @@
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kraftstoffRepository.belegverlustErfassen"
+    }
+   }
   },
   {
    "id": "2026-11-26|kraftstoff|ohne-r0|kraftstoffRepository.freigabeKorrigieren#kontrolle",
@@ -62040,7 +63975,12 @@
    ],
    "nach": [
     "2026-11-26|kraftstoff|passage|kraftstoffRepository.freigabeKorrigieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kraftstoffRepository.annehmen"
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|ohne-r0|kraftstoffRepository.tuevAbweisen#kontrolle",
@@ -62106,7 +64046,12 @@
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kraftstoffRepository.einreichen"
+    }
+   }
   },
   {
    "id": "2026-11-26|lnb|ohne-r0|lnDossierRepository.phaseZuruecknehmen#kontrolle",
@@ -62180,7 +64125,12 @@
    },
    "nach": [
     "2026-11-26|lnb|passage|lnDossierRepository.phaseZuruecknehmen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "lnDossierRepository.phaseSetzen"
+    }
+   }
   },
   {
    "id": "2026-11-26|master|ohne-r0|verwaltungRepository.personalakteTrennen#kontrolle",
@@ -62234,7 +64184,12 @@
    },
    "funktion": [
     "BE|master|master-personalakte-trennen"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.dokumentSpeichern"
+    }
+   }
   },
   {
    "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaArtikelLoeschen#kontrolle",
@@ -62310,7 +64265,12 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.psaArtikelLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.psaArtikelSpeichern"
+    }
+   }
   },
   {
    "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaBestellungLoeschen#kontrolle",
@@ -62386,7 +64346,12 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungLoeschen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.psaBestellungSpeichern"
+    }
+   }
   },
   {
    "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaLieferungStornieren#kontrolle",
@@ -62463,7 +64428,12 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.psaLieferungStornieren#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.psaBestellungLiefern"
+    }
+   }
   },
   {
    "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
@@ -62537,7 +64507,12 @@
    },
    "funktion": [
     "BE|verwaltung|verwaltung-verfall-aufheben"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.uebertragVerfallBuchen"
+    }
+   }
   },
   {
    "id": "2026-11-26|kraftstoff|ohne-r0|kraftstoffRepository.anfrageWiederOeffnen#kontrolle",
@@ -62615,7 +64590,12 @@
    ],
    "nach": [
     "2026-11-26|kraftstoff|passage|kraftstoffRepository.anfrageWiederOeffnen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "kraftstoffRepository.ablehnen"
+    }
+   }
   },
   {
    "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
@@ -62692,7 +64672,12 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.psaArtikelWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.psaArtikelLoeschen"
+    }
+   }
   },
   {
    "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
@@ -62769,7 +64754,12 @@
    ],
    "nach": [
     "2026-11-26|verwaltung|passage|verwaltungRepository.psaBestellungWiederherstellen#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "verwaltungRepository.psaBestellungLoeschen"
+    }
+   }
   },
   {
    "id": "2026-11-26|mitarbeiter|rueckweg|bestaetigungRepository.antwort#kontrolle",
