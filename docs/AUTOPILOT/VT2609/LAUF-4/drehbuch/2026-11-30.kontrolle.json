@@ -9948,7 +9948,7 @@
   {
    "id": "2026-11-30|unterkunft|passage|unterkunftVertragRepository.aendern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T18:45",
+   "uhr": "2026-11-30T18:46",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -9958,7 +9958,7 @@
    "tor": "unterkunftVertragRepository.aendern",
    "torOrt": "src/modules/unterkunft/repository.js:1228",
    "eingabe": {
-    "id": "<id du contrat de vt2609-uk-03>",
+    "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "patch": {
      "betrag": 720
     },
@@ -10084,12 +10084,15 @@
    "rezept": {
     "schirm": "Unterkunft",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.aendern : ansicht « aucune », chemin « Unterkunft › Verträge & Zahlungen (aucun bouton n'appelle cette porte) »"
-   }
+   },
+   "nach": [
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
+   ]
   },
   {
    "id": "2026-11-30|statistiker|falscher-akteur|unterkunftVertragRepository.aendern#kontrolle",
    "tag": "2026-11-30",
-   "uhr": "2026-11-30T18:45",
+   "uhr": "2026-11-30T18:46",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -10099,7 +10102,7 @@
    "tor": "unterkunftVertragRepository.aendern",
    "torOrt": "src/modules/unterkunft/repository.js:1228",
    "eingabe": {
-    "id": "<id du contrat de vt2609-uk-03>",
+    "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "patch": {
      "betrag": 720
     },
@@ -10152,7 +10155,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.aendern : ansicht « aucune », chemin « Unterkunft › Verträge & Zahlungen (aucun bouton n'appelle cette porte) »"
    },
    "nach": [
-    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.aendern#kontrolle"
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.aendern#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
    ],
    "kontrollParameter": {
     "WRONG ACTOR": {
@@ -10175,7 +10179,7 @@
    "tor": "unterkunftVertragRepository.aendern",
    "torOrt": "src/modules/unterkunft/repository.js:1228",
    "eingabe": {
-    "id": "<id du contrat de vt2609-uk-03>",
+    "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "patch": {
      "nebenkosten": 30
     },
@@ -10236,7 +10240,8 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.aendern : ansicht « aucune », chemin « Unterkunft › Verträge & Zahlungen (aucun bouton n'appelle cette porte) »"
    },
    "nach": [
-    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.aendern#kontrolle"
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.aendern#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -10611,7 +10616,7 @@
    "tor": "unterkunftVertragRepository.beenden",
    "torOrt": "src/modules/unterkunft/repository.js:1294",
    "eingabe": {
-    "id": "<id du contrat de vt2609-uk-03>",
+    "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bis": "2026-11-30",
     "akteur": "Rita Falk",
     "grund": null
@@ -10661,6 +10666,9 @@
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-beenden"
+   ],
+   "nach": [
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -10676,7 +10684,7 @@
    "tor": "unterkunftVertragRepository.beenden",
    "torOrt": "src/modules/unterkunft/repository.js:1294",
    "eingabe": {
-    "id": "<id du contrat de vt2609-uk-03>",
+    "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bis": "2026-11-30",
     "akteur": "Rita Falk",
     "grund": "LAUF 4, essai : Vertrag irrtümlich beendet",
@@ -10813,7 +10821,8 @@
     "BE|unterkunft|unterkunft-vertrag-beenden"
    ],
    "nach": [
-    "2026-11-30|unterkunft|ohne-g0|unterkunftVertragRepository.beenden#kontrolle"
+    "2026-11-30|unterkunft|ohne-g0|unterkunftVertragRepository.beenden#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -10829,7 +10838,7 @@
    "tor": "unterkunftVertragRepository.beenden",
    "torOrt": "src/modules/unterkunft/repository.js:1294",
    "eingabe": {
-    "id": "<id du contrat de vt2609-uk-03>",
+    "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bis": "2026-11-30",
     "akteur": "Qualitätsmanagement",
     "grund": "LAUF 4, essai : Vertrag irrtümlich beendet",
@@ -10894,7 +10903,8 @@
     "BE|unterkunft|unterkunft-vertrag-beenden"
    ],
    "nach": [
-    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.beenden#kontrolle"
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.beenden#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
    ],
    "kontrollParameter": {
     "WRONG ACTOR": {
@@ -10917,7 +10927,7 @@
    "tor": "unterkunftVertragRepository.beenden",
    "torOrt": "src/modules/unterkunft/repository.js:1294",
    "eingabe": {
-    "id": "<id du contrat de vt2609-uk-03>",
+    "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bis": "2026-12-01",
     "akteur": "Bettina Rau",
     "grund": "second onglet, même clôture",
@@ -10996,7 +11006,8 @@
     "BE|unterkunft|unterkunft-vertrag-beenden"
    ],
    "nach": [
-    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.beenden#kontrolle"
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.beenden#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -11012,7 +11023,7 @@
    "tor": "unterkunftZahlungRepository.erfassen",
    "torOrt": "src/modules/unterkunft/repository.js:1398",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-11",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "zahlung": {
      "betrag": 350,
      "bezahltAm": "2026-11-30",
@@ -11169,7 +11180,7 @@
    "tor": "unterkunftZahlungRepository.erfassen",
    "torOrt": "src/modules/unterkunft/repository.js:1398",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-11",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "zahlung": {
      "betrag": 350,
      "bezahltAm": "2026-11-30",
@@ -11262,7 +11273,7 @@
    "tor": "unterkunftZahlungRepository.erfassen",
    "torOrt": "src/modules/unterkunft/repository.js:1398",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-11",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "zahlung": {
      "betrag": 100,
      "bezahltAm": "2026-11-30",
@@ -11362,7 +11373,7 @@
    "tor": "unterkunftZahlungRepository.klaerung",
    "torOrt": "src/modules/unterkunft/repository.js:1420",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "an": true,
     "akteur": "Rita Falk",
     "grund": null
@@ -11424,7 +11435,7 @@
    "tor": "unterkunftZahlungRepository.klaerung",
    "torOrt": "src/modules/unterkunft/repository.js:1420",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "an": true,
     "akteur": "Rita Falk",
     "grund": "Rechnung der Hausverwaltung unklar",
@@ -11565,7 +11576,7 @@
    "tor": "unterkunftZahlungRepository.klaerung",
    "torOrt": "src/modules/unterkunft/repository.js:1420",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "an": true,
     "akteur": "Qualitätsmanagement",
     "grund": "Rechnung der Hausverwaltung unklar",
@@ -11650,7 +11661,7 @@
    "tor": "unterkunftZahlungRepository.klaerung",
    "torOrt": "src/modules/unterkunft/repository.js:1420",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "an": false,
     "akteur": "Bettina Rau",
     "grund": "geklärt",
@@ -11744,7 +11755,7 @@
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-03",
-     "vertragId": "<id du contrat de vt2609-uk-03>",
+     "vertragId": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
      "monat": "2026-12",
      "faelligAm": "2026-12-01",
      "betragSoll": 700
@@ -11880,6 +11891,9 @@
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-uk-vertraege"
+   ],
+   "nach": [
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -11897,7 +11911,7 @@
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-03",
-     "vertragId": "<id du contrat de vt2609-uk-03>",
+     "vertragId": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
      "monat": "2026-12",
      "faelligAm": "2026-12-01",
      "betragSoll": 700
@@ -11961,7 +11975,8 @@
     "BE|einsatzleiter|einsatzleiter-uk-vertraege"
    ],
    "nach": [
-    "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.planen#kontrolle"
+    "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.planen#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
    ],
    "kontrollParameter": {
     "WRONG ACTOR": {
@@ -11986,7 +12001,7 @@
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-03",
-     "vertragId": "<id du contrat de vt2609-uk-03>",
+     "vertragId": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
      "monat": "2026-11",
      "faelligAm": "2026-11-01",
      "betragSoll": 700
@@ -12064,7 +12079,8 @@
     "BE|einsatzleiter|einsatzleiter-uk-vertraege"
    ],
    "nach": [
-    "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.planen#kontrolle"
+    "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.planen#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -12080,7 +12096,7 @@
    "tor": "unterkunftZahlungRepository.planErzeugen",
    "torOrt": "src/modules/unterkunft/repository.js:1367",
    "eingabe": {
-    "vertragId": "<id du contrat de vt2609-uk-03>",
+    "vertragId": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bisMonat": "2026-12",
     "akteur": "Rita Falk",
     "basis": {
@@ -12213,6 +12229,9 @@
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-uk-vertraege"
+   ],
+   "nach": [
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -12228,7 +12247,7 @@
    "tor": "unterkunftZahlungRepository.planErzeugen",
    "torOrt": "src/modules/unterkunft/repository.js:1367",
    "eingabe": {
-    "vertragId": "<id du contrat de vt2609-uk-03>",
+    "vertragId": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bisMonat": "2026-12",
     "akteur": "Qualitätsmanagement",
     "basis": {
@@ -12289,7 +12308,8 @@
     "BE|einsatzleiter|einsatzleiter-uk-vertraege"
    ],
    "nach": [
-    "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.planErzeugen#kontrolle"
+    "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.planErzeugen#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
    ],
    "kontrollParameter": {
     "WRONG ACTOR": {
@@ -12312,7 +12332,7 @@
    "tor": "unterkunftZahlungRepository.planErzeugen",
    "torOrt": "src/modules/unterkunft/repository.js:1367",
    "eingabe": {
-    "vertragId": "<id du contrat de vt2609-uk-03>",
+    "vertragId": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "bisMonat": "2026-12",
     "akteur": "Bettina Rau",
     "_zweitesOnglet": {
@@ -12387,7 +12407,8 @@
     "BE|einsatzleiter|einsatzleiter-uk-vertraege"
    ],
    "nach": [
-    "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.planErzeugen#kontrolle"
+    "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.planErzeugen#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -31137,7 +31158,7 @@
    "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
    "torOrt": "src/modules/unterkunft/repository.js:1853",
    "eingabe": {
-    "id": "<id de la décision tenue par entscheidungFesthalten>",
+    "id": "<id de la décision posée par entscheidungFesthalten>",
     "grund": "",
     "akteur": "Rita Falk",
     "basis": {
@@ -31197,6 +31218,9 @@
    },
    "funktion": [
     "U|unterkunft-entscheidung|ue-r2"
+   ],
+   "nach": [
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
    ]
   },
   {
@@ -31212,7 +31236,7 @@
    "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
    "torOrt": "src/modules/unterkunft/repository.js:1853",
    "eingabe": {
-    "id": "<id de la décision tenue par entscheidungFesthalten>",
+    "id": "<id de la décision posée par entscheidungFesthalten>",
     "grund": "LAUF 4, essai : Entscheidung zurückgenommen",
     "akteur": "Rita Falk",
     "basis": {
@@ -31403,7 +31427,7 @@
    "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
    "torOrt": "src/modules/unterkunft/repository.js:1853",
    "eingabe": {
-    "id": "<id de la décision tenue par entscheidungFesthalten>",
+    "id": "<id de la décision posée par entscheidungFesthalten>",
     "grund": "LAUF 4, essai : Entscheidung zurückgenommen",
     "akteur": "Qualitätsmanagement",
     "basis": {
@@ -31467,7 +31491,8 @@
     "U|unterkunft-entscheidung|ue-r2"
    ],
    "nach": [
-    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle"
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
    ],
    "kontrollParameter": {
     "WRONG ACTOR": {
@@ -31490,7 +31515,7 @@
    "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
    "torOrt": "src/modules/unterkunft/repository.js:1853",
    "eingabe": {
-    "id": "<id de la décision tenue par entscheidungFesthalten>",
+    "id": "<id de la décision posée par entscheidungFesthalten>",
     "grund": "second onglet, même reprise",
     "akteur": "Bettina Rau",
     "_zweitesOnglet": {
@@ -31572,7 +31597,8 @@
     "U|unterkunft-entscheidung|ue-r2"
    ],
    "nach": [
-    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle"
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
    ]
   },
   {
@@ -32011,7 +32037,7 @@
    "tor": "unterkunftZahlungRepository.korrigieren",
    "torOrt": "src/modules/unterkunft/repository.js:1448",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-11",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "patch": {
      "betragIst": 300
     },
@@ -32082,7 +32108,7 @@
    "tor": "unterkunftZahlungRepository.korrigieren",
    "torOrt": "src/modules/unterkunft/repository.js:1448",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-11",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "patch": {
      "betragIst": 300
     },
@@ -32245,7 +32271,7 @@
    "tor": "unterkunftZahlungRepository.korrigieren",
    "torOrt": "src/modules/unterkunft/repository.js:1448",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-11",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "patch": {
      "betragIst": 300
     },
@@ -32335,7 +32361,7 @@
    "tor": "unterkunftZahlungRepository.korrigieren",
    "torOrt": "src/modules/unterkunft/repository.js:1448",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-11",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "patch": {
      "bezahltAm": "2026-11-29"
     },
@@ -32432,7 +32458,7 @@
    "tor": "unterkunftZahlungRepository.loeschen",
    "torOrt": "src/modules/unterkunft/repository.js:1486",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "akteur": "Rita Falk",
     "grund": "",
     "basis": {
@@ -32507,7 +32533,7 @@
    "tor": "unterkunftZahlungRepository.loeschen",
    "torOrt": "src/modules/unterkunft/repository.js:1486",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "akteur": "Rita Falk",
     "grund": "LAUF 4, essai : Fälligkeit doppelt geplant",
     "basis": {
@@ -32676,7 +32702,7 @@
    "tor": "unterkunftZahlungRepository.loeschen",
    "torOrt": "src/modules/unterkunft/repository.js:1486",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "akteur": "Qualitätsmanagement",
     "grund": "LAUF 4, essai : Fälligkeit doppelt geplant",
     "basis": {
@@ -32763,7 +32789,7 @@
    "tor": "unterkunftZahlungRepository.loeschen",
    "torOrt": "src/modules/unterkunft/repository.js:1486",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "akteur": "Bettina Rau",
     "grund": "second onglet, même suppression",
     "_zweitesOnglet": {
@@ -35989,7 +36015,7 @@
    "tor": "unterkunftVertragRepository.aendern",
    "torOrt": "src/modules/unterkunft/repository.js:1228",
    "eingabe": {
-    "id": "<id du contrat de vt2609-uk-03>",
+    "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
     "patch": {
      "betrag": 700
     },
@@ -36029,13 +36055,14 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.aendern : ansicht « aucune », chemin « Unterkunft › Verträge & Zahlungen (aucun bouton n'appelle cette porte) »"
    },
    "nach": [
-    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.aendern#kontrolle"
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.aendern#kontrolle",
+    "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle"
    ],
    "kontrollParameter": {
     "RÜCKWEG": {
      "tor": "unterkunftVertragRepository.aendern",
      "eingabe": {
-      "id": "<id du contrat de vt2609-uk-03>",
+      "id": "<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>",
       "patch": {
        "betrag": 700
       },
@@ -36215,7 +36242,7 @@
    "tor": "unterkunftZahlungRepository.korrigieren",
    "torOrt": "src/modules/unterkunft/repository.js:1398",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-11",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
     "patch": {
      "betragIst": 0
     },
@@ -36278,7 +36305,7 @@
     "RÜCKWEG": {
      "tor": "unterkunftZahlungRepository.korrigieren",
      "eingabe": {
-      "id": "uz:<id du contrat de vt2609-uk-03>:2026-11",
+      "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-11",
       "patch": {
        "betragIst": 0
       },
@@ -36301,7 +36328,7 @@
    "tor": "unterkunftZahlungRepository.klaerung",
    "torOrt": "src/modules/unterkunft/repository.js:1420",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "an": false,
     "akteur": "Rita Falk",
     "grund": "geklärt"
@@ -36356,7 +36383,7 @@
     "RÜCKWEG": {
      "tor": "unterkunftZahlungRepository.klaerung",
      "eingabe": {
-      "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
+      "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
       "an": false,
       "akteur": "Rita Falk",
       "grund": "geklärt"
@@ -36909,7 +36936,7 @@
    "tor": "unterkunftZahlungRepository.loeschen",
    "torOrt": "src/modules/unterkunft/repository.js:1342",
    "eingabe": {
-    "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
+    "id": "uz:<id du contrat de vt2609-uk-03, posé par unterkunftVertragRepository.anlegen>:2026-12",
     "akteur": "Rita Falk",
     "grund": "LAUF 4, essai : échéance de test retirée"
    },

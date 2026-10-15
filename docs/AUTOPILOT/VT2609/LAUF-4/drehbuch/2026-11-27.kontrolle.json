@@ -16838,7 +16838,7 @@
    "tor": "projekteRepository.loeschen",
    "torOrt": "src/modules/projekte/repository.js:265",
    "eingabe": {
-    "id": "<id du projet VT2609-B08 LAUF 4 Essai>",
+    "id": "<id du projet VT2609-B08 LAUF 4 Essai, posé par projekteRepository.anlegen>",
     "titel": "VT2609-B08 LAUF 4 Essai",
     "pnr": "VT2609-B08",
     "akteur": "Ruben Alt",
@@ -16892,6 +16892,9 @@
    },
    "funktion": [
     "BE|projektmanager|pm-projekt-loeschen"
+   ],
+   "nach": [
+    "2026-11-27|projektmanager|passage|projekteRepository.anlegen#kontrolle"
    ]
   },
   {
@@ -16907,7 +16910,7 @@
    "tor": "projekteRepository.loeschen",
    "torOrt": "src/modules/projekte/repository.js:265",
    "eingabe": {
-    "id": "<id du projet VT2609-B08 LAUF 4 Essai>",
+    "id": "<id du projet VT2609-B08 LAUF 4 Essai, posé par projekteRepository.anlegen>",
     "titel": "VT2609-B08 LAUF 4 Essai",
     "pnr": "VT2609-B08",
     "akteur": "Ruben Alt",
@@ -17071,7 +17074,7 @@
    "tor": "projekteRepository.loeschen",
    "torOrt": "src/modules/projekte/repository.js:265",
    "eingabe": {
-    "id": "<id du projet VT2609-B08 LAUF 4 Essai>",
+    "id": "<id du projet VT2609-B08 LAUF 4 Essai, posé par projekteRepository.anlegen>",
     "titel": "VT2609-B08 LAUF 4 Essai",
     "pnr": "VT2609-B08",
     "akteur": "Qualitätsmanagement",
@@ -17129,7 +17132,8 @@
     "BE|projektmanager|pm-projekt-loeschen"
    ],
    "nach": [
-    "2026-11-27|projektmanager|passage|projekteRepository.loeschen#kontrolle"
+    "2026-11-27|projektmanager|passage|projekteRepository.loeschen#kontrolle",
+    "2026-11-27|projektmanager|passage|projekteRepository.anlegen#kontrolle"
    ],
    "kontrollParameter": {
     "WRONG ACTOR": {
