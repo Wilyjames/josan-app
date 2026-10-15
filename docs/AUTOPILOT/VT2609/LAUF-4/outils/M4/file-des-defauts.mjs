@@ -87,7 +87,7 @@ export function defautDe(c, o) {
 
   // STALE VERSION/CAS : 189 causes, ZÉRO FAIL. La famille entière est hors
   // d'atteinte du banc, et c'est la SOURCE qui le dit : le refus de collision
-  // vit derrière `if(!DEMO && istTeamModus() && …)` (src/lib/storage.js:679, la
+  // vit derrière `if(!DEMO && istTeamModus() && …)` (src/lib/storage.js:682, la
   // ligne que le contrôle cite est la 691) et le bac à sable pose
   // `setDemo(true)` (banc/sandkasten.mjs:69). Ce n'est pas un défaut : c'est un
   // TROU DE COUVERTURE, et le confondre avec « injouable » le ferait disparaître.
@@ -163,6 +163,18 @@ export function defautDe(c, o) {
       if (c.tor === 'sonstigeAntraegeRepository.checkinBuchen') return 'D-LANGUE-D-ECRAN';
       if (c.tor === 'bueroRepository.eintragen') return 'D-IDEM-SANS-GARDE';
       if (PORTES_IDEM.has(c.tor)) return 'D-IDEM-PATRON';
+      // LE TRANSPORT N'EST PAS UNE PORTE MÉTIER. Appelé deux fois SANS `id`,
+      // `notificationsRepository.sende` empile — et il DOIT empiler : un avis
+      // sans `id` est un avis NOUVEAU. La maison tient déjà la réémission à
+      // l'identique, et elle l'a mesurée en production le 08.08 (`state:notifv2`
+      // de la version 18 à la 27 en ouvrant une page) :
+      //   `if (n && n.id) { … if (meldungUnveraendert(vorhanden, neu)) return
+      //    vorhanden; }`  (`notifications/repository.js:277-281`)
+      // Le doublon appartient donc à la porte APPELANTE qui peut rejouer et
+      // n'envoie pas d'`id` — jamais au transport. Décision de COORD du 15.10
+      // sur la recommandation de D1 ; le constat est repointé, pas élargi :
+      // donner un `id` à tous les appels en aveugle toucherait quatre lots.
+      if (c.tor === 'notificationsRepository.sende') return 'D-TRANSPORT-SANS-ID';
       if (PORTES_AVIS_AUTRES.has(c.tor)) return 'D-AVIS-SANS-IDENTITE-AUTRES';
       return 'D-IDEM-CREATION';
     }
@@ -183,13 +195,54 @@ export function defautDe(c, o) {
     if (c.fam === 'RÜCKWEG' && /le geste inverse se nomme dans kontrollParameter/.test(m)) return 'D-RUECKWEG-SANS-PARAMETRE';
     if (c.fam === 'MISSING REASON' && /aucun champ de motif dans l'eingabe/.test(m)) return 'D-DREHBUCH-SANS-MOTIF';
     // ② CE QUE LA PORTE DEVAIT FAIRE ET N'A PAS FAIT — candidats d'app.
-    if (c.fam === 'NOTIFICATION' && /^aucun avis n'est parti$/.test(m)) return 'D-AVIS-QUI-NE-PART-PAS';
+    // « AUCUN AVIS N'EST PARTI » — TROIS FOIS SUR QUATRE, LA PORTE N'AVAIT PAS
+    // À SONNER, ET C'EST LA SOURCE QUI LE DIT. Instruit le 15.10 sur le relevé
+    // de D1, chaque ligne relue par M4 dans la source :
+    //   · `durchfuehrungRepository.alleDurchgefuehrt` — la maison a REFUSÉ
+    //     cette cloche, mot pour mot : « le geste de MASSE (`alleDurchgefuehrt`)
+    //     ne passe pas par ici et ne sonne donc pas : confirmer trente Schichten
+    //     d'un clic enverrait trente cloches que personne n'a demandées »
+    //     (`durchfuehrung/repository.js:433-436`). Les deux seuls `melde()` du
+    //     fichier (l.359, l.441) vivent dans `setzen`. Le registre promet un
+    //     avis que la maison a écarté : c'est le REGISTRE qui se trompe.
+    //   · `kraftstoffRepository.belegPruefen` — l'avis ne part QUE sur une
+    //     correction : `if (delta !== 0) await melde({ an: "ma:" + a.maId,
+    //     typ: "tankbeleg_korrektur" … })` (`kraftstoff/repository.js:1574`).
+    //     Vérifier une pièce au même montant ne sonne pas, par décision.
+    //     (Que ces trois pièces soient à montant inchangé est la mesure de D1,
+    //     relayée par COORD le 15.10 ; je ne l'ai pas refaite.)
+    if (c.fam === 'NOTIFICATION' && /^aucun avis n'est parti$/.test(m))
+      return AVIS_REFUSE.has(c.tor) ? 'D-REGISTRE-AVIS-REFUSE'
+        : AVIS_CONDITIONNEL.has(c.tor) ? 'D-REGISTRE-AVIS-CONDITIONNEL'
+        : 'D-AVIS-QUI-NE-PART-PAS';
     if (c.fam === 'NOTIFICATION' && /affirmé, mais .* avis partent/.test(m)) return 'D-REGISTRE-N0';
     if (c.fam === 'AUDIT' && /aucune entrée au journal|n'est pas au journal/.test(m)) return 'D-JOURNAL-MUET';
-    if (c.fam === 'CLOSED MONTH' && /clos, l'écriture datée de .* passe/.test(m)) return 'D-MOIS-CLOS-SANS-GARDE';
+    // LE CONTRÔLE CONCLUT « L'ÉCRITURE PASSE » — MAIS SON PROPRE CHAMP DIT
+    // QU'IL N'Y A PAS EU D'ÉCRITURE. Mesuré le 15.10 sur les 88 contrôles
+    // CLOSED MONTH en échec : 86 portent `mesure.geschrieben: []`, deux seuls
+    // nomment une clef écrite. Un contrôle qui ne voit AUCUNE clef changer ne
+    // juge pas une garde qui cède : il juge l'ABSENCE D'UN REFUS. Et la maison
+    // explique pourquoi il n'y a ni refus ni écriture — une porte de MASSE ne
+    // peut pas porter de motif par Schicht, donc elle SAUTE les lignes d'un
+    // mois clos et le DIT (`uebersprungen`, §5.2, Wortlaut 136,
+    // `durchfuehrung/repository.js:531` : `if (!zuSetzen.length) return
+    // { anzahl: 0, uebersprungen }`). Relevé par D1, vérifié ici au champ du
+    // contrôle lui-même : 16 des 17 causes sortent de la part d'app.
+    if (c.fam === 'CLOSED MONTH' && /clos, l'écriture datée de .* passe/.test(m))
+      return rienEcrit(c) ? 'D-CONTROLE-SANS-ECRITURE' : 'D-MOIS-CLOS-SANS-GARDE';
     if (c.fam === 'CLOSED MONTH' && /M2 affirmé, mais la porte juge l'écriture et la refuse/.test(m)) return 'D-REGISTRE-M2';
     // ③ LA PORTE N'EXIGE PAS CE QUE LA MAISON EXIGE, OU NE REFAIT PAS LE CHEMIN.
-    if (c.fam === 'MISSING REASON' && /l'écriture passe/.test(m)) return 'D-MOTIF-NON-EXIGE';
+    // MÊME CRITÈRE POUR LE MOTIF, et il emporte le seul cas qui restait.
+    // `bestaetigungRepository.zeileEntfernt` : la garde EXISTE et elle MORD —
+    // `if (r.zahl.entfernt && !sauberGrund) return { ...r.zahl, refus:
+    // "ohne_grund" }` (`bestaetigung/repository.js:441`), et `sauberGrund` est
+    // un `trim()`, donc un motif d'espaces ne vaut pas un motif. Elle ne mord
+    // pas quand RIEN n'est effacé : « une rangée dont rien ne part (seuls des
+    // décalages) n'a rien à justifier » (sa propre ligne, l.433-434). Le
+    // contrôle ne distinguait pas EFFACER de DÉCALER ; son `geschrieben` est
+    // vide. L'armer sur le décalage serait une RÉGRESSION (D1, 15.10).
+    if (c.fam === 'MISSING REASON' && /l'écriture passe/.test(m))
+      return rienEcrit(c) ? 'D-CONTROLE-SANS-ECRITURE' : 'D-MOTIF-NON-EXIGE';
     if (c.fam === 'RÜCKWEG' && /ne remet pas l'état d'avant/.test(m)) return 'D-RUECKWEG-INCOMPLET';
   }
   return null; // pas encore rangé : M4 doit l'instruire
@@ -207,8 +260,8 @@ export const DEFAUTS = {
   'D-LANGUE-D-ECRAN':     { classe: 'C',  chez: 'K2 · aufrufer.mjs',         quoi: 'le banc appelle checkinBuchen en langue d écran : sa clef d idempotence n arrive jamais. L app est innocente' },
   'D-IDEM-PATRON':        { classe: 'A',  chez: 'D-IDEM',                    quoi: 'la garde d idempotence est armée par l id et reste inerte à la CRÉATION — 12 portes, 4 portent de l argent. BLOQUÉ sur la forme du correctif' },
   'D-IDEM-SANS-GARDE':    { classe: 'A',  chez: 'D-IDEM',                    quoi: 'bueroRepository.eintragen : aucune garde du tout, 8 h payables au lieu de 4. Même racine que D-IDEM-PATRON, même BLOQUÉ' },
-  'D-IDEM-CREATION':      { classe: 'A',  chez: 'D-IDEM (présumé)',          quoi: 'queue des portes de CRÉATION sans clef — classé par lecture de source, NON rejoué un à un : le verdict est présumé et ne doit pas être cité autrement' },
-  'D-AVIS-SANS-IDENTITE-AUTRES': { classe: 'A', chez: 'par domaine (présumé)', quoi: 'même forme que D-AVIS-SANS-IDENTITE sur 3 autres portes, mais leurs avis ne passent pas par ereignisse.js : la correction du train 66 ne les touche pas' },
+  'D-IDEM-CREATION':      { classe: 'A',  chez: 'D-IDEM',                    quoi: 'queue des portes de CRÉATION sans clef — REJOUÉ un à un le 15.10 : 49 causes sur 49 CONFIRMÉES, 0 infirmée (BEFUNDE-M4-REJEU-DES-PRESUMES.jsonl, banc m4-rejeu-des-presumes)' },
+  'D-AVIS-SANS-IDENTITE-AUTRES': { classe: 'A', chez: 'par domaine',           quoi: 'même forme que D-AVIS-SANS-IDENTITE sur 3 autres portes, mais leurs avis ne passent pas par ereignisse.js : la correction du train 66 ne les touche pas. REJOUÉ le 15.10 : 6 causes sur 6 CONFIRMÉES, écart exactement « <meldungen> »' },
   'D-APPEL-PAR-OBJET':    { classe: 'C',  chez: 'K2 · aufrufer.mjs',         quoi: 'porte EXPOSÉE (déclaration à 2 arguments ou plus) appelée avec un objet unique : le refus vient de la forme de l appel. Mesure de K8, objet-exposition.mjs' },
   'D-LECTURE-SUITE-DU-REFUS': { classe: 'CONS', chez: 'avec l issue du même geste', quoi: 'la lecture ne trouve rien parce que la porte a refusé : se corrige avec la cause du refus, jamais seule' },
   'D-DREHBUCH-ENTREE-REFUSEE': { classe: 'DB', chez: 'écrivain du jour',     quoi: 'la porte refuse l entrée du geste (objet absent, champ obligatoire manquant) et le geste attendait qu elle accepte' },
@@ -220,7 +273,7 @@ export const DEFAUTS = {
   'D-CONTROLE-SUR-REFUS': { classe: 'C',  chez: 'K2 · pruefer.mjs',          quoi: 'un contrôle rendu FAIL sur un geste que la porte a REFUSÉ : rien n a été écrit, il juge le vide. La clause existe déjà pour GOOD ACTOR (l.259) et manque aux autres' },
   'D-GOOD-ACTOR-SANS-ROLE': { classe: 'C', chez: 'K2 · objet-exposition.mjs', quoi: 'la porte juge le role de son ARGUMENT (darfSchreiben(d, clean(rolle))) et l appel n en portait pas : clean(undefined) rend "" et le refus NOMME le profil qui vient de jouer. Quatre portes de projekte l ecrivent : « (ohne Rolle) »' },
   'D-REGISTRE-BON-ACTEUR': { classe: 'C', chez: 'K4 · le registre',          quoi: 'le registre a deduit le BON ACTEUR du module ou vit la porte, pas du domaine que sa garde juge (carte `je` appliquee) : la matrice confirme le refus. Deux cas portent en plus une question de fond, pour Wilfrid' },
-  'D-STALE-VERSION-HORS-BANC': { classe: 'TROU', chez: 'K9 a l ecran · K2 · K12 au Gate Sweep', quoi: 'la garde de collision vit derriere if(!DEMO && istTeamModus()) (storage.js:679) et le banc pose setDemo(true) (sandkasten.mjs:69) : elle ne peut JAMAIS etre atteinte. 189 controles, 0 mesure. Trou de couverture, jamais vert ni rouge' },
+  'D-STALE-VERSION-HORS-BANC': { classe: 'TROU', chez: 'K9 a l ecran · K2 · K12 au Gate Sweep', quoi: 'la garde de collision vit derriere if(!DEMO && istTeamModus()) (storage.js:682) et le banc pose setDemo(true) (sandkasten.mjs:69) : elle ne peut JAMAIS etre atteinte. 189 controles, 0 mesure. Trou de couverture, jamais vert ni rouge' },
   'D-AUDIT-FUSION':       { classe: 'C',  chez: 'K4 · le registre',          quoi: 'writeWeekZusammengefuehrt ne trace que la FUSION, pas la pose : le registre devrait dire INJOUABLE, il dit « gruen »' },
   'D-MONDE-SANS-LA-LIGNE':{ classe: 'M',  chez: 'K3 · K2',                   quoi: 'la ligne que la lecture cherche n est pas dans le monde (0 ligne, semaine absente, Schicht absente)' },
   'D-AUDIT-LIBELLE':      { classe: 'C',  chez: 'K2 · pruefer.mjs',          quoi: 'le contrôle compare un libellé de compte à un nom de personne : c est le même homme' },
@@ -243,6 +296,13 @@ export const DEFAUTS = {
   'D-PORTE-CASSE-A-VIDE': { classe: 'A',  chez: 'par domaine (robustesse)', quoi: 'appelée sans ses arguments, la porte LÈVE une TypeError au lieu de refuser — 9 portes. NON prouvé en production : l écran passe toujours un objet. Trou de robustesse d une ligne' },
   'D-NOTIF-ERWARTET':     { classe: 'C',  chez: 'K2 · pruefer.mjs:526',      quoi: 'le contrôle lit l issue ATTENDUE et non l issue OBTENUE : il appelle « un refus » une acceptation' },
   'D-MOTIF-NON-EXIGE':    { classe: 'A',  chez: 'par domaine (voir la file)', quoi: 'l écriture passe sans le motif que la maison exige' },
+  // ---- INSTRUITS LE 15.10.2026 SUR LE RELEVÉ DE D1, chaque ligne relue en
+  //      source par M4. Ce ne sont pas des erreurs de D1 : ce sont des ENTRÉES
+  //      FAUSSES DE MA FILE, et elles sortent de la part d app.
+  'D-CONTROLE-SANS-ECRITURE': { classe: 'C', chez: 'K2 · pruefer.mjs',        quoi: 'le contrôle conclut « l écriture passe » et son propre champ `geschrieben` est VIDE : il juge l absence d un refus, pas la présence d une écriture. Mesuré : 86 des 88 CLOSED MONTH en échec n ont vu changer aucune clef. Une porte de masse SAUTE les lignes d un mois clos et le DIT (uebersprungen, §5.2 Wortlaut 136)' },
+  'D-TRANSPORT-SANS-ID':  { classe: 'C',  chez: 'K2 · K4',                   quoi: 'le banc appelle le TRANSPORT des avis (notificationsRepository.sende) deux fois sans `id` : un avis sans id est un avis NOUVEAU, et la maison tient déjà la réémission à l identique (notifications/repository.js:277-281, mesurée en production le 08.08). Le doublon est à la porte APPELANTE qui peut rejouer sans id' },
+  'D-REGISTRE-AVIS-REFUSE': { classe: 'C', chez: 'K4 · le registre',         quoi: 'le registre promet un avis que la MAISON A REFUSÉ, mot pour mot : « confirmer trente Schichten d un clic enverrait trente cloches que personne n a demandées » (durchfuehrung/repository.js:433-436). alleDurchgefuehrt ne contient aucun melde()' },
+  'D-REGISTRE-AVIS-CONDITIONNEL': { classe: 'C', chez: 'K4 · le registre',   quoi: 'le registre promet un avis que la porte n envoie QUE sur correction : if (delta !== 0) await melde(…) (kraftstoff/repository.js:1574). Vérifier une pièce au même montant ne sonne pas, par décision' },
 };
 
 // ============================================================
@@ -252,10 +312,39 @@ export const DEFAUTS = {
 //  que la coordination n'a pas donné.
 // ============================================================
 export const DOMAINE = {
+  // Les douze domaines nommés par le §3.
   data: 'D1', bestaetigung: 'D1', durchfuehrung: 'D1', abwesenheit: 'D1', kraftstoff: 'D1', notifications: 'D1',
   lohn: 'D2', ln: 'D2', statistik: 'D2', dateien: 'D2', smart: 'D2', abschluss: 'D2',
   koordination: 'D3', todo: 'D3', verwaltung: 'D3', material: 'D3', fuhrpark: 'D3', unterkunft: 'D3',
+  // ATTRIBUÉ PAR COORD LE 15.10.2026, RÈGLE DU DOMAINE — « le domaine du module
+  // décide, exactement comme le §3 découpe déjà : véhicules, trajets partagés,
+  // matériel, logement, coordination, administration → D3 ; paie, finances,
+  // bureau, Leistungsnachweise, i18n → D2 ; plan, Schicht, carburant,
+  // notifications → D1 ; et tout ce dont le défaut EST l'idempotence → D-IDEM,
+  // quel que soit son domaine. » Ne pas rediscuter : c'est une attribution, pas
+  // une proposition de M4.
+  fahrgemeinschaft: 'D3',   // trajets partagés — nommé par COORD elle-même
+  datencenter: 'D3',        // administration : les réglages de la maison
+  verlauf: 'D3',            // administration : le journal
+  dokumentation: 'D3',      // administration : les documents et leur archivage
+  einsatzsteuerung: 'D1',   // le plan de l'Einsatz
+  zeitbefund: 'D2',         // Zeiterfassung : ce qu'elle corrige entre dans la paie
 };
+// LES SEPT MODULES QUI RÉSISTENT À LA RÈGLE, et que COORD prend donc à elle
+// (sa phrase : « si un module résiste à la règle, il est à moi : nomme-le et je
+// le prends »). Aucun n'est un domaine du §3, et aucun ne s'y range sans
+// trancher une question qui n'est pas celle de M4 :
+//   `anschlaege`  le Schwarzes Brett — une communication, ni un plan ni une paie
+//   `antraege`    les Anträge — Urlaub tire vers D1, Vorschuss vers D2
+//   `chat`        les fils — une communication
+//   `demo`        le mode démo — un geste système, pas un métier
+//   `lib`         les fonctions partagées (`dokumentAblage`, `backup`,
+//                 `ketten`, `nichtkonformitaeten`) — le domaine dépend de la
+//                 fonction, pas du fichier
+//   `notation`    Bewertungen & Schuldfrage — ni plan, ni paie, ni administration
+//   `projekte`    Projekte & Kataloge — les prix tirent vers D2, les catalogues
+//                 vers D3
+export const MODULES_A_COORD = Object.freeze(['anschlaege', 'antraege', 'chat', 'demo', 'lib', 'notation', 'projekte']);
 // Les 12 portes du patron d'idempotence et `bueroRepository.eintragen` vont à
 // D-IDEM, jamais à D1/D2/D3 : le correctif est un PATRON, pas une porte.
 export const PORTES_IDEM = new Set([
@@ -269,6 +358,21 @@ export const PORTES_IDEM = new Set([
 ]);
 // Les 3 portes de la cause ①b : même écart « <meldungen> » que l'avis sans
 // identité, mais leurs avis ne naissent pas d'un constructeur d'ereignisse.js.
+/** LE CONTRÔLE A-T-IL VU UNE ÉCRITURE ? `mesure.geschrieben` est le champ du
+ *  contrôle lui-même : la liste des clefs qu'il a vues changer. Vide, il n'a
+ *  rien vu changer — et conclure « l'écriture passe » sur une liste vide, c'est
+ *  juger l'absence d'un refus. Absent (le contrôle ne porte pas ce champ), on
+ *  ne conclut rien : la fonction rend `false`. */
+function rienEcrit(c) {
+  const g = (c.mesure || {}).geschrieben;
+  return Array.isArray(g) && g.length === 0;
+}
+
+/** L'avis que LA MAISON A REFUSÉ : la porte ne sonne pas, et sa source le dit. */
+const AVIS_REFUSE = new Set(['durchfuehrungRepository.alleDurchgefuehrt']);
+/** L'avis SOUS CONDITION : la porte ne sonne que si quelque chose a changé. */
+const AVIS_CONDITIONNEL = new Set(['kraftstoffRepository.belegPruefen']);
+
 export const PORTES_AVIS_AUTRES = new Set([
   'notificationsRepository.sende', 'statistikRepository.rechnungZeitraumZuruecksetzen',
   'lohnRepository.vmaRegelSetzen',
@@ -281,12 +385,31 @@ function registre() {
   }
   return REG;
 }
+// LE PROPRIÉTAIRE QUE LA MESURE NOMME L'EMPORTE SUR LA RÈGLE DU DOMAINE.
+// La règle du domaine route une porte par son module ; elle est muette quand le
+// défaut n'est pas DANS la porte. Trois cas, et D1 a eu raison de me le dire le
+// 15.10 : une phrase mesurée vaut plus qu'un champ de routage.
+//   `D-ANCRE-ABSENTE`   l'ancre manque au COMPOSANT, pas au repository : la pose
+//                       d'ancre est aux lots ANC et à K7, jamais à D1 parce que
+//                       la porte lue vit dans `bestaetigung`.
+//   `D-AVIS-SANS-IDENTITE`  CLOS au train 66, banc befunde-08 vert 12/12. Il
+//                       reste écrit — perdre 163 gestes cacherait de quoi le
+//                       rouge était fait — mais personne ne doit l'ouvrir.
+//   le patron d'idempotence  → D-IDEM quel que soit le domaine : le correctif
+//                       est un PATRON, pas une porte (tranché par Wilfrid).
+export const CHEZ_FIXE = Object.freeze({
+  'D-IDEM-PATRON': 'D-IDEM', 'D-IDEM-SANS-GARDE': 'D-IDEM', 'D-IDEM-CREATION': 'D-IDEM',
+  'D-ANCRE-ABSENTE': 'ANC1-3 · K7', 'D-AVIS-SANS-IDENTITE': 'D1 · CLOS au train 66',
+});
+/** Les défauts clos : écrits, comptés, et à n'ouvrir par personne. */
+export const CLOS = Object.freeze({ 'D-AVIS-SANS-IDENTITE': 'train 66 — banc befunde-08 vert 12/12' });
+
 /** `{ ort, modul, chez }` d'une porte : son fichier:ligne, son module, son lot. */
 export function porteOrt(tor, defaut) {
   const z = registre().get(tor) || null;
   const modul = z ? z.modul : null;
-  const chez = ['D-IDEM-PATRON', 'D-IDEM-SANS-GARDE', 'D-IDEM-CREATION'].includes(defaut) ? 'D-IDEM'
-    : (modul && DOMAINE[modul]) || '(à attribuer)';
+  const chez = CHEZ_FIXE[defaut]
+    || (modul && DOMAINE[modul]) || (MODULES_A_COORD.includes(modul) ? 'COORD (module qui résiste à la règle)' : '(hors registre)');
   return { ort: z ? `${z.datei}:${z.zeile}` : '(hors registre du Gate Sweep)', modul, chez };
 }
 
@@ -308,8 +431,16 @@ function main() {
       if (x.defaut) parDefaut.set(x.defaut, (parDefaut.get(x.defaut) || 0) + 1);
       else { const k = x.typ + ' | ' + (x.typ === 'KONTROLLE' ? x.fam : '-'); reste.set(k, (reste.get(k) || 0) + 1); }
     }
+    // DEUX COMPTES, ET ILS NE DISENT PAS LA MÊME CHOSE (D1, le 15.10) :
+    // `defauts` est la liste des défauts DISTINCTS du geste ; `causes` dit
+    // combien de causes portent chacun — un même geste porte souvent le même
+    // défaut par DOUBLE CLICK **et** par IDEMPOTENCE. Compter des causes et
+    // dire « gestes » gonfle le rouge ; dire « causes » pour des gestes le
+    // dégonfle. Les deux sont écrits, chacun sous son nom.
+    const causes = {};
+    for (const x of rang) if (x.defaut) causes[x.defaut] = (causes[x.defaut] || 0) + 1;
     lignes.push({ id: o.id, tag: o.tag, tor: o.tor || null, accepte: (o.ergebnis || {}).erhalten === 'ok',
-      defauts: [...new Set(rang.map((x) => x.defaut).filter(Boolean))].sort(),
+      defauts: [...new Set(rang.map((x) => x.defaut).filter(Boolean))].sort(), causes,
       nonRange: manque.map((x) => ({ typ: x.typ, fam: x.fam, motif: x.motif })) });
   }
   fs.writeFileSync(path.join(LAUF4, 'BEFUNDE-M4-FILE-DES-DEFAUTS.jsonl'),
@@ -340,17 +471,28 @@ function main() {
   for (const x of lignes) for (const d of x.defauts) {
     const cl = (DEFAUTS[d] || {}).classe; if (cl !== 'A' && cl !== 'A+C') continue;
     const o2 = porteOrt(x.tor, d); const k = [o2.chez, d, x.tor, o2.ort].join(' | ');
-    app.set(k, (app.get(k) || 0) + 1);
+    const e = app.get(k) || { gestes: 0, defauts: 0 };
+    e.gestes += 1;                      // un geste, compté une fois
+    e.defauts += x.causes[d] || 1;      // ses causes de ce défaut
+    app.set(k, e);
   }
   const parLot = new Map();
-  for (const [k, v] of app) { const lot = k.split(' | ')[0]; parLot.set(lot, (parLot.get(lot) || 0) + v); }
-  console.log('--- la part d app, par lot (en gestes-défauts) ---');
+  for (const [k, e] of app) { const lot = k.split(' | ')[0]; parLot.set(lot, (parLot.get(lot) || 0) + e.gestes); }
+  console.log('--- la part d app, par lot (en GESTES) ---');
   for (const [k, v] of [...parLot.entries()].sort((x, y) => y[1] - x[1])) console.log(String(v).padStart(6) + '  ' + k);
+  // L'EN-TÊTE DIT CE QUE CHAQUE COLONNE COMPTE. Sans elle, `gestes` se lit
+  // comme un nombre de défauts, et le rouge paraît deux fois plus gros qu'il
+  // n'est. La première ligne du fichier n'est pas un défaut : elle porte
+  // `_entete`, et se saute.
+  const entete = { _entete: 'LA PART D APP, porte par porte. `gestes` = combien de GESTES du banc portent ce défaut sur cette porte (un geste compté UNE fois). `defauts` = combien de CAUSES le portent (un même geste en porte souvent deux : DOUBLE CLICK et IDEMPOTENCE) — `defauts` >= `gestes`, toujours. Le rouge se compte en GESTES. `chez` nomme le lot ; `clos` marque ce qui est déjà corrigé et que personne ne doit ouvrir. CETTE PREMIÈRE LIGNE N EST PAS UN DÉFAUT : elle porte `_entete`, à sauter.',
+    _source: 'docs/AUTOPILOT/VT2609/LAUF-4/outils/M4/file-des-defauts.mjs — aucun chiffre n est tapé à la main',
+    portes: new Set([...app.keys()].map((k) => k.split(' | ')[2])).size, lignes: app.size };
   fs.writeFileSync(path.join(LAUF4, 'BEFUNDE-M4-PART-D-APP.jsonl'),
-    [...app.entries()].sort((x, y) => y[1] - x[1]).map(([k, v]) => {
+    [JSON.stringify(entete), ...[...app.entries()].sort((x, y) => y[1].gestes - x[1].gestes).map(([k, e]) => {
       const [chez, defaut, tor, ort] = k.split(' | ');
-      return JSON.stringify({ chez, defaut, tor, ort, gestes: v });
-    }).join('\n') + '\n');
+      return JSON.stringify({ chez, defaut, tor, ort, gestes: e.gestes, defauts: e.defauts,
+        ...(CLOS[defaut] ? { clos: CLOS[defaut] } : {}) });
+    })].join('\n') + '\n');
   const inconnus = [...new Set(lignes.flatMap((x) => x.defauts))].filter((d) => !DEFAUTS[d]);
   if (inconnus.length) { console.log('DÉFAUTS SANS LIGNE DANS LA TABLE : ' + inconnus.join(', ')); process.exitCode = 1; }
   process.exitCode = nFail === nRange ? 0 : 1;
