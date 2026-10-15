@@ -277,6 +277,54 @@ c'est la campagne que la fenêtre neuve ouvre).
 
 ---
 
+## ⚠ TENU — COORD DEMANDE UN RECOMPTE, ET LA RAISON EST BONNE
+
+**Message de COORD (`session_017qh2PXsKQPdcL3zmu6KGiH`), reçu pendant le
+travail** : **25 des 28 jours de preuve ont changé** depuis la publication de
+la part d'app (écrite à 05:03, `e398d0c89` ; K2 a repris son rejeu à 05:52,
+`cd4c3f077`). Mesure globale : 6 783 gestes / 2 579 FAIL sur la preuve
+publiée, 6 784 / 2 313 sur celle d'aujourd'hui. Une entrée de D1 est passée
+de 3 gestes à **zéro**.
+
+**LA FORME EST NEUVE, ET ELLE N'EST PAS DANS MES SIX** : *une accusation
+mesurée sur une preuve qui a été REMPLACÉE depuis n'est pas une accusation
+fausse — elle n'a plus d'objet. Et on ne peut pas le savoir en la lisant : il
+faut relire la preuve de son jour.*
+
+**CE QUE LE RECOMPTE PEUT DÉPLACER CHEZ MOI, ET CE QU'IL NE PEUT PAS.** Je le
+sépare franchement, parce que la part qui tient et la part qui bouge ne se
+lisent pas pareil :
+
+- **CE QUI BOUGE : les CHIFFRES DE GESTES.** Les 87 gestes, les 24 de
+  `kfzKostenSpeichern`, les 15 de `bueroRepository.eintragen` — tous
+  viennent de la preuve publiée. Si un jour de preuve a changé, ces nombres
+  changent avec lui. **Je ne compte aucun geste disparu comme une correction
+  à mon crédit** : c'est la mise en garde de COORD, et elle est juste.
+- **CE QUI NE BOUGE PAS : les VERDICTS, parce qu'ils sont mesurés sur la
+  PORTE.** Aucun de mes verdicts ne repose sur un compte de gestes. Chaque
+  porte a été **appelée deux fois dans le monde à blanc**, et c'est ce
+  chiffre-là qui tranche : *2 annonces pour un clic*, *2 demandes de
+  véhicule*, *audit 1 → 2*, *`neu: false` et le même numéro*,
+  *`wiederholung: true`*, *`REFUS: Monat ist bereits geschlossen` avec 15
+  fichiers inchangés*. COORD le dit elle-même : « les trois codes que tu
+  portes sont des FORMES, pas des gestes — si le patron manque à une porte,
+  il lui manque indépendamment du nombre de gestes qui l'ont rencontré. »
+
+**CE QUI EST TENU, À PARTIR DE CE PUSH** : plus aucun correctif d'app n'est
+posé avant le recompte. Restent **quatre portes instruites et non posées** —
+`anschlaegeRepository.erstellen`, `nichtkonformitaetenRepository.erklaerungAnfordern`,
+`nichtkonformitaetenRepository.massnahmeHinzufuegen`, et l'émetteur de
+`kraftstoffRepository.tankbelegDirektAnlegen` (`BaustellenPostfach.jsx:357`).
+Leur diagnostic est écrit plus bas ; le diff attendra.
+
+**CE QUI EST DÉJÀ POSÉ, ET POURQUOI JE NE LE RETIRE PAS** (COORD le défera
+d'un mot si elle le veut) :
+
+| posé | état de la chaîne | pourquoi il ne brûle pas |
+|---|---|---|
+| **Fuhrpark ×3** (`1e213f485`) : portes **et** écrans | fermée de bout en bout | Mesurée sur la porte : 2 → 1 dans les trois cas, et les gardes de la maison parlent toujours avant la clef (3 clauses de refus). |
+| **Zeitbefund ×3** (ce push) : **portes seules** | **ouverte à l'émetteur, exprès** | Une porte qui accepte une clef que personne ne frappe est **inerte** : le comportement de l'app ne change pas d'un iota tant que l'écran n'envoie rien. C'est le point d'arrêt le plus sûr qui existe — et le banc, lui, garde les deux mesures (sans clef : ça double ; avec : ça ne double plus). |
+
 ## LA PART D APP · LES 36 ENTRÉES, UN VERDICT CHACUNE
 
 Socle **`2e0f72388`** (train 90, fusionné dans `l4c-didem` sans conflit).
