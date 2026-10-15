@@ -2855,7 +2855,7 @@
    },
    "ecran": {
     "spielbar": false,
-    "motif": "porte hors Sweep rechte.schreibrechtSetzen (src/legacy/App.jsx:17971) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "motif": "porte hors Sweep rechte.schreibrechtSetzen (src/legacy/App.jsx:17971, devenu une ligne de style : le fichier a glisse) : revérifié le 15.10 par son nom. LE SITE RÉEL EST src/legacy/App.jsx:19168 : la case `data-anker={\"schreibrecht.\"+b+\".\"+r}` (ancre CONSTRUITE, pas un data-anker à inventer). MAIS L'EINGABE DE CE GESTE NOMME UN BEREICH QUI N'EXISTE PAS : `bereich:\"fuel\"` ne figure dans AUCUNE clé de `SCHREIB_BEREICHE` (src/lib/roles.js:1095) - la vraie clé est `kraftstoff`. Je ne corrige pas l'eingabe ni le classement dans ce push : la correction exacte (quel role `r` nommer) demande de confirmer le rôle vise, et ankerPruefen ne sait pas vérifier une ancre CONSTRUITE par deux variables (il resout un prefixe simple, pas un produit bereich x role) - ce n'est donc ni confirmé ni infirmé par mon instrument, seulement par la lecture directe que je viens de faire. Signalé à la coordination plutot que corrige a l'aveugle."
    },
    "text": "La GF retire le droit d'écriture kraftstoff pendant que le Leitstand est ouvert"
   },
@@ -2956,7 +2956,7 @@
    },
    "ecran": {
     "spielbar": false,
-    "motif": "porte hors Sweep rechte.schreibrechtSetzen (src/legacy/App.jsx:17971) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "motif": "porte hors Sweep rechte.schreibrechtSetzen (src/legacy/App.jsx:17971, devenu une ligne de style : le fichier a glisse) : revérifié le 15.10 par son nom. LE SITE RÉEL EST src/legacy/App.jsx:19168 : la case `data-anker={\"schreibrecht.\"+b+\".\"+r}` (ancre CONSTRUITE, pas un data-anker à inventer). MAIS L'EINGABE DE CE GESTE NOMME UN BEREICH QUI N'EXISTE PAS : `bereich:\"fuel\"` ne figure dans AUCUNE clé de `SCHREIB_BEREICHE` (src/lib/roles.js:1095) - la vraie clé est `kraftstoff`. Je ne corrige pas l'eingabe ni le classement dans ce push : la correction exacte (quel role `r` nommer) demande de confirmer le rôle vise, et ankerPruefen ne sait pas vérifier une ancre CONSTRUITE par deux variables (il resout un prefixe simple, pas un produit bereich x role) - ce n'est donc ni confirmé ni infirmé par mon instrument, seulement par la lecture directe que je viens de faire. Signalé à la coordination plutot que corrige a l'aveugle."
    },
    "text": "Le droit est rendu"
   },

@@ -5863,9 +5863,10 @@
    },
    "ecran": {
     "spielbar": false,
-    "motif": "porte hors Sweep stammdaten.mitarbeiterKontaktAendern (src/legacy/App.jsx:21132) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "motif": "porte hors Sweep stammdaten.mitarbeiterKontaktAendern (src/legacy/App.jsx:21132, devenu un commentaire : le fichier a glisse) : revérifié le 15.10 par son nom - le vrai site du champ Startpunkt/Adresse est :21637 (onBlur), aucun data-anker, confirmé au code. Toujours écrite par un setter d'état brut sans data-anker."
    },
-   "text": "Startpunkt change ; Krank offline (M12), logout ; M13 login : la queue de M12 ne part jamais comme M13 ; F5 ; double clic"
+   "text": "Startpunkt change ; Krank offline (M12), logout ; M13 login : la queue de M12 ne part jamais comme M13 ; F5 ; double clic",
+   "aufruf": "src/legacy/App.jsx:21637"
   },
   {
    "id": "2026-12-02|mitarbeiter|startpunkt-zurueck|M12#v3",
@@ -5905,9 +5906,10 @@
    },
    "ecran": {
     "spielbar": false,
-    "motif": "porte hors Sweep stammdaten.mitarbeiterKontaktAendern (src/legacy/App.jsx:21132) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "motif": "porte hors Sweep stammdaten.mitarbeiterKontaktAendern (src/legacy/App.jsx:21132, devenu un commentaire : le fichier a glisse) : revérifié le 15.10 par son nom, même site que le geste précédent (:21637, onBlur), aucun data-anker. Toujours écrite par un setter d'état brut sans data-anker."
    },
-   "text": "Le Startpunkt revient à l'adresse du monde"
+   "text": "Le Startpunkt revient à l'adresse du monde",
+   "aufruf": "src/legacy/App.jsx:21637"
   },
   {
    "quelle": "v3",

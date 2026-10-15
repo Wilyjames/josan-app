@@ -18608,7 +18608,7 @@
    },
    "ecran": {
     "spielbar": false,
-    "motif": "porte hors Sweep profil.fotoAendern (src/legacy/App.jsx:21027) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "motif": "porte hors Sweep profil.fotoAendern (src/legacy/App.jsx:21027, devenu un commentaire : le fichier a glisse) : revérifié le 15.10 par son nom, pas par la ligne morte - le vrai site est src/legacy/App.jsx:21529 (upFoto) rendu :21547 (le label « Foto ändern » et son input file) et :21551-21554 (« Foto entfernen ») ; aucun des deux ne porte data-anker, confirmé par ankerPruefen sur le nom de la porte. Toujours écrite par un setter d'état brut sans data-anker."
    },
    "id": "2026-11-26|mitarbeiter|funktion|mitarbeiter-foto#v3",
    "uhr": "2026-11-26T20:34",
@@ -18620,7 +18620,7 @@
    "tor": "profil.fotoAendern",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:21027",
-   "aufruf": "src/legacy/App.jsx:21043",
+   "aufruf": "src/legacy/App.jsx:21547",
    "eingabe": {
     "datum": "2026-11-26",
     "mitarbeiter": "M01",
@@ -18705,7 +18705,7 @@
    },
    "ecran": {
     "spielbar": false,
-    "motif": "porte hors Sweep stammdaten.mitarbeiterKontaktAendern (src/legacy/App.jsx:2399) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "motif": "porte hors Sweep stammdaten.mitarbeiterKontaktAendern (src/legacy/App.jsx:2399) : revérifié le 15.10, aufruf corrigé - l'ancien (:21132) est devenu un commentaire, le vrai site des deux champs (Startpunkt/Adresse et Telefon, tous deux onBlur) est :21637 et :21640, ni l'un ni l'autre ne porte data-anker, confirmé au code. Toujours écrite par un setter d'état brut sans data-anker."
    },
    "id": "2026-11-26|mitarbeiter|funktion|mitarbeiter-meine-daten#v3",
    "uhr": "2026-11-26T20:36",
@@ -18717,7 +18717,7 @@
    "tor": "stammdaten.mitarbeiterKontaktAendern",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2399",
-   "aufruf": "src/legacy/App.jsx:21132",
+   "aufruf": "src/legacy/App.jsx:21637",
    "eingabe": {
     "datum": "2026-11-26",
     "mitarbeiter": "M01",
@@ -18976,7 +18976,7 @@
    },
    "ecran": {
     "spielbar": false,
-    "motif": "porte hors Sweep konto.passwortAendern (src/legacy/App.jsx:21035) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+    "motif": "porte hors Sweep konto.passwortAendern (src/legacy/App.jsx:21035, devenu un commentaire : le fichier a glisse) : revérifié le 15.10 par son nom - le vrai site est src/legacy/App.jsx:21538 (savePassword) rendu :21752 (bouton « Passwort speichern »). UN data-anker TRAÎNE À CÔTÉ (« ma-profilwahl », :21747, sur le bouton « Profil wechseln » voisin) MAIS N'EST PAS CELUI DE CE GESTE (même piège que celui de K9 : un data-anker proche n'est pas l'ancre du geste) - vérifié que le bouton « Passwort speichern » lui-même n'en porte aucun. Toujours écrite par un setter d'état brut sans data-anker."
    },
    "id": "2026-11-26|mitarbeiter|funktion|mitarbeiter-passwort#v3",
    "uhr": "2026-11-26T20:41",
@@ -18988,7 +18988,7 @@
    "tor": "konto.passwortAendern",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:21035",
-   "aufruf": "src/legacy/App.jsx:21244",
+   "aufruf": "src/legacy/App.jsx:21752",
    "eingabe": {
     "datum": "2026-11-26",
     "mitarbeiter": "M01",
