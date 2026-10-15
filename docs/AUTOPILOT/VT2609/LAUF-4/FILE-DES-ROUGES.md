@@ -1125,3 +1125,23 @@ l'autre : **personne ne les a retouchés, et personne ne doit.**
 `SIGNATURE_PHASE_B` ou tout autre bloc qui contient les mots d'une personne, **on n'arbitre pas,
 on s'arrête et on redemande la signature sur la tête posée.** C'est exactement l'ordre que le
 boss avait déjà verrouillé ; je ne fais que dire pourquoi il n'a pas de variante.
+
+### R30 — **CONFIRMÉ COMME CONDITION DE LA POSE, 15.10 à 14 h 40, par la mesure**
+
+La résolution de la coordination (591 + les mots de Wilfrid + le champ `empreinteSignee`
+**présent mais VIDE, avec son motif**) a été construite et jouée, chaîne rejouée d'abord :
+
+```
+liste SIGNATURE PÉRIMÉE (signée 591 lignes empreinte null ;
+                         mesuré 591 lignes empreinte b82fd9a816f27b9d
+                         — MÊME NOMBRE, AUTRE LISTE)
+```
+
+**`null` n'est pas plus une empreinte que `undefined`, et `591 === 591` arme le suffixe.** Donc,
+**sans les trois lignes de K1, le socle posé porterait un bloc affirmant que la signature de
+Wilfrid couvre une liste substituée.** Ce n'est plus une opinion sur un message d'erreur : c'est
+la sortie de la porte B sur l'arbre exact que le train poserait.
+
+*(Ce que je n'ai pas : j'ai voulu montrer par une sonde ce que les trois lignes donneraient une
+fois posées ; **ma sonde n'a pas compilé**, et je ne rends donc aucun chiffre pour l'état « avec
+R30 ». Pas de mesure, pas de résultat.)*
