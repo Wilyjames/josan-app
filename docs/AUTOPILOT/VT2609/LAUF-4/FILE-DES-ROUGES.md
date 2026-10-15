@@ -675,3 +675,33 @@ j'ai cherché la tête du propriétaire du témoin **avant** d'écrire le motif.
 coûté un faux EXCLU pour ne pas l'avoir fait. **La règle « LE FAUX EXCLU PAR MESURE
 ISOLÉE » a servi pour la première fois, et elle a évité d'accuser le plus gros saut du
 thermomètre de la campagne (+135 gestes) pour trois littéraux d'un autre lot.**
+
+### R20, CE QU'IL NE DIT PAS — et il faut l'écrire tout de suite
+
+**R20 vise un témoin dont le SUJET est un nom vivant qu'un autre lot peut poser. Il ne vise
+pas un COMPTE que la maison doit défendre.** La ressemblance est trompeuse et elle a déjà
+coûté une nuit à la campagne.
+
+- Le nom `verwaltung-radare-dokumente` dans ⑯ **n'est l'affirmation de personne** : c'est un
+  exemple choisi pour illustrer une règle. Quand il se périme, **rien de vrai ne se perd**
+  en le remplaçant par un invariant.
+- Le **513** de `kontrollen.test.js:91` **est une affirmation sur le monde** : il dit
+  combien de portes écrivent. Quand il rougit, **il a quelque chose à dire**, et le baisser
+  l'aurait fait taire.
+
+**La preuve est faite, et elle est de K12 :** « si j'avais corrigé le plancher de 513 à 512
+comme l'essai m'y poussait, l'erreur serait devenue invisible et le registre aurait perdu
+une porte d'écriture en silence. » **Un seuil littéral a fait exactement ce qu'un invariant
+aurait fait, parce que le chiffre était le sujet et non le décor.**
+
+**Le départage, en une question** : *si ce littéral rougit, est-ce que quelqu'un a tort ?*
+Si oui, c'est une affirmation : on la défend. Si personne n'a tort et que seul le décor a
+bougé, c'est un otage : on le passe en invariant.
+
+**Et j'avais tort sur le 512.** Ma vérification portait sur le DÉCOUPAGE (neuf lignes de
+commentaire que `\s*` ne franchit pas entre `nurLesen` et son accolade) — exacte, et pas la
+bonne question. Le fait qui tranche : **`chat.abteilungPosteingang` écrit vraiment**
+(`lib/storage.js:1008` → `chatIndexEintragen` → `sSet` au `:130`), donc
+`@recht-folgt-tatsache`, donc **513**. Mesuré indépendamment sur le socle `6e8e33a85`
+**sans K12 dans l'arbre** : `liens.mjs` imprime `513 portes sur 513`. **Le 512 est retiré de
+tout ce que j'ai écrit, et K4 avait raison de défendre son seuil.**
