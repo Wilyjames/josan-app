@@ -1249,3 +1249,51 @@ l'écran n'est pas censé savoir poser.
 | quand | état | quoi |
 |---|---|---|
 | 15.10.2026 06:40 | **RENDU `l4c-cet`** | **Un QUATRIÈME état du faux vert, et il est pire : le FAUX ACQUIS** — un geste qui attend « ok » sur un élément dont on a la preuve qu'il n'existe pas. Le juge le compte jouable (jouabilité statique) et **personne ne va le chercher**, parce qu'un vert qui attend un vert n'éveille aucun soupçon. Trouvé sur `notationRepository.stellungnahmeStatus` : gabarit écrit, `essai-pose` **4057 → 4063, +6, 0 fautif**, et **je ne le pose pas** — 2 des 6 veulent `status: "offen"` et `data-wert="offen"` **n'existe nulle part dans `src/`**. Règle : **un gain non prouvé se pose et ne se compte pas ; un gain prouvé faux ne se pose pas.** Et sur les 55 : **`prise-par-nom.mjs` prouve que la RANGÉE est désignable, pas que le GESTE a une poignée** — des 21 dont la prise se vise, 15 sont ouvertes et **11 n'ont pas d'ancre de geste** (donc ANC), 4 ont les deux moitiés. |
+
+## LA FAMILLE QUE LA COORDINATION VOULAIT COMPTER : 145 PRISES DE GROUPE, ET 1 DÉFAUT VIVANT AU CATALOGUE
+
+La coordination a vu trois lots rencontrer la même forme séparément — `bewertungHinzufuegen` et ses
+boutons générés, les deux gabarits de S3 qui identifiaient une rangée par son texte, les composants
+partagés d'ANC1 — et m'a demandé combien de prises de l'app sont dans cet état. **Mesuré :
+`_outils/prise-de-groupe.mjs` (NEUF).**
+
+**LE TEST, ÉTROIT PAR CHOIX.** Une ancre **constante** rendue dans un `.map(` est répétée une fois par
+élément. Elle ne désigne un élément que si **la même itération** porte aussi une valeur **interpolée** qui
+le distingue — `data-x-key={o.id}`, un `data-wert` unique, `testId={"x-" + d.id}`. C'est l'idiome de mes
+sept poses. S'il n'y a **aucune** interpolation dans l'itération la plus intérieure qui porte l'ancre, la
+prise désigne un groupe.
+
+| | |
+|---|---|
+| fichiers `.jsx` lus | **211** |
+| ancres constantes qui désignent un **ÉLÉMENT** | **1 863** |
+| ancres constantes qui désignent un **GROUPE** | **145** |
+| de ces 145, **visées par un gabarit déjà posé** | **8**, dans 6 gabarits |
+
+**L'INSTRUMENT EST VALIDÉ DES DEUX CÔTÉS, et c'est la leçon des deux que j'ai jetés cette nuit** : il
+**attrape** le cas connu (`notation.notation.bewertung-hinzufuegen`, `StellungnahmeBereich.jsx:857`) et il
+**ne retient aucune** des quatre ancres de mes propres poses (`psa-bestellung-loeschen`,
+`kfz-kosten-loeschen`, `stellungnahme-status`, `stellungnahme-loeschen`). Un instrument qui ne passe pas
+ces deux épreuves ne vaut rien, et je ne publie plus un chiffre sans elles.
+
+### SEPT DES HUIT SONT PORTÉES PAR LEUR GABARIT. LA HUITIÈME ÉTAIT UN DÉFAUT VIVANT, ET JE L'AI CORRIGÉ
+
+Sur les 8 intersections, j'ai lu les six gabarits avant de crier au défaut — et sept visées sont **portées
+par `:has-text()` sur une valeur de l'eingabe** (`df.zeile`, `fg.vorschlag`, `projekte.projekt`,
+`ze-kasten`…), donc narrowées à un élément. **Ce n'est pas la fragilité que j'ai reprochée à S2** : ces
+textes sont des **données** (un nom, une Baustelle, un titre), pas des clefs i18n traduites.
+
+**MAIS `tor-fahrgemeinschaftenRepository-bestaetigen` CLIQUAIT SON DERNIER PAS SANS PORTÉE** :
+`[data-anker="fg.bestaetigen"]`, nu. Mesuré : ce bouton est rendu **à l'intérieur** du map des
+propositions (`FgVorschlaege.jsx:241`, `tagesVorschlaege.map((v) => (`), dont la carte `:242` porte
+`data-anker="fg.vorschlag"` **sans aucune valeur interpolée en attribut DOM** — `key={v.id}` est une clef
+React, pas un attribut — et le bouton est à la `:339`. **Il y a donc un bouton par proposition : le clic
+nu trouvait N éléments et tombait en mode strict dès que deux propositions s'affichaient.** Les trois pas
+précédents étaient déjà portés par la même expression ; le dernier ne l'était pas. **C'était un oubli, pas
+un choix** — je lui ai mis la portée à l'identique, et la raison est dans son `anmerkung`.
+`regress.mjs` : **4057 → 4057, 0 devenu fautif, 0 faute neuve.** Une correction qui ne gagne rien et ne
+casse rien : elle empêche un rouge qui serait apparu le jour où deux propositions coexistent.
+
+| quand | état | quoi |
+|---|---|---|
+| 15.10.2026 07:20 | **RENDU `l4c-cet`** | **La famille des prises de groupe est comptée : 145** contre 1 863 qui désignent un élément, par `_outils/prise-de-groupe.mjs` (NEUF, **validé des deux côtés** — il attrape `bewertung-hinzufuegen` et ne retient aucune de mes quatre poses). **8 sont visées par un gabarit déjà posé** ; j'ai lu les six gabarits : **sept visées sont portées par `:has-text()` sur une valeur de l'eingabe** (une donnée, pas une clef i18n) et tiennent. **La huitième était un défaut vivant** : `tor-fahrgemeinschaftenRepository-bestaetigen` cliquait `[data-anker="fg.bestaetigen"]` **nu**, alors que le bouton est rendu dans le map des propositions (`FgVorschlaege.jsx:241/242/339`) dont la carte ne porte aucune interpolation — **un bouton par proposition, N éléments trouvés en mode strict.** Portée ajoutée à l'identique des trois autres pas. `regress` : **0 gagné, 0 fautif** — la correction n'achète rien aujourd'hui et empêche un rouge le jour où deux propositions coexistent. |
