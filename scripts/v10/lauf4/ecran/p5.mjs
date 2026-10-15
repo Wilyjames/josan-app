@@ -71,7 +71,7 @@ export function p5TuerenLesen(datei = P5_DATEI) {
  * LES ÉCRANS QUI SONT SUR CHAQUE ÉCRAN, et que le registre des P5 ne nomme
  * pas. Mesuré le 12.10 : 162 lecteurs nomment l'écran « cloche » et visent
  * l'ancre `schale-glocke`. La cloche est rendue DANS LA COQUE de l'app
- * (`NotificationBell`, src/legacy/App.jsx:5536 ; son enveloppe porte
+ * (`NotificationBell`, src/legacy/App.jsx:5542 ; son enveloppe porte
  * `data-anker="schale-glocke"`, NotificationBell.jsx:227, et son bouton
  * `schale-glocke-knopf`, :238) : elle est donc partout, et « cloche » veut
  * dire « aucune arrivée, le panneau s'ouvre par son bouton ». Chaque ligne de
@@ -80,7 +80,7 @@ export function p5TuerenLesen(datei = P5_DATEI) {
 export const UEBERALL = Object.freeze({
   cloche: Object.freeze({
     voletAnker: ["schale-glocke-knopf"],
-    weg: "la coque de l'app : la cloche est sur chaque écran (NotificationBell, src/legacy/App.jsx:5536)",
+    weg: "la coque de l'app : la cloche est sur chaque écran (NotificationBell, src/legacy/App.jsx:5542)",
   }),
 });
 

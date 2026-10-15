@@ -5258,7 +5258,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
    }
   },
   {
@@ -5408,7 +5408,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
    },
    "nach": [
     "2026-11-28|master|ohne-g0|koordinationRepository.entscheidungSchliessen#kontrolle"
@@ -5492,7 +5492,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
    },
    "nach": [
     "2026-11-28|master|passage|koordinationRepository.entscheidungSchliessen#kontrolle"
@@ -5601,7 +5601,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
    },
    "nach": [
     "2026-11-28|master|passage|koordinationRepository.entscheidungSchliessen#kontrolle"
@@ -5676,7 +5676,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
    }
   },
   {
@@ -5822,7 +5822,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
    },
    "nach": [
     "2026-11-28|master|ohne-g0|koordinationRepository.entscheidungVertagen#kontrolle"
@@ -5907,7 +5907,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
    },
    "nach": [
     "2026-11-28|master|passage|koordinationRepository.entscheidungVertagen#kontrolle"
@@ -6013,7 +6013,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
    },
    "nach": [
     "2026-11-28|master|passage|koordinationRepository.entscheidungVertagen#kontrolle"
@@ -18062,7 +18062,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
    }
   },
   {
@@ -18149,7 +18149,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.anlegen#kontrolle"
@@ -18261,7 +18261,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.anlegen#kontrolle"
@@ -23737,7 +23737,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -23879,7 +23879,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -24086,7 +24086,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.anlegen#kontrolle"
@@ -24596,7 +24596,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -25465,7 +25465,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -25527,7 +25527,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -26742,7 +26742,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -26808,7 +26808,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -27791,7 +27791,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18213 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "torOrt": null,
    "eingabe": {
@@ -27972,7 +27972,7 @@
     "anker": [
      "kasten.person-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10728 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10748 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
    }
   },
   {
@@ -28047,7 +28047,7 @@
     "anker": [
      "kasten.person-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10728 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10748 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zeileEntfernt#kontrolle"
@@ -28146,7 +28146,7 @@
     "anker": [
      "kasten.person-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10728 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10748 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zeileEntfernt#kontrolle"
@@ -31447,7 +31447,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
    }
   },
   {
@@ -31607,7 +31607,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
    },
    "nach": [
     "2026-11-28|master|ohne-grund|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle"
@@ -31690,7 +31690,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
    },
    "nach": [
     "2026-11-28|master|passage|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle"
@@ -31789,7 +31789,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
    },
    "nach": [
     "2026-11-28|master|passage|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle"
@@ -31864,7 +31864,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
    }
   },
   {
@@ -32029,7 +32029,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
    },
    "nach": [
     "2026-11-28|master|passage|koordinationRepository.entscheidungSchliessen#kontrolle",
@@ -32113,7 +32113,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
    },
    "nach": [
     "2026-11-28|master|passage|koordinationRepository.entscheidungZuruecknehmen#kontrolle"
@@ -32216,7 +32216,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
    },
    "nach": [
     "2026-11-28|master|passage|koordinationRepository.entscheidungZuruecknehmen#kontrolle"
@@ -43343,7 +43343,7 @@
     "anker": [
      "dossier.tor"
     ],
-    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5672 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5678 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dossierRepository.anlegen : ansicht « lage », chemin « Lage › Verbunden › le dossier s'ouvre sur le fait »"
    },
    "nach": [
     "2026-11-28|master|passage|dossierRepository.anlegen#kontrolle"
