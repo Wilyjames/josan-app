@@ -784,7 +784,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // lisait donc « Sakra angeschrieben » tout court, impossible a rapprocher
     // de quoi que ce soit. On enregistre ce que le geste a REELLEMENT couvert.
     const anmahnen = async () => {
-      const offen = arbeitsliste(liste).filter((e) => e.needsLn);
+      const offen = arbeitsliste(liste).filter((e) => e.needsLn); if (offen.length && !(await frage({ titel: tt("Fehlende LN anmahnen?"), gefahr: false, text: `${offen.length} ${tt("Erinnerung(en) gehen per App-Mitteilung an Sakra bzw. Team.")}`, details: [...new Set(offen.map((o) => o.title).filter(Boolean))].join(", ") || undefined, okLabel: tt("Anmahnen") }))) return 0; // D2 · asymétrie interne : la vue classique DEMANDE déjà avant de relancer, celle-ci n'en faisait rien. Tenu sur UNE ligne : ln/hooks.js est cité à 44 lignes par le drehbuch, DECALAGE NUL. Ce n'est PAS l'idempotence du constat 3 — un second envoi confirmé part encore, et c'est voulu.
       const { msgs: M, setMsgs: setM } = ref.current;
       const alle = [], orte = [], empf = [];
       for (const e of offen) {
