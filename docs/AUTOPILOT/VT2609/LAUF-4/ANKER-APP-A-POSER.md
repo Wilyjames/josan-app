@@ -6,9 +6,9 @@ vérifiées par `node scripts/v10/lauf4/leser-anker-poser.mjs`. Il remplace
 
 | table | tête de la mesure | noms | citations |
 |---|---|---|---|
-| `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 89 | 414 |
-| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 264 | 3 263 |
-| `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 602 | 3 472 |
+| `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 85 | 406 |
+| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 258 | 3 219 |
+| `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 595 | 3 450 |
 
 Verdict : `node scripts/v10/lauf4/leser-anker.mjs --pruefen` (puis `--lots kontrolle`, `--lots v3`),
 **au code de sortie nu**.
@@ -33,8 +33,8 @@ l’ancre (`[data-anker="antrag"][data-id="…"]`), ce que `selektorVon` accepte
 
 | forme | lignes |
 |---|---|
-| `data-anker="…"` littéral | 2 152 |
-| dont au schéma K16 (`data-id` à côté) | 33 |
+| `data-anker="…"` littéral | 2 170 |
+| dont au schéma K16 (`data-id` à côté) | 46 |
 | `data-anker={… + …}` **cuite** | 199 |
 | `data-testid={… + …}` **cuite** | 51 |
 
@@ -46,14 +46,24 @@ dans une pose neuve.
 
 | | |
 |---|---|
-| lignes dans les trois tables | 955 |
-| noms distincts | 728 |
-| dont cités dans plus d’un lot | 195 |
-| **ancres d’app à poser** | **377 noms, 4 459 citations** |
-| sur | 53 fichiers, **108 endroits** |
+| lignes dans les trois tables | 938 |
+| noms distincts | 717 |
+| dont cités dans plus d’un lot | 189 |
+| **ancres d’app à poser** | **367 noms, 4 650 citations** |
+| dont sur un écran que le Drehbuch ne déclare pas sans écran | **4 408** |
+| sur | 48 fichiers, **103 endroits** |
 
-Un nom cité dans deux lots est **une seule pose**. Les 377 noms à poser ne font que
-**108 endroits** : c’est le volume réel de la fenêtre, pas le nombre de lignes.
+Un nom cité dans deux lots est **une seule pose**. Les 367 noms à poser ne font que
+**103 endroits** : c’est le volume réel de la fenêtre, pas le nombre de lignes.
+
+## `hoch474-*` n’est pas une ancre : c’est l’id d’une recette (69 nom(s) dans ce tas)
+
+Mesuré (CET, 15.10) : **3** occurrences dans `src/` hors bancs, **les trois en commentaire**
+(deux écrivent le mot « recette ») ; **77** fois comme `"id"` dans `src/diagnose/*.json` ;
+**zéro** `data-anker=`/`data-testid=`. C’est l’ID d’une **recette** de l’écran P5
+(`scripts/v10/register-schirme-p5.mjs`), pas un attribut du DOM — ne le cherchez pas comme tel.
+Chaque nom `hoch474-*` de ce document **partage déjà** la pose de l’écran qu’il vise (sa ligne
+dans ① ou ② ci-dessous le dit), jamais une pose à lui tout seul.
 
 ## À trancher d’abord : 2 nom(s) à **deux verdicts**
 
@@ -71,7 +81,7 @@ Il n’en reste aucun. Les dix que `ENTSCHEIDUNG_ANKER` (`src/lib/entscheidungen
 `REF_TABELLEN` (`src/modules/todo/aufgabe.js:102-120`) nommaient sans qu’aucun composant les
 rende sont posés dans `src/` par la fenêtre « Ancres d’app ».
 
-## ① D’abord : les 7 composants **partagés** — 7 poses pour 34 noms
+## ① D’abord : les 7 composants **partagés** — 7 poses pour 33 noms
 
 Un composant qui a son propre fichier et qui est rendu depuis plusieurs endroits : **la pose y est
 une seule ligne**, et c’est précisément là que l’identité doit voyager à côté de l’ancre, sinon la
@@ -82,9 +92,9 @@ même prise désigne tous ses appels à la fois. Les appels sont comptés dans `
 | `src/modules/verwaltung/components/RueckwegKnopf.jsx` | 11 | 10 | 8 | 135 |
 | `src/modules/kraftstoff/components/RevisionKnopf.jsx` | 5 | 0 | 5 | 43 |
 | `src/modules/todo/components/AufgabeSchirm.jsx` | 2 | 0 | 1 | 1 |
-| `src/modules/dateien/components/BaustellenPostfach.jsx` | 2 | 0 | 4 | 46 |
+| `src/modules/dateien/components/BaustellenPostfach.jsx` | 2 | 0 | 5 | 311 |
 | `src/modules/material/components/MaterialVerfolgung.jsx` | 2 | 0 | 10 | 52 |
-| `src/modules/abschluss/components/MonatsAbschluss.jsx` | 2 | 0 | 3 | 19 |
+| `src/modules/abschluss/components/MonatsAbschluss.jsx` | 2 | 0 | 1 | 2 |
 | `src/modules/verlauf/components/VerlaufView.jsx` | 2 | 0 | 3 | 537 |
 
 ### `RueckwegKnopf` — 11 appel(s), 8 nom(s), 135 citation(s)
@@ -152,10 +162,11 @@ Appels :
 
 Ce qu’il faut pouvoir lire : l'ELEMENT RACINE de l'ecran « todos », avec le nom de la vue lui-meme (`data-anker="todos"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja
 
-### `BaustellenPostfach` — 2 appel(s), 4 nom(s), 46 citation(s)
+### `BaustellenPostfach` — 2 appel(s), 5 nom(s), 311 citation(s)
 
 | nom cité | cit. | lots |
 |---|---|---|
+| `objekt` | 265 (dont **30** sur écran) | KONTROLLE |
 | `postfach` | 27 | KONTROLLE |
 | `kraftstoff-postfach-entfernen` | 8 | KONTROLLE |
 | `kraftstoff-postfach-hochladen` | 7 | KONTROLLE, V3 |
@@ -166,7 +177,7 @@ Appels :
 - `src/legacy/App.jsx:12079`
 - `src/legacy/App.jsx:5955`
 
-Ce qu’il faut pouvoir lire : l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker="postfach"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja
+Ce qu’il faut pouvoir lire : la piece archivee d'une Baustelle supprimee (son entree dans state:dateien_archiv, avec entfallenGrund), et les trois poses soeurs nommees au motif : la reclamation refermee (LnManagementView), les echeances du plan engendre (UnterkunftVertraege), l'Antrag en corbeille (SonstigeAntraegeBereich)
 
 ### `MaterialVerfolgung` — 2 appel(s), 10 nom(s), 52 citation(s)
 
@@ -190,12 +201,10 @@ Appels :
 
 Ce qu’il faut pouvoir lire : le bouton « ✖ Verlust » du journal, et son voisin « Schaden » (l.1503) — les deux seuls boutons nus d'une rangee dont les cinq autres sont ancres
 
-### `MonatsAbschluss` — 2 appel(s), 3 nom(s), 19 citation(s)
+### `MonatsAbschluss` — 2 appel(s), 1 nom(s), 2 citation(s)
 
 | nom cité | cit. | lots |
 |---|---|---|
-| `master-mois-reouvrir` | 12 | K7, KONTROLLE |
-| `lohn-abschluss-oeffnen` | 5 | K7, V3 |
 | `chefin-monat-oeffnen` | 2 | V3 |
 
 Appels :
@@ -203,7 +212,7 @@ Appels :
 - `src/legacy/App.jsx:12557`
 - `src/modules/lohn/components/LohnBereich.jsx:1113`
 
-Ce qu’il faut pouvoir lire : le bouton de reouverture ET la ligne d'etat du mois (offen / geschlossen) qui l'accompagne
+Ce qu’il faut pouvoir lire : la REOUVERTURE du mois : la fermeture est ancree deux fois (`lohn-abschluss-schliessen` l.313, `lohn-abschluss-erzwungen` l.315), le retour ne l'est pas — c'est la meme pose que `master-mois-reouvrir` du lot `kontrolle`, et la meme question de Drehbuch l'accompagne (le lecteur nomme `lohnmonat`, l'ecran qui rend est `monat` ou `lohnauto`)
 
 ### `VerlaufView` — 2 appel(s), 3 nom(s), 537 citation(s)
 
@@ -408,6 +417,16 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `statistiker-periode` | 4 | K7, V3 | KostenTab (1281-1871) | le selecteur de periode de l'onglet Kosten |
 | `statistiker-rentab-export` | 2 | V3 | StatistikBereich (990+) | les exports de la Rentabilität (PDF/Excel Premium, CSV, DATEV) — `StatistikBereich.jsx` n'ancre que trois etats, aucun geste |
 
+### `src/modules/dateien/components/BaustellenPostfach.jsx` — 5 ancre(s), 311 citation(s)
+
+| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
+|---|---|---|---|---|
+| `objekt` ① | 265 (dont **30** sur écran) | KONTROLLE | BaustellenPostfach | la piece archivee d'une Baustelle supprimee (son entree dans state:dateien_archiv, avec entfallenGrund), et les trois poses soeurs nommees au motif : la reclamation refermee (LnManagementView), les echeances du plan engendre (UnterkunftVertraege), l'Antrag en corbeille (SonstigeAntraegeBereich) |
+| `postfach` ① ② | 27 | KONTROLLE | BaustellenPostfach (1-1481) | l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker="postfach"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
+| `kraftstoff-postfach-entfernen` ① | 8 | KONTROLLE | BaustellenPostfach (1274+) | le bouton « Tankbeleg entfernen » — son equivalent pour la PHOTO est ancre (`bau-postfach.foto-entfernen.`, l.1326), celui du Tankbeleg non, pas plus que « LN entfernen » (l.1175) ni « Rechnungs-Zuordnung entfernen » (l.1242) |
+| `kraftstoff-postfach-hochladen` ① | 7 | KONTROLLE, V3 | BaustellenPostfach (509+) | le depot d'un Tankbeleg : sa note explicative (l.505) et son « Tankbeleg hochladen » (l.509) |
+| `hoch474-postfach` ① ② | 4 | V3 | BaustellenPostfach (95+) | l'ELEMENT RACINE de l'ecran « postfach », avec le nom de la vue lui-meme (`data-anker="postfach"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
+
 ### `src/modules/fuhrpark/components/FuhrparkBereich.jsx` — 39 ancre(s), 275 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
@@ -493,7 +512,7 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|---|
 | `verwaltung-schulung-anlegen` | 31 | K7, KONTROLLE, V3 | onglet Schulungen | la ligne d'une Schulung creee : intitule, date, participants |
-| `verwaltung-radare-dokumente` | 27 | K7, KONTROLLE, V3 | onglet Dokumente / les deux radars | le radar « nicht planbar » et le radar « laeuft demnaechst ab », chacun avec sa ligne de personne |
+| `verwaltung-radare-dokumente` | 27 (dont **21** sur écran) | K7, KONTROLLE, V3 | onglet Dokumente / les deux radars | le radar « nicht planbar » et le radar « laeuft demnaechst ab », chacun avec sa ligne de personne |
 | `urlaubverw` ② | 13 | KONTROLLE | VerwaltungBereich (1-2886) | l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker="urlaubverw"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 | `verwaltung-funktionen` | 10 | KONTROLLE, V3 | VerwaltungBereich (1113+) | le bouton « bearbeiten » des Funktionen de l'Unterlagenkasten et le « Speichern » du panneau (l.1118) — le formulaire de TYPE a son ancre de fonctions (`dokumenttyp-funktion-`, l.724, une ancre construite par fonction), celui du KASTEN n'en a pas |
 | `verwaltung-kosten-erfassen` | 10 | KONTROLLE, V3 | VerwaltungBereich (2117+) | le formulaire d'une Kostenposition — « Bezeichnung », « Betrag (€) », « Datum », « Verteilung » (l.2138-2142) — et son « Speichern » (l.2180) |
@@ -664,15 +683,6 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `fg-aussteigen` | 6 | KONTROLLE | FahrgemeinschaftBereich (385+) | le bouton « aussteigen » de la liste des Mitfahrer (son pendant « Einsteigen » est nu lui aussi, l.375) |
 | `hoch474-fahrgemeinschaft` ② | 4 | V3 | FahrgemeinschaftBereich (258+) | l'ELEMENT RACINE de l'ecran « fahrgemeinschaft », avec le nom de la vue lui-meme (`data-anker="fahrgemeinschaft"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 
-### `src/modules/dateien/components/BaustellenPostfach.jsx` — 4 ancre(s), 46 citation(s)
-
-| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|---|
-| `postfach` ① ② | 27 | KONTROLLE | BaustellenPostfach (1-1481) | l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker="postfach"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
-| `kraftstoff-postfach-entfernen` ① | 8 | KONTROLLE | BaustellenPostfach (1274+) | le bouton « Tankbeleg entfernen » — son equivalent pour la PHOTO est ancre (`bau-postfach.foto-entfernen.`, l.1326), celui du Tankbeleg non, pas plus que « LN entfernen » (l.1175) ni « Rechnungs-Zuordnung entfernen » (l.1242) |
-| `kraftstoff-postfach-hochladen` ① | 7 | KONTROLLE, V3 | BaustellenPostfach (509+) | le depot d'un Tankbeleg : sa note explicative (l.505) et son « Tankbeleg hochladen » (l.509) |
-| `hoch474-postfach` ① ② | 4 | V3 | BaustellenPostfach (95+) | l'ELEMENT RACINE de l'ecran « postfach », avec le nom de la vue lui-meme (`data-anker="postfach"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
-
 ### `src/modules/projekte/components/ProjekteBereich.jsx` — 6 ancre(s), 45 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
@@ -788,14 +798,6 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `kraftstoff-rueckzahlung-erledigen` | 9 | KONTROLLE, V3 | LeitstandRueckzahlungen (193+) | les deux boutons de solde, « ✓ Zurückgezahlt » (l.193) et « ⚖ Mit Lohn aufgerechnet » (l.194) — la fiche les nomme ensemble |
 | `kraftstoff-rueckzahlung-anfordern` | 7 | KONTROLLE | LeitstandRueckzahlungen (116+) | le bouton « ↩ Rückzahlung anfordern » |
 
-### `src/modules/unterkunft/components/UnterkunftZuordnungen.jsx` — 3 ancre(s), 22 citation(s)
-
-| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|---|
-| `unterkunft-zuordnung-beenden` | 8 | KONTROLLE | UnterkunftZuordnungen (226+) | le bouton « ⏹ beenden » d'une Zuordnung |
-| `unterkunft-zuordnung-anlegen` | 7 | KONTROLLE | UnterkunftZuordnungen (294+) | le bouton « Anlegen » du formulaire de Zuordnung, et ses champs « von / bis (leer = offen) » (l.283) et « tatsächlich untergebracht » (l.291) |
-| `unterkunft-zuordnung-wieder-oeffnen` | 7 | KONTROLLE | UnterkunftZuordnungen (260+) | le bouton « ↺ wieder öffnen » d'une Zuordnung beendete : un `data-anker` stable a cote du `data-testid={"zuordnung-wieder-" + z.id}` deja present |
-
 ### `src/modules/chat/components/DispoChatFaeden.jsx` — 2 ancre(s), 21 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
@@ -809,14 +811,6 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 |---|---|---|---|---|
 | `lohn-klaerung-verwerfen` | 14 | KONTROLLE | KlaerungTab (445+) | le bouton « Fall verwerfen » (l.445), sa confirmation « Fall verworfen » (l.455) et le « Fall wieder öffnen » qui le reprend (l.482) — la corbeille de la Klaerung, dans un fichier qui ne porte AUCUN `data-anker` |
 | `lohn-klaerung-freigabe-zurueck` | 7 | KONTROLLE | KlaerungTab (512+) | le bouton « Entscheidung zurücknehmen » qui reprend une liberation (« für Lohn freigegeben » → « geklärt »), et sa confirmation (l.521) |
-
-### `src/modules/abschluss/components/MonatsAbschluss.jsx` — 3 ancre(s), 19 citation(s)
-
-| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|---|
-| `master-mois-reouvrir` ① | 12 | K7, KONTROLLE | MonatsAbschluss (220+) | le bouton de reouverture ET la ligne d'etat du mois (offen / geschlossen) qui l'accompagne |
-| `lohn-abschluss-oeffnen` ① | 5 | K7, V3 | MonatsAbschluss (220+) | le bouton « Monat wieder oeffnen », son motif obligatoire et le point de restauration |
-| `chefin-monat-oeffnen` ① | 2 | V3 | MonatsAbschluss (313+) | la REOUVERTURE du mois : la fermeture est ancree deux fois (`lohn-abschluss-schliessen` l.313, `lohn-abschluss-erzwungen` l.315), le retour ne l'est pas — c'est la meme pose que `master-mois-reouvrir` du lot `kontrolle`, et la meme question de Drehbuch l'accompagne (le lecteur nomme `lohnmonat`, l'ecran qui rend est `monat` ou `lohnauto`) |
 
 ### `src/modules/datencenter/components/DatencenterView.jsx` — 2 ancre(s), 18 citation(s)
 
@@ -841,13 +835,6 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `kraftstoff-freigabe-korrigieren` | 8 | KONTROLLE | LeitstandAnfragen (395+) | le bouton « ✎ Korrigieren » d'une Anfrage deja freigegeben, et les champs « Betrag € » / « Grund (Pflicht) » du panneau (l.401) |
 | `chefin-fuel-annehmen` | 1 | V3 | LeitstandAnfragen (441+) | le bouton « Annehmen » d'une Anfrage — IL EST ANCRE (`kraftstoff.anfrage.annehmen`), mais le lecteur de CE lot le lit sous le nom de la CHEFIN alors que la fiche de `kontrolle` le lit sous `kraftstoff-annehmen` : meme bouton, deux noms de fiche. Je le range a poser plutot que de resoudre deux fiches vers une seule ancre sans que la passerelle soit signee |
 
-### `src/modules/lohn/components/LohnabzuegeTab.jsx` — 2 ancre(s), 16 citation(s)
-
-| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|---|
-| `lohn-abzuege-kraftstoff-storno` | 15 | KONTROLLE, V3 | LohnabzuegeTab (164+) | le bouton « Entscheidung zurücknehmen » d'une retenue carburant confirmee et son panneau « Grund ist Pflicht / Zurücknehmen » (l.171-173). Le storno du VORSCHUSS, lui, est ancre (`lohn-abzuege.storno-*`, l.567-577) : deux stornos cote a cote, un seul nomme |
-| `chefin-lohn-abzuege` | 1 | V3 | LohnabzuegeTab (139+) | l'inscription d'une retenue — « Abzug bestätigen » (l.139) et « Ablehnen » (l.141), nus ; seul le storno du Vorschuss est ancre dans ce fichier (l.567-577) |
-
 ### `src/modules/material/components/MaterialVorschlaege.jsx` — 1 ancre(s), 14 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
@@ -860,12 +847,6 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 |---|---|---|---|---|
 | `mitarbeiter-ganze-woche` | 12 | K7, KONTROLLE, V3 | GanzeWocheLeiste | la barre « ganze Woche », son compte de Schichten restantes et son bouton |
 
-### `src/modules/anschlaege/components/SchwarzesBrett.jsx` — 1 ancre(s), 9 citation(s)
-
-| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|---|
-| `pm-aushang-veroeffentlichen` | 9 | KONTROLLE, V3 | SchwarzesBrett (266+) | le bouton « Veröffentlichen » d'un Aushang du Schwarzes Brett |
-
 ### `src/modules/datencenter/components/DokumentPruefDialog.jsx` — 1 ancre(s), 7 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
@@ -877,13 +858,6 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|---|
 | `fg-regeln` | 7 | KONTROLLE | FgStatistik (170+) | le bouton « Regeln ändern » et les sept champs du panneau qu'il ouvre — « Umweg-Grenze (km) », « Start-Distanz max. », « Verbrauch (L/100 km) », « Kraftstoffpreis (€/L) », « Mindest-Mitfahrer », « Dienstwagen zuerst » — plus son « Speichern » (l.175-204). `FgStatistik.jsx` ne porte aucune ancre |
-
-### `src/modules/material/components/MaterialLageVerbrauch.jsx` — 2 ancre(s), 6 citation(s)
-
-| nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
-|---|---|---|---|---|
-| `material-lage-cout-pour-rien` | 5 | K7, V3 | MaterialLageVerbrauch | le bloc des pertes et immobilisations, avec son total |
-| `material-lage-reutilisation` | 1 | V3 | MaterialLageVerbrauch (1+) | le bloc « Vor dem Neu-Ausgeben » de Lage & Analyse (la reutilisation de ce qui est deja dehors). NOTE : ce fichier porte DEJA une derive connue de ma table — `material-lage-cout-pour-rien` l'y pose et l'ecran `lage` ne le rend pas dans son arbre ; la meme question se posera pour celui-ci, et elle est de Drehbuch |
 
 ### `src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx` — 1 ancre(s), 5 citation(s)
 
@@ -899,21 +873,111 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `kraftstoff-zuordnung-aufheben` | 1 | V3 | LeitstandZuordnung (157+) | le bouton « ✕ Zuordnung aufheben » |
 | `kraftstoff-zuordnung-auto` | 1 | V3 | LeitstandZuordnung (148+) | « 🔗 Vorschlag übernehmen » (l.148) et « Alle automatischen Vorschläge übernehmen » (l.196) |
 
-### `src/modules/kraftstoff/components/KraftstoffLeitstand.jsx` — 1 ancre(s), 4 citation(s)
+### `src/modules/abschluss/components/MonatsAbschluss.jsx` — 1 ancre(s), 2 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|---|
-| `kraftstoff-abweichungen` | 4 | K7, V3 | Leitstand / Bericht | le bloc des ecarts Vorschlag vs gesendet, la ligne d'un conflit et l'etat « kein Konflikt » |
+| `chefin-monat-oeffnen` ① | 2 | V3 | MonatsAbschluss (313+) | la REOUVERTURE du mois : la fermeture est ancree deux fois (`lohn-abschluss-schliessen` l.313, `lohn-abschluss-erzwungen` l.315), le retour ne l'est pas — c'est la meme pose que `master-mois-reouvrir` du lot `kontrolle`, et la meme question de Drehbuch l'accompagne (le lecteur nomme `lohnmonat`, l'ecran qui rend est `monat` ou `lohnauto`) |
 
 ### `docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json` — 1 ancre(s), 1 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|---|
-| `jg-root` | 1 | V3 | null | l'ecran « anmeldung » doit d'abord etre inventorie (aucun composant au registre, aucun dispatch) ; la pose de `jg-root` suivra |
+| `jg-root` | 1 (dont **0** sur écran) | V3 | null | l'ecran « anmeldung » doit d'abord etre inventorie (aucun composant au registre, aucun dispatch) ; la pose de `jg-root` suivra |
 
 ### `src/modules/todo/components/AufgabeSchirm.jsx` — 1 ancre(s), 1 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|---|
 | `hoch474-todos` ① ② | 1 | V3 | AufgabeSchirm | l'ELEMENT RACINE de l'ecran « todos », avec le nom de la vue lui-meme (`data-anker="todos"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
+
+## ④ Les trois paquets, DISJOINTS — pour ANC1, ANC2, ANC3
+
+**Un fichier entier dans un seul paquet, jamais deux lots sur le même fichier** (§3 du
+lancement). Ce qui s'équilibre entre les trois est le nombre **D'ENDROITS**, pas les
+citations : `VerlaufView.jsx` est un seul endroit pour 537 citations de Drehbuch, et le
+monolithe en porte 30 à lui seul sur un total qui en fait 108 — compter en citations aurait
+chargé un paquet sans raison de pose. ANC1 s'ouvre par les deux composants partagés
+(`RueckwegKnopf`, une **reprise** — sortir l'identité cuite — et `RevisionKnopf`, une pose
+neuve) puis par les deux portes de Bericht dont le `data-id` se lève sur la rangée, décision
+② du 14.10 (`TeamleiterBereich.jsx:307`, `GfCockpit.jsx:909`). Le reste se range par un
+glouton déterministe : le fichier le plus lourd d'abord, toujours au paquet le plus léger.
+
+| paquet | fichiers | endroits | noms | citations |
+|---|---|---|---|---|
+| **ANC1** | 23 | 34 | 128 | 2 287 |
+| **ANC2** | 6 | 35 | 103 | 1 017 |
+| **ANC3** | 19 | 34 | 136 | 1 346 |
+
+### ANC1 — 23 fichier(s), 34 endroit(s), 2 287 citation(s)
+
+Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
+section ③ ci-dessus.
+
+| fichier | endroits | citations |
+|---|---|---|
+| `src/modules/verwaltung/components/RueckwegKnopf.jsx` | 1 | 135 |
+| `src/modules/kraftstoff/components/RevisionKnopf.jsx` | 1 | 43 |
+| `src/modules/koordination/components/TeamleiterBereich.jsx` | 3 | 100 |
+| `src/modules/koordination/components/GfCockpit.jsx` | 1 | 18 |
+| `src/modules/statistik/components/StatistikBereich.jsx` | 4 | 416 |
+| `src/modules/diagnose/components/DiagnoseView.jsx` | 4 | 79 |
+| `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx` | 3 | 58 |
+| `src/modules/unterkunft/components/UnterkunftBereich.jsx` | 2 | 39 |
+| `src/modules/verlauf/components/VerlaufView.jsx` | 1 | 537 |
+| `src/modules/dateien/components/BaustellenPostfach.jsx` | 1 | 311 |
+| `src/modules/lohn/components/BueroTab.jsx` | 1 | 105 |
+| `src/modules/verwaltung/components/BestaetigungenTab.jsx` | 1 | 94 |
+| `src/modules/kraftstoff/components/LeitstandBelege.jsx` | 1 | 83 |
+| `src/modules/material/components/MaterialMaBereich.jsx` | 1 | 59 |
+| `src/modules/unterkunft/components/UnterkunftVertraege.jsx` | 1 | 44 |
+| `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` | 1 | 38 |
+| `src/modules/lohn/components/NachweisTab.jsx` | 1 | 38 |
+| `src/modules/unterkunft/components/UnterkunftHaeuser.jsx` | 1 | 29 |
+| `src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx` | 1 | 25 |
+| `src/modules/datencenter/components/DatencenterView.jsx` | 1 | 18 |
+| `src/modules/bestaetigung/components/GanzeWocheLeiste.jsx` | 1 | 12 |
+| `src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx` | 1 | 5 |
+| `docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json` | 1 | 1 |
+
+### ANC2 — 6 fichier(s), 35 endroit(s), 1 017 citation(s)
+
+Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
+section ③ ci-dessus.
+
+| fichier | endroits | citations |
+|---|---|---|
+| `src/legacy/App.jsx` | 30 | 965 |
+| `src/modules/chat/components/DispoChatFaeden.jsx` | 1 | 21 |
+| `src/modules/kraftstoff/components/LeitstandAnfragen.jsx` | 1 | 18 |
+| `src/modules/datencenter/components/DokumentPruefDialog.jsx` | 1 | 7 |
+| `src/modules/kraftstoff/components/LeitstandZuordnung.jsx` | 1 | 5 |
+| `src/modules/todo/components/AufgabeSchirm.jsx` | 1 | 1 |
+
+### ANC3 — 19 fichier(s), 34 endroit(s), 1 346 citation(s)
+
+Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
+section ③ ci-dessus.
+
+| fichier | endroits | citations |
+|---|---|---|
+| `src/modules/fuhrpark/components/FuhrparkBereich.jsx` | 8 | 275 |
+| `src/modules/lohn/components/LohnBereich.jsx` | 4 | 90 |
+| `src/modules/verwaltung/components/VerwaltungBereich.jsx` | 3 | 130 |
+| `src/modules/ln/components/LnManagementView.jsx` | 2 | 141 |
+| `src/modules/material/components/MaterialVerfolgung.jsx` | 2 | 65 |
+| `src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx` | 2 | 30 |
+| `src/modules/chat/components/MaChatSchichten.jsx` | 1 | 120 |
+| `src/modules/antraege/components/MaSonstigeAntraege.jsx` | 1 | 104 |
+| `src/modules/notation/components/StellungnahmeBereich.jsx` | 1 | 88 |
+| `src/modules/fahrgemeinschaft/components/FgProbleme.jsx` | 1 | 80 |
+| `src/modules/projekte/components/ProjekteBereich.jsx` | 1 | 45 |
+| `src/modules/statistik/components/WirtschaftCockpit.jsx` | 1 | 39 |
+| `src/modules/dokumentation/components/DokumentationBereich.jsx` | 1 | 38 |
+| `src/modules/anschlaege/components/MaAnschlaege.jsx` | 1 | 32 |
+| `src/modules/abwesenheit/components/AbwesenheitenView.jsx` | 1 | 25 |
+| `src/modules/lohn/components/KlaerungTab.jsx` | 1 | 21 |
+| `src/modules/material/components/MaterialVorschlaege.jsx` | 1 | 14 |
+| `src/modules/fahrgemeinschaft/components/FgStatistik.jsx` | 1 | 7 |
+| `src/modules/abschluss/components/MonatsAbschluss.jsx` | 1 | 2 |
 

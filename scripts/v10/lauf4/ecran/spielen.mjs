@@ -60,6 +60,67 @@ export const statutVonUrsache = (u) => (BLOCKIEREND.has(u) ? "BLOCKED" : "FAIL")
 const warten = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /**
+ * LA PORTE D, ET SA SEULE LOI : ZÉRO RECETTE D'ÉCRAN SANS GESTE.
+ *
+ * Un PASS d'écran dit « le geste a été joué et son effet relu ». Il faut donc
+ * qu'une TRACE MESURÉE dise que quelque chose s'est passé, et il y en a deux,
+ * pas trois :
+ *   · un pas qui AGIT a été joué (`schreibt`, schritte.mjs) ; ou
+ *   · une écriture a été vue sur le fil pendant ce geste (`schreibungen`) —
+ *     c'est la trace des portes qui partent au MONTAGE du composant, sans
+ *     bouton (`useEffect`), dont le catalogue compte huit gabarits justes
+ *     (`tor-kanalRepository-alsGelesen`, `rz-verwaltung-dokumenttypen-montage`,
+ *     …) : leur geste est l'arrivée, et c'est l'app qui écrit.
+ * Ni l'un ni l'autre : le statut n'est PAS PASS. La cause est `rezept` (donc
+ * BLOCKED, et classe I : l'instrument, jamais l'app), et le motif nomme le
+ * gabarit, parce qu'un PASS ici prouverait l'ARRIVÉE à un écran et non le
+ * geste — et `beweisZeile` pose les `be` de `deckt` sur un PASS.
+ *
+ * Trois cas ne sont pas concernés, et ce n'est pas une indulgence :
+ *   · une LECTURE (`tor` nul) : sa preuve est la valeur relue, pas une
+ *     écriture ; elle n'a par dessein aucun pas qui agit ;
+ *   · un ESSAI INTERDIT (`erwartet.ergebnis === "refus"`) : sa preuve est le
+ *     refus, et l'écriture qui n'a PAS eu lieu est justement ce qu'il montre ;
+ *   · le jeu À BLANC (`trocken`) : il ne touche rien par construction, et son
+ *     statut vert est ANKER_OK, qui ne pose aucune couverture.
+ * UNE LIMITE MESURÉE, ÉCRITE ICI PLUTÔT QUE CONTOURNÉE D'AVANCE. Une porte que
+ * l'app déclare elle-même en lecture (`nurLesen`, src/modules/chat/
+ * repository.js:1141) ne peut pas montrer d'écriture par définition. Des 34
+ * gestes que ce juge compte, trois sont dans ce cas
+ * (`chatRepository.abteilungPosteingang`) — et le relevé de K4 sur cette porte
+ * dit qu'elle ÉCRIT pourtant, au premier passage : elle répare l'index des
+ * fils (`state:chatindex`) et pose sa ligne de Verlauf, « un second passage ne
+ * répare plus ». Donc : au premier jeu réel la trace sera là et le PASS sera
+ * mérité ; sur un REJEU, index déjà réparé, cette loi rendra BLOCKED de cause
+ * `rezept`, classe I — ce qui est une phrase VRAIE sur ce qui a été mesuré, et
+ * jamais une accusation contre l'app. Si ce cas se présente au jeu, la loi doit
+ * gagner son exception dans la forme que l'app dicte (sa propre liste
+ * `nurLesen`), et la preuve devient alors la VALEUR RELUE, comme pour une
+ * lecture. On ne la bâtit pas avant de l'avoir vue : ce serait un trou ouvert
+ * sur une supposition.
+ * PURE.
+ */
+export function gesteBezeugt(geste, { schritte = null, schreibungen = null, trocken = false } = {}) {
+  const g = geste || {};
+  if (trocken) return { ok: true, art: "blanc", grund: "jeu à blanc : rien n'est touché, et son vert est ANKER_OK" };
+  if (g.tor === null || g.tor === undefined) return { ok: true, art: "lecture", grund: "lecture : sa preuve est la valeur relue" };
+  if (g.erwartet && g.erwartet.ergebnis === "refus") return { ok: true, art: "refus", grund: "essai interdit : sa preuve est le refus" };
+  const pas = Array.isArray(schritte) ? schritte : [];
+  if (pas.some(schreibt)) return { ok: true, art: "pas", grund: "un pas a agi dans l'app" };
+  const w = (schreibungen || []).length;
+  if (w) return { ok: true, art: "fil", grund: `aucun pas n'agit, mais ${w} écriture(s) mesurée(s) sur le fil : la porte part au montage` };
+  const familie = (g.rezept && g.rezept.familie) || "(aucune famille nommée)";
+  const arten = pas.map((x) => schrittArt(x) || "?").join("+") || "aucun pas";
+  return {
+    ok: false,
+    art: null,
+    grund: `recette sans geste : aucun pas n'agit (${arten}) et aucune écriture n'a été mesurée sur le fil pendant ce geste`
+      + ` — un PASS ici prouverait l'arrivée à l'écran, pas le geste. Le gabarit « ${familie} » doit nommer son pas qui agit ;`
+      + " si sa porte part au montage (useEffect, sans bouton), l'écriture doit se VOIR, et elle ne s'est pas vue.",
+  };
+}
+
+/**
  * Le joueur. Toutes ses dépendances au monde réel sont injectées, pour que
  * les bancs purs le jouent avec une doublure de navigateur (aucun Chrome).
  */
@@ -564,6 +625,11 @@ export class Spieler {
     const schreibungen = this.schreibungenEinsammeln();
     for (const k of new Set([konto, ...gelesen.map((x) => x.konto).filter(Boolean)])) await this.pool.sichern(k).catch(() => {});
 
+    // LA PORTE D : avant de rendre un PASS, le joueur exige la trace mesurée
+    // du geste. Un geste sans faute d'action mais sans trace n'est pas vert.
+    const bezeugt = gesteBezeugt(g, { schritte, schreibungen, trocken: this.trocken });
+    if (!aktionsFehler && !this.trocken && !bezeugt.ok)
+      aktionsFehler = { ursache: "rezept", klasse: "I", grund: bezeugt.grund };
     let statut;
     if (this.trocken) statut = aktionsFehler ? (aktionsFehler.ursache === "objekt" ? "ANKER_FEHLT" : "BLOCKED") : "ANKER_OK";
     else statut = aktionsFehler ? (aktionsFehler.statut || statutVonUrsache(aktionsFehler.ursache)) : "PASS";
@@ -572,6 +638,7 @@ export class Spieler {
       statut, grund: aktionsFehler ? aktionsFehler.grund : "", ursache: aktionsFehler ? aktionsFehler.ursache : null,
       klasse: aktionsFehler ? (aktionsFehler.klasse || klasseVon(aktionsFehler.ursache)) : null,
       lu, assertions, gelesen, verbot, schreibungen, trace, spieler: konto,
+      bezeugt: { art: bezeugt.art, grund: bezeugt.grund },
       ...this.blindErklaeren(g),
     });
   }

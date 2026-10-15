@@ -84,3 +84,57 @@ describe("LAUF 4 · K9 · le plan de lecture des écrans P5", () => {
     expect(datei.anzahl).toEqual(r.anzahl);
   });
 });
+
+// ============================================================
+//  14.10.2026 · K9 · LE ROUGE DU §2 : « 2 lectures sans porte, 18 sans compte ».
+//
+//  La mesure qui a ouvert ce banc : 193 lecteurs du Drehbuch nomment leur vue
+//  hôte ET un écran P5 dans leur volet (« lohnauto › buero-kalender »), la
+//  forme que l'en-tête de `p5.mjs` dit prioritaire sur la table — et le plan
+//  ne les voyait PAS, parce que la tête était une vue. Les réécrire pour taire
+//  les deux lectures sans porte aurait donc effacé une mesure au lieu de la
+//  faire : on corrige d'abord la cause, et le nombre de lectures MONTE.
+// ============================================================
+describe("LAUF 4 · K9 · la vue hôte nommée par le lecteur, et les excuses lues", () => {
+  it("⑤ un lecteur qui nomme sa vue hôte et un P5 dans son volet EST une lecture du plan", () => {
+    const l = p5Lesungen(g("a", "06:00", { lesen: [{ profil: "lohn", konto: "p-rolle-lohn", schirm: "lohnauto › buero-kalender", anker: "bk-gitter" }] }), inv);
+    expect(l).toHaveLength(1);
+    expect(l[0]).toMatchObject({ p5: "buero-kalender", wirtSchirm: "lohnauto", fehlt: null, konto: "p-rolle-lohn" });
+    expect(l[0].voletAnker).toContain("buero-erfassung-kalender");
+    expect(l[0].tuerQuelle).toMatch(/vue hôte nommée par le lecteur/);
+  });
+
+  it("⑥ un P5 à plusieurs portes prend LA porte de la vue que le lecteur nomme", () => {
+    const l = p5Lesungen(g("b", "06:00", { lesen: [{ profil: "lnb", schirm: "ln › zeiterfassung", anker: "ze-schirm" }] }), inv);
+    expect(l[0]).toMatchObject({ p5: "zeiterfassung", wirtSchirm: "ln" });
+    expect(l[0].voletAnker).toEqual(["ln-volet-praesenz", "ln-praesenz-zeit"]);
+    // la porte de « durchfuehrung » ne s'invite pas dans celle de « ln »
+    expect(l[0].voletAnker).not.toContain("df-volet-zeit");
+  });
+
+  it("⑦ une lecture d'un geste que le Drehbuch écarte de l'écran est EXCUSÉE, motif cité", () => {
+    const geste = g("c", "06:00", {
+      lesen: [{ profil: "mitarbeiter", schirm: "kraftstoff-meine-woche", anker: "kfv-mein-zahlen" }],
+      ecran: { spielbar: false, motif: "lecteur mitarbeiter sans konto nommé : rien dans eingabe ni dans l'id" },
+    });
+    const l = p5Lesungen(geste, inv);
+    expect(l[0].kontoFehler).toMatch(/lecteur mitarbeiter sans konto/);
+    expect(l[0].entschuldigt).toMatch(/lecteur mitarbeiter sans konto nommé/);
+    // jouable à l'écran : plus aucune excuse, la faute compte
+    const joubar = p5Lesungen(g("d", "06:00", { lesen: geste.lesen, ecran: { spielbar: true } }), inv);
+    expect(joubar[0].entschuldigt).toBe(null);
+  });
+
+  it("⑧ le plan du socle : zéro lecture sans porte, zéro lecture sans compte non excusée", () => {
+    const r = leseplanBauen();
+    expect(r.anzahl.ohne_tuer).toBe(0);
+    expect(r.anzahl.ohne_konto).toBe(0);
+    // ce qui est excusé reste COMPTÉ et nommé, jamais effacé
+    expect(r.anzahl.entschuldigt).toBeGreaterThan(0);
+    const excusees = r.tage.flatMap((t) => t.passagen).flatMap((p) => p.lesungen).filter((x) => x.entschuldigt);
+    expect(excusees.length).toBe(r.anzahl.entschuldigt);
+    for (const x of excusees) expect(String(x.entschuldigt).length).toBeGreaterThan(20);
+    // la mesure des 193 lecteurs « <vue> › <P5> » entre dans le plan
+    expect(r.anzahl.lesungen).toBeGreaterThan(1400);
+  });
+});

@@ -208,6 +208,24 @@ export async function torAufloesen(name, { torDatei = null } = {}) {
     if (typeof fn === "function")
       return { name, repository, methode, fn: objekt && objekt[methode] === fn ? (...a) => fn.apply(objekt, a) : fn,
         objekt: objekt || mod, zeile, datei };
+    // ------------------------------------------------------------
+    //  LE PRÉFIXE CUIT DANS LE NOM DE LA FONCTION (14.10.2026)
+    // ------------------------------------------------------------
+    //  « unterkunft.problemMelden » : le registre donne le BON fichier
+    //  (src/modules/unterkunft/repository.js), et la fonction y est bien
+    //  exportée — sous « unterkunftProblemMelden », son module cuit dans son
+    //  nom (:2040). Ni l'objet `unterkunft` ni la fonction nue
+    //  `problemMelden` n'existent, donc le joueur levait « ce fichier
+    //  n'exporte pas unterkunft » sur une porte présente, et ses 8 gestes
+    //  n'atteignaient même pas l'adaptateur.
+    //  ON ESSAIE DONC, EN DERNIER, LE NOM FONDU. Mesuré sur les 30 portes que
+    //  le joueur ne trouve pas aujourd'hui (414 gestes) : cette règle en
+    //  rattrape UNE, celle-ci, et aucune autre — elle ne déplace donc rien
+    //  d'autre, et rien de ce qui se résout déjà ne passe par ici.
+    const fondu = repository ? repository + methode[0].toUpperCase() + methode.slice(1) : null;
+    if (fondu && typeof mod[fondu] === "function")
+      return { name, repository, methode: fondu, fn: mod[fondu], objekt: mod, zeile, datei,
+        verschmolzen: `${repository}.${methode} est exportée sous « ${fondu} »` };
     // Le registre, lui, affirme l'adresse : son échec reste une faute nommée.
     if (zeile && zeile.datei) throw new Error(objekt
       ? `${repository}.${methode} n'est pas une fonction dans ${datei}`

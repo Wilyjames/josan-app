@@ -555,6 +555,92 @@ export function zelle(treffer) {
   return { stand: OFFEN };
 }
 
+// ------------------------------------------------------------
+//  LA LIGNE D'UNE PREUVE, LUE UNE FOIS PAR FICHIER (13.10.2026, K12).
+//
+//  MESURE QUI A FAIT POSER CE BLOC. Le banc du Gate Sweep vérifie, pour
+//  chaque cellule PASS, que la ligne citée porte bien le geste cité. Il
+//  relisait le fichier de preuve ENTIER à chaque cellule :
+//  `readFileSync(...).split("\n")` dans le corps de la boucle. Mesuré sur
+//  la tête du 13.10 : 2 099 cellules PASS pour 21 fichiers distincts, soit
+//  2,18 Go lus et découpés pour quelques mégaoctets de données, et 11 386
+//  ms sur les 14 100 du fichier — à 8,6 s du plafond de 20 000 ms, qui ne
+//  monte pas. Le volume de la boucle n'y est pour rien : 14 806 itérations
+//  ne coûtent rien. C'était la RELECTURE PAR ITÉRATION, et elle grandit
+//  avec le nombre de verts, donc à chaque jour joué du LAUF 4.
+//
+//  ET LE COÛT NE SUIT PAS LE VOLUME — mesuré, parce que la coordination a
+//  mesuré mieux que moi : sur le socle NU cet essai PASSE, et il ne tombe que
+//  sur le train 76 (socle + K4 + K7), où le corpus est plus PETIT. Un essai
+//  qui passe sur un corpus plus grand et tombe sur un plus petit ne tombe pas
+//  par volume. La cause est que le coût de l'algorithme d'origine suit la
+//  TAILLE DU FICHIER CITÉ, pas le nombre de cellules : 1,04 Mo relus PAR
+//  ITÉRATION. Mesuré sur ce corpus, les deux cas côte à côte :
+//    2 099 cellules, citations d'aujourd'hui ......... 11 264 ms
+//    1 784 cellules (15 % de MOINS), citations
+//      glissées vers le plus gros fichier ............ 15 800 ms
+//  Moins de cellules, PLUS de temps : c'est exactement ce que le retrait des
+//  243 citations de K4 fait au registre. Avec la contention du banc entier
+//  (quatre workers, leçon n°271 : « un seuil global dont la victime est tirée
+//  au sort »), ces 15,8 s franchissent les 20 000 ms. La même mesure sur la
+//  primitive ci-dessous : 14 ms et UNE lecture physique, soit un coût
+//  INDÉPENDANT de la façon dont les citations glissent — c'est la propriété
+//  qui ferme le défaut, pas le facteur 53.
+//
+//  LE PRIX, DIT AUSSI : le cache RETIENT 24,8 Mo mesurés pour les 22 fichiers
+//  de la fenêtre (12,5 Mo de texte, découpés en lignes). La fenêtre borne ce
+//  nombre ; la maison borne son pool à 4 workers pour sa mémoire (n°285), donc
+//  au pire 4 × 25 Mo contre 2,18 Go d'allocations jetées. Le marché est bon,
+//  mais il n'est pas gratuit et il est écrit ici.
+//
+//  CE N'EST PAS UN ASSOUPLISSEMENT. La vérification reste la même, cellule
+//  par cellule, sur le MÊME octet du MÊME fichier : seule la relecture
+//  disparaît. L'empreinte (taille et date) est revérifiée à chaque
+//  demande, donc un fichier qui change en cours de course est relu — un
+//  cache ne servira jamais une mesure périmée.
+//
+//  LE MÊME DÉFAUT VIVAIT DANS LES DEUX REGISTRES (seiten-abdeckung.test.js
+//  l. 831, mot pour mot). La primitive est donc ici, dans l'instrument que
+//  les deux lisent, et non recopiée deux fois.
+// ------------------------------------------------------------
+
+const ZEILEN_CACHE = new Map();
+let LESUNGEN = 0;
+
+/** Le nombre de lectures PHYSIQUES faites depuis le début (la garde s'en sert). */
+export function beweisZeilenLesungen() { return LESUNGEN; }
+
+/** Vide le cache (une garde qui mesure le coût repart de zéro). */
+export function beweisZeilenCacheLeeren() { ZEILEN_CACHE.clear(); LESUNGEN = 0; }
+
+/** Les lignes d'un fichier de preuve, lues UNE FOIS tant qu'il ne change pas. */
+export function beweisZeilen(datei, { dir = LAUF4_DIR } = {}) {
+  const pfad = join(dir, datei);
+  const st = statSync(pfad);
+  const marke = `${st.size}\u0000${st.mtimeMs}`;
+  const hab = ZEILEN_CACHE.get(pfad);
+  if (hab && hab.marke === marke) return hab.zeilen;
+  const zeilen = readFileSync(pfad, "utf8").split("\n");
+  LESUNGEN += 1;
+  ZEILEN_CACHE.set(pfad, { marke, zeilen });
+  return zeilen;
+}
+
+/** La ligne citée par une preuve, ou la chaîne vide si le fichier ne l'a pas. */
+export function beweisZeile(datei, zeile, opts) {
+  return beweisZeilen(datei, opts)[zeile - 1] || "";
+}
+
+/** L'id du geste que porte une ligne de preuve, ou null si elle n'en porte pas. */
+export function idDerZeile(zeile) {
+  try { return JSON.parse(zeile).id; } catch { return null; }
+}
+
+/** La ligne citée par une preuve porte-t-elle BIEN le geste qu'elle cite ? */
+export function beweisTraegtSeinGeste(beweis, opts) {
+  return idDerZeile(beweisZeile(beweis.datei, beweis.zeile, opts)) === beweis.geste;
+}
+
 /** Une cellule PASS porte-t-elle sa preuve entière ? (Un vert sans preuve est un rouge.) */
 export function gruenMitBeweis(c) {
   return !!(c && c.stand === PASS && c.beweis && c.beweis.geste && c.beweis.datei && Number.isInteger(c.beweis.zeile) && c.beweis.zeile > 0);

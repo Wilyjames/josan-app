@@ -223,7 +223,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                         <td className="r" data-label={tt("tatsächlich")}><input className="inp cell r w-menge" type="number" min="0"
                           defaultValue={z.tatsaechlich}
                           onBlur={(e) => +e.target.value !== +z.tatsaechlich && zahlSetzen(z, "tatsaechlich", e.target.value)} /></td>
-                        <td className="no-print uk-zplan-akt"><button className="linkbtn" onClick={() => beenden(z)}>⏹ {tt("beenden")}</button></td>
+                        <td className="no-print uk-zplan-akt"><button className="linkbtn" data-anker="unterkunft-zuordnung-beenden" data-id={z.id} onClick={() => beenden(z)}>⏹ {tt("beenden")}</button></td>
                       </tr>))}
                   </tbody></table>
                 </div>
@@ -257,7 +257,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                         <td className="r tnum" data-label={tt("geplant")}>{z.geplant}</td>
                         <td className="no-print uk-zplan-akt">
                           {darfIchSchreiben && (
-                            <button className="linkbtn" data-testid={"zuordnung-wieder-" + z.id}
+                            <button className="linkbtn" data-anker="unterkunft-zuordnung-wieder-oeffnen" data-id={z.id} data-testid={"zuordnung-wieder-" + z.id}
                               title={tt("Die Zuordnung wurde irrtümlich beendet — der Anteil der Miete läuft weiter")}
                               onClick={() => wiederOeffnen(z)}>↺ {tt("wieder öffnen")}</button>)}
                           {z.wiederGeoeffnetGrund && <span className="wchip" style={{ marginLeft: 6 }}>
@@ -294,7 +294,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                 <input className="inp" type="number" min="0" value={form.tatsaechlich}
                   onChange={(e) => setForm({ ...form, tatsaechlich: e.target.value })} /></label>
               <div className="fakt">
-                <button className="btn-prim fp-einst-btn" onClick={anlegen}>{tt("Anlegen")}</button>
+                <button className="btn-prim fp-einst-btn" data-anker="unterkunft-zuordnung-anlegen" onClick={anlegen}>{tt("Anlegen")}</button>
               </div>
             </div>
           </div>
