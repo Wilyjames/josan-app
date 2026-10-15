@@ -380,3 +380,88 @@ population. Il faut ouvrir ce qu'il compte — le périmètre (②), la règle d
 l'instrument (③). La coordination l'a dit de son côté dans les mêmes heures, par un autre
 chemin : **28+11+7+4+4+15 = 69 ET 29+11+6+4+4+15 = 69** — deux répartitions, un seul total.
 **Un total qui tombe juste ne prouve pas sa répartition.**
+
+---
+
+# §7 · `objekt`, 265 CITATIONS : CE N'EST PAS UNE POSE, C'EST UNE LIGNE DE GÉNÉRATEUR
+
+Attribué par la coordination comme « le plus gros morceau ouvert ». Mesuré avant toute
+édition, dans l'ordre prescrit — et la mesure dit de ne pas poser.
+
+## ① Présence ou valeur, et dans quel lot
+
+| mesure | résultat |
+|---|---|
+| citations de `objekt` | **265** |
+| de **PRÉSENCE** (`wert` nul) | **265** |
+| de **VALEUR** | **0** |
+| côté geste (`rezept.anker`) | **0** |
+| lots citants | **`kontrolle` seul** (265 / 265) |
+
+Donc, par le test que la coordination a tranché : **présence → aucune valeur à lire sur
+l'élément**. Et le lot est `kontrolle`, donc dans mon périmètre — ce qui rend la suite
+d'autant plus importante à dire.
+
+## ② La forme que l'app porte déjà : AUCUNE, et elle ne peut pas en porter une
+
+`objekt` n'est pas un nom de vue, pas un nom de geste, pas un nom d'élément.
+**C'est le nom que le générateur écrit quand il n'en a pas d'autre**, et K7 l'a déjà écrit
+dans son propre motif : « `objekt` est un bouche-trou, et chaque citation devrait porter le
+nom de ce qu'elle lit vraiment ». Sa décision nomme **quatre** poses sœurs pour **un** nom
+(`BaustellenPostfach`, `LnManagementView`, `UnterkunftVertraege`,
+`SonstigeAntraegeBereich`), en disant que la table n'a qu'un champ `poser`.
+
+**Et c'est précisément pourquoi on ne peut pas le poser** : un nom nomme UN élément. Quatre
+porteurs du même `data-anker="objekt"`, et ce que la recette lit dépend de l'ordre du rendu
+— la règle que `n467 ④` écrit en clair (« deux porteurs, et ce que la recette lit dépend de
+l'ordre du rendu »), et qu'ANC2 a payée sur un ternaire d'état.
+
+## ③ LA CAUSE, À LA LIGNE, ET ELLE EXPLIQUE DEUX FAMILLES À LA FOIS
+
+`scripts/v10/lauf4/kontrollen.mjs:474`, dans `objektLesen` :
+
+```js
+const l = { profil: p, schirm: schirm || glatt(f.schirm), anker: f.anker || f.ansicht || "objekt" };
+```
+
+Trois branches, mesurées sur les **519 portes** du littéral du générateur :
+
+| branche | portes | ce que la citation reçoit |
+|---|---:|---|
+| `f.anker` — la porte nomme son élément | **417** | le vrai nom : la citation est juste |
+| `f.ansicht` — la porte ne nomme que sa vue | **60** | **un NOM DE VUE** (`plan`, `msgs`, `postfach`, `datencenter`…) |
+| ni l'un ni l'autre | **42** | **le littéral `objekt`** — les 265 citations |
+
+**Une seule ligne produit donc les deux familles que ce document poursuit depuis le §3** :
+les 265 citations d'`objekt`, et les citations qui nomment une vue au lieu d'un élément.
+
+Retombée mesurée sur les **17** vues nées du repli `f.ansicht` : **13 d'entre elles sont
+encore « ancre-a-poser » et non posées**, pour **560 citations** — `plan` 146,
+`dokumentation` 83, `notation` 61, `antr` 49, `unterkunft` 43, `msgs` 33, `datencenter` 28,
+`material` 28, `fuel` 19, `rentab` 18, `fahrgemeinschaft` 18, `lohnauto` 18, `urlaubverw` 16.
+
+## ④ CE QUE JE RECOMMANDE, et ce que je ne fais pas
+
+1. **`objekt` ne se pose pas. La réparation est dans les DONNÉES des 42 portes**, chez K4
+   (`kontrollen.mjs` est son fichier) : chaque porte nomme l'élément que sa lecture lit, et
+   les 265 citations se répartissent sur de vrais noms. Tant que la ligne 474 retombe sur le
+   littéral, **un nom unique pointe quatre endroits et aucune table ne sait le dire**.
+2. **Les citations « sans écran » partent au retrait PAR CITATION** (décision ③, élargie à
+   `v3` par la coordination). K7 en compte **235 sans écran / 30 sur un vrai chemin**, par
+   citation, en lisant le refus dans les DEUX champs (`schirm` glosé et `ort`). **Je ne
+   conteste pas ce partage et je ne le refais pas** : ma tentative de le reproduire par
+   motif régulier donne 14 et non 30, et l'écart est dans MON motif, pas dans sa mesure —
+   le jugement par citation est son instrument et le mandat de K4.
+3. **Les 13 vues, elles, se posent — et c'est bon marché** : 13 poses de racine servent
+   **560 citations** tout de suite, et je l'ai déjà prouvé une fois (`postfach`, posé et
+   relevé, `BaustellenPostfach.jsx:1045`). Le correctif du générateur les rendrait plus
+   VRAIES (la citation nommerait l'élément), mais il demanderait alors des ancres
+   d'élément qui n'existent pas. **Les deux ne s'excluent pas : poser les racines maintenant,
+   nommer les portes ensuite.**
+4. **Et dès que K4 aura nommé les quatre éléments**, l'un d'eux est dans mon paquet
+   (`BaustellenPostfach.jsx`, où j'ai déjà trois poses) : je le pose le jour où le nom
+   existe. Les trois autres fichiers portent 15, 1 et 2 ancres et **aucune ne nomme l'objet
+   lu** — vérifié : ce sera une pose, pas un redatage.
+
+**Je ne pose rien ici, et c'est la mesure qui le dit, pas la prudence.** Une dérive nommée
+et non posée vaut mieux qu'une pose qui double un nom.
