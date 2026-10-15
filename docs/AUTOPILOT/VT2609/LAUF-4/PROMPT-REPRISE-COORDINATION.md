@@ -5,7 +5,9 @@
 > vagues, l'économie de tokens, « tous les rouges se corrigent »). Ce document-ci
 > reste la loi du train et de la doctrine ; son stand ci-dessous date du train 56.
 > **15.10 au soir, train 99 : lis la MISE À JOUR DU 15.10 AU SOIR juste en dessous
-> AVANT le stand — elle nomme ce qui, dans ce document, est devenu faux.**
+> AVANT le stand. Son PREMIER § dit où en est la CORRECTION DES DÉFAUTS DE L'APP —
+> c'est la seule colonne qui compte, tout le reste la sert — puis les sept portes de
+> phase remesurées, puis ce qui dans ce document est devenu faux.**
 
 Tu es la nouvelle fenêtre de coordination du LAUF 4 (Vollunternehmenstest
 26.11–16.12.2026, Wilyjames/josan-app, branche `v2-socle`). La coordination
@@ -19,6 +21,87 @@ compte, et ce document donne le stand exact et tous les outils.
 > (« LAUF 4 Coordination Reprise », `session_01TtBgYj1n6F7yepGzE4UVeH`, Opus 5),
 > après `git fetch origin --prune`. **Chaque chiffre ci-dessous porte sa commande ou
 > sa source.** Le stand du § suivant date du train 56 : lis CELUI-CI d'abord.
+
+### ⚠ CE QUE CETTE CAMPAGNE SERT À FAIRE : CORRIGER LES DÉFAUTS DE L'APP — l'état exact, 15.10 à 22:35
+
+> **Lis ce § avant tout autre.** Tout le reste — bancs, gabarits, ancres, trains —
+> n'existe que pour amener un défaut d'app à l'état *corrigé et prouvé*. Un lot qui
+> travaille sans savoir où en est CETTE colonne travaille à l'aveugle.
+
+**LA PART D'APP SE COMPTE DANS UN SEUL FICHIER**, et c'est `M4` qui le tient :
+`docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M4-PART-D-APP.jsonl`
+(la file en prose est `FILE-DES-DEFAUTS.md`). **Recompté ligne par ligne à 22:30 :
+64 lignes de défaut, 329 gestes-défauts, 567 causes.** La première ligne porte
+`_entete` et n'est pas un défaut.
+
+**LE RAPPORT QUI REMET TOUT À SA PLACE** : sur les ~2 579 FAIL rangés du banc,
+**la part d'app est de 295 gestes** (329 gestes-défauts). Le reste n'est PAS l'app :
+**1 219 gestes de bruit d'instrument**, **1 081 de défauts du Drehbuch**, **255
+d'objet manquant au monde**, **288 de conséquences**, et **189 causes de `STALE`
+qui ne sont même pas des FAIL** (une absence de mesure, pas un défaut).
+**Corriger l'app, c'est travailler sur 295 gestes, pas sur 2 579.**
+
+| défaut d'app | gestes-défauts | causes | état mesuré |
+|---|---|---|---|
+| `D-AVIS-SANS-IDENTITE` | 163 | 326 | **CORRIGÉ ET CLOS au train 66**, banc `befunde-08` vert 12/12. `clos` est posé sur la ligne du JSONL : **personne ne le réouvre** |
+| `D-IDEM-PATRON` | 41 | 81 | la garde d'idempotence est armée par l'`id` et reste inerte à la CRÉATION, sur 12 portes **dont 4 portent de l'argent** (`kfzKostenSpeichern` : 600 € au lieu de 300) |
+| `D-IDEM-CREATION` | 31 | 49 | 14 portes de création sans clef — **49 causes sur 49 rejouées et CONFIRMÉES le 15.10, 0 infirmée** |
+| `D-PORTE-CASSE-A-VIDE` | 29 | 29 | appelée sans ses arguments, la porte **lève une TypeError** au lieu de refuser (9 portes). **Non prouvé en production** : l'écran passe toujours un objet |
+| `D-ANCRE-ABSENTE` | 27 | 27 | l'ancre manque au **composant**, pas au repository — **chez ANC1-3 et K7, pas chez les D\*** |
+| `D-IDEM-SANS-GARDE` | 15 | 30 | `bueroRepository.eintragen` (`src/modules/lohn/buero.js:208`, ligne inerte l. 227) : **aucune garde du tout** — 8 h payables au lieu de 4 |
+| `D-JOURNAL-MUET` | 11 | 11 | la porte accepte et n'écrit rien au journal, ou son motif n'y est pas |
+| `D-AVIS-QUI-NE-PART-PAS` | 6 | 6 | mesuré |
+| `D-AVIS-MUET-SANS-RAISON` | 3 | 3 | **CLOS** |
+| `D-AVIS-SANS-IDENTITE-AUTRES` | 2 | 4 | 3 portes dont les avis ne passent pas par `ereignisse.js` — **6 sur 6 confirmées le 15.10** |
+| `D-RUECKWEG-INCOMPLET` | 1 | 1 | `lnAnfrageRepository.erledigen` ne remet pas l'état d'avant |
+| ~~`D-MOIS-CLOS-SANS-GARDE`~~ | **0** | 0 | **famille entièrement sortie, 17 sur 17** — la 17ᵉ parce que l'écriture était AUTORISÉE |
+| ~~`D-MOTIF-NON-EXIGE`~~ | **0** | 0 | **rayé : pas un défaut**, la garde existe et elle mord (`bestaetigung/repository.js:441`) |
+
+**CLOS : 166 gestes-défauts. OUVERTS SELON LE FICHIER : 163**, répartis ainsi —
+**D-IDEM 87**, **ANC1-3 · K7 27**, **D3 20**, **COORD 11** (les 7 modules qui
+résistent à la règle du domaine), **D1 10**, **D2 7**, hors registre 1
+(`lohnsaetze.stammdatenSchreiben`, porte absente du registre : à K12 d'abord).
+
+**ET VOICI LA CORRECTION QUI CHANGE LE PLUS GROS CHIFFRE DE CE TABLEAU, MESURÉE
+PLUTÔT QUE RAPPORTÉE.** Le fichier dit les **87 gestes de D-IDEM** ouverts et
+« BLOQUÉ sur la forme ». **Ils ne le sont plus** : Wilfrid a tranché la forme le
+15.10 (`clientRequestId` par envoi, le second ignoré), les correctifs sont posés au
+socle, et **les 23 bancs `didem-*` sont VERTS sur la tête du jour** —
+`npx vitest run src/__tests__/lauf4/didem- --no-file-parallelism` sur `1f8e98172` :
+**23 fichiers, 141 essais, code de sortie NU 0, 29,3 s** (couru à 22:31). Les trois
+défauts d'argent et d'heures (600 € au lieu de 300, 8 h au lieu de 4) **sont donc
+corrigés et prouvés.** **Ce qui reste à faire est une écriture, pas un correctif :
+que M4 pose `clos` sur ces lignes de son JSONL** — la file est à elle, personne
+d'autre n'y touche.
+
+**DONC, EN GESTES D'APP RÉELLEMENT OUVERTS CE SOIR : 76**, dont **27 sont des poses
+d'ancre** (ANC1-3 · K7, pas un défaut de repository). **Il reste 49 gestes de défaut
+dans les repositories**, chez quatre propriétaires : D3 20, COORD 11, D1 10, D2 7,
+plus 1 hors registre. **C'est tout ce qui sépare l'app de zéro défaut rangé non
+corrigé** — et c'est à comparer aux 2 579 FAIL du banc, qui ne sont pas l'app.
+
+**LES DEUX RÈGLES QUI COMMANDENT CE TRAVAIL** : ① **banc ROUGE d'abord, puis la
+correction, puis le banc vert** — un correctif sans son rouge d'avant ne prouve
+rien ; ② **le rouge se compte en GESTES, pas en causes** — un même geste porte
+souvent deux causes (DOUBLE CLICK *et* IDEMPOTENCE), et annoncer les causes double
+le rouge sans qu'une ligne de l'app ait changé.
+
+### LES SEPT PORTES DE PHASE, REMESURÉES CE SOIR (15.10, 22:00–22:35)
+
+| phase | porte de sortie | état, mesuré ce soir |
+|---|---|---|
+| **A. Le socle** | suite complète verte | **SON SEUL ROUGE NOMMÉ EST TOMBÉ** : `imports-pass` est VERT — `npx vitest run src/__tests__/lauf4/imports-pass.test.js --no-file-parallelism` → 1 fichier, 5 essais, **code de sortie nu 0** (22:28). **Mais la porte n'est pas prouvée fermée** : personne n'a couru la suite complète depuis ; `src/__tests__/lauf4/` porte **133 fichiers** et le banc du train en voit **12** |
+| **B. Le Drehbuch** | zéro fonction sans amont/aval, liste signée | **FERMÉE ET RE-SIGNÉE le 15.10** (« je resigne pour la phase B »), porte B OUVERT 0, liste mesurée à **591 entrées** ce jour-là. ⚠ `EXCLUSIONS-PHASE-B.md` fait **667 lignes de fichier** sur la tête du jour : ce n'est pas le même compte que « 591 entrées ». **Qui veut re-signer recompte avec la MÊME règle** — une signature couvre la liste qu'elle a lue |
+| **C. Le banc des 21 jours** | 100 %, 5 522 contrôles joués | **NON FERMÉE, et c'est la plus loin — mais elle monte** : **4 351/7 283 = 59,7 %** (joubar, socle `1f8e98172`, 22:28), contre 57,9 % cet après-midi et 52,6 % au train 56. Restent **1 542 fautifs** ; obstacles nommés par l'instrument : aucune recette (14 j, 974), essai interdit sans ancre (13 j, 509), basis fautif (9 j, 62) |
+| **D. L'écran à blanc** | zéro ancre manquante, zéro recette sans geste | **13 jours MÛRS sur 28**, inchangé depuis cet après-midi (`node scripts/v10/lauf4/ecran/jours-murs.mjs`, code 0, 22:12) : blocs **10 → 16.12 (7 j)**, 24 → 26.12 (3 j), 31.12, 04.01, 06.01. Le 07.01 est retenu par **10 recettes à écrire (CET)** |
+| **E. Le J0 relu** | staging = instantané du banc au J0 | **OUVERTE, et UN SEUL item la tient** : 1 clef égale, 16 différentes, **dont 0 défaut d'app** — 14 sont du sol légitime et **1 est la décision des Grundlöhne, à Wilfrid**. Aucun instantané de staging tagué au J0 n'existe encore. **Les variables de staging ne l'ont jamais bloquée** (voir §1 plus haut) |
+| **F. Les 21 jours** | comparateur sans écart par jour | **2 PASS d'écran.** Son blocage réel était la résolution DNS de `.localhost` par node, **contourné par K9** (`node:http` + en-tête `Host`) — jamais les variables |
+| **G. La fin** | critères du §11 | **non commencée.** K12 porte 29 commits hors socle (registres), K13 n'a pas livré |
+
+**L'ORDRE DU CONCEPT EST ENFREINT, ET IL FAUT LE SAVOIR** : la phase F a joué deux
+gestes alors que A, C et D ne sont pas fermées. Ce n'est pas une faute à corriger
+en arrière, c'est un fait à porter dans tout bilan : **F a de l'avance hors de
+l'ordre, donc ses deux PASS ne valent pas fermeture de ce qui les précède.**
 
 **LE STAND, À CETTE HEURE.** `origin/v2-socle` = **`1f8e98172`** (15.10 18:40),
 dernier train posé **99** (`18:32`). **Les trains 78 à 99 sont tous signés
