@@ -31739,7 +31739,7 @@
     {
      "profil": "gf",
      "schirm": "todosall",
-     "anker": "chefin-pruefung-aufheben",
+     "anker": "koordination.koordination.todo-pruefung-aufheben",
      "ort": "Alle Aufgaben › Prüfung aufheben"
     }
    ],
@@ -31771,10 +31771,10 @@
    "text": "Bettina Rau tente koordinationRepository.todoPruefungAufheben sans motif : refus (la levée d'une Endabnahme (status geprueft → erledigt, geprueftVon/geprueftAm archivés dans pruefungVerlauf), avec motif. Suppose l'Aufgabe vt2609-aufg-einsatzleiter-02 geprueft (erledigt par l'Einsatzleitung, puis todoStatus geprueft par le Teamleiter))",
    "rezept": {
     "schirm": "todosall",
-    "ankerVorschlag": [
-     "chefin-pruefung-aufheben"
+    "anker": [
+     "koordination.koordination.todo-pruefung-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoPruefungAufheben : ansicht « todosall », chemin « Alle Aufgaben › Prüfung aufheben » ; ancre non trouvée dans le code : « chefin-pruefung-aufheben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:821 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoPruefungAufheben : ansicht « todosall », chemin « Alle Aufgaben › Prüfung aufheben »"
    },
    "funktion": [
     "BE|gf|chefin-pruefung-aufheben",
@@ -31823,7 +31823,7 @@
     {
      "profil": "gf",
      "schirm": "todosall",
-     "anker": "chefin-pruefung-aufheben",
+     "anker": "koordination.koordination.todo-pruefung-aufheben",
      "ort": "Alle Aufgaben › Prüfung aufheben"
     },
     {
@@ -31930,10 +31930,10 @@
    "text": "Bettina Rau : la levée d'une Endabnahme (status geprueft → erledigt, geprueftVon/geprueftAm archivés dans pruefungVerlauf), avec motif. Suppose l'Aufgabe vt2609-aufg-einsatzleiter-02 geprueft (erledigt par l'Einsatzleitung, puis todoStatus geprueft par le Teamleiter) (koordinationRepository.todoPruefungAufheben), passage du geste",
    "rezept": {
     "schirm": "todosall",
-    "ankerVorschlag": [
-     "chefin-pruefung-aufheben"
+    "anker": [
+     "koordination.koordination.todo-pruefung-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoPruefungAufheben : ansicht « todosall », chemin « Alle Aufgaben › Prüfung aufheben » ; ancre non trouvée dans le code : « chefin-pruefung-aufheben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:821 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoPruefungAufheben : ansicht « todosall », chemin « Alle Aufgaben › Prüfung aufheben »"
    },
    "funktion": [
     "BE|gf|chefin-pruefung-aufheben",
@@ -31977,7 +31977,7 @@
     {
      "profil": "einsatzleiter",
      "schirm": "todosall",
-     "anker": "chefin-pruefung-aufheben",
+     "anker": "koordination.koordination.todo-pruefung-aufheben",
      "ort": "Alle Aufgaben › Prüfung aufheben"
     }
    ],
@@ -32011,10 +32011,10 @@
    "text": "Marek Wolf (sans le droit) tente koordinationRepository.todoPruefungAufheben : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "todosall",
-    "ankerVorschlag": [
-     "chefin-pruefung-aufheben"
+    "anker": [
+     "koordination.koordination.todo-pruefung-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoPruefungAufheben : ansicht « todosall », chemin « Alle Aufgaben › Prüfung aufheben » ; ancre non trouvée dans le code : « chefin-pruefung-aufheben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:821 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoPruefungAufheben : ansicht « todosall », chemin « Alle Aufgaben › Prüfung aufheben »"
    },
    "funktion": [
     "BE|gf|chefin-pruefung-aufheben",
@@ -32065,13 +32065,13 @@
     {
      "profil": "gf",
      "schirm": "todosall",
-     "anker": "chefin-pruefung-aufheben",
+     "anker": "koordination.koordination.todo-pruefung-aufheben",
      "ort": "Alle Aufgaben › Prüfung aufheben"
     },
     {
      "profil": "gf",
      "schirm": "todosall",
-     "anker": "chefin-pruefung-aufheben",
+     "anker": "koordination.koordination.todo-pruefung-aufheben",
      "ort": "Alle Aufgaben › Prüfung aufheben"
     }
    ],
@@ -32110,10 +32110,10 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit koordinationRepository.todoPruefungAufheben depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "todosall",
-    "ankerVorschlag": [
-     "chefin-pruefung-aufheben"
+    "anker": [
+     "koordination.koordination.todo-pruefung-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoPruefungAufheben : ansicht « todosall », chemin « Alle Aufgaben › Prüfung aufheben » ; ancre non trouvée dans le code : « chefin-pruefung-aufheben » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:821 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoPruefungAufheben : ansicht « todosall », chemin « Alle Aufgaben › Prüfung aufheben »"
    },
    "funktion": [
     "BE|gf|chefin-pruefung-aufheben",
