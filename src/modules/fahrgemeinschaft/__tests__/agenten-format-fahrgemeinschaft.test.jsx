@@ -164,7 +164,14 @@ describe("③ une ligne de liste : jeton fixe · texte qui replie · valeur à d
 
   it("le jeton d'état vit dans une colonne de largeur FIXE (.w150.dchip)", () => {
     for (const [nom, h] of [["Probleme", probleme], ["Nicht optimiert", nichtOpt], ["Statistik", statistik()]]) {
-      const lignes = h.match(/<div class="drow[^"]*">[\s\S]*?(?=<div class="drow|<\/div>)/g) || [];
+      // 15.10.2026 · D3 — CETTE ADRESSE ÉTAIT LITTÉRALE, ET ELLE RENDAIT LA
+      //  CLAUSE AVEUGLE : `<div class="drow…">` exigeait que la classe soit le
+      //  DERNIER attribut de la ligne. La ligne d'un problème OUVERT porte
+      //  depuis longtemps `data-anker` et `data-id` après elle — elle n'a donc
+      //  JAMAIS été mesurée ici, et un jeton hors de sa colonne y serait passé.
+      //  L'adresse dit maintenant l'INVARIANT : une ligne `.drow`, avec ou sans
+      //  attributs à sa suite.
+      const lignes = h.match(/<div class="drow[^"]*"[^>]*>[\s\S]*?(?=<div class="drow|<\/div>)/g) || [];
       expect(lignes.length, `${nom} : aucune ligne de liste rendue`).toBeGreaterThan(0);
       for (const l of lignes)
         expect(l, `${nom} : un jeton hors de sa colonne — « ${l.slice(0, 90)} »`)

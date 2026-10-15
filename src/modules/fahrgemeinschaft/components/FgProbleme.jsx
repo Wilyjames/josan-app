@@ -90,7 +90,7 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
               `.drow.dim`. Et le jeton ne portait qu'un « ✓ » de 12 px : la
               colonne d'état changeait de largeur d'une liste à l'autre. */}
           {geklaert.slice(-8).reverse().map((p) => (
-            <div key={p.id} className="drow dim">
+            <div key={p.id} data-id={p.id} className="drow dim">
               <span className="w150 dchip"><span className="wchip green">✓ {tt("Geklärt")}</span></span>
               <span className="grow">{p.text}</span>
               {darfIchSchreiben &&
