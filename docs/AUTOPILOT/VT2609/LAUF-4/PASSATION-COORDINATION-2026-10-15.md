@@ -276,6 +276,16 @@ redemander.
   dont l exemple vient de l instrument qu elle teste. C est la paire de « avant de
   lire un verdict, verifier que la mesure a eu lieu », du cote qu on ne verifie
   jamais.
+- **UNE CLAUSE DE PREUVE QUE L ON PEUT SATISFAIRE AVEC UNE VALEUR DE REPLI NE
+  PROUVE RIEN** (D1, inscrite le 15.10, tete 73ea615e7 : deux instruments mordus
+  en une heure, le sien et celui de M4 — des clauses vraies et creuses, qu aucun
+  des deux ne pouvait voir sur son propre outil ; et sa paire : une stricture qui
+  perd de vraies declarations est aussi fausse qu un motif qui en invente — le
+  discriminant d une declaration n est pas le nom, c est ce qui suit la
+  parenthese fermante).
+- **Un chiffre tire d un `git log` sans revision nommee est un chiffre de SA
+  branche, pas du depot** (M4, correction n°10 contre elle-meme, tete 545b6b17a :
+  la meme marge mesuree rang 1, 14 et 62 sur trois branches).
 - **Avant de conclure d un zero, prouver que le lecteur voit quelque chose** (M4).
 - **Un intitule de journal n est pas une mesure de l effet** (M4) :
   `aktion: unterkunftId ? "tag_gesetzt" : "tag_entfernt"` ne depend que de la
