@@ -562,3 +562,46 @@ cause. **Deux lots innocents ont failli être accusés par ce seul symptôme cet
 **La règle d'A2, désormais** : un banc qui plante en suite mais passe seul n'est **jamais**
 un motif d'exclusion avant d'avoir été rejoué isolément. Propriétaire à nommer par la
 coordination (l'ordre d'exécution des bancs n'appartient à aucun lot).
+
+---
+
+## Ajout du 15.10.2026, 06 h 40 — **R15 EST EN VOIE DE FERMETURE**, et une classe de verts de plus est suspendue
+
+### R15 · le vert sans écriture — **corrigé par `l4c-k2` `5af0b29dc`, à prouver au rejeu**
+
+Le correctif ③ de K2 est **vérifié à la source**, et sa forme est la bonne :
+
+- **une seule maison**, `passageOhneSchrift(keys)` à `scripts/v10/lauf4/banc/pruefer.mjs:104` ;
+- **les cinq branches y passent** — W3 (`WRONG ACTOR`), V1 (`LIVE RIGHT REMOVED`), M2
+  (`CLOSED MONTH`), G0 (`MISSING REASON`) et le cas de la ligne 463 ;
+- **elle rend le MOTIF, jamais un booléen** : « la porte rend « ok » mais RIEN n'a été
+  écrit : l'affirmation du registre n'est ni confirmée ni démentie ». **Une abstention qui
+  tait sa limite se lirait comme un constat.**
+
+**CE QU'IL FAUT ANNONCER AVANT LE PROCHAIN REJEU, SOUS PEINE DE LIRE UN PROGRÈS COMME UNE
+RECHUTE** : **84 verts deviendront des abstentions, dont 63 sur des portes d'état.** Les
+injouables monteront, les verts baisseront. **C'est le signe que l'instrument s'est mis à
+regarder l'écriture, pas que l'app a reculé.** Le rouge ne se ferme qu'une fois ce rejeu
+joué.
+
+### R19 · les contrôles d'empreinte mesurent peut-être la DÉGRADATION — classe **I** — **K2** — OUVERT
+
+Mesuré par D1, rapporté par la coordination : **si l'enveloppe du banc n'a pas
+`crypto.subtle`, tous les contrôles d'empreinte du LAUF 4 mesurent la dégradation et non la
+porte.** La maison l'écrit elle-même : « sans WebCrypto, l'empreinte est `null`, et `null`
+ne se compare à rien : la porte dépose comme avant ».
+
+**Avec R15, cela fait DEUX classes de verts dont la valeur est suspendue** : le vert de
+passage (jusqu'au rejeu qui prouve le correctif ③) et le vert d'empreinte (jusqu'à la
+réponse de K2). **A2 ne traite aucun des deux comme une preuve.**
+
+### Une correction de chiffre, portée au crédit de K2
+
+K2 a **corrigé ses propres chiffres contre elle-même** : **451 gestes guéris sur 82
+portes, et 217 refus sur 63** — et non 428 sur 78. Cause : elle avait relié par une
+soustraction deux chiffres venus de **deux scripts différents**, et en avait tiré une
+troisième valeur que rien ne mesurait. Refait par **une seule voie**, geste par geste.
+
+**A2 n'avait pas endossé le 428** : il était inscrit comme « sa mesure, pas la mienne,
+non reproduite ». La prudence a payé ici, et la règle vaut d'être gardée : **un chiffre
+qu'A2 n'a pas mesuré lui-même est attribué à qui l'a mesuré, jamais repris à son compte.**
