@@ -2,12 +2,12 @@
  "verwaltungRepository.einsatzFreigabeEntscheiden": {
   "etat": "non",
   "cause": "iv",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10, réserve : l'instrument qui l'a mesuré avait un défaut de 2 lignes, réparé depuis par CET sur `chat`/`buero`/Bericht — hors mon paquet actuel) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "note": "DÉJÀ INSTRUIT PAR CET-S1 AVANT LE PASSAGE DU MODULE CHEZ MOI (message direct de CET, 15.10, origin/l4c-cets1 à 4cd83f37d / a6ed9f67b) — repris tel quel, je ne le rouvre pas. AbwesenheitenView.jsx:190 `<div key={f.antragId} className=\"kf-item orange\">` sans attribut ; boutons de décision (:229 .bst-ok, :232 .bst-nein) sans data-anker. NI clef NI ancre. Gabarit prêt dès la pose (clef proposée data-abwesenheit-key={antragId} :190, ancres abwesenheit.abwesenheit.einsatzfreigabe-{freigeben|ablehnen}) : {\"familie\":\"tor-verwaltungRepository-einsatzFreigabeEntscheiden\",\"schirm\":\"abwesenheit\",\"braucht\":[\"antragId\",\"status\"],\"toren\":[\"verwaltungRepository.einsatzFreigabeEntscheiden\"],\"schritte\":[{\"klick\":\"[data-abwesenheit-key=\\\"${eingabe.antragId}\\\"] [data-anker=\\\"$eingabe.antragAnker\\\"]\",\"nav\":true}]} — la variante \"abgelehnt\" exige un grund (textarea :225, Pflicht) donc ce pas seul ne suffit pas pour cette branche."
  },
  "kraftstoffRepository.bewegungStornieren": {
   "etat": "non",
-  "cause": "iv",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10, réserve : l'instrument qui l'a mesuré avait un défaut de 2 lignes, réparé depuis par CET sur `chat`/`buero`/Bericht — hors mon paquet actuel) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "cause": "ii (confirmé sur ce chemin ; iv affichée mais non retrouvée ici)",
+  "note": "Même idiome complet (anker=\"kraftstoff-buchung-zuruecknehmen\" datenId={fehlBuchung.id}, LeitstandBelege.jsx:307). eingabe.bewegungId = jeton littéral \"{bewegungId}\". La cause iv listée par CET ne porte pas sur CE chemin — à chercher sur un autre geste non ouvert ici. Gabarit prêt dans `_motifs-executables.md`."
  },
  "kraftstoffRepository.lohnabzugStornieren": {
   "etat": "non",
@@ -16,8 +16,8 @@
  },
  "kraftstoffRepository.pruefungWiederOeffnen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10, réserve : l'instrument qui l'a mesuré avait un défaut de 2 lignes, réparé depuis par CET sur `chat`/`buero`/Bericht — hors mon paquet actuel) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "cause": "ii (confirmé sur ce chemin ; iv affichée mais non retrouvée ici)",
+  "note": "Même idiome complet (anker=\"kraftstoff-pruefung-wieder-oeffnen\" datenId={a.beleg.id}, LeitstandBelege.jsx:355). eingabe.belegId = jeton littéral \"{belegId}\". Même réserve sur la cause iv que bewegungStornieren. Gabarit prêt dans `_motifs-executables.md`."
  },
  "kraftstoffRepository.rueckzahlungWiederOeffnen": {
   "etat": "non",
@@ -36,23 +36,23 @@
  },
  "verwaltungRepository.dokumentLoeschen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10, réserve : l'instrument qui l'a mesuré avait un défaut de 2 lignes, réparé depuis par CET sur `chat`/`buero`/Bericht — hors mon paquet actuel) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "cause": "ii",
+  "note": "DÉJÀ INSTRUIT PAR CET-S1 AVANT LE PASSAGE DU MODULE CHEZ MOI (message direct de CET, 15.10, origin/l4c-cets1 à 4cd83f37d / a6ed9f67b) — repris tel quel, je ne le rouvre pas. RECLASSÉ ii (app n'est plus l'obstacle) : VerwaltungBereich.jsx:1258 `<button onClick={()=>loeschen(d.id)} data-anker=\"verwaltung.verwaltung.dokument-loeschen\" data-verwaltung-key={d.id}>` — LES DEUX MOITIÉS DÉJÀ POSÉES, même élément. kontrollen.mjs : eingabe.id=\"{dokument:m13/Aufenthaltstitel und Arbeitserlaubnis}\" — prose, pas une clef. app→K4. Gabarit prêt dès id réel : {\"familie\":\"tor-verwaltungRepository-dokumentLoeschen\",\"schirm\":\"verwaltung\",\"braucht\":[\"id\",\"grund\"],\"toren\":[\"verwaltungRepository.dokumentLoeschen\"],\"schritte\":[{\"klick\":\"[data-verwaltung-key=\\\"${eingabe.id}\\\"][data-anker=\\\"verwaltung.verwaltung.dokument-loeschen\\\"]\",\"nav\":true},{\"fuelle\":\".frage-box .frage-voll\",\"wert\":\"$eingabe.grund\"},{\"bestaetige\":true}]}."
  },
  "verwaltungRepository.dokumentTypPflichtUmschalten": {
   "etat": "non",
-  "cause": "iv",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10, réserve : l'instrument qui l'a mesuré avait un défaut de 2 lignes, réparé depuis par CET sur `chat`/`buero`/Bericht — hors mon paquet actuel) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "cause": "ii",
+  "note": "DÉJÀ INSTRUIT PAR CET-S1 AVANT LE PASSAGE DU MODULE CHEZ MOI (message direct de CET, 15.10, origin/l4c-cets1 à 4cd83f37d / a6ed9f67b) — repris tel quel, je ne le rouvre pas. `<tr key={t.id} data-verwaltung-key={t.id}>` (VerwaltungBereich.jsx:768) ; bouton data-anker=\"verwaltung.verwaltung.dokument-typ-pflicht-umschalten\" (:806). Deux moitiés posées. kontrollen.mjs : eingabe.id=\"{typ:Aufenthaltstitel und Arbeitserlaubnis}\" — prose. app→K4. Gabarit prêt (porte binaire, un seul klick) : {\"familie\":\"tor-verwaltungRepository-dokumentTypPflichtUmschalten\",\"schirm\":\"verwaltung\",\"braucht\":[\"id\"],\"toren\":[\"verwaltungRepository.dokumentTypPflichtUmschalten\"],\"schritte\":[{\"klick\":\"[data-verwaltung-key=\\\"${eingabe.id}\\\"] [data-anker=\\\"verwaltung.verwaltung.dokument-typ-pflicht-umschalten\\\"]\",\"nav\":true}]}."
  },
  "verwaltungRepository.einsatzFreigabeZurueckziehen": {
   "etat": "non",
   "cause": "iv",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10, réserve : l'instrument qui l'a mesuré avait un défaut de 2 lignes, réparé depuis par CET sur `chat`/`buero`/Bericht — hors mon paquet actuel) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "note": "DÉJÀ INSTRUIT PAR CET-S1 AVANT LE PASSAGE DU MODULE CHEZ MOI (message direct de CET, 15.10, origin/l4c-cets1 à 4cd83f37d / a6ed9f67b) — repris tel quel, je ne le rouvre pas. AbwesenheitenView.jsx:261 `<div key={f.antragId} className=\"abw-fg-entschieden\">` sans attribut ; bouton :278-280 (↩ Entscheidung zurücknehmen) sans data-anker. NI clef NI ancre. Grund Pflicht par frage() (:159-164, mehrzeilig) — une fois posé, 3 pas sur le modèle déjà posé des psa* de verwaltung (klick nav, fuelle .frage-box .frage-voll, bestaetige)."
  },
  "verwaltungRepository.kostenLoeschen": {
   "etat": "non",
-  "cause": "iv",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10, réserve : l'instrument qui l'a mesuré avait un défaut de 2 lignes, réparé depuis par CET sur `chat`/`buero`/Bericht — hors mon paquet actuel) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "cause": "ii",
+  "note": "DÉJÀ INSTRUIT PAR CET-S1 AVANT LE PASSAGE DU MODULE CHEZ MOI (message direct de CET, 15.10, origin/l4c-cets1 à 4cd83f37d / a6ed9f67b) — repris tel quel, je ne le rouvre pas. Même famille que dokumentLoeschen. VerwaltungBereich.jsx:2213 `<button onClick={()=>loeschen(p.id)} data-anker=\"verwaltung.verwaltung.kosten-loeschen\" data-verwaltung-key={p.id}>` — deux moitiés posées. kontrollen.mjs : eingabe.id=\"{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai}\" — prose. app→K4. Gabarit prêt : {\"familie\":\"tor-verwaltungRepository-kostenLoeschen\",\"schirm\":\"verwaltung\",\"braucht\":[\"id\",\"grund\"],\"toren\":[\"verwaltungRepository.kostenLoeschen\"],\"schritte\":[{\"klick\":\"[data-verwaltung-key=\\\"${eingabe.id}\\\"][data-anker=\\\"verwaltung.verwaltung.kosten-loeschen\\\"]\",\"nav\":true},{\"fuelle\":\".frage-box .frage-voll\",\"wert\":\"$eingabe.grund\"},{\"bestaetige\":true}]}."
  },
  "statistikRepository.eigeneKostenLoeschen": {
   "etat": "non",
@@ -76,13 +76,13 @@
  },
  "verwaltungRepository.dokumentPruefen": {
   "etat": "non",
-  "cause": "i+ii+iv",
-  "note": "CONFIRMÉ PAR CET (BRIEFS-S1-S2-S3.md, instrument prise-par-nom.mjs, 15.10) : la prise existe (VerwaltungBereich.jsx:384 data-anker vorschau.verwaltung.dossier.${d.id} ; :724 data-testid dokumenttyp-*) mais AUCUNE clef en faute ne la vise — l'obstacle change de propriétaire, app → K4. Motif, pas gabarit. (Remplace ma note précédente, moins précise, sur la même conclusion.)"
+  "cause": "ii+iv (selon variante)",
+  "note": "DÉJÀ INSTRUIT PAR CET-S1 AVANT LE PASSAGE DU MODULE CHEZ MOI (message direct de CET, 15.10, origin/l4c-cets1 à 4cd83f37d / a6ed9f67b) — repris tel quel, je ne le rouvre pas. RÉSERVE PROPRE : VerwaltungBereich.jsx:1268 `<div data-anker=\"verwaltung-dokument-pruefen\" data-id={d.id}>` enveloppe 3 boutons. status:\"geprueft\" (:1279, data-anker=\"verwaltung.dokument-geprueft\") et status:\"unklar\" (:1280, data-anker=\"verwaltung.dokument-unklar\") ont les DEUX moitiés. status:\"ungueltig\" (:1281) N'A PAS d'ancre — cette variante reste cause iv en plus de ii. kontrollen.mjs : eingabe.id=\"{dokument:m13/...}\" — prose, MÊME document que dokumentLoeschen. app→K4 pour geprueft/unklar ; app ET K4 pour ungueltig. Gabarit prêt pour geprueft/unklar : {\"familie\":\"tor-verwaltungRepository-dokumentPruefen\",\"schirm\":\"verwaltung\",\"braucht\":[\"id\",\"status\"],\"toren\":[\"verwaltungRepository.dokumentPruefen\"],\"schritte\":[{\"klick\":\"[data-id=\\\"${eingabe.id}\\\"] [data-anker=\\\"$eingabe.statusAnker\\\"]\",\"nav\":true}]} (statusAnker = verwaltung.dokument-geprueft|verwaltung.dokument-unklar selon eingabe.status). REMPLACE ma note précédente (citation moins précise, BRIEFS-S1-S2-S3.md) — même verdict motif, cause affinée."
  },
  "verwaltungRepository.urlaubSpeichern": {
   "etat": "non",
   "cause": "iv",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — l'app doit poser l'ancre ou l'id sur l'objet (balayage négatif du 14.10, réserve : l'instrument qui l'a mesuré avait un défaut de 2 lignes, réparé depuis par CET sur `chat`/`buero`/Bericht — hors mon paquet actuel) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "note": "DÉJÀ INSTRUIT PAR CET-S1 AVANT LE PASSAGE DU MODULE CHEZ MOI (message direct de CET, 15.10, origin/l4c-cets1 à 4cd83f37d / a6ed9f67b) — repris tel quel, je ne le rouvre pas. VerwaltungBereich.jsx `<tr key={m.id}>` (:1923) sans attribut ; bouton \"✎ bearbeiten\" (:1963) et \"✓ Speichern\" (:1938) sans attribut, formulaire à 4 champs (anspruch, genommen, uebertrag, jahr) également sans ancre. NI clef NI ancre ; plus lourde que ses voisines car tout le formulaire reste à ancrer, pas seulement l'ouverture."
  },
  "lehrenRepository.lehreSchreiben": {
   "etat": "non",
@@ -191,8 +191,8 @@
  },
  "verwaltungRepository.urlaubStornieren": {
   "etat": "non",
-  "cause": "iii+iv",
-  "note": "CONFIRMÉ PAR CET (BRIEFS-S1-S2-S3.md, instrument prise-par-nom.mjs, 15.10) : la prise existe (legacy/App.jsx:19245, data-lbl=tt(\"Urlaub/J.\")) mais AUCUNE clef en faute ne la vise — l'obstacle change de propriétaire, app → K4. Mon rendu est un motif, pas un gabarit (règle CET.md:243 n°4) : forcer un gabarit ici cliquerait au hasard."
+  "cause": "iv",
+  "note": "DÉJÀ INSTRUIT PAR CET-S1 AVANT LE PASSAGE DU MODULE CHEZ MOI (message direct de CET, 15.10, origin/l4c-cets1 à 4cd83f37d / a6ed9f67b) — repris tel quel, je ne le rouvre pas. Même carte que urlaubVerbuchen (App.jsx:13429, sans attribut). Bouton \"→ stornieren\" (:13516-13531, grund Pflicht par frage() avant setStatus(a.id,\"storniert\")) sans attribut non plus. Routage proposé : data-antrag-key={a.id} sur :13429 + une ancre par bouton de décision (:13490-13532) lèverait d'un coup urlaubVerbuchen ET urlaubStornieren. (Remplace ma note précédente, moins précise, sur le même verdict motif — citation legacy App.jsx, pas VerwaltungBereich.jsx comme je l'avais noté.)"
  },
  "verwaltungRepository.psaArtikelLoeschen": {
   "etat": "non",
@@ -201,8 +201,8 @@
  },
  "kraftstoffRepository.ablehnen": {
   "etat": "non",
-  "cause": "iii+iv",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id (balayage à réserve, cf. iv ci-dessus) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "cause": "ii (confirmé ; i+iii non ouverts)",
+  "note": "MOTIF EXÉCUTABLE dans `_motifs-executables.md`. Idiome COMPLET côté app (LeitstandAnfragen.jsx:220-227, K16) : data-anfrage={a.id} (l.229, vrai id) + ancre fixe data-anker=\"kraftstoff.anfrage.ablehnen\" (l.446). VÉRIFIÉ (geste-schema.mjs, train 83) : eingabe.anfrageId = jeton littéral \"{anfrageId}\" sur tous les gestes #kontrolle, jamais substitué. Seul obstacle du chemin direct : K4 (cause ii)."
  },
  "statistikRepository.zuordnungSetzen": {
   "etat": "non",
@@ -216,8 +216,8 @@
  },
  "kraftstoffRepository.annehmen": {
   "etat": "non",
-  "cause": "iii+iv",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id (balayage à réserve, cf. iv ci-dessus) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "cause": "ii (confirmé ; i+iii non ouverts)",
+  "note": "Même idiome complet et même obstacle que ablehnen (ancre data-anker=\"kraftstoff.anfrage.annehmen\", l.443). Voir `_motifs-executables.md`."
  },
  "kraftstoffRepository.belegverlustErfassen": {
   "etat": "non",
@@ -231,8 +231,8 @@
  },
  "verwaltungRepository.urlaubVerbuchen": {
   "etat": "non",
-  "cause": "iii+iv",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — K4 doit rendre la famille par variante (0 rendue) ; l'app doit poser l'ancre ou l'id (balayage à réserve, cf. iv ci-dessus) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "cause": "iv",
+  "note": "DÉJÀ INSTRUIT PAR CET-S1 AVANT LE PASSAGE DU MODULE CHEZ MOI (message direct de CET, 15.10, origin/l4c-cets1 à 4cd83f37d / a6ed9f67b) — repris tel quel, je ne le rouvre pas. App.jsx (legacy) :13429 `<div key={a.id} className=\"antrag-row\">` sans attribut ; boutons \"Genehmigen\" (:13490), \"→ genehmigen\" (:13510) sans attribut. Écriture via urlaubGenehmigtWirkung(a) (:13067) ← setStatus(a.id,\"genehmigt\"). Aucune clef ni ancre sur tout le chemin. Porte partagée avec urlaubStornieren (même ligne 13429, même composant Antraege)."
  },
  "kraftstoffRepository.einreichen": {
   "etat": "non",
@@ -296,8 +296,8 @@
  },
  "kraftstoffRepository.belegverlustZuruecknehmen": {
   "etat": "non",
-  "cause": "iii",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — K4 doit rendre la famille par variante (mesuré ce jour : 0 rendue) — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "cause": "ii (confirmé ; iii non ouverte)",
+  "note": "Idiome COMPLET au bouton (RevisionKnopf.jsx:43/55 rend data-anker={anker} data-id={datenId}, vrai id) : anker=\"kraftstoff-belegverlust-zuruecknehmen\" datenId={verlust.id} (LeitstandBelege.jsx:290). VÉRIFIÉ : eingabe.verlustId est une PROSE de remplacement complète. Seul obstacle du chemin direct : K4. Gabarit prêt dans `_motifs-executables.md`."
  },
  "statistikRepository.kostenmodellSetzen": {
   "etat": "non",
@@ -371,8 +371,8 @@
  },
  "kraftstoffRepository.anfrageWiederOeffnen": {
   "etat": "non",
-  "cause": "ii",
-  "note": "CONFIRMÉ PAR CET (BRIEFS-S1-S2-S3.md, instrument prise-par-nom.mjs, 15.10) : la prise existe (LeitstandAnfragen.jsx:229, data-anfrage={a.id}) mais AUCUNE clef en faute ne la vise (eingabe reste sur un id de remplacement, confirmé au registre) — l'obstacle change de propriétaire, app → K4. Motif, pas gabarit."
+  "cause": "ii+iv",
+  "note": "PRÉCISION DE CAUSE (remplace ma note du tour précédent, verdict motif inchangé) : clef de rangée déjà posée (data-anfrage={a.id}) MAIS le bouton de confirmation unique (LeitstandAnfragen.jsx:410-416, dispatché par a.status) ne porte AUCUN data-anker, à la différence de ses voisins annehmen/ablehnen. Nom proposé : data-anker=\"kraftstoff.anfrage.revision-ok\" sur la ligne 410. Plus K4 (eingabe.anfrageId = jeton littéral). Détail et gabarit prêt dans `_motifs-executables.md`."
  },
  "kraftstoffRepository.aufrechnungFreischalten": {
   "etat": "non",
@@ -391,13 +391,13 @@
  },
  "kraftstoffRepository.erinnern": {
   "etat": "non",
-  "cause": "ii/divers",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, 15.10 00:20, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "cause": "ii",
+  "note": "Idiome DIFFÉRENT de ses voisins RevisionKnopf : bouton nu data-anker=\"kraftstoff.beleg-erinnern\" (LeitstandBelege.jsx:317) SANS id, carte parente sans clef non plus — mais la carte affiche un texte lisible {a.name || a.maId} (l.245). K4 doit poser un eingabe.maName réel qui matche ce texte (même genre de clef que mon propre typName). Réserve : ambiguïté si deux Belege en attente du même Mitarbeiter — non vérifiée. Gabarit possible mais fragile, détail dans `_motifs-executables.md`."
  },
  "kraftstoffRepository.freigabeKorrigieren": {
   "etat": "non",
-  "cause": "ii/divers",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, 15.10 00:20, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "cause": "ii+iv",
+  "note": "Même bouton, même ancre manquante que anfrageWiederOeffnen (même ligne 410-416). eingabe.anfrageId est une PROSE de remplacement ici (pas le jeton littéral). Voir `_motifs-executables.md`."
  },
  "kraftstoffRepository.lohnabzugAblehnen": {
   "etat": "non",
@@ -405,14 +405,14 @@
   "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, 15.10 00:20, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
  },
  "kraftstoffRepository.lohnabzugVorschlagen": {
-  "etat": "non",
-  "cause": "ii/divers",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, 15.10 00:20, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "etat": "non (gabarit MESURÉ, proposé à CET)",
+  "cause": "ii (classement daté : eingabe est déjà réel)",
+  "note": "eingabe.maId ET eingabe.maName RÉELS (ex. « Camille Perrin ») sur les 6 gestes #kontrolle — pas un remplacement. role-voit-ecran.mjs (réparé) : 0 hors écran. essai-pose.mjs : jouables 4060→4072 (+12 avec rueckzahlungAnfordern), 0 fautif, REFUS vérifiés non-fictifs (bouton non gaté par rôle dans le JSX). Fichier complet : `gabarits-proposes/tor-kraftstoffRepository-lohnabzugVorschlagen.json`. Je ne le pose pas moi-même (catalogue = CET seule)."
  },
  "kraftstoffRepository.rueckzahlungAnfordern": {
-  "etat": "non",
-  "cause": "ii/divers",
-  "note": "NON ATTRIBUÉE (CET, 15.10.2026 00:20, PAQUET CET-S3, nouveau partage) — aucune recette au registre : la productrice n'aurait rien à écrire — relevé individuel de CET (CET.md §PAQUET CET-S3, 15.10 00:20, bullets à motif unique) ; voir PORTES-SANS-GABARIT.md pour le détail porte par porte — classement de CET, non réouvert par CET-S3 (règle : personne ne l'ouvre)."
+  "etat": "non (gabarit MESURÉ, proposé à CET)",
+  "cause": "à vérifier avec CET (ii probable)",
+  "note": "eingabe.maId ET eingabe.maName RÉELS sur les 6 gestes #kontrolle. LeitstandRueckzahlungen.jsx:102-117 n'a AUCUNE ancre ni clef de rangée (fichier entier vérifié) — sélection par texte visible seul, réserve d'ambiguïté si deux Fälle du même Mitarbeiter. Même mesure essai-pose.mjs que lohnabzugVorschlagen (test conjoint). Fichier complet : `gabarits-proposes/tor-kraftstoffRepository-rueckzahlungAnfordern.json`."
  },
  "kraftstoffRepository.rueckzahlungErledigen": {
   "etat": "non",
@@ -579,9 +579,8 @@
  },
  "verwaltungRepository.dokumentAnfordern": {
   "etat": "non",
-  "cause": "i+ii+iv",
-  "note": "Confirmé à la lecture (VerwaltungBereich.jsx:127, répété aux lignes 296/331/1285) : le bouton verwaltung.dokument-anfordern ne porte aucun attribut qui désigne la personne ou le type. eingabe.typId et eingabe.dokumentId sont des PHRASES DE REMPLACEMENT littérales (confirmé sur les 6 gestes #kontrolle, pas de funktion annexe pour cette porte), mitarbeiterId est réel (« m01 ») mais seul il ne vise pas le type. Non écrivable.",
-  "recette": "une fois maName et typName réels posés par K4 : schirm dokumente ; klick .kf-item:has-text(\"${eingabe.maName}\"):has-text(\"${eingabe.typName}\") [data-anker=\"verwaltung.dokument-anfordern\"] ; bestaetige"
+  "cause": "iv (prise de groupe)",
+  "note": "DÉJÀ INSTRUIT PAR CET-S1 AVANT LE PASSAGE DU MODULE CHEZ MOI (message direct de CET, 15.10, origin/l4c-cets1 à 4cd83f37d / a6ed9f67b) — repris tel quel, je ne le rouvre pas. DÉFAUT NEUF, hors de la portée de prise-de-groupe.mjs (push 8 de CET) — signalé à CET pour son outil. AnfordernKnopf (VerwaltungBereich.jsx:120-153) porte data-anker=\"verwaltung.dokument-anfordern\" FIXE, SANS valeur interpolée, instancié ≥3 fois sur le même écran (:296 dans un .map(g), :331, :1285) — PRISE DE GROUPE posée dans un COMPOSANT ENFANT, invisible au scanner textuel. Même ancre unique ne suffirait pas : kontrollen.mjs porte une réserve écrite le 12.10 (coordination) — AUCUN GESTE NE JOUE CETTE PORTE (le geste câblé joue encore l'ancienne porte dokumentAblaufMelden, repoint annoncé pour une vague d'après-test). Hors tour, rien à poser."
  },
  "dossierRepository.ketteVermerken": {
   "etat": "non",
@@ -630,45 +629,5 @@
   "cause": "i+ii",
   "note": "Même obstacle exact que korrekturAlsGelesen (même composant, même <tr data-anker=\"ze-zeile\"> sans id, même id composite opaque « t:<date>|p:<slug> ») — confirmé sur les 6 gestes #kontrolle (eingabe.abrechnungId est de même non pertinent pour le sélecteur, un seul `a` par ligne, Zeiterfassung.jsx:407-418). Non écrivable.",
   "recette": "voir korrekturAlsGelesen — même navigation manquante sur la ligne"
- },
- "kraftstoffRepository.ablehnen": {
-  "etat": "non", "cause": "ii (confirmé ; i+iii non ouverts)",
-  "note": "MOTIF EXÉCUTABLE dans `_motifs-executables.md`. Idiome COMPLET côté app (LeitstandAnfragen.jsx:220-227, K16) : data-anfrage={a.id} (l.229, vrai id) + ancre fixe data-anker=\"kraftstoff.anfrage.ablehnen\" (l.446). VÉRIFIÉ (geste-schema.mjs, train 83) : eingabe.anfrageId = jeton littéral \"{anfrageId}\" sur tous les gestes #kontrolle, jamais substitué. Seul obstacle du chemin direct : K4 (cause ii)."
- },
- "kraftstoffRepository.annehmen": {
-  "etat": "non", "cause": "ii (confirmé ; i+iii non ouverts)",
-  "note": "Même idiome complet et même obstacle que ablehnen (ancre data-anker=\"kraftstoff.anfrage.annehmen\", l.443). Voir `_motifs-executables.md`."
- },
- "kraftstoffRepository.anfrageWiederOeffnen": {
-  "etat": "non", "cause": "ii+iv",
-  "note": "PRÉCISION DE CAUSE (remplace ma note du tour précédent, verdict motif inchangé) : clef de rangée déjà posée (data-anfrage={a.id}) MAIS le bouton de confirmation unique (LeitstandAnfragen.jsx:410-416, dispatché par a.status) ne porte AUCUN data-anker, à la différence de ses voisins annehmen/ablehnen. Nom proposé : data-anker=\"kraftstoff.anfrage.revision-ok\" sur la ligne 410. Plus K4 (eingabe.anfrageId = jeton littéral). Détail et gabarit prêt dans `_motifs-executables.md`."
- },
- "kraftstoffRepository.freigabeKorrigieren": {
-  "etat": "non", "cause": "ii+iv",
-  "note": "Même bouton, même ancre manquante que anfrageWiederOeffnen (même ligne 410-416). eingabe.anfrageId est une PROSE de remplacement ici (pas le jeton littéral). Voir `_motifs-executables.md`."
- },
- "kraftstoffRepository.belegverlustZuruecknehmen": {
-  "etat": "non", "cause": "ii (confirmé ; iii non ouverte)",
-  "note": "Idiome COMPLET au bouton (RevisionKnopf.jsx:43/55 rend data-anker={anker} data-id={datenId}, vrai id) : anker=\"kraftstoff-belegverlust-zuruecknehmen\" datenId={verlust.id} (LeitstandBelege.jsx:290). VÉRIFIÉ : eingabe.verlustId est une PROSE de remplacement complète. Seul obstacle du chemin direct : K4. Gabarit prêt dans `_motifs-executables.md`."
- },
- "kraftstoffRepository.bewegungStornieren": {
-  "etat": "non", "cause": "ii (confirmé sur ce chemin ; iv affichée mais non retrouvée ici)",
-  "note": "Même idiome complet (anker=\"kraftstoff-buchung-zuruecknehmen\" datenId={fehlBuchung.id}, LeitstandBelege.jsx:307). eingabe.bewegungId = jeton littéral \"{bewegungId}\". La cause iv listée par CET ne porte pas sur CE chemin — à chercher sur un autre geste non ouvert ici. Gabarit prêt dans `_motifs-executables.md`."
- },
- "kraftstoffRepository.pruefungWiederOeffnen": {
-  "etat": "non", "cause": "ii (confirmé sur ce chemin ; iv affichée mais non retrouvée ici)",
-  "note": "Même idiome complet (anker=\"kraftstoff-pruefung-wieder-oeffnen\" datenId={a.beleg.id}, LeitstandBelege.jsx:355). eingabe.belegId = jeton littéral \"{belegId}\". Même réserve sur la cause iv que bewegungStornieren. Gabarit prêt dans `_motifs-executables.md`."
- },
- "kraftstoffRepository.erinnern": {
-  "etat": "non", "cause": "ii",
-  "note": "Idiome DIFFÉRENT de ses voisins RevisionKnopf : bouton nu data-anker=\"kraftstoff.beleg-erinnern\" (LeitstandBelege.jsx:317) SANS id, carte parente sans clef non plus — mais la carte affiche un texte lisible {a.name || a.maId} (l.245). K4 doit poser un eingabe.maName réel qui matche ce texte (même genre de clef que mon propre typName). Réserve : ambiguïté si deux Belege en attente du même Mitarbeiter — non vérifiée. Gabarit possible mais fragile, détail dans `_motifs-executables.md`."
- },
- "kraftstoffRepository.lohnabzugVorschlagen": {
-  "etat": "non (gabarit MESURÉ, proposé à CET)", "cause": "ii (classement daté : eingabe est déjà réel)",
-  "note": "eingabe.maId ET eingabe.maName RÉELS (ex. « Camille Perrin ») sur les 6 gestes #kontrolle — pas un remplacement. role-voit-ecran.mjs (réparé) : 0 hors écran. essai-pose.mjs : jouables 4060→4072 (+12 avec rueckzahlungAnfordern), 0 fautif, REFUS vérifiés non-fictifs (bouton non gaté par rôle dans le JSX). Fichier complet : `gabarits-proposes/tor-kraftstoffRepository-lohnabzugVorschlagen.json`. Je ne le pose pas moi-même (catalogue = CET seule)."
- },
- "kraftstoffRepository.rueckzahlungAnfordern": {
-  "etat": "non (gabarit MESURÉ, proposé à CET)", "cause": "à vérifier avec CET (ii probable)",
-  "note": "eingabe.maId ET eingabe.maName RÉELS sur les 6 gestes #kontrolle. LeitstandRueckzahlungen.jsx:102-117 n'a AUCUNE ancre ni clef de rangée (fichier entier vérifié) — sélection par texte visible seul, réserve d'ambiguïté si deux Fälle du même Mitarbeiter. Même mesure essai-pose.mjs que lohnabzugVorschlagen (test conjoint). Fichier complet : `gabarits-proposes/tor-kraftstoffRepository-rueckzahlungAnfordern.json`."
  }
 }

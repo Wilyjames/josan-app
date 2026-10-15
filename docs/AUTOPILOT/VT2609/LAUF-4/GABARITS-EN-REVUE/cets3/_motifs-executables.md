@@ -193,7 +193,44 @@ ici en détail, voir `_registre.txt` (entrées déjà posées, verdict inchangé
 nouvelle preuve ci-dessus sur `anfrageWiederOeffnen` PRÉCISE sa cause (ancre manquante en ligne 410,
 pas seulement K4) sans changer le verdict motif.
 
-## Reste du paquet (109 portes restantes de la liste de CET)
+## 10 portes verwaltungRepository déjà instruites par CET-S1 — reprises, pas rouvertes
+
+CET a signalé (message direct, 15.10, après le passage du module `verwaltungRepository` dans mon
+paquet) que CET-S1 avait déjà instruit 10 de ses portes AVANT le transfert : `einsatzFreigabeEntscheiden`,
+`einsatzFreigabeZurueckziehen`, `urlaubVerbuchen`, `urlaubStornieren`, `urlaubSpeichern` (aucune clef
+ni ancre, motif seul) ; `dokumentLoeschen`, `kostenLoeschen`, `dokumentTypPflichtUmschalten`,
+`dokumentPruefen` (idiome déjà complet côté app, reclassées cause ii — K4 porte un `eingabe.id` en
+prose — gabarit complet déjà écrit par CET-S1, prêt dès l'id réel) ; `dokumentAnfordern` (prise de
+groupe dans un composant enfant instancié 3 fois, hors tour, aucun geste ne joue cette porte).
+**Reprises telles quelles dans `_registre.txt`, créditées CET-S1** — je ne les ai pas rouvertes (sa
+consigne : « relire un fichier qu'une autre a déjà ouvert coûte deux fois le même prix »). Détail
+complet par porte : `origin/l4c-cets1` `GABARITS-EN-REVUE/CET-S1/_registre.txt`.
+
+## La réserve `data-archiv` — close pour mes 2 gabarits posés, MESURÉE pas jugée à l'œil
+
+CET a reclassé cette réserve comme mon chantier maintenant que `verwaltungRepository` est mien, et a
+noté qu'un texte de rangée (mon `typName`) n'est pas un discriminant DOM au sens de l'idiome — l'id
+posé à côté (`data-archiv={d.id}`) l'est. Elle m'invite à MESURER avec l'outil réparé plutôt que juger
+à l'œil. **Pour mes 2 doors précis (`dokumentEndgueltigLoeschen`/`dokumentWiederherstellen`), c'est
+déjà fait, deux fois, à deux trains d'écart (81 et 83)** — pas avec `prise-de-groupe.mjs` (qui détecte
+des ancres fixes dans des composants enfants, une question différente), mais directement avec
+`geste-schema.mjs` sur le Drehbuch réel : `eingabe.id` y est une phrase de remplacement en prose sur
+TOUS les gestes #kontrolle des deux portes, jamais le vrai `d.id`. La réserve reste donc fermée pour
+ces deux gabarits précis (pas de changement de sélecteur possible aujourd'hui) — mais elle s'ouvre
+pour tout AUTRE geste de `verwaltungRepository` que je n'ai pas encore mesuré individuellement : à
+vérifier porte par porte avant d'écrire un nouveau gabarit qui viserait une rangée par id plutôt que
+par texte, en suivant la même méthode (lecture directe du Drehbuch, pas une supposition).
+
+**Note pour la suite (outil de CET corrigé, non encore utilisé par moi)** : `prise-de-groupe.mjs`
+avait deux fautes — une ancre fixe posée dans un composant ENFANT instancié N fois échappait au
+scanner (exactement le cas `dokumentAnfordern` ci-dessus, trouvé indépendamment par CET-S1) ; et une
+seule valeur interpolée trouvée n'importe où dans le corps d'une itération blanchissait TOUTES les
+ancres de cette itération (mesuré sur `auditmappe.gleis.person`, `AuditMappe.jsx:138/162-163` — hors
+mon paquet). Nouvel outil `_outils/prise-de-groupe-enfant.mjs` à utiliser avant de conclure qu'une
+porte de mon paquet n'a « pas de prise » si elle ressemble à ce schéma (bouton générique dans un
+composant répété).
+
+## Reste du paquet (95 portes restantes de la liste de CET, après les 10 reprises de CET-S1)
 
 Non ouvertes à ce tour — priorité donnée à la grappe `kraftstoffRepository` (la plus dense dans mon
 module, 27 portes). RECYCLE probable avant de poursuivre ; voir `TABLEAU/CET-S3.md` pour la suite
