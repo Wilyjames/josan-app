@@ -232,7 +232,15 @@ describe("D1 · aucun avis ne part sans destinataire (le 26.11 réel)", () => {
     //  than 0 », et elle avait raison des deux fois.
     appendFileSync(RAPPORT, `\n=== APPELS PENDANT LE JOUR : sende=${appels.sende}`
       + ` sendeAlle=${appels.sendeAlle} · refus=${refus.length}\n`
-      + [...new Set(refus)].map((m) => "  " + m).join("\n") + "\n");
+      // LES MOTIFS COMPTÉS, PAS SEULEMENT DISTINCTS. Les deux formes ne se
+      // corrigent pas au même endroit, et c'est le COMPTE qui dit combien de
+      // rouges tomberont de chaque côté :
+      //  · « verschachteltes `n` » = l'ENVELOPPE arrive à la porte → c'est
+      //    l'adaptateur du banc qui la retire (correctif ⑥ de K2) ;
+      //  · sans cette phrase = le geste NE PORTE AUCUN avis → mon refus reste,
+      //    et c'est l'INJOUABLE de K2 qui le nommera.
+      + [...refus.reduce((m, x) => m.set(x, (m.get(x) || 0) + 1), new Map())]
+        .map(([m, n]) => `  ${String(n).padStart(4)}x  ${m}`).join("\n") + "\n");
     // ANTI-CREUX : la porte a RÉELLEMENT été appelée pendant le jour joué.
     expect(appels.sende + appels.sendeAlle,
       "aucun appel à la porte : un zéro né d'un chemin jamais pris n'est pas un zéro")
