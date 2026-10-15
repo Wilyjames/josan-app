@@ -1,0 +1,129 @@
+{
+ "tor": "koordinationRepository.berichtStatusSetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtStatusSetzen (src/modules/koordination/repository.js:1763)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "status": 6,
+  "akteur": 6,
+  "rolle": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "teamleiter: koord",
+  "teamleiter: verlauf",
+  "lohn: glocke",
+  "einsatzleiter: koord"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|teamleiter|passage|koordinationRepository.berichtStatusSetzen#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "id": "vt2609-bericht-lohn-01",
+   "status": "in_bearbeitung",
+   "akteur": "Marco Lenz",
+   "rolle": "teamleiter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:koordination"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : le classement d'un Bericht reçu (neu, gelesen, in_bearbeitung, erledigt) avec bearbeitungsHistorie, et la première lecture (gelesenAm/Von) si elle manquait. Suppose le Bericht vt2609-bericht-lohn-01 (abteilung lohn, status neu, jamais ouvert) (koordinationRepository.berichtStatusSetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|teamleiter|passage|koordinationRepository.berichtStatusSetzen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|falscher-akteur|koordinationRepository.berichtStatusSetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|teamleiter|veraltet|koordinationRepository.berichtStatusSetzen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "rolle",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|teamleiter|ohne-r2|koordinationRepository.berichtStatusSetzen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "rolle"
+   ]
+  },
+  {
+   "id": "2026-12-04|teamleiter|ohne-m2|koordinationRepository.berichtStatusSetzen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtStatusSetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "rolle",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}
