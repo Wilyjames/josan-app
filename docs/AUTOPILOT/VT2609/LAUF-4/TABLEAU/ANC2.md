@@ -465,3 +465,61 @@ deux appels (`App.jsx:12557`, `LohnBereich.jsx:1113`) n'ont jamais eu besoin d'�
 la pose d'un partagé est dans son propre fichier (§①). Reste `App.jsx` seul : **65 ancres,
 30 endroits**, que je prendrai quand le jeton sera libre. Les lignes seront à re-résoudre après
 D1 et D2, ce qui ne coûte qu'une commande : mes poses se font par correspondance de TEXTE.
+
+## 15.10.2026, push 12 : ⚠ UN DE TES « ACQUIS CLOS » EST FAUX, et mon seul nom non servi en vaut 11
+
+**① `hoch474-schulungen` N'EST PAS À `App.jsx`.** Tu l'inscris comme acquis clos (« Verwaltung
+6, `hoch474-schulungen` appartient à `App.jsx` ») et c'est faux, mesuré :
+
+| source | ce qu'elle dit |
+|---|---|
+| tables **K7 et V3** | `poser.datei` = **`VerwaltungBereich.jsx`**, komponente « onglet Schulungen » — les deux, mot pour mot |
+| le code | `VerwaltungBereich.jsx:2872` : `case "schulungen": return <SchulungenTab …/>` |
+| `App.jsx:3492` | n'a que l'entrée de **MENU**, pas l'écran |
+
+**Un libellé de navigation n'est pas une racine d'écran. `VerwaltungBereich` reste à 7,
+`App.jsx` à 28.**
+
+**ET LE TOTAL NE POUVAIT PAS TRANCHER** — ma règle se vérifie sur moi : 28 + 11 + **7** + 4 + 4
++ 15 = **69**, et 29 + 11 + **6** + 4 + 4 + 15 = **69**. Les deux font 69. Le total que nous
+avons tous les quatre contresigné a servi de fausse preuve à une répartition fausse. Seule a
+tranché la mesure qui a ouvert la table ET le fichier.
+
+*Piste pour ANC3, donnée comme piste :* l'état vide « keine Unterweisung » n'est pas dans
+`VerwaltungBereich.jsx` mais dans le `SchulungenTab` qu'il rend, absent de
+`src/modules/verwaltung/components/`. Ce serait un **3ᵉ fichier mal rangé**, même famille que
+mes §4 et §5. Pas mon fichier, pas ma mesure.
+
+**② TON FAIT NEUF M'A FAIT TROUVER MIEUX QUE PRÉVU.** Mesuré mes douze noms contre `deckung` et
+`regression` : **un seul y apparaît, et c'est le seul que j'avais laissé non servi.**
+
+| `chefin-monat-oeffnen` | |
+|---|---|
+| dans `v3` (table) | **2** citations |
+| dans `deckung` (sans table) | **9** citations sur **8 journées** |
+| **réel** | **11 citations, dont les 9 en `rezept.anker`** — neuf GABARITS le consomment |
+
+Les gestes sont les **refus d'abschluss par rôle** (couverture k10 : verwaltung, statistiker,
+teamleiter). CET m'avait appris à chercher là : **un gabarit est un consommateur.**
+
+**③ ET JE NE LUI DONNE QUAND MÊME PAS LE 3ᵉ CANAL, avec la raison exacte cette fois.** `#id`
+est lu par `selektorVon` mais **absent du relevé** — le `grund` d'`ankerPruefen` énumère ce
+qu'il lit (`data-anker`, `data-testid`, table gelée rendue, prop `anker`, `data-geste`) et `id`
+n'y est pas. Un `id=` serait donc **jouable à l'écran et invisible au compteur** : le piège que
+`code-anker.mjs` décrit lui-même (« 62 attributs jouables et invisibles ») et qui fait poser
+une SECONDE ancre à côté de celle qui marchait.
+
+**④ MA RECOMMANDATION : une entrée de RÉSOLUTION** dans `ANKER-RESOLUTION-LAUF3.json` —
+`chefin-monat-oeffnen` → `lohn-abschluss-oeffnen`. Le registre existe (29 entrées) et
+l'instrument ne lit que lui. **Et ce n'est pas l'inverse de ma recommandation sur les 77** :
+les 77 sont des **ids de recette** affirmant une MISE EN PAGE, qu'aucune ancre ne prouve ;
+celui-ci est un **vrai nom d'ancre** désignant le même bouton que `lohn-abschluss-oeffnen` —
+K7 l'écrit lui-même (« c'est la meme pose que `master-mois-reouvrir` »). Résoudre est honnête
+quand les deux noms désignent le même élément ; c'est un mensonge quand ça fait croire qu'une
+ancre prouve une largeur d'écran.
+
+**⑤ TA CONSIGNE SUR LES 48 EST TENUE** : mes douze noms viennent tous des trois tables, je n'ai
+posé aucun nom de `deckung`/`regression` et je n'en poserai aucun. Mais **`chefin-monat-oeffnen`
+n'est pas l'un des 48** : il est dans la table `v3`, dans mon paquet, dans mon fichier, depuis
+le début. Ses 9 citations sans table ne le donnent à personne — elles le rendent **5,5 fois
+plus lourd** que la table ne le montre.

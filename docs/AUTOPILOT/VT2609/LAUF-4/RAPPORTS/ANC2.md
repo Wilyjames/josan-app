@@ -1161,3 +1161,123 @@ ce qui ne coûte qu'une commande, mes poses se faisant par correspondance de TEX
 | `--resigner` ×3 puis `--pruefen` ×3, en worktree jetable | **0 · 0 · 0** |
 | les 51 bancs | **50 verts, 818 essais** |
 | `src/` modifié par ce push | **0 fichier** |
+
+---
+
+# Push 12 — COORD se trompe sur un chiffre, et mon seul nom non servi en vaut 11, pas 2
+
+## ① `hoch474-schulungen` N'EST PAS À `App.jsx` : mon 7 et mon 28 tiennent
+
+COORD inscrit comme **acquis clos** : « Verwaltung **6**, `hoch474-schulungen` appartient à
+`App.jsx` et non à `VerwaltungBereich` ». **Mesuré, c'est faux**, et je le dis maintenant
+plutôt que de le laisser se figer au tableau :
+
+| source | ce qu'elle dit |
+|---|---|
+| table K7, `hoch474-schulungen` | `poser.datei` = **`src/modules/verwaltung/components/VerwaltungBereich.jsx`**, komponente « onglet Schulungen » |
+| table V3, le même nom | **la même chose**, mot pour mot |
+| le code | `VerwaltungBereich.jsx:2872` : `case "schulungen": return <SchulungenTab …/>` — **l'onglet est dispatché là** |
+| `App.jsx:3492` | n'a que **l'entrée de MENU** (`["schulungen","Schulungen",I.check]`), pas l'écran |
+
+Un libellé de navigation n'est pas une racine d'écran. **Donc `VerwaltungBereich` reste à 7 et
+`App.jsx` à 28.**
+
+**ET VOICI POURQUOI LE TOTAL NE POUVAIT PAS TRANCHER — c'est ma propre règle qui se vérifie
+sur moi-même :**
+
+| distribution | somme |
+|---|---|
+| App **28** + Fuhrpark 11 + Verwaltung **7** + Statistik 4 + Teamleiter 4 + 15 | **69** |
+| App **29** + Fuhrpark 11 + Verwaltung **6** + Statistik 4 + Teamleiter 4 + 15 | **69** |
+
+**Les deux font 69.** Le total que nous avons tous les quatre contresigné est donc incapable
+de distinguer la bonne répartition de la mauvaise — *un accord de chiffres n'est pas une
+vérification*, et cette fois c'est mon propre total qui a servi de fausse preuve à une
+répartition fausse. Seule a tranché la mesure qui a ouvert la table ET le fichier.
+
+**Une piste, et je la donne comme piste, pas comme mesure** (le fichier n'est pas à moi) :
+l'état vide « keine Unterweisung » que l'extraction demande de lire n'est pas dans
+`VerwaltungBereich.jsx` mais dans le `SchulungenTab` qu'il rend, et ce composant n'est pas
+dans `src/modules/verwaltung/components/`. Ce serait un **troisième fichier mal rangé** de
+l'extraction, de la même famille que les deux que j'ai corrigés aux §4 et §5. À vérifier par
+qui tient Verwaltung — ANC3 — et non par moi.
+
+## ② `chefin-monat-oeffnen` : 11 CITATIONS, PAS 2 — et 9 sont des GABARITS
+
+Le fait neuf de COORD — « le Drehbuch a SIX lots, les trois tables n'en couvrent que QUATRE ;
+`deckung` (21 journées) et `regression` (7) n'ont AUCUNE table » — m'a fait mesurer mes douze
+noms contre ces deux lots sans table. **Un seul y apparaît, et c'est précisément le seul que
+j'avais laissé non servi :**
+
+| | |
+|---|---|
+| `chefin-monat-oeffnen` dans `v3` (table) | **2** citations |
+| dans `deckung` (sans table) | **9** citations, sur **8 journées** |
+| **total réel** | **11 citations** |
+
+Et ces 9 ne sont pas des lectures : **toutes les 9 sont dans `rezept.anker`** — la cible propre
+de la recette. **Neuf gabarits le consomment.** Les trois premiers :
+
+```
+2026-11-27|k10-verwaltung-refus-abschluss#deckung
+2026-11-28|k10-statistiker-refus-abschluss#deckung
+2026-11-28|k10-teamleiter-refus-abschluss#deckung
+```
+
+Ce sont les gestes de **refus d'abschluss par rôle** — la couverture k10. CET l'avait écrit en
+une phrase et c'est elle qui m'a appris à chercher là : **un gabarit est un consommateur.**
+
+**Ce que cela change à ma décision du push 4.** J'avais écrit : 2 citations, le bouton n'a plus
+de canal (`data-anker` et `data-testid` pris par les deux noms plus lourds), donc résolution.
+Avec **11 citations dont 9 cibles de recette**, ce nom n'est plus une note de bas de page.
+
+## ③ ET POURQUOI JE NE LUI DONNE QUAND MÊME PAS LE TROISIÈME CANAL — la raison est mesurée
+
+Le troisième canal de `selektorVon` est `#id`, et j'avais refusé de m'en servir en disant « la
+maison n'y met jamais un nom de lecteur ». **J'ai maintenant la raison exacte, et elle est plus
+forte que mon intuition :** `id` **n'est pas dans le relevé**. Le `grund` de `ankerPruefen` le
+dit en énumérant ce qu'il lit — « attribut littéral `data-anker`/`data-testid`, littéral ou
+table gelée RENDUE dans l'expression de ces deux attributs, prop `anker` rendu …,
+`data-geste` » — et `id` n'y figure pas.
+
+Donc un `id="chefin-monat-oeffnen"` serait **jouable à l'écran et invisible au compteur** :
+`selektorVon` le trouverait, le relevé le dirait éternellement « à poser ». C'est exactement le
+piège que `code-anker.mjs` décrit dans son propre en-tête — « 62 attributs sur 17 fichiers
+étaient jouables et invisibles » — et qui fait **poser une seconde ancre à côté de celle qui
+marchait**. Le pire des deux mondes.
+
+## ④ MA RECOMMANDATION, et elle est l'inverse de celle que j'ai donnée pour les 77
+
+**Pour `chefin-monat-oeffnen` : une entrée de RÉSOLUTION, dans
+`docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json`** — `chefin-monat-oeffnen` →
+`lohn-abschluss-oeffnen`. Le registre existe, il porte **29 entrées**, et l'instrument le lit
+(c'est la seule passerelle qu'il lise, comme ANC1 me l'a appris).
+
+**Et je dois dire pourquoi ce n'est pas une contradiction avec ma recommandation sur les 77
+recettes P5, où j'ai dit que la résolution serait « un mensonge utile » :**
+
+| | les 77 `hoch474-*` | `chefin-monat-oeffnen` |
+|---|---|---|
+| ce que le nom est | un **id de recette d'écran** | un **vrai nom d'ancre** |
+| ce que le geste affirme | une propriété de **mise en page** | la présence d'un **élément cliquable** |
+| ce qu'une ancre peut prouver | **rien** — une racine trouvée ne dit rien d'une largeur | **exactement cela** — l'élément est là et visable |
+| donc | **sortir de la colonne `anker`** | **résoudre vers l'ancre qui porte le même élément** |
+
+Une résolution est légitime quand les deux noms désignent le même élément, et c'est le cas :
+les trois fiches nomment le même bouton « Monat wieder öffnen », et K7 l'écrit lui-même (« c'est
+la meme pose que `master-mois-reouvrir` »). Elle est un mensonge quand elle fait croire qu'une
+ancre prouve une largeur d'écran.
+
+## ⑤ LA CONSIGNE DE COORD SUR LES 48 : TENUE, et elle ne me coûte rien
+
+« N'en pose aucun avant que les tables existent : un nom sans table n'a pas de lot. » **Tenue.**
+Mes douze noms viennent tous des trois tables ; aucun des 48 noms de `deckung`/`regression`
+n'est entré dans mon paquet, et je n'en poserai aucun. **Mais `chefin-monat-oeffnen` n'est pas
+l'un des 48** : il est dans la table `v3`, dans mon paquet, dans mon fichier, depuis le début.
+Ses 9 citations sans table ne le donnent à personne d'autre — elles le rendent **cinq fois et
+demie plus lourd** que la table ne le montre. C'est un nom déjà mien qui pesait plus que je ne
+le croyais, pas un nom neuf.
+
+## Bancs du push 12
+
+Aucun : **0 fichier de `src/` touché.** Deux mesures et une recommandation.
