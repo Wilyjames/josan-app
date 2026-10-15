@@ -294,3 +294,81 @@ describe("③ urlaubStornieren : le chemin NOMINAL ne prévenait pas l'homme", (
     expect(lignes.some((l) => l.aktion === "urlaub_storniert")).toBe(true);
   });
 });
+
+// ------------------------------------------------------------
+//  ④ LA FORME ⑦ DE FAUSSE ACCUSATION NE S'APPLIQUE PAS ICI — MESURÉ AVEC LE
+//     CODE DU CONTRÔLE LUI-MÊME.
+//
+//  La coordination a relayé une septième forme, mesurée par D2 : **le
+//  contrôle compte les avis par IDENTIFIANT NEUF, et un avis remplacé garde
+//  son identifiant.** `scripts/v10/lauf4/banc/sandkasten.mjs:152-155` :
+//
+//      const alt = new Set((vor.meldungen || []).map((n) => n && n.id));
+//      return (nach.meldungen || []).filter((n) => n && !alt.has(n.id));
+//
+//  Une porte qui REMPLACE sa cloche sur la même clef — ce que la maison fait
+//  exprès, pour qu'un avis ne survive pas au fait qu'il annonce — ne fait
+//  donc rien entrer dans ce filtre, et le contrôle conclut « aucun avis n'est
+//  parti ». Satisfaire un tel contrôle serait un RECUL de l'app : il faudrait
+//  une seconde cloche par mois et par destinataire, et deux avis qui se
+//  contredisent dans la même boîte.
+//
+//  CE BANC MESURE SI LE PIÈGE S'APPLIQUE À `urlaubStornieren`, et la réponse
+//  est NON, deux fois :
+//    · l'identifiant `urlaub-storno:<antragId>` n'est porté par AUCUN avis
+//      antérieur — il n'existe qu'à la fabrique de ce fichier ; le seul autre
+//      identifiant de la maison bâti sur un `antragId` est
+//      `einsatz-freigabe:<antragId>`, un autre préfixe ;
+//    · joué avec le filtre du banc RECOPIÉ ICI MOT POUR MOT, l'avis est VU.
+//
+//  Et le critère que la coordination donne elle-même pour trancher est
+//  satisfait : « si elle émet vraiment sans rien, c'est un vrai défaut ».
+//  AVANT le correctif, le chemin nominal n'émettait RIEN DU TOUT — ce sont
+//  les quatre clauses rouges de la section ③, mesurées à zéro cloche. Ce
+//  n'était pas une cloche remplacée et invisible : c'était l'absence.
+// ------------------------------------------------------------
+describe("④ la forme ⑦ (l'avis remplacé que le contrôle ne voit pas)", () => {
+  const MA = "m15";
+  const ANTRAG = "vt2609-urlaub-m15-2026-11-30";
+
+  /** Le filtre du banc, recopié de `banc/sandkasten.mjs:152-155`. */
+  const neueMeldungen = (vor, nach) => {
+    const alt = new Set((vor || []).map((n) => n && n.id));
+    return (nach || []).filter((n) => n && !alt.has(n.id));
+  };
+
+  it("le filtre du banc est bien celui que ce banc recopie", () => {
+    const sk = lies("scripts/v10/lauf4/banc/sandkasten.mjs");
+    expect(sk).toContain("const alt = new Set((vor.meldungen || []).map((n) => n && n.id));");
+    expect(sk).toContain("return (nach.meldungen || []).filter((n) => n && !alt.has(n.id));");
+  });
+
+  it("l'identifiant de cet avis n'est porté par AUCUN avis antérieur de la maison", () => {
+    const vw = lies("src/modules/verwaltung/repository.js");
+    // une seule source pour ce préfixe : la fabrique de ce fichier.
+    expect((vw.match(/urlaub-storno:/g) || [])).toHaveLength(1);
+    // et l'autre identifiant bâti sur un antragId porte un AUTRE préfixe.
+    expect(vw).toContain("einsatz-freigabe:${antragId}");
+  });
+
+  it("JOUÉ AVEC LE FILTRE DU BANC : l'avis est VU — la forme ⑦ ne s'applique pas", async () => {
+    await verwaltungRepository.urlaubVerbuchen({ maId: MA, antragId: ANTRAG,
+      von: "2026-12-07", bis: "2026-12-09", akteur: "Bettina Rau" });
+    const vor = await glocken([]);
+    await verwaltungRepository.urlaubStornieren({ maId: MA, antragId: ANTRAG,
+      akteur: "Bettina Rau", grund: "Urlaub auf den falschen Antrag verbucht" });
+    const nach = await glocken([]);
+    const neuf = neueMeldungen(vor, nach);
+    expect(neuf.map((n) => n.typ)).toContain("urlaub_storniert");
+    expect(neuf.find((n) => n.typ === "urlaub_storniert").id)
+      .toBe(`urlaub-storno:${ANTRAG}`);
+  });
+
+  it("et le décompte qui précède ne pose AUCUNE cloche : la boîte est vide avant", async () => {
+    // C'est ce qui rend le filtre du banc innocent ici : il n'y a rien à
+    // remplacer. S'il y avait eu un avis sous ce même id, le piège mordrait.
+    await verwaltungRepository.urlaubVerbuchen({ maId: MA, antragId: ANTRAG,
+      von: "2026-12-07", bis: "2026-12-09", akteur: "Bettina Rau" });
+    expect(await glocken([])).toHaveLength(0);
+  });
+});
