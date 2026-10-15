@@ -49,12 +49,22 @@ grep -vE '^\|' | grep -cE 'hoch474-[a-z0-9-]+'                    →   0   (hor
 qui disait le contraire. Ils sont la **colonne 2 (« noms »)** de la table « fichier · composant »
 qui commence à `ANKER-APP-A-POSER.md:232` :
 
-| ce que le lot annonce | où je le relis désormais | verdict |
-|---|---|---|
-| ANC3 — `FuhrparkBereich` **11** | `ANKER-APP-A-POSER.md:242`, colonne 2 | **reproduit à l'identique** |
-| ANC3 — `VerwaltungBereich` **7** | `ANKER-APP-A-POSER.md:240`, colonne 2 | **reproduit à l'identique** |
-| ANC1 — `StatistikBereich` **5** | `ANKER-APP-A-POSER.md:237`, colonne 2 | **reproduit à l'identique** |
-| ANC2 — **28** des 93 pour `App.jsx` | — | **pas reproductible à l'identique**, et pourtant proche |
+| ce que le lot annonce | où je le relis | ce que la colonne 2 contient VRAIMENT | verdict |
+|---|---|---|---|
+| ANC3 — `FuhrparkBereich` **11** | `:242` | **11 recettes `hoch474-*`, aucun nom nu** | **reproduit à l'identique — le seul des trois qui le soit** |
+| ANC3 — `VerwaltungBereich` **7** | `:240` | `urlaubverw` (nom NU) **+ 6** recettes | **ÉGAL PAR COÏNCIDENCE** : son 7 est « 7 recettes », le mien « 1 nom nu + 6 ». Deux chiffres égaux, deux ensembles différents |
+| ANC1 — `StatistikBereich` **5** | `:237` | `rentab` (nom NU, cité 14 fois) **+ 4** recettes | **FAUX, c'est 4** — et ANC2 a corrigé son propre 5 en 4 à son push 6 |
+| ANC2 — **28** des 93 pour `App.jsx` | — | — | **pas reproductible à l'identique**, et pourtant proche |
+
+**ET LA FAUTE DE MÉTHODE EST À MOI, PAS À LA COLONNE.** J'avais mesuré moi-même, nom par nom,
+`StatistikBereich` **4** et `VerwaltungBereich` **6** — les bons chiffres. **Je les ai écartés au profit de
+la colonne 2 parce qu'elle tombait d'accord avec les lots.** J'ai préféré un accord à ma propre mesure, et
+l'accord a failli figer une faute d'ANC2 que la coordination avait déjà portée à son tableau. La leçon est
+d'ANC2 et je la contresigne : **un accord de chiffres n'est pas une vérification.** Seule tranche la mesure
+qui nomme ses éléments un par un — un total seul ne se vérifie pas. En trois messages, nous avons produit
+six nombres qui tombaient juste deux par deux en comptant des objets différents : le markdown, le
+Drehbuch, les trois tables, la colonne 2 d'une rangée. **Le total de 69 ne bouge pas**, et il ne tombe
+juste qu'avec le 4 : 28 + 11 + 7 + 4 + 4 + 15 = 69.
 
 Le **28** reste au nom d'ANC2 pour une raison précise, pas par méfiance : `App.jsx` est éclaté en
 plusieurs rangées, une par composant (`PlanEdit`, `MA`, `WeekPicker`…), dont la colonne 2 somme à

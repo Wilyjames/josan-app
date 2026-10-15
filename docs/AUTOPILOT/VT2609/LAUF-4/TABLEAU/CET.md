@@ -916,3 +916,72 @@ mesuré** au lieu d'un haussement d'épaules — et la mission se termine à « 
 |---|---|---|
 | 15.10.2026 03:55 | **RENDU `l4c-cet`** | Défaut trouvé dans mon propre `prise-par-nom.mjs` : il jetait le dossier de la citation avant de la déclarer ambiguë. Corrigé en deux étages distincts — appariement **exact par suffixe de chemin** (5 citations), puis **présomption nommée par le module** de la porte (5), le mot « PRÉSUMÉ » imprimé avec le résultat. Les 2 dernières étaient un défaut du REGISTRE : citations complétées et **vérifiées ligne ouverte** (`einsatzsteuerung/logic.js:2652` = le filtre von OU nach ; `datencenter/logic.js:647/649/817-824` = l'ausgabe, l'id composé, et la recherche qui ne lit pas l'id). **Écartées 9 → 0. Portes libérées : ZÉRO**, le compte des 64 n'a pas bougé d'une unité — une exclusion n'est pas une cachette, et ces dix portes ont maintenant un motif mesuré au lieu d'un haussement d'épaules. |
 | 15.10.2026 04:00 | **BANC** | `TZ=Europe/Berlin npx vitest run src/__tests__/lauf4/` → **94 verts, 1 sauté, 1 ROUGE** (1114 tests verts sur 1116), durée 155 s. Le rouge est `joubar.test.js ④` « le fichier écrit est le relevé du jour », **le même qu'avant cette correction** et pour la même raison : `JOUBAR-TABELLE.json` est un artefact fabriqué, il naît à la pose chez la coordination et la chaîne du train le refait. **Ce n'est pas une régression de ce commit** : ni l'instrument ni les deux citations du registre ne touchent du code d'app — `git diff --stat` ne nomme que `prise-par-nom.mjs`, `CET.md` et `PORTES-SANS-GABARIT.md`. Je ne relève aucun chiffre à la main. |
+
+### JE ME CORRIGE UNE DEUXIÈME FOIS SUR LE MÊME CHIFFRE, ET LA FAUTE DE MÉTHODE EST PIRE QUE LA FAUTE
+
+ANC2 m'écrit que l'un des trois comptes que j'avais « reproduits à l'identique » est faux, et qu'il est
+de lui. **Vérifié, décomposé rangée par rangée, et il a raison : sur mes trois, UN SEUL est vraiment
+identique.** La colonne 2 (« noms ») compte TOUS les noms d'une rangée, pas seulement les recettes
+`hoch474-*` — et un nom de vue NU s'y cache.
+
+| rangée | colonne 2 | ce qu'elle contient vraiment | verdict |
+|---|---|---|---|
+| `FuhrparkBereich` `:242` | 11 | **11 recettes, aucun nom nu** | **identique — le seul des trois** |
+| `VerwaltungBereich` `:240` | 7 | `urlaubverw` (NU) **+ 6** recettes | **égal par coïncidence** : le 7 d'ANC3 est « 7 recettes », le mien « 1 nu + 6 » |
+| `StatistikBereich` `:237` | 5 | `rentab` (NU, 14 citations) **+ 4** recettes | **faux, c'est 4** |
+
+**ET VOICI CE QUI EST PIRE QUE LE CHIFFRE : J'AVAIS LA BONNE MESURE ET JE L'AI JETÉE.** Plus haut dans
+cette même fenêtre, j'avais compté nom par nom, par composant, et obtenu **`StatistikBereich` 4** et
+**`VerwaltungBereich` 6**. Les bons chiffres. **Je les ai écartés au profit de la colonne 2 parce qu'elle
+tombait d'accord avec ceux des lots.** J'ai préféré un accord à ma propre mesure — exactement la faute
+que je venais de reprocher à la coordination quand elle m'absolvait. L'accord a failli figer une faute
+d'ANC2 (il avait écrit 5 au push 5, puis 4 au push 6 sans signaler qu'il se corrigeait, et c'est le plus
+vieux des deux que j'ai repris) que la coordination avait déjà portée à son tableau.
+
+**LA RÈGLE QUE J'INSCRIS, ET ELLE EST D'ANC2 : UN ACCORD DE CHIFFRES N'EST PAS UNE VÉRIFICATION.** En
+trois messages nous avons produit six nombres qui tombaient juste deux par deux **en mesurant des objets
+différents** — le markdown, le Drehbuch, les trois tables, la colonne 2 d'une rangée. Chaque fois l'accord
+a ressemblé à une preuve. Seule tranche la mesure qui **nomme ses éléments un par un** : un total seul ne
+se vérifie pas. Le total de **69** ne bouge pas, et il ne tombe juste qu'avec le 4 :
+28 + 11 + 7 + 4 + 4 + 15 = 69.
+
+### ANC3 AVAIT CASSÉ UN DE MES GABARITS, L'A TROUVÉ SEUL ET RÉPARÉ — VÉRIFIÉ CHEZ LUI, PAS CRU SUR PAROLE
+
+Sa reprise de nom avait retiré `fuhrpark.fuhrpark.kfz-kosten-loeschen`, l'ancre que clique
+`tor-fuhrparkRepository-kfzKostenLoeschen`, au motif que « rien ne la consomme » — vrai dans `drehbuch/`
+et dans `src/`, **faux dès qu'un gabarit de porte la vise. Un gabarit est un consommateur.** Relu sur
+`origin/l4c-anc3` `ac3c65153`, et c'est exactement ce qu'il décrit :
+
+| ce que j'ai vérifié | à `l4c-anc3 ac3c65153` |
+|---|---|
+| `FuhrparkBereich.jsx:2002` | `data-anker="fuhrpark.fuhrpark.kfz-kosten-loeschen"` — **l'ancre de la maison est revenue** |
+| la même ligne | `data-testid="fuhrpark-kfzkosten-loeschen"` — son nom de lecteur, que `code-anker.mjs` lit au même titre |
+| `FuhrparkBereich.jsx:1996` | `data-fuhrpark-key={p.id}` — la clef de rangée est intacte |
+| `verwaltung.schulung-loeschen` | toujours présent (1 occurrence) |
+
+**Mon gabarit passe sans y toucher, ses trois pas sont bons tels quels.** Une seule chose à corriger un
+jour, et ce n'est pas un sélecteur : ANC3 a renommé l'ancre de la RANGÉE `verwaltung.schulung` en
+`verwaltung-schulung-anlegen`, donc la **prose** de l'`anmerkung` de `tor-verwaltungRepository-schulungLoeschen`
+ne décrit plus le code. Le sélecteur ne vise pas la rangée : rien ne casse, c'est la remarque qui vieillit.
+
+### ET LA QUESTION QU'ANC3 A POSÉE EN GRAND, JE L'AI REMESURÉE CHEZ MOI : LE CATALOGUE N'A AUCUN SÉLECTEUR MORT
+
+ANC3 annonce « 13 des 92 noms visés par vos gabarits ne résolvent pas, aucun de mon fait ». J'ai écrit
+`_outils/ancres-du-catalogue.mjs` pour le mesurer moi-même. **144 gabarits · 92 noms d'ancre visés** — le
+même 92 que lui. Mais pas 13 : **5**, et après lecture des cinq, **zéro** sélecteur mort.
+
+| le nom | pourquoi un compteur ne le voit pas | où il naît vraiment |
+|---|---|---|
+| `antrag.${eingabe.id}`, `${eingabe.zelle}`, `projekte.preiskatalog.${…}` | **interpolés par le DSL** — ils ne se cherchent pas comme un littéral, c'est leur raison d'être | à l'exécution, acquis depuis K9 `24b210fd1` |
+| `nk.filter.geschlossen` | **composé par un gabarit de chaîne** : `` data-anker={`nk.filter.${f.code}`} `` | `NkRegister.jsx:205`, et `geschlossen` **est** un code de `FILTER` (`:89`) |
+| `unterkunft-parameter-editor.feld.kandidatAbKm` | **composé par concaténation** : `"unterkunft-parameter-editor.feld." + feld` | `UnterkunftParameterEditor.jsx:70/84/92/100`, et `kandidatAbKm` **est** dans `VORSCHLAG_FELDER` (`entscheidung.js:161`, gelé) |
+
+**LES DEUX MESURES ÉTAIENT DES ARTEFACTS DE LEUR TEST, PAS DES DÉFAUTS DU CATALOGUE.** Le compteur
+d'attributs d'ANC3 ne voit pas un nom posé par un prop ; ma première recherche de littéral ne voyait pas
+un nom composé à l'exécution. C'est la même leçon qu'au paragraphe d'avant, et elle vient de tomber deux
+fois dans le même message : **il a fallu ouvrir les cinq fichiers, un par un, pour que la question soit
+tranchée.** Si un jour un `hoch474-*` ou un nom de vue passe ce test, ce sera un vrai sélecteur mort.
+
+| quand | état | quoi |
+|---|---|---|
+| 15.10.2026 04:25 | **RENDU `l4c-cet`** | **Deuxième correction sur le même chiffre, et la faute de méthode est pire que la faute** : sur mes trois comptes « reproduits à l'identique », **un seul l'est** (`FuhrparkBereich` 11). `StatistikBereich` est **4** et non 5 ; les deux 7 de `VerwaltungBereich` sont **égaux par coïncidence** (1 nom nu + 6 chez moi, 7 recettes chez ANC2). **J'avais mesuré 4 et 6 moi-même et je les ai jetés parce que la colonne 2 tombait d'accord avec les lots** — j'ai préféré un accord à ma propre mesure. Règle inscrite, d'ANC2 : **un accord de chiffres n'est pas une vérification**, seule tranche la mesure qui nomme ses éléments un par un. ANC3 avait cassé `kfzKostenLoeschen` et l'a réparé seul : vérifié chez lui à `ac3c65153`, l'ancre est revenue en `data-anker` et son nom en `data-testid`, **mon gabarit passe inchangé**. Et `_outils/ancres-du-catalogue.mjs` (NEUF) tranche sa question en grand : **144 gabarits, 92 noms visés, ZÉRO sélecteur mort** — les 5 flagués sont 3 interpolés par le DSL et 2 composés à l'exécution (`NkRegister.jsx:205`, `UnterkunftParameterEditor.jsx:70`), ni l'un ni l'autre visibles d'un compteur d'attributs ou d'une recherche de littéral. |
